@@ -1,8 +1,2 @@
 npm config set strict-ssl false
 npm init stencil
-----------------------------------------------------------------
-npm login --scope=@OWNER --registry=https://npm.pkg.github.com
-<TOKEN_ELIMINADO>
-
-npm publish --access public
-----------------------------------------------------------------
