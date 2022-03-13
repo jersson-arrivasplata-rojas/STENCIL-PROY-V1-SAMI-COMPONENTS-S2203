@@ -1,0 +1,14 @@
+npm config set strict-ssl false
+npm init stencil
+npm config set proxy http://proxy.company.com:8080
+npm config set https-proxy http://proxy.company.com:8080
+
+netsh winhttp show proxy
+
+
+npm config set registry registry=https://npm.pkg.github.com/<TOKEN_ELIMINADO>
+
+
+npm publish --access public
+
+
