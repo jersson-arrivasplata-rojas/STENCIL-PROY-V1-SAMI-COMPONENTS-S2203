@@ -1,7 +1,8 @@
-export interface hyperLinkInterface {
-    url: string;
-    text: string;
-    padding: string;
-    target: string;
-    fnClick?: () => void;
+export interface IHyperLink {
+  url: string;
+  text: string;
+  padding: string;
+  target: string;
+  active: boolean;
+  fnClick?: () => void;
 }
