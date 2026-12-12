@@ -116,13 +116,27 @@ export const SamiCalendar = /*@__PURE__*/ defineContainer<JSX.SamiCalendar>('sam
   'events',
   'month',
   'view',
+  'views',
+  'startHour',
+  'endHour',
+  'workHours',
+  'workDays',
+  'slotMinutes',
+  'editable',
+  'selectable',
+  'peek',
+  'showTimezone',
   'showViewToggle',
   'firstDayOfWeek',
   'maxPerDay',
   'label',
   'samiEventClick',
+  'samiEventOpen',
   'samiDateClick',
-  'samiMonthChange'
+  'samiRangeSelect',
+  'samiEventChange',
+  'samiMonthChange',
+  'samiViewChange'
 ]);
 
 
@@ -160,6 +174,20 @@ export const SamiCardImage = /*@__PURE__*/ defineContainer<JSX.SamiCardImage>('s
 ]);
 
 
+export const SamiCarousel = /*@__PURE__*/ defineContainer<JSX.SamiCarousel>('sami-carousel', undefined, [
+  'label',
+  'perView',
+  'perViewMobile',
+  'gap',
+  'autoplay',
+  'loop',
+  'showArrows',
+  'showDots',
+  'peek',
+  'samiChange'
+]);
+
+
 export const SamiChart = /*@__PURE__*/ defineContainer<JSX.SamiChart>('sami-chart', undefined, [
   'type',
   'data',
@@ -180,7 +208,8 @@ export const SamiChart = /*@__PURE__*/ defineContainer<JSX.SamiChart>('sami-char
   'max',
   'xLabel',
   'yLabel',
-  'xFormat'
+  'xFormat',
+  'showValues'
 ]);
 
 
@@ -236,6 +265,39 @@ export const SamiChipsInput = /*@__PURE__*/ defineContainer<JSX.SamiChipsInput>(
   'max',
   'samiChange'
 ]);
+
+
+export const SamiCloseButton = /*@__PURE__*/ defineContainer<JSX.SamiCloseButton>('sami-close-button', undefined, [
+  'label',
+  'size',
+  'inverse',
+  'disabled'
+]);
+
+
+export const SamiCollapse = /*@__PURE__*/ defineContainer<JSX.SamiCollapse>('sami-collapse', undefined, [
+  'label',
+  'labelOpen',
+  'open',
+  'direction',
+  'samiToggle'
+]);
+
+
+export const SamiColorPicker = /*@__PURE__*/ defineContainer<JSX.SamiColorPicker, JSX.SamiColorPicker["value"]>('sami-color-picker', undefined, [
+  'label',
+  'hideLabel',
+  'value',
+  'swatches',
+  'allowCustom',
+  'showInput',
+  'name',
+  'hint',
+  'disabled',
+  'showContrast',
+  'samiChange'
+],
+'value', 'samiChange');
 
 
 export const SamiCombobox = /*@__PURE__*/ defineContainer<JSX.SamiCombobox, JSX.SamiCombobox["value"]>('sami-combobox', undefined, [
@@ -297,9 +359,14 @@ export const SamiDataTable = /*@__PURE__*/ defineContainer<JSX.SamiDataTable>('s
   'bordered',
   'selectable',
   'selected',
+  'resizable',
+  'columnToggle',
+  'persistKey',
   'samiRowClick',
   'samiSort',
-  'samiSelectionChange'
+  'samiSelectionChange',
+  'samiColumnResize',
+  'samiColumnsChange'
 ]);
 
 
@@ -440,6 +507,7 @@ export const SamiKanban = /*@__PURE__*/ defineContainer<JSX.SamiKanban>('sami-ka
   'valueFormat',
   'currency',
   'addable',
+  'pressDelay',
   'samiCardMove',
   'samiCardClick',
   'samiAddCard'
@@ -470,6 +538,22 @@ export const SamiList = /*@__PURE__*/ defineContainer<JSX.SamiList>('sami-list',
 ]);
 
 
+export const SamiListGroup = /*@__PURE__*/ defineContainer<JSX.SamiListGroup, JSX.SamiListGroup["value"]>('sami-list-group', undefined, [
+  'items',
+  'mode',
+  'value',
+  'label',
+  'showLabel',
+  'flush',
+  'numbered',
+  'dense',
+  'name',
+  'samiSelect',
+  'samiChange'
+],
+'value', 'samiChange');
+
+
 export const SamiListItem = /*@__PURE__*/ defineContainer<JSX.SamiListItem>('sami-list-item', undefined, [
   'type'
 ]);
@@ -483,6 +567,27 @@ export const SamiLoader = /*@__PURE__*/ defineContainer<JSX.SamiLoader>('sami-lo
 export const SamiMain = /*@__PURE__*/ defineContainer<JSX.SamiMain>('sami-main', undefined, [
   'width',
   'wordBreak'
+]);
+
+
+export const SamiMap = /*@__PURE__*/ defineContainer<JSX.SamiMap>('sami-map', undefined, [
+  'center',
+  'zoom',
+  'minZoom',
+  'maxZoom',
+  'markers',
+  'fitMarkers',
+  'tileUrl',
+  'attribution',
+  'attributionHref',
+  'height',
+  'label',
+  'locate',
+  'showScale',
+  'darkTiles',
+  'selected',
+  'samiMarkerClick',
+  'samiMove'
 ]);
 
 
@@ -506,9 +611,14 @@ export const SamiModal = /*@__PURE__*/ defineContainer<JSX.SamiModal>('sami-moda
   'description',
   'open',
   'size',
+  'fullscreenBelow',
   'persistent',
+  'tone',
+  'icon',
+  'hideClose',
   'samiClose',
-  'samiOpen'
+  'samiOpen',
+  'samiRequestClose'
 ]);
 
 
@@ -517,6 +627,29 @@ export const SamiNav = /*@__PURE__*/ defineContainer<JSX.SamiNav>('sami-nav', un
   'filterable',
   'label',
   'samiNavigate'
+]);
+
+
+export const SamiNavOverflow = /*@__PURE__*/ defineContainer<JSX.SamiNavOverflow>('sami-nav-overflow', undefined, [
+  'items',
+  'value',
+  'label',
+  'moreLabel',
+  'variant',
+  'samiSelect'
+]);
+
+
+export const SamiNavbar = /*@__PURE__*/ defineContainer<JSX.SamiNavbar>('sami-navbar', undefined, [
+  'brand',
+  'brandHref',
+  'logo',
+  'items',
+  'expand',
+  'sticky',
+  'translucent',
+  'variant',
+  'label'
 ]);
 
 
@@ -562,10 +695,31 @@ export const SamiParagraph = /*@__PURE__*/ defineContainer<JSX.SamiParagraph>('s
 ]);
 
 
+export const SamiPasswordField = /*@__PURE__*/ defineContainer<JSX.SamiPasswordField, JSX.SamiPasswordField["value"]>('sami-password-field', undefined, [
+  'label',
+  'hideLabel',
+  'value',
+  'hint',
+  'error',
+  'name',
+  'placeholder',
+  'required',
+  'disabled',
+  'autocomplete',
+  'showStrength',
+  'minLength',
+  'rules',
+  'samiInput',
+  'samiChange'
+],
+'value', 'samiInput');
+
+
 export const SamiPopover = /*@__PURE__*/ defineContainer<JSX.SamiPopover>('sami-popover', undefined, [
   'placement',
   'kind',
   'label',
+  'anchor',
   'width',
   'open',
   'closeOnSelect',
@@ -627,6 +781,27 @@ export const SamiRange = /*@__PURE__*/ defineContainer<JSX.SamiRange, JSX.SamiRa
 'value', 'samiChange');
 
 
+export const SamiRating = /*@__PURE__*/ defineContainer<JSX.SamiRating, JSX.SamiRating["value"]>('sami-rating', undefined, [
+  'label',
+  'hideLabel',
+  'value',
+  'max',
+  'readonly',
+  'disabled',
+  'clearable',
+  'showValue',
+  'caption',
+  'size',
+  'name',
+  'hint',
+  'precision',
+  'labels',
+  'icon',
+  'samiChange'
+],
+'value', 'samiChange');
+
+
 export const SamiReportCard = /*@__PURE__*/ defineContainer<JSX.SamiReportCard>('sami-report-card', undefined, [
   'reportId',
   'heading',
@@ -645,6 +820,39 @@ export const SamiReportCard = /*@__PURE__*/ defineContainer<JSX.SamiReportCard>(
   'view',
   'loading',
   'samiAction'
+]);
+
+
+export const SamiRichText = /*@__PURE__*/ defineContainer<JSX.SamiRichText, JSX.SamiRichText["value"]>('sami-rich-text', undefined, [
+  'label',
+  'hideLabel',
+  'value',
+  'placeholder',
+  'hint',
+  'error',
+  'maxlength',
+  'rows',
+  'toolbar',
+  'name',
+  'required',
+  'disabled',
+  'readonly',
+  'wordCount',
+  'markdownShortcuts',
+  'samiInput',
+  'samiChange'
+],
+'value', 'samiInput');
+
+
+export const SamiScrollspy = /*@__PURE__*/ defineContainer<JSX.SamiScrollspy>('sami-scrollspy', undefined, [
+  'target',
+  'headings',
+  'items',
+  'label',
+  'offset',
+  'active',
+  'samiActivate'
 ]);
 
 
@@ -702,11 +910,21 @@ export const SamiSortable = /*@__PURE__*/ defineContainer<JSX.SamiSortable>('sam
   'group',
   'handle',
   'emptyText',
+  'pressDelay',
   'samiChange'
 ]);
 
 
 export const SamiSpan = /*@__PURE__*/ defineContainer<JSX.SamiSpan>('sami-span', undefined);
+
+
+export const SamiSpinner = /*@__PURE__*/ defineContainer<JSX.SamiSpinner>('sami-spinner', undefined, [
+  'size',
+  'variant',
+  'tone',
+  'label',
+  'showLabel'
+]);
 
 
 export const SamiStat = /*@__PURE__*/ defineContainer<JSX.SamiStat>('sami-stat', undefined, [
@@ -792,6 +1010,9 @@ export const SamiTextField = /*@__PURE__*/ defineContainer<JSX.SamiTextField, JS
   'placeholder',
   'name',
   'icon',
+  'prefixText',
+  'suffixText',
+  'floating',
   'size',
   'required',
   'disabled',
@@ -833,6 +1054,26 @@ export const SamiThemeToggle = /*@__PURE__*/ defineContainer<JSX.SamiThemeToggle
 ]);
 
 
+export const SamiTimePicker = /*@__PURE__*/ defineContainer<JSX.SamiTimePicker, JSX.SamiTimePicker["value"]>('sami-time-picker', undefined, [
+  'label',
+  'hideLabel',
+  'value',
+  'step',
+  'min',
+  'max',
+  'hourCycle',
+  'placeholder',
+  'hint',
+  'error',
+  'name',
+  'size',
+  'required',
+  'disabled',
+  'samiChange'
+],
+'value', 'samiChange');
+
+
 export const SamiTimeline = /*@__PURE__*/ defineContainer<JSX.SamiTimeline>('sami-timeline', undefined, [
   'items',
   'emptyText',
@@ -843,6 +1084,22 @@ export const SamiTimeline = /*@__PURE__*/ defineContainer<JSX.SamiTimeline>('sam
 export const SamiToaster = /*@__PURE__*/ defineContainer<JSX.SamiToaster>('sami-toaster', undefined, [
   'position',
   'max'
+]);
+
+
+export const SamiToggleButton = /*@__PURE__*/ defineContainer<JSX.SamiToggleButton>('sami-toggle-button', undefined, [
+  'label',
+  'labelPressed',
+  'icon',
+  'iconPressed',
+  'iconOnly',
+  'pressed',
+  'size',
+  'disabled',
+  'target',
+  'attribute',
+  'value',
+  'samiChange'
 ]);
 
 
@@ -857,5 +1114,23 @@ export const SamiTopbar = /*@__PURE__*/ defineContainer<JSX.SamiTopbar>('sami-to
   'searchLabel',
   'samiToggleSidebar',
   'samiOpenCommand'
+]);
+
+
+export const SamiTree = /*@__PURE__*/ defineContainer<JSX.SamiTree>('sami-tree', undefined, [
+  'items',
+  'expanded',
+  'selected',
+  'label',
+  'variant',
+  'guides',
+  'checkable',
+  'checked',
+  'filterable',
+  'filterPlaceholder',
+  'samiSelect',
+  'samiToggle',
+  'samiCheck',
+  'samiLoad'
 ]);
 

@@ -1,0 +1,200 @@
+sami-navbar {
+  display: block;
+}
+sami-navbar[sticky] {
+  position: sticky;
+  top: 0;
+  z-index: var(--sami-z-sticky);
+}
+
+.sami-navbar {
+  @include sami-type(var(--sami-text-base));
+  border-bottom: 1px solid var(--sami-line);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+}
+.sami-navbar--translucent {
+  background: var(--sami-surface); /* respaldo */
+  background: color-mix(in oklab, var(--sami-surface) 78%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(12px);
+  backdrop-filter: saturate(1.6) blur(12px);
+}
+.sami-navbar--inverse {
+  --sami-navbar-ink: #f4f5f8;
+  --sami-navbar-muted: rgb(244 245 248 / 0.72);
+  border-bottom-color: rgb(255 255 255 / 0.08);
+  background: #12141b;
+  color: var(--sami-navbar-ink);
+}
+
+.sami-navbar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-6);
+  box-sizing: border-box;
+  max-width: var(--sami-navbar-max, 1200px);
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 var(--sami-space-4);
+  @media (min-width: 768px) {
+    padding: 0 var(--sami-space-6);
+  }
+}
+
+.sami-navbar__brand {
+  @include sami-focus-ring;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  flex-shrink: 0;
+  color: inherit;
+  font-size: var(--sami-text-md);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  border-radius: var(--sami-radius-xs);
+}
+.sami-navbar__logo {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.sami-navbar__nav {
+  flex: 1;
+  min-width: 0;
+}
+.sami-navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sami-navbar__link {
+  @include sami-focus-ring;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 var(--sami-space-3);
+  border: 0;
+  border-radius: var(--sami-radius-sm);
+  background: transparent;
+  color: var(--sami-navbar-muted, var(--sami-ink-2));
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--sami-duration-1) ease, background-color var(--sami-duration-1) ease;
+  @media (hover: hover) {
+    &:hover {
+      background: var(--sami-surface-3);
+      color: var(--sami-ink);
+    }
+  }
+  &.is-current {
+    color: var(--sami-navbar-ink, var(--sami-ink));
+    font-weight: 600;
+  }
+}
+.sami-navbar--inverse .sami-navbar__link:hover {
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+}
+
+.sami-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  margin-left: auto;
+}
+
+.sami-navbar__toggler {
+  @include sami-focus-ring;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--sami-radius-sm);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Por debajo del punto de expansión: enlaces al panel */
+@mixin sami-navbar-collapsed {
+  .sami-navbar__nav {
+    display: none;
+  }
+  .sami-navbar__toggler {
+    display: inline-flex;
+  }
+  .sami-navbar__inner {
+    gap: var(--sami-space-3);
+  }
+}
+@media (max-width: 639.98px) {
+  .sami-navbar--expand-sm {
+    @include sami-navbar-collapsed;
+  }
+}
+@media (max-width: 767.98px) {
+  .sami-navbar--expand-md {
+    @include sami-navbar-collapsed;
+  }
+}
+@media (max-width: 1023.98px) {
+  .sami-navbar--expand-lg {
+    @include sami-navbar-collapsed;
+  }
+}
+
+/* Panel móvil */
+.sami-navbar__panel,
+.sami-navbar__psub {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sami-navbar__panel > li + li {
+  margin-top: 2px;
+}
+.sami-navbar__psub {
+  margin: 2px 0 var(--sami-space-2) var(--sami-space-3);
+  padding-left: var(--sami-space-3);
+  border-left: 1px solid var(--sami-line);
+}
+.sami-navbar__plink {
+  @include sami-focus-ring(-2px);
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--sami-space-3);
+  border-radius: var(--sami-radius-md);
+  color: var(--sami-ink);
+  font-weight: 500;
+  text-decoration: none;
+  &:hover {
+    background: var(--sami-surface-2);
+  }
+  &.is-current {
+    background: var(--sami-accent-soft);
+    color: var(--sami-accent-text);
+  }
+}
+.sami-navbar__pgroup {
+  display: block;
+  padding: var(--sami-space-3) var(--sami-space-3) 4px;
+  font-size: var(--sami-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sami-muted);
+}

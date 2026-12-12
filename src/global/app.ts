@@ -1,11 +1,12 @@
 import { toast } from '../utils/toast';
 import { registerIcons } from '../utils/icons';
+import { alertDialog, confirmDialog } from '../utils/dialogs';
 
 /**
  * Script global de SAMI: se ejecuta una vez al cargar la librería.
  * - Aplica el tema guardado antes de que se pinten los componentes.
  * - Marca <html> con clases de compatibilidad para navegadores antiguos.
- * - Expone helpers para HTML plano: window.samiToast y window.samiRegisterIcons.
+ * - Expone helpers para HTML plano: window.samiToast, window.samiConfirm, window.samiAlert y window.samiRegisterIcons.
  */
 export default async () => {
   if (typeof window === 'undefined') return;
@@ -24,6 +25,8 @@ export default async () => {
   const w = window as any;
   w.samiToast = toast;
   w.samiRegisterIcons = registerIcons;
+  w.samiConfirm = confirmDialog;
+  w.samiAlert = alertDialog;
 };
 
 /**

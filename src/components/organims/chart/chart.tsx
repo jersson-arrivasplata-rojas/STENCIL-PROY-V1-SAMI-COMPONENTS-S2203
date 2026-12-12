@@ -87,7 +87,12 @@ export class Chart {
   /** Formato de los valores del eje X (type="scatter"). */
   @Prop() xFormat: ValueFormat = 'number';
 
+  /** Mapa de calor: escribe el valor dentro de cada celda (si cabe), con tinta que contrasta con el relleno. */
+  @Prop() showValues: boolean = false;
+
   @State() width = 0;
+  /** Serie resaltada desde la leyenda (las demás se atenúan). */
+  @State() focusSeries: number | null = null;
   @State() active: number | null = null;
   @State() keyboard = false;
 
@@ -176,6 +181,12 @@ export class Chart {
   }
 
   private fmt = (v: number) => formatValue(v, this.valueFormat, { currency: this.currency });
+  /** Formato corto (compacto desde 10 000) para etiquetas dentro de marcas. */
+  private fmtShort = (v: number) => formatTick(v, Math.abs(v), this.valueFormat, { currency: this.currency });
+
+  private faded(si: number): boolean {
+    return this.focusSeries !== null && this.focusSeries !== si;
+  }
 
   private color(s: ChartSeries, i: number): string {
     if (s.comparison) return 'var(--sami-chart-muted-series)';
@@ -283,14 +294,14 @@ export class Chart {
             const yFrom = y(from) - (from !== 0 ? (v >= 0 ? gap : -gap) : 0);
             const isTop = si === series.length - 1 || series.slice(si + 1).every(o => !o.values[i]);
             const d = isTop ? barPath(gx, y(to), barW, yFrom, 4) : barPath(gx, y(to), barW, yFrom, 0);
-            marks.push(<path d={d} fill={this.fill(s, si)} class={{ 'sami-chart__bar': true, 'is-dim': this.active !== null && this.active !== i }}></path>);
+            marks.push(<path d={d} fill={this.fill(s, si)} class={{ 'sami-chart__bar': true, 'is-dim': this.active !== null && this.active !== i, 'is-faded': this.faded(si) }}></path>);
           });
         } else {
           series.forEach((s, si) => {
             const v = s.values[i];
             if (v === null || v === undefined) return;
             const x = gx + si * (barW + gap);
-            marks.push(<path d={barPath(x, y(v), barW, baseY, 4)} fill={this.fill(s, si)} class={{ 'sami-chart__bar': true, 'is-dim': this.active !== null && this.active !== i }}></path>);
+            marks.push(<path d={barPath(x, y(v), barW, baseY, 4)} fill={this.fill(s, si)} class={{ 'sami-chart__bar': true, 'is-dim': this.active !== null && this.active !== i, 'is-faded': this.faded(si) }}></path>);
           });
         }
       });
@@ -300,14 +311,14 @@ export class Chart {
       order.forEach(({ s, i }) => {
         const pts: Array<Point | null> = s.values.map((v, j) => (v === null || v === undefined ? null : { x: xAt(j), y: y(v) }));
         if (this.type === 'area' && !s.comparison) {
-          marks.push(<path d={areaPath(pts, baseY)} fill={this.fill(s, i)} class="sami-chart__area"></path>);
+          marks.push(<path d={areaPath(pts, baseY)} fill={this.fill(s, i)} class={{ 'sami-chart__area': true, 'is-faded': this.faded(i) }}></path>);
         }
         marks.push(
           <path
             d={linePath(pts)}
             fill="none"
             stroke={this.color(s, i)}
-            class={{ 'sami-chart__line': true, 'sami-chart__line--comparison': !!s.comparison }}
+            class={{ 'sami-chart__line': true, 'sami-chart__line--comparison': !!s.comparison, 'is-faded': this.faded(i) }}
             stroke-width={this.compact ? 1.75 : 2}
           ></path>,
         );
@@ -321,7 +332,7 @@ export class Chart {
         else idx = lastIndex(s.values);
         const v = s.values[idx];
         if (idx < 0 || v === null || v === undefined) return;
-        marks.push(<circle cx={xAt(idx)} cy={y(v)} r={this.compact ? 3 : 4} fill={this.color(s, i)} class="sami-chart__dot"></circle>);
+        marks.push(<circle cx={xAt(idx)} cy={y(v)} r={this.compact ? 3 : 4} fill={this.color(s, i)} class={{ 'sami-chart__dot': true, 'is-faded': this.faded(i) }}></circle>);
       });
     }
 
@@ -720,9 +731,12 @@ export class Chart {
   private renderLegend(data: ChartData) {
     if (this.legend === 'none' || this.isRing() || this.type === 'gauge' || this.type === 'heatmap' || data.series.length < 2) return null;
     return (
-      <ul class="sami-chart__legend">
+      <ul class="sami-chart__legend" onPointerLeave={() => (this.focusSeries = null)}>
         {data.series.map((s, i) => (
-          <li>
+          <li
+            class={{ 'is-focus': this.focusSeries === i, 'is-faded': this.faded(i) }}
+            onPointerEnter={() => (this.focusSeries = i)}
+          >
             <span
               class={{
                 'sami-chart__key': true,
@@ -896,7 +910,7 @@ export class Chart {
         const isEnd = !stacked || si === series.length - 1 || series.slice(si + 1).every(o => !o.values[i]);
         const xa = x(from) + (stacked && from !== 0 ? (v >= 0 ? gap : -gap) : 0);
         const xb = x(to);
-        marks.push(<path d={hBarPath(xa, xb, yy, barH, isEnd ? 4 : 0)} fill={this.fill(s, si)} class={{ 'sami-chart__bar': true, 'is-dim': this.active !== null && this.active !== i }}></path>);
+        marks.push(<path d={hBarPath(xa, xb, yy, barH, isEnd ? 4 : 0)} fill={this.fill(s, si)} class={{ 'sami-chart__bar': true, 'is-dim': this.active !== null && this.active !== i, 'is-faded': this.faded(si) }}></path>);
         if (this.active === i) anchorX = Math.max(anchorX, xb);
       });
     });
@@ -1160,7 +1174,7 @@ export class Chart {
         {series.map((s, si) => (
           <polygon
             points={poly(i => Number(s.values[i]) || 0)}
-            class={{ 'sami-chart__radar-area': true, 'is-comparison': !!s.comparison }}
+            class={{ 'sami-chart__radar-area': true, 'is-comparison': !!s.comparison, 'is-faded': this.faded(si), 'is-focus': this.focusSeries === si }}
             style={{ '--key': this.color(s, si) }}
           ></polygon>
         ))}
@@ -1169,7 +1183,7 @@ export class Chart {
             const v = s.values[i];
             if (v === null || v === undefined) return null;
             const p = pt(i, v);
-            return <circle cx={p.x} cy={p.y} r={this.active === i ? 5.5 : 4} fill={this.color(s, si)} class={{ 'sami-chart__dot': true, 'is-dim': this.active !== null && this.active !== i }}></circle>;
+            return <circle cx={p.x} cy={p.y} r={this.active === i ? 5.5 : 4} fill={this.color(s, si)} class={{ 'sami-chart__dot': true, 'is-dim': this.active !== null && this.active !== i, 'is-faded': this.faded(si) }}></circle>;
           }),
         )}
         {!this.compact
@@ -1235,6 +1249,8 @@ export class Chart {
     const gap = 2;
     const stride = this.compact ? cols : labelStride(cols, plotW, 40);
     const vals = this.heatValues(data);
+    // Valores dentro de la celda solo si caben (≥ 30 × 18 px)
+    const showVals = this.showValues && !this.compact && cw - gap >= 30 && ch - gap >= 18;
     const lo = vals.length ? Math.min(...vals) : 0;
     const hi = vals.length ? Math.max(...vals) : 0;
     if (this.active !== null) {
@@ -1291,6 +1307,27 @@ export class Chart {
                 ></rect>
               );
             }),
+            showVals
+              ? data.labels.map((_, c) => {
+                  const raw = s.values[c];
+                  if (raw === null || raw === undefined) return null;
+                  const v = Number(raw);
+                  // Solo el paso más oscuro lleva tinta clara: en claro, blanco sobre 74 % da 3,9:1 y la tinta normal 4,6:1
+                  const strong = this.heatStep(data, v) === HEAT_STEPS.length - 1;
+                  return (
+                    <text
+                      x={round(padL + cw * (c + 0.5))}
+                      y={round(padT + ch * (r + 0.5))}
+                      class={{ 'sami-chart__heat-value': true, 'is-strong': strong }}
+                      text-anchor="middle"
+                      dominant-baseline="central"
+                      aria-hidden="true"
+                    >
+                      {this.fmtShort(v)}
+                    </text>
+                  );
+                })
+              : null,
           ])}
           {!this.compact
             ? data.labels.map((l, c) =>

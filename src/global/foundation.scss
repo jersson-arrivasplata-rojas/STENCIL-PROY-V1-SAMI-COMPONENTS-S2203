@@ -104,6 +104,16 @@ sami-color-picker[hidden],
 sami-tree[hidden],
 sami-carousel[hidden],
 sami-rich-text[hidden],
+sami-spinner[hidden],
+sami-close-button[hidden],
+sami-toggle-button[hidden],
+sami-collapse[hidden],
+sami-list-group[hidden],
+sami-nav-overflow[hidden],
+sami-scrollspy[hidden],
+sami-navbar[hidden],
+sami-password-field[hidden],
+sami-map[hidden],
 [data-tab][hidden] {
   display: none !important;
 }
@@ -304,10 +314,29 @@ html.sami-dragging * {
   will-change: transform;
 }
 
-/* Pulsación larga en táctil: la tarjeta «se hunde» mientras se arma el arrastre */
+/* Pulsación larga en táctil: la tarjeta «se hunde» y un anillo de acento se
+   completa durante --sami-press-ms; al llenarse, se levanta. */
 .is-pressing {
   transform: scale(0.98);
-  transition: transform 300ms ease-out;
+  transition: transform var(--sami-press-ms, 300ms) ease-out;
+  animation: sami-press-ring var(--sami-press-ms, 300ms) linear forwards;
+}
+
+@keyframes sami-press-ring {
+  from {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  to {
+    box-shadow: 0 0 0 3px var(--sami-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-pressing {
+    transform: none;
+    animation: none;
+    box-shadow: 0 0 0 3px var(--sami-accent-soft);
+  }
 }
 
 .is-drag-source {

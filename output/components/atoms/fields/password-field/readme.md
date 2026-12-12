@@ -1,0 +1,79 @@
+# sami-password-field
+
+
+
+<!-- Auto Generated Below -->
+
+
+## Overview
+
+Contraseña con botón mostrar/ocultar, medidor de fuerza y lista de
+requisitos que se van marcando al escribir. El medidor es orientativo:
+valida siempre en el servidor.
+
+## Properties
+
+| Property       | Attribute       | Description                                                                                                                                              | Type                                   | Default          |
+| -------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ---------------- |
+| `autocomplete` | `autocomplete`  | `new-password` (alta o cambio, por defecto) o `current-password` (inicio de sesión: sin medidor).                                                        | `"current-password" \| "new-password"` | `'new-password'` |
+| `disabled`     | `disabled`      | Desactiva el campo y el botón mostrar.                                                                                                                   | `boolean`                              | `false`          |
+| `error`        | `error`         | Mensaje de error (marca el campo como inválido).                                                                                                         | `string`                               | `undefined`      |
+| `hideLabel`    | `hide-label`    | Oculta la etiqueta visualmente (sigue disponible para lectores de pantalla).                                                                             | `boolean`                              | `false`          |
+| `hint`         | `hint`          | Ayuda bajo el campo.                                                                                                                                     | `string`                               | `undefined`      |
+| `label`        | `label`         | Etiqueta visible (y nombre accesible).                                                                                                                   | `string`                               | `''`             |
+| `minLength`    | `min-length`    | Longitud mínima (regla por defecto).                                                                                                                     | `number`                               | `8`              |
+| `name`         | `name`          | Nombre del campo en el formulario.                                                                                                                       | `string`                               | `undefined`      |
+| `placeholder`  | `placeholder`   | Texto de ejemplo dentro del campo.                                                                                                                       | `string`                               | `undefined`      |
+| `required`     | `required`      | Campo obligatorio.                                                                                                                                       | `boolean`                              | `false`          |
+| `rules`        | `rules`         | Requisitos propios: `[{ id, label, pattern?, min? }]` (array o JSON). Por defecto: longitud mínima, mayúsculas y minúsculas, un número. `[]` los oculta. | `RuleDef[] \| string`                  | `undefined`      |
+| `showStrength` | `show-strength` | Muestra el medidor de fuerza (solo con `new-password`).                                                                                                  | `boolean`                              | `true`           |
+| `value`        | `value`         | Contraseña actual.                                                                                                                                       | `string`                               | `''`             |
+
+
+## Events
+
+| Event        | Description                                              | Type                  |
+| ------------ | -------------------------------------------------------- | --------------------- |
+| `samiChange` | Al confirmar el valor (salir del campo); detalle: valor. | `CustomEvent<string>` |
+| `samiInput`  | En cada pulsación; detalle: valor actual.                | `CustomEvent<string>` |
+
+
+## Methods
+
+### `isValid() => Promise<boolean>`
+
+¿Cumple todos los requisitos?
+
+#### Returns
+
+Type: `Promise<boolean>`
+
+
+
+### `setFocus() => Promise<void>`
+
+Enfoca el campo.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+
+## Dependencies
+
+### Depends on
+
+- [sami-icon](../../icon)
+
+### Graph
+```mermaid
+graph TD;
+  sami-password-field --> sami-icon
+  style sami-password-field fill:#f9f,stroke:#333,stroke-width:4px
+```
+
+----------------------------------------------
+
+*Built with [StencilJS](https://stenciljs.com/)*

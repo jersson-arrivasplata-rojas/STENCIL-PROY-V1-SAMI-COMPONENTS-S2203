@@ -19,13 +19,14 @@ nombre accesible y en el tooltip nativo.
 | `label`  | `label`   | Nombre accesible del grupo (p. ej. «Equipo del proyecto»).       | `string`                      | `undefined` |
 | `max`    | `max`     | Máximo de avatares visibles antes del «+N».                      | `number`                      | `4`         |
 | `shape`  | `shape`   | Forma de los avatares.                                           | `"circle" \| "square"`        | `'circle'`  |
-| `size`   | `size`    | Tamaño en px.                                                    | `number`                      | `32`        |
+| `size`   | `size`    | Tamaño en px.                                                    | `number`                      | `36`        |
 
 
 ## Dependencies
 
 ### Used by
 
+ - [sami-calendar](../../organims/calendar)
  - [sami-kanban](../../organims/kanban)
 
 ### Depends on
@@ -36,6 +37,7 @@ nombre accesible y en el tooltip nativo.
 ```mermaid
 graph TD;
   sami-avatar-group --> sami-avatar
+  sami-calendar --> sami-avatar-group
   sami-kanban --> sami-avatar-group
   style sami-avatar-group fill:#f9f,stroke:#333,stroke-width:4px
 ```

@@ -159,3 +159,90 @@ html.sami-modal-open {
     }
   }
 }
+
+.sami-modal--2xl {
+  --sami-modal-w: 1320px;
+}
+
+/* Pantalla completa solo en pantallas pequeñas */
+@mixin sami-modal-fullscreen {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  .sami-modal__box {
+    height: 100%;
+  }
+}
+@media (max-width: 639.98px) {
+  .sami-modal.sami-modal--fs-sm {
+    @include sami-modal-fullscreen;
+  }
+}
+@media (max-width: 767.98px) {
+  .sami-modal.sami-modal--fs-md {
+    @include sami-modal-fullscreen;
+  }
+}
+@media (max-width: 1023.98px) {
+  .sami-modal.sami-modal--fs-lg {
+    @include sami-modal-fullscreen;
+  }
+}
+
+/* Icono de tono junto al título */
+.sami-modal__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  margin: -4px calc(-1 * var(--sami-space-1)) 0 0;
+  border-radius: 50%;
+  background: var(--sami-accent-soft);
+  color: var(--sami-accent-text);
+}
+.sami-modal__icon--danger {
+  background: var(--sami-danger-soft);
+  color: var(--sami-danger);
+}
+.sami-modal__icon--warning {
+  background: var(--sami-warning-soft);
+  color: var(--sami-warning);
+}
+.sami-modal__head .sami-modal__titles {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Rebote al intentar cerrar un diálogo persistente */
+.sami-modal.is-bounce {
+  animation: sami-modal-bounce 260ms var(--sami-ease-out);
+}
+@keyframes sami-modal-bounce {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: scale(1.015);
+  }
+}
+@include sami-reduced-motion {
+  .sami-modal.is-bounce {
+    animation: none;
+    outline: 2px solid var(--sami-focus);
+  }
+}
+
+/* Mensaje de confirmDialog()/alertDialog() */
+.sami-modal__message {
+  margin: 0;
+  color: var(--sami-ink-2);
+  text-wrap: pretty;
+}

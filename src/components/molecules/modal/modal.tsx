@@ -34,17 +34,35 @@ export class Modal {
   /** Abierto/cerrado. */
   @Prop({ mutable: true, reflect: true }) open: boolean = false;
 
-  /** Ancho: sm 420px, md 560px, lg 760px. */
-  @Prop() size: 'sm' | 'md' | 'lg' | 'xl' | 'fullscreen' = 'md';
+  /** Ancho: sm 420px, md 560px, lg 760px, xl 1040px, 2xl 1320px o pantalla completa. */
+  @Prop() size: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'fullscreen' = 'md';
 
-  /** Si true, el clic en el fondo no cierra (formularios largos con cambios). */
+  /** Pantalla completa solo por debajo de este ancho (sm 640, md 768, lg 1024). */
+  @Prop() fullscreenBelow?: 'sm' | 'md' | 'lg';
+
+  /** Si true, el clic en el fondo no cierra (formularios largos con cambios); el diálogo «rebota» para indicarlo. */
   @Prop() persistent: boolean = false;
+
+  /** `danger` para confirmar acciones destructivas: icono de aviso y `role="alertdialog"`. */
+  @Prop() tone: 'default' | 'danger' | 'warning' = 'default';
+
+  /** Icono junto al título. */
+  @Prop() icon?: string;
+
+  /** Oculta la X (el diálogo debe ofrecer otra forma de cerrar en el pie). */
+  @Prop() hideClose: boolean = false;
 
   /** Se emite al cerrar (Esc, fondo, botón X o close()). */
   @Event() samiClose: EventEmitter<void>;
 
   /** Se emite al abrir. */
   @Event() samiOpen: EventEmitter<void>;
+
+  /**
+   * Antes de cerrar por Esc, fondo o X; detalle: el motivo. Cancelable: con
+   * `preventDefault()` el diálogo sigue abierto (p. ej. «¿Descartar cambios?»).
+   */
+  @Event({ cancelable: true }) samiRequestClose: EventEmitter<'escape' | 'backdrop' | 'close-button'>;
 
   private dialogEl?: HTMLDialogElement;
   private titleId = uniqueId('sami-modal-title');
@@ -55,9 +73,7 @@ export class Modal {
     const dlg = this.dialogEl;
     if (!dlg) return;
     if (open && !isDialogOpen(dlg)) {
-      openDialog(dlg, () => {
-        if (!this.persistent) this.open = false;
-      });
+      openDialog(dlg, () => this.request('backdrop'));
       document.documentElement.classList.add('sami-modal-open');
       this.samiOpen.emit();
     } else if (!open && isDialogOpen(dlg)) {
@@ -66,6 +82,8 @@ export class Modal {
   }
 
   componentDidLoad() {
+    // `cancel` (Esc) no está en los tipos JSX de Stencil 2: se escucha a mano
+    this.dialogEl?.addEventListener('cancel', this.onCancel);
     if (this.open) this.onOpen(true);
   }
 
@@ -87,10 +105,38 @@ export class Modal {
     this.samiClose.emit();
   };
 
+  /** Cierre pedido por el usuario: respeta `persistent` y `samiRequestClose`. */
+  private request(reason: 'escape' | 'backdrop' | 'close-button') {
+    if (this.persistent && reason === 'backdrop') {
+      this.bounce();
+      return;
+    }
+    const ev = this.samiRequestClose.emit(reason);
+    if (ev.defaultPrevented) {
+      this.bounce();
+      return;
+    }
+    this.open = false;
+  }
+
+  /** Pequeño rebote: «este diálogo no se cierra así». */
+  private bounce() {
+    const box = this.dialogEl;
+    if (!box) return;
+    box.classList.remove('is-bounce');
+    void box.offsetWidth;
+    box.classList.add('is-bounce');
+  }
+
   private onBackdrop = (ev: MouseEvent) => {
-    if (this.persistent) return;
     // El clic cae en el propio <dialog> solo fuera de la caja interior
-    if (ev.target === this.dialogEl) this.open = false;
+    if (ev.target === this.dialogEl) this.request('backdrop');
+  };
+
+  /** Esc en <dialog> nativo dispara `cancel`: se decide aquí si se cierra. */
+  private onCancel = (ev: Event) => {
+    ev.preventDefault();
+    this.request('escape');
   };
 
   render() {
@@ -98,14 +144,21 @@ export class Modal {
       <Host>
         <dialog
           ref={el => (this.dialogEl = el as HTMLDialogElement)}
-          class={`sami-modal sami-modal--${this.size}`}
+          class={{ 'sami-modal': true, [`sami-modal--${this.size}`]: true, [`sami-modal--fs-${this.fullscreenBelow}`]: !!this.fullscreenBelow, [`sami-modal--${this.tone}`]: this.tone !== 'default' }}
+          role={this.tone === 'danger' ? 'alertdialog' : undefined}
           aria-labelledby={this.titleId}
           aria-describedby={this.description ? this.descId : undefined}
           onClose={this.handleNativeClose}
+          onAnimationEnd={(ev: AnimationEvent) => ev.animationName === 'sami-modal-bounce' && this.dialogEl?.classList.remove('is-bounce')}
           onClick={this.onBackdrop}
         >
           <div class="sami-modal__box">
             <header class="sami-modal__head">
+              {this.icon || this.tone !== 'default' ? (
+                <span class={`sami-modal__icon sami-modal__icon--${this.tone}`} aria-hidden="true">
+                  <sami-icon name={this.icon || 'alert-triangle'} size={18}></sami-icon>
+                </span>
+              ) : null}
               <div class="sami-modal__titles">
                 <h2 class="sami-modal__title" id={this.titleId}>
                   {this.heading}
@@ -116,7 +169,7 @@ export class Modal {
                   </p>
                 ) : null}
               </div>
-              <sami-button class="sami-modal__close" variant="ghost" size="sm" iconOnly icon="x" label={t('close')} onClick={() => (this.open = false)}></sami-button>
+              {this.hideClose ? null : <sami-button class="sami-modal__close" variant="ghost" size="sm" iconOnly icon="x" label={t('close')} onClick={() => this.request('close-button')}></sami-button>}
             </header>
             <div class="sami-modal__body">
               <slot></slot>

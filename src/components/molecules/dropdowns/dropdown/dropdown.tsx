@@ -59,7 +59,16 @@ export class Dropdown {
         {
           (this.data) ? (
             <div class="sami-dropdown___content" style={this.getContentStyles()}>
-              <sami-list-group data={this.getListGroup()}></sami-list-group>
+              <sami-list-group
+                mode="action"
+                flush
+                dense
+                items={this.getListGroup().map((g, i) => ({ id: g.identify || String(i), label: g.text, href: g.url }))}
+                onSamiSelect={(ev: CustomEvent<{ id: string }>) => {
+                  const g = this.getListGroup().find((x, i) => (x.identify || String(i)) === ev.detail.id);
+                  if (g && g.fnClick) g.fnClick();
+                }}
+              ></sami-list-group>
             </div>
           ) : []
         }

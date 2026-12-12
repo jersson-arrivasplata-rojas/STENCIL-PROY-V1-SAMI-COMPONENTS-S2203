@@ -35,6 +35,7 @@ el punto o el icono) nombra el estado.
 
  - [sami-data-table](../../organims/data-table)
  - [sami-kanban](../../organims/kanban)
+ - [sami-list-group](../../molecules/list-group)
  - [sami-report-card](../../molecules/report-card)
 
 ### Depends on
@@ -47,6 +48,7 @@ graph TD;
   sami-badge --> sami-icon
   sami-data-table --> sami-badge
   sami-kanban --> sami-badge
+  sami-list-group --> sami-badge
   sami-report-card --> sami-badge
   style sami-badge fill:#f9f,stroke:#333,stroke-width:4px
 ```

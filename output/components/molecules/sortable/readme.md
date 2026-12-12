@@ -14,13 +14,14 @@ Listas con el mismo `group` intercambian elementos; con teclado,
 
 ## Properties
 
-| Property    | Attribute    | Description                                                                                 | Type                       | Default     |
-| ----------- | ------------ | ------------------------------------------------------------------------------------------- | -------------------------- | ----------- |
-| `emptyText` | `empty-text` | Texto cuando la lista está vacía.                                                           | `string`                   | `undefined` |
-| `group`     | `group`      | Listas con el mismo group comparten elementos.                                              | `string`                   | `undefined` |
-| `handle`    | `handle`     | Solo se arrastra desde el asa (deja el resto del elemento para clics y selección de texto). | `boolean`                  | `true`      |
-| `items`     | `items`      | Elementos: array o JSON `[{ "id": "1", "label": "…", "description": "…" }]`.                | `SortableItem[] \| string` | `[]`        |
-| `label`     | `label`      | Nombre accesible de la lista.                                                               | `string`                   | `undefined` |
+| Property     | Attribute     | Description                                                                                 | Type                       | Default     |
+| ------------ | ------------- | ------------------------------------------------------------------------------------------- | -------------------------- | ----------- |
+| `emptyText`  | `empty-text`  | Texto cuando la lista está vacía.                                                           | `string`                   | `undefined` |
+| `group`      | `group`       | Listas con el mismo group comparten elementos.                                              | `string`                   | `undefined` |
+| `handle`     | `handle`      | Solo se arrastra desde el asa (deja el resto del elemento para clics y selección de texto). | `boolean`                  | `true`      |
+| `items`      | `items`       | Elementos: array o JSON `[{ "id": "1", "label": "…", "description": "…" }]`.                | `SortableItem[] \| string` | `[]`        |
+| `label`      | `label`       | Nombre accesible de la lista.                                                               | `string`                   | `undefined` |
+| `pressDelay` | `press-delay` | En pantallas táctiles, milisegundos de pulsación antes de levantar el elemento (120–1500).  | `number`                   | `300`       |
 
 
 ## Events

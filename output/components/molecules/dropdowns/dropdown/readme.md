@@ -27,6 +27,23 @@
 | `width`  | `width`   | Ancho del desplegable (reservado; no se renderiza actualmente). | `string`                 | `""`        |
 
 
+## Dependencies
+
+### Depends on
+
+- [sami-list-group](../../list-group)
+
+### Graph
+```mermaid
+graph TD;
+  sami-dropdown --> sami-list-group
+  sami-list-group --> sami-avatar
+  sami-list-group --> sami-icon
+  sami-list-group --> sami-badge
+  sami-badge --> sami-icon
+  style sami-dropdown fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

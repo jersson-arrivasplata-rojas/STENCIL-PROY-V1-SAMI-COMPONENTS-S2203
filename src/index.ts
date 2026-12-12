@@ -2,6 +2,9 @@ export { Components, JSX } from './components';
 
 /* API pública de utilidades */
 export { toast, showToast } from './utils/toast';
+export { confirmDialog, alertDialog } from './utils/dialogs';
+export type { ConfirmOptions } from './utils/dialogs';
+export { passwordStrength } from './utils/password';
 export type { ToastOptions, ToastTone } from './utils/toast';
 export { registerIcons, iconNames } from './utils/icons';
 export { formatValue, formatDelta, initials, plural, relativeTime } from './utils/format';
@@ -22,11 +25,16 @@ export type { ChipOption } from './components/molecules/chip-group/chip-group';
 export type { AvatarGroupItem } from './components/molecules/avatar-group/avatar-group';
 export type { SortableItem, SortableChange } from './components/molecules/sortable/sortable';
 export type { KanbanColumn, KanbanCard, KanbanMove } from './components/organims/kanban/kanban';
-export type { CalendarEvent } from './components/organims/calendar/calendar';
+export type { CalendarEvent, CalendarChange } from './components/organims/calendar/calendar';
 export type { LightboxImage } from './components/organims/lightbox/lightbox';
 export type { ChatMessage } from './components/organims/chat/chat';
 export type { BottomNavItem } from './components/organims/bottom-nav/bottom-nav';
 export type { ColorSwatch } from './components/atoms/fields/color-picker/color-picker';
 export type { TreeItem } from './components/molecules/tree/tree';
+export type { ListGroupItem } from './components/molecules/list-group/list-group';
+export type { NavOverflowItem } from './components/molecules/nav-overflow/nav-overflow';
+export type { ScrollspyItem } from './components/molecules/scrollspy/scrollspy';
+export type { NavbarLink } from './components/organims/navbar/navbar';
+export type { MapMarker } from './components/organims/map/map';
 export { sanitizeHtml } from './utils/sanitize';
 export { parseTime } from './utils/time';

@@ -44,4 +44,27 @@ describe('sami-tree', () => {
     expect(sel).toHaveBeenCalledWith('b');
     expect(page.root.getAttribute('selected')).toBe('b');
   });
+
+  it('checkable: casilla tri-estado y samiCheck con las hojas', async () => {
+    const page = await newSpecPage({ components: [Tree], html: `<sami-tree label="Docs" checkable items='${ITEMS}'></sami-tree>` });
+    const spy = jest.fn();
+    page.root.addEventListener('samiCheck', (e: CustomEvent) => spy(e.detail));
+    expect(page.root.querySelector('[role="tree"]').getAttribute('aria-multiselectable')).toBe('true');
+    // Marca el padre «Informes»: se marcan sus dos hojas
+    (page.root.querySelector('[data-id="a"] .sami-tree__check') as HTMLElement).click();
+    await page.waitForChanges();
+    expect(spy).toHaveBeenCalledWith(['a1', 'a2']);
+    expect(page.root.querySelector('[data-id="a"]').getAttribute('aria-checked')).toBe('true');
+  });
+
+  it('filterable: filtra y resalta coincidencias', async () => {
+    const page = await newSpecPage({ components: [Tree], html: `<sami-tree label="Docs" filterable items='${ITEMS}'></sami-tree>` });
+    const input = page.root.querySelector('input[type="search"]') as HTMLInputElement;
+    input.value = 'nor';
+    input.dispatchEvent(new Event('input'));
+    await page.waitForChanges();
+    const ids = Array.from(page.root.querySelectorAll('[role="treeitem"]')).map(el => el.getAttribute('data-id'));
+    expect(ids).toEqual(['b', 'b1']);
+    expect(page.root.querySelector('mark.sami-tree__hit').textContent.toLowerCase()).toBe('nor');
+  });
 });

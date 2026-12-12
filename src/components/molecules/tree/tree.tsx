@@ -1,5 +1,6 @@
-import { Component, Element, Event, EventEmitter, h, Host, Prop, State } from '@stencil/core';
-import { formatValue, parseJson } from '../../../utils/format';
+import { Component, Element, Event, EventEmitter, h, Host, Prop, State, Watch } from '@stencil/core';
+import { formatValue, parseJson, uniqueId } from '../../../utils/format';
+import { t } from '../../../utils/i18n';
 
 export interface TreeItem {
   id: string;
@@ -11,6 +12,8 @@ export interface TreeItem {
   badge?: number;
   disabled?: boolean;
   children?: TreeItem[];
+  /** Tiene hijos que se cargan al abrirlo (`samiLoad`): asigna después `children`. */
+  lazy?: boolean;
 }
 
 interface Row {
@@ -25,6 +28,11 @@ interface Row {
  * Árbol navegable (carpetas, categorías, organigrama). Patrón treeview de ARIA:
  * ↑↓ recorren, → abre o entra, ← cierra o sube al padre, Inicio/Fin,
  * Intro/Espacio eligen, * abre los hermanos, y teclear salta por la inicial.
+ *
+ * - `checkable`: casillas con estado mixto en los padres (Espacio marca).
+ *   `checked` lista las hojas marcadas.
+ * - `filterable`: buscador que deja los nodos que coinciden y sus padres.
+ * - Nodos `lazy`: al abrirlos se emite `samiLoad`; la app asigna sus hijos.
  */
 @Component({
   tag: 'sami-tree',
@@ -51,26 +59,123 @@ export class Tree {
   /** Líneas guía de cada nivel. */
   @Prop() guides: boolean = true;
 
+  /** Casillas de verificación (selección múltiple con estado mixto). */
+  @Prop() checkable: boolean = false;
+
+  /** Ids de las hojas marcadas (`checkable`): array o JSON. */
+  @Prop({ mutable: true }) checked: string | string[] = [];
+
+  /** Buscador sobre el árbol. */
+  @Prop() filterable: boolean = false;
+
+  /** Texto del buscador. */
+  @Prop() filterPlaceholder?: string;
+
   /** Se eligió un nodo. */
   @Event() samiSelect: EventEmitter<TreeItem>;
 
   /** Se abrió o cerró un nodo. */
   @Event() samiToggle: EventEmitter<{ id: string; expanded: boolean }>;
 
+  /** Cambió la selección por casillas; detalle: ids de las hojas marcadas. */
+  @Event() samiCheck: EventEmitter<string[]>;
+
+  /** Se abrió un nodo `lazy` sin hijos: cárgalos y asígnalos en `items`. */
+  @Event() samiLoad: EventEmitter<TreeItem>;
+
+  @State() query = '';
+  @State() loading: string[] = [];
+
   /** Nodo con el foco (roving tabindex). */
   @State() focused: string = '';
 
+  private uid = uniqueId('sami-tree');
   private typeahead = '';
   private typeTimer?: any;
   private pendingFocus = false;
 
+  @Watch('items')
+  onItems() {
+    // Los nodos que ya recibieron hijos dejan de estar «cargando»
+    const all = this.flat(parseJson<TreeItem[]>(this.items, []));
+    this.loading = this.loading.filter(id => {
+      const n = all.find(x => x.id === id);
+      return n && !(n.children && n.children.length) && n.lazy;
+    });
+  }
+
+  private flat(list: TreeItem[], out: TreeItem[] = []): TreeItem[] {
+    list.forEach(i => {
+      out.push(i);
+      if (i.children) this.flat(i.children, out);
+    });
+    return out;
+  }
+
+  private fold(s: string): string {
+    return (s || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+  }
+
+  /** Árbol visible: completo o podado por el buscador (coincidencias + sus padres). */
   private tree(): TreeItem[] {
-    return parseJson<TreeItem[]>(this.items, []);
+    const all = parseJson<TreeItem[]>(this.items, []);
+    const q = this.fold(this.query.trim());
+    if (!q) return all;
+    const prune = (list: TreeItem[]): TreeItem[] =>
+      list
+        .map(it => {
+          const kids = it.children ? prune(it.children) : [];
+          if (this.fold(it.label).indexOf(q) >= 0) return it;
+          return kids.length ? { ...it, children: kids } : null;
+        })
+        .filter(Boolean) as TreeItem[];
+    return prune(all);
   }
 
   private open(): string[] {
     const v = parseJson<string[] | string>(this.expanded, []);
+    const base = Array.isArray(v) ? v : [v];
+    // Con búsqueda se abren los padres de las coincidencias
+    if (!this.query.trim()) return base;
+    return base.concat(this.flat(this.tree()).filter(i => i.children && i.children.length).map(i => i.id));
+  }
+
+  private hasKids(item: TreeItem): boolean {
+    return !!(item.children && item.children.length) || (!!item.lazy && !(item.children && item.children.length));
+  }
+
+  /* ---------- casillas ---------- */
+
+  private checkedList(): string[] {
+    const v = parseJson<string[] | string>(this.checked, []);
     return Array.isArray(v) ? v : [v];
+  }
+
+  private leaves(item: TreeItem): string[] {
+    if (!item.children || !item.children.length) return item.disabled ? [] : [item.id];
+    return item.children.reduce((acc, c) => acc.concat(this.leaves(c)), [] as string[]);
+  }
+
+  private checkState(item: TreeItem, checked: string[]): 'true' | 'false' | 'mixed' {
+    const l = this.leaves(item);
+    if (!l.length) return checked.indexOf(item.id) >= 0 ? 'true' : 'false';
+    const n = l.filter(id => checked.indexOf(id) >= 0).length;
+    return n === 0 ? 'false' : n === l.length ? 'true' : 'mixed';
+  }
+
+  private toggleCheck(item: TreeItem) {
+    if (item.disabled || !this.checkable) return;
+    // Se trabaja sobre el árbol completo, no sobre el filtrado
+    const full = this.flat(parseJson<TreeItem[]>(this.items, [])).find(i => i.id === item.id) || item;
+    const cur = this.checkedList();
+    const st = this.checkState(full, cur);
+    const ids = this.leaves(full);
+    const next = st === 'true' ? cur.filter(id => ids.indexOf(id) < 0) : cur.concat(ids.filter(id => cur.indexOf(id) < 0));
+    this.checked = next;
+    this.samiCheck.emit(next);
   }
 
   /** Nodos visibles en orden (los hijos solo si su padre está abierto). */
@@ -88,11 +193,19 @@ export class Tree {
   }
 
   private setExpanded(id: string, on: boolean) {
-    const cur = this.open();
-    const has = cur.indexOf(id) >= 0;
+    const v = parseJson<string[] | string>(this.expanded, []);
+    const cur = Array.isArray(v) ? v : [v];
+    const has = this.open().indexOf(id) >= 0;
     if (has === on) return;
     this.expanded = on ? cur.concat(id) : cur.filter(x => x !== id);
     this.samiToggle.emit({ id, expanded: on });
+    if (on) {
+      const node = this.flat(parseJson<TreeItem[]>(this.items, [])).find(i => i.id === id);
+      if (node && node.lazy && !(node.children && node.children.length) && this.loading.indexOf(id) < 0) {
+        this.loading = this.loading.concat(id);
+        this.samiLoad.emit(node);
+      }
+    }
   }
 
   private select(item: TreeItem) {
@@ -118,7 +231,7 @@ export class Tree {
     const idx = rows.findIndex(r => r.item.id === this.currentFocus(rows));
     if (idx < 0) return;
     const row = rows[idx];
-    const hasKids = !!(row.item.children && row.item.children.length);
+    const hasKids = this.hasKids(row.item);
     const isOpen = this.open().indexOf(row.item.id) >= 0;
     const go = (i: number) => {
       ev.preventDefault();
@@ -148,8 +261,12 @@ export class Tree {
         if (hasKids && isOpen) this.setExpanded(row.item.id, false);
         else if (row.parent) this.focusNode(row.parent);
         break;
-      case 'Enter':
       case ' ':
+        ev.preventDefault();
+        if (this.checkable) this.toggleCheck(row.item);
+        else this.select(row.item);
+        break;
+      case 'Enter':
         ev.preventDefault();
         this.select(row.item);
         break;
@@ -196,10 +313,22 @@ export class Tree {
     return item.children ? (isOpen ? 'folder-open' : 'folder') : 'file';
   }
 
-  private renderLevel(list: TreeItem[], level: number, tabId: string, open: string[]) {
+  /** Resalta la coincidencia del buscador. */
+  private labelText(label: string) {
+    const q = this.fold(this.query.trim());
+    if (!q) return label;
+    const i = this.fold(label).indexOf(q);
+    if (i < 0) return label;
+    return [label.slice(0, i), <mark class="sami-tree__hit">{label.slice(i, i + q.length)}</mark>, label.slice(i + q.length)];
+  }
+
+  private renderLevel(list: TreeItem[], level: number, tabId: string, open: string[], checked: string[]) {
     return list.map((item, i) => {
       const kids = item.children && item.children.length ? item.children : null;
-      const isOpen = !!kids && open.indexOf(item.id) >= 0;
+      const expandable = this.hasKids(item);
+      const isOpen = expandable && open.indexOf(item.id) >= 0;
+      const isLoading = this.loading.indexOf(item.id) >= 0;
+      const cs = this.checkable ? this.checkState(item, checked) : undefined;
       const isSel = item.id === this.selected;
       const icon = this.icon(item, isOpen);
       return (
@@ -210,8 +339,10 @@ export class Tree {
           aria-level={level}
           aria-setsize={list.length}
           aria-posinset={i + 1}
-          aria-expanded={kids ? (isOpen ? 'true' : 'false') : undefined}
-          aria-selected={isSel ? 'true' : 'false'}
+          aria-expanded={expandable ? (isOpen ? 'true' : 'false') : undefined}
+          aria-selected={this.checkable ? undefined : isSel ? 'true' : 'false'}
+          aria-checked={cs}
+          aria-busy={isLoading ? 'true' : undefined}
           aria-disabled={item.disabled ? 'true' : undefined}
           tabindex={item.id === tabId ? 0 : -1}
           onFocus={(ev: FocusEvent) => {
@@ -226,7 +357,7 @@ export class Tree {
               this.select(item);
             }}
           >
-            {kids ? (
+            {expandable ? (
               <span
                 class="sami-tree__toggle"
                 aria-hidden="true"
@@ -241,14 +372,34 @@ export class Tree {
             ) : (
               <span class="sami-tree__toggle sami-tree__toggle--leaf" aria-hidden="true"></span>
             )}
+            {this.checkable ? (
+              <span
+                class={{ 'sami-tree__check': true, [`is-${cs}`]: true }}
+                aria-hidden="true"
+                onClick={(ev: MouseEvent) => {
+                  ev.stopPropagation();
+                  this.focusNode(item.id);
+                  this.toggleCheck(item);
+                }}
+              >
+                {cs === 'true' ? <sami-icon name="check" size={12} strokeWidth={3}></sami-icon> : cs === 'mixed' ? <sami-icon name="minus" size={12} strokeWidth={3}></sami-icon> : null}
+              </span>
+            ) : null}
             {icon ? <sami-icon class="sami-tree__icon" name={icon} size={16}></sami-icon> : null}
-            <span class="sami-tree__label">{item.label}</span>
+            <span class="sami-tree__label">{this.labelText(item.label)}</span>
             {item.meta ? <span class="sami-tree__meta">{item.meta}</span> : null}
             {item.badge !== undefined ? <span class="sami-tree__badge">{formatValue(item.badge, 'compact')}</span> : null}
           </div>
-          {isOpen ? (
+          {isOpen && kids ? (
             <ul class={{ 'sami-tree__group': true, 'has-guides': this.guides }} role="group" style={{ '--sami-tree-level': String(level) }}>
-              {this.renderLevel(kids, level + 1, tabId, open)}
+              {this.renderLevel(kids, level + 1, tabId, open, checked)}
+            </ul>
+          ) : null}
+          {isOpen && !kids && isLoading ? (
+            <ul class={{ 'sami-tree__group': true, 'has-guides': this.guides }} role="group" style={{ '--sami-tree-level': String(level) }}>
+              <li class="sami-tree__loading" role="none" style={{ '--sami-tree-level': String(level) }}>
+                <sami-spinner size="sm" tone="muted" label={t('treeLoading')} showLabel></sami-spinner>
+              </li>
             </ul>
           ) : null}
         </li>
@@ -259,10 +410,41 @@ export class Tree {
   render() {
     const rows = this.visible();
     const tabId = this.currentFocus(rows);
+    const list = this.tree();
+    const searching = !!this.query.trim();
     return (
       <Host>
-        <ul class="sami-tree" role="tree" aria-label={this.label} onKeyDown={this.onKey}>
-          {this.renderLevel(this.tree(), 1, tabId, this.open())}
+        {this.filterable ? (
+          <div class="sami-tree__search">
+            <div class="sami-field__control sami-field__control--sm">
+              <sami-icon class="sami-field__icon" name="search" size={14}></sami-icon>
+              <input
+                class="sami-field__input sami-field__input--icon"
+                type="search"
+                value={this.query}
+                placeholder={this.filterPlaceholder || t('searchPlaceholder')}
+                aria-label={`${t('search')}${this.label ? `: ${this.label}` : ''}`}
+                aria-controls={`${this.uid}-tree`}
+                onInput={(ev: Event) => (this.query = (ev.target as HTMLInputElement).value)}
+                onKeyDown={(ev: KeyboardEvent) => {
+                  if (ev.key === 'ArrowDown' && rows.length) {
+                    ev.preventDefault();
+                    this.focusNode(rows[0].item.id);
+                  } else if (ev.key === 'Escape' && this.query) {
+                    ev.preventDefault();
+                    this.query = '';
+                  }
+                }}
+              />
+            </div>
+            <p class="sami-visually-hidden" role="status">
+              {searching ? (list.length ? t('nResults', { n: this.flat(list).length }) : t('noResults')) : ''}
+            </p>
+          </div>
+        ) : null}
+        {searching && !list.length ? <p class="sami-tree__empty">{t('noResultsFor', { q: this.query.trim() })}</p> : null}
+        <ul class="sami-tree" id={`${this.uid}-tree`} role="tree" aria-label={this.label} aria-multiselectable={this.checkable ? 'true' : undefined} onKeyDown={this.onKey}>
+          {this.renderLevel(list, 1, tabId, this.open(), this.checkedList())}
         </ul>
       </Host>
     );

@@ -45,6 +45,8 @@ Variante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y s
 
 ### Used by
 
+ - [sami-nav-overflow](../nav-overflow)
+ - [sami-navbar](../../organims/navbar)
  - [sami-report-card](../report-card)
 
 ### Depends on
@@ -55,6 +57,8 @@ Variante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y s
 ```mermaid
 graph TD;
   sami-menu-item --> sami-icon
+  sami-nav-overflow --> sami-menu-item
+  sami-navbar --> sami-menu-item
   sami-report-card --> sami-menu-item
   style sami-menu-item fill:#f9f,stroke:#333,stroke-width:4px
 ```

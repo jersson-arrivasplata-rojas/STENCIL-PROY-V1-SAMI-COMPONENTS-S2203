@@ -141,6 +141,34 @@ sami-rich-text {
     text-decoration: underline;
     text-underline-offset: 2px;
   }
+  code {
+    padding: 0.1em 0.35em;
+    border-radius: var(--sami-radius-xs);
+    background: var(--sami-surface-3);
+    font-family: var(--sami-font-mono);
+    font-size: 0.88em;
+  }
+  pre {
+    margin: 0 0 0.6em;
+    padding: var(--sami-space-3);
+    overflow-x: auto;
+    border-radius: var(--sami-radius-sm);
+    background: var(--sami-surface-2);
+    border: 1px solid var(--sami-line);
+    font-family: var(--sami-font-mono);
+    font-size: var(--sami-text-sm);
+    line-height: 1.55;
+    white-space: pre-wrap;
+    code {
+      padding: 0;
+      background: none;
+    }
+  }
+  hr {
+    margin: 1em 0;
+    border: 0;
+    border-top: 1px solid var(--sami-line-strong);
+  }
 
   &.is-empty::before {
     content: attr(data-placeholder);
@@ -178,5 +206,20 @@ sami-rich-text {
 @media (forced-colors: active) {
   .sami-rte__tool.is-on {
     outline: 2px solid Highlight;
+  }
+}
+
+/* Solo lectura: el contenido se muestra como texto con formato, sin caja de edición */
+.sami-rte--readonly {
+  .sami-rte__box {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+  .sami-rte__editor {
+    padding-left: 0;
+    padding-right: 0;
+    max-height: none;
+    min-height: 0 !important;
   }
 }

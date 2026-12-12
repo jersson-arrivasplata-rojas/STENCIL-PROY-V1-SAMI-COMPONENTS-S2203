@@ -137,3 +137,54 @@ sami-tree {
     outline: 2px solid Highlight;
   }
 }
+
+/* ---------- Buscador ---------- */
+.sami-tree__search {
+  margin-bottom: var(--sami-space-2);
+}
+.sami-tree__hit {
+  padding: 0 1px;
+  border-radius: 2px;
+  background: var(--sami-warning-soft);
+  color: inherit;
+  font-weight: 600;
+}
+.sami-tree__empty {
+  @include sami-type(var(--sami-text-sm));
+  margin: var(--sami-space-2) 0;
+  color: var(--sami-muted);
+}
+
+/* ---------- Casillas (checkable) ---------- */
+.sami-tree__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--sami-line-strong);
+  border-radius: 4px;
+  background: var(--sami-surface);
+  color: var(--sami-accent-ink, #fff);
+  cursor: pointer;
+  transition: background-color var(--sami-duration-1) ease, border-color var(--sami-duration-1) ease;
+  &.is-true,
+  &.is-mixed {
+    border-color: var(--sami-accent);
+    background: var(--sami-accent);
+  }
+}
+.sami-tree__item[aria-checked]:focus-visible > .sami-tree__row .sami-tree__check {
+  box-shadow: 0 0 0 2px var(--sami-surface), 0 0 0 4px var(--sami-focus);
+}
+
+/* ---------- Carga diferida ---------- */
+.sami-tree__loading {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding-left: calc(var(--sami-tree-level, 0) * 20px + 30px);
+  list-style: none;
+}

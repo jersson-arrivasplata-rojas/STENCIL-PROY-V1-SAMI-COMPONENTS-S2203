@@ -9,7 +9,7 @@ describe('sami-rich-text', () => {
     expect(bar.getAttribute('aria-controls')).toBe(editor.id);
     expect(editor.getAttribute('aria-multiline')).toBe('true');
     const tools = page.root.querySelectorAll('.sami-rte__tool');
-    expect(tools.length).toBe(12);
+    expect(tools.length).toBe(15);
     expect(page.root.querySelectorAll('.sami-rte__tool[tabindex="0"]').length).toBe(1);
     expect(tools[0].getAttribute('aria-pressed')).toBe('false');
   });

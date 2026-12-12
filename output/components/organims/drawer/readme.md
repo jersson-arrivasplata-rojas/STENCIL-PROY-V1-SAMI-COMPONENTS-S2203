@@ -65,6 +65,10 @@ Type: `Promise<void>`
 
 ## Dependencies
 
+### Used by
+
+ - [sami-navbar](../navbar)
+
 ### Depends on
 
 - [sami-button](../../atoms/button)
@@ -74,6 +78,7 @@ Type: `Promise<void>`
 graph TD;
   sami-drawer --> sami-button
   sami-button --> sami-icon
+  sami-navbar --> sami-drawer
   style sami-drawer fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

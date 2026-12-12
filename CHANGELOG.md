@@ -2,26 +2,56 @@
 
 ## Sin publicar
 
+### Cambio de comportamiento
+- `sami-calendar`: `start-hour` y `end-hour` pasan de 7/21 a 0/24 por defecto (la rejilla abre desplazada al horario laboral). Pásalos explícitamente para conservar la rejilla corta.
+
 ### Nuevo
+- Maquetación con prefijo `sami-`: contenedores, filas y 12 columnas responsive (`sami-row`, `sami-col-md-6`, separaciones `sami-g-N`), CSS Grid (`sami-grid-cols-N`), pilas, proporciones (`sami-ratio-16x9`) y utilidades de visualización, flex, espaciado, tamaño, posición, texto, color, bordes, sombras y opacidad (`global/layout.scss`).
+- Tipografía y contenido (`global/content.scss`): `sami-display-*`, `sami-heading-*`, `sami-lead`, `sami-eyebrow`, `sami-blockquote`, `sami-code`/`sami-pre`, listas, imágenes, `sami-prose` y tablas simples `sami-tbl`.
+- Campos: `sami-input-group`, afijos (`prefix-text`, `suffix-text`) y etiqueta flotante (`floating`) en `sami-text-field`; `sami-password-field` con mostrar/ocultar, medidor de fuerza y requisitos (`passwordStrength` exportada).
+- Componentes: `sami-spinner`, `sami-close-button`, `sami-toggle-button`, `sami-collapse`, `sami-list-group`, `sami-nav-overflow` (menú «Más» automático), `sami-scrollspy`, `sami-navbar` y `sami-map` (mapa de teselas con marcadores, ficha, escala, ubicación, pellizco y teclado; `utils/geo`).
+- `sami-modal`: tamaño `2xl`, `fullscreen-below`, `tone` (`danger` usa `role="alertdialog"`), `icon`, `hide-close` y evento cancelable `samiRequestClose`. Nuevos `confirmDialog` y `alertDialog` (también `window.samiConfirm` / `window.samiAlert`).
+- `sami-calendar` al estilo de Teams: vistas día, semana laboral, semana, mes y agenda; horario laboral, franjas configurables, zona horaria, ficha rápida (`peek`) con «Unirse», ubicación, organizador y asistentes; estados «mostrar como», recurrente, cancelado y privado; arrastrar para crear (`samiRangeSelect`), mover y estirar (`editable`, `samiEventChange` cancelable, también con Alt + flechas); minicalendario en el título y slot `actions`.
+- Mejoras:
+  - `sami-rich-text`: código en línea y bloque, separador, atajos de Markdown, recuento de palabras y `readonly`.
+  - `sami-color-picker`: panel de saturación/brillo y tono, cuentagotas y `show-contrast`.
+  - `sami-rating`: medias estrellas (`precision`), nombres de nivel (`labels`) e `icon="heart"`.
+  - `sami-tree`: búsqueda con resaltado (`filterable`), casillas tri-estado (`checkable`) y carga diferida (`lazy`, `samiLoad`).
+  - `sami-carousel`: `peek`, progreso del pase automático en el punto actual y ←/→.
+  - `sami-chart`: resaltar una serie desde la leyenda y `show-values` en el mapa de calor.
+  - `sami-data-table`: ajustar columna al contenido (doble clic o Intro), `column-toggle` y `persist-key`.
+  - Arrastre táctil: `press-delay` en kanban y sortable, aro de progreso durante la pulsación y desplazamiento automático continuo en horizontal y vertical.
+- Enlace a formularios para `sami-password-field` y `sami-list-group`.
+- Demo: secciones de navegación, modales, campos, listas, índice, mapa y maquetación; calendario de la galería y de `#/calendario` con las funciones nuevas.
+- Specs: 78 suites, 238 pruebas.
+- Campos: `sami-time-picker` (hora con lista propia y escritura libre: `930`, `21h`, `9 pm`), `sami-rating` (estrellas, `clearable`, media en solo lectura), `sami-color-picker` (muestras, color propio y hexadecimal) y `sami-rich-text` (editor con barra configurable, enlaces con Ctrl/⌘ K y HTML siempre saneado).
+- Navegación y contenido: `sami-tree` (treeview de ARIA, variante `files`) y `sami-carousel` (scroll-snap, varias por vista, autoplay con pausa).
 - Campos: `sami-combobox` (búsqueda, grupos, selección múltiple con chips), `sami-date-picker` (fecha o rango, teclado completo), `sami-range` (simple o doble), `sami-otp-input` y `sami-chip-group`.
 - Acciones: `sami-button-group`, `sami-copy-button` y `sami-avatar-group`.
 - Tableros y aplicaciones: `sami-sortable` (listas reordenables, también entre listas), `sami-kanban`, `sami-calendar` (mes y agenda), `sami-lightbox`, `sami-chat` y `sami-bottom-nav`.
 - Arrastre con Pointer Events compartido (`utils/drag`): ratón, táctil y lápiz, desplazamiento automático y alternativa completa con teclado.
+- Utilidades `utils/time` (`parseTime`), `utils/color` (normalizar hex, contraste) y `utils/sanitize` (`sanitizeHtml`, exportada en el paquete).
 - Utilidades `utils/date` (cuadrícula del mes, sumar días/meses sin desbordar, formato) y `utils/position` (paneles flotantes que se voltean si no caben).
 - Variantes nuevas:
-  - `sami-chart`: `pie`, `scatter`, `gauge` y barras `horizontal`, con títulos de eje.
-  - `sami-data-table`: `striped`, `bordered` y `selectable` (con `samiSelectionChange`).
+  - `sami-chart`: `pie`, `scatter`, `gauge`, `radar`, `heatmap` y barras `horizontal`, con títulos de eje.
+  - `sami-calendar`: vista `week` con rejilla por horas, fila "Todo el día", eventos solapados en carriles y línea de la hora actual (`start-hour`, `end-hour`).
+  - `sami-popover`: `anchor` para alinear el panel con un ancestro (botón dividido).
+  - `sami-data-table`: `striped`, `bordered`, `selectable` (con `samiSelectionChange`) y `resizable` (ratón y teclado, con `samiColumnResize`).
   - `sami-progress`: `size`, `striped`, `animated`, `indeterminate` y `segments`.
   - `sami-drawer`: `side="top"` y `"bottom"`. `sami-modal`: `size="xl"` y `"fullscreen"`.
   - `sami-tabs`: `orientation="vertical"`. `sami-breadcrumbs`: `separator`.
   - `sami-alert`: `variant` (`soft`, `outline`, `solid`). `sami-tooltip`: `placement` `left` y `right`.
   - `sami-button`: `shape` (`pill`, `circle`). `sami-badge`: `shape="square"`. `sami-checkbox`: `hide-label`.
-- Enlace a formularios (`ngModel`, `v-model`) para combobox, date-picker, chip-group, range y otp-input.
-- Unos 10 iconos más (grip-vertical, image, paperclip, phone, video, lock, columns…).
+- Enlace a formularios (`ngModel`, `v-model`) para combobox, date-picker, time-picker, color-picker, rating, rich-text, chip-group, range y otp-input.
+- Unos 25 iconos más (grip-vertical, image, paperclip, bold, italic, list-ordered, quote, play, pause, folder-open, palette…).
+- Arrastre táctil: mantener pulsada una tarjeta 300 ms la levanta y desde ahí la página deja de desplazarse; un deslizamiento rápido sigue desplazando la página. El asa ⠿ arrastra al momento.
 - Demo: páginas `#/pipeline` (kanban con alta y detalle de oportunidades) y `#/calendario`; el chat de `#/mensajes` usa `sami-chat`. La galería de componentes muestra todo lo nuevo.
-- Specs: 59 suites, 176 pruebas.
 
 ### Arreglado
+- `sami-dropdown` (heredado) usaba un `sami-list-group` que no existía; ahora usa el nuevo componente.
+- `sami-avatar-group`: los avatares se veían pequeños y el aro se cortaba. Ahora miden 36 px por defecto, el aro rodea cada avatar, el "+N" es redondo y el grupo ocupa una sola fila.
+- Botón dividido en `sami-button-group`: el menú se abre alineado bajo el grupo entero y con su ancho.
+- `sami-checkbox` con `error`: la casilla se pone roja también al marcarla.
 - Las etiquetas del eje X en barras horizontales estrechas ya no se superponen: se reducen o se alternan.
 - Un texto oculto para lectores de pantalla dentro de tablas y tableros con scroll horizontal ensanchaba la página en móvil.
 

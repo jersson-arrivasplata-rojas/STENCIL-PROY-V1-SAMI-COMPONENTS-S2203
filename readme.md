@@ -54,6 +54,33 @@ Las texturas son decorativas y opcionales. Usa **una por página** y en superfic
 
 Se desactivan solas con `prefers-reduced-transparency` y `forced-colors`. En gráficos, `<sami-chart texture>` añade patrones a las series para lectura en blanco y negro o con daltonismo.
 
+## Rejilla, tipografía y utilidades
+
+`sami.css` incluye un sistema de maquetación propio (todo con prefijo `sami-`). Puntos de corte: `sm` 640, `md` 768, `lg` 1024, `xl` 1280 y `2xl` 1536 px. El infijo va en medio: `sami-col-md-6`, `sami-d-lg-none`.
+
+| Qué | Clases |
+|---|---|
+| Contenedores | `sami-container` (y `-sm` … `-2xl`, `-fluid`), `sami-container-prose` |
+| Filas y columnas (12) | `sami-row` + `sami-col`, `sami-col-N`, `sami-col-auto`, `sami-col-{bp}-N`; `sami-row-cols-N`, `sami-offset-*`, `sami-order-*`; separación `sami-g-N`, `sami-gx-N`, `sami-gy-N` |
+| CSS Grid | `sami-grid`, `sami-grid-cols-N`, `sami-g-col-N`, `sami-g-start-N`, `sami-g-col-full`, `sami-grid-fit` (columnas automáticas) |
+| Pilas | `sami-hstack`, `sami-vstack`, `sami-vr`, `sami-space-y-N`, `sami-divide-y` |
+| Tipografía | `sami-display-1…4`, `sami-heading-1…6`, `sami-lead`, `sami-eyebrow`, `sami-small`, `sami-mark`, `sami-blockquote`, `sami-code`, `sami-pre`, listas (`sami-list-unstyled`, `sami-list-inline`, `sami-dl`) y `sami-prose` para texto largo |
+| Tablas simples | `sami-tbl` (`--striped`, `--hover`, `--bordered`, `--compact`) dentro de `sami-tbl-wrap`. Para datos interactivos, `sami-data-table`. |
+| Imágenes | `sami-img-fluid`, `sami-img-thumbnail`, `sami-figure`, `sami-ratio sami-ratio-16x9` (también `1x1`, `4x3`, `3x2`, `21x9`) |
+| Campos | `sami-input-group` (une campos y botones), afijos y etiqueta flotante en `sami-text-field` (`prefix-text`, `suffix-text`, `floating`) |
+| Utilidades | Visualización (`sami-d-*`), flex (`sami-justify-*`, `sami-items-*`, `sami-gap-N`), márgenes y rellenos (`sami-m*-N`, `sami-p*-N`), anchos, posición, `sami-sticky-top`, texto (`sami-text-*`, `sami-fs-*`, `sami-fw-*`, `sami-truncate`, `sami-line-clamp-N`), colores de texto y fondo con tokens, bordes, `sami-rounded-*`, sombras, opacidad, `sami-visually-hidden`, `sami-stretched-link`, `sami-focus-ring` |
+
+```html
+<div class="sami-container">
+  <div class="sami-row sami-g-4">
+    <div class="sami-col-12 sami-col-lg-8"><sami-chart …></sami-chart></div>
+    <aside class="sami-col-12 sami-col-lg-4 sami-vstack sami-gap-3">…</aside>
+  </div>
+</div>
+```
+
+Las utilidades usan `!important` (como cualquier capa de utilidades) y los colores salen siempre de los tokens, así que funcionan en claro y oscuro.
+
 ## Catálogo
 
 Cada componente documenta sus props, eventos y slots en `output/components/**/readme.md` (se generan en el build).
@@ -73,12 +100,14 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | Componente | Para qué |
 |---|---|
 | `sami-stat` | Cifra clave con delta (mejor/peor, `invert` para métricas donde bajar es bueno), sparkline y esqueleto de carga. |
-| `sami-chart` | Línea, área, barras (agrupadas, apiladas u horizontales con `horizontal`), anillo, circular (`pie`), dispersión (`scatter`, con `x-label`/`y-label`) e indicador semicircular (`gauge`, con `max` y `target`). Tooltip, teclado, leyenda, línea objetivo, comparación y vista de tabla. |
-| `sami-data-table` | Tabla con orden, búsqueda sin acentos, paginación, tipos de celda (moneda, delta, badge, usuario, fecha), filas clicables y estados vacíos. `striped` y `bordered` para el estilo; `selectable` añade casillas por fila y "seleccionar todo" (`selected` + `samiSelectionChange`). |
+| `sami-chart` | Línea, área, barras (agrupadas, apiladas u horizontales con `horizontal`), anillo, circular (`pie`), dispersión (`scatter`, con `x-label`/`y-label`), indicador semicircular (`gauge`, con `max` y `target`), `radar` (varias series sobre ejes comunes) y mapa de calor (`heatmap`: filas = series, columnas = etiquetas, cinco tonos de un solo color con leyenda mín.–máx.). Tooltip, teclado, leyenda, línea objetivo, comparación y vista de tabla. Al pasar por la leyenda se resalta esa serie y las demás se atenúan. En el mapa de calor, `show-values` escribe el valor en cada celda (si cabe) con la tinta que contrasta con su tono. |
+| `sami-data-table` | Tabla con orden, búsqueda sin acentos, paginación, tipos de celda (moneda, delta, badge, usuario, fecha), filas clicables y estados vacíos. `striped` y `bordered` para el estilo; `selectable` añade casillas por fila y "seleccionar todo" (`selected` + `samiSelectionChange`). `resizable` permite cambiar el ancho de las columnas arrastrando el borde del encabezado o con el teclado (←/→, Mayús para saltos grandes, Inicio o doble clic para restablecer); emite `samiColumnResize`. Doble clic (o Intro) en el borde ajusta la columna al contenido. `column-toggle` añade el menú «Columnas» para ocultarlas (`samiColumnsChange`) y `persist-key` recuerda anchos y columnas ocultas en `localStorage`. |
 | `sami-report-card` | Tarjeta de informe guardado: vista previa, cifra, programación, destacar y menú de acciones. |
 | `sami-progress` | Barra con tamaños, `striped`, `animated`, `indeterminate` y `segments` (barra apilada con leyenda, p. ej. almacenamiento por tipo). |
-| `sami-avatar-group` | Avatares superpuestos con `max`; el "+N" nombra a las personas ocultas para lectores de pantalla. |
-| `sami-badge`, `sami-avatar`, `sami-skeleton`, `sami-empty-state` | Piezas de apoyo. `sami-badge` admite `shape="square"`. |
+| `sami-avatar-group` | Avatares superpuestos con `max` (36 px por defecto, `size` para cambiarlo); el "+N" nombra a las personas ocultas para lectores de pantalla. Dentro del grupo no se pinta el punto de estado: el estado sigue en el nombre accesible. |
+| `sami-list-group` | Lista de elementos con icono, avatar, segunda línea, dato e insignia. `mode`: `static`, `action` (botones o enlaces), `single` (radios) o `multiple` (casillas); `flush`, `numbered`, `dense`. |
+| `sami-map` | Mapa de teselas sin librerías externas (OpenStreetMap por defecto, `tile-url` para otro servidor). Marcadores con ficha, `fit-markers`, escala, «mi ubicación» (`locate`), arrastre, pellizco, Ctrl/⌘ + rueda y teclado (flechas, + y −). Métodos `zoomIn`, `zoomOut`, `flyTo`, `fitToMarkers`; eventos `samiMarkerClick` y `samiMove`. |
+| `sami-badge`, `sami-avatar`, `sami-skeleton`, `sami-empty-state`, `sami-spinner` | Piezas de apoyo. `sami-badge` admite `shape="square"`. `sami-spinner` (aro o puntos) anuncia su estado con `role="status"`. |
 
 **Entrada y acciones**
 
@@ -86,11 +115,13 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 |---|---|
 | `sami-button` | Variantes `primary`, `secondary`, `ghost`, `danger`, `danger-ghost`; tamaños, icono, solo-icono, carga y enlace. `shape="pill"` o `"circle"`. |
 | `sami-button-group` | Agrupa botones con bordes unidos (`role="group"`), horizontal o vertical; sirve para barras de herramientas y botones divididos con `sami-popover`. |
+| `sami-toggle-button` | Botón de alternancia (`aria-pressed`): etiqueta e icono para cada estado y, con `target`, alterna una clase o `hidden` en otro elemento. |
+| `sami-close-button` | Botón de cerrar con nombre accesible, tres tamaños y versión `inverse`. |
 | `sami-copy-button` | Copia un texto (`text`) o el contenido de otro elemento (`target`) al portapapeles y lo confirma en pantalla y para lectores de pantalla. |
-| `sami-text-field`, `sami-select`, `sami-chips-input` | Campos con etiqueta, ayuda, error y estados. `sami-select` admite etiqueta en línea para barras de filtros. |
+| `sami-text-field`, `sami-select`, `sami-chips-input` | Campos con etiqueta, ayuda, error y estados. `sami-text-field` admite `prefix-text`/`suffix-text` (S/, PEN, %, .com) y `floating` (etiqueta flotante). `sami-select` admite etiqueta en línea para barras de filtros. |
 | `sami-segmented` | Selector segmentado (rangos de fecha, vistas). |
-| `sami-popover` + `sami-menu-item` | Menús y paneles desplegables (`kind="menu"` o `kind="dialog"`), con slot `trigger`. |
-| `sami-modal` | Diálogo con título, descripción, slot `footer` y cierre con Esc. Tamaños `sm` a `xl` y `fullscreen`. Usa `<dialog>` nativo y, si el navegador no lo tiene, una alternativa con fondo, foco atrapado y Esc. |
+| `sami-popover` + `sami-menu-item` | Menús y paneles desplegables (`kind="menu"` o `kind="dialog"`), con slot `trigger`. `anchor` alinea el panel con un ancestro (p. ej. `anchor="sami-button-group"` en un botón dividido) y le da al menos su ancho. |
+| `sami-modal` | Diálogo con título, descripción, slot `footer` y cierre con Esc. Tamaños `sm` a `2xl` y `fullscreen`; `fullscreen-below="md"` lo pone a pantalla completa en móvil. `tone="danger"` o `"warning"` añade icono (y `role="alertdialog"` en `danger`); `hide-close`, `persistent`. `samiRequestClose` (cancelable, con el motivo: `escape`, `backdrop`, `close-button`) permite pedir confirmación ante cambios sin guardar. Usa `<dialog>` nativo y, si el navegador no lo tiene, una alternativa con fondo, foco atrapado y Esc. |
 | `sami-toaster` | Notificaciones; se usa con la API `toast`. |
 | `sami-theme-toggle`, `sami-kbd`, `sami-icon` | Tema, atajos de teclado e iconos. |
 
@@ -98,7 +129,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 
 | Componente | Para qué |
 |---|---|
-| `sami-checkbox` | Casilla con etiqueta, ayuda, error y estado `indeterminate` ("seleccionar todo"). `hide-label` deja la etiqueta solo para lectores de pantalla. |
+| `sami-checkbox` | Casilla con etiqueta, ayuda, error (la casilla se pone roja, también marcada) y estado `indeterminate` ("seleccionar todo"). `hide-label` deja la etiqueta solo para lectores de pantalla. |
 | `sami-switch` | Interruptor (`role="switch"`) para ajustes que se aplican al momento. |
 | `sami-radio-group` | Opciones excluyentes en `fieldset`/`legend`, vertical u horizontal, con ayuda por opción. |
 | `sami-textarea` | Texto largo con contador (`maxlength`) y altura automática (`auto-resize`, `max-rows`). |
@@ -106,6 +137,11 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-stepper` | Pasos de un formulario largo (horizontal o vertical); en móvil se resume como "Paso 2 de 4". |
 | `sami-combobox` | Lista con búsqueda (sin acentos), grupos y opciones deshabilitadas. `multiple` muestra las elegidas como chips; `clearable` y `max`. Patrón combobox de ARIA 1.2. |
 | `sami-date-picker` | Calendario desplegable con teclado completo (flechas, Re Pág/Av Pág para meses, Mayús para años). `range` elige un periodo (`"2026-12-01/2026-12-15"`), `min`/`max` y primer día de la semana. El valor es ISO. |
+| `sami-time-picker` | Hora con lista propia (en lugar del desplegable del navegador): se escribe en formato libre (`9`, `930`, `9:30`, `21h`, `9 pm`) o se elige con flechas. `step` en minutos, `min`/`max`, `hour-cycle` (`auto`, `12`, `24`). El valor es `HH:MM`. |
+| `sami-password-field` | Contraseña con botón mostrar/ocultar, medidor de fuerza (4 niveles, premia la longitud) y lista de requisitos (`rules`, `min-length`). Con `autocomplete="current-password"` (inicio de sesión) no muestra medidor. `isValid()`. |
+| `sami-rating` | Valoración con estrellas (radios nativos, flechas). `precision="0.5"` admite medias; `labels` nombra cada nivel ("Malo" … "Excelente"); `icon="heart"`. `clearable` permite volver a 0; `readonly` muestra medias con fracción ("4,5 de 5"). `max`, `size`, `show-value`. |
+| `sami-color-picker` | Muestras de color, color propio con panel de saturación/brillo y tono (ratón, táctil y teclado), cuentagotas donde el navegador lo permite y campo hexadecimal validado (`#f0a` → `#ff00aa`). `show-contrast` muestra el contraste con texto blanco y oscuro (AA/AAA). |
+| `sami-rich-text` | Editor de texto enriquecido: negrita, cursiva, subrayado, tachado, títulos, listas, cita, enlaces (Ctrl/⌘ K), deshacer. La barra es configurable con `toolbar` (ver el ejemplo de abajo; la barra vertical separa grupos) y tiene teclado de barra de herramientas. Todo el HTML (valor inicial y lo que se pega) pasa por `sanitizeHtml`: solo etiquetas de texto y enlaces http(s)/mailto. Contador con `maxlength` y `word-count`. Código en línea (Ctrl/⌘ E), bloque de código y separador; atajos de Markdown (`# `, `## `, `- `, `1. `, `> `, `---`, ```` ``` ````) con `markdown-shortcuts` (activo por defecto). `readonly` para mostrar. |
 | `sami-range` | Deslizador nativo; `dual` elige un rango con dos tiradores que no se cruzan. Muestra el valor con formato (`value-format`, `currency`, `suffix`). |
 | `sami-otp-input` | Código de un solo uso por casillas: pegar lo reparte, Retroceso vuelve, `samiComplete` al llenarse. Autocompletado del SMS en móviles (`one-time-code`). |
 | `sami-chip-group` | Chips de filtro conmutables (uno o varios), con contador opcional. |
@@ -117,6 +153,12 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-tabs` | Pestañas accesibles (flechas, Inicio/Fin). Los paneles son hijos con `data-tab`; sin paneles sirven como filtro. Variantes `line` y `pill`; `orientation="vertical"` las pone en columna desde 768 px. |
 | `sami-breadcrumbs` | Migas de pan; las rutas largas se colapsan con "…". `separator`: `chevron`, `slash`, `arrow`, `pipe` o `dot`. `samiNavigate` es cancelable para routers. |
 | `sami-accordion` + `sami-accordion-item` | Secciones plegables (una o varias abiertas con `multiple`). |
+| `sami-navbar` | Barra de navegación para sitios y portales: marca, enlaces con submenús y slot `actions`. Por debajo de `expand` (`sm`, `md`, `lg`) los enlaces pasan a un panel lateral. `sticky`, `translucent`, `variant="inverse"`. |
+| `sami-nav-overflow` | Pestañas o filtros que nunca se salen de la fila: lo que no cabe pasa a un menú «Más» (patrón priority+). `keep` fija un elemento; `variant` `underline` o `pill`. |
+| `sami-scrollspy` | Índice «En esta página» que marca la sección visible. Lee los títulos de `target` (`headings`, por defecto `h2[id], h3[id]`) o usa `items`. |
+| `sami-collapse` | Bloque plegable animado con su botón (`label`, `label-open`) o con disparadores externos (`data-sami-toggle="collapse"` + `aria-controls`). Métodos `toggle`, `show`, `hide`. |
+| `sami-tree` | Árbol jerárquico (patrón treeview de ARIA): flechas, Inicio/Fin, `*` abre hermanos, búsqueda por letra. `variant="files"` añade iconos de carpeta y archivo; `guides` dibuja líneas. `filterable` añade búsqueda que resalta coincidencias y abre sus carpetas; `checkable`, casillas tri-estado (`samiCheck` con las hojas marcadas); `lazy` en un nodo carga sus hijos al abrirlo (`samiLoad`). Emite `samiSelect` y `samiToggle`. |
+| `sami-carousel` | Carrusel con scroll-snap para cualquier contenido: `per-view` (y `per-view-mobile`), `peek` (deja asomar la siguiente), flechas, puntos, `loop` y `autoplay` con botón de pausa; el punto actual muestra cuánto falta para el siguiente pase. ← y → cambian de posición con el foco dentro. Se detiene al pasar el ratón, al enfocar y con movimiento reducido. Cada diapositiva se anuncia como "2 de 5". |
 | `sami-timeline` | Historial de actividad con fechas relativas, tonos e iconos o avatar. |
 | `sami-bottom-nav` | Barra de navegación inferior para móvil (por debajo de 768 px, o siempre con `always`), con contadores y zona segura de iOS. |
 
@@ -125,8 +167,8 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | Componente | Para qué |
 |---|---|
 | `sami-sortable` | Lista reordenable arrastrando (ratón, táctil o lápiz) o con teclado: Espacio levanta, flechas mueven, Esc cancela. Listas con el mismo `group` intercambian elementos. |
-| `sami-kanban` | Tablero por columnas: totales por columna (`value-format`), límite de tarjetas, prioridad, etiquetas, responsables y vencimiento. Arrastre entre columnas y teclado desde el asa. Emite `samiCardMove` con el nuevo orden. |
-| `sami-calendar` | Calendario mensual con eventos de varios días, "+N más" por día y vista de agenda. En móvil los días muestran puntos y la agenda lista los eventos. |
+| `sami-kanban` | Tablero por columnas: totales por columna (`value-format`), límite de tarjetas, prioridad, etiquetas, responsables y vencimiento. Arrastre entre columnas y teclado desde el asa; en táctil, mantener pulsada la tarjeta un momento (`press-delay`, 300 ms por defecto; un aro muestra el progreso) o arrastrar desde el asa. Cerca de los bordes el tablero y la página se desplazan solos. Emite `samiCardMove` con el nuevo orden. |
+| `sami-calendar` | Calendario al estilo de Teams. Vistas `day`, `workweek`, `week`, `month` y `agenda` (elige cuáles con `views`). La rejilla horaria tiene fila "Todo el día", horario laboral sombreado (`work-hours`, `work-days`), franjas de `slot-minutes`, zona horaria (`show-timezone`), línea de la hora actual y eventos solapados en carriles. Cada evento puede llevar `location`, `joinUrl` (botón «Unirse» desde 15 min antes), `organizer`, `attendees`, `showAs` (ocupado, provisional, libre, fuera de la oficina, en otro lugar), `recurring`, `cancelled`, `private`, `category` y `locked`. `peek` abre una ficha rápida al pulsar un evento. Arrastrar en un hueco selecciona un rango (`samiRangeSelect`); con `editable`, los eventos se mueven y estiran con el ratón o con Alt + flechas (`samiEventChange`, cancelable). El título abre un minicalendario para saltar de fecha y el slot `actions` añade botones a la cabecera. |
 | `sami-lightbox` | Galería de miniaturas y visor a pantalla completa: flechas, deslizar en táctil, pie de foto y contador. |
 | `sami-chat` | Conversación agrupada por autor y día, con estado de lectura y cuadro de envío (Intro envía, Mayús+Intro salta de línea). `samiSend` es cancelable para enviar por tu API. |
 
@@ -195,6 +237,10 @@ table.rows = [{ id: 1, account: 'Rumbo Logística', mrr: 18400, change: 12.4, st
 <sami-date-picker label="Periodo del informe" range min="2026-01-01"></sami-date-picker>
 
 <sami-range label="Rango de precio" dual min="0" max="500" value='[80,320]' value-format="currency" currency="USD"></sami-range>
+
+<sami-time-picker label="Hora de envío" value="08:30" step="15" min="07:00" max="21:00"></sami-time-picker>
+
+<sami-rich-text label="Notas" maxlength="2000" toolbar="bold italic | bulletList numberedList | link"></sami-rich-text>
 ```
 
 ```js
@@ -230,9 +276,22 @@ toast('Informe duplicado', { action: { label: 'Deshacer', onClick: undo } });
 
 Sin bundler: `window.samiToast.success(...)`. Como máximo se muestran 3 a la vez; se pausan con el ratón o el foco encima, y los errores se anuncian como `assertive`.
 
+### Confirmaciones
+
+```js
+import { confirmDialog, alertDialog } from '@jersson-arrivasplata-rojas/sami';
+
+if (await confirmDialog({ title: '¿Eliminar el proyecto?', message: 'No se puede deshacer.', confirmLabel: 'Eliminar', tone: 'danger' })) {
+  borrar();
+}
+await alertDialog({ title: 'Mantenimiento el domingo', message: 'De 02:00 a 03:00.' });
+```
+
+Crean un `sami-modal` pequeño y devuelven `true`/`false`. Sin bundler: `window.samiConfirm(...)` y `window.samiAlert(...)`.
+
 ### Iconos
 
-`<sami-icon name="bar-chart">` incluye unos 85 iconos de trazo (derivados de Lucide, licencia ISC). Para añadir más:
+`<sami-icon name="bar-chart">` incluye unos 115 iconos de trazo (derivados de Lucide, licencia ISC). Para añadir más:
 
 ```js
 import { registerIcons } from '@jersson-arrivasplata-rojas/sami';
@@ -263,6 +322,8 @@ Lo que se simplifica en navegadores antiguos (todo sigue siendo usable):
 | Container queries (Chrome < 105, Safari < 16) | Las cifras de `sami-stat` usan un tamaño fijo en vez de adaptarse a la tarjeta. |
 | `color-mix()` | Se usan los colores `*-soft` fijos de los tokens. |
 | Pointer Events (Safari < 13) | Arrastrar en `sami-sortable` y `sami-kanban` no funciona; el teclado sigue moviendo los elementos. |
+| `<input type="color">` (Safari < 12.1) | En `sami-color-picker` la muestra "color propio" no abre selector; las muestras fijas y el campo hexadecimal funcionan. |
+| `ResizeObserver`/`scroll-snap` | `sami-carousel` cambia de diapositiva sin ajuste magnético; flechas y puntos siguen funcionando. |
 
 **Dispositivos.** Las pantallas se adaptan desde 320 px. Por debajo de 1024 px el rail lateral pasa a panel deslizante; en móvil, `sami-drawer` ocupa todo el ancho. Se respetan las zonas seguras de iOS (`viewport-fit=cover`), `prefers-reduced-motion`, `prefers-color-scheme` y `forced-colors` (alto contraste de Windows). Las demos se revisaron en Chrome actual a 390 px y a 1280–1440 px, en claro y oscuro. Las versiones antiguas de la tabla se apoyan en el build ES5, los polyfills de Stencil y las alternativas de arriba, pero no se han probado en esos navegadores reales: conviene una pasada en BrowserStack o en dispositivos antes de prometer soporte a un cliente.
 
@@ -275,8 +336,8 @@ Son Web Components estándar: funcionan en cualquier página que cargue `sami.cs
 | HTML, PHP, Django, Rails, .NET, WordPress… | Las etiquetas `<link>` y `<script>` de [Uso](#uso). Las listas se pasan como JSON en el atributo o por JavaScript. |
 | React 16–18 | `frameworks/react`: `<SamiButton>`, `<SamiTabs>`… con props tipadas y eventos como `onSamiChange`. Registra los componentes solo. |
 | React 19 | Admite custom elements de forma nativa: puedes usar `<sami-button>` directamente o los envoltorios. |
-| Angular | `frameworks/angular`: declara `DIRECTIVES` y los accesores `TextValueAccessor` (text-field, textarea), `SelectValueAccessor` (select, segmented, radio-group) y `BooleanValueAccessor` (checkbox, switch) en tu módulo. Combobox, date-picker, chip-group y range usan el accesor de selección; otp-input, el de texto, y llama a `defineCustomElements()` de `@jersson-arrivasplata-rojas/sami/loader`. Con eso funcionan `ngModel` y los formularios reactivos. |
-| Vue 3 | `frameworks/vue`: componentes con `v-model` en los mismos campos (incluidos combobox, date-picker, range, chip-group y otp-input). Llama a `defineCustomElements()` al iniciar la app. |
+| Angular | `frameworks/angular`: declara `DIRECTIVES` y los accesores `TextValueAccessor` (text-field, textarea), `SelectValueAccessor` (select, segmented, radio-group) y `BooleanValueAccessor` (checkbox, switch) en tu módulo. Combobox, date-picker, time-picker, color-picker, rating, chip-group y range usan el accesor de selección; otp-input y rich-text, el de texto, y llama a `defineCustomElements()` de `@jersson-arrivasplata-rojas/sami/loader`. Con eso funcionan `ngModel` y los formularios reactivos. |
+| Vue 3 | `frameworks/vue`: componentes con `v-model` en los mismos campos (incluidos combobox, date-picker, time-picker, color-picker, rating, rich-text, range, chip-group y otp-input). Llama a `defineCustomElements()` al iniciar la app. |
 | Sin bundler | `<script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js">` una vez publicado el paquete. |
 
 Los envoltorios son código fuente generado en cada build: para publicarlos como paquetes propios (`@…/sami-react`, `-angular`, `-vue`) hace falta añadir a cada carpeta su `package.json` y su compilación.
@@ -378,21 +439,26 @@ Se tomó como referencia el menú de una plantilla de administración comercial 
 |---|---|---|
 | Dashboards, Analytics, Reports, Finance | app-shell, nav, topbar, page-header, stat, chart, data-table, segmented, select, date-picker | — (la demo de Informes es un ejemplo completo) |
 | CRM, Customers, Orders & Billing, Catalog, Inventory, Online Store, People, Support | data-table (con selección de filas), tabs, drawer, timeline, breadcrumbs, badge, avatar, avatar-group, pagination, empty-state, alert, kanban | Acciones en lote ya preparadas (la selección existe; los botones de la barra los pone cada página) |
-| Forms: Field Types, Validation, Step Forms, File Uploads | text-field, textarea, select, combobox, chips-input, checkbox, radio-group, switch, range, otp-input, date-picker, stepper, file-upload | Editor de texto enriquecido, selector de color, valoración con estrellas y constructor de formularios |
-| Date/Time Fields | `sami-date-picker` (fecha o rango); hora con `sami-text-field type="time"` | Selector de hora propio |
-| Components (UI) | accordion, alert (3 variantes), avatar(-group), badge, breadcrumbs, button(-group), copy-button, chip-group, popover + menu-item, modal (hasta pantalla completa), drawer (4 lados), progress, tabs (horizontal y vertical), toaster, tooltip (4 lados), lightbox, sortable | Carrusel moderno (existe el `sami-slider` anterior), árbol, valoración y cuenta atrás |
-| Tables | data-table (orden, búsqueda, paginación, tipos de celda, densidad, rayada, bordes, selección) | Columnas redimensionables, filas expandibles |
-| Charts | `sami-chart`: línea, área, barras (verticales, apiladas, horizontales), anillo, circular, dispersión e indicador | Radar, polar, burbujas, mapas de calor y combinados barra + línea |
-| Calendar, Bookings | `sami-calendar` (mes y agenda) + drawer para crear | Vista semanal y diaria por horas, arrastrar eventos |
+| Forms: Field Types, Validation, Step Forms, File Uploads | text-field, textarea, select, combobox, chips-input, checkbox, radio-group, switch, range, otp-input, date-picker, stepper, file-upload | Constructor de formularios |
+| Date/Time Fields | `sami-date-picker` (fecha o rango), `sami-time-picker` | Fecha y hora en un solo campo |
+| Components (UI) | accordion, alert (3 variantes), avatar(-group), badge, breadcrumbs, button(-group), toggle-button, close-button, copy-button, chip-group, collapse, list-group, popover + menu-item, modal (hasta 2xl y pantalla completa, confirmaciones), drawer (4 lados), navbar, nav-overflow, scrollspy, progress, spinner, tabs (horizontal y vertical), toaster, tooltip (4 lados), lightbox, sortable, carousel, tree, rating, color-picker, password-field | Cuenta atrás |
+| Layout, Typography, Utilities | rejilla de 12 columnas, CSS Grid, pilas, tipografía, `sami-prose`, tablas simples, proporciones, utilidades responsive | — |
+| Maps | `sami-map` (teselas, marcadores con ficha, ubicación) | Rutas, polígonos y agrupación de marcadores |
+| Tables | data-table (orden, búsqueda, paginación, tipos de celda, densidad, rayada, bordes, selección, columnas redimensionables y ajustables al contenido, mostrar/ocultar columnas, preferencias guardadas) | Filas expandibles |
+| Charts | `sami-chart`: línea, área, barras (verticales, apiladas, horizontales), anillo, circular, dispersión, indicador, radar y mapa de calor | Polar, burbujas y combinados barra + línea |
+| Calendar, Bookings | `sami-calendar` (día, semana laboral, semana, mes y agenda; ficha rápida, arrastrar para crear, mover y estirar) + drawer y `sami-time-picker` para crear | Eventos recurrentes calculados (la serie la genera la app), varias zonas horarias a la vez |
 | Work (kanban), Pipeline | `sami-kanban` + drawer, combobox, date-picker | — (la demo tiene `#/pipeline`) |
 | Company Chat, Email | `sami-chat`, lista de conversaciones con data-table o nav | Adjuntos y emojis en el cuadro de envío |
 | Sign-In Screens, Additional Screens | text-field, checkbox, button, alert, otp-input, empty-state | — (no hay páginas de ejemplo) |
 | Mobile | app-shell, bottom-nav, drawer `side="bottom"` | — |
-| Icons | `sami-icon` (unos 85) + `registerIcons()` | — |
+| Icons | `sami-icon` (unos 115) + `registerIcons()` | — |
 
 ## Limitaciones conocidas
 
 - **Rutas del build www:** si el HTML carga el entry con ruta absoluta (`/build/sami.esm.js`), Stencil 2 lo reescribía a un archivo con hash que importa chunks inexistentes (visto en 2.15). Usa rutas relativas (`build/sami.esm.js`), como hacen las demos.
-- **Arrastre táctil:** en `sami-kanban` y `sami-sortable`, deslizar una tarjeta en vertical desplaza la página (para no bloquear el scroll); para arrastrar en táctil se usa el asa ⠿.
+- **Arrastre táctil:** en `sami-kanban` y `sami-sortable`, un deslizamiento rápido desplaza la página; para arrastrar hay que mantener pulsada la tarjeta unos 300 ms (vibra si el dispositivo lo permite) o usar el asa ⠿, que arrastra al momento. Se probó con eventos táctiles emulados en Chrome, no en un teléfono real.
+- **Editor de texto enriquecido:** usa `document.execCommand`, marcado como obsoleto pero disponible en todos los navegadores; el HTML resultante se limpia siempre con `sanitizeHtml`. Aun así, vuelve a sanear en el servidor antes de guardar o mostrar HTML de usuarios.
 - **Stencil 2.22:** es la última versión 2. Stencil 3 y 4 ya no generan la versión ES5, así que actualizar quitaría el soporte de navegadores antiguos de la tabla de arriba.
-- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 59 suites, 176 pruebas.
+- **Teselas del mapa:** `sami-map` usa por defecto los servidores de OpenStreetMap, pensados para uso moderado. Para producción con tráfico, apunta `tile-url` a un proveedor propio o de pago y respeta su atribución (`attribution`).
+- **Calendario:** desde esta versión `start-hour` y `end-hour` valen 0 y 24 por defecto (antes 7 y 21) y la vista abre en el horario laboral. Si dependías de la rejilla corta, pásalos de forma explícita.
+- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 78 suites, 238 pruebas.

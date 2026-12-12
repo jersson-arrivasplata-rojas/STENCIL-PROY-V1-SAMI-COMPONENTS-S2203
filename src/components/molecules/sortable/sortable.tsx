@@ -49,6 +49,9 @@ export class Sortable {
   /** Texto cuando la lista está vacía. */
   @Prop() emptyText?: string;
 
+  /** En pantallas táctiles, milisegundos de pulsación antes de levantar el elemento (120–1500). */
+  @Prop() pressDelay: number = 300;
+
   /** Se emite tras reordenar o recibir un elemento; detalle con la lista nueva. */
   @Event() samiChange: EventEmitter<SortableChange>;
 
@@ -117,6 +120,7 @@ export class Sortable {
     beginPointerDrag(ev, {
       item: itemEl,
       itemSelector: '.sami-sortable__item',
+      longPress: this.pressDelay,
       containers: () => this.peers().map(p => p.querySelector('.sami-sortable') as HTMLElement).filter(Boolean),
       onDrop: ({ container, index: to }) => {
         const targetHost = container.closest('sami-sortable') as HTMLElement;

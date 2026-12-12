@@ -35,4 +35,23 @@ describe('sami-chart: radar y mapa de calor', () => {
     const rows = Array.from(page.root.querySelectorAll('.sami-chart__table tbody th')).map(t => t.textContent);
     expect(rows).toEqual(['Lun', 'Mar']);
   });
+
+  it('mapa de calor con show-values: valor en cada celda y tinta clara en el paso más oscuro', async () => {
+    const data = JSON.stringify({ labels: ['L', 'M', 'X'], series: [{ name: 'Mañana', values: [1, 5, 9] }, { name: 'Tarde', values: [2, null, 10] }] });
+    const page = await render(`<sami-chart type="heatmap" label="Actividad" show-values data='${data}'></sami-chart>`);
+    const vals = page.root.querySelectorAll('.sami-chart__heat-value');
+    expect(vals.length).toBe(5);
+    expect(page.root.querySelectorAll('.sami-chart__heat-value.is-strong').length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('pasar por la leyenda atenúa las demás series', async () => {
+    const data = JSON.stringify({ labels: ['Precio', 'Calidad', 'Plazo'], series: [{ name: 'A', values: [8, 6, 7] }, { name: 'B', values: [6, 9, 5] }] });
+    const page = await render(`<sami-chart type="radar" label="Proveedores" data='${data}'></sami-chart>`);
+    const items = page.root.querySelectorAll('.sami-chart__legend li');
+    items[1].dispatchEvent(new Event('pointerenter'));
+    await page.waitForChanges();
+    const areas = page.root.querySelectorAll('.sami-chart__radar-area');
+    expect(areas[0].classList.contains('is-faded')).toBe(true);
+    expect(areas[1].classList.contains('is-focus')).toBe(true);
+  });
 });

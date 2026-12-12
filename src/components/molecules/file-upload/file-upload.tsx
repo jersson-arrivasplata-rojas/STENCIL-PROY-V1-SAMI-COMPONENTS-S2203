@@ -140,6 +140,14 @@ export class FileUpload {
     if (!this.disabled) this.dragging = true;
   };
 
+  /** Toda la zona abre el selector (el botón es la entrada para teclado y su clic llega aquí). */
+  private onZoneClick = (ev: MouseEvent) => {
+    if (this.disabled || !this.inputEl) return;
+    // El clic sintético del propio input también sube hasta aquí: se ignora para no abrirlo dos veces
+    if (ev.target === this.inputEl) return;
+    this.inputEl.click();
+  };
+
   render() {
     const hintId = `${this.id}-hint`;
     const errId = `${this.id}-err`;
@@ -155,6 +163,7 @@ export class FileUpload {
           ) : null}
           <div
             class={{ 'sami-upload__zone': true, 'is-dragging': this.dragging }}
+            onClick={this.onZoneClick}
             onDragOver={this.onDragOver}
             onDragEnter={this.onDragOver}
             onDragLeave={() => (this.dragging = false)}
@@ -163,7 +172,7 @@ export class FileUpload {
             <sami-icon class="sami-upload__icon" name="upload" size={22}></sami-icon>
             <p class="sami-upload__text">
               {t('dropFiles')}{' '}
-              <button type="button" class="sami-upload__browse" disabled={this.disabled} onClick={() => this.inputEl && this.inputEl.click()}>
+              <button type="button" class="sami-upload__browse" disabled={this.disabled}>
                 {t('browseFiles')}
               </button>
             </p>

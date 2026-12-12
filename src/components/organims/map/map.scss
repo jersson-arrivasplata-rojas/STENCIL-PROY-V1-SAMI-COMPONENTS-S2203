@@ -1,0 +1,348 @@
+sami-map {
+  display: block;
+}
+
+.sami-map {
+  @include sami-type(var(--sami-text-sm));
+  position: relative;
+  min-height: 200px;
+  overflow: hidden;
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface-3);
+  isolation: isolate;
+}
+
+.sami-map__view {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  outline: none;
+
+  &.is-dragging {
+    cursor: grabbing;
+  }
+  &:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--sami-focus);
+  }
+}
+
+.sami-map__tiles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sami-map__tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Tema oscuro: teselas claras invertidas y atenuadas para no deslumbrar */
+@mixin sami-map-dark-tiles {
+  .sami-map--dark-tiles .sami-map__tiles {
+    filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.88) saturate(0.6);
+  }
+}
+:root[data-theme="dark"] {
+  @include sami-map-dark-tiles;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include sami-map-dark-tiles;
+  }
+}
+
+/* ---------- Marcadores ---------- */
+.sami-map__marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 32px;
+  height: 40px;
+  margin: -40px 0 0 -16px; /* la punta del pin en el punto */
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  --sami-pin: var(--sami-accent);
+
+  &:focus-visible .sami-map__pin {
+    box-shadow: 0 0 0 3px var(--sami-surface), 0 0 0 5px var(--sami-focus);
+  }
+  &.is-selected {
+    z-index: 3;
+  }
+}
+.sami-map__marker--success {
+  --sami-pin: var(--sami-success-solid);
+}
+.sami-map__marker--warning {
+  --sami-pin: var(--sami-warning-solid);
+}
+.sami-map__marker--danger {
+  --sami-pin: var(--sami-danger-solid);
+}
+.sami-map__marker--info {
+  --sami-pin: var(--sami-info-solid);
+}
+.sami-map__marker--neutral {
+  --sami-pin: var(--sami-ink-2);
+}
+
+.sami-map__pin {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--sami-surface);
+  border-radius: 50% 50% 50% 0;
+  background: var(--sami-pin);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  transform: rotate(-45deg);
+  transform-origin: center;
+  transition: transform var(--sami-duration-2) var(--sami-ease-out);
+
+  > i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sami-surface);
+  }
+  > b {
+    transform: rotate(45deg);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sami-map__marker:hover .sami-map__pin {
+    transform: rotate(-45deg) scale(1.12);
+  }
+}
+.sami-map__marker.is-selected .sami-map__pin {
+  transform: rotate(-45deg) scale(1.18);
+}
+
+/* Mi ubicación */
+.sami-map__me {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #2f6bff;
+  box-shadow: 0 0 0 6px rgb(47 107 255 / 0.22), 0 1px 4px rgb(0 0 0 / 0.3);
+}
+
+/* ---------- Ficha del marcador ---------- */
+.sami-map__popup {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  width: 0;
+  height: 0;
+  cursor: auto;
+}
+.sami-map__popup-card {
+  position: absolute;
+  bottom: 50px;
+  left: -120px;
+  box-sizing: border-box;
+  width: 240px;
+  padding: var(--sami-space-3) var(--sami-space-8) var(--sami-space-3) var(--sami-space-4);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-pop);
+  color: var(--sami-ink);
+  animation: sami-fade-in var(--sami-duration-2) var(--sami-ease-out);
+  user-select: text;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: calc(50% - 6px);
+    width: 12px;
+    height: 12px;
+    border-right: 1px solid var(--sami-line);
+    border-bottom: 1px solid var(--sami-line);
+    background: var(--sami-surface);
+    transform: rotate(45deg);
+  }
+}
+.sami-map__popup.is-below .sami-map__popup-card {
+  top: 10px;
+  bottom: auto;
+  &::after {
+    top: -6px;
+    bottom: auto;
+    transform: rotate(225deg);
+  }
+}
+.sami-map__popup-title {
+  margin: 0;
+  font-weight: 600;
+  line-height: var(--sami-leading-tight);
+}
+.sami-map__popup-desc {
+  margin: 4px 0 0;
+  color: var(--sami-muted);
+}
+.sami-map__popup-link {
+  margin-top: var(--sami-space-2);
+}
+.sami-map__popup-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+/* ---------- Controles ---------- */
+.sami-map__controls {
+  position: absolute;
+  top: var(--sami-space-3);
+  right: var(--sami-space-3);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-2);
+}
+.sami-map__zoom {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-1);
+  .sami-map__ctl + .sami-map__ctl {
+    border-top: 1px solid var(--sami-line);
+  }
+}
+.sami-map__ctl {
+  @include sami-focus-ring(-2px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  cursor: pointer;
+  &:hover:not(:disabled) {
+    background: var(--sami-surface-2);
+  }
+  &:disabled {
+    color: var(--sami-subtle);
+    cursor: not-allowed;
+  }
+}
+.sami-map__ctl--solo {
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  box-shadow: var(--sami-shadow-1);
+}
+
+.sami-map__scale {
+  position: absolute;
+  bottom: var(--sami-space-2);
+  left: var(--sami-space-2);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px;
+  border-radius: var(--sami-radius-xs);
+  background: rgb(255 255 255 / 0.8);
+  color: #1d2230;
+  font-size: 11px;
+  pointer-events: none;
+}
+.sami-map__scale-bar {
+  height: 6px;
+  border: 2px solid currentColor;
+  border-top: 0;
+}
+
+.sami-map__attr {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  padding: 2px 6px;
+  border-top-left-radius: var(--sami-radius-xs);
+  background: rgb(255 255 255 / 0.8);
+  font-size: 11px;
+  a {
+    color: #1d2230;
+    text-decoration: none;
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
+.sami-map__hint {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sami-space-6);
+  background: rgb(10 12 18 / 0.5);
+  color: #fff;
+  font-size: var(--sami-text-md);
+  font-weight: 500;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--sami-duration-2) ease;
+  &.is-visible {
+    opacity: 1;
+  }
+}
+
+@include sami-reduced-motion {
+  .sami-map__pin,
+  .sami-map__hint,
+  .sami-map__popup-card {
+    transition: none;
+    animation: none;
+  }
+}

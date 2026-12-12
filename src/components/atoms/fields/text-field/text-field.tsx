@@ -41,6 +41,15 @@ export class TextField {
   /** Icono a la izquierda. */
   @Prop() icon?: string;
 
+  /** Texto fijo antes del valor, dentro del campo (`https://`, `$`). No forma parte del valor. */
+  @Prop() prefixText?: string;
+
+  /** Texto fijo después del valor, dentro del campo (`kg`, `.com`, `USD`). No forma parte del valor. */
+  @Prop() suffixText?: string;
+
+  /** Etiqueta flotante: dentro del campo y sube al escribir o enfocar. */
+  @Prop() floating: boolean = false;
+
   /** Tamaño del control. */
   @Prop() size: 'sm' | 'md' = 'md';
 
@@ -97,30 +106,36 @@ export class TextField {
     return (
       <Host>
         <div class={{ 'sami-field': true, 'sami-field--invalid': !!this.error, 'sami-field--disabled': this.disabled }}>
-          {this.label ? (
+          {this.label && !this.floating ? (
             <label class={{ 'sami-field__label': true, 'sami-visually-hidden': this.hideLabel }} htmlFor={this.inputId}>
               {this.label}
               {this.required ? <span class="sami-field__req" aria-hidden="true"> *</span> : null}
             </label>
           ) : null}
-          <div class={`sami-field__control sami-field__control--${this.size}`}>
+          <div class={{ 'sami-field__control': true, [`sami-field__control--${this.size}`]: true, 'sami-field__control--floating': this.floating && !!this.label }}>
             {this.icon ? <sami-icon class="sami-field__icon" name={this.icon} size={16}></sami-icon> : null}
+            {this.prefixText ? (
+              <span class="sami-field__affix sami-field__affix--start" id={`${this.inputId}-pre`} aria-hidden="true">
+                {this.prefixText}
+              </span>
+            ) : null}
             <input
               ref={el => (this.inputEl = el)}
               id={this.inputId}
-              class={{ 'sami-field__input': true, 'sami-field__input--icon': !!this.icon }}
+              class={{ 'sami-field__input': true, 'sami-field__input--icon': !!this.icon && !this.prefixText, 'has-prefix': !!this.prefixText, 'has-suffix': !!this.suffixText }}
               type={this.type}
               min={this.min}
               max={this.max}
               name={this.name}
               value={this.value}
-              placeholder={this.placeholder}
+              placeholder={this.floating && this.label ? this.placeholder || ' ' : this.placeholder}
               required={this.required}
               disabled={this.disabled}
               readOnly={this.readonly}
               autoComplete={this.autocomplete}
               aria-invalid={this.error ? 'true' : undefined}
               aria-describedby={describedBy}
+              aria-label={this.prefixText || this.suffixText ? [this.label, this.prefixText && `(${this.prefixText}…)`, this.suffixText && `(…${this.suffixText})`].filter(Boolean).join(' ') : undefined}
               onInput={(ev: Event) => {
                 this.value = (ev.target as HTMLInputElement).value;
                 this.samiInput.emit(this.value);
@@ -130,6 +145,17 @@ export class TextField {
                 this.samiChange.emit(this.value);
               }}
             />
+            {this.floating && this.label ? (
+              <label class={{ 'sami-field__float': true, 'has-icon': !!this.icon }} htmlFor={this.inputId}>
+                {this.label}
+                {this.required ? <span class="sami-field__req" aria-hidden="true"> *</span> : null}
+              </label>
+            ) : null}
+            {this.suffixText ? (
+              <span class="sami-field__affix sami-field__affix--end" aria-hidden="true">
+                {this.suffixText}
+              </span>
+            ) : null}
             <slot name="end"></slot>
           </div>
           {this.error ? (

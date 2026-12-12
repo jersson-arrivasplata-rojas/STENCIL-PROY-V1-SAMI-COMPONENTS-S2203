@@ -1,3 +1,131 @@
 sami-text-field {
   display: block;
 }
+
+/* Estilos propios de sami-text-field (afijos, etiqueta flotante y grupo de campo).
+   Viven en el componente y no en global/field.scss: así llegan con el componente
+   y el servidor de desarrollo los recompila al cambiarlos. */
+
+/* ---------- Adornos de texto (prefix-text / suffix-text) ---------- */
+.sami-field__affix {
+  flex-shrink: 0;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-sm);
+  white-space: nowrap;
+  user-select: none;
+}
+.sami-field__affix--start {
+  padding-left: var(--sami-space-3);
+}
+.sami-field__icon + .sami-field__affix--start {
+  padding-left: 34px;
+}
+.sami-field__affix--end {
+  padding-right: var(--sami-space-3);
+}
+.sami-field__input.has-prefix {
+  padding-left: 4px;
+}
+.sami-field__input.has-suffix {
+  padding-right: 4px;
+}
+
+/* ---------- Etiqueta flotante ---------- */
+.sami-field__control--floating {
+  min-height: 52px;
+  .sami-field__input {
+    align-self: stretch;
+    padding-top: 18px;
+    padding-bottom: 4px;
+  }
+  .sami-field__input::placeholder {
+    color: transparent;
+    transition: color var(--sami-duration-1) ease;
+  }
+  .sami-field__input:focus::placeholder {
+    color: var(--sami-muted);
+  }
+}
+.sami-field__float {
+  position: absolute;
+  top: 50%;
+  left: var(--sami-space-3);
+  max-width: calc(100% - 24px);
+  color: var(--sami-muted);
+  font-size: var(--sami-text-base);
+  line-height: 1.2;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transform-origin: left top;
+  transition: top var(--sami-duration-2) var(--sami-ease-out), transform var(--sami-duration-2) var(--sami-ease-out), font-size var(--sami-duration-2) var(--sami-ease-out), color var(--sami-duration-1) ease;
+  @include sami-truncate;
+  &.has-icon {
+    left: 34px;
+  }
+}
+.sami-field__input:focus ~ .sami-field__float,
+.sami-field__input:not(:placeholder-shown) ~ .sami-field__float {
+  top: 7px;
+  font-size: var(--sami-text-xs);
+  transform: none;
+}
+.sami-field__input:focus ~ .sami-field__float {
+  color: var(--sami-accent-text);
+}
+.sami-field--invalid .sami-field__float {
+  color: var(--sami-danger);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sami-field__float {
+    transition: none;
+  }
+}
+
+/* ---------- Grupo de campo: une un campo con botones, selects o textos ---------- */
+.sami-input-group {
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+
+  > * {
+    position: relative;
+    min-width: 0;
+  }
+  > sami-text-field,
+  > sami-password-field,
+  > .sami-input-group__grow {
+    flex: 1 1 auto;
+  }
+  > * + * {
+    margin-left: -1px;
+  }
+  > :focus-within {
+    z-index: 2;
+  }
+  > :not(:first-child) .sami-field__control,
+  > :not(:first-child) .sami-btn,
+  > :not(:first-child).sami-input-group__text {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  > :not(:last-child) .sami-field__control,
+  > :not(:last-child) .sami-btn,
+  > :not(:last-child).sami-input-group__text {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+}
+
+.sami-input-group__text {
+  @include sami-type(var(--sami-text-sm));
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--sami-control-md);
+  padding: 0 var(--sami-space-3);
+  border: 1px solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface-2);
+  color: var(--sami-muted);
+  white-space: nowrap;
+}

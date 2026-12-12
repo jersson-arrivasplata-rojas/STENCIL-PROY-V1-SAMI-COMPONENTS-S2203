@@ -2,7 +2,8 @@ sami-button-group {
   display: inline-flex;
   align-items: stretch;
   vertical-align: middle;
-  isolation: isolate;
+  /* Sin isolation: crearía un contexto de apilamiento que deja el menú del
+     botón dividido por debajo de los elementos que vienen después */
 }
 
 sami-button-group[orientation="vertical"] {

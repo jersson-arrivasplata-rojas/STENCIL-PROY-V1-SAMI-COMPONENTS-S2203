@@ -1,0 +1,111 @@
+sami-nav-overflow {
+  display: block;
+  min-width: 0;
+}
+
+.sami-navo {
+  @include sami-type(var(--sami-text-sm), 500);
+  position: relative;
+  min-width: 0;
+}
+.sami-navo--underline {
+  border-bottom: 1px solid var(--sami-line);
+}
+
+.sami-navo__list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: nowrap;
+}
+.sami-navo__item {
+  flex-shrink: 0;
+}
+
+.sami-navo__measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+  height: 0;
+  overflow: hidden;
+}
+
+.sami-navo__link {
+  @include sami-focus-ring(-2px);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 var(--sami-space-3);
+  border: 0;
+  background: transparent;
+  color: var(--sami-muted);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: var(--sami-radius-sm);
+  transition: color var(--sami-duration-1) ease, background-color var(--sami-duration-1) ease;
+  @media (hover: hover) {
+    &:hover {
+      color: var(--sami-ink);
+    }
+  }
+}
+
+.sami-navo--underline .sami-navo__link {
+  border-radius: 0;
+  &.is-current {
+    color: var(--sami-ink);
+    &::after {
+      content: "";
+      position: absolute;
+      right: var(--sami-space-3);
+      bottom: -1px;
+      left: var(--sami-space-3);
+      height: 2px;
+      border-radius: 2px 2px 0 0;
+      background: var(--sami-accent);
+    }
+  }
+}
+
+.sami-navo--pill .sami-navo__link {
+  height: 32px;
+  border-radius: var(--sami-radius-full);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--sami-surface-3);
+    }
+  }
+  &.is-current {
+    background: var(--sami-ink);
+    color: var(--sami-surface);
+  }
+}
+
+.sami-navo__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: var(--sami-radius-full);
+  background: var(--sami-accent-soft);
+  color: var(--sami-accent-text);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sami-navo__count--muted {
+  background: var(--sami-surface-3);
+  color: var(--sami-ink-2);
+}

@@ -3,7 +3,7 @@ import { uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { htmlText, safeHref, sanitizeHtml } from '../../../utils/sanitize';
 
-type Tool = 'bold' | 'italic' | 'underline' | 'strike' | 'heading' | 'bulletList' | 'numberedList' | 'quote' | 'link' | 'clear' | 'undo' | 'redo' | '|';
+type Tool = 'bold' | 'italic' | 'underline' | 'strike' | 'heading' | 'bulletList' | 'numberedList' | 'quote' | 'code' | 'codeBlock' | 'hr' | 'link' | 'clear' | 'undo' | 'redo' | '|';
 
 const TOOLS: Record<Exclude<Tool, '|'>, { icon: string; label: string; key?: string; toggle?: boolean }> = {
   bold: { icon: 'bold', label: 'bold', key: 'B', toggle: true },
@@ -14,21 +14,37 @@ const TOOLS: Record<Exclude<Tool, '|'>, { icon: string; label: string; key?: str
   bulletList: { icon: 'list', label: 'bulletList', toggle: true },
   numberedList: { icon: 'list-ordered', label: 'numberedList', toggle: true },
   quote: { icon: 'quote', label: 'quote', toggle: true },
+  code: { icon: 'code', label: 'inlineCode', key: 'E', toggle: true },
+  codeBlock: { icon: 'square-code', label: 'codeBlock', toggle: true },
+  hr: { icon: 'separator', label: 'divider' },
   link: { icon: 'link', label: 'link', key: 'K', toggle: true },
   clear: { icon: 'remove-formatting', label: 'clearFormat' },
   undo: { icon: 'undo', label: 'undo', key: 'Z' },
   redo: { icon: 'redo', label: 'redo', key: 'Y' },
 };
 
-const DEFAULT_TOOLBAR = 'bold italic underline strike | heading bulletList numberedList quote | link clear | undo redo';
+const DEFAULT_TOOLBAR = 'bold italic underline strike code | heading bulletList numberedList quote codeBlock hr | link clear | undo redo';
+
+/** Atajos tipo Markdown al principio de una línea (seguidos de espacio). */
+const MD_BLOCKS: Record<string, [string, string?]> = {
+  '#': ['formatBlock', '<h2>'],
+  '##': ['formatBlock', '<h2>'],
+  '###': ['formatBlock', '<h3>'],
+  '>': ['formatBlock', '<blockquote>'],
+  '-': ['insertUnorderedList'],
+  '*': ['insertUnorderedList'],
+  '1.': ['insertOrderedList'],
+};
 
 /**
  * Editor de texto enriquecido ligero: negrita, cursiva, subrayado, tachado,
  * título, listas, cita y enlaces. El valor es HTML saneado (solo etiquetas
  * básicas, sin estilos ni scripts), también al pegar desde Word o la web.
  *
- * Teclado: Ctrl/⌘ + B, I, U, K (enlace), Z, Y. En la barra, ← → recorren
- * los botones y Tab vuelve al texto.
+ * Teclado: Ctrl/⌘ + B, I, U, E (código), K (enlace), Z, Y. En la barra, ← →
+ * recorren los botones y Tab vuelve al texto. Atajos Markdown al empezar una
+ * línea: `# ` título, `- ` o `* ` lista, `1. ` lista numerada, `> ` cita,
+ * ` ``` ` + Intro bloque de código y `---` + Intro separador.
  */
 @Component({
   tag: 'sami-rich-text',
@@ -73,6 +89,15 @@ export class RichText {
   /** Deshabilitado. */
   @Prop() disabled: boolean = false;
 
+  /** Solo lectura: muestra el contenido con formato, sin barra ni edición. */
+  @Prop() readonly: boolean = false;
+
+  /** Muestra el número de palabras en el pie. */
+  @Prop() wordCount: boolean = false;
+
+  /** Atajos Markdown al principio de línea (`# `, `- `, `1. `, `> `…). */
+  @Prop() markdownShortcuts: boolean = true;
+
   /** En cada cambio; detalle: HTML saneado. */
   @Event() samiInput: EventEmitter<string>;
 
@@ -84,6 +109,7 @@ export class RichText {
   @State() linkUrl = '';
   @State() linkError = false;
   @State() chars = 0;
+  @State() words = 0;
   @State() empty = true;
   @State() toolIndex = 0;
 
@@ -126,6 +152,8 @@ export class RichText {
   private updateCounts(html: string) {
     const text = htmlText(html);
     this.chars = text.length;
+    const w = text.trim().match(/\S+/g);
+    this.words = w ? w.length : 0;
     this.empty = !html;
   }
 
@@ -159,6 +187,8 @@ export class RichText {
       bulletList: this.state('insertUnorderedList'),
       numberedList: this.state('insertOrderedList'),
       quote: block === 'blockquote' || !!(anchor && anchor.closest && anchor.closest('blockquote')),
+      code: !!(anchor && anchor.closest && anchor.closest('code')) && !(anchor && anchor.closest && anchor.closest('pre')),
+      codeBlock: block === 'pre' || !!(anchor && anchor.closest && anchor.closest('pre')),
       link: !!(anchor && anchor.closest && anchor.closest('a')),
     };
   };
@@ -188,8 +218,80 @@ export class RichText {
     this.samiInput.emit(html);
   }
 
+  /** Código en línea: envuelve la selección en <code> o lo quita si ya lo está. */
+  private toggleCode() {
+    const sel = document.getSelection();
+    if (!sel || !sel.rangeCount) return;
+    const node = sel.anchorNode;
+    const el = node && (node.nodeType === 1 ? (node as Element) : node.parentElement);
+    const code = el && el.closest ? (el.closest('code') as HTMLElement | null) : null;
+    if (code && this.inEditor(code)) {
+      const text = document.createTextNode(code.textContent || '');
+      code.parentNode?.replaceChild(text, code);
+      const r = document.createRange();
+      r.selectNodeContents(text);
+      sel.removeAllRanges();
+      sel.addRange(r);
+      return;
+    }
+    if (sel.isCollapsed) return;
+    this.exec('insertHTML', `<code>${escapeHtml(sel.toString())}</code>&#8203;`);
+  }
+
+  /** Bloque actual (hijo directo del editor) que contiene el cursor. */
+  private currentBlock(): HTMLElement | null {
+    const sel = document.getSelection();
+    if (!sel || !sel.rangeCount || !this.editorEl) return null;
+    let n: Node | null = sel.anchorNode;
+    while (n && n.parentNode !== this.editorEl) n = n.parentNode;
+    return n && n.nodeType === 1 ? (n as HTMLElement) : null;
+  }
+
+  /** Vacía el bloque y deja el cursor dentro, para aplicar un formato de bloque. */
+  private resetBlock(block: HTMLElement) {
+    block.innerHTML = '<br>';
+    const r = document.createRange();
+    r.setStart(block, 0);
+    r.collapse(true);
+    const sel = document.getSelection();
+    sel?.removeAllRanges();
+    sel?.addRange(r);
+  }
+
+  /** Atajos Markdown: devuelve true si se aplicó alguno. */
+  private markdown(ev: KeyboardEvent): boolean {
+    if (!this.markdownShortcuts || ev.ctrlKey || ev.metaKey || ev.altKey) return false;
+    if (ev.key !== ' ' && ev.key !== 'Enter') return false;
+    const sel = document.getSelection();
+    if (!sel || !sel.isCollapsed) return false;
+    const block = this.currentBlock();
+    if (!block || !/^(P|DIV)$/.test(block.nodeName)) return false;
+    const text = (block.textContent || '').replace(/\u00a0/g, ' ').trim();
+    if (ev.key === ' ' && MD_BLOCKS[text]) {
+      ev.preventDefault();
+      const [cmd, arg] = MD_BLOCKS[text];
+      this.resetBlock(block);
+      this.exec(cmd, arg);
+      if (text === '###') this.exec('formatBlock', '<h3>');
+      return true;
+    }
+    if (ev.key === 'Enter' && (text === '---' || text === '***')) {
+      ev.preventDefault();
+      this.resetBlock(block);
+      this.exec('insertHorizontalRule');
+      return true;
+    }
+    if (ev.key === 'Enter' && text === '```') {
+      ev.preventDefault();
+      this.resetBlock(block);
+      this.exec('formatBlock', '<pre>');
+      return true;
+    }
+    return false;
+  }
+
   private run(tool: Exclude<Tool, '|'>) {
-    if (this.disabled) return;
+    if (this.disabled || this.readonly) return;
     this.editorEl?.focus();
     switch (tool) {
       case 'bold':
@@ -209,6 +311,15 @@ export class RichText {
         break;
       case 'quote':
         this.exec('formatBlock', this.active.quote ? '<p>' : '<blockquote>');
+        break;
+      case 'code':
+        this.toggleCode();
+        break;
+      case 'codeBlock':
+        this.exec('formatBlock', this.active.codeBlock ? '<p>' : '<pre>');
+        break;
+      case 'hr':
+        this.exec('insertHorizontalRule');
         break;
       case 'bulletList':
         this.exec('insertUnorderedList');
@@ -286,12 +397,20 @@ export class RichText {
   };
 
   private onEditorKey = (ev: KeyboardEvent) => {
+    if (this.markdown(ev)) {
+      this.onSelection();
+      this.emitInput();
+      return;
+    }
     const mod = ev.ctrlKey || ev.metaKey;
     if (!mod || ev.altKey) return;
     const k = ev.key.toLowerCase();
     if (k === 'k') {
       ev.preventDefault();
       this.run('link');
+    } else if (k === 'e') {
+      ev.preventDefault();
+      this.run('code');
     } else if (k === 'b' || k === 'i' || k === 'u') {
       // Los navegadores ya lo aplican; solo se refresca el estado de la barra
       requestAnimationFrame(() => {
@@ -336,7 +455,7 @@ export class RichText {
 
     return (
       <Host>
-        <div class={{ 'sami-field': true, 'sami-rte': true, 'sami-field--invalid': !!this.error || over, 'sami-field--disabled': this.disabled }}>
+        <div class={{ 'sami-field': true, 'sami-rte': true, 'sami-rte--readonly': this.readonly, 'sami-field--invalid': !!this.error || over, 'sami-field--disabled': this.disabled }}>
           {this.label ? (
             <span id={labelId} class={{ 'sami-field__label': true, 'sami-visually-hidden': this.hideLabel }}>
               {this.label}
@@ -344,7 +463,7 @@ export class RichText {
             </span>
           ) : null}
           <div class="sami-rte__box">
-            <div key="toolbar" class="sami-rte__toolbar" role="toolbar" aria-label={t('formatting')} aria-controls={`${this.id}-editor`} onKeyDown={this.onToolbarKey}>
+            <div key="toolbar" class="sami-rte__toolbar" hidden={this.readonly} role="toolbar" aria-label={t('formatting')} aria-controls={`${this.id}-editor`} onKeyDown={this.onToolbarKey}>
               {this.tools().map(tool => {
                 if (tool === '|') return <span class="sami-rte__sep" aria-hidden="true"></span>;
                 const def = TOOLS[tool];
@@ -417,7 +536,7 @@ export class RichText {
               ref={el => (this.editorEl = el)}
               id={`${this.id}-editor`}
               class={{ 'sami-rte__editor': true, 'is-empty': this.empty }}
-              contentEditable={this.disabled ? 'false' : 'true'}
+              contentEditable={this.disabled || this.readonly ? 'false' : 'true'}
               role="textbox"
               aria-multiline="true"
               aria-labelledby={this.label ? labelId : undefined}
@@ -426,6 +545,7 @@ export class RichText {
               aria-invalid={this.error || over ? 'true' : undefined}
               aria-required={this.required ? 'true' : undefined}
               aria-disabled={this.disabled ? 'true' : undefined}
+              aria-readonly={this.readonly ? 'true' : undefined}
               data-placeholder={this.placeholder}
               style={{ minHeight: `calc(${Math.max(2, this.rows)} * 1.6em + 24px)` }}
               onInput={() => this.emitInput()}
@@ -441,7 +561,7 @@ export class RichText {
             ></div>
           </div>
           {this.name ? <input type="hidden" name={this.name} value={this.value} /> : null}
-          {this.hint || this.maxlength ? (
+          {this.hint || this.maxlength || this.wordCount ? (
             <div class="sami-rte__foot">
               {this.hint ? (
                 <p class="sami-field__hint" id={hintId}>
@@ -450,9 +570,9 @@ export class RichText {
               ) : (
                 <span></span>
               )}
-              {this.maxlength ? (
+              {this.maxlength || this.wordCount ? (
                 <span class={{ 'sami-rte__count': true, 'is-over': over }} id={countId}>
-                  {t('characters', { n: this.chars, max: this.maxlength })}
+                  {[this.wordCount ? t('wordsCount', { n: this.words }) : null, this.maxlength ? t('characters', { n: this.chars, max: this.maxlength }) : null].filter(Boolean).join(' · ')}
                 </span>
               ) : null}
             </div>

@@ -5,7 +5,7 @@ import { ValueAccessor } from './value-accessor';
 
 @Directive({
   /* tslint:disable-next-line:directive-selector */
-  selector: 'sami-text-field, sami-textarea, sami-otp-input',
+  selector: 'sami-text-field, sami-textarea, sami-rich-text, sami-password-field, sami-otp-input',
   host: {
     '(samiInput)': 'handleChangeEvent($event.target.value)',
     '(samiInput)': 'handleChangeEvent($event.target.value)'

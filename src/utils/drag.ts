@@ -8,7 +8,11 @@
  * el componente actualice sus datos y vuelva a renderizar.
  *
  * En táctil, fuera del asa (`[data-drag-handle]`), el arrastre empieza con una
- * pulsación larga: un deslizamiento normal sigue desplazando la página.
+ * pulsación larga: un deslizamiento normal sigue desplazando la página. Mientras
+ * se mantiene, un anillo se completa (`.is-pressing`, duración en `--sami-press-ms`).
+ *
+ * Cerca de los bordes de la ventana, de `[data-drag-scroll]` o de un contenedor
+ * con scroll propio, la vista se desplaza sola (más rápido cuanto más cerca).
  */
 export interface DropTarget {
   container: HTMLElement;
@@ -25,6 +29,8 @@ export interface DragOptions {
   onDrop: (target: DropTarget) => void;
   onStart?: () => void;
   onEnd?: () => void;
+  /** Pulsación larga en táctil antes de levantar el elemento (ms, por defecto 300). */
+  longPress?: number;
 }
 
 const THRESHOLD = 5;
@@ -53,6 +59,8 @@ export function beginPointerDrag(ev: PointerEvent, opts: DragOptions) {
   let armed = ev.pointerType !== 'touch' || onHandle;
   let longPressed = false;
   let pressTimer: any = 0;
+  let scrollRaf = 0;
+  const pressMs = Math.max(120, Math.min(1500, opts.longPress === undefined || opts.longPress === null ? LONG_PRESS : Number(opts.longPress) || LONG_PRESS));
 
   const clearMarks = () => {
     if (marked) marked.removeAttribute('data-drop');
@@ -80,6 +88,7 @@ export function beginPointerDrag(ev: PointerEvent, opts: DragOptions) {
     opts.item.classList.add('is-drag-source');
     document.documentElement.classList.add('sami-dragging');
     opts.onStart && opts.onStart();
+    if (typeof requestAnimationFrame !== 'undefined') scrollRaf = requestAnimationFrame(autoScroll);
   };
 
   const locate = (x: number, y: number): DropTarget | null => {
@@ -130,16 +139,55 @@ export function beginPointerDrag(ev: PointerEvent, opts: DragOptions) {
       marked = items[items.length - 1];
       marked.setAttribute('data-drop', 'after');
     }
-    // Desplazamiento automático cerca de los bordes
-    const edge = 48;
-    if (lastY < edge) window.scrollBy(0, -12);
-    else if (lastY > window.innerHeight - edge) window.scrollBy(0, 12);
-    const scroller = target.container.closest('[data-drag-scroll]') as HTMLElement | null;
-    if (scroller) {
-      const r = scroller.getBoundingClientRect();
-      if (lastX < r.left + edge) scroller.scrollLeft -= 14;
-      else if (lastX > r.right - edge) scroller.scrollLeft += 14;
+  };
+
+  /** Contenedores que pueden desplazarse bajo el puntero (del más cercano al documento). */
+  const scrollers = (): HTMLElement[] => {
+    const out: HTMLElement[] = [];
+    const from = target ? target.container : null;
+    let el: HTMLElement | null = from;
+    while (el && el !== document.body && el !== document.documentElement) {
+      const cs = getComputedStyle(el);
+      const sx = /(auto|scroll)/.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 1;
+      const sy = /(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1;
+      if (sx || sy || el.hasAttribute('data-drag-scroll')) out.push(el);
+      el = el.parentElement;
     }
+    return out;
+  };
+
+  /** Velocidad (px por cuadro) según la cercanía al borde: 0 fuera de la franja, hasta 18 en el borde. */
+  const speed = (dist: number, edge: number) => (dist >= edge ? 0 : Math.ceil(18 * (1 - Math.max(0, dist) / edge)));
+
+  /** Desplazamiento automático continuo mientras el elemento esté levantado. */
+  const autoScroll = () => {
+    scrollRaf = 0;
+    if (!ghost) return;
+    const edge = 56;
+    let moved = false;
+    scrollers().forEach(sc => {
+      const r = sc.getBoundingClientRect();
+      const e = Math.min(edge, r.width / 4, r.height / 4);
+      const dx = speed(lastX - r.left, e) ? -speed(lastX - r.left, e) : speed(r.right - lastX, e);
+      const dy = speed(lastY - r.top, e) ? -speed(lastY - r.top, e) : speed(r.bottom - lastY, e);
+      if (lastY < r.top || lastY > r.bottom || lastX < r.left || lastX > r.right) return;
+      const bx = sc.scrollLeft;
+      const by = sc.scrollTop;
+      if (dx) sc.scrollLeft += dx;
+      if (dy) sc.scrollTop += dy;
+      if (sc.scrollLeft !== bx || sc.scrollTop !== by) moved = true;
+    });
+    const wy = lastY < edge ? -speed(lastY, edge) : speed(window.innerHeight - lastY, edge);
+    const wx = lastX < edge ? -speed(lastX, edge) : speed(window.innerWidth - lastX, edge);
+    if (wy || wx) {
+      const bx = window.scrollX;
+      const by = window.scrollY;
+      window.scrollBy(wx, wy);
+      if (window.scrollX !== bx || window.scrollY !== by) moved = true;
+    }
+    // Lo que hay bajo el puntero cambió: recalcular el punto de inserción
+    if (moved && !raf) raf = requestAnimationFrame(paint);
+    scrollRaf = requestAnimationFrame(autoScroll);
   };
 
   const move = (e: PointerEvent) => {
@@ -161,6 +209,9 @@ export function beginPointerDrag(ev: PointerEvent, opts: DragOptions) {
   const finish = (drop: boolean) => {
     clearTimeout(pressTimer);
     opts.item.classList.remove('is-pressing');
+    opts.item.style.removeProperty('--sami-press-ms');
+    if (scrollRaf) cancelAnimationFrame(scrollRaf);
+    scrollRaf = 0;
     document.removeEventListener('touchmove', blockScroll);
     document.removeEventListener('contextmenu', blockMenu, true);
     document.removeEventListener('pointermove', move);
@@ -216,11 +267,13 @@ export function beginPointerDrag(ev: PointerEvent, opts: DragOptions) {
   };
 
   if (!armed) {
+    opts.item.style.setProperty('--sami-press-ms', `${pressMs}ms`);
     opts.item.classList.add('is-pressing');
     pressTimer = setTimeout(() => {
       armed = true;
       longPressed = true;
       opts.item.classList.remove('is-pressing');
+      opts.item.style.removeProperty('--sami-press-ms');
       start();
       if (navigator.vibrate) {
         try {
@@ -230,7 +283,7 @@ export function beginPointerDrag(ev: PointerEvent, opts: DragOptions) {
         }
       }
       if (!raf) raf = requestAnimationFrame(paint);
-    }, LONG_PRESS);
+    }, pressMs);
   }
   document.addEventListener('touchmove', blockScroll, { passive: false } as any);
   document.addEventListener('contextmenu', blockMenu, true);

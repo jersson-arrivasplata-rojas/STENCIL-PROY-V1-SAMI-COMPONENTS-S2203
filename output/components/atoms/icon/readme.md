@@ -43,10 +43,15 @@ Icono de interfaz.
  - [sami-bottom-nav](../../organims/bottom-nav)
  - [sami-breadcrumbs](../../molecules/breadcrumbs)
  - [sami-button](../button)
+ - [sami-calendar](../../organims/calendar)
+ - [sami-carousel](../../organims/carousel)
  - [sami-chat](../../organims/chat)
  - [sami-checkbox](../fields/checkbox)
  - [sami-chip-group](../../molecules/chip-group)
  - [sami-chips-input](../../molecules/chips-input)
+ - [sami-close-button](../close-button)
+ - [sami-collapse](../../molecules/collapse)
+ - [sami-color-picker](../fields/color-picker)
  - [sami-combobox](../fields/combobox)
  - [sami-command-palette](../../organims/command-palette)
  - [sami-data-table](../../organims/data-table)
@@ -55,11 +60,18 @@ Icono de interfaz.
  - [sami-file-upload](../../molecules/file-upload)
  - [sami-kanban](../../organims/kanban)
  - [sami-lightbox](../../organims/lightbox)
+ - [sami-list-group](../../molecules/list-group)
+ - [sami-map](../../organims/map)
  - [sami-menu-item](../../molecules/menu-item)
+ - [sami-modal](../../molecules/modal)
  - [sami-nav](../../organims/nav)
+ - [sami-nav-overflow](../../molecules/nav-overflow)
+ - [sami-navbar](../../organims/navbar)
  - [sami-otp-input](../fields/otp-input)
  - [sami-pagination](../../molecules/pagination)
+ - [sami-password-field](../fields/password-field)
  - [sami-radio-group](../fields/radio-group)
+ - [sami-rich-text](../../organims/rich-text)
  - [sami-segmented](../../molecules/segmented)
  - [sami-select](../fields/select)
  - [sami-sortable](../../molecules/sortable)
@@ -68,9 +80,12 @@ Icono de interfaz.
  - [sami-tabs](../../molecules/tabs-nav)
  - [sami-text-field](../fields/text-field)
  - [sami-textarea](../fields/textarea)
+ - [sami-time-picker](../fields/time-picker)
  - [sami-timeline](../../molecules/timeline)
  - [sami-toaster](../../molecules/toaster)
+ - [sami-toggle-button](../toggle-button)
  - [sami-topbar](../../organims/topbar)
+ - [sami-tree](../../molecules/tree)
 
 ### Graph
 ```mermaid
@@ -81,10 +96,15 @@ graph TD;
   sami-bottom-nav --> sami-icon
   sami-breadcrumbs --> sami-icon
   sami-button --> sami-icon
+  sami-calendar --> sami-icon
+  sami-carousel --> sami-icon
   sami-chat --> sami-icon
   sami-checkbox --> sami-icon
   sami-chip-group --> sami-icon
   sami-chips-input --> sami-icon
+  sami-close-button --> sami-icon
+  sami-collapse --> sami-icon
+  sami-color-picker --> sami-icon
   sami-combobox --> sami-icon
   sami-command-palette --> sami-icon
   sami-data-table --> sami-icon
@@ -93,11 +113,18 @@ graph TD;
   sami-file-upload --> sami-icon
   sami-kanban --> sami-icon
   sami-lightbox --> sami-icon
+  sami-list-group --> sami-icon
+  sami-map --> sami-icon
   sami-menu-item --> sami-icon
+  sami-modal --> sami-icon
   sami-nav --> sami-icon
+  sami-nav-overflow --> sami-icon
+  sami-navbar --> sami-icon
   sami-otp-input --> sami-icon
   sami-pagination --> sami-icon
+  sami-password-field --> sami-icon
   sami-radio-group --> sami-icon
+  sami-rich-text --> sami-icon
   sami-segmented --> sami-icon
   sami-select --> sami-icon
   sami-sortable --> sami-icon
@@ -106,9 +133,12 @@ graph TD;
   sami-tabs --> sami-icon
   sami-text-field --> sami-icon
   sami-textarea --> sami-icon
+  sami-time-picker --> sami-icon
   sami-timeline --> sami-icon
   sami-toaster --> sami-icon
+  sami-toggle-button --> sami-icon
   sami-topbar --> sami-icon
+  sami-tree --> sami-icon
   style sami-icon fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

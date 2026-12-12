@@ -1,5 +1,5 @@
 import { Component, Event, EventEmitter, h, Host, Prop, State, Watch } from '@stencil/core';
-import { normalizeHex, readableInk } from '../../../../utils/color';
+import { contrastRatio, hexToHsv, Hsv, hsvToHex, normalizeHex, readableInk } from '../../../../utils/color';
 import { parseJson, uniqueId } from '../../../../utils/format';
 import { t } from '../../../../utils/i18n';
 
@@ -22,8 +22,10 @@ const DEFAULT_SWATCHES: ColorSwatch[] = [
 ];
 
 /**
- * Selector de color: muestras predefinidas (grupo de radios), un color
- * personalizado con el selector del sistema y un campo hexadecimal.
+ * Selector de color: muestras predefinidas (grupo de radios), un panel de
+ * color propio (área de saturación y brillo + tono, ambos con teclado),
+ * cuentagotas donde el navegador lo permite, campo hexadecimal y, si se pide,
+ * el contraste WCAG del color con texto blanco y oscuro.
  * El valor siempre es `#rrggbb` en minúsculas.
  */
 @Component({
@@ -58,11 +60,20 @@ export class ColorPicker {
   /** Deshabilitado. */
   @Prop() disabled: boolean = false;
 
+  /** Muestra el contraste del color con texto blanco y oscuro (AA/AAA). Útil para colores de marca y etiquetas. */
+  @Prop() showContrast: boolean = false;
+
   /** Se emite al cambiar; detalle `#rrggbb`. */
   @Event() samiChange: EventEmitter<string>;
 
   @State() text = '';
   @State() invalid = false;
+  @State() panelOpen = false;
+  @State() hsv: Hsv = { h: 220, s: 0.8, v: 0.9 };
+
+  private areaEl?: HTMLElement;
+  private dragging = false;
+  private valueAtDrag = '';
 
   private id = uniqueId('sami-color');
 
@@ -91,6 +102,106 @@ export class ColorPicker {
       this.value = hex;
       this.samiChange.emit(hex);
     }
+  }
+
+  /** Cambia el valor sin emitir (durante el arrastre). */
+  private preview(hex: string) {
+    this.text = hex;
+    this.value = hex;
+  }
+
+  private fromHsv(next: Hsv, emit: boolean) {
+    this.hsv = next;
+    const hex = hsvToHex(next);
+    if (emit) this.set(hex);
+    else this.preview(hex);
+  }
+
+  private togglePanel() {
+    if (this.disabled) return;
+    this.panelOpen = !this.panelOpen;
+    if (this.panelOpen) {
+      const cur = normalizeHex(this.value);
+      if (cur) this.hsv = hexToHsv(cur);
+      requestAnimationFrame(() => this.areaEl?.focus());
+    }
+  }
+
+  private areaPoint(ev: PointerEvent, emit: boolean) {
+    const r = this.areaEl!.getBoundingClientRect();
+    const s = Math.max(0, Math.min(1, (ev.clientX - r.left) / (r.width || 1)));
+    const v = Math.max(0, Math.min(1, 1 - (ev.clientY - r.top) / (r.height || 1)));
+    this.fromHsv({ ...this.hsv, s, v }, emit);
+  }
+
+  private onAreaDown = (ev: PointerEvent) => {
+    if (this.disabled) return;
+    this.dragging = true;
+    this.valueAtDrag = this.value;
+    this.areaEl?.setPointerCapture?.(ev.pointerId);
+    this.areaPoint(ev, false);
+  };
+
+  private onAreaMove = (ev: PointerEvent) => {
+    if (this.dragging) this.areaPoint(ev, false);
+  };
+
+  private onAreaUp = () => {
+    if (!this.dragging) return;
+    this.dragging = false;
+    if (this.value !== this.valueAtDrag) this.samiChange.emit(this.value);
+  };
+
+  private onAreaKey = (ev: KeyboardEvent) => {
+    const step = ev.shiftKey ? 0.1 : 0.02;
+    const { s, v } = this.hsv;
+    const map: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
+    let next: [number, number] | null = map[ev.key] ? [s + map[ev.key][0], v + map[ev.key][1]] : null;
+    if (ev.key === 'Home') next = [0, v];
+    if (ev.key === 'End') next = [1, v];
+    if (ev.key === 'PageUp') next = [s, 1];
+    if (ev.key === 'PageDown') next = [s, 0];
+    if (!next) return;
+    ev.preventDefault();
+    this.fromHsv({ ...this.hsv, s: Math.max(0, Math.min(1, next[0])), v: Math.max(0, Math.min(1, next[1])) }, true);
+  };
+
+  private eyedropper = async () => {
+    try {
+      const res = await new (window as any).EyeDropper().open();
+      if (res && res.sRGBHex) {
+        this.set(res.sRGBHex);
+        this.hsv = hexToHsv(normalizeHex(res.sRGBHex) || '#000000');
+      }
+    } catch (e) {
+      /* cancelado */
+    }
+  };
+
+  private renderContrast(hex: string) {
+    const rows = [
+      { ink: '#ffffff', label: t('onWhiteText') },
+      { ink: '#111827', label: t('onDarkText') },
+    ];
+    return (
+      <ul class="sami-color__contrast" aria-label={t('contrast')}>
+        {rows.map(r => {
+          const ratio = contrastRatio(hex, r.ink);
+          const grade = ratio >= 7 ? 'AAA' : ratio >= 4.5 ? 'AA' : ratio >= 3 ? t('largeOnly') : t('fails');
+          const ok = ratio >= 4.5;
+          return (
+            <li>
+              <span class="sami-color__sample" style={{ background: hex, color: r.ink }} aria-hidden="true">
+                Aa
+              </span>
+              <span>{r.label}</span>
+              <span class="sami-color__ratio">{`${ratio.toFixed(1).replace('.', ',')}:1`}</span>
+              <span class={{ 'sami-color__grade': true, 'is-ok': ok }}>{grade}</span>
+            </li>
+          );
+        })}
+      </ul>
+    );
   }
 
   private commitText() {
@@ -128,18 +239,62 @@ export class ColorPicker {
               );
             })}
             {this.allowCustom ? (
-              <label
+              <button
+                type="button"
                 class={{ 'sami-color__swatch': true, 'sami-color__custom': true, 'is-on': isCustom }}
                 style={isCustom ? { '--sami-swatch': current, color: readableInk(current) } : undefined}
                 title={t('customColor')}
+                aria-label={isCustom ? `${t('customColor')} (${current})` : t('customColor')}
+                aria-expanded={this.panelOpen ? 'true' : 'false'}
+                aria-controls={`${this.id}-panel`}
+                onClick={() => this.togglePanel()}
               >
-                <input class="sami-color__native" type="color" value={current || '#000000'} aria-label={t('customColor')} onInput={(ev: Event) => this.set((ev.target as HTMLInputElement).value)} />
                 <span class="sami-color__mark">
-                  <sami-icon name={isCustom ? 'check' : 'plus'} size={16} strokeWidth={isCustom ? 3 : 2}></sami-icon>
+                  <sami-icon name={isCustom ? 'check' : this.panelOpen ? 'chevron-up' : 'plus'} size={16} strokeWidth={isCustom ? 3 : 2}></sami-icon>
                 </span>
-              </label>
+              </button>
             ) : null}
           </div>
+          {this.allowCustom && this.panelOpen ? (
+            <div class="sami-color__panel" id={`${this.id}-panel`}>
+              <div
+                class="sami-color__area"
+                ref={el => (this.areaEl = el)}
+                tabIndex={0}
+                role="slider"
+                aria-label={t('saturationBrightness')}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(this.hsv.s * 100)}
+                aria-valuetext={t('svValue', { s: Math.round(this.hsv.s * 100), v: Math.round(this.hsv.v * 100) })}
+                style={{ '--sami-hue': `hsl(${Math.round(this.hsv.h)}, 100%, 50%)` }}
+                onPointerDown={this.onAreaDown}
+                onPointerMove={this.onAreaMove}
+                onPointerUp={this.onAreaUp}
+                onPointerCancel={this.onAreaUp}
+                onKeyDown={this.onAreaKey}
+              >
+                <span class="sami-color__thumb" style={{ left: `${this.hsv.s * 100}%`, top: `${(1 - this.hsv.v) * 100}%`, background: hsvToHex(this.hsv) }} aria-hidden="true"></span>
+              </div>
+              <div class="sami-color__hue-row">
+                <input
+                  class="sami-color__hue"
+                  type="range"
+                  min="0"
+                  max="359"
+                  step="1"
+                  value={String(Math.round(this.hsv.h))}
+                  aria-label={t('hue')}
+                  aria-valuetext={`${Math.round(this.hsv.h)}°`}
+                  onInput={(ev: Event) => this.fromHsv({ ...this.hsv, h: Number((ev.target as HTMLInputElement).value) }, false)}
+                  onChange={(ev: Event) => this.fromHsv({ ...this.hsv, h: Number((ev.target as HTMLInputElement).value) }, true)}
+                />
+                {typeof window !== 'undefined' && 'EyeDropper' in window ? (
+                  <sami-button size="sm" variant="ghost" iconOnly icon="pipette" label={t('eyedropper')} onClick={this.eyedropper}></sami-button>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
           {this.showInput ? (
             <div class="sami-color__row">
               <span class="sami-color__preview" style={{ background: current || 'transparent' }} aria-hidden="true"></span>
@@ -169,6 +324,7 @@ export class ColorPicker {
               </div>
             </div>
           ) : null}
+          {this.showContrast && current ? this.renderContrast(current) : null}
           {this.name ? <input type="hidden" name={this.name} value={current || ''} /> : null}
           {this.hint ? (
             <p class="sami-field__hint" id={hintId}>

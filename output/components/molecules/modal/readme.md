@@ -13,21 +13,26 @@ protegido (crear, programar, compartir); lo demás va en línea.
 
 ## Properties
 
-| Property      | Attribute     | Description                                                              | Type                                           | Default     |
-| ------------- | ------------- | ------------------------------------------------------------------------ | ---------------------------------------------- | ----------- |
-| `description` | `description` | Descripción bajo el título.                                              | `string`                                       | `undefined` |
-| `heading`     | `heading`     | Título del diálogo (nombre accesible).                                   | `string`                                       | `''`        |
-| `open`        | `open`        | Abierto/cerrado.                                                         | `boolean`                                      | `false`     |
-| `persistent`  | `persistent`  | Si true, el clic en el fondo no cierra (formularios largos con cambios). | `boolean`                                      | `false`     |
-| `size`        | `size`        | Ancho: sm 420px, md 560px, lg 760px.                                     | `"fullscreen" \| "lg" \| "md" \| "sm" \| "xl"` | `'md'`      |
+| Property          | Attribute          | Description                                                                                                  | Type                                                    | Default     |
+| ----------------- | ------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- | ----------- |
+| `description`     | `description`      | Descripción bajo el título.                                                                                  | `string`                                                | `undefined` |
+| `fullscreenBelow` | `fullscreen-below` | Pantalla completa solo por debajo de este ancho (sm 640, md 768, lg 1024).                                   | `"lg" \| "md" \| "sm"`                                  | `undefined` |
+| `heading`         | `heading`          | Título del diálogo (nombre accesible).                                                                       | `string`                                                | `''`        |
+| `hideClose`       | `hide-close`       | Oculta la X (el diálogo debe ofrecer otra forma de cerrar en el pie).                                        | `boolean`                                               | `false`     |
+| `icon`            | `icon`             | Icono junto al título.                                                                                       | `string`                                                | `undefined` |
+| `open`            | `open`             | Abierto/cerrado.                                                                                             | `boolean`                                               | `false`     |
+| `persistent`      | `persistent`       | Si true, el clic en el fondo no cierra (formularios largos con cambios); el diálogo «rebota» para indicarlo. | `boolean`                                               | `false`     |
+| `size`            | `size`             | Ancho: sm 420px, md 560px, lg 760px, xl 1040px, 2xl 1320px o pantalla completa.                              | `"2xl" \| "fullscreen" \| "lg" \| "md" \| "sm" \| "xl"` | `'md'`      |
+| `tone`            | `tone`             | `danger` para confirmar acciones destructivas: icono de aviso y `role="alertdialog"`.                        | `"danger" \| "default" \| "warning"`                    | `'default'` |
 
 
 ## Events
 
-| Event       | Description                                         | Type                |
-| ----------- | --------------------------------------------------- | ------------------- |
-| `samiClose` | Se emite al cerrar (Esc, fondo, botón X o close()). | `CustomEvent<void>` |
-| `samiOpen`  | Se emite al abrir.                                  | `CustomEvent<void>` |
+| Event              | Description                                                                                                                                         | Type                                                    |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `samiClose`        | Se emite al cerrar (Esc, fondo, botón X o close()).                                                                                                 | `CustomEvent<void>`                                     |
+| `samiOpen`         | Se emite al abrir.                                                                                                                                  | `CustomEvent<void>`                                     |
+| `samiRequestClose` | Antes de cerrar por Esc, fondo o X; detalle: el motivo. Cancelable: con `preventDefault()` el diálogo sigue abierto (p. ej. «¿Descartar cambios?»). | `CustomEvent<"backdrop" \| "close-button" \| "escape">` |
 
 
 ## Methods
@@ -65,11 +70,13 @@ Type: `Promise<void>`
 
 ### Depends on
 
+- [sami-icon](../../atoms/icon)
 - [sami-button](../../atoms/button)
 
 ### Graph
 ```mermaid
 graph TD;
+  sami-modal --> sami-icon
   sami-modal --> sami-button
   sami-button --> sami-icon
   style sami-modal fill:#f9f,stroke:#333,stroke-width:4px

@@ -46,12 +46,14 @@ Estados: hover, active (scale .97), focus-visible, disabled y loading.
  - [sami-calendar](../../organims/calendar)
  - [sami-chart](../../organims/chart)
  - [sami-chat](../../organims/chat)
+ - [sami-color-picker](../fields/color-picker)
  - [sami-copy-button](../copy-button)
  - [sami-data-table](../../organims/data-table)
  - [sami-drawer](../../organims/drawer)
  - [sami-file-upload](../../molecules/file-upload)
  - [sami-modal](../../molecules/modal)
  - [sami-report-card](../../molecules/report-card)
+ - [sami-rich-text](../../organims/rich-text)
  - [sami-theme-toggle](../theme-toggle)
  - [sami-toaster](../../molecules/toaster)
  - [sami-topbar](../../organims/topbar)
@@ -68,12 +70,14 @@ graph TD;
   sami-calendar --> sami-button
   sami-chart --> sami-button
   sami-chat --> sami-button
+  sami-color-picker --> sami-button
   sami-copy-button --> sami-button
   sami-data-table --> sami-button
   sami-drawer --> sami-button
   sami-file-upload --> sami-button
   sami-modal --> sami-button
   sami-report-card --> sami-button
+  sami-rich-text --> sami-button
   sami-theme-toggle --> sami-button
   sami-toaster --> sami-button
   sami-topbar --> sami-button

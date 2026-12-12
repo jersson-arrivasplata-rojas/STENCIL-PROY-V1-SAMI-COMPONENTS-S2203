@@ -2,6 +2,9 @@ sami-rating {
   display: block;
   --sami-rating-color: var(--sami-warning-solid);
 }
+.sami-rating--heart {
+  --sami-rating-color: var(--sami-danger-solid);
+}
 
 sami-rating[readonly] {
   display: inline-block;
@@ -62,11 +65,44 @@ sami-rating[readonly] {
   cursor: inherit;
 }
 
-/* Foco: el contorno lo dibuja la estrella que sigue al radio */
-.sami-rating__input:focus-visible + .sami-rating__star {
+/* Zona de clic: la estrella entera o cada mitad (precision 0.5) */
+.sami-rating__hit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  cursor: inherit;
+}
+.sami-rating__hit--left {
+  width: 50%;
+}
+.sami-rating__hit--right {
+  left: 50%;
+  width: 50%;
+}
+
+/* Foco: el contorno lo dibuja la estrella */
+.sami-rating__option:has(.sami-rating__input:focus-visible) .sami-rating__star {
   outline: 2px solid var(--sami-focus);
   outline-offset: 3px;
   border-radius: 4px;
+}
+/* Respaldo sin :has() */
+.sami-rating__input:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--sami-focus);
+  outline-offset: 1px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border-radius: 4px;
+}
+@supports selector(:has(a)) {
+  .sami-rating__input:focus-visible {
+    outline: none;
+  }
 }
 
 .sami-rating__star {
@@ -152,5 +188,15 @@ sami-rating[readonly] {
   .sami-rating__empty path {
     fill: Canvas;
     stroke: CanvasText;
+  }
+}
+
+/* Nombre del nivel («Muy bueno») */
+.sami-rating__level {
+  min-width: 6ch;
+  color: var(--sami-ink-2);
+  font-weight: 500;
+  &.is-preview {
+    color: var(--sami-muted);
   }
 }

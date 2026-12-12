@@ -17,7 +17,7 @@ sami-avatar-group {
   position: relative;
   display: flex;
   & + & {
-    margin-left: var(--sami-avatar-overlap, -9px);
+    margin-left: var(--sami-avatar-overlap, -4px);
   }
   /* El que está bajo el ratón sube, para leer sus iniciales completas */
   &:hover {
@@ -29,7 +29,7 @@ sami-avatar-group {
    Va en el propio círculo (no en el <li>) para que siga su forma exacta. */
 .sami-avatar-group .sami-avatar,
 .sami-avatar-group__more {
-  box-shadow: 0 0 0 2px var(--sami-avatar-ring, var(--sami-surface));
+  box-shadow: 0 0 0 3px var(--sami-avatar-ring, var(--sami-surface));
 }
 
 .sami-avatar-group__more {

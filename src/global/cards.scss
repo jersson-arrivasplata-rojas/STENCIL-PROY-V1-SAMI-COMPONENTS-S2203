@@ -1,0 +1,323 @@
+/* ---------------------------------------------------------------
+   Tarjetas: la familia de .sami-panel (foundation.scss) para armar
+   tarjetas de contenido, métrica, perfil, precio o enlace.
+
+   <article class="sami-panel sami-panel--flush">
+     <img class="sami-panel__media" src="…" alt="">
+     <div class="sami-panel__body">…</div>
+     <div class="sami-panel__foot">…</div>
+   </article>
+   --------------------------------------------------------------- */
+
+/* Sin relleno: imagen a sangre y secciones con su propio relleno */
+.sami-panel--flush {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.sami-panel__media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--sami-surface-2);
+}
+.sami-panel__media--square {
+  aspect-ratio: 1;
+}
+
+.sami-panel__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sami-space-2);
+  min-width: 0;
+  padding: var(--sami-space-5);
+}
+.sami-panel__body > .sami-panel__actions {
+  margin-top: auto;
+  padding-top: var(--sami-space-2);
+}
+
+.sami-panel__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sami-space-3);
+  padding: var(--sami-space-3) var(--sami-space-5);
+  border-top: 1px solid var(--sami-line);
+  background: var(--sami-surface-2);
+  font-size: var(--sami-text-sm);
+  color: var(--sami-muted);
+}
+/* El pie de una tarjeta con relleno se pega a los bordes y baja hasta el final
+   aunque la tarjeta sea más alta (filas de una rejilla) */
+.sami-panel:not(.sami-panel--flush):has(> .sami-panel__foot) {
+  display: flex;
+  flex-direction: column;
+}
+.sami-panel:not(.sami-panel--flush) > .sami-panel__foot {
+  margin: auto calc(-1 * var(--sami-space-5)) calc(-1 * var(--sami-space-5));
+  border-radius: 0 0 calc(var(--sami-radius-lg) - 1px) calc(var(--sami-radius-lg) - 1px);
+}
+.sami-panel:not(.sami-panel--flush) > :not(.sami-panel__foot):nth-last-child(2) {
+  margin-bottom: var(--sami-space-5);
+}
+
+/* Listas a sangre dentro de una tarjeta: el texto se alinea con el resto */
+.sami-panel--flush > sami-list-group .sami-lg--flush .sami-lg__row {
+  padding-right: var(--sami-space-5);
+  padding-left: var(--sami-space-5);
+}
+.sami-panel__foot--end {
+  justify-content: flex-end;
+}
+
+.sami-panel__eyebrow {
+  margin: 0;
+  font-size: var(--sami-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sami-accent-text);
+}
+
+.sami-panel__text {
+  margin: 0;
+  font-size: var(--sami-text-sm);
+  line-height: var(--sami-leading);
+  color: var(--sami-ink-2);
+}
+
+.sami-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sami-space-2);
+}
+
+.sami-panel__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sami-space-1) var(--sami-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--sami-text-sm);
+  color: var(--sami-muted);
+
+  > li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+/* Cabecera separada con línea (tarjetas con lista o tabla dentro) */
+.sami-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sami-space-3);
+  padding: var(--sami-space-4) var(--sami-space-5);
+  border-bottom: 1px solid var(--sami-line);
+}
+
+/* Horizontal: imagen a la izquierda desde 640 px */
+.sami-panel--horizontal {
+  @include sami-media-up(640px) {
+    flex-direction: row;
+
+    > .sami-panel__media {
+      flex: 0 0 38%;
+      width: 38%;
+      height: auto;
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+  }
+}
+
+/* Imagen de fondo con el texto encima (velo para el contraste) */
+.sami-panel--overlay {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 240px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  color: #fff;
+
+  > .sami-panel__media {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.72) 100%);
+    pointer-events: none;
+  }
+  > .sami-panel__body {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+  }
+  .sami-panel__title,
+  .sami-panel__text,
+  .sami-panel__eyebrow {
+    color: #fff;
+  }
+  .sami-panel__text {
+    opacity: 0.9;
+  }
+}
+
+/* Toda la tarjeta es un enlace (con .sami-stretched-link en el título) */
+.sami-panel--interactive {
+  position: relative;
+  transition:
+    border-color var(--sami-duration-1) ease,
+    box-shadow var(--sami-duration-2) var(--sami-ease-out),
+    transform var(--sami-duration-2) var(--sami-ease-out);
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--sami-line-strong);
+      box-shadow: var(--sami-shadow-2);
+      transform: translateY(-2px);
+    }
+  }
+  &:focus-within {
+    border-color: var(--sami-accent);
+    box-shadow: 0 0 0 3px var(--sami-accent-soft);
+  }
+  .sami-stretched-link {
+    color: inherit;
+    text-decoration: none;
+    outline: none;
+  }
+  /* Botones o enlaces propios por encima del enlace que cubre la tarjeta */
+  .sami-panel__actions,
+  .sami-panel__foot {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* Variantes de superficie */
+.sami-panel--muted {
+  background: var(--sami-surface-2);
+}
+.sami-panel--elevated {
+  border-color: transparent;
+  box-shadow: var(--sami-shadow-2);
+}
+.sami-panel--dashed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sami-space-2);
+  border-style: dashed;
+  border-color: var(--sami-line-strong);
+  background: transparent;
+  text-align: center;
+  color: var(--sami-muted);
+}
+.sami-panel--selected {
+  border-color: var(--sami-accent);
+  box-shadow: 0 0 0 1px var(--sami-accent);
+}
+
+/* Acento de estado: franja superior (el estado también va en texto o icono) */
+.sami-panel--accent,
+.sami-panel--success,
+.sami-panel--warning,
+.sami-panel--danger,
+.sami-panel--info {
+  border-top-width: 3px;
+}
+.sami-panel--accent {
+  border-top-color: var(--sami-accent);
+}
+.sami-panel--success {
+  border-top-color: var(--sami-success-solid);
+}
+.sami-panel--warning {
+  border-top-color: var(--sami-warning-solid);
+}
+.sami-panel--danger {
+  border-top-color: var(--sami-danger-solid);
+}
+.sami-panel--info {
+  border-top-color: var(--sami-info-solid);
+}
+
+/* Cifra grande (precio, total) */
+.sami-panel__figure {
+  margin: 0;
+  font-size: var(--sami-text-3xl, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--sami-ink);
+
+  small {
+    margin-left: 4px;
+    font-size: var(--sami-text-sm);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--sami-muted);
+  }
+}
+
+/* Lista de ventajas con check */
+.sami-panel__checks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--sami-text-sm);
+  color: var(--sami-ink-2);
+
+  > li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sami-space-2);
+  }
+  sami-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--sami-success);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sami-panel--interactive,
+  .sami-panel--interactive:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-panel--selected,
+  .sami-panel--interactive:focus-within {
+    outline: 2px solid Highlight;
+  }
+  .sami-panel--overlay::after {
+    background: none;
+  }
+}

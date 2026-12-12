@@ -1,0 +1,58 @@
+sami-close-button {
+  display: inline-flex;
+}
+
+.sami-close {
+  @include sami-press;
+  @include sami-focus-ring;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sami-radius-sm);
+  background: transparent;
+  color: var(--sami-muted);
+  cursor: pointer;
+  transition: background-color var(--sami-duration-1) ease, color var(--sami-duration-1) ease;
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background: var(--sami-surface-3);
+      color: var(--sami-ink);
+    }
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+.sami-close--sm {
+  width: 24px;
+  height: 24px;
+  /* área táctil de 32px aunque el dibujo sea de 24 */
+  &::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    bottom: -4px;
+    left: -4px;
+  }
+}
+.sami-close--lg {
+  width: 40px;
+  height: 40px;
+}
+.sami-close--inverse {
+  color: rgb(255 255 255 / 0.8);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background: rgb(255 255 255 / 0.14);
+      color: #fff;
+    }
+  }
+}

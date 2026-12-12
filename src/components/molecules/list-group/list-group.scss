@@ -1,0 +1,178 @@
+sami-list-group {
+  display: block;
+}
+
+.sami-lg__fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sami-lg__legend {
+  @include sami-type(var(--sami-text-sm), 500);
+  margin-bottom: var(--sami-space-2);
+  padding: 0;
+  color: var(--sami-ink);
+}
+
+.sami-lg {
+  --sami-lg-radius: var(--sami-radius-lg);
+  @include sami-type;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-lg-radius);
+  background: var(--sami-surface);
+  overflow: hidden;
+  counter-reset: sami-lg;
+}
+.sami-lg--flush {
+  --sami-lg-radius: 0px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.sami-lg__item + .sami-lg__item {
+  border-top: 1px solid var(--sami-line);
+}
+
+.sami-lg__row {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-3);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  padding: var(--sami-space-3) var(--sami-space-4);
+  border: 0;
+  background: transparent;
+  color: var(--sami-ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+/* Las filas de los extremos siguen la curva de la lista: así el fondo
+   seleccionado y el anillo de foco no se cortan en las esquinas */
+.sami-lg__item:first-child .sami-lg__row {
+  border-top-left-radius: calc(var(--sami-lg-radius) - 1px);
+  border-top-right-radius: calc(var(--sami-lg-radius) - 1px);
+}
+.sami-lg__item:last-child .sami-lg__row {
+  border-bottom-left-radius: calc(var(--sami-lg-radius) - 1px);
+  border-bottom-right-radius: calc(var(--sami-lg-radius) - 1px);
+}
+.sami-lg--dense .sami-lg__row {
+  min-height: 40px;
+  padding: var(--sami-space-2) var(--sami-space-3);
+}
+.sami-lg--flush .sami-lg__row {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Filas interactivas */
+.sami-lg--action .sami-lg__row,
+.sami-lg--single .sami-lg__row,
+.sami-lg--multiple .sami-lg__row {
+  cursor: pointer;
+  transition: background-color var(--sami-duration-1) ease;
+  @media (hover: hover) {
+    &:hover {
+      background: var(--sami-surface-2);
+    }
+  }
+}
+.sami-lg--action .sami-lg__row {
+  @include sami-focus-ring(-2px);
+}
+.sami-lg--action .is-selected .sami-lg__row {
+  background: var(--sami-accent-soft);
+  box-shadow: inset 3px 0 0 var(--sami-accent);
+  .sami-lg__label {
+    color: var(--sami-accent-text);
+  }
+}
+.sami-lg--single .is-selected .sami-lg__row,
+.sami-lg--multiple .is-selected .sami-lg__row {
+  background: var(--sami-accent-soft);
+}
+.is-disabled .sami-lg__row {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sami-lg__input {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--sami-accent);
+  cursor: inherit;
+}
+/* Anillo de foco solo con teclado (al hacer clic no aparece) */
+.sami-lg__row:has(.sami-lg__input:focus-visible) {
+  outline: 2px solid var(--sami-focus);
+  outline-offset: -2px;
+}
+@supports not selector(:has(*)) {
+  .sami-lg__row:focus-within {
+    outline: 2px solid var(--sami-focus);
+    outline-offset: -2px;
+  }
+}
+
+/* Numeración */
+.sami-lg--numbered .sami-lg__item {
+  counter-increment: sami-lg;
+}
+.sami-lg--numbered .sami-lg__row::before {
+  content: counter(sami-lg);
+  flex-shrink: 0;
+  min-width: 1.5em;
+  color: var(--sami-muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.sami-lg__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface-3);
+  color: var(--sami-ink-2);
+}
+
+.sami-lg__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.sami-lg__label {
+  font-weight: 500;
+  @include sami-truncate;
+}
+.sami-lg__desc {
+  font-size: var(--sami-text-sm);
+  color: var(--sami-muted);
+}
+.sami-lg__meta {
+  flex-shrink: 0;
+  font-size: var(--sami-text-sm);
+  color: var(--sami-muted);
+  font-variant-numeric: tabular-nums;
+}
+.sami-lg__badge {
+  flex-shrink: 0;
+}
+.sami-lg__chev {
+  flex-shrink: 0;
+  color: var(--sami-subtle);
+}

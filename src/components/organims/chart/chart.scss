@@ -421,6 +421,44 @@ sami-chart {
   width: 100%;
 }
 
+/* Serie resaltada desde la leyenda: las demás se atenúan */
+.sami-chart__bar,
+.sami-chart__area,
+.sami-chart__line,
+.sami-chart__dot,
+.sami-chart__radar-area {
+  transition: opacity var(--sami-duration-2) var(--sami-ease-out);
+}
+.sami-chart__bar.is-faded,
+.sami-chart__area.is-faded,
+.sami-chart__line.is-faded,
+.sami-chart__dot.is-faded,
+.sami-chart__radar-area.is-faded {
+  opacity: 0.16;
+}
+.sami-chart__radar-area.is-focus {
+  fill-opacity: 0.26;
+  stroke-width: 2.5;
+}
+.sami-chart__legend li {
+  transition: opacity var(--sami-duration-2) var(--sami-ease-out);
+  &.is-faded {
+    opacity: 0.5;
+  }
+}
+
+/* Valor dentro de la celda: tinta normal en pasos claros y clara en los oscuros */
+.sami-chart__heat-value {
+  fill: var(--sami-ink);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  &.is-strong {
+    fill: var(--sami-accent-ink);
+  }
+}
+
 .sami-chart__heat-cell {
   fill: var(--sami-accent);
   transition: stroke-width var(--sami-duration-1) var(--sami-ease-out);
@@ -458,7 +496,45 @@ sami-chart {
 }
 
 @media (forced-colors: active) {
-  .sami-chart__heat-cell {
+  /* Serie resaltada desde la leyenda: las demás se atenúan */
+.sami-chart__bar,
+.sami-chart__area,
+.sami-chart__line,
+.sami-chart__dot,
+.sami-chart__radar-area {
+  transition: opacity var(--sami-duration-2) var(--sami-ease-out);
+}
+.sami-chart__bar.is-faded,
+.sami-chart__area.is-faded,
+.sami-chart__line.is-faded,
+.sami-chart__dot.is-faded,
+.sami-chart__radar-area.is-faded {
+  opacity: 0.16;
+}
+.sami-chart__radar-area.is-focus {
+  fill-opacity: 0.26;
+  stroke-width: 2.5;
+}
+.sami-chart__legend li {
+  transition: opacity var(--sami-duration-2) var(--sami-ease-out);
+  &.is-faded {
+    opacity: 0.5;
+  }
+}
+
+/* Valor dentro de la celda: tinta normal en pasos claros y clara en los oscuros */
+.sami-chart__heat-value {
+  fill: var(--sami-ink);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  &.is-strong {
+    fill: var(--sami-accent-ink);
+  }
+}
+
+.sami-chart__heat-cell {
     stroke: CanvasText;
     stroke-width: 0.5;
   }

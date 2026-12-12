@@ -282,3 +282,35 @@ html.sami-col-resizing * {
   cursor: col-resize !important;
   user-select: none !important;
 }
+
+/* Menú «Columnas» */
+.sami-table__colcount {
+  color: var(--sami-muted);
+  font-weight: 500;
+}
+
+.sami-table__colmenu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-2);
+  padding: var(--sami-space-2) var(--sami-space-1);
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.sami-table__colreset {
+  align-self: flex-start;
+  margin-top: var(--sami-space-1);
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--sami-accent-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  @include sami-focus-ring(2px);
+  &:hover {
+    text-decoration: underline;
+  }
+}

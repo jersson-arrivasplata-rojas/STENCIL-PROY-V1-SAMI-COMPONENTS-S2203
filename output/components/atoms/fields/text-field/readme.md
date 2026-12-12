@@ -12,25 +12,28 @@ El error nombra el problema y cómo resolverlo; aparece junto al campo.
 
 ## Properties
 
-| Property       | Attribute      | Description                                                        | Type           | Default     |
-| -------------- | -------------- | ------------------------------------------------------------------ | -------------- | ----------- |
-| `autoFocus`    | `auto-focus`   | Enfoca el campo al montarse.                                       | `boolean`      | `false`     |
-| `autocomplete` | `autocomplete` | Autocompletado nativo.                                             | `string`       | `undefined` |
-| `disabled`     | `disabled`     | Deshabilitado.                                                     | `boolean`      | `false`     |
-| `error`        | `error`        | Mensaje de error; activa aria-invalid.                             | `string`       | `undefined` |
-| `hideLabel`    | `hide-label`   | Oculta la etiqueta visualmente (sigue siendo el nombre accesible). | `boolean`      | `false`     |
-| `hint`         | `hint`         | Texto de ayuda bajo el campo.                                      | `string`       | `undefined` |
-| `icon`         | `icon`         | Icono a la izquierda.                                              | `string`       | `undefined` |
-| `label`        | `label`        | Etiqueta visible.                                                  | `string`       | `undefined` |
-| `max`          | `max`          | Valor máximo (number, month, date).                                | `string`       | `undefined` |
-| `min`          | `min`          | Valor mínimo (number, month, date).                                | `string`       | `undefined` |
-| `name`         | `name`         | name del input (formularios).                                      | `string`       | `undefined` |
-| `placeholder`  | `placeholder`  | Placeholder (con contraste ≥ 4.5:1).                               | `string`       | `undefined` |
-| `readonly`     | `readonly`     | Solo lectura (p. ej. un enlace para copiar).                       | `boolean`      | `false`     |
-| `required`     | `required`     | Obligatorio.                                                       | `boolean`      | `false`     |
-| `size`         | `size`         | Tamaño del control.                                                | `"md" \| "sm"` | `'md'`      |
-| `type`         | `type`         | Tipo nativo (text, email, search, month, number, password, url…).  | `string`       | `'text'`    |
-| `value`        | `value`        | Valor.                                                             | `string`       | `''`        |
+| Property       | Attribute      | Description                                                                                     | Type           | Default     |
+| -------------- | -------------- | ----------------------------------------------------------------------------------------------- | -------------- | ----------- |
+| `autoFocus`    | `auto-focus`   | Enfoca el campo al montarse.                                                                    | `boolean`      | `false`     |
+| `autocomplete` | `autocomplete` | Autocompletado nativo.                                                                          | `string`       | `undefined` |
+| `disabled`     | `disabled`     | Deshabilitado.                                                                                  | `boolean`      | `false`     |
+| `error`        | `error`        | Mensaje de error; activa aria-invalid.                                                          | `string`       | `undefined` |
+| `floating`     | `floating`     | Etiqueta flotante: dentro del campo y sube al escribir o enfocar.                               | `boolean`      | `false`     |
+| `hideLabel`    | `hide-label`   | Oculta la etiqueta visualmente (sigue siendo el nombre accesible).                              | `boolean`      | `false`     |
+| `hint`         | `hint`         | Texto de ayuda bajo el campo.                                                                   | `string`       | `undefined` |
+| `icon`         | `icon`         | Icono a la izquierda.                                                                           | `string`       | `undefined` |
+| `label`        | `label`        | Etiqueta visible.                                                                               | `string`       | `undefined` |
+| `max`          | `max`          | Valor máximo (number, month, date).                                                             | `string`       | `undefined` |
+| `min`          | `min`          | Valor mínimo (number, month, date).                                                             | `string`       | `undefined` |
+| `name`         | `name`         | name del input (formularios).                                                                   | `string`       | `undefined` |
+| `placeholder`  | `placeholder`  | Placeholder (con contraste ≥ 4.5:1).                                                            | `string`       | `undefined` |
+| `prefixText`   | `prefix-text`  | Texto fijo antes del valor, dentro del campo (`https://`, `$`). No forma parte del valor.       | `string`       | `undefined` |
+| `readonly`     | `readonly`     | Solo lectura (p. ej. un enlace para copiar).                                                    | `boolean`      | `false`     |
+| `required`     | `required`     | Obligatorio.                                                                                    | `boolean`      | `false`     |
+| `size`         | `size`         | Tamaño del control.                                                                             | `"md" \| "sm"` | `'md'`      |
+| `suffixText`   | `suffix-text`  | Texto fijo después del valor, dentro del campo (`kg`, `.com`, `USD`). No forma parte del valor. | `string`       | `undefined` |
+| `type`         | `type`         | Tipo nativo (text, email, search, month, number, password, url…).                               | `string`       | `'text'`    |
+| `value`        | `value`        | Valor.                                                                                          | `string`       | `''`        |
 
 
 ## Events

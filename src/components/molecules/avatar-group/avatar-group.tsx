@@ -40,7 +40,8 @@ export class AvatarGroup {
     const visible = items.length > max + 1 ? items.slice(0, max) : items;
     const hidden = items.slice(visible.length);
     // Los cuadrados se solapan menos: con esquinas rectas el solape se lee como un bloque
-    const overlap = Math.round(this.size * (this.shape === 'square' ? 0.14 : 0.2));
+    // Solape ligero: cada avatar se ve casi entero y las iniciales no se tapan
+    const overlap = Math.round(this.size * (this.shape === 'square' ? 0.06 : 0.1));
     return (
       <Host style={{ '--sami-avatar-overlap': `-${overlap}px` }}>
         <ul class={{ 'sami-avatar-group': true, [`sami-avatar-group--${this.shape}`]: true }} aria-label={this.label}>

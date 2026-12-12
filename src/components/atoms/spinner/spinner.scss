@@ -1,0 +1,77 @@
+sami-spinner {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.sami-spinner {
+  @include sami-type(var(--sami-text-sm));
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  color: var(--sami-accent);
+}
+.sami-spinner--current {
+  color: currentColor;
+}
+.sami-spinner--muted {
+  color: var(--sami-muted);
+}
+
+.sami-spinner__ring {
+  display: block;
+  box-sizing: border-box;
+  width: var(--sami-spinner-size);
+  height: var(--sami-spinner-size);
+  border: max(2px, calc(var(--sami-spinner-size) / 10)) solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: sami-spin 0.75s linear infinite;
+}
+
+.sami-spinner__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--sami-spinner-size) / 6);
+  height: var(--sami-spinner-size);
+  > i {
+    width: calc(var(--sami-spinner-size) / 4);
+    height: calc(var(--sami-spinner-size) / 4);
+    border-radius: 50%;
+    background: currentColor;
+    animation: sami-spinner-dot 1s ease-in-out infinite;
+  }
+  > i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  > i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+
+.sami-spinner__label {
+  color: var(--sami-ink-2);
+}
+
+@keyframes sami-spinner-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  40% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Con movimiento reducido el anillo gira despacio (sigue indicando actividad) y los puntos no saltan */
+@include sami-reduced-motion {
+  .sami-spinner__ring {
+    animation-duration: 2.4s;
+  }
+  .sami-spinner__dots > i {
+    animation: sami-pulse 2s ease-in-out infinite;
+    transform: none;
+  }
+}

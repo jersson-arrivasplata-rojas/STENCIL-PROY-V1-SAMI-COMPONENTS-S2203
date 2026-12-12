@@ -25,6 +25,11 @@ const ALLOWED: Record<string, string> = {
   LI: 'li',
   BLOCKQUOTE: 'blockquote',
   A: 'a',
+  CODE: 'code',
+  KBD: 'code',
+  TT: 'code',
+  PRE: 'pre',
+  HR: 'hr',
 };
 
 /** Se eliminan con todo su contenido. */
@@ -38,7 +43,8 @@ export function safeHref(href?: string | null): string | null {
 }
 
 function clean(node: Node, doc: Document): Node[] {
-  if (node.nodeType === 3) return [doc.createTextNode(node.textContent || '')];
+  // El espacio de ancho cero que el editor usa para salir de <code> no se guarda
+  if (node.nodeType === 3) return [doc.createTextNode((node.textContent || '').replace(/\u200b/g, ''))];
   if (node.nodeType !== 1) return [];
   const el = node as Element;
   const tag = el.nodeName.toUpperCase();

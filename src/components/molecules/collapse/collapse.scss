@@ -1,0 +1,60 @@
+sami-collapse {
+  display: block;
+}
+
+.sami-collapse__toggle {
+  @include sami-type(var(--sami-text-sm), 500);
+  @include sami-focus-ring;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sami-space-1);
+  padding: var(--sami-space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--sami-accent-text);
+  cursor: pointer;
+  border-radius: var(--sami-radius-xs);
+  &[aria-expanded="true"] .sami-collapse__chevron {
+    transform: rotate(180deg);
+  }
+}
+.sami-collapse__chevron {
+  transition: transform var(--sami-duration-2) var(--sami-ease-out);
+}
+
+/* Altura animada sin medir: grid 0fr → 1fr (sin soporte, abre/cierra al instante) */
+.sami-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows var(--sami-duration-3) var(--sami-ease-out), opacity var(--sami-duration-2) ease, visibility 0s linear var(--sami-duration-3);
+  &.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition: grid-template-rows var(--sami-duration-3) var(--sami-ease-out), opacity var(--sami-duration-2) ease, visibility 0s;
+  }
+}
+.sami-collapse__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.sami-collapse--horizontal {
+  grid-template-rows: none;
+  grid-template-columns: 0fr;
+  &.is-open {
+    grid-template-columns: 1fr;
+  }
+  .sami-collapse__inner {
+    min-width: 0;
+  }
+}
+
+@include sami-reduced-motion {
+  .sami-collapse,
+  .sami-collapse.is-open,
+  .sami-collapse__chevron {
+    transition: none;
+  }
+}

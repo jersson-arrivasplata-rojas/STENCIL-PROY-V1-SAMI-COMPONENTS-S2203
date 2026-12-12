@@ -1,0 +1,1005 @@
+@use "sass:math";
+/*
+  layout.scss — Sistema de maquetación y utilidades de SAMI.
+  ---------------------------------------------------------------------------
+  Contenedores, filas y columnas de 12, rejilla CSS, pilas, helpers y
+  utilidades atómicas. Todo lleva el prefijo `sami-` y usa los tokens
+  (espacios, radios, colores), así que cambia con el tema claro/oscuro.
+
+  Puntos de corte (mobile-first, `min-width`):
+    sm 640px · md 768px · lg 1024px · xl 1280px · 2xl 1536px
+  Las clases responsivas llevan el punto en medio: `sami-col-md-6`,
+  `sami-d-lg-none`, `sami-p-md-6`, `sami-text-sm-center`.
+*/
+
+$sami-grid-breakpoints: (
+  sm: 640px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+  2xl: 1536px,
+);
+
+$sami-container-widths: (
+  sm: 600px,
+  md: 720px,
+  lg: 980px,
+  xl: 1200px,
+  2xl: 1440px,
+);
+
+$sami-columns: 12;
+
+/* Escala de espacios = tokens --sami-space-* */
+$sami-spacers: (
+  0: 0,
+  1: var(--sami-space-1),
+  2: var(--sami-space-2),
+  3: var(--sami-space-3),
+  4: var(--sami-space-4),
+  5: var(--sami-space-5),
+  6: var(--sami-space-6),
+  8: var(--sami-space-8),
+  10: var(--sami-space-10),
+  12: var(--sami-space-12),
+  16: var(--sami-space-16),
+);
+
+/* Emite el bloque sin media query (infijo vacío) y luego una vez por punto de corte */
+@mixin sami-responsive {
+  @content ("");
+  @each $bp, $min in $sami-grid-breakpoints {
+    @media (min-width: $min) {
+      @content ("-#{$bp}");
+    }
+  }
+}
+
+/* ========================================================================
+   Contenedores
+   ======================================================================== */
+.sami-container,
+.sami-container-fluid,
+.sami-container-sm,
+.sami-container-md,
+.sami-container-lg,
+.sami-container-xl,
+.sami-container-2xl {
+  box-sizing: border-box;
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: var(--sami-container-pad, var(--sami-space-4));
+  padding-left: var(--sami-container-pad, var(--sami-space-4));
+}
+
+/* `sami-container`: ancho máximo por punto de corte. `sami-container-md`: 100% hasta md y luego igual. */
+@each $bp, $min in $sami-grid-breakpoints {
+  @media (min-width: $min) {
+    .sami-container {
+      max-width: map-get($sami-container-widths, $bp);
+    }
+    @each $bp2, $w2 in $sami-container-widths {
+      @if map-get($sami-grid-breakpoints, $bp2) <= $min {
+        .sami-container-#{$bp2} {
+          max-width: map-get($sami-container-widths, $bp);
+        }
+      }
+    }
+  }
+}
+@media (min-width: 768px) {
+  .sami-container,
+  .sami-container-fluid,
+  .sami-container-sm,
+  .sami-container-md,
+  .sami-container-lg,
+  .sami-container-xl,
+  .sami-container-2xl {
+    --sami-container-pad: var(--sami-space-6);
+  }
+}
+
+/* Contenedor de lectura (texto largo) */
+.sami-container-prose {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 72ch;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: var(--sami-space-4);
+  padding-left: var(--sami-space-4);
+}
+
+/* ========================================================================
+   Filas y columnas (flexbox, 12 columnas, medianiles con variables)
+   ======================================================================== */
+.sami-row {
+  --sami-gx: var(--sami-space-6);
+  --sami-gy: 0px;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: calc(-1 * var(--sami-gy));
+  margin-right: calc(-0.5 * var(--sami-gx));
+  margin-left: calc(-0.5 * var(--sami-gx));
+}
+
+.sami-row > * {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding-right: calc(var(--sami-gx) * 0.5);
+  padding-left: calc(var(--sami-gx) * 0.5);
+  margin-top: var(--sami-gy);
+}
+
+@include sami-responsive using ($i) {
+  .sami-col#{$i} {
+    flex: 1 0 0%;
+  }
+  .sami-row-cols#{$i}-auto > * {
+    flex: 0 0 auto;
+    width: auto;
+  }
+  @for $n from 1 through 6 {
+    .sami-row-cols#{$i}-#{$n} > * {
+      flex: 0 0 auto;
+      width: math.div(100%, $n);
+    }
+  }
+  .sami-col#{$i}-auto {
+    flex: 0 0 auto;
+    width: auto;
+  }
+  @for $n from 1 through $sami-columns {
+    .sami-col#{$i}-#{$n} {
+      flex: 0 0 auto;
+      width: math.percentage(math.div($n, $sami-columns));
+    }
+  }
+  @for $n from 0 through ($sami-columns - 1) {
+    @if not($i == "" and $n == 0) {
+      .sami-offset#{$i}-#{$n} {
+        margin-left: if($n == 0, 0, math.percentage(math.div($n, $sami-columns)));
+      }
+    }
+  }
+  .sami-order#{$i}-first {
+    order: -1;
+  }
+  .sami-order#{$i}-last {
+    order: 13;
+  }
+  @for $n from 0 through 5 {
+    .sami-order#{$i}-#{$n} {
+      order: $n;
+    }
+  }
+  @each $k, $v in $sami-spacers {
+    .sami-g#{$i}-#{$k},
+    .sami-gx#{$i}-#{$k} {
+      --sami-gx: #{if($v == 0, 0px, $v)};
+    }
+    .sami-g#{$i}-#{$k},
+    .sami-gy#{$i}-#{$k} {
+      --sami-gy: #{if($v == 0, 0px, $v)};
+    }
+  }
+}
+
+/* ========================================================================
+   Rejilla CSS (grid): .sami-grid + .sami-g-col-*
+   ======================================================================== */
+.sami-grid {
+  --sami-grid-cols: #{$sami-columns};
+  --sami-grid-gap: var(--sami-space-4);
+  display: grid;
+  grid-template-columns: repeat(var(--sami-grid-cols), minmax(0, 1fr));
+  gap: var(--sami-grid-gap);
+}
+
+@include sami-responsive using ($i) {
+  @for $n from 1 through $sami-columns {
+    .sami-grid-cols#{$i}-#{$n} {
+      --sami-grid-cols: #{$n};
+    }
+    .sami-g-col#{$i}-#{$n} {
+      grid-column: auto / span $n;
+    }
+    .sami-g-start#{$i}-#{$n} {
+      grid-column-start: $n;
+    }
+    .sami-g-row#{$i}-#{$n} {
+      grid-row: auto / span $n;
+    }
+  }
+  .sami-g-col#{$i}-full {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Columnas automáticas que se ajustan al ancho mínimo (--sami-min) */
+.sami-grid-fit {
+  display: grid;
+  gap: var(--sami-gap, var(--sami-space-4));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sami-min, 240px)), 1fr));
+}
+
+/* ========================================================================
+   Pilas y separadores
+   ======================================================================== */
+.sami-hstack {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--sami-gap, var(--sami-space-3));
+}
+.sami-vstack {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--sami-gap, var(--sami-space-3));
+}
+
+/* Separador vertical (en pilas horizontales) */
+.sami-vr {
+  display: inline-block;
+  align-self: stretch;
+  width: 1px;
+  min-height: 1em;
+  background: var(--sami-line-strong);
+}
+
+/* Separador horizontal */
+.sami-hr {
+  height: 0;
+  margin: var(--sami-space-4) 0;
+  border: 0;
+  border-top: 1px solid var(--sami-line);
+}
+
+/* Espacio entre hijos (alternativa a gap en flujo normal) */
+@each $k, $v in $sami-spacers {
+  .sami-space-y-#{$k} > * + * {
+    margin-top: $v;
+  }
+  .sami-space-x-#{$k} > * + * {
+    margin-inline-start: $v;
+  }
+}
+
+/* Bordes entre hijos */
+.sami-divide-y > * + * {
+  border-top: 1px solid var(--sami-line);
+}
+.sami-divide-x > * + * {
+  border-inline-start: 1px solid var(--sami-line);
+}
+
+/* ========================================================================
+   Helpers
+   ======================================================================== */
+.sami-visually-hidden,
+.sami-visually-hidden-focusable:not(:focus):not(:focus-within) {
+  @include sami-visually-hidden;
+}
+
+/* Enlace que cubre su contenedor posicionado (tarjetas clicables) */
+.sami-stretched-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.sami-truncate {
+  @include sami-truncate;
+}
+@for $n from 2 through 4 {
+  .sami-line-clamp-#{$n} {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: $n;
+    line-clamp: $n;
+    overflow: hidden;
+  }
+}
+
+/* Anillo de foco del sistema en cualquier elemento */
+.sami-focus-ring:focus-visible {
+  outline: 2px solid var(--sami-focus);
+  outline-offset: 2px;
+}
+
+/* Elevación al pasar el ratón (solo dispositivos con hover y sin movimiento reducido) */
+.sami-hover-lift {
+  transition: transform var(--sami-duration-2) var(--sami-ease-out), box-shadow var(--sami-duration-2) var(--sami-ease-out);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sami-hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sami-shadow-pop);
+  }
+}
+
+/* Enlace con icono */
+.sami-icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375em;
+  color: var(--sami-accent-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--sami-duration-1) ease;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+  @include sami-focus-ring;
+  > svg,
+  > sami-icon {
+    flex-shrink: 0;
+    transition: transform var(--sami-duration-2) var(--sami-ease-out);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sami-icon-link--arrow:hover > :last-child {
+    transform: translateX(3px);
+  }
+}
+
+/* Posición fija/pegajosa */
+.sami-fixed-top {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: var(--sami-z-sticky);
+}
+.sami-fixed-bottom {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--sami-z-sticky);
+}
+@include sami-responsive using ($i) {
+  .sami-sticky#{$i}-top {
+    position: sticky;
+    top: 0;
+    z-index: var(--sami-z-sticky);
+  }
+  .sami-sticky#{$i}-bottom {
+    position: sticky;
+    bottom: 0;
+    z-index: var(--sami-z-sticky);
+  }
+}
+
+/* Proporciones */
+$sami-ratios: (
+  "1x1": "1 / 1",
+  "4x3": "4 / 3",
+  "3x2": "3 / 2",
+  "16x9": "16 / 9",
+  "21x9": "21 / 9",
+);
+.sami-ratio {
+  position: relative;
+  width: 100%;
+  &::before {
+    content: "";
+    display: block;
+    padding-top: var(--sami-ratio, 56.25%);
+  }
+  > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+.sami-ratio-1x1 {
+  --sami-ratio: 100%;
+}
+.sami-ratio-4x3 {
+  --sami-ratio: 75%;
+}
+.sami-ratio-3x2 {
+  --sami-ratio: 66.6667%;
+}
+.sami-ratio-16x9 {
+  --sami-ratio: 56.25%;
+}
+.sami-ratio-21x9 {
+  --sami-ratio: 42.8571%;
+}
+@each $k, $v in $sami-ratios {
+  .sami-aspect-#{$k} {
+    aspect-ratio: #{$v};
+  }
+}
+
+.sami-clearfix::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* ========================================================================
+   Utilidades responsivas
+   ======================================================================== */
+$sami-displays: none, inline, inline-block, block, grid, inline-grid, flex, inline-flex, contents, table, table-row, table-cell;
+
+@include sami-responsive using ($i) {
+  @each $d in $sami-displays {
+    .sami-d#{$i}-#{$d} {
+      display: $d !important;
+    }
+  }
+
+  /* Flex */
+  .sami-flex#{$i}-row {
+    flex-direction: row !important;
+  }
+  .sami-flex#{$i}-column {
+    flex-direction: column !important;
+  }
+  .sami-flex#{$i}-row-reverse {
+    flex-direction: row-reverse !important;
+  }
+  .sami-flex#{$i}-column-reverse {
+    flex-direction: column-reverse !important;
+  }
+  .sami-flex#{$i}-wrap {
+    flex-wrap: wrap !important;
+  }
+  .sami-flex#{$i}-nowrap {
+    flex-wrap: nowrap !important;
+  }
+  .sami-flex#{$i}-wrap-reverse {
+    flex-wrap: wrap-reverse !important;
+  }
+  .sami-flex#{$i}-fill {
+    flex: 1 1 auto !important;
+  }
+  .sami-flex#{$i}-grow-0 {
+    flex-grow: 0 !important;
+  }
+  .sami-flex#{$i}-grow-1 {
+    flex-grow: 1 !important;
+  }
+  .sami-flex#{$i}-shrink-0 {
+    flex-shrink: 0 !important;
+  }
+  .sami-flex#{$i}-shrink-1 {
+    flex-shrink: 1 !important;
+  }
+
+  $justify: (start: flex-start, end: flex-end, center: center, between: space-between, around: space-around, evenly: space-evenly);
+  @each $k, $v in $justify {
+    .sami-justify#{$i}-#{$k} {
+      justify-content: $v !important;
+    }
+  }
+  $align: (start: flex-start, end: flex-end, center: center, baseline: baseline, stretch: stretch);
+  @each $k, $v in $align {
+    .sami-items#{$i}-#{$k} {
+      align-items: $v !important;
+    }
+    .sami-self#{$i}-#{$k} {
+      align-self: $v !important;
+    }
+  }
+  .sami-self#{$i}-auto {
+    align-self: auto !important;
+  }
+  $content: (start: flex-start, end: flex-end, center: center, between: space-between, around: space-around, stretch: stretch);
+  @each $k, $v in $content {
+    .sami-content#{$i}-#{$k} {
+      align-content: $v !important;
+    }
+  }
+  @each $k in start, end, center, stretch {
+    .sami-justify-items#{$i}-#{$k} {
+      justify-items: $k !important;
+    }
+    .sami-place-items#{$i}-#{$k} {
+      place-items: $k !important;
+    }
+  }
+
+  /* Gap */
+  @each $k, $v in $sami-spacers {
+    .sami-gap#{$i}-#{$k} {
+      gap: $v !important;
+    }
+    .sami-row-gap#{$i}-#{$k} {
+      row-gap: $v !important;
+    }
+    .sami-col-gap#{$i}-#{$k} {
+      column-gap: $v !important;
+    }
+  }
+
+  /* Margen y relleno */
+  @each $k, $v in map-merge($sami-spacers, (auto: auto)) {
+    .sami-m#{$i}-#{$k} {
+      margin: $v !important;
+    }
+    .sami-mt#{$i}-#{$k} {
+      margin-top: $v !important;
+    }
+    .sami-mb#{$i}-#{$k} {
+      margin-bottom: $v !important;
+    }
+    .sami-ms#{$i}-#{$k} {
+      margin-inline-start: $v !important;
+    }
+    .sami-me#{$i}-#{$k} {
+      margin-inline-end: $v !important;
+    }
+    .sami-mx#{$i}-#{$k} {
+      margin-right: $v !important;
+      margin-left: $v !important;
+    }
+    .sami-my#{$i}-#{$k} {
+      margin-top: $v !important;
+      margin-bottom: $v !important;
+    }
+  }
+  @each $k, $v in $sami-spacers {
+    .sami-p#{$i}-#{$k} {
+      padding: $v !important;
+    }
+    .sami-pt#{$i}-#{$k} {
+      padding-top: $v !important;
+    }
+    .sami-pb#{$i}-#{$k} {
+      padding-bottom: $v !important;
+    }
+    .sami-ps#{$i}-#{$k} {
+      padding-inline-start: $v !important;
+    }
+    .sami-pe#{$i}-#{$k} {
+      padding-inline-end: $v !important;
+    }
+    .sami-px#{$i}-#{$k} {
+      padding-right: $v !important;
+      padding-left: $v !important;
+    }
+    .sami-py#{$i}-#{$k} {
+      padding-top: $v !important;
+      padding-bottom: $v !important;
+    }
+  }
+
+  /* Texto */
+  .sami-text#{$i}-start {
+    text-align: left !important;
+    text-align: start !important;
+  }
+  .sami-text#{$i}-center {
+    text-align: center !important;
+  }
+  .sami-text#{$i}-end {
+    text-align: right !important;
+    text-align: end !important;
+  }
+
+  /* Flotantes */
+  .sami-float#{$i}-start {
+    float: left !important;
+    float: inline-start !important;
+  }
+  .sami-float#{$i}-end {
+    float: right !important;
+    float: inline-end !important;
+  }
+  .sami-float#{$i}-none {
+    float: none !important;
+  }
+}
+
+/* Impresión */
+@media print {
+  @each $d in $sami-displays {
+    .sami-d-print-#{$d} {
+      display: $d !important;
+    }
+  }
+}
+
+/* ========================================================================
+   Utilidades no responsivas
+   ======================================================================== */
+
+/* Tamaño */
+@each $k in 25, 50, 75, 100 {
+  .sami-w-#{$k} {
+    width: #{$k + "%"} !important;
+  }
+  .sami-h-#{$k} {
+    height: #{$k + "%"} !important;
+  }
+}
+.sami-w-auto {
+  width: auto !important;
+}
+.sami-h-auto {
+  height: auto !important;
+}
+.sami-w-fit {
+  width: fit-content !important;
+}
+.sami-mw-100 {
+  max-width: 100% !important;
+}
+.sami-mh-100 {
+  max-height: 100% !important;
+}
+.sami-vw-100 {
+  width: 100vw !important;
+}
+.sami-vh-100 {
+  height: 100vh !important;
+}
+.sami-min-vh-100 {
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+}
+.sami-min-w-0 {
+  min-width: 0 !important;
+}
+
+/* Posición */
+@each $p in static, relative, absolute, fixed, sticky {
+  .sami-pos-#{$p} {
+    position: $p !important;
+  }
+}
+@each $k, $v in (0: 0, 50: 50%, 100: 100%) {
+  .sami-top-#{$k} {
+    top: $v !important;
+  }
+  .sami-bottom-#{$k} {
+    bottom: $v !important;
+  }
+  .sami-start-#{$k} {
+    inset-inline-start: $v !important;
+  }
+  .sami-end-#{$k} {
+    inset-inline-end: $v !important;
+  }
+}
+.sami-inset-0 {
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+}
+.sami-translate-middle {
+  transform: translate(-50%, -50%) !important;
+}
+.sami-translate-middle-x {
+  transform: translateX(-50%) !important;
+}
+.sami-translate-middle-y {
+  transform: translateY(-50%) !important;
+}
+
+/* Desbordamiento y visibilidad */
+@each $o in auto, hidden, visible, scroll {
+  .sami-overflow-#{$o} {
+    overflow: $o !important;
+  }
+  .sami-overflow-x-#{$o} {
+    overflow-x: $o !important;
+  }
+  .sami-overflow-y-#{$o} {
+    overflow-y: $o !important;
+  }
+}
+.sami-visible {
+  visibility: visible !important;
+}
+.sami-invisible {
+  visibility: hidden !important;
+}
+
+/* Capas: valores del sistema */
+.sami-z-n1 {
+  z-index: -1 !important;
+}
+@for $n from 0 through 3 {
+  .sami-z-#{$n} {
+    z-index: $n !important;
+  }
+}
+.sami-z-sticky {
+  z-index: var(--sami-z-sticky) !important;
+}
+.sami-z-popover {
+  z-index: var(--sami-z-popover) !important;
+}
+.sami-z-modal {
+  z-index: var(--sami-z-modal) !important;
+}
+.sami-z-toast {
+  z-index: var(--sami-z-toast) !important;
+}
+
+/* Ajuste de objetos */
+@each $f in contain, cover, fill, scale-down, none {
+  .sami-object-#{$f} {
+    object-fit: $f !important;
+  }
+}
+
+/* Tipografía */
+$sami-font-sizes: (xs, sm, base, md, lg, xl, 2xl, 3xl);
+@each $s in $sami-font-sizes {
+  .sami-fs-#{$s} {
+    font-size: var(--sami-text-#{$s}) !important;
+  }
+}
+$sami-weights: (light: 300, normal: 400, medium: 500, semibold: 600, bold: 700);
+@each $k, $v in $sami-weights {
+  .sami-fw-#{$k} {
+    font-weight: $v !important;
+  }
+}
+.sami-fst-italic {
+  font-style: italic !important;
+}
+.sami-fst-normal {
+  font-style: normal !important;
+}
+.sami-font-sans {
+  font-family: var(--sami-font) !important;
+}
+.sami-font-mono {
+  font-family: var(--sami-font-mono) !important;
+}
+.sami-tabular-nums {
+  font-variant-numeric: tabular-nums !important;
+}
+.sami-lh-1 {
+  line-height: 1 !important;
+}
+.sami-lh-tight {
+  line-height: var(--sami-leading-tight) !important;
+}
+.sami-lh-base {
+  line-height: var(--sami-leading) !important;
+}
+.sami-lh-loose {
+  line-height: 1.75 !important;
+}
+.sami-text-wrap {
+  white-space: normal !important;
+}
+.sami-text-nowrap {
+  white-space: nowrap !important;
+}
+.sami-text-balance {
+  text-wrap: balance !important;
+}
+.sami-text-pretty {
+  text-wrap: pretty !important;
+}
+.sami-text-break {
+  word-wrap: break-word !important;
+  overflow-wrap: anywhere !important;
+}
+@each $tt in lowercase, uppercase, capitalize {
+  .sami-text-#{$tt} {
+    text-transform: $tt !important;
+  }
+}
+.sami-text-decoration-line-through {
+  text-decoration: line-through !important;
+}
+@each $va in baseline, top, middle, bottom, text-top, text-bottom {
+  .sami-align-#{$va} {
+    vertical-align: $va !important;
+  }
+}
+
+/* Color de texto y fondo (tokens: siguen el tema) */
+$sami-text-colors: (
+  ink: var(--sami-ink),
+  ink-2: var(--sami-ink-2),
+  muted: var(--sami-muted),
+  subtle: var(--sami-subtle),
+  accent: var(--sami-accent-text),
+  success: var(--sami-success),
+  warning: var(--sami-warning),
+  danger: var(--sami-danger),
+  info: var(--sami-info),
+  inherit: inherit,
+);
+@each $k, $v in $sami-text-colors {
+  .sami-text-#{$k} {
+    color: $v !important;
+  }
+}
+$sami-bg-colors: (
+  bg: var(--sami-bg),
+  surface: var(--sami-surface),
+  surface-2: var(--sami-surface-2),
+  surface-3: var(--sami-surface-3),
+  accent: var(--sami-accent),
+  accent-soft: var(--sami-accent-soft),
+  success: var(--sami-success-solid),
+  success-soft: var(--sami-success-soft),
+  warning: var(--sami-warning-solid),
+  warning-soft: var(--sami-warning-soft),
+  danger: var(--sami-danger-solid),
+  danger-soft: var(--sami-danger-soft),
+  info: var(--sami-info-solid),
+  info-soft: var(--sami-info-soft),
+  "transparent": transparent,
+);
+@each $k, $v in $sami-bg-colors {
+  .sami-bg-#{$k} {
+    background-color: $v !important;
+  }
+}
+/* Bordes */
+.sami-border {
+  border: 1px solid var(--sami-line) !important;
+}
+.sami-border-0 {
+  border: 0 !important;
+}
+@each $side in top, bottom {
+  .sami-border-#{$side} {
+    border-#{$side}: 1px solid var(--sami-line) !important;
+  }
+  .sami-border-#{$side}-0 {
+    border-#{$side}: 0 !important;
+  }
+}
+.sami-border-start {
+  border-inline-start: 1px solid var(--sami-line) !important;
+}
+.sami-border-end {
+  border-inline-end: 1px solid var(--sami-line) !important;
+}
+@each $n in 1, 2, 3 {
+  .sami-border-w-#{$n} {
+    border-width: #{$n}px !important;
+  }
+}
+$sami-border-colors: (
+  line: var(--sami-line),
+  strong: var(--sami-line-strong),
+  accent: var(--sami-accent),
+  success: var(--sami-success-solid),
+  warning: var(--sami-warning-solid),
+  danger: var(--sami-danger-solid),
+  info: var(--sami-info-solid),
+);
+@each $k, $v in $sami-border-colors {
+  .sami-border-#{$k} {
+    border-color: $v !important;
+  }
+}
+$sami-radii: (0: 0, xs: var(--sami-radius-xs), sm: var(--sami-radius-sm), md: var(--sami-radius-md), lg: var(--sami-radius-lg), full: var(--sami-radius-full));
+@each $k, $v in $sami-radii {
+  .sami-rounded-#{$k} {
+    border-radius: $v !important;
+  }
+}
+.sami-rounded {
+  border-radius: var(--sami-radius-md) !important;
+}
+.sami-rounded-circle {
+  border-radius: 50% !important;
+}
+.sami-rounded-pill {
+  border-radius: 999px !important;
+}
+
+/* Sombras */
+.sami-shadow-none {
+  box-shadow: none !important;
+}
+.sami-shadow-sm {
+  box-shadow: var(--sami-shadow-1) !important;
+}
+.sami-shadow {
+  box-shadow: var(--sami-shadow-2) !important;
+}
+.sami-shadow-lg {
+  box-shadow: var(--sami-shadow-pop) !important;
+}
+.sami-shadow-xl {
+  box-shadow: var(--sami-shadow-modal) !important;
+}
+
+/* Opacidad */
+@each $n in 0, 25, 50, 75, 100 {
+  .sami-opacity-#{$n} {
+    opacity: math.div($n, 100) !important;
+  }
+}
+
+/* Interacción */
+.sami-pe-none {
+  pointer-events: none !important;
+}
+.sami-pe-auto {
+  pointer-events: auto !important;
+}
+@each $u in all, auto, none, text {
+  .sami-select-#{$u} {
+    -webkit-user-select: $u !important;
+    user-select: $u !important;
+  }
+}
+.sami-cursor-pointer {
+  cursor: pointer !important;
+}
+
+/* Movimiento (se desactiva con prefers-reduced-motion) */
+.sami-transition {
+  transition: color var(--sami-duration-2) var(--sami-ease-out), background-color var(--sami-duration-2) var(--sami-ease-out), border-color var(--sami-duration-2) var(--sami-ease-out), box-shadow var(--sami-duration-2) var(--sami-ease-out), opacity var(--sami-duration-2) var(--sami-ease-out), transform var(--sami-duration-2) var(--sami-ease-out);
+}
+.sami-transition-none {
+  transition: none !important;
+}
+.sami-animate-fade-in {
+  animation: sami-fade-in var(--sami-duration-3) var(--sami-ease-out) both;
+}
+.sami-animate-rise {
+  animation: sami-rise var(--sami-duration-3) var(--sami-ease-out) both;
+}
+.sami-animate-spin {
+  animation: sami-spin 0.8s linear infinite;
+}
+.sami-animate-pulse {
+  animation: sami-pulse 1.6s ease-in-out infinite;
+}
+@keyframes sami-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sami-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sami-transition,
+  .sami-animate-fade-in,
+  .sami-animate-rise,
+  .sami-animate-pulse {
+    transition: none !important;
+    animation: none !important;
+  }
+  .sami-animate-spin {
+    animation-duration: 2.4s;
+  }
+}
+
+/* Consultas de contenedor: el hijo se adapta al ancho del contenedor, no de la ventana */
+.sami-cq {
+  container-type: inline-size;
+}
+

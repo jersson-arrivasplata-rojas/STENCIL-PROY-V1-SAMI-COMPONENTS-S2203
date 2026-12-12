@@ -1,0 +1,50 @@
+sami-toggle-button {
+  display: inline-flex;
+}
+
+.sami-toggle {
+  @include sami-type(var(--sami-text-sm), 500);
+  @include sami-press;
+  @include sami-focus-ring;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sami-space-2);
+  box-sizing: border-box;
+  height: var(--sami-control-md);
+  padding: 0 var(--sami-space-3);
+  border: 1px solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--sami-duration-1) ease, border-color var(--sami-duration-1) ease, color var(--sami-duration-1) ease;
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background: var(--sami-surface-2);
+    }
+  }
+  &.is-pressed {
+    border-color: var(--sami-accent);
+    background: var(--sami-accent-soft);
+    color: var(--sami-accent-text);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+.sami-toggle--sm {
+  height: var(--sami-control-sm);
+  padding: 0 var(--sami-space-2);
+  font-size: var(--sami-text-xs);
+}
+.sami-toggle--icon-only {
+  width: var(--sami-control-md);
+  padding: 0;
+  &.sami-toggle--sm {
+    width: var(--sami-control-sm);
+  }
+}

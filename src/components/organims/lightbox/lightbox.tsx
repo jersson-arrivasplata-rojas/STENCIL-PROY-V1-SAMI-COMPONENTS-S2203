@@ -40,6 +40,12 @@ export class Lightbox {
   /** Oculta la galería y usa solo el visor (ábrelo con `show(index)`). */
   @Prop() viewerOnly: boolean = false;
 
+  /** Muestra el pie de foto (o el texto alternativo) sobre cada miniatura. */
+  @Prop() captions: boolean = false;
+
+  /** Máximo de miniaturas visibles; la última muestra «+N» y abre el visor en ella. */
+  @Prop() max: number = 0;
+
   /** Índice abierto (-1 = cerrado). */
   @State() index = -1;
 
@@ -124,13 +130,33 @@ export class Lightbox {
             aria-label={this.label}
             style={this.columns > 0 ? { gridTemplateColumns: `repeat(${this.columns}, minmax(0, 1fr))` } : undefined}
           >
-            {list.map((img, i) => (
-              <li>
-                <button type="button" class="sami-lightbox__thumb" aria-label={t('openImage', { name: img.alt })} onClick={() => this.show(i)}>
-                  <img src={img.thumb || img.src} alt="" loading="lazy" decoding="async" />
-                </button>
-              </li>
-            ))}
+            {(this.max > 0 && list.length > this.max ? list.slice(0, this.max) : list).map((img, i, shown) => {
+              const rest = list.length - shown.length;
+              const isMore = rest > 0 && i === shown.length - 1;
+              const text = img.caption || img.alt;
+              return (
+                <li key={`${i}-${img.src}`}>
+                  <button
+                    type="button"
+                    class={{ 'sami-lightbox__thumb': true, 'has-caption': this.captions && !!text, 'is-more': isMore }}
+                    aria-label={isMore ? `${t('openImage', { name: img.alt })}. ${t('moreImages', { n: rest })}` : t('openImage', { name: img.alt })}
+                    onClick={() => this.show(i)}
+                  >
+                    <img src={img.thumb || img.src} alt="" loading="lazy" decoding="async" />
+                    {this.captions && text && !isMore ? (
+                      <span class="sami-lightbox__thumb-cap" aria-hidden="true">
+                        {text}
+                      </span>
+                    ) : null}
+                    {isMore ? (
+                      <span class="sami-lightbox__more" aria-hidden="true">
+                        +{rest}
+                      </span>
+                    ) : null}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         ) : null}
         <dialog

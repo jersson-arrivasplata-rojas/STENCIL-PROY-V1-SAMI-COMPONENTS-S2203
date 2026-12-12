@@ -49,4 +49,29 @@ describe('sami-data-table: variantes', () => {
     expect(spy.mock.calls[0][0].key).toBe('name');
     expect(page.root.querySelector('table').classList.contains('is-fixed')).toBe(true);
   });
+
+  it('column-toggle oculta columnas y persist-key lo recuerda', async () => {
+    localStorage.removeItem('sami-table:clientes');
+    const page = await newSpecPage({ components: [DataTable], html: `<sami-data-table column-toggle persist-key="clientes" columns='${COLS}' rows='${ROWS}'></sami-data-table>` });
+    const spy = jest.fn();
+    page.root.addEventListener('samiColumnsChange', (e: CustomEvent) => spy(e.detail));
+    const boxes = page.root.querySelectorAll('.sami-table__colmenu sami-checkbox');
+    expect(boxes.length).toBe(2);
+    boxes[1].dispatchEvent(new CustomEvent('samiChange', { detail: false }));
+    await page.waitForChanges();
+    expect(spy).toHaveBeenCalledWith(['mrr']);
+    expect(page.root.querySelectorAll('thead th[data-key]').length).toBe(1);
+    expect(JSON.parse(localStorage.getItem('sami-table:clientes')).h).toEqual(['mrr']);
+    // La última visible no se puede ocultar
+    const again = page.root.querySelectorAll('.sami-table__colmenu sami-checkbox');
+    expect(again[0].hasAttribute('disabled') || (again[0] as any).disabled).toBeTruthy();
+
+    // Una tabla nueva con la misma clave recupera columnas ocultas y anchos
+    const page2 = await newSpecPage({ components: [DataTable], html: `<div></div>` });
+    page2.win.localStorage.setItem('sami-table:clientes', JSON.stringify({ w: { name: 240 }, h: ['mrr'] }));
+    await page2.setContent(`<sami-data-table resizable persist-key="clientes" columns='${COLS}' rows='${ROWS}'></sami-data-table>`);
+    const th = page2.doc.querySelectorAll('thead th[data-key]');
+    expect(th.length).toBe(1);
+    expect((th[0] as HTMLElement).style.width).toBe('240px');
+  });
 });

@@ -33,4 +33,13 @@ describe('sami-rating', () => {
     expect(fills[4].style.width).toBe('50%');
     expect(page.root.querySelector('input')).toBeNull();
   });
+
+  it('precision 0.5: dos radios por estrella y etiquetas de nivel', async () => {
+    const page = await newSpecPage({ components: [Rating], html: `<sami-rating label="Servicio" precision="0.5" value="3.5" labels="Malo,Regular,Bueno,Muy bueno,Excelente"></sami-rating>` });
+    const radios = page.root.querySelectorAll('input[type="radio"]');
+    expect(radios.length).toBe(10);
+    const checked = Array.from(radios).find(r => (r as HTMLInputElement).checked) as HTMLInputElement;
+    expect(checked.value).toBe('3.5');
+    expect(radios[5].getAttribute('aria-label')).toContain('Bueno');
+  });
 });

@@ -5,7 +5,7 @@ import { ValueAccessor } from './value-accessor';
 
 @Directive({
   /* tslint:disable-next-line:directive-selector */
-  selector: 'sami-select, sami-segmented, sami-radio-group, sami-combobox, sami-date-picker, sami-chip-group, sami-range',
+  selector: 'sami-select, sami-segmented, sami-radio-group, sami-combobox, sami-date-picker, sami-chip-group, sami-range, sami-time-picker, sami-color-picker, sami-rating, sami-list-group',
   host: {
     '(samiChange)': 'handleChangeEvent($event.target.value)'
   },

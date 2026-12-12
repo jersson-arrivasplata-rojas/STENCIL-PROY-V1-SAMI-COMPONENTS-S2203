@@ -2089,20 +2089,27 @@ function calendario() {
   const base = new Date(NOW);
   const ym = `${base.getFullYear()}-${String(base.getMonth() + 1).padStart(2, '0')}`;
   const day = (d, t) => `${ym}-${String(d).padStart(2, '0')}${t ? `T${t}` : ''}`;
+  const td = base.getDate();
+  const dd = n => Math.max(1, Math.min(28, td + n));
+  const crew = ['Mateo Vargas', 'Ana Torres', 'Lucía Ramos', 'Diego Salas'];
   let events = [
-    { id: 'c1', title: 'Revisión trimestral', start: day(4, '16:00'), tone: 'accent', description: 'Sala Pacífico' },
-    { id: 'c2', title: 'Demo Banco Horizonte', start: day(7, '10:30'), tone: 'success', description: 'Videollamada' },
-    { id: 'c3', title: 'Visita Clínica Austral', start: day(11), end: day(12), tone: 'info', description: 'Arequipa' },
+    { id: 'c0', title: 'Daily de soporte', start: day(td, '09:00'), end: day(td, '09:15'), tone: 'neutral', recurring: true, joinUrl: 'https://example.com/reunion/daily', organizer: 'Mateo Vargas', attendees: crew },
+    { id: 'c1', title: 'Revisión trimestral', start: day(td, '11:00'), end: day(td, '12:30'), tone: 'accent', location: 'Sala Pacífico', organizer: 'Ana Torres', attendees: crew.slice(0, 3), description: 'Resultados de Q3 y plan de Q4.' },
+    { id: 'c2', title: 'Demo Banco Horizonte', start: day(td, '15:00'), end: day(td, '16:00'), tone: 'success', joinUrl: 'https://example.com/reunion/horizonte', showAs: 'tentative', organizer: 'Lucía Ramos', attendees: ['Lucía Ramos', 'Ana Torres'] },
+    { id: 'c5', title: '1:1 con Mateo', start: day(dd(1), '09:00'), end: day(dd(1), '09:30'), tone: 'neutral', recurring: true, private: true },
+    { id: 'c7', title: 'Formación de soporte', start: day(dd(1), '11:00'), end: day(dd(1), '13:00'), tone: 'info', category: 'Formación', location: 'Aula 2' },
+    { id: 'c6', title: 'Webinar de producto', start: day(dd(2), '17:00'), end: day(dd(2), '18:00'), tone: 'warning', joinUrl: 'https://example.com/webinar' },
+    { id: 'c9', title: 'Comité de precios', start: day(dd(-1), '10:00'), end: day(dd(-1), '11:00'), tone: 'warning', cancelled: true },
+    { id: 'c3', title: 'Visita Clínica Austral', start: day(dd(3)), end: day(dd(4)), tone: 'info', showAs: 'elsewhere', location: 'Arequipa' },
     { id: 'c4', title: 'Cierre contable', start: day(27), end: day(28), tone: 'danger' },
-    { id: 'c5', title: '1:1 con Mateo', start: day(14, '09:00'), tone: 'neutral' },
-    { id: 'c6', title: 'Webinar de producto', start: day(14, '17:00'), tone: 'warning' },
-    { id: 'c7', title: 'Formación de soporte', start: day(14, '11:00'), tone: 'info' },
-    { id: 'c8', title: 'Renovación Norte Labs', start: day(21, '12:00'), tone: 'success' },
+    { id: 'c8', title: 'Renovación Norte Labs', start: day(21, '12:00'), end: day(21, '13:00'), tone: 'success', locked: true },
   ];
   return {
     html:
       header('Calendario', 'Reuniones, visitas y vencimientos del equipo.', `<sami-button variant="primary" icon="plus" id="cl-new" label="Nuevo evento"></sami-button>`) +
-      `<article class="sami-panel"><sami-calendar id="cl-cal" label="Calendario del equipo"></sami-calendar></article>` +
+      `<article class="sami-panel"><sami-calendar id="cl-cal" label="Calendario del equipo" view="workweek" peek editable start-hour="7" end-hour="21" show-timezone>
+        <sami-button slot="actions" size="sm" variant="ghost" icon="video" id="cl-meet" label="Reunirse ahora"></sami-button>
+      </sami-calendar></article>` +
       drawer('cl-detail', 'Evento', '', `<sami-button slot="footer" variant="danger-ghost" id="cl-del" label="Eliminar" data-align="start"></sami-button><sami-button slot="footer" variant="secondary" id="cl-close" label="Cerrar"></sami-button>`, 'sm') +
       drawer(
         'cl-create',
@@ -2123,17 +2130,33 @@ function calendario() {
       cal.events = events;
       const det = $in(root, '#cl-detail');
       let current = null;
-      cal.addEventListener('samiEventClick', ev => {
+      // Con «peek», el clic abre la ficha rápida; «Abrir» de la ficha muestra el detalle completo
+      cal.addEventListener('samiEventOpen', ev => {
         current = ev.detail;
         det.heading = current.title;
         const when = current.start.length > 10 ? new Date(current.start).toLocaleString('es', { dateStyle: 'full', timeStyle: 'short' }) : dateLong(current.start + 'T12:00:00');
+        const endTxt = current.end ? (current.end.length > 10 ? current.end.slice(11) : dateLong(current.end + 'T12:00:00')) : '';
         det.querySelector('.js-body').innerHTML = dl([
-          ['Cuándo', esc(when) + (current.end ? ` → ${esc(dateLong(current.end + 'T12:00:00'))}` : '')],
-          ['Lugar', esc(current.description || '—')],
+          ['Cuándo', esc(when) + (endTxt ? ` → ${esc(endTxt)}` : '')],
+          ['Lugar', esc(current.location || (current.joinUrl ? 'Reunión en línea' : '—'))],
+          ['Organiza', esc(current.organizer || '—')],
+          ['Asistentes', esc((current.attendees || []).join(', ') || '—')],
+          ['Notas', esc(current.description || '—')],
         ]);
         det.show();
       });
       $in(root, '#cl-close').addEventListener('click', () => det.close());
+      // Mover o estirar un evento: la página decide (aquí, nada fuera de 7:00–21:00 ni sobre eventos bloqueados)
+      cal.addEventListener('samiEventChange', ev => {
+        const h = Number(ev.detail.start.slice(11, 13));
+        if (ev.detail.start.length > 10 && (h < 7 || h >= 21)) {
+          ev.preventDefault();
+          info('Fuera de horario', 'Las reuniones van de 7:00 a 21:00');
+          return;
+        }
+        events = events.map(e => (e.id === ev.detail.event.id ? { ...e, start: ev.detail.start, end: ev.detail.end } : e));
+      });
+      $in(root, '#cl-meet').addEventListener('click', () => ok('Sala lista', 'Comparte el enlace con tu equipo'));
       $in(root, '#cl-del').addEventListener('click', () => {
         events = events.filter(e => e.id !== current.id);
         cal.events = events;
@@ -2148,13 +2171,18 @@ function calendario() {
         { value: 'info', label: 'Viaje' },
         { value: 'danger', label: 'Vencimiento' },
       ];
-      const openCreate = date => {
+      let pendingEnd = '';
+      const openCreate = (date, time, end) => {
         $in(root, '#cl-date').value = date || '';
+        $in(root, '#cl-time').value = time || '';
+        pendingEnd = end || '';
         tone.value = 'accent';
         create.show();
       };
       $in(root, '#cl-new').addEventListener('click', () => openCreate(''));
       cal.addEventListener('samiDateClick', ev => openCreate(ev.detail));
+      // Arrastrar en la rejilla horaria (como en Teams) propone fecha, hora y fin
+      cal.addEventListener('samiRangeSelect', ev => openCreate(ev.detail.start.slice(0, 10), ev.detail.start.slice(11, 16), ev.detail.end));
       $in(root, '#cl-cancel').addEventListener('click', () => create.close());
       $in(root, '#cl-save').addEventListener('click', () => {
         const title = $in(root, '#cl-title');
@@ -2163,8 +2191,11 @@ function calendario() {
         date.error = date.value ? undefined : 'Elige una fecha';
         if (title.error || date.error) return;
         const time = $in(root, '#cl-time').value;
-        events = events.concat({ id: `c${Date.now()}`, title: title.value.trim(), start: time ? `${date.value}T${time}` : date.value, tone: tone.value || 'accent' });
-        cal.month = date.value.slice(0, 7);
+        const start = time ? `${date.value}T${time}` : date.value;
+        const end = time && pendingEnd && pendingEnd.slice(0, 10) === date.value ? pendingEnd : undefined;
+        const guests = $in(root, '#cl-guests').value || [];
+        events = events.concat({ id: `c${Date.now()}`, title: title.value.trim(), start, end, tone: tone.value || 'accent', organizer: 'Ana Torres', attendees: guests.length ? ['Ana Torres', ...guests] : undefined });
+        cal.month = date.value;
         cal.events = events;
         create.close();
         ok('Evento creado', title.value.trim());

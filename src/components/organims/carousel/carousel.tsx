@@ -10,6 +10,9 @@ import { t } from '../../../utils/i18n';
  * - Flechas y puntos para ir a cada posición; `per-view` muestra varias a la vez.
  * - `autoplay` avanza solo, con botón de pausa (WCAG 2.2.2). Se detiene al pasar
  *   el ratón o enfocar, y no arranca si el sistema pide reducir el movimiento.
+ *   El punto actual muestra el progreso hasta el siguiente pase.
+ * - `peek` deja asomar parte de la siguiente diapositiva (invita a deslizar).
+ * - Con el foco dentro, ← / → cambian de posición e Inicio / Fin van a los extremos.
  *
  * @slot - Las diapositivas (cualquier elemento).
  */
@@ -44,6 +47,9 @@ export class Carousel {
   /** Muestra los puntos de posición. */
   @Prop() showDots: boolean = true;
 
+  /** Píxeles de la siguiente diapositiva que asoman por el borde (0 = ninguno). */
+  @Prop() peek: number = 0;
+
   /** Se emite al cambiar de posición; detalle: índice (desde 0). */
   @Event() samiChange: EventEmitter<number>;
 
@@ -55,6 +61,9 @@ export class Carousel {
   private id = uniqueId('sami-carousel');
   private trackEl?: HTMLElement;
   private timer?: any;
+  private remaining = 0;
+  private startedAt = 0;
+  private sectionEl?: HTMLElement;
   private raf = 0;
   private hovering = false;
   private focusWithin = false;
@@ -77,11 +86,13 @@ export class Carousel {
     }
     // Se corrige en el siguiente cuadro (si el viewport cambió al cargar) sin re-render en componentDidLoad
     this.raf = requestAnimationFrame(() => this.measure());
+    document.addEventListener('visibilitychange', this.onVisibility);
     this.schedule();
   }
 
   disconnectedCallback() {
-    clearInterval(this.timer);
+    clearTimeout(this.timer);
+    document.removeEventListener('visibilitychange', this.onVisibility);
     cancelAnimationFrame(this.raf);
     this.mo && this.mo.disconnect();
   }
@@ -89,6 +100,7 @@ export class Carousel {
   @Watch('autoplay')
   onAutoplay() {
     this.playing = this.autoplay > 0;
+    if (!this.playing) clearTimeout(this.timer);
     this.schedule();
   }
 
@@ -163,6 +175,8 @@ export class Carousel {
     if (i !== this.index) {
       this.index = i;
       this.samiChange.emit(i);
+      // Cada posición nueva empieza un ciclo completo (el punto actual se rellena de cero)
+      if (this.playing) this.schedule();
     }
   };
 
@@ -171,19 +185,78 @@ export class Carousel {
     this.raf = requestAnimationFrame(this.syncIndex);
   };
 
-  private schedule() {
-    clearInterval(this.timer);
-    if (!this.playing || this.autoplay <= 0) return;
-    this.timer = setInterval(() => {
-      if (this.hovering || this.focusWithin || document.hidden) return;
-      const n = this.positions();
-      this.scrollTo(this.index >= n - 1 ? 0 : this.index + 1);
-    }, Math.max(2000, this.autoplay));
+  private interval(): number {
+    return Math.max(2000, this.autoplay);
   }
+
+  /** Empieza un ciclo completo de pase automático. */
+  private schedule() {
+    clearTimeout(this.timer);
+    this.timer = undefined;
+    if (!this.playing || this.autoplay <= 0) return;
+    this.remaining = this.interval();
+    this.updatePause();
+  }
+
+  /** Pausa o reanuda conservando el tiempo restante (la barra del punto se congela). */
+  private updatePause = () => {
+    const shouldPause = this.hovering || this.focusWithin || (typeof document !== 'undefined' && document.hidden);
+    if (this.sectionEl) this.sectionEl.classList.toggle('is-paused', !!shouldPause);
+    if (!this.playing || this.autoplay <= 0) return;
+    if (shouldPause) {
+      if (this.timer !== undefined) {
+        clearTimeout(this.timer);
+        this.timer = undefined;
+        this.remaining = Math.max(0, this.remaining - (Date.now() - this.startedAt));
+      }
+      return;
+    }
+    if (this.timer !== undefined) return;
+    this.startedAt = Date.now();
+    this.timer = setTimeout(() => {
+      this.timer = undefined;
+      const n = this.positions();
+      const next = this.index >= n - 1 ? 0 : this.index + 1;
+      this.scrollTo(next);
+      // Si el scroll no cambia el índice (p. ej. sin diseño), se programa otro ciclo igual
+      this.remaining = this.interval();
+      this.updatePause();
+    }, Math.max(0, this.remaining));
+  };
+
+  private onVisibility = () => this.updatePause();
+
+  private onKeyDown = (ev: KeyboardEvent) => {
+    const el = ev.target as HTMLElement;
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+    const n = this.positions();
+    if (n <= 1) return;
+    const rtl = getComputedStyle(this.host).direction === 'rtl';
+    let target: number | null = null;
+    if (ev.key === 'ArrowRight') target = this.index + (rtl ? -1 : 1);
+    else if (ev.key === 'ArrowLeft') target = this.index + (rtl ? 1 : -1);
+    else if (ev.key === 'Home' && el && el.classList.contains('sami-carousel__dot')) target = 0;
+    else if (ev.key === 'End' && el && el.classList.contains('sami-carousel__dot')) target = n - 1;
+    if (target === null) return;
+    if (!this.loop) target = Math.max(0, Math.min(n - 1, target));
+    ev.preventDefault();
+    this.scrollTo(target);
+    // En los puntos, el foco acompaña a la posición (patrón de pestañas)
+    if (el && el.classList.contains('sami-carousel__dot')) {
+      const k = this.loop ? (target + n) % n : target;
+      const dot = this.host.querySelectorAll<HTMLElement>('.sami-carousel__dot')[k];
+      dot && dot.focus();
+    }
+  };
 
   private togglePlay = () => {
     this.playing = !this.playing;
-    this.schedule();
+    if (this.playing) this.schedule();
+    else {
+      clearTimeout(this.timer);
+      this.timer = undefined;
+    }
   };
 
   render() {
@@ -193,15 +266,40 @@ export class Carousel {
     const hasAuto = this.autoplay > 0;
     return (
       <Host
-        style={{ '--sami-carousel-per-view': String(this.perView), '--sami-carousel-per-view-mobile': String(this.perViewMobile), '--sami-carousel-gap': `${this.gap}px` }}
-        onPointerEnter={() => (this.hovering = true)}
-        onPointerLeave={() => (this.hovering = false)}
-        onFocusin={() => (this.focusWithin = true)}
+        style={{
+          '--sami-carousel-per-view': String(this.perView),
+          '--sami-carousel-per-view-mobile': String(this.perViewMobile),
+          '--sami-carousel-gap': `${this.gap}px`,
+          '--sami-carousel-peek': `${Math.max(0, this.peek || 0)}px`,
+          '--sami-carousel-interval': `${this.interval()}ms`,
+        }}
+        onPointerEnter={(ev: PointerEvent) => {
+          if (ev.pointerType === 'touch') return;
+          this.hovering = true;
+          this.updatePause();
+        }}
+        onPointerLeave={() => {
+          this.hovering = false;
+          this.updatePause();
+        }}
+        onFocusin={() => {
+          this.focusWithin = true;
+          this.updatePause();
+        }}
         onFocusout={(ev: FocusEvent) => {
-          if (!this.host.contains(ev.relatedTarget as Node)) this.focusWithin = false;
+          if (!this.host.contains(ev.relatedTarget as Node)) {
+            this.focusWithin = false;
+            this.updatePause();
+          }
         }}
       >
-        <section class="sami-carousel" aria-roledescription={t('carousel')} aria-label={this.label}>
+        <section
+          ref={el => (this.sectionEl = el)}
+          class={{ 'sami-carousel': true, 'sami-carousel--peek': this.peek > 0, 'is-playing': this.playing && hasAuto }}
+          aria-roledescription={t('carousel')}
+          aria-label={this.label}
+          onKeyDown={this.onKeyDown}
+        >
           <div class="sami-carousel__viewport">
             <div
               ref={el => (this.trackEl = el)}
@@ -234,6 +332,7 @@ export class Carousel {
                     <button
                       type="button"
                       class={{ 'sami-carousel__dot': true, 'is-current': i === this.index }}
+                      tabindex={i === this.index ? '0' : '-1'}
                       aria-label={t('goToSlide', { n: i + 1 })}
                       aria-current={i === this.index ? 'true' : undefined}
                       aria-controls={`${this.id}-track`}

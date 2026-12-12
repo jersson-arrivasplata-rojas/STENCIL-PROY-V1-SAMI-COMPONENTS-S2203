@@ -1,0 +1,429 @@
+/*
+  content.scss — Contenido: tipografía, prosa, tablas simples, imágenes y código.
+  Clases opt-in (no tocan etiquetas sueltas fuera de .sami-prose), para no
+  pisar estilos de la app que las use.
+*/
+
+/* ---------- Títulos ---------- */
+$sami-headings: (
+  1: (var(--sami-text-3xl), 700, -0.02em),
+  2: (var(--sami-text-2xl), 650, -0.015em),
+  3: (var(--sami-text-xl), 600, -0.01em),
+  4: (var(--sami-text-lg), 600, -0.005em),
+  5: (var(--sami-text-md), 600, 0),
+  6: (var(--sami-text-base), 600, 0),
+);
+@each $n, $v in $sami-headings {
+  .sami-heading-#{$n} {
+    margin: 0;
+    font-family: var(--sami-font);
+    font-size: nth($v, 1);
+    font-weight: nth($v, 2);
+    letter-spacing: nth($v, 3);
+    line-height: var(--sami-leading-tight);
+    color: var(--sami-ink);
+    text-wrap: balance;
+  }
+}
+
+/* Cifras y portadas: tamaños grandes que escalan con la ventana */
+$sami-displays-type: (
+  1: clamp(40px, 5vw + 16px, 72px),
+  2: clamp(36px, 4vw + 14px, 60px),
+  3: clamp(32px, 3vw + 14px, 48px),
+  4: clamp(28px, 2vw + 14px, 40px),
+);
+@each $n, $size in $sami-displays-type {
+  .sami-display-#{$n} {
+    margin: 0;
+    font-family: var(--sami-font);
+    font-size: $size;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--sami-ink);
+    text-wrap: balance;
+  }
+}
+
+.sami-lead {
+  margin: 0;
+  max-width: 62ch;
+  font-size: var(--sami-text-lg);
+  line-height: 1.55;
+  color: var(--sami-ink-2);
+  text-wrap: pretty;
+}
+
+.sami-eyebrow {
+  margin: 0;
+  font-size: var(--sami-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sami-accent-text);
+}
+
+.sami-small {
+  font-size: var(--sami-text-sm);
+}
+
+.sami-mark {
+  padding: 0 0.2em;
+  border-radius: 3px;
+  background: var(--sami-warning-soft);
+  color: inherit;
+}
+
+.sami-initialism {
+  font-size: 0.875em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- Listas ---------- */
+.sami-list-unstyled {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+.sami-list-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sami-space-2) var(--sami-space-4);
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+/* Lista de definiciones en dos columnas (fichas de detalle) */
+.sami-dl {
+  display: grid;
+  grid-template-columns: minmax(120px, max-content) 1fr;
+  gap: var(--sami-space-2) var(--sami-space-6);
+  margin: 0;
+  > dt {
+    color: var(--sami-muted);
+  }
+  > dd {
+    margin: 0;
+    color: var(--sami-ink);
+  }
+}
+@media (max-width: 479.98px) {
+  .sami-dl {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    > dd + dt {
+      margin-top: var(--sami-space-3);
+    }
+  }
+}
+
+/* ---------- Citas ---------- */
+.sami-blockquote {
+  margin: 0;
+  padding: var(--sami-space-1) 0 var(--sami-space-1) var(--sami-space-4);
+  border-left: 3px solid var(--sami-accent);
+  color: var(--sami-ink);
+  font-size: var(--sami-text-md);
+  > p {
+    margin: 0;
+  }
+  > footer,
+  > figcaption {
+    margin-top: var(--sami-space-2);
+    font-size: var(--sami-text-sm);
+    color: var(--sami-muted);
+    &::before {
+      content: "— ";
+    }
+  }
+}
+
+/* ---------- Código ---------- */
+.sami-code {
+  padding: 0.12em 0.36em;
+  border-radius: var(--sami-radius-xs);
+  background: var(--sami-surface-3);
+  font-family: var(--sami-font-mono);
+  font-size: 0.875em;
+  color: var(--sami-ink);
+}
+.sami-pre {
+  margin: 0;
+  padding: var(--sami-space-4);
+  overflow-x: auto;
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface-2);
+  font-family: var(--sami-font-mono);
+  font-size: var(--sami-text-sm);
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+/* ---------- Imágenes ---------- */
+.sami-img-fluid {
+  max-width: 100%;
+  height: auto;
+}
+.sami-img-thumbnail {
+  max-width: 100%;
+  height: auto;
+  padding: 4px;
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+}
+.sami-figure {
+  display: inline-block;
+  margin: 0;
+  > img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--sami-radius-md);
+  }
+}
+.sami-figure-caption {
+  margin-top: var(--sami-space-2);
+  font-size: var(--sami-text-sm);
+  color: var(--sami-muted);
+}
+
+/* ---------- Tablas simples (HTML propio; para datos interactivos usa sami-data-table) ---------- */
+.sami-tbl-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+}
+
+.sami-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--sami-font);
+  font-size: var(--sami-text-base);
+  color: var(--sami-ink);
+  font-variant-numeric: tabular-nums;
+
+  caption {
+    padding: var(--sami-space-3) var(--sami-space-4);
+    caption-side: top;
+    text-align: left;
+    font-weight: 600;
+    color: var(--sami-ink);
+  }
+
+  th,
+  td {
+    padding: var(--sami-space-3) var(--sami-space-4);
+    border-bottom: 1px solid var(--sami-line);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  thead th {
+    background: var(--sami-surface-2);
+    font-size: var(--sami-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--sami-muted);
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  tfoot td,
+  tfoot th {
+    border-top: 1px solid var(--sami-line-strong);
+    border-bottom: 0;
+    font-weight: 600;
+  }
+
+  .is-num,
+  [data-num] {
+    text-align: right;
+  }
+}
+
+.sami-tbl--striped tbody tr:nth-child(even) > * {
+  background: var(--sami-surface-2);
+}
+@media (hover: hover) {
+  .sami-tbl--hover tbody tr:hover > * {
+    background: var(--sami-surface-3);
+  }
+}
+.sami-tbl--bordered {
+  th,
+  td {
+    border: 1px solid var(--sami-line);
+  }
+}
+.sami-tbl--compact {
+  th,
+  td {
+    padding: var(--sami-space-2) var(--sami-space-3);
+  }
+}
+.sami-tbl--borderless {
+  th,
+  td {
+    border: 0;
+  }
+}
+.sami-tbl tr.is-active > * {
+  background: var(--sami-accent-soft);
+}
+
+/* ---------- Prosa: contenido largo (artículos, ayuda, HTML del editor) ---------- */
+.sami-prose {
+  max-width: 70ch;
+  font-family: var(--sami-font);
+  font-size: var(--sami-text-md);
+  line-height: 1.7;
+  color: var(--sami-ink-2);
+
+  > :first-child {
+    margin-top: 0;
+  }
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--sami-ink);
+    line-height: var(--sami-leading-tight);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  h1 {
+    margin: 0 0 0.6em;
+    font-size: var(--sami-text-3xl);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    margin: 1.8em 0 0.6em;
+    font-size: var(--sami-text-2xl);
+    font-weight: 650;
+  }
+  h3 {
+    margin: 1.6em 0 0.5em;
+    font-size: var(--sami-text-xl);
+    font-weight: 600;
+  }
+  h4 {
+    margin: 1.4em 0 0.4em;
+    font-size: var(--sami-text-lg);
+    font-weight: 600;
+  }
+  p,
+  ul,
+  ol,
+  blockquote,
+  pre,
+  table,
+  figure {
+    margin: 0 0 1.15em;
+  }
+  ul,
+  ol {
+    padding-left: 1.4em;
+  }
+  li + li {
+    margin-top: 0.35em;
+  }
+  li::marker {
+    color: var(--sami-subtle);
+  }
+  a {
+    color: var(--sami-accent-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+  strong {
+    color: var(--sami-ink);
+    font-weight: 600;
+  }
+  blockquote {
+    padding-left: 1em;
+    border-left: 3px solid var(--sami-line-strong);
+    color: var(--sami-ink);
+    font-style: italic;
+  }
+  code {
+    padding: 0.12em 0.36em;
+    border-radius: var(--sami-radius-xs);
+    background: var(--sami-surface-3);
+    font-family: var(--sami-font-mono);
+    font-size: 0.875em;
+    color: var(--sami-ink);
+  }
+  pre {
+    padding: var(--sami-space-4);
+    overflow-x: auto;
+    border-radius: var(--sami-radius-md);
+    background: var(--sami-surface-2);
+    border: 1px solid var(--sami-line);
+    font-size: var(--sami-text-sm);
+    line-height: 1.6;
+    code {
+      padding: 0;
+      background: none;
+    }
+  }
+  hr {
+    margin: 2em 0;
+    border: 0;
+    border-top: 1px solid var(--sami-line);
+  }
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--sami-radius-md);
+  }
+  figcaption {
+    margin-top: 0.5em;
+    font-size: var(--sami-text-sm);
+    color: var(--sami-muted);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--sami-text-base);
+    font-variant-numeric: tabular-nums;
+  }
+  th,
+  td {
+    padding: 0.55em 0.75em;
+    border-bottom: 1px solid var(--sami-line);
+    text-align: left;
+  }
+  th {
+    color: var(--sami-ink);
+    font-weight: 600;
+  }
+}
+
+.sami-prose--sm {
+  font-size: var(--sami-text-base);
+}
+.sami-prose--wide {
+  max-width: none;
+}

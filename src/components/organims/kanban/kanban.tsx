@@ -73,6 +73,9 @@ export class Kanban {
   /** Muestra en cada columna el botón «Añadir tarjeta» (emite samiAddCard). */
   @Prop() addable: boolean = false;
 
+  /** En pantallas táctiles, milisegundos de pulsación antes de levantar el elemento (120–1500). */
+  @Prop() pressDelay: number = 300;
+
   /** Se emite al mover una tarjeta. */
   @Event() samiCardMove: EventEmitter<KanbanMove>;
 
@@ -151,6 +154,7 @@ export class Kanban {
     beginPointerDrag(ev, {
       item: itemEl,
       itemSelector: '.sami-kanban__card',
+      longPress: this.pressDelay,
       containers: () => Array.from(this.host.querySelectorAll<HTMLElement>('.sami-kanban__list')),
       onDrop: ({ container, index }) => {
         const to = container.getAttribute('data-column');

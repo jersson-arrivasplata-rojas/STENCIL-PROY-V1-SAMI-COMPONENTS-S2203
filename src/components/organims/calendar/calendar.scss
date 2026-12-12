@@ -350,7 +350,7 @@ sami-calendar {
   position: relative;
   overflow-x: auto;
   > * {
-    min-width: 640px;
+    min-width: var(--sami-cal-minw, 640px);
   }
 }
 
@@ -358,7 +358,7 @@ sami-calendar {
 .sami-cal__wk-allday,
 .sami-cal__wk-body {
   display: grid;
-  grid-template-columns: var(--sami-cal-gutter) repeat(7, minmax(0, 1fr));
+  grid-template-columns: var(--sami-cal-gutter) repeat(var(--sami-cal-days, 7), minmax(0, 1fr));
 }
 
 .sami-cal__wk-head {
@@ -436,7 +436,7 @@ sami-calendar {
 .sami-cal__wk-allday-list {
   grid-column: 2 / -1;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--sami-cal-days, 7), minmax(0, 1fr));
   grid-auto-flow: row dense;
   gap: 2px;
   margin: 0;
@@ -449,7 +449,7 @@ sami-calendar {
 
 .sami-cal__wk-body {
   position: relative;
-  max-height: 560px;
+  max-height: var(--sami-cal-height, 600px);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -538,6 +538,17 @@ sami-calendar {
     gap: 6px;
     padding-top: 0;
     padding-bottom: 0;
+
+    /* En carriles estrechos manda el título: la hora se recorta primero */
+    .sami-cal__event-title {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+    .sami-cal__wk-time {
+      flex: 0 100 auto;
+      min-width: 0;
+      overflow: hidden;
+    }
   }
 }
 
@@ -576,5 +587,509 @@ sami-calendar {
   .sami-cal__wk-now,
   .sami-cal__wk-now::before {
     background: Highlight;
+  }
+}
+
+/* ======================================================= cabecera */
+.sami-cal__title-wrap {
+  position: relative;
+  min-width: 0;
+  /* El rango de fechas no se recorta: si no cabe, las acciones pasan a otra línea */
+  flex-shrink: 0;
+  max-width: 100%;
+}
+.sami-cal__title-btn {
+  @include sami-focus-ring;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  /* El margen negativo alinea el texto con la rejilla; se compensa en el máximo */
+  max-width: calc(100% + 8px);
+  padding: 4px 8px;
+  margin-left: -8px;
+  border: 0;
+  border-radius: var(--sami-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  &::first-letter {
+    text-transform: uppercase;
+  }
+  > span {
+    @include sami-truncate;
+  }
+  sami-icon {
+    flex-shrink: 0;
+    color: var(--sami-muted);
+    transition: transform var(--sami-duration-2) var(--sami-ease-out);
+  }
+  &[aria-expanded="true"] sami-icon {
+    transform: rotate(180deg);
+  }
+  @media (hover: hover) {
+    &:hover {
+      background: var(--sami-surface-2);
+    }
+  }
+}
+.sami-cal__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  margin-left: auto;
+  &:empty {
+    display: none;
+  }
+}
+.sami-cal__actions + .sami-cal__views {
+  margin-left: 0;
+}
+
+/* Selector de fecha del título */
+.sami-cal__picker {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: -8px;
+  z-index: var(--sami-z-popover);
+  width: 264px;
+  padding: var(--sami-space-3);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-pop);
+  animation: sami-fade-in var(--sami-duration-2) var(--sami-ease-out);
+}
+.sami-cal__picker-head {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: var(--sami-space-2);
+}
+.sami-cal__picker-title {
+  flex: 1;
+  padding-left: 4px;
+  font-weight: 600;
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+.sami-cal__picker-grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  th {
+    padding-bottom: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--sami-muted);
+    text-transform: uppercase;
+  }
+  td {
+    padding: 1px;
+    text-align: center;
+  }
+}
+.sami-cal__picker-day {
+  @include sami-focus-ring(-1px);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sami-ink);
+  font: inherit;
+  font-size: var(--sami-text-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  &:hover {
+    background: var(--sami-surface-3);
+  }
+  &.is-outside {
+    color: var(--sami-subtle);
+  }
+  &.is-in-range {
+    border-radius: var(--sami-radius-xs);
+    background: var(--sami-accent-soft);
+    color: var(--sami-accent-text);
+  }
+  &.is-today {
+    background: var(--sami-accent);
+    color: var(--sami-accent-ink, #fff);
+    font-weight: 600;
+  }
+}
+
+/* ======================================================= rejilla */
+.sami-cal__wk-tz {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 4px 8px;
+  font-size: 10px;
+  color: var(--sami-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.sami-cal__wk-day:first-of-type {
+  border-left: 0;
+}
+
+.sami-cal__wk-times {
+  position: relative;
+}
+.sami-cal__wk-nowlabel {
+  position: absolute;
+  right: 4px;
+  z-index: 2;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--sami-surface);
+  color: var(--sami-danger);
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 14px;
+  transform: translateY(-50%);
+}
+
+/* Fuera del horario laboral */
+.sami-cal__wk-off {
+  position: absolute;
+  right: 0;
+  left: 0;
+  background: var(--sami-surface-2);
+  background: color-mix(in oklab, var(--sami-ink) 3.5%, transparent);
+  pointer-events: none;
+}
+.sami-cal__wk-col.is-weekend {
+  background-color: var(--sami-surface-2);
+  background-color: color-mix(in oklab, var(--sami-ink) 3.5%, var(--sami-surface));
+}
+
+.sami-cal__week.is-dragging,
+.sami-cal__week.is-dragging * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+.sami-cal__wk-slot.is-source {
+  opacity: 0.35;
+}
+.sami-cal__wk-event.is-editable {
+  cursor: grab;
+  touch-action: none;
+}
+
+.sami-cal__wk-event {
+  position: relative;
+  .sami-cal__event-title {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  &.has-join {
+    padding-right: 58px;
+  }
+}
+.sami-cal__wk-loc {
+  @include sami-truncate;
+  max-width: 100%;
+  color: var(--sami-muted);
+}
+
+/* Asa para cambiar la duración */
+.sami-cal__wk-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 8px;
+  cursor: ns-resize;
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: calc(50% - 8px);
+    width: 16px;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity var(--sami-duration-1) ease;
+  }
+}
+.sami-cal__wk-event:hover .sami-cal__wk-resize::after,
+.sami-cal__wk-event:focus-visible .sami-cal__wk-resize::after {
+  opacity: 0.35;
+}
+
+/* Selección de intervalo y vista previa al arrastrar */
+.sami-cal__wk-selection {
+  position: absolute;
+  right: 2px;
+  left: 2px;
+  z-index: 3;
+  box-sizing: border-box;
+  padding: 2px 6px;
+  border: 2px solid var(--sami-accent);
+  border-radius: var(--sami-radius-xs);
+  background: var(--sami-accent-soft);
+  color: var(--sami-accent-text);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.sami-cal__wk-ghost {
+  position: absolute;
+  right: 2px;
+  left: 2px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 4px 6px;
+  overflow: hidden;
+  border-left: 3px solid var(--cal-tone, var(--sami-accent));
+  border-radius: var(--sami-radius-xs);
+  background: var(--cal-soft, var(--sami-accent-soft));
+  box-shadow: var(--sami-shadow-pop);
+  font-size: var(--sami-text-xs);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  b {
+    @include sami-truncate;
+  }
+}
+
+/* Botón «Unirse» */
+.sami-cal__join {
+  @include sami-focus-ring;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--sami-radius-xs);
+  background: var(--sami-accent);
+  color: var(--sami-accent-ink, #fff);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  &:hover {
+    background: var(--sami-accent-hover);
+  }
+}
+.sami-cal__join--inline {
+  position: static;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+/* ======================================================= estados de los eventos */
+.sami-cal__event-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-inline-start: 5px;
+  vertical-align: -2px;
+  flex-shrink: 0;
+  color: var(--sami-ink-2);
+}
+
+/* Provisional: rayado */
+.is-tentative.sami-cal__event,
+.is-tentative.sami-cal__wk-event,
+.is-tentative.sami-cal__wk-ghost,
+.is-tentative.sami-cal__agenda-item {
+  background-image: repeating-linear-gradient(135deg, transparent 0 5px, var(--sami-surface) 5px 9px);
+}
+/* Libre: solo contorno */
+.is-free.sami-cal__event,
+.is-free.sami-cal__wk-event,
+.is-free.sami-cal__wk-ghost {
+  background: var(--sami-surface);
+  box-shadow: inset 0 0 0 1px var(--sami-line-strong);
+}
+/* Fuera de la oficina: violeta, distinto de las categorías */
+.is-oof.sami-cal__event,
+.is-oof.sami-cal__wk-event,
+.is-oof.sami-cal__wk-ghost,
+.is-oof.sami-cal__agenda-item {
+  --cal-tone: var(--sami-series-7);
+  --cal-soft: color-mix(in oklab, var(--sami-series-7) 16%, var(--sami-surface));
+}
+/* En otro lugar: borde punteado */
+.is-elsewhere.sami-cal__event,
+.is-elsewhere.sami-cal__wk-event {
+  border-left-style: dotted;
+}
+/* Cancelado: tachado y apagado */
+.is-cancelled.sami-cal__event,
+.is-cancelled.sami-cal__wk-event,
+.is-cancelled.sami-cal__agenda-item {
+  opacity: 0.6;
+  .sami-cal__event-title {
+    text-decoration: line-through;
+  }
+}
+
+/* ======================================================= ficha (peek) */
+.sami-cal__peek {
+  position: fixed;
+  z-index: var(--sami-z-popover);
+  box-sizing: border-box;
+  width: 320px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+  padding: var(--sami-space-4);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-pop);
+  color: var(--sami-ink);
+  outline: none;
+  animation: sami-fade-in var(--sami-duration-2) var(--sami-ease-out);
+  @include sami-type;
+}
+.sami-cal__peek-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sami-space-3);
+}
+.sami-cal__peek-swatch {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  margin-top: 5px;
+  border-radius: 3px;
+  background: var(--cal-tone, var(--sami-accent));
+}
+.sami-cal__peek-titles {
+  flex: 1;
+  min-width: 0;
+}
+.sami-cal__peek-title {
+  margin: 0;
+  font-size: var(--sami-text-md);
+  font-weight: 600;
+  line-height: var(--sami-leading-tight);
+  text-wrap: balance;
+}
+.sami-cal__peek-flag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 6px;
+  border-radius: var(--sami-radius-xs);
+  background: var(--sami-danger-soft);
+  color: var(--sami-danger);
+  font-size: var(--sami-text-xs);
+  vertical-align: 2px;
+}
+.sami-cal__peek-when {
+  margin: 4px 0 0;
+  color: var(--sami-ink-2);
+  font-size: var(--sami-text-sm);
+  font-variant-numeric: tabular-nums;
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+.sami-cal__peek-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: var(--sami-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--sami-text-sm);
+  color: var(--sami-ink-2);
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--sami-space-3);
+  }
+  sami-icon {
+    width: 12px;
+    flex-shrink: 0;
+    color: var(--sami-muted);
+  }
+}
+.sami-cal__peek-status {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--cal-soft, var(--sami-accent-soft));
+  box-shadow: inset 3px 0 0 var(--cal-tone, var(--sami-accent));
+}
+.is-tentative .sami-cal__peek-status {
+  background-image: repeating-linear-gradient(135deg, transparent 0 2px, var(--sami-surface) 2px 4px);
+}
+.is-free .sami-cal__peek-status {
+  background: var(--sami-surface);
+  box-shadow: inset 0 0 0 1px var(--sami-line-strong), inset 3px 0 0 var(--cal-tone, var(--sami-accent));
+}
+.sami-cal__peek-people {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  margin-top: var(--sami-space-3);
+  font-size: var(--sami-text-sm);
+  color: var(--sami-muted);
+}
+.sami-cal__peek-desc {
+  margin: var(--sami-space-3) 0 0;
+  padding-top: var(--sami-space-3);
+  border-top: 1px solid var(--sami-line);
+  color: var(--sami-ink-2);
+  font-size: var(--sami-text-sm);
+  white-space: pre-line;
+}
+.sami-cal__peek-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sami-space-2);
+  margin-top: var(--sami-space-4);
+}
+
+/* Agenda: fila con «Unirse» */
+.sami-cal__agenda-row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sami-space-2);
+  > .sami-cal__agenda-item {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+@include sami-reduced-motion {
+  .sami-cal__picker,
+  .sami-cal__peek {
+    animation: none;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .sami-cal__title-wrap {
+    order: -1;
+    flex-basis: 100%;
+  }
+  .sami-cal__peek {
+    top: auto !important;
+    right: 8px;
+    bottom: 8px;
+    left: 8px !important;
+    width: auto;
   }
 }

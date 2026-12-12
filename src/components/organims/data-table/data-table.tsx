@@ -87,8 +87,20 @@ export class DataTable {
   /** Claves de las filas seleccionadas: array o JSON. */
   @Prop({ mutable: true }) selected: string | Array<string | number> = [];
 
-  /** Permite cambiar el ancho de las columnas arrastrando el borde de la cabecera (o con ← → desde su asa). Doble clic restablece. */
+  /**
+   * Permite cambiar el ancho de las columnas arrastrando el borde de la cabecera
+   * (o con ← → desde su asa). Doble clic o Enter ajustan al contenido; Inicio o Esc restablecen.
+   */
   @Prop() resizable: boolean = false;
+
+  /** Muestra el botón «Columnas» para ocultar o mostrar columnas. */
+  @Prop() columnToggle: boolean = false;
+
+  /** Guarda anchos y columnas ocultas en localStorage con esta clave (se recuperan al volver). */
+  @Prop() persistKey?: string;
+
+  /** Claves de columnas ocultas por la persona usuaria. */
+  @State() hiddenCols: string[] = [];
 
   /** Anchos en px por clave de columna (se actualiza al redimensionar). */
   @State() widths: Record<string, number> = {};
@@ -111,6 +123,9 @@ export class DataTable {
   /** Se cambió el ancho de una columna. */
   @Event() samiColumnResize: EventEmitter<{ key: string; width: number }>;
 
+  /** Cambió el conjunto de columnas ocultas (con `column-toggle`); detalle: claves ocultas. */
+  @Event() samiColumnsChange: EventEmitter<string[]>;
+
   /** Congela el ancho actual de todas las columnas (table-layout: fixed) antes de cambiar una. */
   private freezeWidths(table: HTMLTableElement, cols: DataTableColumn[]) {
     if (Object.keys(this.widths).length) return;
@@ -119,6 +134,83 @@ export class DataTable {
     ths.forEach(th => (next[th.getAttribute('data-key') as string] = Math.round(th.getBoundingClientRect().width)));
     cols.forEach(c => next[c.key] === undefined && (next[c.key] = 120));
     this.widths = next;
+  }
+
+  private storageKey(): string | null {
+    return this.persistKey ? `sami-table:${this.persistKey}` : null;
+  }
+
+  componentWillLoad() {
+    const k = this.storageKey();
+    if (!k) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem(k) || 'null');
+      if (saved && typeof saved === 'object') {
+        if (saved.w && typeof saved.w === 'object') {
+          const w: Record<string, number> = {};
+          Object.keys(saved.w).forEach(key => {
+            const n = Number(saved.w[key]);
+            if (isFinite(n) && n >= 64 && n <= 800) w[key] = Math.round(n);
+          });
+          if (Object.keys(w).length) this.widths = w;
+        }
+        if (Array.isArray(saved.h)) this.hiddenCols = saved.h.filter((x: any) => typeof x === 'string');
+      }
+    } catch (err) {
+      /* almacenamiento no disponible o dañado: se ignora */
+    }
+  }
+
+  @Watch('widths')
+  @Watch('hiddenCols')
+  persist() {
+    const k = this.storageKey();
+    if (!k) return;
+    try {
+      if (!Object.keys(this.widths).length && !this.hiddenCols.length) localStorage.removeItem(k);
+      else localStorage.setItem(k, JSON.stringify({ w: this.widths, h: this.hiddenCols }));
+    } catch (err) {
+      /* cuota llena o modo privado */
+    }
+  }
+
+  /** Ajusta la columna al contenido más ancho de la página visible (como en una hoja de cálculo). */
+  private autoFit(c: DataTableColumn, cols: DataTableColumn[], from: HTMLElement) {
+    const table = from.closest('table') as HTMLTableElement;
+    if (!table) return;
+    this.freezeWidths(table, cols);
+    const idx = Array.from((table.querySelector('thead tr') as HTMLElement).children).findIndex(th => th.getAttribute('data-key') === c.key);
+    if (idx < 0) return;
+    const probe = document.createElement('div');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:absolute;visibility:hidden;left:-9999px;top:0;width:max-content;white-space:nowrap;';
+    table.parentElement.appendChild(probe);
+    let max = 0;
+    const cells = Array.from(table.querySelectorAll<HTMLElement>('tr')).map(tr => tr.children[idx] as HTMLElement).filter(Boolean);
+    cells.forEach(cell => {
+      const cs = getComputedStyle(cell);
+      probe.style.font = cs.font;
+      probe.innerHTML = '';
+      Array.from(cell.childNodes).forEach(n => {
+        if ((n as HTMLElement).classList && (n as HTMLElement).classList.contains('sami-table__resizer')) return;
+        probe.appendChild(n.cloneNode(true));
+      });
+      const pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+      max = Math.max(max, probe.getBoundingClientRect().width + pad);
+    });
+    probe.remove();
+    if (max > 0) this.setWidth(c.key, Math.ceil(max) + 6);
+  }
+
+  private toggleColumn(key: string, show: boolean, all: DataTableColumn[]) {
+    const next = this.hiddenCols.filter(k => k !== key);
+    if (!show) {
+      // Siempre queda al menos una columna visible
+      if (all.filter(c => next.indexOf(c.key) < 0).length <= 1) return;
+      next.push(key);
+    }
+    this.hiddenCols = next;
+    this.samiColumnsChange.emit(next.slice());
   }
 
   private setWidth(key: string, w: number) {
@@ -160,6 +252,10 @@ export class DataTable {
     else if (ev.key === 'Home' || ev.key === 'Escape') {
       ev.preventDefault();
       this.resetWidth(c);
+      return;
+    } else if (ev.key === 'Enter') {
+      ev.preventDefault();
+      this.autoFit(c, cols, ev.currentTarget as HTMLElement);
       return;
     } else return;
     ev.preventDefault();
@@ -215,7 +311,7 @@ export class DataTable {
   }
 
   private cols(): DataTableColumn[] {
-    return parseJson<DataTableColumn[]>(this.columns, []).filter(c => !c.hideBelow || this.vw >= c.hideBelow);
+    return parseJson<DataTableColumn[]>(this.columns, []).filter(c => (!c.hideBelow || this.vw >= c.hideBelow) && this.hiddenCols.indexOf(c.key) < 0);
   }
 
   private allRows(): DataTableRow[] {
@@ -329,6 +425,49 @@ export class DataTable {
     return `is-${a}`;
   }
 
+  private renderColumnMenu() {
+    const all = parseJson<DataTableColumn[]>(this.columns, []);
+    const visible = all.filter(c => this.hiddenCols.indexOf(c.key) < 0).length;
+    return (
+      <sami-popover kind="dialog" placement="bottom-end" width="240px" label={t('columns')} closeOnSelect={false}>
+        <sami-button slot="trigger" variant="secondary" size="sm" icon="columns">
+          {t('columns')}
+          {this.hiddenCols.length ? <span class="sami-table__colcount"> · {t('nHidden', { n: this.hiddenCols.length })}</span> : null}
+        </sami-button>
+        <div class="sami-table__colmenu" role="group" aria-label={t('visibleColumns')}>
+          {all.map(c => {
+            const on = this.hiddenCols.indexOf(c.key) < 0;
+            return (
+              <sami-checkbox
+                key={`col-${c.key}`}
+                label={c.label}
+                checked={on}
+                disabled={on && visible <= 1}
+                onSamiChange={(ev: CustomEvent<boolean>) => {
+                  ev.stopPropagation();
+                  this.toggleColumn(c.key, ev.detail, all);
+                }}
+              ></sami-checkbox>
+            );
+          })}
+          {this.hiddenCols.length || Object.keys(this.widths).length ? (
+            <button
+              type="button"
+              class="sami-table__colreset"
+              onClick={() => {
+                this.hiddenCols = [];
+                this.widths = {};
+                this.samiColumnsChange.emit([]);
+              }}
+            >
+              {t('resetColumns')}
+            </button>
+          ) : null}
+        </div>
+      </sami-popover>
+    );
+  }
+
   render() {
     const cols = this.cols();
     const rows = this.filtered();
@@ -341,8 +480,9 @@ export class DataTable {
     return (
       <Host>
         <div class={{ 'sami-table': true, [`sami-table--${this.density}`]: true, 'sami-table--striped': this.striped, 'sami-table--bordered': this.bordered, 'sami-table--selectable': this.selectable }}>
-          {this.searchable ? (
+          {this.searchable || this.columnToggle ? (
             <div class="sami-table__toolbar">
+              {this.searchable ? (
               <sami-text-field
                 class="sami-table__search"
                 type="search"
@@ -357,6 +497,7 @@ export class DataTable {
                   this.page = 1;
                 }}
               ></sami-text-field>
+              ) : null}
               <div class="sami-table__tools">
                 {this.selectable && selKeys.length ? (
                   <span class="sami-table__selcount" role="status">
@@ -364,6 +505,7 @@ export class DataTable {
                   </span>
                 ) : null}
                 <slot name="toolbar"></slot>
+                {this.columnToggle ? this.renderColumnMenu() : null}
               </div>
             </div>
           ) : null}
@@ -418,7 +560,7 @@ export class DataTable {
                             tabindex={0}
                             onPointerDown={(ev: PointerEvent) => this.startResize(ev, c, cols)}
                             onKeyDown={(ev: KeyboardEvent) => this.resizeKey(ev, c, cols)}
-                            onDblClick={() => this.resetWidth(c)}
+                            onDblClick={(ev: MouseEvent) => this.autoFit(c, cols, ev.currentTarget as HTMLElement)}
                             onClick={(ev: MouseEvent) => ev.stopPropagation()}
                           ></span>
                         ) : null}
