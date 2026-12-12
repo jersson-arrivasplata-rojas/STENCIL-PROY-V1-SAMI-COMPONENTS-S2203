@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T04:07:35",
+  "timestamp": "2026-12-12T04:41:01",
   "compiler": {
     "name": "@stencil/core",
     "version": "2.22.3",
@@ -670,7 +670,7 @@
       "filePath": "./src/components/molecules/avatar-group/avatar-group.tsx",
       "encapsulation": "none",
       "tag": "sami-avatar-group",
-      "docs": "Avatares apilados con un contador «+N» para el resto (equipo de un\nproyecto, participantes). El contador lista los nombres ocultos en su\nnombre accesible y en el tooltip nativo.",
+      "docs": "Avatares apilados con un contador «+N» para el resto (equipo de un\r\nproyecto, participantes). El contador lista los nombres ocultos en su\r\nnombre accesible y en el tooltip nativo.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -6293,7 +6293,7 @@
       "filePath": "./src/components/molecules/file-upload/file-upload.tsx",
       "encapsulation": "none",
       "tag": "sami-file-upload",
-      "docs": "Subida de archivos con zona para arrastrar y soltar y un botón para elegir\ndesde el equipo (la vía principal en táctil y con teclado).\nValida tipo, tamaño y número de archivos con mensajes que dicen qué falló.\n\nLos archivos se leen con getFiles() o con el evento samiChange; el componente\nno los envía a ningún servidor.",
+      "docs": "Subida de archivos con zona para arrastrar y soltar y un botón para elegir\r\ndesde el equipo (la vía principal en táctil y con teclado).\r\nValida tipo, tamaño y número de archivos con mensajes que dicen qué falló.\r\n\r\nLos archivos se leen con getFiles() o con el evento samiChange; el componente\r\nno los envía a ningún servidor.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -7700,10 +7700,27 @@
       "filePath": "./src/components/organims/lightbox/lightbox.tsx",
       "encapsulation": "none",
       "tag": "sami-lightbox",
-      "docs": "Galería de miniaturas que abre un visor a pantalla completa: flechas ←/→\n(o deslizar en táctil) para pasar, Esc para cerrar. El foco queda atrapado\ndentro y vuelve a la miniatura al cerrar.",
+      "docs": "Galería de miniaturas que abre un visor a pantalla completa: flechas ←/→\r\n(o deslizar en táctil) para pasar, Esc para cerrar. El foco queda atrapado\r\ndentro y vuelve a la miniatura al cerrar.",
       "docsTags": [],
       "usage": {},
       "props": [
+        {
+          "name": "captions",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "captions",
+          "reflectToAttr": false,
+          "docs": "Muestra el pie de foto (o el texto alternativo) sobre cada miniatura.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
         {
           "name": "columns",
           "type": "number",
@@ -7755,6 +7772,23 @@
             }
           ],
           "optional": true,
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "mutable": false,
+          "attr": "max",
+          "reflectToAttr": false,
+          "docs": "Máximo de miniaturas visibles; la última muestra «+N» y abre el visor en ella.",
+          "docsTags": [],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
           "required": false
         },
         {
@@ -8682,7 +8716,7 @@
       "filePath": "./src/components/molecules/menu-item/menu-item.tsx",
       "encapsulation": "none",
       "tag": "sami-menu-item",
-      "docs": "Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.\r\nVariante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y slot \"start\".",
+      "docs": "Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.\r\nVariante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y slot \"start\".\r\nCon `type=\"checkbox\"` o `type=\"radio\"` es una opción marcable (menuitemcheckbox / menuitemradio):\r\nlas casillas no cierran el menú; las opciones radio se excluyen entre hermanas del mismo `group`.",
       "docsTags": [
         {
           "name": "slot",
@@ -8695,6 +8729,40 @@
       ],
       "usage": {},
       "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "checked",
+          "reflectToAttr": true,
+          "docs": "Estado de una opción checkbox/radio.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "current",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "current",
+          "reflectToAttr": false,
+          "docs": "Marca el enlace de la página actual (aria-current=\"page\").",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
         {
           "name": "description",
           "type": "string",
@@ -8726,6 +8794,22 @@
             }
           ],
           "optional": false,
+          "required": false
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "mutable": false,
+          "attr": "group",
+          "reflectToAttr": false,
+          "docs": "Nombre del grupo de opciones radio (por defecto, las hermanas radio del mismo contenedor).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false
         },
         {
@@ -8831,6 +8915,32 @@
           "required": false
         },
         {
+          "name": "type",
+          "type": "\"checkbox\" | \"item\" | \"radio\"",
+          "mutable": false,
+          "attr": "type",
+          "reflectToAttr": true,
+          "docs": "item: acción normal. checkbox/radio: opción marcable con su estado anunciado.",
+          "docsTags": [],
+          "default": "'item'",
+          "values": [
+            {
+              "value": "checkbox",
+              "type": "string"
+            },
+            {
+              "value": "item",
+              "type": "string"
+            },
+            {
+              "value": "radio",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
           "name": "unread",
           "type": "boolean",
           "mutable": false,
@@ -8868,11 +8978,11 @@
       "events": [
         {
           "event": "samiSelect",
-          "detail": "{ value?: string; }",
+          "detail": "{ value?: string; checked?: boolean; type?: \"radio\" | \"item\" | \"checkbox\"; }",
           "bubbles": true,
           "cancelable": true,
           "composed": true,
-          "docs": "Se emite al activar el ítem.",
+          "docs": "Se emite al activar el ítem. En opciones marcables incluye el nuevo `checked`.",
           "docsTags": []
         }
       ],
@@ -8890,6 +9000,7 @@
       ],
       "parts": [],
       "dependents": [
+        "sami-nav",
         "sami-nav-overflow",
         "sami-navbar",
         "sami-report-card"
@@ -8900,6 +9011,9 @@
       "dependencyGraph": {
         "sami-menu-item": [
           "sami-icon"
+        ],
+        "sami-nav": [
+          "sami-menu-item"
         ],
         "sami-nav-overflow": [
           "sami-menu-item"
@@ -9204,10 +9318,27 @@
       "filePath": "./src/components/organims/nav/nav.tsx",
       "encapsulation": "none",
       "tag": "sami-nav",
-      "docs": "Navegación lateral agrupada: secciones, ítems con icono y contador,\nsubgrupos plegables (aria-expanded) y filtro \"Ir a una página\".\nEl grupo que contiene el ítem activo se abre solo; aria-current=\"page\" en el activo.\nPensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*).",
+      "docs": "Navegación lateral agrupada: secciones, ítems con icono y contador,\r\nsubgrupos plegables (aria-expanded) y filtro \"Ir a una página\".\r\nEl grupo que contiene el ítem activo se abre solo; aria-current=\"page\" en el activo.\r\nPensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*);\r\n`variant=\"light\"` la adapta a una barra lateral clara sobre la superficie.\r\n`collapsed` la reduce a iconos: cada ítem muestra su nombre en un tooltip y los\r\nsubgrupos se abren en un menú lateral (sami-popover placement=\"right-start\").",
       "docsTags": [],
       "usage": {},
       "props": [
+        {
+          "name": "collapsed",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "collapsed",
+          "reflectToAttr": true,
+          "docs": "Solo iconos (barra lateral contraída). El contenedor decide el ancho (~64 px).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
         {
           "name": "data",
           "type": "NavGroup[] | string",
@@ -9260,6 +9391,28 @@
           ],
           "optional": true,
           "required": false
+        },
+        {
+          "name": "variant",
+          "type": "\"light\" | \"rail\"",
+          "mutable": false,
+          "attr": "variant",
+          "reflectToAttr": true,
+          "docs": "rail: fondo oscuro de la app (por defecto). light: barra lateral clara.",
+          "docsTags": [],
+          "default": "'rail'",
+          "values": [
+            {
+              "value": "light",
+              "type": "string"
+            },
+            {
+              "value": "rail",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
         }
       ],
       "methods": [],
@@ -9280,10 +9433,19 @@
       "parts": [],
       "dependents": [],
       "dependencies": [
-        "sami-icon"
+        "sami-tooltip",
+        "sami-icon",
+        "sami-popover",
+        "sami-menu-item"
       ],
       "dependencyGraph": {
         "sami-nav": [
+          "sami-tooltip",
+          "sami-icon",
+          "sami-popover",
+          "sami-menu-item"
+        ],
+        "sami-menu-item": [
           "sami-icon"
         ]
       }
@@ -10576,11 +10738,11 @@
         },
         {
           "name": "placement",
-          "type": "\"bottom-end\" | \"bottom-start\"",
+          "type": "\"bottom-end\" | \"bottom-start\" | \"right-start\" | \"top-end\" | \"top-start\"",
           "mutable": false,
           "attr": "placement",
           "reflectToAttr": false,
-          "docs": "Alineación respecto al disparador.",
+          "docs": "Alineación respecto al disparador. `top-*` abre hacia arriba (menú de usuario al pie\r\nde una barra lateral); `right-start` abre al lado (barra lateral contraída).\r\nSi no cabe en el lado pedido, se coloca en el opuesto.",
           "docsTags": [],
           "default": "'bottom-end'",
           "values": [
@@ -10590,6 +10752,18 @@
             },
             {
               "value": "bottom-start",
+              "type": "string"
+            },
+            {
+              "value": "right-start",
+              "type": "string"
+            },
+            {
+              "value": "top-end",
+              "type": "string"
+            },
+            {
+              "value": "top-start",
               "type": "string"
             }
           ],
@@ -10697,6 +10871,7 @@
       "parts": [],
       "dependents": [
         "sami-data-table",
+        "sami-nav",
         "sami-nav-overflow",
         "sami-navbar",
         "sami-report-card"
@@ -10704,6 +10879,9 @@
       "dependencies": [],
       "dependencyGraph": {
         "sami-data-table": [
+          "sami-popover"
+        ],
+        "sami-nav": [
           "sami-popover"
         ],
         "sami-nav-overflow": [
@@ -15917,7 +16095,7 @@
       "filePath": "./src/components/molecules/tooltip/tooltip.tsx",
       "encapsulation": "none",
       "tag": "sami-tooltip",
-      "docs": "Pista breve sobre un control: aparece al pasar el ratón (tras `delay` ms) o al\nenfocarlo con teclado, y se cierra con Esc. Queda enlazada con aria-describedby.\n\nSolo para información complementaria: en pantallas táctiles no hay hover,\nasí que nada imprescindible debe vivir únicamente en un tooltip.\nUn botón solo-icono ya muestra su `label` como tooltip nativo.",
+      "docs": "Pista breve sobre un control: aparece al pasar el ratón (tras `delay` ms) o al\r\nenfocarlo con teclado, y se cierra con Esc. Queda enlazada con aria-describedby.\r\n\r\nSolo para información complementaria: en pantallas táctiles no hay hover,\r\nasí que nada imprescindible debe vivir únicamente en un tooltip.\r\nUn botón solo-icono ya muestra su `label` como tooltip nativo.",
       "docsTags": [
         {
           "name": "slot",
@@ -15938,6 +16116,23 @@
           "values": [
             {
               "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "describe",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "describe",
+          "reflectToAttr": false,
+          "docs": "Enlaza la pista con aria-describedby. Desactívalo cuando la pista solo repite\r\nel nombre accesible del control (p. ej. iconos de una barra lateral contraída),\r\npara que el lector de pantalla no lo lea dos veces.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
             }
           ],
           "optional": false,
@@ -16002,9 +16197,15 @@
         }
       ],
       "parts": [],
-      "dependents": [],
+      "dependents": [
+        "sami-nav"
+      ],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {
+        "sami-nav": [
+          "sami-tooltip"
+        ]
+      }
     },
     {
       "filePath": "./src/components/organims/topbar/topbar.tsx",

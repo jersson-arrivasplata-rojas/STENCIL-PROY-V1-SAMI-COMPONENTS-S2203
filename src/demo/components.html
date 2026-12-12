@@ -37,6 +37,15 @@
     .g-copy sami-text-field { flex: 1; min-width: 0; }
     .g-chat-card { display: flex; flex-direction: column; padding-bottom: 0; overflow: hidden; }
     .g-chat-card sami-chat { margin: 0 calc(-1 * var(--sami-space-5)); border-top: 1px solid var(--sami-line); }
+    .g-side-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: var(--sami-space-5); }
+    .g-side-frame { display: flex; height: 560px; border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); overflow: hidden; background: var(--sami-bg, var(--sami-surface-2)); }
+    .g-side-frame .sami-sidebar { flex-shrink: 0; }
+    .g-side-content { flex: 1; min-width: 0; padding: var(--sami-space-5); display: grid; align-content: start; gap: var(--sami-space-4); }
+    .g-side-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sami-space-3); }
+    .g-side-tiles span { height: 72px; border-radius: var(--sami-radius-md); background: var(--sami-surface); border: 1px solid var(--sami-line); }
+    .g-side-content--muted { align-content: center; justify-items: start; }
+    .g-sub { margin: var(--sami-space-6) 0 var(--sami-space-3); font-size: var(--sami-text-sm); font-weight: 600; color: var(--sami-ink-2); }
+    .g-menu-out { margin: var(--sami-space-3) 0 0; font-size: var(--sami-text-sm); }
     .g-demo-box { padding: var(--sami-space-3); border: 1px dashed var(--sami-line-strong); border-radius: var(--sami-radius-md); background: var(--sami-surface-2); font: 12px/1.4 var(--sami-font-mono, monospace); color: var(--sami-ink-2); }
   </style>
 </head>
@@ -450,6 +459,153 @@
         </article>
       </section>
 
+      <section class="g-card g-card--wide" aria-labelledby="h-side">
+        <h2 id="h-side">Barras laterales y menús</h2>
+        <div class="g-side-grid">
+          <div class="g-side-frame">
+            <aside class="sami-sidebar" id="side-dark" aria-label="Barra lateral oscura">
+              <div class="sami-sidebar__header">
+                <sami-popover class="sami-sidebar__menu" placement="bottom-start" width="248px" label="Espacios de trabajo">
+                  <button slot="trigger" type="button" class="sami-sidebar__switch">
+                    <span class="sami-sidebar__logo" aria-hidden="true">SA</span>
+                    <span class="sami-sidebar__text"><strong>SAMI Analytics</strong><span class="sami-sidebar__sub">Plan Pro · 12 usuarios</span></span>
+                    <sami-icon name="chevrons-up-down" size="16"></sami-icon>
+                  </button>
+                  <div class="sami-menu-label">Espacios de trabajo</div>
+                  <sami-menu-item type="radio" value="sami" checked>SAMI Analytics</sami-menu-item>
+                  <sami-menu-item type="radio" value="norte">Norte Labs</sami-menu-item>
+                  <sami-menu-item type="radio" value="delta">Delta SAC</sami-menu-item>
+                  <div class="sami-menu-separator" role="separator"></div>
+                  <sami-menu-item icon="plus" value="new">Crear espacio</sami-menu-item>
+                </sami-popover>
+                <button type="button" class="sami-sidebar__icon-btn" data-collapse="#side-dark" aria-expanded="true" aria-label="Contraer barra lateral">
+                  <sami-icon name="panel-left-close" size="18"></sami-icon>
+                </button>
+              </div>
+              <div class="sami-sidebar__body">
+                <sami-nav id="nav-dark" filterable label="Navegación del espacio"></sami-nav>
+              </div>
+              <div class="sami-sidebar__footer">
+                <sami-popover class="sami-sidebar__menu" placement="top-start" width="248px" label="Cuenta">
+                  <button slot="trigger" type="button" class="sami-sidebar__switch">
+                    <sami-avatar name="Ana Torres" size="32" status="online" decorative></sami-avatar>
+                    <span class="sami-sidebar__text"><strong>Ana Torres</strong><span class="sami-sidebar__sub">ana@sami-analytics.example</span></span>
+                    <sami-icon name="chevrons-up-down" size="16"></sami-icon>
+                  </button>
+                  <sami-menu-item icon="user" value="perfil">Mi perfil</sami-menu-item>
+                  <sami-menu-item icon="settings" value="prefs" hint="Ctrl+,">Preferencias</sami-menu-item>
+                  <sami-menu-item icon="credit-card" value="billing">Facturación</sami-menu-item>
+                  <div class="sami-menu-separator" role="separator"></div>
+                  <div class="sami-menu-label">Tema</div>
+                  <sami-menu-item type="radio" group="tema" value="light">Claro</sami-menu-item>
+                  <sami-menu-item type="radio" group="tema" value="dark">Oscuro</sami-menu-item>
+                  <sami-menu-item type="radio" group="tema" value="system" checked>Según el sistema</sami-menu-item>
+                  <div class="sami-menu-separator" role="separator"></div>
+                  <sami-menu-item icon="log-out" tone="danger" value="logout">Cerrar sesión</sami-menu-item>
+                </sami-popover>
+              </div>
+            </aside>
+            <div class="g-side-content" aria-hidden="true">
+              <sami-skeleton width="40%" height="20px"></sami-skeleton>
+              <sami-skeleton lines="3"></sami-skeleton>
+              <div class="g-side-tiles"><span></span><span></span><span></span></div>
+              <sami-skeleton lines="4"></sami-skeleton>
+            </div>
+          </div>
+
+          <div class="g-side-frame">
+            <aside class="sami-sidebar sami-sidebar--light is-collapsed" id="side-light" aria-label="Barra lateral clara">
+              <div class="sami-sidebar__header">
+                <a class="sami-sidebar__brand" href="#" aria-label="SAMI Analytics, inicio">
+                  <span class="sami-sidebar__logo" aria-hidden="true">SA</span>
+                  <span class="sami-sidebar__text">SAMI Analytics</span>
+                </a>
+                <button type="button" class="sami-sidebar__icon-btn" data-collapse="#side-light" aria-expanded="false" aria-label="Expandir barra lateral">
+                  <sami-icon name="panel-left-open" size="18"></sami-icon>
+                </button>
+              </div>
+              <div class="sami-sidebar__body">
+                <sami-nav id="nav-light" variant="light" collapsed label="Navegación principal"></sami-nav>
+              </div>
+              <div class="sami-sidebar__footer">
+                <sami-popover class="sami-sidebar__menu" placement="top-start" width="248px" label="Cuenta">
+                  <button slot="trigger" type="button" class="sami-sidebar__switch" aria-label="Cuenta de Lucía Ramos">
+                    <sami-avatar name="Lucía Ramos" size="32" decorative></sami-avatar>
+                    <span class="sami-sidebar__text"><strong>Lucía Ramos</strong><span class="sami-sidebar__sub">Ejecutiva de cuentas</span></span>
+                    <sami-icon name="chevrons-up-down" size="16"></sami-icon>
+                  </button>
+                  <sami-menu-item icon="user" value="perfil">Mi perfil</sami-menu-item>
+                  <sami-menu-item icon="help-circle" value="ayuda">Centro de ayuda</sami-menu-item>
+                  <div class="sami-menu-separator" role="separator"></div>
+                  <sami-menu-item icon="log-out" tone="danger" value="logout">Cerrar sesión</sami-menu-item>
+                </sami-popover>
+              </div>
+            </aside>
+            <div class="g-side-content g-side-content--muted">
+              <p class="g-panel">Barra clara que empieza contraída: solo iconos, con el nombre en un tooltip. Así, <strong>Clientes</strong> e <strong>Informes</strong> abren sus páginas en un menú lateral (también con <kbd class="sami-kbd">→</kbd>). El botón de la cabecera la expande o la contrae.</p>
+              <sami-button id="open-side-drawer" variant="secondary" icon="menu" label="Menú lateral móvil"></sami-button>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="g-sub">Menús</h3>
+        <div class="g-row">
+          <sami-popover placement="bottom-start" label="Acciones del informe" width="240px">
+            <sami-button slot="trigger" variant="secondary" icon="more-horizontal" label="Acciones"></sami-button>
+            <sami-menu-item icon="pencil" value="editar" hint="E">Editar</sami-menu-item>
+            <sami-menu-item icon="copy" value="duplicar" hint="Ctrl+D">Duplicar</sami-menu-item>
+            <sami-menu-item icon="share" value="compartir">Compartir…</sami-menu-item>
+            <sami-menu-item icon="folder" value="mover" disabled>Mover a carpeta</sami-menu-item>
+            <div class="sami-menu-separator" role="separator"></div>
+            <sami-menu-item icon="archive" value="archivar">Archivar</sami-menu-item>
+            <sami-menu-item icon="trash" value="eliminar" tone="danger" hint="Supr">Eliminar</sami-menu-item>
+          </sami-popover>
+
+          <sami-popover placement="bottom-start" label="Opciones de vista" width="232px">
+            <sami-button slot="trigger" variant="secondary" icon="sliders" label="Vista"></sami-button>
+            <div class="sami-menu-label">Columnas visibles</div>
+            <sami-menu-item type="checkbox" value="cliente" checked>Cliente</sami-menu-item>
+            <sami-menu-item type="checkbox" value="importe" checked>Importe</sami-menu-item>
+            <sami-menu-item type="checkbox" value="estado" checked>Estado</sami-menu-item>
+            <sami-menu-item type="checkbox" value="responsable">Responsable</sami-menu-item>
+            <div class="sami-menu-separator" role="separator"></div>
+            <div class="sami-menu-label">Ordenar por</div>
+            <sami-menu-item type="radio" group="orden" value="fecha" checked>Fecha</sami-menu-item>
+            <sami-menu-item type="radio" group="orden" value="importe">Importe</sami-menu-item>
+            <sami-menu-item type="radio" group="orden" value="cliente">Cliente</sami-menu-item>
+            <div class="sami-menu-separator" role="separator"></div>
+            <div class="sami-menu-label">Densidad</div>
+            <sami-menu-item type="radio" group="densidad" value="comoda" checked>Cómoda</sami-menu-item>
+            <sami-menu-item type="radio" group="densidad" value="compacta">Compacta</sami-menu-item>
+          </sami-popover>
+
+          <sami-popover placement="bottom-start" label="Crear" width="280px">
+            <sami-button slot="trigger" variant="primary" icon="plus" label="Nuevo"></sami-button>
+            <sami-menu-item icon="file-text" value="informe" description="Datos, gráficos y filtros guardados">Informe</sami-menu-item>
+            <sami-menu-item icon="layout-dashboard" value="tablero" description="Varios informes en una sola vista">Tablero</sami-menu-item>
+            <sami-menu-item icon="calendar" value="envio" description="Envía un informe por correo cada semana">Envío programado</sami-menu-item>
+          </sami-popover>
+
+          <sami-popover kind="dialog" placement="bottom-start" label="Notificaciones" width="340px">
+            <sami-button slot="trigger" variant="secondary" icon-only icon="bell" label="Notificaciones"></sami-button>
+            <div class="sami-menu-header">Notificaciones <sami-badge size="sm" tone="accent">2 nuevas</sami-badge></div>
+            <sami-menu-item unread description="Norte Labs aceptó la propuesta de renovación." meta="hace 12 min">
+              <sami-avatar slot="start" name="Lucía Ramos" size="32" decorative></sami-avatar>Lucía Ramos
+            </sami-menu-item>
+            <sami-menu-item unread description="El informe «Ventas Q3» está listo para descargar." meta="hace 1 h" icon="file-text">Exportación lista</sami-menu-item>
+            <sami-menu-item description="Delta SAC tiene una factura vencida." meta="ayer" icon="alert-triangle">Factura F-0191</sami-menu-item>
+          </sami-popover>
+
+          <sami-popover placement="bottom-end" label="Más opciones" width="200px">
+            <sami-button slot="trigger" variant="ghost" icon-only icon="more-vertical" label="Más opciones"></sami-button>
+            <sami-menu-item icon="eye" value="ver">Ver detalle</sami-menu-item>
+            <sami-menu-item icon="download" value="pdf">Descargar PDF</sami-menu-item>
+            <sami-menu-item icon="link" value="enlace">Copiar enlace</sami-menu-item>
+          </sami-popover>
+        </div>
+        <p class="g-panel g-menu-out" id="menu-out" aria-live="polite">Elige una opción de cualquier menú.</p>
+      </section>
+
       <section class="g-card g-chat-card" aria-labelledby="h-chat">
         <h2 id="h-chat">Chat</h2>
         <sami-chat id="chat" heading="Lucía Ramos" subheading="En línea" status="online" me="Ana Torres" height="300px"></sami-chat>
@@ -626,6 +782,10 @@
     <sami-button slot="footer" variant="primary" label="Aplicar" id="drawer-apply"></sami-button>
   </sami-drawer>
 
+
+  <sami-drawer id="side-drawer" side="left" size="sm" heading="SAMI Analytics" description="Navegación en pantallas pequeñas">
+    <sami-nav id="nav-drawer" variant="light" filterable label="Navegación principal"></sami-nav>
+  </sami-drawer>
 
   <sami-drawer id="sheet" side="bottom" size="sm" heading="Acciones rápidas" description="Hoja inferior: cómoda en móvil">
     <sami-chip-group id="sheet-chips" label="Periodo"></sami-chip-group>
@@ -1020,6 +1180,77 @@
       var full = $('#full');
       $('#open-full').addEventListener('click', function () { full.open = true; });
       $('#full-close').addEventListener('click', function () { full.open = false; });
+
+      // Barras laterales y menús
+      var sideNav = [
+        { items: [
+          { label: 'Inicio', icon: 'home', href: '#inicio', active: true },
+          { label: 'Bandeja', icon: 'inbox', href: '#bandeja', badge: 12, badgeTone: 'accent' },
+          { label: 'Calendario', icon: 'calendar', href: '#calendario' }
+        ] },
+        { heading: 'Trabajo', items: [
+          { label: 'Clientes', icon: 'users', children: [
+            { label: 'Empresas', href: '#empresas' },
+            { label: 'Contactos', href: '#contactos' },
+            { label: 'Oportunidades', href: '#oportunidades', badge: 4 }
+          ] },
+          { label: 'Informes', icon: 'bar-chart', children: [
+            { label: 'Ventas', href: '#ventas' },
+            { label: 'Uso del producto', href: '#uso' },
+            { label: 'Programados', href: '#programados' }
+          ] },
+          { label: 'Proyectos', icon: 'folder', href: '#proyectos', badge: 3 }
+        ] },
+        { heading: 'Cuenta', items: [
+          { label: 'Facturación', icon: 'credit-card', href: '#facturacion' },
+          { label: 'Ajustes', icon: 'settings', href: '#ajustes' },
+          { label: 'Centro de ayuda', icon: 'help-circle', href: 'https://example.com/ayuda', external: true }
+        ] }
+      ];
+      function setActive(groups, href) {
+        return groups.map(function (g) {
+          return { heading: g.heading, items: g.items.map(function mark(it) {
+            var copy = Object.assign({}, it, { active: it.href === href });
+            if (it.children) copy.children = it.children.map(mark);
+            return copy;
+          }) };
+        });
+      }
+      var navs = ['#nav-dark', '#nav-light', '#nav-drawer'];
+      $('#nav-dark').data = sideNav;
+      $('#nav-light').data = setActive(sideNav, '#ventas');
+      $('#nav-drawer').data = sideNav;
+      var menuOut = $('#menu-out');
+      navs.forEach(function (id) {
+        $(id).addEventListener('samiNavigate', function (e) {
+          if (e.detail.item.external) return;
+          e.detail.originalEvent.preventDefault();
+          $(id).data = setActive(sideNav, e.detail.item.href);
+          menuOut.textContent = 'Navegación: ' + e.detail.item.label;
+          if (id === '#nav-drawer') $('#side-drawer').close();
+        });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-collapse]'), function (btn) {
+        btn.addEventListener('click', function () {
+          var side = $(btn.getAttribute('data-collapse'));
+          var collapsed = !side.classList.contains('is-collapsed');
+          side.classList.toggle('is-collapsed', collapsed);
+          side.querySelector('sami-nav').collapsed = collapsed;
+          btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+          btn.setAttribute('aria-label', collapsed ? 'Expandir barra lateral' : 'Contraer barra lateral');
+          btn.querySelector('sami-icon').name = collapsed ? 'panel-left-open' : 'panel-left-close';
+        });
+      });
+      var sideDrawer = $('#side-drawer');
+      $('#open-side-drawer').addEventListener('click', function () { sideDrawer.show(); });
+      $('#h-side').parentNode.addEventListener('samiSelect', function (e) {
+        var item = e.target.closest('sami-menu-item');
+        if (!item) return;
+        var text = item.textContent.trim();
+        if (e.detail.type === 'checkbox') menuOut.textContent = text + (e.detail.checked ? ': visible' : ': oculta');
+        else if (e.detail.type === 'radio') menuOut.textContent = 'Elegido: ' + text;
+        else menuOut.textContent = 'Acción: ' + text;
+      });
 
       var drawer = $('#drawer');
       $('#open-drawer').addEventListener('click', function () { drawer.show(); });

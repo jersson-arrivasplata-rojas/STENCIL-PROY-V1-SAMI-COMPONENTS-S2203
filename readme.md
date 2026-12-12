@@ -81,6 +81,47 @@ Se desactivan solas con `prefers-reduced-transparency` y `forced-colors`. En gr�
 
 Las utilidades usan `!important` (como cualquier capa de utilidades) y los colores salen siempre de los tokens, así que funcionan en claro y oscuro.
 
+### Tarjetas
+
+`global/cards.scss` amplía `.sami-panel` para armar tarjetas de contenido, métrica, perfil, precio o enlace:
+
+| Qué | Clases |
+|---|---|
+| Estructura | `sami-panel--flush` (sin relleno: imagen a sangre), `__media` (`--square`), `__body`, `__header`, `__eyebrow`, `__title`, `__text`, `__meta`, `__figure`, `__checks`, `__actions`, `__foot` (`--end`). El pie queda siempre abajo aunque la tarjeta crezca con su fila. |
+| Variantes | `--horizontal` (imagen a la izquierda desde 640 px), `--overlay` (texto sobre la imagen con velo), `--interactive` (toda la tarjeta es un enlace: elevación al pasar y foco visible), `--muted`, `--elevated`, `--dashed` (huecos para añadir), `--selected` |
+| Franja de estado | `--accent`, `--success`, `--warning`, `--danger`, `--info` |
+
+```html
+<article class="sami-panel sami-panel--flush sami-panel--interactive">
+  <img class="sami-panel__media" src="evento.jpg" alt="">
+  <div class="sami-panel__body">
+    <p class="sami-panel__eyebrow">Evento · 20 dic</p>
+    <h3 class="sami-panel__title"><a href="/eventos/1">Encuentro anual de clientes</a></h3>
+    <p class="sami-panel__text">Novedades de producto y sesión de preguntas.</p>
+  </div>
+  <div class="sami-panel__foot">…</div>
+</article>
+```
+
+### Barras laterales
+
+`global/sidebar.scss` da el contenedor `.sami-sidebar` para montar una barra lateral fuera de `sami-app-shell`: `__header` (marca o selector de espacio de trabajo), `__body` (desplazamiento propio) y `__footer` (menú de usuario). `sami-sidebar--light` la pone sobre la superficie; `is-collapsed` la deja en 64 px. Dentro va `sami-nav` con `variant="light"` o `collapsed` a juego. Los textos que se ocultan al contraer llevan `sami-sidebar__text`.
+
+```html
+<aside class="sami-sidebar sami-sidebar--light" aria-label="Barra lateral">
+  <div class="sami-sidebar__header">…</div>
+  <div class="sami-sidebar__body"><sami-nav variant="light" filterable></sami-nav></div>
+  <div class="sami-sidebar__footer">
+    <sami-popover class="sami-sidebar__menu" placement="top-start" label="Cuenta">
+      <button slot="trigger" type="button" class="sami-sidebar__switch">…</button>
+      <sami-menu-item icon="log-out" tone="danger">Cerrar sesión</sami-menu-item>
+    </sami-popover>
+  </div>
+</aside>
+```
+
+Para contraerla, alterna la clase `is-collapsed` y la propiedad `collapsed` de `sami-nav` desde un botón con `aria-expanded`. En móvil, la misma `sami-nav` cabe en un `sami-drawer side="left"`.
+
 ## Catálogo
 
 Cada componente documenta sus props, eventos y slots en `output/components/**/readme.md` (se generan en el build).
@@ -90,7 +131,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | Componente | Para qué |
 |---|---|
 | `sami-app-shell` | Layout: rail lateral (slot `sidebar`), `topbar`, contenido y `footer`. Enlace "saltar al contenido" y rail en panel deslizante por debajo de 1024 px. |
-| `sami-nav` | Navegación por grupos, con submenús, contadores y filtro "Ir a una página". |
+| `sami-nav` | Navegación por grupos, con submenús, contadores y filtro "Ir a una página". `variant="light"` para barras claras; `collapsed` la deja en iconos con su nombre en un tooltip, y los submenús se abren en un menú lateral (también con →). |
 | `sami-topbar` | Barra superior: botón de menú en móvil, disparador de búsqueda (⌘K / Ctrl K) y slot `actions`. |
 | `sami-page-header` | Título, descripción y acciones de la página. |
 | `sami-command-palette` | Paleta de comandos con búsqueda, grupos y teclado. Se abre con ⌘K / Ctrl K. |
@@ -120,7 +161,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-copy-button` | Copia un texto (`text`) o el contenido de otro elemento (`target`) al portapapeles y lo confirma en pantalla y para lectores de pantalla. |
 | `sami-text-field`, `sami-select`, `sami-chips-input` | Campos con etiqueta, ayuda, error y estados. `sami-text-field` admite `prefix-text`/`suffix-text` (S/, PEN, %, .com) y `floating` (etiqueta flotante). `sami-select` admite etiqueta en línea para barras de filtros. |
 | `sami-segmented` | Selector segmentado (rangos de fecha, vistas). |
-| `sami-popover` + `sami-menu-item` | Menús y paneles desplegables (`kind="menu"` o `kind="dialog"`), con slot `trigger`. `anchor` alinea el panel con un ancestro (p. ej. `anchor="sami-button-group"` en un botón dividido) y le da al menos su ancho. |
+| `sami-popover` + `sami-menu-item` | Menús y paneles desplegables (`kind="menu"` o `kind="dialog"`), con slot `trigger`. `anchor` alinea el panel con un ancestro (p. ej. `anchor="sami-button-group"` en un botón dividido) y le da al menos su ancho. `placement`: `bottom-start`, `bottom-end`, `top-start`, `top-end` (menú de usuario al pie de una barra lateral) o `right-start` (al lado); si no cabe, se voltea. Los ítems admiten `type="checkbox"` (no cierran el menú) y `type="radio"` (exclusivos por `group`), `hint` para atajos, `description`, `disabled`, `tone="danger"` y `current`. |
 | `sami-modal` | Diálogo con título, descripción, slot `footer` y cierre con Esc. Tamaños `sm` a `2xl` y `fullscreen`; `fullscreen-below="md"` lo pone a pantalla completa en móvil. `tone="danger"` o `"warning"` añade icono (y `role="alertdialog"` en `danger`); `hide-close`, `persistent`. `samiRequestClose` (cancelable, con el motivo: `escape`, `backdrop`, `close-button`) permite pedir confirmación ante cambios sin guardar. Usa `<dialog>` nativo y, si el navegador no lo tiene, una alternativa con fondo, foco atrapado y Esc. |
 | `sami-toaster` | Notificaciones; se usa con la API `toast`. |
 | `sami-theme-toggle`, `sami-kbd`, `sami-icon` | Tema, atajos de teclado e iconos. |
@@ -133,7 +174,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-switch` | Interruptor (`role="switch"`) para ajustes que se aplican al momento. |
 | `sami-radio-group` | Opciones excluyentes en `fieldset`/`legend`, vertical u horizontal, con ayuda por opción. |
 | `sami-textarea` | Texto largo con contador (`maxlength`) y altura automática (`auto-resize`, `max-rows`). |
-| `sami-file-upload` | Arrastrar y soltar o elegir desde el equipo; valida tipo (`accept`), tamaño (`max-size-mb`) y número (`max-files`) con mensajes claros. No sube nada: entrega los `File` en `samiChange` y `getFiles()`. |
+| `sami-file-upload` | Arrastrar y soltar o elegir desde el equipo; valida tipo (`accept`), tamaño (`max-size-mb`) y número (`max-files`) con mensajes claros. Toda la zona abre el selector de archivos. No sube nada: entrega los `File` en `samiChange` y `getFiles()`. |
 | `sami-stepper` | Pasos de un formulario largo (horizontal o vertical); en móvil se resume como "Paso 2 de 4". |
 | `sami-combobox` | Lista con búsqueda (sin acentos), grupos y opciones deshabilitadas. `multiple` muestra las elegidas como chips; `clearable` y `max`. Patrón combobox de ARIA 1.2. |
 | `sami-date-picker` | Calendario desplegable con teclado completo (flechas, Re Pág/Av Pág para meses, Mayús para años). `range` elige un periodo (`"2026-12-01/2026-12-15"`), `min`/`max` y primer día de la semana. El valor es ISO. |
@@ -169,7 +210,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-sortable` | Lista reordenable arrastrando (ratón, táctil o lápiz) o con teclado: Espacio levanta, flechas mueven, Esc cancela. Listas con el mismo `group` intercambian elementos. |
 | `sami-kanban` | Tablero por columnas: totales por columna (`value-format`), límite de tarjetas, prioridad, etiquetas, responsables y vencimiento. Arrastre entre columnas y teclado desde el asa; en táctil, mantener pulsada la tarjeta un momento (`press-delay`, 300 ms por defecto; un aro muestra el progreso) o arrastrar desde el asa. Cerca de los bordes el tablero y la página se desplazan solos. Emite `samiCardMove` con el nuevo orden. |
 | `sami-calendar` | Calendario al estilo de Teams. Vistas `day`, `workweek`, `week`, `month` y `agenda` (elige cuáles con `views`). La rejilla horaria tiene fila "Todo el día", horario laboral sombreado (`work-hours`, `work-days`), franjas de `slot-minutes`, zona horaria (`show-timezone`), línea de la hora actual y eventos solapados en carriles. Cada evento puede llevar `location`, `joinUrl` (botón «Unirse» desde 15 min antes), `organizer`, `attendees`, `showAs` (ocupado, provisional, libre, fuera de la oficina, en otro lugar), `recurring`, `cancelled`, `private`, `category` y `locked`. `peek` abre una ficha rápida al pulsar un evento. Arrastrar en un hueco selecciona un rango (`samiRangeSelect`); con `editable`, los eventos se mueven y estiran con el ratón o con Alt + flechas (`samiEventChange`, cancelable). El título abre un minicalendario para saltar de fecha y el slot `actions` añade botones a la cabecera. |
-| `sami-lightbox` | Galería de miniaturas y visor a pantalla completa: flechas, deslizar en táctil, pie de foto y contador. |
+| `sami-lightbox` | Galería de miniaturas y visor a pantalla completa: flechas, deslizar en táctil, pie de foto y contador. `captions` muestra el pie sobre cada miniatura; `max` limita las miniaturas y la última indica «+N». |
 | `sami-chat` | Conversación agrupada por autor y día, con estado de lectura y cuadro de envío (Intro envía, Mayús+Intro salta de línea). `samiSend` es cancelable para enviar por tu API. |
 
 **Avisos y capas**
@@ -177,7 +218,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | Componente | Para qué |
 |---|---|
 | `sami-alert` | Aviso en línea `info`, `success`, `warning`, `danger` o `neutral`, con título, acciones y cierre opcional. `variant`: `soft`, `outline` o `solid`. |
-| `sami-tooltip` | Pista breve al pasar el ratón o enfocar; se enlaza con `aria-describedby` y se cierra con Esc. `placement`: arriba, abajo, izquierda o derecha (se voltea si no cabe). Solo para texto de apoyo: nada que haga falta para completar una tarea. |
+| `sami-tooltip` | Pista breve al pasar el ratón o enfocar; se enlaza con `aria-describedby` y se cierra con Esc. `placement`: arriba, abajo, izquierda o derecha (se voltea si no cabe). Solo para texto de apoyo: nada que haga falta para completar una tarea. `describe="false"` cuando la pista solo repite el nombre del control (no se lee dos veces). |
 | `sami-drawer` | Panel deslizante desde la izquierda, la derecha, arriba o abajo (hoja inferior en móvil), tres tamaños, slot `footer`. Mismo comportamiento de diálogo que `sami-modal`. |
 
 Los componentes anteriores (`sami-card`, `sami-header`, `sami-sidebar`, `sami-grid`…) se mantienen por compatibilidad.
@@ -291,7 +332,7 @@ Crean un `sami-modal` pequeño y devuelven `true`/`false`. Sin bundler: `window.
 
 ### Iconos
 
-`<sami-icon name="bar-chart">` incluye unos 115 iconos de trazo (derivados de Lucide, licencia ISC). Para añadir más:
+`<sami-icon name="bar-chart">` incluye unos 120 iconos de trazo (derivados de Lucide, licencia ISC). Para añadir más:
 
 ```js
 import { registerIcons } from '@jersson-arrivasplata-rojas/sami';
@@ -461,4 +502,4 @@ Se tomó como referencia el menú de una plantilla de administración comercial 
 - **Stencil 2.22:** es la última versión 2. Stencil 3 y 4 ya no generan la versión ES5, así que actualizar quitaría el soporte de navegadores antiguos de la tabla de arriba.
 - **Teselas del mapa:** `sami-map` usa por defecto los servidores de OpenStreetMap, pensados para uso moderado. Para producción con tráfico, apunta `tile-url` a un proveedor propio o de pago y respeta su atribución (`attribution`).
 - **Calendario:** desde esta versión `start-hour` y `end-hour` valen 0 y 24 por defecto (antes 7 y 21) y la vista abre en el horario laboral. Si dependías de la rejilla corta, pásalos de forma explícita.
-- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 78 suites, 238 pruebas.
+- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 79 suites, 246 pruebas.

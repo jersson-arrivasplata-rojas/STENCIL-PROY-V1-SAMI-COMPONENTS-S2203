@@ -46,7 +46,9 @@ sami-navbar[sticky] {
   display: inline-flex;
   align-items: center;
   gap: var(--sami-space-2);
-  flex-shrink: 0;
+  /* En pantallas estrechas el nombre se recorta antes que los botones */
+  flex-shrink: 1;
+  min-width: 0;
   color: inherit;
   font-size: var(--sami-text-md);
   font-weight: 700;
@@ -54,7 +56,11 @@ sami-navbar[sticky] {
   text-decoration: none;
   border-radius: var(--sami-radius-xs);
 }
+.sami-navbar__brand > span {
+  @include sami-truncate;
+}
 .sami-navbar__logo {
+  flex-shrink: 0;
   display: block;
   width: 28px;
   height: 28px;
@@ -111,6 +117,7 @@ sami-navbar[sticky] {
   display: flex;
   align-items: center;
   gap: var(--sami-space-2);
+  flex-shrink: 0;
   margin-left: auto;
 }
 
@@ -123,6 +130,7 @@ sami-navbar[sticky] {
   height: 40px;
   border: 0;
   border-radius: var(--sami-radius-sm);
+  flex-shrink: 0;
   background: transparent;
   color: inherit;
   cursor: pointer;

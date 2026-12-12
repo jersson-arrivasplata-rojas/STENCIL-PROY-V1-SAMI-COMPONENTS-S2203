@@ -1,0 +1,217 @@
+/* ==========================================================================
+   Barra lateral suelta (.sami-sidebar)
+   Contenedor para <sami-nav> fuera de <sami-app-shell>: cabecera con marca,
+   cuerpo con desplazamiento propio y pie (usuario, ajustes).
+   - .sami-sidebar--light  superficie clara con borde (usa <sami-nav variant="light">)
+   - .is-collapsed         solo iconos, 64 px (usa <sami-nav collapsed>)
+   Los textos que deben ocultarse al contraer llevan .sami-sidebar__text.
+   ========================================================================== */
+
+.sami-sidebar {
+  @include sami-type;
+  --sami-avatar-ring: var(--sami-rail-bg);
+  display: flex;
+  flex-direction: column;
+  width: var(--sami-sidebar-width, 256px);
+  min-height: 0;
+  background: var(--sami-rail-bg);
+  color: var(--sami-rail-ink);
+  transition: width var(--sami-duration-2) var(--sami-ease-out);
+
+  &.is-collapsed {
+    width: var(--sami-sidebar-collapsed, 64px);
+  }
+
+  @include sami-reduced-motion {
+    transition: none;
+  }
+}
+
+.sami-sidebar--light {
+  --sami-rail-bg: var(--sami-surface);
+  --sami-rail-ink: var(--sami-ink);
+  --sami-rail-muted: var(--sami-muted);
+  --sami-rail-line: var(--sami-line);
+  --sami-rail-hover: var(--sami-surface-2);
+  --sami-rail-active: var(--sami-accent-soft);
+  --sami-rail-accent: var(--sami-accent-text);
+  border-inline-end: 1px solid var(--sami-line);
+}
+
+.sami-sidebar__header,
+.sami-sidebar__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  flex-shrink: 0;
+  min-height: 60px;
+  padding: var(--sami-space-3);
+}
+
+.sami-sidebar__header {
+  border-bottom: 1px solid var(--sami-rail-line);
+}
+
+.sami-sidebar__footer {
+  border-top: 1px solid var(--sami-rail-line);
+}
+
+.sami-sidebar__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--sami-space-4) var(--sami-space-3);
+  scrollbar-width: thin;
+}
+
+/* Marca: logotipo cuadrado + nombre */
+.sami-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sami-sidebar__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-accent);
+  color: #fff;
+  font-size: var(--sami-text-sm);
+  font-weight: 700;
+}
+
+/* Botón que ocupa la fila (selector de espacio de trabajo, menú de usuario) */
+.sami-sidebar__switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--sami-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--sami-duration-1) var(--sami-ease-out);
+
+  &:hover {
+    background: var(--sami-rail-hover);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-rail-accent);
+    outline-offset: -2px;
+  }
+  &[aria-expanded="true"] {
+    background: var(--sami-rail-active);
+  }
+  > sami-icon:last-child {
+    margin-inline-start: auto;
+    color: var(--sami-rail-muted);
+  }
+}
+
+/* sami-popover que envuelve el botón: ocupa la fila */
+.sami-sidebar__menu,
+.sami-sidebar__menu > .sami-popover__trigger {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.sami-sidebar__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+  > * {
+    @include sami-truncate;
+  }
+}
+
+.sami-sidebar__sub {
+  font-size: var(--sami-text-xs);
+  font-weight: 400;
+  color: var(--sami-rail-muted);
+}
+
+/* Botón solo-icono de la cabecera (contraer/expandir) */
+.sami-sidebar__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--sami-radius-md);
+  background: transparent;
+  color: var(--sami-rail-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--sami-duration-1) var(--sami-ease-out),
+    color var(--sami-duration-1) var(--sami-ease-out);
+
+  &:hover {
+    background: var(--sami-rail-hover);
+    color: var(--sami-rail-ink);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-rail-accent);
+    outline-offset: -2px;
+  }
+}
+
+/* Contraída: solo lo esencial, centrado */
+.sami-sidebar.is-collapsed {
+  .sami-sidebar__header,
+  .sami-sidebar__footer {
+    flex-direction: column;
+    justify-content: center;
+    padding-inline: var(--sami-space-2);
+  }
+  .sami-sidebar__body {
+    padding-inline: var(--sami-space-2);
+  }
+  .sami-sidebar__brand,
+  .sami-sidebar__switch {
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+  .sami-sidebar__switch {
+    width: auto;
+    padding: 4px;
+    > sami-icon:last-child {
+      display: none;
+    }
+  }
+  .sami-sidebar__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-sidebar {
+    border-inline-end: 1px solid CanvasText;
+  }
+}

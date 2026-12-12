@@ -38,7 +38,7 @@ sami-nav {
   }
   &:focus {
     border-color: var(--sami-rail-accent);
-    background: rgb(255 255 255 / 0.08);
+    background: var(--sami-rail-input-focus, rgb(255 255 255 / 0.08));
   }
 }
 
@@ -136,7 +136,7 @@ sami-nav {
   height: 20px;
   padding: 0 6px;
   border-radius: var(--sami-radius-full);
-  background: rgb(255 255 255 / 0.1);
+  background: var(--sami-rail-badge, rgb(255 255 255 / 0.1));
   color: var(--sami-rail-ink);
   font-size: 11px;
   font-weight: 600;
@@ -215,4 +215,93 @@ sami-nav {
   margin: var(--sami-space-2) 10px;
   color: var(--sami-rail-muted);
   font-size: var(--sami-text-sm);
+}
+
+/* ---------- Variante clara: misma estructura sobre la superficie ---------- */
+.sami-nav--light {
+  --sami-rail-bg: var(--sami-surface);
+  --sami-rail-ink: var(--sami-ink);
+  --sami-rail-muted: var(--sami-muted);
+  --sami-rail-line: var(--sami-line);
+  --sami-rail-hover: var(--sami-surface-2);
+  --sami-rail-active: var(--sami-accent-soft);
+  --sami-rail-accent: var(--sami-accent-text);
+  --sami-rail-input: var(--sami-surface);
+  --sami-rail-input-focus: var(--sami-surface);
+  --sami-rail-badge: var(--sami-line);
+
+  .sami-nav__link {
+    opacity: 1;
+    color: var(--sami-ink-2);
+    &:hover {
+      color: var(--sami-ink);
+    }
+    &.is-active {
+      color: var(--sami-accent-text);
+    }
+  }
+  .sami-nav__filter-input:focus {
+    box-shadow: 0 0 0 3px var(--sami-accent-soft);
+  }
+}
+
+/* ---------- Contraída: solo iconos ---------- */
+.sami-nav__tip,
+.sami-nav__flyout,
+.sami-nav__flyout .sami-popover__trigger {
+  display: flex;
+}
+
+.sami-nav--collapsed {
+  .sami-nav__link {
+    position: relative;
+    justify-content: center;
+    width: 40px;
+    min-height: 40px;
+    margin-inline: auto;
+    padding: 0;
+  }
+  /* El nombre sigue en el árbol de accesibilidad: es el nombre del enlace */
+  .sami-nav__label,
+  .sami-nav__heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .sami-nav__chevron,
+  .sami-nav__ext {
+    display: none;
+  }
+  .sami-nav__badge {
+    position: absolute;
+    top: 1px;
+    right: 0;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-size: 10px;
+    box-shadow: 0 0 0 2px var(--sami-rail-bg);
+  }
+  .sami-nav__group + .sami-nav__group {
+    margin-top: var(--sami-space-3);
+    padding-top: var(--sami-space-3);
+    border-top: 1px solid var(--sami-rail-line);
+  }
+  .sami-nav__list {
+    gap: 4px;
+  }
+  /* Con el menú lateral abierto el tooltip estorbaría */
+  sami-popover[open] .sami-tooltip {
+    display: none;
+  }
+  .sami-nav__toggle[aria-expanded="true"] {
+    background: var(--sami-rail-hover);
+    opacity: 1;
+  }
 }

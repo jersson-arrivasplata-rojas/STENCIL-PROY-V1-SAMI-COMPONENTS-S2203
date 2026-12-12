@@ -1807,8 +1807,18 @@ export namespace Components {
     /**
      * Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.
      * Variante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y slot "start".
+     * Con `type="checkbox"` o `type="radio"` es una opción marcable (menuitemcheckbox / menuitemradio):
+     * las casillas no cierran el menú; las opciones radio se excluyen entre hermanas del mismo `group`.
      */
     interface SamiMenuItem {
+        /**
+          * Estado de una opción checkbox/radio.
+         */
+        "checked": boolean;
+        /**
+          * Marca el enlace de la página actual (aria-current="page").
+         */
+        "current": boolean;
         /**
           * Segunda línea (notificaciones).
          */
@@ -1817,6 +1827,10 @@ export namespace Components {
           * Deshabilitado (sigue siendo legible y anunciado).
          */
         "disabled": boolean;
+        /**
+          * Nombre del grupo de opciones radio (por defecto, las hermanas radio del mismo contenedor).
+         */
+        "group"?: string;
         /**
           * Texto secundario a la derecha (atajo, contador).
          */
@@ -1841,6 +1855,10 @@ export namespace Components {
           * danger para acciones destructivas.
          */
         "tone": 'default' | 'danger';
+        /**
+          * item: acción normal. checkbox/radio: opción marcable con su estado anunciado.
+         */
+        "type": 'item' | 'checkbox' | 'radio';
         /**
           * Marca de no leído (punto + texto accesible).
          */
@@ -1905,9 +1923,16 @@ export namespace Components {
      * Navegación lateral agrupada: secciones, ítems con icono y contador,
      * subgrupos plegables (aria-expanded) y filtro "Ir a una página".
      * El grupo que contiene el ítem activo se abre solo; aria-current="page" en el activo.
-     * Pensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*).
+     * Pensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*);
+     * `variant="light"` la adapta a una barra lateral clara sobre la superficie.
+     * `collapsed` la reduce a iconos: cada ítem muestra su nombre en un tooltip y los
+     * subgrupos se abren en un menú lateral (sami-popover placement="right-start").
      */
     interface SamiNav {
+        /**
+          * Solo iconos (barra lateral contraída). El contenedor decide el ancho (~64 px).
+         */
+        "collapsed": boolean;
         /**
           * Grupos de navegación (array o JSON).
          */
@@ -1920,6 +1945,10 @@ export namespace Components {
           * Nombre accesible del <nav>.
          */
         "label"?: string;
+        /**
+          * rail: fondo oscuro de la app (por defecto). light: barra lateral clara.
+         */
+        "variant": 'rail' | 'light';
     }
     /**
      * Navegación horizontal «Prioridad+»: muestra los enlaces que caben y mueve
@@ -2203,9 +2232,9 @@ export namespace Components {
          */
         "open": boolean;
         /**
-          * Alineación respecto al disparador.
+          * Alineación respecto al disparador. `top-*` abre hacia arriba (menú de usuario al pie de una barra lateral); `right-start` abre al lado (barra lateral contraída). Si no cabe en el lado pedido, se coloca en el opuesto.
          */
-        "placement": 'bottom-start' | 'bottom-end';
+        "placement": 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end' | 'right-start';
         /**
           * Abre el panel.
          */
@@ -3370,6 +3399,10 @@ export namespace Components {
          */
         "delay": number;
         /**
+          * Enlaza la pista con aria-describedby. Desactívalo cuando la pista solo repite el nombre accesible del control (p. ej. iconos de una barra lateral contraída), para que el lector de pantalla no lo lea dos veces.
+         */
+        "describe": boolean;
+        /**
           * Posición preferida; si no cabe, se coloca en el lado opuesto.
          */
         "placement": 'top' | 'bottom' | 'left' | 'right';
@@ -4158,6 +4191,8 @@ declare global {
     /**
      * Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.
      * Variante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y slot "start".
+     * Con `type="checkbox"` o `type="radio"` es una opción marcable (menuitemcheckbox / menuitemradio):
+     * las casillas no cierran el menú; las opciones radio se excluyen entre hermanas del mismo `group`.
      */
     interface HTMLSamiMenuItemElement extends Components.SamiMenuItem, HTMLStencilElement {
     }
@@ -4180,7 +4215,10 @@ declare global {
      * Navegación lateral agrupada: secciones, ítems con icono y contador,
      * subgrupos plegables (aria-expanded) y filtro "Ir a una página".
      * El grupo que contiene el ítem activo se abre solo; aria-current="page" en el activo.
-     * Pensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*).
+     * Pensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*);
+     * `variant="light"` la adapta a una barra lateral clara sobre la superficie.
+     * `collapsed` la reduce a iconos: cada ítem muestra su nombre en un tooltip y los
+     * subgrupos se abren en un menú lateral (sami-popover placement="right-start").
      */
     interface HTMLSamiNavElement extends Components.SamiNav, HTMLStencilElement {
     }
@@ -6538,8 +6576,18 @@ declare namespace LocalJSX {
     /**
      * Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.
      * Variante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y slot "start".
+     * Con `type="checkbox"` o `type="radio"` es una opción marcable (menuitemcheckbox / menuitemradio):
+     * las casillas no cierran el menú; las opciones radio se excluyen entre hermanas del mismo `group`.
      */
     interface SamiMenuItem {
+        /**
+          * Estado de una opción checkbox/radio.
+         */
+        "checked"?: boolean;
+        /**
+          * Marca el enlace de la página actual (aria-current="page").
+         */
+        "current"?: boolean;
         /**
           * Segunda línea (notificaciones).
          */
@@ -6548,6 +6596,10 @@ declare namespace LocalJSX {
           * Deshabilitado (sigue siendo legible y anunciado).
          */
         "disabled"?: boolean;
+        /**
+          * Nombre del grupo de opciones radio (por defecto, las hermanas radio del mismo contenedor).
+         */
+        "group"?: string;
         /**
           * Texto secundario a la derecha (atajo, contador).
          */
@@ -6565,9 +6617,9 @@ declare namespace LocalJSX {
          */
         "meta"?: string;
         /**
-          * Se emite al activar el ítem.
+          * Se emite al activar el ítem. En opciones marcables incluye el nuevo `checked`.
          */
-        "onSamiSelect"?: (event: SamiMenuItemCustomEvent<{ value?: string }>) => void;
+        "onSamiSelect"?: (event: SamiMenuItemCustomEvent<{ value?: string; checked?: boolean; type?: 'item' | 'checkbox' | 'radio' }>) => void;
         /**
           * Destino del enlace.
          */
@@ -6576,6 +6628,10 @@ declare namespace LocalJSX {
           * danger para acciones destructivas.
          */
         "tone"?: 'default' | 'danger';
+        /**
+          * item: acción normal. checkbox/radio: opción marcable con su estado anunciado.
+         */
+        "type"?: 'item' | 'checkbox' | 'radio';
         /**
           * Marca de no leído (punto + texto accesible).
          */
@@ -6644,9 +6700,16 @@ declare namespace LocalJSX {
      * Navegación lateral agrupada: secciones, ítems con icono y contador,
      * subgrupos plegables (aria-expanded) y filtro "Ir a una página".
      * El grupo que contiene el ítem activo se abre solo; aria-current="page" en el activo.
-     * Pensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*).
+     * Pensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*);
+     * `variant="light"` la adapta a una barra lateral clara sobre la superficie.
+     * `collapsed` la reduce a iconos: cada ítem muestra su nombre en un tooltip y los
+     * subgrupos se abren en un menú lateral (sami-popover placement="right-start").
      */
     interface SamiNav {
+        /**
+          * Solo iconos (barra lateral contraída). El contenedor decide el ancho (~64 px).
+         */
+        "collapsed"?: boolean;
         /**
           * Grupos de navegación (array o JSON).
          */
@@ -6663,6 +6726,10 @@ declare namespace LocalJSX {
           * Se emite al activar un ítem (útil en SPA: haz preventDefault y navega).
          */
         "onSamiNavigate"?: (event: SamiNavCustomEvent<{ item: NavItem; originalEvent: MouseEvent }>) => void;
+        /**
+          * rail: fondo oscuro de la app (por defecto). light: barra lateral clara.
+         */
+        "variant"?: 'rail' | 'light';
     }
     /**
      * Navegación horizontal «Prioridad+»: muestra los enlaces que caben y mueve
@@ -6962,9 +7029,9 @@ declare namespace LocalJSX {
          */
         "open"?: boolean;
         /**
-          * Alineación respecto al disparador.
+          * Alineación respecto al disparador. `top-*` abre hacia arriba (menú de usuario al pie de una barra lateral); `right-start` abre al lado (barra lateral contraída). Si no cabe en el lado pedido, se coloca en el opuesto.
          */
-        "placement"?: 'bottom-start' | 'bottom-end';
+        "placement"?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end' | 'right-start';
         /**
           * Ancho del panel (CSS).
          */
@@ -8165,6 +8232,10 @@ declare namespace LocalJSX {
          */
         "delay"?: number;
         /**
+          * Enlaza la pista con aria-describedby. Desactívalo cuando la pista solo repite el nombre accesible del control (p. ej. iconos de una barra lateral contraída), para que el lector de pantalla no lo lea dos veces.
+         */
+        "describe"?: boolean;
+        /**
           * Posición preferida; si no cabe, se coloca en el lado opuesto.
          */
         "placement"?: 'top' | 'bottom' | 'left' | 'right';
@@ -8622,6 +8693,8 @@ declare module "@stencil/core" {
             /**
              * Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.
              * Variante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y slot "start".
+             * Con `type="checkbox"` o `type="radio"` es una opción marcable (menuitemcheckbox / menuitemradio):
+             * las casillas no cierran el menú; las opciones radio se excluyen entre hermanas del mismo `group`.
              */
             "sami-menu-item": LocalJSX.SamiMenuItem & JSXBase.HTMLAttributes<HTMLSamiMenuItemElement>;
             /**
@@ -8634,7 +8707,10 @@ declare module "@stencil/core" {
              * Navegación lateral agrupada: secciones, ítems con icono y contador,
              * subgrupos plegables (aria-expanded) y filtro "Ir a una página".
              * El grupo que contiene el ítem activo se abre solo; aria-current="page" en el activo.
-             * Pensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*).
+             * Pensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*);
+             * `variant="light"` la adapta a una barra lateral clara sobre la superficie.
+             * `collapsed` la reduce a iconos: cada ítem muestra su nombre en un tooltip y los
+             * subgrupos se abren en un menú lateral (sami-popover placement="right-start").
              */
             "sami-nav": LocalJSX.SamiNav & JSXBase.HTMLAttributes<HTMLSamiNavElement>;
             /**

@@ -1169,7 +1169,7 @@ export declare interface SamiKbd extends Components.SamiKbd {}
 
 
 @ProxyCmp({
-  inputs: ['columns', 'images', 'label', 'ratio', 'viewerOnly'],
+  inputs: ['captions', 'columns', 'images', 'label', 'max', 'ratio', 'viewerOnly'],
   methods: ['show', 'close']
 })
 @Component({
@@ -1177,7 +1177,7 @@ export declare interface SamiKbd extends Components.SamiKbd {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['columns', 'images', 'label', 'ratio', 'viewerOnly'],
+  inputs: ['captions', 'columns', 'images', 'label', 'max', 'ratio', 'viewerOnly'],
 })
 export class SamiLightbox {
   protected el: HTMLElement;
@@ -1360,14 +1360,14 @@ export declare interface SamiMap extends Components.SamiMap {
 
 
 @ProxyCmp({
-  inputs: ['description', 'disabled', 'hint', 'href', 'icon', 'meta', 'target', 'tone', 'unread', 'value']
+  inputs: ['checked', 'current', 'description', 'disabled', 'group', 'hint', 'href', 'icon', 'meta', 'target', 'tone', 'type', 'unread', 'value']
 })
 @Component({
   selector: 'sami-menu-item',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['description', 'disabled', 'hint', 'href', 'icon', 'meta', 'target', 'tone', 'unread', 'value'],
+  inputs: ['checked', 'current', 'description', 'disabled', 'group', 'hint', 'href', 'icon', 'meta', 'target', 'tone', 'type', 'unread', 'value'],
 })
 export class SamiMenuItem {
   protected el: HTMLElement;
@@ -1381,9 +1381,9 @@ export class SamiMenuItem {
 
 export declare interface SamiMenuItem extends Components.SamiMenuItem {
   /**
-   * Se emite al activar el ítem.
+   * Se emite al activar el ítem. En opciones marcables incluye el nuevo `checked`.
    */
-  samiSelect: EventEmitter<CustomEvent<{ value?: string }>>;
+  samiSelect: EventEmitter<CustomEvent<{ value?: string; checked?: boolean; type?: 'item' | 'checkbox' | 'radio' }>>;
 }
 
 
@@ -1426,14 +1426,14 @@ export declare interface SamiModal extends Components.SamiModal {
 
 
 @ProxyCmp({
-  inputs: ['data', 'filterable', 'label']
+  inputs: ['collapsed', 'data', 'filterable', 'label', 'variant']
 })
 @Component({
   selector: 'sami-nav',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['data', 'filterable', 'label'],
+  inputs: ['collapsed', 'data', 'filterable', 'label', 'variant'],
 })
 export class SamiNav {
   protected el: HTMLElement;
@@ -2465,14 +2465,14 @@ export declare interface SamiToggleButton extends Components.SamiToggleButton {
 
 
 @ProxyCmp({
-  inputs: ['delay', 'placement', 'text']
+  inputs: ['delay', 'describe', 'placement', 'text']
 })
 @Component({
   selector: 'sami-tooltip',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['delay', 'placement', 'text'],
+  inputs: ['delay', 'describe', 'placement', 'text'],
 })
 export class SamiTooltip {
   protected el: HTMLElement;

@@ -111,3 +111,41 @@ sami-menu-item {
   border-radius: 50%;
   background: var(--sami-accent);
 }
+
+/* Opciones marcables: columna fija para que los textos queden alineados */
+.sami-menu-item__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--sami-accent-text);
+}
+
+.sami-menu-item__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Página actual (menús que salen de la barra lateral) */
+.sami-menu-item.is-current {
+  color: var(--sami-accent-text);
+  font-weight: 500;
+  background: var(--sami-accent-soft);
+  .sami-menu-item__icon {
+    color: currentColor;
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-menu-item__check,
+  .sami-menu-item.is-current {
+    color: Highlight;
+  }
+  .sami-menu-item__dot {
+    background: Highlight;
+  }
+}

@@ -23,7 +23,13 @@
   - Arrastre táctil: `press-delay` en kanban y sortable, aro de progreso durante la pulsación y desplazamiento automático continuo en horizontal y vertical.
 - Enlace a formularios para `sami-password-field` y `sami-list-group`.
 - Demo: secciones de navegación, modales, campos, listas, índice, mapa y maquetación; calendario de la galería y de `#/calendario` con las funciones nuevas.
-- Specs: 78 suites, 238 pruebas.
+- Tarjetas (`global/cards.scss`): estructura (`sami-panel--flush`, `__media`, `__body`, `__foot`…) y variantes horizontal, sobre imagen, enlace completo, atenuada, elevada, discontinua, seleccionada y con franja de estado.
+- Barras laterales: contenedor `.sami-sidebar` (`global/sidebar.scss`) con cabecera, cuerpo y pie, variante clara y contraída; `sami-nav` con `variant="light"` y `collapsed` (iconos con tooltip y submenús en un menú lateral).
+- Menús: `sami-menu-item` con `type="checkbox"` / `type="radio"` (`group`), `checked` y `current`; `sami-popover` con `placement` `top-start`, `top-end` y `right-start`; `sami-tooltip` con `describe`.
+- `sami-lightbox`: `captions` y `max` («+N» en la última miniatura).
+- Iconos `panel-left`, `panel-left-close`, `panel-left-open` y `archive`.
+- Demo: secciones «Tarjetas» y «Barras laterales y menús»; las imágenes de ejemplo ya no llevan texto incrustado.
+- Specs: 79 suites, 246 pruebas.
 - Campos: `sami-time-picker` (hora con lista propia y escritura libre: `930`, `21h`, `9 pm`), `sami-rating` (estrellas, `clearable`, media en solo lectura), `sami-color-picker` (muestras, color propio y hexadecimal) y `sami-rich-text` (editor con barra configurable, enlaces con Ctrl/⌘ K y HTML siempre saneado).
 - Navegación y contenido: `sami-tree` (treeview de ARIA, variante `files`) y `sami-carousel` (scroll-snap, varias por vista, autoplay con pausa).
 - Campos: `sami-combobox` (búsqueda, grupos, selección múltiple con chips), `sami-date-picker` (fecha o rango, teclado completo), `sami-range` (simple o doble), `sami-otp-input` y `sami-chip-group`.
@@ -52,6 +58,13 @@
 - `sami-avatar-group`: los avatares se veían pequeños y el aro se cortaba. Ahora miden 36 px por defecto, el aro rodea cada avatar, el "+N" es redondo y el grupo ocupa una sola fila.
 - Botón dividido en `sami-button-group`: el menú se abre alineado bajo el grupo entero y con su ancho.
 - `sami-checkbox` con `error`: la casilla se pone roja también al marcarla.
+- `sami-button-group`: el menú del botón dividido quedaba debajo de los botones siguientes.
+- `sami-avatar-group`: los avatares se solapaban demasiado; ahora se solapan menos y el aro mide 3 px.
+- `sami-file-upload`: solo el botón central abría el selector; ahora toda la zona.
+- `sami-list-group`: el borde se cortaba en las esquinas, y el anillo de foco aparecía también al hacer clic (ahora solo con teclado).
+- `sami-text-field`: los afijos, la etiqueta flotante y `sami-input-group` se movieron a los estilos del componente; el modo `--watch` no recompilaba el parcial global y los mostraba sin estilo.
+- `sami-calendar`: la hora de fin mostraba el mínimo de dibujo (20 min) en vez de la real; los títulos se ocultaban en carriles estrechos.
+- `sami-navbar`: en móviles de 390 px el botón de menú se salía de la pantalla; ahora el nombre de la marca se recorta.
 - Las etiquetas del eje X en barras horizontales estrechas ya no se superponen: se reducen o se alternan.
 - Un texto oculto para lectores de pantalla dentro de tablas y tableros con scroll horizontal ensanchaba la página en móvil.
 

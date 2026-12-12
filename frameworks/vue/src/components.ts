@@ -525,6 +525,8 @@ export const SamiLightbox = /*@__PURE__*/ defineContainer<JSX.SamiLightbox>('sam
   'ratio',
   'label',
   'viewerOnly',
+  'captions',
+  'max',
   'samiChange',
   'samiClose'
 ]);
@@ -602,6 +604,10 @@ export const SamiMenuItem = /*@__PURE__*/ defineContainer<JSX.SamiMenuItem>('sam
   'description',
   'meta',
   'unread',
+  'type',
+  'checked',
+  'group',
+  'current',
   'samiSelect'
 ]);
 
@@ -626,6 +632,8 @@ export const SamiNav = /*@__PURE__*/ defineContainer<JSX.SamiNav>('sami-nav', un
   'data',
   'filterable',
   'label',
+  'variant',
+  'collapsed',
   'samiNavigate'
 ]);
 
@@ -1106,7 +1114,8 @@ export const SamiToggleButton = /*@__PURE__*/ defineContainer<JSX.SamiToggleButt
 export const SamiTooltip = /*@__PURE__*/ defineContainer<JSX.SamiTooltip>('sami-tooltip', undefined, [
   'text',
   'placement',
-  'delay'
+  'delay',
+  'describe'
 ]);
 
 

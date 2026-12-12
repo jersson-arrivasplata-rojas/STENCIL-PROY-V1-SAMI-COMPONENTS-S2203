@@ -9,28 +9,34 @@
 
 Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.
 Variante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y slot "start".
+Con `type="checkbox"` o `type="radio"` es una opción marcable (menuitemcheckbox / menuitemradio):
+las casillas no cierran el menú; las opciones radio se excluyen entre hermanas del mismo `group`.
 
 ## Properties
 
-| Property      | Attribute     | Description                                              | Type                    | Default     |
-| ------------- | ------------- | -------------------------------------------------------- | ----------------------- | ----------- |
-| `description` | `description` | Segunda línea (notificaciones).                          | `string`                | `undefined` |
-| `disabled`    | `disabled`    | Deshabilitado (sigue siendo legible y anunciado).        | `boolean`               | `false`     |
-| `hint`        | `hint`        | Texto secundario a la derecha (atajo, contador).         | `string`                | `undefined` |
-| `href`        | `href`        | Convierte el ítem en enlace.                             | `string`                | `undefined` |
-| `icon`        | `icon`        | Icono inicial.                                           | `string`                | `undefined` |
-| `meta`        | `meta`        | Metadato bajo la descripción (p. ej. "hace 12 minutos"). | `string`                | `undefined` |
-| `target`      | `target`      | Destino del enlace.                                      | `string`                | `undefined` |
-| `tone`        | `tone`        | danger para acciones destructivas.                       | `"danger" \| "default"` | `'default'` |
-| `unread`      | `unread`      | Marca de no leído (punto + texto accesible).             | `boolean`               | `false`     |
-| `value`       | `value`       | Valor que viaja en samiSelect.                           | `string`                | `undefined` |
+| Property      | Attribute     | Description                                                                                | Type                              | Default     |
+| ------------- | ------------- | ------------------------------------------------------------------------------------------ | --------------------------------- | ----------- |
+| `checked`     | `checked`     | Estado de una opción checkbox/radio.                                                       | `boolean`                         | `false`     |
+| `current`     | `current`     | Marca el enlace de la página actual (aria-current="page").                                 | `boolean`                         | `false`     |
+| `description` | `description` | Segunda línea (notificaciones).                                                            | `string`                          | `undefined` |
+| `disabled`    | `disabled`    | Deshabilitado (sigue siendo legible y anunciado).                                          | `boolean`                         | `false`     |
+| `group`       | `group`       | Nombre del grupo de opciones radio (por defecto, las hermanas radio del mismo contenedor). | `string`                          | `undefined` |
+| `hint`        | `hint`        | Texto secundario a la derecha (atajo, contador).                                           | `string`                          | `undefined` |
+| `href`        | `href`        | Convierte el ítem en enlace.                                                               | `string`                          | `undefined` |
+| `icon`        | `icon`        | Icono inicial.                                                                             | `string`                          | `undefined` |
+| `meta`        | `meta`        | Metadato bajo la descripción (p. ej. "hace 12 minutos").                                   | `string`                          | `undefined` |
+| `target`      | `target`      | Destino del enlace.                                                                        | `string`                          | `undefined` |
+| `tone`        | `tone`        | danger para acciones destructivas.                                                         | `"danger" \| "default"`           | `'default'` |
+| `type`        | `type`        | item: acción normal. checkbox/radio: opción marcable con su estado anunciado.              | `"checkbox" \| "item" \| "radio"` | `'item'`    |
+| `unread`      | `unread`      | Marca de no leído (punto + texto accesible).                                               | `boolean`                         | `false`     |
+| `value`       | `value`       | Valor que viaja en samiSelect.                                                             | `string`                          | `undefined` |
 
 
 ## Events
 
-| Event        | Description                  | Type                               |
-| ------------ | ---------------------------- | ---------------------------------- |
-| `samiSelect` | Se emite al activar el ítem. | `CustomEvent<{ value?: string; }>` |
+| Event        | Description                                                                    | Type                                                                                          |
+| ------------ | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| `samiSelect` | Se emite al activar el ítem. En opciones marcables incluye el nuevo `checked`. | `CustomEvent<{ value?: string; checked?: boolean; type?: "radio" \| "item" \| "checkbox"; }>` |
 
 
 ## Slots
@@ -45,6 +51,7 @@ Variante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y s
 
 ### Used by
 
+ - [sami-nav](../../organims/nav)
  - [sami-nav-overflow](../nav-overflow)
  - [sami-navbar](../../organims/navbar)
  - [sami-report-card](../report-card)
@@ -57,6 +64,7 @@ Variante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y s
 ```mermaid
 graph TD;
   sami-menu-item --> sami-icon
+  sami-nav --> sami-menu-item
   sami-nav-overflow --> sami-menu-item
   sami-navbar --> sami-menu-item
   sami-report-card --> sami-menu-item

@@ -18,8 +18,12 @@ import { uniqueId } from '../../../utils/format';
 export class Popover {
   @Element() host: HTMLElement;
 
-  /** Alineación respecto al disparador. */
-  @Prop() placement: 'bottom-start' | 'bottom-end' = 'bottom-end';
+  /**
+   * Alineación respecto al disparador. `top-*` abre hacia arriba (menú de usuario al pie
+   * de una barra lateral); `right-start` abre al lado (barra lateral contraída).
+   * Si no cabe en el lado pedido, se coloca en el opuesto.
+   */
+  @Prop() placement: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end' | 'right-start' = 'bottom-end';
 
   /** menu: lista de acciones (role=menu). dialog: panel con contenido libre (notificaciones). */
   @Prop({ reflect: true }) kind: 'menu' | 'dialog' = 'menu';
@@ -119,7 +123,9 @@ export class Popover {
   }
 
   @Listen('samiSelect')
-  onSelect() {
+  onSelect(ev: CustomEvent<{ type?: string }>) {
+    // Las casillas se marcan sin cerrar: se suelen activar varias seguidas.
+    if (ev.detail && ev.detail.type === 'checkbox') return;
     if (this.closeOnSelect) this.hide(true);
   }
 
@@ -165,13 +171,30 @@ export class Popover {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const gap = 6;
-    let top = r.bottom + gap;
-    let vertical = 'top';
-    if (top + ph > vh - 8 && r.top - gap - ph > 8) {
-      top = r.top - gap - ph;
-      vertical = 'bottom';
+    if (this.placement === 'right-start') {
+      const rtl = getComputedStyle(this.host).direction === 'rtl';
+      let left = rtl ? r.left - gap - pw : r.right + gap;
+      let side = rtl ? 'right' : 'left';
+      if (!rtl && left + pw > vw - 8 && r.left - gap - pw > 8) {
+        left = r.left - gap - pw;
+        side = 'right';
+      } else if (rtl && left < 8 && r.right + gap + pw < vw - 8) {
+        left = r.right + gap;
+        side = 'left';
+      }
+      // alinea el primer ítem con el disparador (descuenta el relleno del panel)
+      const top = Math.max(8, Math.min(r.top - 4, vh - ph - 8));
+      this.pos = { top: Math.round(top), left: Math.round(left), origin: `top ${side}`, minWidth };
+      return;
     }
-    const end = this.placement === 'bottom-end';
+    const below = r.bottom + gap;
+    const above = r.top - gap - ph;
+    const fitsBelow = below + ph <= vh - 8;
+    const fitsAbove = above >= 8;
+    const up = this.placement.indexOf('top') === 0 ? fitsAbove || !fitsBelow : !fitsBelow && fitsAbove;
+    const top = up ? above : below;
+    const vertical = up ? 'bottom' : 'top';
+    const end = this.placement.slice(-3) === 'end';
     let left = end ? r.right - pw : r.left;
     left = Math.max(8, Math.min(left, vw - pw - 8));
     this.pos = { top: Math.round(top), left: Math.round(left), origin: `${vertical} ${end ? 'right' : 'left'}`, minWidth };
@@ -186,7 +209,8 @@ export class Popover {
   };
 
   private onTriggerKey = (ev: KeyboardEvent) => {
-    if (ev.key === 'ArrowDown' && this.kind === 'menu') {
+    const opens = this.placement === 'right-start' ? ['ArrowDown', getComputedStyle(this.host).direction === 'rtl' ? 'ArrowLeft' : 'ArrowRight'] : ['ArrowDown'];
+    if (opens.indexOf(ev.key) >= 0 && this.kind === 'menu') {
       ev.preventDefault();
       this.show(true);
     }
@@ -207,6 +231,9 @@ export class Popover {
     } else if (ev.key === 'End') {
       ev.preventDefault();
       this.focusItem(-1);
+    } else if (this.placement === 'right-start' && ev.key === (getComputedStyle(this.host).direction === 'rtl' ? 'ArrowRight' : 'ArrowLeft')) {
+      ev.preventDefault();
+      this.hide(true);
     } else if (ev.key === 'Tab' && this.kind === 'menu') {
       this.hide(false);
     }

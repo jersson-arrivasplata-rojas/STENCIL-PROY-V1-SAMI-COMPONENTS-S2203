@@ -15,15 +15,15 @@ Menú desplegable o panel flotante anclado a un disparador.
 
 ## Properties
 
-| Property        | Attribute         | Description                                                                                                                                                | Type                             | Default        |
-| --------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | -------------- |
-| `anchor`        | `anchor`          | Selector de un ancestro al que alinear el panel en vez del disparador (p. ej. `sami-button-group` en un botón dividido). El panel mide al menos lo que él. | `string`                         | `undefined`    |
-| `closeOnSelect` | `close-on-select` | Cierra al elegir un ítem.                                                                                                                                  | `boolean`                        | `true`         |
-| `kind`          | `kind`            | menu: lista de acciones (role=menu). dialog: panel con contenido libre (notificaciones).                                                                   | `"dialog" \| "menu"`             | `'menu'`       |
-| `label`         | `label`           | Nombre accesible del panel.                                                                                                                                | `string`                         | `undefined`    |
-| `open`          | `open`            | Abierto/cerrado.                                                                                                                                           | `boolean`                        | `false`        |
-| `placement`     | `placement`       | Alineación respecto al disparador.                                                                                                                         | `"bottom-end" \| "bottom-start"` | `'bottom-end'` |
-| `width`         | `width`           | Ancho del panel (CSS).                                                                                                                                     | `string`                         | `'220px'`      |
+| Property        | Attribute         | Description                                                                                                                                                                                                              | Type                                                                          | Default        |
+| --------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- | -------------- |
+| `anchor`        | `anchor`          | Selector de un ancestro al que alinear el panel en vez del disparador (p. ej. `sami-button-group` en un botón dividido). El panel mide al menos lo que él.                                                               | `string`                                                                      | `undefined`    |
+| `closeOnSelect` | `close-on-select` | Cierra al elegir un ítem.                                                                                                                                                                                                | `boolean`                                                                     | `true`         |
+| `kind`          | `kind`            | menu: lista de acciones (role=menu). dialog: panel con contenido libre (notificaciones).                                                                                                                                 | `"dialog" \| "menu"`                                                          | `'menu'`       |
+| `label`         | `label`           | Nombre accesible del panel.                                                                                                                                                                                              | `string`                                                                      | `undefined`    |
+| `open`          | `open`            | Abierto/cerrado.                                                                                                                                                                                                         | `boolean`                                                                     | `false`        |
+| `placement`     | `placement`       | Alineación respecto al disparador. `top-*` abre hacia arriba (menú de usuario al pie de una barra lateral); `right-start` abre al lado (barra lateral contraída). Si no cabe en el lado pedido, se coloca en el opuesto. | `"bottom-end" \| "bottom-start" \| "right-start" \| "top-end" \| "top-start"` | `'bottom-end'` |
+| `width`         | `width`           | Ancho del panel (CSS).                                                                                                                                                                                                   | `string`                                                                      | `'220px'`      |
 
 
 ## Events
@@ -70,6 +70,7 @@ Type: `Promise<void>`
 ### Used by
 
  - [sami-data-table](../../organims/data-table)
+ - [sami-nav](../../organims/nav)
  - [sami-nav-overflow](../nav-overflow)
  - [sami-navbar](../../organims/navbar)
  - [sami-report-card](../report-card)
@@ -78,6 +79,7 @@ Type: `Promise<void>`
 ```mermaid
 graph TD;
   sami-data-table --> sami-popover
+  sami-nav --> sami-popover
   sami-nav-overflow --> sami-popover
   sami-navbar --> sami-popover
   sami-report-card --> sami-popover

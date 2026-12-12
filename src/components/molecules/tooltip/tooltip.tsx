@@ -27,6 +27,13 @@ export class Tooltip {
   /** Retraso antes de mostrarse con el ratón (ms). Con teclado aparece al instante. */
   @Prop() delay: number = 400;
 
+  /**
+   * Enlaza la pista con aria-describedby. Desactívalo cuando la pista solo repite
+   * el nombre accesible del control (p. ej. iconos de una barra lateral contraída),
+   * para que el lector de pantalla no lo lea dos veces.
+   */
+  @Prop() describe: boolean = true;
+
   @State() visible = false;
   @State() pos: { x: number; y: number; side: 'top' | 'bottom' | 'left' | 'right' } = { x: 0, y: 0, side: 'top' };
 
@@ -36,7 +43,7 @@ export class Tooltip {
 
   componentDidLoad() {
     const target = this.target();
-    if (target) {
+    if (target && this.describe) {
       const prev = target.getAttribute('aria-describedby');
       if (!prev || prev.split(' ').indexOf(this.id) < 0) target.setAttribute('aria-describedby', `${prev ? prev + ' ' : ''}${this.id}`);
     }
@@ -120,7 +127,8 @@ export class Tooltip {
         <span
           ref={el => (this.tipEl = el)}
           id={this.id}
-          role="tooltip"
+          role={this.describe ? 'tooltip' : undefined}
+          aria-hidden={this.describe ? undefined : 'true'}
           class={{ 'sami-tooltip': true, [`sami-tooltip--${this.pos.side}`]: true, 'is-visible': this.visible }}
           style={{ left: `${this.pos.x}px`, top: `${this.pos.y}px` }}
         >
