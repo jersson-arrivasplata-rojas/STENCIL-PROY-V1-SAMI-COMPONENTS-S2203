@@ -26,14 +26,21 @@ import { IListGroup } from "./components/molecules/lists/interfaces/list-group.i
 import { CalendarEvent as CalendarEvent1 } from "./components/organims/calendar/calendar";
 import { ChipsOption as ChipsOption1 } from "./components/molecules/chips-input/chips-input";
 import { TimeZoneOption } from "./components/organims/event-form/event-form";
+import { ExportColumn, ExportFormat } from "./utils/export";
+import { ExportRequest } from "./components/molecules/export-button/export-button";
+import { CropArea } from "./components/organims/image-cropper/image-cropper";
+import { ZoomImage } from "./components/organims/image-zoom/image-zoom";
+import { InvoiceItem, InvoiceParty, InvoiceTotals } from "./components/organims/invoice/invoice";
 import { KanbanCard, KanbanColumn, KanbanMove } from "./components/organims/kanban/kanban";
 import { LightboxImage } from "./components/organims/lightbox/lightbox";
 import { ListGroupItem } from "./components/molecules/list-group/list-group";
 import { MapMarker, MapShape } from "./components/organims/map/map";
+import { MediaChapter } from "./components/organims/media-player/media-player";
 import { NavGroup, NavItem } from "./components/organims/nav/nav";
 import { NavOverflowItem } from "./components/molecules/nav-overflow/nav-overflow";
 import { NavbarLink } from "./components/organims/navbar/navbar";
 import { PaymentCardBrand } from "./components/molecules/payment-card/payment-card";
+import { QrLevel } from "./utils/qr";
 import { RadioOption } from "./components/atoms/fields/radio-group/radio-group";
 import { ChartType as ChartType1 } from "./components/organims/chart/chart";
 import { ReportAction } from "./components/molecules/report-card/report-card";
@@ -1158,6 +1165,54 @@ export namespace Components {
         "show": () => Promise<void>;
     }
     /**
+     * Comparador «antes / después»: dos imágenes superpuestas y un divisor que se
+     * arrastra (o se mueve con las flechas, Inicio y Fin) para descubrir una u otra.
+     * El divisor es un `input type="range"` nativo, así que funciona con teclado,
+     * lectores de pantalla y táctil sin código extra.
+     */
+    interface SamiCompareSlider {
+        /**
+          * Texto alternativo de la imagen «después».
+         */
+        "afterAlt": string;
+        /**
+          * Etiqueta visible sobre «después».
+         */
+        "afterLabel"?: string;
+        /**
+          * Imagen «después» (a la derecha).
+         */
+        "afterSrc": string;
+        /**
+          * Texto alternativo de la imagen «antes».
+         */
+        "beforeAlt": string;
+        /**
+          * Etiqueta visible sobre «antes» (vacío: la traducción de «Antes»).
+         */
+        "beforeLabel"?: string;
+        /**
+          * Imagen «antes» (a la izquierda).
+         */
+        "beforeSrc": string;
+        /**
+          * Oculta las etiquetas «Antes» y «Después».
+         */
+        "hideLabels": boolean;
+        /**
+          * Nombre accesible del control (por defecto «Comparar antes y después»).
+         */
+        "label"?: string;
+        /**
+          * Proporción del marco.
+         */
+        "ratio": string;
+        /**
+          * Posición del divisor, 0–100.
+         */
+        "value": number;
+    }
+    /**
      * Copia texto al portapapeles y lo confirma (icono ✓ y aviso para lectores
      * de pantalla). El texto sale de `text` o de otro elemento con `target`
      * (su value si es un campo; si no, su texto visible).
@@ -1258,6 +1313,10 @@ export namespace Components {
           * Titular del estado vacío sin búsqueda.
          */
         "emptyHeading": string;
+        /**
+          * Columnas visibles y filas tal como se ven (con la búsqueda y el orden aplicados), para exportarlas o imprimirlas. Lo usa `sami-export-button`.
+         */
+        "getExportData": () => Promise<{ columns: DataTableColumn[]; rows: DataTableRow[]; }>;
         /**
           * Con `infinite`: hay más filas en el servidor. Al agotarse las cargadas se emite `samiLoadMore`.
          */
@@ -1543,6 +1602,70 @@ export namespace Components {
         "value"?: string | Partial<CalendarEvent1>;
     }
     /**
+     * Botón «Exportar» con menú de formatos: Excel (.xlsx), CSV, PDF, Word (.docx),
+     * JSON, HTML y Markdown. Exporta una `sami-data-table` (`target`, con la búsqueda,
+     * el orden y las columnas visibles) o los datos de `columns` y `rows`.
+     * Para generar el archivo por tu cuenta, cancela `samiExport` (`preventDefault()`)
+     * y usa `window.sami.exportDocument` o `window.sami.toXlsx`.
+     */
+    interface SamiExportButton {
+        /**
+          * Columnas, si no hay `target`: `[{ key, label, type }]` (`type`: text, number, integer, currency, percent, date).
+         */
+        "columns": string | ExportColumn[];
+        /**
+          * Moneda de las columnas `currency`.
+         */
+        "currency": string;
+        /**
+          * Subtítulo del documento.
+         */
+        "description"?: string;
+        "disabled": boolean;
+        /**
+          * Genera y descarga el archivo en `format`. Devuelve el Blob (o null si se canceló).
+         */
+        "exportAs": (format: ExportFormat) => Promise<Blob | null>;
+        /**
+          * Nombre del archivo, sin extensión. Por defecto, el título.
+         */
+        "filename"?: string;
+        /**
+          * Formatos del menú, en orden: `xlsx,csv,pdf,docx,json,html,md`.
+         */
+        "formats": string | ExportFormat[];
+        /**
+          * Título del documento (PDF, Word, HTML y la primera fila de Excel).
+         */
+        "heading"?: string;
+        /**
+          * Solo el icono (el texto queda como nombre accesible).
+         */
+        "iconOnly": boolean;
+        /**
+          * Texto del botón. Por defecto «Exportar».
+         */
+        "label"?: string;
+        /**
+          * Filas, si no hay `target`.
+         */
+        "rows": string | Array<Record<string, unknown>>;
+        /**
+          * Separador del CSV («;» abre bien en Excel en español).
+         */
+        "separator": string;
+        "size": 'sm' | 'md';
+        /**
+          * Selector CSS de la tabla que se exporta (`sami-data-table` o `<table>`).
+         */
+        "target"?: string;
+        /**
+          * Fila de totales en las columnas numéricas.
+         */
+        "totals": boolean;
+        "variant": 'primary' | 'secondary' | 'ghost';
+    }
+    /**
      * Subida de archivos con zona para arrastrar y soltar y un botón para elegir
      * desde el equipo (la vía principal en táctil y con teclado).
      * Valida tipo, tamaño y número de archivos con mensajes que dicen qué falló.
@@ -1698,6 +1821,139 @@ export namespace Components {
          */
         "strokeWidth": number;
     }
+    /**
+     * Recortador de imágenes: arrastra el marco o sus tiradores para elegir la zona,
+     * con proporción fija (1:1, 4:5, 16:9…) o libre, giro de 90°, volteo y restablecer.
+     * Con teclado: flechas mueven el marco y Mayús + flechas cambian su tamaño.
+     * El resultado se obtiene con `toBlob()`, `toDataURL()` o `getCanvas()` (con
+     * `output-width` para escalarlo). Las imágenes de otro dominio necesitan CORS.
+     */
+    interface SamiImageCropper {
+        /**
+          * Descripción de la imagen (nombre accesible del recortador).
+         */
+        "alt": string;
+        /**
+          * Proporción: `free`, `1:1`, `4:5`, `16:9`…
+         */
+        "aspect": string;
+        /**
+          * Proporciones que se ofrecen en la barra (vacío: sin selector).
+         */
+        "aspects": string;
+        /**
+          * Voltea en horizontal.
+         */
+        "flip": () => Promise<void>;
+        /**
+          * Lienzo con el recorte (escalado a `output-width` si se indica).
+         */
+        "getCanvas": () => Promise<HTMLCanvasElement | null>;
+        /**
+          * Zona recortada actual.
+         */
+        "getCropArea": () => Promise<CropArea>;
+        /**
+          * Alto del área de trabajo.
+         */
+        "height": string;
+        /**
+          * Tamaño mínimo del recorte en píxeles de la imagen.
+         */
+        "minSize": number;
+        /**
+          * Formato del resultado.
+         */
+        "outputType": 'image/jpeg' | 'image/png' | 'image/webp';
+        /**
+          * Ancho del resultado en píxeles (0: el del recorte).
+         */
+        "outputWidth": number;
+        /**
+          * Calidad (0–1) para JPEG y WebP.
+         */
+        "quality": number;
+        /**
+          * Quita el giro, el volteo y vuelve al marco inicial.
+         */
+        "reset": () => Promise<void>;
+        /**
+          * Gira 90° (o −90°).
+         */
+        "rotate": (deg?: number) => Promise<void>;
+        /**
+          * Imagen que se recorta (URL, data URL o blob URL).
+         */
+        "src"?: string;
+        /**
+          * Recorte como Blob.
+         */
+        "toBlob": (type?: string, quality?: number) => Promise<Blob | null>;
+        /**
+          * Recorte como data URL.
+         */
+        "toDataURL": (type?: string, quality?: number) => Promise<string>;
+        /**
+          * Muestra los botones de girar, voltear y restablecer.
+         */
+        "toolbar": boolean;
+    }
+    /**
+     * Imagen de producto con lupa: al pasar el ratón amplía la zona bajo el cursor
+     * y el botón «Ampliar» (o un clic) abre un visor a pantalla completa con zoom
+     * (rueda, botones, doble clic, + / −), arrastre para moverse y flechas para
+     * cambiar de foto. Con varias imágenes muestra miniaturas debajo o al lado.
+     */
+    interface SamiImageZoom {
+        /**
+          * Texto alternativo de la imagen única.
+         */
+        "alt": string;
+        /**
+          * Cierra el visor.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Varias imágenes: array o JSON `[{src, alt, zoomSrc?, thumb?}]`.
+         */
+        "images": string | ZoomImage[];
+        /**
+          * Imagen visible.
+         */
+        "index": number;
+        /**
+          * Etiqueta del conjunto (por ejemplo, el nombre del producto).
+         */
+        "label"?: string;
+        /**
+          * Proporción del marco principal.
+         */
+        "ratio": string;
+        /**
+          * Fija el zoom del visor (1–6).
+         */
+        "setZoom": (scale: number) => Promise<void>;
+        /**
+          * Abre el visor a pantalla completa (opcionalmente en otra imagen).
+         */
+        "show": (index?: number) => Promise<void>;
+        /**
+          * Imagen única (si no se usa `images`).
+         */
+        "src"?: string;
+        /**
+          * Posición de las miniaturas.
+         */
+        "thumbs": 'bottom' | 'start' | 'none';
+        /**
+          * Aumento de la lupa al pasar el ratón (0 la desactiva).
+         */
+        "zoom": number;
+        /**
+          * Versión grande de la imagen única.
+         */
+        "zoomSrc"?: string;
+    }
     interface SamiImg {
         /**
           * Texto alternativo. Déjalo vacío solo si la imagen es decorativa.
@@ -1749,6 +2005,109 @@ export namespace Components {
           * Tipo nativo del input (también se lee del atributo `type`).
          */
         "type"?: string;
+    }
+    /**
+     * Comprobante de pago listo para ver, imprimir o enviar: boleta, factura, nota
+     * de crédito, proforma… En formato A4 (cabecera con el recuadro del documento,
+     * cliente, detalle, totales con impuesto e importe en letras, QR y resumen) o
+     * ticket de 80 mm para el punto de venta.
+     * Calcula los totales a partir de los conceptos; los precios pueden llevar el
+     * impuesto dentro (`prices-include-tax`) o no. Con `status="void"` muestra la
+     * marca de agua «ANULADO». La hoja de estilos de impresión deja solo el documento.
+     */
+    interface SamiInvoice {
+        /**
+          * Moneda ISO 4217.
+         */
+        "currency": string;
+        /**
+          * Nombre de la moneda para el importe en letras.
+         */
+        "currencyName": string;
+        /**
+          * Cliente: objeto o JSON `{name, idType, id, address, email}`.
+         */
+        "customer": string | InvoiceParty;
+        /**
+          * Nombre del documento: «Factura electrónica», «Boleta de venta electrónica»…
+         */
+        "documentTitle": string;
+        /**
+          * Fecha de vencimiento (AAAA-MM-DD).
+         */
+        "dueDate": string;
+        /**
+          * A4 o ticket de 80 mm.
+         */
+        "format": 'a4' | 'ticket';
+        /**
+          * Totales calculados (base, exonerado, impuesto, total y en letras).
+         */
+        "getTotals": () => Promise<InvoiceTotals>;
+        /**
+          * Resumen o firma del documento.
+         */
+        "hash": string;
+        /**
+          * Fecha de emisión (AAAA-MM-DD).
+         */
+        "issueDate": string;
+        /**
+          * Emisor: objeto o JSON `{name, idType, id, address, phone, email, website, logo}`.
+         */
+        "issuer": string | InvoiceParty;
+        /**
+          * Conceptos: array o JSON `[{description, quantity, unit, price, code?, exempt?}]`.
+         */
+        "items": string | InvoiceItem[];
+        /**
+          * Leyenda legal al pie.
+         */
+        "legend": string;
+        /**
+          * Idioma y formato de números y fechas.
+         */
+        "locale": string;
+        /**
+          * El detalle muestra valores sin impuesto (habitual en facturas).
+         */
+        "netPrices": boolean;
+        /**
+          * Observaciones.
+         */
+        "notes": string;
+        /**
+          * Serie y número.
+         */
+        "number": string;
+        /**
+          * Forma de pago («Contado», «Crédito»…).
+         */
+        "paymentTerms": string;
+        /**
+          * Los precios de `items` llevan el impuesto dentro.
+         */
+        "pricesIncludeTax": boolean;
+        /**
+          * Texto del código QR (vacío: sin QR).
+         */
+        "qrValue": string;
+        /**
+          * Estado: `void` (anulado) o `draft` (borrador) muestran una marca de agua.
+         */
+        "status": '' | 'void' | 'draft';
+        /**
+          * Nombre del impuesto: IGV, IVA, VAT…
+         */
+        "taxLabel": string;
+        /**
+          * Tasa del impuesto (0,18 = 18 %).
+         */
+        "taxRate": number;
+        /**
+          * Mensaje final del ticket.
+         */
+        "thanks": string;
     }
     /**
      * Tablero kanban: columnas con recuento y total, tarjetas que se arrastran
@@ -2034,6 +2393,92 @@ export namespace Components {
           * Aleja un nivel.
          */
         "zoomOut": () => Promise<void>;
+    }
+    /**
+     * Reproductor de vídeo o audio con controles propios: reproducir, saltar ±10 s,
+     * barra de progreso con capítulos, volumen, velocidad, subtítulos, imagen en imagen
+     * y pantalla completa. Con `has-previous`/`has-next` sirve para listas de reproducción.
+     * Teclado (con el foco dentro): Espacio o K reproduce/pausa, J/L ±10 s, ←/→ ±5 s,
+     * ↑/↓ volumen, M silencio, F pantalla completa, C subtítulos, Inicio/Fin.
+     */
+    interface SamiMediaPlayer {
+        /**
+          * Portada del audio (si no, un icono).
+         */
+        "artwork"?: string;
+        /**
+          * Reproduce al cargar (los navegadores lo permiten solo en silencio o tras una interacción).
+         */
+        "autoplay": boolean;
+        /**
+          * Subtítulos WebVTT.
+         */
+        "captions"?: string;
+        /**
+          * Idioma de los subtítulos.
+         */
+        "captionsLang": string;
+        /**
+          * Capítulos: `[{ "time": 0, "label": "Introducción" }]`. Se marcan en la barra.
+         */
+        "chapters": string | MediaChapter[];
+        /**
+          * Segunda línea (artista, curso, autor).
+         */
+        "description"?: string;
+        /**
+          * Muestra el botón «siguiente» (emite `samiNext`).
+         */
+        "hasNext": boolean;
+        /**
+          * Muestra el botón «anterior» (emite `samiPrevious`).
+         */
+        "hasPrevious": boolean;
+        /**
+          * Título (pista, clase, episodio).
+         */
+        "heading"?: string;
+        /**
+          * `video` o `audio`.
+         */
+        "kind": 'video' | 'audio';
+        "loop": boolean;
+        /**
+          * Empieza en silencio.
+         */
+        "muted": boolean;
+        /**
+          * Pausa.
+         */
+        "pause": () => Promise<void>;
+        /**
+          * Reproduce.
+         */
+        "play": () => Promise<void>;
+        /**
+          * Velocidades disponibles.
+         */
+        "playbackRates": string;
+        /**
+          * Imagen antes de reproducir (vídeo).
+         */
+        "poster"?: string;
+        /**
+          * Proporción del vídeo.
+         */
+        "ratio": string;
+        /**
+          * Salta al segundo `time`.
+         */
+        "seek": (time: number) => Promise<void>;
+        /**
+          * Archivo de vídeo o audio.
+         */
+        "src"?: string;
+        /**
+          * Alterna reproducir y pausar.
+         */
+        "toggle": () => Promise<void>;
     }
     /**
      * Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.
@@ -2686,6 +3131,45 @@ export namespace Components {
           * Texto alternativo del valor (p. ej. "6.800 de 10.000 créditos").
          */
         "valueText"?: string;
+    }
+    /**
+     * Código QR real (se puede escanear), dibujado en SVG sin librerías externas:
+     * enlaces, pagos, comprobantes electrónicos, segundo factor, Wi-Fi…
+     * Texto UTF-8, corrección de errores L/M/Q/H y zona de silencio configurable.
+     */
+    interface SamiQrCode {
+        /**
+          * Color de fondo (en tema oscuro conviene mantenerlo claro para que se pueda leer).
+         */
+        "background": string;
+        /**
+          * Color de los módulos.
+         */
+        "color": string;
+        /**
+          * Nombre accesible. Por defecto «Código QR».
+         */
+        "label"?: string;
+        /**
+          * Nivel de corrección: L (7 %), M (15 %), Q (25 %) o H (30 %).
+         */
+        "level": QrLevel;
+        /**
+          * Zona de silencio en módulos (la norma pide 4).
+         */
+        "margin": number;
+        /**
+          * Muestra el texto codificado debajo (útil para enlaces y claves).
+         */
+        "showValue": boolean;
+        /**
+          * Lado en píxeles.
+         */
+        "size": number;
+        /**
+          * Texto o enlace que se codifica.
+         */
+        "value": string;
     }
     /**
      * Grupo de opciones excluyentes sobre radios nativos dentro de un <fieldset>:
@@ -4150,6 +4634,10 @@ export interface SamiCommandPaletteCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiCommandPaletteElement;
 }
+export interface SamiCompareSliderCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiCompareSliderElement;
+}
 export interface SamiCopyButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiCopyButtonElement;
@@ -4174,9 +4662,21 @@ export interface SamiEventFormCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiEventFormElement;
 }
+export interface SamiExportButtonCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiExportButtonElement;
+}
 export interface SamiFileUploadCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiFileUploadElement;
+}
+export interface SamiImageCropperCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiImageCropperElement;
+}
+export interface SamiImageZoomCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiImageZoomElement;
 }
 export interface SamiKanbanCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -4193,6 +4693,10 @@ export interface SamiListGroupCustomEvent<T> extends CustomEvent<T> {
 export interface SamiMapCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiMapElement;
+}
+export interface SamiMediaPlayerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiMediaPlayerElement;
 }
 export interface SamiMenuItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -4648,6 +5152,18 @@ declare global {
         new (): HTMLSamiCommandPaletteElement;
     };
     /**
+     * Comparador «antes / después»: dos imágenes superpuestas y un divisor que se
+     * arrastra (o se mueve con las flechas, Inicio y Fin) para descubrir una u otra.
+     * El divisor es un `input type="range"` nativo, así que funciona con teclado,
+     * lectores de pantalla y táctil sin código extra.
+     */
+    interface HTMLSamiCompareSliderElement extends Components.SamiCompareSlider, HTMLStencilElement {
+    }
+    var HTMLSamiCompareSliderElement: {
+        prototype: HTMLSamiCompareSliderElement;
+        new (): HTMLSamiCompareSliderElement;
+    };
+    /**
      * Copia texto al portapapeles y lo confirma (icono ✓ y aviso para lectores
      * de pantalla). El texto sale de `text` o de otro elemento con `target`
      * (su value si es un campo; si no, su texto visible).
@@ -4749,6 +5265,19 @@ declare global {
         new (): HTMLSamiEventFormElement;
     };
     /**
+     * Botón «Exportar» con menú de formatos: Excel (.xlsx), CSV, PDF, Word (.docx),
+     * JSON, HTML y Markdown. Exporta una `sami-data-table` (`target`, con la búsqueda,
+     * el orden y las columnas visibles) o los datos de `columns` y `rows`.
+     * Para generar el archivo por tu cuenta, cancela `samiExport` (`preventDefault()`)
+     * y usa `window.sami.exportDocument` o `window.sami.toXlsx`.
+     */
+    interface HTMLSamiExportButtonElement extends Components.SamiExportButton, HTMLStencilElement {
+    }
+    var HTMLSamiExportButtonElement: {
+        prototype: HTMLSamiExportButtonElement;
+        new (): HTMLSamiExportButtonElement;
+    };
+    /**
      * Subida de archivos con zona para arrastrar y soltar y un botón para elegir
      * desde el equipo (la vía principal en táctil y con teclado).
      * Valida tipo, tamaño y número de archivos con mensajes que dicen qué falló.
@@ -4808,6 +5337,31 @@ declare global {
         prototype: HTMLSamiIconElement;
         new (): HTMLSamiIconElement;
     };
+    /**
+     * Recortador de imágenes: arrastra el marco o sus tiradores para elegir la zona,
+     * con proporción fija (1:1, 4:5, 16:9…) o libre, giro de 90°, volteo y restablecer.
+     * Con teclado: flechas mueven el marco y Mayús + flechas cambian su tamaño.
+     * El resultado se obtiene con `toBlob()`, `toDataURL()` o `getCanvas()` (con
+     * `output-width` para escalarlo). Las imágenes de otro dominio necesitan CORS.
+     */
+    interface HTMLSamiImageCropperElement extends Components.SamiImageCropper, HTMLStencilElement {
+    }
+    var HTMLSamiImageCropperElement: {
+        prototype: HTMLSamiImageCropperElement;
+        new (): HTMLSamiImageCropperElement;
+    };
+    /**
+     * Imagen de producto con lupa: al pasar el ratón amplía la zona bajo el cursor
+     * y el botón «Ampliar» (o un clic) abre un visor a pantalla completa con zoom
+     * (rueda, botones, doble clic, + / −), arrastre para moverse y flechas para
+     * cambiar de foto. Con varias imágenes muestra miniaturas debajo o al lado.
+     */
+    interface HTMLSamiImageZoomElement extends Components.SamiImageZoom, HTMLStencilElement {
+    }
+    var HTMLSamiImageZoomElement: {
+        prototype: HTMLSamiImageZoomElement;
+        new (): HTMLSamiImageZoomElement;
+    };
     interface HTMLSamiImgElement extends Components.SamiImg, HTMLStencilElement {
     }
     var HTMLSamiImgElement: {
@@ -4819,6 +5373,21 @@ declare global {
     var HTMLSamiInputElement: {
         prototype: HTMLSamiInputElement;
         new (): HTMLSamiInputElement;
+    };
+    /**
+     * Comprobante de pago listo para ver, imprimir o enviar: boleta, factura, nota
+     * de crédito, proforma… En formato A4 (cabecera con el recuadro del documento,
+     * cliente, detalle, totales con impuesto e importe en letras, QR y resumen) o
+     * ticket de 80 mm para el punto de venta.
+     * Calcula los totales a partir de los conceptos; los precios pueden llevar el
+     * impuesto dentro (`prices-include-tax`) o no. Con `status="void"` muestra la
+     * marca de agua «ANULADO». La hoja de estilos de impresión deja solo el documento.
+     */
+    interface HTMLSamiInvoiceElement extends Components.SamiInvoice, HTMLStencilElement {
+    }
+    var HTMLSamiInvoiceElement: {
+        prototype: HTMLSamiInvoiceElement;
+        new (): HTMLSamiInvoiceElement;
     };
     /**
      * Tablero kanban: columnas con recuento y total, tarjetas que se arrastran
@@ -4904,6 +5473,19 @@ declare global {
     var HTMLSamiMapElement: {
         prototype: HTMLSamiMapElement;
         new (): HTMLSamiMapElement;
+    };
+    /**
+     * Reproductor de vídeo o audio con controles propios: reproducir, saltar ±10 s,
+     * barra de progreso con capítulos, volumen, velocidad, subtítulos, imagen en imagen
+     * y pantalla completa. Con `has-previous`/`has-next` sirve para listas de reproducción.
+     * Teclado (con el foco dentro): Espacio o K reproduce/pausa, J/L ±10 s, ←/→ ±5 s,
+     * ↑/↓ volumen, M silencio, F pantalla completa, C subtítulos, Inicio/Fin.
+     */
+    interface HTMLSamiMediaPlayerElement extends Components.SamiMediaPlayer, HTMLStencilElement {
+    }
+    var HTMLSamiMediaPlayerElement: {
+        prototype: HTMLSamiMediaPlayerElement;
+        new (): HTMLSamiMediaPlayerElement;
     };
     /**
      * Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.
@@ -5072,6 +5654,17 @@ declare global {
     var HTMLSamiProgressElement: {
         prototype: HTMLSamiProgressElement;
         new (): HTMLSamiProgressElement;
+    };
+    /**
+     * Código QR real (se puede escanear), dibujado en SVG sin librerías externas:
+     * enlaces, pagos, comprobantes electrónicos, segundo factor, Wi-Fi…
+     * Texto UTF-8, corrección de errores L/M/Q/H y zona de silencio configurable.
+     */
+    interface HTMLSamiQrCodeElement extends Components.SamiQrCode, HTMLStencilElement {
+    }
+    var HTMLSamiQrCodeElement: {
+        prototype: HTMLSamiQrCodeElement;
+        new (): HTMLSamiQrCodeElement;
     };
     /**
      * Grupo de opciones excluyentes sobre radios nativos dentro de un <fieldset>:
@@ -5493,6 +6086,7 @@ declare global {
         "sami-color-picker": HTMLSamiColorPickerElement;
         "sami-combobox": HTMLSamiComboboxElement;
         "sami-command-palette": HTMLSamiCommandPaletteElement;
+        "sami-compare-slider": HTMLSamiCompareSliderElement;
         "sami-copy-button": HTMLSamiCopyButtonElement;
         "sami-countdown": HTMLSamiCountdownElement;
         "sami-data-table": HTMLSamiDataTableElement;
@@ -5502,6 +6096,7 @@ declare global {
         "sami-dropdown": HTMLSamiDropdownElement;
         "sami-empty-state": HTMLSamiEmptyStateElement;
         "sami-event-form": HTMLSamiEventFormElement;
+        "sami-export-button": HTMLSamiExportButtonElement;
         "sami-file-upload": HTMLSamiFileUploadElement;
         "sami-footer": HTMLSamiFooterElement;
         "sami-form": HTMLSamiFormElement;
@@ -5510,8 +6105,11 @@ declare global {
         "sami-header-mobile": HTMLSamiHeaderMobileElement;
         "sami-hyperlink": HTMLSamiHyperlinkElement;
         "sami-icon": HTMLSamiIconElement;
+        "sami-image-cropper": HTMLSamiImageCropperElement;
+        "sami-image-zoom": HTMLSamiImageZoomElement;
         "sami-img": HTMLSamiImgElement;
         "sami-input": HTMLSamiInputElement;
+        "sami-invoice": HTMLSamiInvoiceElement;
         "sami-kanban": HTMLSamiKanbanElement;
         "sami-kbd": HTMLSamiKbdElement;
         "sami-lightbox": HTMLSamiLightboxElement;
@@ -5521,6 +6119,7 @@ declare global {
         "sami-loader": HTMLSamiLoaderElement;
         "sami-main": HTMLSamiMainElement;
         "sami-map": HTMLSamiMapElement;
+        "sami-media-player": HTMLSamiMediaPlayerElement;
         "sami-menu-item": HTMLSamiMenuItemElement;
         "sami-modal": HTMLSamiModalElement;
         "sami-nav": HTMLSamiNavElement;
@@ -5536,6 +6135,7 @@ declare global {
         "sami-popover": HTMLSamiPopoverElement;
         "sami-preview-frame": HTMLSamiPreviewFrameElement;
         "sami-progress": HTMLSamiProgressElement;
+        "sami-qr-code": HTMLSamiQrCodeElement;
         "sami-radio-group": HTMLSamiRadioGroupElement;
         "sami-range": HTMLSamiRangeElement;
         "sami-rating": HTMLSamiRatingElement;
@@ -6716,6 +7316,58 @@ declare namespace LocalJSX {
         "placeholder"?: string;
     }
     /**
+     * Comparador «antes / después»: dos imágenes superpuestas y un divisor que se
+     * arrastra (o se mueve con las flechas, Inicio y Fin) para descubrir una u otra.
+     * El divisor es un `input type="range"` nativo, así que funciona con teclado,
+     * lectores de pantalla y táctil sin código extra.
+     */
+    interface SamiCompareSlider {
+        /**
+          * Texto alternativo de la imagen «después».
+         */
+        "afterAlt"?: string;
+        /**
+          * Etiqueta visible sobre «después».
+         */
+        "afterLabel"?: string;
+        /**
+          * Imagen «después» (a la derecha).
+         */
+        "afterSrc": string;
+        /**
+          * Texto alternativo de la imagen «antes».
+         */
+        "beforeAlt"?: string;
+        /**
+          * Etiqueta visible sobre «antes» (vacío: la traducción de «Antes»).
+         */
+        "beforeLabel"?: string;
+        /**
+          * Imagen «antes» (a la izquierda).
+         */
+        "beforeSrc": string;
+        /**
+          * Oculta las etiquetas «Antes» y «Después».
+         */
+        "hideLabels"?: boolean;
+        /**
+          * Nombre accesible del control (por defecto «Comparar antes y después»).
+         */
+        "label"?: string;
+        /**
+          * Al mover el divisor; detalle: posición 0–100.
+         */
+        "onSamiChange"?: (event: SamiCompareSliderCustomEvent<number>) => void;
+        /**
+          * Proporción del marco.
+         */
+        "ratio"?: string;
+        /**
+          * Posición del divisor, 0–100.
+         */
+        "value"?: number;
+    }
+    /**
      * Copia texto al portapapeles y lo confirma (icono ✓ y aviso para lectores
      * de pantalla). El texto sale de `text` o de otro elemento con `target`
      * (su value si es un campo; si no, su texto visible).
@@ -7125,6 +7777,74 @@ declare namespace LocalJSX {
         "value"?: string | Partial<CalendarEvent1>;
     }
     /**
+     * Botón «Exportar» con menú de formatos: Excel (.xlsx), CSV, PDF, Word (.docx),
+     * JSON, HTML y Markdown. Exporta una `sami-data-table` (`target`, con la búsqueda,
+     * el orden y las columnas visibles) o los datos de `columns` y `rows`.
+     * Para generar el archivo por tu cuenta, cancela `samiExport` (`preventDefault()`)
+     * y usa `window.sami.exportDocument` o `window.sami.toXlsx`.
+     */
+    interface SamiExportButton {
+        /**
+          * Columnas, si no hay `target`: `[{ key, label, type }]` (`type`: text, number, integer, currency, percent, date).
+         */
+        "columns"?: string | ExportColumn[];
+        /**
+          * Moneda de las columnas `currency`.
+         */
+        "currency"?: string;
+        /**
+          * Subtítulo del documento.
+         */
+        "description"?: string;
+        "disabled"?: boolean;
+        /**
+          * Nombre del archivo, sin extensión. Por defecto, el título.
+         */
+        "filename"?: string;
+        /**
+          * Formatos del menú, en orden: `xlsx,csv,pdf,docx,json,html,md`.
+         */
+        "formats"?: string | ExportFormat[];
+        /**
+          * Título del documento (PDF, Word, HTML y la primera fila de Excel).
+         */
+        "heading"?: string;
+        /**
+          * Solo el icono (el texto queda como nombre accesible).
+         */
+        "iconOnly"?: boolean;
+        /**
+          * Texto del botón. Por defecto «Exportar».
+         */
+        "label"?: string;
+        /**
+          * Antes de generar el archivo. Cancelable: con `preventDefault()` no se descarga nada.
+         */
+        "onSamiExport"?: (event: SamiExportButtonCustomEvent<ExportRequest>) => void;
+        /**
+          * Archivo generado y descargado.
+         */
+        "onSamiExported"?: (event: SamiExportButtonCustomEvent<{ format: ExportFormat; filename: string; size: number; rows: number }>) => void;
+        /**
+          * Filas, si no hay `target`.
+         */
+        "rows"?: string | Array<Record<string, unknown>>;
+        /**
+          * Separador del CSV («;» abre bien en Excel en español).
+         */
+        "separator"?: string;
+        "size"?: 'sm' | 'md';
+        /**
+          * Selector CSS de la tabla que se exporta (`sami-data-table` o `<table>`).
+         */
+        "target"?: string;
+        /**
+          * Fila de totales en las columnas numéricas.
+         */
+        "totals"?: boolean;
+        "variant"?: 'primary' | 'secondary' | 'ghost';
+    }
+    /**
      * Subida de archivos con zona para arrastrar y soltar y un botón para elegir
      * desde el equipo (la vía principal en táctil y con teclado).
      * Valida tipo, tamaño y número de archivos con mensajes que dicen qué falló.
@@ -7276,6 +7996,119 @@ declare namespace LocalJSX {
          */
         "strokeWidth"?: number;
     }
+    /**
+     * Recortador de imágenes: arrastra el marco o sus tiradores para elegir la zona,
+     * con proporción fija (1:1, 4:5, 16:9…) o libre, giro de 90°, volteo y restablecer.
+     * Con teclado: flechas mueven el marco y Mayús + flechas cambian su tamaño.
+     * El resultado se obtiene con `toBlob()`, `toDataURL()` o `getCanvas()` (con
+     * `output-width` para escalarlo). Las imágenes de otro dominio necesitan CORS.
+     */
+    interface SamiImageCropper {
+        /**
+          * Descripción de la imagen (nombre accesible del recortador).
+         */
+        "alt"?: string;
+        /**
+          * Proporción: `free`, `1:1`, `4:5`, `16:9`…
+         */
+        "aspect"?: string;
+        /**
+          * Proporciones que se ofrecen en la barra (vacío: sin selector).
+         */
+        "aspects"?: string;
+        /**
+          * Alto del área de trabajo.
+         */
+        "height"?: string;
+        /**
+          * Tamaño mínimo del recorte en píxeles de la imagen.
+         */
+        "minSize"?: number;
+        /**
+          * Al soltar el marco, girar o cambiar la proporción.
+         */
+        "onSamiChange"?: (event: SamiImageCropperCustomEvent<CropArea>) => void;
+        /**
+          * Imagen cargada.
+         */
+        "onSamiLoad"?: (event: SamiImageCropperCustomEvent<{ width: number; height: number }>) => void;
+        /**
+          * Formato del resultado.
+         */
+        "outputType"?: 'image/jpeg' | 'image/png' | 'image/webp';
+        /**
+          * Ancho del resultado en píxeles (0: el del recorte).
+         */
+        "outputWidth"?: number;
+        /**
+          * Calidad (0–1) para JPEG y WebP.
+         */
+        "quality"?: number;
+        /**
+          * Imagen que se recorta (URL, data URL o blob URL).
+         */
+        "src"?: string;
+        /**
+          * Muestra los botones de girar, voltear y restablecer.
+         */
+        "toolbar"?: boolean;
+    }
+    /**
+     * Imagen de producto con lupa: al pasar el ratón amplía la zona bajo el cursor
+     * y el botón «Ampliar» (o un clic) abre un visor a pantalla completa con zoom
+     * (rueda, botones, doble clic, + / −), arrastre para moverse y flechas para
+     * cambiar de foto. Con varias imágenes muestra miniaturas debajo o al lado.
+     */
+    interface SamiImageZoom {
+        /**
+          * Texto alternativo de la imagen única.
+         */
+        "alt"?: string;
+        /**
+          * Varias imágenes: array o JSON `[{src, alt, zoomSrc?, thumb?}]`.
+         */
+        "images"?: string | ZoomImage[];
+        /**
+          * Imagen visible.
+         */
+        "index"?: number;
+        /**
+          * Etiqueta del conjunto (por ejemplo, el nombre del producto).
+         */
+        "label"?: string;
+        /**
+          * Cambio de imagen; detalle: índice.
+         */
+        "onSamiChange"?: (event: SamiImageZoomCustomEvent<number>) => void;
+        /**
+          * Visor cerrado.
+         */
+        "onSamiClose"?: (event: SamiImageZoomCustomEvent<void>) => void;
+        /**
+          * Visor abierto.
+         */
+        "onSamiOpen"?: (event: SamiImageZoomCustomEvent<number>) => void;
+        /**
+          * Proporción del marco principal.
+         */
+        "ratio"?: string;
+        /**
+          * Imagen única (si no se usa `images`).
+         */
+        "src"?: string;
+        /**
+          * Posición de las miniaturas.
+         */
+        "thumbs"?: 'bottom' | 'start' | 'none';
+        /**
+          * Aumento de la lupa al pasar el ratón (0 la desactiva).
+         */
+        "zoom"?: number;
+        /**
+          * Versión grande de la imagen única.
+         */
+        "zoomSrc"?: string;
+    }
     interface SamiImg {
         /**
           * Texto alternativo. Déjalo vacío solo si la imagen es decorativa.
@@ -7327,6 +8160,105 @@ declare namespace LocalJSX {
           * Tipo nativo del input (también se lee del atributo `type`).
          */
         "type"?: string;
+    }
+    /**
+     * Comprobante de pago listo para ver, imprimir o enviar: boleta, factura, nota
+     * de crédito, proforma… En formato A4 (cabecera con el recuadro del documento,
+     * cliente, detalle, totales con impuesto e importe en letras, QR y resumen) o
+     * ticket de 80 mm para el punto de venta.
+     * Calcula los totales a partir de los conceptos; los precios pueden llevar el
+     * impuesto dentro (`prices-include-tax`) o no. Con `status="void"` muestra la
+     * marca de agua «ANULADO». La hoja de estilos de impresión deja solo el documento.
+     */
+    interface SamiInvoice {
+        /**
+          * Moneda ISO 4217.
+         */
+        "currency"?: string;
+        /**
+          * Nombre de la moneda para el importe en letras.
+         */
+        "currencyName"?: string;
+        /**
+          * Cliente: objeto o JSON `{name, idType, id, address, email}`.
+         */
+        "customer"?: string | InvoiceParty;
+        /**
+          * Nombre del documento: «Factura electrónica», «Boleta de venta electrónica»…
+         */
+        "documentTitle"?: string;
+        /**
+          * Fecha de vencimiento (AAAA-MM-DD).
+         */
+        "dueDate"?: string;
+        /**
+          * A4 o ticket de 80 mm.
+         */
+        "format"?: 'a4' | 'ticket';
+        /**
+          * Resumen o firma del documento.
+         */
+        "hash"?: string;
+        /**
+          * Fecha de emisión (AAAA-MM-DD).
+         */
+        "issueDate"?: string;
+        /**
+          * Emisor: objeto o JSON `{name, idType, id, address, phone, email, website, logo}`.
+         */
+        "issuer"?: string | InvoiceParty;
+        /**
+          * Conceptos: array o JSON `[{description, quantity, unit, price, code?, exempt?}]`.
+         */
+        "items"?: string | InvoiceItem[];
+        /**
+          * Leyenda legal al pie.
+         */
+        "legend"?: string;
+        /**
+          * Idioma y formato de números y fechas.
+         */
+        "locale"?: string;
+        /**
+          * El detalle muestra valores sin impuesto (habitual en facturas).
+         */
+        "netPrices"?: boolean;
+        /**
+          * Observaciones.
+         */
+        "notes"?: string;
+        /**
+          * Serie y número.
+         */
+        "number"?: string;
+        /**
+          * Forma de pago («Contado», «Crédito»…).
+         */
+        "paymentTerms"?: string;
+        /**
+          * Los precios de `items` llevan el impuesto dentro.
+         */
+        "pricesIncludeTax"?: boolean;
+        /**
+          * Texto del código QR (vacío: sin QR).
+         */
+        "qrValue"?: string;
+        /**
+          * Estado: `void` (anulado) o `draft` (borrador) muestran una marca de agua.
+         */
+        "status"?: '' | 'void' | 'draft';
+        /**
+          * Nombre del impuesto: IGV, IVA, VAT…
+         */
+        "taxLabel"?: string;
+        /**
+          * Tasa del impuesto (0,18 = 18 %).
+         */
+        "taxRate"?: number;
+        /**
+          * Mensaje final del ticket.
+         */
+        "thanks"?: string;
     }
     /**
      * Tablero kanban: columnas con recuento y total, tarjetas que se arrastran
@@ -7628,6 +8560,85 @@ declare namespace LocalJSX {
           * Zoom (2 = continente, 12 = ciudad, 16 = calle).
          */
         "zoom"?: number;
+    }
+    /**
+     * Reproductor de vídeo o audio con controles propios: reproducir, saltar ±10 s,
+     * barra de progreso con capítulos, volumen, velocidad, subtítulos, imagen en imagen
+     * y pantalla completa. Con `has-previous`/`has-next` sirve para listas de reproducción.
+     * Teclado (con el foco dentro): Espacio o K reproduce/pausa, J/L ±10 s, ←/→ ±5 s,
+     * ↑/↓ volumen, M silencio, F pantalla completa, C subtítulos, Inicio/Fin.
+     */
+    interface SamiMediaPlayer {
+        /**
+          * Portada del audio (si no, un icono).
+         */
+        "artwork"?: string;
+        /**
+          * Reproduce al cargar (los navegadores lo permiten solo en silencio o tras una interacción).
+         */
+        "autoplay"?: boolean;
+        /**
+          * Subtítulos WebVTT.
+         */
+        "captions"?: string;
+        /**
+          * Idioma de los subtítulos.
+         */
+        "captionsLang"?: string;
+        /**
+          * Capítulos: `[{ "time": 0, "label": "Introducción" }]`. Se marcan en la barra.
+         */
+        "chapters"?: string | MediaChapter[];
+        /**
+          * Segunda línea (artista, curso, autor).
+         */
+        "description"?: string;
+        /**
+          * Muestra el botón «siguiente» (emite `samiNext`).
+         */
+        "hasNext"?: boolean;
+        /**
+          * Muestra el botón «anterior» (emite `samiPrevious`).
+         */
+        "hasPrevious"?: boolean;
+        /**
+          * Título (pista, clase, episodio).
+         */
+        "heading"?: string;
+        /**
+          * `video` o `audio`.
+         */
+        "kind"?: 'video' | 'audio';
+        "loop"?: boolean;
+        /**
+          * Empieza en silencio.
+         */
+        "muted"?: boolean;
+        "onSamiEnded"?: (event: SamiMediaPlayerCustomEvent<void>) => void;
+        "onSamiNext"?: (event: SamiMediaPlayerCustomEvent<void>) => void;
+        "onSamiPause"?: (event: SamiMediaPlayerCustomEvent<void>) => void;
+        "onSamiPlay"?: (event: SamiMediaPlayerCustomEvent<void>) => void;
+        "onSamiPrevious"?: (event: SamiMediaPlayerCustomEvent<void>) => void;
+        /**
+          * Cada vez que avanza el tiempo (unas 4 veces por segundo).
+         */
+        "onSamiTimeUpdate"?: (event: SamiMediaPlayerCustomEvent<{ currentTime: number; duration: number }>) => void;
+        /**
+          * Velocidades disponibles.
+         */
+        "playbackRates"?: string;
+        /**
+          * Imagen antes de reproducir (vídeo).
+         */
+        "poster"?: string;
+        /**
+          * Proporción del vídeo.
+         */
+        "ratio"?: string;
+        /**
+          * Archivo de vídeo o audio.
+         */
+        "src"?: string;
     }
     /**
      * Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.
@@ -8308,6 +9319,45 @@ declare namespace LocalJSX {
           * Texto alternativo del valor (p. ej. "6.800 de 10.000 créditos").
          */
         "valueText"?: string;
+    }
+    /**
+     * Código QR real (se puede escanear), dibujado en SVG sin librerías externas:
+     * enlaces, pagos, comprobantes electrónicos, segundo factor, Wi-Fi…
+     * Texto UTF-8, corrección de errores L/M/Q/H y zona de silencio configurable.
+     */
+    interface SamiQrCode {
+        /**
+          * Color de fondo (en tema oscuro conviene mantenerlo claro para que se pueda leer).
+         */
+        "background"?: string;
+        /**
+          * Color de los módulos.
+         */
+        "color"?: string;
+        /**
+          * Nombre accesible. Por defecto «Código QR».
+         */
+        "label"?: string;
+        /**
+          * Nivel de corrección: L (7 %), M (15 %), Q (25 %) o H (30 %).
+         */
+        "level"?: QrLevel;
+        /**
+          * Zona de silencio en módulos (la norma pide 4).
+         */
+        "margin"?: number;
+        /**
+          * Muestra el texto codificado debajo (útil para enlaces y claves).
+         */
+        "showValue"?: boolean;
+        /**
+          * Lado en píxeles.
+         */
+        "size"?: number;
+        /**
+          * Texto o enlace que se codifica.
+         */
+        "value"?: string;
     }
     /**
      * Grupo de opciones excluyentes sobre radios nativos dentro de un <fieldset>:
@@ -9821,6 +10871,7 @@ declare namespace LocalJSX {
         "sami-color-picker": SamiColorPicker;
         "sami-combobox": SamiCombobox;
         "sami-command-palette": SamiCommandPalette;
+        "sami-compare-slider": SamiCompareSlider;
         "sami-copy-button": SamiCopyButton;
         "sami-countdown": SamiCountdown;
         "sami-data-table": SamiDataTable;
@@ -9830,6 +10881,7 @@ declare namespace LocalJSX {
         "sami-dropdown": SamiDropdown;
         "sami-empty-state": SamiEmptyState;
         "sami-event-form": SamiEventForm;
+        "sami-export-button": SamiExportButton;
         "sami-file-upload": SamiFileUpload;
         "sami-footer": SamiFooter;
         "sami-form": SamiForm;
@@ -9838,8 +10890,11 @@ declare namespace LocalJSX {
         "sami-header-mobile": SamiHeaderMobile;
         "sami-hyperlink": SamiHyperlink;
         "sami-icon": SamiIcon;
+        "sami-image-cropper": SamiImageCropper;
+        "sami-image-zoom": SamiImageZoom;
         "sami-img": SamiImg;
         "sami-input": SamiInput;
+        "sami-invoice": SamiInvoice;
         "sami-kanban": SamiKanban;
         "sami-kbd": SamiKbd;
         "sami-lightbox": SamiLightbox;
@@ -9849,6 +10904,7 @@ declare namespace LocalJSX {
         "sami-loader": SamiLoader;
         "sami-main": SamiMain;
         "sami-map": SamiMap;
+        "sami-media-player": SamiMediaPlayer;
         "sami-menu-item": SamiMenuItem;
         "sami-modal": SamiModal;
         "sami-nav": SamiNav;
@@ -9864,6 +10920,7 @@ declare namespace LocalJSX {
         "sami-popover": SamiPopover;
         "sami-preview-frame": SamiPreviewFrame;
         "sami-progress": SamiProgress;
+        "sami-qr-code": SamiQrCode;
         "sami-radio-group": SamiRadioGroup;
         "sami-range": SamiRange;
         "sami-rating": SamiRating;
@@ -10090,6 +11147,13 @@ declare module "@stencil/core" {
              */
             "sami-command-palette": LocalJSX.SamiCommandPalette & JSXBase.HTMLAttributes<HTMLSamiCommandPaletteElement>;
             /**
+             * Comparador «antes / después»: dos imágenes superpuestas y un divisor que se
+             * arrastra (o se mueve con las flechas, Inicio y Fin) para descubrir una u otra.
+             * El divisor es un `input type="range"` nativo, así que funciona con teclado,
+             * lectores de pantalla y táctil sin código extra.
+             */
+            "sami-compare-slider": LocalJSX.SamiCompareSlider & JSXBase.HTMLAttributes<HTMLSamiCompareSliderElement>;
+            /**
              * Copia texto al portapapeles y lo confirma (icono ✓ y aviso para lectores
              * de pantalla). El texto sale de `text` o de otro elemento con `target`
              * (su value si es un campo; si no, su texto visible).
@@ -10146,6 +11210,14 @@ declare module "@stencil/core" {
              */
             "sami-event-form": LocalJSX.SamiEventForm & JSXBase.HTMLAttributes<HTMLSamiEventFormElement>;
             /**
+             * Botón «Exportar» con menú de formatos: Excel (.xlsx), CSV, PDF, Word (.docx),
+             * JSON, HTML y Markdown. Exporta una `sami-data-table` (`target`, con la búsqueda,
+             * el orden y las columnas visibles) o los datos de `columns` y `rows`.
+             * Para generar el archivo por tu cuenta, cancela `samiExport` (`preventDefault()`)
+             * y usa `window.sami.exportDocument` o `window.sami.toXlsx`.
+             */
+            "sami-export-button": LocalJSX.SamiExportButton & JSXBase.HTMLAttributes<HTMLSamiExportButtonElement>;
+            /**
              * Subida de archivos con zona para arrastrar y soltar y un botón para elegir
              * desde el equipo (la vía principal en táctil y con teclado).
              * Valida tipo, tamaño y número de archivos con mensajes que dicen qué falló.
@@ -10165,8 +11237,33 @@ declare module "@stencil/core" {
              * - Sin `name`: modo legacy, renderiza <i class="..."> para fuentes de iconos.
              */
             "sami-icon": LocalJSX.SamiIcon & JSXBase.HTMLAttributes<HTMLSamiIconElement>;
+            /**
+             * Recortador de imágenes: arrastra el marco o sus tiradores para elegir la zona,
+             * con proporción fija (1:1, 4:5, 16:9…) o libre, giro de 90°, volteo y restablecer.
+             * Con teclado: flechas mueven el marco y Mayús + flechas cambian su tamaño.
+             * El resultado se obtiene con `toBlob()`, `toDataURL()` o `getCanvas()` (con
+             * `output-width` para escalarlo). Las imágenes de otro dominio necesitan CORS.
+             */
+            "sami-image-cropper": LocalJSX.SamiImageCropper & JSXBase.HTMLAttributes<HTMLSamiImageCropperElement>;
+            /**
+             * Imagen de producto con lupa: al pasar el ratón amplía la zona bajo el cursor
+             * y el botón «Ampliar» (o un clic) abre un visor a pantalla completa con zoom
+             * (rueda, botones, doble clic, + / −), arrastre para moverse y flechas para
+             * cambiar de foto. Con varias imágenes muestra miniaturas debajo o al lado.
+             */
+            "sami-image-zoom": LocalJSX.SamiImageZoom & JSXBase.HTMLAttributes<HTMLSamiImageZoomElement>;
             "sami-img": LocalJSX.SamiImg & JSXBase.HTMLAttributes<HTMLSamiImgElement>;
             "sami-input": LocalJSX.SamiInput & JSXBase.HTMLAttributes<HTMLSamiInputElement>;
+            /**
+             * Comprobante de pago listo para ver, imprimir o enviar: boleta, factura, nota
+             * de crédito, proforma… En formato A4 (cabecera con el recuadro del documento,
+             * cliente, detalle, totales con impuesto e importe en letras, QR y resumen) o
+             * ticket de 80 mm para el punto de venta.
+             * Calcula los totales a partir de los conceptos; los precios pueden llevar el
+             * impuesto dentro (`prices-include-tax`) o no. Con `status="void"` muestra la
+             * marca de agua «ANULADO». La hoja de estilos de impresión deja solo el documento.
+             */
+            "sami-invoice": LocalJSX.SamiInvoice & JSXBase.HTMLAttributes<HTMLSamiInvoiceElement>;
             /**
              * Tablero kanban: columnas con recuento y total, tarjetas que se arrastran
              * entre columnas (ratón o táctil) y movimiento con teclado desde el asa de
@@ -10207,6 +11304,14 @@ declare module "@stencil/core" {
              * producción con mucho tráfico usa tu propio servidor (`tile-url`).
              */
             "sami-map": LocalJSX.SamiMap & JSXBase.HTMLAttributes<HTMLSamiMapElement>;
+            /**
+             * Reproductor de vídeo o audio con controles propios: reproducir, saltar ±10 s,
+             * barra de progreso con capítulos, volumen, velocidad, subtítulos, imagen en imagen
+             * y pantalla completa. Con `has-previous`/`has-next` sirve para listas de reproducción.
+             * Teclado (con el foco dentro): Espacio o K reproduce/pausa, J/L ±10 s, ←/→ ±5 s,
+             * ↑/↓ volumen, M silencio, F pantalla completa, C subtítulos, Inicio/Fin.
+             */
+            "sami-media-player": LocalJSX.SamiMediaPlayer & JSXBase.HTMLAttributes<HTMLSamiMediaPlayerElement>;
             /**
              * Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.
              * Variante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y slot "start".
@@ -10300,6 +11405,12 @@ declare module "@stencil/core" {
              * de la misma rampa, así el estado se lee en toda la barra.
              */
             "sami-progress": LocalJSX.SamiProgress & JSXBase.HTMLAttributes<HTMLSamiProgressElement>;
+            /**
+             * Código QR real (se puede escanear), dibujado en SVG sin librerías externas:
+             * enlaces, pagos, comprobantes electrónicos, segundo factor, Wi-Fi…
+             * Texto UTF-8, corrección de errores L/M/Q/H y zona de silencio configurable.
+             */
+            "sami-qr-code": LocalJSX.SamiQrCode & JSXBase.HTMLAttributes<HTMLSamiQrCodeElement>;
             /**
              * Grupo de opciones excluyentes sobre radios nativos dentro de un <fieldset>:
              * flechas para moverse, envío con el formulario y anuncio correcto del grupo.

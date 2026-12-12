@@ -3,7 +3,7 @@
   Todo es ficticio: no se envía nada a ningún sitio. Las tarjetas de prueba siguen
   el formato habitual de los entornos de prueba (4242…, 4000…0002).
 */
-import { esc, j, ago, wave, ok, info, fail, header, stats, panel, grid, chart, drawer, dl, labeled, badge, $in, COMPANIES, PEOPLE, cols, qr } from './kit.js';
+import { esc, j, ago, wave, ok, info, fail, header, stats, panel, grid, chart, drawer, dl, labeled, badge, $in, COMPANIES, PEOPLE, cols } from './kit.js';
 
 /** Importes con céntimos: en pagos cada céntimo cuenta (kit.money los redondea). */
 const money = v => new Intl.NumberFormat('es', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
@@ -320,7 +320,7 @@ function checkoutPago() {
           </div>
           <div data-pane="wallet" hidden>
             <div class="sami-hstack sami-flex-wrap sami-items-start sami-gap-4">
-              ${qr('Código QR para pagar con la billetera móvil')}
+              <sami-qr-code value="${esc(`https://pagos.casanorte.example/qr?monto=${total.toFixed(2)}&moneda=USD&ref=CN-${Math.round(total * 100)}`)}" size="148" margin="2" label="Código QR para pagar con la billetera móvil"></sami-qr-code>
               <ol class="sami-small sami-text-ink-2 sami-lh-loose">
                 <li>Abre tu billetera móvil y elige «Escanear QR».</li>
                 <li>Confirma el pago de <strong>${money(total)}</strong> a Casa Norte.</li>

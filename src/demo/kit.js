@@ -126,16 +126,3 @@ export const media = (hue, o = {}) =>
   `<div class="sami-d-grid sami-place-items-center sami-rounded-md sami-w-100 sami-text-color-white ${o.cls || ''}" style="${mediaStyle(hue, o.ratio)}" aria-hidden="true"><sami-icon name="${
     o.icon || 'image'
   }" size="${o.size || 28}"></sami-icon></div>`;
-/** Código QR de ejemplo (SVG determinista; no codifica datos reales). */
-export const qr = (label, size = 148) => {
-  const n = 21;
-  const on = (x, y) => {
-    const finder = (a, b) => x >= a && x < a + 7 && y >= b && y < b + 7 && (x === a || x === a + 6 || y === b || y === b + 6 || (x >= a + 2 && x <= a + 4 && y >= b + 2 && y <= b + 4));
-    if (finder(0, 0) || finder(14, 0) || finder(0, 14)) return true;
-    if ((x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12)) return false;
-    return (x * 7 + y * 13 + x * y) % 5 < 2;
-  };
-  let d = '';
-  for (let y = 0; y < n; y += 1) for (let x = 0; x < n; x += 1) if (on(x, y)) d += `M${x} ${y}h1v1h-1z`;
-  return `<svg class="sami-border sami-rounded-md sami-p-2" style="background: #fff; flex: none" width="${size}" height="${size}" viewBox="0 0 ${n} ${n}" role="img" aria-label="${esc(label)}" shape-rendering="crispEdges"><path d="${d}" fill="#111" /></svg>`;
-};

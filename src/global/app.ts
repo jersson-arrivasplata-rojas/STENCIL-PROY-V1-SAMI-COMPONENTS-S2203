@@ -7,13 +7,16 @@ import { sanitizeHtml } from '../utils/sanitize';
 import { parseTime } from '../utils/time';
 import { contrastRatio, readableInk } from '../utils/color';
 import { getLocale } from '../utils/i18n';
+import { amountInWords, numberToWords } from '../utils/words';
+import { encodeQr } from '../utils/qr';
 
 /**
  * Script global de SAMI: se ejecuta una vez al cargar la librería.
  * - Aplica el tema guardado antes de que se pinten los componentes.
  * - Marca <html> con clases de compatibilidad para navegadores antiguos.
  * - Expone helpers para HTML plano: window.samiToast, window.samiConfirm, window.samiAlert y window.samiRegisterIcons,
- *   y todas las funciones juntas en window.sami (toast, confirm, alert, formatValue, relativeTime, passwordStrength…).
+ *   y todas las funciones juntas en window.sami (toast, confirm, alert, formatValue, relativeTime, passwordStrength…),
+ *   más exportación (exportTable, exportDocument, toXlsx, toDocx, toPdf…), importes en letras y codificación QR.
  */
 export default async () => {
   if (typeof window === 'undefined') return;
@@ -51,9 +54,29 @@ export default async () => {
     contrastRatio,
     readableInk,
     getLocale,
-
+    // Exportación: se carga al primer uso para no engordar el script global (devuelven promesas)
+    exportTable: lazyExport('exportTable'),
+    exportDocument: lazyExport('exportDocument'),
+    toXlsx: lazyExport('toXlsx'),
+    toDocx: lazyExport('toDocx'),
+    toPdf: lazyExport('toPdf'),
+    toCsv: lazyExport('toCsv'),
+    toJson: lazyExport('toJson'),
+    toHtml: lazyExport('toHtml'),
+    toMarkdown: lazyExport('toMarkdown'),
+    htmlToBlocks: lazyExport('htmlToBlocks'),
+    fileName: lazyExport('fileName'),
+    downloadBlob: lazyExport('downloadBlob'),
+    amountInWords,
+    numberToWords,
+    encodeQr,
   });
 };
+
+/** Envuelve una función de utils/export en una llamada asíncrona que importa el módulo al usarse. */
+function lazyExport(name: string) {
+  return (...args: unknown[]) => import('../utils/export').then(m => (m as any)[name](...args));
+}
 
 /**
  * Clases de compatibilidad en <html>:

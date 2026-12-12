@@ -1,0 +1,30 @@
+sami-qr-code {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.sami-qr {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sami-space-2);
+  max-width: 100%;
+  margin: 0;
+}
+
+.sami-qr__svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--sami-radius-sm);
+}
+
+.sami-qr__value {
+  max-width: 100%;
+  color: var(--sami-muted);
+  font-family: var(--sami-font-mono, ui-monospace, monospace);
+  font-size: var(--sami-text-xs);
+  overflow-wrap: anywhere;
+  text-align: center;
+}

@@ -1,10 +1,11 @@
 /*
   Comprobantes electrónicos: boletas de venta y facturas.
   Lista (#/comprobantes), vista del documento (#/comprobantes/F001-00004821) en formato A4
-  o ticket de 80 mm, y emisión (#/comprobantes/emitir) con vista previa en vivo.
+  o ticket de 80 mm con sami-invoice (QR real con sami-qr-code), y emisión
+  (#/comprobantes/emitir) con vista previa en vivo. La lista se exporta con sami-export-button.
   Datos ficticios: empresa, RUC, DNI y clientes no existen.
 */
-import { esc, j, ok, info, fail, header, stats, panel, labeled, $in, cols, summaryRows, qr } from '../kit.js';
+import { esc, j, ok, info, fail, header, stats, panel, labeled, $in, cols, summaryRows } from '../kit.js';
 
 /* ------------------------------------------------------------------ datos */
 const COMPANY = {
@@ -93,35 +94,8 @@ function totals(doc) {
   return { base, igv: r2(total - base), total };
 }
 
-/* Importe en letras (para «SON: …») */
-const UNITS = ['CERO', 'UNO', 'DOS', 'TRES', 'CUATRO', 'CINCO', 'SEIS', 'SIETE', 'OCHO', 'NUEVE', 'DIEZ', 'ONCE', 'DOCE', 'TRECE', 'CATORCE', 'QUINCE', 'DIECISÉIS', 'DIECISIETE', 'DIECIOCHO', 'DIECINUEVE', 'VEINTE', 'VEINTIUNO', 'VEINTIDÓS', 'VEINTITRÉS', 'VEINTICUATRO', 'VEINTICINCO', 'VEINTISÉIS', 'VEINTISIETE', 'VEINTIOCHO', 'VEINTINUEVE'];
-const TENS = ['', '', '', 'TREINTA', 'CUARENTA', 'CINCUENTA', 'SESENTA', 'SETENTA', 'OCHENTA', 'NOVENTA'];
-const HUNDREDS = ['', 'CIENTO', 'DOSCIENTOS', 'TRESCIENTOS', 'CUATROCIENTOS', 'QUINIENTOS', 'SEISCIENTOS', 'SETECIENTOS', 'OCHOCIENTOS', 'NOVECIENTOS'];
-const under100 = n => (n < 30 ? UNITS[n] : TENS[Math.floor(n / 10)] + (n % 10 ? ` Y ${UNITS[n % 10]}` : ''));
-const under1000 = n => {
-  if (n === 100) return 'CIEN';
-  const h = Math.floor(n / 100);
-  const r = n % 100;
-  return [h ? HUNDREDS[h] : '', r ? under100(r) : ''].filter(Boolean).join(' ');
-};
-const apocope = s => s.replace(/VEINTIUNO$/, 'VEINTIÚN').replace(/UNO$/, 'UN');
-export function inWords(n) {
-  if (n === 0) return 'CERO';
-  const m = Math.floor(n / 1e6);
-  const th = Math.floor((n % 1e6) / 1000);
-  const rest = n % 1000;
-  const parts = [];
-  if (m) parts.push(m === 1 ? 'UN MILLÓN' : `${apocope(under1000(m))} MILLONES`);
-  if (th) parts.push(th === 1 ? 'MIL' : `${apocope(under1000(th))} MIL`);
-  if (rest) parts.push(under1000(rest));
-  return parts.join(' ');
-}
-const son = total => {
-  let ent = Math.floor(total);
-  let cts = Math.round((total - ent) * 100);
-  if (cts === 100) (ent += 1), (cts = 0);
-  return `SON: ${inWords(ent)} CON ${String(cts).padStart(2, '0')}/100 SOLES`;
-};
+/** «SON: …» con el importe en letras de SAMI (utils/words). */
+const son = total => `SON: ${window.sami.amountInWords(total, 'SOLES')}`;
 
 /** Resumen del documento firmado (ficticio, determinista). */
 const hashOf = id => {
@@ -137,106 +111,96 @@ const hashOf = id => {
 };
 
 /* --------------------------------------------------------- documentos */
-const LOGO = `<svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true" style="flex: none"><rect width="32" height="32" rx="9" fill="#2f6bea" /><rect x="8" y="8" width="7" height="7" rx="2" fill="#fff" /><rect x="17" y="8" width="7" height="7" rx="3.5" fill="#fff" opacity=".7" /><rect x="8" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".7" /><rect x="17" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".45" /></svg>`;
+const LOGO =
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#2f6bea"/><rect x="8" y="8" width="7" height="7" rx="2" fill="#fff"/><rect x="17" y="8" width="7" height="7" rx="3.5" fill="#fff" opacity=".7"/><rect x="8" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".7"/><rect x="17" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".45"/></svg>',
+  );
+const ISSUER = { name: COMPANY.name, idType: 'RUC', id: COMPANY.ruc, address: COMPANY.address, phone: COMPANY.phone, email: COMPANY.email, website: COMPANY.web, logo: LOGO };
 
-const docLabel = d => (d.client.docType === 'RUC' ? 'RUC' : d.client.docType === 'DNI' ? 'DNI' : 'Documento');
+const docLabel = d => (d.client.docType === 'RUC' ? 'RUC' : d.client.docType === 'DNI' ? 'DNI' : d.client.docType === 'CE' ? 'Carné de extranjería' : 'Documento');
+const customerOf = d => (d.client.doc ? { name: d.client.name, idType: docLabel(d), id: d.client.doc, address: d.client.address || '' } : { name: d.client.name });
+const itemsOf = d => d.items.map(l => ({ code: l.code, description: l.desc || '', quantity: Number(l.qty) || 0, unit: l.unit || 'UND', price: Number(l.price) || 0 }));
+/** Contenido del QR: RUC | tipo | serie | número | IGV | total | fecha | tipo y número del cliente (datos ficticios). */
+const qrOf = d => {
+  const t = totals(d);
+  const [serie, numero] = d.id.split('-');
+  return [COMPANY.ruc, d.type === 'factura' ? '01' : '03', serie, numero, t.igv.toFixed(2), t.total.toFixed(2), d.date, d.client.docType === 'RUC' ? '6' : d.client.docType === 'DNI' ? '1' : '-', d.client.doc || '-', hashOf(d.id)].join('|');
+};
+const legendOf = d => `Representación impresa de la ${TYPE[d.type].toLowerCase()}. Consúltala en ${COMPANY.web}.`;
 
-/** Comprobante en formato A4: cabecera con el recuadro del RUC, cliente, detalle y totales. */
-function a4(d) {
+/** Comprobante con sami-invoice: A4 (cabecera con el recuadro del RUC, cliente, detalle y totales) o ticket de 80 mm. */
+const invoice = (d, format = 'a4', id = '') =>
+  `<sami-invoice${id ? ` id="${id}"` : ''} format="${format}" document-title="${esc(TYPE[d.type])}" number="${esc(d.id)}" issuer="${j(ISSUER)}" customer="${j(customerOf(d))}" items="${j(itemsOf(d))}" issue-date="${d.date}" due-date="${d.pay === 'Crédito' ? d.due : ''}" payment-terms="${esc(d.pay)}" notes="${esc(d.note)}" qr-value="${esc(qrOf(d))}" hash="${hashOf(d.id)}" legend="${esc(legendOf(d))}" thanks="¡Gracias por tu compra!"${d.type === 'factura' ? ' net-prices' : ''}${d.state === 'Anulada' ? ' status="void"' : ''}></sami-invoice>`;
+
+/** Pasa los datos de un borrador a un sami-invoice ya pintado (vista previa de la emisión). */
+const fillInvoice = (el, d, format) => {
+  el.format = format;
+  el.documentTitle = TYPE[d.type];
+  el.number = d.id;
+  el.issuer = ISSUER;
+  el.customer = customerOf(d);
+  el.items = itemsOf(d);
+  el.issueDate = d.date;
+  el.dueDate = d.pay === 'Crédito' ? d.due : '';
+  el.paymentTerms = d.pay;
+  el.notes = d.note;
+  el.qrValue = qrOf(d);
+  el.hash = hashOf(d.id);
+  el.legend = legendOf(d);
+  el.netPrices = d.type === 'factura';
+  el.status = 'draft';
+};
+
+/** Comprobante en PDF real (window.sami.exportDocument): mismos datos que la vista. */
+async function invoicePdf(d) {
   const t = totals(d);
   const isF = d.type === 'factura';
-  const rows = d.items
-    .map(
-      (l, i) =>
-        `<tr><td class="sami-text-end">${i + 1}</td><td class="sami-text-end">${qtyFmt(l.qty)}</td><td>${esc(l.unit || 'UND')}</td><td class="sami-text-wrap">${esc(l.desc || '—')}</td><td class="sami-text-end">${isF ? (l.price / (1 + IGV)).toFixed(2) : Number(l.price).toFixed(2)}</td><td class="sami-text-end">${
-          isF ? ((l.qty * l.price) / (1 + IGV)).toFixed(2) : (l.qty * l.price).toFixed(2)
-        }</td></tr>`,
-    )
-    .join('');
-  const client = [
-    [isF ? 'Señor(es)' : 'Cliente', esc(d.client.name)],
-    [docLabel(d), d.client.doc ? esc(d.client.doc) : '—'],
-    ...(d.client.address ? [['Dirección', esc(d.client.address)]] : []),
-  ];
-  const meta = [
-    ['Fecha de emisión', dateFmt(d.date)],
-    ...(d.pay === 'Crédito' ? [['Fecha de vencimiento', dateFmt(d.due)]] : []),
-    ['Moneda', 'Soles'],
-    ['Forma de pago', esc(d.pay)],
-  ];
-  const dlOf = pairs => `<dl class="sami-dl sami-m-0 sami-small">${pairs.map(([k, v]) => `<dt>${k}</dt><dd class="sami-text-break sami-min-w-0">${v}</dd>`).join('')}</dl>`;
-  return `<div class="sami-vstack sami-gap-5 sami-tabular-nums" data-doc="a4">
-    <div class="sami-hstack sami-flex-wrap sami-justify-between sami-items-start sami-gap-4">
-      <div class="sami-hstack sami-items-start sami-gap-3 sami-min-w-0">${LOGO}<div class="sami-min-w-0">
-        <p class="sami-m-0 sami-fw-bold">${COMPANY.name}</p>
-        <p class="sami-m-0 sami-small sami-text-muted">${COMPANY.address}</p>
-        <p class="sami-m-0 sami-small sami-text-muted">${COMPANY.phone} · ${COMPANY.email}</p>
-      </div></div>
-      <div class="sami-border sami-rounded-md sami-px-5 sami-py-3 sami-text-center sami-vstack sami-gap-1" style="border-width: 2px; min-inline-size: 220px">
-        <span class="sami-fw-semibold">R.U.C. ${COMPANY.ruc}</span>
-        <span class="sami-fw-bold sami-text-uppercase sami-small">${TYPE[d.type]}</span>
-        <span class="sami-fw-semibold sami-font-mono">${esc(d.id)}</span>
-      </div>
-    </div>
-    <div class="sami-grid-fit sami-border sami-rounded-md sami-p-4" style="--sami-min: 260px"><div class="sami-min-w-0">${dlOf(client)}</div><div class="sami-min-w-0">${dlOf(meta)}</div></div>
-    <div class="sami-tbl-wrap"><table class="sami-tbl sami-tbl--bordered sami-small">
-      <caption class="sami-visually-hidden">Detalle del comprobante ${esc(d.id)}</caption>
-      <thead><tr><th scope="col" class="sami-text-end">N.º</th><th scope="col" class="sami-text-end">Cant.</th><th scope="col">Unidad</th><th scope="col">Descripción</th><th scope="col" class="sami-text-end">${isF ? 'V. unitario' : 'P. unitario'}</th><th scope="col" class="sami-text-end">${isF ? 'Valor de venta' : 'Importe'}</th></tr></thead>
-      <tbody>${rows || '<tr><td colspan="6" class="sami-text-center sami-text-muted">Sin conceptos</td></tr>'}</tbody>
-    </table></div>
-    <div class="sami-grid-fit sami-items-start" style="--sami-min: 300px">
-      <div class="sami-vstack sami-gap-3 sami-min-w-0">
-        <p class="sami-m-0 sami-fw-semibold sami-small">${son(t.total)}</p>
-        ${d.note ? `<p class="sami-m-0 sami-small"><span class="sami-text-muted">Observaciones: </span>${esc(d.note)}</p>` : ''}
-        ${
-          d.pay === 'Crédito'
-            ? `<p class="sami-m-0 sami-small"><span class="sami-text-muted">Cuota 1 de 1: </span>${pen(t.total)} con vencimiento el ${dateFmt(d.due)}</p>`
-            : ''
-        }
-        <div class="sami-hstack sami-items-center sami-gap-3">${qr(`Código QR del comprobante ${d.id}`, 96)}<div class="sami-vstack sami-gap-1 sami-min-w-0 sami-small sami-text-muted">
-          <span>Resumen: <span class="sami-font-mono sami-text-break">${hashOf(d.id)}</span></span>
-          <span>Representación impresa de la ${TYPE[d.type].toLowerCase()}. Consúltala en ${COMPANY.web}.</span>
-        </div></div>
-      </div>
-      <div class="sami-min-w-0">
-        <dl class="sami-dl sami-tabular-nums sami-m-0">${summaryRows([
-          ['Op. gravada', pen(t.base)],
-          ['Op. exonerada', pen(0)],
-          ['IGV (18 %)', pen(t.igv)],
-          ['Importe total', pen(t.total)],
-        ])}</dl>
-      </div>
-    </div>
-  </div>`;
-}
-
-/** Ticket de 80 mm (boletas en punto de venta): una sola columna, centrado. */
-function ticket(d) {
-  const t = totals(d);
-  const line = '<hr class="sami-my-2" style="border: 0; border-top: 1px dashed var(--sami-line-strong, var(--sami-line))" />';
-  return `<div class="sami-font-mono sami-small sami-tabular-nums sami-mx-auto sami-w-100 sami-border sami-rounded-md sami-p-4 sami-bg-surface" style="max-inline-size: 80mm; line-height: 1.45" data-doc="ticket">
-    <div class="sami-text-center"><p class="sami-m-0 sami-fw-bold">${COMPANY.name}</p><p class="sami-m-0">RUC ${COMPANY.ruc}</p><p class="sami-m-0">${COMPANY.address}</p><p class="sami-m-0">${COMPANY.phone}</p></div>
-    ${line}
-    <div class="sami-text-center"><p class="sami-m-0 sami-fw-bold sami-text-uppercase">${TYPE[d.type]}</p><p class="sami-m-0 sami-fw-bold">${esc(d.id)}</p></div>
-    ${line}
-    <p class="sami-m-0">Fecha: ${dateFmt(d.date)}</p>
-    <p class="sami-m-0">Cliente: ${esc(d.client.name)}</p>
-    ${d.client.doc ? `<p class="sami-m-0">${docLabel(d)}: ${esc(d.client.doc)}</p>` : ''}
-    ${line}
-    ${d.items
-      .map(
-        l => `<p class="sami-m-0 sami-text-break">${esc(l.desc || '—')}</p><div class="sami-hstack sami-justify-between sami-gap-2"><span>${qtyFmt(l.qty)} x ${Number(l.price).toFixed(2)}</span><span>${(l.qty * l.price).toFixed(2)}</span></div>`,
-      )
-      .join('')}
-    ${line}
-    <div class="sami-hstack sami-justify-between"><span>Op. gravada</span><span>${pen(t.base)}</span></div>
-    <div class="sami-hstack sami-justify-between"><span>IGV 18 %</span><span>${pen(t.igv)}</span></div>
-    <div class="sami-hstack sami-justify-between sami-fw-bold"><span>TOTAL</span><span>${pen(t.total)}</span></div>
-    <p class="sami-mt-2 sami-mb-0">${son(t.total)}</p>
-    <p class="sami-m-0">Pago: ${esc(d.pay)}</p>
-    ${line}
-    <div class="sami-vstack sami-items-center sami-gap-2 sami-text-center">${qr(`Código QR del comprobante ${d.id}`, 112)}<span class="sami-text-break">${hashOf(d.id)}</span><span>Representación impresa de la boleta de venta electrónica. Consúltala en ${COMPANY.web}</span><span class="sami-fw-semibold">¡Gracias por tu compra!</span></div>
-  </div>`;
+  const pen2 = v => Number(v).toFixed(2);
+  const doc = {
+    title: `${TYPE[d.type]} ${d.id}`,
+    subtitle: `${COMPANY.name} · RUC ${COMPANY.ruc} · ${COMPANY.address}`,
+    author: COMPANY.name,
+    locale: 'es-PE',
+    currency: 'PEN',
+    footer: `${d.id} · ${legendOf(d)}`,
+    blocks: [
+      {
+        type: 'keyValue',
+        pairs: [
+          [isF ? 'Señor(es)' : 'Cliente', d.client.name],
+          [docLabel(d), d.client.doc || '—'],
+          ...(d.client.address ? [['Dirección', d.client.address]] : []),
+          ['Fecha de emisión', dateFmt(d.date)],
+          ...(d.pay === 'Crédito' ? [['Fecha de vencimiento', dateFmt(d.due)]] : []),
+          ['Moneda', 'Soles'],
+          ['Forma de pago', d.pay],
+          ...(d.state === 'Anulada' ? [['Estado', 'ANULADO']] : []),
+        ],
+      },
+      {
+        type: 'table',
+        columns: [
+          { key: 'n', label: 'N.º', type: 'integer' },
+          { key: 'qty', label: 'Cant.', type: 'number' },
+          { key: 'unit', label: 'Unidad' },
+          { key: 'desc', label: 'Descripción' },
+          { key: 'unitPrice', label: isF ? 'V. unitario' : 'P. unitario', type: 'number' },
+          { key: 'amount', label: isF ? 'Valor de venta' : 'Importe', type: 'number' },
+        ],
+        rows: d.items.map((l, i) => {
+          const u = isF ? l.price / (1 + IGV) : Number(l.price);
+          return { n: i + 1, qty: l.qty, unit: l.unit || 'UND', desc: l.desc, unitPrice: pen2(u), amount: pen2(u * l.qty) };
+        }),
+      },
+      { type: 'keyValue', pairs: [['Op. gravada', pen(t.base)], ['IGV (18 %)', pen(t.igv)], ['Importe total', pen(t.total)]] },
+      { type: 'paragraph', text: [{ text: son(t.total), bold: true }] },
+      ...(d.note ? [{ type: 'paragraph', text: [{ text: 'Observaciones: ', bold: true }, { text: d.note }] }] : []),
+      { type: 'paragraph', text: `Resumen: ${hashOf(d.id)}` },
+      { type: 'paragraph', text: legendOf(d) },
+    ],
+  };
+  return window.sami.exportDocument('pdf', doc);
 }
 
 /* ---------------------------------------------------------------- lista */
@@ -258,7 +222,7 @@ function lista(param) {
       header(
         'Boletas y facturas',
         'Comprobantes electrónicos de Norte Labs. Abre uno para verlo, imprimirlo, enviarlo o anularlo.',
-        `<sami-button icon="download" id="cp-export" label="Exportar"></sami-button><sami-button variant="primary" icon="plus" href="#/comprobantes/emitir" label="Emitir comprobante"></sami-button>`,
+        `<sami-export-button id="cp-export" formats="xlsx,csv,pdf,docx" heading="Comprobantes de diciembre" filename="comprobantes-diciembre" currency="PEN" totals label="Exportar"></sami-export-button><sami-button variant="primary" icon="plus" href="#/comprobantes/emitir" label="Emitir comprobante"></sami-button>`,
       ) +
       stats([
         { label: 'Emitidos en diciembre', value: String(month.length), period: 'este mes', hint: `${valid.length} válidos` },
@@ -280,18 +244,36 @@ function lista(param) {
         { key: 'total', label: 'Total', align: 'end', sortable: false },
         { key: 'state', label: 'Estado', type: 'badge', tones: STATE_TONE },
       ];
+      const exp = $in(root, '#cp-export');
+      exp.columns = [
+        { key: 'id', label: 'Número' },
+        { key: 'type', label: 'Tipo' },
+        { key: 'client', label: 'Cliente' },
+        { key: 'doc', label: 'RUC / DNI' },
+        { key: 'date', label: 'Emisión', type: 'date' },
+        { key: 'base', label: 'Op. gravada', type: 'currency' },
+        { key: 'igv', label: 'IGV', type: 'currency' },
+        { key: 'total', label: 'Total', type: 'currency' },
+        { key: 'state', label: 'Estado' },
+      ];
       const show = f => {
-        table.rows = DOCS.filter(
+        const list = DOCS.filter(
           d => f === 'all' || d.type === f || (f === 'void' && d.state === 'Anulada') || (f === 'issues' && (d.state === 'Observada' || d.state === 'Pendiente de envío')),
         )
           .slice()
           .sort((a, b) => (a.date === b.date ? b.id.localeCompare(a.id) : b.date.localeCompare(a.date)))
-          .map(d => ({ id: d.id, type: d.type === 'factura' ? 'Factura' : 'Boleta', client: d.client.name, doc: d.client.doc || '—', date: dateFmt(d.date), total: pen(totals(d).total), state: d.state }));
+;
+        table.rows = list.map(d => ({ id: d.id, type: d.type === 'factura' ? 'Factura' : 'Boleta', client: d.client.name, doc: d.client.doc || '—', date: dateFmt(d.date), total: pen(totals(d).total), state: d.state }));
+        // Exporta lo que se ve en la pestaña, con importes numéricos (las anuladas cuentan 0)
+        exp.rows = list.map(d => {
+          const t = d.state === 'Anulada' ? { base: 0, igv: 0, total: 0 } : totals(d);
+          return { id: d.id, type: d.type === 'factura' ? 'Factura' : 'Boleta', client: d.client.name, doc: d.client.doc || '', date: d.date, base: t.base, igv: t.igv, total: t.total, state: d.state };
+        });
       };
       show('all');
       $in(root, '#cp-tabs').addEventListener('samiChange', ev => show(ev.detail));
       table.addEventListener('samiRowClick', ev => (location.hash = `#/comprobantes/${ev.detail.id}`));
-      $in(root, '#cp-export').addEventListener('click', () => ok('Exportación lista', `${DOCS.length} comprobantes en CSV, con base, IGV y total`));
+      exp.addEventListener('samiExported', ev => ok('Exportación lista', `${ev.detail.filename} · ${ev.detail.rows} comprobantes con base, IGV y total`));
     },
   };
 }
@@ -332,7 +314,7 @@ function vista(id) {
         `<sami-badge tone="${STATE_TONE[d.state]}" dot id="cv-state"><span>${esc(d.state)}</span></sami-badge>`,
       ) +
       `<div id="cv-alert">${stateAlert()}</div></div>` +
-      `<article class="sami-panel sami-p-6" id="cv-doc" aria-label="${esc(`${TYPE[d.type]} ${d.id}`)}">${a4(d)}</article>` +
+      `<div class="sami-panel sami-p-6" id="cv-doc">${invoice(d, 'a4', 'cv-inv')}</div>` +
       `<sami-modal id="cv-modal" heading="Enviar ${esc(d.id)}" description="El cliente recibe el PDF y el XML firmado." size="sm">
         <div class="sami-vstack sami-gap-4"><sami-text-field id="cv-mail" label="Correo del cliente" type="email" value="${esc(d.client.email)}" required></sami-text-field><sami-text-field label="Copia a" type="email" placeholder="opcional"></sami-text-field><sami-checkbox id="cv-xml" label="Adjuntar el XML" checked></sami-checkbox><sami-checkbox label="Adjuntar la constancia de recepción"></sami-checkbox></div>
         <div slot="footer" style="display:contents"><sami-button id="cv-cancel" label="Cancelar"></sami-button><sami-button id="cv-go" variant="primary" icon="send" label="Enviar"></sami-button></div>
@@ -342,13 +324,18 @@ function vista(id) {
       const fmt = $in(root, '#cv-format');
       if (fmt) {
         fmt.addEventListener('samiChange', ev => {
-          docEl.innerHTML = ev.detail === 'ticket' ? ticket(d) : a4(d);
+          $in(root, '#cv-inv').format = ev.detail;
           docEl.classList.toggle('sami-p-6', ev.detail !== 'ticket');
           docEl.classList.toggle('sami-p-4', ev.detail === 'ticket');
         });
       }
       $in(root, '#cv-print').addEventListener('click', () => window.print());
-      $in(root, '#cv-pdf').addEventListener('click', () => ok('PDF listo', `${d.id}.pdf · ${isB && fmt && fmt.value === 'ticket' ? 'ticket de 80 mm' : 'A4'}`));
+      $in(root, '#cv-pdf').addEventListener('click', async () => {
+        const blob = await invoicePdf(d);
+        const name = await window.sami.fileName(d.id, 'pdf');
+        await window.sami.downloadBlob(blob, name);
+        ok('PDF descargado', `${name} · ${Math.round(blob.size / 1024)} KB`);
+      });
       const modal = $in(root, '#cv-modal');
       $in(root, '#cv-send').addEventListener('click', () => modal.show());
       $in(root, '#cv-cancel').addEventListener('click', () => modal.close());
@@ -374,6 +361,7 @@ function vista(id) {
         badge.tone = 'danger';
         badge.querySelector('span').textContent = 'Anulada';
         $in(root, '#cv-void').disabled = true;
+        $in(root, '#cv-inv').status = 'void';
         fail('Comprobante anulado', d.id);
       });
     },
@@ -420,7 +408,7 @@ function emitir() {
           panel('Observaciones', null, '<sami-textarea id="ce-note" label="Observaciones" hide-label rows="2" placeholder="Orden de compra, condiciones, etc."></sami-textarea>'),
         `<div class="sami-vstack sami-gap-4 sami-position-sticky" style="top: calc(var(--sami-topbar-h, 64px) + 16px)">
           ${panel('Totales', null, `<dl class="sami-dl sami-tabular-nums sami-m-0" id="ce-sum"></dl><p class="sami-small sami-fw-semibold sami-mt-3 sami-mb-0" id="ce-words"></p>`)}
-          ${panel('Vista previa', 'Así lo recibirá el cliente.', '<div id="ce-preview" class="sami-small"></div>')}
+          ${panel('Vista previa', 'Así lo recibirá el cliente.', '<sami-invoice id="ce-preview" status="draft"></sami-invoice>')}
         </div>`,
       ),
     init(root) {
@@ -458,7 +446,7 @@ function emitir() {
         $('#ce-num').value = d.id;
         $('#ce-sum').innerHTML = summaryRows([['Op. gravada', pen(t.base)], ['IGV (18 %)', pen(t.igv)], ['Importe total', pen(t.total)]]);
         $('#ce-words').textContent = son(t.total);
-        $('#ce-preview').innerHTML = state.type === 'boleta' ? ticket(d) : a4(d);
+        fillInvoice($('#ce-preview'), d, state.type === 'boleta' ? 'ticket' : 'a4');
       };
       const drawLines = () => {
         $('#ce-lines').innerHTML = state.lines

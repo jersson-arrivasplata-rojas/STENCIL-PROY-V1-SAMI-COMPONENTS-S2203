@@ -4,7 +4,7 @@
   Las listas se pasan como JSON en atributos. Datos ficticios y deterministas.
 */
 
-import { esc, j, H, NOW, ago, inH, MONTHS, wave, pick, money, num, dateLong, ok, info, fail, COMPANIES, PEOPLE, mail, header, stat, stats, panel, grid, chart, table, drawer, dl, labeled, badge, $in, valueOf, tone, qr } from './kit.js';
+import { esc, j, H, NOW, ago, inH, MONTHS, wave, pick, money, num, dateLong, ok, info, fail, COMPANIES, PEOPLE, mail, header, stat, stats, panel, grid, chart, table, drawer, dl, labeled, badge, $in, valueOf, tone } from './kit.js';
 import { STORE_PAGES } from './store.js';
 import { DEV_PAGES } from './dev.js';
 import { PAYMENT_PAGES } from './payments.js';
@@ -2597,11 +2597,11 @@ function seguridad() {
           'Verificación en dos pasos',
           'Pide un código de tu teléfono además de la contraseña.',
           `<div class="sami-hstack sami-flex-wrap sami-items-start sami-gap-5">
-            ${qr('Código QR para tu app de autenticación', 132)}
+            <sami-qr-code value="otpauth://totp/Norte%20Labs:lucia.paredes%40nortelabs.example?secret=K7QF2M4XPL6D3RTA&amp;issuer=Norte%20Labs" size="132" margin="2" label="Código QR para tu app de autenticación"></sami-qr-code>
             <div class="sami-vstack sami-gap-4 sami-flex-grow-1 sami-min-w-0" style="flex-basis: 220px">
               <ol class="sami-small sami-text-ink-2 sami-lh-loose">
                 <li>Escanea el código con tu app de autenticación.</li>
-                <li>¿No puedes escanearlo? Escribe esta clave: <code id="se-key">K7QF 2M4X PL9D 3RTA</code> <sami-copy-button size="sm" variant="ghost" icon-only target="#se-key" label="Copiar la clave"></sami-copy-button></li>
+                <li>¿No puedes escanearlo? Escribe esta clave: <code id="se-key">K7QF 2M4X PL6D 3RTA</code> <sami-copy-button size="sm" variant="ghost" icon-only target="#se-key" label="Copiar la clave"></sami-copy-button></li>
                 <li>Escribe el código de 6 dígitos que muestra la app.</li>
               </ol>
               <sami-otp-input id="se-otp" label="Código de verificación" length="6" hint="Prueba con 123456"></sami-otp-input>

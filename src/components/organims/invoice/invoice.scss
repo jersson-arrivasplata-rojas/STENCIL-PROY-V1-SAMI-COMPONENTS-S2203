@@ -1,0 +1,302 @@
+sami-invoice {
+  display: block;
+  min-width: 0;
+}
+
+.sami-invoice {
+  @include sami-type(var(--sami-text-sm));
+  position: relative;
+  overflow: hidden;
+  color: var(--sami-ink);
+  font-variant-numeric: tabular-nums;
+  p {
+    margin: 0;
+  }
+}
+
+.sami-invoice--a4 {
+  display: grid;
+  gap: var(--sami-space-5);
+}
+
+.sami-invoice__muted {
+  color: var(--sami-muted);
+}
+.sami-invoice__mono {
+  font-family: var(--sami-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  overflow-wrap: anywhere;
+}
+.sami-invoice__strong {
+  font-weight: 700;
+}
+.sami-invoice__upper {
+  text-transform: uppercase;
+}
+.sami-invoice__break {
+  overflow-wrap: anywhere;
+}
+
+/* Cabecera: emisor a la izquierda y recuadro del documento a la derecha */
+.sami-invoice__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sami-space-4);
+}
+.sami-invoice__issuer {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sami-space-3);
+  min-width: 0;
+}
+.sami-invoice__issuer-text {
+  min-width: 0;
+  color: var(--sami-muted);
+  overflow-wrap: anywhere;
+}
+.sami-invoice__name {
+  color: var(--sami-ink);
+  font-weight: 700;
+  font-size: var(--sami-text-base);
+}
+.sami-invoice__logo {
+  flex: none;
+  display: block;
+  border-radius: 10px;
+  object-fit: contain;
+}
+.sami-invoice__logo--initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sami-accent);
+  color: var(--sami-on-accent, #fff);
+  font-weight: 700;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.sami-invoice__box {
+  display: grid;
+  gap: 2px;
+  min-width: 220px;
+  padding: var(--sami-space-3) var(--sami-space-5);
+  border: 2px solid var(--sami-ink);
+  border-radius: var(--sami-radius-md);
+  text-align: center;
+}
+.sami-invoice__box-id {
+  font-weight: 600;
+}
+.sami-invoice__box-title {
+  font-size: var(--sami-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.sami-invoice__box-number {
+  font-family: var(--sami-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-weight: 600;
+}
+
+/* Cliente y datos de emisión */
+.sami-invoice__parties {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sami-space-3) var(--sami-space-6);
+  padding: var(--sami-space-4);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+}
+.sami-invoice__dl {
+  display: grid;
+  grid-template-columns: minmax(110px, auto) minmax(0, 1fr);
+  gap: 4px var(--sami-space-3);
+  margin: 0;
+  dt {
+    color: var(--sami-muted);
+  }
+  dd {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Detalle */
+.sami-invoice__table-wrap {
+  overflow-x: auto;
+}
+.sami-invoice__table {
+  width: 100%;
+  border-collapse: collapse;
+  th,
+  td {
+    padding: 8px 10px;
+    border: 1px solid var(--sami-line);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--sami-surface-2);
+    font-size: var(--sami-text-xs);
+    font-weight: 600;
+    white-space: nowrap;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .is-num {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .is-desc {
+    width: 100%;
+    min-width: 180px;
+  }
+  tr {
+    break-inside: avoid;
+  }
+}
+.sami-invoice__code {
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+}
+.sami-invoice__empty {
+  color: var(--sami-muted);
+  text-align: center !important;
+}
+
+/* Pie: letras, observaciones, QR y totales */
+.sami-invoice__foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+  align-items: start;
+  gap: var(--sami-space-5);
+}
+.sami-invoice__foot-text {
+  display: grid;
+  gap: var(--sami-space-3);
+  min-width: 0;
+}
+.sami-invoice__words {
+  font-weight: 600;
+}
+.sami-invoice__verify {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-3);
+  font-size: var(--sami-text-xs);
+  p + p {
+    margin-top: 4px;
+  }
+}
+.sami-invoice__totals {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px var(--sami-space-4);
+  margin: 0;
+  dt {
+    color: var(--sami-muted);
+  }
+  dd {
+    margin: 0;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .is-total {
+    padding-top: 8px;
+    border-top: 1px solid var(--sami-line-strong, var(--sami-line));
+    color: var(--sami-ink);
+    font-size: var(--sami-text-base);
+    font-weight: 700;
+  }
+}
+
+@include sami-media-down(640px) {
+  .sami-invoice__foot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sami-invoice__box {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* Ticket de 80 mm: una columna, monoespaciado */
+.sami-invoice--ticket {
+  width: 100%;
+  max-width: 80mm;
+  margin-inline: auto;
+  padding: var(--sami-space-4);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  font-family: var(--sami-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: var(--sami-text-xs);
+  line-height: 1.5;
+  hr {
+    margin: var(--sami-space-2) 0;
+    border: 0;
+    border-top: 1px dashed var(--sami-line-strong, var(--sami-line));
+  }
+  .sami-invoice__name {
+    font-size: var(--sami-text-sm);
+  }
+  .sami-invoice__words {
+    margin-top: var(--sami-space-2);
+  }
+}
+.sami-invoice__center {
+  text-align: center;
+}
+.sami-invoice__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sami-space-2);
+  &.is-total {
+    font-weight: 700;
+    font-size: var(--sami-text-sm);
+  }
+}
+.sami-invoice__ticket-foot {
+  display: grid;
+  justify-items: center;
+  gap: var(--sami-space-2);
+}
+
+/* Marca de agua de anulado o borrador */
+.sami-invoice__watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  padding: 0.1em 0.5em;
+  transform: translate(-50%, -50%) rotate(-24deg);
+  border: 0.08em solid currentColor;
+  border-radius: 0.15em;
+  color: rgb(214 52 52 / 0.24);
+  font-family: var(--sami-font-sans, inherit);
+  font-size: clamp(2.5rem, 9vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  pointer-events: none;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.sami-invoice--ticket .sami-invoice__watermark {
+  font-size: 2.25rem;
+}
+sami-invoice[status='draft'] .sami-invoice__watermark {
+  color: rgb(110 118 135 / 0.22);
+}
+
+@media print {
+  .sami-invoice {
+    color: #000;
+  }
+  .sami-invoice--ticket {
+    border: 0;
+    padding: 0;
+  }
+}

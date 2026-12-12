@@ -11,6 +11,8 @@ import { SHOWCASE, SHOWCASE_PAGES } from './showcase.js';
 import { OPS_PAGES } from './apps-ops.js';
 import { AI_PAGES } from './apps-ai.js';
 import { COMPROBANTE_PAGES } from './comprobantes.js';
+import { MEDIA_PAGES } from './multimedia.js';
+import { EXPORT_PAGES } from './exportar.js';
 
 /** Enlace del menú a la lista de una entidad. */
 const L = (id, label) => ({ label: label || ENTITIES[id].title, href: ENTITIES[id].list });
@@ -188,6 +190,23 @@ export const NAV = [
     ],
   },
   {
+    heading: 'Multimedia y documentos',
+    items: [
+      G('Multimedia', 'film', [
+        { label: 'Sliders y carruseles', href: '#/multimedia/sliders' },
+        { label: 'Música', href: '#/multimedia/musica' },
+        { label: 'Vídeo', href: '#/multimedia/video' },
+        { label: 'Imágenes de producto', href: '#/multimedia/imagenes' },
+      ]),
+      G('Exportar y documentos', 'file-down', [
+        { label: 'Centro de exportación', href: '#/exportar' },
+        { label: 'Hoja de cálculo (Excel)', href: '#/exportar/excel' },
+        { label: 'Documento (Word)', href: '#/exportar/word' },
+        { label: 'Informe PDF', href: '#/exportar/pdf' },
+      ]),
+    ],
+  },
+  {
     heading: 'Soporte',
     items: [
       I('Mesa de ayuda', '#/soporte/mesa', 'inbox'),
@@ -252,6 +271,8 @@ export const SUITE_PAGES = {
   ...OPS_PAGES,
   ...AI_PAGES,
   ...COMPROBANTE_PAGES,
+  ...MEDIA_PAGES,
+  ...EXPORT_PAGES,
 };
 
 /** Rutas de detalle: no están en el menú, pero el router y el buscador las conocen. */

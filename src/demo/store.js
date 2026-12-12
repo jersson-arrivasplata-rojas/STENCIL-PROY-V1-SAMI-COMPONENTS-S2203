@@ -6,7 +6,7 @@
 import { esc, j, ago, wave, money, num, ok, info, fail, header, stats, panel, grid, chart, table, drawer, dl, labeled, badge, $in, summaryRows } from './kit.js';
 
 /* ------------------------------------------------------------ productos */
-const SHAPES = {
+export const SHAPES = {
   taza: c => `<rect x="72" y="78" width="84" height="104" rx="12" fill="${c}"/><path d="M156 102h12a22 22 0 0 1 0 44h-12" fill="none" stroke="${c}" stroke-width="12"/><rect x="84" y="92" width="18" height="70" rx="9" fill="#fff" fill-opacity=".25"/>`,
   mochila: c => `<path d="M100 72v-10a20 20 0 0 1 40 0v10" fill="none" stroke="${c}" stroke-width="10"/><rect x="68" y="70" width="104" height="122" rx="32" fill="${c}"/><rect x="88" y="128" width="64" height="44" rx="12" fill="#fff" fill-opacity=".28"/><rect x="104" y="96" width="32" height="8" rx="4" fill="#fff" fill-opacity=".4"/>`,
   audifonos: c => `<path d="M72 146v-24a48 48 0 0 1 96 0v24" fill="none" stroke="${c}" stroke-width="12"/><rect x="56" y="128" width="34" height="58" rx="14" fill="${c}"/><rect x="150" y="128" width="34" height="58" rx="14" fill="${c}"/><rect x="64" y="140" width="8" height="34" rx="4" fill="#fff" fill-opacity=".35"/>`,
@@ -37,6 +37,30 @@ export const PRODUCTS = [
   { id: 'p11', name: 'Audífonos de estudio Pro', cat: 'Tecnología', kind: 'audifonos', bg: '#e3e6ec', fg: '#2b3441', price: 189, stock: 12, rating: 4.7, reviews: 88, sold: 97 },
   { id: 'p12', name: 'Lámpara de pie Arco', cat: 'Hogar', kind: 'lampara', bg: '#ece9e4', fg: '#5c4a3a', price: 149, stock: 0, rating: 0, reviews: 0, sold: 0, draft: true },
 ].map((p, i) => ({ ...p, sku: `${p.cat.slice(0, 3).toUpperCase()}-${String(1001 + i)}`, img: art(p.kind, p.bg, p.fg) }));
+
+/* ------------------------------------------------ fotos de la ficha */
+const svgData = s => 'data:image/svg+xml,' + encodeURIComponent(s);
+const DEFS = `<defs><pattern id="tx" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".7" fill="#000" fill-opacity=".08"/><circle cx="4.5" cy="4.5" r=".5" fill="#fff" fill-opacity=".18"/></pattern><radialGradient id="lt" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
+const ALT_COLORS = { taza: ['#e7eefc', '#2b3441'], mochila: ['#ece9e4', '#5c4a3a'], audifonos: ['#fde7d9', '#d9572a'], lampara: ['#e3e6ec', '#2b3441'], zapatilla: ['#e8e3fb', '#5b2bb5'], planta: ['#f6e0e6', '#2e7d32'], botella: ['#fff3c9', '#b97f00'], cuaderno: ['#dcf3e6', '#178a4f'], reloj: ['#dfe9fb', '#2f6bea'] };
+
+/** Cuatro fotos de un producto (frente, detalle, ambiente y otro color) en 1200 × 1200. */
+export function shots(p) {
+  const studio = (vb, bg, fg) =>
+    svgData(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="${vb}">${DEFS}<rect x="-60" y="-60" width="360" height="360" fill="${bg}"/><rect x="-60" y="-60" width="360" height="360" fill="url(#lt)"/><ellipse cx="120" cy="200" rx="72" ry="8" fill="#000" fill-opacity=".08"/>${SHAPES[p.kind](fg)}<rect x="-60" y="-60" width="360" height="360" fill="url(#tx)"/></svg>`,
+    );
+  const scene = svgData(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 240 240">${DEFS}<rect width="240" height="240" fill="${p.bg}"/><rect x="150" y="34" width="62" height="46" rx="3" fill="#fff" fill-opacity=".7"/><path d="M156 72l14-16 10 10 8-6 18 12z" fill="${p.fg}" fill-opacity=".35"/><rect y="186" width="240" height="54" fill="#c9a27a"/><rect y="186" width="240" height="5" fill="#b38b62"/><path d="M28 186h26l-4-26H32z" fill="#b8664a"/><ellipse cx="34" cy="150" rx="7" ry="16" transform="rotate(-20 34 150)" fill="#2e7d32"/><ellipse cx="48" cy="148" rx="7" ry="16" transform="rotate(22 48 148)" fill="#3d8f40"/><g transform="translate(58 46) scale(.62)">${SHAPES[p.kind](p.fg)}</g><rect width="240" height="240" fill="url(#lt)"/><rect width="240" height="240" fill="url(#tx)"/></svg>`,
+  );
+  const [abg, afg] = ALT_COLORS[p.kind] || ['#e3e6ec', '#2b3441'];
+  return [
+    { src: studio('0 0 240 240', p.bg, p.fg), alt: `${p.name}, vista frontal` },
+    { src: studio('62 52 116 116', p.bg, p.fg), alt: `${p.name}, detalle del acabado` },
+    { src: scene, alt: `${p.name} en una mesa de trabajo` },
+    { src: studio('0 0 240 240', abg, afg), alt: `${p.name}, otro color` },
+  ];
+}
+
 
 const CATS = ['Hogar', 'Accesorios', 'Tecnología', 'Oficina', 'Moda'];
 const stockState = p => (p.draft ? ['Borrador', 'neutral'] : p.stock === 0 ? ['Agotado', 'danger'] : p.stock < 15 ? ['Pocas unidades', 'warning'] : ['En stock', 'success']);
@@ -373,11 +397,18 @@ function tiendaProducto() {
           )}
           ${panel(
             'Imágenes',
-            'Arrastra para elegir el orden: la primera es la portada.',
+            'Arrastra para elegir el orden: la primera es la portada. Al subir una foto puedes recortarla a 1:1 o 4:5.',
             `<div class="sami-grid sami-grid-cols-1 sami-grid-cols-md-2 sami-items-start">
-              <sami-sortable id="pe-imgs" label="Orden de las imágenes" handle></sami-sortable>
-              <sami-file-upload id="pe-upload" label="Añadir imágenes" accept="image/*" multiple max-files="8" max-size-mb="10" hint="PNG o JPG, hasta 10 MB cada una."></sami-file-upload>
-            </div>`,
+              <div class="sami-vstack sami-gap-4 sami-min-w-0">
+                <sami-sortable id="pe-imgs" label="Orden de las imágenes" handle></sami-sortable>
+                <sami-file-upload id="pe-upload" label="Añadir imágenes" accept="image/*" multiple max-files="8" max-size-mb="10" hint="PNG o JPG, hasta 10 MB cada una."></sami-file-upload>
+              </div>
+              <div class="sami-vstack sami-gap-2 sami-min-w-0"><span class="sami-field__label">Así se ve en la tienda</span><sami-image-zoom id="pe-zoom" label="Fotos de ${esc(p.name)}"></sami-image-zoom></div>
+            </div>
+            <sami-modal id="pe-crop-modal" heading="Recortar foto" description="Elige la zona que se verá en la tienda." size="lg">
+              <sami-image-cropper id="pe-crop" aspect="1:1" aspects="1:1,4:5" output-width="1200" height="380px" alt="Foto subida"></sami-image-cropper>
+              <div slot="footer" style="display: contents"><sami-button id="pe-crop-skip" variant="ghost" label="Usar sin recortar"></sami-button><sami-button id="pe-crop-cancel" label="Descartar"></sami-button><sami-button id="pe-crop-ok" variant="primary" icon="crop" label="Usar recorte"></sami-button></div>
+            </sami-modal>`,
           )}
           ${panel(
             'Variantes',
@@ -438,12 +469,18 @@ function tiendaProducto() {
         </div>
       </div>`,
     init(root) {
-      $in(root, '#pe-imgs').items = [
-        { id: 'i1', label: 'Portada · frente', icon: 'image', meta: '1200 × 1200' },
-        { id: 'i2', label: 'Lateral con correas', icon: 'image', meta: '1200 × 1200' },
-        { id: 'i3', label: 'Interior acolchado', icon: 'image', meta: '1200 × 1200' },
-        { id: 'i4', label: 'En uso · ciudad', icon: 'image', meta: '1600 × 1200' },
-      ];
+      const photos = shots(p).map((g, i) => ({ id: `i${i + 1}`, src: g.src, alt: g.alt, label: ['Portada · frente', 'Detalle del acabado', 'En uso · mesa de trabajo', 'Otro color'][i], meta: '1200 × 1200' }));
+      const syncPhotos = () => {
+        $in(root, '#pe-imgs').items = photos.map(x => ({ id: x.id, label: x.label, icon: 'image', meta: x.meta }));
+        $in(root, '#pe-zoom').images = photos.map(x => ({ src: x.src, alt: x.alt }));
+      };
+      syncPhotos();
+      $in(root, '#pe-imgs').addEventListener('samiChange', ev => {
+        const order = ev.detail.items.map(x => x.id);
+        photos.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+        $in(root, '#pe-zoom').images = photos.map(x => ({ src: x.src, alt: x.alt }));
+        $in(root, '#pe-zoom').index = 0;
+      });
       $in(root, '#pe-sizes').value = ['S', 'M', 'L'];
       $in(root, '#pe-color').swatches = ['#2f6bea', '#1f2937', '#178a4f', '#b0334f', '#c98a00'];
       $in(root, '#pe-tags').value = ['impermeable', 'portátil', 'viaje'];
@@ -490,13 +527,56 @@ function tiendaProducto() {
         $in(root, '#pe-state-note').textContent =
           ev.detail === 'draft' ? 'Solo lo ve tu equipo.' : ev.detail === 'scheduled' ? 'Se publicará solo en la fecha y hora elegidas (GMT-5).' : 'Visible en la tienda y en la app.';
       });
+      // Cada foto subida pasa por el recortador (una tras otra)
+      const queue = [];
+      let current = null;
+      const modal = $in(root, '#pe-crop-modal');
+      const cropper = $in(root, '#pe-crop');
+      const nextCrop = () => {
+        if (current) URL.revokeObjectURL(current.url);
+        current = queue.shift() || null;
+        if (!current) return modal.close();
+        cropper.src = current.url;
+        modal.heading = `Recortar ${current.file.name}`;
+        modal.show();
+      };
+      const addPhoto = (src, w, h, label) => {
+        photos.push({ id: `u${Date.now()}${photos.length}`, src, alt: `${p.name}, ${label}`, label, meta: `${w} × ${h} · nueva` });
+        syncPhotos();
+      };
       $in(root, '#pe-upload').addEventListener('samiChange', ev => {
-        const files = ev.detail || [];
+        const files = (ev.detail || []).filter(f => /^image\//.test(f.type));
         if (!files.length) return;
-        const list = $in(root, '#pe-imgs');
-        list.items = [...(list.items || []), ...files.map((f, i) => ({ id: `u${Date.now()}${i}`, label: f.name, icon: 'image', meta: 'Nueva' }))];
+        files.forEach(file => queue.push({ file, url: URL.createObjectURL(file) }));
         $in(root, '#pe-upload').clear();
-        ok(`${files.length} imagen${files.length === 1 ? '' : 'es'} añadida${files.length === 1 ? '' : 's'}`);
+        if (!current) nextCrop();
+      });
+      $in(root, '#pe-crop-ok').addEventListener('click', async () => {
+        const c = await cropper.getCanvas();
+        if (c && current) {
+          const blob = await cropper.toBlob('image/jpeg', 0.88);
+          addPhoto(URL.createObjectURL(blob), c.width, c.height, current.file.name);
+          ok('Foto recortada y añadida', `${c.width} × ${c.height} px · ${Math.round(blob.size / 1024)} KB`);
+        }
+        nextCrop();
+      });
+      $in(root, '#pe-crop-skip').addEventListener('click', () => {
+        if (current) {
+          const name = current.file.name;
+          const img = new Image();
+          const src = URL.createObjectURL(current.file);
+          img.onload = () => addPhoto(src, img.naturalWidth, img.naturalHeight, name);
+          img.src = src;
+          info('Foto añadida sin recortar', name);
+        }
+        nextCrop();
+      });
+      $in(root, '#pe-crop-cancel').addEventListener('click', () => nextCrop());
+      modal.addEventListener('samiClose', () => {
+        // Cerrar con Esc o la X descarta el resto de la cola
+        if (current) URL.revokeObjectURL(current.url);
+        queue.splice(0).forEach(x => URL.revokeObjectURL(x.url));
+        current = null;
       });
       $in(root, '#pe-save').addEventListener('click', () => {
         const n = $in(root, '#pe-name');

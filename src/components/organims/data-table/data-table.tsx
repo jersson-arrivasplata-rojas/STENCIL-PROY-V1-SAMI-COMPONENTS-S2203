@@ -1,4 +1,4 @@
-import { Component, Event, EventEmitter, h, Host, Prop, State, Watch } from '@stencil/core';
+import { Component, Event, EventEmitter, h, Method, Host, Prop, State, Watch } from '@stencil/core';
 import { formatDelta, formatValue, parseJson, relativeTime } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import type { Tone } from '../../atoms/badge/badge';
@@ -505,6 +505,21 @@ export class DataTable {
     if (v === null || v === undefined) return '';
     if (c.type === 'user') return typeof v === 'object' ? `${v.name || ''} ${v.sub || ''}` : String(v);
     return String(v);
+  }
+
+  /**
+   * Columnas visibles y filas tal como se ven (con la búsqueda y el orden aplicados),
+   * para exportarlas o imprimirlas. Lo usa `sami-export-button`.
+   */
+  @Method()
+  async getExportData(): Promise<{ columns: DataTableColumn[]; rows: DataTableRow[] }> {
+    const cols = parseJson<DataTableColumn[]>(this.columns, []).filter(c => this.hiddenCols.indexOf(c.key) < 0);
+    // Incluye lo editado en las celdas (se guarda aparte de `rows`)
+    const rows = this.filtered().map(r => {
+      const e = this.edits[this.rowId(r)];
+      return e ? { ...r, ...e } : r;
+    });
+    return { columns: cols, rows };
   }
 
   private filtered(): DataTableRow[] {
