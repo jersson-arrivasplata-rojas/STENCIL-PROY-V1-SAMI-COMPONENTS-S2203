@@ -83,6 +83,7 @@ function liveDash() {
       let data = seed.slice();
       let orders = 128;
       let rev = 10240;
+      let first = true;
       const events = ['Nuevo pedido en Lima', 'Pago aprobado', 'Alguien se registró', 'Ticket resuelto', 'Producto agotado: Taza Norte', 'Reseña de 5 estrellas'];
       const tick = () => {
         if (!root.isConnected) return clearInterval(timer);
@@ -91,7 +92,8 @@ function liveDash() {
         data = data.slice(1).concat(next);
         ch.data = { labels: data.map((_, i) => `${i * 2 - 58}s`), series: [{ name: 'Conectadas', values: data }] };
         g.data = { labels: ['CPU'], series: [{ name: 'CPU', values: [Math.round(35 + Math.random() * 45)] }] };
-        if (Math.random() < 0.6) {
+        if (first || Math.random() < 0.6) {
+          first = false;
           orders += 1;
           rev += Math.round(20 + Math.random() * 140);
           feed.insertAdjacentHTML('afterbegin', `<li><sami-icon name="zap" size="16"></sami-icon><span>${esc(events[Math.floor(Math.random() * events.length)])}</span><time class="demo-muted">${new Date().toLocaleTimeString('es')}</time></li>`);

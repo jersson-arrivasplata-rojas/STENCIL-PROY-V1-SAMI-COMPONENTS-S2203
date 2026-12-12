@@ -50,11 +50,13 @@ Type: `Promise<void>`
 ### Used by
 
  - [sami-event-form](../../../organims/event-form)
+ - [sami-weekly-hours](../weekly-hours)
 
 ### Graph
 ```mermaid
 graph TD;
   sami-event-form --> sami-switch
+  sami-weekly-hours --> sami-switch
   style sami-switch fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

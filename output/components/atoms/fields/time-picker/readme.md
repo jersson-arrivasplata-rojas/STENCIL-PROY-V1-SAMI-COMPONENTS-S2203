@@ -46,6 +46,7 @@ El valor siempre es "HH:MM" en 24 h; lo que se muestra sigue el idioma
 ### Used by
 
  - [sami-event-form](../../../organims/event-form)
+ - [sami-weekly-hours](../weekly-hours)
 
 ### Depends on
 
@@ -56,6 +57,7 @@ El valor siempre es "HH:MM" en 24 h; lo que se muestra sigue el idioma
 graph TD;
   sami-time-picker --> sami-icon
   sami-event-form --> sami-time-picker
+  sami-weekly-hours --> sami-time-picker
   style sami-time-picker fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

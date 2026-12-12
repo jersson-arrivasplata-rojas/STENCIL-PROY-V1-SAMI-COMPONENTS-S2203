@@ -59,6 +59,7 @@ export const DIRECTIVES = [
   d.SamiNav,
   d.SamiNavOverflow,
   d.SamiNavbar,
+  d.SamiNumberField,
   d.SamiOtpInput,
   d.SamiPageHeader,
   d.SamiPagination,
@@ -92,10 +93,12 @@ export const DIRECTIVES = [
   d.SamiTextarea,
   d.SamiThemeToggle,
   d.SamiTimePicker,
+  d.SamiTimeSlots,
   d.SamiTimeline,
   d.SamiToaster,
   d.SamiToggleButton,
   d.SamiTooltip,
   d.SamiTopbar,
-  d.SamiTree
+  d.SamiTree,
+  d.SamiWeeklyHours
 ];

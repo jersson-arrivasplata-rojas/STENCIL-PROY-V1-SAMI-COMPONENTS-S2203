@@ -15,23 +15,23 @@ importa, acompáñalo de un campo numérico.
 
 ## Properties
 
-| Property      | Attribute      | Description                                                    | Type                                                            | Default     |
-| ------------- | -------------- | -------------------------------------------------------------- | --------------------------------------------------------------- | ----------- |
-| `currency`    | `currency`     | Moneda para valueFormat="currency".                            | `string`                                                        | `'USD'`     |
-| `disabled`    | `disabled`     | Deshabilitado.                                                 | `boolean`                                                       | `false`     |
-| `dual`        | `dual`         | Dos tiradores para elegir un intervalo.                        | `boolean`                                                       | `false`     |
-| `hideLabel`   | `hide-label`   | Oculta la etiqueta visualmente.                                | `boolean`                                                       | `false`     |
-| `hint`        | `hint`         | Texto de ayuda.                                                | `string`                                                        | `undefined` |
-| `label`       | `label`        | Etiqueta visible.                                              | `string`                                                        | `undefined` |
-| `max`         | `max`          | Máximo.                                                        | `number`                                                        | `100`       |
-| `min`         | `min`          | Mínimo.                                                        | `number`                                                        | `0`         |
-| `name`        | `name`         | name para formularios (con `dual` se envían `name` dos veces). | `string`                                                        | `undefined` |
-| `showLimits`  | `show-limits`  | Muestra el mínimo y el máximo bajo la pista.                   | `boolean`                                                       | `true`      |
-| `showValue`   | `show-value`   | Muestra el valor actual junto a la etiqueta.                   | `boolean`                                                       | `true`      |
-| `step`        | `step`         | Paso.                                                          | `number`                                                        | `1`         |
-| `suffix`      | `suffix`       | Sufijo tras el valor (p. ej. " GB").                           | `string`                                                        | `''`        |
-| `value`       | `value`        | Valor: número, o `[desde, hasta]` (array o JSON) con `dual`.   | `number \| number[] \| string`                                  | `0`         |
-| `valueFormat` | `value-format` | Formato del valor mostrado.                                    | `"compact" \| "currency" \| "decimal" \| "number" \| "percent"` | `'number'`  |
+| Property      | Attribute      | Description                                                    | Type                                                                                    | Default     |
+| ------------- | -------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ----------- |
+| `currency`    | `currency`     | Moneda para valueFormat="currency".                            | `string`                                                                                | `'USD'`     |
+| `disabled`    | `disabled`     | Deshabilitado.                                                 | `boolean`                                                                               | `false`     |
+| `dual`        | `dual`         | Dos tiradores para elegir un intervalo.                        | `boolean`                                                                               | `false`     |
+| `hideLabel`   | `hide-label`   | Oculta la etiqueta visualmente.                                | `boolean`                                                                               | `false`     |
+| `hint`        | `hint`         | Texto de ayuda.                                                | `string`                                                                                | `undefined` |
+| `label`       | `label`        | Etiqueta visible.                                              | `string`                                                                                | `undefined` |
+| `max`         | `max`          | Máximo.                                                        | `number`                                                                                | `100`       |
+| `min`         | `min`          | Mínimo.                                                        | `number`                                                                                | `0`         |
+| `name`        | `name`         | name para formularios (con `dual` se envían `name` dos veces). | `string`                                                                                | `undefined` |
+| `showLimits`  | `show-limits`  | Muestra el mínimo y el máximo bajo la pista.                   | `boolean`                                                                               | `true`      |
+| `showValue`   | `show-value`   | Muestra el valor actual junto a la etiqueta.                   | `boolean`                                                                               | `true`      |
+| `step`        | `step`         | Paso.                                                          | `number`                                                                                | `1`         |
+| `suffix`      | `suffix`       | Sufijo tras el valor (p. ej. " GB").                           | `string`                                                                                | `''`        |
+| `value`       | `value`        | Valor: número, o `[desde, hasta]` (array o JSON) con `dual`.   | `number \| number[] \| string`                                                          | `0`         |
+| `valueFormat` | `value-format` | Formato del valor mostrado.                                    | `"compact" \| "currency" \| "decimal" \| "duration" \| "number" \| "percent" \| "time"` | `'number'`  |
 
 
 ## Events

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T05:52:36",
+  "timestamp": "2026-12-12T12:15:16",
   "compiler": {
     "name": "@stencil/core",
     "version": "2.22.3",
@@ -3039,7 +3039,7 @@
         },
         {
           "name": "type",
-          "type": "\"area\" | \"bar\" | \"donut\" | \"gauge\" | \"heatmap\" | \"line\" | \"pie\" | \"radar\" | \"scatter\"",
+          "type": "\"area\" | \"bar\" | \"donut\" | \"gauge\" | \"heatmap\" | \"line\" | \"pie\" | \"polar\" | \"radar\" | \"scatter\"",
           "mutable": false,
           "attr": "type",
           "reflectToAttr": false,
@@ -3076,6 +3076,10 @@
               "type": "string"
             },
             {
+              "value": "polar",
+              "type": "string"
+            },
+            {
               "value": "radar",
               "type": "string"
             },
@@ -3089,7 +3093,7 @@
         },
         {
           "name": "valueFormat",
-          "type": "\"compact\" | \"currency\" | \"decimal\" | \"number\" | \"percent\"",
+          "type": "\"compact\" | \"currency\" | \"decimal\" | \"duration\" | \"number\" | \"percent\" | \"time\"",
           "mutable": false,
           "attr": "value-format",
           "reflectToAttr": false,
@@ -3110,11 +3114,19 @@
               "type": "string"
             },
             {
+              "value": "duration",
+              "type": "string"
+            },
+            {
               "value": "number",
               "type": "string"
             },
             {
               "value": "percent",
+              "type": "string"
+            },
+            {
+              "value": "time",
               "type": "string"
             }
           ],
@@ -3145,7 +3157,7 @@
         },
         {
           "name": "xFormat",
-          "type": "\"compact\" | \"currency\" | \"decimal\" | \"number\" | \"percent\"",
+          "type": "\"compact\" | \"currency\" | \"decimal\" | \"duration\" | \"number\" | \"percent\" | \"time\"",
           "mutable": false,
           "attr": "x-format",
           "reflectToAttr": false,
@@ -3166,11 +3178,19 @@
               "type": "string"
             },
             {
+              "value": "duration",
+              "type": "string"
+            },
+            {
               "value": "number",
               "type": "string"
             },
             {
               "value": "percent",
+              "type": "string"
+            },
+            {
+              "value": "time",
               "type": "string"
             }
           ],
@@ -5147,7 +5167,7 @@
       "filePath": "./src/components/organims/data-table/data-table.tsx",
       "encapsulation": "none",
       "tag": "sami-data-table",
-      "docs": "Tabla de datos: búsqueda, orden por columna (aria-sort), paginación,\r\nesqueleto de carga, estado vacío que enseña y filas clicables opcionales.\r\nCifras con tabular-nums y alineadas a la derecha.",
+      "docs": "Tabla de datos: búsqueda, orden por columna (aria-sort), paginación,\nesqueleto de carga, estado vacío que enseña y filas clicables opcionales.\nCifras con tabular-nums y alineadas a la derecha.",
       "docsTags": [
         {
           "name": "slot",
@@ -5299,6 +5319,40 @@
           "required": false
         },
         {
+          "name": "hasMore",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "has-more",
+          "reflectToAttr": false,
+          "docs": "Con `infinite`: hay más filas en el servidor. Al agotarse las cargadas se emite `samiLoadMore`.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "infinite",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "infinite",
+          "reflectToAttr": false,
+          "docs": "Carga continua en lugar de páginas: muestra `page-size` filas y añade\nmás al llegar al final (o con «Cargar más»).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
           "name": "loading",
           "type": "boolean",
           "mutable": false,
@@ -5354,7 +5408,7 @@
           "mutable": false,
           "attr": "resizable",
           "reflectToAttr": false,
-          "docs": "Permite cambiar el ancho de las columnas arrastrando el borde de la cabecera\r\n(o con ← → desde su asa). Doble clic o Enter ajustan al contenido; Inicio o Esc restablecen.",
+          "docs": "Permite cambiar el ancho de las columnas arrastrando el borde de la cabecera\n(o con ← → desde su asa). Doble clic o Enter ajustan al contenido; Inicio o Esc restablecen.",
           "docsTags": [],
           "default": "false",
           "values": [
@@ -5513,6 +5567,15 @@
       "methods": [],
       "events": [
         {
+          "event": "samiCellEdit",
+          "detail": "DataTableCellEdit",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se guardó una celda editable; detalle: fila, columna, valor nuevo y anterior.",
+          "docsTags": []
+        },
+        {
           "event": "samiColumnResize",
           "detail": "{ key: string; width: number; }",
           "bubbles": true,
@@ -5528,6 +5591,15 @@
           "cancelable": true,
           "composed": true,
           "docs": "Cambió el conjunto de columnas ocultas (con `column-toggle`); detalle: claves ocultas.",
+          "docsTags": []
+        },
+        {
+          "event": "samiLoadMore",
+          "detail": "{ loaded: number; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Con `infinite` y `has-more`: se mostraron todas las filas cargadas; añade más a `rows`.",
           "docsTags": []
         },
         {
@@ -5578,6 +5650,7 @@
         "sami-text-field",
         "sami-skeleton",
         "sami-empty-state",
+        "sami-spinner",
         "sami-pagination"
       ],
       "dependencyGraph": {
@@ -5591,6 +5664,7 @@
           "sami-text-field",
           "sami-skeleton",
           "sami-empty-state",
+          "sami-spinner",
           "sami-pagination"
         ],
         "sami-badge": [
@@ -7379,6 +7453,7 @@
         "sami-nav",
         "sami-nav-overflow",
         "sami-navbar",
+        "sami-number-field",
         "sami-otp-input",
         "sami-pagination",
         "sami-password-field",
@@ -7393,11 +7468,13 @@
         "sami-text-field",
         "sami-textarea",
         "sami-time-picker",
+        "sami-time-slots",
         "sami-timeline",
         "sami-toaster",
         "sami-toggle-button",
         "sami-topbar",
-        "sami-tree"
+        "sami-tree",
+        "sami-weekly-hours"
       ],
       "dependencies": [],
       "dependencyGraph": {
@@ -7494,6 +7571,9 @@
         "sami-navbar": [
           "sami-icon"
         ],
+        "sami-number-field": [
+          "sami-icon"
+        ],
         "sami-otp-input": [
           "sami-icon"
         ],
@@ -7536,6 +7616,9 @@
         "sami-time-picker": [
           "sami-icon"
         ],
+        "sami-time-slots": [
+          "sami-icon"
+        ],
         "sami-timeline": [
           "sami-icon"
         ],
@@ -7549,6 +7632,9 @@
           "sami-icon"
         ],
         "sami-tree": [
+          "sami-icon"
+        ],
+        "sami-weekly-hours": [
           "sami-icon"
         ]
       }
@@ -7912,7 +7998,7 @@
         },
         {
           "name": "valueFormat",
-          "type": "\"compact\" | \"currency\" | \"decimal\" | \"number\" | \"percent\"",
+          "type": "\"compact\" | \"currency\" | \"decimal\" | \"duration\" | \"number\" | \"percent\" | \"time\"",
           "mutable": false,
           "attr": "value-format",
           "reflectToAttr": false,
@@ -7933,11 +8019,19 @@
               "type": "string"
             },
             {
+              "value": "duration",
+              "type": "string"
+            },
+            {
               "value": "number",
               "type": "string"
             },
             {
               "value": "percent",
+              "type": "string"
+            },
+            {
+              "value": "time",
               "type": "string"
             }
           ],
@@ -10278,6 +10372,375 @@
       }
     },
     {
+      "filePath": "./src/components/atoms/fields/number-field/number-field.tsx",
+      "encapsulation": "none",
+      "tag": "sami-number-field",
+      "docs": "Campo numérico con botones − / + (cantidad, plazas, minutos, importes).\n- Es un `role=\"spinbutton\"`: flechas ±paso, RePág/AvPág ±10 pasos, Inicio/Fin\n  van al mínimo y al máximo. Los botones no reciben foco (el teclado ya lo cubre).\n- Acepta la coma decimal del idioma («2,5») y redondea al paso al salir.\n- Mantener pulsado − o + repite el cambio.\n- `value-format` da formato al texto que leen los lectores de pantalla\n  (`currency`, `percent`, `duration`…), sin cambiar lo que se escribe.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "currency",
+          "type": "string",
+          "mutable": false,
+          "attr": "currency",
+          "reflectToAttr": false,
+          "docs": "Moneda para `value-format=\"currency\"`.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "Deshabilitado.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "mutable": false,
+          "attr": "error",
+          "reflectToAttr": false,
+          "docs": "Mensaje de error.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "hideLabel",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "hide-label",
+          "reflectToAttr": false,
+          "docs": "Oculta la etiqueta (sigue siendo el nombre accesible).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "mutable": false,
+          "attr": "hint",
+          "reflectToAttr": false,
+          "docs": "Ayuda bajo el campo.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Etiqueta visible (y nombre accesible).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "mutable": false,
+          "attr": "max",
+          "reflectToAttr": false,
+          "docs": "Máximo.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "mutable": false,
+          "attr": "min",
+          "reflectToAttr": false,
+          "docs": "Mínimo.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "mutable": false,
+          "attr": "name",
+          "reflectToAttr": false,
+          "docs": "Nombre para formularios.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "prefixText",
+          "type": "string",
+          "mutable": false,
+          "attr": "prefix-text",
+          "reflectToAttr": false,
+          "docs": "Texto antes del número (p. ej. «US$»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "readonly",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "readonly",
+          "reflectToAttr": false,
+          "docs": "Solo lectura.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "required",
+          "reflectToAttr": false,
+          "docs": "Obligatorio.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"lg\" | \"md\" | \"sm\"",
+          "mutable": false,
+          "attr": "size",
+          "reflectToAttr": false,
+          "docs": "Tamaño.",
+          "docsTags": [],
+          "default": "'md'",
+          "values": [
+            {
+              "value": "lg",
+              "type": "string"
+            },
+            {
+              "value": "md",
+              "type": "string"
+            },
+            {
+              "value": "sm",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "mutable": false,
+          "attr": "step",
+          "reflectToAttr": false,
+          "docs": "Paso de los botones y las flechas. Define también los decimales.",
+          "docsTags": [],
+          "default": "1",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "suffixText",
+          "type": "string",
+          "mutable": false,
+          "attr": "suffix-text",
+          "reflectToAttr": false,
+          "docs": "Texto tras el número (p. ej. «min», «personas»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "mutable": true,
+          "attr": "value",
+          "reflectToAttr": true,
+          "docs": "Valor. Vacío = sin valor.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "valueFormat",
+          "type": "\"compact\" | \"currency\" | \"decimal\" | \"duration\" | \"number\" | \"percent\" | \"time\"",
+          "mutable": false,
+          "attr": "value-format",
+          "reflectToAttr": false,
+          "docs": "Formato del texto que se anuncia (aria-valuetext).",
+          "docsTags": [],
+          "default": "'number'",
+          "values": [
+            {
+              "value": "compact",
+              "type": "string"
+            },
+            {
+              "value": "currency",
+              "type": "string"
+            },
+            {
+              "value": "decimal",
+              "type": "string"
+            },
+            {
+              "value": "duration",
+              "type": "string"
+            },
+            {
+              "value": "number",
+              "type": "string"
+            },
+            {
+              "value": "percent",
+              "type": "string"
+            },
+            {
+              "value": "time",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "setFocus",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "setFocus() => Promise<void>",
+          "parameters": [],
+          "docs": "Da el foco al campo.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiChange",
+          "detail": "number",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al confirmar un valor (botones, flechas o al salir); detalle: el número o null.",
+          "docsTags": []
+        },
+        {
+          "event": "samiInput",
+          "detail": "number",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al escribir; detalle: el número (o null si no es válido aún).",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-number-field": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/atoms/fields/otp-input/otp-input.tsx",
       "encapsulation": "none",
       "tag": "sami-otp-input",
@@ -12052,7 +12515,7 @@
         },
         {
           "name": "valueFormat",
-          "type": "\"compact\" | \"currency\" | \"decimal\" | \"number\" | \"percent\"",
+          "type": "\"compact\" | \"currency\" | \"decimal\" | \"duration\" | \"number\" | \"percent\" | \"time\"",
           "mutable": false,
           "attr": "value-format",
           "reflectToAttr": false,
@@ -12073,11 +12536,19 @@
               "type": "string"
             },
             {
+              "value": "duration",
+              "type": "string"
+            },
+            {
               "value": "number",
               "type": "string"
             },
             {
               "value": "percent",
+              "type": "string"
+            },
+            {
+              "value": "time",
               "type": "string"
             }
           ],
@@ -12467,7 +12938,7 @@
         },
         {
           "name": "chartType",
-          "type": "\"area\" | \"bar\" | \"donut\" | \"gauge\" | \"heatmap\" | \"line\" | \"pie\" | \"radar\" | \"scatter\"",
+          "type": "\"area\" | \"bar\" | \"donut\" | \"gauge\" | \"heatmap\" | \"line\" | \"pie\" | \"polar\" | \"radar\" | \"scatter\"",
           "mutable": false,
           "attr": "chart-type",
           "reflectToAttr": false,
@@ -12501,6 +12972,10 @@
             },
             {
               "value": "pie",
+              "type": "string"
+            },
+            {
+              "value": "polar",
               "type": "string"
             },
             {
@@ -12700,7 +13175,7 @@
         },
         {
           "name": "valueFormat",
-          "type": "\"compact\" | \"currency\" | \"decimal\" | \"number\" | \"percent\"",
+          "type": "\"compact\" | \"currency\" | \"decimal\" | \"duration\" | \"number\" | \"percent\" | \"time\"",
           "mutable": false,
           "attr": "value-format",
           "reflectToAttr": false,
@@ -12721,11 +13196,19 @@
               "type": "string"
             },
             {
+              "value": "duration",
+              "type": "string"
+            },
+            {
               "value": "number",
               "type": "string"
             },
             {
               "value": "percent",
+              "type": "string"
+            },
+            {
+              "value": "time",
               "type": "string"
             }
           ],
@@ -14189,10 +14672,14 @@
       "slots": [],
       "parts": [],
       "dependents": [
+        "sami-data-table",
         "sami-tree"
       ],
       "dependencies": [],
       "dependencyGraph": {
+        "sami-data-table": [
+          "sami-spinner"
+        ],
         "sami-tree": [
           "sami-spinner"
         ]
@@ -14712,11 +15199,15 @@
       "slots": [],
       "parts": [],
       "dependents": [
-        "sami-event-form"
+        "sami-event-form",
+        "sami-weekly-hours"
       ],
       "dependencies": [],
       "dependencyGraph": {
         "sami-event-form": [
+          "sami-switch"
+        ],
+        "sami-weekly-hours": [
           "sami-switch"
         ]
       }
@@ -16204,7 +16695,8 @@
       "slots": [],
       "parts": [],
       "dependents": [
-        "sami-event-form"
+        "sami-event-form",
+        "sami-weekly-hours"
       ],
       "dependencies": [
         "sami-icon"
@@ -16215,6 +16707,332 @@
         ],
         "sami-event-form": [
           "sami-time-picker"
+        ],
+        "sami-weekly-hours": [
+          "sami-time-picker"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/atoms/fields/time-slots/time-slots.tsx",
+      "encapsulation": "none",
+      "tag": "sami-time-slots",
+      "docs": "Elección de día y hora entre huecos libres (citas, reservas, demos, recogidas).\r\n- Dos grupos de radios nativos: días (con cuántas horas quedan) y horas.\r\n  Las flechas se mueven dentro de cada grupo, como en cualquier radio.\r\n- Las horas ocupadas (`taken`) y las ya pasadas (`min`, por defecto ahora)\r\n  salen deshabilitadas y se anuncian como «ocupada».\r\n- Valor: «AAAA-MM-DDTHH:MM» (hora local). Con `name` viaja en el formulario.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "closedDays",
+          "type": "number[] | string",
+          "mutable": false,
+          "attr": "closed-days",
+          "reflectToAttr": false,
+          "docs": "Días cerrados de la semana (0 = domingo … 6 = sábado).",
+          "docsTags": [],
+          "default": "[0]",
+          "values": [
+            {
+              "type": "number[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "days",
+          "type": "number",
+          "mutable": false,
+          "attr": "days",
+          "reflectToAttr": false,
+          "docs": "Días visibles a la vez.",
+          "docsTags": [],
+          "default": "7",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "Deshabilitado.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "mutable": false,
+          "attr": "error",
+          "reflectToAttr": false,
+          "docs": "Mensaje de error.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "mutable": false,
+          "attr": "from",
+          "reflectToAttr": false,
+          "docs": "Primera hora del día («HH:MM»).",
+          "docsTags": [],
+          "default": "'09:00'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "hideLabel",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "hide-label",
+          "reflectToAttr": false,
+          "docs": "Oculta la etiqueta visible.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "mutable": false,
+          "attr": "hint",
+          "reflectToAttr": false,
+          "docs": "Ayuda bajo el campo.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "hourCycle",
+          "type": "\"12\" | \"24\" | \"auto\"",
+          "mutable": false,
+          "attr": "hour-cycle",
+          "reflectToAttr": false,
+          "docs": "Formato de hora: el del idioma (`auto`), 24 h o 12 h (a. m. / p. m.). Igual que sami-time-picker.",
+          "docsTags": [],
+          "default": "'auto'",
+          "values": [
+            {
+              "value": "12",
+              "type": "string"
+            },
+            {
+              "value": "24",
+              "type": "string"
+            },
+            {
+              "value": "auto",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "mutable": false,
+          "attr": "interval",
+          "reflectToAttr": false,
+          "docs": "Minutos entre huecos.",
+          "docsTags": [],
+          "default": "30",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Etiqueta del grupo.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true
+        },
+        {
+          "name": "min",
+          "type": "string",
+          "mutable": false,
+          "attr": "min",
+          "reflectToAttr": false,
+          "docs": "Primer momento reservable («AAAA-MM-DDTHH:MM»). Por defecto, ahora. `none` para no limitar.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "mutable": false,
+          "attr": "name",
+          "reflectToAttr": false,
+          "docs": "Nombre para formularios.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "mutable": false,
+          "attr": "start",
+          "reflectToAttr": false,
+          "docs": "Primer día que se muestra («AAAA-MM-DD»). Por defecto, hoy.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "taken",
+          "type": "string | string[]",
+          "mutable": false,
+          "attr": "taken",
+          "reflectToAttr": false,
+          "docs": "Huecos ocupados: «AAAA-MM-DDTHH:MM» (un día) o «HH:MM» (todos los días). JSON o lista separada por comas.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string[]"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "mutable": false,
+          "attr": "to",
+          "reflectToAttr": false,
+          "docs": "Hora de cierre («HH:MM»): el último hueco empieza antes.",
+          "docsTags": [],
+          "default": "'18:00'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "mutable": true,
+          "attr": "value",
+          "reflectToAttr": true,
+          "docs": "Hueco elegido: «AAAA-MM-DDTHH:MM».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "samiChange",
+          "detail": "string",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al elegir una hora; detalle: «AAAA-MM-DDTHH:MM».",
+          "docsTags": []
+        },
+        {
+          "event": "samiDayChange",
+          "detail": "string",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al cambiar de día; detalle: «AAAA-MM-DD».",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-time-slots": [
+          "sami-icon"
         ]
       }
     },
@@ -17061,6 +17879,201 @@
         "sami-tree": [
           "sami-icon",
           "sami-spinner"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/atoms/fields/weekly-hours/weekly-hours.tsx",
+      "encapsulation": "none",
+      "tag": "sami-weekly-hours",
+      "docs": "Horario semanal: abierto/cerrado por día y uno o varios tramos de horas\n(tienda, sede, atención al cliente, agenda de una persona).\n- Cada día es un grupo con su interruptor y sus selectores de hora.\n- «Copiar a todos los días» repite el horario del día en los demás abiertos.\n- Avisa si un tramo cierra antes de abrir o si dos tramos se solapan.\n- Solo emite su propio `samiChange` (con el horario completo): los\n  eventos de los campos internos no salen del componente.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "defaultRange",
+          "type": "string",
+          "mutable": false,
+          "attr": "default-range",
+          "reflectToAttr": false,
+          "docs": "Horario que se pone al abrir un día cerrado.",
+          "docsTags": [],
+          "default": "'09:00-18:00'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "Deshabilitado.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "hideLabel",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "hide-label",
+          "reflectToAttr": false,
+          "docs": "Oculta la etiqueta visible.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "mutable": false,
+          "attr": "hint",
+          "reflectToAttr": false,
+          "docs": "Ayuda bajo el grupo.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Etiqueta del grupo.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true
+        },
+        {
+          "name": "maxRanges",
+          "type": "number",
+          "mutable": false,
+          "attr": "max-ranges",
+          "reflectToAttr": false,
+          "docs": "Tramos máximos por día.",
+          "docsTags": [],
+          "default": "3",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "mutable": false,
+          "attr": "name",
+          "reflectToAttr": false,
+          "docs": "Nombre para formularios (envía el JSON).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "mutable": false,
+          "attr": "step",
+          "reflectToAttr": false,
+          "docs": "Minutos entre opciones de hora.",
+          "docsTags": [],
+          "default": "30",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string | { mon?: [string, string][]; tue?: [string, string][]; wed?: [string, string][]; thu?: [string, string][]; fri?: [string, string][]; sat?: [string, string][]; sun?: [string, string][]; }",
+          "mutable": true,
+          "attr": "value",
+          "reflectToAttr": false,
+          "docs": "Horario: `{\"mon\":[[\"09:00\",\"18:00\"]],\"sat\":[]}` (JSON u objeto).",
+          "docsTags": [],
+          "default": "{}",
+          "values": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "{ mon?: [string, string][]; tue?: [string, string][]; wed?: [string, string][]; thu?: [string, string][]; fri?: [string, string][]; sat?: [string, string][]; sun?: [string, string][]; }"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "samiChange",
+          "detail": "{ mon?: [string, string][]; tue?: [string, string][]; wed?: [string, string][]; thu?: [string, string][]; fri?: [string, string][]; sat?: [string, string][]; sun?: [string, string][]; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al cambiar cualquier día; detalle: el horario completo.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-switch",
+        "sami-time-picker",
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-weekly-hours": [
+          "sami-switch",
+          "sami-time-picker",
+          "sami-icon"
+        ],
+        "sami-time-picker": [
+          "sami-icon"
         ]
       }
     }

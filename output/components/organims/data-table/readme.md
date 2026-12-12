@@ -23,6 +23,8 @@ Cifras con tabular-nums y alineadas a la derecha.
 | `density`           | `density`            | Densidad.                                                                                                                                                                 | `"comfortable" \| "compact"`     | `'comfortable'`      |
 | `emptyDescription`  | `empty-description`  | Descripción del estado vacío.                                                                                                                                             | `string`                         | `undefined`          |
 | `emptyHeading`      | `empty-heading`      | Titular del estado vacío sin búsqueda.                                                                                                                                    | `string`                         | `'Aún no hay datos'` |
+| `hasMore`           | `has-more`           | Con `infinite`: hay más filas en el servidor. Al agotarse las cargadas se emite `samiLoadMore`.                                                                           | `boolean`                        | `false`              |
+| `infinite`          | `infinite`           | Carga continua en lugar de páginas: muestra `page-size` filas y añade más al llegar al final (o con «Cargar más»).                                                        | `boolean`                        | `false`              |
 | `loading`           | `loading`            | Estado de carga (esqueleto).                                                                                                                                              | `boolean`                        | `false`              |
 | `pageSize`          | `page-size`          | Filas por página (0 = sin paginar).                                                                                                                                       | `number`                         | `8`                  |
 | `persistKey`        | `persist-key`        | Guarda anchos y columnas ocultas en localStorage con esta clave (se recuperan al volver).                                                                                 | `string`                         | `undefined`          |
@@ -39,13 +41,15 @@ Cifras con tabular-nums y alineadas a la derecha.
 
 ## Events
 
-| Event                 | Description                                                                            | Type                                                        |
-| --------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `samiColumnResize`    | Se cambió el ancho de una columna.                                                     | `CustomEvent<{ key: string; width: number; }>`              |
-| `samiColumnsChange`   | Cambió el conjunto de columnas ocultas (con `column-toggle`); detalle: claves ocultas. | `CustomEvent<string[]>`                                     |
-| `samiRowClick`        | Clic o Enter sobre una fila.                                                           | `CustomEvent<{ [x: string]: any; }>`                        |
-| `samiSelectionChange` | Cambio de selección (con `selectable`); detalle: claves seleccionadas.                 | `CustomEvent<(string \| number)[]>`                         |
-| `samiSort`            | Cambio de orden.                                                                       | `CustomEvent<{ key: string; direction: "desc" \| "asc"; }>` |
+| Event                 | Description                                                                             | Type                                                        |
+| --------------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `samiCellEdit`        | Se guardó una celda editable; detalle: fila, columna, valor nuevo y anterior.           | `CustomEvent<DataTableCellEdit>`                            |
+| `samiColumnResize`    | Se cambió el ancho de una columna.                                                      | `CustomEvent<{ key: string; width: number; }>`              |
+| `samiColumnsChange`   | Cambió el conjunto de columnas ocultas (con `column-toggle`); detalle: claves ocultas.  | `CustomEvent<string[]>`                                     |
+| `samiLoadMore`        | Con `infinite` y `has-more`: se mostraron todas las filas cargadas; añade más a `rows`. | `CustomEvent<{ loaded: number; }>`                          |
+| `samiRowClick`        | Clic o Enter sobre una fila.                                                            | `CustomEvent<{ [x: string]: any; }>`                        |
+| `samiSelectionChange` | Cambio de selección (con `selectable`); detalle: claves seleccionadas.                  | `CustomEvent<(string \| number)[]>`                         |
+| `samiSort`            | Cambio de orden.                                                                        | `CustomEvent<{ key: string; direction: "desc" \| "asc"; }>` |
 
 
 ## Slots
@@ -68,6 +72,7 @@ Cifras con tabular-nums y alineadas a la derecha.
 - [sami-text-field](../../atoms/fields/text-field)
 - [sami-skeleton](../../atoms/skeleton)
 - [sami-empty-state](../../molecules/empty-state)
+- [sami-spinner](../../atoms/spinner)
 - [sami-pagination](../../molecules/pagination)
 
 ### Graph
@@ -82,6 +87,7 @@ graph TD;
   sami-data-table --> sami-text-field
   sami-data-table --> sami-skeleton
   sami-data-table --> sami-empty-state
+  sami-data-table --> sami-spinner
   sami-data-table --> sami-pagination
   sami-badge --> sami-icon
   sami-button --> sami-icon

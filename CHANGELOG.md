@@ -7,6 +7,37 @@
 - `sami-calendar`: `start-hour` y `end-hour` pasan de 7/21 a 0/24 por defecto (la rejilla abre desplazada al horario laboral). Pásalos explícitamente para conservar la rejilla corta.
 
 ### Nuevo
+- Campos nuevos, enlazados con `ngModel` y `v-model`:
+  - `sami-number-field`: número con botones −/+, flechas, `min`/`max`/`step`, `prefix-text`/`suffix-text` y `value-format`.
+  - `sami-time-slots`: elegir día y hora libre para reservas (`from`, `to`, `interval`, `taken`, `closed-days`, `days`); valor `AAAA-MM-DDTHH:MM`.
+  - `sami-weekly-hours`: horario semanal por días con varios tramos (`max-ranges`, `default-range`, `step`); valor en JSON.
+- `sami-data-table`:
+  - celdas editables (columna `editable: true | 'text' | 'number' | 'select'` con `options`; evento `samiCellEdit`);
+  - carga continua (`infinite`, `has-more`, evento `samiLoadMore`).
+- `sami-chart`: `type="polar"` y gráfico combinado de barras y líneas (serie con `type: 'line'` dentro de `type="bar"`).
+- Formatos `time` (570 → 09:30) y `duration` (90 → 1 h 30 min) en `value-format` y `formatValue`.
+- 32 iconos: `mic`, `bot`, `database`, `server`, `key`, `bookmark`, `megaphone`, `stethoscope`, `pill`, `bed`, `cloud`, `hash`, `newspaper`, `calendar-check`, `clipboard`, `cpu`, `workflow`, `wand`, `headphones`, `film`, `music`, `building`, `plane`, `flask`, `scan`, `history`, `log-in`, `sticky-note`, `wrench`, `gauge`, `monitor` y `smartphone`.
+- Demo, en SAMI Suite (diseño y datos propios, ficticios):
+  - Menú en 14 grupos con unas 300 páginas nuevas.
+  - 91 entidades con lista y ficha de detalle, que incluyen filtros, alta, cambio de estado, exportación, registros relacionados y anterior/siguiente. Cubren:
+    - ventas, CRM, facturación, catálogo y logística;
+    - salud y personas;
+    - proyectos y accesos;
+    - sistema, IA, marketing y soporte.
+  - Paneles de IA, BI, tiempo real, viajes, CRM, inversiones, personas y médico.
+  - Aplicaciones:
+    - salud: recepción, flujo de pacientes, telemedicina, urgencias y camas;
+    - personas y trabajo: turnos, selección, desempeño y tablero;
+    - comunicación: chat, correo, videollamada y llamada;
+    - finanzas y conciliación;
+    - IA: generadores, constructor de agentes y de flujos, modo revisión con teclado y asistente;
+    - marketing: planificador, editor de publicaciones y de páginas;
+    - productividad: archivos, notas y marcadores.
+  - Pantallas:
+    - 11 de acceso (inicio de sesión, registro, recuperación, dos pasos, enlace mágico, SSO, bloqueo…), cada una en estilo tarjeta o dividido y en vista de escritorio o móvil;
+    - precios, búsqueda, historial, próximamente, lanzamiento, mantenimiento, 404 y 500.
+  - 49 páginas de componentes en uso: interfaz, formularios (fechas y horas incluidas), tablas y gráficos.
+  - Sección de pagos (`#/pagos`, pago y tarjetas).
 - `sami-date-picker`: `type="month"` elige un mes (`2026-03`, o un rango `2026-01/2026-06` con `range`) en una rejilla de 12 meses; sustituye al `input type="month"` nativo. Nuevo método `setFocus()`.
 - `window.sami`: todas las funciones de la librería para HTML plano (`toast`, `confirm`, `alert`, `formatValue`, `formatDelta`, `relativeTime`, `plural`, `initials`, `passwordStrength`, `sanitizeHtml`, `parseTime`, `contrastRatio`, `readableInk`, `registerIcons`, `iconNames`, `getLocale`). Los globales anteriores (`samiToast`, `samiConfirm`…) siguen funcionando.
 - Iconos `tag`, `truck`, `store`, `receipt`, `percent`, `gift`, `message-square`, `thumbs-up`, `printer`, `zap` y `barcode` (134 en total).
@@ -68,6 +99,13 @@
 - Demo: páginas `#/pipeline` (kanban con alta y detalle de oportunidades) y `#/calendario`; el chat de `#/mensajes` usa `sami-chat`. La galería de componentes muestra todo lo nuevo.
 
 ### Arreglado
+- `sami-navbar`: el menú de la cuenta quedaba debajo de la barra de la tienda.
+- `sami-input-group`: el campo y el botón no quedaban alineados.
+- Demo, vitrina:
+  - elegir o quitar un producto mostraba 2 o 3 avisos en lugar de uno (se registraban oyentes repetidos);
+  - el carrito no llevaba a ninguna página;
+  - el selector de categoría quedaba bajo la tarjeta.
+- Demo: en móvil (390 px), filtros, pestañas, bloques de código y fichas de detalle desbordaban la página.
 - `sami-topbar` y `sami-navbar` translúcida: su `backdrop-filter` hacía de bloque contenedor de los paneles `position: fixed`, y los menús de la barra (p. ej. el de la cuenta) se abrían desplazados o fuera de la pantalla. El desenfoque va ahora en una capa aparte.
 - Demo: los contadores de mensajes y notificaciones tapaban los iconos de la barra superior.
 - Campos de texto: medían 2 px más que los botones y el grupo campo + botón no quedaba alineado. Ahora miden 36 px (30 px en `size="sm"`).

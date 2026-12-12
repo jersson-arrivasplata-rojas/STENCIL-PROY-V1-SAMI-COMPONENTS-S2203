@@ -111,7 +111,7 @@
     .demo-row--end { justify-content: flex-end; margin-top: var(--sami-space-4); }
     .demo-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px var(--sami-space-5); margin: 0 0 var(--sami-space-5); }
     .demo-dl dt { color: var(--sami-muted); }
-    .demo-dl dd { margin: 0; color: var(--sami-ink); }
+    .demo-dl dd { margin: 0; color: var(--sami-ink); overflow-wrap: anywhere; min-width: 0; }
     .demo-subtitle { margin: var(--sami-space-5) 0 var(--sami-space-3); font-size: var(--sami-text-sm); font-weight: 600; color: var(--sami-ink); }
     .demo-muted { color: var(--sami-muted); }
     .demo-help-group > .sami-section-title { margin-bottom: var(--sami-space-3); }
@@ -460,7 +460,13 @@
     .demo-row--wrap { flex-wrap: wrap; }
     .demo-form--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     @media (max-width: 559.98px) { .demo-form--two { grid-template-columns: minmax(0, 1fr); } }
-    .demo-scroll-x { overflow-x: auto; max-width: 100%; }
+    .demo-scroll-x { position: relative; overflow-x: auto; max-width: 100%; }
+    /* En rejillas y filas flexibles, los hijos pueden encoger: así las piezas con scroll propio
+       (segmentado, pestañas, código) se desplazan dentro en vez de ensanchar la página. */
+    .demo-page .sami-panel, .demo-section__head > *, .demo-detail__main > [data-tab] > *, .demo-booking > div > *, .demo-builder2 > div > * { min-width: 0; }
+    .demo-section__head > * { max-width: 100%; }
+    .demo-row > sami-segmented, .demo-labeled > sami-segmented, .demo-row > sami-tabs { min-width: 0; max-width: 100%; }
+    .demo-labeled { min-width: 0; max-width: 100%; }
     .demo-big { margin: 0 0 var(--sami-space-3); font-size: var(--sami-text-2xl); font-weight: 600; }
     .demo-checks, .demo-checklist { display: grid; gap: var(--sami-space-2); margin: var(--sami-space-3) 0; padding: 0; list-style: none; }
     .demo-checklist li { display: flex; align-items: flex-start; gap: var(--sami-space-2); color: var(--sami-ink-2); }

@@ -68,6 +68,7 @@ Icono de interfaz.
  - [sami-nav](../../organims/nav)
  - [sami-nav-overflow](../../molecules/nav-overflow)
  - [sami-navbar](../../organims/navbar)
+ - [sami-number-field](../fields/number-field)
  - [sami-otp-input](../fields/otp-input)
  - [sami-pagination](../../molecules/pagination)
  - [sami-password-field](../fields/password-field)
@@ -82,11 +83,13 @@ Icono de interfaz.
  - [sami-text-field](../fields/text-field)
  - [sami-textarea](../fields/textarea)
  - [sami-time-picker](../fields/time-picker)
+ - [sami-time-slots](../fields/time-slots)
  - [sami-timeline](../../molecules/timeline)
  - [sami-toaster](../../molecules/toaster)
  - [sami-toggle-button](../toggle-button)
  - [sami-topbar](../../organims/topbar)
  - [sami-tree](../../molecules/tree)
+ - [sami-weekly-hours](../fields/weekly-hours)
 
 ### Graph
 ```mermaid
@@ -122,6 +125,7 @@ graph TD;
   sami-nav --> sami-icon
   sami-nav-overflow --> sami-icon
   sami-navbar --> sami-icon
+  sami-number-field --> sami-icon
   sami-otp-input --> sami-icon
   sami-pagination --> sami-icon
   sami-password-field --> sami-icon
@@ -136,11 +140,13 @@ graph TD;
   sami-text-field --> sami-icon
   sami-textarea --> sami-icon
   sami-time-picker --> sami-icon
+  sami-time-slots --> sami-icon
   sami-timeline --> sami-icon
   sami-toaster --> sami-icon
   sami-toggle-button --> sami-icon
   sami-topbar --> sami-icon
   sami-tree --> sami-icon
+  sami-weekly-hours --> sami-icon
   style sami-icon fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

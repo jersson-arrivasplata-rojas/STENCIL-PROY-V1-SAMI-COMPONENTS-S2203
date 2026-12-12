@@ -25,11 +25,13 @@ con forma conocida usa sami-skeleton). Anuncia `label` a lectores de pantalla.
 
 ### Used by
 
+ - [sami-data-table](../../organims/data-table)
  - [sami-tree](../../molecules/tree)
 
 ### Graph
 ```mermaid
 graph TD;
+  sami-data-table --> sami-spinner
   sami-tree --> sami-spinner
   style sami-spinner fill:#f9f,stroke:#333,stroke-width:4px
 ```

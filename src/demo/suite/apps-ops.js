@@ -403,7 +403,7 @@ function nuevaFactura() {
       const sum = () => {
         const sub = lines.reduce((a, l) => a + (Number(l.qty) || 0) * (Number(l.price) || 0), 0);
         const tax = $in(root, '#nf-tax').checked ? sub * 0.18 : 0;
-        $in(root, '#nf-sum').innerHTML = `<dt>Subtotal</dt><dd>${usd(sub)}</dd><dt>Impuesto</dt><dd>${usd(tax)}</dd><dt class="demo-summary__total">Total</dt><dd class="demo-summary__total">${usd(sub + tax)}</dd>`;
+        $in(root, '#nf-sum').innerHTML = `<dt>Subtotal</dt><dd>${usd(sub, 2)}</dd><dt>Impuesto</dt><dd>${usd(tax, 2)}</dd><dt class="demo-summary__total">Total</dt><dd class="demo-summary__total">${usd(sub + tax, 2)}</dd>`;
       };
       const draw = () => {
         $in(root, '#nf-lines').innerHTML = lines.map((l, i) => `<div class="demo-line" data-i="${i}"><sami-text-field label="Concepto" ${i ? 'hide-label' : ''} value="${esc(l.item)}" data-k="item"></sami-text-field><sami-number-field label="Cant." ${i ? 'hide-label' : ''} min="1" value="${l.qty}" data-k="qty"></sami-number-field><sami-number-field label="Precio" ${i ? 'hide-label' : ''} min="0" step="0.01" prefix-text="US$" value="${l.price}" data-k="price"></sami-number-field><sami-button icon="trash" icon-only variant="ghost" label="Quitar concepto ${i + 1}" data-del="${i}"></sami-button></div>`).join('');

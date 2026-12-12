@@ -732,26 +732,27 @@ export declare interface SamiCopyButton extends Components.SamiCopyButton {
 
 
 @ProxyCmp({
-  inputs: ['bordered', 'caption', 'columnToggle', 'columns', 'currency', 'density', 'emptyDescription', 'emptyHeading', 'loading', 'pageSize', 'persistKey', 'resizable', 'rowClickable', 'rowKey', 'rows', 'searchPlaceholder', 'searchable', 'selectable', 'selected', 'striped']
+  inputs: ['bordered', 'caption', 'columnToggle', 'columns', 'currency', 'density', 'emptyDescription', 'emptyHeading', 'hasMore', 'infinite', 'loading', 'pageSize', 'persistKey', 'resizable', 'rowClickable', 'rowKey', 'rows', 'searchPlaceholder', 'searchable', 'selectable', 'selected', 'striped']
 })
 @Component({
   selector: 'sami-data-table',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['bordered', 'caption', 'columnToggle', 'columns', 'currency', 'density', 'emptyDescription', 'emptyHeading', 'loading', 'pageSize', 'persistKey', 'resizable', 'rowClickable', 'rowKey', 'rows', 'searchPlaceholder', 'searchable', 'selectable', 'selected', 'striped'],
+  inputs: ['bordered', 'caption', 'columnToggle', 'columns', 'currency', 'density', 'emptyDescription', 'emptyHeading', 'hasMore', 'infinite', 'loading', 'pageSize', 'persistKey', 'resizable', 'rowClickable', 'rowKey', 'rows', 'searchPlaceholder', 'searchable', 'selectable', 'selected', 'striped'],
 })
 export class SamiDataTable {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
-    proxyOutputs(this, this.el, ['samiRowClick', 'samiSort', 'samiSelectionChange', 'samiColumnResize', 'samiColumnsChange']);
+    proxyOutputs(this, this.el, ['samiRowClick', 'samiSort', 'samiSelectionChange', 'samiColumnResize', 'samiColumnsChange', 'samiCellEdit', 'samiLoadMore']);
   }
 }
 
 
 import type { DataTableRow as ISamiDataTableDataTableRow } from '@jersson-arrivasplata-rojas/sami';
+import type { DataTableCellEdit as ISamiDataTableDataTableCellEdit } from '@jersson-arrivasplata-rojas/sami';
 
 export declare interface SamiDataTable extends Components.SamiDataTable {
   /**
@@ -774,6 +775,14 @@ export declare interface SamiDataTable extends Components.SamiDataTable {
    * Cambió el conjunto de columnas ocultas (con `column-toggle`); detalle: claves ocultas.
    */
   samiColumnsChange: EventEmitter<CustomEvent<string[]>>;
+  /**
+   * Se guardó una celda editable; detalle: fila, columna, valor nuevo y anterior.
+   */
+  samiCellEdit: EventEmitter<CustomEvent<ISamiDataTableDataTableCellEdit>>;
+  /**
+   * Con `infinite` y `has-more`: se mostraron todas las filas cargadas; añade más a `rows`.
+   */
+  samiLoadMore: EventEmitter<CustomEvent<{ loaded: number }>>;
 }
 
 
@@ -1550,6 +1559,39 @@ export class SamiNavbar {
 
 
 export declare interface SamiNavbar extends Components.SamiNavbar {}
+
+
+@ProxyCmp({
+  inputs: ['currency', 'disabled', 'error', 'hideLabel', 'hint', 'label', 'max', 'min', 'name', 'prefixText', 'readonly', 'required', 'size', 'step', 'suffixText', 'value', 'valueFormat'],
+  methods: ['setFocus']
+})
+@Component({
+  selector: 'sami-number-field',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['currency', 'disabled', 'error', 'hideLabel', 'hint', 'label', 'max', 'min', 'name', 'prefixText', 'readonly', 'required', 'size', 'step', 'suffixText', 'value', 'valueFormat'],
+})
+export class SamiNumberField {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiInput', 'samiChange']);
+  }
+}
+
+
+export declare interface SamiNumberField extends Components.SamiNumberField {
+  /**
+   * Al escribir; detalle: el número (o null si no es válido aún).
+   */
+  samiInput: EventEmitter<CustomEvent<number | null>>;
+  /**
+   * Al confirmar un valor (botones, flechas o al salir); detalle: el número o null.
+   */
+  samiChange: EventEmitter<CustomEvent<number | null>>;
+}
 
 
 @ProxyCmp({
@@ -2438,6 +2480,38 @@ export declare interface SamiTimePicker extends Components.SamiTimePicker {
 
 
 @ProxyCmp({
+  inputs: ['closedDays', 'days', 'disabled', 'error', 'from', 'hideLabel', 'hint', 'hourCycle', 'interval', 'label', 'min', 'name', 'start', 'taken', 'to', 'value']
+})
+@Component({
+  selector: 'sami-time-slots',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['closedDays', 'days', 'disabled', 'error', 'from', 'hideLabel', 'hint', 'hourCycle', 'interval', 'label', 'min', 'name', 'start', 'taken', 'to', 'value'],
+})
+export class SamiTimeSlots {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiChange', 'samiDayChange']);
+  }
+}
+
+
+export declare interface SamiTimeSlots extends Components.SamiTimeSlots {
+  /**
+   * Al elegir una hora; detalle: «AAAA-MM-DDTHH:MM».
+   */
+  samiChange: EventEmitter<CustomEvent<string>>;
+  /**
+   * Al cambiar de día; detalle: «AAAA-MM-DD».
+   */
+  samiDayChange: EventEmitter<CustomEvent<string>>;
+}
+
+
+@ProxyCmp({
   inputs: ['compact', 'emptyText', 'items']
 })
 @Component({
@@ -2603,6 +2677,36 @@ export declare interface SamiTree extends Components.SamiTree {
    * Se abrió un nodo `lazy` sin hijos: cárgalos y asígnalos en `items`.
    */
   samiLoad: EventEmitter<CustomEvent<ISamiTreeTreeItem>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['defaultRange', 'disabled', 'hideLabel', 'hint', 'label', 'maxRanges', 'name', 'step', 'value']
+})
+@Component({
+  selector: 'sami-weekly-hours',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['defaultRange', 'disabled', 'hideLabel', 'hint', 'label', 'maxRanges', 'name', 'step', 'value'],
+})
+export class SamiWeeklyHours {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiChange']);
+  }
+}
+
+
+import type { WeeklyHoursValue as ISamiWeeklyHoursWeeklyHoursValue } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiWeeklyHours extends Components.SamiWeeklyHours {
+  /**
+   * Al cambiar cualquier día; detalle: el horario completo.
+   */
+  samiChange: EventEmitter<CustomEvent<ISamiWeeklyHoursWeeklyHoursValue>>;
 }
 
 

@@ -364,11 +364,15 @@ export const SamiDataTable = /*@__PURE__*/ defineContainer<JSX.SamiDataTable>('s
   'resizable',
   'columnToggle',
   'persistKey',
+  'infinite',
+  'hasMore',
   'samiRowClick',
   'samiSort',
   'samiSelectionChange',
   'samiColumnResize',
-  'samiColumnsChange'
+  'samiColumnsChange',
+  'samiCellEdit',
+  'samiLoadMore'
 ]);
 
 
@@ -679,6 +683,30 @@ export const SamiNavbar = /*@__PURE__*/ defineContainer<JSX.SamiNavbar>('sami-na
   'variant',
   'label'
 ]);
+
+
+export const SamiNumberField = /*@__PURE__*/ defineContainer<JSX.SamiNumberField, JSX.SamiNumberField["value"]>('sami-number-field', undefined, [
+  'label',
+  'hideLabel',
+  'value',
+  'min',
+  'max',
+  'step',
+  'prefixText',
+  'suffixText',
+  'valueFormat',
+  'currency',
+  'hint',
+  'error',
+  'name',
+  'size',
+  'required',
+  'disabled',
+  'readonly',
+  'samiInput',
+  'samiChange'
+],
+'value', 'samiChange');
 
 
 export const SamiOtpInput = /*@__PURE__*/ defineContainer<JSX.SamiOtpInput, JSX.SamiOtpInput["value"]>('sami-otp-input', undefined, [
@@ -1103,6 +1131,29 @@ export const SamiTimePicker = /*@__PURE__*/ defineContainer<JSX.SamiTimePicker, 
 'value', 'samiChange');
 
 
+export const SamiTimeSlots = /*@__PURE__*/ defineContainer<JSX.SamiTimeSlots, JSX.SamiTimeSlots["value"]>('sami-time-slots', undefined, [
+  'label',
+  'hideLabel',
+  'value',
+  'start',
+  'days',
+  'from',
+  'to',
+  'interval',
+  'taken',
+  'closedDays',
+  'min',
+  'hourCycle',
+  'hint',
+  'error',
+  'name',
+  'disabled',
+  'samiChange',
+  'samiDayChange'
+],
+'value', 'samiChange');
+
+
 export const SamiTimeline = /*@__PURE__*/ defineContainer<JSX.SamiTimeline>('sami-timeline', undefined, [
   'items',
   'emptyText',
@@ -1163,4 +1214,19 @@ export const SamiTree = /*@__PURE__*/ defineContainer<JSX.SamiTree>('sami-tree',
   'samiCheck',
   'samiLoad'
 ]);
+
+
+export const SamiWeeklyHours = /*@__PURE__*/ defineContainer<JSX.SamiWeeklyHours, JSX.SamiWeeklyHours["value"]>('sami-weekly-hours', undefined, [
+  'label',
+  'hideLabel',
+  'value',
+  'step',
+  'maxRanges',
+  'defaultRange',
+  'hint',
+  'name',
+  'disabled',
+  'samiChange'
+],
+'value', 'samiChange');
 

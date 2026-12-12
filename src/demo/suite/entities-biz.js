@@ -30,10 +30,10 @@ const totals = (rows, tax = 0.18, shipping = 0) => {
   const sub = rows.reduce((a, x) => a + x.total, 0);
   const igv = Math.round(sub * tax * 100) / 100;
   return [
-    ['Subtotal', usd(sub)],
-    [`Impuesto (${Math.round(tax * 100)} %)`, usd(igv)],
-    ...(shipping ? [['Envío', usd(shipping)]] : []),
-    ['Total', usd(sub + igv + shipping), true],
+    ['Subtotal', usd(sub, 2)],
+    [`Impuesto (${Math.round(tax * 100)} %)`, usd(igv, 2)],
+    ...(shipping ? [['Envío', usd(shipping, 2)]] : []),
+    ['Total', usd(sub + igv + shipping, 2), true],
   ];
 };
 
