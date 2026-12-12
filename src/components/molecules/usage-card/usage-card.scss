@@ -8,7 +8,7 @@ sami-usage-card {
 }
 
 /* Dentro de la barra lateral toma sus colores */
-:where(.sami-shell__rail, .sami-sidebar, .sami-app-sidebar--dark) sami-usage-card {
+:where(.sami-shell__rail, .sami-sidebar, .sami-app-sidebar) sami-usage-card {
   --sami-usage-ink: var(--sami-rail-ink);
   --sami-usage-muted: var(--sami-rail-muted);
   --sami-usage-line: var(--sami-rail-line);

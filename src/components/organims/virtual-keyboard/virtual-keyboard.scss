@@ -1,0 +1,251 @@
+/* Teclado en pantalla (texto o números). Todo con tokens. */
+sami-virtual-keyboard {
+  --sami-vk-key: 44px;
+  --sami-vk-gap: 6px;
+  display: block;
+  min-width: 0;
+  max-width: 640px;
+}
+
+sami-virtual-keyboard[layout="numeric"] {
+  --sami-vk-key: 52px;
+  --sami-vk-gap: 8px;
+  max-width: 300px;
+}
+
+sami-virtual-keyboard[size="sm"] {
+  --sami-vk-key: 36px;
+  --sami-vk-gap: 4px;
+}
+
+sami-virtual-keyboard[size="lg"] {
+  --sami-vk-key: 54px;
+  --sami-vk-gap: 8px;
+}
+
+.sami-vk {
+  @include sami-type(var(--sami-text-base));
+  padding: var(--sami-space-3);
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface-2);
+  color: var(--sami-ink);
+  box-shadow: var(--sami-shadow-1);
+}
+
+.sami-vk__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sami-space-2);
+}
+
+.sami-vk__head > * + * {
+  margin-left: var(--sami-space-2);
+}
+
+.sami-vk__title {
+  margin: 0;
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+}
+
+.sami-vk__reshuffle {
+  @include sami-focus-ring;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 var(--sami-space-2);
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-full);
+  background: var(--sami-surface);
+  color: var(--sami-muted);
+  font: inherit;
+  font-size: var(--sami-text-xs);
+  cursor: pointer;
+
+  span {
+    margin-left: 4px;
+  }
+
+  &:hover:not(:disabled) {
+    color: var(--sami-ink);
+    border-color: var(--sami-line-strong);
+  }
+}
+
+.sami-vk__value {
+  display: block;
+  min-height: 44px;
+  margin-bottom: var(--sami-space-2);
+  padding: var(--sami-space-2) var(--sami-space-3);
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  font-size: var(--sami-text-lg);
+  letter-spacing: 0.02em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sami-vk__hint {
+  margin: 0 0 var(--sami-space-2);
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+}
+
+/* ---------------------------------------------------------------- teclas */
+
+.sami-vk__keys {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-vk-gap);
+}
+
+.sami-vk__row {
+  display: flex;
+  gap: var(--sami-vk-gap);
+}
+
+/* Segunda fila de letras desplazada como en un teclado real */
+.sami-vk__row--indent {
+  padding: 0 2%;
+}
+
+.sami-vk__key {
+  @include sami-focus-ring;
+  @include sami-press;
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sami-space-1);
+  min-width: 0;
+  min-height: var(--sami-vk-key);
+  padding: 0 2px;
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  box-shadow: 0 1px 0 var(--sami-line-strong);
+  font: inherit;
+  font-size: var(--sami-text-lg);
+  font-weight: 500;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms var(--sami-ease-out), border-color 120ms var(--sami-ease-out);
+
+  &:hover:not(:disabled) {
+    border-color: var(--sami-line-strong);
+    background: var(--sami-surface-3);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+.sami-vk__key--fn {
+  background: var(--sami-surface-3);
+  color: var(--sami-ink-2);
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+
+  &.is-on {
+    border-color: var(--sami-accent);
+    background: var(--sami-accent-soft);
+    color: var(--sami-accent-text);
+  }
+}
+
+.sami-vk__key--enter {
+  border-color: var(--sami-accent);
+  background: var(--sami-accent);
+  color: var(--sami-accent-ink);
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+
+  &:hover:not(:disabled) {
+    border-color: var(--sami-accent-hover);
+    background: var(--sami-accent-hover);
+  }
+}
+
+.sami-vk__key--space {
+  color: var(--sami-muted);
+}
+
+/* Numérico: rejilla 3 × 4 e Intro a lo ancho */
+.sami-vk__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sami-vk-gap);
+
+  .sami-vk__key {
+    font-size: var(--sami-text-xl);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sami-vk__key--fn,
+  .sami-vk__key--enter {
+    font-size: var(--sami-text-sm);
+  }
+
+  .sami-vk__key--enter {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Teclas que cambian de lugar: fundido breve */
+sami-virtual-keyboard[shuffle="press"] .sami-vk__key--char span,
+sami-virtual-keyboard[shuffle="load"] .sami-vk__key--char span {
+  animation: sami-vk-in 160ms var(--sami-ease-out);
+}
+
+@keyframes sami-vk-in {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 479.98px) {
+  sami-virtual-keyboard:not([layout="numeric"]) {
+    --sami-vk-key: 40px;
+    --sami-vk-gap: 4px;
+  }
+  sami-virtual-keyboard:not([layout="numeric"]) .sami-vk {
+    padding: var(--sami-space-2);
+  }
+  sami-virtual-keyboard:not([layout="numeric"]) .sami-vk__key {
+    font-size: var(--sami-text-base);
+  }
+}
+
+@include sami-reduced-motion {
+  .sami-vk__key {
+    transition: none;
+  }
+  sami-virtual-keyboard .sami-vk__key--char span {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-vk,
+  .sami-vk__key {
+    border: 1px solid CanvasText;
+  }
+  .sami-vk__key--enter,
+  .sami-vk__key.is-on {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

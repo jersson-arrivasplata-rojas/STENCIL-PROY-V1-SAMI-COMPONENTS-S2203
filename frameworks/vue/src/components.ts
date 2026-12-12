@@ -72,9 +72,11 @@ export const SamiAmenities = /*@__PURE__*/ defineContainer<JSX.SamiAmenities>('s
 
 
 export const SamiAppShell = /*@__PURE__*/ defineContainer<JSX.SamiAppShell>('sami-app-shell', undefined, [
+  'breakpoint',
   'railTexture',
   'collapsed',
   'storageKey',
+  'samiDrawerToggle',
   'samiCollapse'
 ]);
 
@@ -1324,6 +1326,10 @@ export const SamiNav = /*@__PURE__*/ defineContainer<JSX.SamiNav>('sami-nav', un
   'label',
   'variant',
   'collapsed',
+  'indicator',
+  'scrollspy',
+  'spyOffset',
+  'samiSpyChange',
   'samiNavigate'
 ]);
 
@@ -2236,6 +2242,9 @@ export const SamiTooltip = /*@__PURE__*/ defineContainer<JSX.SamiTooltip>('sami-
 
 export const SamiTopbar = /*@__PURE__*/ defineContainer<JSX.SamiTopbar>('sami-topbar', undefined, [
   'searchLabel',
+  'menuLabel',
+  'menuPlacement',
+  'mobileOnly',
   'samiToggleSidebar',
   'samiOpenCommand'
 ]);

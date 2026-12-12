@@ -2,6 +2,22 @@
 
 ## Sin publicar
 
+### Barra lateral: colores, sitios y menú móvil
+- `sami-app-sidebar`: cuatro colores nuevos con `variant`: `muted` (gris), `tinted` (tinte del acento), `accent` (color de marca, con los rellenos de acento invertidos) e `inverse` (negro), además de `dark` y `light`. Para un color propio están los tokens `--sami-sidebar-bg`, `-ink`, `-muted`, `-line`, `-hover`, `-active`, `-accent`, `-input`, `-badge` y `-link`; los fondos de cada variante son tokens con su versión oscura. Como panel móvil se desplaza entera. Se exportan `SidebarVariant` y los demás tipos de la barra.
+- `sami-nav`:
+  - `indicator="bar"` marca el activo con una barra a la izquierda;
+  - grupos plegables (`collapsible`, `collapsed`);
+  - `scrollspy` y `spy-offset` marcan la sección visible (`aria-current="location"`) y emiten `samiSpyChange`;
+  - los ids son únicos por instancia.
+- `sami-app-shell`:
+  - `breakpoint` elige desde qué ancho el rail queda fijo (antes siempre 1024 px);
+  - al cerrar el panel, el foco vuelve al botón que lo abrió;
+  - el botón de `sami-topbar` lleva `aria-expanded` y `aria-controls`;
+  - nuevo evento `samiDrawerToggle`;
+  - `main` y el pie usan `box-sizing: border-box`, sin desbordar sin la clase `sami-body`.
+- `sami-topbar`: `menu-label` (texto «Menú» junto al icono), `menu-placement="end"` y `mobile-only` (solo en móvil).
+- Galería: tarjeta «Barra lateral: colores» con las seis variantes y un color propio. Nueva página `demo/sitio.html`: un sitio de una página con barra lateral fija, scrollspy y menú móvil, hecho solo con SAMI.
+
 ### Sitios web, personalización y microfrontends
 - Componentes nuevos para sitios: `sami-hero`, `sami-section-heading`, `sami-feature-card`, `sami-process`, `sami-post-card`, `sami-site-footer` y `sami-wizard` (formulario por pasos con validación por paso y `samiSubmit` con los datos).
 - `sami-navbar`: megamenú en columnas cuando los subenlaces tienen `group`, `image` o el enlace lleva `mega: true`; en móvil, los grupos se ven en el panel lateral. Nuevo tipo `NavbarSublink`.

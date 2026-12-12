@@ -116,6 +116,39 @@ describe('sami-app-sidebar', () => {
   });
 });
 
+describe('sami-app-sidebar: colores', () => {
+  const html = (v: string) => `<sami-app-sidebar variant="${v}"><sami-nav></sami-nav></sami-app-sidebar>`;
+
+  it.each([
+    ['dark', 'rail'],
+    ['light', 'light'],
+    ['muted', 'light'],
+    ['tinted', 'light'],
+    ['accent', 'rail'],
+    ['inverse', 'rail'],
+  ])('variant="%s" pinta su clase y pasa "%s" a sami-nav', async (variant, nav) => {
+    const page = await newSpecPage({ components: [AppSidebar], html: html(variant) });
+    expect(page.root.querySelector('aside').classList.contains(`sami-app-sidebar--${variant}`)).toBe(true);
+    expect((page.root.querySelector('sami-nav') as any).variant).toBe(nav);
+  });
+
+  it('un valor desconocido usa la variante oscura', async () => {
+    const page = await newSpecPage({ components: [AppSidebar], html: html('rosa') });
+    expect(page.root.querySelector('aside').classList.contains('sami-app-sidebar--dark')).toBe(true);
+  });
+
+  it('el shell quita la textura del rail con otro color', async () => {
+    const page = await newSpecPage({
+      components: [AppShell, AppSidebar],
+      html: `<sami-app-shell><sami-app-sidebar slot="sidebar" variant="muted"></sami-app-sidebar></sami-app-shell>`,
+    });
+    await page.waitForChanges();
+    const rail = page.root.querySelector('.sami-shell__rail');
+    expect(rail.classList.contains('is-light')).toBe(true);
+    expect(rail.classList.contains('sami-texture-grain')).toBe(false);
+  });
+});
+
 describe('safeUrl / relFor', () => {
   it('bloquea esquemas peligrosos y deja los seguros', () => {
     expect(safeUrl('javascript:alert(1)')).toBeUndefined();

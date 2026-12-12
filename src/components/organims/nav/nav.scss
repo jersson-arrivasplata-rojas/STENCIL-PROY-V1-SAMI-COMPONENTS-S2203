@@ -54,6 +54,72 @@ sami-nav {
   color: var(--sami-rail-muted);
 }
 
+/* Grupo plegable: el título es un botón con chevron */
+.sami-nav__group-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  width: 100%;
+  min-height: 28px;
+  border: 0;
+  border-radius: var(--sami-radius-sm);
+  background: transparent;
+  font-family: inherit;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+  transition: color var(--sami-duration-1) ease-out;
+  &:hover,
+  &.has-active {
+    color: var(--sami-rail-ink);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-rail-accent);
+    outline-offset: -2px;
+  }
+  &[aria-expanded="true"] .sami-nav__chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.sami-nav__heading-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.sami-nav__group-body > .sami-nav__list {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* indicator="bar": barra a la izquierda y texto en negrita, sin relleno */
+.sami-nav--bar {
+  .sami-nav__link {
+    position: relative;
+    &.is-active {
+      background: transparent;
+      color: var(--sami-rail-ink);
+      font-weight: 600;
+      &::before {
+        content: "";
+        position: absolute;
+        top: 8px;
+        bottom: 8px;
+        left: 0;
+        width: 3px;
+        border-radius: var(--sami-radius-full);
+        background: var(--sami-rail-accent);
+      }
+      &:hover {
+        background: var(--sami-rail-hover);
+      }
+    }
+  }
+  .sami-nav__link--nested.is-active::before {
+    left: 6px;
+  }
+}
+
 .sami-nav__list,
 .sami-nav__sub {
   display: grid;
@@ -232,12 +298,12 @@ sami-nav {
 
   .sami-nav__link {
     opacity: 1;
-    color: var(--sami-ink-2);
+    color: var(--sami-nav-link, var(--sami-ink-2));
     &:hover {
-      color: var(--sami-ink);
+      color: var(--sami-rail-ink);
     }
     &.is-active {
-      color: var(--sami-accent-text);
+      color: var(--sami-rail-accent);
     }
   }
   .sami-nav__filter-input:focus {
@@ -304,4 +370,9 @@ sami-nav {
     background: var(--sami-rail-hover);
     opacity: 1;
   }
+}
+
+/* Barra sobre la variante clara: el texto activo en tinta, el color en la barra */
+.sami-nav--light.sami-nav--bar .sami-nav__link.is-active {
+  color: var(--sami-rail-ink);
 }

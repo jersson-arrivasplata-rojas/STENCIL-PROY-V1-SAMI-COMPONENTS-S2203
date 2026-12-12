@@ -89,6 +89,14 @@
     .sami-gallery-chat-card { display: flex; flex-direction: column; padding-bottom: 0; overflow: hidden; }
     .sami-gallery-chat-card sami-chat { margin: 0 calc(-1 * var(--sami-space-5)); border-top: 1px solid var(--sami-line); }
     .sami-gallery-side-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: var(--sami-space-5); }
+    .sami-gallery-sbcolors { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--sami-space-4); margin-top: var(--sami-space-4); }
+    .sami-gallery-sbcolor { height: 340px; border: var(--sami-border-width) solid var(--sami-line); border-radius: var(--sami-radius-lg); overflow: hidden; }
+    .sami-gallery-sbcolor sami-app-sidebar { width: 100%; }
+    /* Color propio: solo tokens, sin tocar el componente */
+    .sami-gallery-sbcustom { --sami-sidebar-bg: #0f3d2e; --sami-sidebar-ink: #ecfdf3; --sami-sidebar-muted: #a7d7bf; --sami-sidebar-line: rgba(255, 255, 255, 0.12); --sami-sidebar-hover: rgba(255, 255, 255, 0.08); --sami-sidebar-active: rgba(255, 255, 255, 0.14); --sami-sidebar-accent: #7ee2b0; }
+    .sami-gallery-site { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sami-space-5); margin-top: var(--sami-space-4); }
+    .sami-gallery-site-frame { flex: 0 0 auto; width: 390px; max-width: 100%; height: 640px; border: var(--sami-border-width) solid var(--sami-line); border-radius: var(--sami-radius-lg); background: var(--sami-bg); }
+    .sami-gallery-site > .sami-gallery-stack { flex: 1 1 240px; }
     .sami-gallery-side-frame { display: flex; height: 560px; border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); overflow: hidden; background: var(--sami-bg, var(--sami-surface-2)); }
     .sami-gallery-side-content { flex: 1; min-width: 0; padding: var(--sami-space-5); display: grid; align-content: start; gap: var(--sami-space-4); }
     .sami-gallery-side-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sami-space-3); }
@@ -185,6 +193,10 @@
     .sami-gallery-card sami-site-footer { border-radius: var(--sami-radius-lg); overflow: hidden; }
     .sami-gallery-calc { display: flex; flex-wrap: wrap; gap: var(--sami-space-5); align-items: flex-start; }
     .sami-gallery-calc sami-calculator { flex: 1 1 260px; }
+    .sami-gallery-keys { display: flex; flex-wrap: wrap; gap: var(--sami-space-5); align-items: flex-start; }
+    .sami-gallery-keys > sami-pin-pad { flex: 1 1 260px; }
+    .sami-gallery-keys__num { flex: 1 1 260px; max-width: 320px; }
+    .sami-gallery-keys__text { flex: 3 1 360px; min-width: 0; }
     @media (max-width: 640px) {
       .sami-docs-brand { grid-template-columns: 1fr; }
       .sami-docs-section { padding: var(--sami-space-5) var(--sami-space-4); }
@@ -836,6 +848,7 @@
           </thead>
           <tbody>
             <tr><td>Cabecera con submenús o megamenú, idioma y botón de cotizar</td><td><code>sami-navbar</code> (megamenú), <code>sami-language-switcher</code>, <code>sami-button</code></td></tr>
+            <tr><td>Barra lateral fija con grupos plegables, sección activa al desplazarse y botón «Menú» en móvil</td><td><code>sami-app-shell breakpoint</code>, <code>sami-app-sidebar</code> (6 colores), <code>sami-nav indicator="bar" scrollspy</code>, <code>sami-topbar mobile-only</code> · <a href="sitio.html">ver el sitio de ejemplo</a></td></tr>
             <tr><td>Portada con foto, cifras y llamadas a la acción</td><td><code>sami-hero</code>, <code>sami-carousel</code></td></tr>
             <tr><td>Servicios numerados, sectores y características</td><td><code>sami-section-heading</code>, <code>sami-feature-card</code></td></tr>
             <tr><td>Proceso de trabajo y trayectoria profesional</td><td><code>sami-process</code> (steps / timeline)</td></tr>
@@ -1006,7 +1019,7 @@
                 </div>
               </div>
             </div>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-vstack sami-gap-6">
@@ -1085,7 +1098,7 @@
               <sami-tooltip text="Izquierda" placement="left"><sami-button size="sm" label="Izquierda"></sami-button></sami-tooltip>
               <sami-tooltip text="Derecha" placement="right"><sami-button size="sm" label="Derecha"></sami-button></sami-tooltip>
             </div>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-alert tone="info" variant="outline" heading="Contorno">Aviso con borde y barra lateral.</sami-alert>
@@ -1118,7 +1131,7 @@
             <div class="sami-hstack sami-gap-3" style="block-size: 32px">
               <span>Editar</span><sami-divider orientation="vertical" spacing="none"></sami-divider><span>Duplicar</span><sami-divider orientation="vertical" spacing="none"></sami-divider><span>Archivar</span>
             </div>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-divider></sami-divider>
@@ -1147,7 +1160,7 @@
               <div class="sami-panel" data-arrange-id="p3"><strong>Clientes</strong><p class="sami-small sami-text-muted sami-m-0">326</p></div>
               <div class="sami-panel" data-arrange-id="p4"><strong>Tickets</strong><p class="sami-small sami-text-muted sami-m-0">16 abiertos</p></div>
             </sami-arrange>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Cualquier bloque dentro de <code>sami-arrange</code> se mueve arrastrándolo (o con Espacio y flechas) en modo edición. Fuera de él, queda fijo. Prueba a pasar bloques de una fila a otra.</p>
@@ -1193,7 +1206,7 @@
               </form>
               <p slot="footer" class="sami-m-0 sami-fs-xs sami-text-muted sami-text-center">Términos · Privacidad</p>
             </sami-auth-layout>
-          </sami-preview-frame>
+          </sami-preview-frame>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-hstack sami-flex-wrap sami-gap-3 sami-mb-4">
@@ -1267,7 +1280,7 @@
               <sami-badge shape="square" tone="info">Beta</sami-badge>
               <sami-badge tone="success" variant="solid">Activo</sami-badge>
             </div>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-button-group label="Vista">
@@ -1323,7 +1336,7 @@
                 <sami-checkbox label="Incluir archivados"></sami-checkbox>
               </div>
             </sami-collapse>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-spinner label="Cargando"></sami-spinner>
@@ -1346,7 +1359,7 @@
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-fab">Botón flotante y aviso de cookies</h3>
           <p class="sami-small sami-text-muted">Al bajar por esta página aparece el botón «Volver arriba» (<code>sami-fab kind="top"</code>). El aviso de cookies se muestra solo hasta que la persona decide.</p>
           <div class="sami-gallery-row"><sami-button id="sami-gallery-cookies" icon="settings" label="Mostrar aviso de cookies"></sami-button></div>
-          <p id="sami-gallery-cookies-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
+          <p id="sami-gallery-cookies-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted">Al bajar por esta página aparece el botón «Volver arriba» (<code>sami-fab kind="top"</code>). El aviso de cookies se muestra solo hasta que la persona decide.</p>
@@ -1377,7 +1390,7 @@
               <sami-avatar name="Luis Pérez" status="away" size="56"></sami-avatar>
               <sami-avatar name="Marta Gil" status="busy" size="56" shape="square"></sami-avatar>
             </div>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-avatar-group id="ag1" label="Equipo del proyecto" max="4" size="44"></sami-avatar-group>
@@ -1418,7 +1431,7 @@
               </div>
               <sami-range id="sami-gallery-usage-range" label="Consumo (prueba el tono automático)" min="0" max="10000" step="100" value="6800"></sami-range>
             </div>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mt-0">Las mismas piezas toman los colores de la barra lateral oscura o de una superficie clara.</p>
@@ -1468,7 +1481,7 @@
             <sami-checkbox id="terms" label="Acepto las condiciones" error="Debes aceptar para continuar" required></sami-checkbox>
             <sami-switch label="Enviar por correo cada lunes" hint="A las 8:00, hora local" checked></sami-switch>
             <sami-switch label="Modo compacto"></sami-switch>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-text-field label="Nombre del informe" value="Ingresos Q1"></sami-text-field>
@@ -1501,7 +1514,7 @@
             <sami-chips-input label="Correos de aviso" pattern="[^@\s]+@[^@\s]+\.[a-z]{2,}" pattern-message="Escribe un correo válido."></sami-chips-input>
             <sami-button id="sami-gallery-pattern-check" icon="check" label="Validar campos"></sami-button>
           </div>
-          <p id="sami-gallery-pattern-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
+          <p id="sami-gallery-pattern-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted">Los campos aceptan <code>pattern</code> (expresión regular completa) y <code>pattern-message</code>. El error aparece al salir del campo; <code>checkValidity()</code> lo comprueba desde código.</p>
@@ -1528,7 +1541,7 @@
               <sami-text-field class="sami-input-group__grow" label="Buscar cliente" hide-label placeholder="Buscar cliente…" icon="search"></sami-text-field>
               <sami-button variant="primary" label="Buscar"></sami-button>
             </div>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-password-field id="pw" label="Nueva contraseña" hint="Usa una frase larga: es más segura y fácil de recordar."></sami-password-field>
@@ -1562,7 +1575,7 @@
                 <sami-copy-button target="#api-key" label="Copiar"></sami-copy-button>
               </div>
             </div>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-combobox id="cbx-country" label="País" placeholder="Busca un país…" clearable hint="Escribe para filtrar"></sami-combobox>
@@ -1599,7 +1612,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-choice">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-choice">Opciones en tarjetas</h3>
-          <sami-radio-group label="Paquete de clases" name="paquete" variant="cards" value="8" options='[{"value":"4","label":"4 clases","description":"Una clase por semana durante un mes.","icon":"calendar","meta":"S/ 200"},{"value":"8","label":"8 clases","description":"Dos clases por semana; ideal antes de un examen.","icon":"book-open","badge":"-10 %","meta":"S/ 360"},{"value":"12","label":"12 clases","description":"Preparación completa con simulacros.","icon":"award","badge":"-15 %","meta":"S/ 510"}]'></sami-radio-group>
+          <sami-radio-group label="Paquete de clases" name="paquete" variant="cards" value="8" options='[{"value":"4","label":"4 clases","description":"Una clase por semana durante un mes.","icon":"calendar","meta":"S/ 200"},{"value":"8","label":"8 clases","description":"Dos clases por semana; ideal antes de un examen.","icon":"book-open","badge":"-10 %","meta":"S/ 360"},{"value":"12","label":"12 clases","description":"Preparación completa con simulacros.","icon":"award","badge":"-15 %","meta":"S/ 510"}]'></sami-radio-group>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-radio-group label="Paquete de clases" name="paquete" variant="cards" value="8" options='[{"value":"4","label":"4 clases","description":"Una clase por semana durante un mes.","icon":"calendar","meta":"S/ 200"},{"value":"8","label":"8 clases","description":"Dos clases por semana; ideal antes de un examen.","icon":"book-open","badge":"-10 %","meta":"S/ 360"},{"value":"12","label":"12 clases","description":"Preparación completa con simulacros.","icon":"award","badge":"-15 %","meta":"S/ 510"}]'></sami-radio-group>
@@ -1620,7 +1633,7 @@
               </div>
               <sami-color-picker id="color" label="Color de la etiqueta" value="#16a34a" show-contrast hint="Elige una muestra o un color propio."></sami-color-picker>
             </div>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-rich-text id="rte" label="Notas de la reunión" placeholder="Escribe los acuerdos… (prueba «## », «- » o «```»)" maxlength="600" word-count hint="Pega desde Word o la web: se conserva el formato básico, sin estilos ajenos."></sami-rich-text>
@@ -1639,7 +1652,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-upload">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-upload">Subida de archivos</h3>
-          <sami-file-upload label="Adjuntos" hint="PDF o CSV, hasta 10 MB cada uno" accept=".pdf,.csv" multiple max-size-mb="10" max-files="5"></sami-file-upload>
+          <sami-file-upload label="Adjuntos" hint="PDF o CSV, hasta 10 MB cada uno" accept=".pdf,.csv" multiple max-size-mb="10" max-files="5"></sami-file-upload>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-file-upload label="Adjuntos" hint="PDF o CSV, hasta 10 MB cada uno" accept=".pdf,.csv" multiple max-size-mb="10" max-files="5"></sami-file-upload>
@@ -1655,7 +1668,7 @@
             <sami-promo-code id="sami-gallery-promo" placeholder="Código de descuento"></sami-promo-code>
             <sami-promo-code collapsed></sami-promo-code>
             <div class="sami-gallery-row" style="align-items: center"><sami-quantity-stepper value="2" max="10"></sami-quantity-stepper><sami-quantity-stepper value="0" collapsible add-label="Agregar" size="sm"></sami-quantity-stepper></div>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-coupon id="sami-gallery-coupon" value="20 %" heading="En tu primer pedido" description="Tope de S/ 25 de descuento." code="NORTE20" action-label="Usar"></sami-coupon>
@@ -1681,7 +1694,7 @@
             <div class="sami-gallery-stack">
               <sami-transfer id="sami-gallery-transfer-err" label="Columnas del informe" source-label="Ocultas" target-label="Visibles" height="220px" filterable="false" error="Elige al menos tres columnas"></sami-transfer>
             </div>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-transfer id="sami-gallery-transfer" label="Miembros del proyecto" target-label="En el proyecto" height="220px" hint="Marca y pulsa la flecha, o haz doble clic en un nombre."></sami-transfer>
@@ -1711,7 +1724,7 @@
               </div>
             </div>
           </sami-wizard>
-          <p id="sami-gallery-wizard-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
+          <p id="sami-gallery-wizard-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-wizard id="sami-gallery-wizard" submit-label="Solicitar cotización">
@@ -1749,7 +1762,7 @@
           <p class="sami-small sami-text-muted sami-mb-3">Como en Teams: día, semana laboral, semana, mes y agenda. Pulsa «Nueva reunión» o arrastra en la rejilla para abrir el formulario completo (asistentes, repetición, ubicación, opciones y descripción). Mueve o estira eventos (o Alt + flechas); pulsa uno para ver su ficha y «Abrir» para editarlo.</p>
           <sami-calendar id="calendar" label="Agenda del equipo" view="workweek" peek editable start-hour="7" end-hour="21" show-timezone>
             <sami-button slot="actions" size="sm" variant="primary" icon="calendar-plus" label="Nueva reunión" id="cal-new"></sami-button>
-          </sami-calendar>
+          </sami-calendar>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Como en Teams: día, semana laboral, semana, mes y agenda. Pulsa «Nueva reunión» o arrastra en la rejilla para abrir el formulario completo (asistentes, repetición, ubicación, opciones y descripción). Mueve o estira eventos (o Alt + flechas); pulsa uno para ver su ficha y «Abrir» para editarlo.</p>
@@ -1782,7 +1795,7 @@
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-rcal">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-rcal">Calendario de rango con tarifas</h3>
           <sami-range-calendar id="sami-gallery-rcal" months="2" currency="PEN" min-nights="2" label="Calendario de tarifas"></sami-range-calendar>
-          <p id="sami-gallery-rcal-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
+          <p id="sami-gallery-rcal-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-range-calendar id="sami-gallery-rcal" months="2" currency="PEN" min-nights="2" label="Calendario de tarifas"></sami-range-calendar>
@@ -1808,7 +1821,7 @@
               <sami-time-slots id="sami-gallery-slots" label="Agenda una demo" days="5" from="09:00" to="13:00" interval="30" taken='["10:00"]' hint="Las horas tachadas ya están reservadas."></sami-time-slots>
             </div>
           </div>
-          <sami-weekly-hours id="sami-gallery-hours" label="Horario de atención" hint="Puedes partir el día en tramos (p. ej. cierre a mediodía)." value='{"mon":[["09:00","13:00"],["14:00","18:00"]],"tue":[["09:00","18:00"]],"wed":[["09:00","18:00"]],"thu":[["09:00","18:00"]],"fri":[["09:00","17:00"]],"sat":[["10:00","14:00"]],"sun":[]}'></sami-weekly-hours>
+          <sami-weekly-hours id="sami-gallery-hours" label="Horario de atención" hint="Puedes partir el día en tramos (p. ej. cierre a mediodía)." value='{"mon":[["09:00","13:00"],["14:00","18:00"]],"tue":[["09:00","18:00"]],"wed":[["09:00","18:00"]],"thu":[["09:00","18:00"]],"fri":[["09:00","17:00"]],"sat":[["10:00","14:00"]],"sun":[]}'></sami-weekly-hours>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-number-field label="Personas" value="2" min="1" max="12" suffix-text="personas" hint="Flechas ↑ ↓ o mantén pulsado − / +"></sami-number-field>
@@ -1827,7 +1840,7 @@
           <div class="sami-gallery-stack">
             <sami-countdown id="sami-gallery-countdown" label="Lanzamiento" size="lg"></sami-countdown>
             <sami-countdown id="sami-gallery-countdown-sm" label="Oferta" units="hours,minutes,seconds" size="sm"></sami-countdown>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-countdown id="sami-gallery-countdown" label="Lanzamiento" size="lg"></sami-countdown>
@@ -1859,7 +1872,7 @@
             <p class="sami-small sami-text-muted">«Más» agrupa las pestañas que no caben (cambia el ancho de la ventana):</p>
             <sami-nav-overflow id="navo" label="Secciones del proyecto" value="resumen"></sami-nav-overflow>
             <sami-nav-overflow id="navo-pill" variant="pill" label="Filtros rápidos" value="todos"></sami-nav-overflow>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-navbar id="navbar" brand="SAMI Analytics" brand-href="#" expand="md" label="Sitio">
@@ -1901,7 +1914,7 @@
           <p class="sami-small sami-text-muted">Si los subenlaces tienen <code>group</code> (o el enlace lleva <code>mega: true</code>), el submenú se abre como panel ancho en columnas, con icono o miniatura. En móvil los grupos se ven en el panel lateral.</p>
           <sami-navbar brand="Norte Industrial" expand="md" items='[{"label":"Inicio","href":"#","current":true},{"label":"Servicios","children":[{"label":"Estructuras metálicas","href":"#","group":"Fabricación","description":"Naves, mezzanines y escaleras","icon":"layers"},{"label":"Calderería","href":"#","group":"Fabricación","description":"Tanques y tolvas","icon":"package"},{"label":"Mantenimiento","href":"#","group":"Servicio en planta","description":"Preventivo y correctivo","icon":"wrench"},{"label":"Montaje","href":"#","group":"Servicio en planta","description":"Grúas y equipos propios","icon":"truck"}]},{"label":"Sectores","mega":true,"children":[{"label":"Minería","href":"#","image":"img/almacen.svg","description":"Plantas concentradoras"},{"label":"Energía","href":"#","image":"img/oficina.svg","description":"Subestaciones"},{"label":"Industria","href":"#","image":"img/tienda.svg","description":"Alimentos y bebidas"},{"label":"Construcción","href":"#","image":"img/equipo.svg","description":"Obras civiles"}]},{"label":"Nosotros","href":"#"}]'>
             <sami-button slot="actions" variant="primary" size="sm" label="Cotizar"></sami-button>
-          </sami-navbar>
+          </sami-navbar>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted">Si los subenlaces tienen <code>group</code> (o el enlace lleva <code>mega: true</code>), el submenú se abre como panel ancho en columnas, con icono o miniatura. En móvil los grupos se ven en el panel lateral.</p>
@@ -2002,7 +2015,7 @@
               <sami-menu-item icon="link" value="enlace">Copiar enlace</sami-menu-item>
             </sami-popover>
           </div>
-          <p class="sami-gallery-panel sami-gallery-menu-out" id="menu-out" aria-live="polite">Elige una opción de cualquier menú.</p>
+          <p class="sami-gallery-panel sami-gallery-menu-out" id="menu-out" aria-live="polite">Elige una opción de cualquier menú.</p>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-app-sidebar id="side-dark" label="Barra lateral oscura" logo-text="SA" workspace="analytics" workspaces='[{"value": "analytics", "label": "SAMI Analytics", "description": "Plan Pro · 12 usuarios"}, {"value": "norte", "label": "Norte Labs", "description": "Plan Growth · 24 usuarios"}, {"value": "delta", "label": "Norte Delta", "description": "Plan Starter · 3 usuarios"}]' workspace-actions='[{"separator": true}, {"label": "Crear espacio", "icon": "plus", "value": "new"}]' footer-avatar="Ana Torres" footer-heading="Ana Torres" footer-description="ana@sami-analytics.example" footer-menu='[{"label": "Mi perfil", "icon": "user", "value": "perfil"}, {"label": "Preferencias", "icon": "settings", "value": "prefs", "hint": "Ctrl+,"}, {"label": "Facturación", "icon": "credit-card", "value": "billing"}, {"separator": true}, {"heading": "Tema"}, {"label": "Claro", "type": "radio", "group": "tema", "value": "light"}, {"label": "Oscuro", "type": "radio", "group": "tema", "value": "dark"}, {"label": "Según el sistema", "type": "radio", "group": "tema", "value": "system", "checked": true}, {"separator": true}, {"label": "Cerrar sesión", "icon": "log-out", "tone": "danger", "value": "logout"}]' width="sm" resizable>
@@ -2077,6 +2090,85 @@
           </sami-code-snippet>
         </section>
 
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-sbcolors">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-sbcolors">Barra lateral: colores</h3>
+          <p class="sami-gallery-panel">Seis colores con <code>variant</code>: <strong>dark</strong> (rail de marca), <strong>light</strong> (superficie), <strong>muted</strong> (gris), <strong>tinted</strong> (tinte del acento), <strong>accent</strong> (color de marca) e <strong>inverse</strong> (negro). Todas siguen el tema claro u oscuro y el <code>sami-nav</code> de dentro toma sus colores. La última usa un color propio con los tokens <code>--sami-sidebar-*</code>.</p>
+          <div class="sami-gallery-sbcolors">
+            <div class="sami-gallery-sbcolor">
+              <sami-app-sidebar variant="dark" collapsible="false" heading="Oscuro" subheading="variant=&quot;dark&quot;" logo-text="NL" label="Barra lateral oscura">
+                <sami-nav data-sbnav label="Navegación de ejemplo"></sami-nav>
+              </sami-app-sidebar>
+            </div>
+            <div class="sami-gallery-sbcolor">
+              <sami-app-sidebar variant="light" collapsible="false" heading="Claro" subheading="variant=&quot;light&quot;" logo-text="NL" label="Barra lateral clara">
+                <sami-nav data-sbnav label="Navegación de ejemplo"></sami-nav>
+              </sami-app-sidebar>
+            </div>
+            <div class="sami-gallery-sbcolor">
+              <sami-app-sidebar variant="muted" collapsible="false" heading="Gris" subheading="variant=&quot;muted&quot;" logo-text="NL" label="Barra lateral gris">
+                <sami-nav data-sbnav indicator="bar" label="Navegación de ejemplo"></sami-nav>
+              </sami-app-sidebar>
+            </div>
+            <div class="sami-gallery-sbcolor">
+              <sami-app-sidebar variant="tinted" collapsible="false" heading="Tinte" subheading="variant=&quot;tinted&quot;" logo-text="NL" label="Barra lateral con tinte">
+                <sami-nav data-sbnav label="Navegación de ejemplo"></sami-nav>
+              </sami-app-sidebar>
+            </div>
+            <div class="sami-gallery-sbcolor">
+              <sami-app-sidebar variant="accent" collapsible="false" heading="Marca" subheading="variant=&quot;accent&quot;" logo-text="NL" label="Barra lateral de marca">
+                <sami-nav data-sbnav label="Navegación de ejemplo"></sami-nav>
+              </sami-app-sidebar>
+            </div>
+            <div class="sami-gallery-sbcolor">
+              <sami-app-sidebar variant="inverse" collapsible="false" heading="Negro" subheading="variant=&quot;inverse&quot;" logo-text="NL" label="Barra lateral negra">
+                <sami-nav data-sbnav indicator="bar" label="Navegación de ejemplo"></sami-nav>
+              </sami-app-sidebar>
+            </div>
+            <div class="sami-gallery-sbcolor sami-gallery-sbcustom">
+              <sami-app-sidebar variant="dark" collapsible="false" heading="Color propio" subheading="--sami-sidebar-*" logo-text="NL" label="Barra lateral con color propio">
+                <sami-nav data-sbnav label="Navegación de ejemplo"></sami-nav>
+              </sami-app-sidebar>
+            </div>
+          </div>
+
+          <h4 class="sami-gallery-sub">Sitio con barra lateral y menú móvil</h4>
+          <p class="sami-gallery-panel">Un sitio de una página hecho solo con SAMI: <code>sami-app-shell breakpoint="1100"</code>, <code>sami-app-sidebar variant="muted"</code>, <code>sami-nav indicator="bar" scrollspy</code> (grupos plegables y la sección visible marcada al desplazarse) y, en móvil, <code>sami-topbar mobile-only menu-label="Menú"</code>, que abre la barra como panel con fondo, cierre con Esc y foco de vuelta al botón.</p>
+          <div class="sami-gallery-site">
+            <iframe class="sami-gallery-site-frame" src="sitio.html" title="Ejemplo de sitio en móvil (390 px)" loading="lazy" width="390" height="640"></iframe>
+            <div class="sami-gallery-stack">
+              <sami-button variant="primary" href="sitio.html" target="_blank" icon-end="external-link">Abrir el sitio de ejemplo</sami-button>
+              <p class="sami-gallery-panel">El marco muestra la vista móvil: pulsa <strong>Menú</strong>. En una ventana de 1100 px o más la barra queda fija a la izquierda y la barra superior desaparece.</p>
+            </div>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-app-sidebar variant="dark" collapsible="false" heading="Oscuro" subheading="variant=&quot;dark&quot;" logo-text="NL" label="Barra lateral oscura">
+                <sami-nav data-sbnav label="Navegación de ejemplo"></sami-nav>
+              </sami-app-sidebar>
+              <sami-app-sidebar variant="light" collapsible="false" heading="Claro" subheading="variant=&quot;light&quot;" logo-text="NL" label="Barra lateral clara">
+                <sami-nav data-sbnav label="Navegación de ejemplo"></sami-nav>
+              </sami-app-sidebar>
+              <sami-app-sidebar variant="muted" collapsible="false" heading="Gris" subheading="variant=&quot;muted&quot;" logo-text="NL" label="Barra lateral gris">
+                <sami-nav data-sbnav indicator="bar" label="Navegación de ejemplo"></sami-nav>
+              </sami-app-sidebar>
+              <sami-app-sidebar variant="tinted" collapsible="false" heading="Tinte" subheading="variant=&quot;tinted&quot;" logo-text="NL" label="Barra lateral con tinte">
+                <sami-nav data-sbnav label="Navegación de ejemplo"></sami-nav>
+              </sami-app-sidebar>
+              <sami-app-sidebar variant="accent" collapsible="false" heading="Marca" subheading="variant=&quot;accent&quot;" logo-text="NL" label="Barra lateral de marca">
+                <sami-nav data-sbnav label="Navegación de ejemplo"></sami-nav>
+              </sami-app-sidebar>
+              <sami-app-sidebar variant="inverse" collapsible="false" heading="Negro" subheading="variant=&quot;inverse&quot;" logo-text="NL" label="Barra lateral negra">
+                <sami-nav data-sbnav indicator="bar" label="Navegación de ejemplo"></sami-nav>
+              </sami-app-sidebar>
+              <sami-app-sidebar variant="dark" collapsible="false" heading="Color propio" subheading="--sami-sidebar-*" logo-text="NL" label="Barra lateral con color propio">
+                <sami-nav data-sbnav label="Navegación de ejemplo"></sami-nav>
+              </sami-app-sidebar>
+              <!-- Sitio con barra lateral y menú móvil -->
+              <sami-button variant="primary" href="sitio.html" target="_blank" icon-end="external-link">Abrir el sitio de ejemplo</sami-button>
+            </script>
+          </sami-code-snippet>
+        </section>
+
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-nav">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-nav">Pestañas, migas de pan y pasos</h3>
           <div class="sami-gallery-stack">
@@ -2089,7 +2181,7 @@
             <sami-tabs id="tabs-pill" variant="pill" label="Periodo">
             </sami-tabs>
             <sami-stepper id="stepper" clickable current="1"></sami-stepper>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-breadcrumbs id="crumbs" max-items="4"></sami-breadcrumbs>
@@ -2136,7 +2228,7 @@
             <div data-tab="seguridad" class="sami-gallery-panel">Contraseña, verificación en dos pasos y sesiones abiertas.</div>
             <div data-tab="avisos" class="sami-gallery-panel">Qué notificaciones recibes por correo y en la app.</div>
             <div data-tab="facturacion" class="sami-gallery-panel">Plan actual, método de pago y facturas.</div>
-          </sami-tabs>
+          </sami-tabs>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-tabs id="tabs-v" orientation="vertical" label="Ajustes de la cuenta">
@@ -2168,7 +2260,7 @@
               <p>Invita a tu equipo o envía un PDF cada lunes. Los permisos se gestionan por espacio de trabajo.</p>
               <p>Los enlaces públicos caducan a los 30 días.</p>
             </div>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-grid sami-grid-cols-3 sami-gap-4">
@@ -2193,7 +2285,7 @@
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-catnav">Navegación por categorías y selector de región</h3>
           <div class="sami-gallery-row sami-mb-4"><sami-locale-picker id="sami-gallery-locale"></sami-locale-picker><sami-locale-picker id="sami-gallery-locale-c" compact></sami-locale-picker></div>
           <sami-category-nav id="sami-gallery-catnav" label="Categorías"></sami-category-nav>
-          <div class="sami-mt-4"><sami-category-nav id="sami-gallery-catnav-tabs" variant="tabs" deselectable label="Categorías en pestañas"></sami-category-nav></div>
+          <div class="sami-mt-4"><sami-category-nav id="sami-gallery-catnav-tabs" variant="tabs" deselectable label="Categorías en pestañas"></sami-category-nav></div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-locale-picker id="sami-gallery-locale"></sami-locale-picker><sami-locale-picker id="sami-gallery-locale-c" compact></sami-locale-picker>
@@ -2209,7 +2301,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-bn">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-bn">Navegación inferior (móvil)</h3>
-          <sami-bottom-nav id="bnav" always active="#/inicio" label="Navegación de la app"></sami-bottom-nav>
+          <sami-bottom-nav id="bnav" always active="#/inicio" label="Navegación de la app"></sami-bottom-nav>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-bottom-nav id="bnav" always active="#/inicio" label="Navegación de la app"></sami-bottom-nav>
@@ -2242,7 +2334,7 @@
             <sami-search-field name="fechas" label="Fechas" icon="calendar" placeholder="Agrega fechas" panel-width="720px"><sami-range-calendar months="2" flexible-options="1,3,7" label="Fechas del viaje"></sami-range-calendar></sami-search-field>
             <sami-search-field name="viajeros" label="Viajeros" icon="users" placeholder="¿Cuántos?" panel-width="340px"><sami-guest-picker></sami-guest-picker></sami-search-field>
           </sami-search-bar>
-          <p id="sami-gallery-sbar-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+          <p id="sami-gallery-sbar-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-search-bar id="sami-gallery-sbar" size="md" label="Buscar viajes">
@@ -2265,7 +2357,7 @@
             <sami-filter-pill id="sami-gallery-fp-type" label="Tipo" icon="layout-grid" actions><sami-facet id="sami-gallery-facet-in" heading="Tipo" collapsible="false"></sami-facet></sami-filter-pill>
             <sami-filter-pill id="sami-gallery-fp-free" label="Cancelación gratis" icon="calendar-check" toggle></sami-filter-pill>
           </div>
-          <div class="sami-mt-4" style="max-width: 320px"><sami-facet id="sami-gallery-facet" heading="Servicios" icon="check" limit="4"></sami-facet></div>
+          <div class="sami-mt-4" style="max-width: 320px"><sami-facet id="sami-gallery-facet" heading="Servicios" icon="check" limit="4"></sami-facet></div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-filter-pill id="sami-gallery-fp-price" label="Precio" icon="wallet" actions panel-width="320px"><sami-range id="sami-gallery-fp-range" label="Rango de precio" dual min="0" max="500" step="10" value="[0, 500]" value-format="currency" currency="PEN"></sami-range></sami-filter-pill>
@@ -2307,7 +2399,7 @@
               <sami-button slot="actions" size="sm" variant="secondary" label="Ampliar plan"></sami-button>
             </sami-alert>
             <sami-alert tone="danger" heading="No se pudo sincronizar">Norte Labs rechazó la conexión. Reintenta en unos minutos.</sami-alert>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-alert tone="info" heading="Nueva versión del informe">Los datos de febrero se recalcularon con la tarifa corregida.</sami-alert>
@@ -2328,7 +2420,7 @@
             <sami-banner tone="warning" heading="Tu certificado vence en 5 días" message="Renuévalo para seguir emitiendo comprobantes." action-label="Renovar"></sami-banner>
             <sami-banner tone="danger" variant="solid" message="No se pudo sincronizar. Reintentaremos en 1 minuto." dismissible></sami-banner>
             <sami-banner tone="accent" variant="solid" icon="sparkles" heading="Nuevo" message="Arma tu viaje día a día con Mi viaje." action-label="Probar"></sami-banner>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-banner tone="info" heading="Mantenimiento programado" message="El domingo de 02:00 a 04:00 algunas funciones no estarán disponibles." action-label="Ver detalle" dismissible></sami-banner>
@@ -2351,7 +2443,7 @@
           <p id="sami-gallery-ad-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
           <sami-alert-dialog id="sami-gallery-ad-ok-d" tone="success" heading="Pedido enviado" message="Te avisaremos cuando salga del almacén." auto-close="4000"></sami-alert-dialog>
           <sami-alert-dialog id="sami-gallery-ad-ask-d" tone="question" heading="¿Enviar la factura al cliente?" message="Se enviará F001-00004821 por correo." confirm-label="Enviar" cancel-label="No enviar"></sami-alert-dialog>
-          <sami-alert-dialog id="sami-gallery-ad-del-d" tone="danger" heading="¿Eliminar el proyecto?" message="Se borrarán 48 tareas. No se puede deshacer." confirm-label="Eliminar" cancel-label="Cancelar" confirm-text="ELIMINAR"></sami-alert-dialog>
+          <sami-alert-dialog id="sami-gallery-ad-del-d" tone="danger" heading="¿Eliminar el proyecto?" message="Se borrarán 48 tareas. No se puede deshacer." confirm-label="Eliminar" cancel-label="Cancelar" confirm-text="ELIMINAR"></sami-alert-dialog>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Icono grande por tono; <code>show()</code> devuelve una promesa con la respuesta.</p>
@@ -2376,7 +2468,7 @@
             <sami-button id="sami-gallery-tour-steps" variant="ghost" icon="compass" label="Recorrido de 3 pasos"></sami-button>
           </div>
           <sami-tour id="sami-gallery-tour-a"></sami-tour>
-          <sami-tour id="sami-gallery-tour-b" variant="surface" spotlight></sami-tour>
+          <sami-tour id="sami-gallery-tour-b" variant="surface" spotlight></sami-tour>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Popover navegable con flecha, imagen y acciones (← → y Esc).</p>
@@ -2416,7 +2508,7 @@
             <sami-button id="m-persist" variant="secondary" label="Con cambios sin guardar"></sami-button>
             <sami-button id="m-confirm" variant="danger" icon="trash" label="Eliminar proyecto"></sami-button>
             <sami-button id="m-alert" variant="ghost" icon="info" label="Aviso"></sami-button>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-button id="m-sm" variant="secondary" label="Pequeño"></sami-button>
@@ -2442,7 +2534,7 @@
             <sami-button id="open-drawer" variant="primary" label="Abrir filtros" icon="filter"></sami-button>
             <sami-button id="open-sheet" variant="secondary" label="Hoja inferior" icon="sliders"></sami-button>
             <sami-button id="open-full" variant="secondary" label="Modal completo" icon="maximize"></sami-button>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-tooltip text="Descarga los datos visibles en CSV">
@@ -2472,7 +2564,7 @@
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-table">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-table">Tabla de datos</h3>
           <p class="sami-small sami-text-muted sami-mb-3">Arrastra el borde de una cabecera; doble clic la ajusta al contenido. «Columnas» oculta o muestra columnas y todo se recuerda al volver.</p>
-          <sami-data-table id="table" striped bordered selectable resizable column-toggle persist-key="demo-clientes" caption="Clientes" page-size="5" density="compact"></sami-data-table>
+          <sami-data-table id="table" striped bordered selectable resizable column-toggle persist-key="demo-clientes" caption="Clientes" page-size="5" density="compact"></sami-data-table>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Arrastra el borde de una cabecera; doble clic la ajusta al contenido. «Columnas» oculta o muestra columnas y todo se recuerda al volver.</p>
@@ -2503,7 +2595,7 @@
           <div class="sami-gallery-cols">
             <sami-data-table id="table-edit" caption="Precios por proveedor" searchable="false" page-size="0" density="compact"></sami-data-table>
             <sami-data-table id="table-inf" caption="Pedidos" infinite page-size="8" density="compact" search-placeholder="Buscar pedido"></sami-data-table>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Pulsa una celda con lápiz (o Enter / F2 con el foco en ella), cambia el valor y pulsa Enter; Esc cancela. La segunda tabla añade filas al llegar al final.</p>
@@ -2542,7 +2634,7 @@
           <div class="sami-gallery-stack">
             <sami-list-group id="lg-action" mode="action" label="Bandeja" value="l1"></sami-list-group>
             <sami-list-group id="lg-single" mode="single" label="Plan" show-label value="pro"></sami-list-group>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-list-group id="lg-action" mode="action" label="Bandeja" value="l1"></sami-list-group>
@@ -2565,7 +2657,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-tree">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-tree">Árbol</h3>
-          <sami-tree id="tree" label="Documentos" variant="files" filterable filter-placeholder="Buscar archivos…" checkable></sami-tree>
+          <sami-tree id="tree" label="Documentos" variant="files" filterable filter-placeholder="Buscar archivos…" checkable></sami-tree>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-tree id="tree" label="Documentos" variant="files" filterable filter-placeholder="Buscar archivos…" checkable></sami-tree>
@@ -2600,7 +2692,7 @@
           <div class="sami-gallery-cols">
             <sami-sortable id="sort-a" group="tareas" label="Pendientes" empty-text="Suelta tareas aquí"></sami-sortable>
             <sami-sortable id="sort-b" group="tareas" label="Hechas" empty-text="Suelta tareas aquí"></sami-sortable>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-sortable id="sort-a" group="tareas" label="Pendientes" empty-text="Suelta tareas aquí"></sami-sortable>
@@ -2629,7 +2721,7 @@
             <sami-accordion-item heading="Exportación a Excel" disabled>
               Disponible en el plan Empresa.
             </sami-accordion-item>
-          </sami-accordion>
+          </sami-accordion>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-accordion bordered>
@@ -2649,7 +2741,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-time">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-time">Línea de actividad</h3>
-          <sami-timeline id="timeline"></sami-timeline>
+          <sami-timeline id="timeline"></sami-timeline>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-timeline id="timeline"></sami-timeline>
@@ -2667,7 +2759,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-curr">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-curr">Temario</h3>
-          <sami-curriculum id="sami-gallery-curr" heading="Contenido del curso" current="l3" show-summary></sami-curriculum>
+          <sami-curriculum id="sami-gallery-curr" heading="Contenido del curso" current="l3" show-summary></sami-curriculum>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-curriculum id="sami-gallery-curr" heading="Contenido del curso" current="l3" show-summary></sami-curriculum>
@@ -2691,7 +2783,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-itin">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-itin">Itinerario</h3>
-          <sami-itinerary id="sami-gallery-itin" heading="Mi itinerario" dates="14 – 16 ene 2027"></sami-itinerary>
+          <sami-itinerary id="sami-gallery-itin" heading="Mi itinerario" dates="14 – 16 ene 2027"></sami-itinerary>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-itinerary id="sami-gallery-itin" heading="Mi itinerario" dates="14 – 16 ene 2027"></sami-itinerary>
@@ -2708,7 +2800,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-amen">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-amen">Lista de servicios</h3>
-          <sami-amenities id="sami-gallery-amen" limit="6"></sami-amenities>
+          <sami-amenities id="sami-gallery-amen" limit="6"></sami-amenities>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-amenities id="sami-gallery-amen" limit="6"></sami-amenities>
@@ -2743,7 +2835,7 @@
             <sami-chart id="ch-heat" type="heatmap" label="Tickets por día y hora" height="220" show-values></sami-chart>
             <sami-chart id="ch-polar" type="polar" label="Pedidos por canal" height="240"></sami-chart>
             <sami-chart id="ch-combo" type="bar" label="Ingresos, gastos y margen" value-format="currency" height="260"></sami-chart>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-chart id="ch-pie" type="pie" label="Visitas por canal" height="220"></sami-chart>
@@ -2792,7 +2884,7 @@
             <sami-review-score score="4.7" scale="5" size="sm"></sami-review-score>
             <sami-favorite-button label="Guardar en favoritos" show-label></sami-favorite-button>
           </div>
-          <sami-rating-breakdown average="4.8" distribution="[243, 47, 12, 6, 4]" id="sami-gallery-rbd"></sami-rating-breakdown>
+          <sami-rating-breakdown average="4.8" distribution="[243, 47, 12, 6, 4]" id="sami-gallery-rbd"></sami-rating-breakdown>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-review-score score="9.6" scale="10" reviews="312"></sami-review-score>
@@ -2943,7 +3035,7 @@
                 <sami-button size="sm" variant="ghost" label="Ver ejemplo"></sami-button>
               </div>
             </div>
-          </article>
+          </article>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-grid sami-grid-fit sami-gap-5" style="--sami-min: 260px">
@@ -3078,7 +3170,7 @@
             <sami-feature-card number="01" heading="Estructuras metálicas" description="Diseño, fabricación y montaje." items='["Planos de taller","Montaje en obra"]' href="#"></sami-feature-card>
             <sami-feature-card icon="scale" badge="Popular" heading="Conciliación" description="Acuerdos con validez legal, sin juicio." href="#" link-label="Ver costos"></sami-feature-card>
             <sami-feature-card image="img/oficina.svg" variant="filled" heading="Consultoría" description="Arquitectura y auditoría de accesibilidad."></sami-feature-card>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-feature-card number="01" heading="Estructuras metálicas" description="Diseño, fabricación y montaje." items='["Planos de taller","Montaje en obra"]' href="#"></sami-feature-card>
@@ -3094,7 +3186,7 @@
             <sami-post-card heading="Formularios accesibles con pattern" href="#" image="img/cursos/programacion.svg" category="Frontend" date="2026-03-14" read-time="6" excerpt="Validación con expresiones regulares, mensajes claros y foco en el primer error." tags='["Accesibilidad","Formularios"]'></sami-post-card>
             <sami-post-card heading="Microfrontends que comparten idioma y tema" href="#" image="img/cursos/datos.svg" category="Arquitectura" date="2026-02-02" read-time="8" excerpt="Un bus de eventos, un solo SAMI y atributos en html para coordinar varias apps." author="Norte Labs"></sami-post-card>
           </div>
-          <sami-post-card layout="horizontal" heading="Guía rápida de tokens" href="#" image="img/cursos/diseno.svg" category="Diseño" date="2026-01-20" read-time="4" excerpt="Colores, bordes y tipografía desde un solo lugar."></sami-post-card>
+          <sami-post-card layout="horizontal" heading="Guía rápida de tokens" href="#" image="img/cursos/diseno.svg" category="Diseño" date="2026-01-20" read-time="4" excerpt="Colores, bordes y tipografía desde un solo lugar."></sami-post-card>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-post-card heading="Formularios accesibles con pattern" href="#" image="img/cursos/programacion.svg" category="Frontend" date="2026-03-14" read-time="6" excerpt="Validación con expresiones regulares, mensajes claros y foco en el primer error." tags='["Accesibilidad","Formularios"]'></sami-post-card>
@@ -3112,7 +3204,7 @@
             <sami-product-card id="sami-gallery-prod-deal" heading="Pizza familiar + gaseosa" description="Masa delgada, 8 porciones." image="img/comida/pizza.svg" price="39.9" old-price="62" currency="PEN" merchant="Horno Norte" sold-count="1240" action="button" action-label="Comprar"></sami-product-card>
             <sami-product-card heading="Suspiro de la casa" description="Manjar y merengue al oporto." image="img/comida/postre.svg" price="12" currency="PEN" sold-out action="button" action-label="Agregar"></sami-product-card>
           </div>
-          <div class="sami-mt-4"><sami-product-card layout="horizontal" heading="Ceviche clásico" description="Pescado del día con leche de tigre, camote y choclo." image="img/comida/ceviche.svg" price="36" currency="PEN" rating="4.9" rating-count="640" tags='["Picante opcional"]' action="stepper" quantity="1"></sami-product-card></div>
+          <div class="sami-mt-4"><sami-product-card layout="horizontal" heading="Ceviche clásico" description="Pescado del día con leche de tigre, camote y choclo." image="img/comida/ceviche.svg" price="36" currency="PEN" rating="4.9" rating-count="640" tags='["Picante opcional"]' action="stepper" quantity="1"></sami-product-card></div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-store-card heading="Sabores del Norte" href="#sami-gallery-title-store" image="img/comida/lomo.svg" cuisine="Criolla · Parrillas" rating="4.8" rating-count="2140" delivery-time="25-35" delivery-fee="0" min-order="20" distance="1.2" promo="20 % en tu primer pedido" currency="PEN"></sami-store-card>
@@ -3136,7 +3228,7 @@
           </div>
           <div class="sami-mt-4"><sami-listing-card id="sami-gallery-lc-4" layout="horizontal" heading="Casa Bahía Serena" href="#sami-gallery-title-lcard" eyebrow="Servicio reservable" eyebrow-icon="bed" location="Paracas, Perú" badge="Reservable" image-tag="Alojamiento" rating="4.5" reviews="76" price="260" price-from price-unit="por noche" currency="PEN">
             <div slot="actions" class="sami-gallery-row"><sami-button size="sm" variant="ghost" icon="plus" label="Mi viaje"></sami-button><sami-button size="sm" variant="primary" label="Reservar"></sami-button></div>
-          </sami-listing-card></div>
+          </sami-listing-card></div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-listing-card id="sami-gallery-lc-1" heading="Hostal Sol de Piedra" href="#sami-gallery-title-lcard" eyebrow="Servicio reservable" eyebrow-icon="bed" location="Cusco, Perú" badge="Reservable" badge-icon="calendar-check" image-tag="Alojamiento" rating="4.8" reviews="312" price="180" price-from price-unit="por noche" price-note="Importe ilustrativo" currency="PEN"></sami-listing-card>
@@ -3159,7 +3251,7 @@
             <sami-course-card heading="Diseño de interfaces accesibles" href="#sami-gallery-title-course" image="img/cursos/diseno.svg" provider="Norte Academia" instructor="Lucía Paredes" rating="4.8" reviews="2310" level="intermediate" duration="6 h 20 min" lessons="32" skills='["Figma","Accesibilidad"]' certificate price="49" old-price="89" currency="USD" badge="Más vendido"></sami-course-card>
             <sami-course-card heading="Análisis de datos con hojas de cálculo" href="#sami-gallery-title-course" image="img/cursos/datos.svg" provider="Norte Academia" instructor="Mateo Quispe" rating="4.7" reviews="1840" level="beginner" duration="4 h 45 min" lessons="26" certificate price="0" currency="USD"></sami-course-card>
           </div>
-          <div class="sami-mt-4"><sami-course-card layout="horizontal" heading="Programación web desde cero" href="#sami-gallery-title-course" image="img/cursos/programacion.svg" provider="Norte Academia" instructor="Valeria Soto" rating="4.9" reviews="5120" level="beginner" duration="12 h" lessons="64" certificate progress="40"></sami-course-card></div>
+          <div class="sami-mt-4"><sami-course-card layout="horizontal" heading="Programación web desde cero" href="#sami-gallery-title-course" image="img/cursos/programacion.svg" provider="Norte Academia" instructor="Valeria Soto" rating="4.9" reviews="5120" level="beginner" duration="12 h" lessons="64" certificate progress="40"></sami-course-card></div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-course-card heading="Diseño de interfaces accesibles" href="#sami-gallery-title-course" image="img/cursos/diseno.svg" provider="Norte Academia" instructor="Lucía Paredes" rating="4.8" reviews="2310" level="intermediate" duration="6 h 20 min" lessons="32" skills='["Figma","Accesibilidad"]' certificate price="49" old-price="89" currency="USD" badge="Más vendido"></sami-course-card>
@@ -3176,7 +3268,7 @@
             <sami-video-card heading="Cómo leer un tablero de datos" href="#sami-gallery-title-vcard" thumbnail="img/cursos/datos.svg" channel="Norte Academia" views="52100" duration="1310" progress="35"></sami-video-card>
             <sami-video-card heading="En vivo: feria gastronómica" href="#sami-gallery-title-vcard" thumbnail="img/eventos/feria.svg" channel="Norte TV" views="3200" live></sami-video-card>
           </div>
-          <div class="sami-mt-4" style="max-width: 420px"><sami-video-card layout="horizontal" heading="Concierto completo: Orquesta Juvenil" href="#sami-gallery-title-vcard" thumbnail="img/eventos/concierto.svg" channel="Norte Tickets" verified views="1300000" duration="5420"></sami-video-card></div>
+          <div class="sami-mt-4" style="max-width: 420px"><sami-video-card layout="horizontal" heading="Concierto completo: Orquesta Juvenil" href="#sami-gallery-title-vcard" thumbnail="img/eventos/concierto.svg" channel="Norte Tickets" verified views="1300000" duration="5420"></sami-video-card></div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-video-card id="sami-gallery-vc-1" heading="Ceviche en 10 minutos" href="#sami-gallery-title-vcard" thumbnail="img/comida/ceviche.svg" channel="Cocina Norte" verified views="184000" duration="642"></sami-video-card>
@@ -3196,7 +3288,7 @@
             <sami-event-card id="sami-gallery-ev-1" heading="Festival Norte de Verano" href="#sami-gallery-title-event" image="img/eventos/festival.svg" more-dates="1" venue="Explanada Sur" city="Lima" category="Música" price-from="120" currency="PEN" status="few"></sami-event-card>
             <sami-event-card id="sami-gallery-ev-2" heading="Final del torneo de clubes" href="#sami-gallery-title-event" image="img/eventos/futbol.svg" venue="Estadio Norte" city="Trujillo" category="Deportes" price-from="35" currency="PEN" status="soldout"></sami-event-card>
           </div>
-          <div class="sami-mt-4"><sami-ticket id="sami-gallery-ticket" heading="Orquesta Sinfónica Juvenil" venue="Gran Teatro Norte, Lima" zone="Platea" row="C" seat="7" gate="Puerta 3" holder="Ana Pérez" kind="Adulto" code="NT-9QX2-0710" image="img/eventos/concierto.svg"></sami-ticket></div>
+          <div class="sami-mt-4"><sami-ticket id="sami-gallery-ticket" heading="Orquesta Sinfónica Juvenil" venue="Gran Teatro Norte, Lima" zone="Platea" row="C" seat="7" gate="Puerta 3" holder="Ana Pérez" kind="Adulto" code="NT-9QX2-0710" image="img/eventos/concierto.svg"></sami-ticket></div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-event-card id="sami-gallery-ev-1" heading="Festival Norte de Verano" href="#sami-gallery-title-event" image="img/eventos/festival.svg" more-dates="1" venue="Explanada Sur" city="Lima" category="Música" price-from="120" currency="PEN" status="few"></sami-event-card>
@@ -3217,7 +3309,7 @@
           <div class="sami-gallery-stack sami-mt-4">
             <sami-share variant="buttons" url="https://norte.example/r/demo" text="Mira esta ficha en Norte Casa"></sami-share>
             <div class="sami-gallery-row"><sami-share variant="popover" url="https://norte.example/r/demo"></sami-share><sami-share variant="popover" icon-only url="https://norte.example/r/demo"></sami-share></div>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-contact-card name="Inmobiliaria Norte Casa" role="Agente: Rosa Villanueva" verified response-time="Responde en menos de 1 hora" hours="Lun a sáb, 9:00 a 19:00" phone="+51 900 000 315" mask-phone whatsapp="+51900000315" email="ventas@norte.example" action-label="Solicitar visita" action-icon="calendar"></sami-contact-card>
@@ -3236,7 +3328,7 @@
               <sami-toggle-button size="sm" id="sami-gallery-pcard-freeze" icon="lock" label="Congelar" label-pressed="Congelada"></sami-toggle-button>
               <sami-select size="sm" id="sami-gallery-pcard-theme" label="Tema" label-position="inline" value="blue" options='[{"value":"blue","label":"Azul"},{"value":"dark","label":"Oscuro"},{"value":"green","label":"Verde"},{"value":"violet","label":"Violeta"}]'></sami-select>
             </div>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-payment-card id="sami-gallery-pcard" brand="visa" last4="4242" holder="ANA TORRES" expiry="08/28" bank="Banco Andino" cvc="123"></sami-payment-card>
@@ -3271,7 +3363,7 @@
             <figure class="sami-gallery-slide"><img src="img/evento.svg" alt="" /><figcaption><strong>Encuentro anual</strong><span>Inscripciones abiertas hasta el 20.</span></figcaption></figure>
             <figure class="sami-gallery-slide"><img src="img/producto.svg" alt="" /><figcaption><strong>Informes programados</strong><span>Envía PDF cada lunes a tu equipo.</span></figcaption></figure>
             <figure class="sami-gallery-slide"><img src="img/almacen.svg" alt="" /><figcaption><strong>Inventario en vivo</strong><span>Stock sincronizado cada 5 minutos.</span></figcaption></figure>
-          </sami-carousel>
+          </sami-carousel>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-carousel label="Novedades" per-view="3" per-view-mobile="1" peek="56" autoplay="6000">
@@ -3296,7 +3388,7 @@
               <p class="sami-eyebrow sami-mb-3">Álbum compacto (máx. 4)</p>
               <sami-lightbox id="lightbox-album" label="Álbum del evento" ratio="square" columns="2" max="4"></sami-lightbox>
             </div>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-row sami-g-5">
@@ -3336,7 +3428,7 @@
               <sami-media-player id="sami-gallery-audio" kind="audio" heading="Mañana tranquila" description="Colectivo Norte · Demo SAMI" has-previous has-next></sami-media-player>
               <p class="sami-small sami-text-muted sami-mt-3">El audio se sintetiza en el navegador. Con el foco en el reproductor: espacio, flechas para avanzar 5 s y M para silenciar.</p>
             </div>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-row sami-g-5">
@@ -3361,7 +3453,7 @@
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-compare">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-compare">Comparador antes y después</h3>
           <sami-compare-slider id="sami-gallery-compare" before-src="img/tienda.svg" before-alt="Escaparate, foto original" after-alt="Escaparate, foto retocada" before-label="Original" after-label="Retocada" ratio="3 / 2" label="Comparar la foto original con la retocada"></sami-compare-slider>
-          <p class="sami-small sami-text-muted sami-mt-3">Arrastra el divisor o usa las flechas con el foco en él.</p>
+          <p class="sami-small sami-text-muted sami-mt-3">Arrastra el divisor o usa las flechas con el foco en él.</p>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-compare-slider id="sami-gallery-compare" before-src="img/tienda.svg" before-alt="Escaparate, foto original" after-alt="Escaparate, foto retocada" before-label="Original" after-label="Retocada" ratio="3 / 2" label="Comparar la foto original con la retocada"></sami-compare-slider>
@@ -3388,7 +3480,7 @@
               <p class="sami-eyebrow sami-mb-3">Zoom de producto</p>
               <sami-image-zoom id="sami-gallery-zoom" label="Fotos del producto" ratio="3 / 2"></sami-image-zoom>
             </div>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-row sami-g-5">
@@ -3480,7 +3572,7 @@
                 </div>
               </article>
             </div>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Arrastra para mover, Ctrl + rueda o pellizca para acercar. Con el foco en el mapa: flechas, + y −. Pulsa una ruta o una zona para ver su medida. Teselas © OpenStreetMap; trazados aproximados.</p>
@@ -3553,7 +3645,7 @@
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-seats">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-seats">Mapa de asientos</h3>
-          <sami-seat-map id="sami-gallery-seats" currency="PEN" max="4" label="Mapa de asientos de la sala"></sami-seat-map>
+          <sami-seat-map id="sami-gallery-seats" currency="PEN" max="4" label="Mapa de asientos de la sala"></sami-seat-map>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-seat-map id="sami-gallery-seats" currency="PEN" max="4" label="Mapa de asientos de la sala"></sami-seat-map>
@@ -3573,7 +3665,7 @@
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-popt">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-popt">Opciones de producto</h3>
           <sami-product-options id="sami-gallery-popt" base-price="59.9" currency="PEN" show-notes submit-label="Agregar"></sami-product-options>
-          <p id="sami-gallery-popt-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
+          <p id="sami-gallery-popt-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-product-options id="sami-gallery-popt" base-price="59.9" currency="PEN" show-notes submit-label="Agregar"></sami-product-options>
@@ -3584,7 +3676,7 @@
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-cart">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-cart">Carrito</h3>
           <sami-cart id="sami-gallery-cart" merchant="Sabores del Norte" currency="PEN" delivery-fee="4.9" free-delivery-from="80" service-fee="1.5" min-order="20" promo></sami-cart>
-          <p class="sami-small sami-text-muted sami-mt-2">Prueba el cupón <code>NORTE20</code>.</p>
+          <p class="sami-small sami-text-muted sami-mt-2">Prueba el cupón <code>NORTE20</code>.</p>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-cart id="sami-gallery-cart" merchant="Sabores del Norte" currency="PEN" delivery-fee="4.9" free-delivery-from="80" service-fee="1.5" min-order="20" promo></sami-cart>
@@ -3595,7 +3687,7 @@
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-pricing">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-pricing">Planes y precios</h3>
-          <sami-pricing id="sami-gallery-pricing" currency="USD" annual-note="Ahorra 37 %"></sami-pricing>
+          <sami-pricing id="sami-gallery-pricing" currency="USD" annual-note="Ahorra 37 %"></sami-pricing>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-pricing id="sami-gallery-pricing" currency="USD" annual-note="Ahorra 37 %"></sami-pricing>
@@ -3613,7 +3705,7 @@
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-price">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-price">Desglose de precio y huéspedes</h3>
           <sami-price-breakdown id="sami-gallery-pbd" currency="PEN" heading="Detalle del precio"></sami-price-breakdown>
-          <div class="sami-mt-4"><sami-guest-picker id="sami-gallery-guests" note="Las mascotas de asistencia no cuentan como huéspedes."></sami-guest-picker></div>
+          <div class="sami-mt-4"><sami-guest-picker id="sami-gallery-guests" note="Las mascotas de asistencia no cuentan como huéspedes."></sami-guest-picker></div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-price-breakdown id="sami-gallery-pbd" currency="PEN" heading="Detalle del precio"></sami-price-breakdown>
@@ -3638,7 +3730,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-tsel">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-tsel">Selector de entradas</h3>
-          <sami-ticket-selector id="sami-gallery-tsel" currency="PEN" max-total="10" heading="Entradas"></sami-ticket-selector>
+          <sami-ticket-selector id="sami-gallery-tsel" currency="PEN" max-total="10" heading="Entradas"></sami-ticket-selector>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-ticket-selector id="sami-gallery-tsel" currency="PEN" max-total="10" heading="Entradas"></sami-ticket-selector>
@@ -3656,7 +3748,7 @@
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-track">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-track">Seguimiento del pedido</h3>
           <sami-order-tracker id="sami-gallery-track" heading="Pedido N-48210" current="onTheWay" eta="20:45" courier='{"name":"Carlos Mendoza","vehicle":"Moto","plate":"NX-1234","rating":4.9,"phone":"+51900000456"}'></sami-order-tracker>
-          <div class="sami-gallery-row sami-mt-3"><sami-button id="sami-gallery-track-next" size="sm" icon="arrow-right" label="Siguiente estado"></sami-button></div>
+          <div class="sami-gallery-row sami-mt-3"><sami-button id="sami-gallery-track-next" size="sm" icon="arrow-right" label="Siguiente estado"></sami-button></div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-order-tracker id="sami-gallery-track" heading="Pedido N-48210" current="onTheWay" eta="20:45" courier='{"name":"Carlos Mendoza","vehicle":"Moto","plate":"NX-1234","rating":4.9,"phone":"+51900000456"}'></sami-order-tracker>
@@ -3670,7 +3762,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-fx">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-fx">Conversor de moneda</h3>
-          <sami-currency-converter id="sami-gallery-fx" base="USD" quote="PEN" buy="3.712" sell="3.738" bank-buy="3.66" bank-sell="3.81" amount="1000" refresh="300" coupon action-label="Iniciar operación"></sami-currency-converter>
+          <sami-currency-converter id="sami-gallery-fx" base="USD" quote="PEN" buy="3.712" sell="3.738" bank-buy="3.66" bank-sell="3.81" amount="1000" refresh="300" coupon action-label="Iniciar operación"></sami-currency-converter>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-currency-converter id="sami-gallery-fx" base="USD" quote="PEN" buy="3.712" sell="3.738" bank-buy="3.66" bank-sell="3.81" amount="1000" refresh="300" coupon action-label="Iniciar operación"></sami-currency-converter>
@@ -3696,7 +3788,7 @@
             <sami-qr-code value="https://nortelabs.example/pagar?ref=NL-2048" size="140" label="QR para pagar el pedido NL-2048"></sami-qr-code>
             <sami-qr-code value="20999000123" size="140" level="H" margin="2" show-value label="QR con el RUC 20999000123"></sami-qr-code>
           </div>
-          <p class="sami-small sami-text-muted sami-mt-3">Se genera en el navegador, sin servicios externos.</p>
+          <p class="sami-small sami-text-muted sami-mt-3">Se genera en el navegador, sin servicios externos.</p>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-qr-code value="https://nortelabs.example/pagar?ref=NL-2048" size="140" label="QR para pagar el pedido NL-2048"></sami-qr-code>
@@ -3712,7 +3804,7 @@
           <div class="sami-gallery-row">
             <sami-export-button id="sami-gallery-export" formats="xlsx,csv,pdf,docx,md" heading="Ventas por canal" filename="ventas-por-canal" currency="PEN" totals label="Exportar"></sami-export-button>
             <sami-export-button id="sami-gallery-export-icon" formats="xlsx,csv" heading="Ventas por canal" filename="ventas-por-canal" currency="PEN" icon-only variant="ghost"></sami-export-button>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Un botón, varios formatos. Con <code>target</code> exporta lo que muestra una tabla (filtros incluidos).</p>
@@ -3728,7 +3820,7 @@
             <sami-segmented id="sami-gallery-inv-format" size="sm" label="Formato del comprobante"></sami-segmented>
             <sami-switch id="sami-gallery-inv-void" label="Anulado"></sami-switch>
           </div>
-          <div class="sami-panel sami-p-6"><sami-invoice id="sami-gallery-invoice" document-title="Factura electrónica" number="F001-00000128"></sami-invoice></div>
+          <div class="sami-panel sami-p-6"><sami-invoice id="sami-gallery-invoice" document-title="Factura electrónica" number="F001-00000128"></sami-invoice></div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-segmented id="sami-gallery-inv-format" size="sm" label="Formato del comprobante"></sami-segmented>
@@ -3743,7 +3835,7 @@
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-fconv">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-fconv">Convertidor de archivos</h3>
-          <sami-file-converter heading="Convierte tus archivos" description="PDF, imágenes, Word, Excel, CSV, JSON, Markdown y más. Los archivos no salen del navegador."></sami-file-converter>
+          <sami-file-converter heading="Convierte tus archivos" description="PDF, imágenes, Word, Excel, CSV, JSON, Markdown y más. Los archivos no salen del navegador."></sami-file-converter>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-file-converter heading="Convierte tus archivos" description="PDF, imágenes, Word, Excel, CSV, JSON, Markdown y más. Los archivos no salen del navegador."></sami-file-converter>
@@ -3762,7 +3854,7 @@
         <div class="sami-gallery-grid">
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-kanban">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-kanban">Kanban</h3>
-          <sami-kanban id="kanban" label="Embudo de ventas" addable></sami-kanban>
+          <sami-kanban id="kanban" label="Embudo de ventas" addable></sami-kanban>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-kanban id="kanban" label="Embudo de ventas" addable></sami-kanban>
@@ -3790,7 +3882,7 @@
 
       <section class="sami-gallery-card sami-gallery-chat-card" aria-labelledby="sami-gallery-title-chat">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-chat">Chat</h3>
-          <sami-chat id="chat" heading="Lucía Ramos" subheading="En línea" status="online" me="Ana Torres" height="300px"></sami-chat>
+          <sami-chat id="chat" heading="Lucía Ramos" subheading="En línea" status="online" me="Ana Torres" height="300px"></sami-chat>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-chat id="chat" heading="Lucía Ramos" subheading="En línea" status="online" me="Ana Torres" height="300px"></sami-chat>
@@ -3808,7 +3900,7 @@
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-cmt">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-cmt">Comentarios</h3>
-          <sami-comments id="sami-gallery-cmt" heading="Comentarios" count="318"></sami-comments>
+          <sami-comments id="sami-gallery-cmt" heading="Comentarios" count="318"></sami-comments>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-comments id="sami-gallery-cmt" heading="Comentarios" count="318"></sami-comments>
@@ -3819,7 +3911,7 @@
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-wb">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-wb">Pizarra</h3>
           <p class="sami-small sami-text-muted sami-mb-3">10 figuras, conectores que siguen a las figuras, marcos, notas, imágenes, resaltador y puntero láser; plantillas, guías al mover, agrupar, bloquear, minimapa y exportar a PNG, SVG o JSON. Pulsa <kbd>?</kbd> para ver los atajos.</p>
-          <sami-whiteboard id="sami-gallery-wb" height="420px" label="Pizarra de ejemplo"></sami-whiteboard>
+          <sami-whiteboard id="sami-gallery-wb" height="420px" label="Pizarra de ejemplo"></sami-whiteboard>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">10 figuras, conectores que siguen a las figuras, marcos, notas, imágenes, resaltador y puntero láser; plantillas, guías al mover, agrupar, bloquear, minimapa y exportar a PNG, SVG o JSON. Pulsa <kbd>?</kbd> para ver los atajos.</p>
@@ -3844,7 +3936,7 @@
             <sami-calculator id="sami-gallery-calc" heading="Calculadora"></sami-calculator>
             <sami-calculator id="sami-gallery-calc-rnd" heading="Teclado aleatorio" shuffle="press"></sami-calculator>
           </div>
-          <p class="sami-gallery-menu-out sami-text-muted" aria-live="polite"><span>Último cálculo</span>: <span id="sami-gallery-calc-out">—</span></p>
+          <p class="sami-gallery-menu-out sami-text-muted" aria-live="polite"><span>Último cálculo</span>: <span id="sami-gallery-calc-out">—</span></p>
         <sami-code-snippet class="sami-gallery-code" collapsible>
           <script type="text/plain" data-language="html">
             <p class="sami-small sami-text-muted sami-mb-3">Normal y con teclado aleatorio. En la segunda, los números cambian de lugar tras cada pulsación: quien mira la pantalla no puede deducir qué se escribió. Funciona con ratón, táctil y teclado.</p>
@@ -3858,6 +3950,47 @@
         </sami-code-snippet>
       </section>
 
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-pin">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-pin">Teclado de clave (PIN) y teclado en pantalla</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Como en la banca en línea: con los números en orden o mezclados. Con <code>shuffle="load"</code> se mezclan al abrir y con <code>shuffle="press"</code> tras cada pulsación, así nadie puede deducir la clave mirando dónde se toca. La clave nunca queda en el HTML: se recibe en <code>samiComplete</code>.</p>
+          <div class="sami-gallery-keys">
+            <sami-pin-pad id="sami-gallery-pin" heading="Clave de internet" description="6 dígitos, en orden" length="6"></sami-pin-pad>
+            <sami-pin-pad id="sami-gallery-pin-rnd" heading="Clave de la tarjeta" description="Los números cambian de lugar tras cada dígito" length="4" shuffle="press" auto-submit="false" revealable></sami-pin-pad>
+          </div>
+          <p class="sami-gallery-menu-out sami-text-muted" aria-live="polite" id="sami-gallery-pin-out">Escribe una clave de prueba (la de la tarjeta es 2580).</p>
+
+          <h4 class="sami-gallery-sub">Teclado en pantalla: números y texto</h4>
+          <div class="sami-gallery-keys">
+            <div class="sami-gallery-stack sami-gallery-keys__num">
+              <sami-text-field id="sami-gallery-vk-amount" label="Monto a transferir" inputmode="none" placeholder="0,00"></sami-text-field>
+              <sami-virtual-keyboard id="sami-gallery-vk-num" layout="numeric" decimal target="sami-gallery-vk-amount" heading="Teclado numérico"></sami-virtual-keyboard>
+            </div>
+            <div class="sami-gallery-stack sami-gallery-keys__text">
+              <sami-text-field id="sami-gallery-vk-user" label="Usuario" inputmode="none" autocomplete="off"></sami-text-field>
+              <sami-virtual-keyboard id="sami-gallery-vk-text" target="sami-gallery-vk-user" heading="Teclado de texto"></sami-virtual-keyboard>
+              <sami-virtual-keyboard id="sami-gallery-vk-pass" heading="Clave alfanumérica (teclas al azar)" shuffle="press" masked maxlength="12"></sami-virtual-keyboard>
+            </div>
+          </div>
+          <p class="sami-gallery-menu-out sami-text-muted" aria-live="polite" id="sami-gallery-vk-out">Pulsa Intro en cualquier teclado.</p>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <p class="sami-small sami-text-muted sami-mb-3">Como en la banca en línea: con los números en orden o mezclados. Con <code>shuffle="load"</code> se mezclan al abrir y con <code>shuffle="press"</code> tras cada pulsación, así nadie puede deducir la clave mirando dónde se toca. La clave nunca queda en el HTML: se recibe en <code>samiComplete</code>.</p>
+              <sami-pin-pad id="sami-gallery-pin" heading="Clave de internet" description="6 dígitos, en orden" length="6"></sami-pin-pad>
+              <sami-pin-pad id="sami-gallery-pin-rnd" heading="Clave de la tarjeta" description="Los números cambian de lugar tras cada dígito" length="4" shuffle="press" auto-submit="false" revealable></sami-pin-pad>
+              <!-- Teclado en pantalla: números y texto -->
+              <sami-text-field id="sami-gallery-vk-amount" label="Monto a transferir" inputmode="none" placeholder="0,00"></sami-text-field>
+              <sami-virtual-keyboard id="sami-gallery-vk-num" layout="numeric" decimal target="sami-gallery-vk-amount" heading="Teclado numérico"></sami-virtual-keyboard>
+              <sami-text-field id="sami-gallery-vk-user" label="Usuario" inputmode="none" autocomplete="off"></sami-text-field>
+              <sami-virtual-keyboard id="sami-gallery-vk-text" target="sami-gallery-vk-user" heading="Teclado de texto"></sami-virtual-keyboard>
+              <sami-virtual-keyboard id="sami-gallery-vk-pass" heading="Clave alfanumérica (teclas al azar)" shuffle="press" masked maxlength="12"></sami-virtual-keyboard>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-pin').addEventListener('samiComplete', e => console.log(e.detail));
+              document.querySelector('#sami-gallery-pin-rnd').addEventListener('samiComplete', e => console.log(e.detail));
+            </script>
+          </sami-code-snippet>
+        </section>
+
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-loan">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-loan">Simulador de crédito y datos clave</h3>
           <div class="sami-gallery-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr))">
@@ -3867,7 +4000,7 @@
               <sami-facts variant="inline" label="Datos del curso" items='[{"value":"6 h 20 min","label":"Duración","icon":"clock"},{"value":"32","label":"Clases","icon":"play"},{"value":"Intermedio","label":"Nivel","icon":"bar-chart"},{"value":"Sí","label":"Certificado","icon":"shield-check"}]'></sami-facts>
               <sami-facts variant="list" columns="2" label="Características" items='[{"value":"Piso 8","label":"Ubicación"},{"value":"2019","label":"Año"},{"value":"S/ 450","label":"Mantenimiento"},{"value":"Sí","label":"Ascensor"}]'></sami-facts>
             </div>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-loan-calculator price="520000" currency="PEN" currencies='["PEN","USD"]' down-payment="20" rate="9.5" years="20" insurance></sami-loan-calculator>
@@ -3880,7 +4013,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-quiz">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-quiz">Cuestionario</h3>
-          <sami-quiz id="sami-gallery-quiz" heading="Repaso de la clase" pass-score="70" allow-retry></sami-quiz>
+          <sami-quiz id="sami-gallery-quiz" heading="Repaso de la clase" pass-score="70" allow-retry></sami-quiz>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-quiz id="sami-gallery-quiz" heading="Repaso de la clase" pass-score="70" allow-retry></sami-quiz>
@@ -3912,7 +4045,7 @@
           </sami-hero>
           <sami-hero layout="cover" level="2" eyebrow="Ingeniería" heading="Estructuras metálicas a medida" description="Diseño, fabricación y montaje con equipo propio." image="img/almacen.svg">
             <sami-button slot="actions" variant="primary" label="Solicitar cotización"></sami-button>
-          </sami-hero>
+          </sami-hero>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-hero level="2" eyebrow="Norte Labs · Consultoría" heading="Productos digitales accesibles y fáciles de mantener" description="Diseñamos y construimos interfaces con componentes web que funcionan en cualquier framework." image="img/equipo.svg" image-alt="Equipo de trabajo revisando un prototipo" stats='[{"value":"+120","label":"Proyectos"},{"value":"12 años","label":"De experiencia"},{"value":"3","label":"Idiomas"}]'>
@@ -3931,7 +4064,7 @@
           <sami-section-heading eyebrow="Servicios" heading="Qué hacemos" description="Tres líneas de trabajo para empresas que necesitan resultados medibles.">
             <sami-button slot="actions" variant="ghost" icon-end="arrow-right" label="Ver todos"></sami-button>
           </sami-section-heading>
-          <sami-section-heading align="center" level="3" eyebrow="Blog" heading="Últimos artículos"></sami-section-heading>
+          <sami-section-heading align="center" level="3" eyebrow="Blog" heading="Últimos artículos"></sami-section-heading>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-section-heading eyebrow="Servicios" heading="Qué hacemos" description="Tres líneas de trabajo para empresas que necesitan resultados medibles.">
@@ -3946,7 +4079,7 @@
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-process">Proceso y trayectoria</h3>
           <sami-process items='[{"title":"Diagnóstico","description":"Revisamos tu caso y tus objetivos.","meta":"Semana 1"},{"title":"Propuesta","description":"Alcance, plazos y costo cerrado.","meta":"Semana 2"},{"title":"Ejecución","description":"Entregas cada dos semanas con demo.","meta":"Semanas 3 a 10"},{"title":"Soporte","description":"Acompañamiento después del lanzamiento."}]'></sami-process>
           <h4 class="sami-gallery-sub">Trayectoria</h4>
-          <sami-process variant="timeline" label="Experiencia" items='[{"meta":"2022 – hoy","title":"Líder técnico","subtitle":"Norte Labs S.A.C.","description":"Sistema de diseño y arquitectura frontend.","tags":["Stencil","Angular","Accesibilidad"]},{"meta":"2018 – 2022","title":"Desarrollador frontend","subtitle":"Norte Retail","items":["Tienda en línea en 3 países","Pagos y facturación"]},{"meta":"2015 – 2018","title":"Analista programador","subtitle":"Norte Finanzas"}]'></sami-process>
+          <sami-process variant="timeline" label="Experiencia" items='[{"meta":"2022 – hoy","title":"Líder técnico","subtitle":"Norte Labs S.A.C.","description":"Sistema de diseño y arquitectura frontend.","tags":["Stencil","Angular","Accesibilidad"]},{"meta":"2018 – 2022","title":"Desarrollador frontend","subtitle":"Norte Retail","items":["Tienda en línea en 3 países","Pagos y facturación"]},{"meta":"2015 – 2018","title":"Analista programador","subtitle":"Norte Finanzas"}]'></sami-process>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-process items='[{"title":"Diagnóstico","description":"Revisamos tu caso y tus objetivos.","meta":"Semana 1"},{"title":"Propuesta","description":"Alcance, plazos y costo cerrado.","meta":"Semana 2"},{"title":"Ejecución","description":"Entregas cada dos semanas con demo.","meta":"Semanas 3 a 10"},{"title":"Soporte","description":"Acompañamiento después del lanzamiento."}]'></sami-process>
@@ -3958,7 +4091,7 @@
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-sfooter">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-sfooter">Pie de sitio</h3>
-          <sami-site-footer brand="Norte Labs" description="Consultoría y desarrollo de productos digitales. Lima, Perú." columns='[{"heading":"Servicios","links":[{"label":"Consultoría","href":"#"},{"label":"Desarrollo","href":"#"},{"label":"Capacitación","href":"#"}]},{"heading":"Empresa","links":[{"label":"Nosotros","href":"#"},{"label":"Blog","href":"#"},{"label":"Contacto","href":"#"}]},{"heading":"Recursos","links":[{"label":"Documentación","href":"#"},{"label":"Estado del servicio","href":"#"}]}]' social='[{"label":"Correo","href":"mailto:hola@norte.example","icon":"mail"},{"label":"Teléfono","href":"tel:+51900000000","icon":"phone"},{"label":"Sitio web","href":"https://norte.example","icon":"globe","external":true}]' legal='[{"label":"Privacidad","href":"#"},{"label":"Términos","href":"#"},{"label":"Libro de reclamaciones","href":"#"}]'></sami-site-footer>
+          <sami-site-footer brand="Norte Labs" description="Consultoría y desarrollo de productos digitales. Lima, Perú." columns='[{"heading":"Servicios","links":[{"label":"Consultoría","href":"#"},{"label":"Desarrollo","href":"#"},{"label":"Capacitación","href":"#"}]},{"heading":"Empresa","links":[{"label":"Nosotros","href":"#"},{"label":"Blog","href":"#"},{"label":"Contacto","href":"#"}]},{"heading":"Recursos","links":[{"label":"Documentación","href":"#"},{"label":"Estado del servicio","href":"#"}]}]' social='[{"label":"Correo","href":"mailto:hola@norte.example","icon":"mail"},{"label":"Teléfono","href":"tel:+51900000000","icon":"phone"},{"label":"Sitio web","href":"https://norte.example","icon":"globe","external":true}]' legal='[{"label":"Privacidad","href":"#"},{"label":"Términos","href":"#"},{"label":"Libro de reclamaciones","href":"#"}]'></sami-site-footer>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-site-footer brand="Norte Labs" description="Consultoría y desarrollo de productos digitales. Lima, Perú." columns='[{"heading":"Servicios","links":[{"label":"Consultoría","href":"#"},{"label":"Desarrollo","href":"#"},{"label":"Capacitación","href":"#"}]},{"heading":"Empresa","links":[{"label":"Nosotros","href":"#"},{"label":"Blog","href":"#"},{"label":"Contacto","href":"#"}]},{"heading":"Recursos","links":[{"label":"Documentación","href":"#"},{"label":"Estado del servicio","href":"#"}]}]' social='[{"label":"Correo","href":"mailto:hola@norte.example","icon":"mail"},{"label":"Teléfono","href":"tel:+51900000000","icon":"phone"},{"label":"Sitio web","href":"https://norte.example","icon":"globe","external":true}]' legal='[{"label":"Privacidad","href":"#"},{"label":"Términos","href":"#"},{"label":"Libro de reclamaciones","href":"#"}]'></sami-site-footer>
@@ -4714,6 +4847,20 @@
       $('#nav-dark').data = sideNav;
       $('#nav-light').data = setActive(sideNav, '#ventas');
       $('#nav-drawer').data = sideNav;
+      // Barra lateral: colores (la misma navegación en las siete variantes)
+      var sbHref = '#sami-gallery-title-sbcolors';
+      var sbNav = [
+        { items: [
+          { label: 'Inicio', icon: 'home', href: sbHref, active: true },
+          { label: 'Proyectos', icon: 'folder', href: sbHref, badge: 3, badgeTone: 'accent' },
+          { label: 'Clientes', icon: 'users', href: sbHref }
+        ] },
+        { heading: 'Cuenta', collapsible: true, items: [
+          { label: 'Facturación', icon: 'credit-card', href: sbHref },
+          { label: 'Ajustes', icon: 'settings', href: sbHref }
+        ] }
+      ];
+      Array.prototype.forEach.call(document.querySelectorAll("[data-sbnav]"), function (n) { n.data = sbNav; });
       var menuOut = $('#menu-out');
       navs.forEach(function (id) {
         $(id).addEventListener('samiNavigate', function (e) {
@@ -4872,6 +5019,29 @@
       }
       $('sami-gallery-calc').addEventListener('samiCalculate', calcOut);
       $('sami-gallery-calc-rnd').addEventListener('samiCalculate', calcOut);
+
+      // Teclado de clave: la clave de prueba de la tarjeta es 2580 (nunca se muestra en la página)
+      var pinOut = $('sami-gallery-pin-out');
+      $('sami-gallery-pin').addEventListener('samiComplete', function (e) {
+        pinOut.textContent = 'Clave de internet completa (' + e.detail.value.length + ' dígitos).';
+        e.target.clear();
+      });
+      $('sami-gallery-pin-rnd').addEventListener('samiComplete', function (e) {
+        var pad = e.target;
+        if (e.detail.value === '2580') {
+          pinOut.textContent = 'Clave correcta.';
+          pad.clear();
+        } else {
+          pad.error = 'Clave incorrecta. Inténtalo de nuevo.';
+          pinOut.textContent = '';
+        }
+      });
+      var vkOut = $('sami-gallery-vk-out');
+      ['sami-gallery-vk-num', 'sami-gallery-vk-text', 'sami-gallery-vk-pass'].forEach(function (id) {
+        $(id).addEventListener('samiEnter', function (e) {
+          vkOut.textContent = id === 'sami-gallery-vk-pass' ? 'Clave alfanumérica de ' + e.detail.value.length + ' caracteres.' : 'Intro: ' + e.detail.value;
+        });
+      });
 
       customElements.whenDefined('sami-whiteboard').then(function () {
         var wb = $('sami-gallery-wb');

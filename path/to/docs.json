@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T21:44:55",
+  "timestamp": "2026-12-12T22:32:08",
   "compiler": {
     "name": "@stencil/core",
     "version": "2.22.3",
@@ -943,27 +943,29 @@
       "filePath": "./src/components/organims/app-shell/app-shell.tsx",
       "encapsulation": "none",
       "tag": "sami-app-shell",
-      "docs": "Estructura del dashboard: rail lateral + barra superior + contenido + pie.\r\n- ≥ 1024px: rail fijo a la izquierda, con su propio scroll.\r\n- < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;\r\n  se cierra al elegir un enlace. Lo abre el botón de <sami-topbar>.\r\n- Incluye \"Saltar al contenido\" como primer elemento enfocable.\r\n- `collapsed` (solo ≥ 1024px) reduce el rail a iconos (64px). Si el rail lleva una\r\n  barra `.sami-sidebar`, el shell le pone `.is-collapsed` y `collapsed` a sus\r\n  <sami-nav>. Un botón con `data-shell-collapse` dentro del rail lo alterna\r\n  (el shell actualiza su `aria-expanded`, su nombre y el icono panel-left-*).\r\n  Con `storage-key` recuerda la elección.\r\n- Con <sami-app-sidebar slot=\"sidebar\"> el shell sigue su ancho (sm/md/lg/xl,\r\n  redimensionable), su variante clara u oscura y su estado contraído; en móvil\r\n  le activa `drawer` (panel siempre expandido).",
-      "docsTags": [
-        {
-          "name": "slot",
-          "text": "sidebar - Contenido del rail (marca, <sami-nav>, tarjeta de uso…)."
-        },
-        {
-          "name": "slot",
-          "text": "topbar - <sami-topbar>."
-        },
-        {
-          "name": "slot",
-          "text": "- Contenido principal de la página."
-        },
-        {
-          "name": "slot",
-          "text": "footer - Pie de página."
-        }
-      ],
-      "usage": {},
+      "docs": "",
+      "docsTags": [],
+      "usage": {
+        "html": "```html\n<sami-app-shell storage-key=\"mi-app-rail\">\n  <sami-app-sidebar slot=\"sidebar\" heading=\"Norte Labs\" variant=\"dark\">\n    <sami-nav id=\"nav\"></sami-nav>\n  </sami-app-sidebar>\n  <sami-topbar slot=\"topbar\" search-label=\"Buscar…\"></sami-topbar>\n  <h1>Resumen</h1>\n  <p slot=\"footer\">© 2026 Norte Labs S.A.C.</p>\n</sami-app-shell>\n```\n\n- `breakpoint` (px, 1024 por defecto): desde ese ancho el rail queda fijo; por debajo es un panel deslizante con fondo, `Esc`, bloqueo del scroll y foco de vuelta al botón que lo abrió. Elegir un enlace lo cierra.\n- Lo abre el botón de `sami-topbar` (con `aria-expanded` y `aria-controls`) o `await shell.toggleSidebar()`.\n- `samiDrawerToggle` (`{ open }`) avisa al abrir o cerrar el panel.\n- Con `sami-app-sidebar` sigue su ancho, su color (`variant`) y su estado contraído.\n"
+      },
       "props": [
+        {
+          "name": "breakpoint",
+          "type": "number",
+          "mutable": false,
+          "attr": "breakpoint",
+          "reflectToAttr": false,
+          "docs": "Ancho en px desde el que el rail queda fijo; por debajo es un panel deslizante.",
+          "docsTags": [],
+          "default": "1024",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
         {
           "name": "collapsed",
           "type": "boolean",
@@ -1048,6 +1050,15 @@
           "composed": true,
           "docs": "Al contraer o expandir el rail.",
           "docsTags": []
+        },
+        {
+          "event": "samiDrawerToggle",
+          "detail": "{ open: boolean; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al abrir o cerrar el panel en móvil.",
+          "docsTags": []
         }
       ],
       "listeners": [
@@ -1075,24 +1086,7 @@
         }
       ],
       "styles": [],
-      "slots": [
-        {
-          "name": "",
-          "docs": "Contenido principal de la página."
-        },
-        {
-          "name": "footer",
-          "docs": "Pie de página."
-        },
-        {
-          "name": "sidebar",
-          "docs": "Contenido del rail (marca, <sami-nav>, tarjeta de uso…)."
-        },
-        {
-          "name": "topbar",
-          "docs": "<sami-topbar>."
-        }
-      ],
+      "slots": [],
       "parts": [],
       "dependents": [],
       "dependencies": [],
@@ -1102,7 +1096,7 @@
       "filePath": "./src/components/organims/app-sidebar/app-sidebar.tsx",
       "encapsulation": "none",
       "tag": "sami-app-sidebar",
-      "docs": "Barra lateral de aplicación: cabecera con la marca o un selector de espacio de\ntrabajo, cuerpo con desplazamiento propio (normalmente un `sami-nav`), zona extra\n(uso del plan) y pie con un menú (cuenta, ayuda).\n\n- Anchos: `width=\"sm|md|lg|xl\"` (232, 272, 312 o 352 px) o un número en px.\n  Con `resizable` se ajusta arrastrando el borde o con las flechas del teclado;\n  doble clic vuelve al ancho elegido.\n- `collapsible` añade el botón para contraerla a 64 px (solo iconos): el `sami-nav`\n  pasa a `collapsed` y la `sami-usage-card` a `compact` sin tocar nada más.\n- `variant=\"light\"` sobre la superficie; `dark` (por defecto) con los tonos del rail.\n- `storage-key` recuerda ancho y estado.\n- Dentro de `sami-app-shell` (con `slot=\"sidebar\"`) el shell sigue su ancho y su\n  estado; en móvil se abre como panel, siempre expandida.",
+      "docs": "Barra lateral de aplicación: cabecera con la marca o un selector de espacio de\ntrabajo, cuerpo con desplazamiento propio (normalmente un `sami-nav`), zona extra\n(uso del plan) y pie con un menú (cuenta, ayuda).\n\n- Anchos: `width=\"sm|md|lg|xl\"` (232, 272, 312 o 352 px) o un número en px.\n  Con `resizable` se ajusta arrastrando el borde o con las flechas del teclado;\n  doble clic vuelve al ancho elegido.\n- `collapsible` añade el botón para contraerla a 64 px (solo iconos): el `sami-nav`\n  pasa a `collapsed` y la `sami-usage-card` a `compact` sin tocar nada más.\n- Colores: `variant=\"dark|light|muted|tinted|accent|inverse\"`; un color propio con\n  los tokens `--sami-sidebar-bg`, `-ink`, `-muted`, `-line`, `-hover`, `-active`,\n  `-accent`, `-input`, `-badge` y `-link` (en :root, en el shell o en la barra).\n- `storage-key` recuerda ancho y estado.\n- Dentro de `sami-app-shell` (con `slot=\"sidebar\"`) el shell sigue su ancho y su\n  estado; en móvil se abre como panel, siempre expandida.",
       "docsTags": [
         {
           "name": "slot",
@@ -1118,7 +1112,7 @@
         }
       ],
       "usage": {
-        "html": "```html\n<sami-app-shell>\n  <sami-app-sidebar\n    slot=\"sidebar\"\n    heading=\"Norte Labs\"\n    subheading=\"Plan Growth\"\n    logo=\"img/logo.svg\"\n    width=\"md\"\n    resizable\n    storage-key=\"mi-app-sidebar\"\n    workspace=\"norte-labs\"\n    workspaces='[{\"value\":\"norte-labs\",\"label\":\"Norte Labs\",\"description\":\"Plan Growth\"},{\"value\":\"norte-retail\",\"label\":\"Norte Retail\",\"description\":\"Plan Pro\"}]'\n    footer-heading=\"Ayuda y recursos\"\n    footer-icon=\"help-circle\"\n    footer-menu='[{\"label\":\"Centro de ayuda\",\"icon\":\"book-open\",\"href\":\"/ayuda\"},{\"label\":\"Atajos de teclado\",\"icon\":\"keyboard\",\"value\":\"atajos\"}]'\n  >\n    <sami-nav id=\"nav\"></sami-nav>\n    <sami-usage-card slot=\"extra\" heading=\"Créditos\" value=\"320\" max=\"500\" value-text=\"320 de 500\"></sami-usage-card>\n  </sami-app-sidebar>\n  <main>…</main>\n</sami-app-shell>\n\n<script>\n  const side = document.querySelector('sami-app-sidebar');\n  side.addEventListener('samiMenuSelect', e => console.log('menú', e.detail.value));\n  side.addEventListener('samiWorkspaceChange', e => console.log('espacio', e.detail.value));\n  // side.toggle();       contrae o expande\n  // side.setWidth(320);  ancho en px (200–440)\n</script>\n```\n\nAnchos: `sm` 232 px, `md` 272 px, `lg` 312 px, `xl` 352 px o un número. `variant=\"light\"` la pone sobre la superficie clara.\n"
+        "html": "```html\r\n<sami-app-shell>\r\n  <sami-app-sidebar\r\n    slot=\"sidebar\"\r\n    heading=\"Norte Labs\"\r\n    subheading=\"Plan Growth\"\r\n    logo=\"img/logo.svg\"\r\n    width=\"md\"\r\n    resizable\r\n    storage-key=\"mi-app-sidebar\"\r\n    workspace=\"norte-labs\"\r\n    workspaces='[{\"value\":\"norte-labs\",\"label\":\"Norte Labs\",\"description\":\"Plan Growth\"},{\"value\":\"norte-retail\",\"label\":\"Norte Retail\",\"description\":\"Plan Pro\"}]'\r\n    footer-heading=\"Ayuda y recursos\"\r\n    footer-icon=\"help-circle\"\r\n    footer-menu='[{\"label\":\"Centro de ayuda\",\"icon\":\"book-open\",\"href\":\"/ayuda\"},{\"label\":\"Atajos de teclado\",\"icon\":\"keyboard\",\"value\":\"atajos\"}]'\r\n  >\r\n    <sami-nav id=\"nav\"></sami-nav>\r\n    <sami-usage-card slot=\"extra\" heading=\"Créditos\" value=\"320\" max=\"500\" value-text=\"320 de 500\"></sami-usage-card>\r\n  </sami-app-sidebar>\r\n  <main>…</main>\r\n</sami-app-shell>\r\n\r\n<script>\r\n  const side = document.querySelector('sami-app-sidebar');\r\n  side.addEventListener('samiMenuSelect', e => console.log('menú', e.detail.value));\r\n  side.addEventListener('samiWorkspaceChange', e => console.log('espacio', e.detail.value));\r\n  // side.toggle();       contrae o expande\r\n  // side.setWidth(320);  ancho en px (200–440)\r\n</script>\r\n```\r\n\r\nAnchos: `sm` 232 px, `md` 272 px, `lg` 312 px, `xl` 352 px o un número.\r\n\r\n### Colores\r\n\r\n| `variant` | Fondo | `sami-nav` de dentro |\r\n|---|---|---|\r\n| `dark` (por defecto) | rail de marca | `rail` |\r\n| `light` | superficie (blanco) | `light` |\r\n| `muted` | gris | `light` |\r\n| `tinted` | tinte del acento | `light` |\r\n| `accent` | color de marca (los botones primarios pasan a blanco) | `rail` |\r\n| `inverse` | negro neutro | `rail` |\r\n\r\nTodas siguen el tema claro u oscuro. Para un color propio, sin tocar el componente, define los tokens `--sami-sidebar-*` en `:root`, en `sami-app-shell` o en la barra. Elige `variant=\"dark\"` si el fondo es oscuro y `light` si es claro:\r\n\r\n```css\r\nsami-app-sidebar {\r\n  --sami-sidebar-bg: #0f3d2e;\r\n  --sami-sidebar-ink: #ecfdf3;\r\n  --sami-sidebar-muted: #a7d7bf;\r\n  --sami-sidebar-line: rgba(255, 255, 255, 0.12);\r\n  --sami-sidebar-hover: rgba(255, 255, 255, 0.08);\r\n  --sami-sidebar-active: rgba(255, 255, 255, 0.14);\r\n  --sami-sidebar-accent: #7ee2b0;\r\n  /* también: --sami-sidebar-input, --sami-sidebar-badge, --sami-sidebar-link */\r\n}\r\n```\r\n\r\nLos valores de partida de `muted`, `tinted`, `accent` e `inverse` también son tokens (`--sami-sidebar-muted-bg`, `--sami-sidebar-tinted-bg`, `--sami-sidebar-accent-bg`, `--sami-sidebar-inverse-bg`…), con su versión para el tema oscuro.\r\n\r\n### Barra lateral de un sitio web (con menú móvil)\r\n\r\n```html\r\n<sami-app-shell breakpoint=\"1100\">\r\n  <sami-app-sidebar slot=\"sidebar\" variant=\"muted\" collapsible=\"false\"\r\n    heading=\"Norte Labs\" subheading=\"Ingeniería de software\" logo-text=\"NL\" href=\"#inicio\">\r\n    <sami-nav id=\"nav\" indicator=\"bar\" scrollspy spy-offset=\"96\"></sami-nav>\r\n    <div slot=\"extra\">\r\n      <sami-button variant=\"primary\" block href=\"#contacto\">Solicitar propuesta</sami-button>\r\n      <sami-language-switcher storage-key=\"sami-lang\"></sami-language-switcher>\r\n    </div>\r\n  </sami-app-sidebar>\r\n  <sami-topbar slot=\"topbar\" mobile-only menu-label=\"Menú\" menu-placement=\"end\">\r\n    <a href=\"#inicio\">Norte Labs</a>\r\n  </sami-topbar>\r\n  <section id=\"inicio\">…</section>\r\n  <section id=\"servicios\">…</section>\r\n</sami-app-shell>\r\n<script>\r\n  document.getElementById('nav').data = [\r\n    { heading: 'Estudio', collapsible: true, items: [\r\n      { label: 'Inicio', href: '#inicio' },\r\n      { label: 'Servicios', href: '#servicios' },\r\n    ] },\r\n    { heading: 'Recursos', collapsible: true, collapsed: true, items: [\r\n      { label: 'Guías', href: '/guias' },\r\n    ] },\r\n  ];\r\n</script>\r\n```\r\n\r\n- Desde 1100 px la barra queda fija; por debajo, `sami-topbar mobile-only` muestra la marca y el botón «Menú» (`aria-expanded`), que abre la barra como panel con fondo, `Esc`, bloqueo del scroll y foco de vuelta al botón. Elegir un enlace cierra el panel.\r\n- `indicator=\"bar\"` marca el activo con una barra a la izquierda; `scrollspy` lo mueve a la sección visible (`aria-current=\"location\"`).\r\n- Ejemplo completo: `demo/sitio.html`.\r\n"
       },
       "props": [
         {
@@ -1387,20 +1381,36 @@
         },
         {
           "name": "variant",
-          "type": "\"dark\" | \"light\"",
+          "type": "\"accent\" | \"dark\" | \"inverse\" | \"light\" | \"muted\" | \"tinted\"",
           "mutable": false,
           "attr": "variant",
           "reflectToAttr": true,
-          "docs": "Colores: rail oscuro o superficie clara.",
+          "docs": "Colores: dark (rail de marca), light (superficie), muted (gris), tinted (tinte del acento), accent (color de marca) o inverse (negro).",
           "docsTags": [],
           "default": "'dark'",
           "values": [
+            {
+              "value": "accent",
+              "type": "string"
+            },
             {
               "value": "dark",
               "type": "string"
             },
             {
+              "value": "inverse",
+              "type": "string"
+            },
+            {
               "value": "light",
+              "type": "string"
+            },
+            {
+              "value": "muted",
+              "type": "string"
+            },
+            {
+              "value": "tinted",
               "type": "string"
             }
           ],
@@ -11999,7 +12009,7 @@
         },
         {
           "name": "value",
-          "type": "string | { id?: string; title?: string; start?: string; end?: string; tone?: \"info\" | \"success\" | \"warning\" | \"danger\" | \"neutral\" | \"accent\"; description?: string; location?: string; joinUrl?: string; organizer?: string; attendees?: string[]; showAs?: \"free\" | \"busy\" | \"tentative\" | \"oof\" | \"elsewhere\"; recurring?: boolean; cancelled?: boolean; private?: boolean; category?: string; locked?: boolean; recurrence?: Recurrence; recurrenceEnd?: string; seriesId?: string; online?: boolean; timeZone?: string; reminder?: number; body?: string; }",
+          "type": "string | { id?: string; title?: string; start?: string; end?: string; tone?: \"info\" | \"success\" | \"warning\" | \"accent\" | \"danger\" | \"neutral\"; description?: string; location?: string; joinUrl?: string; organizer?: string; attendees?: string[]; showAs?: \"free\" | \"busy\" | \"tentative\" | \"oof\" | \"elsewhere\"; recurring?: boolean; cancelled?: boolean; private?: boolean; category?: string; locked?: boolean; recurrence?: Recurrence; recurrenceEnd?: string; seriesId?: string; online?: boolean; timeZone?: string; reminder?: number; body?: string; }",
           "mutable": false,
           "attr": "value",
           "reflectToAttr": false,
@@ -12021,15 +12031,15 @@
               "type": "string"
             },
             {
+              "value": "accent",
+              "type": "string"
+            },
+            {
               "value": "danger",
               "type": "string"
             },
             {
-              "value": "neutral",
-              "type": "string"
-            },
-            {
-              "value": "accent\"; description?: string; location?: string; joinUrl?: string; organizer?: string; attendees?: string[]; showAs?: \"free",
+              "value": "neutral\"; description?: string; location?: string; joinUrl?: string; organizer?: string; attendees?: string[]; showAs?: \"free",
               "type": "string"
             },
             {
@@ -20560,9 +20570,11 @@
       "filePath": "./src/components/organims/nav/nav.tsx",
       "encapsulation": "none",
       "tag": "sami-nav",
-      "docs": "Navegación lateral agrupada: secciones, ítems con icono y contador,\nsubgrupos plegables (aria-expanded) y filtro \"Ir a una página\".\nEl grupo que contiene el ítem activo se abre solo; aria-current=\"page\" en el activo.\nPensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*);\n`variant=\"light\"` la adapta a una barra lateral clara sobre la superficie.\n`collapsed` la reduce a iconos: cada ítem muestra su nombre en un tooltip y los\nsubgrupos se abren en un menú lateral (sami-popover placement=\"right-start\").",
+      "docs": "Navegación lateral agrupada: secciones, ítems con icono y contador,\nsubgrupos plegables (aria-expanded) y filtro \"Ir a una página\".\nEl grupo que contiene el ítem activo se abre solo; aria-current=\"page\" en el activo.\nPensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*);\n`variant=\"light\"` la adapta a una barra lateral clara sobre la superficie.\n`collapsed` la reduce a iconos: cada ítem muestra su nombre en un tooltip y los\nsubgrupos se abren en un menú lateral (sami-popover placement=\"right-start\").\n- `indicator=\"bar\"` marca el activo con una barra a la izquierda (sin relleno).\n- Grupos con `collapsible: true` pliegan su lista desde el título.\n- `scrollspy` marca solo el enlace a la sección visible (`href=\"#id\"`) al\n  desplazarse por la página, para sitios de una página o índices.",
       "docsTags": [],
-      "usage": {},
+      "usage": {
+        "html": "```html\n<sami-nav id=\"nav\" filterable label=\"Navegación del espacio\"></sami-nav>\n<script>\n  document.getElementById('nav').data = [\n    { items: [\n      { label: 'Inicio', icon: 'home', href: '/', active: true },\n      { label: 'Bandeja', icon: 'inbox', href: '/bandeja', badge: 12, badgeTone: 'accent' },\n    ] },\n    { heading: 'Trabajo', items: [\n      { label: 'Clientes', icon: 'users', children: [\n        { label: 'Empresas', href: '/empresas' },\n        { label: 'Contactos', href: '/contactos' },\n      ] },\n    ] },\n  ];\n</script>\n```\n\n### Sitio de una página: barra indicadora, grupos plegables y sección activa\n\n```html\n<sami-nav id=\"site-nav\" indicator=\"bar\" scrollspy spy-offset=\"96\" variant=\"light\"></sami-nav>\n<script>\n  document.getElementById('site-nav').data = [\n    { heading: 'Sobre nosotros', collapsible: true, items: [\n      { label: 'Perfil', href: '#perfil' },\n      { label: 'Servicios', href: '#servicios' },\n      { label: 'Contacto', href: '#contacto' },\n    ] },\n    { heading: 'Publicaciones', collapsible: true, collapsed: true, items: [\n      { label: 'Blog', href: '/blog' },\n    ] },\n  ];\n  document.getElementById('site-nav').addEventListener('samiSpyChange', e => {\n    history.replaceState(null, '', e.detail.href); // opcional: la URL sigue la sección\n  });\n</script>\n```\n\n- `indicator`: `fill` (fondo tintado, por defecto) o `bar` (barra a la izquierda y texto en negrita).\n- Grupo con `collapsible: true`: el título es un botón con `aria-expanded`; `collapsed: true` lo cierra al inicio salvo que contenga el ítem activo.\n- `scrollspy`: marca el enlace `#id` de la sección cuyo inicio ya pasó `spy-offset` px desde arriba (alto de tu cabecera fija + margen), la primera arriba del todo y la última al final de la página. Emite `samiSpyChange`.\n- Colores: hereda los de `sami-app-sidebar` (todas sus variantes) o usa `variant=\"rail|light\"` suelta.\n"
+      },
       "props": [
         {
           "name": "collapsed",
@@ -20619,6 +20631,28 @@
           "required": false
         },
         {
+          "name": "indicator",
+          "type": "\"bar\" | \"fill\"",
+          "mutable": false,
+          "attr": "indicator",
+          "reflectToAttr": true,
+          "docs": "Cómo se marca el ítem activo: fill (fondo tintado) o bar (barra a la izquierda y texto en negrita).",
+          "docsTags": [],
+          "default": "'fill'",
+          "values": [
+            {
+              "value": "bar",
+              "type": "string"
+            },
+            {
+              "value": "fill",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
           "name": "label",
           "type": "string",
           "mutable": false,
@@ -20632,6 +20666,40 @@
             }
           ],
           "optional": true,
+          "required": false
+        },
+        {
+          "name": "scrollspy",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "scrollspy",
+          "reflectToAttr": false,
+          "docs": "Marca como activo el enlace `#id` de la sección visible al desplazarse.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "spyOffset",
+          "type": "number",
+          "mutable": false,
+          "attr": "spy-offset",
+          "reflectToAttr": false,
+          "docs": "Distancia en px desde arriba a la que una sección pasa a ser la actual (alto de la cabecera fija + margen).",
+          "docsTags": [],
+          "default": "120",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
           "required": false
         },
         {
@@ -20666,6 +20734,15 @@
           "cancelable": true,
           "composed": true,
           "docs": "Se emite al activar un ítem (útil en SPA: haz preventDefault y navega).",
+          "docsTags": []
+        },
+        {
+          "event": "samiSpyChange",
+          "detail": "{ href: string; item: NavItem; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Con `scrollspy`, al cambiar la sección actual.",
           "docsTags": []
         }
       ],
@@ -34043,7 +34120,7 @@
       "filePath": "./src/components/organims/topbar/topbar.tsx",
       "encapsulation": "none",
       "tag": "sami-topbar",
-      "docs": "Barra superior del dashboard: botón de navegación (móvil), buscador que abre\nla paleta de comandos (⌘K / Ctrl K) y acciones a la derecha.",
+      "docs": "Barra superior del dashboard: botón de navegación (móvil), buscador que abre\r\nla paleta de comandos (⌘K / Ctrl K) y acciones a la derecha.\r\n- `menu-label` muestra el texto junto al icono del botón («Menú»);\r\n  `menu-placement=\"end\"` lo lleva a la derecha.\r\n- `mobile-only` la oculta en escritorio (sitios con barra lateral fija): dentro de\r\n  `sami-app-shell` sigue su `breakpoint`; sola, se oculta desde 1024 px.\r\n- Dentro de `sami-app-shell` el botón lleva `aria-expanded` y `aria-controls`.",
       "docsTags": [
         {
           "name": "slot",
@@ -34054,8 +34131,65 @@
           "text": "actions - Acciones a la derecha (mensajes, notificaciones, tema, usuario)."
         }
       ],
-      "usage": {},
+      "usage": {
+        "html": "```html\n<sami-app-shell>\n  <sami-topbar slot=\"topbar\" search-label=\"Buscar o ir a…\">\n    <sami-breadcrumbs items='[{\"label\":\"Inicio\",\"href\":\"/\"},{\"label\":\"Ventas\"}]'></sami-breadcrumbs>\n    <sami-theme-toggle slot=\"actions\"></sami-theme-toggle>\n  </sami-topbar>\n</sami-app-shell>\n```\n\n### Barra solo para móvil con botón «Menú» (sitios con barra lateral fija)\n\n```html\n<sami-app-shell breakpoint=\"1100\">\n  <sami-app-sidebar slot=\"sidebar\" variant=\"muted\">…</sami-app-sidebar>\n  <sami-topbar slot=\"topbar\" mobile-only menu-label=\"Menú\" menu-placement=\"end\">\n    <a href=\"#inicio\">Norte Labs</a>\n  </sami-topbar>\n</sami-app-shell>\n```\n\n- `menu-label`: texto visible junto al icono (sin él, solo el icono con nombre accesible).\n- `menu-placement=\"end\"`: el botón va a la derecha.\n- `mobile-only`: la barra se oculta cuando la barra lateral está fija. Dentro de `sami-app-shell` sigue su `breakpoint`; suelta, se oculta desde 1024 px.\n- El shell pone en el botón `aria-expanded` y `aria-controls`.\n"
+      },
       "props": [
+        {
+          "name": "menuLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "menu-label",
+          "reflectToAttr": false,
+          "docs": "Texto visible del botón de navegación («Menú»). Sin él, solo el icono.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "menuPlacement",
+          "type": "\"end\" | \"start\"",
+          "mutable": false,
+          "attr": "menu-placement",
+          "reflectToAttr": false,
+          "docs": "Lado del botón de navegación.",
+          "docsTags": [],
+          "default": "'start'",
+          "values": [
+            {
+              "value": "end",
+              "type": "string"
+            },
+            {
+              "value": "start",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "mobileOnly",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "mobile-only",
+          "reflectToAttr": true,
+          "docs": "Solo en móvil: se oculta cuando la barra lateral está fija.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
         {
           "name": "searchLabel",
           "type": "string",

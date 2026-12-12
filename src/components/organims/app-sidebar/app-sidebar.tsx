@@ -5,6 +5,13 @@ import { safeUrl } from '../../../utils/sanitize';
 
 export type SidebarWidth = 'sm' | 'md' | 'lg' | 'xl';
 
+/** Colores de la barra: dark (rail de marca), light (superficie), muted (gris),
+ *  tinted (tinte del acento), accent (color de marca) e inverse (negro neutro). */
+export type SidebarVariant = 'dark' | 'light' | 'muted' | 'tinted' | 'accent' | 'inverse';
+
+/** Variantes de fondo claro (la navegación usa tinta oscura). */
+const LIGHT_SIDEBAR_VARIANTS: SidebarVariant[] = ['light', 'muted', 'tinted'];
+
 /** Opción de un menú de la barra (selector de espacio o menú del pie). */
 export interface SidebarMenuItem {
   label?: string;
@@ -39,11 +46,12 @@ export interface SidebarWorkspace {
 export interface SidebarState {
   collapsed: boolean;
   width: number;
-  variant: 'dark' | 'light';
+  variant: SidebarVariant;
   /** Se está arrastrando el borde (sin transiciones). */
   resizing: boolean;
 }
 
+const VARIANTS: SidebarVariant[] = ['dark', 'light', 'muted', 'tinted', 'accent', 'inverse'];
 const SIZES: Record<SidebarWidth, number> = { sm: 232, md: 272, lg: 312, xl: 352 };
 const COLLAPSED = 64;
 const MIN = 200;
@@ -59,7 +67,9 @@ const MAX = 440;
  *   doble clic vuelve al ancho elegido.
  * - `collapsible` añade el botón para contraerla a 64 px (solo iconos): el `sami-nav`
  *   pasa a `collapsed` y la `sami-usage-card` a `compact` sin tocar nada más.
- * - `variant="light"` sobre la superficie; `dark` (por defecto) con los tonos del rail.
+ * - Colores: `variant="dark|light|muted|tinted|accent|inverse"`; un color propio con
+ *   los tokens `--sami-sidebar-bg`, `-ink`, `-muted`, `-line`, `-hover`, `-active`,
+ *   `-accent`, `-input`, `-badge` y `-link` (en :root, en el shell o en la barra).
  * - `storage-key` recuerda ancho y estado.
  * - Dentro de `sami-app-shell` (con `slot="sidebar"`) el shell sigue su ancho y su
  *   estado; en móvil se abre como panel, siempre expandida.
@@ -126,8 +136,8 @@ export class AppSidebar {
   /** Contraída a 64 px (solo iconos). */
   @Prop({ mutable: true, reflect: true }) collapsed: boolean = false;
 
-  /** Colores: rail oscuro o superficie clara. */
-  @Prop({ reflect: true }) variant: 'dark' | 'light' = 'dark';
+  /** Colores: dark (rail de marca), light (superficie), muted (gris), tinted (tinte del acento), accent (color de marca) o inverse (negro). */
+  @Prop({ reflect: true }) variant: SidebarVariant = 'dark';
 
   /** Guarda en `localStorage` el ancho y si está contraída. */
   @Prop() storageKey?: string;
@@ -270,7 +280,7 @@ export class AppSidebar {
     const on = this.isCollapsed();
     Array.from(this.host.querySelectorAll('sami-nav')).forEach((n: any) => {
       n.collapsed = on;
-      n.variant = this.variant === 'light' ? 'light' : 'rail';
+      n.variant = LIGHT_SIDEBAR_VARIANTS.indexOf(this.variant) >= 0 ? 'light' : 'rail';
     });
     Array.from(this.host.querySelectorAll('sami-usage-card')).forEach((u: any) => (u.compact = on));
   }
@@ -452,7 +462,7 @@ export class AppSidebar {
     const w = collapsed ? COLLAPSED : this.expandedWidth();
     return (
       <Host style={{ '--sami-app-sidebar-width': `${w}px` }} class={{ 'is-collapsed': collapsed, 'is-dragging': this.dragging, 'is-drawer': this.drawer }}>
-        <aside class={{ 'sami-app-sidebar': true, [`sami-app-sidebar--${this.variant}`]: true, 'is-collapsed': collapsed }} aria-label={this.label || t('sidebarLabel')}>
+        <aside class={{ 'sami-app-sidebar': true, [`sami-app-sidebar--${VARIANTS.indexOf(this.variant) >= 0 ? this.variant : 'dark'}`]: true, 'is-collapsed': collapsed }} aria-label={this.label || t('sidebarLabel')}>
           {this.renderHeader()}
           <div class="sami-app-sidebar__body" id={`${this.id}-body`}>
             <slot></slot>

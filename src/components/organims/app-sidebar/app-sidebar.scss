@@ -1,5 +1,5 @@
 /* Barra lateral de aplicación: anchos sm/md/lg/xl o px, contraída a 64 px,
-   redimensionable y en variante oscura (rail) o clara (superficie). */
+   redimensionable y en seis variantes de color (más colores propios por tokens). */
 
 sami-app-sidebar {
   display: block;
@@ -45,21 +45,163 @@ sami-app-sidebar {
   color: var(--sami-rail-ink);
 }
 
-/* Clara: reasigna los tonos del rail a la superficie */
-.sami-app-sidebar--light {
-  --sami-rail-bg: var(--sami-surface);
-  --sami-rail-ink: var(--sami-ink);
-  --sami-rail-muted: var(--sami-muted);
-  --sami-rail-line: var(--sami-line);
-  --sami-rail-hover: var(--sami-surface-2);
-  --sami-rail-active: var(--sami-accent-soft);
-  --sami-rail-accent: var(--sami-accent-text);
-  border-inline-end: var(--sami-border-width) solid var(--sami-line);
+/* ---------- Colores ----------
+   Cada variante da unos valores de partida (--sami-sb-*) y los tokens públicos
+   --sami-sidebar-* (bg, ink, muted, line, hover, active, accent, input, badge,
+   link) los sustituyen: defínelos en :root, en sami-app-shell o en la propia
+   barra para un color propio. Todo lo de dentro (sami-nav, sami-usage-card…)
+   lee los tokens del rail (--sami-rail-*), que se calculan aquí.
+   Variantes: dark (rail de marca, por defecto), light (superficie),
+   muted (gris), tinted (tinte del acento), accent (color de marca) e
+   inverse (negro neutro). */
+sami-app-sidebar {
+  /* Tonos del rail heredados: base de la variante oscura (en el host, sin ciclos) */
+  --sami-sb-rail-bg: var(--sami-rail-bg);
+  --sami-sb-rail-ink: var(--sami-rail-ink);
+  --sami-sb-rail-muted: var(--sami-rail-muted);
+  --sami-sb-rail-line: var(--sami-rail-line);
+  --sami-sb-rail-hover: var(--sami-rail-hover);
+  --sami-sb-rail-active: var(--sami-rail-active);
+  --sami-sb-rail-accent: var(--sami-rail-accent);
+  --sami-sb-rail-input: var(--sami-rail-input);
 }
 
-/* En el shell el fondo lo pone el rail (con su textura) */
+.sami-app-sidebar {
+  --sami-rail-bg: var(--sami-sidebar-bg, var(--sami-sb-bg));
+  --sami-rail-ink: var(--sami-sidebar-ink, var(--sami-sb-ink));
+  --sami-rail-muted: var(--sami-sidebar-muted, var(--sami-sb-muted));
+  --sami-rail-line: var(--sami-sidebar-line, var(--sami-sb-line));
+  --sami-rail-hover: var(--sami-sidebar-hover, var(--sami-sb-hover));
+  --sami-rail-active: var(--sami-sidebar-active, var(--sami-sb-active));
+  --sami-rail-accent: var(--sami-sidebar-accent, var(--sami-sb-accent));
+  --sami-rail-input: var(--sami-sidebar-input, var(--sami-sb-input));
+  --sami-rail-input-focus: var(--sami-sidebar-input, var(--sami-sb-input-focus));
+  --sami-rail-badge: var(--sami-sidebar-badge, var(--sami-sb-badge));
+  --sami-nav-link: var(--sami-sidebar-link, var(--sami-sb-link));
+}
+
+@mixin sami-sb-on-dark {
+  --sami-sb-input-focus: rgba(var(--sami-light-rgb), 0.08);
+  --sami-sb-badge: rgba(var(--sami-light-rgb), 0.1);
+}
+
+@mixin sami-sb-on-light {
+  --sami-sb-input: var(--sami-surface);
+  --sami-sb-input-focus: var(--sami-surface);
+  --sami-sb-accent: var(--sami-accent-text);
+  --sami-sb-ink: var(--sami-ink);
+  --sami-sb-muted: var(--sami-muted);
+  --sami-sb-link: var(--sami-ink-2);
+}
+
+.sami-app-sidebar--dark {
+  @include sami-sb-on-dark;
+  --sami-sb-bg: var(--sami-sb-rail-bg);
+  --sami-sb-ink: var(--sami-sb-rail-ink);
+  --sami-sb-muted: var(--sami-sb-rail-muted);
+  --sami-sb-line: var(--sami-sb-rail-line);
+  --sami-sb-hover: var(--sami-sb-rail-hover);
+  --sami-sb-active: var(--sami-sb-rail-active);
+  --sami-sb-accent: var(--sami-sb-rail-accent);
+  --sami-sb-input: var(--sami-sb-rail-input);
+  --sami-sb-link: var(--sami-sb-rail-ink);
+}
+
+.sami-app-sidebar--light {
+  @include sami-sb-on-light;
+  --sami-sb-bg: var(--sami-surface);
+  --sami-sb-line: var(--sami-line);
+  --sami-sb-hover: var(--sami-surface-2);
+  --sami-sb-active: var(--sami-accent-soft);
+  --sami-sb-badge: var(--sami-line);
+}
+
+.sami-app-sidebar--muted {
+  @include sami-sb-on-light;
+  --sami-sb-bg: var(--sami-sidebar-muted-bg);
+  --sami-sb-line: var(--sami-sidebar-muted-line);
+  --sami-sb-hover: var(--sami-sidebar-muted-hover);
+  --sami-sb-active: var(--sami-surface);
+  --sami-sb-badge: var(--sami-surface);
+}
+
+.sami-app-sidebar--tinted {
+  @include sami-sb-on-light;
+  --sami-sb-bg: var(--sami-sidebar-tinted-bg);
+  --sami-sb-line: var(--sami-sidebar-tinted-line);
+  --sami-sb-hover: var(--sami-sidebar-tinted-hover);
+  --sami-sb-active: var(--sami-surface);
+  --sami-sb-badge: var(--sami-surface);
+}
+
+.sami-app-sidebar--accent {
+  @include sami-sb-on-dark;
+  --sami-sb-bg: var(--sami-sidebar-accent-bg);
+  --sami-sb-ink: var(--sami-on-solid);
+  --sami-sb-muted: rgba(var(--sami-light-rgb), 0.84);
+  --sami-sb-line: rgba(var(--sami-light-rgb), 0.2);
+  /* Hover y activo oscurecen: la tinta blanca gana contraste */
+  --sami-sb-hover: rgba(var(--sami-shade-rgb), 0.12);
+  --sami-sb-active: rgba(var(--sami-shade-rgb), 0.22);
+  --sami-sb-accent: var(--sami-on-solid);
+  --sami-sb-input: rgba(var(--sami-light-rgb), 0.12);
+  --sami-sb-input-focus: rgba(var(--sami-light-rgb), 0.18);
+  --sami-sb-badge: rgba(var(--sami-light-rgb), 0.22);
+  --sami-sb-link: var(--sami-on-solid);
+}
+
+.sami-app-sidebar--inverse {
+  @include sami-sb-on-dark;
+  --sami-sb-bg: var(--sami-sidebar-inverse-bg);
+  --sami-sb-ink: var(--sami-sidebar-inverse-ink);
+  --sami-sb-muted: var(--sami-sidebar-inverse-muted);
+  --sami-sb-line: rgba(var(--sami-light-rgb), 0.09);
+  --sami-sb-hover: rgba(var(--sami-light-rgb), 0.06);
+  --sami-sb-active: rgba(var(--sami-light-rgb), 0.1);
+  --sami-sb-accent: var(--sami-sidebar-inverse-accent);
+  --sami-sb-input: rgba(var(--sami-light-rgb), 0.06);
+  --sami-sb-link: var(--sami-sidebar-inverse-ink);
+}
+
+/* Sobre el color de marca, los rellenos de acento se invierten (blanco con tinta de
+   marca): botones primarios, logotipo, contadores. Las tarjetas claras de dentro
+   conservan --sami-accent-text para sus enlaces. */
+.sami-app-sidebar--accent {
+  --sami-focus: var(--sami-on-solid);
+  --sami-accent: var(--sami-on-solid);
+  --sami-accent-ink: var(--sami-sidebar-accent-bg);
+  --sami-accent-hover: rgba(var(--sami-light-rgb), 0.9);
+  --sami-accent-press: rgba(var(--sami-light-rgb), 0.8);
+  .sami-nav__badge--accent {
+    background: var(--sami-accent);
+    color: var(--sami-sidebar-accent-bg);
+  }
+}
+
+/* Variantes claras: borde con el contenido */
+.sami-app-sidebar--light,
+.sami-app-sidebar--muted,
+.sami-app-sidebar--tinted {
+  border-inline-end: var(--sami-border-width) solid var(--sami-rail-line);
+}
+
+/* Un sami-nav claro dentro toma los colores de la barra (no los de la superficie) */
+.sami-app-sidebar .sami-nav--light {
+  --sami-rail-bg: inherit;
+  --sami-rail-ink: inherit;
+  --sami-rail-muted: inherit;
+  --sami-rail-line: inherit;
+  --sami-rail-hover: inherit;
+  --sami-rail-active: inherit;
+  --sami-rail-accent: inherit;
+  --sami-rail-input: inherit;
+  --sami-rail-input-focus: inherit;
+  --sami-rail-badge: inherit;
+}
+
+/* En el shell el rail pone el fondo (con su textura) cuando la barra es oscura sin color propio */
 .sami-shell__rail .sami-app-sidebar--dark {
-  background: transparent;
+  background: var(--sami-sidebar-bg, transparent);
 }
 
 .sami-app-sidebar__header,
@@ -78,11 +220,11 @@ sami-app-sidebar {
 }
 
 .sami-app-sidebar__header {
-  border-bottom: 1px solid var(--sami-rail-line);
+  border-bottom: var(--sami-border-width) solid var(--sami-rail-line);
 }
 
 .sami-app-sidebar__footer {
-  border-top: 1px solid var(--sami-rail-line);
+  border-top: var(--sami-border-width) solid var(--sami-rail-line);
 }
 
 /* Dos pies seguidos (menú y slot): solo una línea */
@@ -101,6 +243,22 @@ sami-app-sidebar {
   padding: var(--sami-space-4) var(--sami-space-3);
   scrollbar-width: thin;
   scrollbar-color: var(--sami-rail-line) transparent;
+}
+
+/* Como panel (móvil) se desplaza todo junto: la navegación no queda apretada
+   entre la cabecera y una zona extra alta */
+sami-app-sidebar.is-drawer {
+  .sami-app-sidebar {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .sami-app-sidebar__body {
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+  .sami-app-sidebar__extra {
+    margin-top: auto;
+  }
 }
 
 .sami-app-sidebar__extra {
@@ -173,7 +331,7 @@ sami-app-sidebar {
   overflow: hidden;
   border-radius: var(--sami-radius-md);
   background: var(--sami-accent);
-  color: var(--sami-accent-ink, #fff);
+  color: var(--sami-accent-ink);
   font-size: var(--sami-text-sm);
   font-weight: 700;
   letter-spacing: 0.02em;

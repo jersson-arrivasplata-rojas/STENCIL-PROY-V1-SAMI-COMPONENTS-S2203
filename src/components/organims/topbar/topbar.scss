@@ -44,6 +44,12 @@ sami-topbar {
 .sami-topbar__menu {
   display: none;
   margin-left: -6px;
+  flex-shrink: 0;
+
+  &.has-label,
+  &.sami-topbar__menu--end {
+    margin-left: 0;
+  }
 }
 
 .sami-topbar__start {
@@ -113,5 +119,29 @@ sami-topbar {
   .sami-topbar__search-label,
   .sami-topbar__kbd {
     display: none;
+  }
+}
+
+/* Barra solo para móvil (sitios con barra lateral fija en escritorio) */
+@media (min-width: 1024px) {
+  sami-topbar[mobile-only] {
+    display: none;
+  }
+}
+
+/* Dentro de sami-app-shell, botón y barra siguen el punto de corte del shell */
+.sami-shell:not(.is-mobile) {
+  .sami-topbar__menu,
+  sami-topbar[mobile-only] {
+    display: none;
+  }
+}
+
+.sami-shell.is-mobile {
+  .sami-topbar__menu {
+    display: inline-flex;
+  }
+  sami-topbar[mobile-only] {
+    display: block;
   }
 }

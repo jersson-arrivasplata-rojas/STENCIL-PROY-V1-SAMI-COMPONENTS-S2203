@@ -1,0 +1,312 @@
+/* Teclado de clave (PIN): puntos y teclas 3 × 4. Todo con tokens. */
+sami-pin-pad {
+  --sami-pin-key: 56px;
+  --sami-pin-gap: 10px;
+  --sami-pin-dot: 14px;
+  display: block;
+  min-width: 0;
+  max-width: 320px;
+}
+
+sami-pin-pad[size="sm"] {
+  --sami-pin-key: 46px;
+  --sami-pin-gap: 8px;
+  max-width: 272px;
+}
+
+sami-pin-pad[size="lg"] {
+  --sami-pin-key: 66px;
+  --sami-pin-gap: 12px;
+  max-width: 360px;
+}
+
+.sami-pin {
+  @include sami-type(var(--sami-text-base));
+  padding: var(--sami-space-4);
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  box-shadow: var(--sami-shadow-1);
+}
+
+.sami-pin__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sami-space-1);
+}
+
+.sami-pin__head > * + * {
+  margin-left: var(--sami-space-2);
+}
+
+.sami-pin__title {
+  margin: 0;
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+}
+
+.sami-pin__desc {
+  margin: 0 0 var(--sami-space-2);
+  color: var(--sami-muted);
+  font-size: var(--sami-text-sm);
+}
+
+.sami-pin__reshuffle {
+  @include sami-focus-ring;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 var(--sami-space-2);
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-full);
+  background: transparent;
+  color: var(--sami-muted);
+  font: inherit;
+  font-size: var(--sami-text-xs);
+  cursor: pointer;
+
+  span {
+    margin-left: 4px;
+  }
+
+  &:hover:not(:disabled) {
+    color: var(--sami-ink);
+    border-color: var(--sami-line-strong);
+  }
+}
+
+/* --------------------------------------------------------------- puntos */
+
+.sami-pin__display {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  margin: var(--sami-space-2) 0 0;
+  padding: var(--sami-space-2) 44px;
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface-2);
+}
+
+.sami-pin__dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sami-space-3);
+}
+
+.sami-pin__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--sami-pin-dot);
+  height: var(--sami-pin-dot);
+  border: 2px solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-full);
+  color: var(--sami-ink);
+  font-size: var(--sami-text-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 120ms var(--sami-ease-out), border-color 120ms var(--sami-ease-out), transform 160ms var(--sami-ease-out);
+
+  &.is-next {
+    border-color: var(--sami-accent);
+  }
+
+  &.is-filled {
+    border-color: var(--sami-accent);
+    background: var(--sami-accent);
+    transform: scale(1.08);
+  }
+
+  &.is-filled:not(:empty) {
+    width: auto;
+    min-width: var(--sami-pin-dot);
+    height: auto;
+    border-color: transparent;
+    background: transparent;
+    transform: none;
+  }
+}
+
+.sami-pin__reveal {
+  @include sami-focus-ring;
+  position: absolute;
+  top: 50%;
+  right: var(--sami-space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sami-radius-md);
+  background: transparent;
+  color: var(--sami-muted);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    color: var(--sami-ink);
+    background: var(--sami-surface-3);
+  }
+}
+
+.sami-pin__error {
+  min-height: 1.4em;
+  margin: var(--sami-space-1) 0 var(--sami-space-2);
+  color: var(--sami-danger);
+  font-size: var(--sami-text-sm);
+  text-align: center;
+
+  &:empty {
+    min-height: var(--sami-space-2);
+    margin-bottom: 0;
+  }
+}
+
+.sami-pin.has-error .sami-pin__display {
+  box-shadow: inset 0 0 0 var(--sami-border-width) var(--sami-danger);
+  animation: sami-pin-shake 320ms var(--sami-ease-out);
+}
+
+@keyframes sami-pin-shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+.sami-pin__hint {
+  margin: 0 0 var(--sami-space-2);
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- teclas */
+
+/* Respaldo sin grid: filas de 3 con flex */
+.sami-pin__keys {
+  display: flex;
+  flex-wrap: wrap;
+  margin: calc(var(--sami-pin-gap) / -2);
+}
+
+.sami-pin__key {
+  @include sami-focus-ring;
+  @include sami-press;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(33.333% - var(--sami-pin-gap));
+  min-height: var(--sami-pin-key);
+  margin: calc(var(--sami-pin-gap) / 2);
+  padding: 0;
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  font: inherit;
+  font-size: var(--sami-text-xl);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms var(--sami-ease-out), border-color 120ms var(--sami-ease-out), transform 140ms var(--sami-ease-out);
+
+  &:hover:not(:disabled) {
+    background: var(--sami-surface-2);
+    border-color: var(--sami-line-strong);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.45;
+  }
+
+  &.is-pressed {
+    transform: scale(0.96);
+    border-color: var(--sami-accent);
+  }
+}
+
+.sami-pin__key--fn {
+  background: var(--sami-surface-2);
+  color: var(--sami-ink-2);
+}
+
+@supports (display: grid) {
+  .sami-pin__keys {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sami-pin-gap);
+    margin: 0;
+  }
+
+  .sami-pin__key {
+    width: auto;
+    margin: 0;
+  }
+}
+
+/* Teclado aleatorio: fundido breve al cambiar de lugar */
+sami-pin-pad[shuffle="press"] .sami-pin__key--digit span,
+sami-pin-pad[shuffle="load"] .sami-pin__key--digit span {
+  animation: sami-pin-in 160ms var(--sami-ease-out);
+}
+
+@keyframes sami-pin-in {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sami-pin__submit {
+  margin-top: var(--sami-space-3);
+}
+
+@include sami-reduced-motion {
+  .sami-pin__key,
+  .sami-pin__dot {
+    transition: none;
+  }
+  .sami-pin__key.is-pressed,
+  .sami-pin__dot.is-filled {
+    transform: none;
+  }
+  .sami-pin.has-error .sami-pin__display,
+  sami-pin-pad .sami-pin__key--digit span {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-pin,
+  .sami-pin__key {
+    border: 1px solid CanvasText;
+  }
+  .sami-pin__dot.is-filled {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

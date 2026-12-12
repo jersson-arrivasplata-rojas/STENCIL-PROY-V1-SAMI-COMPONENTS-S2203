@@ -494,7 +494,7 @@ function cambio() {
 function calculadora() {
   return {
     html:
-      header('Calculadoras', 'Normal para la caja y con teclado aleatorio para montos o códigos en pantallas compartidas') +
+      header('Calculadoras y teclados', 'Calculadora, clave (PIN) como la de los bancos y teclados en pantalla de números y texto, en orden o al azar') +
       cols(
         [6, 6],
         `${panel('Caja de Norte Market', 'Suma, resta, multiplica, divide y porcentajes; también con el teclado', `<sami-calculator id="calc-caja" label="Calculadora de caja"></sami-calculator>`)}`,
@@ -502,6 +502,27 @@ function calculadora() {
          <sami-banner tone="info" icon="shield-check" heading="¿Para qué sirve?">Si alguien mira la pantalla o graba dónde haces clic, no puede deducir los números: cada vez están en otro lugar. Con shuffle="load" se mezclan solo al abrir.</sami-banner>`,
       ) +
       panel('Historial', 'Los últimos cálculos de las dos calculadoras', `<ol id="calc-hist" class="sami-m-0"></ol><p id="calc-empty" class="sami-text-muted sami-m-0">Aún no hay cálculos.</p>`) +
+      cols(
+        [6, 6],
+        panel('Clave de internet', 'Seis dígitos con los números en orden', `<sami-pin-pad id="pin-web" label="Clave de internet" length="6"></sami-pin-pad>`),
+        panel('Clave de la tarjeta', 'Los números cambian de lugar tras cada dígito. Clave de prueba: 2580', `<sami-pin-pad id="pin-card" label="Clave de la tarjeta" length="4" shuffle="press" auto-submit="false" revealable></sami-pin-pad>`),
+      ) +
+      cols(
+        [5, 7],
+        panel(
+          'Teclado numérico',
+          'Escribe en el campo sin abrir el teclado del teléfono',
+          `<div class="sami-vstack sami-gap-3"><sami-text-field id="vk-amount" label="Monto a transferir (S/)" inputmode="none" placeholder="0,00"></sami-text-field>
+           <sami-virtual-keyboard id="vk-num" layout="numeric" decimal target="vk-amount" label="Teclado numérico"></sami-virtual-keyboard></div>`,
+        ),
+        panel(
+          'Teclado de texto',
+          'Letras con ñ, mayúsculas, números y símbolos; el segundo con las teclas al azar',
+          `<div class="sami-vstack sami-gap-3"><sami-text-field id="vk-user" label="Usuario" inputmode="none" autocomplete="off"></sami-text-field>
+           <sami-virtual-keyboard id="vk-text" target="vk-user" label="Teclado de texto"></sami-virtual-keyboard>
+           <sami-virtual-keyboard id="vk-pass" heading="Clave alfanumérica" shuffle="load" masked maxlength="12"></sami-virtual-keyboard></div>`,
+        ),
+      ) +
       NOTE,
     init(root) {
       const $ = s => $in(root, s);
@@ -517,6 +538,20 @@ function calculadora() {
       };
       $('#calc-caja').addEventListener('samiCalculate', add);
       $('#calc-rnd').addEventListener('samiCalculate', add);
+      $('#pin-web').addEventListener('samiComplete', ev => {
+        ok('Clave de internet recibida', `${ev.detail.value.length} dígitos (la clave no se guarda ni se muestra).`);
+        ev.target.clear();
+      });
+      $('#pin-card').addEventListener('samiComplete', ev => {
+        const pad = ev.target;
+        if (ev.detail.value === '2580') {
+          ok('Clave correcta', 'Tarjeta desbloqueada.');
+          pad.clear();
+        } else pad.error = 'Clave incorrecta. Inténtalo de nuevo.';
+      });
+      $('#vk-num').addEventListener('samiEnter', ev => info(`Monto: S/ ${ev.detail.value || '0'}`));
+      $('#vk-text').addEventListener('samiEnter', ev => info(`Usuario: ${ev.detail.value || '—'}`));
+      $('#vk-pass').addEventListener('samiEnter', ev => ok('Clave alfanumérica lista', `${ev.detail.value.length} caracteres.`));
     },
   };
 }

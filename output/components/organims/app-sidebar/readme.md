@@ -16,7 +16,9 @@ trabajo, cuerpo con desplazamiento propio (normalmente un `sami-nav`), zona extr
   doble clic vuelve al ancho elegido.
 - `collapsible` añade el botón para contraerla a 64 px (solo iconos): el `sami-nav`
   pasa a `collapsed` y la `sami-usage-card` a `compact` sin tocar nada más.
-- `variant="light"` sobre la superficie; `dark` (por defecto) con los tonos del rail.
+- Colores: `variant="dark|light|muted|tinted|accent|inverse"`; un color propio con
+  los tokens `--sami-sidebar-bg`, `-ink`, `-muted`, `-line`, `-hover`, `-active`,
+  `-accent`, `-input`, `-badge` y `-link` (en :root, en el shell o en la barra).
 - `storage-key` recuerda ancho y estado.
 - Dentro de `sami-app-shell` (con `slot="sidebar"`) el shell sigue su ancho y su
   estado; en móvil se abre como panel, siempre expandida.
@@ -56,35 +58,98 @@ trabajo, cuerpo con desplazamiento propio (normalmente un `sami-nav`), zona extr
 </script>
 ```
 
-Anchos: `sm` 232 px, `md` 272 px, `lg` 312 px, `xl` 352 px o un número. `variant="light"` la pone sobre la superficie clara.
+Anchos: `sm` 232 px, `md` 272 px, `lg` 312 px, `xl` 352 px o un número.
+
+### Colores
+
+| `variant` | Fondo | `sami-nav` de dentro |
+|---|---|---|
+| `dark` (por defecto) | rail de marca | `rail` |
+| `light` | superficie (blanco) | `light` |
+| `muted` | gris | `light` |
+| `tinted` | tinte del acento | `light` |
+| `accent` | color de marca (los botones primarios pasan a blanco) | `rail` |
+| `inverse` | negro neutro | `rail` |
+
+Todas siguen el tema claro u oscuro. Para un color propio, sin tocar el componente, define los tokens `--sami-sidebar-*` en `:root`, en `sami-app-shell` o en la barra. Elige `variant="dark"` si el fondo es oscuro y `light` si es claro:
+
+```css
+sami-app-sidebar {
+  --sami-sidebar-bg: #0f3d2e;
+  --sami-sidebar-ink: #ecfdf3;
+  --sami-sidebar-muted: #a7d7bf;
+  --sami-sidebar-line: rgba(255, 255, 255, 0.12);
+  --sami-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --sami-sidebar-active: rgba(255, 255, 255, 0.14);
+  --sami-sidebar-accent: #7ee2b0;
+  /* también: --sami-sidebar-input, --sami-sidebar-badge, --sami-sidebar-link */
+}
+```
+
+Los valores de partida de `muted`, `tinted`, `accent` e `inverse` también son tokens (`--sami-sidebar-muted-bg`, `--sami-sidebar-tinted-bg`, `--sami-sidebar-accent-bg`, `--sami-sidebar-inverse-bg`…), con su versión para el tema oscuro.
+
+### Barra lateral de un sitio web (con menú móvil)
+
+```html
+<sami-app-shell breakpoint="1100">
+  <sami-app-sidebar slot="sidebar" variant="muted" collapsible="false"
+    heading="Norte Labs" subheading="Ingeniería de software" logo-text="NL" href="#inicio">
+    <sami-nav id="nav" indicator="bar" scrollspy spy-offset="96"></sami-nav>
+    <div slot="extra">
+      <sami-button variant="primary" block href="#contacto">Solicitar propuesta</sami-button>
+      <sami-language-switcher storage-key="sami-lang"></sami-language-switcher>
+    </div>
+  </sami-app-sidebar>
+  <sami-topbar slot="topbar" mobile-only menu-label="Menú" menu-placement="end">
+    <a href="#inicio">Norte Labs</a>
+  </sami-topbar>
+  <section id="inicio">…</section>
+  <section id="servicios">…</section>
+</sami-app-shell>
+<script>
+  document.getElementById('nav').data = [
+    { heading: 'Estudio', collapsible: true, items: [
+      { label: 'Inicio', href: '#inicio' },
+      { label: 'Servicios', href: '#servicios' },
+    ] },
+    { heading: 'Recursos', collapsible: true, collapsed: true, items: [
+      { label: 'Guías', href: '/guias' },
+    ] },
+  ];
+</script>
+```
+
+- Desde 1100 px la barra queda fija; por debajo, `sami-topbar mobile-only` muestra la marca y el botón «Menú» (`aria-expanded`), que abre la barra como panel con fondo, `Esc`, bloqueo del scroll y foco de vuelta al botón. Elegir un enlace cierra el panel.
+- `indicator="bar"` marca el activo con una barra a la izquierda; `scrollspy` lo mueve a la sección visible (`aria-current="location"`).
+- Ejemplo completo: `demo/sitio.html`.
 
 
 
 ## Properties
 
-| Property            | Attribute            | Description                                                             | Type                           | Default     |
-| ------------------- | -------------------- | ----------------------------------------------------------------------- | ------------------------------ | ----------- |
-| `collapsed`         | `collapsed`          | Contraída a 64 px (solo iconos).                                        | `boolean`                      | `false`     |
-| `collapsible`       | `collapsible`        | Muestra el botón para contraer.                                         | `boolean`                      | `true`      |
-| `drawer`            | `drawer`             | La pone `sami-app-shell` en móvil: panel deslizante, siempre expandida. | `boolean`                      | `false`     |
-| `footerAvatar`      | `footer-avatar`      | Nombre para el avatar del pie (en lugar del icono).                     | `string`                       | `undefined` |
-| `footerDescription` | `footer-description` | Segunda línea del pie.                                                  | `string`                       | `undefined` |
-| `footerHeading`     | `footer-heading`     | Título del pie («Ana Torres», «Ayuda y recursos»).                      | `string`                       | `undefined` |
-| `footerIcon`        | `footer-icon`        | Icono del pie.                                                          | `string`                       | `undefined` |
-| `footerMenu`        | `footer-menu`        | Opciones del menú del pie.                                              | `SidebarMenuItem[] \| string`  | `[]`        |
-| `heading`           | `heading`            | Nombre de la marca o del espacio actual.                                | `string`                       | `undefined` |
-| `href`              | `href`               | Enlace de la marca (cuando no hay selector de espacios).                | `string`                       | `undefined` |
-| `label`             | `label`              | Nombre accesible. Por defecto «Barra lateral».                          | `string`                       | `undefined` |
-| `logo`              | `logo`               | Logotipo (URL de imagen).                                               | `string`                       | `undefined` |
-| `logoText`          | `logo-text`          | Iniciales en el logotipo si no hay imagen («SA»).                       | `string`                       | `undefined` |
-| `resizable`         | `resizable`          | Permite cambiar el ancho arrastrando el borde o con el teclado.         | `boolean`                      | `false`     |
-| `storageKey`        | `storage-key`        | Guarda en `localStorage` el ancho y si está contraída.                  | `string`                       | `undefined` |
-| `subheading`        | `subheading`         | Segunda línea (plan, organización).                                     | `string`                       | `undefined` |
-| `variant`           | `variant`            | Colores: rail oscuro o superficie clara.                                | `"dark" \| "light"`            | `'dark'`    |
-| `width`             | `width`              | Ancho: tamaño o número de píxeles.                                      | `number \| string`             | `'md'`      |
-| `workspace`         | `workspace`          | Espacio actual (valor).                                                 | `string`                       | `undefined` |
-| `workspaceActions`  | `workspace-actions`  | Opciones bajo los espacios («Ajustes del espacio», «Crear espacio»).    | `SidebarMenuItem[] \| string`  | `[]`        |
-| `workspaces`        | `workspaces`         | Espacios de trabajo: con más de uno, la cabecera abre un selector.      | `SidebarWorkspace[] \| string` | `[]`        |
+| Property            | Attribute            | Description                                                                                                                            | Type                                                                | Default     |
+| ------------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------- |
+| `collapsed`         | `collapsed`          | Contraída a 64 px (solo iconos).                                                                                                       | `boolean`                                                           | `false`     |
+| `collapsible`       | `collapsible`        | Muestra el botón para contraer.                                                                                                        | `boolean`                                                           | `true`      |
+| `drawer`            | `drawer`             | La pone `sami-app-shell` en móvil: panel deslizante, siempre expandida.                                                                | `boolean`                                                           | `false`     |
+| `footerAvatar`      | `footer-avatar`      | Nombre para el avatar del pie (en lugar del icono).                                                                                    | `string`                                                            | `undefined` |
+| `footerDescription` | `footer-description` | Segunda línea del pie.                                                                                                                 | `string`                                                            | `undefined` |
+| `footerHeading`     | `footer-heading`     | Título del pie («Ana Torres», «Ayuda y recursos»).                                                                                     | `string`                                                            | `undefined` |
+| `footerIcon`        | `footer-icon`        | Icono del pie.                                                                                                                         | `string`                                                            | `undefined` |
+| `footerMenu`        | `footer-menu`        | Opciones del menú del pie.                                                                                                             | `SidebarMenuItem[] \| string`                                       | `[]`        |
+| `heading`           | `heading`            | Nombre de la marca o del espacio actual.                                                                                               | `string`                                                            | `undefined` |
+| `href`              | `href`               | Enlace de la marca (cuando no hay selector de espacios).                                                                               | `string`                                                            | `undefined` |
+| `label`             | `label`              | Nombre accesible. Por defecto «Barra lateral».                                                                                         | `string`                                                            | `undefined` |
+| `logo`              | `logo`               | Logotipo (URL de imagen).                                                                                                              | `string`                                                            | `undefined` |
+| `logoText`          | `logo-text`          | Iniciales en el logotipo si no hay imagen («SA»).                                                                                      | `string`                                                            | `undefined` |
+| `resizable`         | `resizable`          | Permite cambiar el ancho arrastrando el borde o con el teclado.                                                                        | `boolean`                                                           | `false`     |
+| `storageKey`        | `storage-key`        | Guarda en `localStorage` el ancho y si está contraída.                                                                                 | `string`                                                            | `undefined` |
+| `subheading`        | `subheading`         | Segunda línea (plan, organización).                                                                                                    | `string`                                                            | `undefined` |
+| `variant`           | `variant`            | Colores: dark (rail de marca), light (superficie), muted (gris), tinted (tinte del acento), accent (color de marca) o inverse (negro). | `"accent" \| "dark" \| "inverse" \| "light" \| "muted" \| "tinted"` | `'dark'`    |
+| `width`             | `width`              | Ancho: tamaño o número de píxeles.                                                                                                     | `number \| string`                                                  | `'md'`      |
+| `workspace`         | `workspace`          | Espacio actual (valor).                                                                                                                | `string`                                                            | `undefined` |
+| `workspaceActions`  | `workspace-actions`  | Opciones bajo los espacios («Ajustes del espacio», «Crear espacio»).                                                                   | `SidebarMenuItem[] \| string`                                       | `[]`        |
+| `workspaces`        | `workspaces`         | Espacios de trabajo: con más de uno, la cabecera abre un selector.                                                                     | `SidebarWorkspace[] \| string`                                      | `[]`        |
 
 
 ## Events

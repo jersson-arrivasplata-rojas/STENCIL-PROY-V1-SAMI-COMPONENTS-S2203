@@ -85,6 +85,7 @@ html.sami-shell-locked {
 }
 
 .sami-shell__rail-inner {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -106,6 +107,7 @@ html.sami-shell-locked {
 }
 
 .sami-shell__main {
+  box-sizing: border-box;
   flex: 1;
   width: 100%;
   max-width: var(--sami-content-max);
@@ -115,6 +117,7 @@ html.sami-shell-locked {
 }
 
 .sami-shell__footer {
+  box-sizing: border-box;
   width: 100%;
   max-width: var(--sami-content-max);
   margin: 0 auto;
@@ -127,9 +130,11 @@ html.sami-shell-locked {
   }
 }
 
-@media (max-width: 1023.98px) {
-  .sami-shell,
-  .sami-shell.is-collapsed {
+/* Móvil (por debajo de `breakpoint`, 1024 px por defecto): el rail es un panel
+   deslizante con fondo. El shell pone .is-mobile según el ancho de la ventana. */
+.sami-shell.is-mobile {
+  &,
+  &.is-collapsed {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -172,7 +177,7 @@ html.sami-shell-locked {
       visibility 0s linear var(--sami-duration-3);
   }
 
-  .sami-shell.is-open {
+  &.is-open {
     .sami-shell__rail {
       transform: none;
       visibility: visible;
@@ -190,7 +195,9 @@ html.sami-shell-locked {
         visibility 0s;
     }
   }
+}
 
+@media (max-width: 1023.98px) {
   .sami-shell__main {
     padding: var(--sami-space-6) var(--sami-space-6) var(--sami-space-10);
   }
@@ -209,8 +216,8 @@ html.sami-shell-locked {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sami-shell__rail,
-  .sami-shell.is-open .sami-shell__rail {
+  .sami-shell.is-mobile .sami-shell__rail,
+  .sami-shell.is-mobile.is-open .sami-shell__rail {
     transition: visibility 0s, opacity 120ms linear;
   }
 }

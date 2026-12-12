@@ -601,7 +601,7 @@ export function tr(text) {
   return hit === undefined ? text : String(text).replace(key, hit);
 }
 
-const ATTRS = ['label', 'heading', 'subheading', 'description', 'placeholder', 'aria-label', 'title', 'footer-heading', 'footer-description', 'link-label', 'value-text', 'search-placeholder', 'meta', 'hint', 'caption', 'empty-text', 'target-label', 'delta-label', 'link-text', 'action-label'];
+const ATTRS = ['label', 'heading', 'subheading', 'description', 'placeholder', 'aria-label', 'title', 'footer-heading', 'footer-description', 'link-label', 'value-text', 'search-placeholder', 'meta', 'hint', 'caption', 'empty-text', 'target-label', 'delta-label', 'link-text', 'action-label', 'menu-label', 'eyebrow', 'image-alt', 'excerpt', 'category', 'badge'];
 const JSON_ATTRS = ['workspaces', 'workspace-actions', 'footer-menu', 'options', 'items'];
 const SKIP = /^(SCRIPT|STYLE|CODE|PRE|TEXTAREA|SAMI-CODE-SNIPPET|SAMI-ICON|SVG)$/;
 const textSrc = new WeakMap();

@@ -4,6 +4,11 @@ import { t } from '../../../utils/i18n';
 /**
  * Barra superior del dashboard: botón de navegación (móvil), buscador que abre
  * la paleta de comandos (⌘K / Ctrl K) y acciones a la derecha.
+ * - `menu-label` muestra el texto junto al icono del botón («Menú»);
+ *   `menu-placement="end"` lo lleva a la derecha.
+ * - `mobile-only` la oculta en escritorio (sitios con barra lateral fija): dentro de
+ *   `sami-app-shell` sigue su `breakpoint`; sola, se oculta desde 1024 px.
+ * - Dentro de `sami-app-shell` el botón lleva `aria-expanded` y `aria-controls`.
  *
  * @slot - Contenido a la izquierda (migas, título contextual).
  * @slot actions - Acciones a la derecha (mensajes, notificaciones, tema, usuario).
@@ -16,6 +21,15 @@ export class Topbar {
   /** Texto del disparador de búsqueda. Si se omite, no se muestra el buscador. */
   @Prop() searchLabel?: string;
 
+  /** Texto visible del botón de navegación («Menú»). Sin él, solo el icono. */
+  @Prop() menuLabel?: string;
+
+  /** Lado del botón de navegación. */
+  @Prop() menuPlacement: 'start' | 'end' = 'start';
+
+  /** Solo en móvil: se oculta cuando la barra lateral está fija. */
+  @Prop({ reflect: true }) mobileOnly: boolean = false;
+
   /** Pide abrir/cerrar la navegación lateral (lo escucha sami-app-shell). */
   @Event({ bubbles: true, composed: true }) samiToggleSidebar: EventEmitter<void>;
 
@@ -23,10 +37,21 @@ export class Topbar {
   @Event({ bubbles: true, composed: true }) samiOpenCommand: EventEmitter<void>;
 
   render() {
+    const end = this.menuPlacement === 'end';
+    const menu = (
+      <sami-button
+        class={{ 'sami-topbar__menu': true, 'sami-topbar__menu--end': end, 'has-label': !!this.menuLabel }}
+        variant={this.menuLabel ? 'secondary' : 'ghost'}
+        iconOnly={!this.menuLabel}
+        icon="menu"
+        label={this.menuLabel || t('toggleMenu')}
+        onClick={() => this.samiToggleSidebar.emit()}
+      ></sami-button>
+    );
     return (
       <Host>
         <header class="sami-topbar">
-          <sami-button class="sami-topbar__menu" variant="ghost" iconOnly icon="menu" label={t('toggleMenu')} onClick={() => this.samiToggleSidebar.emit()}></sami-button>
+          {end ? null : menu}
           <div class="sami-topbar__start">
             <slot></slot>
           </div>
@@ -40,6 +65,7 @@ export class Topbar {
           <div class="sami-topbar__actions">
             <slot name="actions"></slot>
           </div>
+          {end ? menu : null}
         </header>
       </Host>
     );

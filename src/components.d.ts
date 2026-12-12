@@ -6,7 +6,7 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { Amenity } from "./components/molecules/amenities/amenities";
-import { SidebarMenuItem, SidebarState, SidebarWidth, SidebarWorkspace } from "./components/organims/app-sidebar/app-sidebar";
+import { SidebarMenuItem, SidebarState, SidebarVariant, SidebarWidth, SidebarWorkspace } from "./components/organims/app-sidebar/app-sidebar";
 import { ArrangeChange } from "./components/organims/arrange/arrange";
 import { AvatarGroupItem } from "./components/molecules/avatar-group/avatar-group";
 import { Tone } from "./components/atoms/badge/badge";
@@ -62,6 +62,7 @@ import { NavOverflowItem } from "./components/molecules/nav-overflow/nav-overflo
 import { NavbarLink } from "./components/organims/navbar/navbar";
 import { Courier, TrackerStep } from "./components/organims/order-tracker/order-tracker";
 import { PaymentCardBrand } from "./components/molecules/payment-card/payment-card";
+import { PinPadShuffle } from "./components/organims/pin-pad/pin-pad";
 import { PriceLine } from "./components/molecules/price-breakdown/price-breakdown";
 import { PricingPlan } from "./components/organims/pricing/pricing";
 import { ProcessStep } from "./components/organims/process/process";
@@ -91,6 +92,7 @@ import { ToastOptions } from "./utils/toast";
 import { TourStep } from "./components/organims/tour/tour";
 import { TransferOption } from "./components/molecules/transfer/transfer";
 import { TreeItem } from "./components/molecules/tree/tree";
+import { VirtualKeyboardLayout, VirtualKeyboardShuffle } from "./components/organims/virtual-keyboard/virtual-keyboard";
 import { WeeklyHoursValue } from "./components/atoms/fields/weekly-hours/weekly-hours";
 import { WbElement } from "./components/organims/whiteboard/whiteboard";
 import { WbTemplate } from "./utils/whiteboard";
@@ -292,22 +294,11 @@ export namespace Components {
          */
         "limit": number;
     }
-    /**
-     * Estructura del dashboard: rail lateral + barra superior + contenido + pie.
-     * - ≥ 1024px: rail fijo a la izquierda, con su propio scroll.
-     * - < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;
-     *   se cierra al elegir un enlace. Lo abre el botón de <sami-topbar>.
-     * - Incluye "Saltar al contenido" como primer elemento enfocable.
-     * - `collapsed` (solo ≥ 1024px) reduce el rail a iconos (64px). Si el rail lleva una
-     *   barra `.sami-sidebar`, el shell le pone `.is-collapsed` y `collapsed` a sus
-     *   <sami-nav>. Un botón con `data-shell-collapse` dentro del rail lo alterna
-     *   (el shell actualiza su `aria-expanded`, su nombre y el icono panel-left-*).
-     *   Con `storage-key` recuerda la elección.
-     * - Con <sami-app-sidebar slot="sidebar"> el shell sigue su ancho (sm/md/lg/xl,
-     *   redimensionable), su variante clara u oscura y su estado contraído; en móvil
-     *   le activa `drawer` (panel siempre expandido).
-     */
     interface SamiAppShell {
+        /**
+          * Ancho en px desde el que el rail queda fijo; por debajo es un panel deslizante.
+         */
+        "breakpoint": number;
         /**
           * Rail contraído a iconos en escritorio.
          */
@@ -338,7 +329,9 @@ export namespace Components {
      *   doble clic vuelve al ancho elegido.
      * - `collapsible` añade el botón para contraerla a 64 px (solo iconos): el `sami-nav`
      *   pasa a `collapsed` y la `sami-usage-card` a `compact` sin tocar nada más.
-     * - `variant="light"` sobre la superficie; `dark` (por defecto) con los tonos del rail.
+     * - Colores: `variant="dark|light|muted|tinted|accent|inverse"`; un color propio con
+     *   los tokens `--sami-sidebar-bg`, `-ink`, `-muted`, `-line`, `-hover`, `-active`,
+     *   `-accent`, `-input`, `-badge` y `-link` (en :root, en el shell o en la barra).
      * - `storage-key` recuerda ancho y estado.
      * - Dentro de `sami-app-shell` (con `slot="sidebar"`) el shell sigue su ancho y su
      *   estado; en móvil se abre como panel, siempre expandida.
@@ -421,9 +414,9 @@ export namespace Components {
          */
         "toggle": (force?: boolean) => Promise<void>;
         /**
-          * Colores: rail oscuro o superficie clara.
+          * Colores: dark (rail de marca), light (superficie), muted (gris), tinted (tinte del acento), accent (color de marca) o inverse (negro).
          */
-        "variant": 'dark' | 'light';
+        "variant": SidebarVariant;
         /**
           * Ancho: tamaño o número de píxeles.
          */
@@ -4355,6 +4348,10 @@ export namespace Components {
      * `variant="light"` la adapta a una barra lateral clara sobre la superficie.
      * `collapsed` la reduce a iconos: cada ítem muestra su nombre en un tooltip y los
      * subgrupos se abren en un menú lateral (sami-popover placement="right-start").
+     * - `indicator="bar"` marca el activo con una barra a la izquierda (sin relleno).
+     * - Grupos con `collapsible: true` pliegan su lista desde el título.
+     * - `scrollspy` marca solo el enlace a la sección visible (`href="#id"`) al
+     *   desplazarse por la página, para sitios de una página o índices.
      */
     interface SamiNav {
         /**
@@ -4370,9 +4367,21 @@ export namespace Components {
          */
         "filterable": boolean;
         /**
+          * Cómo se marca el ítem activo: fill (fondo tintado) o bar (barra a la izquierda y texto en negrita).
+         */
+        "indicator": 'fill' | 'bar';
+        /**
           * Nombre accesible del <nav>.
          */
         "label"?: string;
+        /**
+          * Marca como activo el enlace `#id` de la sección visible al desplazarse.
+         */
+        "scrollspy": boolean;
+        /**
+          * Distancia en px desde arriba a la que una sección pasa a ser la actual (alto de la cabecera fija + margen).
+         */
+        "spyOffset": number;
         /**
           * rail: fondo oscuro de la app (por defecto). light: barra lateral clara.
          */
@@ -4825,6 +4834,80 @@ export namespace Components {
           * Color.
          */
         "theme": 'blue' | 'dark' | 'green' | 'violet';
+    }
+    /**
+     * Teclado para ingresar una clave numérica (PIN), como el de la banca en línea.
+     * - `shuffle="off"` (por defecto): números ordenados, 1-2-3 arriba y 0 abajo.
+     * - `shuffle="load"`: se mezclan al abrir; `shuffle="press"`: tras cada pulsación.
+     *   Quien mire la pantalla o registre dónde se hace clic no puede deducir la clave.
+     *   La mezcla usa `crypto.getRandomValues`.
+     * - La clave se ve como puntos. Nunca se escribe en un atributo ni en el DOM:
+     *   se lee con `getValue()` o en `samiComplete`. `samiInput` solo dice cuántos dígitos hay.
+     * - Con `auto-submit` (por defecto) emite `samiComplete` al llegar a `length`
+     *   dígitos; sin él muestra el botón «Confirmar».
+     * - Teclado físico (dígitos, Retroceso, Esc, Enter) con el foco dentro, salvo `keyboard="false"`.
+     */
+    interface SamiPinPad {
+        /**
+          * Emite `samiComplete` al completar la clave; si es `false`, muestra «Confirmar».
+         */
+        "autoSubmit": boolean;
+        /**
+          * Borra la clave escrita (y el error).
+         */
+        "clear": () => Promise<void>;
+        /**
+          * Texto de ayuda bajo el título.
+         */
+        "description"?: string;
+        /**
+          * Deshabilitado (p. ej. mientras se valida).
+         */
+        "disabled": boolean;
+        /**
+          * Mensaje de error (clave incorrecta…). Se anuncia y borra la clave escrita.
+         */
+        "error"?: string;
+        /**
+          * La clave escrita (úsala y descártala: no la guardes).
+         */
+        "getValue": () => Promise<string>;
+        /**
+          * Título visible («Ingresa tu clave de internet»).
+         */
+        "heading"?: string;
+        /**
+          * Acepta el teclado físico cuando el foco está dentro.
+         */
+        "keyboard": boolean;
+        /**
+          * Nombre accesible del grupo. Por defecto, el título o «Clave».
+         */
+        "label"?: string;
+        /**
+          * Cantidad de dígitos (4 a 12).
+         */
+        "length": number;
+        /**
+          * Vuelve a mezclar los números (solo con `shuffle`).
+         */
+        "reshuffle": () => Promise<void>;
+        /**
+          * Botón para ver u ocultar la clave.
+         */
+        "revealable": boolean;
+        /**
+          * Orden de los números: `off` (ordenados), `load` (al azar al abrir) o `press` (al azar tras cada pulsación).
+         */
+        "shuffle": PinPadShuffle;
+        /**
+          * Tamaño de las teclas.
+         */
+        "size": 'sm' | 'md' | 'lg';
+        /**
+          * Texto del botón de confirmar.
+         */
+        "submitLabel"?: string;
     }
     /**
      * Menú desplegable o panel flotante anclado a un disparador.
@@ -7278,8 +7361,25 @@ export namespace Components {
     /**
      * Barra superior del dashboard: botón de navegación (móvil), buscador que abre
      * la paleta de comandos (⌘K / Ctrl K) y acciones a la derecha.
+     * - `menu-label` muestra el texto junto al icono del botón («Menú»);
+     *   `menu-placement="end"` lo lleva a la derecha.
+     * - `mobile-only` la oculta en escritorio (sitios con barra lateral fija): dentro de
+     *   `sami-app-shell` sigue su `breakpoint`; sola, se oculta desde 1024 px.
+     * - Dentro de `sami-app-shell` el botón lleva `aria-expanded` y `aria-controls`.
      */
     interface SamiTopbar {
+        /**
+          * Texto visible del botón de navegación («Menú»). Sin él, solo el icono.
+         */
+        "menuLabel"?: string;
+        /**
+          * Lado del botón de navegación.
+         */
+        "menuPlacement": 'start' | 'end';
+        /**
+          * Solo en móvil: se oculta cuando la barra lateral está fija.
+         */
+        "mobileOnly": boolean;
         /**
           * Texto del disparador de búsqueda. Si se omite, no se muestra el buscador.
          */
@@ -7573,6 +7673,81 @@ export namespace Components {
           * Vistas.
          */
         "views"?: number;
+    }
+    /**
+     * Teclado en pantalla, con números o con texto:
+     * - `layout="text"`: letras QWERTY con ñ, mayúsculas (una pulsación: una letra;
+     *   dos: bloqueo), página de números y símbolos, espacio e Intro.
+     * - `layout="numeric"`: 1-2-3 arriba y 0 abajo, con separador decimal si `decimal`.
+     * - `shuffle="load"` o `"press"` cambia las teclas de lugar (al abrir o tras cada
+     *   pulsación), como en la banca en línea; `off` (por defecto) las deja ordenadas.
+     * - Con `target="id"` escribe en ese campo (`input`, `textarea` o un campo de SAMI)
+     *   donde está el cursor y lanza su evento `input`. Para que el teléfono no abra su
+     *   propio teclado, pon `inputmode="none"` en el campo. Sin `target`, muestra lo
+     *   escrito (con puntos si `masked`).
+     * - Las teclas no quitan el foco al campo.
+     */
+    interface SamiVirtualKeyboard {
+        /**
+          * Borra todo el texto.
+         */
+        "clear": () => Promise<void>;
+        /**
+          * Tecla de separador decimal (solo `numeric`).
+         */
+        "decimal": boolean;
+        /**
+          * Deshabilitado.
+         */
+        "disabled": boolean;
+        /**
+          * Muestra la tecla Intro.
+         */
+        "enterKey": boolean;
+        /**
+          * Texto actual (del campo destino o propio).
+         */
+        "getValue": () => Promise<string>;
+        /**
+          * Título visible.
+         */
+        "heading"?: string;
+        /**
+          * Nombre accesible. Por defecto, el título o «Teclado en pantalla».
+         */
+        "label"?: string;
+        /**
+          * Teclas: `text` (letras y símbolos) o `numeric` (números).
+         */
+        "layout": VirtualKeyboardLayout;
+        /**
+          * Sin `target`: muestra lo escrito como puntos (claves).
+         */
+        "masked": boolean;
+        /**
+          * Máximo de caracteres (además del `maxlength` del campo).
+         */
+        "maxlength"?: number;
+        /**
+          * Vuelve a mezclar las teclas (solo con `shuffle`).
+         */
+        "reshuffle": () => Promise<void>;
+        /**
+          * Orden de las teclas: `off` (ordenadas), `load` (al azar al abrir) o `press` (al azar tras cada pulsación).
+         */
+        "shuffle": VirtualKeyboardShuffle;
+        /**
+          * Tamaño de las teclas.
+         */
+        "size": 'sm' | 'md' | 'lg';
+        /**
+          * Id del campo en el que escribe. Sin él, guarda el texto en `value` y lo muestra.
+         */
+        "target"?: string;
+        /**
+          * Texto escrito (sin `target`).
+         */
+        "value": string;
     }
     /**
      * Horario semanal: abierto/cerrado por día y uno o varios tramos de horas
@@ -8022,6 +8197,10 @@ export interface SamiPasswordFieldCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiPasswordFieldElement;
 }
+export interface SamiPinPadCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiPinPadElement;
+}
 export interface SamiPopoverCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiPopoverElement;
@@ -8166,6 +8345,10 @@ export interface SamiTreeCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiTreeElement;
 }
+export interface SamiVirtualKeyboardCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiVirtualKeyboardElement;
+}
 export interface SamiWeeklyHoursCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiWeeklyHoursElement;
@@ -8251,21 +8434,6 @@ declare global {
         prototype: HTMLSamiAmenitiesElement;
         new (): HTMLSamiAmenitiesElement;
     };
-    /**
-     * Estructura del dashboard: rail lateral + barra superior + contenido + pie.
-     * - ≥ 1024px: rail fijo a la izquierda, con su propio scroll.
-     * - < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;
-     *   se cierra al elegir un enlace. Lo abre el botón de <sami-topbar>.
-     * - Incluye "Saltar al contenido" como primer elemento enfocable.
-     * - `collapsed` (solo ≥ 1024px) reduce el rail a iconos (64px). Si el rail lleva una
-     *   barra `.sami-sidebar`, el shell le pone `.is-collapsed` y `collapsed` a sus
-     *   <sami-nav>. Un botón con `data-shell-collapse` dentro del rail lo alterna
-     *   (el shell actualiza su `aria-expanded`, su nombre y el icono panel-left-*).
-     *   Con `storage-key` recuerda la elección.
-     * - Con <sami-app-sidebar slot="sidebar"> el shell sigue su ancho (sm/md/lg/xl,
-     *   redimensionable), su variante clara u oscura y su estado contraído; en móvil
-     *   le activa `drawer` (panel siempre expandido).
-     */
     interface HTMLSamiAppShellElement extends Components.SamiAppShell, HTMLStencilElement {
     }
     var HTMLSamiAppShellElement: {
@@ -8281,7 +8449,9 @@ declare global {
      *   doble clic vuelve al ancho elegido.
      * - `collapsible` añade el botón para contraerla a 64 px (solo iconos): el `sami-nav`
      *   pasa a `collapsed` y la `sami-usage-card` a `compact` sin tocar nada más.
-     * - `variant="light"` sobre la superficie; `dark` (por defecto) con los tonos del rail.
+     * - Colores: `variant="dark|light|muted|tinted|accent|inverse"`; un color propio con
+     *   los tokens `--sami-sidebar-bg`, `-ink`, `-muted`, `-line`, `-hover`, `-active`,
+     *   `-accent`, `-input`, `-badge` y `-link` (en :root, en el shell o en la barra).
      * - `storage-key` recuerda ancho y estado.
      * - Dentro de `sami-app-shell` (con `slot="sidebar"`) el shell sigue su ancho y su
      *   estado; en móvil se abre como panel, siempre expandida.
@@ -9305,6 +9475,10 @@ declare global {
      * `variant="light"` la adapta a una barra lateral clara sobre la superficie.
      * `collapsed` la reduce a iconos: cada ítem muestra su nombre en un tooltip y los
      * subgrupos se abren en un menú lateral (sami-popover placement="right-start").
+     * - `indicator="bar"` marca el activo con una barra a la izquierda (sin relleno).
+     * - Grupos con `collapsible: true` pliegan su lista desde el título.
+     * - `scrollspy` marca solo el enlace a la sección visible (`href="#id"`) al
+     *   desplazarse por la página, para sitios de una página o índices.
      */
     interface HTMLSamiNavElement extends Components.SamiNav, HTMLStencilElement {
     }
@@ -9419,6 +9593,24 @@ declare global {
     var HTMLSamiPaymentCardElement: {
         prototype: HTMLSamiPaymentCardElement;
         new (): HTMLSamiPaymentCardElement;
+    };
+    /**
+     * Teclado para ingresar una clave numérica (PIN), como el de la banca en línea.
+     * - `shuffle="off"` (por defecto): números ordenados, 1-2-3 arriba y 0 abajo.
+     * - `shuffle="load"`: se mezclan al abrir; `shuffle="press"`: tras cada pulsación.
+     *   Quien mire la pantalla o registre dónde se hace clic no puede deducir la clave.
+     *   La mezcla usa `crypto.getRandomValues`.
+     * - La clave se ve como puntos. Nunca se escribe en un atributo ni en el DOM:
+     *   se lee con `getValue()` o en `samiComplete`. `samiInput` solo dice cuántos dígitos hay.
+     * - Con `auto-submit` (por defecto) emite `samiComplete` al llegar a `length`
+     *   dígitos; sin él muestra el botón «Confirmar».
+     * - Teclado físico (dígitos, Retroceso, Esc, Enter) con el foco dentro, salvo `keyboard="false"`.
+     */
+    interface HTMLSamiPinPadElement extends Components.SamiPinPad, HTMLStencilElement {
+    }
+    var HTMLSamiPinPadElement: {
+        prototype: HTMLSamiPinPadElement;
+        new (): HTMLSamiPinPadElement;
     };
     /**
      * Menú desplegable o panel flotante anclado a un disparador.
@@ -10056,6 +10248,11 @@ declare global {
     /**
      * Barra superior del dashboard: botón de navegación (móvil), buscador que abre
      * la paleta de comandos (⌘K / Ctrl K) y acciones a la derecha.
+     * - `menu-label` muestra el texto junto al icono del botón («Menú»);
+     *   `menu-placement="end"` lo lleva a la derecha.
+     * - `mobile-only` la oculta en escritorio (sitios con barra lateral fija): dentro de
+     *   `sami-app-shell` sigue su `breakpoint`; sola, se oculta desde 1024 px.
+     * - Dentro de `sami-app-shell` el botón lleva `aria-expanded` y `aria-controls`.
      */
     interface HTMLSamiTopbarElement extends Components.SamiTopbar, HTMLStencilElement {
     }
@@ -10131,6 +10328,25 @@ declare global {
     var HTMLSamiVideoCardElement: {
         prototype: HTMLSamiVideoCardElement;
         new (): HTMLSamiVideoCardElement;
+    };
+    /**
+     * Teclado en pantalla, con números o con texto:
+     * - `layout="text"`: letras QWERTY con ñ, mayúsculas (una pulsación: una letra;
+     *   dos: bloqueo), página de números y símbolos, espacio e Intro.
+     * - `layout="numeric"`: 1-2-3 arriba y 0 abajo, con separador decimal si `decimal`.
+     * - `shuffle="load"` o `"press"` cambia las teclas de lugar (al abrir o tras cada
+     *   pulsación), como en la banca en línea; `off` (por defecto) las deja ordenadas.
+     * - Con `target="id"` escribe en ese campo (`input`, `textarea` o un campo de SAMI)
+     *   donde está el cursor y lanza su evento `input`. Para que el teléfono no abra su
+     *   propio teclado, pon `inputmode="none"` en el campo. Sin `target`, muestra lo
+     *   escrito (con puntos si `masked`).
+     * - Las teclas no quitan el foco al campo.
+     */
+    interface HTMLSamiVirtualKeyboardElement extends Components.SamiVirtualKeyboard, HTMLStencilElement {
+    }
+    var HTMLSamiVirtualKeyboardElement: {
+        prototype: HTMLSamiVirtualKeyboardElement;
+        new (): HTMLSamiVirtualKeyboardElement;
     };
     /**
      * Horario semanal: abierto/cerrado por día y uno o varios tramos de horas
@@ -10295,6 +10511,7 @@ declare global {
         "sami-paragraph": HTMLSamiParagraphElement;
         "sami-password-field": HTMLSamiPasswordFieldElement;
         "sami-payment-card": HTMLSamiPaymentCardElement;
+        "sami-pin-pad": HTMLSamiPinPadElement;
         "sami-popover": HTMLSamiPopoverElement;
         "sami-post-card": HTMLSamiPostCardElement;
         "sami-preview-frame": HTMLSamiPreviewFrameElement;
@@ -10357,6 +10574,7 @@ declare global {
         "sami-tree": HTMLSamiTreeElement;
         "sami-usage-card": HTMLSamiUsageCardElement;
         "sami-video-card": HTMLSamiVideoCardElement;
+        "sami-virtual-keyboard": HTMLSamiVirtualKeyboardElement;
         "sami-weekly-hours": HTMLSamiWeeklyHoursElement;
         "sami-whiteboard": HTMLSamiWhiteboardElement;
         "sami-wizard": HTMLSamiWizardElement;
@@ -10567,22 +10785,11 @@ declare namespace LocalJSX {
          */
         "limit"?: number;
     }
-    /**
-     * Estructura del dashboard: rail lateral + barra superior + contenido + pie.
-     * - ≥ 1024px: rail fijo a la izquierda, con su propio scroll.
-     * - < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;
-     *   se cierra al elegir un enlace. Lo abre el botón de <sami-topbar>.
-     * - Incluye "Saltar al contenido" como primer elemento enfocable.
-     * - `collapsed` (solo ≥ 1024px) reduce el rail a iconos (64px). Si el rail lleva una
-     *   barra `.sami-sidebar`, el shell le pone `.is-collapsed` y `collapsed` a sus
-     *   <sami-nav>. Un botón con `data-shell-collapse` dentro del rail lo alterna
-     *   (el shell actualiza su `aria-expanded`, su nombre y el icono panel-left-*).
-     *   Con `storage-key` recuerda la elección.
-     * - Con <sami-app-sidebar slot="sidebar"> el shell sigue su ancho (sm/md/lg/xl,
-     *   redimensionable), su variante clara u oscura y su estado contraído; en móvil
-     *   le activa `drawer` (panel siempre expandido).
-     */
     interface SamiAppShell {
+        /**
+          * Ancho en px desde el que el rail queda fijo; por debajo es un panel deslizante.
+         */
+        "breakpoint"?: number;
         /**
           * Rail contraído a iconos en escritorio.
          */
@@ -10591,6 +10798,10 @@ declare namespace LocalJSX {
           * Al contraer o expandir el rail.
          */
         "onSamiCollapse"?: (event: SamiAppShellCustomEvent<{ collapsed: boolean }>) => void;
+        /**
+          * Al abrir o cerrar el panel en móvil.
+         */
+        "onSamiDrawerToggle"?: (event: SamiAppShellCustomEvent<{ open: boolean }>) => void;
         /**
           * Aplica la textura de grano al rail (el único efecto de la página).
          */
@@ -10609,7 +10820,9 @@ declare namespace LocalJSX {
      *   doble clic vuelve al ancho elegido.
      * - `collapsible` añade el botón para contraerla a 64 px (solo iconos): el `sami-nav`
      *   pasa a `collapsed` y la `sami-usage-card` a `compact` sin tocar nada más.
-     * - `variant="light"` sobre la superficie; `dark` (por defecto) con los tonos del rail.
+     * - Colores: `variant="dark|light|muted|tinted|accent|inverse"`; un color propio con
+     *   los tokens `--sami-sidebar-bg`, `-ink`, `-muted`, `-line`, `-hover`, `-active`,
+     *   `-accent`, `-input`, `-badge` y `-link` (en :root, en el shell o en la barra).
      * - `storage-key` recuerda ancho y estado.
      * - Dentro de `sami-app-shell` (con `slot="sidebar"`) el shell sigue su ancho y su
      *   estado; en móvil se abre como panel, siempre expandida.
@@ -10700,9 +10913,9 @@ declare namespace LocalJSX {
          */
         "subheading"?: string;
         /**
-          * Colores: rail oscuro o superficie clara.
+          * Colores: dark (rail de marca), light (superficie), muted (gris), tinted (tinte del acento), accent (color de marca) o inverse (negro).
          */
-        "variant"?: 'dark' | 'light';
+        "variant"?: SidebarVariant;
         /**
           * Ancho: tamaño o número de píxeles.
          */
@@ -14752,6 +14965,10 @@ declare namespace LocalJSX {
      * `variant="light"` la adapta a una barra lateral clara sobre la superficie.
      * `collapsed` la reduce a iconos: cada ítem muestra su nombre en un tooltip y los
      * subgrupos se abren en un menú lateral (sami-popover placement="right-start").
+     * - `indicator="bar"` marca el activo con una barra a la izquierda (sin relleno).
+     * - Grupos con `collapsible: true` pliegan su lista desde el título.
+     * - `scrollspy` marca solo el enlace a la sección visible (`href="#id"`) al
+     *   desplazarse por la página, para sitios de una página o índices.
      */
     interface SamiNav {
         /**
@@ -14767,6 +14984,10 @@ declare namespace LocalJSX {
          */
         "filterable"?: boolean;
         /**
+          * Cómo se marca el ítem activo: fill (fondo tintado) o bar (barra a la izquierda y texto en negrita).
+         */
+        "indicator"?: 'fill' | 'bar';
+        /**
           * Nombre accesible del <nav>.
          */
         "label"?: string;
@@ -14774,6 +14995,18 @@ declare namespace LocalJSX {
           * Se emite al activar un ítem (útil en SPA: haz preventDefault y navega).
          */
         "onSamiNavigate"?: (event: SamiNavCustomEvent<{ item: NavItem; originalEvent: MouseEvent }>) => void;
+        /**
+          * Con `scrollspy`, al cambiar la sección actual.
+         */
+        "onSamiSpyChange"?: (event: SamiNavCustomEvent<{ href: string; item: NavItem }>) => void;
+        /**
+          * Marca como activo el enlace `#id` de la sección visible al desplazarse.
+         */
+        "scrollspy"?: boolean;
+        /**
+          * Distancia en px desde arriba a la que una sección pasa a ser la actual (alto de la cabecera fija + margen).
+         */
+        "spyOffset"?: number;
         /**
           * rail: fondo oscuro de la app (por defecto). light: barra lateral clara.
          */
@@ -15242,6 +15475,76 @@ declare namespace LocalJSX {
           * Color.
          */
         "theme"?: 'blue' | 'dark' | 'green' | 'violet';
+    }
+    /**
+     * Teclado para ingresar una clave numérica (PIN), como el de la banca en línea.
+     * - `shuffle="off"` (por defecto): números ordenados, 1-2-3 arriba y 0 abajo.
+     * - `shuffle="load"`: se mezclan al abrir; `shuffle="press"`: tras cada pulsación.
+     *   Quien mire la pantalla o registre dónde se hace clic no puede deducir la clave.
+     *   La mezcla usa `crypto.getRandomValues`.
+     * - La clave se ve como puntos. Nunca se escribe en un atributo ni en el DOM:
+     *   se lee con `getValue()` o en `samiComplete`. `samiInput` solo dice cuántos dígitos hay.
+     * - Con `auto-submit` (por defecto) emite `samiComplete` al llegar a `length`
+     *   dígitos; sin él muestra el botón «Confirmar».
+     * - Teclado físico (dígitos, Retroceso, Esc, Enter) con el foco dentro, salvo `keyboard="false"`.
+     */
+    interface SamiPinPad {
+        /**
+          * Emite `samiComplete` al completar la clave; si es `false`, muestra «Confirmar».
+         */
+        "autoSubmit"?: boolean;
+        /**
+          * Texto de ayuda bajo el título.
+         */
+        "description"?: string;
+        /**
+          * Deshabilitado (p. ej. mientras se valida).
+         */
+        "disabled"?: boolean;
+        /**
+          * Mensaje de error (clave incorrecta…). Se anuncia y borra la clave escrita.
+         */
+        "error"?: string;
+        /**
+          * Título visible («Ingresa tu clave de internet»).
+         */
+        "heading"?: string;
+        /**
+          * Acepta el teclado físico cuando el foco está dentro.
+         */
+        "keyboard"?: boolean;
+        /**
+          * Nombre accesible del grupo. Por defecto, el título o «Clave».
+         */
+        "label"?: string;
+        /**
+          * Cantidad de dígitos (4 a 12).
+         */
+        "length"?: number;
+        /**
+          * Clave completa (con `auto-submit`) o al pulsar «Confirmar».
+         */
+        "onSamiComplete"?: (event: SamiPinPadCustomEvent<{ value: string }>) => void;
+        /**
+          * Al escribir o borrar: solo la cantidad de dígitos, nunca la clave.
+         */
+        "onSamiInput"?: (event: SamiPinPadCustomEvent<{ length: number; complete: boolean }>) => void;
+        /**
+          * Botón para ver u ocultar la clave.
+         */
+        "revealable"?: boolean;
+        /**
+          * Orden de los números: `off` (ordenados), `load` (al azar al abrir) o `press` (al azar tras cada pulsación).
+         */
+        "shuffle"?: PinPadShuffle;
+        /**
+          * Tamaño de las teclas.
+         */
+        "size"?: 'sm' | 'md' | 'lg';
+        /**
+          * Texto del botón de confirmar.
+         */
+        "submitLabel"?: string;
     }
     /**
      * Menú desplegable o panel flotante anclado a un disparador.
@@ -17783,8 +18086,25 @@ declare namespace LocalJSX {
     /**
      * Barra superior del dashboard: botón de navegación (móvil), buscador que abre
      * la paleta de comandos (⌘K / Ctrl K) y acciones a la derecha.
+     * - `menu-label` muestra el texto junto al icono del botón («Menú»);
+     *   `menu-placement="end"` lo lleva a la derecha.
+     * - `mobile-only` la oculta en escritorio (sitios con barra lateral fija): dentro de
+     *   `sami-app-shell` sigue su `breakpoint`; sola, se oculta desde 1024 px.
+     * - Dentro de `sami-app-shell` el botón lleva `aria-expanded` y `aria-controls`.
      */
     interface SamiTopbar {
+        /**
+          * Texto visible del botón de navegación («Menú»). Sin él, solo el icono.
+         */
+        "menuLabel"?: string;
+        /**
+          * Lado del botón de navegación.
+         */
+        "menuPlacement"?: 'start' | 'end';
+        /**
+          * Solo en móvil: se oculta cuando la barra lateral está fija.
+         */
+        "mobileOnly"?: boolean;
         /**
           * Pide abrir la paleta de comandos (lo escucha sami-command-palette).
          */
@@ -18109,6 +18429,81 @@ declare namespace LocalJSX {
         "views"?: number;
     }
     /**
+     * Teclado en pantalla, con números o con texto:
+     * - `layout="text"`: letras QWERTY con ñ, mayúsculas (una pulsación: una letra;
+     *   dos: bloqueo), página de números y símbolos, espacio e Intro.
+     * - `layout="numeric"`: 1-2-3 arriba y 0 abajo, con separador decimal si `decimal`.
+     * - `shuffle="load"` o `"press"` cambia las teclas de lugar (al abrir o tras cada
+     *   pulsación), como en la banca en línea; `off` (por defecto) las deja ordenadas.
+     * - Con `target="id"` escribe en ese campo (`input`, `textarea` o un campo de SAMI)
+     *   donde está el cursor y lanza su evento `input`. Para que el teléfono no abra su
+     *   propio teclado, pon `inputmode="none"` en el campo. Sin `target`, muestra lo
+     *   escrito (con puntos si `masked`).
+     * - Las teclas no quitan el foco al campo.
+     */
+    interface SamiVirtualKeyboard {
+        /**
+          * Tecla de separador decimal (solo `numeric`).
+         */
+        "decimal"?: boolean;
+        /**
+          * Deshabilitado.
+         */
+        "disabled"?: boolean;
+        /**
+          * Muestra la tecla Intro.
+         */
+        "enterKey"?: boolean;
+        /**
+          * Título visible.
+         */
+        "heading"?: string;
+        /**
+          * Nombre accesible. Por defecto, el título o «Teclado en pantalla».
+         */
+        "label"?: string;
+        /**
+          * Teclas: `text` (letras y símbolos) o `numeric` (números).
+         */
+        "layout"?: VirtualKeyboardLayout;
+        /**
+          * Sin `target`: muestra lo escrito como puntos (claves).
+         */
+        "masked"?: boolean;
+        /**
+          * Máximo de caracteres (además del `maxlength` del campo).
+         */
+        "maxlength"?: number;
+        /**
+          * Se pulsó Intro (en un `textarea` además escribe un salto de línea).
+         */
+        "onSamiEnter"?: (event: SamiVirtualKeyboardCustomEvent<{ value: string }>) => void;
+        /**
+          * El texto cambió.
+         */
+        "onSamiInput"?: (event: SamiVirtualKeyboardCustomEvent<{ value: string }>) => void;
+        /**
+          * Cada tecla pulsada: el carácter o `Backspace`, `Enter`.
+         */
+        "onSamiKey"?: (event: SamiVirtualKeyboardCustomEvent<{ key: string }>) => void;
+        /**
+          * Orden de las teclas: `off` (ordenadas), `load` (al azar al abrir) o `press` (al azar tras cada pulsación).
+         */
+        "shuffle"?: VirtualKeyboardShuffle;
+        /**
+          * Tamaño de las teclas.
+         */
+        "size"?: 'sm' | 'md' | 'lg';
+        /**
+          * Id del campo en el que escribe. Sin él, guarda el texto en `value` y lo muestra.
+         */
+        "target"?: string;
+        /**
+          * Texto escrito (sin `target`).
+         */
+        "value"?: string;
+    }
+    /**
      * Horario semanal: abierto/cerrado por día y uno o varios tramos de horas
      * (tienda, sede, atención al cliente, agenda de una persona).
      * - Cada día es un grupo con su interruptor y sus selectores de hora.
@@ -18371,6 +18766,7 @@ declare namespace LocalJSX {
         "sami-paragraph": SamiParagraph;
         "sami-password-field": SamiPasswordField;
         "sami-payment-card": SamiPaymentCard;
+        "sami-pin-pad": SamiPinPad;
         "sami-popover": SamiPopover;
         "sami-post-card": SamiPostCard;
         "sami-preview-frame": SamiPreviewFrame;
@@ -18433,6 +18829,7 @@ declare namespace LocalJSX {
         "sami-tree": SamiTree;
         "sami-usage-card": SamiUsageCard;
         "sami-video-card": SamiVideoCard;
+        "sami-virtual-keyboard": SamiVirtualKeyboard;
         "sami-weekly-hours": SamiWeeklyHours;
         "sami-whiteboard": SamiWhiteboard;
         "sami-wizard": SamiWizard;
@@ -18484,21 +18881,6 @@ declare module "@stencil/core" {
              * completa por grupos en un diálogo. Los no disponibles salen tachados y al final.
              */
             "sami-amenities": LocalJSX.SamiAmenities & JSXBase.HTMLAttributes<HTMLSamiAmenitiesElement>;
-            /**
-             * Estructura del dashboard: rail lateral + barra superior + contenido + pie.
-             * - ≥ 1024px: rail fijo a la izquierda, con su propio scroll.
-             * - < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;
-             *   se cierra al elegir un enlace. Lo abre el botón de <sami-topbar>.
-             * - Incluye "Saltar al contenido" como primer elemento enfocable.
-             * - `collapsed` (solo ≥ 1024px) reduce el rail a iconos (64px). Si el rail lleva una
-             *   barra `.sami-sidebar`, el shell le pone `.is-collapsed` y `collapsed` a sus
-             *   <sami-nav>. Un botón con `data-shell-collapse` dentro del rail lo alterna
-             *   (el shell actualiza su `aria-expanded`, su nombre y el icono panel-left-*).
-             *   Con `storage-key` recuerda la elección.
-             * - Con <sami-app-sidebar slot="sidebar"> el shell sigue su ancho (sm/md/lg/xl,
-             *   redimensionable), su variante clara u oscura y su estado contraído; en móvil
-             *   le activa `drawer` (panel siempre expandido).
-             */
             "sami-app-shell": LocalJSX.SamiAppShell & JSXBase.HTMLAttributes<HTMLSamiAppShellElement>;
             /**
              * Barra lateral de aplicación: cabecera con la marca o un selector de espacio de
@@ -18509,7 +18891,9 @@ declare module "@stencil/core" {
              *   doble clic vuelve al ancho elegido.
              * - `collapsible` añade el botón para contraerla a 64 px (solo iconos): el `sami-nav`
              *   pasa a `collapsed` y la `sami-usage-card` a `compact` sin tocar nada más.
-             * - `variant="light"` sobre la superficie; `dark` (por defecto) con los tonos del rail.
+             * - Colores: `variant="dark|light|muted|tinted|accent|inverse"`; un color propio con
+             *   los tokens `--sami-sidebar-bg`, `-ink`, `-muted`, `-line`, `-hover`, `-active`,
+             *   `-accent`, `-input`, `-badge` y `-link` (en :root, en el shell o en la barra).
              * - `storage-key` recuerda ancho y estado.
              * - Dentro de `sami-app-shell` (con `slot="sidebar"`) el shell sigue su ancho y su
              *   estado; en móvil se abre como panel, siempre expandida.
@@ -19088,6 +19472,10 @@ declare module "@stencil/core" {
              * `variant="light"` la adapta a una barra lateral clara sobre la superficie.
              * `collapsed` la reduce a iconos: cada ítem muestra su nombre en un tooltip y los
              * subgrupos se abren en un menú lateral (sami-popover placement="right-start").
+             * - `indicator="bar"` marca el activo con una barra a la izquierda (sin relleno).
+             * - Grupos con `collapsible: true` pliegan su lista desde el título.
+             * - `scrollspy` marca solo el enlace a la sección visible (`href="#id"`) al
+             *   desplazarse por la página, para sitios de una página o índices.
              */
             "sami-nav": LocalJSX.SamiNav & JSXBase.HTMLAttributes<HTMLSamiNavElement>;
             /**
@@ -19148,6 +19536,19 @@ declare module "@stencil/core" {
              * salvo con `reveal`. `flipped` gira la tarjeta para enseñar el CVC.
              */
             "sami-payment-card": LocalJSX.SamiPaymentCard & JSXBase.HTMLAttributes<HTMLSamiPaymentCardElement>;
+            /**
+             * Teclado para ingresar una clave numérica (PIN), como el de la banca en línea.
+             * - `shuffle="off"` (por defecto): números ordenados, 1-2-3 arriba y 0 abajo.
+             * - `shuffle="load"`: se mezclan al abrir; `shuffle="press"`: tras cada pulsación.
+             *   Quien mire la pantalla o registre dónde se hace clic no puede deducir la clave.
+             *   La mezcla usa `crypto.getRandomValues`.
+             * - La clave se ve como puntos. Nunca se escribe en un atributo ni en el DOM:
+             *   se lee con `getValue()` o en `samiComplete`. `samiInput` solo dice cuántos dígitos hay.
+             * - Con `auto-submit` (por defecto) emite `samiComplete` al llegar a `length`
+             *   dígitos; sin él muestra el botón «Confirmar».
+             * - Teclado físico (dígitos, Retroceso, Esc, Enter) con el foco dentro, salvo `keyboard="false"`.
+             */
+            "sami-pin-pad": LocalJSX.SamiPinPad & JSXBase.HTMLAttributes<HTMLSamiPinPadElement>;
             /**
              * Menú desplegable o panel flotante anclado a un disparador.
              * - Escapa de contenedores con overflow (position: fixed, se recoloca al hacer scroll).
@@ -19504,6 +19905,11 @@ declare module "@stencil/core" {
             /**
              * Barra superior del dashboard: botón de navegación (móvil), buscador que abre
              * la paleta de comandos (⌘K / Ctrl K) y acciones a la derecha.
+             * - `menu-label` muestra el texto junto al icono del botón («Menú»);
+             *   `menu-placement="end"` lo lleva a la derecha.
+             * - `mobile-only` la oculta en escritorio (sitios con barra lateral fija): dentro de
+             *   `sami-app-shell` sigue su `breakpoint`; sola, se oculta desde 1024 px.
+             * - Dentro de `sami-app-shell` el botón lleva `aria-expanded` y `aria-controls`.
              */
             "sami-topbar": LocalJSX.SamiTopbar & JSXBase.HTMLAttributes<HTMLSamiTopbarElement>;
             /**
@@ -19550,6 +19956,20 @@ declare module "@stencil/core" {
              * columna de «a continuación».
              */
             "sami-video-card": LocalJSX.SamiVideoCard & JSXBase.HTMLAttributes<HTMLSamiVideoCardElement>;
+            /**
+             * Teclado en pantalla, con números o con texto:
+             * - `layout="text"`: letras QWERTY con ñ, mayúsculas (una pulsación: una letra;
+             *   dos: bloqueo), página de números y símbolos, espacio e Intro.
+             * - `layout="numeric"`: 1-2-3 arriba y 0 abajo, con separador decimal si `decimal`.
+             * - `shuffle="load"` o `"press"` cambia las teclas de lugar (al abrir o tras cada
+             *   pulsación), como en la banca en línea; `off` (por defecto) las deja ordenadas.
+             * - Con `target="id"` escribe en ese campo (`input`, `textarea` o un campo de SAMI)
+             *   donde está el cursor y lanza su evento `input`. Para que el teléfono no abra su
+             *   propio teclado, pon `inputmode="none"` en el campo. Sin `target`, muestra lo
+             *   escrito (con puntos si `masked`).
+             * - Las teclas no quitan el foco al campo.
+             */
+            "sami-virtual-keyboard": LocalJSX.SamiVirtualKeyboard & JSXBase.HTMLAttributes<HTMLSamiVirtualKeyboardElement>;
             /**
              * Horario semanal: abierto/cerrado por día y uno o varios tramos de horas
              * (tienda, sede, atención al cliente, agenda de una persona).

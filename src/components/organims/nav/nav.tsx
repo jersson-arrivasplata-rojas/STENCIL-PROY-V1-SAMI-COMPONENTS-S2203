@@ -1,5 +1,5 @@
 import { Component, Event, EventEmitter, h, Host, Prop, State, Watch } from '@stencil/core';
-import { parseJson } from '../../../utils/format';
+import { parseJson, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import type { Tone } from '../../atoms/badge/badge';
 import { safeUrl } from '../../../utils/sanitize';
@@ -18,6 +18,10 @@ export interface NavItem {
 export interface NavGroup {
   heading?: string;
   items: NavItem[];
+  /** El título abre y cierra el grupo (botón con aria-expanded). */
+  collapsible?: boolean;
+  /** Empieza cerrado (solo con `collapsible`; se abre solo si contiene el ítem activo). */
+  collapsed?: boolean;
 }
 
 /**
@@ -28,6 +32,10 @@ export interface NavGroup {
  * `variant="light"` la adapta a una barra lateral clara sobre la superficie.
  * `collapsed` la reduce a iconos: cada ítem muestra su nombre en un tooltip y los
  * subgrupos se abren en un menú lateral (sami-popover placement="right-start").
+ * - `indicator="bar"` marca el activo con una barra a la izquierda (sin relleno).
+ * - Grupos con `collapsible: true` pliegan su lista desde el título.
+ * - `scrollspy` marca solo el enlace a la sección visible (`href="#id"`) al
+ *   desplazarse por la página, para sitios de una página o índices.
  */
 @Component({
   tag: 'sami-nav',
@@ -49,19 +57,159 @@ export class Nav {
   /** Solo iconos (barra lateral contraída). El contenedor decide el ancho (~64 px). */
   @Prop({ reflect: true }) collapsed: boolean = false;
 
+  /** Cómo se marca el ítem activo: fill (fondo tintado) o bar (barra a la izquierda y texto en negrita). */
+  @Prop({ reflect: true }) indicator: 'fill' | 'bar' = 'fill';
+
+  /** Marca como activo el enlace `#id` de la sección visible al desplazarse. */
+  @Prop() scrollspy: boolean = false;
+
+  /** Distancia en px desde arriba a la que una sección pasa a ser la actual (alto de la cabecera fija + margen). */
+  @Prop() spyOffset: number = 120;
+
   @State() expanded: Set<string> = new Set();
+  @State() closedGroups: Set<number> = new Set();
   @State() query = '';
+  @State() spyHref?: string;
+
+  private uid = uniqueId('sami-nav');
+  private spyFrame = 0;
+  private spyOn = false;
+
+  /** Con `scrollspy`, al cambiar la sección actual. */
+  @Event() samiSpyChange: EventEmitter<{ href: string; item: NavItem }>;
 
   /** Se emite al activar un ítem (útil en SPA: haz preventDefault y navega). */
   @Event() samiNavigate: EventEmitter<{ item: NavItem; originalEvent: MouseEvent }>;
 
   @Watch('data')
   onData() {
+    this.closedGroups = this.initialClosed();
     this.expandActive();
   }
 
   componentWillLoad() {
+    this.closedGroups = this.initialClosed();
     this.expandActive();
+  }
+
+  connectedCallback() {
+    if (this.scrollspy) this.bindSpy(true);
+  }
+
+  componentDidLoad() {
+    if (this.scrollspy) this.bindSpy(true);
+  }
+
+  disconnectedCallback() {
+    this.bindSpy(false);
+  }
+
+  @Watch('scrollspy')
+  onSpy() {
+    this.bindSpy(this.scrollspy);
+    if (!this.scrollspy) this.spyHref = undefined;
+  }
+
+  private bindSpy(on: boolean) {
+    if (typeof window === 'undefined' || on === this.spyOn) return;
+    this.spyOn = on;
+    if (on) {
+      window.addEventListener('scroll', this.onScroll, { passive: true } as any);
+      window.addEventListener('resize', this.onScroll);
+      window.addEventListener('hashchange', this.onScroll);
+      this.updateSpy();
+    } else {
+      window.removeEventListener('scroll', this.onScroll);
+      window.removeEventListener('resize', this.onScroll);
+      window.removeEventListener('hashchange', this.onScroll);
+      if (this.spyFrame) cancelAnimationFrame(this.spyFrame);
+      this.spyFrame = 0;
+    }
+  }
+
+  private onScroll = () => {
+    if (this.spyFrame) return;
+    this.spyFrame = requestAnimationFrame(() => {
+      this.spyFrame = 0;
+      this.updateSpy();
+    });
+  };
+
+  /** Ítems que enlazan a una sección de esta página. */
+  private anchorItems(): NavItem[] {
+    const out: NavItem[] = [];
+    const walk = (items: NavItem[]) =>
+      (items || []).forEach(it => {
+        if (it.href && it.href.length > 1 && it.href.charAt(0) === '#') out.push(it);
+        if (it.children) walk(it.children);
+      });
+    this.groups().forEach(g => walk(g.items));
+    return out;
+  }
+
+  /** La sección actual es la última cuyo inicio ya pasó la línea `spyOffset`; al final de la página, la última visible; arriba del todo, la primera visible. */
+  private updateSpy() {
+    if (typeof document === 'undefined') return;
+    let best: NavItem | undefined;
+    let bestTop = -Infinity;
+    // Si aún no se pasó ninguna (arriba del todo), la primera sección visible
+    let first: NavItem | undefined;
+    let firstTop = Infinity;
+    const view = window.innerHeight || document.documentElement.clientHeight;
+    const doc = document.documentElement;
+    const atEnd = Math.ceil(window.pageYOffset + view) >= doc.scrollHeight - 2 && doc.scrollHeight > view;
+    this.anchorItems().forEach(it => {
+      let id = it.href.slice(1);
+      try {
+        id = decodeURIComponent(id);
+      } catch (e) {
+        /* id sin codificar */
+      }
+      const el = document.getElementById(id);
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      const passed = top - this.spyOffset <= 1;
+      if ((passed || (atEnd && top < view)) && top > bestTop) {
+        best = it;
+        bestTop = top;
+      }
+      if (top < view && top < firstTop) {
+        first = it;
+        firstTop = top;
+      }
+    });
+    if (!best) best = first;
+    const href = best ? best.href : undefined;
+    if (href === this.spyHref) return;
+    this.spyHref = href;
+    if (best) {
+      this.expandActive();
+      this.samiSpyChange.emit({ href, item: best });
+    }
+  }
+
+  private isActive(it: NavItem): boolean {
+    if (this.scrollspy && this.spyHref) return it.href === this.spyHref;
+    return !!it.active;
+  }
+
+  private hasActive(items: NavItem[]): boolean {
+    return (items || []).some(i => this.isActive(i) || (i.children && this.hasActive(i.children)));
+  }
+
+  private initialClosed(): Set<number> {
+    const closed = new Set<number>();
+    this.groups().forEach((g, gi) => {
+      if (g.collapsible && g.collapsed && !this.hasActive(g.items)) closed.add(gi);
+    });
+    return closed;
+  }
+
+  private toggleGroup(gi: number) {
+    const next = new Set(this.closedGroups);
+    if (next.has(gi)) next.delete(gi);
+    else next.add(gi);
+    this.closedGroups = next;
   }
 
   private groups(): NavGroup[] {
@@ -74,12 +222,15 @@ export class Nav {
 
   private expandActive() {
     const next = new Set(this.expanded);
-    this.groups().forEach((g, gi) =>
+    const groups = new Set(this.closedGroups);
+    this.groups().forEach((g, gi) => {
       g.items.forEach((it, ii) => {
-        if (it.children && hasActive(it.children)) next.add(this.keyOf(gi, String(ii)));
-      }),
-    );
+        if (it.children && this.hasActive(it.children)) next.add(this.keyOf(gi, String(ii)));
+      });
+      if (this.hasActive(g.items)) groups.delete(gi);
+    });
     this.expanded = next;
+    if (groups.size !== this.closedGroups.size) this.closedGroups = groups;
   }
 
   private toggle(key: string) {
@@ -108,9 +259,9 @@ export class Nav {
     return this.withTip(
       it,
       <a
-        class={{ 'sami-nav__link': true, 'sami-nav__link--nested': nested, 'is-active': !!it.active }}
+        class={{ 'sami-nav__link': true, 'sami-nav__link--nested': nested, 'is-active': this.isActive(it) }}
         href={safeUrl(it.href || '#')}
-        aria-current={it.active ? 'page' : undefined}
+        aria-current={this.isActive(it) ? (this.scrollspy && it.href && it.href.charAt(0) === '#' ? 'location' : 'page') : undefined}
         target={it.external ? '_blank' : undefined}
         rel={it.external ? 'noopener noreferrer' : undefined}
         onClick={(ev: MouseEvent) => this.samiNavigate.emit({ item: it, originalEvent: ev })}
@@ -125,7 +276,7 @@ export class Nav {
 
   /** Subgrupo en modo contraído: el botón abre un menú al lado con los hijos. */
   private renderFlyout(it: NavItem) {
-    const childActive = hasActive(it.children);
+    const childActive = this.hasActive(it.children);
     return (
       <li>
         <sami-popover class="sami-nav__flyout" placement="right-start" label={it.label} width="224px">
@@ -145,7 +296,7 @@ export class Nav {
             <sami-menu-item
               href={safeUrl(c.href || '#')}
               target={c.external ? '_blank' : undefined}
-              current={!!c.active}
+              current={this.isActive(c)}
               hint={this.hasBadge(c) ? String(c.badge) : undefined}
               onClick={(ev: MouseEvent) => this.samiNavigate.emit({ item: c, originalEvent: ev })}
             >
@@ -162,8 +313,8 @@ export class Nav {
     if (this.collapsed) return this.renderFlyout(it);
     const key = this.keyOf(gi, String(ii));
     const open = this.expanded.has(key);
-    const id = `sami-nav-${gi}-${ii}`;
-    const childActive = hasActive(it.children);
+    const id = `${this.uid}-${gi}-${ii}`;
+    const childActive = this.hasActive(it.children);
     return (
       <li>
         <button
@@ -186,6 +337,45 @@ export class Nav {
           </ul>
         </div>
       </li>
+    );
+  }
+
+  private renderGroup(g: NavGroup, gi: number) {
+    const hid = `${this.uid}-h-${gi}`;
+    const list = (
+      <ul class="sami-nav__list" id={`${this.uid}-g-${gi}`} aria-labelledby={g.heading ? hid : undefined}>
+        {g.items.map((it, ii) => this.renderItem(it, gi, ii))}
+      </ul>
+    );
+    // Contraída (solo iconos) los grupos van siempre abiertos
+    if (!g.heading || !g.collapsible || this.collapsed) {
+      return (
+        <div class="sami-nav__group">
+          {g.heading ? (
+            <p class="sami-nav__heading" id={hid}>
+              {g.heading}
+            </p>
+          ) : null}
+          {list}
+        </div>
+      );
+    }
+    const open = !this.closedGroups.has(gi);
+    return (
+      <div class={{ 'sami-nav__group': true, 'is-collapsible': true }}>
+        <button
+          type="button"
+          class={{ 'sami-nav__heading': true, 'sami-nav__group-toggle': true, 'has-active': this.hasActive(g.items) }}
+          id={hid}
+          aria-expanded={open ? 'true' : 'false'}
+          aria-controls={`${this.uid}-g-${gi}`}
+          onClick={() => this.toggleGroup(gi)}
+        >
+          <span class="sami-nav__heading-text">{g.heading}</span>
+          <sami-icon class="sami-nav__chevron" name="chevron-down" size={14}></sami-icon>
+        </button>
+        <div class={{ 'sami-nav__collapse': true, 'sami-nav__group-body': true, 'is-open': open }}>{list}</div>
+      </div>
     );
   }
 
@@ -216,7 +406,12 @@ export class Nav {
     return (
       <Host>
         <nav
-          class={{ 'sami-nav': true, 'sami-nav--light': this.variant === 'light', 'sami-nav--collapsed': this.collapsed }}
+          class={{
+            'sami-nav': true,
+            'sami-nav--light': this.variant === 'light',
+            'sami-nav--collapsed': this.collapsed,
+            'sami-nav--bar': this.indicator === 'bar',
+          }}
           aria-label={this.label || t('mainNav')}
         >
           {filterable ? (
@@ -237,22 +432,11 @@ export class Nav {
           ) : null}
           {filtering
             ? this.renderFiltered()
-            : this.groups().map((g, gi) => (
-                <div class="sami-nav__group">
-                  {g.heading ? <p class="sami-nav__heading" id={`sami-nav-h-${gi}`}>{g.heading}</p> : null}
-                  <ul class="sami-nav__list" aria-labelledby={g.heading ? `sami-nav-h-${gi}` : undefined}>
-                    {g.items.map((it, ii) => this.renderItem(it, gi, ii))}
-                  </ul>
-                </div>
-              ))}
+            : this.groups().map((g, gi) => this.renderGroup(g, gi))}
         </nav>
       </Host>
     );
   }
-}
-
-function hasActive(items: NavItem[]): boolean {
-  return items.some(i => i.active || (i.children && hasActive(i.children)));
 }
 
 function norm(s: string) {

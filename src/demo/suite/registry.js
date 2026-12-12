@@ -234,7 +234,7 @@ export const NAV = [
         { label: 'Ficha y simulador', href: '#/inmuebles/detalle' },
       ]),
       I('Cambio de moneda', '#/cambio', 'hand-coins'),
-      I('Calculadoras', '#/calculadora', 'calculator'),
+      I('Calculadoras y teclados', '#/calculadora', 'calculator'),
     ],
   },
   {

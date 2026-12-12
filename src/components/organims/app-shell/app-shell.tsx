@@ -1,11 +1,13 @@
 import { Component, Element, Event, EventEmitter, h, Host, Listen, Method, Prop, State, Watch } from '@stencil/core';
 import { t } from '../../../utils/i18n';
+import type { SidebarVariant } from '../app-sidebar/app-sidebar';
 
 /**
  * Estructura del dashboard: rail lateral + barra superior + contenido + pie.
- * - ≥ 1024px: rail fijo a la izquierda, con su propio scroll.
- * - < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;
- *   se cierra al elegir un enlace. Lo abre el botón de <sami-topbar>.
+ * - Desde `breakpoint` (1024 px por defecto): rail fijo a la izquierda, con su propio scroll.
+ * - Por debajo: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;
+ *   se cierra al elegir un enlace y devuelve el foco al botón. Lo abre el botón de
+ *   <sami-topbar> (con `aria-expanded`) o `toggleSidebar()`.
  * - Incluye "Saltar al contenido" como primer elemento enfocable.
  * - `collapsed` (solo ≥ 1024px) reduce el rail a iconos (64px). Si el rail lleva una
  *   barra `.sami-sidebar`, el shell le pone `.is-collapsed` y `collapsed` a sus
@@ -21,6 +23,8 @@ import { t } from '../../../utils/i18n';
  * @slot - Contenido principal de la página.
  * @slot footer - Pie de página.
  */
+let shellSeq = 0;
+
 @Component({
   tag: 'sami-app-shell',
   styleUrl: 'app-shell.scss',
@@ -46,7 +50,7 @@ export class AppShell {
     const rail = Array.from(this.host.children).filter(c => c.getAttribute('slot') === 'sidebar');
     this.appSidebar = rail.filter(c => c.tagName === 'SAMI-APP-SIDEBAR')[0] as HTMLElement;
     this.hasSidebar = !!this.appSidebar || rail.some(c => c.classList.contains('sami-sidebar'));
-    this.desktop = typeof window === 'undefined' || !window.innerWidth || window.innerWidth >= 1024;
+    this.desktop = this.isDesktop();
     if (this.storageKey) {
       try {
         const v = window.localStorage.getItem(this.storageKey);
@@ -82,11 +86,12 @@ export class AppShell {
 
   /** <sami-app-sidebar> informa de su ancho, variante y estado: el shell los sigue. */
   @Listen('samiSidebarState')
-  onSidebarState(ev: CustomEvent<{ collapsed: boolean; width: number; variant: 'dark' | 'light'; resizing?: boolean }>) {
+  onSidebarState(ev: CustomEvent<{ collapsed: boolean; width: number; variant: SidebarVariant; resizing?: boolean }>) {
     if (!this.appSidebar || ev.target !== this.appSidebar) return;
     const d = ev.detail;
     this.railWidth = d.width;
-    this.railLight = d.variant === 'light';
+    // Con otro color que el rail de marca, la barra pone su fondo (sin textura)
+    this.railLight = !!d.variant && d.variant !== 'dark';
     this.resizing = !!d.resizing;
     if (this.desktop && d.collapsed !== this.collapsed) this.collapsed = d.collapsed;
   }
@@ -111,6 +116,38 @@ export class AppShell {
       const icon = btn.querySelector('sami-icon') as any;
       if (icon) icon.name = on ? 'panel-left-open' : 'panel-left-close';
     });
+  }
+
+  /** Ancho en px desde el que el rail queda fijo; por debajo es un panel deslizante. */
+  @Prop() breakpoint: number = 1024;
+
+  @Watch('breakpoint')
+  onBreakpoint() {
+    this.onResize();
+  }
+
+  /** Al abrir o cerrar el panel en móvil. */
+  @Event() samiDrawerToggle: EventEmitter<{ open: boolean }>;
+
+  private isDesktop() {
+    if (typeof window === 'undefined' || !window.innerWidth) return true;
+    const bp = Number(this.breakpoint);
+    return window.innerWidth >= (bp > 0 ? bp : 1024);
+  }
+
+  private railId = `sami-shell-rail-${++shellSeq}`;
+  private lastFocus?: HTMLElement;
+
+  /** Botones de <sami-topbar> que abren el panel: su estado para lectores de pantalla. */
+  private syncMenuButtons() {
+    Array.from(this.host.querySelectorAll('.sami-topbar__menu button')).forEach(btn => {
+      btn.setAttribute('aria-controls', this.railId);
+      btn.setAttribute('aria-expanded', this.open ? 'true' : 'false');
+    });
+  }
+
+  componentDidRender() {
+    this.syncMenuButtons();
   }
 
   /** Aplica la textura de grano al rail (el único efecto de la página). */
@@ -149,18 +186,29 @@ export class AppShell {
 
   @Listen('resize', { target: 'window' })
   onResize() {
-    const desktop = window.innerWidth >= 1024;
-    if (this.open && desktop) this.setOpen(false);
+    const desktop = this.isDesktop();
+    if (this.open && desktop) this.setOpen(false, false);
     if (desktop !== this.desktop) {
       this.desktop = desktop;
       this.syncCollapsed();
     }
   }
 
-  private setOpen(open: boolean) {
+  private setOpen(open: boolean, restoreFocus = true) {
+    if (open === this.open) return;
     this.open = open;
     document.documentElement.classList.toggle('sami-shell-locked', open);
-    if (open) requestAnimationFrame(() => this.railEl?.focus());
+    this.samiDrawerToggle.emit({ open });
+    if (open) {
+      const active = document.activeElement as HTMLElement;
+      this.lastFocus = active && active !== document.body ? active : undefined;
+      requestAnimationFrame(() => this.railEl?.focus());
+    } else {
+      // Vuelve al botón que lo abrió (si sigue en la página y visible)
+      const back = this.lastFocus;
+      this.lastFocus = undefined;
+      if (restoreFocus && back && back.isConnected !== false && back.offsetParent !== null) back.focus();
+    }
   }
 
   private onRailClick = (ev: MouseEvent) => {
@@ -171,19 +219,20 @@ export class AppShell {
       return;
     }
     const a = target.closest('a[href]');
-    if (a && this.open) this.setOpen(false);
+    if (a && this.open) this.setOpen(false, false);
   };
 
   render() {
     return (
       <Host style={this.railWidth ? { '--sami-rail-width': `${this.railWidth}px` } : undefined}>
-        <div class={{ 'sami-shell': true, 'is-open': this.open, 'is-collapsed': this.collapsed && this.desktop, 'is-resizing': this.resizing }}>
+        <div class={{ 'sami-shell': true, 'is-open': this.open, 'is-mobile': !this.desktop, 'is-collapsed': this.collapsed && this.desktop, 'is-resizing': this.resizing }}>
           <a class="sami-shell__skip" href="#sami-main">
             {t('skipToContent')}
           </a>
           <aside
             class={{ 'sami-shell__rail': true, 'sami-texture-grain': this.railTexture && !this.railLight, 'has-sidebar': this.hasSidebar, 'is-light': this.railLight }}
             ref={el => (this.railEl = el)}
+            id={this.railId}
             tabIndex={-1}
             onClick={this.onRailClick}
           >

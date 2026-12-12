@@ -168,7 +168,7 @@ export declare interface SamiAmenities extends Components.SamiAmenities {}
 
 
 @ProxyCmp({
-  inputs: ['collapsed', 'railTexture', 'storageKey'],
+  inputs: ['breakpoint', 'collapsed', 'railTexture', 'storageKey'],
   methods: ['toggleCollapsed', 'toggleSidebar']
 })
 @Component({
@@ -176,19 +176,23 @@ export declare interface SamiAmenities extends Components.SamiAmenities {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['collapsed', 'railTexture', 'storageKey'],
+  inputs: ['breakpoint', 'collapsed', 'railTexture', 'storageKey'],
 })
 export class SamiAppShell {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
-    proxyOutputs(this, this.el, ['samiCollapse']);
+    proxyOutputs(this, this.el, ['samiDrawerToggle', 'samiCollapse']);
   }
 }
 
 
 export declare interface SamiAppShell extends Components.SamiAppShell {
+  /**
+   * Al abrir o cerrar el panel en móvil.
+   */
+  samiDrawerToggle: EventEmitter<CustomEvent<{ open: boolean }>>;
   /**
    * Al contraer o expandir el rail.
    */
@@ -2771,21 +2775,21 @@ export declare interface SamiModal extends Components.SamiModal {
 
 
 @ProxyCmp({
-  inputs: ['collapsed', 'data', 'filterable', 'label', 'variant']
+  inputs: ['collapsed', 'data', 'filterable', 'indicator', 'label', 'scrollspy', 'spyOffset', 'variant']
 })
 @Component({
   selector: 'sami-nav',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['collapsed', 'data', 'filterable', 'label', 'variant'],
+  inputs: ['collapsed', 'data', 'filterable', 'indicator', 'label', 'scrollspy', 'spyOffset', 'variant'],
 })
 export class SamiNav {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
-    proxyOutputs(this, this.el, ['samiNavigate']);
+    proxyOutputs(this, this.el, ['samiSpyChange', 'samiNavigate']);
   }
 }
 
@@ -2793,6 +2797,10 @@ export class SamiNav {
 import type { NavItem as ISamiNavNavItem } from '@jersson-arrivasplata-rojas/sami';
 
 export declare interface SamiNav extends Components.SamiNav {
+  /**
+   * Con `scrollspy`, al cambiar la sección actual.
+   */
+  samiSpyChange: EventEmitter<CustomEvent<{ href: string; item: [object Object] }>>;
   /**
    * Se emite al activar un ítem (útil en SPA: haz preventDefault y navega).
    */
@@ -4611,14 +4619,14 @@ export declare interface SamiTooltip extends Components.SamiTooltip {}
 
 
 @ProxyCmp({
-  inputs: ['searchLabel']
+  inputs: ['menuLabel', 'menuPlacement', 'mobileOnly', 'searchLabel']
 })
 @Component({
   selector: 'sami-topbar',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['searchLabel'],
+  inputs: ['menuLabel', 'menuPlacement', 'mobileOnly', 'searchLabel'],
 })
 export class SamiTopbar {
   protected el: HTMLElement;

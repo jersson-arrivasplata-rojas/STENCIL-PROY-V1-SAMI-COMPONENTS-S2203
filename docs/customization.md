@@ -59,6 +59,7 @@ Para el color de marca usa `applyBrand('#0f766e')`. Calcula los ocho tokens del 
   - degradados `--sami-pcard-{blue,dark,green,violet}-{start,end}`;
   - `--sami-pcard-stripe`, `--sami-pcard-sign-1`, `--sami-pcard-sign-2`.
 - **Código:** `--sami-code-bg`, `--sami-code-ink`, `--sami-code-keyword`, `--sami-code-string`…
+- **Barra lateral:** `--sami-sidebar-bg`, `-ink`, `-muted`, `-line`, `-hover`, `-active`, `-accent`, `-input`, `-badge`, `-link` (color propio) y los fondos de las variantes `--sami-sidebar-{muted,tinted,accent,inverse}-bg`.
 - **Sitios web:**
   - portada: `--sami-hero-overlay`, `--sami-hero-min-height`;
   - pie: `--sami-footer-bg`, `--sami-footer-ink`, `--sami-footer-muted`, `--sami-footer-line`, `--sami-footer-link-hover`.
@@ -132,6 +133,44 @@ De menor a mayor esfuerzo:
 
    Ver [CONTRIBUTING.md](../CONTRIBUTING.md).
 
+## Barra lateral: colores y menú móvil
+
+`sami-app-sidebar` tiene seis colores con `variant`. Todos siguen el tema claro u oscuro, y el `sami-nav`, la tarjeta de uso y los botones de dentro toman sus colores.
+
+| `variant` | Aspecto |
+|---|---|
+| `dark` | rail de marca (por defecto) |
+| `light` | superficie blanca con borde |
+| `muted` | gris |
+| `tinted` | tinte suave del acento |
+| `accent` | color de marca con tinta blanca (los botones primarios pasan a blanco) |
+| `inverse` | negro neutro |
+
+Para un color que no está en la lista no hace falta tocar el componente: define los tokens `--sami-sidebar-*`. Ganan a la variante, así que elige `dark` para fondos oscuros y `light` para claros:
+
+```css
+:root {
+  --sami-sidebar-bg: #0f3d2e;
+  --sami-sidebar-ink: #ecfdf3;
+  --sami-sidebar-muted: #a7d7bf;
+  --sami-sidebar-line: rgba(255, 255, 255, 0.12);
+  --sami-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --sami-sidebar-active: rgba(255, 255, 255, 0.14);
+  --sami-sidebar-accent: #7ee2b0;
+}
+```
+
+Para cambiar solo el tono de una variante, redefine su fondo, por ejemplo `--sami-sidebar-muted-bg: #e2e8f0`. Comprueba que el texto mantenga un contraste de 4.5:1 o más.
+
+**Barra lateral de un sitio y menú móvil.** Una barra como la de un portafolio o un sitio de empresa se arma así:
+
+- `sami-app-shell breakpoint="1100"`: desde ese ancho la barra queda fija; por debajo es un panel deslizante con fondo, `Esc`, bloqueo del scroll y foco de vuelta al botón.
+- `sami-app-sidebar variant="muted" collapsible="false"`: marca en la cabecera y botones, redes e idioma en el slot `extra`.
+- `sami-nav indicator="bar" scrollspy`: grupos plegables y la sección visible marcada.
+- `sami-topbar mobile-only menu-label="Menú" menu-placement="end"`: barra superior solo en móvil, con la marca y el botón «Menú» (`aria-expanded`).
+
+El ejemplo completo está en `demo/sitio.html`.
+
 ## Sitios web
 
 Además de paneles, SAMI cubre sitios institucionales y personales:
@@ -148,5 +187,6 @@ Además de paneles, SAMI cubre sitios institucionales y personales:
 | Cotización por pasos | `sami-wizard` |
 | Preguntas frecuentes | `sami-accordion` |
 | Pie | `sami-site-footer` |
+| Barra lateral del sitio y menú móvil | `sami-app-shell` + `sami-app-sidebar` + `sami-nav indicator="bar" scrollspy` + `sami-topbar mobile-only` |
 
 La galería (`demo/components.html`, categoría «Secciones de sitio web») tiene ejemplos para copiar.

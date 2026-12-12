@@ -89,12 +89,32 @@
   --sami-footer-muted: #a3b0c8;
   --sami-footer-line: rgba(255, 255, 255, 0.1);
   --sami-footer-link-hover: #ffffff;
+
+  /* sami-app-sidebar: variantes muted (gris), tinted (tinte de marca) e inverse (negro).
+     light usa la superficie y accent el color de marca; dark, los tonos del rail. */
+  --sami-sidebar-muted-bg: var(--sami-surface-3);
+  --sami-sidebar-muted-hover: rgba(var(--sami-shade-rgb), 0.06);
+  --sami-sidebar-muted-line: var(--sami-line-strong);
+  --sami-sidebar-tinted-bg: var(--sami-accent-soft);
+  --sami-sidebar-tinted-hover: rgba(var(--sami-shade-rgb), 0.05);
+  --sami-sidebar-tinted-line: rgba(6, 82, 221, 0.16);
+  --sami-sidebar-accent-bg: var(--sami-accent);
+  --sami-sidebar-inverse-bg: #111318;
+  --sami-sidebar-inverse-ink: #f2f4f7;
+  --sami-sidebar-inverse-muted: #a4acb9;
+  --sami-sidebar-inverse-accent: #8fb3ff;
 }
 
 @mixin sami-component-tokens-dark {
   --sami-fav-on: #ff5c8a;
   --sami-map-me: #5b8cff;
   --sami-footer-bg: #070b13;
+  --sami-sidebar-muted-hover: rgba(var(--sami-light-rgb), 0.06);
+  --sami-sidebar-tinted-hover: rgba(var(--sami-light-rgb), 0.06);
+  --sami-sidebar-tinted-bg: #132242; /* opaco: el tinte translúcido dejaría ver lo de detrás */
+  --sami-sidebar-tinted-line: rgba(91, 147, 255, 0.22);
+  --sami-sidebar-accent-bg: #1f55cf; /* marca algo más profunda: tinta blanca ≥ 4.5:1 */
+  --sami-sidebar-inverse-bg: #08090c;
 }
 
 @media (prefers-color-scheme: dark) {

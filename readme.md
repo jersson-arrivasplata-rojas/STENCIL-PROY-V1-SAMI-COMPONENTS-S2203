@@ -149,7 +149,7 @@ Las utilidades usan `!important` (como cualquier capa de utilidades) y los color
 - cuerpo con `sami-nav`;
 - slot `extra` para la tarjeta de uso;
 - pie con menú de ayuda o de cuenta;
-- variantes `dark` y `light`.
+- seis colores con `variant`: `dark` (rail de marca), `light` (superficie), `muted` (gris), `tinted` (tinte del acento), `accent` (color de marca) e `inverse` (negro), más colores propios con los tokens `--sami-sidebar-*` (ver [Personalizar](docs/customization.md#barra-lateral-colores-y-menú-móvil)).
 
 Anchos y estado:
 
@@ -158,6 +158,8 @@ Anchos y estado:
 - **Recordar:** `storage-key` guarda el ancho y si está contraída.
 
 Dentro de `sami-app-shell`, el contenido se desplaza a la vez que la barra.
+
+**Sitios web:** la misma pareja sirve para la barra lateral de un sitio personal o de empresa. `sami-app-shell breakpoint="1100"` decide desde qué ancho queda fija. `sami-nav indicator="bar" scrollspy` marca la sección visible y admite grupos plegables (`collapsible: true`). En móvil, `sami-topbar mobile-only menu-label="Menú"` muestra el botón que la abre como panel. Ejemplo completo en `demo/sitio.html`.
 
 ```html
 <sami-app-shell>
@@ -667,7 +669,7 @@ Se tomó como referencia el menú de una plantilla de administración comercial 
 - **Stencil 2.22:** es la última versión 2. Stencil 3 y 4 ya no generan la versión ES5, así que actualizar quitaría el soporte de navegadores antiguos de la tabla de arriba.
 - **Teselas del mapa:** `sami-map` usa por defecto los servidores de OpenStreetMap, pensados para uso moderado. Para producción con tráfico, apunta `tile-url` a un proveedor propio o de pago y respeta su atribución (`attribution`).
 - **Calendario:** desde esta versión `start-hour` y `end-hour` valen 0 y 24 por defecto (antes 7 y 21) y la vista abre en el horario laboral. Si dependías de la rejilla corta, pásalos de forma explícita.
-- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 171 suites, 548 pruebas.
+- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 172 suites, 561 pruebas.
 
 ## Creador
 

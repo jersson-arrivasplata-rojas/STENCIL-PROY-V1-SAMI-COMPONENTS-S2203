@@ -5,36 +5,44 @@
 <!-- Auto Generated Below -->
 
 
-## Overview
+## Usage
 
-Estructura del dashboard: rail lateral + barra superior + contenido + pie.
-- ≥ 1024px: rail fijo a la izquierda, con su propio scroll.
-- < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;
-  se cierra al elegir un enlace. Lo abre el botón de <sami-topbar>.
-- Incluye "Saltar al contenido" como primer elemento enfocable.
-- `collapsed` (solo ≥ 1024px) reduce el rail a iconos (64px). Si el rail lleva una
-  barra `.sami-sidebar`, el shell le pone `.is-collapsed` y `collapsed` a sus
-  <sami-nav>. Un botón con `data-shell-collapse` dentro del rail lo alterna
-  (el shell actualiza su `aria-expanded`, su nombre y el icono panel-left-*).
-  Con `storage-key` recuerda la elección.
-- Con <sami-app-sidebar slot="sidebar"> el shell sigue su ancho (sm/md/lg/xl,
-  redimensionable), su variante clara u oscura y su estado contraído; en móvil
-  le activa `drawer` (panel siempre expandido).
+### Html
+
+```html
+<sami-app-shell storage-key="mi-app-rail">
+  <sami-app-sidebar slot="sidebar" heading="Norte Labs" variant="dark">
+    <sami-nav id="nav"></sami-nav>
+  </sami-app-sidebar>
+  <sami-topbar slot="topbar" search-label="Buscar…"></sami-topbar>
+  <h1>Resumen</h1>
+  <p slot="footer">© 2026 Norte Labs S.A.C.</p>
+</sami-app-shell>
+```
+
+- `breakpoint` (px, 1024 por defecto): desde ese ancho el rail queda fijo; por debajo es un panel deslizante con fondo, `Esc`, bloqueo del scroll y foco de vuelta al botón que lo abrió. Elegir un enlace lo cierra.
+- Lo abre el botón de `sami-topbar` (con `aria-expanded` y `aria-controls`) o `await shell.toggleSidebar()`.
+- `samiDrawerToggle` (`{ open }`) avisa al abrir o cerrar el panel.
+- Con `sami-app-sidebar` sigue su ancho, su color (`variant`) y su estado contraído.
+
+
 
 ## Properties
 
-| Property      | Attribute      | Description                                                        | Type      | Default     |
-| ------------- | -------------- | ------------------------------------------------------------------ | --------- | ----------- |
-| `collapsed`   | `collapsed`    | Rail contraído a iconos en escritorio.                             | `boolean` | `false`     |
-| `railTexture` | `rail-texture` | Aplica la textura de grano al rail (el único efecto de la página). | `boolean` | `true`      |
-| `storageKey`  | `storage-key`  | Guarda en `localStorage` si el rail está contraído.                | `string`  | `undefined` |
+| Property      | Attribute      | Description                                                                     | Type      | Default     |
+| ------------- | -------------- | ------------------------------------------------------------------------------- | --------- | ----------- |
+| `breakpoint`  | `breakpoint`   | Ancho en px desde el que el rail queda fijo; por debajo es un panel deslizante. | `number`  | `1024`      |
+| `collapsed`   | `collapsed`    | Rail contraído a iconos en escritorio.                                          | `boolean` | `false`     |
+| `railTexture` | `rail-texture` | Aplica la textura de grano al rail (el único efecto de la página).              | `boolean` | `true`      |
+| `storageKey`  | `storage-key`  | Guarda en `localStorage` si el rail está contraído.                             | `string`  | `undefined` |
 
 
 ## Events
 
-| Event          | Description                     | Type                                   |
-| -------------- | ------------------------------- | -------------------------------------- |
-| `samiCollapse` | Al contraer o expandir el rail. | `CustomEvent<{ collapsed: boolean; }>` |
+| Event              | Description                          | Type                                   |
+| ------------------ | ------------------------------------ | -------------------------------------- |
+| `samiCollapse`     | Al contraer o expandir el rail.      | `CustomEvent<{ collapsed: boolean; }>` |
+| `samiDrawerToggle` | Al abrir o cerrar el panel en móvil. | `CustomEvent<{ open: boolean; }>`      |
 
 
 ## Methods
@@ -58,16 +66,6 @@ Abre o cierra el rail en pantallas pequeñas.
 Type: `Promise<void>`
 
 
-
-
-## Slots
-
-| Slot        | Description                                              |
-| ----------- | -------------------------------------------------------- |
-|             | Contenido principal de la página.                        |
-| `"footer"`  | Pie de página.                                           |
-| `"sidebar"` | Contenido del rail (marca, <sami-nav>, tarjeta de uso…). |
-| `"topbar"`  | <sami-topbar>.                                           |
 
 
 ----------------------------------------------
