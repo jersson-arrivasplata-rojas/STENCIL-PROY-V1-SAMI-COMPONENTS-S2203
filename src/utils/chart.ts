@@ -11,6 +11,8 @@ export interface ChartSeries {
   comparison?: boolean;
   /** Solo type="scatter": pares [x, y]. */
   points?: Array<[number, number]>;
+  /** Solo type="bar": `line` dibuja esta serie como línea sobre las barras, en el mismo eje (gráfico combinado). */
+  type?: 'bar' | 'line';
 }
 
 export interface ChartData {
@@ -139,6 +141,12 @@ export function extent(data: ChartData, stacked = false): [number, number] {
       data.series.forEach(s => {
         const v = s.values[i];
         if (v === null || v === undefined) return;
+        // las series de línea de un combinado no se apilan: cuentan por su propio valor
+        if (s.type === 'line') {
+          min = Math.min(min, v);
+          max = Math.max(max, v);
+          return;
+        }
         if (v >= 0) pos += v;
         else neg += v;
       });

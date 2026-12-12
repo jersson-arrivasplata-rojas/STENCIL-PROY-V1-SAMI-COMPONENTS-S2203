@@ -20,6 +20,20 @@ export interface DataTableColumn {
   width?: string;
   /** Oculta la columna bajo este ancho de viewport (px). */
   hideBelow?: number;
+  /**
+   * Edición en la celda: `text`, `number` o `select` (con `options`).
+   * Enter, F2 o clic abren el editor; Enter o salir guardan; Esc cancela.
+   */
+  editable?: 'text' | 'number' | 'select' | boolean;
+  /** Opciones del editor `select`. */
+  options?: string[];
+}
+
+export interface DataTableCellEdit {
+  row: DataTableRow;
+  key: string;
+  value: any;
+  previous: any;
 }
 
 export type DataTableRow = Record<string, any>;
@@ -99,6 +113,15 @@ export class DataTable {
   /** Guarda anchos y columnas ocultas en localStorage con esta clave (se recuperan al volver). */
   @Prop() persistKey?: string;
 
+  /**
+   * Carga continua en lugar de páginas: muestra `page-size` filas y añade
+   * más al llegar al final (o con «Cargar más»).
+   */
+  @Prop() infinite: boolean = false;
+
+  /** Con `infinite`: hay más filas en el servidor. Al agotarse las cargadas se emite `samiLoadMore`. */
+  @Prop() hasMore: boolean = false;
+
   /** Claves de columnas ocultas por la persona usuaria. */
   @State() hiddenCols: string[] = [];
 
@@ -110,6 +133,15 @@ export class DataTable {
   @State() sortDir: 'asc' | 'desc' = 'desc';
   @State() page = 1;
   @State() vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
+  /** Filas visibles en modo `infinite`. */
+  @State() shown = 0;
+  /** Esperando filas del servidor (tras `samiLoadMore`). */
+  @State() waiting = false;
+  /** Celda en edición: clave de fila + columna. */
+  @State() editing: { row: any; key: string } | null = null;
+  /** Valores editados que aún no han llegado en `rows`. */
+  @State() edits: Record<string, Record<string, any>> = {};
+  @State() announce = '';
 
   /** Clic o Enter sobre una fila. */
   @Event() samiRowClick: EventEmitter<DataTableRow>;
@@ -125,6 +157,15 @@ export class DataTable {
 
   /** Cambió el conjunto de columnas ocultas (con `column-toggle`); detalle: claves ocultas. */
   @Event() samiColumnsChange: EventEmitter<string[]>;
+
+  /** Se guardó una celda editable; detalle: fila, columna, valor nuevo y anterior. */
+  @Event() samiCellEdit: EventEmitter<DataTableCellEdit>;
+
+  /** Con `infinite` y `has-more`: se mostraron todas las filas cargadas; añade más a `rows`. */
+  @Event() samiLoadMore: EventEmitter<{ loaded: number }>;
+
+  private sentinel?: HTMLElement;
+  private io?: IntersectionObserver;
 
   /** Congela el ancho actual de todas las columnas (table-layout: fixed) antes de cambiar una. */
   private freezeWidths(table: HTMLTableElement, cols: DataTableColumn[]) {
@@ -294,9 +335,144 @@ export class DataTable {
   }
 
   @Watch('rows')
-  onRows() {
-    this.page = 1;
+  onRows(_n?: any, old?: any) {
+    // En modo continuo, filas nuevas al final no reinician la lista
+    if (this.infinite && this.waiting) {
+      this.waiting = false;
+      this.shown += Math.max(1, this.pageSize || 20);
+    } else this.page = 1;
+    this.edits = {};
+    void old;
   }
+
+  componentDidRender() {
+    if (!this.infinite || typeof IntersectionObserver === 'undefined') return;
+    if (this.io || !this.sentinel) return;
+    this.io = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) this.more();
+    }, { rootMargin: '200px 0px' });
+    this.io.observe(this.sentinel);
+  }
+
+  private visibleCount(): number {
+    return this.shown || Math.max(1, this.pageSize || 20);
+  }
+
+  /** Muestra el siguiente bloque o pide más filas. */
+  private more() {
+    if (this.loading || this.waiting) return;
+    const total = this.filtered().length;
+    const n = this.visibleCount();
+    if (n < total) {
+      this.shown = Math.min(total, n + Math.max(1, this.pageSize || 20));
+      this.announce = t('shownOf', { n: this.shown, total });
+    } else if (this.hasMore) {
+      this.shown = n;
+      this.waiting = true;
+      this.announce = t('loadingMore');
+      this.samiLoadMore.emit({ loaded: total });
+    }
+  }
+
+  private rowId(row: DataTableRow): string {
+    return String(row[this.rowKey]);
+  }
+
+  private cellValue(row: DataTableRow, key: string): any {
+    const e = this.edits[this.rowId(row)];
+    return e && Object.prototype.hasOwnProperty.call(e, key) ? e[key] : row[key];
+  }
+
+  private commitEdit(row: DataTableRow, c: DataTableColumn, raw: string) {
+    const previous = this.cellValue(row, c.key);
+    const kind = c.editable === true ? (this.isNumeric(c) ? 'number' : 'text') : c.editable;
+    let value: any = raw;
+    if (kind === 'number' || (kind !== 'select' && this.isNumeric(c))) {
+      const n = parseFloat(String(raw).replace(/\s/g, '').replace(',', '.'));
+      value = Number.isFinite(n) ? n : previous;
+    }
+    this.editing = null;
+    if (value === previous) return;
+    const id = this.rowId(row);
+    this.edits = { ...this.edits, [id]: { ...(this.edits[id] || {}), [c.key]: value } };
+    this.announce = t('cellSaved', { col: c.label, value: this.plainValue(value, c) });
+    this.samiCellEdit.emit({ row: { ...row, [c.key]: value }, key: c.key, value, previous });
+  }
+
+  private plainValue(v: any, c: DataTableColumn): string {
+    if (v === null || v === undefined) return '';
+    if (c.type === 'currency') return formatValue(Number(v), 'currency', { currency: this.currency });
+    if (c.type === 'number' || c.type === 'percent') return formatValue(Number(v), c.type === 'percent' ? 'percent' : 'number');
+    return typeof v === 'object' ? String(v.name || '') : String(v);
+  }
+
+  private renderEditor(row: DataTableRow, c: DataTableColumn) {
+    const v = this.cellValue(row, c.key);
+    const kind = c.editable === true ? (this.isNumeric(c) ? 'number' : 'text') : c.editable;
+    const stop = (ev: Event) => ev.stopPropagation();
+    const keys = (ev: KeyboardEvent) => {
+      ev.stopPropagation();
+      if (ev.key === 'Escape') {
+        ev.preventDefault();
+        this.editing = null;
+        this.refocus(row, c);
+      } else if (ev.key === 'Enter') {
+        ev.preventDefault();
+        this.commitEdit(row, c, (ev.target as HTMLInputElement).value);
+        this.refocus(row, c);
+      }
+    };
+    const focus = (el: HTMLElement) => el && requestAnimationFrame(() => {
+      el.focus();
+      if ((el as HTMLInputElement).select) (el as HTMLInputElement).select();
+    });
+    if (kind === 'select') {
+      return (
+        <select
+          class="sami-table__editor"
+          aria-label={c.label}
+          ref={focus}
+          onClick={stop}
+          onKeyDown={keys}
+          onChange={(ev: Event) => {
+            this.commitEdit(row, c, (ev.target as HTMLSelectElement).value);
+            this.refocus(row, c);
+          }}
+          onBlur={() => (this.editing = null)}
+        >
+          {(c.options || []).map(o => (
+            <option value={o} selected={String(v) === o}>
+              {o}
+            </option>
+          ))}
+        </select>
+      );
+    }
+    return (
+      <input
+        class="sami-table__editor"
+        type="text"
+        inputMode={kind === 'number' ? 'decimal' : undefined}
+        aria-label={c.label}
+        value={v === null || v === undefined ? '' : String(v)}
+        ref={focus}
+        onClick={stop}
+        onKeyDown={keys}
+        onBlur={(ev: FocusEvent) => this.editing && this.commitEdit(row, c, (ev.target as HTMLInputElement).value)}
+      />
+    );
+  }
+
+  /** Devuelve el foco al botón de la celda tras guardar o cancelar. */
+  private refocus(row: DataTableRow, c: DataTableColumn) {
+    const id = `${this.rowId(row)}::${c.key}`;
+    requestAnimationFrame(() => {
+      const btn = this.host?.querySelector(`[data-cell="${typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(id) : id.replace(/"/g, '\\"')}"]`) as HTMLElement;
+      btn && btn.focus();
+    });
+  }
+
+  private host?: HTMLElement;
 
   private onResize = () => {
     this.vw = window.innerWidth;
@@ -308,6 +484,8 @@ export class DataTable {
 
   disconnectedCallback() {
     if (typeof window !== 'undefined') window.removeEventListener('resize', this.onResize);
+    if (this.io) this.io.disconnect();
+    this.io = undefined;
   }
 
   private cols(): DataTableColumn[] {
@@ -366,10 +544,42 @@ export class DataTable {
       this.sortDir = this.isNumeric(c) || c.type === 'date' ? 'desc' : 'asc';
     }
     this.page = 1;
+    this.shown = 0;
     this.samiSort.emit({ key: c.key, direction: this.sortDir });
   }
 
   private cell(row: DataTableRow, c: DataTableColumn) {
+    if (c.editable) {
+      const id = this.rowId(row);
+      if (this.editing && String(this.editing.row) === id && this.editing.key === c.key) return this.renderEditor(row, c);
+      const v = this.cellValue(row, c.key);
+      return (
+        <button
+          type="button"
+          class="sami-table__edit"
+          data-cell={`${id}::${c.key}`}
+          aria-label={t('editCell', { col: c.label, value: this.plainValue(v, c) || '—' })}
+          onClick={(ev: MouseEvent) => {
+            ev.stopPropagation();
+            this.editing = { row: id, key: c.key };
+          }}
+          onKeyDown={(ev: KeyboardEvent) => {
+            if (ev.key === 'F2' || ev.key === 'Enter') {
+              ev.preventDefault();
+              ev.stopPropagation();
+              this.editing = { row: id, key: c.key };
+            }
+          }}
+        >
+          <span class="sami-table__edit-value">{this.display({ ...row, [c.key]: v }, c)}</span>
+          <sami-icon class="sami-table__edit-icon" name="pencil" size={13}></sami-icon>
+        </button>
+      );
+    }
+    return this.display(row, c);
+  }
+
+  private display(row: DataTableRow, c: DataTableColumn) {
     const v = row[c.key];
     if (v === null || v === undefined || v === '') return <span class="sami-table__none">—</span>;
     switch (c.type) {
@@ -472,13 +682,14 @@ export class DataTable {
     const cols = this.cols();
     const rows = this.filtered();
     const total = rows.length;
-    const paged = this.pageSize > 0 ? rows.slice((this.page - 1) * this.pageSize, this.page * this.pageSize) : rows;
+    const paged = this.infinite ? rows.slice(0, this.visibleCount()) : this.pageSize > 0 ? rows.slice((this.page - 1) * this.pageSize, this.page * this.pageSize) : rows;
+    const canMore = this.infinite && !this.loading && (paged.length < total || this.hasMore);
     const hasQuery = this.query.trim().length > 0;
     const selKeys = this.selectable ? this.selectedKeys() : [];
     const pageSel = this.selectable ? paged.filter(r => selKeys.indexOf(r[this.rowKey]) >= 0).length : 0;
 
     return (
-      <Host>
+      <Host ref={(el: HTMLElement) => (this.host = el)}>
         <div class={{ 'sami-table': true, [`sami-table--${this.density}`]: true, 'sami-table--striped': this.striped, 'sami-table--bordered': this.bordered, 'sami-table--selectable': this.selectable }}>
           {this.searchable || this.columnToggle ? (
             <div class="sami-table__toolbar">
@@ -495,6 +706,7 @@ export class DataTable {
                 onSamiInput={(ev: CustomEvent<string>) => {
                   this.query = ev.detail;
                   this.page = 1;
+                  this.shown = 0;
                 }}
               ></sami-text-field>
               ) : null}
@@ -635,7 +847,23 @@ export class DataTable {
             ) : null}
           </div>
 
-          {this.pageSize > 0 && total > this.pageSize && !this.loading ? (
+          {this.infinite ? (
+            <div class="sami-table__more" ref={el => (this.sentinel = el)}>
+              <span class="sami-table__more-count">{t('shownOf', { n: paged.length, total: this.hasMore ? `${total}+` : total })}</span>
+              {this.waiting ? (
+                <sami-spinner size="sm" label={t('loadingMore')} showLabel></sami-spinner>
+              ) : canMore ? (
+                <sami-button size="sm" variant="secondary" onClick={() => this.more()}>
+                  {t('loadMore')}
+                </sami-button>
+              ) : null}
+            </div>
+          ) : null}
+          <div class="sami-visually-hidden" role="status" aria-live="polite">
+            {this.announce}
+          </div>
+
+          {!this.infinite && this.pageSize > 0 && total > this.pageSize && !this.loading ? (
             <div class="sami-table__footer">
               <sami-pagination
                 page={this.page}

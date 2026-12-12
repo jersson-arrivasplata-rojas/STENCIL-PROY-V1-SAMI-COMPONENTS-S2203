@@ -1,0 +1,253 @@
+/*
+  Registro del catálogo: menú lateral completo, rutas de todas las páginas y
+  títulos de las rutas de detalle (que no salen en el menú pero sí en el buscador).
+*/
+import { ENTITIES, listPage, detailPage } from './crud.js';
+import './entities-biz.js';
+import './entities-org.js';
+import { DASHBOARD_PAGES } from './dashboards.js';
+import { SCREEN_PAGES, AUTH_KINDS } from './screens.js';
+import { SHOWCASE, SHOWCASE_PAGES } from './showcase.js';
+import { OPS_PAGES } from './apps-ops.js';
+import { AI_PAGES } from './apps-ai.js';
+
+/** Enlace del menú a la lista de una entidad. */
+const L = (id, label) => ({ label: label || ENTITIES[id].title, href: ENTITIES[id].list });
+const I = (label, href, icon, extra = {}) => ({ label, href, icon, ...extra });
+const G = (label, icon, children) => ({ label, icon, children });
+
+export const NAV = [
+  {
+    heading: 'General',
+    items: [
+      G('Paneles', 'layout-dashboard', [
+        { label: 'General', href: '#/panel/general' },
+        { label: 'Ventas', href: '#/panel/ventas' },
+        { label: 'Finanzas', href: '#/panel/finanzas' },
+        { label: 'CRM', href: '#/panel/crm' },
+        { label: 'Inteligencia de negocio', href: '#/panel/bi' },
+        { label: 'Tiempo real', href: '#/panel/tiempo-real' },
+        { label: 'IA', href: '#/panel/ia' },
+        { label: 'Personas', href: '#/panel/personas' },
+        { label: 'Médico', href: '#/panel/medico' },
+        { label: 'Inversiones', href: '#/panel/inversiones' },
+        { label: 'Viajes', href: '#/panel/viajes' },
+      ]),
+      I('Mi día', '#/mi-dia', 'sun'),
+      I('Calendario', '#/calendario', 'calendar'),
+      I('Tareas', '#/tareas', 'check-check'),
+      G('Productividad', 'folder', [
+        { label: 'Archivos', href: '#/archivos' },
+        { label: 'Notas', href: '#/notas' },
+        { label: 'Marcadores', href: '#/marcadores' },
+        { label: 'Biblioteca de medios', href: '#/medios' },
+      ]),
+    ],
+  },
+  {
+    heading: 'Comercial',
+    items: [
+      G('CRM', 'target', [L('leads'), L('deals'), { label: 'Pipeline', href: '#/pipeline' }, L('quotes'), L('activities'), L('trials')]),
+      G('Clientes', 'users', [{ label: 'Resumen de clientes', href: '#/clientes' }, L('companies'), L('people'), L('segments'), L('shoppers'), L('feedback'), { label: 'Ficha 360°', href: '#/analitica/cliente' }]),
+      G('Marketing', 'megaphone', [
+        { label: 'Redes sociales', href: '#/marketing/redes' },
+        { label: 'Planificador', href: '#/marketing/planificador' },
+        L('posts'),
+        { label: 'Editor de publicación', href: '#/marketing/editor-publicacion' },
+        L('campaigns'),
+        L('newsletters'),
+        L('banners'),
+        L('landings'),
+      ]),
+      G('Sitio y blog', 'globe', [L('webPages'), { label: 'Editor de páginas', href: '#/marketing/editor-pagina' }, { label: 'Menús', href: '#/marketing/menus' }, L('blogPosts'), L('blogCats'), L('comments')]),
+    ],
+  },
+  {
+    heading: 'Tienda y ventas',
+    items: [
+      I('Resumen de la tienda', '#/tienda', 'store'),
+      G('Catálogo', 'tag', [
+        { label: 'Productos', href: '#/tienda/productos' },
+        { label: 'Editar producto', href: '#/tienda/producto' },
+        L('categories'),
+        L('brands'),
+        L('plans'),
+        { label: 'Lista de precios', href: '#/catalogo/precios' },
+        { label: 'Inventario', href: '#/tienda/inventario' },
+      ]),
+      G('Pedidos', 'shopping-cart', [{ label: 'Tablero de pedidos', href: '#/pedidos' }, L('orders'), L('carts'), L('shipments'), L('returns'), { label: 'Ajustes de envío', href: '#/tienda/ajustes-envio' }]),
+      I('Promociones', '#/tienda/promociones', 'percent'),
+      I('Reseñas', '#/tienda/resenas', 'star', { badge: 2, badgeTone: 'warning' }),
+      I('Flujo de compra', '#/tienda/checkout', 'credit-card'),
+      I('Vitrina online', '#/tienda/vitrina', 'globe'),
+    ],
+  },
+  {
+    heading: 'Facturación y pagos',
+    items: [
+      G('Facturación', 'file-text', [{ label: 'Resumen de facturas', href: '#/facturas' }, L('invoices'), { label: 'Nueva factura', href: '#/facturacion/nueva-factura' }, L('receipts'), L('refunds'), L('subscriptions'), { label: 'Resumen de suscripciones', href: '#/suscripciones' }]),
+      G('Pagos', 'wallet', [
+        { label: 'Pasarela de pagos', href: '#/pagos' },
+        { label: 'Formulario de pago', href: '#/pagos/checkout' },
+        { label: 'Tarjetas', href: '#/pagos/tarjetas' },
+        L('payouts'),
+        { label: 'Métodos de pago', href: '#/ajustes/metodos-pago' },
+        { label: 'Impuestos', href: '#/ajustes/impuestos' },
+      ]),
+      G('Finanzas', 'trending-up', [
+        { label: 'Resumen contable', href: '#/finanzas/resumen' },
+        L('journal'),
+        L('income'),
+        L('expenses'),
+        L('transactions'),
+        { label: 'Conciliación', href: '#/finanzas/conciliacion' },
+        L('budgets'),
+        { label: 'Declaraciones', href: '#/finanzas/impuestos' },
+        { label: 'Informes financieros', href: '#/finanzas/informes' },
+      ]),
+    ],
+  },
+  {
+    heading: 'Operación',
+    items: [
+      G('Reservas', 'calendar-check', [L('bookings'), L('services'), { label: 'Página de reserva', href: '#/reservas/reservar' }]),
+      G('Inventario y compras', 'package', [L('pos'), L('transfers'), L('suppliers')]),
+      I('Sedes y reparto', '#/sedes', 'map-pin'),
+      G('Proyectos', 'layers', [L('projects'), { label: 'Tablero', href: '#/trabajo/tablero' }, L('tasks'), L('teams'), L('meetings')]),
+      G('Aprobaciones', 'check-circle', [{ label: 'Bandeja de aprobaciones', href: '#/aprobaciones' }, L('requests')]),
+    ],
+  },
+  {
+    heading: 'Salud',
+    items: [
+      G('Atención', 'stethoscope', [
+        { label: 'Panel médico', href: '#/panel/medico' },
+        { label: 'Recepción', href: '#/salud/recepcion' },
+        { label: 'Flujo de pacientes', href: '#/salud/flujo' },
+        { label: 'Urgencias', href: '#/salud/urgencias' },
+        { label: 'Telemedicina', href: '#/salud/telemedicina' },
+        { label: 'Agenda del profesional', href: '#/salud/agenda' },
+      ]),
+      G('Historia clínica', 'heart', [L('patients'), L('appointments'), L('visits'), L('prescriptions'), L('labs'), L('imaging'), L('referrals')]),
+      G('Centros', 'building', [L('centers'), { label: 'Salas y camas', href: '#/salud/camas' }, L('providers'), L('visitTypes')]),
+    ],
+  },
+  {
+    heading: 'Personas',
+    items: [
+      G('Equipo', 'users', [{ label: 'Panel de personas', href: '#/panel/personas' }, L('employees'), L('positions'), { label: 'Desempeño', href: '#/personas/desempeno' }]),
+      G('Tiempo y pagos', 'clock', [L('timeoff'), L('timesheets'), { label: 'Turnos', href: '#/personas/turnos' }, L('payslips')]),
+      G('Selección', 'user-plus', [L('candidates'), { label: 'Proceso de selección', href: '#/personas/seleccion' }]),
+    ],
+  },
+  {
+    heading: 'Comunicación',
+    items: [
+      I('Mensajes', '#/mensajes', 'message-square'),
+      G('Conversaciones', 'inbox', [
+        { label: 'Chat del equipo', href: '#/comunicacion/chat' },
+        { label: 'Correo', href: '#/comunicacion/correo' },
+        { label: 'Videollamada', href: '#/comunicacion/videollamada' },
+        { label: 'Llamada de voz', href: '#/comunicacion/llamada' },
+      ]),
+      I('Anuncios', ENTITIES.announcements.list, 'megaphone'),
+      I('Notificaciones', '#/notificaciones', 'bell'),
+    ],
+  },
+  {
+    heading: 'Inteligencia artificial',
+    items: [
+      G('Asistentes', 'bot', [{ label: 'Panel de IA', href: '#/panel/ia' }, { label: 'Asistente', href: '#/ia/asistente' }, L('agents'), { label: 'Constructor de agentes', href: '#/ia/constructor-agente' }, L('calls'), { label: 'Espacio del equipo', href: '#/ia/espacio' }]),
+      G('Automatización', 'workflow', [L('workflows'), { label: 'Constructor de flujos', href: '#/ia/constructor-flujo' }, L('agentRuns'), L('aiReviews'), { label: 'Modo revisión', href: '#/ia/modo-revision' }]),
+      G('Crear con IA', 'wand', [{ label: 'Generar imagen', href: '#/ia/generar-imagen' }, { label: 'Generar vídeo', href: '#/ia/generar-video' }, { label: 'Voz', href: '#/ia/voz' }, { label: 'Redactor', href: '#/ia/redactor' }, L('renders')]),
+      G('Biblioteca', 'folder-open', [L('images'), L('videos'), L('audios'), L('prompts'), L('sources')]),
+      G('Administración de IA', 'cpu', [L('models'), L('aiRequests'), { label: 'Uso y créditos', href: '#/ia/uso' }, { label: 'Ajustes de IA', href: '#/ia/ajustes' }]),
+    ],
+  },
+  {
+    heading: 'Analítica',
+    items: [
+      G('Análisis', 'bar-chart', [
+        { label: 'Informes', href: '#/informes' },
+        { label: 'Detalle de informe', href: '#/analisis/detalle' },
+        { label: 'Constructor de informes', href: '#/analisis/constructor' },
+        { label: 'Ingresos', href: '#/analisis/ingresos' },
+        { label: 'Clientes', href: '#/analisis/clientes' },
+        { label: 'Embudo', href: '#/analisis/embudo' },
+        { label: 'Ventas', href: '#/analitica/ventas' },
+        { label: 'Marketing', href: '#/analitica/marketing' },
+      ]),
+      I('Uso del producto', '#/uso', 'activity'),
+    ],
+  },
+  {
+    heading: 'Soporte',
+    items: [
+      I('Mesa de ayuda', '#/soporte/mesa', 'inbox'),
+      I('Tickets', '#/tickets', 'life-buoy', { badge: 16, badgeTone: 'accent' }),
+      I('Lista de tickets', ENTITIES.tickets.list, 'list'),
+      I('Respuestas guardadas', ENTITIES.replies.list, 'sticky-note'),
+      I('Base de conocimiento', '#/conocimiento', 'folder-open'),
+      I('Centro de ayuda', '#/ayuda', 'help-circle'),
+    ],
+  },
+  {
+    heading: 'Accesos y sistema',
+    items: [
+      G('Accesos', 'shield', [L('users'), L('roles'), { label: 'Matriz de permisos', href: '#/accesos/permisos' }, L('invitations'), L('accessRequests'), L('accessActivity'), L('signins'), { label: 'Equipo y accesos', href: '#/equipo' }]),
+      G('Sistema', 'server', [{ label: 'Estado del sistema', href: '#/sistema/estado' }, L('audit'), L('events'), L('errors'), L('jobs'), L('backups'), L('connections'), L('maintenance')]),
+      I('Seguridad', '#/seguridad', 'lock'),
+      I('Ajustes', '#/ajustes', 'settings'),
+    ],
+  },
+  {
+    heading: 'Pantallas',
+    items: [
+      G('Acceso', 'log-in', AUTH_KINDS.map(k => ({ label: k.title, href: `#/pantallas/${k.key}` }))),
+      G('Páginas generales', 'file', [
+        { label: 'Precios', href: '#/pantallas/precios' },
+        { label: 'Resultados de búsqueda', href: '#/pantallas/busqueda' },
+        { label: 'Historial', href: '#/pantallas/historial' },
+        { label: 'Mi perfil', href: '#/perfil' },
+        { label: 'Suscripción', href: '#/suscripcion' },
+        { label: 'Privacidad', href: '#/privacidad' },
+        { label: 'Términos', href: '#/terminos' },
+      ]),
+      G('Estados', 'alert-triangle', [
+        { label: 'Próximamente', href: '#/pantallas/proximamente' },
+        { label: 'Próximamente (avance)', href: '#/pantallas/lanzamiento' },
+        { label: 'Mantenimiento', href: '#/pantallas/mantenimiento' },
+        { label: 'Error 404', href: '#/pantallas/404' },
+        { label: 'Error 500', href: '#/pantallas/500' },
+      ]),
+    ],
+  },
+  {
+    heading: 'Componentes',
+    items: [
+      G('Interfaz', 'layers', SHOWCASE.ui.map(x => ({ label: x.title, href: `#/ui/${x.key}` }))),
+      G('Formularios', 'pencil', SHOWCASE.forms.map(x => ({ label: x.title, href: `#/formularios/${x.key}` }))),
+      G('Tablas', 'table', SHOWCASE.tables.map(x => ({ label: x.title, href: `#/tablas/${x.key}` }))),
+      G('Gráficos', 'pie-chart', SHOWCASE.charts.map(x => ({ label: x.title, href: `#/graficos/${x.key}` }))),
+      I('Iconos', '#/iconos', 'sparkles'),
+      I('Funciones', '#/funciones', 'square-code'),
+      I('Galería de componentes', 'demo/components.html', 'layout-grid'),
+    ],
+  },
+];
+
+/** Páginas del catálogo: listas, detalles y páginas especiales. */
+export const SUITE_PAGES = {
+  ...Object.fromEntries(Object.keys(ENTITIES).flatMap(id => [[ENTITIES[id].list, listPage(id)], [ENTITIES[id].detail, detailPage(id)]])),
+  ...DASHBOARD_PAGES,
+  ...SCREEN_PAGES,
+  ...SHOWCASE_PAGES,
+  ...OPS_PAGES,
+  ...AI_PAGES,
+};
+
+/** Rutas de detalle: no están en el menú, pero el router y el buscador las conocen. */
+export const SUITE_TITLES = Object.fromEntries(Object.keys(ENTITIES).map(id => [ENTITIES[id].detail, `${ENTITIES[id].oneCap || ENTITIES[id].one} · detalle`]));
+
+/** Para resaltar en el menú la lista cuando se está en uno de sus detalles. */
+export const ACTIVE_ALIAS = Object.fromEntries(Object.keys(ENTITIES).map(id => [ENTITIES[id].detail, ENTITIES[id].list]));

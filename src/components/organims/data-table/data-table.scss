@@ -314,3 +314,79 @@ html.sami-col-resizing * {
     text-decoration: underline;
   }
 }
+
+/* ---------- Edición en la celda ---------- */
+.sami-table__edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin: -4px -8px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--sami-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: text;
+  &:hover {
+    border-color: var(--sami-line-strong);
+    background: var(--sami-surface);
+  }
+  @include sami-focus-ring(0);
+}
+.is-end .sami-table__edit {
+  flex-direction: row-reverse;
+}
+.sami-table__edit-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sami-table__edit-icon {
+  flex: none;
+  color: var(--sami-muted);
+  opacity: 0;
+  transition: opacity var(--sami-duration-1) var(--sami-ease-out);
+}
+.sami-table__edit:hover .sami-table__edit-icon,
+.sami-table__edit:focus-visible .sami-table__edit-icon {
+  opacity: 1;
+}
+@media (hover: none) {
+  .sami-table__edit-icon {
+    opacity: 0.6;
+  }
+}
+.sami-table__editor {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 80px;
+  height: 30px;
+  margin: -5px -8px;
+  padding: 0 8px;
+  border: 1px solid var(--sami-accent);
+  border-radius: var(--sami-radius-sm);
+  outline: 0;
+  box-shadow: 0 0 0 3px var(--sami-accent-soft);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  font: inherit;
+  text-align: inherit;
+}
+
+/* ---------- Carga continua ---------- */
+.sami-table__more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sami-space-2) var(--sami-space-4);
+  padding: var(--sami-space-3) var(--sami-space-1) 0;
+}
+.sami-table__more-count {
+  color: var(--sami-muted);
+  font-size: var(--sami-text-sm);
+  font-variant-numeric: tabular-nums;
+}

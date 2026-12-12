@@ -250,7 +250,7 @@ function tiendaProductos() {
             .map(p =>
               productCard(
                 p,
-                `<sami-button class="sami-ms-auto" size="sm" variant="ghost" icon="pencil" href="#/tienda/producto" label="Editar"></sami-button>`,
+                `<sami-button class="demo-ms-auto" size="sm" variant="ghost" icon="pencil" href="#/tienda/producto" label="Editar"></sami-button>`,
               ),
             )
             .join('');
@@ -619,12 +619,21 @@ function tiendaInventario() {
 }
 
 /* ============================================================ CHECKOUT */
+/** Carrito compartido por la vitrina y el flujo de compra (dura lo que la pestaña abierta). */
+const CART = [
+  { ...PRODUCTS[1], qty: 1 },
+  { ...PRODUCTS[6], qty: 2 },
+  { ...PRODUCTS[0], qty: 1 },
+];
+const cartCount = () => CART.reduce((s, p) => s + p.qty, 0);
+function addToCart(p) {
+  const line = CART.find(x => x.id === p.id);
+  if (line) line.qty = Math.min(9, line.qty + 1);
+  else CART.push({ ...p, qty: 1 });
+}
+
 function tiendaCheckout() {
-  const cart = [
-    { ...PRODUCTS[1], qty: 1 },
-    { ...PRODUCTS[6], qty: 2 },
-    { ...PRODUCTS[0], qty: 1 },
-  ];
+  const cart = CART;
   return {
     html:
       header('Flujo de compra', 'Así compra un cliente en Casa Norte: carrito, envío, pago y confirmación. Todo funciona: prueba el cupón NAVIDAD15.') +
@@ -834,6 +843,8 @@ function tiendaCheckout() {
         modal.close();
         go(3);
         ok('Pago confirmado', 'Pedido #4822');
+        // Pedido hecho: el carrito queda vacío para la próxima visita a la vitrina
+        CART.splice(0);
       };
       $in(root, '#co-next').addEventListener('click', () => {
         if (step === 0) go(1);
@@ -877,7 +888,7 @@ function tiendaPromociones() {
       <div class="demo-coupon-card__head">
         <span class="demo-coupon-card__icon"><sami-icon name="${icon[c.kind]}" size="18"></sami-icon></span>
         <div class="demo-coupon-card__code"><code>${esc(c.code)}</code><sami-copy-button size="sm" variant="ghost" icon-only text="${esc(c.code)}" label="Copiar ${esc(c.code)}"></sami-copy-button></div>
-        <sami-popover class="sami-ms-auto" label="Acciones de ${esc(c.code)}">
+        <sami-popover class="demo-ms-auto" label="Acciones de ${esc(c.code)}">
           <sami-button slot="trigger" size="sm" variant="ghost" icon-only icon="more-horizontal" label="Acciones de ${esc(c.code)}"></sami-button>
           <sami-menu-item icon="pencil" data-act="edit">Editar</sami-menu-item>
           <sami-menu-item icon="copy" data-act="dup">Duplicar</sami-menu-item>
@@ -1063,7 +1074,7 @@ function tiendaResenas() {
               <div class="demo-review__head">
                 <sami-avatar name="${esc(r.who)}" size="36" decorative></sami-avatar>
                 <div><strong>${esc(r.who)}</strong><span class="demo-muted"> · ${rel(r.h)}</span><br /><sami-rating value="${r.stars}" readonly size="sm" label="${r.stars} de 5"></sami-rating></div>
-                ${r.open && !r.replied ? `<sami-badge class="sami-ms-auto" tone="warning" dot>Sin responder</sami-badge>` : r.replied ? `<sami-badge class="sami-ms-auto" tone="success" dot>Respondida</sami-badge>` : ''}
+                ${r.open && !r.replied ? `<sami-badge class="demo-ms-auto" tone="warning" dot>Sin responder</sami-badge>` : r.replied ? `<sami-badge class="demo-ms-auto" tone="success" dot>Respondida</sami-badge>` : ''}
               </div>
               <p class="demo-review__text">${esc(r.text)}</p>
               <p class="demo-review__product"><img src="${p.img}" alt="" width="28" height="28" />${esc(p.name)}${r.photo ? ' · <sami-icon name="image" size="14"></sami-icon> con fotos' : ''}</p>
@@ -1161,7 +1172,7 @@ function tiendaVitrina() {
         <sami-navbar id="vt-nav" brand="Casa Norte" brand-href="#/tienda/vitrina" label="Tienda" expand="md" translucent>
           <div slot="actions" style="display: contents">
             <sami-button variant="ghost" icon-only icon="search" label="Buscar en la tienda"></sami-button>
-            <span class="demo-trigger-count"><sami-button variant="ghost" icon-only icon="shopping-cart" id="vt-cart-btn" label="Carrito, 0 productos"></sami-button><span class="demo-count" id="vt-cart-n" hidden aria-hidden="true">0</span></span>
+            <span class="demo-trigger-count"><sami-button variant="ghost" icon-only icon="shopping-cart" id="vt-cart-btn" href="#/tienda/checkout" label="Carrito, 0 productos"></sami-button><span class="demo-count" id="vt-cart-n" hidden aria-hidden="true">0</span></span>
           </div>
         </sami-navbar>
         <div class="demo-device__body">
@@ -1181,7 +1192,6 @@ function tiendaVitrina() {
         <sami-bottom-nav id="vt-bottom" always label="Navegación de la tienda" active="#/tienda/vitrina"></sami-bottom-nav>
       </div>`,
     init(root) {
-      let count = 0;
       const n = $in(root, '#vt-nav');
       n.items = nav;
       const bottom = $in(root, '#vt-bottom');
@@ -1189,10 +1199,18 @@ function tiendaVitrina() {
         (bottom.items = [
           { label: 'Inicio', icon: 'home', href: '#/tienda/vitrina' },
           { label: 'Buscar', icon: 'search', href: '#/tienda/vitrina/buscar' },
-          { label: 'Carrito', icon: 'shopping-cart', href: '#/tienda/checkout', badge: count || undefined },
+          { label: 'Carrito', icon: 'shopping-cart', href: '#/tienda/checkout', badge: cartCount() || undefined },
           { label: 'Cuenta', icon: 'user', href: '#/perfil' },
         ]);
-      setBottom();
+      const setCount = () => {
+        const count = cartCount();
+        const badgeEl = $in(root, '#vt-cart-n');
+        badgeEl.hidden = !count;
+        badgeEl.textContent = String(count);
+        $in(root, '#vt-cart-btn').label = `Ir al carrito, ${count} producto${count === 1 ? '' : 's'}`;
+        setBottom();
+      };
+      setCount();
       bottom.addEventListener('samiNavigate', ev => {
         if (ev.detail.href.indexOf('buscar') >= 0) {
           ev.preventDefault();
@@ -1207,8 +1225,8 @@ function tiendaVitrina() {
             productCard(
               p,
               p.stock === 0
-                ? `<sami-button class="sami-ms-auto" size="sm" variant="ghost" icon="bell" data-notify="${p.id}" label="Avísame"></sami-button>`
-                : `<sami-button class="sami-ms-auto" size="sm" variant="primary" icon="plus" data-add="${p.id}" label="Añadir"></sami-button>`,
+                ? `<sami-button class="demo-ms-auto" size="sm" variant="ghost" icon="bell" data-notify="${p.id}" label="Avísame"></sami-button>`
+                : `<sami-button class="demo-ms-auto" size="sm" variant="primary" icon="plus" data-add="${p.id}" label="Añadir"></sami-button>`,
             ),
           )
           .join('');
@@ -1219,12 +1237,8 @@ function tiendaVitrina() {
         const notify = ev.target.closest && ev.target.closest('[data-notify]');
         if (add) {
           const p = PRODUCTS.find(x => x.id === add.dataset.add);
-          count++;
-          const badgeEl = $in(root, '#vt-cart-n');
-          badgeEl.hidden = false;
-          badgeEl.textContent = String(count);
-          $in(root, '#vt-cart-btn').label = `Carrito, ${count} producto${count === 1 ? '' : 's'}`;
-          setBottom();
+          addToCart(p);
+          setCount();
           window.sami.toast.success('Añadido al carrito', { description: p.name, action: { label: 'Ir a pagar', onClick: () => (location.hash = '#/tienda/checkout') } });
         } else if (notify) {
           ok('Te avisaremos', 'Recibirás un correo cuando vuelva a estar disponible.');

@@ -21,7 +21,7 @@ import { ColorSwatch } from "./components/atoms/fields/color-picker/color-picker
 import { ComboboxOption } from "./components/atoms/fields/combobox/combobox";
 import { CommandItem } from "./components/organims/command-palette/command-palette";
 import { ButtonSize as ButtonSize1, ButtonVariant as ButtonVariant1 } from "./components/atoms/button/button";
-import { DataTableColumn, DataTableRow } from "./components/organims/data-table/data-table";
+import { DataTableCellEdit, DataTableColumn, DataTableRow } from "./components/organims/data-table/data-table";
 import { IListGroup } from "./components/molecules/lists/interfaces/list-group.interface";
 import { CalendarEvent as CalendarEvent1 } from "./components/organims/calendar/calendar";
 import { ChipsOption as ChipsOption1 } from "./components/molecules/chips-input/chips-input";
@@ -45,6 +45,7 @@ import { TabItem } from "./components/molecules/tabs-nav/tabs-nav";
 import { TimelineItem } from "./components/molecules/timeline/timeline";
 import { ToastOptions } from "./utils/toast";
 import { TreeItem } from "./components/molecules/tree/tree";
+import { WeeklyHoursValue } from "./components/atoms/fields/weekly-hours/weekly-hours";
 export namespace Components {
     /**
      * Agrupa varias <sami-accordion-item>. Sin `multiple`, abrir una sección
@@ -1143,6 +1144,14 @@ export namespace Components {
          */
         "emptyHeading": string;
         /**
+          * Con `infinite`: hay más filas en el servidor. Al agotarse las cargadas se emite `samiLoadMore`.
+         */
+        "hasMore": boolean;
+        /**
+          * Carga continua en lugar de páginas: muestra `page-size` filas y añade más al llegar al final (o con «Cargar más»).
+         */
+        "infinite": boolean;
+        /**
           * Estado de carga (esqueleto).
          */
         "loading": boolean;
@@ -2104,6 +2113,89 @@ export namespace Components {
           * Superficie normal o invertida (oscura).
          */
         "variant": 'surface' | 'inverse';
+    }
+    /**
+     * Campo numérico con botones − / + (cantidad, plazas, minutos, importes).
+     * - Es un `role="spinbutton"`: flechas ±paso, RePág/AvPág ±10 pasos, Inicio/Fin
+     *   van al mínimo y al máximo. Los botones no reciben foco (el teclado ya lo cubre).
+     * - Acepta la coma decimal del idioma («2,5») y redondea al paso al salir.
+     * - Mantener pulsado − o + repite el cambio.
+     * - `value-format` da formato al texto que leen los lectores de pantalla
+     *   (`currency`, `percent`, `duration`…), sin cambiar lo que se escribe.
+     */
+    interface SamiNumberField {
+        /**
+          * Moneda para `value-format="currency"`.
+         */
+        "currency"?: string;
+        /**
+          * Deshabilitado.
+         */
+        "disabled": boolean;
+        /**
+          * Mensaje de error.
+         */
+        "error"?: string;
+        /**
+          * Oculta la etiqueta (sigue siendo el nombre accesible).
+         */
+        "hideLabel": boolean;
+        /**
+          * Ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta visible (y nombre accesible).
+         */
+        "label": string;
+        /**
+          * Máximo.
+         */
+        "max"?: number;
+        /**
+          * Mínimo.
+         */
+        "min"?: number;
+        /**
+          * Nombre para formularios.
+         */
+        "name"?: string;
+        /**
+          * Texto antes del número (p. ej. «US$»).
+         */
+        "prefixText"?: string;
+        /**
+          * Solo lectura.
+         */
+        "readonly": boolean;
+        /**
+          * Obligatorio.
+         */
+        "required": boolean;
+        /**
+          * Da el foco al campo.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Tamaño.
+         */
+        "size": 'sm' | 'md' | 'lg';
+        /**
+          * Paso de los botones y las flechas. Define también los decimales.
+         */
+        "step": number;
+        /**
+          * Texto tras el número (p. ej. «min», «personas»).
+         */
+        "suffixText"?: string;
+        /**
+          * Valor. Vacío = sin valor.
+         */
+        "value"?: number;
+        /**
+          * Formato del texto que se anuncia (aria-valuetext).
+         */
+        "valueFormat": ValueFormat;
     }
     /**
      * Código de verificación (OTP) en casillas: avanza solo al escribir, Retroceso
@@ -3386,6 +3478,80 @@ export namespace Components {
         "value": string;
     }
     /**
+     * Elección de día y hora entre huecos libres (citas, reservas, demos, recogidas).
+     * - Dos grupos de radios nativos: días (con cuántas horas quedan) y horas.
+     *   Las flechas se mueven dentro de cada grupo, como en cualquier radio.
+     * - Las horas ocupadas (`taken`) y las ya pasadas (`min`, por defecto ahora)
+     *   salen deshabilitadas y se anuncian como «ocupada».
+     * - Valor: «AAAA-MM-DDTHH:MM» (hora local). Con `name` viaja en el formulario.
+     */
+    interface SamiTimeSlots {
+        /**
+          * Días cerrados de la semana (0 = domingo … 6 = sábado).
+         */
+        "closedDays": string | number[];
+        /**
+          * Días visibles a la vez.
+         */
+        "days": number;
+        /**
+          * Deshabilitado.
+         */
+        "disabled": boolean;
+        /**
+          * Mensaje de error.
+         */
+        "error"?: string;
+        /**
+          * Primera hora del día («HH:MM»).
+         */
+        "from": string;
+        /**
+          * Oculta la etiqueta visible.
+         */
+        "hideLabel": boolean;
+        /**
+          * Ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Formato de hora: el del idioma (`auto`), 24 h o 12 h (a. m. / p. m.). Igual que sami-time-picker.
+         */
+        "hourCycle": 'auto' | '12' | '24';
+        /**
+          * Minutos entre huecos.
+         */
+        "interval": number;
+        /**
+          * Etiqueta del grupo.
+         */
+        "label": string;
+        /**
+          * Primer momento reservable («AAAA-MM-DDTHH:MM»). Por defecto, ahora. `none` para no limitar.
+         */
+        "min"?: string;
+        /**
+          * Nombre para formularios.
+         */
+        "name"?: string;
+        /**
+          * Primer día que se muestra («AAAA-MM-DD»). Por defecto, hoy.
+         */
+        "start"?: string;
+        /**
+          * Huecos ocupados: «AAAA-MM-DDTHH:MM» (un día) o «HH:MM» (todos los días). JSON o lista separada por comas.
+         */
+        "taken"?: string | string[];
+        /**
+          * Hora de cierre («HH:MM»): el último hueco empieza antes.
+         */
+        "to": string;
+        /**
+          * Hueco elegido: «AAAA-MM-DDTHH:MM».
+         */
+        "value"?: string;
+    }
+    /**
      * Línea de tiempo de actividad (historial de un pedido, auditoría, feed del equipo).
      * Las fechas recientes se muestran en relativo ("hace 3 horas") y, pasada una
      * semana, en absoluto; la fecha exacta queda en un <time datetime>.
@@ -3568,6 +3734,53 @@ export namespace Components {
          */
         "variant": 'default' | 'files';
     }
+    /**
+     * Horario semanal: abierto/cerrado por día y uno o varios tramos de horas
+     * (tienda, sede, atención al cliente, agenda de una persona).
+     * - Cada día es un grupo con su interruptor y sus selectores de hora.
+     * - «Copiar a todos los días» repite el horario del día en los demás abiertos.
+     * - Avisa si un tramo cierra antes de abrir o si dos tramos se solapan.
+     * - Solo emite su propio `samiChange` (con el horario completo): los
+     *   eventos de los campos internos no salen del componente.
+     */
+    interface SamiWeeklyHours {
+        /**
+          * Horario que se pone al abrir un día cerrado.
+         */
+        "defaultRange": string;
+        /**
+          * Deshabilitado.
+         */
+        "disabled": boolean;
+        /**
+          * Oculta la etiqueta visible.
+         */
+        "hideLabel": boolean;
+        /**
+          * Ayuda bajo el grupo.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta del grupo.
+         */
+        "label": string;
+        /**
+          * Tramos máximos por día.
+         */
+        "maxRanges": number;
+        /**
+          * Nombre para formularios (envía el JSON).
+         */
+        "name"?: string;
+        /**
+          * Minutos entre opciones de hora.
+         */
+        "step": number;
+        /**
+          * Horario: `{"mon":[["09:00","18:00"]],"sat":[]}` (JSON u objeto).
+         */
+        "value": string | WeeklyHoursValue;
+    }
 }
 export interface SamiAccordionItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -3681,6 +3894,10 @@ export interface SamiNavOverflowCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiNavOverflowElement;
 }
+export interface SamiNumberFieldCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiNumberFieldElement;
+}
 export interface SamiOtpInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiOtpInputElement;
@@ -3761,6 +3978,10 @@ export interface SamiTimePickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiTimePickerElement;
 }
+export interface SamiTimeSlotsCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiTimeSlotsElement;
+}
 export interface SamiToggleButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiToggleButtonElement;
@@ -3772,6 +3993,10 @@ export interface SamiTopbarCustomEvent<T> extends CustomEvent<T> {
 export interface SamiTreeCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiTreeElement;
+}
+export interface SamiWeeklyHoursCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiWeeklyHoursElement;
 }
 declare global {
     /**
@@ -4366,6 +4591,21 @@ declare global {
         new (): HTMLSamiNavbarElement;
     };
     /**
+     * Campo numérico con botones − / + (cantidad, plazas, minutos, importes).
+     * - Es un `role="spinbutton"`: flechas ±paso, RePág/AvPág ±10 pasos, Inicio/Fin
+     *   van al mínimo y al máximo. Los botones no reciben foco (el teclado ya lo cubre).
+     * - Acepta la coma decimal del idioma («2,5») y redondea al paso al salir.
+     * - Mantener pulsado − o + repite el cambio.
+     * - `value-format` da formato al texto que leen los lectores de pantalla
+     *   (`currency`, `percent`, `duration`…), sin cambiar lo que se escribe.
+     */
+    interface HTMLSamiNumberFieldElement extends Components.SamiNumberField, HTMLStencilElement {
+    }
+    var HTMLSamiNumberFieldElement: {
+        prototype: HTMLSamiNumberFieldElement;
+        new (): HTMLSamiNumberFieldElement;
+    };
+    /**
      * Código de verificación (OTP) en casillas: avanza solo al escribir, Retroceso
      * vuelve atrás, flechas se mueven y pegar el código completo lo reparte.
      * Usa autocomplete="one-time-code" para que el móvil sugiera el SMS.
@@ -4698,6 +4938,20 @@ declare global {
         new (): HTMLSamiTimePickerElement;
     };
     /**
+     * Elección de día y hora entre huecos libres (citas, reservas, demos, recogidas).
+     * - Dos grupos de radios nativos: días (con cuántas horas quedan) y horas.
+     *   Las flechas se mueven dentro de cada grupo, como en cualquier radio.
+     * - Las horas ocupadas (`taken`) y las ya pasadas (`min`, por defecto ahora)
+     *   salen deshabilitadas y se anuncian como «ocupada».
+     * - Valor: «AAAA-MM-DDTHH:MM» (hora local). Con `name` viaja en el formulario.
+     */
+    interface HTMLSamiTimeSlotsElement extends Components.SamiTimeSlots, HTMLStencilElement {
+    }
+    var HTMLSamiTimeSlotsElement: {
+        prototype: HTMLSamiTimeSlotsElement;
+        new (): HTMLSamiTimeSlotsElement;
+    };
+    /**
      * Línea de tiempo de actividad (historial de un pedido, auditoría, feed del equipo).
      * Las fechas recientes se muestran en relativo ("hace 3 horas") y, pasada una
      * semana, en absoluto; la fecha exacta queda en un <time datetime>.
@@ -4772,6 +5026,21 @@ declare global {
         prototype: HTMLSamiTreeElement;
         new (): HTMLSamiTreeElement;
     };
+    /**
+     * Horario semanal: abierto/cerrado por día y uno o varios tramos de horas
+     * (tienda, sede, atención al cliente, agenda de una persona).
+     * - Cada día es un grupo con su interruptor y sus selectores de hora.
+     * - «Copiar a todos los días» repite el horario del día en los demás abiertos.
+     * - Avisa si un tramo cierra antes de abrir o si dos tramos se solapan.
+     * - Solo emite su propio `samiChange` (con el horario completo): los
+     *   eventos de los campos internos no salen del componente.
+     */
+    interface HTMLSamiWeeklyHoursElement extends Components.SamiWeeklyHours, HTMLStencilElement {
+    }
+    var HTMLSamiWeeklyHoursElement: {
+        prototype: HTMLSamiWeeklyHoursElement;
+        new (): HTMLSamiWeeklyHoursElement;
+    };
     interface HTMLElementTagNameMap {
         "sami-accordion": HTMLSamiAccordionElement;
         "sami-accordion-item": HTMLSamiAccordionItemElement;
@@ -4830,6 +5099,7 @@ declare global {
         "sami-nav": HTMLSamiNavElement;
         "sami-nav-overflow": HTMLSamiNavOverflowElement;
         "sami-navbar": HTMLSamiNavbarElement;
+        "sami-number-field": HTMLSamiNumberFieldElement;
         "sami-otp-input": HTMLSamiOtpInputElement;
         "sami-page-header": HTMLSamiPageHeaderElement;
         "sami-pagination": HTMLSamiPaginationElement;
@@ -4863,12 +5133,14 @@ declare global {
         "sami-textarea": HTMLSamiTextareaElement;
         "sami-theme-toggle": HTMLSamiThemeToggleElement;
         "sami-time-picker": HTMLSamiTimePickerElement;
+        "sami-time-slots": HTMLSamiTimeSlotsElement;
         "sami-timeline": HTMLSamiTimelineElement;
         "sami-toaster": HTMLSamiToasterElement;
         "sami-toggle-button": HTMLSamiToggleButtonElement;
         "sami-tooltip": HTMLSamiTooltipElement;
         "sami-topbar": HTMLSamiTopbarElement;
         "sami-tree": HTMLSamiTreeElement;
+        "sami-weekly-hours": HTMLSamiWeeklyHoursElement;
     }
 }
 declare namespace LocalJSX {
@@ -6005,9 +6277,21 @@ declare namespace LocalJSX {
          */
         "emptyHeading"?: string;
         /**
+          * Con `infinite`: hay más filas en el servidor. Al agotarse las cargadas se emite `samiLoadMore`.
+         */
+        "hasMore"?: boolean;
+        /**
+          * Carga continua en lugar de páginas: muestra `page-size` filas y añade más al llegar al final (o con «Cargar más»).
+         */
+        "infinite"?: boolean;
+        /**
           * Estado de carga (esqueleto).
          */
         "loading"?: boolean;
+        /**
+          * Se guardó una celda editable; detalle: fila, columna, valor nuevo y anterior.
+         */
+        "onSamiCellEdit"?: (event: SamiDataTableCustomEvent<DataTableCellEdit>) => void;
         /**
           * Se cambió el ancho de una columna.
          */
@@ -6016,6 +6300,10 @@ declare namespace LocalJSX {
           * Cambió el conjunto de columnas ocultas (con `column-toggle`); detalle: claves ocultas.
          */
         "onSamiColumnsChange"?: (event: SamiDataTableCustomEvent<string[]>) => void;
+        /**
+          * Con `infinite` y `has-more`: se mostraron todas las filas cargadas; añade más a `rows`.
+         */
+        "onSamiLoadMore"?: (event: SamiDataTableCustomEvent<{ loaded: number }>) => void;
         /**
           * Clic o Enter sobre una fila.
          */
@@ -7002,6 +7290,93 @@ declare namespace LocalJSX {
           * Superficie normal o invertida (oscura).
          */
         "variant"?: 'surface' | 'inverse';
+    }
+    /**
+     * Campo numérico con botones − / + (cantidad, plazas, minutos, importes).
+     * - Es un `role="spinbutton"`: flechas ±paso, RePág/AvPág ±10 pasos, Inicio/Fin
+     *   van al mínimo y al máximo. Los botones no reciben foco (el teclado ya lo cubre).
+     * - Acepta la coma decimal del idioma («2,5») y redondea al paso al salir.
+     * - Mantener pulsado − o + repite el cambio.
+     * - `value-format` da formato al texto que leen los lectores de pantalla
+     *   (`currency`, `percent`, `duration`…), sin cambiar lo que se escribe.
+     */
+    interface SamiNumberField {
+        /**
+          * Moneda para `value-format="currency"`.
+         */
+        "currency"?: string;
+        /**
+          * Deshabilitado.
+         */
+        "disabled"?: boolean;
+        /**
+          * Mensaje de error.
+         */
+        "error"?: string;
+        /**
+          * Oculta la etiqueta (sigue siendo el nombre accesible).
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta visible (y nombre accesible).
+         */
+        "label": string;
+        /**
+          * Máximo.
+         */
+        "max"?: number;
+        /**
+          * Mínimo.
+         */
+        "min"?: number;
+        /**
+          * Nombre para formularios.
+         */
+        "name"?: string;
+        /**
+          * Al confirmar un valor (botones, flechas o al salir); detalle: el número o null.
+         */
+        "onSamiChange"?: (event: SamiNumberFieldCustomEvent<number | null>) => void;
+        /**
+          * Al escribir; detalle: el número (o null si no es válido aún).
+         */
+        "onSamiInput"?: (event: SamiNumberFieldCustomEvent<number | null>) => void;
+        /**
+          * Texto antes del número (p. ej. «US$»).
+         */
+        "prefixText"?: string;
+        /**
+          * Solo lectura.
+         */
+        "readonly"?: boolean;
+        /**
+          * Obligatorio.
+         */
+        "required"?: boolean;
+        /**
+          * Tamaño.
+         */
+        "size"?: 'sm' | 'md' | 'lg';
+        /**
+          * Paso de los botones y las flechas. Define también los decimales.
+         */
+        "step"?: number;
+        /**
+          * Texto tras el número (p. ej. «min», «personas»).
+         */
+        "suffixText"?: string;
+        /**
+          * Valor. Vacío = sin valor.
+         */
+        "value"?: number;
+        /**
+          * Formato del texto que se anuncia (aria-valuetext).
+         */
+        "valueFormat"?: ValueFormat;
     }
     /**
      * Código de verificación (OTP) en casillas: avanza solo al escribir, Retroceso
@@ -8332,6 +8707,88 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * Elección de día y hora entre huecos libres (citas, reservas, demos, recogidas).
+     * - Dos grupos de radios nativos: días (con cuántas horas quedan) y horas.
+     *   Las flechas se mueven dentro de cada grupo, como en cualquier radio.
+     * - Las horas ocupadas (`taken`) y las ya pasadas (`min`, por defecto ahora)
+     *   salen deshabilitadas y se anuncian como «ocupada».
+     * - Valor: «AAAA-MM-DDTHH:MM» (hora local). Con `name` viaja en el formulario.
+     */
+    interface SamiTimeSlots {
+        /**
+          * Días cerrados de la semana (0 = domingo … 6 = sábado).
+         */
+        "closedDays"?: string | number[];
+        /**
+          * Días visibles a la vez.
+         */
+        "days"?: number;
+        /**
+          * Deshabilitado.
+         */
+        "disabled"?: boolean;
+        /**
+          * Mensaje de error.
+         */
+        "error"?: string;
+        /**
+          * Primera hora del día («HH:MM»).
+         */
+        "from"?: string;
+        /**
+          * Oculta la etiqueta visible.
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Formato de hora: el del idioma (`auto`), 24 h o 12 h (a. m. / p. m.). Igual que sami-time-picker.
+         */
+        "hourCycle"?: 'auto' | '12' | '24';
+        /**
+          * Minutos entre huecos.
+         */
+        "interval"?: number;
+        /**
+          * Etiqueta del grupo.
+         */
+        "label": string;
+        /**
+          * Primer momento reservable («AAAA-MM-DDTHH:MM»). Por defecto, ahora. `none` para no limitar.
+         */
+        "min"?: string;
+        /**
+          * Nombre para formularios.
+         */
+        "name"?: string;
+        /**
+          * Al elegir una hora; detalle: «AAAA-MM-DDTHH:MM».
+         */
+        "onSamiChange"?: (event: SamiTimeSlotsCustomEvent<string>) => void;
+        /**
+          * Al cambiar de día; detalle: «AAAA-MM-DD».
+         */
+        "onSamiDayChange"?: (event: SamiTimeSlotsCustomEvent<string>) => void;
+        /**
+          * Primer día que se muestra («AAAA-MM-DD»). Por defecto, hoy.
+         */
+        "start"?: string;
+        /**
+          * Huecos ocupados: «AAAA-MM-DDTHH:MM» (un día) o «HH:MM» (todos los días). JSON o lista separada por comas.
+         */
+        "taken"?: string | string[];
+        /**
+          * Hora de cierre («HH:MM»): el último hueco empieza antes.
+         */
+        "to"?: string;
+        /**
+          * Hueco elegido: «AAAA-MM-DDTHH:MM».
+         */
+        "value"?: string;
+    }
+    /**
      * Línea de tiempo de actividad (historial de un pedido, auditoría, feed del equipo).
      * Las fechas recientes se muestran en relativo ("hace 3 horas") y, pasada una
      * semana, en absoluto; la fecha exacta queda en un <time datetime>.
@@ -8534,6 +8991,57 @@ declare namespace LocalJSX {
          */
         "variant"?: 'default' | 'files';
     }
+    /**
+     * Horario semanal: abierto/cerrado por día y uno o varios tramos de horas
+     * (tienda, sede, atención al cliente, agenda de una persona).
+     * - Cada día es un grupo con su interruptor y sus selectores de hora.
+     * - «Copiar a todos los días» repite el horario del día en los demás abiertos.
+     * - Avisa si un tramo cierra antes de abrir o si dos tramos se solapan.
+     * - Solo emite su propio `samiChange` (con el horario completo): los
+     *   eventos de los campos internos no salen del componente.
+     */
+    interface SamiWeeklyHours {
+        /**
+          * Horario que se pone al abrir un día cerrado.
+         */
+        "defaultRange"?: string;
+        /**
+          * Deshabilitado.
+         */
+        "disabled"?: boolean;
+        /**
+          * Oculta la etiqueta visible.
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Ayuda bajo el grupo.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta del grupo.
+         */
+        "label": string;
+        /**
+          * Tramos máximos por día.
+         */
+        "maxRanges"?: number;
+        /**
+          * Nombre para formularios (envía el JSON).
+         */
+        "name"?: string;
+        /**
+          * Al cambiar cualquier día; detalle: el horario completo.
+         */
+        "onSamiChange"?: (event: SamiWeeklyHoursCustomEvent<WeeklyHoursValue>) => void;
+        /**
+          * Minutos entre opciones de hora.
+         */
+        "step"?: number;
+        /**
+          * Horario: `{"mon":[["09:00","18:00"]],"sat":[]}` (JSON u objeto).
+         */
+        "value"?: string | WeeklyHoursValue;
+    }
     interface IntrinsicElements {
         "sami-accordion": SamiAccordion;
         "sami-accordion-item": SamiAccordionItem;
@@ -8592,6 +9100,7 @@ declare namespace LocalJSX {
         "sami-nav": SamiNav;
         "sami-nav-overflow": SamiNavOverflow;
         "sami-navbar": SamiNavbar;
+        "sami-number-field": SamiNumberField;
         "sami-otp-input": SamiOtpInput;
         "sami-page-header": SamiPageHeader;
         "sami-pagination": SamiPagination;
@@ -8625,12 +9134,14 @@ declare namespace LocalJSX {
         "sami-textarea": SamiTextarea;
         "sami-theme-toggle": SamiThemeToggle;
         "sami-time-picker": SamiTimePicker;
+        "sami-time-slots": SamiTimeSlots;
         "sami-timeline": SamiTimeline;
         "sami-toaster": SamiToaster;
         "sami-toggle-button": SamiToggleButton;
         "sami-tooltip": SamiTooltip;
         "sami-topbar": SamiTopbar;
         "sami-tree": SamiTree;
+        "sami-weekly-hours": SamiWeeklyHours;
     }
 }
 export { LocalJSX as JSX };
@@ -8944,6 +9455,16 @@ declare module "@stencil/core" {
              */
             "sami-navbar": LocalJSX.SamiNavbar & JSXBase.HTMLAttributes<HTMLSamiNavbarElement>;
             /**
+             * Campo numérico con botones − / + (cantidad, plazas, minutos, importes).
+             * - Es un `role="spinbutton"`: flechas ±paso, RePág/AvPág ±10 pasos, Inicio/Fin
+             *   van al mínimo y al máximo. Los botones no reciben foco (el teclado ya lo cubre).
+             * - Acepta la coma decimal del idioma («2,5») y redondea al paso al salir.
+             * - Mantener pulsado − o + repite el cambio.
+             * - `value-format` da formato al texto que leen los lectores de pantalla
+             *   (`currency`, `percent`, `duration`…), sin cambiar lo que se escribe.
+             */
+            "sami-number-field": LocalJSX.SamiNumberField & JSXBase.HTMLAttributes<HTMLSamiNumberFieldElement>;
+            /**
              * Código de verificación (OTP) en casillas: avanza solo al escribir, Retroceso
              * vuelve atrás, flechas se mueven y pegar el código completo lo reparte.
              * Usa autocomplete="one-time-code" para que el móvil sugiera el SMS.
@@ -9111,6 +9632,15 @@ declare module "@stencil/core" {
              */
             "sami-time-picker": LocalJSX.SamiTimePicker & JSXBase.HTMLAttributes<HTMLSamiTimePickerElement>;
             /**
+             * Elección de día y hora entre huecos libres (citas, reservas, demos, recogidas).
+             * - Dos grupos de radios nativos: días (con cuántas horas quedan) y horas.
+             *   Las flechas se mueven dentro de cada grupo, como en cualquier radio.
+             * - Las horas ocupadas (`taken`) y las ya pasadas (`min`, por defecto ahora)
+             *   salen deshabilitadas y se anuncian como «ocupada».
+             * - Valor: «AAAA-MM-DDTHH:MM» (hora local). Con `name` viaja en el formulario.
+             */
+            "sami-time-slots": LocalJSX.SamiTimeSlots & JSXBase.HTMLAttributes<HTMLSamiTimeSlotsElement>;
+            /**
              * Línea de tiempo de actividad (historial de un pedido, auditoría, feed del equipo).
              * Las fechas recientes se muestran en relativo ("hace 3 horas") y, pasada una
              * semana, en absoluto; la fecha exacta queda en un <time datetime>.
@@ -9155,6 +9685,16 @@ declare module "@stencil/core" {
              * - Nodos `lazy`: al abrirlos se emite `samiLoad`; la app asigna sus hijos.
              */
             "sami-tree": LocalJSX.SamiTree & JSXBase.HTMLAttributes<HTMLSamiTreeElement>;
+            /**
+             * Horario semanal: abierto/cerrado por día y uno o varios tramos de horas
+             * (tienda, sede, atención al cliente, agenda de una persona).
+             * - Cada día es un grupo con su interruptor y sus selectores de hora.
+             * - «Copiar a todos los días» repite el horario del día en los demás abiertos.
+             * - Avisa si un tramo cierra antes de abrir o si dos tramos se solapan.
+             * - Solo emite su propio `samiChange` (con el horario completo): los
+             *   eventos de los campos internos no salen del componente.
+             */
+            "sami-weekly-hours": LocalJSX.SamiWeeklyHours & JSXBase.HTMLAttributes<HTMLSamiWeeklyHoursElement>;
         }
     }
 }

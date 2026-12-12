@@ -1,6 +1,7 @@
 import { getLocale } from './i18n';
+import { toTimeValue } from './time';
 
-export type ValueFormat = 'number' | 'compact' | 'currency' | 'percent' | 'decimal';
+export type ValueFormat = 'number' | 'compact' | 'currency' | 'percent' | 'decimal' | 'time' | 'duration';
 
 export interface FormatOptions {
   currency?: string;
@@ -15,12 +16,25 @@ export interface FormatOptions {
  * - compact: 12,9 mil / 4,2 M
  * - currency: US$ 4.210
  * - percent: 12,4 % (el valor llega en puntos porcentuales)
+ * - time: 570 → 09:30 (minutos desde medianoche; 1440 = 24:00)
+ * - duration: 90 → 1 h 30 min (minutos)
  */
 export function formatValue(value: number, format: ValueFormat = 'number', opts: FormatOptions = {}): string {
   if (value === null || value === undefined || Number.isNaN(value)) return '—';
   const locale = opts.locale || getLocale();
   try {
     switch (format) {
+      case 'time': {
+        const m = Math.max(0, Math.min(1440, Math.round(value)));
+        return m === 1440 ? '24:00' : toTimeValue(m);
+      }
+      case 'duration': {
+        const total = Math.max(0, Math.round(value));
+        const h = Math.floor(total / 60);
+        const m = total % 60;
+        const num = (n: number) => new Intl.NumberFormat(locale).format(n);
+        return h ? (m ? `${num(h)} h ${m} min` : `${num(h)} h`) : `${m} min`;
+      }
       case 'compact':
         return new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: opts.maximumFractionDigits ?? 1 }).format(value);
       case 'currency':
@@ -44,6 +58,7 @@ export function formatValue(value: number, format: ValueFormat = 'number', opts:
 
 /** Formato de los ticks de un eje: completo bajo 10.000, compacto desde ahí (una sola regla por eje). */
 export function formatTick(value: number, axisMax: number, format: ValueFormat = 'number', opts: FormatOptions = {}): string {
+  if (format === 'time' || format === 'duration') return formatValue(value, format, opts);
   if (format === 'percent') return formatValue(value, 'percent', { ...opts, maximumFractionDigits: 0 });
   if (Math.abs(axisMax) >= 10000) {
     if (format === 'currency') {

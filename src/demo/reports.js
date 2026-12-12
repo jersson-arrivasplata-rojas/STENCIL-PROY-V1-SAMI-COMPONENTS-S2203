@@ -3,6 +3,7 @@
   Datos ficticios y deterministas: cada combinación de filtros produce siempre los mismos números.
 */
 import { renderPage, EXTRA_TITLES } from './pages.js';
+import { NAV, ACTIVE_ALIAS } from './suite/registry.js';
 
 const $ = sel => document.querySelector(sel);
 const LOCALE = document.documentElement.lang || 'es';
@@ -732,99 +733,7 @@ function setupTable() {
 }
 
 /* ------------------------------------------------------------ navegación */
-const NAV = [
-  {
-    heading: 'General',
-    items: [
-      {
-        label: 'Panel',
-        icon: 'layout-dashboard',
-        children: [
-          { label: 'General', href: '#/panel/general' },
-          { label: 'Ventas', href: '#/panel/ventas' },
-          { label: 'Finanzas', href: '#/panel/finanzas' },
-        ],
-      },
-      { label: 'Mi día', icon: 'sun', href: '#/mi-dia' },
-      { label: 'Calendario', icon: 'calendar', href: '#/calendario' },
-      { label: 'Tareas', icon: 'check-check', href: '#/tareas' },
-      { label: 'Biblioteca de medios', icon: 'image', href: '#/medios' },
-    ],
-  },
-  {
-    heading: 'Analítica',
-    items: [
-      {
-        label: 'Análisis',
-        icon: 'bar-chart',
-        children: [
-          { label: 'Informes', href: '#/informes' },
-          { label: 'Detalle de informe', href: '#/analisis/detalle' },
-          { label: 'Constructor de informes', href: '#/analisis/constructor' },
-          { label: 'Ingresos', href: '#/analisis/ingresos' },
-          { label: 'Clientes', href: '#/analisis/clientes' },
-          { label: 'Embudo', href: '#/analisis/embudo' },
-        ],
-      },
-      { label: 'Uso del producto', icon: 'activity', href: '#/uso' },
-    ],
-  },
-  {
-    heading: 'Tienda online',
-    items: [
-      { label: 'Resumen de la tienda', icon: 'store', href: '#/tienda' },
-      {
-        label: 'Catálogo',
-        icon: 'tag',
-        children: [
-          { label: 'Productos', href: '#/tienda/productos' },
-          { label: 'Editar producto', href: '#/tienda/producto' },
-          { label: 'Inventario', href: '#/tienda/inventario' },
-        ],
-      },
-      { label: 'Pedidos', icon: 'shopping-cart', href: '#/pedidos', badge: 12 },
-      { label: 'Promociones', icon: 'percent', href: '#/tienda/promociones' },
-      { label: 'Reseñas', icon: 'star', href: '#/tienda/resenas', badge: 2, badgeTone: 'warning' },
-      { label: 'Flujo de compra', icon: 'credit-card', href: '#/tienda/checkout' },
-      { label: 'Vitrina online', icon: 'globe', href: '#/tienda/vitrina' },
-    ],
-  },
-  {
-    heading: 'Operación',
-    items: [
-      { label: 'Pipeline', icon: 'columns', href: '#/pipeline' },
-      { label: 'Facturas', icon: 'file-text', href: '#/facturas' },
-      { label: 'Suscripciones', icon: 'repeat', href: '#/suscripciones' },
-      { label: 'Clientes', icon: 'users', href: '#/clientes' },
-      { label: 'Sedes y reparto', icon: 'map-pin', href: '#/sedes' },
-    ],
-  },
-  {
-    heading: 'Soporte',
-    items: [
-      { label: 'Tickets', icon: 'life-buoy', href: '#/tickets', badge: 16, badgeTone: 'accent' },
-      { label: 'Aprobaciones', icon: 'check-circle', href: '#/aprobaciones', badge: 8, badgeTone: 'warning' },
-      { label: 'Base de conocimiento', icon: 'folder-open', href: '#/conocimiento' },
-      { label: 'Centro de ayuda', icon: 'help-circle', href: '#/ayuda' },
-    ],
-  },
-  {
-    heading: 'Sistema',
-    items: [
-      { label: 'Equipo y accesos', icon: 'shield', href: '#/equipo' },
-      { label: 'Seguridad', icon: 'lock', href: '#/seguridad' },
-      { label: 'Ajustes', icon: 'settings', href: '#/ajustes' },
-    ],
-  },
-  {
-    heading: 'Desarrolladores',
-    items: [
-      { label: 'Iconos', icon: 'sparkles', href: '#/iconos' },
-      { label: 'Funciones', icon: 'square-code', href: '#/funciones' },
-      { label: 'Galería de componentes', icon: 'layers', href: 'demo/components.html' },
-    ],
-  },
-];
+// El menú completo vive en demo/suite/registry.js
 
 /* ---------------------------------------------------------------- rutas */
 // Informes vive en index.html; el resto de páginas las dibuja demo/pages.js.
@@ -870,7 +779,7 @@ function route(moveFocus) {
   const isReports = href === DEFAULT_ROUTE;
   const title = found.parent && found.parent.label !== 'Análisis' ? `${found.parent.label} · ${found.item.label}` : found.item.label;
 
-  $('#nav').data = navWithActive(href);
+  $('#nav').data = navWithActive(ACTIVE_ALIAS[href] || href);
   document.querySelectorAll('[data-view]').forEach(el => {
     el.hidden = (el.getAttribute('data-view') === 'informes') !== isReports;
   });

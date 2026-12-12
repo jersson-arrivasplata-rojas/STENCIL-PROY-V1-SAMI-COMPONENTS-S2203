@@ -349,6 +349,23 @@
           <sami-file-upload label="Adjuntos" hint="PDF o CSV, hasta 10 MB cada uno" accept=".pdf,.csv" multiple max-size-mb="10" max-files="5"></sami-file-upload>
         </section>
 
+      <section class="g-card g-card--wide" aria-labelledby="h-hours">
+          <h3 class="g-card__title" id="h-hours">Hora y cantidades</h3>
+          <div class="g-cols">
+            <div class="g-stack">
+              <sami-number-field label="Personas" value="2" min="1" max="12" suffix-text="personas" hint="Flechas ↑ ↓ o mantén pulsado − / +"></sami-number-field>
+              <sami-number-field label="Duración de la cita" value="45" min="15" max="240" step="15" suffix-text="min" value-format="duration"></sami-number-field>
+              <sami-number-field label="Precio por noche" value="89.5" min="0" step="0.5" prefix-text="US$" value-format="currency" size="sm"></sami-number-field>
+              <sami-range label="Ventana de entrega" dual min="480" max="1260" step="30" value="[600, 840]" value-format="time" show-limits></sami-range>
+              <sami-time-picker label="Hora de recogida (12 h)" value="17:30" step="15" hour-cycle="12"></sami-time-picker>
+            </div>
+            <div class="g-stack">
+              <sami-time-slots id="g-slots" label="Agenda una demo" days="5" from="09:00" to="13:00" interval="30" taken='["10:00"]' hint="Las horas tachadas ya están reservadas."></sami-time-slots>
+            </div>
+          </div>
+          <sami-weekly-hours id="g-hours" label="Horario de atención" hint="Puedes partir el día en tramos (p. ej. cierre a mediodía)." value='{"mon":[["09:00","13:00"],["14:00","18:00"]],"tue":[["09:00","18:00"]],"wed":[["09:00","18:00"]],"thu":[["09:00","18:00"]],"fri":[["09:00","17:00"]],"sat":[["10:00","14:00"]],"sun":[]}'></sami-weekly-hours>
+        </section>
+
         </div>
       </section>
 
@@ -626,6 +643,15 @@
           <sami-data-table id="table" striped bordered selectable resizable column-toggle persist-key="demo-clientes" caption="Clientes" page-size="5" density="compact"></sami-data-table>
         </section>
 
+      <section class="g-card g-card--wide" aria-labelledby="h-edit">
+          <h3 class="g-card__title" id="h-edit">Edición en la celda y carga continua</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Pulsa una celda con lápiz (o Enter / F2 con el foco en ella), cambia el valor y pulsa Enter; Esc cancela. La segunda tabla añade filas al llegar al final.</p>
+          <div class="g-cols">
+            <sami-data-table id="table-edit" caption="Precios por proveedor" searchable="false" page-size="0" density="compact"></sami-data-table>
+            <sami-data-table id="table-inf" caption="Pedidos" infinite page-size="8" density="compact" search-placeholder="Buscar pedido"></sami-data-table>
+          </div>
+        </section>
+
       <section class="g-card" aria-labelledby="h-lists">
           <h3 class="g-card__title" id="h-lists">Grupos de lista</h3>
           <div class="g-stack">
@@ -676,6 +702,8 @@
             <sami-chart id="ch-gauge" type="gauge" label="Cuota trimestral" value-format="percent" max="100" target="85" target-label="Meta"></sami-chart>
             <sami-chart id="ch-radar" type="radar" label="Evaluación de proveedores" height="280"></sami-chart>
             <sami-chart id="ch-heat" type="heatmap" label="Tickets por día y hora" height="220" show-values></sami-chart>
+            <sami-chart id="ch-polar" type="polar" label="Pedidos por canal" height="240"></sami-chart>
+            <sami-chart id="ch-combo" type="bar" label="Ingresos, gastos y margen" value-format="currency" height="260"></sami-chart>
           </div>
         </section>
 
@@ -1237,6 +1265,12 @@
         { name: 'Jue', values: [9, 22, 27, 26, 18, 7] },
         { name: 'Vie', values: [8, 18, 24, 21, 15, null] }
       ] };
+      $('#ch-polar').data = { labels: ['Web', 'App', 'Tienda física', 'Teléfono', 'Marketplace'], series: [{ name: 'Pedidos', values: [420, 310, 180, 60, 140] }] };
+      $('#ch-combo').data = { labels: months, series: [
+        { name: 'Ingresos', values: [42000, 46500, 44800, 51200, 55900, 61000] },
+        { name: 'Gastos', values: [31000, 33800, 32100, 35400, 37900, 40200] },
+        { name: 'Margen', values: [11000, 12700, 12700, 15800, 18000, 20800], type: 'line' }
+      ] };
       $('#full-chart').data = { labels: months, series: [{ name: 'Ingresos', values: [42000, 46500, 44800, 51200, 55900, 61000] }, { name: 'Año anterior', values: [38000, 40100, 41500, 43900, 45200, 48800], comparison: true }] };
 
       $('#table').columns = [
@@ -1253,6 +1287,46 @@
         { id: 5, name: { name: 'Vértice Studio', sub: 'Piura' }, plan: 'Pro', mrr: 520, delta: 3.3 },
         { id: 6, name: { name: 'Pampa Foods', sub: 'Ica' }, plan: 'Pro', mrr: 1280, delta: -0.8 }
       ];
+
+      $('#table-edit').columns = [
+        { key: 'name', label: 'Proveedor', editable: 'text' },
+        { key: 'cost', label: 'Costo', type: 'currency', editable: 'number' },
+        { key: 'days', label: 'Plazo (días)', type: 'number', editable: 'number' },
+        { key: 'state', label: 'Estado', type: 'badge', tones: { Activo: 'success', 'En revisión': 'warning', Pausado: 'neutral' }, editable: 'select', options: ['Activo', 'En revisión', 'Pausado'] }
+      ];
+      $('#table-edit').rows = [
+        { id: 1, name: 'Andes Textil', cost: 12.4, days: 7, state: 'Activo' },
+        { id: 2, name: 'Pacífico Pack', cost: 3.9, days: 3, state: 'En revisión' },
+        { id: 3, name: 'Selva Viva', cost: 8, days: 12, state: 'Activo' },
+        { id: 4, name: 'Puerto Claro', cost: 21.5, days: 15, state: 'Pausado' }
+      ];
+      $('#table-edit').addEventListener('samiCellEdit', function (ev) {
+        if (window.samiToast) window.samiToast.success('Guardado', { description: ev.detail.row.name + ': ' + ev.detail.key + ' → ' + ev.detail.value });
+      });
+      var states = ['Entregado', 'En camino', 'Preparando', 'Entregado', 'Devuelto'];
+      var orders = function (from, n) {
+        return Array.from({ length: n }, function (_, i) {
+          var k = from + i;
+          return { id: k + 1, code: '#' + (4800 + k), total: 20 + ((k * 37) % 180), state: states[k % states.length] };
+        });
+      };
+      var inf = $('#table-inf');
+      inf.columns = [
+        { key: 'code', label: 'Pedido' },
+        { key: 'total', label: 'Total', type: 'currency', sortable: true },
+        { key: 'state', label: 'Estado', type: 'badge', tones: { Entregado: 'success', 'En camino': 'info', Preparando: 'warning', Devuelto: 'neutral' } }
+      ];
+      var loaded = orders(0, 24);
+      inf.rows = loaded;
+      inf.hasMore = true;
+      inf.addEventListener('samiLoadMore', function () {
+        // simula el servidor: 3 páginas más y se acaba
+        setTimeout(function () {
+          loaded = loaded.concat(orders(loaded.length, 16));
+          inf.hasMore = loaded.length < 72;
+          inf.rows = loaded;
+        }, 700);
+      });
 
       $('#lightbox').images = [
         { src: 'img/oficina.svg', alt: 'Oficina', caption: 'Sede central, piso 4' },

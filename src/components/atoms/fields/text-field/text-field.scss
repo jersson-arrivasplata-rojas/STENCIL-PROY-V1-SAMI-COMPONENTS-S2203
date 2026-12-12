@@ -83,13 +83,34 @@ sami-text-field {
 
 /* ---------- Grupo de campo: une un campo con botones, selects o textos ---------- */
 .sami-input-group {
+  /* Los mensajes de los campos se colocan respecto al grupo (ver más abajo) */
+  position: relative;
   display: flex;
   align-items: flex-end;
   min-width: 0;
 
   > * {
-    position: relative;
+    /* z-index funciona en ítems flex sin position: así el mensaje se ancla al grupo */
     min-width: 0;
+  }
+
+  /* Error y ayuda de un campo no empujan su control: si estuvieran en el flujo,
+     el campo crecería hacia abajo y, al alinear por abajo, el botón quedaría desplazado.
+     Van bajo el grupo, a todo su ancho, y el grupo reserva una línea para ellos. */
+  .sami-field__error,
+  .sami-field__hint {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 6px;
+  }
+  /* Con error, la ayuda cede su sitio (sigue en aria-describedby) */
+  .sami-field__error ~ .sami-field__hint {
+    visibility: hidden;
+  }
+  &:has(.sami-field__error, .sami-field__hint) {
+    margin-bottom: calc(var(--sami-text-sm) * 1.5 + 6px);
   }
   > sami-text-field,
   > sami-password-field,

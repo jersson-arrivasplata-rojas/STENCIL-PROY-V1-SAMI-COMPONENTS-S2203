@@ -6,7 +6,7 @@ const HEAT_STEPS = [0.14, 0.32, 0.52, 0.74, 1];
 import { formatTick, formatValue, parseJson, uniqueId, ValueFormat } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 
-export type ChartType = 'line' | 'area' | 'bar' | 'donut' | 'pie' | 'scatter' | 'gauge' | 'radar' | 'heatmap';
+export type ChartType = 'line' | 'area' | 'bar' | 'donut' | 'pie' | 'polar' | 'scatter' | 'gauge' | 'radar' | 'heatmap';
 
 /**
  * Gráfico SVG sin dependencias, con las reglas de dataviz:
@@ -108,7 +108,7 @@ export class Chart {
   private heatCols = 0;
 
   private isRing(): boolean {
-    return this.type === 'donut' || this.type === 'pie';
+    return this.type === 'donut' || this.type === 'pie' || this.type === 'polar';
   }
 
   /** Puntos de dispersión aplanados (el índice activo recorre esta lista). */
@@ -273,8 +273,11 @@ export class Chart {
           : <line x1={xAt(this.active)} x2={xAt(this.active)} y1={padT} y2={padT + plotH} class="sami-chart__crosshair"></line>;
 
     let marks: any[] = [];
+    let comboLines: any[] = [];
     if (isBar) {
-      const k = stacked ? 1 : series.length;
+      // Combinado: las series `type: 'line'` van encima como líneas; el resto son barras
+      const bars = series.map((s, si) => ({ s, si })).filter(x => x.s.type !== 'line');
+      const k = stacked ? 1 : Math.max(1, bars.length);
       const gap = 2;
       const barW = Math.max(2, Math.min(24, (band * 0.72 - gap * (k - 1)) / k));
       const groupW = barW * k + gap * (k - 1);
@@ -283,7 +286,7 @@ export class Chart {
         if (stacked) {
           let accPos = 0;
           let accNeg = 0;
-          series.forEach((s, si) => {
+          bars.forEach(({ s, si }, bi) => {
             const v = s.values[i];
             if (v === null || v === undefined || v === 0) return;
             const from = v >= 0 ? accPos : accNeg;
@@ -292,17 +295,29 @@ export class Chart {
             else accNeg = to;
             // 2px de hueco de superficie entre segmentos
             const yFrom = y(from) - (from !== 0 ? (v >= 0 ? gap : -gap) : 0);
-            const isTop = si === series.length - 1 || series.slice(si + 1).every(o => !o.values[i]);
+            const isTop = bi === bars.length - 1 || bars.slice(bi + 1).every(o => !o.s.values[i]);
             const d = isTop ? barPath(gx, y(to), barW, yFrom, 4) : barPath(gx, y(to), barW, yFrom, 0);
             marks.push(<path d={d} fill={this.fill(s, si)} class={{ 'sami-chart__bar': true, 'is-dim': this.active !== null && this.active !== i, 'is-faded': this.faded(si) }}></path>);
           });
         } else {
-          series.forEach((s, si) => {
+          bars.forEach(({ s, si }, bi) => {
             const v = s.values[i];
             if (v === null || v === undefined) return;
-            const x = gx + si * (barW + gap);
+            const x = gx + bi * (barW + gap);
             marks.push(<path d={barPath(x, y(v), barW, baseY, 4)} fill={this.fill(s, si)} class={{ 'sami-chart__bar': true, 'is-dim': this.active !== null && this.active !== i, 'is-faded': this.faded(si) }}></path>);
           });
+        }
+      });
+      series.forEach((s, si) => {
+        if (s.type !== 'line') return;
+        const pts: Array<Point | null> = s.values.map((v, j) => (v === null || v === undefined ? null : { x: xAt(j), y: y(v) }));
+        comboLines.push(
+          <path d={linePath(pts)} fill="none" stroke={this.color(s, si)} stroke-width={this.compact ? 1.75 : 2} class={{ 'sami-chart__line': true, 'sami-chart__line--combo': true, 'sami-chart__line--comparison': !!s.comparison, 'is-faded': this.faded(si) }}></path>,
+        );
+        const idx = this.active !== null && !this.compact ? this.active : lastIndex(s.values);
+        const v = s.values[idx];
+        if (idx >= 0 && v !== null && v !== undefined) {
+          comboLines.push(<circle cx={xAt(idx)} cy={y(v)} r={this.compact ? 3 : 4} fill={this.color(s, si)} class={{ 'sami-chart__dot': true, 'is-faded': this.faded(si) }}></circle>);
         }
       });
     } else {
@@ -364,6 +379,7 @@ export class Chart {
         {grid}
         {isBar ? hover : null}
         {isBar ? marks : null}
+        {isBar ? comboLines : null}
         {targetLine}
         {!isBar ? hover : null}
         {!isBar ? marks : null}
@@ -405,18 +421,22 @@ export class Chart {
     const cx = side / 2;
     const cy = side / 2;
     const rO = side / 2 - 4;
-    const rI = this.type === 'pie' ? 0 : rO * (this.compact ? 0.6 : 0.64);
+    const polar = this.type === 'polar';
+    const rI = this.type === 'pie' || polar ? 0 : rO * (this.compact ? 0.6 : 0.64);
+    // Área polar: sectores iguales; el radio crece con la raíz del valor (el área es proporcional)
+    const pmax = Math.max(1e-9, ...parts.map(p => p.value));
     let a = 0;
     const active = this.active;
     const segments = parts.map((p, i) => {
-      const sweep = total ? (p.value / total) * Math.PI * 2 : 0;
+      const sweep = polar ? (Math.PI * 2) / parts.length : total ? (p.value / total) * Math.PI * 2 : 0;
       const a0 = a;
       a += sweep;
-      if (sweep <= 0) return null;
+      if (sweep <= 0 || (polar && p.value <= 0)) return null;
       const grow = active === i ? 3 : 0;
+      const r = polar ? Math.max(6, rO * Math.sqrt(p.value / pmax)) : rO;
       return (
         <path
-          d={arcPath(cx, cy, rO + grow, rI, a0, a0 + sweep)}
+          d={arcPath(cx, cy, r + grow, rI, a0 + (polar ? 0.012 : 0), a0 + sweep - (polar ? 0.012 : 0))}
           fill={this.texture ? `url(#${this.uid}-tex-${i})` : `var(--sami-series-${p.slot})`}
           class={{ 'sami-chart__seg': true, 'is-dim': active !== null && active !== i }}
           onPointerEnter={() => !this.compact && (this.active = i)}
@@ -433,6 +453,7 @@ export class Chart {
       <div class={{ 'sami-chart__donut': true, 'sami-chart__donut--stack': this.width < 380 }}>
         <svg class="sami-chart__svg" width={side} height={side} viewBox={`0 0 ${side} ${side}`} role="img" aria-label={this.summary(data)}>
           {this.defs(pseudoSeries)}
+          {polar ? [0.25, 0.5, 0.75, 1].map(f => <circle cx={cx} cy={cy} r={rO * Math.sqrt(f)} class="sami-chart__grid" fill="none"></circle>) : null}
           {segments}
           {!this.compact && this.type === 'donut' ? (
             <g class="sami-chart__center">
@@ -740,7 +761,7 @@ export class Chart {
             <span
               class={{
                 'sami-chart__key': true,
-                'sami-chart__key--line': this.type === 'line' || this.type === 'area',
+                'sami-chart__key--line': this.type === 'line' || this.type === 'area' || (this.type === 'bar' && s.type === 'line'),
                 'sami-chart__key--dashed': !!s.comparison,
               }}
               style={{ '--key': this.color(s, i) }}

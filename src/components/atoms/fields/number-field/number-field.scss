@@ -1,0 +1,83 @@
+sami-number-field {
+  display: block;
+}
+
+.sami-number__control {
+  padding: 3px;
+  gap: 2px;
+}
+
+.sami-number__input {
+  padding: 0 var(--sami-space-2);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Botones − / + dentro del control: cuadrados, del alto interior */
+.sami-number__btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  align-self: stretch;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--sami-radius-md) - 3px);
+  background: var(--sami-surface-2);
+  color: var(--sami-ink-2);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition: background var(--sami-duration-1) var(--sami-ease-out), color var(--sami-duration-1) var(--sami-ease-out);
+
+  &:hover:not(:disabled) {
+    background: var(--sami-accent-soft);
+    color: var(--sami-accent-text);
+  }
+  &:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  @include sami-reduced-motion {
+    transition: none;
+    &:active:not(:disabled) {
+      transform: none;
+    }
+  }
+}
+
+.sami-field__control--sm.sami-number__control {
+  padding: 2px;
+}
+
+/* Afijos (los mismos que sami-text-field; se repiten para que lleguen con este componente) */
+.sami-number .sami-field__affix {
+  flex-shrink: 0;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-sm);
+  white-space: nowrap;
+  user-select: none;
+}
+.sami-number .sami-field__affix--start {
+  padding-left: var(--sami-space-2);
+}
+.sami-number .sami-field__affix--end {
+  padding-right: var(--sami-space-2);
+}
+.sami-number .sami-field__affix--start + .sami-number__input {
+  padding-left: 4px;
+  text-align: left;
+}
+.sami-number .sami-number__input:has(+ .sami-field__affix--end) {
+  padding-right: 4px;
+  text-align: right;
+}
+
+@media (forced-colors: active) {
+  .sami-number__btn {
+    border: 1px solid ButtonText;
+  }
+}

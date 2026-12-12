@@ -75,3 +75,76 @@ describe('sami-data-table: variantes', () => {
     expect((th[0] as HTMLElement).style.width).toBe('240px');
   });
 });
+
+describe('sami-data-table: edición en la celda', () => {
+  const ECOLS = JSON.stringify([
+    { key: 'name', label: 'Cliente', editable: 'text' },
+    { key: 'mrr', label: 'MRR', type: 'currency', editable: 'number' },
+    { key: 'plan', label: 'Plan', editable: 'select', options: ['Starter', 'Growth'] },
+  ]);
+  const EROWS = JSON.stringify([{ id: 1, name: 'Norte Labs', mrr: 1200, plan: 'Starter' }]);
+
+  it('la celda es un botón con nombre accesible y Enter abre el editor', async () => {
+    const page = await newSpecPage({ components: [DataTable], html: `<sami-data-table searchable="false" columns='${ECOLS}' rows='${EROWS}'></sami-data-table>` });
+    const btn = page.root.querySelector('tbody .sami-table__edit');
+    expect(btn.getAttribute('aria-label')).toBe('Editar Cliente: Norte Labs');
+    btn.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    await page.waitForChanges();
+    expect(page.root.querySelector('tbody input.sami-table__editor')).not.toBeNull();
+  });
+
+  it('guardar emite samiCellEdit con el número y muestra el valor nuevo', async () => {
+    const page = await newSpecPage({ components: [DataTable], html: `<sami-data-table searchable="false" columns='${ECOLS}' rows='${EROWS}'></sami-data-table>` });
+    const spy = jest.fn();
+    page.root.addEventListener('samiCellEdit', (e: CustomEvent) => spy(e.detail));
+    (page.root.querySelectorAll('tbody .sami-table__edit')[1] as HTMLElement).click();
+    await page.waitForChanges();
+    const input = page.root.querySelector('tbody input.sami-table__editor') as HTMLInputElement;
+    input.value = '1500,5';
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    await page.waitForChanges();
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy.mock.calls[0][0].value).toBe(1500.5);
+    expect(spy.mock.calls[0][0].previous).toBe(1200);
+    expect(page.root.querySelector('tbody input')).toBeNull();
+    expect(page.root.querySelector('[role="status"]').textContent).toContain('MRR actualizado');
+  });
+
+  it('Esc cancela sin emitir y el editor de lista usa las opciones', async () => {
+    const page = await newSpecPage({ components: [DataTable], html: `<sami-data-table searchable="false" columns='${ECOLS}' rows='${EROWS}'></sami-data-table>` });
+    const spy = jest.fn();
+    page.root.addEventListener('samiCellEdit', spy);
+    (page.root.querySelectorAll('tbody .sami-table__edit')[2] as HTMLElement).click();
+    await page.waitForChanges();
+    const sel = page.root.querySelector('tbody select.sami-table__editor');
+    expect(sel.querySelectorAll('option').length).toBe(2);
+    sel.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    await page.waitForChanges();
+    expect(spy).not.toHaveBeenCalled();
+    expect(page.root.querySelector('tbody select')).toBeNull();
+  });
+});
+
+describe('sami-data-table: carga continua', () => {
+  const many = JSON.stringify(Array.from({ length: 25 }, (_, i) => ({ id: i + 1, name: `Cliente ${i + 1}`, mrr: i * 10 })));
+
+  it('muestra page-size filas, sin paginación, y «Cargar más» añade otro bloque', async () => {
+    const page = await newSpecPage({ components: [DataTable], html: `<sami-data-table infinite page-size="10" searchable="false" columns='${COLS}' rows='${many}'></sami-data-table>` });
+    expect(page.root.querySelectorAll('tbody tr').length).toBe(10);
+    expect(page.root.querySelector('sami-pagination')).toBeNull();
+    expect(page.root.querySelector('.sami-table__more-count').textContent).toBe('Mostrando 10 de 25');
+    (page.root.querySelector('.sami-table__more sami-button') as HTMLElement).click();
+    await page.waitForChanges();
+    expect(page.root.querySelectorAll('tbody tr').length).toBe(20);
+  });
+
+  it('con has-more pide filas al servidor al agotar las cargadas', async () => {
+    const page = await newSpecPage({ components: [DataTable], html: `<sami-data-table infinite has-more page-size="10" searchable="false" columns='${COLS}' rows='${ROWS}'></sami-data-table>` });
+    const spy = jest.fn();
+    page.root.addEventListener('samiLoadMore', (e: CustomEvent) => spy(e.detail));
+    (page.root.querySelector('.sami-table__more sami-button') as HTMLElement).click();
+    await page.waitForChanges();
+    expect(spy).toHaveBeenCalledWith({ loaded: 3 });
+    expect(page.root.querySelector('.sami-table__more sami-spinner')).not.toBeNull();
+  });
+});

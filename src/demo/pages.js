@@ -7,6 +7,8 @@
 import { esc, j, H, NOW, ago, inH, MONTHS, wave, pick, money, num, dateLong, ok, info, fail, COMPANIES, PEOPLE, mail, header, stat, stats, panel, grid, chart, table, drawer, dl, labeled, badge, $in, valueOf } from './kit.js';
 import { STORE_PAGES } from './store.js';
 import { DEV_PAGES } from './dev.js';
+import { PAYMENT_PAGES } from './payments.js';
+import { SUITE_PAGES, SUITE_TITLES } from './suite/registry.js';
 
 /* =============================================================== GENERAL */
 
@@ -2764,6 +2766,8 @@ export const PAGES = {
   '#/acceso': acceso,
   ...STORE_PAGES,
   ...DEV_PAGES,
+  ...PAYMENT_PAGES,
+  ...SUITE_PAGES,
 };
 
 /** Páginas que no están en el menú lateral (se llega desde la barra superior, el pie o enlaces). */
@@ -2775,6 +2779,7 @@ export const EXTRA_TITLES = {
   '#/privacidad': 'Política de privacidad',
   '#/terminos': 'Términos del servicio',
   '#/acceso': 'Iniciar sesión',
+  ...SUITE_TITLES,
 };
 
 /** Dibuja la página `route` dentro de `root`. `param` es el resto de la ruta (p. ej. la conversación). */
@@ -2783,6 +2788,11 @@ export function renderPage(route, root, param) {
   root.querySelectorAll('sami-drawer[open], sami-modal[open]').forEach(d => d.close && d.close());
   document.documentElement.classList.remove('sami-modal-open');
   const page = PAGES[route](param);
-  root.innerHTML = `<div class="demo-page">${page.html}</div>`;
-  page.init(root);
+  // Cada página recibe un contenedor nuevo: los oyentes que añade a `host` desaparecen con él.
+  // (Si se añadieran a #page-root, cada visita sumaría otra copia y los avisos saldrían repetidos.)
+  const host = document.createElement('div');
+  host.className = 'demo-page';
+  host.innerHTML = page.html;
+  root.replaceChildren(host);
+  page.init(host, () => renderPage(route, root, param));
 }

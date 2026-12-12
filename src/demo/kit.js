@@ -71,7 +71,9 @@ export const grid = (...panels) => `<div class="demo-charts">${panels.join('')}<
 export const chart = o =>
   `<sami-chart type="${o.type}" label="${esc(o.label)}" data="${j(o.data)}" height="${o.height || 260}"${o.format ? ` value-format="${o.format}"` : ''}${
     o.stacked ? ' stacked' : ''
-  }${o.target ? ` target="${o.target}" target-label="Objetivo"` : ''}></sami-chart>`;
+  }${o.target ? ` target="${o.target}" target-label="${esc(o.targetLabel || 'Objetivo')}"` : ''}${o.horizontal ? ' horizontal' : ''}${o.values ? ' show-values' : ''}${o.max ? ` max="${o.max}"` : ''}${
+    o.xLabel ? ` x-label="${esc(o.xLabel)}"` : ''
+  }${o.yLabel ? ` y-label="${esc(o.yLabel)}"` : ''}${o.xFormat ? ` x-format="${o.xFormat}"` : ''}${o.compact ? ' compact' : ''}${o.id ? ` id="${o.id}"` : ''}></sami-chart>`;
 
 export const table = o =>
   `<sami-data-table${o.id ? ` id="${o.id}"` : ''} caption="${esc(o.caption)}" columns="${j(o.columns)}" rows="${j(o.rows)}" page-size="${

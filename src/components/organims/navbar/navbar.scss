@@ -15,7 +15,10 @@ sami-navbar[sticky] {
 }
 .sami-navbar--translucent {
   position: relative;
-  isolation: isolate;
+  /* Contexto propio (para la capa de desenfoque) por encima del contenido que sigue
+     (sin z-index, sus menús quedaban debajo de las tarjetas) pero por debajo de las
+     barras fijas: con el mismo nivel tapaba el menú de la cuenta de la barra superior */
+  z-index: calc(var(--sami-z-sticky) - 1);
   background: transparent;
   /* Capa aparte: un backdrop-filter en la barra desplazaría sus menús (position: fixed) */
   &::before {

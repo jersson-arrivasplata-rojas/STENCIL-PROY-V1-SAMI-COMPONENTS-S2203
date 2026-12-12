@@ -1,0 +1,118 @@
+sami-weekly-hours {
+  display: block;
+}
+
+.sami-hours {
+  @include sami-type(var(--sami-text-base));
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sami-hours__legend {
+  float: left;
+  width: 100%;
+  margin-bottom: var(--sami-space-2);
+  padding: 0;
+}
+
+.sami-hours__day {
+  display: grid;
+  grid-template-columns: minmax(140px, 180px) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--sami-space-2) var(--sami-space-4);
+  padding: var(--sami-space-3) 0;
+  border-top: 1px solid var(--sami-line);
+  &:last-of-type {
+    border-bottom: 1px solid var(--sami-line);
+  }
+}
+.sami-hours__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  min-height: var(--sami-control-sm);
+}
+.sami-hours__closed {
+  margin-left: auto;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-sm);
+}
+.sami-hours__ranges {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-2);
+  min-width: 0;
+}
+.sami-hours__range {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  sami-time-picker {
+    flex: 0 1 140px;
+    min-width: 0;
+  }
+}
+.sami-hours__dash {
+  color: var(--sami-muted);
+}
+.sami-hours__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sami-radius-sm);
+  background: transparent;
+  color: var(--sami-muted);
+  cursor: pointer;
+  &:hover {
+    background: var(--sami-surface-2);
+    color: var(--sami-ink);
+  }
+  @include sami-focus-ring;
+}
+.sami-hours__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sami-space-1) var(--sami-space-4);
+}
+.sami-hours__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--sami-accent-text);
+  font: inherit;
+  font-size: var(--sami-text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  &:hover {
+    text-decoration: underline;
+  }
+  &:disabled {
+    color: var(--sami-muted);
+    cursor: not-allowed;
+  }
+  @include sami-focus-ring;
+}
+.sami-hours__error {
+  margin: 0;
+}
+
+/* Estrecho: el día encima de sus tramos */
+@container (max-width: 479.98px) {
+  .sami-hours__day {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 479.98px) {
+  .sami-hours__day {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

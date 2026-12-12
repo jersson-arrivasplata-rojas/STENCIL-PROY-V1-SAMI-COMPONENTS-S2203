@@ -1,0 +1,202 @@
+sami-time-slots {
+  display: block;
+}
+
+.sami-slots {
+  @include sami-type(var(--sami-text-base));
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sami-slots__legend {
+  float: left; /* la leyenda entra en el flujo flex del fieldset */
+  width: 100%;
+  margin-bottom: calc(-1 * var(--sami-space-1));
+  padding: 0;
+}
+
+/* Radios nativos invisibles: la etiqueta entera es el objetivo */
+.sami-slots__radio {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.sami-slots__days {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-1);
+  min-width: 0;
+}
+.sami-slots__nav {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--sami-line);
+  border-radius: 999px;
+  background: var(--sami-surface);
+  color: var(--sami-ink-2);
+  cursor: pointer;
+  &:hover:not(:disabled) {
+    background: var(--sami-surface-2);
+  }
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  @include sami-focus-ring;
+}
+.sami-slots__strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(64px, 1fr);
+  gap: var(--sami-space-1);
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 3px; /* deja ver el anillo de foco */
+  scrollbar-width: thin;
+}
+.sami-slots__day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 8px 4px;
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color var(--sami-duration-1) var(--sami-ease-out), background var(--sami-duration-1) var(--sami-ease-out);
+  &:hover {
+    border-color: var(--sami-line-strong);
+  }
+  &.is-on {
+    border-color: var(--sami-accent);
+    background: var(--sami-accent-soft);
+    color: var(--sami-accent-text);
+  }
+  &.is-closed {
+    background: var(--sami-surface-2);
+    color: var(--sami-muted);
+    cursor: not-allowed;
+  }
+  &.is-full:not(.is-on) .sami-slots__mo {
+    color: var(--sami-muted);
+  }
+  &:has(:focus-visible) {
+    outline: 2px solid var(--sami-focus);
+    outline-offset: 2px;
+  }
+}
+.sami-slots__wd {
+  font-size: var(--sami-text-xs, 12px);
+  font-weight: 500;
+  text-transform: capitalize;
+  color: inherit;
+  opacity: 0.8;
+}
+.sami-slots__dn {
+  font-size: var(--sami-text-lg, 18px);
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.sami-slots__mo {
+  font-size: 11px;
+  color: var(--sami-muted);
+  white-space: nowrap;
+}
+.sami-slots__day.is-on .sami-slots__mo {
+  color: inherit;
+}
+
+.sami-slots__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: var(--sami-space-2);
+}
+.sami-slots__slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: var(--sami-control-md);
+  padding: 0 var(--sami-space-2);
+  border: 1px solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  font-size: var(--sami-text-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color var(--sami-duration-1) var(--sami-ease-out), background var(--sami-duration-1) var(--sami-ease-out), color var(--sami-duration-1) var(--sami-ease-out);
+  &:hover:not(.is-off) {
+    border-color: var(--sami-accent);
+    color: var(--sami-accent-text);
+  }
+  &.is-on {
+    border-color: var(--sami-accent);
+    background: var(--sami-accent);
+    color: var(--sami-accent-ink);
+  }
+  &.is-off {
+    border-style: dashed;
+    border-color: var(--sami-line);
+    background: transparent;
+    color: var(--sami-muted);
+    cursor: not-allowed;
+  }
+  &.is-taken span {
+    text-decoration: line-through;
+  }
+  &:has(:focus-visible) {
+    outline: 2px solid var(--sami-focus);
+    outline-offset: 2px;
+  }
+}
+.sami-slots__empty {
+  margin: 0;
+  padding: var(--sami-space-4);
+  border: 1px dashed var(--sami-line-strong);
+  border-radius: var(--sami-radius-md);
+  color: var(--sami-muted);
+  font-size: var(--sami-text-sm);
+  text-align: center;
+}
+
+@include sami-reduced-motion {
+  .sami-slots__day,
+  .sami-slots__slot {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .sami-slots__day.is-on,
+  .sami-slots__slot.is-on {
+    border: 2px solid Highlight;
+  }
+}
+
+/* Navegadores sin :has(): anillo con :focus-within (también aparece al hacer clic) */
+@supports not selector(:has(*)) {
+  .sami-slots__day:focus-within,
+  .sami-slots__slot:focus-within {
+    outline: 2px solid var(--sami-focus);
+    outline-offset: 2px;
+  }
+}
