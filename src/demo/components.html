@@ -105,7 +105,8 @@
         <li><a href="#cat-navegacion">Navegación <span class="g-toc__n">6</span></a></li>
         <li><a href="#cat-avisos">Avisos y capas <span class="g-toc__n">3</span></a></li>
         <li><a href="#cat-datos">Datos y listas <span class="g-toc__n">7</span></a></li>
-        <li><a href="#cat-contenido">Contenido y medios <span class="g-toc__n">4</span></a></li>
+        <li><a href="#cat-contenido">Contenido y medios <span class="g-toc__n">7</span></a></li>
+        <li><a href="#cat-documentos">Documentos y exportación <span class="g-toc__n">3</span></a></li>
         <li><a href="#cat-trabajo">Trabajo en equipo <span class="g-toc__n">3</span></a></li>
         <li><a href="#cat-pantallas">Pantallas y comercio <span class="g-toc__n">5</span></a></li>
       </ul>
@@ -727,7 +728,7 @@
       <section class="g-cat" id="cat-contenido" aria-labelledby="cat-contenido-h">
         <header class="g-cat__head">
           <h2 class="g-cat__title" id="cat-contenido-h">Contenido y medios</h2>
-          <p class="g-cat__desc">Tarjetas, carrusel, galería y mapas.</p>
+          <p class="g-cat__desc">Tarjetas, carrusel, galería, mapas, reproductor, comparador y recorte de imágenes.</p>
         </header>
         <div class="g-grid">
       <section class="g-card g-card--wide" aria-labelledby="h-cards">
@@ -948,6 +949,80 @@
           </div>
         </section>
 
+
+      <section class="g-card g-card--wide" aria-labelledby="h-player">
+          <h3 class="g-card__title" id="h-player">Reproductor de vídeo y audio</h3>
+          <div class="sami-row sami-g-5">
+            <div class="sami-col-12 sami-col-lg-7">
+              <p class="sami-eyebrow sami-mb-3">Vídeo con capítulos y subtítulos</p>
+              <sami-media-player id="g-video" kind="video" poster="media/curso-paneles-poster.jpg" captions="media/curso-paneles.es.vtt" heading="Paneles que se entienden"></sami-media-player>
+            </div>
+            <div class="sami-col-12 sami-col-lg-5">
+              <p class="sami-eyebrow sami-mb-3">Audio con portada</p>
+              <sami-media-player id="g-audio" kind="audio" heading="Mañana tranquila" description="Colectivo Norte · Demo SAMI" has-previous has-next></sami-media-player>
+              <p class="sami-small sami-text-muted sami-mt-3">El audio se sintetiza en el navegador. Con el foco en el reproductor: espacio, flechas para avanzar 5 s y M para silenciar.</p>
+            </div>
+          </div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-compare">
+          <h3 class="g-card__title" id="h-compare">Antes y después</h3>
+          <sami-compare-slider id="g-compare" before-src="img/tienda.svg" before-alt="Escaparate, foto original" after-alt="Escaparate, foto retocada" before-label="Original" after-label="Retocada" ratio="3 / 2" label="Comparar la foto original con la retocada"></sami-compare-slider>
+          <p class="sami-small sami-text-muted sami-mt-3">Arrastra el divisor o usa las flechas con el foco en él.</p>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-crop">
+          <h3 class="g-card__title" id="h-crop">Recorte y zoom de imágenes</h3>
+          <div class="sami-row sami-g-5">
+            <div class="sami-col-12 sami-col-lg-7">
+              <p class="sami-eyebrow sami-mb-3">Recortar</p>
+              <sami-image-cropper id="g-crop" src="img/producto.svg" alt="Producto de ejemplo" aspect="1:1" aspects="free,1:1,4:5,16:9" output-width="900" height="320px"></sami-image-cropper>
+              <div class="g-row sami-mt-3">
+                <sami-button id="g-crop-use" variant="primary" icon="crop" label="Añadir a la galería"></sami-button>
+                <span class="sami-small sami-text-muted" id="g-crop-info" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="sami-col-12 sami-col-lg-5">
+              <p class="sami-eyebrow sami-mb-3">Zoom de producto</p>
+              <sami-image-zoom id="g-zoom" label="Fotos del producto" ratio="3 / 2"></sami-image-zoom>
+            </div>
+          </div>
+        </section>
+        </div>
+      </section>
+
+      <section class="g-cat" id="cat-documentos" aria-labelledby="cat-documentos-h">
+        <header class="g-cat__head">
+          <h2 class="g-cat__title" id="cat-documentos-h">Documentos y exportación</h2>
+          <p class="g-cat__desc">Códigos QR, comprobantes imprimibles y descargas en Excel, Word, PDF y más.</p>
+        </header>
+        <div class="g-grid">
+      <section class="g-card" aria-labelledby="h-qr">
+          <h3 class="g-card__title" id="h-qr">Código QR</h3>
+          <div class="g-row" style="align-items: flex-start; gap: var(--sami-space-5)">
+            <sami-qr-code value="https://nortelabs.example/pagar?ref=NL-2048" size="140" label="QR para pagar el pedido NL-2048"></sami-qr-code>
+            <sami-qr-code value="20999000123" size="140" level="H" margin="2" show-value label="QR con el RUC 20999000123"></sami-qr-code>
+          </div>
+          <p class="sami-small sami-text-muted sami-mt-3">Se genera en el navegador, sin servicios externos.</p>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-export">
+          <h3 class="g-card__title" id="h-export">Exportar datos</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Un botón, varios formatos. Con <code>target</code> exporta lo que muestra una tabla (filtros incluidos).</p>
+          <div class="g-row">
+            <sami-export-button id="g-export" formats="xlsx,csv,pdf,docx,md" heading="Ventas por canal" filename="ventas-por-canal" currency="PEN" totals label="Exportar"></sami-export-button>
+            <sami-export-button id="g-export-icon" formats="xlsx,csv" heading="Ventas por canal" filename="ventas-por-canal" currency="PEN" icon-only variant="ghost"></sami-export-button>
+          </div>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-invoice">
+          <h3 class="g-card__title" id="h-invoice">Comprobante</h3>
+          <div class="g-row sami-mb-4">
+            <sami-segmented id="g-inv-format" size="sm" label="Formato del comprobante"></sami-segmented>
+            <sami-switch id="g-inv-void" label="Anulado"></sami-switch>
+          </div>
+          <div class="sami-panel sami-p-6"><sami-invoice id="g-invoice" document-title="Factura electrónica" number="F001-00000128"></sami-invoice></div>
+        </section>
         </div>
       </section>
 
@@ -1434,6 +1509,116 @@
           inf.rows = loaded;
         }, 700);
       });
+
+      // ---- Reproductor: el vídeo se carga como Blob (los servidores simples no admiten saltos por rangos)
+      var gv = $('#g-video');
+      gv.chapters = [
+        { time: 0, label: 'Introducción' },
+        { time: 8, label: 'Elige el gráfico' },
+        { time: 18, label: 'Color con intención' },
+        { time: 28, label: 'Publica y comparte' },
+        { time: 36, label: 'Resumen' }
+      ];
+      fetch('media/curso-paneles.webm')
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
+        .then(function (b) { gv.src = URL.createObjectURL(b); })
+        .catch(function () { gv.src = 'media/curso-paneles.webm'; });
+
+      // Audio de 12 s sintetizado (WAV mono, 22 050 Hz)
+      function galleryWav() {
+        var SR = 22050, DUR = 12, n = SR * DUR, out = new Float32Array(n);
+        var prog = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];
+        function tone(t0, d, m, amp, dec) {
+          var s0 = Math.floor(t0 * SR), len = Math.floor(d * SR), w = (2 * Math.PI * 440 * Math.pow(2, (m - 69) / 12)) / SR;
+          for (var i = 0; i < len && s0 + i < n; i++) out[s0 + i] += amp * Math.min(1, i / (0.01 * SR)) * Math.exp((-dec * i) / SR) * Math.sin(w * i);
+        }
+        for (var b = 0; b < 6; b++) {
+          var ch = prog[b % 4], t0 = b * 2;
+          for (var c = 0; c < 3; c++) tone(t0, 2.2, ch[c], 0.05, 0.6);
+          for (var s = 0; s < 8; s++) tone(t0 + s * 0.25, 0.3, ch[s % 3] + 12, 0.08, 6);
+          tone(t0, 1, ch[0] - 12, 0.16, 2);
+          tone(t0 + 1, 1, ch[0] - 12, 0.12, 2);
+        }
+        var v = new DataView(new ArrayBuffer(44 + n * 2));
+        function str(o, x) { for (var i = 0; i < x.length; i++) v.setUint8(o + i, x.charCodeAt(i)); }
+        str(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); str(8, 'WAVEfmt '); v.setUint32(16, 16, true);
+        v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true);
+        v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n * 2, true);
+        for (var k = 0; k < n; k++) {
+          var fade = Math.min(1, k / SR, (n - k) / SR);
+          v.setInt16(44 + k * 2, Math.max(-1, Math.min(1, out[k] * fade)) * 32767, true);
+        }
+        return URL.createObjectURL(new Blob([v], { type: 'audio/wav' }));
+      }
+      $('#g-audio').artwork = 'img/evento.svg';
+      $('#g-audio').src = galleryWav();
+
+      // ---- Antes y después: la versión «retocada» se genera con filtros de canvas
+      (function () {
+        var img = new Image();
+        img.onload = function () {
+          var c = document.createElement('canvas');
+          c.width = 1200; c.height = 800;
+          var g = c.getContext('2d');
+          g.filter = 'saturate(1.5) contrast(1.12) brightness(1.06)';
+          g.drawImage(img, 0, 0, 1200, 800);
+          $('#g-compare').afterSrc = c.toDataURL('image/jpeg', 0.86);
+        };
+        img.src = 'img/tienda.svg';
+      })();
+
+      // ---- Recorte → galería con zoom
+      var zoomImgs = ['producto', 'tienda', 'almacen', 'oficina'].map(function (n, i) {
+        return { src: 'img/' + n + '.svg', alt: ['Producto', 'Tienda', 'Almacén', 'Oficina'][i] };
+      });
+      $('#g-zoom').images = zoomImgs;
+      $('#g-crop-use').addEventListener('click', function () {
+        var crop = $('#g-crop');
+        crop.toDataURL('image/jpeg', 0.88).then(function (url) {
+          if (!url) return;
+          return crop.getCropArea().then(function (a) {
+            zoomImgs = zoomImgs.concat([{ src: url, alt: 'Recorte ' + (zoomImgs.length - 3) }]);
+            var z = $('#g-zoom');
+            z.images = zoomImgs;
+            z.index = zoomImgs.length - 1;
+            $('#g-crop-info').textContent = 'Añadido: ' + Math.round(a.width) + ' × ' + Math.round(a.height) + ' px del original.';
+          });
+        });
+      });
+
+      // ---- Exportar
+      var chRows = [
+        { canal: 'Tienda online', pedidos: 412, ventas: 19240.5, margen: 31.2 },
+        { canal: 'Tienda física', pedidos: 268, ventas: 14810, margen: 27.5 },
+        { canal: 'Marketplace', pedidos: 133, ventas: 6420.9, margen: 18.4 },
+        { canal: 'Mayoristas', pedidos: 21, ventas: 7728.6, margen: 12.9 }
+      ];
+      var chCols = [
+        { key: 'canal', label: 'Canal' },
+        { key: 'pedidos', label: 'Pedidos', type: 'integer', total: 'sum' },
+        { key: 'ventas', label: 'Ventas', type: 'currency', total: 'sum' },
+        { key: 'margen', label: 'Margen', type: 'percent', total: 'avg' }
+      ];
+      ['#g-export', '#g-export-icon'].forEach(function (s) { $(s).columns = chCols; $(s).rows = chRows; });
+
+      // ---- Comprobante
+      var inv = $('#g-invoice');
+      inv.issuer = { name: 'NORTE LABS S.A.C.', idType: 'RUC', id: '20999000123', address: 'Jr. Los Cedros 450, oficina 302, Lima', phone: '(01) 555 0123', email: 'facturacion@nortelabs.example' };
+      inv.customer = { name: 'ALTIPLANO FOODS S.A.', idType: 'RUC', id: '20999000781', address: 'Av. Ejército 1020, Arequipa' };
+      inv.items = [
+        { code: 'LIC-BUS', description: 'Licencia SAMI Business (mensual, por usuario)', quantity: 5, unit: 'UND', price: 94.4 },
+        { code: 'CAP-4H', description: 'Capacitación en línea (4 horas)', quantity: 1, unit: 'SERV', price: 354 }
+      ];
+      inv.issueDate = '2026-12-10';
+      inv.paymentTerms = 'Contado';
+      inv.qrValue = '20999000123|01|F001|128|125.10|826.00|2026-12-10|6|20999000781';
+      inv.hash = 'Q2x1ZGUgZGUgZWplbXBsbw==';
+      inv.legend = 'Representación impresa de la factura electrónica (datos de ejemplo).';
+      var fmt = $('#g-inv-format');
+      fmt.options = [{ value: 'a4', label: 'A4' }, { value: 'ticket', label: 'Ticket 80 mm' }];
+      fmt.value = 'a4';
+      fmt.addEventListener('samiChange', function (e) { inv.format = e.detail; });
+      $('#g-inv-void').addEventListener('samiChange', function (e) { inv.status = e.detail ? 'void' : ''; });
 
       $('#lightbox').images = [
         { src: 'img/oficina.svg', alt: 'Oficina', caption: 'Sede central, piso 4' },

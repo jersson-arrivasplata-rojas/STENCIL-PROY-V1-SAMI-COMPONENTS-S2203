@@ -1,0 +1,141 @@
+sami-banner {
+  display: block;
+}
+
+sami-banner[sticky] {
+  position: sticky;
+  top: 0;
+  z-index: var(--sami-z-sticky);
+}
+
+.sami-banner {
+  --sami-banner-bg: var(--sami-info-soft);
+  --sami-banner-ink: var(--sami-ink);
+  --sami-banner-icon: var(--sami-info);
+  --sami-banner-solid: var(--sami-info-solid);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-3);
+  min-height: 44px;
+  padding: var(--sami-space-2) var(--sami-space-4);
+  border-bottom: 1px solid color-mix(in oklab, var(--sami-banner-icon) 22%, transparent);
+  background: var(--sami-banner-bg);
+  color: var(--sami-banner-ink);
+  font-size: var(--sami-text-sm);
+}
+
+.sami-banner--success {
+  --sami-banner-bg: var(--sami-success-soft);
+  --sami-banner-icon: var(--sami-success);
+  --sami-banner-solid: var(--sami-success-solid);
+}
+.sami-banner--warning {
+  --sami-banner-bg: var(--sami-warning-soft);
+  --sami-banner-icon: var(--sami-warning);
+  --sami-banner-solid: var(--sami-warning-solid);
+}
+.sami-banner--danger {
+  --sami-banner-bg: var(--sami-danger-soft);
+  --sami-banner-icon: var(--sami-danger);
+  --sami-banner-solid: var(--sami-danger-solid);
+}
+.sami-banner--neutral {
+  --sami-banner-bg: var(--sami-surface-2);
+  --sami-banner-icon: var(--sami-ink-2);
+  --sami-banner-solid: var(--sami-ink);
+}
+.sami-banner--accent {
+  --sami-banner-bg: var(--sami-accent-soft);
+  --sami-banner-icon: var(--sami-accent-text);
+  --sami-banner-solid: var(--sami-accent);
+}
+
+.sami-banner--solid {
+  --sami-banner-bg: var(--sami-banner-solid);
+  --sami-banner-ink: #fff;
+  --sami-banner-icon: #fff;
+  border-bottom-color: transparent;
+}
+/* El amarillo intenso necesita texto oscuro */
+.sami-banner--solid.sami-banner--warning {
+  --sami-banner-ink: #1d1503;
+  --sami-banner-icon: #1d1503;
+}
+
+.sami-banner__inner {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--sami-space-3);
+  min-width: 0;
+}
+.is-centered .sami-banner__inner {
+  justify-content: center;
+  text-align: center;
+}
+
+.sami-banner__icon {
+  flex: none;
+  color: var(--sami-banner-icon);
+}
+
+.sami-banner__text {
+  margin: 0;
+  min-width: 0;
+  line-height: 1.45;
+}
+
+.sami-banner__title {
+  margin-right: 6px;
+  font-weight: 650;
+}
+
+.sami-banner__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+}
+.sami-banner__actions:empty {
+  display: none;
+}
+
+.sami-banner__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+.sami-banner--solid .sami-banner__action:focus-visible {
+  outline-color: currentColor;
+}
+
+.sami-banner__close {
+  flex: none;
+  margin-right: -6px;
+}
+
+@media (forced-colors: active) {
+  .sami-banner {
+    border: 1px solid CanvasText;
+  }
+}

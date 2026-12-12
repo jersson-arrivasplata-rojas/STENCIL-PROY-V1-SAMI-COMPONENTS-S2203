@@ -989,6 +989,8 @@ export function fileName(base: string, format: ExportFormat): string {
     .replace(/[^\w\- .]+/g, '')
     .trim()
     .replace(/\s+/g, '-')
+    .replace(/-{2,}/g, '-')
+    .replace(/^[-.]+|[-.]+$/g, '')
     .toLowerCase();
   return `${clean || 'exportacion'}.${format}`;
 }

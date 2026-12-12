@@ -1,0 +1,100 @@
+sami-arrange {
+  --sami-arrange-gap: var(--sami-space-4);
+  --sami-arrange-min: 280px;
+  display: block;
+  min-width: 0;
+  border-radius: var(--sami-radius-lg);
+  transition: background-color var(--sami-duration-2) var(--sami-ease-out), box-shadow var(--sami-duration-2) var(--sami-ease-out);
+}
+
+sami-arrange[layout="stack"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-arrange-gap);
+}
+
+sami-arrange[layout="row"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--sami-arrange-gap);
+}
+
+sami-arrange[layout="grid"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--sami-arrange-min)), 1fr));
+  align-items: start;
+  gap: var(--sami-arrange-gap);
+}
+
+/* Modo edición: el área se marca y cada elemento se puede agarrar */
+sami-arrange[editing] {
+  padding: var(--sami-space-2);
+  background: color-mix(in oklab, var(--sami-accent-soft) 45%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--sami-accent) 30%, transparent);
+  min-height: 64px;
+}
+
+sami-arrange[editing][data-drop-over] {
+  box-shadow: inset 0 0 0 2px var(--sami-accent);
+}
+
+.sami-arrange__item {
+  position: relative;
+  cursor: grab;
+  outline: 1.5px dashed color-mix(in oklab, var(--sami-accent) 55%, transparent);
+  outline-offset: 3px;
+  border-radius: var(--sami-radius-md);
+  touch-action: pan-y;
+  transition: outline-color var(--sami-duration-1) var(--sami-ease-out), transform var(--sami-duration-2) var(--sami-ease-out), box-shadow var(--sami-duration-2) var(--sami-ease-out);
+
+  /* El contenido no reacciona mientras se edita: así un clic no abre enlaces ni pulsa botones */
+  > * {
+    pointer-events: none;
+  }
+
+  &:hover {
+    outline-color: var(--sami-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: 3px;
+  }
+
+  &.is-lifted {
+    outline: 2px solid var(--sami-accent);
+    box-shadow: var(--sami-shadow-pop);
+    transform: scale(1.01);
+    z-index: 2;
+  }
+}
+
+/* En fila o rejilla, la marca de inserción es vertical */
+sami-arrange[layout="row"],
+sami-arrange[layout="grid"] {
+  > [data-drop="before"]::before,
+  > [data-drop="after"]::after {
+    top: 0;
+    bottom: 0;
+    left: auto;
+    right: auto;
+    width: 3px;
+    height: auto;
+  }
+  > [data-drop="before"]::before {
+    left: calc(var(--sami-arrange-gap) / -2 - 1px);
+  }
+  > [data-drop="after"]::after {
+    right: calc(var(--sami-arrange-gap) / -2 - 1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sami-arrange__item {
+    transition: none;
+    &.is-lifted {
+      transform: none;
+    }
+  }
+}

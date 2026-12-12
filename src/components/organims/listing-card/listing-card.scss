@@ -1,0 +1,442 @@
+sami-listing-card {
+  --sami-lcard-ratio: 4 / 3;
+  display: block;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.sami-lcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  transition: box-shadow var(--sami-duration-2) var(--sami-ease-out), border-color var(--sami-duration-2) var(--sami-ease-out);
+
+  &.has-link:hover {
+    border-color: var(--sami-line-strong);
+    box-shadow: var(--sami-shadow-2);
+  }
+  &:focus-within:has(.sami-lcard__link:focus-visible) {
+    box-shadow: 0 0 0 2px var(--sami-focus, var(--sami-accent));
+  }
+}
+
+sami-listing-card[unavailable] .sami-lcard {
+  opacity: 0.6;
+}
+
+/* ---------------------------------------------------------------- foto */
+
+/* La foto queda sobre el enlace de la tarjeta: así se puede deslizar en táctil
+   (pulsarla navega igualmente al mismo enlace) */
+.sami-lcard__media {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  aspect-ratio: var(--sami-lcard-ratio);
+  overflow: hidden;
+  background: var(--sami-surface-2);
+}
+
+.sami-lcard__track {
+  display: flex;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.sami-lcard__slide {
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: start;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+  }
+}
+
+.sami-lcard__placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--sami-muted);
+}
+
+.sami-lcard__badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100% - 64px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: var(--sami-text-xs);
+  font-weight: 650;
+  line-height: 1.3;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.18);
+}
+.sami-lcard__badge--accent {
+  background: var(--sami-accent);
+  color: var(--sami-accent-ink);
+}
+.sami-lcard__badge--surface {
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+}
+.sami-lcard__badge--success {
+  background: var(--sami-success-soft);
+  color: var(--sami-success);
+}
+.sami-lcard__badge--warning {
+  background: var(--sami-warning-solid);
+  color: #1d1503;
+}
+.sami-lcard__badge--danger {
+  background: var(--sami-danger-solid);
+  color: #fff;
+}
+.sami-lcard__badge--dark {
+  background: rgb(10 14 24 / 0.72);
+  color: #fff;
+}
+
+.sami-lcard__imgtag {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: var(--sami-radius-sm);
+  background: rgb(10 14 24 / 0.62);
+  color: #fff;
+  font-size: var(--sami-text-xs);
+  font-weight: 600;
+}
+
+.sami-lcard__fav {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+}
+
+.sami-lcard__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-top: -15px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+  color: #111827;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.2);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity var(--sami-duration-1) var(--sami-ease-out), transform var(--sami-duration-1) var(--sami-ease-out);
+
+  &[hidden] {
+    display: none;
+  }
+  &:hover {
+    transform: scale(1.06);
+  }
+  &:focus-visible {
+    opacity: 1;
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: 2px;
+  }
+}
+.sami-lcard__nav--prev {
+  left: 8px;
+}
+.sami-lcard__nav--next {
+  right: 8px;
+}
+.sami-lcard__media:hover .sami-lcard__nav {
+  opacity: 1;
+}
+/* En táctil no hay hover: se desliza la foto */
+@media (hover: none) {
+  .sami-lcard__nav {
+    display: none;
+  }
+}
+
+.sami-lcard__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.sami-lcard__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.6);
+  box-shadow: 0 0 2px rgb(0 0 0 / 0.3);
+  transition: transform var(--sami-duration-1) var(--sami-ease-out);
+
+  &.is-on {
+    background: #fff;
+  }
+  &.is-edge {
+    transform: scale(0.65);
+  }
+}
+
+/* ----------------------------------------------------------- contenido */
+
+.sami-lcard__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: var(--sami-space-4);
+}
+
+.sami-lcard__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  color: var(--sami-accent-text);
+  font-size: var(--sami-text-xs);
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.sami-lcard__title {
+  margin: 0;
+  font-size: var(--sami-text-base);
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.sami-lcard__link {
+  color: inherit;
+  text-decoration: none;
+
+  /* Toda la tarjeta es el área del enlace */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.sami-lcard__loc,
+.sami-lcard__rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  color: var(--sami-ink-2);
+  font-size: var(--sami-text-sm);
+}
+
+.sami-lcard__rating {
+  color: var(--sami-ink);
+  font-weight: 600;
+
+  sami-icon {
+    color: var(--sami-warning-solid, #f5a524);
+  }
+  sami-icon svg {
+    fill: currentColor;
+  }
+}
+
+.sami-lcard__reviews {
+  color: var(--sami-muted);
+  font-weight: 400;
+}
+
+.sami-lcard__desc {
+  display: -webkit-box;
+  margin: 2px 0 0;
+  overflow: hidden;
+  color: var(--sami-ink-2);
+  font-size: var(--sami-text-sm);
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.sami-lcard__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 2px 0 0;
+  padding: 0;
+  color: var(--sami-ink-2);
+  font-size: var(--sami-text-sm);
+  list-style: none;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+}
+
+.sami-lcard__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--sami-success-soft);
+    color: var(--sami-success);
+    font-size: var(--sami-text-xs);
+    font-weight: 600;
+  }
+}
+
+.sami-lcard__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sami-space-2) var(--sami-space-3);
+  margin-top: auto;
+  padding-top: var(--sami-space-3);
+}
+
+.sami-lcard__price {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.sami-lcard__from {
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+}
+
+.sami-lcard__amount-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+}
+
+.sami-lcard__amount {
+  color: var(--sami-ink);
+  font-size: var(--sami-text-lg);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.sami-lcard__old {
+  color: var(--sami-muted);
+  font-size: var(--sami-text-sm);
+}
+
+.sami-lcard__unit {
+  color: var(--sami-ink-2);
+  font-size: var(--sami-text-sm);
+}
+
+.sami-lcard__note {
+  margin-top: 2px;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+}
+
+.sami-lcard__actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sami-space-2);
+  margin-left: auto;
+}
+.sami-lcard__actions:empty {
+  display: none;
+}
+
+/* Lo interactivo queda por encima del enlace que cubre la tarjeta */
+.sami-lcard__body > :not(.sami-lcard__foot):not(.sami-lcard__title) a,
+.sami-lcard__body > :not(.sami-lcard__foot):not(.sami-lcard__title) button {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------------------------------------------------------- horizontal */
+
+.sami-lcard--horizontal {
+  flex-direction: row;
+
+  .sami-lcard__media {
+    width: min(40%, 300px);
+    aspect-ratio: auto;
+    min-height: 200px;
+  }
+}
+
+@container (max-width: 520px) {
+  .sami-lcard--horizontal {
+    flex-direction: column;
+
+    .sami-lcard__media {
+      width: 100%;
+      aspect-ratio: var(--sami-lcard-ratio);
+      min-height: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sami-lcard,
+  .sami-lcard__nav,
+  .sami-lcard__dot {
+    transition: none;
+  }
+}

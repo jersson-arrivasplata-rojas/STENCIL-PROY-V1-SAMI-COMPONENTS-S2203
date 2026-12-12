@@ -31,6 +31,8 @@ export interface DragOptions {
   onEnd?: () => void;
   /** Pulsación larga en táctil antes de levantar el elemento (ms, por defecto 300). */
   longPress?: number;
+  /** `y` (por defecto): lista vertical. `xy`: filas o rejilla (el punto de inserción tiene en cuenta la columna). */
+  axis?: 'y' | 'xy';
 }
 
 const THRESHOLD = 5;
@@ -114,7 +116,8 @@ export function beginPointerDrag(ev: PointerEvent, opts: DragOptions) {
     let index = items.length;
     for (let i = 0; i < items.length; i++) {
       const r = items[i].getBoundingClientRect();
-      if (y < r.top + r.height / 2) {
+      const before = opts.axis === 'xy' ? y < r.top || (y <= r.bottom && x < r.left + r.width / 2) : y < r.top + r.height / 2;
+      if (before) {
         index = i;
         break;
       }

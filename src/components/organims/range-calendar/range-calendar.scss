@@ -1,0 +1,214 @@
+sami-range-calendar {
+  display: block;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.sami-rcal {
+  position: relative;
+  color: var(--sami-ink);
+  font-size: var(--sami-text-sm);
+}
+
+.sami-rcal__nav {
+  position: absolute;
+  inset: -4px 0 auto;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.sami-rcal__months {
+  display: grid;
+  grid-template-columns: repeat(var(--sami-rcal-months, 2), minmax(0, 1fr));
+  gap: var(--sami-space-8);
+}
+
+/* Estrecho: un mes debajo de otro */
+@container (max-width: 560px) {
+  .sami-rcal__months {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sami-space-6);
+  }
+}
+
+.sami-rcal__title {
+  margin: 0 0 var(--sami-space-3);
+  font-size: var(--sami-text-sm);
+  font-weight: 650;
+  line-height: 28px;
+  text-align: center;
+}
+
+.sami-rcal__row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.sami-rcal__wd {
+  padding-bottom: 6px;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.sami-rcal__cell {
+  position: relative;
+  padding: 1px 0;
+}
+
+.sami-rcal__day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--sami-duration-1) var(--sami-ease-out), color var(--sami-duration-1) var(--sami-ease-out);
+
+  &:hover:not(:disabled) {
+    box-shadow: inset 0 0 0 1.5px var(--sami-ink);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: 1px;
+    z-index: 1;
+  }
+  &:disabled {
+    color: var(--sami-muted);
+    text-decoration: line-through;
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.sami-rcal__num {
+  font-weight: 550;
+  line-height: 1.2;
+}
+
+.sami-rcal__price {
+  color: var(--sami-muted);
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.is-today .sami-rcal__num {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* La franja del rango une los días (se dibuja en la celda, no en el botón) */
+.sami-rcal__cell:has(.in-range)::before,
+.sami-rcal__cell:has(.is-start.has-range)::before,
+.sami-rcal__cell:has(.is-end)::before {
+  content: "";
+  position: absolute;
+  inset: 1px 0;
+  background: var(--sami-accent-soft);
+}
+.sami-rcal__cell:has(.is-start.has-range)::before {
+  left: 50%;
+}
+.sami-rcal__cell:has(.is-end)::before {
+  right: 50%;
+}
+.sami-rcal__cell:has(.is-start.is-end)::before {
+  display: none;
+}
+.sami-rcal__cell:has(.is-preview)::before {
+  background: color-mix(in oklab, var(--sami-accent-soft) 60%, transparent);
+}
+
+.sami-rcal__day.in-range {
+  border-radius: 0;
+}
+
+.sami-rcal__day.is-start,
+.sami-rcal__day.is-end:not(.is-preview) {
+  background: var(--sami-accent);
+  color: var(--sami-accent-ink);
+
+  .sami-rcal__price {
+    color: inherit;
+    opacity: 0.85;
+  }
+  &:hover {
+    box-shadow: none;
+    background: var(--sami-accent-hover);
+  }
+}
+.sami-rcal__day.is-end.is-preview {
+  box-shadow: inset 0 0 0 1.5px var(--sami-accent);
+}
+
+/* Día más barato del calendario de tarifas */
+.sami-rcal__day.is-low:not(.is-start):not(.is-end) .sami-rcal__price {
+  color: var(--sami-success);
+  font-weight: 700;
+}
+
+.sami-rcal__flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sami-space-2);
+  margin-top: var(--sami-space-4);
+}
+
+.sami-rcal__chip {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--sami-line-strong);
+  border-radius: 999px;
+  background: var(--sami-surface);
+  color: var(--sami-ink-2);
+  font: inherit;
+  font-size: var(--sami-text-xs);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--sami-ink);
+    color: var(--sami-ink);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: 2px;
+  }
+  &.is-on {
+    border-color: var(--sami-ink);
+    background: var(--sami-surface-2);
+    color: var(--sami-ink);
+    box-shadow: inset 0 0 0 1px var(--sami-ink);
+  }
+}
+
+.sami-rcal__status {
+  margin: var(--sami-space-3) 0 0;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+}
+
+@media (forced-colors: active) {
+  .sami-rcal__day.is-start,
+  .sami-rcal__day.is-end {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

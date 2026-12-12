@@ -1,0 +1,134 @@
+sami-rating-breakdown {
+  display: block;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.sami-rbd {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sami-space-4) var(--sami-space-8);
+  align-items: start;
+  color: var(--sami-ink);
+}
+
+.sami-rbd__summary {
+  min-width: 120px;
+}
+
+.sami-rbd__avg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--sami-text-3xl);
+  font-weight: 750;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+
+  sami-icon {
+    color: var(--sami-warning-solid, #f5a524);
+  }
+  sami-icon svg {
+    fill: currentColor;
+  }
+}
+
+.sami-rbd__total {
+  margin: 4px 0 0;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-sm);
+}
+
+.sami-rbd__bars,
+.sami-rbd__cats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sami-rbd__bar {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: var(--sami-space-3);
+  font-size: var(--sami-text-xs);
+}
+
+.sami-rbd__k {
+  color: var(--sami-ink-2);
+  font-weight: 600;
+  text-align: right;
+}
+
+.sami-rbd__track,
+.sami-rbd__cat-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--sami-surface-2);
+}
+
+.sami-rbd__fill,
+.sami-rbd__cat-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--sami-ink);
+}
+
+.sami-rbd__n {
+  color: var(--sami-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sami-rbd__cats {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--sami-space-3) var(--sami-space-8);
+  padding-top: var(--sami-space-4);
+  border-top: 1px solid var(--sami-line);
+}
+
+.sami-rbd__cat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px 32px;
+  align-items: center;
+  gap: var(--sami-space-3);
+  font-size: var(--sami-text-sm);
+}
+
+.sami-rbd__cat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--sami-ink-2);
+}
+
+.sami-rbd__cat-fill {
+  background: var(--sami-accent);
+}
+
+.sami-rbd__cat-v {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@container (max-width: 480px) {
+  .sami-rbd {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-rbd__fill,
+  .sami-rbd__cat-fill {
+    background: CanvasText;
+  }
+}

@@ -1,0 +1,159 @@
+sami-facet {
+  display: block;
+  min-width: 0;
+
+  & + sami-facet {
+    border-top: 1px solid var(--sami-line);
+  }
+}
+
+.sami-facet {
+  min-width: 0;
+  margin: 0;
+  padding: var(--sami-space-3) 0;
+  border: 0;
+}
+
+.sami-facet__head[hidden] {
+  display: none;
+}
+
+.sami-facet__head,
+.sami-facet__toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  color: var(--sami-ink);
+}
+
+.sami-facet__head {
+  margin-bottom: var(--sami-space-2);
+}
+
+.sami-facet__toggle {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: 2px;
+    border-radius: var(--sami-radius-sm);
+  }
+}
+
+.sami-facet__title {
+  flex: 1;
+  font-size: var(--sami-text-sm);
+  font-weight: 650;
+}
+
+.sami-facet__badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--sami-accent-soft);
+  color: var(--sami-accent-text);
+  font-size: var(--sami-text-xs);
+  font-weight: 600;
+}
+
+.sami-facet__chev {
+  color: var(--sami-muted);
+  transform: rotate(180deg);
+  transition: transform var(--sami-duration-2) var(--sami-ease-out);
+}
+.is-collapsed .sami-facet__chev {
+  transform: none;
+}
+
+.sami-facet__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: var(--sami-space-1);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.sami-facet__opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  padding: 2px 6px;
+  margin: 0 -6px;
+  border-radius: var(--sami-radius-sm);
+  color: var(--sami-ink-2);
+  font-size: var(--sami-text-sm);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--sami-surface-2);
+    color: var(--sami-ink);
+  }
+  &.is-on {
+    color: var(--sami-ink);
+  }
+  &.is-zero {
+    opacity: 0.55;
+  }
+  &.is-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.sami-facet__check,
+.sami-facet__radio {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--sami-accent);
+  cursor: inherit;
+}
+
+.sami-facet__label {
+  flex: 1;
+  min-width: 0;
+}
+
+.sami-facet__count {
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.sami-facet__more {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--sami-accent-text);
+  font: inherit;
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sami-facet__chev {
+    transition: none;
+  }
+}

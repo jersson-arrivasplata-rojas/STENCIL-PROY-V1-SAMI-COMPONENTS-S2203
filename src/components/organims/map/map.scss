@@ -272,6 +272,46 @@ sami-map {
   }
 }
 
+/* Marcador «pill»: etiqueta con precio centrada sobre el punto. */
+.sami-map__marker--pill {
+  width: 0;
+  height: 0;
+  margin: 0;
+
+  &:focus-visible .sami-map__pill {
+    box-shadow: 0 0 0 3px var(--sami-surface), 0 0 0 5px var(--sami-focus);
+  }
+}
+.sami-map__pill {
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  display: block;
+  padding: 5px 10px;
+  border: 1px solid var(--sami-line);
+  border-radius: 999px;
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.22);
+  font-size: var(--sami-text-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: transform var(--sami-duration-2) var(--sami-ease-out), background-color var(--sami-duration-2) var(--sami-ease-out);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sami-map__marker--pill:hover .sami-map__pill {
+    transform: translateX(-50%) scale(1.08);
+  }
+}
+.sami-map__marker--pill.is-selected .sami-map__pill {
+  border-color: var(--sami-pin);
+  background: var(--sami-pin);
+  color: #fff;
+}
+
 @media (forced-colors: active) {
   .sami-map__area,
   .sami-map__line {

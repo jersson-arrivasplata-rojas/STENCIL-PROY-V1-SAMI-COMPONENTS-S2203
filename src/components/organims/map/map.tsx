@@ -13,8 +13,10 @@ export interface MapMarker {
   tone?: 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
   /** Enlace «Ver detalle» en la ficha. */
   href?: string;
-  /** Texto corto dentro del marcador (número, inicial). */
+  /** Texto corto dentro del marcador (número, inicial; en `pill`, el precio). */
   text?: string;
+  /** `pin` (gota, por defecto) o `pill`: etiqueta con texto, como los precios de un mapa de alojamientos. */
+  variant?: 'pin' | 'pill';
   /** Se puede arrastrar (o mover con Alt + flechas); emite `samiMarkerMove`. */
   draggable?: boolean;
 }
@@ -684,6 +686,7 @@ export class SamiMap {
                       class={{
                         'sami-map__marker': true,
                         [`sami-map__marker--${m.tone || 'accent'}`]: true,
+                        'sami-map__marker--pill': m.variant === 'pill',
                         'is-selected': m.id === this.selected,
                         'is-draggable': !!m.draggable && live,
                         'is-dragging': !!this.dragPos && this.dragPos.id === m.id,
@@ -700,9 +703,15 @@ export class SamiMap {
                       onPointerCancel={(ev: PointerEvent) => this.onMarkerUp(ev, m)}
                       onKeyDown={(ev: KeyboardEvent) => this.onMarkerKey(ev, m)}
                     >
-                      <span class="sami-map__pin" aria-hidden="true">
-                        {m.text ? <b>{m.text}</b> : <i></i>}
-                      </span>
+                      {m.variant === 'pill' ? (
+                        <span class="sami-map__pill" aria-hidden="true">
+                          {m.text || m.label}
+                        </span>
+                      ) : (
+                        <span class="sami-map__pin" aria-hidden="true">
+                          {m.text ? <b>{m.text}</b> : <i></i>}
+                        </span>
+                      )}
                     </button>
                   );
                 })

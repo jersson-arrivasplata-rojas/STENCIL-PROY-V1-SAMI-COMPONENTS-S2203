@@ -5,12 +5,15 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { Amenity } from "./components/molecules/amenities/amenities";
+import { ArrangeChange } from "./components/organims/arrange/arrange";
 import { AvatarGroupItem } from "./components/molecules/avatar-group/avatar-group";
 import { Tone } from "./components/atoms/badge/badge";
 import { BottomNavItem } from "./components/organims/bottom-nav/bottom-nav";
 import { BreadcrumbItem } from "./components/molecules/breadcrumbs/breadcrumbs";
 import { ButtonSize, ButtonVariant } from "./components/atoms/button/button";
 import { CalendarChange, CalendarEvent } from "./components/organims/calendar/calendar";
+import { CategoryItem } from "./components/molecules/category-nav/category-nav";
 import { ChartType } from "./components/organims/chart/chart";
 import { ChartData } from "./utils/chart";
 import { ValueFormat } from "./utils/format";
@@ -28,23 +31,32 @@ import { ChipsOption as ChipsOption1 } from "./components/molecules/chips-input/
 import { TimeZoneOption } from "./components/organims/event-form/event-form";
 import { ExportColumn, ExportFormat } from "./utils/export";
 import { ExportRequest } from "./components/molecules/export-button/export-button";
+import { FacetOption } from "./components/molecules/facet/facet";
+import { GuestRow, GuestValue } from "./components/molecules/guest-picker/guest-picker";
 import { CropArea } from "./components/organims/image-cropper/image-cropper";
 import { ZoomImage } from "./components/organims/image-zoom/image-zoom";
 import { InvoiceItem, InvoiceParty, InvoiceTotals } from "./components/organims/invoice/invoice";
+import { ItineraryAction, ItineraryDay } from "./components/organims/itinerary/itinerary";
 import { KanbanCard, KanbanColumn, KanbanMove } from "./components/organims/kanban/kanban";
 import { LightboxImage } from "./components/organims/lightbox/lightbox";
 import { ListGroupItem } from "./components/molecules/list-group/list-group";
+import { ListingImage, ListingMeta } from "./components/organims/listing-card/listing-card";
+import { LocaleOption, LocaleValue } from "./components/molecules/locale-picker/locale-picker";
 import { MapMarker, MapShape } from "./components/organims/map/map";
 import { MediaChapter } from "./components/organims/media-player/media-player";
 import { NavGroup, NavItem } from "./components/organims/nav/nav";
 import { NavOverflowItem } from "./components/molecules/nav-overflow/nav-overflow";
 import { NavbarLink } from "./components/organims/navbar/navbar";
 import { PaymentCardBrand } from "./components/molecules/payment-card/payment-card";
+import { PriceLine } from "./components/molecules/price-breakdown/price-breakdown";
 import { QrLevel } from "./utils/qr";
 import { RadioOption } from "./components/atoms/fields/radio-group/radio-group";
+import { RangeValue } from "./components/organims/range-calendar/range-calendar";
+import { RatingCategory } from "./components/molecules/rating-breakdown/rating-breakdown";
 import { ChartType as ChartType1 } from "./components/organims/chart/chart";
 import { ReportAction } from "./components/molecules/report-card/report-card";
 import { ScrollspyItem } from "./components/molecules/scrollspy/scrollspy";
+import { SearchSuggestion } from "./components/organims/search-bar/search-field";
 import { SegmentedOption } from "./components/molecules/segmented/segmented";
 import { SelectOption } from "./components/atoms/fields/select/select";
 import { SortableChange, SortableItem } from "./components/molecules/sortable/sortable";
@@ -52,6 +64,7 @@ import { StepItem } from "./components/molecules/stepper/stepper";
 import { TabItem } from "./components/molecules/tabs-nav/tabs-nav";
 import { TimelineItem } from "./components/molecules/timeline/timeline";
 import { ToastOptions } from "./utils/toast";
+import { TourStep } from "./components/organims/tour/tour";
 import { TransferOption } from "./components/molecules/transfer/transfer";
 import { TreeItem } from "./components/molecules/tree/tree";
 import { WeeklyHoursValue } from "./components/atoms/fields/weekly-hours/weekly-hours";
@@ -166,6 +179,93 @@ export namespace Components {
         "variant": 'soft' | 'outline' | 'solid';
     }
     /**
+     * Alerta modal centrada con icono grande: «Pago recibido», «¿Eliminar la
+     * reserva?», «No se pudo conectar»… Para confirmar o avisar de algo que
+     * merece interrumpir.
+     * - `tone` decide color e icono (éxito, información, aviso, error, pregunta).
+     * - `cancel-label` añade el botón de cancelar (si no, es solo un aviso).
+     * - `confirm-text` obliga a escribir una palabra antes de confirmar acciones
+     *   irreversibles.
+     * - `show()` devuelve una promesa: `true` si confirman, `false` si cancelan.
+     */
+    interface SamiAlertDialog {
+        /**
+          * Se cierra solo tras estos milisegundos (avisos de éxito). 0 = no.
+         */
+        "autoClose": number;
+        /**
+          * Texto del botón de cancelar (sin él no se muestra).
+         */
+        "cancelLabel"?: string;
+        /**
+          * Texto del botón principal.
+         */
+        "confirmLabel"?: string;
+        /**
+          * Palabra que hay que escribir para habilitar el botón principal.
+         */
+        "confirmText"?: string;
+        /**
+          * Título.
+         */
+        "heading": string;
+        /**
+          * Cierra (cuenta como cancelar si no se confirmó).
+         */
+        "hide": () => Promise<void>;
+        /**
+          * Icono propio en lugar del del tono.
+         */
+        "icon"?: string;
+        /**
+          * Muestra el botón principal en estado de carga (p. ej. mientras se borra).
+         */
+        "loading": boolean;
+        /**
+          * Mensaje bajo el título.
+         */
+        "message"?: string;
+        /**
+          * Abierto.
+         */
+        "open": boolean;
+        /**
+          * No se cierra al pulsar fuera.
+         */
+        "persistent": boolean;
+        /**
+          * Abre y espera la respuesta: `true` si confirman.
+         */
+        "show": () => Promise<boolean>;
+        /**
+          * Tono: color, icono y si se anuncia como alerta.
+         */
+        "tone": AlertDialogTone;
+    }
+    /**
+     * Lista de servicios o comodidades con icono: «Wifi», «Cocina», «Estacionamiento
+     * gratuito»… Muestra unos pocos y «Mostrar los 24 servicios» abre la lista
+     * completa por grupos en un diálogo. Los no disponibles salen tachados y al final.
+     */
+    interface SamiAmenities {
+        /**
+          * Columnas en la vista resumida.
+         */
+        "columns": number;
+        /**
+          * Título (también del diálogo).
+         */
+        "heading"?: string;
+        /**
+          * Servicios (array o JSON).
+         */
+        "items": string | Amenity[];
+        /**
+          * Cuántos se ven antes de «Mostrar todos» (0 = todos).
+         */
+        "limit": number;
+    }
+    /**
      * Estructura del dashboard: rail lateral + barra superior + contenido + pie.
      * - ≥ 1024px: rail fijo a la izquierda, con su propio scroll.
      * - < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;
@@ -181,6 +281,66 @@ export namespace Components {
           * Abre o cierra el rail en pantallas pequeñas.
          */
         "toggleSidebar": (force?: boolean) => Promise<void>;
+    }
+    /**
+     * Área ordenable: cualquier componente o bloque que pongas dentro (tarjetas,
+     * paneles, gráficos, menús, secciones) se puede mover arrastrándolo cuando el
+     * área está en modo edición. Fuera de ese modo el diseño queda fijo.
+     * - Cada hijo directo es un elemento. Su id sale de `data-arrange-id` (o `id`).
+     * - `data-arrange-label` le da un nombre para el lector de pantalla.
+     * - `data-arrange-lock` lo deja fijo aunque el área esté en edición.
+     * - `data-arrange-span="2"` o `"full"` ocupa varias columnas en `layout="grid"`.
+     * - Con `storage-key` el orden se guarda en el navegador y se restaura al volver.
+     * - Con `group` se puede pasar elementos entre áreas del mismo grupo (p. ej.
+     *   «arriba», «cuerpo» y «abajo»).
+     * Teclado (en edición): Tab hasta el elemento, Espacio para levantarlo,
+     * flechas para moverlo, Espacio para soltarlo y Esc para cancelar.
+     */
+    interface SamiArrange {
+        /**
+          * Modo edición: los elementos se pueden arrastrar. Sin él, el diseño queda fijo.
+         */
+        "editing": boolean;
+        /**
+          * Separación entre elementos.
+         */
+        "gap": string;
+        /**
+          * Orden actual (ids).
+         */
+        "getOrder": () => Promise<string[]>;
+        /**
+          * Áreas con el mismo grupo intercambian elementos.
+         */
+        "group"?: string;
+        /**
+          * Nombre accesible del área.
+         */
+        "label"?: string;
+        /**
+          * Disposición: `stack` (columna), `row` (fila que se parte), `grid` (rejilla) o `none` (solo ordena).
+         */
+        "layout": 'stack' | 'row' | 'grid' | 'none';
+        /**
+          * Ancho mínimo de columna en `grid`.
+         */
+        "minColumn": string;
+        /**
+          * Mueve el elemento `id` a la posición `to`.
+         */
+        "move": (id: string, to: number) => Promise<void>;
+        /**
+          * Vuelve al orden original del HTML y borra el guardado.
+         */
+        "reset": () => Promise<void>;
+        /**
+          * Aplica un orden (ids desconocidos se ignoran; los que falten quedan al final).
+         */
+        "setOrder": (ids: string[]) => Promise<void>;
+        /**
+          * Guarda el orden en el navegador con esta clave (vacío: no se guarda).
+         */
+        "storageKey"?: string;
     }
     /**
      * Pantalla de acceso: inicio de sesión, registro, recuperación, verificación,
@@ -303,6 +463,66 @@ export namespace Components {
           * soft (fondo tenue), solid (contadores) u outline.
          */
         "variant": 'soft' | 'solid' | 'outline';
+    }
+    /**
+     * Barra de aviso a lo ancho de la página o de una sección: mantenimiento
+     * programado, plan a punto de vencer, novedades, problemas de conexión…
+     * A diferencia de `sami-alert` (aviso dentro del contenido), ocupa todo el ancho,
+     * puede quedarse fija arriba (`sticky`) y recordar que se cerró (`storage-key`).
+     */
+    interface SamiBanner {
+        /**
+          * Enlace de la acción (sin él, es un botón que emite `samiAction`).
+         */
+        "actionHref"?: string;
+        /**
+          * Texto del enlace o botón de acción.
+         */
+        "actionLabel"?: string;
+        /**
+          * Centra el contenido (útil a lo ancho de toda la página).
+         */
+        "centered": boolean;
+        /**
+          * Lo cierra como si pulsaran la X.
+         */
+        "dismiss": () => Promise<void>;
+        /**
+          * Muestra la X para cerrarlo.
+         */
+        "dismissible": boolean;
+        /**
+          * Título en negrita antes del texto.
+         */
+        "heading"?: string;
+        /**
+          * Icono (nombre de sami-icon); `none` lo oculta.
+         */
+        "icon"?: string;
+        /**
+          * Texto del aviso.
+         */
+        "message"?: string;
+        /**
+          * Vuelve a mostrarlo (y olvida que se cerró).
+         */
+        "show": () => Promise<void>;
+        /**
+          * Queda fijo arriba al hacer scroll.
+         */
+        "sticky": boolean;
+        /**
+          * Recuerda en el navegador que se cerró (y ya no vuelve a salir).
+         */
+        "storageKey"?: string;
+        /**
+          * Tono semántico.
+         */
+        "tone": BannerTone;
+        /**
+          * `soft` (fondo suave) o `solid` (fondo intenso).
+         */
+        "variant": 'soft' | 'solid';
     }
     /**
      * Barra de navegación inferior para móvil (3–5 destinos principales).
@@ -685,6 +905,41 @@ export namespace Components {
           * Muestra los puntos de posición.
          */
         "showDots": boolean;
+    }
+    /**
+     * Navegación por categorías con icono o ilustración: los mosaicos de
+     * «Explora también» o la fila de categorías con icono de los buscadores
+     * (Tours · Guías · Experiencias · Movilidad…).
+     * - `variant="tiles"`: rejilla de mosaicos.
+     * - `variant="tabs"`: fila desplazable con flechas; el elegido se subraya.
+     * - Con `href` en los ítems son enlaces; sin él, botones de una sola opción
+     *   (`aria-pressed`) que emiten `samiChange`.
+     */
+    interface SamiCategoryNav {
+        /**
+          * Pulsar la elegida la deselecciona.
+         */
+        "deselectable": boolean;
+        /**
+          * Categorías (array o JSON).
+         */
+        "items": string | CategoryItem[];
+        /**
+          * Nombre accesible.
+         */
+        "label"?: string;
+        /**
+          * Ancho mínimo de cada mosaico.
+         */
+        "minTile": string;
+        /**
+          * Elegida.
+         */
+        "value"?: string;
+        /**
+          * Aspecto.
+         */
+        "variant": 'tiles' | 'tabs';
     }
     /**
      * Gráfico SVG sin dependencias, con las reglas de dataviz:
@@ -1666,6 +1921,82 @@ export namespace Components {
         "variant": 'primary' | 'secondary' | 'ghost';
     }
     /**
+     * Grupo de filtros plegable para un panel de «Filtros avanzados»: título,
+     * opciones con su número de resultados («Tours y excursiones (18)») y
+     * «Ver más» cuando hay muchas. Casillas (`multiple`) o una sola opción.
+     * Las opciones con 0 resultados se atenúan.
+     */
+    interface SamiFacet {
+        /**
+          * Quita todo lo elegido.
+         */
+        "clear": () => Promise<void>;
+        /**
+          * Plegado.
+         */
+        "collapsed": boolean;
+        /**
+          * Se puede plegar.
+         */
+        "collapsible": boolean;
+        /**
+          * Título del grupo.
+         */
+        "heading": string;
+        /**
+          * Oculta los recuentos.
+         */
+        "hideCounts": boolean;
+        /**
+          * Icono junto al título.
+         */
+        "icon"?: string;
+        /**
+          * Opciones visibles antes de «Ver más» (0 = todas).
+         */
+        "limit": number;
+        /**
+          * Varias opciones (casillas) o una (radio).
+         */
+        "multiple": boolean;
+        /**
+          * Opciones (array o JSON).
+         */
+        "options": string | FacetOption[];
+        /**
+          * Valores elegidos (array, JSON o separados por comas).
+         */
+        "value": string | string[];
+    }
+    /**
+     * Botón «Guardar en favoritos» (corazón). Es un botón de alternar
+     * (`aria-pressed`): al marcarlo, el corazón se rellena con un pequeño latido.
+     * `overlay` lo prepara para ir sobre una foto (fondo translúcido).
+     */
+    interface SamiFavoriteButton {
+        "disabled": boolean;
+        /**
+          * Nombre accesible (p. ej. «Guardar Tour a Machu Picchu»). Por defecto «Guardar en favoritos».
+         */
+        "label"?: string;
+        /**
+          * Estilo para ir encima de una imagen.
+         */
+        "overlay": boolean;
+        /**
+          * Marcado.
+         */
+        "pressed": boolean;
+        /**
+          * Muestra el texto junto al icono («Guardar» / «Guardado»).
+         */
+        "showLabel": boolean;
+        /**
+          * Tamaño.
+         */
+        "size": 'sm' | 'md' | 'lg';
+    }
+    /**
      * Subida de archivos con zona para arrastrar y soltar y un botón para elegir
      * desde el equipo (la vía principal en táctil y con teclado).
      * Valida tipo, tamaño y número de archivos con mensajes que dicen qué falló.
@@ -1718,6 +2049,68 @@ export namespace Components {
          */
         "name"?: string;
     }
+    /**
+     * Filtro rápido en forma de píldora («Precio ▾», «Duración ▾») que abre un
+     * panel con cualquier control dentro (casillas, rango, radio…). Si está
+     * activo se rellena y muestra el resumen o el número de opciones elegidas.
+     * Una fila de píldoras + `sami-facet` en un lateral es el patrón de
+     * filtros «rápidos + avanzados» de los buscadores de viajes o inmuebles.
+     * Sin panel (`toggle`), es un filtro de un toque («Wifi», «Piscina»).
+     */
+    interface SamiFilterPill {
+        /**
+          * Pie con «Borrar» y «Aplicar».
+         */
+        "actions": boolean;
+        /**
+          * Activo (relleno). Por defecto: hay `summary` o `count`.
+         */
+        "active"?: boolean;
+        /**
+          * Alineación del panel.
+         */
+        "align": 'start' | 'end';
+        /**
+          * Texto del botón de aplicar (p. ej. «Mostrar 36 resultados»).
+         */
+        "applyLabel"?: string;
+        /**
+          * Número de opciones elegidas (se muestra como contador).
+         */
+        "count": number;
+        /**
+          * Cierra el panel.
+         */
+        "hide": () => Promise<void>;
+        /**
+          * Icono a la izquierda.
+         */
+        "icon"?: string;
+        /**
+          * Texto de la píldora.
+         */
+        "label": string;
+        /**
+          * Abierto.
+         */
+        "open": boolean;
+        /**
+          * Ancho del panel.
+         */
+        "panelWidth": string;
+        /**
+          * Abre el panel.
+         */
+        "show": () => Promise<void>;
+        /**
+          * Resumen cuando está activo («S/ 50 – S/ 300»). Sustituye a la etiqueta.
+         */
+        "summary"?: string;
+        /**
+          * Píldora de un toque, sin panel: alterna `active`.
+         */
+        "toggle": boolean;
+    }
     interface SamiFooter {
     }
     interface SamiForm {
@@ -1735,6 +2128,42 @@ export namespace Components {
           * Disposición: `card` o `slider`.
          */
         "type"?: string;
+    }
+    /**
+     * Selector de viajeros, huéspedes o pasajeros: una fila por tipo (adultos,
+     * niños, bebés, mascotas, habitaciones…) con botones − y +. Pensado para ir
+     * dentro de un buscador (`sami-search-bar`) o de un panel, pero funciona solo.
+     * `getSummary()` devuelve el texto corto: «2 adultos · 1 niño».
+     */
+    interface SamiGuestPicker {
+        /**
+          * Claves que no cuentan para `max-total` (p. ej. `infants,pets,rooms`).
+         */
+        "excludeFromTotal": string;
+        /**
+          * Resumen corto: «2 adultos · 1 niño».
+         */
+        "getSummary": () => Promise<string>;
+        /**
+          * Nombre accesible del grupo.
+         */
+        "label"?: string;
+        /**
+          * Máximo de personas sumando todas las filas que cuentan (0 = sin límite).
+         */
+        "maxTotal": number;
+        /**
+          * Nota bajo las filas (p. ej. política de mascotas).
+         */
+        "note"?: string;
+        /**
+          * Filas (array o JSON). Por defecto: adultos, niños y bebés.
+         */
+        "rows": string | GuestRow[];
+        /**
+          * Valor: `{ "adults": 2, "children": 1 }` (objeto o JSON).
+         */
+        "value": string | GuestValue;
     }
     interface SamiHeader {
         /**
@@ -2110,6 +2539,39 @@ export namespace Components {
         "thanks": string;
     }
     /**
+     * Itinerario de viaje («Mi viaje»): días en una línea de tiempo, cada uno con
+     * sus actividades (foto, hora, estado), un menú por actividad y «Agregar
+     * actividad». Debajo, recuentos de lugares, servicios y reservas.
+     * El componente solo muestra y avisa: la página decide qué hacer con cada
+     * evento (abrir un buscador, mover o quitar la actividad…).
+     */
+    interface SamiItinerary {
+        /**
+          * Fechas del viaje («12 may – 15 may · 4 días»).
+         */
+        "dates"?: string;
+        /**
+          * Días (array o JSON).
+         */
+        "days": string | ItineraryDay[];
+        /**
+          * Muestra «Agregar actividad», el menú de cada actividad y el botón de editar.
+         */
+        "editable": boolean;
+        /**
+          * Texto cuando no hay días.
+         */
+        "emptyText"?: string;
+        /**
+          * Nombre del viaje («Viaje a Cusco»).
+         */
+        "heading"?: string;
+        /**
+          * Oculta los recuentos.
+         */
+        "hideStats": boolean;
+    }
+    /**
      * Tablero kanban: columnas con recuento y total, tarjetas que se arrastran
      * entre columnas (ratón o táctil) y movimiento con teclado desde el asa de
      * cada tarjeta: Espacio levanta, ↑/↓ cambian el orden, ←/→ cambian de
@@ -2266,6 +2728,126 @@ export namespace Components {
          */
         "type"?: string;
     }
+    /**
+     * Tarjeta de resultado para catálogos de reservas: tours, alojamientos,
+     * alquileres, inmuebles, autos… Foto o carrusel de fotos, favorito,
+     * insignia, categoría, título enlazado, valoración, características, precio
+     * («Desde S/ 420 por persona», precio anterior tachado) y acciones.
+     * - `layout="horizontal"` pone la foto a la izquierda (listas con mapa); en
+     *   anchos pequeños vuelve a vertical sola.
+     * - Toda la tarjeta lleva al `href` del título; los botones de dentro siguen
+     *   funcionando por separado.
+     */
+    interface SamiListingCard {
+        /**
+          * Insignia sobre la foto (arriba a la izquierda): «Reservable», «Favorito de los viajeros»…
+         */
+        "badge"?: string;
+        /**
+          * Icono de la insignia.
+         */
+        "badgeIcon"?: string;
+        /**
+          * Tono de la insignia.
+         */
+        "badgeTone": 'accent' | 'surface' | 'success' | 'warning' | 'danger' | 'dark';
+        /**
+          * Moneda (ISO 4217).
+         */
+        "currency": string;
+        /**
+          * Descripción corta (se corta a 2 líneas).
+         */
+        "description"?: string;
+        /**
+          * Línea pequeña sobre el título (categoría o tipo).
+         */
+        "eyebrow"?: string;
+        /**
+          * Icono de la línea pequeña.
+         */
+        "eyebrowIcon"?: string;
+        /**
+          * Guardado en favoritos.
+         */
+        "favorite": boolean;
+        /**
+          * Título.
+         */
+        "heading": string;
+        /**
+          * Oculta el corazón.
+         */
+        "hideFavorite": boolean;
+        /**
+          * Enlace del título (y de toda la tarjeta).
+         */
+        "href"?: string;
+        /**
+          * Etiqueta sobre la foto (abajo a la derecha), p. ej. la categoría.
+         */
+        "imageTag"?: string;
+        /**
+          * Fotos (array de `{ src, alt }` o de URLs, o JSON).
+         */
+        "images": string | Array<ListingImage | string>;
+        /**
+          * `vertical` (foto arriba) u `horizontal` (foto a la izquierda).
+         */
+        "layout": 'vertical' | 'horizontal';
+        /**
+          * Ubicación (con icono de pin).
+         */
+        "location"?: string;
+        /**
+          * Características (array de textos o de `{ icon, label }`, JSON o separadas por «·»).
+         */
+        "meta": string | Array<ListingMeta | string>;
+        /**
+          * Precio anterior (tachado).
+         */
+        "oldPrice"?: number;
+        /**
+          * Precio.
+         */
+        "price"?: number;
+        /**
+          * Antepone «Desde».
+         */
+        "priceFrom": boolean;
+        /**
+          * Nota bajo el precio («S/ 1.625 en total», «importe ilustrativo»).
+         */
+        "priceNote"?: string;
+        /**
+          * Texto libre en lugar del precio («Consultar», «Gratis»).
+         */
+        "priceText"?: string;
+        /**
+          * Unidad: «por persona», «por noche», «/ mes».
+         */
+        "priceUnit"?: string;
+        /**
+          * Valoración sobre 5.
+         */
+        "rating"?: number;
+        /**
+          * Proporción de la foto en vertical.
+         */
+        "ratio": string;
+        /**
+          * Número de reseñas.
+         */
+        "reviews"?: number;
+        /**
+          * Etiquetas destacadas bajo la descripción («Cancelación gratis»).
+         */
+        "tags": string | string[];
+        /**
+          * No disponible (atenúa la tarjeta).
+         */
+        "unavailable": boolean;
+    }
     interface SamiLoader {
         /**
           * Oculta el loader.
@@ -2279,6 +2861,42 @@ export namespace Components {
           * Variante del loader: añade la clase `sami-loader___{type}`.
          */
         "type": string;
+    }
+    /**
+     * Selector de país, idioma y moneda en un solo botón («🇵🇪 ES · PEN»), como en
+     * la cabecera de los sitios de viajes. Abre un panel con las tres listas; cada
+     * cambio se aplica al momento y emite `samiChange`.
+     * Las secciones sin opciones no se muestran.
+     */
+    interface SamiLocalePicker {
+        /**
+          * Alineación del panel.
+         */
+        "align": 'start' | 'end';
+        /**
+          * Botón compacto (solo icono y códigos).
+         */
+        "compact": boolean;
+        /**
+          * Países (array o JSON).
+         */
+        "countries": string | LocaleOption[];
+        /**
+          * Monedas (array o JSON).
+         */
+        "currencies": string | LocaleOption[];
+        /**
+          * Idiomas (array o JSON).
+         */
+        "languages": string | LocaleOption[];
+        /**
+          * Abierto.
+         */
+        "open": boolean;
+        /**
+          * Valor: `{ "country": "PE", "language": "es", "currency": "PEN" }` (objeto o JSON).
+         */
+        "value": string | LocaleValue;
     }
     interface SamiMain {
         /**
@@ -3083,6 +3701,46 @@ export namespace Components {
         "url"?: string;
     }
     /**
+     * Desglose de precio: líneas (precio × noches, tasas, descuentos, comisiones)
+     * y total. Para la columna de reserva, el resumen del pago o el detalle de
+     * cómo se reparte un cobro (adelanto, saldo pendiente…).
+     * El total se calcula sumando las líneas que no son `info` (o se fija con `total`).
+     */
+    interface SamiPriceBreakdown {
+        /**
+          * Las líneas se pliegan tras «Ver desglose» (el total siempre se ve).
+         */
+        "collapsible": boolean;
+        /**
+          * Moneda (ISO 4217).
+         */
+        "currency": string;
+        /**
+          * Importe de la línea destacada.
+         */
+        "dueAmount"?: number;
+        /**
+          * Línea destacada tras el total («Pagas hoy», «Saldo pendiente»).
+         */
+        "dueLabel"?: string;
+        /**
+          * Título sobre las líneas.
+         */
+        "heading"?: string;
+        /**
+          * Líneas (array o JSON).
+         */
+        "lines": string | PriceLine[];
+        /**
+          * Total (por defecto, la suma).
+         */
+        "total"?: number;
+        /**
+          * Etiqueta del total.
+         */
+        "totalLabel"?: string;
+    }
+    /**
      * Medidor: el relleno lleva la severidad y la pista es un paso más claro
      * de la misma rampa, así el estado se lee en toda la barra.
      */
@@ -3287,6 +3945,86 @@ export namespace Components {
         "valueFormat": ValueFormat;
     }
     /**
+     * Calendario de rango en línea (uno o dos meses): ida y vuelta, entrada y
+     * salida. Para buscadores de viajes, reservas y alquileres.
+     * - `prices` muestra un importe bajo cada día (calendario de tarifas) y marca el más barato.
+     * - `flexible-options` añade los chips «Fechas exactas», «± 1 día»…
+     * - `mode="single"` elige una sola fecha (solo ida).
+     * - `min-nights` / `max-nights` limitan la estancia.
+     * Teclado: flechas por días, Re Pág / Av Pág por meses, Inicio / Fin de semana,
+     * Intro o Espacio para elegir.
+     */
+    interface SamiRangeCalendar {
+        /**
+          * Borra la selección.
+         */
+        "clear": () => Promise<void>;
+        /**
+          * Moneda de `prices`.
+         */
+        "currency": string;
+        /**
+          * Fechas no disponibles (array o JSON de AAAA-MM-DD).
+         */
+        "disabledDates": string | string[];
+        /**
+          * Primer día de la semana (0 domingo, 1 lunes).
+         */
+        "firstDayOfWeek": number;
+        /**
+          * Flexibilidad elegida (días).
+         */
+        "flexible": number;
+        /**
+          * Opciones de flexibilidad en días: `"0,1,2,3,7"`. Vacío: sin chips.
+         */
+        "flexibleOptions": string;
+        /**
+          * Valor actual.
+         */
+        "getValue": () => Promise<RangeValue>;
+        /**
+          * Nombre accesible.
+         */
+        "label"?: string;
+        /**
+          * Fecha máxima.
+         */
+        "max"?: string;
+        /**
+          * Noches máximas (0 = sin límite).
+         */
+        "maxNights": number;
+        /**
+          * Fecha mínima (por defecto, hoy). `none` permite fechas pasadas.
+         */
+        "min"?: string;
+        /**
+          * Noches mínimas.
+         */
+        "minNights": number;
+        /**
+          * `range` (dos fechas) o `single` (una).
+         */
+        "mode": 'range' | 'single';
+        /**
+          * Primer mes visible (AAAA-MM). Por defecto, el de la fecha elegida o el actual.
+         */
+        "month"?: string;
+        /**
+          * Meses visibles a la vez (1 o 2). En pantallas estrechas se apilan.
+         */
+        "months": number;
+        /**
+          * Precio por día: `{ "2026-05-12": 420 }` (objeto o JSON).
+         */
+        "prices": string | Record<string, number>;
+        /**
+          * Rango: `"2026-05-12/2026-05-15"` (o solo la fecha en `single`).
+         */
+        "value": string;
+    }
+    /**
      * Valoración con estrellas.
      * - Editable: grupo de radios nativos (flechas para cambiar, como cualquier
      *   radio). Pulsar la estrella elegida, o Supr/Retroceso, la quita (`clearable`).
@@ -3358,6 +4096,33 @@ export namespace Components {
         "value": number;
     }
     /**
+     * Resumen de reseñas: la media grande, cuántas hay, el reparto por
+     * estrellas (barras 5 → 1) y la media de cada aspecto (limpieza, ubicación,
+     * relación calidad-precio…). Cada barra tiene su texto para lectores de pantalla.
+     */
+    interface SamiRatingBreakdown {
+        /**
+          * Media general (se calcula del reparto si falta).
+         */
+        "average"?: number;
+        /**
+          * Medias por aspecto (array o JSON).
+         */
+        "categories": string | RatingCategory[];
+        /**
+          * Reparto: `{ "5": 820, "4": 120, "3": 30, "2": 8, "1": 4 }` (objeto o JSON).
+         */
+        "distribution": string | Record<string, number>;
+        /**
+          * Título (por defecto, «Reseñas»).
+         */
+        "heading"?: string;
+        /**
+          * Escala de las medias (5 o 10).
+         */
+        "scale": number;
+    }
+    /**
      * Tarjeta de informe guardado: título enlazado (toda la tarjeta es clicable),
      * vista previa del gráfico, cifra principal, programación y menú de acciones.
      * Vista `card` (cuadrícula) o `list` (fila).
@@ -3427,6 +4192,41 @@ export namespace Components {
           * Disposición.
          */
         "view": 'card' | 'list';
+    }
+    /**
+     * Nota de reseñas: una cifra destacada (sobre 10 o sobre 5) con su valoración
+     * en palabras y el número de comentarios. «9,1 · Fantástico · 1.284 comentarios».
+     * La palabra sale sola según la nota (o se fija con `text`).
+     */
+    interface SamiReviewScore {
+        /**
+          * Oculta la valoración en palabras.
+         */
+        "hideText": boolean;
+        /**
+          * `inline`: todo en una línea. `stacked`: palabra y comentarios en dos líneas junto a la cifra.
+         */
+        "layout": 'inline' | 'stacked';
+        /**
+          * Número de comentarios.
+         */
+        "reviews"?: number;
+        /**
+          * Escala: 10 (nota con recuadro) o 5 (estrella y nota).
+         */
+        "scale": 5 | 10;
+        /**
+          * Nota.
+         */
+        "score": number;
+        /**
+          * Tamaño.
+         */
+        "size": 'sm' | 'md' | 'lg';
+        /**
+          * Valoración en palabras (por defecto, según la nota).
+         */
+        "text"?: string;
     }
     /**
      * Editor de texto enriquecido ligero: negrita, cursiva, subrayado, tachado,
@@ -3530,6 +4330,111 @@ export namespace Components {
           * Selector del contenedor del contenido (si tiene scroll propio, se vigila ese scroll). Por defecto, el documento.
          */
         "target"?: string;
+    }
+    /**
+     * Buscador de varios campos en una sola barra (destino · fechas · viajeros ·
+     * servicio + «Buscar»), como el de los sitios de viajes, reservas o
+     * inmobiliarias. Cada segmento es un `sami-search-field`.
+     * - Solo un segmento abierto a la vez; el activo se resalta.
+     * - Al elegir un destino o completar las fechas pasa solo al siguiente segmento.
+     * - En pantallas estrechas los segmentos se apilan.
+     * - Enviar (botón o Intro) emite `samiSearch` con `{ name: valor }` de cada segmento.
+     */
+    interface SamiSearchBar {
+        /**
+          * Pasa al siguiente segmento al completar uno.
+         */
+        "autoAdvance": boolean;
+        /**
+          * Valores actuales por `name`.
+         */
+        "getValues": () => Promise<Record<string, unknown>>;
+        /**
+          * Botón solo con icono (barra compacta).
+         */
+        "iconOnly": boolean;
+        /**
+          * Nombre accesible del buscador.
+         */
+        "label"?: string;
+        /**
+          * Tamaño.
+         */
+        "size": 'md' | 'lg';
+        /**
+          * Texto del botón.
+         */
+        "submitLabel"?: string;
+    }
+    /**
+     * Segmento de `sami-search-bar`: una etiqueta arriba («Destino») y el valor
+     * debajo («Cusco»).
+     * - `type="text"`: campo de texto con sugerencias (combobox).
+     * - `type="panel"`: botón que abre un panel con lo que pongas dentro
+     *   (`sami-range-calendar`, `sami-guest-picker`, una lista…). Si dentro hay
+     *   uno de esos dos, el resumen del valor se actualiza solo.
+     */
+    interface SamiSearchField {
+        /**
+          * El panel se alinea con el campo (`field`) o con toda la barra (`bar`).
+         */
+        "anchor": 'field' | 'bar';
+        /**
+          * Botón «Borrar» cuando hay valor.
+         */
+        "clearable": boolean;
+        /**
+          * Valor «de datos» del panel (p. ej. el rango ISO); se envía en `samiSearch` si existe.
+         */
+        "data"?: unknown;
+        /**
+          * Cierra.
+         */
+        "hide": () => Promise<void>;
+        /**
+          * Icono a la izquierda.
+         */
+        "icon"?: string;
+        /**
+          * Etiqueta (arriba, pequeña).
+         */
+        "label": string;
+        /**
+          * Clave del valor en `samiSearch`.
+         */
+        "name"?: string;
+        /**
+          * Abierto.
+         */
+        "open": boolean;
+        /**
+          * Ancho del panel.
+         */
+        "panelWidth": string;
+        /**
+          * Texto cuando no hay valor.
+         */
+        "placeholder"?: string;
+        /**
+          * Enfoca el campo o su botón.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Abre el panel (y enfoca su primer control si `focus`).
+         */
+        "show": (focus?: boolean) => Promise<void>;
+        /**
+          * Sugerencias para `type="text"` (array o JSON).
+         */
+        "suggestions": string | SearchSuggestion[];
+        /**
+          * `text` (escribir con sugerencias) o `panel` (abre un panel).
+         */
+        "type": 'text' | 'panel';
+        /**
+          * Valor (texto del campo o resumen visible del panel).
+         */
+        "value": string;
     }
     /**
      * Control segmentado (radiogroup): rangos de fecha, vistas, frecuencias.
@@ -4384,6 +5289,82 @@ export namespace Components {
         "searchLabel"?: string;
     }
     /**
+     * Recorrido guiado o anuncio de novedad: un globo que señala un elemento de la
+     * página, con imagen opcional, título, texto y botones para avanzar.
+     * - Un solo paso = anuncio («Nuevo: …» con «Ahora no» y «Abrir»).
+     * - Varios pasos = recorrido con «Anterior», «Siguiente», contador y puntos.
+     * - `spotlight` oscurece la página y deja a la vista el elemento señalado.
+     * - Con `storage-key` recuerda que ya se vio y `auto-start` no lo repite.
+     * Teclado: el foco pasa al globo; flechas izquierda/derecha cambian de paso y
+     * Esc lo cierra. Al cerrar, el foco vuelve a donde estaba.
+     */
+    interface SamiTour {
+        /**
+          * Se abre solo al cargar (si `storage-key` no indica que ya se vio).
+         */
+        "autoStart": boolean;
+        /**
+          * Cierra sin marcar como completado.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Texto de «Ahora no» (descartar).
+         */
+        "dismissLabel"?: string;
+        /**
+          * Texto del último botón (por defecto «Entendido» o «Finalizar»).
+         */
+        "doneLabel"?: string;
+        /**
+          * Oculta «Anterior».
+         */
+        "hideBack": boolean;
+        /**
+          * Paso actual (desde 0).
+         */
+        "index": number;
+        /**
+          * Siguiente paso (o termina en el último).
+         */
+        "next": () => Promise<void>;
+        /**
+          * Abierto.
+         */
+        "open": boolean;
+        /**
+          * Paso anterior.
+         */
+        "prev": () => Promise<void>;
+        /**
+          * Olvida que se vio (para volver a mostrarlo con `auto-start`).
+         */
+        "resetSeen": () => Promise<void>;
+        /**
+          * Oscurece la página y resalta el elemento señalado.
+         */
+        "spotlight": boolean;
+        /**
+          * Abre en el paso `index`.
+         */
+        "start": (index?: number) => Promise<void>;
+        /**
+          * Pasos (array o JSON).
+         */
+        "steps": string | TourStep[];
+        /**
+          * Recuerda en el navegador que el recorrido ya se completó o se descartó.
+         */
+        "storageKey"?: string;
+        /**
+          * `accent`: globo de color de acento (anuncio). `surface`: globo claro.
+         */
+        "variant": 'accent' | 'surface';
+        /**
+          * Ancho del globo.
+         */
+        "width": string;
+    }
+    /**
      * Lista de transferencia: dos listas y flechas para pasar elementos de una a otra
      * (permisos de un rol, miembros de un equipo, columnas visibles de un informe).
      * Se marcan casillas y se pulsa la flecha; doble clic pasa un elemento suelto.
@@ -4586,6 +5567,18 @@ export interface SamiAlertCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiAlertElement;
 }
+export interface SamiAlertDialogCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiAlertDialogElement;
+}
+export interface SamiArrangeCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiArrangeElement;
+}
+export interface SamiBannerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiBannerElement;
+}
 export interface SamiBottomNavCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiBottomNavElement;
@@ -4601,6 +5594,10 @@ export interface SamiCalendarCustomEvent<T> extends CustomEvent<T> {
 export interface SamiCarouselCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiCarouselElement;
+}
+export interface SamiCategoryNavCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiCategoryNavElement;
 }
 export interface SamiChatCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -4666,9 +5663,25 @@ export interface SamiExportButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiExportButtonElement;
 }
+export interface SamiFacetCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiFacetElement;
+}
+export interface SamiFavoriteButtonCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiFavoriteButtonElement;
+}
 export interface SamiFileUploadCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiFileUploadElement;
+}
+export interface SamiFilterPillCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiFilterPillElement;
+}
+export interface SamiGuestPickerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiGuestPickerElement;
 }
 export interface SamiImageCropperCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -4677,6 +5690,10 @@ export interface SamiImageCropperCustomEvent<T> extends CustomEvent<T> {
 export interface SamiImageZoomCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiImageZoomElement;
+}
+export interface SamiItineraryCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiItineraryElement;
 }
 export interface SamiKanbanCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -4689,6 +5706,14 @@ export interface SamiLightboxCustomEvent<T> extends CustomEvent<T> {
 export interface SamiListGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiListGroupElement;
+}
+export interface SamiListingCardCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiListingCardElement;
+}
+export interface SamiLocalePickerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiLocalePickerElement;
 }
 export interface SamiMapCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -4742,6 +5767,10 @@ export interface SamiRangeCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiRangeElement;
 }
+export interface SamiRangeCalendarCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiRangeCalendarElement;
+}
 export interface SamiRatingCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiRatingElement;
@@ -4757,6 +5786,14 @@ export interface SamiRichTextCustomEvent<T> extends CustomEvent<T> {
 export interface SamiScrollspyCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiScrollspyElement;
+}
+export interface SamiSearchBarCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiSearchBarElement;
+}
+export interface SamiSearchFieldCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiSearchFieldElement;
 }
 export interface SamiSegmentedCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -4809,6 +5846,10 @@ export interface SamiToggleButtonCustomEvent<T> extends CustomEvent<T> {
 export interface SamiTopbarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiTopbarElement;
+}
+export interface SamiTourCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiTourElement;
 }
 export interface SamiTransferCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -4869,6 +5910,33 @@ declare global {
         new (): HTMLSamiAlertElement;
     };
     /**
+     * Alerta modal centrada con icono grande: «Pago recibido», «¿Eliminar la
+     * reserva?», «No se pudo conectar»… Para confirmar o avisar de algo que
+     * merece interrumpir.
+     * - `tone` decide color e icono (éxito, información, aviso, error, pregunta).
+     * - `cancel-label` añade el botón de cancelar (si no, es solo un aviso).
+     * - `confirm-text` obliga a escribir una palabra antes de confirmar acciones
+     *   irreversibles.
+     * - `show()` devuelve una promesa: `true` si confirman, `false` si cancelan.
+     */
+    interface HTMLSamiAlertDialogElement extends Components.SamiAlertDialog, HTMLStencilElement {
+    }
+    var HTMLSamiAlertDialogElement: {
+        prototype: HTMLSamiAlertDialogElement;
+        new (): HTMLSamiAlertDialogElement;
+    };
+    /**
+     * Lista de servicios o comodidades con icono: «Wifi», «Cocina», «Estacionamiento
+     * gratuito»… Muestra unos pocos y «Mostrar los 24 servicios» abre la lista
+     * completa por grupos en un diálogo. Los no disponibles salen tachados y al final.
+     */
+    interface HTMLSamiAmenitiesElement extends Components.SamiAmenities, HTMLStencilElement {
+    }
+    var HTMLSamiAmenitiesElement: {
+        prototype: HTMLSamiAmenitiesElement;
+        new (): HTMLSamiAmenitiesElement;
+    };
+    /**
      * Estructura del dashboard: rail lateral + barra superior + contenido + pie.
      * - ≥ 1024px: rail fijo a la izquierda, con su propio scroll.
      * - < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;
@@ -4880,6 +5948,26 @@ declare global {
     var HTMLSamiAppShellElement: {
         prototype: HTMLSamiAppShellElement;
         new (): HTMLSamiAppShellElement;
+    };
+    /**
+     * Área ordenable: cualquier componente o bloque que pongas dentro (tarjetas,
+     * paneles, gráficos, menús, secciones) se puede mover arrastrándolo cuando el
+     * área está en modo edición. Fuera de ese modo el diseño queda fijo.
+     * - Cada hijo directo es un elemento. Su id sale de `data-arrange-id` (o `id`).
+     * - `data-arrange-label` le da un nombre para el lector de pantalla.
+     * - `data-arrange-lock` lo deja fijo aunque el área esté en edición.
+     * - `data-arrange-span="2"` o `"full"` ocupa varias columnas en `layout="grid"`.
+     * - Con `storage-key` el orden se guarda en el navegador y se restaura al volver.
+     * - Con `group` se puede pasar elementos entre áreas del mismo grupo (p. ej.
+     *   «arriba», «cuerpo» y «abajo»).
+     * Teclado (en edición): Tab hasta el elemento, Espacio para levantarlo,
+     * flechas para moverlo, Espacio para soltarlo y Esc para cancelar.
+     */
+    interface HTMLSamiArrangeElement extends Components.SamiArrange, HTMLStencilElement {
+    }
+    var HTMLSamiArrangeElement: {
+        prototype: HTMLSamiArrangeElement;
+        new (): HTMLSamiArrangeElement;
     };
     /**
      * Pantalla de acceso: inicio de sesión, registro, recuperación, verificación,
@@ -4922,6 +6010,18 @@ declare global {
     var HTMLSamiBadgeElement: {
         prototype: HTMLSamiBadgeElement;
         new (): HTMLSamiBadgeElement;
+    };
+    /**
+     * Barra de aviso a lo ancho de la página o de una sección: mantenimiento
+     * programado, plan a punto de vencer, novedades, problemas de conexión…
+     * A diferencia de `sami-alert` (aviso dentro del contenido), ocupa todo el ancho,
+     * puede quedarse fija arriba (`sticky`) y recordar que se cerró (`storage-key`).
+     */
+    interface HTMLSamiBannerElement extends Components.SamiBanner, HTMLStencilElement {
+    }
+    var HTMLSamiBannerElement: {
+        prototype: HTMLSamiBannerElement;
+        new (): HTMLSamiBannerElement;
     };
     /**
      * Barra de navegación inferior para móvil (3–5 destinos principales).
@@ -5028,6 +6128,21 @@ declare global {
     var HTMLSamiCarouselElement: {
         prototype: HTMLSamiCarouselElement;
         new (): HTMLSamiCarouselElement;
+    };
+    /**
+     * Navegación por categorías con icono o ilustración: los mosaicos de
+     * «Explora también» o la fila de categorías con icono de los buscadores
+     * (Tours · Guías · Experiencias · Movilidad…).
+     * - `variant="tiles"`: rejilla de mosaicos.
+     * - `variant="tabs"`: fila desplazable con flechas; el elegido se subraya.
+     * - Con `href` en los ítems son enlaces; sin él, botones de una sola opción
+     *   (`aria-pressed`) que emiten `samiChange`.
+     */
+    interface HTMLSamiCategoryNavElement extends Components.SamiCategoryNav, HTMLStencilElement {
+    }
+    var HTMLSamiCategoryNavElement: {
+        prototype: HTMLSamiCategoryNavElement;
+        new (): HTMLSamiCategoryNavElement;
     };
     /**
      * Gráfico SVG sin dependencias, con las reglas de dataviz:
@@ -5278,6 +6393,29 @@ declare global {
         new (): HTMLSamiExportButtonElement;
     };
     /**
+     * Grupo de filtros plegable para un panel de «Filtros avanzados»: título,
+     * opciones con su número de resultados («Tours y excursiones (18)») y
+     * «Ver más» cuando hay muchas. Casillas (`multiple`) o una sola opción.
+     * Las opciones con 0 resultados se atenúan.
+     */
+    interface HTMLSamiFacetElement extends Components.SamiFacet, HTMLStencilElement {
+    }
+    var HTMLSamiFacetElement: {
+        prototype: HTMLSamiFacetElement;
+        new (): HTMLSamiFacetElement;
+    };
+    /**
+     * Botón «Guardar en favoritos» (corazón). Es un botón de alternar
+     * (`aria-pressed`): al marcarlo, el corazón se rellena con un pequeño latido.
+     * `overlay` lo prepara para ir sobre una foto (fondo translúcido).
+     */
+    interface HTMLSamiFavoriteButtonElement extends Components.SamiFavoriteButton, HTMLStencilElement {
+    }
+    var HTMLSamiFavoriteButtonElement: {
+        prototype: HTMLSamiFavoriteButtonElement;
+        new (): HTMLSamiFavoriteButtonElement;
+    };
+    /**
      * Subida de archivos con zona para arrastrar y soltar y un botón para elegir
      * desde el equipo (la vía principal en táctil y con teclado).
      * Valida tipo, tamaño y número de archivos con mensajes que dicen qué falló.
@@ -5289,6 +6427,20 @@ declare global {
     var HTMLSamiFileUploadElement: {
         prototype: HTMLSamiFileUploadElement;
         new (): HTMLSamiFileUploadElement;
+    };
+    /**
+     * Filtro rápido en forma de píldora («Precio ▾», «Duración ▾») que abre un
+     * panel con cualquier control dentro (casillas, rango, radio…). Si está
+     * activo se rellena y muestra el resumen o el número de opciones elegidas.
+     * Una fila de píldoras + `sami-facet` en un lateral es el patrón de
+     * filtros «rápidos + avanzados» de los buscadores de viajes o inmuebles.
+     * Sin panel (`toggle`), es un filtro de un toque («Wifi», «Piscina»).
+     */
+    interface HTMLSamiFilterPillElement extends Components.SamiFilterPill, HTMLStencilElement {
+    }
+    var HTMLSamiFilterPillElement: {
+        prototype: HTMLSamiFilterPillElement;
+        new (): HTMLSamiFilterPillElement;
     };
     interface HTMLSamiFooterElement extends Components.SamiFooter, HTMLStencilElement {
     }
@@ -5307,6 +6459,18 @@ declare global {
     var HTMLSamiGridElement: {
         prototype: HTMLSamiGridElement;
         new (): HTMLSamiGridElement;
+    };
+    /**
+     * Selector de viajeros, huéspedes o pasajeros: una fila por tipo (adultos,
+     * niños, bebés, mascotas, habitaciones…) con botones − y +. Pensado para ir
+     * dentro de un buscador (`sami-search-bar`) o de un panel, pero funciona solo.
+     * `getSummary()` devuelve el texto corto: «2 adultos · 1 niño».
+     */
+    interface HTMLSamiGuestPickerElement extends Components.SamiGuestPicker, HTMLStencilElement {
+    }
+    var HTMLSamiGuestPickerElement: {
+        prototype: HTMLSamiGuestPickerElement;
+        new (): HTMLSamiGuestPickerElement;
     };
     interface HTMLSamiHeaderElement extends Components.SamiHeader, HTMLStencilElement {
     }
@@ -5390,6 +6554,19 @@ declare global {
         new (): HTMLSamiInvoiceElement;
     };
     /**
+     * Itinerario de viaje («Mi viaje»): días en una línea de tiempo, cada uno con
+     * sus actividades (foto, hora, estado), un menú por actividad y «Agregar
+     * actividad». Debajo, recuentos de lugares, servicios y reservas.
+     * El componente solo muestra y avisa: la página decide qué hacer con cada
+     * evento (abrir un buscador, mover o quitar la actividad…).
+     */
+    interface HTMLSamiItineraryElement extends Components.SamiItinerary, HTMLStencilElement {
+    }
+    var HTMLSamiItineraryElement: {
+        prototype: HTMLSamiItineraryElement;
+        new (): HTMLSamiItineraryElement;
+    };
+    /**
      * Tablero kanban: columnas con recuento y total, tarjetas que se arrastran
      * entre columnas (ratón o táctil) y movimiento con teclado desde el asa de
      * cada tarjeta: Espacio levanta, ↑/↓ cambian el orden, ←/→ cambian de
@@ -5446,11 +6623,39 @@ declare global {
         prototype: HTMLSamiListItemElement;
         new (): HTMLSamiListItemElement;
     };
+    /**
+     * Tarjeta de resultado para catálogos de reservas: tours, alojamientos,
+     * alquileres, inmuebles, autos… Foto o carrusel de fotos, favorito,
+     * insignia, categoría, título enlazado, valoración, características, precio
+     * («Desde S/ 420 por persona», precio anterior tachado) y acciones.
+     * - `layout="horizontal"` pone la foto a la izquierda (listas con mapa); en
+     *   anchos pequeños vuelve a vertical sola.
+     * - Toda la tarjeta lleva al `href` del título; los botones de dentro siguen
+     *   funcionando por separado.
+     */
+    interface HTMLSamiListingCardElement extends Components.SamiListingCard, HTMLStencilElement {
+    }
+    var HTMLSamiListingCardElement: {
+        prototype: HTMLSamiListingCardElement;
+        new (): HTMLSamiListingCardElement;
+    };
     interface HTMLSamiLoaderElement extends Components.SamiLoader, HTMLStencilElement {
     }
     var HTMLSamiLoaderElement: {
         prototype: HTMLSamiLoaderElement;
         new (): HTMLSamiLoaderElement;
+    };
+    /**
+     * Selector de país, idioma y moneda en un solo botón («🇵🇪 ES · PEN»), como en
+     * la cabecera de los sitios de viajes. Abre un panel con las tres listas; cada
+     * cambio se aplica al momento y emite `samiChange`.
+     * Las secciones sin opciones no se muestran.
+     */
+    interface HTMLSamiLocalePickerElement extends Components.SamiLocalePicker, HTMLStencilElement {
+    }
+    var HTMLSamiLocalePickerElement: {
+        prototype: HTMLSamiLocalePickerElement;
+        new (): HTMLSamiLocalePickerElement;
     };
     interface HTMLSamiMainElement extends Components.SamiMain, HTMLStencilElement {
     }
@@ -5646,6 +6851,18 @@ declare global {
         new (): HTMLSamiPreviewFrameElement;
     };
     /**
+     * Desglose de precio: líneas (precio × noches, tasas, descuentos, comisiones)
+     * y total. Para la columna de reserva, el resumen del pago o el detalle de
+     * cómo se reparte un cobro (adelanto, saldo pendiente…).
+     * El total se calcula sumando las líneas que no son `info` (o se fija con `total`).
+     */
+    interface HTMLSamiPriceBreakdownElement extends Components.SamiPriceBreakdown, HTMLStencilElement {
+    }
+    var HTMLSamiPriceBreakdownElement: {
+        prototype: HTMLSamiPriceBreakdownElement;
+        new (): HTMLSamiPriceBreakdownElement;
+    };
+    /**
      * Medidor: el relleno lleva la severidad y la pista es un paso más claro
      * de la misma rampa, así el estado se lee en toda la barra.
      */
@@ -5690,6 +6907,22 @@ declare global {
         new (): HTMLSamiRangeElement;
     };
     /**
+     * Calendario de rango en línea (uno o dos meses): ida y vuelta, entrada y
+     * salida. Para buscadores de viajes, reservas y alquileres.
+     * - `prices` muestra un importe bajo cada día (calendario de tarifas) y marca el más barato.
+     * - `flexible-options` añade los chips «Fechas exactas», «± 1 día»…
+     * - `mode="single"` elige una sola fecha (solo ida).
+     * - `min-nights` / `max-nights` limitan la estancia.
+     * Teclado: flechas por días, Re Pág / Av Pág por meses, Inicio / Fin de semana,
+     * Intro o Espacio para elegir.
+     */
+    interface HTMLSamiRangeCalendarElement extends Components.SamiRangeCalendar, HTMLStencilElement {
+    }
+    var HTMLSamiRangeCalendarElement: {
+        prototype: HTMLSamiRangeCalendarElement;
+        new (): HTMLSamiRangeCalendarElement;
+    };
+    /**
      * Valoración con estrellas.
      * - Editable: grupo de radios nativos (flechas para cambiar, como cualquier
      *   radio). Pulsar la estrella elegida, o Supr/Retroceso, la quita (`clearable`).
@@ -5705,6 +6938,17 @@ declare global {
         new (): HTMLSamiRatingElement;
     };
     /**
+     * Resumen de reseñas: la media grande, cuántas hay, el reparto por
+     * estrellas (barras 5 → 1) y la media de cada aspecto (limpieza, ubicación,
+     * relación calidad-precio…). Cada barra tiene su texto para lectores de pantalla.
+     */
+    interface HTMLSamiRatingBreakdownElement extends Components.SamiRatingBreakdown, HTMLStencilElement {
+    }
+    var HTMLSamiRatingBreakdownElement: {
+        prototype: HTMLSamiRatingBreakdownElement;
+        new (): HTMLSamiRatingBreakdownElement;
+    };
+    /**
      * Tarjeta de informe guardado: título enlazado (toda la tarjeta es clicable),
      * vista previa del gráfico, cifra principal, programación y menú de acciones.
      * Vista `card` (cuadrícula) o `list` (fila).
@@ -5714,6 +6958,17 @@ declare global {
     var HTMLSamiReportCardElement: {
         prototype: HTMLSamiReportCardElement;
         new (): HTMLSamiReportCardElement;
+    };
+    /**
+     * Nota de reseñas: una cifra destacada (sobre 10 o sobre 5) con su valoración
+     * en palabras y el número de comentarios. «9,1 · Fantástico · 1.284 comentarios».
+     * La palabra sale sola según la nota (o se fija con `text`).
+     */
+    interface HTMLSamiReviewScoreElement extends Components.SamiReviewScore, HTMLStencilElement {
+    }
+    var HTMLSamiReviewScoreElement: {
+        prototype: HTMLSamiReviewScoreElement;
+        new (): HTMLSamiReviewScoreElement;
     };
     /**
      * Editor de texto enriquecido ligero: negrita, cursiva, subrayado, tachado,
@@ -5741,6 +6996,35 @@ declare global {
     var HTMLSamiScrollspyElement: {
         prototype: HTMLSamiScrollspyElement;
         new (): HTMLSamiScrollspyElement;
+    };
+    /**
+     * Buscador de varios campos en una sola barra (destino · fechas · viajeros ·
+     * servicio + «Buscar»), como el de los sitios de viajes, reservas o
+     * inmobiliarias. Cada segmento es un `sami-search-field`.
+     * - Solo un segmento abierto a la vez; el activo se resalta.
+     * - Al elegir un destino o completar las fechas pasa solo al siguiente segmento.
+     * - En pantallas estrechas los segmentos se apilan.
+     * - Enviar (botón o Intro) emite `samiSearch` con `{ name: valor }` de cada segmento.
+     */
+    interface HTMLSamiSearchBarElement extends Components.SamiSearchBar, HTMLStencilElement {
+    }
+    var HTMLSamiSearchBarElement: {
+        prototype: HTMLSamiSearchBarElement;
+        new (): HTMLSamiSearchBarElement;
+    };
+    /**
+     * Segmento de `sami-search-bar`: una etiqueta arriba («Destino») y el valor
+     * debajo («Cusco»).
+     * - `type="text"`: campo de texto con sugerencias (combobox).
+     * - `type="panel"`: botón que abre un panel con lo que pongas dentro
+     *   (`sami-range-calendar`, `sami-guest-picker`, una lista…). Si dentro hay
+     *   uno de esos dos, el resumen del valor se actualiza solo.
+     */
+    interface HTMLSamiSearchFieldElement extends Components.SamiSearchField, HTMLStencilElement {
+    }
+    var HTMLSamiSearchFieldElement: {
+        prototype: HTMLSamiSearchFieldElement;
+        new (): HTMLSamiSearchFieldElement;
     };
     /**
      * Control segmentado (radiogroup): rangos de fecha, vistas, frecuencias.
@@ -6003,6 +7287,22 @@ declare global {
         new (): HTMLSamiTopbarElement;
     };
     /**
+     * Recorrido guiado o anuncio de novedad: un globo que señala un elemento de la
+     * página, con imagen opcional, título, texto y botones para avanzar.
+     * - Un solo paso = anuncio («Nuevo: …» con «Ahora no» y «Abrir»).
+     * - Varios pasos = recorrido con «Anterior», «Siguiente», contador y puntos.
+     * - `spotlight` oscurece la página y deja a la vista el elemento señalado.
+     * - Con `storage-key` recuerda que ya se vio y `auto-start` no lo repite.
+     * Teclado: el foco pasa al globo; flechas izquierda/derecha cambian de paso y
+     * Esc lo cierra. Al cerrar, el foco vuelve a donde estaba.
+     */
+    interface HTMLSamiTourElement extends Components.SamiTour, HTMLStencilElement {
+    }
+    var HTMLSamiTourElement: {
+        prototype: HTMLSamiTourElement;
+        new (): HTMLSamiTourElement;
+    };
+    /**
      * Lista de transferencia: dos listas y flechas para pasar elementos de una a otra
      * (permisos de un rol, miembros de un equipo, columnas visibles de un informe).
      * Se marcan casillas y se pulsa la flecha; doble clic pasa un elemento suelto.
@@ -6061,11 +7361,15 @@ declare global {
         "sami-accordion-item": HTMLSamiAccordionItemElement;
         "sami-account-button": HTMLSamiAccountButtonElement;
         "sami-alert": HTMLSamiAlertElement;
+        "sami-alert-dialog": HTMLSamiAlertDialogElement;
+        "sami-amenities": HTMLSamiAmenitiesElement;
         "sami-app-shell": HTMLSamiAppShellElement;
+        "sami-arrange": HTMLSamiArrangeElement;
         "sami-auth-layout": HTMLSamiAuthLayoutElement;
         "sami-avatar": HTMLSamiAvatarElement;
         "sami-avatar-group": HTMLSamiAvatarGroupElement;
         "sami-badge": HTMLSamiBadgeElement;
+        "sami-banner": HTMLSamiBannerElement;
         "sami-bottom-nav": HTMLSamiBottomNavElement;
         "sami-brand": HTMLSamiBrandElement;
         "sami-breadcrumbs": HTMLSamiBreadcrumbsElement;
@@ -6076,6 +7380,7 @@ declare global {
         "sami-card-code": HTMLSamiCardCodeElement;
         "sami-card-image": HTMLSamiCardImageElement;
         "sami-carousel": HTMLSamiCarouselElement;
+        "sami-category-nav": HTMLSamiCategoryNavElement;
         "sami-chart": HTMLSamiChartElement;
         "sami-chat": HTMLSamiChatElement;
         "sami-checkbox": HTMLSamiCheckboxElement;
@@ -6097,10 +7402,14 @@ declare global {
         "sami-empty-state": HTMLSamiEmptyStateElement;
         "sami-event-form": HTMLSamiEventFormElement;
         "sami-export-button": HTMLSamiExportButtonElement;
+        "sami-facet": HTMLSamiFacetElement;
+        "sami-favorite-button": HTMLSamiFavoriteButtonElement;
         "sami-file-upload": HTMLSamiFileUploadElement;
+        "sami-filter-pill": HTMLSamiFilterPillElement;
         "sami-footer": HTMLSamiFooterElement;
         "sami-form": HTMLSamiFormElement;
         "sami-grid": HTMLSamiGridElement;
+        "sami-guest-picker": HTMLSamiGuestPickerElement;
         "sami-header": HTMLSamiHeaderElement;
         "sami-header-mobile": HTMLSamiHeaderMobileElement;
         "sami-hyperlink": HTMLSamiHyperlinkElement;
@@ -6110,13 +7419,16 @@ declare global {
         "sami-img": HTMLSamiImgElement;
         "sami-input": HTMLSamiInputElement;
         "sami-invoice": HTMLSamiInvoiceElement;
+        "sami-itinerary": HTMLSamiItineraryElement;
         "sami-kanban": HTMLSamiKanbanElement;
         "sami-kbd": HTMLSamiKbdElement;
         "sami-lightbox": HTMLSamiLightboxElement;
         "sami-list": HTMLSamiListElement;
         "sami-list-group": HTMLSamiListGroupElement;
         "sami-list-item": HTMLSamiListItemElement;
+        "sami-listing-card": HTMLSamiListingCardElement;
         "sami-loader": HTMLSamiLoaderElement;
+        "sami-locale-picker": HTMLSamiLocalePickerElement;
         "sami-main": HTMLSamiMainElement;
         "sami-map": HTMLSamiMapElement;
         "sami-media-player": HTMLSamiMediaPlayerElement;
@@ -6134,14 +7446,20 @@ declare global {
         "sami-payment-card": HTMLSamiPaymentCardElement;
         "sami-popover": HTMLSamiPopoverElement;
         "sami-preview-frame": HTMLSamiPreviewFrameElement;
+        "sami-price-breakdown": HTMLSamiPriceBreakdownElement;
         "sami-progress": HTMLSamiProgressElement;
         "sami-qr-code": HTMLSamiQrCodeElement;
         "sami-radio-group": HTMLSamiRadioGroupElement;
         "sami-range": HTMLSamiRangeElement;
+        "sami-range-calendar": HTMLSamiRangeCalendarElement;
         "sami-rating": HTMLSamiRatingElement;
+        "sami-rating-breakdown": HTMLSamiRatingBreakdownElement;
         "sami-report-card": HTMLSamiReportCardElement;
+        "sami-review-score": HTMLSamiReviewScoreElement;
         "sami-rich-text": HTMLSamiRichTextElement;
         "sami-scrollspy": HTMLSamiScrollspyElement;
+        "sami-search-bar": HTMLSamiSearchBarElement;
+        "sami-search-field": HTMLSamiSearchFieldElement;
         "sami-segmented": HTMLSamiSegmentedElement;
         "sami-select": HTMLSamiSelectElement;
         "sami-sidebar": HTMLSamiSidebarElement;
@@ -6168,6 +7486,7 @@ declare global {
         "sami-toggle-button": HTMLSamiToggleButtonElement;
         "sami-tooltip": HTMLSamiTooltipElement;
         "sami-topbar": HTMLSamiTopbarElement;
+        "sami-tour": HTMLSamiTourElement;
         "sami-transfer": HTMLSamiTransferElement;
         "sami-tree": HTMLSamiTreeElement;
         "sami-usage-card": HTMLSamiUsageCardElement;
@@ -6289,6 +7608,97 @@ declare namespace LocalJSX {
         "variant"?: 'soft' | 'outline' | 'solid';
     }
     /**
+     * Alerta modal centrada con icono grande: «Pago recibido», «¿Eliminar la
+     * reserva?», «No se pudo conectar»… Para confirmar o avisar de algo que
+     * merece interrumpir.
+     * - `tone` decide color e icono (éxito, información, aviso, error, pregunta).
+     * - `cancel-label` añade el botón de cancelar (si no, es solo un aviso).
+     * - `confirm-text` obliga a escribir una palabra antes de confirmar acciones
+     *   irreversibles.
+     * - `show()` devuelve una promesa: `true` si confirman, `false` si cancelan.
+     */
+    interface SamiAlertDialog {
+        /**
+          * Se cierra solo tras estos milisegundos (avisos de éxito). 0 = no.
+         */
+        "autoClose"?: number;
+        /**
+          * Texto del botón de cancelar (sin él no se muestra).
+         */
+        "cancelLabel"?: string;
+        /**
+          * Texto del botón principal.
+         */
+        "confirmLabel"?: string;
+        /**
+          * Palabra que hay que escribir para habilitar el botón principal.
+         */
+        "confirmText"?: string;
+        /**
+          * Título.
+         */
+        "heading": string;
+        /**
+          * Icono propio en lugar del del tono.
+         */
+        "icon"?: string;
+        /**
+          * Muestra el botón principal en estado de carga (p. ej. mientras se borra).
+         */
+        "loading"?: boolean;
+        /**
+          * Mensaje bajo el título.
+         */
+        "message"?: string;
+        /**
+          * Cancelaron (botón, Esc o fuera).
+         */
+        "onSamiCancel"?: (event: SamiAlertDialogCustomEvent<void>) => void;
+        /**
+          * Se cerró, por la razón que sea.
+         */
+        "onSamiClose"?: (event: SamiAlertDialogCustomEvent<{ confirmed: boolean }>) => void;
+        /**
+          * Pulsaron el botón principal.
+         */
+        "onSamiConfirm"?: (event: SamiAlertDialogCustomEvent<void>) => void;
+        /**
+          * Abierto.
+         */
+        "open"?: boolean;
+        /**
+          * No se cierra al pulsar fuera.
+         */
+        "persistent"?: boolean;
+        /**
+          * Tono: color, icono y si se anuncia como alerta.
+         */
+        "tone"?: AlertDialogTone;
+    }
+    /**
+     * Lista de servicios o comodidades con icono: «Wifi», «Cocina», «Estacionamiento
+     * gratuito»… Muestra unos pocos y «Mostrar los 24 servicios» abre la lista
+     * completa por grupos en un diálogo. Los no disponibles salen tachados y al final.
+     */
+    interface SamiAmenities {
+        /**
+          * Columnas en la vista resumida.
+         */
+        "columns"?: number;
+        /**
+          * Título (también del diálogo).
+         */
+        "heading"?: string;
+        /**
+          * Servicios (array o JSON).
+         */
+        "items"?: string | Amenity[];
+        /**
+          * Cuántos se ven antes de «Mostrar todos» (0 = todos).
+         */
+        "limit"?: number;
+    }
+    /**
      * Estructura del dashboard: rail lateral + barra superior + contenido + pie.
      * - ≥ 1024px: rail fijo a la izquierda, con su propio scroll.
      * - < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;
@@ -6300,6 +7710,58 @@ declare namespace LocalJSX {
           * Aplica la textura de grano al rail (el único efecto de la página).
          */
         "railTexture"?: boolean;
+    }
+    /**
+     * Área ordenable: cualquier componente o bloque que pongas dentro (tarjetas,
+     * paneles, gráficos, menús, secciones) se puede mover arrastrándolo cuando el
+     * área está en modo edición. Fuera de ese modo el diseño queda fijo.
+     * - Cada hijo directo es un elemento. Su id sale de `data-arrange-id` (o `id`).
+     * - `data-arrange-label` le da un nombre para el lector de pantalla.
+     * - `data-arrange-lock` lo deja fijo aunque el área esté en edición.
+     * - `data-arrange-span="2"` o `"full"` ocupa varias columnas en `layout="grid"`.
+     * - Con `storage-key` el orden se guarda en el navegador y se restaura al volver.
+     * - Con `group` se puede pasar elementos entre áreas del mismo grupo (p. ej.
+     *   «arriba», «cuerpo» y «abajo»).
+     * Teclado (en edición): Tab hasta el elemento, Espacio para levantarlo,
+     * flechas para moverlo, Espacio para soltarlo y Esc para cancelar.
+     */
+    interface SamiArrange {
+        /**
+          * Modo edición: los elementos se pueden arrastrar. Sin él, el diseño queda fijo.
+         */
+        "editing"?: boolean;
+        /**
+          * Separación entre elementos.
+         */
+        "gap"?: string;
+        /**
+          * Áreas con el mismo grupo intercambian elementos.
+         */
+        "group"?: string;
+        /**
+          * Nombre accesible del área.
+         */
+        "label"?: string;
+        /**
+          * Disposición: `stack` (columna), `row` (fila que se parte), `grid` (rejilla) o `none` (solo ordena).
+         */
+        "layout"?: 'stack' | 'row' | 'grid' | 'none';
+        /**
+          * Ancho mínimo de columna en `grid`.
+         */
+        "minColumn"?: string;
+        /**
+          * Al soltar un elemento en otra posición.
+         */
+        "onSamiChange"?: (event: SamiArrangeCustomEvent<ArrangeChange>) => void;
+        /**
+          * Al entrar o salir del modo edición; detalle: `editing`.
+         */
+        "onSamiEditChange"?: (event: SamiArrangeCustomEvent<boolean>) => void;
+        /**
+          * Guarda el orden en el navegador con esta clave (vacío: no se guarda).
+         */
+        "storageKey"?: string;
     }
     /**
      * Pantalla de acceso: inicio de sesión, registro, recuperación, verificación,
@@ -6422,6 +7884,66 @@ declare namespace LocalJSX {
           * soft (fondo tenue), solid (contadores) u outline.
          */
         "variant"?: 'soft' | 'solid' | 'outline';
+    }
+    /**
+     * Barra de aviso a lo ancho de la página o de una sección: mantenimiento
+     * programado, plan a punto de vencer, novedades, problemas de conexión…
+     * A diferencia de `sami-alert` (aviso dentro del contenido), ocupa todo el ancho,
+     * puede quedarse fija arriba (`sticky`) y recordar que se cerró (`storage-key`).
+     */
+    interface SamiBanner {
+        /**
+          * Enlace de la acción (sin él, es un botón que emite `samiAction`).
+         */
+        "actionHref"?: string;
+        /**
+          * Texto del enlace o botón de acción.
+         */
+        "actionLabel"?: string;
+        /**
+          * Centra el contenido (útil a lo ancho de toda la página).
+         */
+        "centered"?: boolean;
+        /**
+          * Muestra la X para cerrarlo.
+         */
+        "dismissible"?: boolean;
+        /**
+          * Título en negrita antes del texto.
+         */
+        "heading"?: string;
+        /**
+          * Icono (nombre de sami-icon); `none` lo oculta.
+         */
+        "icon"?: string;
+        /**
+          * Texto del aviso.
+         */
+        "message"?: string;
+        /**
+          * Pulsaron la acción (cuando no hay `action-href`).
+         */
+        "onSamiAction"?: (event: SamiBannerCustomEvent<void>) => void;
+        /**
+          * Se cerró con la X.
+         */
+        "onSamiDismiss"?: (event: SamiBannerCustomEvent<void>) => void;
+        /**
+          * Queda fijo arriba al hacer scroll.
+         */
+        "sticky"?: boolean;
+        /**
+          * Recuerda en el navegador que se cerró (y ya no vuelve a salir).
+         */
+        "storageKey"?: string;
+        /**
+          * Tono semántico.
+         */
+        "tone"?: BannerTone;
+        /**
+          * `soft` (fondo suave) o `solid` (fondo intenso).
+         */
+        "variant"?: 'soft' | 'solid';
     }
     /**
      * Barra de navegación inferior para móvil (3–5 destinos principales).
@@ -6840,6 +8362,45 @@ declare namespace LocalJSX {
           * Muestra los puntos de posición.
          */
         "showDots"?: boolean;
+    }
+    /**
+     * Navegación por categorías con icono o ilustración: los mosaicos de
+     * «Explora también» o la fila de categorías con icono de los buscadores
+     * (Tours · Guías · Experiencias · Movilidad…).
+     * - `variant="tiles"`: rejilla de mosaicos.
+     * - `variant="tabs"`: fila desplazable con flechas; el elegido se subraya.
+     * - Con `href` en los ítems son enlaces; sin él, botones de una sola opción
+     *   (`aria-pressed`) que emiten `samiChange`.
+     */
+    interface SamiCategoryNav {
+        /**
+          * Pulsar la elegida la deselecciona.
+         */
+        "deselectable"?: boolean;
+        /**
+          * Categorías (array o JSON).
+         */
+        "items"?: string | CategoryItem[];
+        /**
+          * Nombre accesible.
+         */
+        "label"?: string;
+        /**
+          * Ancho mínimo de cada mosaico.
+         */
+        "minTile"?: string;
+        /**
+          * Al elegir; detalle: valor (vacío si se deselecciona).
+         */
+        "onSamiChange"?: (event: SamiCategoryNavCustomEvent<string>) => void;
+        /**
+          * Elegida.
+         */
+        "value"?: string;
+        /**
+          * Aspecto.
+         */
+        "variant"?: 'tiles' | 'tabs';
     }
     /**
      * Gráfico SVG sin dependencias, con las reglas de dataviz:
@@ -7845,6 +9406,86 @@ declare namespace LocalJSX {
         "variant"?: 'primary' | 'secondary' | 'ghost';
     }
     /**
+     * Grupo de filtros plegable para un panel de «Filtros avanzados»: título,
+     * opciones con su número de resultados («Tours y excursiones (18)») y
+     * «Ver más» cuando hay muchas. Casillas (`multiple`) o una sola opción.
+     * Las opciones con 0 resultados se atenúan.
+     */
+    interface SamiFacet {
+        /**
+          * Plegado.
+         */
+        "collapsed"?: boolean;
+        /**
+          * Se puede plegar.
+         */
+        "collapsible"?: boolean;
+        /**
+          * Título del grupo.
+         */
+        "heading": string;
+        /**
+          * Oculta los recuentos.
+         */
+        "hideCounts"?: boolean;
+        /**
+          * Icono junto al título.
+         */
+        "icon"?: string;
+        /**
+          * Opciones visibles antes de «Ver más» (0 = todas).
+         */
+        "limit"?: number;
+        /**
+          * Varias opciones (casillas) o una (radio).
+         */
+        "multiple"?: boolean;
+        /**
+          * Al cambiar; detalle: valores elegidos.
+         */
+        "onSamiChange"?: (event: SamiFacetCustomEvent<string[]>) => void;
+        /**
+          * Opciones (array o JSON).
+         */
+        "options"?: string | FacetOption[];
+        /**
+          * Valores elegidos (array, JSON o separados por comas).
+         */
+        "value"?: string | string[];
+    }
+    /**
+     * Botón «Guardar en favoritos» (corazón). Es un botón de alternar
+     * (`aria-pressed`): al marcarlo, el corazón se rellena con un pequeño latido.
+     * `overlay` lo prepara para ir sobre una foto (fondo translúcido).
+     */
+    interface SamiFavoriteButton {
+        "disabled"?: boolean;
+        /**
+          * Nombre accesible (p. ej. «Guardar Tour a Machu Picchu»). Por defecto «Guardar en favoritos».
+         */
+        "label"?: string;
+        /**
+          * Al cambiar; detalle: marcado.
+         */
+        "onSamiChange"?: (event: SamiFavoriteButtonCustomEvent<boolean>) => void;
+        /**
+          * Estilo para ir encima de una imagen.
+         */
+        "overlay"?: boolean;
+        /**
+          * Marcado.
+         */
+        "pressed"?: boolean;
+        /**
+          * Muestra el texto junto al icono («Guardar» / «Guardado»).
+         */
+        "showLabel"?: boolean;
+        /**
+          * Tamaño.
+         */
+        "size"?: 'sm' | 'md' | 'lg';
+    }
+    /**
      * Subida de archivos con zona para arrastrar y soltar y un botón para elegir
      * desde el equipo (la vía principal en táctil y con teclado).
      * Valida tipo, tamaño y número de archivos con mensajes que dicen qué falló.
@@ -7893,6 +9534,77 @@ declare namespace LocalJSX {
          */
         "onSamiChange"?: (event: SamiFileUploadCustomEvent<File[]>) => void;
     }
+    /**
+     * Filtro rápido en forma de píldora («Precio ▾», «Duración ▾») que abre un
+     * panel con cualquier control dentro (casillas, rango, radio…). Si está
+     * activo se rellena y muestra el resumen o el número de opciones elegidas.
+     * Una fila de píldoras + `sami-facet` en un lateral es el patrón de
+     * filtros «rápidos + avanzados» de los buscadores de viajes o inmuebles.
+     * Sin panel (`toggle`), es un filtro de un toque («Wifi», «Piscina»).
+     */
+    interface SamiFilterPill {
+        /**
+          * Pie con «Borrar» y «Aplicar».
+         */
+        "actions"?: boolean;
+        /**
+          * Activo (relleno). Por defecto: hay `summary` o `count`.
+         */
+        "active"?: boolean;
+        /**
+          * Alineación del panel.
+         */
+        "align"?: 'start' | 'end';
+        /**
+          * Texto del botón de aplicar (p. ej. «Mostrar 36 resultados»).
+         */
+        "applyLabel"?: string;
+        /**
+          * Número de opciones elegidas (se muestra como contador).
+         */
+        "count"?: number;
+        /**
+          * Icono a la izquierda.
+         */
+        "icon"?: string;
+        /**
+          * Texto de la píldora.
+         */
+        "label": string;
+        /**
+          * «Aplicar» (y cierra).
+         */
+        "onSamiApply"?: (event: SamiFilterPillCustomEvent<void>) => void;
+        /**
+          * «Borrar».
+         */
+        "onSamiClear"?: (event: SamiFilterPillCustomEvent<void>) => void;
+        "onSamiClose"?: (event: SamiFilterPillCustomEvent<void>) => void;
+        /**
+          * Abierto o cerrado.
+         */
+        "onSamiOpen"?: (event: SamiFilterPillCustomEvent<void>) => void;
+        /**
+          * Cambió `active` en modo `toggle`; detalle: activo.
+         */
+        "onSamiToggle"?: (event: SamiFilterPillCustomEvent<boolean>) => void;
+        /**
+          * Abierto.
+         */
+        "open"?: boolean;
+        /**
+          * Ancho del panel.
+         */
+        "panelWidth"?: string;
+        /**
+          * Resumen cuando está activo («S/ 50 – S/ 300»). Sustituye a la etiqueta.
+         */
+        "summary"?: string;
+        /**
+          * Píldora de un toque, sin panel: alterna `active`.
+         */
+        "toggle"?: boolean;
+    }
     interface SamiFooter {
     }
     interface SamiForm {
@@ -7910,6 +9622,42 @@ declare namespace LocalJSX {
           * Disposición: `card` o `slider`.
          */
         "type"?: string;
+    }
+    /**
+     * Selector de viajeros, huéspedes o pasajeros: una fila por tipo (adultos,
+     * niños, bebés, mascotas, habitaciones…) con botones − y +. Pensado para ir
+     * dentro de un buscador (`sami-search-bar`) o de un panel, pero funciona solo.
+     * `getSummary()` devuelve el texto corto: «2 adultos · 1 niño».
+     */
+    interface SamiGuestPicker {
+        /**
+          * Claves que no cuentan para `max-total` (p. ej. `infants,pets,rooms`).
+         */
+        "excludeFromTotal"?: string;
+        /**
+          * Nombre accesible del grupo.
+         */
+        "label"?: string;
+        /**
+          * Máximo de personas sumando todas las filas que cuentan (0 = sin límite).
+         */
+        "maxTotal"?: number;
+        /**
+          * Nota bajo las filas (p. ej. política de mascotas).
+         */
+        "note"?: string;
+        /**
+          * Al cambiar; detalle: valor y resumen.
+         */
+        "onSamiChange"?: (event: SamiGuestPickerCustomEvent<{ value: GuestValue; summary: string }>) => void;
+        /**
+          * Filas (array o JSON). Por defecto: adultos, niños y bebés.
+         */
+        "rows"?: string | GuestRow[];
+        /**
+          * Valor: `{ "adults": 2, "children": 1 }` (objeto o JSON).
+         */
+        "value"?: string | GuestValue;
     }
     interface SamiHeader {
         /**
@@ -8261,6 +10009,51 @@ declare namespace LocalJSX {
         "thanks"?: string;
     }
     /**
+     * Itinerario de viaje («Mi viaje»): días en una línea de tiempo, cada uno con
+     * sus actividades (foto, hora, estado), un menú por actividad y «Agregar
+     * actividad». Debajo, recuentos de lugares, servicios y reservas.
+     * El componente solo muestra y avisa: la página decide qué hacer con cada
+     * evento (abrir un buscador, mover o quitar la actividad…).
+     */
+    interface SamiItinerary {
+        /**
+          * Fechas del viaje («12 may – 15 may · 4 días»).
+         */
+        "dates"?: string;
+        /**
+          * Días (array o JSON).
+         */
+        "days"?: string | ItineraryDay[];
+        /**
+          * Muestra «Agregar actividad», el menú de cada actividad y el botón de editar.
+         */
+        "editable"?: boolean;
+        /**
+          * Texto cuando no hay días.
+         */
+        "emptyText"?: string;
+        /**
+          * Nombre del viaje («Viaje a Cusco»).
+         */
+        "heading"?: string;
+        /**
+          * Oculta los recuentos.
+         */
+        "hideStats"?: boolean;
+        /**
+          * «Agregar actividad»; detalle: índice del día.
+         */
+        "onSamiAdd"?: (event: SamiItineraryCustomEvent<{ day: number }>) => void;
+        /**
+          * Botón de editar el viaje (lápiz).
+         */
+        "onSamiEdit"?: (event: SamiItineraryCustomEvent<void>) => void;
+        /**
+          * Acción del menú de una actividad.
+         */
+        "onSamiItemAction"?: (event: SamiItineraryCustomEvent<ItineraryAction>) => void;
+    }
+    /**
      * Tablero kanban: columnas con recuento y total, tarjetas que se arrastran
      * entre columnas (ratón o táctil) y movimiento con teclado desde el asa de
      * cada tarjeta: Espacio levanta, ↑/↓ cambian el orden, ←/→ cambian de
@@ -8437,11 +10230,179 @@ declare namespace LocalJSX {
          */
         "type"?: string;
     }
+    /**
+     * Tarjeta de resultado para catálogos de reservas: tours, alojamientos,
+     * alquileres, inmuebles, autos… Foto o carrusel de fotos, favorito,
+     * insignia, categoría, título enlazado, valoración, características, precio
+     * («Desde S/ 420 por persona», precio anterior tachado) y acciones.
+     * - `layout="horizontal"` pone la foto a la izquierda (listas con mapa); en
+     *   anchos pequeños vuelve a vertical sola.
+     * - Toda la tarjeta lleva al `href` del título; los botones de dentro siguen
+     *   funcionando por separado.
+     */
+    interface SamiListingCard {
+        /**
+          * Insignia sobre la foto (arriba a la izquierda): «Reservable», «Favorito de los viajeros»…
+         */
+        "badge"?: string;
+        /**
+          * Icono de la insignia.
+         */
+        "badgeIcon"?: string;
+        /**
+          * Tono de la insignia.
+         */
+        "badgeTone"?: 'accent' | 'surface' | 'success' | 'warning' | 'danger' | 'dark';
+        /**
+          * Moneda (ISO 4217).
+         */
+        "currency"?: string;
+        /**
+          * Descripción corta (se corta a 2 líneas).
+         */
+        "description"?: string;
+        /**
+          * Línea pequeña sobre el título (categoría o tipo).
+         */
+        "eyebrow"?: string;
+        /**
+          * Icono de la línea pequeña.
+         */
+        "eyebrowIcon"?: string;
+        /**
+          * Guardado en favoritos.
+         */
+        "favorite"?: boolean;
+        /**
+          * Título.
+         */
+        "heading": string;
+        /**
+          * Oculta el corazón.
+         */
+        "hideFavorite"?: boolean;
+        /**
+          * Enlace del título (y de toda la tarjeta).
+         */
+        "href"?: string;
+        /**
+          * Etiqueta sobre la foto (abajo a la derecha), p. ej. la categoría.
+         */
+        "imageTag"?: string;
+        /**
+          * Fotos (array de `{ src, alt }` o de URLs, o JSON).
+         */
+        "images"?: string | Array<ListingImage | string>;
+        /**
+          * `vertical` (foto arriba) u `horizontal` (foto a la izquierda).
+         */
+        "layout"?: 'vertical' | 'horizontal';
+        /**
+          * Ubicación (con icono de pin).
+         */
+        "location"?: string;
+        /**
+          * Características (array de textos o de `{ icon, label }`, JSON o separadas por «·»).
+         */
+        "meta"?: string | Array<ListingMeta | string>;
+        /**
+          * Precio anterior (tachado).
+         */
+        "oldPrice"?: number;
+        /**
+          * Favorito marcado o desmarcado; detalle: marcado.
+         */
+        "onSamiFavorite"?: (event: SamiListingCardCustomEvent<boolean>) => void;
+        /**
+          * Cambió la foto visible; detalle: índice.
+         */
+        "onSamiSlide"?: (event: SamiListingCardCustomEvent<number>) => void;
+        /**
+          * Precio.
+         */
+        "price"?: number;
+        /**
+          * Antepone «Desde».
+         */
+        "priceFrom"?: boolean;
+        /**
+          * Nota bajo el precio («S/ 1.625 en total», «importe ilustrativo»).
+         */
+        "priceNote"?: string;
+        /**
+          * Texto libre en lugar del precio («Consultar», «Gratis»).
+         */
+        "priceText"?: string;
+        /**
+          * Unidad: «por persona», «por noche», «/ mes».
+         */
+        "priceUnit"?: string;
+        /**
+          * Valoración sobre 5.
+         */
+        "rating"?: number;
+        /**
+          * Proporción de la foto en vertical.
+         */
+        "ratio"?: string;
+        /**
+          * Número de reseñas.
+         */
+        "reviews"?: number;
+        /**
+          * Etiquetas destacadas bajo la descripción («Cancelación gratis»).
+         */
+        "tags"?: string | string[];
+        /**
+          * No disponible (atenúa la tarjeta).
+         */
+        "unavailable"?: boolean;
+    }
     interface SamiLoader {
         /**
           * Variante del loader: añade la clase `sami-loader___{type}`.
          */
         "type"?: string;
+    }
+    /**
+     * Selector de país, idioma y moneda en un solo botón («🇵🇪 ES · PEN»), como en
+     * la cabecera de los sitios de viajes. Abre un panel con las tres listas; cada
+     * cambio se aplica al momento y emite `samiChange`.
+     * Las secciones sin opciones no se muestran.
+     */
+    interface SamiLocalePicker {
+        /**
+          * Alineación del panel.
+         */
+        "align"?: 'start' | 'end';
+        /**
+          * Botón compacto (solo icono y códigos).
+         */
+        "compact"?: boolean;
+        /**
+          * Países (array o JSON).
+         */
+        "countries"?: string | LocaleOption[];
+        /**
+          * Monedas (array o JSON).
+         */
+        "currencies"?: string | LocaleOption[];
+        /**
+          * Idiomas (array o JSON).
+         */
+        "languages"?: string | LocaleOption[];
+        /**
+          * Al cambiar cualquiera de los tres.
+         */
+        "onSamiChange"?: (event: SamiLocalePickerCustomEvent<LocaleValue>) => void;
+        /**
+          * Abierto.
+         */
+        "open"?: boolean;
+        /**
+          * Valor: `{ "country": "PE", "language": "es", "currency": "PEN" }` (objeto o JSON).
+         */
+        "value"?: string | LocaleValue;
     }
     interface SamiMain {
         /**
@@ -9271,6 +11232,46 @@ declare namespace LocalJSX {
         "url"?: string;
     }
     /**
+     * Desglose de precio: líneas (precio × noches, tasas, descuentos, comisiones)
+     * y total. Para la columna de reserva, el resumen del pago o el detalle de
+     * cómo se reparte un cobro (adelanto, saldo pendiente…).
+     * El total se calcula sumando las líneas que no son `info` (o se fija con `total`).
+     */
+    interface SamiPriceBreakdown {
+        /**
+          * Las líneas se pliegan tras «Ver desglose» (el total siempre se ve).
+         */
+        "collapsible"?: boolean;
+        /**
+          * Moneda (ISO 4217).
+         */
+        "currency"?: string;
+        /**
+          * Importe de la línea destacada.
+         */
+        "dueAmount"?: number;
+        /**
+          * Línea destacada tras el total («Pagas hoy», «Saldo pendiente»).
+         */
+        "dueLabel"?: string;
+        /**
+          * Título sobre las líneas.
+         */
+        "heading"?: string;
+        /**
+          * Líneas (array o JSON).
+         */
+        "lines"?: string | PriceLine[];
+        /**
+          * Total (por defecto, la suma).
+         */
+        "total"?: number;
+        /**
+          * Etiqueta del total.
+         */
+        "totalLabel"?: string;
+    }
+    /**
      * Medidor: el relleno lleva la severidad y la pista es un paso más claro
      * de la misma rampa, así el estado se lee en toda la barra.
      */
@@ -9487,6 +11488,86 @@ declare namespace LocalJSX {
         "valueFormat"?: ValueFormat;
     }
     /**
+     * Calendario de rango en línea (uno o dos meses): ida y vuelta, entrada y
+     * salida. Para buscadores de viajes, reservas y alquileres.
+     * - `prices` muestra un importe bajo cada día (calendario de tarifas) y marca el más barato.
+     * - `flexible-options` añade los chips «Fechas exactas», «± 1 día»…
+     * - `mode="single"` elige una sola fecha (solo ida).
+     * - `min-nights` / `max-nights` limitan la estancia.
+     * Teclado: flechas por días, Re Pág / Av Pág por meses, Inicio / Fin de semana,
+     * Intro o Espacio para elegir.
+     */
+    interface SamiRangeCalendar {
+        /**
+          * Moneda de `prices`.
+         */
+        "currency"?: string;
+        /**
+          * Fechas no disponibles (array o JSON de AAAA-MM-DD).
+         */
+        "disabledDates"?: string | string[];
+        /**
+          * Primer día de la semana (0 domingo, 1 lunes).
+         */
+        "firstDayOfWeek"?: number;
+        /**
+          * Flexibilidad elegida (días).
+         */
+        "flexible"?: number;
+        /**
+          * Opciones de flexibilidad en días: `"0,1,2,3,7"`. Vacío: sin chips.
+         */
+        "flexibleOptions"?: string;
+        /**
+          * Nombre accesible.
+         */
+        "label"?: string;
+        /**
+          * Fecha máxima.
+         */
+        "max"?: string;
+        /**
+          * Noches máximas (0 = sin límite).
+         */
+        "maxNights"?: number;
+        /**
+          * Fecha mínima (por defecto, hoy). `none` permite fechas pasadas.
+         */
+        "min"?: string;
+        /**
+          * Noches mínimas.
+         */
+        "minNights"?: number;
+        /**
+          * `range` (dos fechas) o `single` (una).
+         */
+        "mode"?: 'range' | 'single';
+        /**
+          * Primer mes visible (AAAA-MM). Por defecto, el de la fecha elegida o el actual.
+         */
+        "month"?: string;
+        /**
+          * Meses visibles a la vez (1 o 2). En pantallas estrechas se apilan.
+         */
+        "months"?: number;
+        /**
+          * Al elegir (cada clic); detalle: inicio, fin (vacío hasta elegirlo), noches y flexibilidad.
+         */
+        "onSamiChange"?: (event: SamiRangeCalendarCustomEvent<RangeValue>) => void;
+        /**
+          * Rango completo elegido (las dos fechas).
+         */
+        "onSamiComplete"?: (event: SamiRangeCalendarCustomEvent<RangeValue>) => void;
+        /**
+          * Precio por día: `{ "2026-05-12": 420 }` (objeto o JSON).
+         */
+        "prices"?: string | Record<string, number>;
+        /**
+          * Rango: `"2026-05-12/2026-05-15"` (o solo la fecha en `single`).
+         */
+        "value"?: string;
+    }
+    /**
      * Valoración con estrellas.
      * - Editable: grupo de radios nativos (flechas para cambiar, como cualquier
      *   radio). Pulsar la estrella elegida, o Supr/Retroceso, la quita (`clearable`).
@@ -9562,6 +11643,33 @@ declare namespace LocalJSX {
         "value"?: number;
     }
     /**
+     * Resumen de reseñas: la media grande, cuántas hay, el reparto por
+     * estrellas (barras 5 → 1) y la media de cada aspecto (limpieza, ubicación,
+     * relación calidad-precio…). Cada barra tiene su texto para lectores de pantalla.
+     */
+    interface SamiRatingBreakdown {
+        /**
+          * Media general (se calcula del reparto si falta).
+         */
+        "average"?: number;
+        /**
+          * Medias por aspecto (array o JSON).
+         */
+        "categories"?: string | RatingCategory[];
+        /**
+          * Reparto: `{ "5": 820, "4": 120, "3": 30, "2": 8, "1": 4 }` (objeto o JSON).
+         */
+        "distribution"?: string | Record<string, number>;
+        /**
+          * Título (por defecto, «Reseñas»).
+         */
+        "heading"?: string;
+        /**
+          * Escala de las medias (5 o 10).
+         */
+        "scale"?: number;
+    }
+    /**
      * Tarjeta de informe guardado: título enlazado (toda la tarjeta es clicable),
      * vista previa del gráfico, cifra principal, programación y menú de acciones.
      * Vista `card` (cuadrícula) o `list` (fila).
@@ -9635,6 +11743,41 @@ declare namespace LocalJSX {
           * Disposición.
          */
         "view"?: 'card' | 'list';
+    }
+    /**
+     * Nota de reseñas: una cifra destacada (sobre 10 o sobre 5) con su valoración
+     * en palabras y el número de comentarios. «9,1 · Fantástico · 1.284 comentarios».
+     * La palabra sale sola según la nota (o se fija con `text`).
+     */
+    interface SamiReviewScore {
+        /**
+          * Oculta la valoración en palabras.
+         */
+        "hideText"?: boolean;
+        /**
+          * `inline`: todo en una línea. `stacked`: palabra y comentarios en dos líneas junto a la cifra.
+         */
+        "layout"?: 'inline' | 'stacked';
+        /**
+          * Número de comentarios.
+         */
+        "reviews"?: number;
+        /**
+          * Escala: 10 (nota con recuadro) o 5 (estrella y nota).
+         */
+        "scale"?: 5 | 10;
+        /**
+          * Nota.
+         */
+        "score": number;
+        /**
+          * Tamaño.
+         */
+        "size"?: 'sm' | 'md' | 'lg';
+        /**
+          * Valoración en palabras (por defecto, según la nota).
+         */
+        "text"?: string;
     }
     /**
      * Editor de texto enriquecido ligero: negrita, cursiva, subrayado, tachado,
@@ -9750,6 +11893,119 @@ declare namespace LocalJSX {
           * Selector del contenedor del contenido (si tiene scroll propio, se vigila ese scroll). Por defecto, el documento.
          */
         "target"?: string;
+    }
+    /**
+     * Buscador de varios campos en una sola barra (destino · fechas · viajeros ·
+     * servicio + «Buscar»), como el de los sitios de viajes, reservas o
+     * inmobiliarias. Cada segmento es un `sami-search-field`.
+     * - Solo un segmento abierto a la vez; el activo se resalta.
+     * - Al elegir un destino o completar las fechas pasa solo al siguiente segmento.
+     * - En pantallas estrechas los segmentos se apilan.
+     * - Enviar (botón o Intro) emite `samiSearch` con `{ name: valor }` de cada segmento.
+     */
+    interface SamiSearchBar {
+        /**
+          * Pasa al siguiente segmento al completar uno.
+         */
+        "autoAdvance"?: boolean;
+        /**
+          * Botón solo con icono (barra compacta).
+         */
+        "iconOnly"?: boolean;
+        /**
+          * Nombre accesible del buscador.
+         */
+        "label"?: string;
+        /**
+          * Enviaron la búsqueda; detalle: valores por `name` (y `data` si el segmento la tiene).
+         */
+        "onSamiSearch"?: (event: SamiSearchBarCustomEvent<Record<string, unknown>>) => void;
+        /**
+          * Tamaño.
+         */
+        "size"?: 'md' | 'lg';
+        /**
+          * Texto del botón.
+         */
+        "submitLabel"?: string;
+    }
+    /**
+     * Segmento de `sami-search-bar`: una etiqueta arriba («Destino») y el valor
+     * debajo («Cusco»).
+     * - `type="text"`: campo de texto con sugerencias (combobox).
+     * - `type="panel"`: botón que abre un panel con lo que pongas dentro
+     *   (`sami-range-calendar`, `sami-guest-picker`, una lista…). Si dentro hay
+     *   uno de esos dos, el resumen del valor se actualiza solo.
+     */
+    interface SamiSearchField {
+        /**
+          * El panel se alinea con el campo (`field`) o con toda la barra (`bar`).
+         */
+        "anchor"?: 'field' | 'bar';
+        /**
+          * Botón «Borrar» cuando hay valor.
+         */
+        "clearable"?: boolean;
+        /**
+          * Valor «de datos» del panel (p. ej. el rango ISO); se envía en `samiSearch` si existe.
+         */
+        "data"?: unknown;
+        /**
+          * Icono a la izquierda.
+         */
+        "icon"?: string;
+        /**
+          * Etiqueta (arriba, pequeña).
+         */
+        "label": string;
+        /**
+          * Clave del valor en `samiSearch`.
+         */
+        "name"?: string;
+        /**
+          * Pide pasar al siguiente segmento (al completar un rango, por ejemplo).
+         */
+        "onSamiAdvance"?: (event: SamiSearchFieldCustomEvent<void>) => void;
+        /**
+          * Se cerró.
+         */
+        "onSamiClose"?: (event: SamiSearchFieldCustomEvent<void>) => void;
+        /**
+          * Eligieron una sugerencia o cambió el valor; detalle: valor y datos.
+         */
+        "onSamiFieldChange"?: (event: SamiSearchFieldCustomEvent<{ value: string; data?: unknown; suggestion?: SearchSuggestion }>) => void;
+        /**
+          * Escribieron en el campo; detalle: texto.
+         */
+        "onSamiInput"?: (event: SamiSearchFieldCustomEvent<string>) => void;
+        /**
+          * Se abrió el panel o las sugerencias.
+         */
+        "onSamiOpen"?: (event: SamiSearchFieldCustomEvent<void>) => void;
+        /**
+          * Abierto.
+         */
+        "open"?: boolean;
+        /**
+          * Ancho del panel.
+         */
+        "panelWidth"?: string;
+        /**
+          * Texto cuando no hay valor.
+         */
+        "placeholder"?: string;
+        /**
+          * Sugerencias para `type="text"` (array o JSON).
+         */
+        "suggestions"?: string | SearchSuggestion[];
+        /**
+          * `text` (escribir con sugerencias) o `panel` (abre un panel).
+         */
+        "type"?: 'text' | 'panel';
+        /**
+          * Valor (texto del campo o resumen visible del panel).
+         */
+        "value"?: string;
     }
     /**
      * Control segmentado (radiogroup): rangos de fecha, vistas, frecuencias.
@@ -10624,6 +12880,83 @@ declare namespace LocalJSX {
         "searchLabel"?: string;
     }
     /**
+     * Recorrido guiado o anuncio de novedad: un globo que señala un elemento de la
+     * página, con imagen opcional, título, texto y botones para avanzar.
+     * - Un solo paso = anuncio («Nuevo: …» con «Ahora no» y «Abrir»).
+     * - Varios pasos = recorrido con «Anterior», «Siguiente», contador y puntos.
+     * - `spotlight` oscurece la página y deja a la vista el elemento señalado.
+     * - Con `storage-key` recuerda que ya se vio y `auto-start` no lo repite.
+     * Teclado: el foco pasa al globo; flechas izquierda/derecha cambian de paso y
+     * Esc lo cierra. Al cerrar, el foco vuelve a donde estaba.
+     */
+    interface SamiTour {
+        /**
+          * Se abre solo al cargar (si `storage-key` no indica que ya se vio).
+         */
+        "autoStart"?: boolean;
+        /**
+          * Texto de «Ahora no» (descartar).
+         */
+        "dismissLabel"?: string;
+        /**
+          * Texto del último botón (por defecto «Entendido» o «Finalizar»).
+         */
+        "doneLabel"?: string;
+        /**
+          * Oculta «Anterior».
+         */
+        "hideBack"?: boolean;
+        /**
+          * Paso actual (desde 0).
+         */
+        "index"?: number;
+        /**
+          * Botón principal de un paso con `actionLabel`; detalle: índice y paso.
+         */
+        "onSamiAction"?: (event: SamiTourCustomEvent<{ index: number; step: TourStep }>) => void;
+        "onSamiClose"?: (event: SamiTourCustomEvent<void>) => void;
+        /**
+          * Se descartó («Ahora no», X o Esc); detalle: paso en el que estaba.
+         */
+        "onSamiDismiss"?: (event: SamiTourCustomEvent<{ index: number }>) => void;
+        /**
+          * Se completó (último paso).
+         */
+        "onSamiFinish"?: (event: SamiTourCustomEvent<void>) => void;
+        /**
+          * Abierto o cerrado (como los demás diálogos de SAMI).
+         */
+        "onSamiOpen"?: (event: SamiTourCustomEvent<void>) => void;
+        /**
+          * Cambio de paso; detalle: índice y paso.
+         */
+        "onSamiStepChange"?: (event: SamiTourCustomEvent<{ index: number; step: TourStep }>) => void;
+        /**
+          * Abierto.
+         */
+        "open"?: boolean;
+        /**
+          * Oscurece la página y resalta el elemento señalado.
+         */
+        "spotlight"?: boolean;
+        /**
+          * Pasos (array o JSON).
+         */
+        "steps"?: string | TourStep[];
+        /**
+          * Recuerda en el navegador que el recorrido ya se completó o se descartó.
+         */
+        "storageKey"?: string;
+        /**
+          * `accent`: globo de color de acento (anuncio). `surface`: globo claro.
+         */
+        "variant"?: 'accent' | 'surface';
+        /**
+          * Ancho del globo.
+         */
+        "width"?: string;
+    }
+    /**
      * Lista de transferencia: dos listas y flechas para pasar elementos de una a otra
      * (permisos de un rol, miembros de un equipo, columnas visibles de un informe).
      * Se marcan casillas y se pulsa la flecha; doble clic pasa un elemento suelto.
@@ -10846,11 +13179,15 @@ declare namespace LocalJSX {
         "sami-accordion-item": SamiAccordionItem;
         "sami-account-button": SamiAccountButton;
         "sami-alert": SamiAlert;
+        "sami-alert-dialog": SamiAlertDialog;
+        "sami-amenities": SamiAmenities;
         "sami-app-shell": SamiAppShell;
+        "sami-arrange": SamiArrange;
         "sami-auth-layout": SamiAuthLayout;
         "sami-avatar": SamiAvatar;
         "sami-avatar-group": SamiAvatarGroup;
         "sami-badge": SamiBadge;
+        "sami-banner": SamiBanner;
         "sami-bottom-nav": SamiBottomNav;
         "sami-brand": SamiBrand;
         "sami-breadcrumbs": SamiBreadcrumbs;
@@ -10861,6 +13198,7 @@ declare namespace LocalJSX {
         "sami-card-code": SamiCardCode;
         "sami-card-image": SamiCardImage;
         "sami-carousel": SamiCarousel;
+        "sami-category-nav": SamiCategoryNav;
         "sami-chart": SamiChart;
         "sami-chat": SamiChat;
         "sami-checkbox": SamiCheckbox;
@@ -10882,10 +13220,14 @@ declare namespace LocalJSX {
         "sami-empty-state": SamiEmptyState;
         "sami-event-form": SamiEventForm;
         "sami-export-button": SamiExportButton;
+        "sami-facet": SamiFacet;
+        "sami-favorite-button": SamiFavoriteButton;
         "sami-file-upload": SamiFileUpload;
+        "sami-filter-pill": SamiFilterPill;
         "sami-footer": SamiFooter;
         "sami-form": SamiForm;
         "sami-grid": SamiGrid;
+        "sami-guest-picker": SamiGuestPicker;
         "sami-header": SamiHeader;
         "sami-header-mobile": SamiHeaderMobile;
         "sami-hyperlink": SamiHyperlink;
@@ -10895,13 +13237,16 @@ declare namespace LocalJSX {
         "sami-img": SamiImg;
         "sami-input": SamiInput;
         "sami-invoice": SamiInvoice;
+        "sami-itinerary": SamiItinerary;
         "sami-kanban": SamiKanban;
         "sami-kbd": SamiKbd;
         "sami-lightbox": SamiLightbox;
         "sami-list": SamiList;
         "sami-list-group": SamiListGroup;
         "sami-list-item": SamiListItem;
+        "sami-listing-card": SamiListingCard;
         "sami-loader": SamiLoader;
+        "sami-locale-picker": SamiLocalePicker;
         "sami-main": SamiMain;
         "sami-map": SamiMap;
         "sami-media-player": SamiMediaPlayer;
@@ -10919,14 +13264,20 @@ declare namespace LocalJSX {
         "sami-payment-card": SamiPaymentCard;
         "sami-popover": SamiPopover;
         "sami-preview-frame": SamiPreviewFrame;
+        "sami-price-breakdown": SamiPriceBreakdown;
         "sami-progress": SamiProgress;
         "sami-qr-code": SamiQrCode;
         "sami-radio-group": SamiRadioGroup;
         "sami-range": SamiRange;
+        "sami-range-calendar": SamiRangeCalendar;
         "sami-rating": SamiRating;
+        "sami-rating-breakdown": SamiRatingBreakdown;
         "sami-report-card": SamiReportCard;
+        "sami-review-score": SamiReviewScore;
         "sami-rich-text": SamiRichText;
         "sami-scrollspy": SamiScrollspy;
+        "sami-search-bar": SamiSearchBar;
+        "sami-search-field": SamiSearchField;
         "sami-segmented": SamiSegmented;
         "sami-select": SamiSelect;
         "sami-sidebar": SamiSidebar;
@@ -10953,6 +13304,7 @@ declare namespace LocalJSX {
         "sami-toggle-button": SamiToggleButton;
         "sami-tooltip": SamiTooltip;
         "sami-topbar": SamiTopbar;
+        "sami-tour": SamiTour;
         "sami-transfer": SamiTransfer;
         "sami-tree": SamiTree;
         "sami-usage-card": SamiUsageCard;
@@ -10989,6 +13341,23 @@ declare module "@stencil/core" {
              */
             "sami-alert": LocalJSX.SamiAlert & JSXBase.HTMLAttributes<HTMLSamiAlertElement>;
             /**
+             * Alerta modal centrada con icono grande: «Pago recibido», «¿Eliminar la
+             * reserva?», «No se pudo conectar»… Para confirmar o avisar de algo que
+             * merece interrumpir.
+             * - `tone` decide color e icono (éxito, información, aviso, error, pregunta).
+             * - `cancel-label` añade el botón de cancelar (si no, es solo un aviso).
+             * - `confirm-text` obliga a escribir una palabra antes de confirmar acciones
+             *   irreversibles.
+             * - `show()` devuelve una promesa: `true` si confirman, `false` si cancelan.
+             */
+            "sami-alert-dialog": LocalJSX.SamiAlertDialog & JSXBase.HTMLAttributes<HTMLSamiAlertDialogElement>;
+            /**
+             * Lista de servicios o comodidades con icono: «Wifi», «Cocina», «Estacionamiento
+             * gratuito»… Muestra unos pocos y «Mostrar los 24 servicios» abre la lista
+             * completa por grupos en un diálogo. Los no disponibles salen tachados y al final.
+             */
+            "sami-amenities": LocalJSX.SamiAmenities & JSXBase.HTMLAttributes<HTMLSamiAmenitiesElement>;
+            /**
              * Estructura del dashboard: rail lateral + barra superior + contenido + pie.
              * - ≥ 1024px: rail fijo a la izquierda, con su propio scroll.
              * - < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;
@@ -10996,6 +13365,21 @@ declare module "@stencil/core" {
              * - Incluye "Saltar al contenido" como primer elemento enfocable.
              */
             "sami-app-shell": LocalJSX.SamiAppShell & JSXBase.HTMLAttributes<HTMLSamiAppShellElement>;
+            /**
+             * Área ordenable: cualquier componente o bloque que pongas dentro (tarjetas,
+             * paneles, gráficos, menús, secciones) se puede mover arrastrándolo cuando el
+             * área está en modo edición. Fuera de ese modo el diseño queda fijo.
+             * - Cada hijo directo es un elemento. Su id sale de `data-arrange-id` (o `id`).
+             * - `data-arrange-label` le da un nombre para el lector de pantalla.
+             * - `data-arrange-lock` lo deja fijo aunque el área esté en edición.
+             * - `data-arrange-span="2"` o `"full"` ocupa varias columnas en `layout="grid"`.
+             * - Con `storage-key` el orden se guarda en el navegador y se restaura al volver.
+             * - Con `group` se puede pasar elementos entre áreas del mismo grupo (p. ej.
+             *   «arriba», «cuerpo» y «abajo»).
+             * Teclado (en edición): Tab hasta el elemento, Espacio para levantarlo,
+             * flechas para moverlo, Espacio para soltarlo y Esc para cancelar.
+             */
+            "sami-arrange": LocalJSX.SamiArrange & JSXBase.HTMLAttributes<HTMLSamiArrangeElement>;
             /**
              * Pantalla de acceso: inicio de sesión, registro, recuperación, verificación,
              * bloqueo o estados de cuenta. Centra el formulario en una tarjeta (`card`) o
@@ -11018,6 +13402,13 @@ declare module "@stencil/core" {
              * el punto o el icono) nombra el estado.
              */
             "sami-badge": LocalJSX.SamiBadge & JSXBase.HTMLAttributes<HTMLSamiBadgeElement>;
+            /**
+             * Barra de aviso a lo ancho de la página o de una sección: mantenimiento
+             * programado, plan a punto de vencer, novedades, problemas de conexión…
+             * A diferencia de `sami-alert` (aviso dentro del contenido), ocupa todo el ancho,
+             * puede quedarse fija arriba (`sticky`) y recordar que se cerró (`storage-key`).
+             */
+            "sami-banner": LocalJSX.SamiBanner & JSXBase.HTMLAttributes<HTMLSamiBannerElement>;
             /**
              * Barra de navegación inferior para móvil (3–5 destinos principales).
              * Fija al pie, respeta la zona segura del iPhone y marca la página actual con
@@ -11074,6 +13465,16 @@ declare module "@stencil/core" {
              * - Con el foco dentro, ← / → cambian de posición e Inicio / Fin van a los extremos.
              */
             "sami-carousel": LocalJSX.SamiCarousel & JSXBase.HTMLAttributes<HTMLSamiCarouselElement>;
+            /**
+             * Navegación por categorías con icono o ilustración: los mosaicos de
+             * «Explora también» o la fila de categorías con icono de los buscadores
+             * (Tours · Guías · Experiencias · Movilidad…).
+             * - `variant="tiles"`: rejilla de mosaicos.
+             * - `variant="tabs"`: fila desplazable con flechas; el elegido se subraya.
+             * - Con `href` en los ítems son enlaces; sin él, botones de una sola opción
+             *   (`aria-pressed`) que emiten `samiChange`.
+             */
+            "sami-category-nav": LocalJSX.SamiCategoryNav & JSXBase.HTMLAttributes<HTMLSamiCategoryNavElement>;
             /**
              * Gráfico SVG sin dependencias, con las reglas de dataviz:
              * - Colores categóricos en orden fijo (--sami-series-1…8), validados para daltonismo.
@@ -11218,6 +13619,19 @@ declare module "@stencil/core" {
              */
             "sami-export-button": LocalJSX.SamiExportButton & JSXBase.HTMLAttributes<HTMLSamiExportButtonElement>;
             /**
+             * Grupo de filtros plegable para un panel de «Filtros avanzados»: título,
+             * opciones con su número de resultados («Tours y excursiones (18)») y
+             * «Ver más» cuando hay muchas. Casillas (`multiple`) o una sola opción.
+             * Las opciones con 0 resultados se atenúan.
+             */
+            "sami-facet": LocalJSX.SamiFacet & JSXBase.HTMLAttributes<HTMLSamiFacetElement>;
+            /**
+             * Botón «Guardar en favoritos» (corazón). Es un botón de alternar
+             * (`aria-pressed`): al marcarlo, el corazón se rellena con un pequeño latido.
+             * `overlay` lo prepara para ir sobre una foto (fondo translúcido).
+             */
+            "sami-favorite-button": LocalJSX.SamiFavoriteButton & JSXBase.HTMLAttributes<HTMLSamiFavoriteButtonElement>;
+            /**
              * Subida de archivos con zona para arrastrar y soltar y un botón para elegir
              * desde el equipo (la vía principal en táctil y con teclado).
              * Valida tipo, tamaño y número de archivos con mensajes que dicen qué falló.
@@ -11225,9 +13639,25 @@ declare module "@stencil/core" {
              * no los envía a ningún servidor.
              */
             "sami-file-upload": LocalJSX.SamiFileUpload & JSXBase.HTMLAttributes<HTMLSamiFileUploadElement>;
+            /**
+             * Filtro rápido en forma de píldora («Precio ▾», «Duración ▾») que abre un
+             * panel con cualquier control dentro (casillas, rango, radio…). Si está
+             * activo se rellena y muestra el resumen o el número de opciones elegidas.
+             * Una fila de píldoras + `sami-facet` en un lateral es el patrón de
+             * filtros «rápidos + avanzados» de los buscadores de viajes o inmuebles.
+             * Sin panel (`toggle`), es un filtro de un toque («Wifi», «Piscina»).
+             */
+            "sami-filter-pill": LocalJSX.SamiFilterPill & JSXBase.HTMLAttributes<HTMLSamiFilterPillElement>;
             "sami-footer": LocalJSX.SamiFooter & JSXBase.HTMLAttributes<HTMLSamiFooterElement>;
             "sami-form": LocalJSX.SamiForm & JSXBase.HTMLAttributes<HTMLSamiFormElement>;
             "sami-grid": LocalJSX.SamiGrid & JSXBase.HTMLAttributes<HTMLSamiGridElement>;
+            /**
+             * Selector de viajeros, huéspedes o pasajeros: una fila por tipo (adultos,
+             * niños, bebés, mascotas, habitaciones…) con botones − y +. Pensado para ir
+             * dentro de un buscador (`sami-search-bar`) o de un panel, pero funciona solo.
+             * `getSummary()` devuelve el texto corto: «2 adultos · 1 niño».
+             */
+            "sami-guest-picker": LocalJSX.SamiGuestPicker & JSXBase.HTMLAttributes<HTMLSamiGuestPickerElement>;
             "sami-header": LocalJSX.SamiHeader & JSXBase.HTMLAttributes<HTMLSamiHeaderElement>;
             "sami-header-mobile": LocalJSX.SamiHeaderMobile & JSXBase.HTMLAttributes<HTMLSamiHeaderMobileElement>;
             "sami-hyperlink": LocalJSX.SamiHyperlink & JSXBase.HTMLAttributes<HTMLSamiHyperlinkElement>;
@@ -11265,6 +13695,14 @@ declare module "@stencil/core" {
              */
             "sami-invoice": LocalJSX.SamiInvoice & JSXBase.HTMLAttributes<HTMLSamiInvoiceElement>;
             /**
+             * Itinerario de viaje («Mi viaje»): días en una línea de tiempo, cada uno con
+             * sus actividades (foto, hora, estado), un menú por actividad y «Agregar
+             * actividad». Debajo, recuentos de lugares, servicios y reservas.
+             * El componente solo muestra y avisa: la página decide qué hacer con cada
+             * evento (abrir un buscador, mover o quitar la actividad…).
+             */
+            "sami-itinerary": LocalJSX.SamiItinerary & JSXBase.HTMLAttributes<HTMLSamiItineraryElement>;
+            /**
              * Tablero kanban: columnas con recuento y total, tarjetas que se arrastran
              * entre columnas (ratón o táctil) y movimiento con teclado desde el asa de
              * cada tarjeta: Espacio levanta, ↑/↓ cambian el orden, ←/→ cambian de
@@ -11291,7 +13729,25 @@ declare module "@stencil/core" {
              */
             "sami-list-group": LocalJSX.SamiListGroup & JSXBase.HTMLAttributes<HTMLSamiListGroupElement>;
             "sami-list-item": LocalJSX.SamiListItem & JSXBase.HTMLAttributes<HTMLSamiListItemElement>;
+            /**
+             * Tarjeta de resultado para catálogos de reservas: tours, alojamientos,
+             * alquileres, inmuebles, autos… Foto o carrusel de fotos, favorito,
+             * insignia, categoría, título enlazado, valoración, características, precio
+             * («Desde S/ 420 por persona», precio anterior tachado) y acciones.
+             * - `layout="horizontal"` pone la foto a la izquierda (listas con mapa); en
+             *   anchos pequeños vuelve a vertical sola.
+             * - Toda la tarjeta lleva al `href` del título; los botones de dentro siguen
+             *   funcionando por separado.
+             */
+            "sami-listing-card": LocalJSX.SamiListingCard & JSXBase.HTMLAttributes<HTMLSamiListingCardElement>;
             "sami-loader": LocalJSX.SamiLoader & JSXBase.HTMLAttributes<HTMLSamiLoaderElement>;
+            /**
+             * Selector de país, idioma y moneda en un solo botón («🇵🇪 ES · PEN»), como en
+             * la cabecera de los sitios de viajes. Abre un panel con las tres listas; cada
+             * cambio se aplica al momento y emite `samiChange`.
+             * Las secciones sin opciones no se muestran.
+             */
+            "sami-locale-picker": LocalJSX.SamiLocalePicker & JSXBase.HTMLAttributes<HTMLSamiLocalePickerElement>;
             "sami-main": LocalJSX.SamiMain & JSXBase.HTMLAttributes<HTMLSamiMainElement>;
             /**
              * Mapa de teselas (OpenStreetMap por defecto) con marcadores, ficha al
@@ -11401,6 +13857,13 @@ declare module "@stencil/core" {
              */
             "sami-preview-frame": LocalJSX.SamiPreviewFrame & JSXBase.HTMLAttributes<HTMLSamiPreviewFrameElement>;
             /**
+             * Desglose de precio: líneas (precio × noches, tasas, descuentos, comisiones)
+             * y total. Para la columna de reserva, el resumen del pago o el detalle de
+             * cómo se reparte un cobro (adelanto, saldo pendiente…).
+             * El total se calcula sumando las líneas que no son `info` (o se fija con `total`).
+             */
+            "sami-price-breakdown": LocalJSX.SamiPriceBreakdown & JSXBase.HTMLAttributes<HTMLSamiPriceBreakdownElement>;
+            /**
              * Medidor: el relleno lleva la severidad y la pista es un paso más claro
              * de la misma rampa, así el estado se lee en toda la barra.
              */
@@ -11425,6 +13888,17 @@ declare module "@stencil/core" {
              */
             "sami-range": LocalJSX.SamiRange & JSXBase.HTMLAttributes<HTMLSamiRangeElement>;
             /**
+             * Calendario de rango en línea (uno o dos meses): ida y vuelta, entrada y
+             * salida. Para buscadores de viajes, reservas y alquileres.
+             * - `prices` muestra un importe bajo cada día (calendario de tarifas) y marca el más barato.
+             * - `flexible-options` añade los chips «Fechas exactas», «± 1 día»…
+             * - `mode="single"` elige una sola fecha (solo ida).
+             * - `min-nights` / `max-nights` limitan la estancia.
+             * Teclado: flechas por días, Re Pág / Av Pág por meses, Inicio / Fin de semana,
+             * Intro o Espacio para elegir.
+             */
+            "sami-range-calendar": LocalJSX.SamiRangeCalendar & JSXBase.HTMLAttributes<HTMLSamiRangeCalendarElement>;
+            /**
              * Valoración con estrellas.
              * - Editable: grupo de radios nativos (flechas para cambiar, como cualquier
              *   radio). Pulsar la estrella elegida, o Supr/Retroceso, la quita (`clearable`).
@@ -11435,11 +13909,23 @@ declare module "@stencil/core" {
              */
             "sami-rating": LocalJSX.SamiRating & JSXBase.HTMLAttributes<HTMLSamiRatingElement>;
             /**
+             * Resumen de reseñas: la media grande, cuántas hay, el reparto por
+             * estrellas (barras 5 → 1) y la media de cada aspecto (limpieza, ubicación,
+             * relación calidad-precio…). Cada barra tiene su texto para lectores de pantalla.
+             */
+            "sami-rating-breakdown": LocalJSX.SamiRatingBreakdown & JSXBase.HTMLAttributes<HTMLSamiRatingBreakdownElement>;
+            /**
              * Tarjeta de informe guardado: título enlazado (toda la tarjeta es clicable),
              * vista previa del gráfico, cifra principal, programación y menú de acciones.
              * Vista `card` (cuadrícula) o `list` (fila).
              */
             "sami-report-card": LocalJSX.SamiReportCard & JSXBase.HTMLAttributes<HTMLSamiReportCardElement>;
+            /**
+             * Nota de reseñas: una cifra destacada (sobre 10 o sobre 5) con su valoración
+             * en palabras y el número de comentarios. «9,1 · Fantástico · 1.284 comentarios».
+             * La palabra sale sola según la nota (o se fija con `text`).
+             */
+            "sami-review-score": LocalJSX.SamiReviewScore & JSXBase.HTMLAttributes<HTMLSamiReviewScoreElement>;
             /**
              * Editor de texto enriquecido ligero: negrita, cursiva, subrayado, tachado,
              * título, listas, cita y enlaces. El valor es HTML saneado (solo etiquetas
@@ -11457,6 +13943,25 @@ declare module "@stencil/core" {
              * movimiento reducido), foco en el título y hash en la URL.
              */
             "sami-scrollspy": LocalJSX.SamiScrollspy & JSXBase.HTMLAttributes<HTMLSamiScrollspyElement>;
+            /**
+             * Buscador de varios campos en una sola barra (destino · fechas · viajeros ·
+             * servicio + «Buscar»), como el de los sitios de viajes, reservas o
+             * inmobiliarias. Cada segmento es un `sami-search-field`.
+             * - Solo un segmento abierto a la vez; el activo se resalta.
+             * - Al elegir un destino o completar las fechas pasa solo al siguiente segmento.
+             * - En pantallas estrechas los segmentos se apilan.
+             * - Enviar (botón o Intro) emite `samiSearch` con `{ name: valor }` de cada segmento.
+             */
+            "sami-search-bar": LocalJSX.SamiSearchBar & JSXBase.HTMLAttributes<HTMLSamiSearchBarElement>;
+            /**
+             * Segmento de `sami-search-bar`: una etiqueta arriba («Destino») y el valor
+             * debajo («Cusco»).
+             * - `type="text"`: campo de texto con sugerencias (combobox).
+             * - `type="panel"`: botón que abre un panel con lo que pongas dentro
+             *   (`sami-range-calendar`, `sami-guest-picker`, una lista…). Si dentro hay
+             *   uno de esos dos, el resumen del valor se actualiza solo.
+             */
+            "sami-search-field": LocalJSX.SamiSearchField & JSXBase.HTMLAttributes<HTMLSamiSearchFieldElement>;
             /**
              * Control segmentado (radiogroup): rangos de fecha, vistas, frecuencias.
              * Teclado: flechas mueven y seleccionan, Home/End van a los extremos.
@@ -11587,6 +14092,17 @@ declare module "@stencil/core" {
              * la paleta de comandos (⌘K / Ctrl K) y acciones a la derecha.
              */
             "sami-topbar": LocalJSX.SamiTopbar & JSXBase.HTMLAttributes<HTMLSamiTopbarElement>;
+            /**
+             * Recorrido guiado o anuncio de novedad: un globo que señala un elemento de la
+             * página, con imagen opcional, título, texto y botones para avanzar.
+             * - Un solo paso = anuncio («Nuevo: …» con «Ahora no» y «Abrir»).
+             * - Varios pasos = recorrido con «Anterior», «Siguiente», contador y puntos.
+             * - `spotlight` oscurece la página y deja a la vista el elemento señalado.
+             * - Con `storage-key` recuerda que ya se vio y `auto-start` no lo repite.
+             * Teclado: el foco pasa al globo; flechas izquierda/derecha cambian de paso y
+             * Esc lo cierra. Al cerrar, el foco vuelve a donde estaba.
+             */
+            "sami-tour": LocalJSX.SamiTour & JSXBase.HTMLAttributes<HTMLSamiTourElement>;
             /**
              * Lista de transferencia: dos listas y flechas para pasar elementos de una a otra
              * (permisos de un rol, miembros de un equipo, columnas visibles de un informe).
