@@ -267,17 +267,27 @@ export class Tour {
       }
     }
     // Se coloca ahora y otra vez cuando termina el scroll suave o se renderizan las imágenes
-    requestAnimationFrame(() => {
-      this.position();
-      if (focus) this.focusPanel();
-    });
+    if (focus) this.pendingFocus = true;
+    requestAnimationFrame(() => this.position());
     setTimeout(() => this.position(), 350);
   }
 
-  private focusPanel() {
-    if (!this.panel) return;
+  private pendingFocus = false;
+
+  componentDidRender() {
+    if (this.pendingFocus && this.open && this.panel) {
+      this.pendingFocus = false;
+      this.focusPanel(0);
+    }
+  }
+
+  /** Enfoca el botón principal; espera unos fotogramas a que sami-button pinte su <button>. */
+  private focusPanel(tries: number) {
+    if (!this.open || !this.panel) return;
     const primary = this.panel.querySelector<HTMLElement>('.sami-tour__primary button, .sami-tour__primary a');
-    (primary || this.panel).focus({ preventScroll: true });
+    if (primary) primary.focus({ preventScroll: true });
+    else if (tries < 10) setTimeout(() => this.focusPanel(tries + 1), 30);
+    else this.panel.focus({ preventScroll: true });
   }
 
   private position() {

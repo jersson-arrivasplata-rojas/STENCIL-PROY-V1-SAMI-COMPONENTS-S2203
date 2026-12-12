@@ -4409,7 +4409,7 @@ export namespace Components {
          */
         "open": boolean;
         /**
-          * Ancho del panel.
+          * Ancho del panel (`auto`: el del contenido; para calendarios usa un ancho fijo, p. ej. `720px`).
          */
         "panelWidth": string;
         /**
@@ -11990,7 +11990,7 @@ declare namespace LocalJSX {
          */
         "open"?: boolean;
         /**
-          * Ancho del panel.
+          * Ancho del panel (`auto`: el del contenido; para calendarios usa un ancho fijo, p. ej. `720px`).
          */
         "panelWidth"?: string;
         /**

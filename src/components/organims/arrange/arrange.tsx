@@ -143,7 +143,7 @@ export class Arrange {
 
   private items(container: HTMLElement = this.host): HTMLElement[] {
     return Array.from(container.children).filter(
-      el => el instanceof HTMLElement && !el.hasAttribute('slot') && el.tagName !== 'SCRIPT' && el.tagName !== 'TEMPLATE',
+      el => el.nodeType === 1 && !el.hasAttribute('slot') && el.tagName !== 'SCRIPT' && el.tagName !== 'TEMPLATE',
     ) as HTMLElement[];
   }
 
@@ -304,7 +304,7 @@ export class Arrange {
 
   /* ------------------------------------------------------------- puntero */
 
-  @Listen('pointerdown')
+  @Listen('pointerdown', { passive: false })
   onPointerDown(ev: PointerEvent) {
     if (!this.editing) return;
     const item = this.itemFrom(ev.target as HTMLElement);

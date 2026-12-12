@@ -100,15 +100,16 @@
 
         <nav class="g-toc" aria-label="Categorías de componentes">
       <ul>
-        <li><a href="#cat-fundamentos">Fundamentos <span class="g-toc__n">5</span></a></li>
+        <li><a href="#cat-fundamentos">Fundamentos <span class="g-toc__n">6</span></a></li>
         <li><a href="#cat-formularios">Formularios <span class="g-toc__n">6</span></a></li>
         <li><a href="#cat-navegacion">Navegación <span class="g-toc__n">6</span></a></li>
-        <li><a href="#cat-avisos">Avisos y capas <span class="g-toc__n">3</span></a></li>
+        <li><a href="#cat-avisos">Avisos y capas <span class="g-toc__n">6</span></a></li>
         <li><a href="#cat-datos">Datos y listas <span class="g-toc__n">7</span></a></li>
         <li><a href="#cat-contenido">Contenido y medios <span class="g-toc__n">7</span></a></li>
         <li><a href="#cat-documentos">Documentos y exportación <span class="g-toc__n">3</span></a></li>
         <li><a href="#cat-trabajo">Trabajo en equipo <span class="g-toc__n">3</span></a></li>
         <li><a href="#cat-pantallas">Pantallas y comercio <span class="g-toc__n">5</span></a></li>
+        <li><a href="#cat-viajes">Viajes y reservas <span class="g-toc__n">9</span></a></li>
       </ul>
     </nav>
 
@@ -119,6 +120,25 @@
           <p class="g-cat__desc">Rejilla, tipografía, variantes y piezas pequeñas.</p>
         </header>
         <div class="g-grid">
+      <section class="g-card g-card--wide" aria-labelledby="h-arrange">
+          <h3 class="g-card__title" id="h-arrange">Área ordenable</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Cualquier bloque dentro de <code>sami-arrange</code> se mueve arrastrándolo (o con Espacio y flechas) en modo edición. Fuera de él, queda fijo. Prueba a pasar bloques de una fila a otra.</p>
+          <div class="g-row sami-mb-3"><sami-switch id="g-arr-edit" label="Modo edición" checked></sami-switch><sami-button id="g-arr-reset" size="sm" variant="ghost" icon="rotate-ccw" label="Restablecer"></sami-button></div>
+          <div class="g-stack">
+            <sami-arrange id="g-arr-a" group="galeria" layout="row" editing label="Fila superior">
+              <sami-badge data-arrange-id="b1" tone="accent">Menú</sami-badge>
+              <sami-badge data-arrange-id="b2" tone="success">Buscador</sami-badge>
+              <sami-badge data-arrange-id="b3" tone="warning" data-arrange-lock>Marca (fija)</sami-badge>
+            </sami-arrange>
+            <sami-arrange id="g-arr-b" group="galeria" layout="grid" min-column="200px" editing label="Cuerpo">
+              <div class="sami-panel" data-arrange-id="p1"><strong>Ventas</strong><p class="sami-small sami-text-muted sami-m-0">S/ 48 210</p></div>
+              <div class="sami-panel" data-arrange-id="p2"><strong>Pedidos</strong><p class="sami-small sami-text-muted sami-m-0">1 284</p></div>
+              <div class="sami-panel" data-arrange-id="p3"><strong>Clientes</strong><p class="sami-small sami-text-muted sami-m-0">326</p></div>
+              <div class="sami-panel" data-arrange-id="p4"><strong>Tickets</strong><p class="sami-small sami-text-muted sami-m-0">16 abiertos</p></div>
+            </sami-arrange>
+          </div>
+        </section>
+
       <section class="g-card g-card--wide" aria-labelledby="h-layout">
           <h3 class="g-card__title" id="h-layout">Rejilla, tipografía y utilidades</h3>
           <div class="sami-vstack sami-gap-6">
@@ -604,9 +624,45 @@
       <section class="g-cat" id="cat-avisos" aria-labelledby="cat-avisos-h">
         <header class="g-cat__head">
           <h2 class="g-cat__title" id="cat-avisos-h">Avisos y capas</h2>
-          <p class="g-cat__desc">Mensajes, modales, paneles y tooltips.</p>
+          <p class="g-cat__desc">Mensajes, banners, alertas modales, paneles, tooltips y recorridos guiados.</p>
         </header>
         <div class="g-grid">
+      <section class="g-card g-card--wide" aria-labelledby="h-banner">
+          <h3 class="g-card__title" id="h-banner">Banners</h3>
+          <div class="g-stack">
+            <sami-banner tone="info" heading="Mantenimiento programado" message="El domingo de 02:00 a 04:00 algunas funciones no estarán disponibles." action-label="Ver detalle" dismissible></sami-banner>
+            <sami-banner tone="success" message="Pago recibido. Tu suscripción quedó renovada." dismissible></sami-banner>
+            <sami-banner tone="warning" heading="Tu certificado vence en 5 días" message="Renuévalo para seguir emitiendo comprobantes." action-label="Renovar"></sami-banner>
+            <sami-banner tone="danger" variant="solid" message="No se pudo sincronizar. Reintentaremos en 1 minuto." dismissible></sami-banner>
+            <sami-banner tone="accent" variant="solid" icon="sparkles" heading="Nuevo" message="Arma tu viaje día a día con Mi viaje." action-label="Probar"></sami-banner>
+          </div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-adlg">
+          <h3 class="g-card__title" id="h-adlg">Alertas modales</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Icono grande por tono; <code>show()</code> devuelve una promesa con la respuesta.</p>
+          <div class="g-row">
+            <sami-button id="g-ad-ok" icon="check" label="Éxito"></sami-button>
+            <sami-button id="g-ad-ask" icon="help-circle" label="Pregunta"></sami-button>
+            <sami-button id="g-ad-del" variant="danger" icon="trash" label="Eliminar"></sami-button>
+          </div>
+          <p id="g-ad-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+          <sami-alert-dialog id="g-ad-ok-d" tone="success" heading="Pedido enviado" message="Te avisaremos cuando salga del almacén." auto-close="4000"></sami-alert-dialog>
+          <sami-alert-dialog id="g-ad-ask-d" tone="question" heading="¿Enviar la factura al cliente?" message="Se enviará F001-00004821 por correo." confirm-label="Enviar" cancel-label="No enviar"></sami-alert-dialog>
+          <sami-alert-dialog id="g-ad-del-d" tone="danger" heading="¿Eliminar el proyecto?" message="Se borrarán 48 tareas. No se puede deshacer." confirm-label="Eliminar" cancel-label="Cancelar" confirm-text="ELIMINAR"></sami-alert-dialog>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-tour">
+          <h3 class="g-card__title" id="h-tour">Anuncios y recorridos</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Popover navegable con flecha, imagen y acciones (← → y Esc).</p>
+          <div class="g-row">
+            <sami-button id="g-tour-new" icon="sparkles" label="Mi viaje"></sami-button>
+            <sami-button id="g-tour-steps" variant="ghost" icon="compass" label="Recorrido de 3 pasos"></sami-button>
+          </div>
+          <sami-tour id="g-tour-a"></sami-tour>
+          <sami-tour id="g-tour-b" variant="surface" spotlight></sami-tour>
+        </section>
+
       <section class="g-card" aria-labelledby="h-alerts">
           <h3 class="g-card__title" id="h-alerts">Avisos</h3>
           <div class="g-stack">
@@ -1145,6 +1201,88 @@
         </section>
         </div>
       </section>
+
+      <section class="g-cat" id="cat-viajes" aria-labelledby="cat-viajes-h">
+        <header class="g-cat__head">
+          <h2 class="g-cat__title" id="cat-viajes-h">Viajes y reservas</h2>
+          <p class="g-cat__desc">Buscador por segmentos, calendario de tarifas, viajeros, filtros, fichas de alojamiento y servicios, reseñas, precio e itinerario.</p>
+        </header>
+        <div class="g-grid">
+      <section class="g-card g-card--wide" aria-labelledby="h-sbar">
+          <h3 class="g-card__title" id="h-sbar">Buscador por segmentos</h3>
+          <sami-search-bar id="g-sbar" size="md" label="Buscar viajes">
+            <sami-search-field name="destino" label="Destino" icon="map-pin" type="text" placeholder="¿A dónde vas?" id="g-sbar-dest"></sami-search-field>
+            <sami-search-field name="fechas" label="Fechas" icon="calendar" placeholder="Agrega fechas" panel-width="720px"><sami-range-calendar months="2" flexible-options="1,3,7" label="Fechas del viaje"></sami-range-calendar></sami-search-field>
+            <sami-search-field name="viajeros" label="Viajeros" icon="users" placeholder="¿Cuántos?" panel-width="340px"><sami-guest-picker></sami-guest-picker></sami-search-field>
+          </sami-search-bar>
+          <p id="g-sbar-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-rcal">
+          <h3 class="g-card__title" id="h-rcal">Calendario de rango con tarifas</h3>
+          <sami-range-calendar id="g-rcal" months="2" currency="PEN" min-nights="2" label="Calendario de tarifas"></sami-range-calendar>
+          <p id="g-rcal-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-filters">
+          <h3 class="g-card__title" id="h-filters">Filtros en pastillas y facetas</h3>
+          <div class="g-row">
+            <sami-filter-pill id="g-fp-price" label="Precio" icon="wallet" actions panel-width="320px"><sami-range id="g-fp-range" label="Rango de precio" dual min="0" max="500" step="10" value="[0, 500]" value-format="currency" currency="PEN"></sami-range></sami-filter-pill>
+            <sami-filter-pill id="g-fp-type" label="Tipo" icon="layout-grid" actions><sami-facet id="g-facet-in" heading="Tipo" collapsible="false"></sami-facet></sami-filter-pill>
+            <sami-filter-pill id="g-fp-free" label="Cancelación gratis" icon="calendar-check" toggle></sami-filter-pill>
+          </div>
+          <div class="sami-mt-4" style="max-width: 320px"><sami-facet id="g-facet" heading="Servicios" icon="check" limit="4"></sami-facet></div>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-lcard">
+          <h3 class="g-card__title" id="h-lcard">Fichas de alojamiento y servicios</h3>
+          <div class="g-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr))">
+            <sami-listing-card id="g-lc-1" heading="Hostal Sol de Piedra" href="#h-lcard" eyebrow="Servicio reservable" eyebrow-icon="bed" location="Cusco, Perú" badge="Reservable" badge-icon="calendar-check" image-tag="Alojamiento" rating="4.8" reviews="312" price="180" price-from price-unit="por noche" price-note="Importe ilustrativo" currency="PEN"></sami-listing-card>
+            <sami-listing-card id="g-lc-2" heading="Tour Valle Escondido" href="#h-lcard" eyebrow="Servicio reservable" eyebrow-icon="compass" location="Cusco, Perú" badge="Reservable" image-tag="Tours" rating="4.9" reviews="864" price="420" old-price="480" price-unit="por persona" currency="PEN" favorite></sami-listing-card>
+            <sami-listing-card id="g-lc-3" heading="Mirador del Lago" href="#h-lcard" eyebrow="Lugar para visitar" eyebrow-icon="tree-pine" location="Puno, Perú" badge="Informativo" badge-tone="surface" badge-icon="info" rating="4.7" reviews="420" price-text="Visita libre"></sami-listing-card>
+          </div>
+          <div class="sami-mt-4"><sami-listing-card id="g-lc-4" layout="horizontal" heading="Casa Bahía Serena" href="#h-lcard" eyebrow="Servicio reservable" eyebrow-icon="bed" location="Paracas, Perú" badge="Reservable" image-tag="Alojamiento" rating="4.5" reviews="76" price="260" price-from price-unit="por noche" currency="PEN">
+            <div slot="actions" class="g-row"><sami-button size="sm" variant="ghost" icon="plus" label="Mi viaje"></sami-button><sami-button size="sm" variant="primary" label="Reservar"></sami-button></div>
+          </sami-listing-card></div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-score">
+          <h3 class="g-card__title" id="h-score">Reseñas</h3>
+          <div class="g-row sami-mb-4" style="align-items: center">
+            <sami-review-score score="9.6" scale="10" reviews="312"></sami-review-score>
+            <sami-review-score score="8.2" scale="10" reviews="1240" layout="stacked"></sami-review-score>
+            <sami-review-score score="4.7" scale="5" size="sm"></sami-review-score>
+            <sami-favorite-button label="Guardar en favoritos" show-label></sami-favorite-button>
+          </div>
+          <sami-rating-breakdown average="4.8" distribution="[243, 47, 12, 6, 4]" id="g-rbd"></sami-rating-breakdown>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-price">
+          <h3 class="g-card__title" id="h-price">Precio y viajeros</h3>
+          <sami-price-breakdown id="g-pbd" currency="PEN" heading="Detalle del precio"></sami-price-breakdown>
+          <div class="sami-mt-4"><sami-guest-picker id="g-guests" note="Las mascotas de asistencia no cuentan como huéspedes."></sami-guest-picker></div>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-catnav">
+          <h3 class="g-card__title" id="h-catnav">Categorías, región y moneda</h3>
+          <div class="g-row sami-mb-4"><sami-locale-picker id="g-locale"></sami-locale-picker><sami-locale-picker id="g-locale-c" compact></sami-locale-picker></div>
+          <sami-category-nav id="g-catnav" label="Categorías"></sami-category-nav>
+          <div class="sami-mt-4"><sami-category-nav id="g-catnav-tabs" variant="tabs" deselectable label="Categorías en pestañas"></sami-category-nav></div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-amen">
+          <h3 class="g-card__title" id="h-amen">Servicios del alojamiento</h3>
+          <sami-amenities id="g-amen" limit="6"></sami-amenities>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-itin">
+          <h3 class="g-card__title" id="h-itin">Itinerario</h3>
+          <sami-itinerary id="g-itin" heading="Mi itinerario" dates="14 – 16 ene 2027"></sami-itinerary>
+        </section>
+
+        </div>
+      </section>
+
     </div>
   </main>
 
@@ -1619,6 +1757,83 @@
       fmt.value = 'a4';
       fmt.addEventListener('samiChange', function (e) { inv.format = e.detail; });
       $('#g-inv-void').addEventListener('samiChange', function (e) { inv.status = e.detail ? 'void' : ''; });
+
+      // ---- Área ordenable
+      var arrs = ['#g-arr-a', '#g-arr-b'].map(function (x) { return $(x); });
+      $('#g-arr-edit').addEventListener('samiChange', function (e) { var on = e.target.checked; arrs.forEach(function (a) { a.editing = on; }); });
+      $('#g-arr-reset').addEventListener('click', function () { arrs.forEach(function (a) { a.reset(); }); });
+
+      // ---- Alertas modales
+      [['#g-ad-ok', 'Éxito'], ['#g-ad-ask', 'Pregunta'], ['#g-ad-del', 'Eliminar']].forEach(function (x) {
+        $(x[0]).addEventListener('click', function () {
+          $(x[0] + '-d').show().then(function (ok) { $('#g-ad-out').textContent = x[1] + ': ' + (ok ? 'confirmó' : 'canceló'); });
+        });
+      });
+
+      // ---- Recorridos
+      $('#g-tour-a').steps = [{ target: '#g-tour-new', title: 'Presentamos Mi viaje', text: 'Guarda lugares y servicios, ordénalos por día y paga como prefieras.', image: 'img/viajes/kayak.svg', imageAlt: '', actionLabel: 'Abrir' }];
+      $('#g-tour-b').steps = [
+        { target: '#h-banner', title: 'Banners', text: 'Avisos de página en seis tonos.' },
+        { target: '#h-adlg', title: 'Alertas modales', text: 'Para confirmar o avisar de algo importante.' },
+        { title: 'Listo', text: 'Sin destino, el popover aparece centrado.' }
+      ];
+      $('#g-tour-new').addEventListener('click', function () { $('#g-tour-a').start(); });
+      $('#g-tour-steps').addEventListener('click', function () { $('#g-tour-b').start(); });
+
+      // ---- Viajes
+      $('#g-sbar-dest').suggestions = ['Cusco', 'Arequipa', 'Paracas', 'Puno', 'Iquitos'].map(function (d) { return { value: d, label: d, description: 'Perú', icon: 'map-pin' }; });
+      $('#g-sbar').addEventListener('samiSearch', function (e) { $('#g-sbar-out').textContent = 'Buscar: ' + [e.detail.destinoText, e.detail.fechasText, e.detail.viajerosText].filter(Boolean).join(' · '); });
+      var fares = {};
+      var t0 = new Date();
+      for (var k = 0; k < 70; k++) {
+        var dd = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + k);
+        var key = dd.getFullYear() + '-' + ('0' + (dd.getMonth() + 1)).slice(-2) + '-' + ('0' + dd.getDate()).slice(-2);
+        fares[key] = Math.round(180 * (dd.getDay() === 5 || dd.getDay() === 6 ? 1.25 : 1) * (1 + 0.12 * Math.sin(k / 4)));
+      }
+      $('#g-rcal').prices = fares;
+      $('#g-rcal').addEventListener('samiChange', function (e) { $('#g-rcal-out').textContent = e.detail.end ? (e.detail.nights + ' noches: ' + e.detail.start + ' → ' + e.detail.end) : (e.detail.start ? 'Llegada: ' + e.detail.start : ''); });
+      var facetOpts = [{ value: 'hotel', label: 'Hotel', count: 42 }, { value: 'hostal', label: 'Hostal', count: 31 }, { value: 'casa', label: 'Casa entera', count: 18 }, { value: 'lodge', label: 'Lodge', count: 9 }];
+      $('#g-facet-in').options = facetOpts;
+      $('#g-facet').options = [{ value: 'wifi', label: 'Wifi', count: 88 }, { value: 'desayuno', label: 'Desayuno', count: 61 }, { value: 'parking', label: 'Estacionamiento', count: 40 }, { value: 'piscina', label: 'Piscina', count: 12 }, { value: 'mascotas', label: 'Mascotas', count: 7 }, { value: 'gimnasio', label: 'Gimnasio', count: 3 }];
+      $('#g-fp-price').addEventListener('samiApply', function () {
+        var v = $('#g-fp-range').value; v = typeof v === 'string' ? JSON.parse(v) : v;
+        var pill = $('#g-fp-price'); pill.active = v[0] > 0 || v[1] < 500; pill.summary = pill.active ? 'S/ ' + v[0] + ' – S/ ' + v[1] : '';
+      });
+      $('#g-fp-price').addEventListener('samiClear', function () { $('#g-fp-range').value = [0, 500]; $('#g-fp-price').active = false; $('#g-fp-price').summary = ''; });
+      $('#g-fp-type').addEventListener('samiApply', function () { var n = [].concat($('#g-facet-in').value || []).length; $('#g-fp-type').count = n; $('#g-fp-type').active = n > 0; });
+      $('#g-fp-type').addEventListener('samiClear', function () { $('#g-facet-in').clear(); $('#g-fp-type').count = 0; $('#g-fp-type').active = false; });
+      var lcImgs = { 'g-lc-1': ['habitacion', 'ruinas', 'comida'], 'g-lc-2': ['ruinas', 'montana'], 'g-lc-3': ['lago'], 'g-lc-4': ['playa', 'habitacion', 'desierto'] };
+      Object.keys(lcImgs).forEach(function (id) { $('#' + id).images = lcImgs[id].map(function (n, i) { return { src: 'img/viajes/' + n + '.svg', alt: 'Foto ' + (i + 1) }; }); });
+      $('#g-lc-1').meta = [{ icon: 'users', label: '2 huéspedes' }, { icon: 'wifi', label: 'Wifi' }];
+      $('#g-lc-1').tags = ['Cancelación gratis'];
+      $('#g-rbd').categories = [{ label: 'Limpieza', value: 4.9, icon: 'sparkles' }, { label: 'Ubicación', value: 4.7, icon: 'map-pin' }, { label: 'Comunicación', value: 5, icon: 'message-square' }, { label: 'Calidad-precio', value: 4.6, icon: 'tag' }];
+      $('#g-pbd').lines = [
+        { label: 'S/ 180 × 3 noches', amount: 540 },
+        { label: 'Descuento por 3 noches o más', amount: -43, tone: 'discount', icon: 'tag' },
+        { label: 'Tarifa de servicio', amount: 32, hint: 'Ayuda a operar la plataforma' }
+      ];
+      $('#g-pbd').total = 529;
+      $('#g-guests').rows = [
+        { key: 'adults', label: 'Adultos', description: '13 años o más', min: 1, max: 8, one: 'adulto', other: 'adultos' },
+        { key: 'children', label: 'Niños', description: 'De 2 a 12 años', min: 0, max: 6, one: 'niño', other: 'niños' },
+        { key: 'pets', label: 'Mascotas', description: '¿Traerás a un animal de servicio?', min: 0, max: 2, one: 'mascota', other: 'mascotas' }
+      ];
+      $('#g-guests').value = { adults: 2 };
+      var loc = { countries: [{ value: 'PE', label: 'Perú', hint: 'PE' }, { value: 'CL', label: 'Chile', hint: 'CL' }, { value: 'MX', label: 'México', hint: 'MX' }], languages: [{ value: 'es', label: 'Español' }, { value: 'en', label: 'English' }], currencies: [{ value: 'PEN', label: 'Sol peruano', hint: 'S/' }, { value: 'USD', label: 'Dólar', hint: 'US$' }] };
+      ['#g-locale', '#g-locale-c'].forEach(function (x) { var el = $(x); el.countries = loc.countries; el.languages = loc.languages; el.currencies = loc.currencies; el.value = { country: 'PE', language: 'es', currency: 'PEN' }; });
+      var cats = [{ value: 'alojamiento', label: 'Alojamiento', icon: 'bed' }, { value: 'tours', label: 'Tours', icon: 'compass' }, { value: 'gastronomia', label: 'Gastronomía', icon: 'utensils' }, { value: 'aventura', label: 'Aventura', icon: 'mountain' }, { value: 'playas', label: 'Playas', icon: 'waves' }, { value: 'cultura', label: 'Cultura', icon: 'landmark' }, { value: 'naturaleza', label: 'Naturaleza', icon: 'tree-pine' }, { value: 'transporte', label: 'Transporte', icon: 'bus' }];
+      $('#g-catnav').items = cats;
+      $('#g-catnav-tabs').items = cats;
+      $('#g-amen').items = [
+        { label: 'Wifi', icon: 'wifi', group: 'Conectividad' }, { label: 'Desayuno incluido', icon: 'coffee', group: 'Comidas' }, { label: 'Cocina', icon: 'utensils', group: 'Comidas' },
+        { label: 'Estacionamiento gratuito', icon: 'square-parking', group: 'Servicios' }, { label: 'Agua caliente', icon: 'bath', group: 'Baño' }, { label: 'Televisor', icon: 'tv', group: 'Entretenimiento' },
+        { label: 'Calefacción', icon: 'flame', group: 'Clima' }, { label: 'Aire acondicionado', icon: 'snowflake', available: false }, { label: 'Se admiten mascotas', icon: 'paw-print', available: false }
+      ];
+      $('#g-itin').days = [
+        { title: 'Llegada a Cusco', date: '2027-01-14', items: [{ id: 'h', title: 'Hostal Sol de Piedra', image: 'img/viajes/habitacion.svg', time: '14:00', meta: '3 noches', kind: 'booking', status: 'confirmed' }] },
+        { title: 'Valle y terrazas', date: '2027-01-15', items: [{ id: 't', title: 'Tour Valle Escondido', image: 'img/viajes/ruinas.svg', time: '07:30', kind: 'service', status: 'pending' }, { id: 'p', title: 'Terrazas de piedra', image: 'img/viajes/montana.svg', kind: 'place' }] },
+        { title: 'Día libre', date: '2027-01-16', items: [] }
+      ];
 
       $('#lightbox').images = [
         { src: 'img/oficina.svg', alt: 'Oficina', caption: 'Sede central, piso 4' },

@@ -8,6 +8,12 @@
 import { esc, j, ok, info, fail, header, panel, cols, labeled, $in } from '../kit.js';
 
 const IMG = n => `demo/img/viajes/${n}.svg`;
+/** Valor de un sami-range doble (puede llegar como array o como texto JSON). */
+const rangeOf = el => {
+  const v = el.value;
+  const a = typeof v === 'string' ? JSON.parse(v || '[]') : [].concat(v);
+  return [Number(a[0]) || 0, Number(a[1] != null ? a[1] : 500)];
+};
 const pen = v => new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN', maximumFractionDigits: 0 }).format(v);
 
 /* ----------------------------------------------------------------- datos */
@@ -112,7 +118,7 @@ function wireCards(box, onTrip) {
 const searchBar = (id, o = {}) => `<sami-search-bar id="${id}" size="${o.size || 'lg'}" label="Buscar viajes"${o.submit ? ` submit-label="${esc(o.submit)}"` : ''}>
   <sami-search-field name="destino" label="Destino" icon="map-pin" type="text" placeholder="¿A dónde vas?" value="${esc(o.dest || '')}"
     suggestions="${j(DESTS.map(d => ({ value: d, label: d, description: 'Perú', icon: 'map-pin', group: 'Destinos' })).concat([{ value: 'Cerca de mí', label: 'Cerca de mí', description: 'Usa tu ubicación', icon: 'locate', group: 'Sugerencias' }]))}"></sami-search-field>
-  <sami-search-field name="fechas" label="Fechas" icon="calendar" placeholder="Agrega fechas" panel-width="auto">
+  <sami-search-field name="fechas" label="Fechas" icon="calendar" placeholder="Agrega fechas" panel-width="720px">
     <sami-range-calendar months="2" flexible-options="1,2,3,7" prices="${j(farePrices(180))}" label="Fechas del viaje"></sami-range-calendar>
   </sami-search-field>
   <sami-search-field name="viajeros" label="Viajeros" icon="users" placeholder="¿Cuántos?" panel-width="340px">
@@ -332,9 +338,9 @@ function resultados() {
         draw();
       });
       // Pastillas
-      $('#fp-price').addEventListener('samiApply', () => ((st.price = $('#fp-price-range').value.slice()), draw()));
+      $('#fp-price').addEventListener('samiApply', () => ((st.price = rangeOf($('#fp-price-range'))), draw()));
       $('#fp-price').addEventListener('samiClear', () => (($('#fp-price-range').value = [0, 500]), (st.price = [0, 500]), draw()));
-      $('#fp-type').addEventListener('samiApply', () => ((st.types = $('#fp-type-f').value.slice ? [].concat($('#fp-type-f').value) : []), draw()));
+      $('#fp-type').addEventListener('samiApply', () => ((st.types = [].concat($('#fp-type-f').value || [])), draw()));
       $('#fp-type').addEventListener('samiClear', () => ($('#fp-type-f').clear(), (st.types = []), draw()));
       $('#fp-rating-c').addEventListener('samiChange', ev => {
         st.rating = ev.detail || '';
@@ -346,7 +352,7 @@ function resultados() {
       const adv = $('#vr-adv-d');
       $('#vr-adv').addEventListener('click', () => adv.show());
       $('#adv-apply').addEventListener('click', () => {
-        st.price = [].concat($('#adv-price').value);
+        st.price = rangeOf($('#adv-price'));
         st.types = [].concat($('#adv-cat').value || []);
         const c = [].concat($('#adv-city').value || []);
         st.dest = c.length === 1 ? c[0] : '';
@@ -459,7 +465,7 @@ function detalle() {
           ? `<aside class="sami-panel sami-sticky-top sami-vstack sami-gap-4" style="top: 80px" aria-label="Reserva">
             <div class="sami-hstack sami-items-baseline sami-gap-2"><span class="sami-fs-2xl sami-fw-bold">${pen(price)}</span><span class="sami-text-muted">${esc(l.unit)}</span></div>
             <sami-search-bar id="vd-book" size="md" label="Datos de la reserva" submit-label="Reservar">
-              <sami-search-field name="fechas" label="Fechas" icon="calendar" placeholder="Agrega fechas" anchor="bar" panel-width="auto"><sami-range-calendar months="1" min-nights="${l.unit === 'por noche' ? 2 : 1}" prices="${j(farePrices(price))}" label="Fechas de la reserva"></sami-range-calendar></sami-search-field>
+              <sami-search-field name="fechas" label="Fechas" icon="calendar" placeholder="Agrega fechas" anchor="bar" panel-width="360px"><sami-range-calendar months="1" min-nights="${l.unit === 'por noche' ? 2 : 1}" prices="${j(farePrices(price))}" label="Fechas de la reserva"></sami-range-calendar></sami-search-field>
               <sami-search-field name="viajeros" label="Viajeros" icon="users" value="2 adultos" anchor="bar" panel-width="320px"><sami-guest-picker value="${j({ adults: 2 })}" max-total="6"></sami-guest-picker></sami-search-field>
             </sami-search-bar>
             <sami-price-breakdown id="vd-price" currency="PEN" heading="Detalle del precio"></sami-price-breakdown>
@@ -585,6 +591,10 @@ function itinerario() {
     init(root) {
       const $ = s => $in(root, s);
       const trip = $('#vi-trip');
+      const table = $('#vi-book');
+      let bookings = BOOKINGS.map(r => ({ ...r }));
+      const setBookings = rows => ((bookings = rows), (table.rows = rows));
+      setBookings(bookings);
       const drawTrip = () => (trip.days = getTrip());
       drawTrip();
       trip.addEventListener('samiItemAction', ev => tripAction(ev.detail, drawTrip));
@@ -614,8 +624,7 @@ function itinerario() {
         d.show();
         setTimeout(() => {
           Object.assign(d, { tone: 'success', heading: mode === 'deposit' ? 'Adelanto recibido' : mode === 'onsite' ? 'Reserva confirmada' : 'Pago recibido', message: mode === 'deposit' ? 'La reserva queda en «Pago parcial». Te avisaremos antes de cobrar el saldo.' : 'La reserva pasó a «Confirmada». Te enviamos el comprobante por correo.', loading: false, persistent: false, autoClose: 5000 });
-          const t = $('#vi-book');
-          t.rows = t.rows.map(r => (r.id === 'R-20944' ? { ...r, state: mode === 'deposit' ? 'Pago parcial' : 'Confirmada' } : r));
+          setBookings(bookings.map(r => (r.id === 'R-20944' ? { ...r, state: mode === 'deposit' ? 'Pago parcial' : 'Confirmada' } : r)));
         }, 1600);
       });
       $('#vi-book').addEventListener('samiRowClick', async ev => {
@@ -624,8 +633,7 @@ function itinerario() {
         const d = $('#vi-cancel');
         d.heading = `¿Cancelar ${r.service}?`;
         if (await d.show()) {
-          const t = $('#vi-book');
-          t.rows = t.rows.map(x => (x.id === r.id ? { ...x, state: 'Reembolsada' } : x));
+          setBookings(bookings.map(x => (x.id === r.id ? { ...x, state: 'Reembolsada' } : x)));
           ok('Reserva cancelada', `${r.id} · reembolso de ${pen(r.total)} en 5 a 7 días`);
         }
       });

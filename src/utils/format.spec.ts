@@ -1,4 +1,4 @@
-import { formatDelta, formatValue, initials, parseJson, plural, relativeTime } from './format';
+import { formatDelta, formatValue, initials, moneyFormat, parseJson, plural, relativeTime } from './format';
 
 const strip = (s: string) => s.replace(/[\u00a0\u202f]/g, ' ');
 
@@ -66,5 +66,14 @@ describe('parseJson', () => {
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
     expect(parseJson('{oops', ['x'])).toEqual(['x']);
     warn.mockRestore();
+  });
+});
+
+describe('moneyFormat', () => {
+  it('usa el símbolo local de la moneda con el idioma de la interfaz', () => {
+    expect(moneyFormat('PEN', { maximumFractionDigits: 0 }, 'es').format(180).replace(/[\s\u00a0\u202f]/g, ' ')).toBe('S/ 180');
+  });
+  it('con un locale regional explícito lo respeta', () => {
+    expect(moneyFormat('USD', { maximumFractionDigits: 0 }, 'en-US').format(1200)).toBe('$1,200');
   });
 });

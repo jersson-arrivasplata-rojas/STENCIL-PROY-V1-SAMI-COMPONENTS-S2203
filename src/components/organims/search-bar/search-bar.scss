@@ -173,6 +173,7 @@ sami-search-bar[size="md"] .sami-sfield__main {
 
 .sami-sfield__panel {
   position: fixed;
+  min-width: min(280px, calc(100vw - 16px));
   top: -9999px;
   left: -9999px;
   z-index: var(--sami-z-popover);

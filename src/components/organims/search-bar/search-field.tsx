@@ -53,7 +53,7 @@ export class SearchField {
   /** Sugerencias para `type="text"` (array o JSON). */
   @Prop() suggestions: string | SearchSuggestion[] = [];
 
-  /** Ancho del panel. */
+  /** Ancho del panel (`auto`: el del contenido; para calendarios usa un ancho fijo, p. ej. `720px`). */
   @Prop() panelWidth: string = '360px';
 
   /** El panel se alinea con el campo (`field`) o con toda la barra (`bar`). */
@@ -321,7 +321,7 @@ export class SearchField {
           role={text ? undefined : 'dialog'}
           aria-label={text ? undefined : this.label}
           hidden={!this.open}
-          style={{ width: `min(${this.panelWidth}, calc(100vw - 16px))` }}
+          style={{ width: this.panelWidth === 'auto' ? 'auto' : `min(${this.panelWidth}, calc(100vw - 16px))`, maxWidth: 'calc(100vw - 16px)' }}
         >
           {text ? this.renderSuggestions() : <slot></slot>}
         </div>
