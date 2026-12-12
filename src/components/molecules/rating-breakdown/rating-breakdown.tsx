@@ -22,8 +22,11 @@ export class RatingBreakdown {
   /** Media general (se calcula del reparto si falta). */
   @Prop() average?: number;
 
-  /** Reparto: `{ "5": 820, "4": 120, "3": 30, "2": 8, "1": 4 }` (objeto o JSON). */
-  @Prop() distribution: string | Record<string, number> = {};
+  /**
+   * Reparto: `{ "5": 820, "4": 120, "3": 30, "2": 8, "1": 4 }` o, como lista,
+   * de 5 a 1 estrellas: `[820, 120, 30, 8, 4]` (objeto, array o JSON).
+   */
+  @Prop() distribution: string | Record<string, number> | number[] = {};
 
   /** Medias por aspecto (array o JSON). */
   @Prop() categories: string | RatingCategory[] = [];
@@ -35,7 +38,8 @@ export class RatingBreakdown {
   @Prop() heading?: string;
 
   render() {
-    const dist = parseJson<Record<string, number>>(this.distribution, {});
+    const raw = parseJson<Record<string, number> | number[]>(this.distribution, {});
+    const dist: Record<string, number> = Array.isArray(raw) ? Object.fromEntries(raw.slice(0, 5).map((n, i) => [String(5 - i), n])) : raw;
     const stars = [5, 4, 3, 2, 1];
     const total = stars.reduce((s, k) => s + (Number(dist[k]) || 0), 0);
     const avg = this.average != null ? Number(this.average) : total ? stars.reduce((s, k) => s + k * (Number(dist[k]) || 0), 0) / total : 0;

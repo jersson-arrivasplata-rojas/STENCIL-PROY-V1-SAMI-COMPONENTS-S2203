@@ -289,7 +289,8 @@ export namespace Components {
      * - Cada hijo directo es un elemento. Su id sale de `data-arrange-id` (o `id`).
      * - `data-arrange-label` le da un nombre para el lector de pantalla.
      * - `data-arrange-lock` lo deja fijo aunque el área esté en edición.
-     * - `data-arrange-span="2"` o `"full"` ocupa varias columnas en `layout="grid"`.
+     * - `data-arrange-span="2"`, `"3"` o `"full"` ocupa varias columnas en `layout="grid"`
+     *   (2 desde 560 px de ancho del área y 3 desde 840 px; en pantallas estrechas, una).
      * - Con `storage-key` el orden se guarda en el navegador y se restaura al volver.
      * - Con `group` se puede pasar elementos entre áreas del mismo grupo (p. ej.
      *   «arriba», «cuerpo» y «abajo»).
@@ -4110,9 +4111,9 @@ export namespace Components {
          */
         "categories": string | RatingCategory[];
         /**
-          * Reparto: `{ "5": 820, "4": 120, "3": 30, "2": 8, "1": 4 }` (objeto o JSON).
+          * Reparto: `{ "5": 820, "4": 120, "3": 30, "2": 8, "1": 4 }` o, como lista, de 5 a 1 estrellas: `[820, 120, 30, 8, 4]` (objeto, array o JSON).
          */
-        "distribution": string | Record<string, number>;
+        "distribution": string | Record<string, number> | number[];
         /**
           * Título (por defecto, «Reseñas»).
          */
@@ -5956,7 +5957,8 @@ declare global {
      * - Cada hijo directo es un elemento. Su id sale de `data-arrange-id` (o `id`).
      * - `data-arrange-label` le da un nombre para el lector de pantalla.
      * - `data-arrange-lock` lo deja fijo aunque el área esté en edición.
-     * - `data-arrange-span="2"` o `"full"` ocupa varias columnas en `layout="grid"`.
+     * - `data-arrange-span="2"`, `"3"` o `"full"` ocupa varias columnas en `layout="grid"`
+     *   (2 desde 560 px de ancho del área y 3 desde 840 px; en pantallas estrechas, una).
      * - Con `storage-key` el orden se guarda en el navegador y se restaura al volver.
      * - Con `group` se puede pasar elementos entre áreas del mismo grupo (p. ej.
      *   «arriba», «cuerpo» y «abajo»).
@@ -7718,7 +7720,8 @@ declare namespace LocalJSX {
      * - Cada hijo directo es un elemento. Su id sale de `data-arrange-id` (o `id`).
      * - `data-arrange-label` le da un nombre para el lector de pantalla.
      * - `data-arrange-lock` lo deja fijo aunque el área esté en edición.
-     * - `data-arrange-span="2"` o `"full"` ocupa varias columnas en `layout="grid"`.
+     * - `data-arrange-span="2"`, `"3"` o `"full"` ocupa varias columnas en `layout="grid"`
+     *   (2 desde 560 px de ancho del área y 3 desde 840 px; en pantallas estrechas, una).
      * - Con `storage-key` el orden se guarda en el navegador y se restaura al volver.
      * - Con `group` se puede pasar elementos entre áreas del mismo grupo (p. ej.
      *   «arriba», «cuerpo» y «abajo»).
@@ -11657,9 +11660,9 @@ declare namespace LocalJSX {
          */
         "categories"?: string | RatingCategory[];
         /**
-          * Reparto: `{ "5": 820, "4": 120, "3": 30, "2": 8, "1": 4 }` (objeto o JSON).
+          * Reparto: `{ "5": 820, "4": 120, "3": 30, "2": 8, "1": 4 }` o, como lista, de 5 a 1 estrellas: `[820, 120, 30, 8, 4]` (objeto, array o JSON).
          */
-        "distribution"?: string | Record<string, number>;
+        "distribution"?: string | Record<string, number> | number[];
         /**
           * Título (por defecto, «Reseñas»).
          */
@@ -13372,7 +13375,8 @@ declare module "@stencil/core" {
              * - Cada hijo directo es un elemento. Su id sale de `data-arrange-id` (o `id`).
              * - `data-arrange-label` le da un nombre para el lector de pantalla.
              * - `data-arrange-lock` lo deja fijo aunque el área esté en edición.
-             * - `data-arrange-span="2"` o `"full"` ocupa varias columnas en `layout="grid"`.
+             * - `data-arrange-span="2"`, `"3"` o `"full"` ocupa varias columnas en `layout="grid"`
+             *   (2 desde 560 px de ancho del área y 3 desde 840 px; en pantallas estrechas, una).
              * - Con `storage-key` el orden se guarda en el navegador y se restaura al volver.
              * - Con `group` se puede pasar elementos entre áreas del mismo grupo (p. ej.
              *   «arriba», «cuerpo» y «abajo»).

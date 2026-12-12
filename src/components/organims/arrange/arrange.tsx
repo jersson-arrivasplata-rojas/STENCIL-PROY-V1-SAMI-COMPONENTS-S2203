@@ -23,7 +23,8 @@ const STORE_PREFIX = 'sami-arrange:';
  * - Cada hijo directo es un elemento. Su id sale de `data-arrange-id` (o `id`).
  * - `data-arrange-label` le da un nombre para el lector de pantalla.
  * - `data-arrange-lock` lo deja fijo aunque el área esté en edición.
- * - `data-arrange-span="2"` o `"full"` ocupa varias columnas en `layout="grid"`.
+ * - `data-arrange-span="2"`, `"3"` o `"full"` ocupa varias columnas en `layout="grid"`
+ *   (2 desde 560 px de ancho del área y 3 desde 840 px; en pantallas estrechas, una).
  * - Con `storage-key` el orden se guarda en el navegador y se restaura al volver.
  * - Con `group` se puede pasar elementos entre áreas del mismo grupo (p. ej.
  *   «arriba», «cuerpo» y «abajo»).
@@ -85,6 +86,9 @@ export class Arrange {
 
   componentDidLoad() {
     this.syncItems();
+    // Segunda pasada: recupera elementos guardados aquí que empiezan en otra área del grupo
+    // (cuando todas las áreas ya existen).
+    if (this.group && this.storageKey) setTimeout(() => this.restore(true), 0);
     if (typeof MutationObserver !== 'undefined') {
       this.observer = new MutationObserver(() => {
         this.ensureIds();
@@ -114,7 +118,7 @@ export class Arrange {
   /** Vuelve al orden original del HTML y borra el guardado. */
   @Method()
   async reset() {
-    this.apply(this.initial);
+    this.apply(this.initial, true);
     if (this.storageKey) {
       try {
         localStorage.removeItem(STORE_PREFIX + this.storageKey);
@@ -166,9 +170,25 @@ export class Arrange {
     return txt.trim().replace(/\s+/g, ' ').slice(0, 60) || this.idOf(el);
   }
 
-  private apply(ids: string[]) {
+  /** Otras áreas del mismo grupo. */
+  private peers(): HTMLElement[] {
+    if (!this.group) return [];
+    return Array.from(document.querySelectorAll<HTMLElement>('sami-arrange')).filter(p => p !== this.host && p.getAttribute('group') === this.group);
+  }
+
+  /** Ordena; con `withPeers`, los ids que estén en otra área del grupo se traen aquí. */
+  private apply(ids: string[], withPeers = false) {
     const items = this.items();
     const byId = new Map(items.map(el => [this.idOf(el), el] as [string, HTMLElement]));
+    if (withPeers) {
+      const want = new Set(ids);
+      this.peers().forEach(p =>
+        this.items(p).forEach(el => {
+          const id = this.idOf(el);
+          if (want.has(id) && !byId.has(id)) byId.set(id, el);
+        }),
+      );
+    }
     const seen = new Set<string>();
     const sorted: HTMLElement[] = [];
     ids.forEach(id => {
@@ -181,14 +201,15 @@ export class Arrange {
     items.forEach(el => {
       if (!seen.has(this.idOf(el))) sorted.push(el);
     });
+
     sorted.forEach(el => this.host.appendChild(el));
   }
 
-  private restore() {
+  private restore(withPeers = false) {
     if (!this.storageKey) return;
     try {
       const raw = localStorage.getItem(STORE_PREFIX + this.storageKey);
-      if (raw) this.apply(JSON.parse(raw));
+      if (raw) this.apply(JSON.parse(raw), withPeers);
     } catch (e) {
       /* almacenamiento no disponible o JSON inválido */
     }
@@ -227,8 +248,6 @@ export class Arrange {
         }
         el.classList.remove('sami-arrange__item', 'is-lifted');
       }
-      const span = el.getAttribute('data-arrange-span');
-      el.style.gridColumn = this.layout === 'grid' && span ? (span === 'full' ? '1 / -1' : `span ${span}`) : '';
     });
   }
 

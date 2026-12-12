@@ -13,6 +13,8 @@ import { AI_PAGES } from './apps-ai.js';
 import { COMPROBANTE_PAGES } from './comprobantes.js';
 import { MEDIA_PAGES } from './multimedia.js';
 import { EXPORT_PAGES } from './exportar.js';
+import { TRAVEL_PAGES } from './viajes.js';
+import { DESIGN_PAGES } from './diseno.js';
 
 /** Enlace del menú a la lista de una entidad. */
 const L = (id, label) => ({ label: label || ENTITIES[id].title, href: ENTITIES[id].list });
@@ -113,6 +115,17 @@ export const NAV = [
         L('budgets'),
         { label: 'Declaraciones', href: '#/finanzas/impuestos' },
         { label: 'Informes financieros', href: '#/finanzas/informes' },
+      ]),
+    ],
+  },
+  {
+    heading: 'Viajes y reservas',
+    items: [
+      G('Norte Viajes', 'plane', [
+        { label: 'Inicio y buscador', href: '#/viajes' },
+        { label: 'Resultados y filtros', href: '#/viajes/resultados' },
+        { label: 'Ficha y reserva', href: '#/viajes/detalle' },
+        { label: 'Mi viaje y pagos', href: '#/viajes/itinerario' },
       ]),
     ],
   },
@@ -255,6 +268,8 @@ export const NAV = [
       G('Formularios', 'pencil', SHOWCASE.forms.map(x => ({ label: x.title, href: `#/formularios/${x.key}` }))),
       G('Tablas', 'table', SHOWCASE.tables.map(x => ({ label: x.title, href: `#/tablas/${x.key}` }))),
       G('Gráficos', 'pie-chart', SHOWCASE.charts.map(x => ({ label: x.title, href: `#/graficos/${x.key}` }))),
+      I('Organizar página', '#/diseno/organizar', 'move'),
+      I('Alertas y recorridos', '#/alertas', 'bell'),
       I('Iconos', '#/iconos', 'sparkles'),
       I('Funciones', '#/funciones', 'square-code'),
       I('Galería de componentes', 'demo/components.html', 'layout-grid'),
@@ -273,6 +288,8 @@ export const SUITE_PAGES = {
   ...COMPROBANTE_PAGES,
   ...MEDIA_PAGES,
   ...EXPORT_PAGES,
+  ...TRAVEL_PAGES,
+  ...DESIGN_PAGES,
 };
 
 /** Rutas de detalle: no están en el menú, pero el router y el buscador las conocen. */

@@ -755,7 +755,8 @@ function findRoute(href) {
 
 /** Resuelve "#/mensajes/lucia" a la ruta "#/mensajes" con el parámetro "lucia". */
 function resolve(hash) {
-  const parts = hash.split('/');
+  // La consulta (?cat=tours) la leen las páginas; no forma parte de la ruta.
+  const parts = hash.split('?')[0].split('/');
   for (let n = parts.length; n > 1; n--) {
     const base = parts.slice(0, n).join('/');
     const found = findRoute(base);

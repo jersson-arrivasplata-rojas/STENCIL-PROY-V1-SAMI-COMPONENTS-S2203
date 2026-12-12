@@ -137,3 +137,24 @@ export function uniqueId(prefix = 'sami'): string {
   uid += 1;
   return `${prefix}-${uid}`;
 }
+
+/** País de cada moneda: con el idioma de la interfaz da el formato local (es + PEN → «S/ 180»). */
+const CURRENCY_REGION: Record<string, string> = { PEN: 'PE', CLP: 'CL', COP: 'CO', MXN: 'MX', ARS: 'AR', BOB: 'BO', UYU: 'UY', PYG: 'PY', BRL: 'BR', EUR: 'ES', GTQ: 'GT', CRC: 'CR', DOP: 'DO' };
+
+/**
+ * Formateador de importes con el símbolo local de la moneda. Si el idioma tiene
+ * variante del país de la moneda (es-PE, es-MX…) la usa; si no, el idioma tal cual.
+ */
+export function moneyFormat(currency = 'USD', opts: Intl.NumberFormatOptions = {}, locale = getLocale()): Intl.NumberFormat {
+  const lang = String(locale).split('-')[0];
+  const region = CURRENCY_REGION[String(currency).toUpperCase()];
+  const candidates = region && !String(locale).includes('-') ? [`${lang}-${region}`, locale] : [locale];
+  for (const l of candidates) {
+    try {
+      return new Intl.NumberFormat(l, { style: 'currency', currency, ...opts });
+    } catch (e) {
+      /* locale no soportado: se prueba el siguiente */
+    }
+  }
+  return new Intl.NumberFormat(undefined, { style: 'currency', currency, ...opts });
+}

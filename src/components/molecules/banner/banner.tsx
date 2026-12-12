@@ -115,11 +115,11 @@ export class Banner {
         <div class={{ 'sami-banner': true, [`sami-banner--${tone}`]: true, [`sami-banner--${this.variant}`]: true, 'is-centered': this.centered }} role={urgent ? 'alert' : 'status'}>
           <div class="sami-banner__inner">
             {icon ? <sami-icon class="sami-banner__icon" name={icon} size={18}></sami-icon> : null}
-            <p class="sami-banner__text">
+            <div class="sami-banner__text">
               {toneName ? <span class="sami-visually-hidden">{toneName}: </span> : null}
               {this.heading ? <strong class="sami-banner__title">{this.heading}</strong> : null}
               {this.message ? <span>{this.message}</span> : <slot></slot>}
-            </p>
+            </div>
             <span class="sami-banner__actions">
               <slot name="actions"></slot>
               {this.actionLabel ? (

@@ -1,5 +1,5 @@
 import { Component, Event, EventEmitter, h, Host, Prop, State } from '@stencil/core';
-import { parseJson, uniqueId } from '../../../utils/format';
+import { moneyFormat, parseJson, uniqueId } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
 
 export interface ListingImage {
@@ -163,7 +163,7 @@ export class ListingCard {
   };
 
   private money(v: number) {
-    return new Intl.NumberFormat(getLocale(), { style: 'currency', currency: this.currency, maximumFractionDigits: v % 1 ? 2 : 0, minimumFractionDigits: v % 1 ? 2 : 0 }).format(v);
+    return moneyFormat(this.currency, { maximumFractionDigits: v % 1 ? 2 : 0, minimumFractionDigits: v % 1 ? 2 : 0 }).format(v);
   }
 
   private renderMedia(pics: ListingImage[]) {

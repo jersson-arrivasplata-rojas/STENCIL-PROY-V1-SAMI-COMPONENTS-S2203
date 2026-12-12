@@ -1,5 +1,5 @@
 import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State, Watch } from '@stencil/core';
-import { parseJson, uniqueId } from '../../../utils/format';
+import { moneyFormat, parseJson, uniqueId } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
 
 export interface RangeValue {
@@ -325,7 +325,7 @@ export class RangeCalendar {
       .filter(k => vis.includes(monthKey(k)) && !this.isDisabled(k))
       .map(k => prices[k]);
     const cheapest = visiblePrices.length ? Math.min(...visiblePrices) : NaN;
-    const nf = new Intl.NumberFormat(getLocale(), { style: 'currency', currency: this.currency, maximumFractionDigits: 0, currencyDisplay: 'narrowSymbol' });
+    const nf = moneyFormat(this.currency, { maximumFractionDigits: 0 });
     const minMonth = this.minDate() ? monthKey(this.minDate()) : '';
     const canPrev = !minMonth || this.month! > minMonth;
     const canNext = !this.max || addMonths(vis[vis.length - 1], 1) <= monthKey(this.max);

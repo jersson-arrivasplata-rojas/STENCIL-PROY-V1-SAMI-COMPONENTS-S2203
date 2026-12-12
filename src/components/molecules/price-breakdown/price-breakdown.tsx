@@ -1,6 +1,6 @@
 import { Component, h, Host, Prop, State } from '@stencil/core';
-import { parseJson, uniqueId } from '../../../utils/format';
-import { getLocale, t } from '../../../utils/i18n';
+import { moneyFormat, parseJson, uniqueId } from '../../../utils/format';
+import { t } from '../../../utils/i18n';
 
 export interface PriceLine {
   label: string;
@@ -59,7 +59,7 @@ export class PriceBreakdown {
 
   private money(v: number) {
     const abs = Math.abs(v);
-    const s = new Intl.NumberFormat(getLocale(), { style: 'currency', currency: this.currency, minimumFractionDigits: abs % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(abs);
+    const s = moneyFormat(this.currency, { minimumFractionDigits: abs % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(abs);
     return v < 0 ? `−${s}` : s;
   }
 

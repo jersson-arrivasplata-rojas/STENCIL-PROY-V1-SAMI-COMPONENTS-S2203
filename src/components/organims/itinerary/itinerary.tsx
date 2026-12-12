@@ -83,6 +83,13 @@ export class Itinerary {
     this.samiItemAction.emit({ action, day, item });
   }
 
+  /** «2027-01-14» → «jue, 14 ene»; otros textos se muestran tal cual. */
+  private fmtDate(v: string) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+    const d = new Date(`${v}T00:00:00`);
+    return isNaN(d.getTime()) ? v : d.toLocaleDateString(getLocale(), { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+
   render() {
     const days = this.list();
     const all = days.reduce((a, d) => a.concat(d.items || []), [] as ItineraryItem[]);
@@ -117,7 +124,7 @@ export class Itinerary {
                   <span class="sami-itin__dot" aria-hidden="true"></span>
                   <h4 class="sami-itin__day-title">
                     {d.title || t('itinDay', { n: di + 1 })}
-                    {d.date ? <span class="sami-itin__day-date">{d.date}</span> : null}
+                    {d.date ? <time class="sami-itin__day-date" dateTime={d.date}>{this.fmtDate(d.date)}</time> : null}
                   </h4>
                   {(d.items || []).length ? (
                     <ul class="sami-itin__items">

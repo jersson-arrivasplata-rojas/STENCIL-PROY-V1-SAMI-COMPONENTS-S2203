@@ -67,7 +67,7 @@ sami-banner[sticky] {
   display: flex;
   flex: 1;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: 4px var(--sami-space-3);
   min-width: 0;
 }
@@ -78,6 +78,7 @@ sami-banner[sticky] {
 
 .sami-banner__icon {
   flex: none;
+  margin-top: 1px; /* alineado con la primera línea del texto */
   color: var(--sami-banner-icon);
 }
 

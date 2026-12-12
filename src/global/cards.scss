@@ -62,7 +62,8 @@
   margin: auto calc(-1 * var(--sami-space-5)) calc(-1 * var(--sami-space-5));
   border-radius: 0 0 calc(var(--sami-radius-lg) - 1px) calc(var(--sami-radius-lg) - 1px);
 }
-.sami-panel:not(.sami-panel--flush) > :not(.sami-panel__foot):nth-last-child(2) {
+/* En paneles que son fila o rejilla (hstack, flex, grid) no se aplica: desalinearía el penúltimo elemento */
+.sami-panel:not(.sami-panel--flush):not(.sami-hstack):not(.sami-d-flex):not(.sami-d-inline-flex):not(.sami-grid):not(.sami-grid-fit) > :not(.sami-panel__foot):nth-last-child(2) {
   margin-bottom: var(--sami-space-5);
 }
 

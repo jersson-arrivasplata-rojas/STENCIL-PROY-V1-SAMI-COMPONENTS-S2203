@@ -25,6 +25,23 @@ sami-arrange[layout="grid"] {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--sami-arrange-min)), 1fr));
   align-items: start;
   gap: var(--sami-arrange-gap);
+  container-type: inline-size;
+}
+
+/* Elementos anchos: solo cuando caben (si no, una columna implícita desbordaría el área) */
+sami-arrange[layout="grid"] > [data-arrange-span="full"] {
+  grid-column: 1 / -1;
+}
+@container (min-width: 560px) {
+  sami-arrange[layout="grid"] > [data-arrange-span="2"],
+  sami-arrange[layout="grid"] > [data-arrange-span="3"] {
+    grid-column: span 2;
+  }
+}
+@container (min-width: 840px) {
+  sami-arrange[layout="grid"] > [data-arrange-span="3"] {
+    grid-column: span 3;
+  }
 }
 
 /* Modo edición: el área se marca y cada elemento se puede agarrar */
