@@ -52,6 +52,20 @@ Cifras con tabular-nums y alineadas a la derecha.
 | `samiSort`            | Cambio de orden.                                                                        | `CustomEvent<{ key: string; direction: "desc" \| "asc"; }>` |
 
 
+## Methods
+
+### `getExportData() => Promise<{ columns: DataTableColumn[]; rows: DataTableRow[]; }>`
+
+Columnas visibles y filas tal como se ven (con la búsqueda y el orden aplicados),
+para exportarlas o imprimirlas. Lo usa `sami-export-button`.
+
+#### Returns
+
+Type: `Promise<{ columns: DataTableColumn[]; rows: DataTableRow[]; }>`
+
+
+
+
 ## Slots
 
 | Slot        | Description                                                      |

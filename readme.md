@@ -152,6 +152,9 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-report-card` | Tarjeta de informe guardado: vista previa, cifra, programación, destacar y menú de acciones. |
 | `sami-countdown` | Cuenta atrás hasta `target` (fecha ISO o milisegundos) en las `units` elegidas; `size` `sm`/`md`/`lg`; `samiEnd` al llegar a cero. Los lectores de pantalla leen el tiempo restante al llegar (`role="timer"`), sin anuncios cada segundo. |
 | `sami-payment-card` | Tarjeta bancaria ilustrada: `brand` (`visa`, `mastercard`, `amex`), `last4` o `number` + `reveal`, `holder`, `expiry`, `bank`, `theme`, reverso con CVC (`flipped`) y estado `frozen`. Se anuncia como imagen con un nombre legible («Visa terminada en 4242…»). |
+| `sami-invoice` | Comprobante (boleta o factura) en A4 o ticket de 80 mm (`format`): emisor, cliente, líneas, impuesto (`tax-rate`), importe en letras, QR y estado. |
+| `sami-qr-code` | Código QR en SVG, sin librerías externas: `value`, `level`, `size`, `margin` y texto opcional. |
+| `sami-export-button` | Exporta una tabla (`target`) o `rows`/`columns` a Excel (`xlsx`), CSV, PDF y Word (`docx`) desde un menú (`formats`), sin librerías externas. |
 | `sami-progress` | Barra con tamaños, `striped`, `animated`, `indeterminate` y `segments` (barra apilada con leyenda, p. ej. almacenamiento por tipo). |
 | `sami-avatar-group` | Avatares superpuestos con `max` (36 px por defecto, `size` para cambiarlo); el "+N" nombra a las personas ocultas para lectores de pantalla. Dentro del grupo no se pinta el punto de estado: el estado sigue en el nombre accesible. |
 | `sami-list-group` | Lista de elementos con icono, avatar, segunda línea, dato e insignia. `mode`: `static`, `action` (botones o enlaces), `single` (radios) o `multiple` (casillas); `flush`, `numbered`, `dense`. |
@@ -225,6 +228,30 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-event-form` | Formulario de reunión: título, asistentes, fecha y horas con duración, «Todo el día», zona horaria, repetición, ubicación, reunión en línea, opciones y descripción. `submit()` valida y devuelve el evento listo para `sami-calendar` (también `samiSubmit`). |
 | `sami-lightbox` | Galería de miniaturas y visor a pantalla completa: flechas, deslizar en táctil, pie de foto y contador. `captions` muestra el pie sobre cada miniatura; `max` limita las miniaturas y la última indica «+N». |
 | `sami-chat` | Conversación agrupada por autor y día, con estado de lectura y cuadro de envío (Intro envía, Mayús+Intro salta de línea). `samiSend` es cancelable para enviar por tu API. |
+| `sami-arrange` | Área en la que cualquier contenido se reordena arrastrándolo o con teclado. Con `editing` se mueve; sin él, queda fijo. Áreas con el mismo `group` intercambian piezas (barra superior, cuerpo, barra inferior); `storage-key` guarda el orden; `layout` `stack`, `row`, `grid` o `none` y `data-span` en rejilla. |
+| `sami-media-player` | Reproductor de audio (con carátula) o vídeo (`kind`): capítulos, subtítulos, velocidad, anterior/siguiente y teclado. |
+| `sami-compare-slider` | Antes y después con un tirador (ratón, táctil o teclado). |
+| `sami-image-zoom` | Foto de producto con lupa al pasar, miniaturas y pantalla completa. |
+| `sami-image-cropper` | Recorte con proporciones (`aspects`), giro y volteo; devuelve el recorte en `samiChange`. |
+
+**Viajes y reservas**
+
+| Componente | Para qué |
+|---|---|
+| `sami-search-bar` + `sami-search-field` | Buscador en píldora por segmentos (destino, fechas, huéspedes…) con su panel; al elegir pasa al siguiente. En móvil se apila. |
+| `sami-range-calendar` | Llegada y salida en dos meses, con noches, precio por día (`prices`), días no disponibles, `min-nights`/`max-nights` y fechas flexibles. |
+| `sami-guest-picker` | Adultos, niños, bebés y mascotas con −/+ y límites. |
+| `sami-listing-card` | Alojamiento o experiencia: fotos en carrusel, favorito, insignia, valoración y precio. |
+| `sami-favorite-button` | Corazón «Guardar» (`aria-pressed`). |
+| `sami-review-score` | Nota numérica con palabra («Fantástico») y número de opiniones. |
+| `sami-rating-breakdown` | Reparto de valoraciones por estrellas y notas por categoría. |
+| `sami-price-breakdown` | Desglose de precio con total y nota. |
+| `sami-amenities` | Servicios con icono; «Mostrar los N servicios» abre la lista completa agrupada. |
+| `sami-category-nav` | Fila de categorías con icono y flechas. |
+| `sami-filter-pill` | Filtro en píldora con contador y panel propio, o conmutable. |
+| `sami-facet` | Grupo de filtros con casillas o radios, recuento y «Ver más». |
+| `sami-itinerary` | Itinerario por días con horas, tipo, precio y totales. |
+| `sami-locale-picker` | País, idioma y moneda. |
 
 **Avisos y capas**
 
@@ -233,6 +260,9 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-alert` | Aviso en línea `info`, `success`, `warning`, `danger` o `neutral`, con título, acciones y cierre opcional. `variant`: `soft`, `outline` o `solid`. |
 | `sami-tooltip` | Pista breve al pasar el ratón o enfocar; se enlaza con `aria-describedby` y se cierra con Esc. `placement`: arriba, abajo, izquierda o derecha (se voltea si no cabe). Solo para texto de apoyo: nada que haga falta para completar una tarea. `describe="false"` cuando la pista solo repite el nombre del control (no se lee dos veces). |
 | `sami-drawer` | Panel deslizante desde la izquierda, la derecha, arriba o abajo (hoja inferior en móvil), tres tamaños, slot `footer`. Mismo comportamiento de diálogo que `sami-modal`. |
+| `sami-banner` | Aviso de ancho completo: `tone`, `variant` `soft` o `solid`, acción, `sticky` y cierre que se recuerda (`storage-key`). |
+| `sami-alert-dialog` | Diálogo de alerta con icono y tono; `confirm-text` pide escribir una palabra para confirmar, `auto-close` cierra con cuenta atrás y `loading` muestra el proceso. |
+| `sami-tour` | Recorrido guiado o popover navegable («Novedades»): pasos anclados a un elemento o centrados, puntos, Anterior/Siguiente, ←/→, `spotlight`; `storage-key` lo muestra una sola vez. |
 
 Los componentes anteriores (`sami-card`, `sami-header`, `sami-sidebar`, `sami-grid`…) se mantienen por compatibilidad.
 
@@ -356,7 +386,7 @@ La demo tiene una página para probar cada una (`#/funciones`).
 
 ### Iconos
 
-`<sami-icon name="bar-chart">` incluye 134 iconos de trazo (derivados de Lucide, licencia ISC); el catálogo con buscador está en la demo (`#/iconos`) y `iconNames()` devuelve la lista. Para añadir más:
+`<sami-icon name="bar-chart">` incluye 222 iconos de trazo (derivados de Lucide, licencia ISC); el catálogo con buscador está en la demo (`#/iconos`) y `iconNames()` devuelve la lista. Para añadir más:
 
 ```js
 import { registerIcons } from '@jersson-arrivasplata-rojas/sami';

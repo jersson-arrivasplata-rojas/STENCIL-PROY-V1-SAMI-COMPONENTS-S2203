@@ -51,6 +51,8 @@ las casillas no cierran el menú; las opciones radio se excluyen entre hermanas 
 
 ### Used by
 
+ - [sami-export-button](../export-button)
+ - [sami-itinerary](../../organims/itinerary)
  - [sami-nav](../../organims/nav)
  - [sami-nav-overflow](../nav-overflow)
  - [sami-navbar](../../organims/navbar)
@@ -64,6 +66,8 @@ las casillas no cierran el menú; las opciones radio se excluyen entre hermanas 
 ```mermaid
 graph TD;
   sami-menu-item --> sami-icon
+  sami-export-button --> sami-menu-item
+  sami-itinerary --> sami-menu-item
   sami-nav --> sami-menu-item
   sami-nav-overflow --> sami-menu-item
   sami-navbar --> sami-menu-item

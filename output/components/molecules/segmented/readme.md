@@ -34,6 +34,7 @@ Teclado: flechas mueven y seleccionan, Home/End van a los extremos.
 ### Used by
 
  - [sami-calendar](../../organims/calendar)
+ - [sami-image-cropper](../../organims/image-cropper)
 
 ### Depends on
 
@@ -44,6 +45,7 @@ Teclado: flechas mueven y seleccionan, Home/End van a los extremos.
 graph TD;
   sami-segmented --> sami-icon
   sami-calendar --> sami-segmented
+  sami-image-cropper --> sami-segmented
   style sami-segmented fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

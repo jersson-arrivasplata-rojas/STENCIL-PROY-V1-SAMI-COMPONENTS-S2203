@@ -68,6 +68,10 @@ Type: `Promise<void>`
 
 ## Dependencies
 
+### Used by
+
+ - [sami-amenities](../amenities)
+
 ### Depends on
 
 - [sami-icon](../../atoms/icon)
@@ -79,6 +83,7 @@ graph TD;
   sami-modal --> sami-icon
   sami-modal --> sami-button
   sami-button --> sami-icon
+  sami-amenities --> sami-modal
   style sami-modal fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

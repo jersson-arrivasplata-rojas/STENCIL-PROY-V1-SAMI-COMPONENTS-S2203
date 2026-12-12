@@ -9,6 +9,46 @@
 - `sami-calendar`: `start-hour` y `end-hour` pasan de 7/21 a 0/24 por defecto (la rejilla abre desplazada al horario laboral). Pásalos explícitamente para conservar la rejilla corta.
 
 ### Nuevo
+- Viajes y reservas (vistos en sitios de reservas de alojamiento, vuelos e inmuebles y en las maquetas de catálogo turístico):
+  - `sami-search-bar` + `sami-search-field`: buscador en píldora con segmentos (destino, fechas, huéspedes…) que abren su panel y pasan al siguiente al elegir; en móvil se apila. `panel-width` fija el ancho del panel (los calendarios lo necesitan).
+  - `sami-range-calendar`: dos meses para elegir llegada y salida, con noches, precio por día (`prices`, en la moneda de `currency`), días no disponibles (`disabled-dates`), `min-nights`/`max-nights` y fechas flexibles (`flexible`).
+  - `sami-guest-picker`: adultos, niños, bebés y mascotas con −/+ y límites.
+  - `sami-listing-card`: tarjeta de alojamiento o experiencia con carrusel de fotos, favorito, insignia, valoración y precio por noche o total.
+  - `sami-favorite-button`: corazón «Guardar» con `aria-pressed` y evento `samiChange`.
+  - `sami-review-score`: nota numérica (9,1 «Fantástico») sobre 10 o 5, en línea o en dos líneas, con número de opiniones.
+  - `sami-rating-breakdown`: reparto de valoraciones por estrellas (objeto o lista de 5 a 1) y notas por categoría.
+  - `sami-price-breakdown`: desglose de precio (noches × tarifa, tasas, descuentos) con total y nota.
+  - `sami-amenities`: servicios con icono; los no disponibles van al final tachados; «Mostrar los N servicios» abre un modal agrupado.
+  - `sami-category-nav`: fila de categorías con icono que se desplaza con flechas; enlazado con `ngModel` y `v-model`.
+  - `sami-filter-pill`: filtro en píldora con contador y panel propio (`samiApply` / `samiClear`), o conmutable (`toggle`).
+  - `sami-facet`: grupo de filtros con casillas o radios, recuento por opción y «Ver más»; enlazado con `ngModel` y `v-model`.
+  - `sami-itinerary`: itinerario por días con horas, tipo (vuelo, hotel, actividad…), precio y totales; `editable` añade quitar y editar (`samiItemAction`, `samiEdit`, `samiAdd`).
+  - `sami-locale-picker`: país, idioma y moneda en un panel; enlazado con `ngModel` y `v-model`.
+- `sami-arrange`: área en la que cualquier contenido se reordena arrastrándolo (ratón, táctil o lápiz) o con teclado. Varias áreas con el mismo `group` intercambian piezas (p. ej. barra superior, cuerpo y barra inferior); solo se arrastra con `editing` (sin él, el diseño queda fijo); `storage-key` guarda el orden; `layout` `stack`, `row`, `grid` o `none`, y `data-span` (2, 3 o `full`) en rejilla según el ancho del área. Métodos `getOrder()`, `setOrder()`, `move()` y `reset()`; evento `samiChange`.
+- `sami-tour`: recorridos guiados y popovers navegables («Novedades»): pasos con título, texto, imagen opcional, puntos y Anterior/Siguiente, anclados a un elemento (`target`) o centrados, `variant` `accent` (globo azul de anuncio) o `surface`, resaltado opcional (`spotlight`), ←/→ y Esc; `storage-key` y `auto-start` lo muestran una sola vez.
+- Alertas:
+  - `sami-banner`: aviso de ancho completo (`tone` `info`, `success`, `warning`, `danger`, `accent`, `neutral`; `variant` `soft` o `solid`), con acción, `sticky` y cierre que se recuerda (`storage-key`).
+  - `sami-alert-dialog`: diálogo de alerta con icono y tono, «escribe X para confirmar» (`confirm-text`), cierre automático con cuenta atrás (`auto-close`), `loading` y `persistent`.
+- Multimedia, exportación e imágenes:
+  - `sami-media-player`: reproductor de audio (con carátula) o vídeo, con capítulos, subtítulos, velocidad, anterior/siguiente y teclado.
+  - `sami-compare-slider`: comparar antes y después con un tirador (ratón, táctil o teclado).
+  - `sami-image-zoom`: foto de producto con lupa al pasar, miniaturas y vista a pantalla completa.
+  - `sami-image-cropper`: recortar imagen con proporciones, giro y volteo; devuelve el recorte (`outputType`, `outputWidth`, `quality`).
+  - `sami-export-button`: exporta una tabla (`target`) o `rows`/`columns` a Excel (`xlsx`), CSV, PDF y Word (`docx`), sin librerías externas.
+  - `sami-qr-code`: código QR en SVG (`level`, `size`, `margin`).
+  - `sami-invoice`: comprobante (boleta o factura) en A4 o ticket de 80 mm, con impuestos, importe en letras y QR.
+- `sami-map`: marcadores en píldora con precio (`variant: 'pill'`).
+- `moneyFormat(currency, opciones)` en `utils/format`: si el idioma no lleva región, usa la del país de la moneda, y así PEN se muestra «S/ 180» y no «PEN 180».
+- 31 iconos de viajes y servicios: `ticket`, `utensils`, `wifi`, `car`, `mountain`, `waves`, `tree-pine`, `coffee`, `tv`, `snowflake`, `flame`, `bath`, `square-parking`, `paw-print`, `compass`, `camera`, `shield-check`, `sliders-horizontal`, `bus`, `ship`, `landmark`, `tent`, `palmtree`, `washing-machine`, `dumbbell`, `baby`, `cigarette-off`, `accessibility`, `key-round`, `hand-coins` y `route` (222 en total).
+- Textos en español e inglés para todo lo anterior.
+- Demo:
+  - «Norte Viajes» (marca y datos ficticios): `#/viajes` (buscador, categorías, ofertas y recorrido de novedades), `#/viajes/resultados` (filtros, lista o mapa con precios), `#/viajes/detalle?id=…` (fotos, servicios, opiniones, calendario y reserva) y `#/viajes/itinerario` (itinerario, reservas y pago).
+  - `#/diseno/organizar`: barra superior, cuerpo y barra inferior que se reordenan arrastrando y se guardan.
+  - `#/alertas`: banners, diálogos de alerta, avisos en línea, notificaciones y recorridos.
+  - `#/multimedia/sliders`, `#/multimedia/musica`, `#/multimedia/video` y `#/multimedia/imagenes`.
+  - `#/exportar`, `#/exportar/excel`, `#/exportar/word` y `#/exportar/pdf`.
+  - La boleta y la factura de `#/comprobantes` usan `sami-invoice` y `sami-qr-code`.
+  - La galería suma la categoría «Viajes y reservas» y las tarjetas de organizar, banner, diálogo de alerta y recorrido.
 - Campos nuevos, enlazados con `ngModel` y `v-model`:
   - `sami-number-field`: número con botones −/+, flechas, `min`/`max`/`step`, `prefix-text`/`suffix-text` y `value-format`.
   - `sami-time-slots`: elegir día y hora libre para reservas (`from`, `to`, `interval`, `taken`, `closed-days`, `days`); valor `AAAA-MM-DDTHH:MM`.
@@ -120,6 +160,8 @@
 - Demo: páginas `#/pipeline` (kanban con alta y detalle de oportunidades) y `#/calendario`; el chat de `#/mensajes` usa `sami-chat`. La galería de componentes muestra todo lo nuevo.
 
 ### Arreglado
+- Tarjetas `.sami-panel` en fila (`sami-hstack`, `sami-d-flex`, `sami-grid`…): el penúltimo hijo recibía un margen inferior y quedaba desalineado.
+- Demo: el router tomaba `?id=…` del hash como parte de la ruta.
 - `sami-navbar`: el menú de la cuenta quedaba debajo de la barra de la tienda.
 - `sami-input-group`: el campo y el botón no quedaban alineados.
 - Demo, vitrina:

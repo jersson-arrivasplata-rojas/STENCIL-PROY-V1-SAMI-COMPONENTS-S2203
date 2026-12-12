@@ -43,6 +43,8 @@ Estados: hover, active (scale .97), focus-visible, disabled y loading.
 ### Used by
 
  - [sami-alert](../../molecules/alert)
+ - [sami-alert-dialog](../../organims/alert-dialog)
+ - [sami-amenities](../../molecules/amenities)
  - [sami-calendar](../../organims/calendar)
  - [sami-chart](../../organims/chart)
  - [sami-chat](../../organims/chat)
@@ -50,13 +52,21 @@ Estados: hover, active (scale .97), focus-visible, disabled y loading.
  - [sami-copy-button](../copy-button)
  - [sami-data-table](../../organims/data-table)
  - [sami-drawer](../../organims/drawer)
+ - [sami-export-button](../../molecules/export-button)
  - [sami-file-upload](../../molecules/file-upload)
+ - [sami-filter-pill](../../molecules/filter-pill)
+ - [sami-image-cropper](../../organims/image-cropper)
+ - [sami-image-zoom](../../organims/image-zoom)
+ - [sami-itinerary](../../organims/itinerary)
  - [sami-modal](../../molecules/modal)
+ - [sami-range-calendar](../../organims/range-calendar)
  - [sami-report-card](../../molecules/report-card)
  - [sami-rich-text](../../organims/rich-text)
+ - [sami-search-bar](../../organims/search-bar)
  - [sami-theme-toggle](../theme-toggle)
  - [sami-toaster](../../molecules/toaster)
  - [sami-topbar](../../organims/topbar)
+ - [sami-tour](../../organims/tour)
  - [sami-transfer](../../molecules/transfer)
 
 ### Depends on
@@ -68,6 +78,8 @@ Estados: hover, active (scale .97), focus-visible, disabled y loading.
 graph TD;
   sami-button --> sami-icon
   sami-alert --> sami-button
+  sami-alert-dialog --> sami-button
+  sami-amenities --> sami-button
   sami-calendar --> sami-button
   sami-chart --> sami-button
   sami-chat --> sami-button
@@ -75,13 +87,21 @@ graph TD;
   sami-copy-button --> sami-button
   sami-data-table --> sami-button
   sami-drawer --> sami-button
+  sami-export-button --> sami-button
   sami-file-upload --> sami-button
+  sami-filter-pill --> sami-button
+  sami-image-cropper --> sami-button
+  sami-image-zoom --> sami-button
+  sami-itinerary --> sami-button
   sami-modal --> sami-button
+  sami-range-calendar --> sami-button
   sami-report-card --> sami-button
   sami-rich-text --> sami-button
+  sami-search-bar --> sami-button
   sami-theme-toggle --> sami-button
   sami-toaster --> sami-button
   sami-topbar --> sami-button
+  sami-tour --> sami-button
   sami-transfer --> sami-button
   style sami-button fill:#f9f,stroke:#333,stroke-width:4px
 ```

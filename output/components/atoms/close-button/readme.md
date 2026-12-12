@@ -24,8 +24,10 @@ nombre accesible y área táctil de 32px como mínimo. El clic es el nativo.
 
 ### Used by
 
+ - [sami-banner](../../molecules/banner)
  - [sami-calendar](../../organims/calendar)
  - [sami-map](../../organims/map)
+ - [sami-tour](../../organims/tour)
 
 ### Depends on
 
@@ -35,8 +37,10 @@ nombre accesible y área táctil de 32px como mínimo. El clic es el nativo.
 ```mermaid
 graph TD;
   sami-close-button --> sami-icon
+  sami-banner --> sami-close-button
   sami-calendar --> sami-close-button
   sami-map --> sami-close-button
+  sami-tour --> sami-close-button
   style sami-close-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

@@ -70,6 +70,8 @@ Type: `Promise<void>`
 ### Used by
 
  - [sami-data-table](../../organims/data-table)
+ - [sami-export-button](../export-button)
+ - [sami-itinerary](../../organims/itinerary)
  - [sami-nav](../../organims/nav)
  - [sami-nav-overflow](../nav-overflow)
  - [sami-navbar](../../organims/navbar)
@@ -79,6 +81,8 @@ Type: `Promise<void>`
 ```mermaid
 graph TD;
   sami-data-table --> sami-popover
+  sami-export-button --> sami-popover
+  sami-itinerary --> sami-popover
   sami-nav --> sami-popover
   sami-nav-overflow --> sami-popover
   sami-navbar --> sami-popover

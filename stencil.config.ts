@@ -9,7 +9,7 @@ const PACKAGE = '@jersson-arrivasplata-rojas/sami';
 
 /** Campos de formulario: enlazan su valor con ngModel (Angular) y v-model (Vue). */
 const TEXT_FIELDS = ['sami-text-field', 'sami-textarea', 'sami-rich-text', 'sami-password-field'];
-const CHOICE_FIELDS = ['sami-select', 'sami-segmented', 'sami-radio-group', 'sami-combobox', 'sami-date-picker', 'sami-chip-group', 'sami-range', 'sami-time-picker', 'sami-color-picker', 'sami-rating', 'sami-list-group', 'sami-number-field', 'sami-time-slots', 'sami-weekly-hours', 'sami-transfer'];
+const CHOICE_FIELDS = ['sami-select', 'sami-segmented', 'sami-radio-group', 'sami-combobox', 'sami-date-picker', 'sami-chip-group', 'sami-range', 'sami-time-picker', 'sami-color-picker', 'sami-rating', 'sami-list-group', 'sami-number-field', 'sami-time-slots', 'sami-weekly-hours', 'sami-transfer', 'sami-facet', 'sami-category-nav', 'sami-locale-picker'];
 /** Emiten el valor en cada pulsación (samiInput). */
 const CODE_FIELDS = ['sami-otp-input'];
 const BOOLEAN_FIELDS = ['sami-checkbox', 'sami-switch'];

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T13:47:25",
+  "timestamp": "2026-12-12T16:08:13",
   "compiler": {
     "name": "@stencil/core",
     "version": "2.22.3",
@@ -545,6 +545,401 @@
       }
     },
     {
+      "filePath": "./src/components/organims/alert-dialog/alert-dialog.tsx",
+      "encapsulation": "none",
+      "tag": "sami-alert-dialog",
+      "docs": "Alerta modal centrada con icono grande: «Pago recibido», «¿Eliminar la\nreserva?», «No se pudo conectar»… Para confirmar o avisar de algo que\nmerece interrumpir.\n\n- `tone` decide color e icono (éxito, información, aviso, error, pregunta).\n- `cancel-label` añade el botón de cancelar (si no, es solo un aviso).\n- `confirm-text` obliga a escribir una palabra antes de confirmar acciones\n  irreversibles.\n- `show()` devuelve una promesa: `true` si confirman, `false` si cancelan.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Contenido extra bajo el mensaje (resumen, lista de lo que se perderá…)."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "autoClose",
+          "type": "number",
+          "mutable": false,
+          "attr": "auto-close",
+          "reflectToAttr": false,
+          "docs": "Se cierra solo tras estos milisegundos (avisos de éxito). 0 = no.",
+          "docsTags": [],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "cancel-label",
+          "reflectToAttr": false,
+          "docs": "Texto del botón de cancelar (sin él no se muestra).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "confirmLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "confirm-label",
+          "reflectToAttr": false,
+          "docs": "Texto del botón principal.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "confirmText",
+          "type": "string",
+          "mutable": false,
+          "attr": "confirm-text",
+          "reflectToAttr": false,
+          "docs": "Palabra que hay que escribir para habilitar el botón principal.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "mutable": false,
+          "attr": "icon",
+          "reflectToAttr": false,
+          "docs": "Icono propio en lugar del del tono.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "loading",
+          "reflectToAttr": false,
+          "docs": "Muestra el botón principal en estado de carga (p. ej. mientras se borra).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mutable": false,
+          "attr": "message",
+          "reflectToAttr": false,
+          "docs": "Mensaje bajo el título.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "open",
+          "reflectToAttr": true,
+          "docs": "Abierto.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "persistent",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "persistent",
+          "reflectToAttr": false,
+          "docs": "No se cierra al pulsar fuera.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "\"danger\" | \"info\" | \"question\" | \"success\" | \"warning\"",
+          "mutable": false,
+          "attr": "tone",
+          "reflectToAttr": true,
+          "docs": "Tono: color, icono y si se anuncia como alerta.",
+          "docsTags": [],
+          "default": "'info'",
+          "values": [
+            {
+              "value": "danger",
+              "type": "string"
+            },
+            {
+              "value": "info",
+              "type": "string"
+            },
+            {
+              "value": "question",
+              "type": "string"
+            },
+            {
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "value": "warning",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "hide",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "hide() => Promise<void>",
+          "parameters": [],
+          "docs": "Cierra (cuenta como cancelar si no se confirmó).",
+          "docsTags": []
+        },
+        {
+          "name": "show",
+          "returns": {
+            "type": "Promise<boolean>",
+            "docs": ""
+          },
+          "signature": "show() => Promise<boolean>",
+          "parameters": [],
+          "docs": "Abre y espera la respuesta: `true` si confirman.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiCancel",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Cancelaron (botón, Esc o fuera).",
+          "docsTags": []
+        },
+        {
+          "event": "samiClose",
+          "detail": "{ confirmed: boolean; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se cerró, por la razón que sea.",
+          "docsTags": []
+        },
+        {
+          "event": "samiConfirm",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Pulsaron el botón principal.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Contenido extra bajo el mensaje (resumen, lista de lo que se perderá…)."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon",
+        "sami-button"
+      ],
+      "dependencyGraph": {
+        "sami-alert-dialog": [
+          "sami-icon",
+          "sami-button"
+        ],
+        "sami-button": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/molecules/amenities/amenities.tsx",
+      "encapsulation": "none",
+      "tag": "sami-amenities",
+      "docs": "Lista de servicios o comodidades con icono: «Wifi», «Cocina», «Estacionamiento\ngratuito»… Muestra unos pocos y «Mostrar los 24 servicios» abre la lista\ncompleta por grupos en un diálogo. Los no disponibles salen tachados y al final.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "columns",
+          "type": "number",
+          "mutable": false,
+          "attr": "columns",
+          "reflectToAttr": false,
+          "docs": "Columnas en la vista resumida.",
+          "docsTags": [],
+          "default": "2",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título (también del diálogo).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "items",
+          "type": "Amenity[] | string",
+          "mutable": false,
+          "attr": "items",
+          "reflectToAttr": false,
+          "docs": "Servicios (array o JSON).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "Amenity[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "mutable": false,
+          "attr": "limit",
+          "reflectToAttr": false,
+          "docs": "Cuántos se ven antes de «Mostrar todos» (0 = todos).",
+          "docsTags": [],
+          "default": "8",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon",
+        "sami-button",
+        "sami-modal"
+      ],
+      "dependencyGraph": {
+        "sami-amenities": [
+          "sami-icon",
+          "sami-button",
+          "sami-modal"
+        ],
+        "sami-button": [
+          "sami-icon"
+        ],
+        "sami-modal": [
+          "sami-icon",
+          "sami-button"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/organims/app-shell/app-shell.tsx",
       "encapsulation": "none",
       "tag": "sami-app-shell",
@@ -639,6 +1034,229 @@
           "docs": "<sami-topbar>."
         }
       ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "./src/components/organims/arrange/arrange.tsx",
+      "encapsulation": "none",
+      "tag": "sami-arrange",
+      "docs": "Área ordenable: cualquier componente o bloque que pongas dentro (tarjetas,\npaneles, gráficos, menús, secciones) se puede mover arrastrándolo cuando el\nárea está en modo edición. Fuera de ese modo el diseño queda fijo.\n\n- Cada hijo directo es un elemento. Su id sale de `data-arrange-id` (o `id`).\n- `data-arrange-label` le da un nombre para el lector de pantalla.\n- `data-arrange-lock` lo deja fijo aunque el área esté en edición.\n- `data-arrange-span=\"2\"`, `\"3\"` o `\"full\"` ocupa varias columnas en `layout=\"grid\"`\n  (2 desde 560 px de ancho del área y 3 desde 840 px; en pantallas estrechas, una).\n- Con `storage-key` el orden se guarda en el navegador y se restaura al volver.\n- Con `group` se puede pasar elementos entre áreas del mismo grupo (p. ej.\n  «arriba», «cuerpo» y «abajo»).\n\nTeclado (en edición): Tab hasta el elemento, Espacio para levantarlo,\nflechas para moverlo, Espacio para soltarlo y Esc para cancelar.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "editing",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "editing",
+          "reflectToAttr": true,
+          "docs": "Modo edición: los elementos se pueden arrastrar. Sin él, el diseño queda fijo.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "gap",
+          "type": "string",
+          "mutable": false,
+          "attr": "gap",
+          "reflectToAttr": false,
+          "docs": "Separación entre elementos.",
+          "docsTags": [],
+          "default": "'var(--sami-space-4)'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "mutable": false,
+          "attr": "group",
+          "reflectToAttr": true,
+          "docs": "Áreas con el mismo grupo intercambian elementos.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible del área.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "layout",
+          "type": "\"grid\" | \"none\" | \"row\" | \"stack\"",
+          "mutable": false,
+          "attr": "layout",
+          "reflectToAttr": true,
+          "docs": "Disposición: `stack` (columna), `row` (fila que se parte), `grid` (rejilla) o `none` (solo ordena).",
+          "docsTags": [],
+          "default": "'stack'",
+          "values": [
+            {
+              "value": "grid",
+              "type": "string"
+            },
+            {
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "value": "row",
+              "type": "string"
+            },
+            {
+              "value": "stack",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "minColumn",
+          "type": "string",
+          "mutable": false,
+          "attr": "min-column",
+          "reflectToAttr": false,
+          "docs": "Ancho mínimo de columna en `grid`.",
+          "docsTags": [],
+          "default": "'280px'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "storageKey",
+          "type": "string",
+          "mutable": false,
+          "attr": "storage-key",
+          "reflectToAttr": false,
+          "docs": "Guarda el orden en el navegador con esta clave (vacío: no se guarda).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "getOrder",
+          "returns": {
+            "type": "Promise<string[]>",
+            "docs": ""
+          },
+          "signature": "getOrder() => Promise<string[]>",
+          "parameters": [],
+          "docs": "Orden actual (ids).",
+          "docsTags": []
+        },
+        {
+          "name": "move",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "move(id: string, to: number) => Promise<void>",
+          "parameters": [],
+          "docs": "Mueve el elemento `id` a la posición `to`.",
+          "docsTags": []
+        },
+        {
+          "name": "reset",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "reset() => Promise<void>",
+          "parameters": [],
+          "docs": "Vuelve al orden original del HTML y borra el guardado.",
+          "docsTags": []
+        },
+        {
+          "name": "setOrder",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "setOrder(ids: string[]) => Promise<void>",
+          "parameters": [],
+          "docs": "Aplica un orden (ids desconocidos se ignoran; los que falten quedan al final).",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiChange",
+          "detail": "ArrangeChange",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al soltar un elemento en otra posición.",
+          "docsTags": []
+        },
+        {
+          "event": "samiEditChange",
+          "detail": "boolean",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al entrar o salir del modo edición; detalle: `editing`.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [
+        {
+          "event": "pointerdown",
+          "capture": false,
+          "passive": false
+        },
+        {
+          "event": "keydown",
+          "capture": false,
+          "passive": false
+        }
+      ],
+      "styles": [],
+      "slots": [],
       "parts": [],
       "dependents": [],
       "dependencies": [],
@@ -1306,6 +1924,7 @@
       "parts": [],
       "dependents": [
         "sami-data-table",
+        "sami-itinerary",
         "sami-kanban",
         "sami-list-group",
         "sami-report-card"
@@ -1320,6 +1939,9 @@
         "sami-data-table": [
           "sami-badge"
         ],
+        "sami-itinerary": [
+          "sami-badge"
+        ],
         "sami-kanban": [
           "sami-badge"
         ],
@@ -1328,6 +1950,303 @@
         ],
         "sami-report-card": [
           "sami-badge"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/molecules/banner/banner.tsx",
+      "encapsulation": "none",
+      "tag": "sami-banner",
+      "docs": "Barra de aviso a lo ancho de la página o de una sección: mantenimiento\nprogramado, plan a punto de vencer, novedades, problemas de conexión…\nA diferencia de `sami-alert` (aviso dentro del contenido), ocupa todo el ancho,\npuede quedarse fija arriba (`sticky`) y recordar que se cerró (`storage-key`).",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Texto del aviso (si no se usa `message`)."
+        },
+        {
+          "name": "slot",
+          "text": "actions - Acciones propias en lugar de `action-label`."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "actionHref",
+          "type": "string",
+          "mutable": false,
+          "attr": "action-href",
+          "reflectToAttr": false,
+          "docs": "Enlace de la acción (sin él, es un botón que emite `samiAction`).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "actionLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "action-label",
+          "reflectToAttr": false,
+          "docs": "Texto del enlace o botón de acción.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "centered",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "centered",
+          "reflectToAttr": false,
+          "docs": "Centra el contenido (útil a lo ancho de toda la página).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "dismissible",
+          "reflectToAttr": false,
+          "docs": "Muestra la X para cerrarlo.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título en negrita antes del texto.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "mutable": false,
+          "attr": "icon",
+          "reflectToAttr": false,
+          "docs": "Icono (nombre de sami-icon); `none` lo oculta.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mutable": false,
+          "attr": "message",
+          "reflectToAttr": false,
+          "docs": "Texto del aviso.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "sticky",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "sticky",
+          "reflectToAttr": true,
+          "docs": "Queda fijo arriba al hacer scroll.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "storageKey",
+          "type": "string",
+          "mutable": false,
+          "attr": "storage-key",
+          "reflectToAttr": false,
+          "docs": "Recuerda en el navegador que se cerró (y ya no vuelve a salir).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "\"accent\" | \"danger\" | \"info\" | \"neutral\" | \"success\" | \"warning\"",
+          "mutable": false,
+          "attr": "tone",
+          "reflectToAttr": true,
+          "docs": "Tono semántico.",
+          "docsTags": [],
+          "default": "'info'",
+          "values": [
+            {
+              "value": "accent",
+              "type": "string"
+            },
+            {
+              "value": "danger",
+              "type": "string"
+            },
+            {
+              "value": "info",
+              "type": "string"
+            },
+            {
+              "value": "neutral",
+              "type": "string"
+            },
+            {
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "value": "warning",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "\"soft\" | \"solid\"",
+          "mutable": false,
+          "attr": "variant",
+          "reflectToAttr": true,
+          "docs": "`soft` (fondo suave) o `solid` (fondo intenso).",
+          "docsTags": [],
+          "default": "'soft'",
+          "values": [
+            {
+              "value": "soft",
+              "type": "string"
+            },
+            {
+              "value": "solid",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "dismiss",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "dismiss() => Promise<void>",
+          "parameters": [],
+          "docs": "Lo cierra como si pulsaran la X.",
+          "docsTags": []
+        },
+        {
+          "name": "show",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "show() => Promise<void>",
+          "parameters": [],
+          "docs": "Vuelve a mostrarlo (y olvida que se cerró).",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiAction",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Pulsaron la acción (cuando no hay `action-href`).",
+          "docsTags": []
+        },
+        {
+          "event": "samiDismiss",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se cerró con la X.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Texto del aviso (si no se usa `message`)."
+        },
+        {
+          "name": "actions",
+          "docs": "Acciones propias en lugar de `action-label`."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon",
+        "sami-close-button"
+      ],
+      "dependencyGraph": {
+        "sami-banner": [
+          "sami-icon",
+          "sami-close-button"
+        ],
+        "sami-close-button": [
+          "sami-icon"
         ]
       }
     },
@@ -1953,6 +2872,8 @@
       "parts": [],
       "dependents": [
         "sami-alert",
+        "sami-alert-dialog",
+        "sami-amenities",
         "sami-calendar",
         "sami-chart",
         "sami-chat",
@@ -1960,13 +2881,21 @@
         "sami-copy-button",
         "sami-data-table",
         "sami-drawer",
+        "sami-export-button",
         "sami-file-upload",
+        "sami-filter-pill",
+        "sami-image-cropper",
+        "sami-image-zoom",
+        "sami-itinerary",
         "sami-modal",
+        "sami-range-calendar",
         "sami-report-card",
         "sami-rich-text",
+        "sami-search-bar",
         "sami-theme-toggle",
         "sami-toaster",
         "sami-topbar",
+        "sami-tour",
         "sami-transfer"
       ],
       "dependencies": [
@@ -1977,6 +2906,12 @@
           "sami-icon"
         ],
         "sami-alert": [
+          "sami-button"
+        ],
+        "sami-alert-dialog": [
+          "sami-button"
+        ],
+        "sami-amenities": [
           "sami-button"
         ],
         "sami-calendar": [
@@ -2000,16 +2935,37 @@
         "sami-drawer": [
           "sami-button"
         ],
+        "sami-export-button": [
+          "sami-button"
+        ],
         "sami-file-upload": [
           "sami-button"
         ],
+        "sami-filter-pill": [
+          "sami-button"
+        ],
+        "sami-image-cropper": [
+          "sami-button"
+        ],
+        "sami-image-zoom": [
+          "sami-button"
+        ],
+        "sami-itinerary": [
+          "sami-button"
+        ],
         "sami-modal": [
+          "sami-button"
+        ],
+        "sami-range-calendar": [
           "sami-button"
         ],
         "sami-report-card": [
           "sami-button"
         ],
         "sami-rich-text": [
+          "sami-button"
+        ],
+        "sami-search-bar": [
           "sami-button"
         ],
         "sami-theme-toggle": [
@@ -2019,6 +2975,9 @@
           "sami-button"
         ],
         "sami-topbar": [
+          "sami-button"
+        ],
+        "sami-tour": [
           "sami-button"
         ],
         "sami-transfer": [
@@ -3204,6 +4163,149 @@
       ],
       "dependencyGraph": {
         "sami-carousel": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/molecules/category-nav/category-nav.tsx",
+      "encapsulation": "none",
+      "tag": "sami-category-nav",
+      "docs": "Navegación por categorías con icono o ilustración: los mosaicos de\n«Explora también» o la fila de categorías con icono de los buscadores\n(Tours · Guías · Experiencias · Movilidad…).\n\n- `variant=\"tiles\"`: rejilla de mosaicos.\n- `variant=\"tabs\"`: fila desplazable con flechas; el elegido se subraya.\n- Con `href` en los ítems son enlaces; sin él, botones de una sola opción\n  (`aria-pressed`) que emiten `samiChange`.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "deselectable",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "deselectable",
+          "reflectToAttr": false,
+          "docs": "Pulsar la elegida la deselecciona.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "items",
+          "type": "CategoryItem[] | string",
+          "mutable": false,
+          "attr": "items",
+          "reflectToAttr": false,
+          "docs": "Categorías (array o JSON).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "CategoryItem[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "minTile",
+          "type": "string",
+          "mutable": false,
+          "attr": "min-tile",
+          "reflectToAttr": false,
+          "docs": "Ancho mínimo de cada mosaico.",
+          "docsTags": [],
+          "default": "'120px'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "mutable": true,
+          "attr": "value",
+          "reflectToAttr": true,
+          "docs": "Elegida.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "\"tabs\" | \"tiles\"",
+          "mutable": false,
+          "attr": "variant",
+          "reflectToAttr": true,
+          "docs": "Aspecto.",
+          "docsTags": [],
+          "default": "'tiles'",
+          "values": [
+            {
+              "value": "tabs",
+              "type": "string"
+            },
+            {
+              "value": "tiles",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "samiChange",
+          "detail": "string",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al elegir; detalle: valor (vacío si se deselecciona).",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-category-nav": [
           "sami-icon"
         ]
       }
@@ -4609,8 +5711,10 @@
       "slots": [],
       "parts": [],
       "dependents": [
+        "sami-banner",
         "sami-calendar",
-        "sami-map"
+        "sami-map",
+        "sami-tour"
       ],
       "dependencies": [
         "sami-icon"
@@ -4619,10 +5723,16 @@
         "sami-close-button": [
           "sami-icon"
         ],
+        "sami-banner": [
+          "sami-close-button"
+        ],
         "sami-calendar": [
           "sami-close-button"
         ],
         "sami-map": [
+          "sami-close-button"
+        ],
+        "sami-tour": [
           "sami-close-button"
         ]
       }
@@ -5407,6 +6517,206 @@
       }
     },
     {
+      "filePath": "./src/components/molecules/compare-slider/compare-slider.tsx",
+      "encapsulation": "none",
+      "tag": "sami-compare-slider",
+      "docs": "Comparador «antes / después»: dos imágenes superpuestas y un divisor que se\narrastra (o se mueve con las flechas, Inicio y Fin) para descubrir una u otra.\nEl divisor es un `input type=\"range\"` nativo, así que funciona con teclado,\nlectores de pantalla y táctil sin código extra.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "afterAlt",
+          "type": "string",
+          "mutable": false,
+          "attr": "after-alt",
+          "reflectToAttr": false,
+          "docs": "Texto alternativo de la imagen «después».",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "afterLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "after-label",
+          "reflectToAttr": false,
+          "docs": "Etiqueta visible sobre «después».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "afterSrc",
+          "type": "string",
+          "mutable": false,
+          "attr": "after-src",
+          "reflectToAttr": false,
+          "docs": "Imagen «después» (a la derecha).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true
+        },
+        {
+          "name": "beforeAlt",
+          "type": "string",
+          "mutable": false,
+          "attr": "before-alt",
+          "reflectToAttr": false,
+          "docs": "Texto alternativo de la imagen «antes».",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "beforeLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "before-label",
+          "reflectToAttr": false,
+          "docs": "Etiqueta visible sobre «antes» (vacío: la traducción de «Antes»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "beforeSrc",
+          "type": "string",
+          "mutable": false,
+          "attr": "before-src",
+          "reflectToAttr": false,
+          "docs": "Imagen «antes» (a la izquierda).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true
+        },
+        {
+          "name": "hideLabels",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "hide-labels",
+          "reflectToAttr": false,
+          "docs": "Oculta las etiquetas «Antes» y «Después».",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible del control (por defecto «Comparar antes y después»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "ratio",
+          "type": "string",
+          "mutable": false,
+          "attr": "ratio",
+          "reflectToAttr": false,
+          "docs": "Proporción del marco.",
+          "docsTags": [],
+          "default": "'16 / 9'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "mutable": true,
+          "attr": "value",
+          "reflectToAttr": true,
+          "docs": "Posición del divisor, 0–100.",
+          "docsTags": [],
+          "default": "50",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "samiChange",
+          "detail": "number",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al mover el divisor; detalle: posición 0–100.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-compare-slider": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/atoms/copy-button/copy-button.tsx",
       "encapsulation": "none",
       "tag": "sami-copy-button",
@@ -6111,7 +7421,19 @@
           "required": false
         }
       ],
-      "methods": [],
+      "methods": [
+        {
+          "name": "getExportData",
+          "returns": {
+            "type": "Promise<{ columns: DataTableColumn[]; rows: DataTableRow[]; }>",
+            "docs": ""
+          },
+          "signature": "getExportData() => Promise<{ columns: DataTableColumn[]; rows: DataTableRow[]; }>",
+          "parameters": [],
+          "docs": "Columnas visibles y filas tal como se ven (con la búsqueda y el orden aplicados),\npara exportarlas o imprimirlas. Lo usa `sami-export-button`.",
+          "docsTags": []
+        }
+      ],
       "events": [
         {
           "event": "samiCellEdit",
@@ -7378,6 +8700,694 @@
       }
     },
     {
+      "filePath": "./src/components/molecules/export-button/export-button.tsx",
+      "encapsulation": "none",
+      "tag": "sami-export-button",
+      "docs": "Botón «Exportar» con menú de formatos: Excel (.xlsx), CSV, PDF, Word (.docx),\nJSON, HTML y Markdown. Exporta una `sami-data-table` (`target`, con la búsqueda,\nel orden y las columnas visibles) o los datos de `columns` y `rows`.\n\nPara generar el archivo por tu cuenta, cancela `samiExport` (`preventDefault()`)\ny usa `window.sami.exportDocument` o `window.sami.toXlsx`.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "columns",
+          "type": "ExportColumn[] | string",
+          "mutable": false,
+          "attr": "columns",
+          "reflectToAttr": false,
+          "docs": "Columnas, si no hay `target`: `[{ key, label, type }]` (`type`: text, number, integer, currency, percent, date).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "ExportColumn[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "mutable": false,
+          "attr": "currency",
+          "reflectToAttr": false,
+          "docs": "Moneda de las columnas `currency`.",
+          "docsTags": [],
+          "default": "'USD'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "mutable": false,
+          "attr": "description",
+          "reflectToAttr": false,
+          "docs": "Subtítulo del documento.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "mutable": false,
+          "attr": "filename",
+          "reflectToAttr": false,
+          "docs": "Nombre del archivo, sin extensión. Por defecto, el título.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "formats",
+          "type": "ExportFormat[] | string",
+          "mutable": false,
+          "attr": "formats",
+          "reflectToAttr": false,
+          "docs": "Formatos del menú, en orden: `xlsx,csv,pdf,docx,json,html,md`.",
+          "docsTags": [],
+          "default": "'xlsx,csv,pdf,docx'",
+          "values": [
+            {
+              "type": "ExportFormat[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título del documento (PDF, Word, HTML y la primera fila de Excel).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "icon-only",
+          "reflectToAttr": false,
+          "docs": "Solo el icono (el texto queda como nombre accesible).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Texto del botón. Por defecto «Exportar».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "rows",
+          "type": "Record<string, unknown>[] | string",
+          "mutable": false,
+          "attr": "rows",
+          "reflectToAttr": false,
+          "docs": "Filas, si no hay `target`.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "Record<string, unknown>[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "separator",
+          "type": "string",
+          "mutable": false,
+          "attr": "separator",
+          "reflectToAttr": false,
+          "docs": "Separador del CSV («;» abre bien en Excel en español).",
+          "docsTags": [],
+          "default": "','",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\"",
+          "mutable": false,
+          "attr": "size",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "default": "'md'",
+          "values": [
+            {
+              "value": "md",
+              "type": "string"
+            },
+            {
+              "value": "sm",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "mutable": false,
+          "attr": "target",
+          "reflectToAttr": false,
+          "docs": "Selector CSS de la tabla que se exporta (`sami-data-table` o `<table>`).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "totals",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "totals",
+          "reflectToAttr": false,
+          "docs": "Fila de totales en las columnas numéricas.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "\"ghost\" | \"primary\" | \"secondary\"",
+          "mutable": false,
+          "attr": "variant",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "default": "'secondary'",
+          "values": [
+            {
+              "value": "ghost",
+              "type": "string"
+            },
+            {
+              "value": "primary",
+              "type": "string"
+            },
+            {
+              "value": "secondary",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "exportAs",
+          "returns": {
+            "type": "Promise<Blob>",
+            "docs": ""
+          },
+          "signature": "exportAs(format: ExportFormat) => Promise<Blob | null>",
+          "parameters": [],
+          "docs": "Genera y descarga el archivo en `format`. Devuelve el Blob (o null si se canceló).",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiExport",
+          "detail": "ExportRequest",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Antes de generar el archivo. Cancelable: con `preventDefault()` no se descarga nada.",
+          "docsTags": []
+        },
+        {
+          "event": "samiExported",
+          "detail": "{ format: ExportFormat; filename: string; size: number; rows: number; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Archivo generado y descargado.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-popover",
+        "sami-button",
+        "sami-menu-item"
+      ],
+      "dependencyGraph": {
+        "sami-export-button": [
+          "sami-popover",
+          "sami-button",
+          "sami-menu-item"
+        ],
+        "sami-button": [
+          "sami-icon"
+        ],
+        "sami-menu-item": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/molecules/facet/facet.tsx",
+      "encapsulation": "none",
+      "tag": "sami-facet",
+      "docs": "Grupo de filtros plegable para un panel de «Filtros avanzados»: título,\nopciones con su número de resultados («Tours y excursiones (18)») y\n«Ver más» cuando hay muchas. Casillas (`multiple`) o una sola opción.\nLas opciones con 0 resultados se atenúan.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "collapsed",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "collapsed",
+          "reflectToAttr": true,
+          "docs": "Plegado.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "collapsible",
+          "reflectToAttr": false,
+          "docs": "Se puede plegar.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título del grupo.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true
+        },
+        {
+          "name": "hideCounts",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "hide-counts",
+          "reflectToAttr": false,
+          "docs": "Oculta los recuentos.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "mutable": false,
+          "attr": "icon",
+          "reflectToAttr": false,
+          "docs": "Icono junto al título.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "mutable": false,
+          "attr": "limit",
+          "reflectToAttr": false,
+          "docs": "Opciones visibles antes de «Ver más» (0 = todas).",
+          "docsTags": [],
+          "default": "5",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "multiple",
+          "reflectToAttr": false,
+          "docs": "Varias opciones (casillas) o una (radio).",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "options",
+          "type": "FacetOption[] | string",
+          "mutable": false,
+          "attr": "options",
+          "reflectToAttr": false,
+          "docs": "Opciones (array o JSON).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "FacetOption[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string | string[]",
+          "mutable": true,
+          "attr": "value",
+          "reflectToAttr": false,
+          "docs": "Valores elegidos (array, JSON o separados por comas).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string[]"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "clear",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "clear() => Promise<void>",
+          "parameters": [],
+          "docs": "Quita todo lo elegido.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiChange",
+          "detail": "string[]",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al cambiar; detalle: valores elegidos.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-facet": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/atoms/favorite-button/favorite-button.tsx",
+      "encapsulation": "none",
+      "tag": "sami-favorite-button",
+      "docs": "Botón «Guardar en favoritos» (corazón). Es un botón de alternar\n(`aria-pressed`): al marcarlo, el corazón se rellena con un pequeño latido.\n`overlay` lo prepara para ir sobre una foto (fondo translúcido).",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible (p. ej. «Guardar Tour a Machu Picchu»). Por defecto «Guardar en favoritos».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "overlay",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "overlay",
+          "reflectToAttr": true,
+          "docs": "Estilo para ir encima de una imagen.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "pressed",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "pressed",
+          "reflectToAttr": true,
+          "docs": "Marcado.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "showLabel",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "show-label",
+          "reflectToAttr": false,
+          "docs": "Muestra el texto junto al icono («Guardar» / «Guardado»).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"lg\" | \"md\" | \"sm\"",
+          "mutable": false,
+          "attr": "size",
+          "reflectToAttr": false,
+          "docs": "Tamaño.",
+          "docsTags": [],
+          "default": "'md'",
+          "values": [
+            {
+              "value": "lg",
+              "type": "string"
+            },
+            {
+              "value": "md",
+              "type": "string"
+            },
+            {
+              "value": "sm",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "samiChange",
+          "detail": "boolean",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al cambiar; detalle: marcado.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [
+        "sami-listing-card"
+      ],
+      "dependencies": [],
+      "dependencyGraph": {
+        "sami-listing-card": [
+          "sami-favorite-button"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/molecules/file-upload/file-upload.tsx",
       "encapsulation": "none",
       "tag": "sami-file-upload",
@@ -7587,6 +9597,302 @@
       }
     },
     {
+      "filePath": "./src/components/molecules/filter-pill/filter-pill.tsx",
+      "encapsulation": "none",
+      "tag": "sami-filter-pill",
+      "docs": "Filtro rápido en forma de píldora («Precio ▾», «Duración ▾») que abre un\npanel con cualquier control dentro (casillas, rango, radio…). Si está\nactivo se rellena y muestra el resumen o el número de opciones elegidas.\nUna fila de píldoras + `sami-facet` en un lateral es el patrón de\nfiltros «rápidos + avanzados» de los buscadores de viajes o inmuebles.\n\nSin panel (`toggle`), es un filtro de un toque («Wifi», «Piscina»).",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Contenido del panel."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "actions",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "actions",
+          "reflectToAttr": false,
+          "docs": "Pie con «Borrar» y «Aplicar».",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "active",
+          "reflectToAttr": true,
+          "docs": "Activo (relleno). Por defecto: hay `summary` o `count`.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "align",
+          "type": "\"end\" | \"start\"",
+          "mutable": false,
+          "attr": "align",
+          "reflectToAttr": false,
+          "docs": "Alineación del panel.",
+          "docsTags": [],
+          "default": "'start'",
+          "values": [
+            {
+              "value": "end",
+              "type": "string"
+            },
+            {
+              "value": "start",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "applyLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "apply-label",
+          "reflectToAttr": false,
+          "docs": "Texto del botón de aplicar (p. ej. «Mostrar 36 resultados»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "mutable": false,
+          "attr": "count",
+          "reflectToAttr": false,
+          "docs": "Número de opciones elegidas (se muestra como contador).",
+          "docsTags": [],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "mutable": false,
+          "attr": "icon",
+          "reflectToAttr": false,
+          "docs": "Icono a la izquierda.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Texto de la píldora.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "open",
+          "reflectToAttr": true,
+          "docs": "Abierto.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "panelWidth",
+          "type": "string",
+          "mutable": false,
+          "attr": "panel-width",
+          "reflectToAttr": false,
+          "docs": "Ancho del panel.",
+          "docsTags": [],
+          "default": "'320px'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "mutable": false,
+          "attr": "summary",
+          "reflectToAttr": false,
+          "docs": "Resumen cuando está activo («S/ 50 – S/ 300»). Sustituye a la etiqueta.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "toggle",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "toggle",
+          "reflectToAttr": false,
+          "docs": "Píldora de un toque, sin panel: alterna `active`.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "hide",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "hide() => Promise<void>",
+          "parameters": [],
+          "docs": "Cierra el panel.",
+          "docsTags": []
+        },
+        {
+          "name": "show",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "show() => Promise<void>",
+          "parameters": [],
+          "docs": "Abre el panel.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiApply",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "«Aplicar» (y cierra).",
+          "docsTags": []
+        },
+        {
+          "event": "samiClear",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "«Borrar».",
+          "docsTags": []
+        },
+        {
+          "event": "samiClose",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "",
+          "docsTags": []
+        },
+        {
+          "event": "samiOpen",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Abierto o cerrado.",
+          "docsTags": []
+        },
+        {
+          "event": "samiToggle",
+          "detail": "boolean",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Cambió `active` en modo `toggle`; detalle: activo.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Contenido del panel."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon",
+        "sami-button"
+      ],
+      "dependencyGraph": {
+        "sami-filter-pill": [
+          "sami-icon",
+          "sami-button"
+        ],
+        "sami-button": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/atoms/footer/footer.tsx",
       "encapsulation": "none",
       "tag": "sami-footer",
@@ -7696,6 +10002,159 @@
       "dependents": [],
       "dependencies": [],
       "dependencyGraph": {}
+    },
+    {
+      "filePath": "./src/components/molecules/guest-picker/guest-picker.tsx",
+      "encapsulation": "none",
+      "tag": "sami-guest-picker",
+      "docs": "Selector de viajeros, huéspedes o pasajeros: una fila por tipo (adultos,\nniños, bebés, mascotas, habitaciones…) con botones − y +. Pensado para ir\ndentro de un buscador (`sami-search-bar`) o de un panel, pero funciona solo.\n`getSummary()` devuelve el texto corto: «2 adultos · 1 niño».",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "excludeFromTotal",
+          "type": "string",
+          "mutable": false,
+          "attr": "exclude-from-total",
+          "reflectToAttr": false,
+          "docs": "Claves que no cuentan para `max-total` (p. ej. `infants,pets,rooms`).",
+          "docsTags": [],
+          "default": "'infants,pets,rooms'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible del grupo.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "maxTotal",
+          "type": "number",
+          "mutable": false,
+          "attr": "max-total",
+          "reflectToAttr": false,
+          "docs": "Máximo de personas sumando todas las filas que cuentan (0 = sin límite).",
+          "docsTags": [],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "mutable": false,
+          "attr": "note",
+          "reflectToAttr": false,
+          "docs": "Nota bajo las filas (p. ej. política de mascotas).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "rows",
+          "type": "GuestRow[] | string",
+          "mutable": false,
+          "attr": "rows",
+          "reflectToAttr": false,
+          "docs": "Filas (array o JSON). Por defecto: adultos, niños y bebés.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "GuestRow[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string | { [x: string]: number; }",
+          "mutable": true,
+          "attr": "value",
+          "reflectToAttr": false,
+          "docs": "Valor: `{ \"adults\": 2, \"children\": 1 }` (objeto o JSON).",
+          "docsTags": [],
+          "default": "{}",
+          "values": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "{ [x: string]: number; }"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "getSummary",
+          "returns": {
+            "type": "Promise<string>",
+            "docs": ""
+          },
+          "signature": "getSummary() => Promise<string>",
+          "parameters": [],
+          "docs": "Resumen corto: «2 adultos · 1 niño».",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiChange",
+          "detail": "{ value: GuestValue; summary: string; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al cambiar; detalle: valor y resumen.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-guest-picker": [
+          "sami-icon"
+        ]
+      }
     },
     {
       "filePath": "./src/components/organims/headers/header/header.tsx",
@@ -8085,13 +10544,17 @@
         "sami-accordion-item",
         "sami-account-button",
         "sami-alert",
+        "sami-alert-dialog",
+        "sami-amenities",
         "sami-auth-layout",
         "sami-badge",
+        "sami-banner",
         "sami-bottom-nav",
         "sami-breadcrumbs",
         "sami-button",
         "sami-calendar",
         "sami-carousel",
+        "sami-category-nav",
         "sami-chat",
         "sami-checkbox",
         "sami-chip-group",
@@ -8101,15 +10564,24 @@
         "sami-color-picker",
         "sami-combobox",
         "sami-command-palette",
+        "sami-compare-slider",
         "sami-data-table",
         "sami-date-picker",
         "sami-empty-state",
         "sami-event-form",
+        "sami-facet",
         "sami-file-upload",
+        "sami-filter-pill",
+        "sami-guest-picker",
+        "sami-image-zoom",
+        "sami-itinerary",
         "sami-kanban",
         "sami-lightbox",
         "sami-list-group",
+        "sami-listing-card",
+        "sami-locale-picker",
         "sami-map",
+        "sami-media-player",
         "sami-menu-item",
         "sami-modal",
         "sami-nav",
@@ -8120,8 +10592,12 @@
         "sami-pagination",
         "sami-password-field",
         "sami-payment-card",
+        "sami-price-breakdown",
         "sami-radio-group",
+        "sami-rating-breakdown",
+        "sami-review-score",
         "sami-rich-text",
+        "sami-search-field",
         "sami-segmented",
         "sami-select",
         "sami-sortable",
@@ -8151,10 +10627,19 @@
         "sami-alert": [
           "sami-icon"
         ],
+        "sami-alert-dialog": [
+          "sami-icon"
+        ],
+        "sami-amenities": [
+          "sami-icon"
+        ],
         "sami-auth-layout": [
           "sami-icon"
         ],
         "sami-badge": [
+          "sami-icon"
+        ],
+        "sami-banner": [
           "sami-icon"
         ],
         "sami-bottom-nav": [
@@ -8170,6 +10655,9 @@
           "sami-icon"
         ],
         "sami-carousel": [
+          "sami-icon"
+        ],
+        "sami-category-nav": [
           "sami-icon"
         ],
         "sami-chat": [
@@ -8199,6 +10687,9 @@
         "sami-command-palette": [
           "sami-icon"
         ],
+        "sami-compare-slider": [
+          "sami-icon"
+        ],
         "sami-data-table": [
           "sami-icon"
         ],
@@ -8211,7 +10702,22 @@
         "sami-event-form": [
           "sami-icon"
         ],
+        "sami-facet": [
+          "sami-icon"
+        ],
         "sami-file-upload": [
+          "sami-icon"
+        ],
+        "sami-filter-pill": [
+          "sami-icon"
+        ],
+        "sami-guest-picker": [
+          "sami-icon"
+        ],
+        "sami-image-zoom": [
+          "sami-icon"
+        ],
+        "sami-itinerary": [
           "sami-icon"
         ],
         "sami-kanban": [
@@ -8223,7 +10729,16 @@
         "sami-list-group": [
           "sami-icon"
         ],
+        "sami-listing-card": [
+          "sami-icon"
+        ],
+        "sami-locale-picker": [
+          "sami-icon"
+        ],
         "sami-map": [
+          "sami-icon"
+        ],
+        "sami-media-player": [
           "sami-icon"
         ],
         "sami-menu-item": [
@@ -8256,10 +10771,22 @@
         "sami-payment-card": [
           "sami-icon"
         ],
+        "sami-price-breakdown": [
+          "sami-icon"
+        ],
         "sami-radio-group": [
           "sami-icon"
         ],
+        "sami-rating-breakdown": [
+          "sami-icon"
+        ],
+        "sami-review-score": [
+          "sami-icon"
+        ],
         "sami-rich-text": [
+          "sami-icon"
+        ],
+        "sami-search-field": [
           "sami-icon"
         ],
         "sami-segmented": [
@@ -8311,6 +10838,570 @@
           "sami-icon"
         ],
         "sami-weekly-hours": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/organims/image-cropper/image-cropper.tsx",
+      "encapsulation": "none",
+      "tag": "sami-image-cropper",
+      "docs": "Recortador de imágenes: arrastra el marco o sus tiradores para elegir la zona,\r\ncon proporción fija (1:1, 4:5, 16:9…) o libre, giro de 90°, volteo y restablecer.\r\nCon teclado: flechas mueven el marco y Mayús + flechas cambian su tamaño.\r\n\r\nEl resultado se obtiene con `toBlob()`, `toDataURL()` o `getCanvas()` (con\r\n`output-width` para escalarlo). Las imágenes de otro dominio necesitan CORS.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "alt",
+          "type": "string",
+          "mutable": false,
+          "attr": "alt",
+          "reflectToAttr": false,
+          "docs": "Descripción de la imagen (nombre accesible del recortador).",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "aspect",
+          "type": "string",
+          "mutable": true,
+          "attr": "aspect",
+          "reflectToAttr": false,
+          "docs": "Proporción: `free`, `1:1`, `4:5`, `16:9`…",
+          "docsTags": [],
+          "default": "'free'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "aspects",
+          "type": "string",
+          "mutable": false,
+          "attr": "aspects",
+          "reflectToAttr": false,
+          "docs": "Proporciones que se ofrecen en la barra (vacío: sin selector).",
+          "docsTags": [],
+          "default": "'free,1:1,4:5,16:9'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "string",
+          "mutable": false,
+          "attr": "height",
+          "reflectToAttr": false,
+          "docs": "Alto del área de trabajo.",
+          "docsTags": [],
+          "default": "'360px'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "minSize",
+          "type": "number",
+          "mutable": false,
+          "attr": "min-size",
+          "reflectToAttr": false,
+          "docs": "Tamaño mínimo del recorte en píxeles de la imagen.",
+          "docsTags": [],
+          "default": "32",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "outputType",
+          "type": "\"image/jpeg\" | \"image/png\" | \"image/webp\"",
+          "mutable": false,
+          "attr": "output-type",
+          "reflectToAttr": false,
+          "docs": "Formato del resultado.",
+          "docsTags": [],
+          "default": "'image/jpeg'",
+          "values": [
+            {
+              "value": "image/jpeg",
+              "type": "string"
+            },
+            {
+              "value": "image/png",
+              "type": "string"
+            },
+            {
+              "value": "image/webp",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "outputWidth",
+          "type": "number",
+          "mutable": false,
+          "attr": "output-width",
+          "reflectToAttr": false,
+          "docs": "Ancho del resultado en píxeles (0: el del recorte).",
+          "docsTags": [],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "quality",
+          "type": "number",
+          "mutable": false,
+          "attr": "quality",
+          "reflectToAttr": false,
+          "docs": "Calidad (0–1) para JPEG y WebP.",
+          "docsTags": [],
+          "default": "0.9",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "mutable": false,
+          "attr": "src",
+          "reflectToAttr": false,
+          "docs": "Imagen que se recorta (URL, data URL o blob URL).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "toolbar",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "toolbar",
+          "reflectToAttr": false,
+          "docs": "Muestra los botones de girar, voltear y restablecer.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "flip",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "flip() => Promise<void>",
+          "parameters": [],
+          "docs": "Voltea en horizontal.",
+          "docsTags": []
+        },
+        {
+          "name": "getCanvas",
+          "returns": {
+            "type": "Promise<HTMLCanvasElement>",
+            "docs": ""
+          },
+          "signature": "getCanvas() => Promise<HTMLCanvasElement | null>",
+          "parameters": [],
+          "docs": "Lienzo con el recorte (escalado a `output-width` si se indica).",
+          "docsTags": []
+        },
+        {
+          "name": "getCropArea",
+          "returns": {
+            "type": "Promise<CropArea>",
+            "docs": ""
+          },
+          "signature": "getCropArea() => Promise<CropArea>",
+          "parameters": [],
+          "docs": "Zona recortada actual.",
+          "docsTags": []
+        },
+        {
+          "name": "reset",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "reset() => Promise<void>",
+          "parameters": [],
+          "docs": "Quita el giro, el volteo y vuelve al marco inicial.",
+          "docsTags": []
+        },
+        {
+          "name": "rotate",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "rotate(deg?: number) => Promise<void>",
+          "parameters": [],
+          "docs": "Gira 90° (o −90°).",
+          "docsTags": []
+        },
+        {
+          "name": "toBlob",
+          "returns": {
+            "type": "Promise<Blob>",
+            "docs": ""
+          },
+          "signature": "toBlob(type?: string, quality?: number) => Promise<Blob | null>",
+          "parameters": [],
+          "docs": "Recorte como Blob.",
+          "docsTags": []
+        },
+        {
+          "name": "toDataURL",
+          "returns": {
+            "type": "Promise<string>",
+            "docs": ""
+          },
+          "signature": "toDataURL(type?: string, quality?: number) => Promise<string>",
+          "parameters": [],
+          "docs": "Recorte como data URL.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiChange",
+          "detail": "CropArea",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al soltar el marco, girar o cambiar la proporción.",
+          "docsTags": []
+        },
+        {
+          "event": "samiLoad",
+          "detail": "{ width: number; height: number; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Imagen cargada.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-segmented",
+        "sami-button",
+        "sami-spinner"
+      ],
+      "dependencyGraph": {
+        "sami-image-cropper": [
+          "sami-segmented",
+          "sami-button",
+          "sami-spinner"
+        ],
+        "sami-segmented": [
+          "sami-icon"
+        ],
+        "sami-button": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/organims/image-zoom/image-zoom.tsx",
+      "encapsulation": "none",
+      "tag": "sami-image-zoom",
+      "docs": "Imagen de producto con lupa: al pasar el ratón amplía la zona bajo el cursor\ny el botón «Ampliar» (o un clic) abre un visor a pantalla completa con zoom\n(rueda, botones, doble clic, + / −), arrastre para moverse y flechas para\ncambiar de foto. Con varias imágenes muestra miniaturas debajo o al lado.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "alt",
+          "type": "string",
+          "mutable": false,
+          "attr": "alt",
+          "reflectToAttr": false,
+          "docs": "Texto alternativo de la imagen única.",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "images",
+          "type": "ZoomImage[] | string",
+          "mutable": false,
+          "attr": "images",
+          "reflectToAttr": false,
+          "docs": "Varias imágenes: array o JSON `[{src, alt, zoomSrc?, thumb?}]`.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "ZoomImage[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "mutable": true,
+          "attr": "index",
+          "reflectToAttr": false,
+          "docs": "Imagen visible.",
+          "docsTags": [],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Etiqueta del conjunto (por ejemplo, el nombre del producto).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "ratio",
+          "type": "string",
+          "mutable": false,
+          "attr": "ratio",
+          "reflectToAttr": false,
+          "docs": "Proporción del marco principal.",
+          "docsTags": [],
+          "default": "'1 / 1'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "mutable": false,
+          "attr": "src",
+          "reflectToAttr": false,
+          "docs": "Imagen única (si no se usa `images`).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "thumbs",
+          "type": "\"bottom\" | \"none\" | \"start\"",
+          "mutable": false,
+          "attr": "thumbs",
+          "reflectToAttr": false,
+          "docs": "Posición de las miniaturas.",
+          "docsTags": [],
+          "default": "'bottom'",
+          "values": [
+            {
+              "value": "bottom",
+              "type": "string"
+            },
+            {
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "value": "start",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "zoom",
+          "type": "number",
+          "mutable": false,
+          "attr": "zoom",
+          "reflectToAttr": false,
+          "docs": "Aumento de la lupa al pasar el ratón (0 la desactiva).",
+          "docsTags": [],
+          "default": "2.5",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "zoomSrc",
+          "type": "string",
+          "mutable": false,
+          "attr": "zoom-src",
+          "reflectToAttr": false,
+          "docs": "Versión grande de la imagen única.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "close",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "close() => Promise<void>",
+          "parameters": [],
+          "docs": "Cierra el visor.",
+          "docsTags": []
+        },
+        {
+          "name": "setZoom",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "setZoom(scale: number) => Promise<void>",
+          "parameters": [],
+          "docs": "Fija el zoom del visor (1–6).",
+          "docsTags": []
+        },
+        {
+          "name": "show",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "show(index?: number) => Promise<void>",
+          "parameters": [],
+          "docs": "Abre el visor a pantalla completa (opcionalmente en otra imagen).",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiChange",
+          "detail": "number",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Cambio de imagen; detalle: índice.",
+          "docsTags": []
+        },
+        {
+          "event": "samiClose",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Visor cerrado.",
+          "docsTags": []
+        },
+        {
+          "event": "samiOpen",
+          "detail": "number",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Visor abierto.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon",
+        "sami-button"
+      ],
+      "dependencyGraph": {
+        "sami-image-zoom": [
+          "sami-icon",
+          "sami-button"
+        ],
+        "sami-button": [
           "sami-icon"
         ]
       }
@@ -8556,6 +11647,621 @@
       "dependents": [],
       "dependencies": [],
       "dependencyGraph": {}
+    },
+    {
+      "filePath": "./src/components/organims/invoice/invoice.tsx",
+      "encapsulation": "none",
+      "tag": "sami-invoice",
+      "docs": "Comprobante de pago listo para ver, imprimir o enviar: boleta, factura, nota\nde crédito, proforma… En formato A4 (cabecera con el recuadro del documento,\ncliente, detalle, totales con impuesto e importe en letras, QR y resumen) o\nticket de 80 mm para el punto de venta.\n\nCalcula los totales a partir de los conceptos; los precios pueden llevar el\nimpuesto dentro (`prices-include-tax`) o no. Con `status=\"void\"` muestra la\nmarca de agua «ANULADO». La hoja de estilos de impresión deja solo el documento.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "currency",
+          "type": "string",
+          "mutable": false,
+          "attr": "currency",
+          "reflectToAttr": false,
+          "docs": "Moneda ISO 4217.",
+          "docsTags": [],
+          "default": "'PEN'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "currencyName",
+          "type": "string",
+          "mutable": false,
+          "attr": "currency-name",
+          "reflectToAttr": false,
+          "docs": "Nombre de la moneda para el importe en letras.",
+          "docsTags": [],
+          "default": "'SOLES'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "customer",
+          "type": "InvoiceParty | string",
+          "mutable": false,
+          "attr": "customer",
+          "reflectToAttr": false,
+          "docs": "Cliente: objeto o JSON `{name, idType, id, address, email}`.",
+          "docsTags": [],
+          "default": "{} as InvoiceParty",
+          "values": [
+            {
+              "type": "InvoiceParty"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "documentTitle",
+          "type": "string",
+          "mutable": false,
+          "attr": "document-title",
+          "reflectToAttr": false,
+          "docs": "Nombre del documento: «Factura electrónica», «Boleta de venta electrónica»…",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "dueDate",
+          "type": "string",
+          "mutable": false,
+          "attr": "due-date",
+          "reflectToAttr": false,
+          "docs": "Fecha de vencimiento (AAAA-MM-DD).",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "format",
+          "type": "\"a4\" | \"ticket\"",
+          "mutable": false,
+          "attr": "format",
+          "reflectToAttr": true,
+          "docs": "A4 o ticket de 80 mm.",
+          "docsTags": [],
+          "default": "'a4'",
+          "values": [
+            {
+              "value": "a4",
+              "type": "string"
+            },
+            {
+              "value": "ticket",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "hash",
+          "type": "string",
+          "mutable": false,
+          "attr": "hash",
+          "reflectToAttr": false,
+          "docs": "Resumen o firma del documento.",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "issueDate",
+          "type": "string",
+          "mutable": false,
+          "attr": "issue-date",
+          "reflectToAttr": false,
+          "docs": "Fecha de emisión (AAAA-MM-DD).",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "issuer",
+          "type": "InvoiceParty | string",
+          "mutable": false,
+          "attr": "issuer",
+          "reflectToAttr": false,
+          "docs": "Emisor: objeto o JSON `{name, idType, id, address, phone, email, website, logo}`.",
+          "docsTags": [],
+          "default": "{} as InvoiceParty",
+          "values": [
+            {
+              "type": "InvoiceParty"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "items",
+          "type": "InvoiceItem[] | string",
+          "mutable": false,
+          "attr": "items",
+          "reflectToAttr": false,
+          "docs": "Conceptos: array o JSON `[{description, quantity, unit, price, code?, exempt?}]`.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "InvoiceItem[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "legend",
+          "type": "string",
+          "mutable": false,
+          "attr": "legend",
+          "reflectToAttr": false,
+          "docs": "Leyenda legal al pie.",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "mutable": false,
+          "attr": "locale",
+          "reflectToAttr": false,
+          "docs": "Idioma y formato de números y fechas.",
+          "docsTags": [],
+          "default": "'es-PE'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "netPrices",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "net-prices",
+          "reflectToAttr": false,
+          "docs": "El detalle muestra valores sin impuesto (habitual en facturas).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "notes",
+          "type": "string",
+          "mutable": false,
+          "attr": "notes",
+          "reflectToAttr": false,
+          "docs": "Observaciones.",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "number",
+          "type": "string",
+          "mutable": false,
+          "attr": "number",
+          "reflectToAttr": false,
+          "docs": "Serie y número.",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "paymentTerms",
+          "type": "string",
+          "mutable": false,
+          "attr": "payment-terms",
+          "reflectToAttr": false,
+          "docs": "Forma de pago («Contado», «Crédito»…).",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "pricesIncludeTax",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "prices-include-tax",
+          "reflectToAttr": false,
+          "docs": "Los precios de `items` llevan el impuesto dentro.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "qrValue",
+          "type": "string",
+          "mutable": false,
+          "attr": "qr-value",
+          "reflectToAttr": false,
+          "docs": "Texto del código QR (vacío: sin QR).",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "\"\" | \"draft\" | \"void\"",
+          "mutable": false,
+          "attr": "status",
+          "reflectToAttr": true,
+          "docs": "Estado: `void` (anulado) o `draft` (borrador) muestran una marca de agua.",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "\"\""
+            },
+            {
+              "value": "draft",
+              "type": "string"
+            },
+            {
+              "value": "void",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "taxLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "tax-label",
+          "reflectToAttr": false,
+          "docs": "Nombre del impuesto: IGV, IVA, VAT…",
+          "docsTags": [],
+          "default": "'IGV'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "taxRate",
+          "type": "number",
+          "mutable": false,
+          "attr": "tax-rate",
+          "reflectToAttr": false,
+          "docs": "Tasa del impuesto (0,18 = 18 %).",
+          "docsTags": [],
+          "default": "0.18",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "thanks",
+          "type": "string",
+          "mutable": false,
+          "attr": "thanks",
+          "reflectToAttr": false,
+          "docs": "Mensaje final del ticket.",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "getTotals",
+          "returns": {
+            "type": "Promise<InvoiceTotals>",
+            "docs": ""
+          },
+          "signature": "getTotals() => Promise<InvoiceTotals>",
+          "parameters": [],
+          "docs": "Totales calculados (base, exonerado, impuesto, total y en letras).",
+          "docsTags": []
+        }
+      ],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-qr-code"
+      ],
+      "dependencyGraph": {
+        "sami-invoice": [
+          "sami-qr-code"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/organims/itinerary/itinerary.tsx",
+      "encapsulation": "none",
+      "tag": "sami-itinerary",
+      "docs": "Itinerario de viaje («Mi viaje»): días en una línea de tiempo, cada uno con\nsus actividades (foto, hora, estado), un menú por actividad y «Agregar\nactividad». Debajo, recuentos de lugares, servicios y reservas.\nEl componente solo muestra y avisa: la página decide qué hacer con cada\nevento (abrir un buscador, mover o quitar la actividad…).",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Pie (p. ej. «Ver itinerario completo»)."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "dates",
+          "type": "string",
+          "mutable": false,
+          "attr": "dates",
+          "reflectToAttr": false,
+          "docs": "Fechas del viaje («12 may – 15 may · 4 días»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "days",
+          "type": "ItineraryDay[] | string",
+          "mutable": true,
+          "attr": "days",
+          "reflectToAttr": false,
+          "docs": "Días (array o JSON).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "ItineraryDay[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "editable",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "editable",
+          "reflectToAttr": false,
+          "docs": "Muestra «Agregar actividad», el menú de cada actividad y el botón de editar.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "mutable": false,
+          "attr": "empty-text",
+          "reflectToAttr": false,
+          "docs": "Texto cuando no hay días.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Nombre del viaje («Viaje a Cusco»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "hideStats",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "hide-stats",
+          "reflectToAttr": false,
+          "docs": "Oculta los recuentos.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "samiAdd",
+          "detail": "{ day: number; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "«Agregar actividad»; detalle: índice del día.",
+          "docsTags": []
+        },
+        {
+          "event": "samiEdit",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Botón de editar el viaje (lápiz).",
+          "docsTags": []
+        },
+        {
+          "event": "samiItemAction",
+          "detail": "ItineraryAction",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Acción del menú de una actividad.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Pie (p. ej. «Ver itinerario completo»)."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon",
+        "sami-button",
+        "sami-badge",
+        "sami-popover",
+        "sami-menu-item"
+      ],
+      "dependencyGraph": {
+        "sami-itinerary": [
+          "sami-icon",
+          "sami-button",
+          "sami-badge",
+          "sami-popover",
+          "sami-menu-item"
+        ],
+        "sami-button": [
+          "sami-icon"
+        ],
+        "sami-badge": [
+          "sami-icon"
+        ],
+        "sami-menu-item": [
+          "sami-icon"
+        ]
+      }
     },
     {
       "filePath": "./src/components/organims/kanban/kanban.tsx",
@@ -9374,6 +13080,554 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "./src/components/organims/listing-card/listing-card.tsx",
+      "encapsulation": "none",
+      "tag": "sami-listing-card",
+      "docs": "Tarjeta de resultado para catálogos de reservas: tours, alojamientos,\nalquileres, inmuebles, autos… Foto o carrusel de fotos, favorito,\ninsignia, categoría, título enlazado, valoración, características, precio\n(«Desde S/ 420 por persona», precio anterior tachado) y acciones.\n\n- `layout=\"horizontal\"` pone la foto a la izquierda (listas con mapa); en\n  anchos pequeños vuelve a vertical sola.\n- Toda la tarjeta lleva al `href` del título; los botones de dentro siguen\n  funcionando por separado.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "actions - Botones («Ver detalles», «Reservar», «+ Mi viaje»)."
+        },
+        {
+          "name": "slot",
+          "text": "- Contenido extra bajo la descripción."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "badge",
+          "type": "string",
+          "mutable": false,
+          "attr": "badge",
+          "reflectToAttr": false,
+          "docs": "Insignia sobre la foto (arriba a la izquierda): «Reservable», «Favorito de los viajeros»…",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "badgeIcon",
+          "type": "string",
+          "mutable": false,
+          "attr": "badge-icon",
+          "reflectToAttr": false,
+          "docs": "Icono de la insignia.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "badgeTone",
+          "type": "\"accent\" | \"danger\" | \"dark\" | \"success\" | \"surface\" | \"warning\"",
+          "mutable": false,
+          "attr": "badge-tone",
+          "reflectToAttr": false,
+          "docs": "Tono de la insignia.",
+          "docsTags": [],
+          "default": "'accent'",
+          "values": [
+            {
+              "value": "accent",
+              "type": "string"
+            },
+            {
+              "value": "danger",
+              "type": "string"
+            },
+            {
+              "value": "dark",
+              "type": "string"
+            },
+            {
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "value": "surface",
+              "type": "string"
+            },
+            {
+              "value": "warning",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "mutable": false,
+          "attr": "currency",
+          "reflectToAttr": false,
+          "docs": "Moneda (ISO 4217).",
+          "docsTags": [],
+          "default": "'PEN'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "mutable": false,
+          "attr": "description",
+          "reflectToAttr": false,
+          "docs": "Descripción corta (se corta a 2 líneas).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "mutable": false,
+          "attr": "eyebrow",
+          "reflectToAttr": false,
+          "docs": "Línea pequeña sobre el título (categoría o tipo).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "eyebrowIcon",
+          "type": "string",
+          "mutable": false,
+          "attr": "eyebrow-icon",
+          "reflectToAttr": false,
+          "docs": "Icono de la línea pequeña.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "favorite",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "favorite",
+          "reflectToAttr": true,
+          "docs": "Guardado en favoritos.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true
+        },
+        {
+          "name": "hideFavorite",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "hide-favorite",
+          "reflectToAttr": false,
+          "docs": "Oculta el corazón.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "mutable": false,
+          "attr": "href",
+          "reflectToAttr": false,
+          "docs": "Enlace del título (y de toda la tarjeta).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "imageTag",
+          "type": "string",
+          "mutable": false,
+          "attr": "image-tag",
+          "reflectToAttr": false,
+          "docs": "Etiqueta sobre la foto (abajo a la derecha), p. ej. la categoría.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "images",
+          "type": "(string | ListingImage)[] | string",
+          "mutable": false,
+          "attr": "images",
+          "reflectToAttr": false,
+          "docs": "Fotos (array de `{ src, alt }` o de URLs, o JSON).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "(string"
+            },
+            {
+              "type": "ListingImage)[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "layout",
+          "type": "\"horizontal\" | \"vertical\"",
+          "mutable": false,
+          "attr": "layout",
+          "reflectToAttr": true,
+          "docs": "`vertical` (foto arriba) u `horizontal` (foto a la izquierda).",
+          "docsTags": [],
+          "default": "'vertical'",
+          "values": [
+            {
+              "value": "horizontal",
+              "type": "string"
+            },
+            {
+              "value": "vertical",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "location",
+          "type": "string",
+          "mutable": false,
+          "attr": "location",
+          "reflectToAttr": false,
+          "docs": "Ubicación (con icono de pin).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "meta",
+          "type": "(string | ListingMeta)[] | string",
+          "mutable": false,
+          "attr": "meta",
+          "reflectToAttr": false,
+          "docs": "Características (array de textos o de `{ icon, label }`, JSON o separadas por «·»).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "(string"
+            },
+            {
+              "type": "ListingMeta)[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "oldPrice",
+          "type": "number",
+          "mutable": false,
+          "attr": "old-price",
+          "reflectToAttr": false,
+          "docs": "Precio anterior (tachado).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "mutable": false,
+          "attr": "price",
+          "reflectToAttr": false,
+          "docs": "Precio.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "priceFrom",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "price-from",
+          "reflectToAttr": false,
+          "docs": "Antepone «Desde».",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "priceNote",
+          "type": "string",
+          "mutable": false,
+          "attr": "price-note",
+          "reflectToAttr": false,
+          "docs": "Nota bajo el precio («S/ 1.625 en total», «importe ilustrativo»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "priceText",
+          "type": "string",
+          "mutable": false,
+          "attr": "price-text",
+          "reflectToAttr": false,
+          "docs": "Texto libre en lugar del precio («Consultar», «Gratis»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "priceUnit",
+          "type": "string",
+          "mutable": false,
+          "attr": "price-unit",
+          "reflectToAttr": false,
+          "docs": "Unidad: «por persona», «por noche», «/ mes».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "rating",
+          "type": "number",
+          "mutable": false,
+          "attr": "rating",
+          "reflectToAttr": false,
+          "docs": "Valoración sobre 5.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "ratio",
+          "type": "string",
+          "mutable": false,
+          "attr": "ratio",
+          "reflectToAttr": false,
+          "docs": "Proporción de la foto en vertical.",
+          "docsTags": [],
+          "default": "'4 / 3'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "reviews",
+          "type": "number",
+          "mutable": false,
+          "attr": "reviews",
+          "reflectToAttr": false,
+          "docs": "Número de reseñas.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "tags",
+          "type": "string | string[]",
+          "mutable": false,
+          "attr": "tags",
+          "reflectToAttr": false,
+          "docs": "Etiquetas destacadas bajo la descripción («Cancelación gratis»).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string[]"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "unavailable",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "unavailable",
+          "reflectToAttr": true,
+          "docs": "No disponible (atenúa la tarjeta).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "samiFavorite",
+          "detail": "boolean",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Favorito marcado o desmarcado; detalle: marcado.",
+          "docsTags": []
+        },
+        {
+          "event": "samiSlide",
+          "detail": "number",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Cambió la foto visible; detalle: índice.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Contenido extra bajo la descripción."
+        },
+        {
+          "name": "actions",
+          "docs": "Botones («Ver detalles», «Reservar», «+ Mi viaje»)."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon",
+        "sami-favorite-button"
+      ],
+      "dependencyGraph": {
+        "sami-listing-card": [
+          "sami-icon",
+          "sami-favorite-button"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/atoms/loaders/loader/loader.tsx",
       "encapsulation": "none",
       "tag": "sami-loader",
@@ -9433,6 +13687,177 @@
       "dependents": [],
       "dependencies": [],
       "dependencyGraph": {}
+    },
+    {
+      "filePath": "./src/components/molecules/locale-picker/locale-picker.tsx",
+      "encapsulation": "none",
+      "tag": "sami-locale-picker",
+      "docs": "Selector de país, idioma y moneda en un solo botón («🇵🇪 ES · PEN»), como en\nla cabecera de los sitios de viajes. Abre un panel con las tres listas; cada\ncambio se aplica al momento y emite `samiChange`.\nLas secciones sin opciones no se muestran.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "align",
+          "type": "\"end\" | \"start\"",
+          "mutable": false,
+          "attr": "align",
+          "reflectToAttr": false,
+          "docs": "Alineación del panel.",
+          "docsTags": [],
+          "default": "'end'",
+          "values": [
+            {
+              "value": "end",
+              "type": "string"
+            },
+            {
+              "value": "start",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "compact",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "compact",
+          "reflectToAttr": false,
+          "docs": "Botón compacto (solo icono y códigos).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "countries",
+          "type": "LocaleOption[] | string",
+          "mutable": false,
+          "attr": "countries",
+          "reflectToAttr": false,
+          "docs": "Países (array o JSON).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "LocaleOption[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "currencies",
+          "type": "LocaleOption[] | string",
+          "mutable": false,
+          "attr": "currencies",
+          "reflectToAttr": false,
+          "docs": "Monedas (array o JSON).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "LocaleOption[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "languages",
+          "type": "LocaleOption[] | string",
+          "mutable": false,
+          "attr": "languages",
+          "reflectToAttr": false,
+          "docs": "Idiomas (array o JSON).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "LocaleOption[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "open",
+          "reflectToAttr": true,
+          "docs": "Abierto.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "LocaleValue | string",
+          "mutable": true,
+          "attr": "value",
+          "reflectToAttr": false,
+          "docs": "Valor: `{ \"country\": \"PE\", \"language\": \"es\", \"currency\": \"PEN\" }` (objeto o JSON).",
+          "docsTags": [],
+          "default": "{}",
+          "values": [
+            {
+              "type": "LocaleValue"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "samiChange",
+          "detail": "LocaleValue",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al cambiar cualquiera de los tres.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-locale-picker": [
+          "sami-icon"
+        ]
+      }
     },
     {
       "filePath": "./src/components/organims/mains/main/main.tsx",
@@ -9948,6 +14373,407 @@
       }
     },
     {
+      "filePath": "./src/components/organims/media-player/media-player.tsx",
+      "encapsulation": "none",
+      "tag": "sami-media-player",
+      "docs": "Reproductor de vídeo o audio con controles propios: reproducir, saltar ±10 s,\nbarra de progreso con capítulos, volumen, velocidad, subtítulos, imagen en imagen\ny pantalla completa. Con `has-previous`/`has-next` sirve para listas de reproducción.\n\nTeclado (con el foco dentro): Espacio o K reproduce/pausa, J/L ±10 s, ←/→ ±5 s,\n↑/↓ volumen, M silencio, F pantalla completa, C subtítulos, Inicio/Fin.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "artwork",
+          "type": "string",
+          "mutable": false,
+          "attr": "artwork",
+          "reflectToAttr": false,
+          "docs": "Portada del audio (si no, un icono).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "autoplay",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "autoplay",
+          "reflectToAttr": false,
+          "docs": "Reproduce al cargar (los navegadores lo permiten solo en silencio o tras una interacción).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "captions",
+          "type": "string",
+          "mutable": false,
+          "attr": "captions",
+          "reflectToAttr": false,
+          "docs": "Subtítulos WebVTT.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "captionsLang",
+          "type": "string",
+          "mutable": false,
+          "attr": "captions-lang",
+          "reflectToAttr": false,
+          "docs": "Idioma de los subtítulos.",
+          "docsTags": [],
+          "default": "'es'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "chapters",
+          "type": "MediaChapter[] | string",
+          "mutable": false,
+          "attr": "chapters",
+          "reflectToAttr": false,
+          "docs": "Capítulos: `[{ \"time\": 0, \"label\": \"Introducción\" }]`. Se marcan en la barra.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "MediaChapter[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "mutable": false,
+          "attr": "description",
+          "reflectToAttr": false,
+          "docs": "Segunda línea (artista, curso, autor).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "hasNext",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "has-next",
+          "reflectToAttr": false,
+          "docs": "Muestra el botón «siguiente» (emite `samiNext`).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "hasPrevious",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "has-previous",
+          "reflectToAttr": false,
+          "docs": "Muestra el botón «anterior» (emite `samiPrevious`).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título (pista, clase, episodio).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "kind",
+          "type": "\"audio\" | \"video\"",
+          "mutable": false,
+          "attr": "kind",
+          "reflectToAttr": true,
+          "docs": "`video` o `audio`.",
+          "docsTags": [],
+          "default": "'video'",
+          "values": [
+            {
+              "value": "audio",
+              "type": "string"
+            },
+            {
+              "value": "video",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "loop",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "muted",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "muted",
+          "reflectToAttr": false,
+          "docs": "Empieza en silencio.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "playbackRates",
+          "type": "string",
+          "mutable": false,
+          "attr": "playback-rates",
+          "reflectToAttr": false,
+          "docs": "Velocidades disponibles.",
+          "docsTags": [],
+          "default": "'0.75,1,1.25,1.5,2'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "poster",
+          "type": "string",
+          "mutable": false,
+          "attr": "poster",
+          "reflectToAttr": false,
+          "docs": "Imagen antes de reproducir (vídeo).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "ratio",
+          "type": "string",
+          "mutable": false,
+          "attr": "ratio",
+          "reflectToAttr": false,
+          "docs": "Proporción del vídeo.",
+          "docsTags": [],
+          "default": "'16 / 9'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "mutable": false,
+          "attr": "src",
+          "reflectToAttr": false,
+          "docs": "Archivo de vídeo o audio.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "pause",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "pause() => Promise<void>",
+          "parameters": [],
+          "docs": "Pausa.",
+          "docsTags": []
+        },
+        {
+          "name": "play",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "play() => Promise<void>",
+          "parameters": [],
+          "docs": "Reproduce.",
+          "docsTags": []
+        },
+        {
+          "name": "seek",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "seek(time: number) => Promise<void>",
+          "parameters": [],
+          "docs": "Salta al segundo `time`.",
+          "docsTags": []
+        },
+        {
+          "name": "toggle",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "toggle() => Promise<void>",
+          "parameters": [],
+          "docs": "Alterna reproducir y pausar.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiEnded",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "",
+          "docsTags": []
+        },
+        {
+          "event": "samiNext",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "",
+          "docsTags": []
+        },
+        {
+          "event": "samiPause",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "",
+          "docsTags": []
+        },
+        {
+          "event": "samiPlay",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "",
+          "docsTags": []
+        },
+        {
+          "event": "samiPrevious",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "",
+          "docsTags": []
+        },
+        {
+          "event": "samiTimeUpdate",
+          "detail": "{ currentTime: number; duration: number; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Cada vez que avanza el tiempo (unas 4 veces por segundo).",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon",
+        "sami-spinner"
+      ],
+      "dependencyGraph": {
+        "sami-media-player": [
+          "sami-icon",
+          "sami-spinner"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/molecules/menu-item/menu-item.tsx",
       "encapsulation": "none",
       "tag": "sami-menu-item",
@@ -10235,6 +15061,8 @@
       ],
       "parts": [],
       "dependents": [
+        "sami-export-button",
+        "sami-itinerary",
         "sami-nav",
         "sami-nav-overflow",
         "sami-navbar",
@@ -10246,6 +15074,12 @@
       "dependencyGraph": {
         "sami-menu-item": [
           "sami-icon"
+        ],
+        "sami-export-button": [
+          "sami-menu-item"
+        ],
+        "sami-itinerary": [
+          "sami-menu-item"
         ],
         "sami-nav": [
           "sami-menu-item"
@@ -10534,7 +15368,9 @@
         }
       ],
       "parts": [],
-      "dependents": [],
+      "dependents": [
+        "sami-amenities"
+      ],
       "dependencies": [
         "sami-icon",
         "sami-button"
@@ -10546,6 +15382,9 @@
         ],
         "sami-button": [
           "sami-icon"
+        ],
+        "sami-amenities": [
+          "sami-modal"
         ]
       }
     },
@@ -12726,6 +17565,8 @@
       "parts": [],
       "dependents": [
         "sami-data-table",
+        "sami-export-button",
+        "sami-itinerary",
         "sami-nav",
         "sami-nav-overflow",
         "sami-navbar",
@@ -12734,6 +17575,12 @@
       "dependencies": [],
       "dependencyGraph": {
         "sami-data-table": [
+          "sami-popover"
+        ],
+        "sami-export-button": [
+          "sami-popover"
+        ],
+        "sami-itinerary": [
           "sami-popover"
         ],
         "sami-nav": [
@@ -12850,6 +17697,175 @@
       "dependents": [],
       "dependencies": [],
       "dependencyGraph": {}
+    },
+    {
+      "filePath": "./src/components/molecules/price-breakdown/price-breakdown.tsx",
+      "encapsulation": "none",
+      "tag": "sami-price-breakdown",
+      "docs": "Desglose de precio: líneas (precio × noches, tasas, descuentos, comisiones)\ny total. Para la columna de reserva, el resumen del pago o el detalle de\ncómo se reparte un cobro (adelanto, saldo pendiente…).\nEl total se calcula sumando las líneas que no son `info` (o se fija con `total`).",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Nota o botón bajo el total."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "collapsible",
+          "reflectToAttr": false,
+          "docs": "Las líneas se pliegan tras «Ver desglose» (el total siempre se ve).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "mutable": false,
+          "attr": "currency",
+          "reflectToAttr": false,
+          "docs": "Moneda (ISO 4217).",
+          "docsTags": [],
+          "default": "'PEN'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "dueAmount",
+          "type": "number",
+          "mutable": false,
+          "attr": "due-amount",
+          "reflectToAttr": false,
+          "docs": "Importe de la línea destacada.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "dueLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "due-label",
+          "reflectToAttr": false,
+          "docs": "Línea destacada tras el total («Pagas hoy», «Saldo pendiente»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título sobre las líneas.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "lines",
+          "type": "PriceLine[] | string",
+          "mutable": false,
+          "attr": "lines",
+          "reflectToAttr": false,
+          "docs": "Líneas (array o JSON).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "PriceLine[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "mutable": false,
+          "attr": "total",
+          "reflectToAttr": false,
+          "docs": "Total (por defecto, la suma).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "totalLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "total-label",
+          "reflectToAttr": false,
+          "docs": "Etiqueta del total.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Nota o botón bajo el total."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-price-breakdown": [
+          "sami-icon"
+        ]
+      }
     },
     {
       "filePath": "./src/components/atoms/progress/progress.tsx",
@@ -13086,6 +18102,179 @@
       "dependencyGraph": {
         "sami-usage-card": [
           "sami-progress"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/atoms/qr-code/qr-code.tsx",
+      "encapsulation": "none",
+      "tag": "sami-qr-code",
+      "docs": "Código QR real (se puede escanear), dibujado en SVG sin librerías externas:\nenlaces, pagos, comprobantes electrónicos, segundo factor, Wi-Fi…\nTexto UTF-8, corrección de errores L/M/Q/H y zona de silencio configurable.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "background",
+          "type": "string",
+          "mutable": false,
+          "attr": "background",
+          "reflectToAttr": false,
+          "docs": "Color de fondo (en tema oscuro conviene mantenerlo claro para que se pueda leer).",
+          "docsTags": [],
+          "default": "'#ffffff'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "mutable": false,
+          "attr": "color",
+          "reflectToAttr": false,
+          "docs": "Color de los módulos.",
+          "docsTags": [],
+          "default": "'#111111'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible. Por defecto «Código QR».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "level",
+          "type": "\"H\" | \"L\" | \"M\" | \"Q\"",
+          "mutable": false,
+          "attr": "level",
+          "reflectToAttr": false,
+          "docs": "Nivel de corrección: L (7 %), M (15 %), Q (25 %) o H (30 %).",
+          "docsTags": [],
+          "default": "'M'",
+          "values": [
+            {
+              "value": "H",
+              "type": "string"
+            },
+            {
+              "value": "L",
+              "type": "string"
+            },
+            {
+              "value": "M",
+              "type": "string"
+            },
+            {
+              "value": "Q",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "margin",
+          "type": "number",
+          "mutable": false,
+          "attr": "margin",
+          "reflectToAttr": false,
+          "docs": "Zona de silencio en módulos (la norma pide 4).",
+          "docsTags": [],
+          "default": "4",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "show-value",
+          "reflectToAttr": false,
+          "docs": "Muestra el texto codificado debajo (útil para enlaces y claves).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "mutable": false,
+          "attr": "size",
+          "reflectToAttr": false,
+          "docs": "Lado en píxeles.",
+          "docsTags": [],
+          "default": "160",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "mutable": false,
+          "attr": "value",
+          "reflectToAttr": false,
+          "docs": "Texto o enlace que se codifica.",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [
+        "sami-invoice"
+      ],
+      "dependencies": [],
+      "dependencyGraph": {
+        "sami-invoice": [
+          "sami-qr-code"
         ]
       }
     },
@@ -13620,6 +18809,338 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "./src/components/organims/range-calendar/range-calendar.tsx",
+      "encapsulation": "none",
+      "tag": "sami-range-calendar",
+      "docs": "Calendario de rango en línea (uno o dos meses): ida y vuelta, entrada y\nsalida. Para buscadores de viajes, reservas y alquileres.\n\n- `prices` muestra un importe bajo cada día (calendario de tarifas) y marca el más barato.\n- `flexible-options` añade los chips «Fechas exactas», «± 1 día»…\n- `mode=\"single\"` elige una sola fecha (solo ida).\n- `min-nights` / `max-nights` limitan la estancia.\n\nTeclado: flechas por días, Re Pág / Av Pág por meses, Inicio / Fin de semana,\nIntro o Espacio para elegir.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "currency",
+          "type": "string",
+          "mutable": false,
+          "attr": "currency",
+          "reflectToAttr": false,
+          "docs": "Moneda de `prices`.",
+          "docsTags": [],
+          "default": "'PEN'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "disabledDates",
+          "type": "string | string[]",
+          "mutable": false,
+          "attr": "disabled-dates",
+          "reflectToAttr": false,
+          "docs": "Fechas no disponibles (array o JSON de AAAA-MM-DD).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string[]"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "firstDayOfWeek",
+          "type": "number",
+          "mutable": false,
+          "attr": "first-day-of-week",
+          "reflectToAttr": false,
+          "docs": "Primer día de la semana (0 domingo, 1 lunes).",
+          "docsTags": [],
+          "default": "1",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "flexible",
+          "type": "number",
+          "mutable": true,
+          "attr": "flexible",
+          "reflectToAttr": false,
+          "docs": "Flexibilidad elegida (días).",
+          "docsTags": [],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "flexibleOptions",
+          "type": "string",
+          "mutable": false,
+          "attr": "flexible-options",
+          "reflectToAttr": false,
+          "docs": "Opciones de flexibilidad en días: `\"0,1,2,3,7\"`. Vacío: sin chips.",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "string",
+          "mutable": false,
+          "attr": "max",
+          "reflectToAttr": false,
+          "docs": "Fecha máxima.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "maxNights",
+          "type": "number",
+          "mutable": false,
+          "attr": "max-nights",
+          "reflectToAttr": false,
+          "docs": "Noches máximas (0 = sin límite).",
+          "docsTags": [],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "min",
+          "type": "string",
+          "mutable": false,
+          "attr": "min",
+          "reflectToAttr": false,
+          "docs": "Fecha mínima (por defecto, hoy). `none` permite fechas pasadas.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "minNights",
+          "type": "number",
+          "mutable": false,
+          "attr": "min-nights",
+          "reflectToAttr": false,
+          "docs": "Noches mínimas.",
+          "docsTags": [],
+          "default": "1",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "\"range\" | \"single\"",
+          "mutable": false,
+          "attr": "mode",
+          "reflectToAttr": false,
+          "docs": "`range` (dos fechas) o `single` (una).",
+          "docsTags": [],
+          "default": "'range'",
+          "values": [
+            {
+              "value": "range",
+              "type": "string"
+            },
+            {
+              "value": "single",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "month",
+          "type": "string",
+          "mutable": true,
+          "attr": "month",
+          "reflectToAttr": false,
+          "docs": "Primer mes visible (AAAA-MM). Por defecto, el de la fecha elegida o el actual.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "months",
+          "type": "number",
+          "mutable": false,
+          "attr": "months",
+          "reflectToAttr": false,
+          "docs": "Meses visibles a la vez (1 o 2). En pantallas estrechas se apilan.",
+          "docsTags": [],
+          "default": "2",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "prices",
+          "type": "string | { [x: string]: number; }",
+          "mutable": false,
+          "attr": "prices",
+          "reflectToAttr": false,
+          "docs": "Precio por día: `{ \"2026-05-12\": 420 }` (objeto o JSON).",
+          "docsTags": [],
+          "default": "{}",
+          "values": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "{ [x: string]: number; }"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "mutable": true,
+          "attr": "value",
+          "reflectToAttr": true,
+          "docs": "Rango: `\"2026-05-12/2026-05-15\"` (o solo la fecha en `single`).",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "clear",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "clear() => Promise<void>",
+          "parameters": [],
+          "docs": "Borra la selección.",
+          "docsTags": []
+        },
+        {
+          "name": "getValue",
+          "returns": {
+            "type": "Promise<RangeValue>",
+            "docs": ""
+          },
+          "signature": "getValue() => Promise<RangeValue>",
+          "parameters": [],
+          "docs": "Valor actual.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiChange",
+          "detail": "RangeValue",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al elegir (cada clic); detalle: inicio, fin (vacío hasta elegirlo), noches y flexibilidad.",
+          "docsTags": []
+        },
+        {
+          "event": "samiComplete",
+          "detail": "RangeValue",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Rango completo elegido (las dos fechas).",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-button"
+      ],
+      "dependencyGraph": {
+        "sami-range-calendar": [
+          "sami-button"
+        ],
+        "sami-button": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/atoms/fields/rating/rating.tsx",
       "encapsulation": "none",
       "tag": "sami-rating",
@@ -13919,6 +19440,123 @@
       "dependents": [],
       "dependencies": [],
       "dependencyGraph": {}
+    },
+    {
+      "filePath": "./src/components/molecules/rating-breakdown/rating-breakdown.tsx",
+      "encapsulation": "none",
+      "tag": "sami-rating-breakdown",
+      "docs": "Resumen de reseñas: la media grande, cuántas hay, el reparto por\nestrellas (barras 5 → 1) y la media de cada aspecto (limpieza, ubicación,\nrelación calidad-precio…). Cada barra tiene su texto para lectores de pantalla.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "average",
+          "type": "number",
+          "mutable": false,
+          "attr": "average",
+          "reflectToAttr": false,
+          "docs": "Media general (se calcula del reparto si falta).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "categories",
+          "type": "RatingCategory[] | string",
+          "mutable": false,
+          "attr": "categories",
+          "reflectToAttr": false,
+          "docs": "Medias por aspecto (array o JSON).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "RatingCategory[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "distribution",
+          "type": "number[] | string | { [x: string]: number; }",
+          "mutable": false,
+          "attr": "distribution",
+          "reflectToAttr": false,
+          "docs": "Reparto: `{ \"5\": 820, \"4\": 120, \"3\": 30, \"2\": 8, \"1\": 4 }` o, como lista,\nde 5 a 1 estrellas: `[820, 120, 30, 8, 4]` (objeto, array o JSON).",
+          "docsTags": [],
+          "default": "{}",
+          "values": [
+            {
+              "type": "number[]"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "{ [x: string]: number; }"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título (por defecto, «Reseñas»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "scale",
+          "type": "number",
+          "mutable": false,
+          "attr": "scale",
+          "reflectToAttr": false,
+          "docs": "Escala de las medias (5 o 10).",
+          "docsTags": [],
+          "default": "5",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-rating-breakdown": [
+          "sami-icon"
+        ]
+      }
     },
     {
       "filePath": "./src/components/molecules/report-card/report-card.tsx",
@@ -14321,6 +19959,166 @@
           "sami-icon"
         ],
         "sami-badge": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/atoms/review-score/review-score.tsx",
+      "encapsulation": "none",
+      "tag": "sami-review-score",
+      "docs": "Nota de reseñas: una cifra destacada (sobre 10 o sobre 5) con su valoración\nen palabras y el número de comentarios. «9,1 · Fantástico · 1.284 comentarios».\nLa palabra sale sola según la nota (o se fija con `text`).",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "hideText",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "hide-text",
+          "reflectToAttr": false,
+          "docs": "Oculta la valoración en palabras.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "layout",
+          "type": "\"inline\" | \"stacked\"",
+          "mutable": false,
+          "attr": "layout",
+          "reflectToAttr": false,
+          "docs": "`inline`: todo en una línea. `stacked`: palabra y comentarios en dos líneas junto a la cifra.",
+          "docsTags": [],
+          "default": "'stacked'",
+          "values": [
+            {
+              "value": "inline",
+              "type": "string"
+            },
+            {
+              "value": "stacked",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "reviews",
+          "type": "number",
+          "mutable": false,
+          "attr": "reviews",
+          "reflectToAttr": false,
+          "docs": "Número de comentarios.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "scale",
+          "type": "10 | 5",
+          "mutable": false,
+          "attr": "scale",
+          "reflectToAttr": false,
+          "docs": "Escala: 10 (nota con recuadro) o 5 (estrella y nota).",
+          "docsTags": [],
+          "default": "10",
+          "values": [
+            {
+              "value": "10",
+              "type": "number"
+            },
+            {
+              "value": "5",
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "score",
+          "type": "number",
+          "mutable": false,
+          "attr": "score",
+          "reflectToAttr": false,
+          "docs": "Nota.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": true
+        },
+        {
+          "name": "size",
+          "type": "\"lg\" | \"md\" | \"sm\"",
+          "mutable": false,
+          "attr": "size",
+          "reflectToAttr": false,
+          "docs": "Tamaño.",
+          "docsTags": [],
+          "default": "'md'",
+          "values": [
+            {
+              "value": "lg",
+              "type": "string"
+            },
+            {
+              "value": "md",
+              "type": "string"
+            },
+            {
+              "value": "sm",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "mutable": false,
+          "attr": "text",
+          "reflectToAttr": false,
+          "docs": "Valoración en palabras (por defecto, según la nota).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-review-score": [
           "sami-icon"
         ]
       }
@@ -14759,6 +20557,507 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "./src/components/organims/search-bar/search-bar.tsx",
+      "encapsulation": "none",
+      "tag": "sami-search-bar",
+      "docs": "Buscador de varios campos en una sola barra (destino · fechas · viajeros ·\nservicio + «Buscar»), como el de los sitios de viajes, reservas o\ninmobiliarias. Cada segmento es un `sami-search-field`.\n\n- Solo un segmento abierto a la vez; el activo se resalta.\n- Al elegir un destino o completar las fechas pasa solo al siguiente segmento.\n- En pantallas estrechas los segmentos se apilan.\n- Enviar (botón o Intro) emite `samiSearch` con `{ name: valor }` de cada segmento.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Segmentos `sami-search-field`."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "autoAdvance",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "auto-advance",
+          "reflectToAttr": false,
+          "docs": "Pasa al siguiente segmento al completar uno.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "icon-only",
+          "reflectToAttr": false,
+          "docs": "Botón solo con icono (barra compacta).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible del buscador.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"lg\" | \"md\"",
+          "mutable": false,
+          "attr": "size",
+          "reflectToAttr": true,
+          "docs": "Tamaño.",
+          "docsTags": [],
+          "default": "'lg'",
+          "values": [
+            {
+              "value": "lg",
+              "type": "string"
+            },
+            {
+              "value": "md",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "submit-label",
+          "reflectToAttr": false,
+          "docs": "Texto del botón.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "getValues",
+          "returns": {
+            "type": "Promise<Record<string, unknown>>",
+            "docs": ""
+          },
+          "signature": "getValues() => Promise<Record<string, unknown>>",
+          "parameters": [],
+          "docs": "Valores actuales por `name`.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiSearch",
+          "detail": "{ [x: string]: unknown; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Enviaron la búsqueda; detalle: valores por `name` (y `data` si el segmento la tiene).",
+          "docsTags": []
+        }
+      ],
+      "listeners": [
+        {
+          "event": "samiOpen",
+          "capture": false,
+          "passive": false
+        },
+        {
+          "event": "samiClose",
+          "capture": false,
+          "passive": false
+        },
+        {
+          "event": "samiAdvance",
+          "capture": false,
+          "passive": false
+        }
+      ],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Segmentos `sami-search-field`."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-button"
+      ],
+      "dependencyGraph": {
+        "sami-search-bar": [
+          "sami-button"
+        ],
+        "sami-button": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/organims/search-bar/search-field.tsx",
+      "encapsulation": "none",
+      "tag": "sami-search-field",
+      "docs": "Segmento de `sami-search-bar`: una etiqueta arriba («Destino») y el valor\ndebajo («Cusco»).\n\n- `type=\"text\"`: campo de texto con sugerencias (combobox).\n- `type=\"panel\"`: botón que abre un panel con lo que pongas dentro\n  (`sami-range-calendar`, `sami-guest-picker`, una lista…). Si dentro hay\n  uno de esos dos, el resumen del valor se actualiza solo.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Contenido del panel (`type=\"panel\"`)."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anchor",
+          "type": "\"bar\" | \"field\"",
+          "mutable": false,
+          "attr": "anchor",
+          "reflectToAttr": false,
+          "docs": "El panel se alinea con el campo (`field`) o con toda la barra (`bar`).",
+          "docsTags": [],
+          "default": "'field'",
+          "values": [
+            {
+              "value": "bar",
+              "type": "string"
+            },
+            {
+              "value": "field",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "clearable",
+          "reflectToAttr": false,
+          "docs": "Botón «Borrar» cuando hay valor.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "data",
+          "type": "unknown",
+          "mutable": true,
+          "reflectToAttr": false,
+          "docs": "Valor «de datos» del panel (p. ej. el rango ISO); se envía en `samiSearch` si existe.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "unknown"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "mutable": false,
+          "attr": "icon",
+          "reflectToAttr": false,
+          "docs": "Icono a la izquierda.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Etiqueta (arriba, pequeña).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "mutable": false,
+          "attr": "name",
+          "reflectToAttr": false,
+          "docs": "Clave del valor en `samiSearch`.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "open",
+          "reflectToAttr": true,
+          "docs": "Abierto.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "panelWidth",
+          "type": "string",
+          "mutable": false,
+          "attr": "panel-width",
+          "reflectToAttr": false,
+          "docs": "Ancho del panel (`auto`: el del contenido; para calendarios usa un ancho fijo, p. ej. `720px`).",
+          "docsTags": [],
+          "default": "'360px'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "mutable": false,
+          "attr": "placeholder",
+          "reflectToAttr": false,
+          "docs": "Texto cuando no hay valor.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "suggestions",
+          "type": "SearchSuggestion[] | string",
+          "mutable": false,
+          "attr": "suggestions",
+          "reflectToAttr": false,
+          "docs": "Sugerencias para `type=\"text\"` (array o JSON).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "SearchSuggestion[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "type",
+          "type": "\"panel\" | \"text\"",
+          "mutable": false,
+          "attr": "type",
+          "reflectToAttr": false,
+          "docs": "`text` (escribir con sugerencias) o `panel` (abre un panel).",
+          "docsTags": [],
+          "default": "'panel'",
+          "values": [
+            {
+              "value": "panel",
+              "type": "string"
+            },
+            {
+              "value": "text",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "mutable": true,
+          "attr": "value",
+          "reflectToAttr": true,
+          "docs": "Valor (texto del campo o resumen visible del panel).",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "hide",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "hide() => Promise<void>",
+          "parameters": [],
+          "docs": "Cierra.",
+          "docsTags": []
+        },
+        {
+          "name": "setFocus",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "setFocus() => Promise<void>",
+          "parameters": [],
+          "docs": "Enfoca el campo o su botón.",
+          "docsTags": []
+        },
+        {
+          "name": "show",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "show(focus?: boolean) => Promise<void>",
+          "parameters": [],
+          "docs": "Abre el panel (y enfoca su primer control si `focus`).",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiAdvance",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Pide pasar al siguiente segmento (al completar un rango, por ejemplo).",
+          "docsTags": []
+        },
+        {
+          "event": "samiClose",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se cerró.",
+          "docsTags": []
+        },
+        {
+          "event": "samiFieldChange",
+          "detail": "{ value: string; data?: unknown; suggestion?: SearchSuggestion; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Eligieron una sugerencia o cambió el valor; detalle: valor y datos.",
+          "docsTags": []
+        },
+        {
+          "event": "samiInput",
+          "detail": "string",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Escribieron en el campo; detalle: texto.",
+          "docsTags": []
+        },
+        {
+          "event": "samiOpen",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se abrió el panel o las sugerencias.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [
+        {
+          "event": "samiChange",
+          "capture": false,
+          "passive": false
+        },
+        {
+          "event": "samiComplete",
+          "capture": false,
+          "passive": false
+        }
+      ],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Contenido del panel (`type=\"panel\"`)."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-search-field": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/molecules/segmented/segmented.tsx",
       "encapsulation": "none",
       "tag": "sami-segmented",
@@ -14893,7 +21192,8 @@
       "slots": [],
       "parts": [],
       "dependents": [
-        "sami-calendar"
+        "sami-calendar",
+        "sami-image-cropper"
       ],
       "dependencies": [
         "sami-icon"
@@ -14903,6 +21203,9 @@
           "sami-icon"
         ],
         "sami-calendar": [
+          "sami-segmented"
+        ],
+        "sami-image-cropper": [
           "sami-segmented"
         ]
       }
@@ -15707,11 +22010,19 @@
       "parts": [],
       "dependents": [
         "sami-data-table",
+        "sami-image-cropper",
+        "sami-media-player",
         "sami-tree"
       ],
       "dependencies": [],
       "dependencyGraph": {
         "sami-data-table": [
+          "sami-spinner"
+        ],
+        "sami-image-cropper": [
+          "sami-spinner"
+        ],
+        "sami-media-player": [
           "sami-spinner"
         ],
         "sami-tree": [
@@ -18664,6 +24975,349 @@
           "sami-button",
           "sami-icon",
           "sami-kbd"
+        ],
+        "sami-button": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/organims/tour/tour.tsx",
+      "encapsulation": "none",
+      "tag": "sami-tour",
+      "docs": "Recorrido guiado o anuncio de novedad: un globo que señala un elemento de la\npágina, con imagen opcional, título, texto y botones para avanzar.\n\n- Un solo paso = anuncio («Nuevo: …» con «Ahora no» y «Abrir»).\n- Varios pasos = recorrido con «Anterior», «Siguiente», contador y puntos.\n- `spotlight` oscurece la página y deja a la vista el elemento señalado.\n- Con `storage-key` recuerda que ya se vio y `auto-start` no lo repite.\n\nTeclado: el foco pasa al globo; flechas izquierda/derecha cambian de paso y\nEsc lo cierra. Al cerrar, el foco vuelve a donde estaba.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "autoStart",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "auto-start",
+          "reflectToAttr": false,
+          "docs": "Se abre solo al cargar (si `storage-key` no indica que ya se vio).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "dismissLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "dismiss-label",
+          "reflectToAttr": false,
+          "docs": "Texto de «Ahora no» (descartar).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "doneLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "done-label",
+          "reflectToAttr": false,
+          "docs": "Texto del último botón (por defecto «Entendido» o «Finalizar»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "hideBack",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "hide-back",
+          "reflectToAttr": false,
+          "docs": "Oculta «Anterior».",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "mutable": true,
+          "attr": "index",
+          "reflectToAttr": true,
+          "docs": "Paso actual (desde 0).",
+          "docsTags": [],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "open",
+          "reflectToAttr": true,
+          "docs": "Abierto.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "spotlight",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "spotlight",
+          "reflectToAttr": false,
+          "docs": "Oscurece la página y resalta el elemento señalado.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "steps",
+          "type": "TourStep[] | string",
+          "mutable": false,
+          "attr": "steps",
+          "reflectToAttr": false,
+          "docs": "Pasos (array o JSON).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "TourStep[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "storageKey",
+          "type": "string",
+          "mutable": false,
+          "attr": "storage-key",
+          "reflectToAttr": false,
+          "docs": "Recuerda en el navegador que el recorrido ya se completó o se descartó.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "\"accent\" | \"surface\"",
+          "mutable": false,
+          "attr": "variant",
+          "reflectToAttr": true,
+          "docs": "`accent`: globo de color de acento (anuncio). `surface`: globo claro.",
+          "docsTags": [],
+          "default": "'accent'",
+          "values": [
+            {
+              "value": "accent",
+              "type": "string"
+            },
+            {
+              "value": "surface",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "width",
+          "type": "string",
+          "mutable": false,
+          "attr": "width",
+          "reflectToAttr": false,
+          "docs": "Ancho del globo.",
+          "docsTags": [],
+          "default": "'320px'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "close",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "close() => Promise<void>",
+          "parameters": [],
+          "docs": "Cierra sin marcar como completado.",
+          "docsTags": []
+        },
+        {
+          "name": "next",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "next() => Promise<void>",
+          "parameters": [],
+          "docs": "Siguiente paso (o termina en el último).",
+          "docsTags": []
+        },
+        {
+          "name": "prev",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "prev() => Promise<void>",
+          "parameters": [],
+          "docs": "Paso anterior.",
+          "docsTags": []
+        },
+        {
+          "name": "resetSeen",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "resetSeen() => Promise<void>",
+          "parameters": [],
+          "docs": "Olvida que se vio (para volver a mostrarlo con `auto-start`).",
+          "docsTags": []
+        },
+        {
+          "name": "start",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "start(index?: number) => Promise<void>",
+          "parameters": [],
+          "docs": "Abre en el paso `index`.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiAction",
+          "detail": "{ index: number; step: TourStep; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Botón principal de un paso con `actionLabel`; detalle: índice y paso.",
+          "docsTags": []
+        },
+        {
+          "event": "samiClose",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "",
+          "docsTags": []
+        },
+        {
+          "event": "samiDismiss",
+          "detail": "{ index: number; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se descartó («Ahora no», X o Esc); detalle: paso en el que estaba.",
+          "docsTags": []
+        },
+        {
+          "event": "samiFinish",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se completó (último paso).",
+          "docsTags": []
+        },
+        {
+          "event": "samiOpen",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Abierto o cerrado (como los demás diálogos de SAMI).",
+          "docsTags": []
+        },
+        {
+          "event": "samiStepChange",
+          "detail": "{ index: number; step: TourStep; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Cambio de paso; detalle: índice y paso.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [
+        {
+          "event": "keydown",
+          "target": "document",
+          "capture": false,
+          "passive": false
+        }
+      ],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-close-button",
+        "sami-button"
+      ],
+      "dependencyGraph": {
+        "sami-tour": [
+          "sami-close-button",
+          "sami-button"
+        ],
+        "sami-close-button": [
+          "sami-icon"
         ],
         "sami-button": [
           "sami-icon"
