@@ -1,0 +1,310 @@
+sami-event-form {
+  display: block;
+  container-type: inline-size;
+}
+
+.sami-ef {
+  @include sami-type(var(--sami-text-base));
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-4);
+  margin: 0;
+}
+
+.sami-ef__notice:empty,
+.sami-ef__notice:not(:has(*)) {
+  display: none;
+}
+
+/* Fila: icono fijo a la izquierda y el campo ocupando el resto */
+.sami-ef__row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: var(--sami-space-3);
+  align-items: start;
+}
+
+.sami-ef__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--sami-control-md);
+  color: var(--sami-muted);
+}
+
+.sami-ef__field {
+  min-width: 0;
+}
+
+.sami-ef__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-2);
+}
+
+.sami-ef__inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sami-space-2) var(--sami-space-4);
+}
+
+.sami-ef__grow {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+/* Fecha · inicio → fin · todo el día · zona */
+.sami-ef__when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sami-space-2);
+}
+
+.sami-ef__date {
+  flex: 0 1 176px;
+  min-width: 150px;
+}
+
+.sami-ef__times {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+}
+
+.sami-ef__time {
+  width: 128px;
+}
+
+.sami-ef__arrow {
+  flex: none;
+  color: var(--sami-muted);
+}
+
+.sami-ef__when-extra {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  margin-left: var(--sami-space-2);
+}
+
+.sami-ef__zone-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--sami-control-md);
+  height: var(--sami-control-md);
+  border: 1px solid transparent;
+  border-radius: var(--sami-radius-md);
+  background: transparent;
+  color: var(--sami-ink-2);
+  cursor: pointer;
+  &:hover {
+    background: var(--sami-surface-2);
+    color: var(--sami-ink);
+  }
+  &.is-on {
+    background: var(--sami-accent-soft);
+    color: var(--sami-accent-text);
+  }
+  @include sami-focus-ring(0);
+}
+
+.sami-ef__zone {
+  max-width: 320px;
+}
+
+.sami-ef__note {
+  margin: 0;
+  font-size: var(--sami-text-xs);
+  color: var(--sami-muted);
+}
+
+/* Repetición */
+.sami-ef__repeat {
+  flex: 0 1 300px;
+  min-width: 220px;
+}
+
+.sami-ef__until-label {
+  font-size: var(--sami-text-sm);
+  color: var(--sami-ink-2);
+  margin-right: calc(var(--sami-space-2) * -1);
+}
+
+.sami-ef__until {
+  flex: 0 1 190px;
+  min-width: 160px;
+}
+
+/* Opciones plegables */
+.sami-ef__disclosure {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sami-space-3);
+  width: 100%;
+  min-height: var(--sami-control-md);
+  padding: 6px var(--sami-space-3);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  &:hover {
+    background: var(--sami-surface-2);
+  }
+  @include sami-focus-ring(0);
+  sami-icon {
+    flex: none;
+    color: var(--sami-muted);
+  }
+}
+
+.sami-ef__disclosure-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--sami-space-2);
+  min-width: 0;
+  strong {
+    font-size: var(--sami-text-sm);
+    font-weight: 500;
+  }
+  span {
+    font-size: var(--sami-text-xs);
+    color: var(--sami-muted);
+  }
+}
+
+.sami-ef__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sami-space-4);
+  padding: var(--sami-space-4);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface-2);
+  &[hidden] {
+    display: none;
+  }
+}
+
+.sami-ef__tones {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  legend {
+    padding: 0;
+    margin-bottom: 6px;
+  }
+}
+
+.sami-ef__tone-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sami-space-2);
+}
+
+.sami-ef__tone {
+  --ef-tone: var(--sami-accent);
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+}
+.sami-ef__tone--info {
+  --ef-tone: var(--sami-info);
+}
+.sami-ef__tone--success {
+  --ef-tone: var(--sami-success);
+}
+.sami-ef__tone--warning {
+  --ef-tone: var(--sami-warning);
+}
+.sami-ef__tone--danger {
+  --ef-tone: var(--sami-danger);
+}
+.sami-ef__tone--neutral {
+  --ef-tone: var(--sami-muted);
+}
+
+.sami-ef__swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--ef-tone);
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--sami-surface-2);
+  sami-icon {
+    visibility: hidden;
+  }
+}
+.sami-ef__tone input:checked + .sami-ef__swatch {
+  box-shadow:
+    0 0 0 2px var(--sami-surface-2),
+    0 0 0 4px var(--ef-tone);
+  sami-icon {
+    visibility: visible;
+  }
+}
+.sami-ef__tone input:focus-visible + .sami-ef__swatch {
+  outline: 2px solid var(--sami-focus, var(--sami-accent));
+  outline-offset: 4px;
+}
+
+/* Estrecho (móvil, modal pequeño): fecha a lo ancho y horas debajo */
+@container (max-width: 520px) {
+  .sami-ef__row {
+    grid-template-columns: 20px minmax(0, 1fr);
+    column-gap: var(--sami-space-2);
+  }
+  .sami-ef__date {
+    flex: 1 1 100%;
+  }
+  .sami-ef__times {
+    flex: 1 1 auto;
+  }
+  .sami-ef__time {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+  .sami-ef__when-extra {
+    margin-left: 0;
+  }
+  .sami-ef__repeat,
+  .sami-ef__until {
+    flex: 1 1 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-ef__swatch {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+  }
+  .sami-ef__tone input:checked + .sami-ef__swatch {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .sami-ef__zone-btn.is-on {
+    outline: 2px solid Highlight;
+  }
+}

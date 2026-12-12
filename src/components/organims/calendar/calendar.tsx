@@ -3,6 +3,7 @@ import { parseJson, uniqueId } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
 import { addDays, addMonths, formatDate, monthGrid, monthLabel, parseISODate, sameDay, sameMonth, toISODate, today, weekdayNames } from '../../../utils/date';
 import { onOutsidePointer } from '../../../utils/position';
+import { expandRecurring, Recurrence, recurrenceLabel } from '../../../utils/recurrence';
 
 export interface CalendarEvent {
   id: string;
@@ -32,6 +33,23 @@ export interface CalendarEvent {
   category?: string;
   /** Bloquea mover/redimensionar este evento aunque el calendario sea `editable`. */
   locked?: boolean;
+  /**
+   * Regla de repetición: el calendario dibuja cada repetición. Las series no se
+   * arrastran (se editan con `sami-event-form`).
+   */
+  recurrence?: Recurrence;
+  /** Último día (inclusive) de la serie: `YYYY-MM-DD`. */
+  recurrenceEnd?: string;
+  /** En una repetición: el `id` del evento que define la serie. */
+  seriesId?: string;
+  /** Reunión en línea aunque aún no tenga `joinUrl`. */
+  online?: boolean;
+  /** Zona horaria IANA en que se creó (p. ej. `America/Lima`). */
+  timeZone?: string;
+  /** Aviso en minutos antes del inicio (-1: sin aviso). */
+  reminder?: number;
+  /** Descripción con formato (HTML de `sami-rich-text`). */
+  body?: string;
 }
 
 export interface CalendarChange {
@@ -233,6 +251,27 @@ export class Calendar {
     return parseJson<CalendarEvent[]>(this.events, []);
   }
 
+  /** Eventos con las series ya desplegadas en las fechas que se ven. Las repeticiones no se arrastran. */
+  private shown(cur: Date): CalendarEvent[] {
+    let from: Date;
+    let to: Date;
+    if (this.isTimeView()) {
+      const days = this.visibleDays(cur);
+      from = days[0];
+      to = days[days.length - 1];
+    } else {
+      const grid = monthGrid(cur, this.firstDayOfWeek);
+      from = grid[0];
+      to = grid[grid.length - 1];
+    }
+    return expandRecurring(this.list(), toISODate(from), toISODate(to)).map(e => (e.recurrence ? { ...e, locked: true } : e));
+  }
+
+  private repeatText(e: CalendarEvent): string {
+    const first = parseISODate((e.seriesId && this.list().find(x => x.id === e.seriesId)?.start) || e.start);
+    return e.recurrence && first ? recurrenceLabel(e.recurrence, first) : t('recurring');
+  }
+
   private current(): Date {
     const m = this.month ? parseISODate(this.month.length === 7 ? `${this.month}-01` : this.month) : null;
     return m || today();
@@ -371,7 +410,7 @@ export class Calendar {
   }
 
   private eventLabel(e: CalendarEvent): string {
-    return [e.cancelled ? t('cancelledEvent') : null, e.title, this.when(e), e.location, e.showAs && e.showAs !== 'busy' ? this.showAsLabel(e) : null, e.recurring ? t('recurring') : null, e.joinUrl ? t('onlineMeeting') : null]
+    return [e.cancelled ? t('cancelledEvent') : null, e.title, this.when(e), e.location, e.showAs && e.showAs !== 'busy' ? this.showAsLabel(e) : null, e.recurring || e.recurrence ? this.repeatText(e) : null, e.joinUrl || e.online ? t('onlineMeeting') : null]
       .filter(Boolean)
       .join(', ');
   }
@@ -379,8 +418,8 @@ export class Calendar {
   private eventIcons(e: CalendarEvent) {
     const icons = [];
     if (e.private) icons.push(<sami-icon name="lock" size={11}></sami-icon>);
-    if (e.recurring) icons.push(<sami-icon name="repeat" size={11}></sami-icon>);
-    if (e.joinUrl) icons.push(<sami-icon name="video" size={11}></sami-icon>);
+    if (e.recurring || e.recurrence) icons.push(<sami-icon name="repeat" size={11}></sami-icon>);
+    if (e.joinUrl || e.online) icons.push(<sami-icon name="video" size={11}></sami-icon>);
     return icons.length ? (
       <span class="sami-cal__event-icons" aria-hidden="true">
         {icons}
@@ -579,7 +618,7 @@ export class Calendar {
     const evBtn = target.closest('.sami-cal__wk-event') as HTMLElement | null;
     if (evBtn) {
       if (!this.editable) return;
-      const e = this.list().find(x => x.id === evBtn.getAttribute('data-event-id'));
+      const e = this.shown(this.current()).find(x => x.id === evBtn.getAttribute('data-event-id'));
       if (!e || e.locked) return;
       const s = this.minutes(e.start) as number;
       const en = s + this.durationOf(e);
@@ -652,8 +691,8 @@ export class Calendar {
       this.announce = t('calRangeSelected', { when: `${formatDate(day, 'medium')} · ${this.fmtMin(d.s)} – ${this.fmtMin(d.e)}` });
       return;
     }
-    const e = this.list().find(x => x.id === d.id);
-    if (e) this.applyChange(e, this.iso(day, d.s), this.iso(day, d.e));
+    const e = this.shown(this.current()).find(x => x.id === d.id);
+    if (e && !e.locked) this.applyChange(e, this.iso(day, d.s), this.iso(day, d.e));
   };
 
   /** Esc durante un arrastre lo cancela. */
@@ -738,10 +777,10 @@ export class Calendar {
           <sami-close-button size="sm" onClick={() => this.closePeek(true)}></sami-close-button>
         </div>
         <ul class="sami-cal__peek-meta">
-          {e.recurring ? (
+          {e.recurring || e.recurrence ? (
             <li>
               <sami-icon name="repeat" size={14}></sami-icon>
-              <span>{t('recurring')}</span>
+              <span>{this.repeatText(e)}</span>
             </li>
           ) : null}
           {e.location ? (
@@ -750,7 +789,7 @@ export class Calendar {
               <span>{e.location}</span>
             </li>
           ) : null}
-          {e.joinUrl ? (
+          {e.joinUrl || e.online ? (
             <li>
               <sami-icon name="video" size={14}></sami-icon>
               <span>{t('onlineMeeting')}</span>
@@ -1300,7 +1339,7 @@ export class Calendar {
 
   render() {
     const cur = this.current();
-    const events = this.list();
+    const events = this.shown(cur);
     const timeView = this.isTimeView();
     const days = timeView ? this.visibleDays(cur) : [];
     const now = today();

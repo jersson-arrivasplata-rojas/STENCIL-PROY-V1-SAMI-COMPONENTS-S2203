@@ -75,9 +75,11 @@
 
 .sami-field__input {
   flex: 1;
+  align-self: stretch;
   min-width: 0;
-  height: 100%;
-  min-height: inherit;
+  /* Se estira a la altura interior del control: con «min-height: inherit» medía
+     la altura del control más su borde y los campos quedaban 2 px más altos que los botones */
+  min-height: 0;
   padding: 0 var(--sami-space-3);
   border: 0;
   outline: 0;

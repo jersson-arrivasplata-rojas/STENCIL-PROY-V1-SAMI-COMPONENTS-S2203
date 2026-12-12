@@ -16,12 +16,16 @@ import { ChartData } from "./utils/chart";
 import { ValueFormat } from "./utils/format";
 import { ChatMessage } from "./components/organims/chat/chat";
 import { ChipOption } from "./components/molecules/chip-group/chip-group";
+import { ChipsOption } from "./components/molecules/chips-input/chips-input";
 import { ColorSwatch } from "./components/atoms/fields/color-picker/color-picker";
 import { ComboboxOption } from "./components/atoms/fields/combobox/combobox";
 import { CommandItem } from "./components/organims/command-palette/command-palette";
 import { ButtonSize as ButtonSize1, ButtonVariant as ButtonVariant1 } from "./components/atoms/button/button";
 import { DataTableColumn, DataTableRow } from "./components/organims/data-table/data-table";
 import { IListGroup } from "./components/molecules/lists/interfaces/list-group.interface";
+import { CalendarEvent as CalendarEvent1 } from "./components/organims/calendar/calendar";
+import { ChipsOption as ChipsOption1 } from "./components/molecules/chips-input/chips-input";
+import { TimeZoneOption } from "./components/organims/event-form/event-form";
 import { KanbanCard, KanbanColumn, KanbanMove } from "./components/organims/kanban/kanban";
 import { LightboxImage } from "./components/organims/lightbox/lightbox";
 import { ListGroupItem } from "./components/molecules/list-group/list-group";
@@ -828,6 +832,10 @@ export namespace Components {
          */
         "getValues": () => Promise<string[]>;
         /**
+          * Oculta la etiqueta (sigue disponible para lectores de pantalla).
+         */
+        "hideLabel": boolean;
+        /**
           * Ayuda bajo el campo.
          */
         "hint"?: string;
@@ -840,13 +848,17 @@ export namespace Components {
          */
         "max"?: number;
         /**
+          * Sugerencias mientras se escribe (array o JSON). Con `type="person"`, el chip muestra el nombre y guarda el `value`.
+         */
+        "options": string | ChipsOption[];
+        /**
           * Placeholder.
          */
         "placeholder"?: string;
         /**
-          * Valida cada entrada como correo.
+          * Valida cada entrada como correo (`email`), la acepta tal cual (`text`) o acepta una persona de `options` o un correo (`person`).
          */
-        "type": 'email' | 'text';
+        "type": 'email' | 'text' | 'person';
         /**
           * Valores (array o JSON).
          */
@@ -1326,6 +1338,52 @@ export namespace Components {
           * compact: dentro de tablas, gráficos y paneles pequeños.
          */
         "size": 'md' | 'compact';
+    }
+    /**
+     * Formulario para crear o editar un evento de `sami-calendar`: título
+     * obligatorio, asistentes (personas sugeridas o correos), fecha y horas,
+     * todo el día, zona horaria, repetición, ubicación, reunión en línea,
+     * opciones (disponibilidad, aviso, privacidad, color) y descripción con
+     * formato. No trae botones: llama a `submit()` desde los del modal o la
+     * página y escucha `samiSubmit`.
+     */
+    interface SamiEventForm {
+        /**
+          * Duración de una reunión nueva sin hora de fin, en minutos.
+         */
+        "defaultDuration": number;
+        /**
+          * Devuelve el evento con los valores actuales (sin validar).
+         */
+        "getValue": () => Promise<CalendarEvent1>;
+        /**
+          * Personas que se sugieren al escribir en «Asistentes» (array o JSON).
+         */
+        "people": string | ChipsOption1[];
+        /**
+          * Vuelve a los valores de `value`.
+         */
+        "reset": () => Promise<void>;
+        /**
+          * Minutos entre las horas que ofrece la lista.
+         */
+        "step": number;
+        /**
+          * Valida y, si todo está bien, emite `samiSubmit` y devuelve el evento; si no, `null`.
+         */
+        "submit": () => Promise<CalendarEvent1 | null>;
+        /**
+          * Zonas horarias para elegir (array o JSON). Por defecto, una lista corta de América y Europa.
+         */
+        "timeZones"?: string | TimeZoneOption[];
+        /**
+          * Comprueba los campos y muestra los errores.
+         */
+        "validate": () => Promise<boolean>;
+        /**
+          * Evento a editar (objeto o JSON). Sin `id`, el formulario crea uno nuevo.
+         */
+        "value"?: string | Partial<CalendarEvent1>;
     }
     /**
      * Subida de archivos con zona para arrastrar y soltar y un botón para elegir
@@ -3545,6 +3603,10 @@ export interface SamiDrawerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiDrawerElement;
 }
+export interface SamiEventFormCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiEventFormElement;
+}
 export interface SamiFileUploadCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiFileUploadElement;
@@ -4030,6 +4092,20 @@ declare global {
     var HTMLSamiEmptyStateElement: {
         prototype: HTMLSamiEmptyStateElement;
         new (): HTMLSamiEmptyStateElement;
+    };
+    /**
+     * Formulario para crear o editar un evento de `sami-calendar`: título
+     * obligatorio, asistentes (personas sugeridas o correos), fecha y horas,
+     * todo el día, zona horaria, repetición, ubicación, reunión en línea,
+     * opciones (disponibilidad, aviso, privacidad, color) y descripción con
+     * formato. No trae botones: llama a `submit()` desde los del modal o la
+     * página y escucha `samiSubmit`.
+     */
+    interface HTMLSamiEventFormElement extends Components.SamiEventForm, HTMLStencilElement {
+    }
+    var HTMLSamiEventFormElement: {
+        prototype: HTMLSamiEventFormElement;
+        new (): HTMLSamiEventFormElement;
     };
     /**
      * Subida de archivos con zona para arrastrar y soltar y un botón para elegir
@@ -4685,6 +4761,7 @@ declare global {
         "sami-drawer": HTMLSamiDrawerElement;
         "sami-dropdown": HTMLSamiDropdownElement;
         "sami-empty-state": HTMLSamiEmptyStateElement;
+        "sami-event-form": HTMLSamiEventFormElement;
         "sami-file-upload": HTMLSamiFileUploadElement;
         "sami-footer": HTMLSamiFooterElement;
         "sami-form": HTMLSamiFormElement;
@@ -5569,6 +5646,10 @@ declare namespace LocalJSX {
          */
         "error"?: string;
         /**
+          * Oculta la etiqueta (sigue disponible para lectores de pantalla).
+         */
+        "hideLabel"?: boolean;
+        /**
           * Ayuda bajo el campo.
          */
         "hint"?: string;
@@ -5585,13 +5666,17 @@ declare namespace LocalJSX {
          */
         "onSamiChange"?: (event: SamiChipsInputCustomEvent<string[]>) => void;
         /**
+          * Sugerencias mientras se escribe (array o JSON). Con `type="person"`, el chip muestra el nombre y guarda el `value`.
+         */
+        "options"?: string | ChipsOption[];
+        /**
           * Placeholder.
          */
         "placeholder"?: string;
         /**
-          * Valida cada entrada como correo.
+          * Valida cada entrada como correo (`email`), la acepta tal cual (`text`) o acepta una persona de `options` o un correo (`person`).
          */
-        "type"?: 'email' | 'text';
+        "type"?: 'email' | 'text' | 'person';
         /**
           * Valores (array o JSON).
          */
@@ -6095,6 +6180,40 @@ declare namespace LocalJSX {
           * compact: dentro de tablas, gráficos y paneles pequeños.
          */
         "size"?: 'md' | 'compact';
+    }
+    /**
+     * Formulario para crear o editar un evento de `sami-calendar`: título
+     * obligatorio, asistentes (personas sugeridas o correos), fecha y horas,
+     * todo el día, zona horaria, repetición, ubicación, reunión en línea,
+     * opciones (disponibilidad, aviso, privacidad, color) y descripción con
+     * formato. No trae botones: llama a `submit()` desde los del modal o la
+     * página y escucha `samiSubmit`.
+     */
+    interface SamiEventForm {
+        /**
+          * Duración de una reunión nueva sin hora de fin, en minutos.
+         */
+        "defaultDuration"?: number;
+        /**
+          * Se emite al enviar un formulario válido, con el evento listo para `sami-calendar`.
+         */
+        "onSamiSubmit"?: (event: SamiEventFormCustomEvent<CalendarEvent1>) => void;
+        /**
+          * Personas que se sugieren al escribir en «Asistentes» (array o JSON).
+         */
+        "people"?: string | ChipsOption1[];
+        /**
+          * Minutos entre las horas que ofrece la lista.
+         */
+        "step"?: number;
+        /**
+          * Zonas horarias para elegir (array o JSON). Por defecto, una lista corta de América y Europa.
+         */
+        "timeZones"?: string | TimeZoneOption[];
+        /**
+          * Evento a editar (objeto o JSON). Sin `id`, el formulario crea uno nuevo.
+         */
+        "value"?: string | Partial<CalendarEvent1>;
     }
     /**
      * Subida de archivos con zona para arrastrar y soltar y un botón para elegir
@@ -8362,6 +8481,7 @@ declare namespace LocalJSX {
         "sami-drawer": SamiDrawer;
         "sami-dropdown": SamiDropdown;
         "sami-empty-state": SamiEmptyState;
+        "sami-event-form": SamiEventForm;
         "sami-file-upload": SamiFileUpload;
         "sami-footer": SamiFooter;
         "sami-form": SamiForm;
@@ -8628,6 +8748,15 @@ declare module "@stencil/core" {
              * Estado vacío que enseña la interfaz: dice qué pasó y cuál es el siguiente paso.
              */
             "sami-empty-state": LocalJSX.SamiEmptyState & JSXBase.HTMLAttributes<HTMLSamiEmptyStateElement>;
+            /**
+             * Formulario para crear o editar un evento de `sami-calendar`: título
+             * obligatorio, asistentes (personas sugeridas o correos), fecha y horas,
+             * todo el día, zona horaria, repetición, ubicación, reunión en línea,
+             * opciones (disponibilidad, aviso, privacidad, color) y descripción con
+             * formato. No trae botones: llama a `submit()` desde los del modal o la
+             * página y escucha `samiSubmit`.
+             */
+            "sami-event-form": LocalJSX.SamiEventForm & JSXBase.HTMLAttributes<HTMLSamiEventFormElement>;
             /**
              * Subida de archivos con zona para arrastrar y soltar y un botón para elegir
              * desde el equipo (la vía principal en táctil y con teclado).

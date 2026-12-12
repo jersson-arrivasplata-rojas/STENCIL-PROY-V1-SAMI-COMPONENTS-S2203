@@ -291,7 +291,7 @@
 
       <section class="g-card g-card--wide" aria-labelledby="h-cal">
         <h2 id="h-cal">Calendario</h2>
-        <p class="sami-small sami-text-muted sami-mb-3">Como en Teams: día, semana laboral, semana, mes y agenda. Arrastra en la rejilla para crear, mueve o estira eventos (o Alt + flechas), y pulsa un evento para ver su ficha.</p>
+        <p class="sami-small sami-text-muted sami-mb-3">Como en Teams: día, semana laboral, semana, mes y agenda. Pulsa «Nueva reunión» o arrastra en la rejilla para abrir el formulario completo (asistentes, repetición, ubicación, opciones y descripción). Mueve o estira eventos (o Alt + flechas); pulsa uno para ver su ficha y «Abrir» para editarlo.</p>
         <sami-calendar id="calendar" label="Agenda del equipo" view="workweek" peek editable start-hour="7" end-hour="21" show-timezone>
           <sami-button slot="actions" size="sm" variant="primary" icon="calendar-plus" label="Nueva reunión" id="cal-new"></sami-button>
         </sami-calendar>
@@ -828,13 +828,12 @@
     <sami-button slot="footer" variant="primary" label="Guardar" data-close></sami-button>
   </sami-modal>
 
-  <sami-modal id="cal-create" size="sm" heading="Nueva reunión" icon="calendar-plus">
-    <div class="g-stack">
-      <p class="sami-small sami-text-muted" id="cal-create-when"></p>
-      <sami-text-field id="cal-create-title" label="Título" placeholder="p. ej. Revisión semanal"></sami-text-field>
-    </div>
+  <sami-modal id="cal-create" size="lg" fullscreen-below="sm" heading="Nueva reunión" icon="calendar-plus">
+    <sami-event-form id="cal-form">
+      <sami-alert slot="notice" tone="info">Con el plan Equipo, cada reunión dura hasta 60 minutos y admite hasta 100 participantes. <a href="#">Ver planes</a></sami-alert>
+    </sami-event-form>
     <sami-button slot="footer" variant="secondary" label="Cancelar" id="cal-create-cancel"></sami-button>
-    <sami-button slot="footer" variant="primary" label="Crear" id="cal-create-ok"></sami-button>
+    <sami-button slot="footer" variant="primary" icon="send" label="Enviar invitación" id="cal-create-ok"></sami-button>
   </sami-modal>
 
   <sami-toaster></sami-toaster>
@@ -985,7 +984,7 @@
       var dd = function (n) { return Math.max(1, Math.min(28, td + n)); };
       var team = ['Ana Torres', 'Luis Pérez', 'Marta Gil', 'Iván Ruiz'];
       $('#calendar').events = [
-        { id: 'e8', title: 'Daily de ventas', start: dayIso(td, '09:00'), end: dayIso(td, '09:15'), tone: 'neutral', recurring: true, joinUrl: 'https://example.com/reunion/daily', organizer: 'Ana Torres', attendees: team },
+        { id: 'e8', title: 'Daily de ventas', start: dayIso(Math.max(1, td - 7), '09:00'), end: dayIso(Math.max(1, td - 7), '09:15'), tone: 'neutral', recurrence: 'weekdays', joinUrl: 'https://example.com/reunion/daily', organizer: 'Ana Torres', attendees: team },
         { id: 'e9', title: 'Revisión del pipeline', start: dayIso(td, '10:00'), end: dayIso(td, '11:30'), tone: 'accent', location: 'Sala 2 · Piso 4', organizer: 'Luis Pérez', attendees: team.slice(0, 3), description: 'Repasar oportunidades de Q4 y riesgos.' },
         { id: 'e10', title: 'Llamada con Delta SAC', start: dayIso(td, '10:30'), end: dayIso(td, '11:00'), tone: 'warning', showAs: 'tentative', joinUrl: 'https://example.com/reunion/delta' },
         { id: 'e12', title: 'Almuerzo', start: dayIso(td, '13:00'), end: dayIso(td, '14:00'), tone: 'neutral', showAs: 'free', private: true },
@@ -993,7 +992,7 @@
         { id: 'e11', title: 'Formación interna', start: dayIso(dd(-2), '14:00'), end: dayIso(dd(-2), '16:00'), tone: 'info', category: 'Formación' },
         { id: 'e1', title: 'Demo con Norte Labs', start: dayIso(dd(1), '10:00'), end: dayIso(dd(1), '11:00'), tone: 'accent', joinUrl: 'https://example.com/reunion/demo', organizer: 'Ana Torres', attendees: ['Ana Torres', 'Eva Sol'] },
         { id: 'e4', title: 'Revisión de precios', start: dayIso(dd(1), '15:30'), end: dayIso(dd(1), '16:30'), tone: 'warning', cancelled: true },
-        { id: 'e5', title: '1:1 con Luis', start: dayIso(dd(2), '09:00'), end: dayIso(dd(2), '09:30'), tone: 'neutral', recurring: true, locked: true },
+        { id: 'e5', title: '1:1 con Luis', start: dayIso(dd(-4), '11:30'), end: dayIso(dd(-4), '12:00'), tone: 'neutral', recurrence: 'weekly' },
         { id: 'e6', title: 'Webinar de producto', start: dayIso(dd(2), '17:00'), end: dayIso(dd(2), '18:00'), tone: 'success', joinUrl: 'https://example.com/webinar' },
         { id: 'e3', title: 'Vacaciones de Marta', start: dayIso(dd(3)), end: dayIso(dd(5)), tone: 'info', showAs: 'oof' },
         { id: 'e2', title: 'Cierre de mes', start: dayIso(28), tone: 'danger' },
@@ -1002,22 +1001,41 @@
       var cal = $('#calendar');
       var newId = 100;
       var createModal = $('#cal-create');
-      var pending = null;
-      function createAt(start, end) {
-        pending = { start: start, end: end };
-        $('#cal-create-when').textContent = start.replace('T', ' · ') + ' – ' + end.slice(11);
-        $('#cal-create-title').value = '';
+      var calForm = $('#cal-form');
+      var editing = null;
+      calForm.people = [
+        { value: 'ana.torres@sami.example', label: 'Ana Torres', sub: 'Ventas · ana.torres@sami.example' },
+        { value: 'luis.perez@sami.example', label: 'Luis Pérez', sub: 'Ventas · luis.perez@sami.example' },
+        { value: 'marta.gil@sami.example', label: 'Marta Gil', sub: 'Producto · marta.gil@sami.example' },
+        { value: 'ivan.ruiz@sami.example', label: 'Iván Ruiz', sub: 'Soporte · ivan.ruiz@sami.example' },
+        { value: 'eva.sol@sami.example', label: 'Eva Sol', sub: 'Finanzas · eva.sol@sami.example' },
+        { value: 'lucia.ramos@nortelabs.example', label: 'Lucía Ramos', sub: 'Norte Labs · lucia.ramos@nortelabs.example' }
+      ];
+      function openForm(ev) {
+        editing = ev.id || null;
+        createModal.heading = editing ? 'Editar reunión' : 'Nueva reunión';
+        createModal.icon = editing ? 'pencil' : 'calendar-plus';
+        $('#cal-create-ok').label = editing ? 'Guardar cambios' : 'Enviar invitación';
+        calForm.value = Object.assign({}, ev);
         createModal.open = true;
       }
-      $('#cal-create-ok').addEventListener('click', function () {
-        var title = ($('#cal-create-title').value || '').trim() || 'Nueva reunión';
-        if (pending) cal.events = cal.events.concat([{ id: 'n' + (newId++), title: title, start: pending.start, end: pending.end, tone: 'accent', organizer: 'Ana Torres' }]);
+      function createAt(start, end) { openForm({ start: start, end: end, organizer: 'Ana Torres', attendees: ['Ana Torres'] }); }
+      $('#cal-create-ok').addEventListener('click', function () { calForm.submit(); });
+      calForm.addEventListener('samiSubmit', function (e) {
+        var ev = e.detail;
+        if (ev.online && !ev.joinUrl) ev.joinUrl = 'https://example.com/reunion/' + ev.id;
+        if (editing) cal.events = cal.events.map(function (x) { return x.id === editing ? ev : x; });
+        else cal.events = cal.events.concat([Object.assign({ id: 'n' + (newId++) }, ev)]);
         createModal.open = false;
-        if (window.samiToast) window.samiToast.success('Reunión «' + title + '» creada');
+        if (window.samiToast) window.samiToast.success(editing ? 'Cambios guardados en «' + ev.title + '»' : 'Invitación enviada: «' + ev.title + '»');
       });
       $('#cal-create-cancel').addEventListener('click', function () { createModal.open = false; });
       cal.addEventListener('samiRangeSelect', function (e) { createAt(e.detail.start, e.detail.end); });
-      cal.addEventListener('samiEventOpen', function (e) { if (window.samiToast) window.samiToast.info('Abrir «' + e.detail.title + '»'); });
+      cal.addEventListener('samiEventOpen', function (e) {
+        var id = e.detail.seriesId || e.detail.id;
+        var orig = cal.events.filter(function (x) { return x.id === id; })[0];
+        if (orig) openForm(orig);
+      });
       cal.addEventListener('samiEventChange', function (e) {
         // Ejemplo de regla de negocio: nada antes de las 7:00
         if (e.detail.start.slice(11, 13) < '07' && e.detail.start.length > 10) {

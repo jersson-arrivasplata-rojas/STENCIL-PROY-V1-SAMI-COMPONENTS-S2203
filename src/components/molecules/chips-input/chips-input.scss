@@ -82,3 +82,72 @@ sami-chips-input {
     color: var(--sami-muted);
   }
 }
+
+/* Persona: avatar pequeño a la izquierda del nombre */
+.sami-chips__chip--person {
+  gap: 6px;
+  padding-left: 3px;
+  border-radius: 999px;
+  .sami-chips__remove {
+    border-radius: 999px;
+  }
+}
+
+/* Sugerencias bajo el campo */
+.sami-chips__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: var(--sami-z-popover);
+  max-height: 280px;
+  margin: 0;
+  padding: var(--sami-space-1);
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-pop);
+  cursor: default;
+  &[hidden] {
+    display: none;
+  }
+}
+
+.sami-chips__option {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  padding: 6px var(--sami-space-2);
+  border-radius: var(--sami-radius-sm);
+  cursor: pointer;
+  &.is-active {
+    background: var(--sami-surface-2);
+  }
+}
+
+.sami-chips__option-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sami-chips__option-label {
+  @include sami-truncate;
+  font-size: var(--sami-text-sm);
+  font-weight: 500;
+  color: var(--sami-ink);
+}
+
+.sami-chips__option-sub {
+  @include sami-truncate;
+  font-size: var(--sami-text-xs);
+  color: var(--sami-muted);
+}
+
+@media (forced-colors: active) {
+  .sami-chips__option.is-active {
+    outline: 2px solid Highlight;
+  }
+}
