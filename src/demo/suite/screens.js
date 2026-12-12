@@ -368,19 +368,19 @@ const TIERS = [
   { id: 'business', name: 'Business', m: 79, y: 66, desc: 'Para empresas con varias sedes.', feats: ['Personas ilimitadas', 'Agentes de IA', 'Roles y permisos', 'SSO y auditoría', 'Soporte prioritario'] },
 ];
 function precios() {
-  const card = t => `<article class="sami-panel sami-vstack sami-gap-4${t.best ? ' sami-panel--selected sami-shadow' : ''}">
-    <div class="sami-hstack sami-justify-between sami-gap-2"><h2 class="sami-heading-4">${t.name}</h2>${t.best ? '<sami-badge tone="accent">El más elegido</sami-badge>' : ''}</div>
-    <p class="sami-text-muted sami-m-0">${t.desc}</p>
-    <p class="sami-m-0 sami-hstack sami-items-baseline sami-gap-2"><span class="sami-display-4" data-m="${t.m}" data-y="${t.y}">${t.m ? `US$ ${t.m}` : 'Gratis'}</span>${
-      t.m ? '<span class="sami-small sami-text-muted">por persona al mes</span>' : ''
-    }</p>
-    <sami-button block variant="${t.best ? 'primary' : 'secondary'}" data-plan="${t.name}" label="${t.m ? `Elegir ${t.name}` : 'Empezar gratis'}"></sami-button>
-    <sami-divider spacing="none"></sami-divider>
-    <ul class="sami-list-unstyled sami-vstack sami-gap-2 sami-small">${t.feats.map(f => `<li class="sami-hstack sami-gap-2"><sami-icon class="sami-text-success" name="check" size="16"></sami-icon>${f}</li>`).join('')}</ul>
-  </article>`;
-  const inner = screen(`<div class="sami-vstack sami-items-center sami-text-center sami-gap-3"><h1 class="sami-display-4">Precios simples, sin sorpresas</h1>${lead('Cambia de plan cuando quieras. Precios sin impuestos.')}
-    <sami-segmented id="pr-cycle" label="Facturación" value="m"></sami-segmented></div>
-    <div class="sami-grid-fit" style="--sami-min: 220px">${TIERS.map(card).join('')}</div>
+  const plans = TIERS.map(t => ({
+    id: t.id,
+    name: t.name,
+    description: t.desc,
+    price: { monthly: t.m, annual: t.y * 12 },
+    unit: t.m ? 'persona al mes' : undefined,
+    highlighted: !!t.best,
+    badge: t.best ? 'El más elegido' : undefined,
+    cta: t.m ? `Elegir ${t.name}` : 'Empezar gratis',
+    features: t.feats,
+  }));
+  const inner = screen(`<div class="sami-vstack sami-items-center sami-text-center sami-gap-3"><h1 class="sami-display-4">Precios simples, sin sorpresas</h1>${lead('Cambia de plan cuando quieras. Precios sin impuestos.')}</div>
+    <sami-pricing id="pr-plans" currency="USD" annual-note="Ahorra 17 %" plans="${j(plans)}"></sami-pricing>
     <h2 class="sami-heading-4 sami-mt-4">Comparar planes</h2>
     <sami-data-table caption="Comparar planes" searchable="false" page-size="0" density="compact" columns="${j([
       { key: 'f', label: 'Función' },
@@ -400,13 +400,7 @@ function precios() {
     html: framed('precios', 'Planes y precios', 'Página pública de precios: ciclo mensual o anual, tarjetas de planes, comparación y preguntas.', inner),
     init(root) {
       wireFrame(root);
-      const c = $in(root, '#pr-cycle');
-      c.options = [
-        { value: 'm', label: 'Mensual' },
-        { value: 'y', label: 'Anual (−17 %)' },
-      ];
-      c.addEventListener('samiChange', ev => root.querySelectorAll('[data-m]').forEach(s => (s.textContent = Number(s.dataset[ev.detail]) ? `US$ ${s.dataset[ev.detail]}` : 'Gratis')));
-      root.querySelectorAll('[data-plan]').forEach(b => b.addEventListener('click', () => ok(`Plan ${b.dataset.plan}`, 'Te llevamos al pago')));
+      $in(root, '#pr-plans').addEventListener('samiSelect', ev => ok(`Plan ${ev.detail.plan.name}`, ev.detail.billing === 'annual' ? 'Facturación anual · te llevamos al pago' : 'Te llevamos al pago'));
     },
   };
 }

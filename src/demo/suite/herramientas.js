@@ -9,23 +9,58 @@ import { esc, j, ok, info, header, panel, cols, $in } from '../kit.js';
 const NOTE = `<p class="sami-text-muted sami-fs-sm sami-mt-5">Marcas, personas y datos ficticios, solo para demostrar los componentes.</p>`;
 
 /* =============================================================== pizarra */
+const S = { stroke: 'ink', fill: 'none', width: 2 };
 const BOARD = [
-  { id: 'title', type: 'text', x: 40, y: 20, w: 420, h: 40, stroke: 'ink', fill: 'none', width: 2, text: 'Lanzamiento de la app · lluvia de ideas', fontSize: 32 },
-  { id: 'n1', type: 'note', x: 40, y: 100, w: 180, h: 140, stroke: 'ink', fill: 'warning-soft', width: 1, text: 'Pedidos con un toque desde el historial', fontSize: 16 },
-  { id: 'n2', type: 'note', x: 240, y: 100, w: 180, h: 140, stroke: 'ink', fill: 'success-soft', width: 1, text: 'Cupones por cumpleaños', fontSize: 16 },
-  { id: 'n3', type: 'note', x: 440, y: 100, w: 180, h: 140, stroke: 'ink', fill: 'info-soft', width: 1, text: 'Seguimiento del repartidor en vivo', fontSize: 16 },
-  { id: 'r1', type: 'rect', x: 40, y: 300, w: 200, h: 90, stroke: 'accent', fill: 'accent-soft', width: 2, text: 'Investigar', fontSize: 18 },
-  { id: 'd1', type: 'diamond', x: 320, y: 285, w: 160, h: 120, stroke: 'warning', fill: 'surface', width: 2, text: '¿Viable?', fontSize: 18 },
-  { id: 'e1', type: 'ellipse', x: 560, y: 300, w: 180, h: 90, stroke: 'success', fill: 'success-soft', width: 2, text: 'Construir', fontSize: 18 },
-  { id: 'a1', type: 'arrow', x: 240, y: 345, w: 80, h: 0, stroke: 'ink', fill: 'none', width: 2 },
-  { id: 'a2', type: 'arrow', x: 480, y: 345, w: 80, h: 0, stroke: 'ink', fill: 'none', width: 2 },
+  { ...S, id: 'title', type: 'text', x: 40, y: -10, w: 560, h: 42, text: 'Lanzamiento de la app Norte · plan de trabajo', fontSize: 32 },
+  // Marco 1: ideas
+  { ...S, id: 'f1', type: 'frame', x: 40, y: 70, w: 640, h: 220, stroke: 'muted', width: 1, text: 'Ideas del equipo', fontSize: 14 },
+  { ...S, id: 'n1', type: 'note', x: 64, y: 100, w: 180, h: 150, fill: 'warning-soft', width: 1, text: 'Pedidos con un toque desde el historial', fontSize: 16 },
+  { ...S, id: 'n2', type: 'note', x: 264, y: 100, w: 180, h: 150, fill: 'success-soft', width: 1, text: 'Cupones por cumpleaños', fontSize: 16, font: 'hand' },
+  { ...S, id: 'n3', type: 'note', x: 464, y: 100, w: 180, h: 150, fill: 'pink-soft', width: 1, text: 'Seguimiento del repartidor en vivo', fontSize: 16 },
+  // Marco 2: flujo
+  { ...S, id: 'f2', type: 'frame', x: 40, y: 350, w: 980, h: 300, stroke: 'muted', width: 1, text: 'Flujo de validación', fontSize: 14 },
+  { ...S, id: 's1', type: 'pill', x: 70, y: 470, w: 140, h: 56, stroke: 'success', fill: 'success-soft', text: 'Idea', fontSize: 18 },
+  { ...S, id: 's2', type: 'rect', x: 270, y: 460, w: 160, h: 76, stroke: 'accent', fill: 'accent-soft', text: 'Investigar con clientes', fontSize: 16 },
+  { ...S, id: 's3', type: 'diamond', x: 490, y: 438, w: 170, h: 120, stroke: 'warning', fill: 'warning-soft', text: '¿Viable?', fontSize: 18 },
+  { ...S, id: 's4', type: 'hexagon', x: 770, y: 460, w: 170, h: 76, stroke: 'violet', fill: 'violet-soft', text: 'Construir', fontSize: 18 },
+  { ...S, id: 's5', type: 'cylinder', x: 515, y: 580, w: 120, h: 60, stroke: 'teal', fill: 'teal-soft', text: 'Archivo', fontSize: 14 },
+  { ...S, id: 's6', type: 'star', x: 940, y: 395, w: 64, h: 64, stroke: 'orange', fill: 'orange-soft', width: 2 },
+  { ...S, id: 'a1', type: 'arrow', x: 0, y: 0, w: 0, h: 0, start: 's1', end: 's2' },
+  { ...S, id: 'a2', type: 'arrow', x: 0, y: 0, w: 0, h: 0, start: 's2', end: 's3' },
+  { ...S, id: 'a3', type: 'arrow', x: 0, y: 0, w: 0, h: 0, start: 's3', end: 's4', text: 'Sí', fontSize: 14 },
+  { ...S, id: 'a4', type: 'arrow', x: 0, y: 0, w: 0, h: 0, start: 's3', end: 's5', text: 'No', fontSize: 14, dash: 'dashed', stroke: 'muted' },
+  { ...S, id: 'a5', type: 'arrow', x: 0, y: 0, w: 0, h: 0, start: 's5', end: 's2', route: 'curve', stroke: 'accent', headStart: 'dot', text: 'Reintentar', fontSize: 14 },
+  // Comentario suelto
+  { ...S, id: 'c1', type: 'callout', x: 740, y: 90, w: 240, h: 110, stroke: 'accent', fill: 'surface', text: 'Prioridad: cupones antes del 15 de marzo', fontSize: 16 },
+  { ...S, id: 'p1', type: 'path', x: 0, y: 0, w: 0, h: 0, stroke: 'warning', width: 16, opacity: 0.4, points: [330, 36, 420, 34, 520, 37, 600, 35] },
 ];
 function pizarra() {
   return {
     html:
-      header('Pizarra', 'Dibuja, organiza ideas con notas y exporta a PNG, SVG o JSON. Se guarda sola en este navegador.', `<sami-button variant="ghost" icon="refresh" id="wb-sample" label="Cargar ejemplo"></sami-button>`) +
-      `<sami-whiteboard id="wb" storage-key="sami-demo-board" height="640px" filename="pizarra-norte" label="Pizarra de ideas"></sami-whiteboard>
-      <section class="sami-panel sami-mt-4"><h2 class="sami-fs-md sami-mt-0">Atajos</h2><p class="sami-m-0 sami-text-ink-2">V seleccionar · H mover · P lápiz · R rectángulo · O elipse · D rombo · A flecha · L línea · T texto · N nota · E borrador · Enter inserta la figura en el centro · Ctrl+Z / Ctrl+Y · Ctrl+D duplica · Supr borra · Ctrl + rueda hace zoom.</p></section>` +
+      header(
+        'Pizarra',
+        'Diagramas, notas, marcos y conectores que siguen a las figuras. Se guarda sola en este navegador y exporta a PNG, SVG o JSON.',
+        `<sami-button variant="ghost" icon="refresh" id="wb-sample" label="Cargar ejemplo"></sami-button>`,
+      ) +
+      `<sami-whiteboard id="wb" class="sami-mb-4" storage-key="sami-demo-board-v2" height="680px" filename="pizarra-norte" label="Pizarra de ideas"></sami-whiteboard>` +
+      cols(
+        [6, 6],
+        panel('Qué puedes hacer', '', `<sami-facts variant="list" items="${j([
+          { icon: 'shapes', value: '10 figuras', label: 'Rectángulo, píldora, elipse, rombo, triángulo, hexágono, paralelogramo, cilindro, estrella y globo', hint: 'Botón de figuras o tecla S' },
+          { icon: 'workflow', value: 'Conectores', label: 'Se enganchan a las figuras y las siguen', hint: 'Rectos, en ángulo o curvos; puntas y etiqueta' },
+          { icon: 'frame', value: 'Marcos', label: 'Agrupan zonas: al mover el marco se mueve su contenido' },
+          { icon: 'layout-template', value: 'Plantillas', label: 'Flujo, mapa mental, kanban, retrospectiva y FODA' },
+          { icon: 'image', value: 'Imágenes', label: 'Con el botón, pegando o arrastrando al lienzo' },
+        ])}"></sami-facts>`),
+        panel('Atajos más usados', 'Pulsa ? en la pizarra para verlos todos', `<sami-facts variant="list" items="${j([
+          { value: 'V · H · P · M · K · E', label: 'Seleccionar, mano, lápiz, resaltador, láser y borrador' },
+          { value: 'S · R · O · D · A · L', label: 'Figuras, rectángulo, elipse, rombo, flecha y línea' },
+          { value: 'T · N · F · I', label: 'Texto, nota, marco e imagen' },
+          { value: 'Ctrl+C · Ctrl+V · Ctrl+D', label: 'Copiar, pegar y duplicar' },
+          { value: 'Ctrl+G · Ctrl+Mayús+L', label: 'Agrupar y bloquear' },
+          { value: 'Mayús+1 · Mayús+2', label: 'Ver todo y ver la selección' },
+        ])}"></sami-facts>`),
+      ) +
       NOTE,
     async init(root) {
       const $ = s => $in(root, s);
@@ -33,7 +68,10 @@ function pizarra() {
       await customElements.whenDefined('sami-whiteboard');
       if (wb.componentOnReady) await wb.componentOnReady();
       const els = await wb.getElements();
-      if (!els.length) await wb.setElements(BOARD);
+      if (!els.length) {
+        await wb.setElements(BOARD);
+        requestAnimationFrame(() => wb.zoomToFit());
+      }
       $('#wb-sample').addEventListener('click', async () => {
         await wb.setElements(BOARD);
         wb.zoomToFit();

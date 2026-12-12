@@ -122,6 +122,94 @@ export const NAV = [
     ],
   },
   {
+    heading: 'Operación',
+    items: [
+      G('Reservas', 'calendar-check', [L('bookings'), L('services'), { label: 'Página de reserva', href: '#/reservas/reservar' }]),
+      G('Inventario y compras', 'package', [L('pos'), L('transfers'), L('suppliers')]),
+      I('Sedes y reparto', '#/sedes', 'map-pin'),
+      G('Proyectos', 'layers', [L('projects'), { label: 'Tablero', href: '#/trabajo/tablero' }, L('tasks'), L('teams'), L('meetings')]),
+      G('Aprobaciones', 'check-circle', [{ label: 'Bandeja de aprobaciones', href: '#/aprobaciones' }, L('requests')]),
+    ],
+  },
+  {
+    heading: 'Personas',
+    items: [
+      G('Equipo', 'users', [{ label: 'Panel de personas', href: '#/panel/personas' }, L('employees'), L('positions'), { label: 'Desempeño', href: '#/personas/desempeno' }]),
+      G('Tiempo y pagos', 'clock', [L('timeoff'), L('timesheets'), { label: 'Turnos', href: '#/personas/turnos' }, L('payslips')]),
+      G('Selección', 'user-plus', [L('candidates'), { label: 'Proceso de selección', href: '#/personas/seleccion' }]),
+    ],
+  },
+  {
+    heading: 'Comunicación',
+    items: [
+      I('Mensajes', '#/mensajes', 'message-square'),
+      G('Conversaciones', 'inbox', [
+        { label: 'Chat del equipo', href: '#/comunicacion/chat' },
+        { label: 'Correo', href: '#/comunicacion/correo' },
+        { label: 'Videollamada', href: '#/comunicacion/videollamada' },
+        { label: 'Llamada de voz', href: '#/comunicacion/llamada' },
+      ]),
+      I('Anuncios', ENTITIES.announcements.list, 'megaphone'),
+      I('Notificaciones', '#/notificaciones', 'bell'),
+    ],
+  },
+  {
+    heading: 'Soporte',
+    items: [
+      I('Mesa de ayuda', '#/soporte/mesa', 'inbox'),
+      I('Tickets', '#/tickets', 'life-buoy', { badge: 16, badgeTone: 'accent' }),
+      I('Lista de tickets', ENTITIES.tickets.list, 'list'),
+      I('Respuestas guardadas', ENTITIES.replies.list, 'sticky-note'),
+      I('Base de conocimiento', '#/conocimiento', 'folder-open'),
+      I('Centro de ayuda', '#/ayuda', 'help-circle'),
+    ],
+  },
+  {
+    heading: 'Analítica',
+    items: [
+      G('Análisis', 'bar-chart', [
+        { label: 'Informes', href: '#/informes' },
+        { label: 'Detalle de informe', href: '#/analisis/detalle' },
+        { label: 'Constructor de informes', href: '#/analisis/constructor' },
+        { label: 'Ingresos', href: '#/analisis/ingresos' },
+        { label: 'Clientes', href: '#/analisis/clientes' },
+        { label: 'Embudo', href: '#/analisis/embudo' },
+        { label: 'Ventas', href: '#/analitica/ventas' },
+        { label: 'Marketing', href: '#/analitica/marketing' },
+      ]),
+      I('Uso del producto', '#/uso', 'activity'),
+    ],
+  },
+  {
+    heading: 'Inteligencia artificial',
+    items: [
+      G('Asistentes', 'bot', [{ label: 'Panel de IA', href: '#/panel/ia' }, { label: 'Asistente', href: '#/ia/asistente' }, L('agents'), { label: 'Constructor de agentes', href: '#/ia/constructor-agente' }, L('calls'), { label: 'Espacio del equipo', href: '#/ia/espacio' }]),
+      G('Automatización', 'workflow', [L('workflows'), { label: 'Constructor de flujos', href: '#/ia/constructor-flujo' }, L('agentRuns'), L('aiReviews'), { label: 'Modo revisión', href: '#/ia/modo-revision' }]),
+      G('Crear con IA', 'wand', [{ label: 'Generar imagen', href: '#/ia/generar-imagen' }, { label: 'Generar vídeo', href: '#/ia/generar-video' }, { label: 'Voz', href: '#/ia/voz' }, { label: 'Redactor', href: '#/ia/redactor' }, L('renders')]),
+      G('Biblioteca', 'folder-open', [L('images'), L('videos'), L('audios'), L('prompts'), L('sources')]),
+      G('Administración de IA', 'cpu', [L('models'), L('aiRequests'), { label: 'Uso y créditos', href: '#/ia/uso' }, { label: 'Ajustes de IA', href: '#/ia/ajustes' }]),
+    ],
+  },
+  {
+    heading: 'Herramientas y documentos',
+    items: [
+      I('Pizarra', '#/pizarra', 'pencil'),
+      I('Convertidor de archivos', '#/convertidor', 'refresh'),
+      G('Multimedia', 'film', [
+        { label: 'Sliders y carruseles', href: '#/multimedia/sliders' },
+        { label: 'Música', href: '#/multimedia/musica' },
+        { label: 'Vídeo', href: '#/multimedia/video' },
+        { label: 'Imágenes de producto', href: '#/multimedia/imagenes' },
+      ]),
+      G('Exportar y documentos', 'file-down', [
+        { label: 'Centro de exportación', href: '#/exportar' },
+        { label: 'Hoja de cálculo (Excel)', href: '#/exportar/excel' },
+        { label: 'Documento (Word)', href: '#/exportar/word' },
+        { label: 'Informe PDF', href: '#/exportar/pdf' },
+      ]),
+    ],
+  },
+  {
     heading: 'Viajes y reservas',
     items: [
       G('Norte Viajes', 'plane', [
@@ -165,24 +253,6 @@ export const NAV = [
     ],
   },
   {
-    heading: 'Herramientas',
-    items: [
-      I('Pizarra', '#/pizarra', 'pencil'),
-      I('Convertidor de archivos', '#/convertidor', 'refresh'),
-      I('Sitio de marca', '#/marca', 'globe'),
-    ],
-  },
-  {
-    heading: 'Operación',
-    items: [
-      G('Reservas', 'calendar-check', [L('bookings'), L('services'), { label: 'Página de reserva', href: '#/reservas/reservar' }]),
-      G('Inventario y compras', 'package', [L('pos'), L('transfers'), L('suppliers')]),
-      I('Sedes y reparto', '#/sedes', 'map-pin'),
-      G('Proyectos', 'layers', [L('projects'), { label: 'Tablero', href: '#/trabajo/tablero' }, L('tasks'), L('teams'), L('meetings')]),
-      G('Aprobaciones', 'check-circle', [{ label: 'Bandeja de aprobaciones', href: '#/aprobaciones' }, L('requests')]),
-    ],
-  },
-  {
     heading: 'Salud',
     items: [
       G('Atención', 'stethoscope', [
@@ -198,82 +268,6 @@ export const NAV = [
     ],
   },
   {
-    heading: 'Personas',
-    items: [
-      G('Equipo', 'users', [{ label: 'Panel de personas', href: '#/panel/personas' }, L('employees'), L('positions'), { label: 'Desempeño', href: '#/personas/desempeno' }]),
-      G('Tiempo y pagos', 'clock', [L('timeoff'), L('timesheets'), { label: 'Turnos', href: '#/personas/turnos' }, L('payslips')]),
-      G('Selección', 'user-plus', [L('candidates'), { label: 'Proceso de selección', href: '#/personas/seleccion' }]),
-    ],
-  },
-  {
-    heading: 'Comunicación',
-    items: [
-      I('Mensajes', '#/mensajes', 'message-square'),
-      G('Conversaciones', 'inbox', [
-        { label: 'Chat del equipo', href: '#/comunicacion/chat' },
-        { label: 'Correo', href: '#/comunicacion/correo' },
-        { label: 'Videollamada', href: '#/comunicacion/videollamada' },
-        { label: 'Llamada de voz', href: '#/comunicacion/llamada' },
-      ]),
-      I('Anuncios', ENTITIES.announcements.list, 'megaphone'),
-      I('Notificaciones', '#/notificaciones', 'bell'),
-    ],
-  },
-  {
-    heading: 'Inteligencia artificial',
-    items: [
-      G('Asistentes', 'bot', [{ label: 'Panel de IA', href: '#/panel/ia' }, { label: 'Asistente', href: '#/ia/asistente' }, L('agents'), { label: 'Constructor de agentes', href: '#/ia/constructor-agente' }, L('calls'), { label: 'Espacio del equipo', href: '#/ia/espacio' }]),
-      G('Automatización', 'workflow', [L('workflows'), { label: 'Constructor de flujos', href: '#/ia/constructor-flujo' }, L('agentRuns'), L('aiReviews'), { label: 'Modo revisión', href: '#/ia/modo-revision' }]),
-      G('Crear con IA', 'wand', [{ label: 'Generar imagen', href: '#/ia/generar-imagen' }, { label: 'Generar vídeo', href: '#/ia/generar-video' }, { label: 'Voz', href: '#/ia/voz' }, { label: 'Redactor', href: '#/ia/redactor' }, L('renders')]),
-      G('Biblioteca', 'folder-open', [L('images'), L('videos'), L('audios'), L('prompts'), L('sources')]),
-      G('Administración de IA', 'cpu', [L('models'), L('aiRequests'), { label: 'Uso y créditos', href: '#/ia/uso' }, { label: 'Ajustes de IA', href: '#/ia/ajustes' }]),
-    ],
-  },
-  {
-    heading: 'Analítica',
-    items: [
-      G('Análisis', 'bar-chart', [
-        { label: 'Informes', href: '#/informes' },
-        { label: 'Detalle de informe', href: '#/analisis/detalle' },
-        { label: 'Constructor de informes', href: '#/analisis/constructor' },
-        { label: 'Ingresos', href: '#/analisis/ingresos' },
-        { label: 'Clientes', href: '#/analisis/clientes' },
-        { label: 'Embudo', href: '#/analisis/embudo' },
-        { label: 'Ventas', href: '#/analitica/ventas' },
-        { label: 'Marketing', href: '#/analitica/marketing' },
-      ]),
-      I('Uso del producto', '#/uso', 'activity'),
-    ],
-  },
-  {
-    heading: 'Multimedia y documentos',
-    items: [
-      G('Multimedia', 'film', [
-        { label: 'Sliders y carruseles', href: '#/multimedia/sliders' },
-        { label: 'Música', href: '#/multimedia/musica' },
-        { label: 'Vídeo', href: '#/multimedia/video' },
-        { label: 'Imágenes de producto', href: '#/multimedia/imagenes' },
-      ]),
-      G('Exportar y documentos', 'file-down', [
-        { label: 'Centro de exportación', href: '#/exportar' },
-        { label: 'Hoja de cálculo (Excel)', href: '#/exportar/excel' },
-        { label: 'Documento (Word)', href: '#/exportar/word' },
-        { label: 'Informe PDF', href: '#/exportar/pdf' },
-      ]),
-    ],
-  },
-  {
-    heading: 'Soporte',
-    items: [
-      I('Mesa de ayuda', '#/soporte/mesa', 'inbox'),
-      I('Tickets', '#/tickets', 'life-buoy', { badge: 16, badgeTone: 'accent' }),
-      I('Lista de tickets', ENTITIES.tickets.list, 'list'),
-      I('Respuestas guardadas', ENTITIES.replies.list, 'sticky-note'),
-      I('Base de conocimiento', '#/conocimiento', 'folder-open'),
-      I('Centro de ayuda', '#/ayuda', 'help-circle'),
-    ],
-  },
-  {
     heading: 'Accesos y sistema',
     items: [
       G('Accesos', 'shield', [L('users'), L('roles'), { label: 'Matriz de permisos', href: '#/accesos/permisos' }, L('invitations'), L('accessRequests'), L('accessActivity'), L('signins'), { label: 'Equipo y accesos', href: '#/equipo' }]),
@@ -285,6 +279,7 @@ export const NAV = [
   {
     heading: 'Pantallas',
     items: [
+      I('Sitio de marca', '#/marca', 'globe'),
       G('Acceso', 'log-in', AUTH_KINDS.map(k => ({ label: k.title, href: `#/pantallas/${k.key}` }))),
       G('Páginas generales', 'file', [
         { label: 'Precios', href: '#/pantallas/precios' },

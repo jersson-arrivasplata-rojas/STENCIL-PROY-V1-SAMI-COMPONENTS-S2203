@@ -54,6 +54,10 @@ sami-pricing {
     border: 2px solid var(--sami-accent);
     box-shadow: var(--sami-shadow-2);
   }
+  &.is-current:not(.is-highlighted) {
+    border-color: var(--sami-line-strong);
+    background: var(--sami-surface-2);
+  }
 }
 
 .sami-pricing__badge {

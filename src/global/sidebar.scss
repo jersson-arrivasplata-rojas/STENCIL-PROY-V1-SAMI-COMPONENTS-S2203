@@ -65,6 +65,12 @@
   scrollbar-width: thin;
 }
 
+/* Contenido extra entre el cuerpo y el pie (tarjeta de uso, aviso…): se oculta al contraer */
+.sami-sidebar__extra {
+  flex-shrink: 0;
+  padding: 0 var(--sami-space-3) var(--sami-space-3);
+}
+
 /* Marca: logotipo cuadrado + nombre */
 .sami-sidebar__brand {
   display: flex;
@@ -89,6 +95,18 @@
   color: #fff;
   font-size: var(--sami-text-sm);
   font-weight: 700;
+
+  > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* Variante suave del logotipo (icono sobre el tono del rail) */
+.sami-sidebar__logo--soft {
+  background: var(--sami-rail-hover);
+  color: var(--sami-rail-ink);
 }
 
 /* Botón que ocupa la fila (selector de espacio de trabajo, menú de usuario) */
@@ -198,6 +216,9 @@
     > sami-icon:last-child {
       display: none;
     }
+  }
+  .sami-sidebar__extra {
+    display: none;
   }
   .sami-sidebar__text {
     position: absolute;

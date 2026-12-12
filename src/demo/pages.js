@@ -331,7 +331,11 @@ function analisisDetalle() {
         'MRR Enterprise',
         'Ingresos recurrentes de las cuentas Enterprise, mes a mes, frente al año anterior.',
         `<sami-button icon="share" id="ad-share">Compartir</sami-button><sami-button icon="download" id="ad-export">Exportar</sami-button>`,
-        `<ul class="sami-list-unstyled sami-hstack sami-flex-wrap sami-col-gap-5 sami-row-gap-1 sami-m-0 sami-text-muted sami-fs-sm"><li><strong class="sami-text-ink sami-tabular-nums">68</strong> cuentas</li><li>Actualizado <strong class="sami-text-ink">hace 2 horas</strong></li><li>Creado por <strong class="sami-text-ink">Ana Torres</strong></li></ul>`,
+        `<sami-facts variant="inline" label="Datos del informe" items="${j([
+          { value: '68', label: 'cuentas', icon: 'users' },
+          { value: '2 horas', label: 'desde la última actualización', icon: 'clock' },
+          { value: 'Ana Torres', label: 'es la autora', icon: 'user' },
+        ])}"></sami-facts>`,
       ) +
       stats([
         { label: 'MRR actual', value: '61.200 US$', delta: 4.1, trend: values.slice(-6) },
@@ -1546,9 +1550,9 @@ function perfil() {
 
 function suscripcion() {
   const plans = [
-    { id: 'growth', name: 'Growth', price: 1240, desc: 'Para equipos que empiezan a medir en serio.', features: ['25 usuarios', '10.000 créditos de análisis', '20 informes programados'] },
-    { id: 'scale', name: 'Scale', price: 2890, desc: 'Más usuarios, API y soporte prioritario.', features: ['75 usuarios', '40.000 créditos de análisis', 'Informes programados ilimitados', 'API'] },
-    { id: 'enterprise', name: 'Enterprise', price: null, desc: 'Inicio de sesión único, auditoría y acuerdo de nivel de servicio.', features: ['Usuarios ilimitados', 'Créditos a medida', 'SSO y auditoría', 'Gestor de cuenta'] },
+    { id: 'growth', name: 'Growth', price: 1240, current: true, description: 'Para equipos que empiezan a medir en serio.', features: ['25 usuarios', '10.000 créditos de análisis', '20 informes programados', { text: 'API', included: false }] },
+    { id: 'scale', name: 'Scale', price: 2890, highlighted: true, badge: 'Recomendado', cta: 'Cambiar a Scale', description: 'Más usuarios, API y soporte prioritario.', features: ['75 usuarios', '40.000 créditos de análisis', 'Informes programados ilimitados', 'API'] },
+    { id: 'enterprise', name: 'Enterprise', price: 0, priceLabel: 'A medida', cta: 'Hablar con ventas', description: 'Inicio de sesión único, auditoría y acuerdo de nivel de servicio.', features: ['Usuarios ilimitados', 'Créditos a medida', 'SSO y auditoría', 'Gestor de cuenta'] },
   ];
   return {
     html:
@@ -1566,22 +1570,7 @@ function suscripcion() {
         ),
         panel('Método de pago', 'Tarjeta terminada en 4821 · vence 08/28', `<sami-button icon="credit-card" id="su-card" label="Cambiar tarjeta"></sami-button>`, 4),
       ) +
-      `<h2 class="sami-section-title">Planes</h2><div class="sami-grid-fit sami-mt-3" style="--sami-min: 260px">${plans
-        .map(
-          p => `<article class="sami-panel sami-d-flex sami-flex-column${p.id === 'growth' ? ' sami-panel--selected' : ''}">
-            <header class="sami-panel__head"><div><h3 class="sami-panel__title">${p.name}</h3><p class="sami-panel__sub">${esc(p.desc)}</p></div>${
-            p.id === 'growth' ? badge('Tu plan', 'accent') : ''
-          }</header>
-            <p class="sami-mt-0 sami-mb-3 sami-fs-2xl sami-fw-semibold sami-tabular-nums">${p.price ? `${num(p.price)} US$ <span class="sami-fs-sm sami-fw-normal sami-text-muted">/ mes</span>` : 'A medida'}</p>
-            <ul class="sami-list-unstyled sami-vstack sami-gap-1 sami-flex-grow-1 sami-mt-0 sami-mb-4 sami-text-ink-2">${p.features.map(f => `<li class="sami-hstack sami-gap-2"><sami-icon class="sami-text-success" name="check" size="14"></sami-icon>${esc(f)}</li>`).join('')}</ul>
-            ${
-              p.id === 'growth'
-                ? `<sami-button disabled label="Plan actual"></sami-button>`
-                : `<sami-button variant="${p.id === 'scale' ? 'primary' : 'secondary'}" data-plan="${p.id}" label="${p.price ? `Cambiar a ${p.name}` : 'Hablar con ventas'}"></sami-button>`
-            }
-          </article>`,
-        )
-        .join('')}</div>` +
+      `<h2 class="sami-section-title">Planes</h2><sami-pricing id="su-plans" class="sami-mt-3 sami-mb-6" currency="USD" plans="${j(plans)}"></sami-pricing>` +
       table({
         caption: 'Historial de facturas',
         searchable: false,
@@ -1600,13 +1589,10 @@ function suscripcion() {
       </sami-modal>`,
     init(root) {
       const modal = $in(root, '#su-modal');
-      root.querySelectorAll('[data-plan]').forEach(b =>
-        b.addEventListener('click', () => {
-          if (b.getAttribute('data-plan') === 'enterprise') {
-            ok('Solicitud enviada', 'Un gestor de cuenta te escribirá hoy.');
-          } else modal.show();
-        }),
-      );
+      $in(root, '#su-plans').addEventListener('samiSelect', ev => {
+        if (ev.detail.plan.id === 'enterprise') ok('Solicitud enviada', 'Un gestor de cuenta te escribirá hoy.');
+        else modal.show();
+      });
       $in(root, '#su-cancel').addEventListener('click', () => modal.close());
       $in(root, '#su-confirm').addEventListener('click', () => {
         const c = $in(root, '#su-ok');

@@ -29,6 +29,10 @@ export interface PricingPlan {
   note?: string;
   /** Plazas: muestra un selector de cantidad. */
   seats?: { min: number; max: number; label?: string };
+  /** Texto en lugar del precio («A medida», «Consultar»). */
+  priceLabel?: string;
+  /** Es el plan que la persona ya tiene: el botón queda desactivado. */
+  current?: boolean;
 }
 
 /**
@@ -114,10 +118,15 @@ export class Pricing {
               const mult = seats || 1;
               const feats = (p.features || []).map(f => (typeof f === 'string' ? { text: f, included: true } : { included: true, ...f }));
               return (
-                <li class={{ 'sami-pricing__plan': true, 'is-highlighted': !!p.highlighted }}>
-                  {p.badge ? <span class="sami-pricing__badge">{p.badge}</span> : null}
+                <li class={{ 'sami-pricing__plan': true, 'is-highlighted': !!p.highlighted, 'is-current': !!p.current }}>
+                  {p.badge || p.current ? <span class="sami-pricing__badge">{p.badge || t('pricingYourPlan')}</span> : null}
                   <h3 class="sami-pricing__name">{p.name}</h3>
                   {p.description ? <p class="sami-pricing__desc">{p.description}</p> : null}
+                  {p.priceLabel ? (
+                    <p class="sami-pricing__price">
+                      <strong>{p.priceLabel}</strong>
+                    </p>
+                  ) : (
                   <p class="sami-pricing__price">
                     {p.oldPrice ? (
                       <s class="sami-pricing__old">
@@ -128,7 +137,8 @@ export class Pricing {
                     <strong>{pr.perMonth === 0 ? t('free') : this.money(Math.round(pr.perMonth * mult * 100) / 100, cur)}</strong>
                     {pr.perMonth === 0 ? null : <span class="sami-pricing__per">{p.unit ? `/ ${p.unit}` : pr.fixed && !p.unit ? '' : t('perMonth')}</span>}
                   </p>
-                  {pr.year ? <p class="sami-pricing__note">{t('pricingBilledYear', { amount: this.money(pr.year * mult, cur) })}</p> : p.note ? <p class="sami-pricing__note">{p.note}</p> : null}
+                  )}
+                  {pr.year && !p.priceLabel ? <p class="sami-pricing__note">{t('pricingBilledYear', { amount: this.money(pr.year * mult, cur) })}</p> : p.note ? <p class="sami-pricing__note">{p.note}</p> : null}
                   {p.seats ? (
                     <div class="sami-pricing__seats">
                       <span>{p.seats.label || t('pricingSeats')}</span>
@@ -147,7 +157,11 @@ export class Pricing {
                       ></sami-quantity-stepper>
                     </div>
                   ) : null}
-                  {p.href ? (
+                  {p.current ? (
+                    <sami-button block disabled>
+                      {p.cta || t('pricingCurrent')}
+                    </sami-button>
+                  ) : p.href ? (
                     <sami-button block variant={p.highlighted ? 'primary' : 'secondary'} href={p.href}>
                       {p.cta || t('pricingChoose')}
                     </sami-button>

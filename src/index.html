@@ -31,26 +31,64 @@
 </head>
 
 <body class="sami-body">
-  <sami-app-shell>
+  <sami-app-shell storage-key="sami-rail-collapsed">
 
     <!-- ============================ RAIL ============================ -->
-    <div slot="sidebar" style="display: contents">
-      <sami-brand class="sami-mb-5" name="SAMI Suite" description="Norte Labs · Plan Growth" href="#/panel/general" label="SAMI Suite, inicio">
-        <svg slot="logo" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="9" fill="#2f6bea" />
-          <rect x="8" y="8" width="7" height="7" rx="2" fill="#fff" />
-          <rect x="17" y="8" width="7" height="7" rx="3.5" fill="#fff" opacity=".7" />
-          <rect x="8" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".7" />
-          <rect x="17" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".45" />
-        </svg>
-      </sami-brand>
+    <!-- Patrón «Barras laterales y menús»: cabecera con selector de espacio y botón para contraer,
+         cuerpo con <sami-nav> y pie con el uso del plan y el menú de ayuda. -->
+    <aside slot="sidebar" class="sami-sidebar" aria-label="Barra lateral">
+      <div class="sami-sidebar__header">
+        <sami-popover class="sami-sidebar__menu" id="workspace-menu" placement="bottom-start" width="264px" label="Espacios de trabajo">
+          <button slot="trigger" type="button" class="sami-sidebar__switch" title="Cambiar de espacio de trabajo">
+            <span class="sami-sidebar__logo" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                <rect width="32" height="32" rx="9" fill="#2f6bea" />
+                <rect x="8" y="8" width="7" height="7" rx="2" fill="#fff" />
+                <rect x="17" y="8" width="7" height="7" rx="3.5" fill="#fff" opacity=".7" />
+                <rect x="8" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".7" />
+                <rect x="17" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".45" />
+              </svg>
+            </span>
+            <span class="sami-sidebar__text"><strong>SAMI Suite</strong><span class="sami-sidebar__sub">Norte Labs · Plan Growth</span></span>
+            <sami-icon name="chevrons-up-down" size="16"></sami-icon>
+          </button>
+          <div class="sami-menu-label">Espacios de trabajo</div>
+          <sami-menu-item type="radio" group="espacio" value="norte-labs" description="Plan Growth · 24 personas" checked>Norte Labs</sami-menu-item>
+          <sami-menu-item type="radio" group="espacio" value="norte-retail" description="Plan Pro · 9 personas">Norte Retail</sami-menu-item>
+          <sami-menu-item type="radio" group="espacio" value="norte-educacion" description="Plan Starter · 3 personas">Norte Educación</sami-menu-item>
+          <div class="sami-menu-separator" role="separator"></div>
+          <sami-menu-item icon="settings" href="#/ajustes">Ajustes del espacio</sami-menu-item>
+          <sami-menu-item icon="users" href="#/equipo">Equipo y accesos</sami-menu-item>
+          <sami-menu-item icon="plus" value="nuevo">Crear espacio de trabajo</sami-menu-item>
+        </sami-popover>
+        <button type="button" class="sami-sidebar__icon-btn" data-shell-collapse aria-expanded="true" aria-label="Contraer barra lateral" title="Contraer barra lateral">
+          <sami-icon name="panel-left-close" size="18"></sami-icon>
+        </button>
+      </div>
 
-      <sami-nav id="nav" filterable></sami-nav>
+      <div class="sami-sidebar__body">
+        <sami-nav id="nav" filterable label="Navegación principal"></sami-nav>
+      </div>
 
-      <div class="sami-flex-grow-1 sami-pt-6" aria-hidden="true"></div>
+      <div class="sami-sidebar__extra">
+        <sami-usage-card heading="Créditos de análisis" description="Se renuevan el 1 de enero" value="6800" max="10000" label="Usados" value-text="6.800 de 10.000" href="#/suscripcion" link-label="Ampliar el plan"></sami-usage-card>
+      </div>
 
-      <sami-usage-card heading="Créditos de análisis" description="Se renuevan el 1 de enero" value="6800" max="10000" label="Usados" value-text="6.800 de 10.000" href="#/suscripcion" link-label="Ampliar el plan"></sami-usage-card>
-    </div>
+      <div class="sami-sidebar__footer">
+        <sami-popover class="sami-sidebar__menu" placement="top-start" width="264px" label="Ayuda y recursos">
+          <button slot="trigger" type="button" class="sami-sidebar__switch" title="Ayuda y recursos">
+            <span class="sami-sidebar__logo sami-sidebar__logo--soft" aria-hidden="true"><sami-icon name="help-circle" size="18"></sami-icon></span>
+            <span class="sami-sidebar__text"><strong>Ayuda y recursos</strong><span class="sami-sidebar__sub">Guías, atajos y estado</span></span>
+            <sami-icon name="chevrons-up-down" size="16"></sami-icon>
+          </button>
+          <sami-menu-item icon="help-circle" href="#/ayuda">Centro de ayuda</sami-menu-item>
+          <sami-menu-item icon="command" id="side-shortcuts" hint="Ctrl K">Buscar y atajos</sami-menu-item>
+          <sami-menu-item icon="layout-grid" href="demo/components.html">Galería de componentes</sami-menu-item>
+          <div class="sami-menu-separator" role="separator"></div>
+          <sami-menu-item icon="activity" href="#/ayuda" description="Todos los sistemas operativos" meta="hace 2 min">Estado del servicio</sami-menu-item>
+        </sami-popover>
+      </div>
+    </aside>
 
     <!-- ============================ TOPBAR ============================ -->
     <sami-topbar slot="topbar" search-label="Buscar páginas, productos, informes…">
@@ -128,7 +166,7 @@
 
     <!-- ============================ MAIN ============================ -->
     <sami-page-header data-view="informes" heading="Informes" description="Vistas guardadas del negocio de suscripciones, listas para abrir, compartir o enviar con programación. Cada vista previa sigue el rango y los filtros de abajo.">
-      <ul class="sami-list-unstyled sami-hstack sami-flex-wrap sami-col-gap-5 sami-row-gap-1 sami-m-0 sami-text-muted sami-fs-sm" id="counters" aria-live="polite"></ul>
+      <sami-facts id="counters" variant="inline" label="Resumen de informes" aria-live="polite"></sami-facts>
       <div slot="actions" style="display: contents">
         <sami-button icon="download" id="export-all">Exportar</sami-button>
         <sami-button variant="primary" icon="plus" id="new-report">Nuevo informe</sami-button>

@@ -1,10 +1,66 @@
-import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State, Watch } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, h, Host, Listen, Method, Prop, State, Watch } from '@stencil/core';
 import { confirmDialog } from '../../../utils/dialogs';
 import { parseJson, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import {
+  alignElements,
+  bounds,
+  center,
+  connectorGeometry,
+  cylinderRim,
+  distribute,
+  frameChildren,
+  headPath,
+  headsOf,
+  isBindable,
+  isConnector,
+  isShape,
+  labelArea,
+  moveEl,
+  relink,
+  reorder,
+  resizeBox,
+  scaleInto,
+  shapeAt,
+  shapePath,
+  smooth,
+  snapToGuides,
+  snapValue,
+  templateElements,
+  unionBounds,
+  wrapText,
+  WbAlign,
+  WbBox,
+  WbOrder,
+  WbTemplate,
+  WB_SHAPES,
+  charWidth,
+} from '../../../utils/whiteboard';
 
-export type WbTool = 'select' | 'hand' | 'pen' | 'rect' | 'ellipse' | 'diamond' | 'arrow' | 'line' | 'text' | 'note' | 'eraser';
-export type WbType = 'rect' | 'ellipse' | 'diamond' | 'line' | 'arrow' | 'path' | 'text' | 'note';
+export type WbTool = 'select' | 'hand' | 'pen' | 'marker' | 'laser' | 'eraser' | 'shape' | 'arrow' | 'line' | 'text' | 'note' | 'frame';
+export type WbType =
+  | 'rect'
+  | 'pill'
+  | 'ellipse'
+  | 'diamond'
+  | 'triangle'
+  | 'hexagon'
+  | 'parallelogram'
+  | 'cylinder'
+  | 'star'
+  | 'callout'
+  | 'line'
+  | 'arrow'
+  | 'path'
+  | 'text'
+  | 'note'
+  | 'frame'
+  | 'image';
+export type WbHead = 'none' | 'arrow' | 'triangle' | 'dot' | 'bar';
+export type WbRoute = 'straight' | 'elbow' | 'curve';
+export type WbDash = 'solid' | 'dashed' | 'dotted';
+export type WbFont = 'sans' | 'hand' | 'mono';
+export type WbTextAlign = 'left' | 'center' | 'right';
 
 export interface WbElement {
   id: string;
@@ -23,114 +79,134 @@ export interface WbElement {
   fill: string;
   /** Grosor del trazo. */
   width: number;
+  /** Texto (en marcos, el título; en conectores, la etiqueta). */
   text?: string;
   fontSize?: number;
+  font?: WbFont;
+  align?: WbTextAlign;
+  /** Tipo de línea. */
+  dash?: WbDash;
+  /** 0 a 1. */
+  opacity?: number;
+  /** Rectángulos: esquinas rectas o redondeadas (por defecto). */
+  corners?: 'round' | 'sharp';
+  /** Conectores: id del elemento enganchado en cada extremo. */
+  start?: string;
+  end?: string;
+  route?: WbRoute;
+  headStart?: WbHead;
+  headEnd?: WbHead;
+  /** Elementos con el mismo grupo se eligen y mueven juntos. */
+  groupId?: string;
+  /** No se mueve, no cambia de tamaño y no se borra. */
+  locked?: boolean;
+  /** Imágenes: dirección (data URL o URL). */
+  src?: string;
 }
 
-/** Paleta: claves → tokens de SAMI (así siguen el tema claro u oscuro). */
+/** Paleta: claves → tokens de SAMI (siguen el tema claro u oscuro). */
 const STROKES: Record<string, string> = {
   ink: '--sami-ink',
+  muted: '--sami-muted',
   accent: '--sami-accent',
-  danger: '--sami-danger-solid',
-  success: '--sami-success-solid',
-  warning: '--sami-warning-solid',
   info: '--sami-info-solid',
+  success: '--sami-success-solid',
+  teal: '--sami-series-3',
+  warning: '--sami-warning-solid',
+  orange: '--sami-series-2',
+  danger: '--sami-danger-solid',
+  pink: '--sami-series-5',
+  violet: '--sami-series-7',
 };
+const mix = (v: string) => `color-mix(in oklab, var(${v}) 20%, var(--sami-surface))`;
 const FILLS: Record<string, string> = {
   surface: '--sami-surface',
+  'muted-soft': '--sami-surface-2',
   'accent-soft': '--sami-accent-soft',
-  'success-soft': '--sami-success-soft',
-  'warning-soft': '--sami-warning-soft',
-  'danger-soft': '--sami-danger-soft',
   'info-soft': '--sami-info-soft',
+  'success-soft': '--sami-success-soft',
+  'teal-soft': mix('--sami-series-3'),
+  'warning-soft': '--sami-warning-soft',
+  'orange-soft': mix('--sami-series-2'),
+  'danger-soft': '--sami-danger-soft',
+  'pink-soft': mix('--sami-series-5'),
+  'violet-soft': mix('--sami-series-7'),
+};
+const FONTS: Record<WbFont, string> = {
+  sans: 'var(--sami-font, system-ui, sans-serif)',
+  hand: "'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Comic Neue', 'Comic Sans MS', cursive",
+  mono: 'var(--sami-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace)',
 };
 const WIDTHS = [2, 4, 8];
-const SIZES = [16, 22, 32];
-const TOOLS: Array<{ tool: WbTool; icon: string; key: string }> = [
-  { tool: 'select', icon: 'mouse-pointer', key: 'V' },
-  { tool: 'hand', icon: 'hand', key: 'H' },
-  { tool: 'pen', icon: 'pencil', key: 'P' },
-  { tool: 'rect', icon: 'square', key: 'R' },
-  { tool: 'ellipse', icon: 'circle', key: 'O' },
-  { tool: 'diamond', icon: 'diamond', key: 'D' },
-  { tool: 'arrow', icon: 'arrow-right', key: 'A' },
-  { tool: 'line', icon: 'minus', key: 'L' },
-  { tool: 'text', icon: 'type', key: 'T' },
-  { tool: 'note', icon: 'sticky-note', key: 'N' },
-  { tool: 'eraser', icon: 'eraser', key: 'E' },
+const SIZES = [14, 18, 24, 36];
+const HEADS: WbHead[] = ['none', 'arrow', 'triangle', 'dot', 'bar'];
+const RESIZE_HANDLES = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
+
+interface ToolDef {
+  tool: WbTool;
+  icon: string;
+  key: string;
+}
+const TOOL_GROUPS: ToolDef[][] = [
+  [
+    { tool: 'select', icon: 'mouse-pointer', key: 'V' },
+    { tool: 'hand', icon: 'hand', key: 'H' },
+  ],
+  [
+    { tool: 'pen', icon: 'pencil', key: 'P' },
+    { tool: 'marker', icon: 'highlighter', key: 'M' },
+    { tool: 'laser', icon: 'laser-pointer', key: 'K' },
+    { tool: 'eraser', icon: 'eraser', key: 'E' },
+  ],
+  [
+    { tool: 'arrow', icon: 'arrow-right', key: 'A' },
+    { tool: 'line', icon: 'minus', key: 'L' },
+  ],
+  [
+    { tool: 'text', icon: 'type', key: 'T' },
+    { tool: 'note', icon: 'sticky-note', key: 'N' },
+    { tool: 'frame', icon: 'frame', key: 'F' },
+  ],
 ];
-const KEYMAP: Record<string, WbTool> = TOOLS.reduce((m, x) => ({ ...m, [x.key.toLowerCase()]: x.tool }), {});
+const KEYMAP: Record<string, WbTool> = {};
+TOOL_GROUPS.forEach(g => g.forEach(x => (KEYMAP[x.key.toLowerCase()] = x.tool)));
+const SHAPE_KEYS: Record<string, WbType> = { r: 'rect', o: 'ellipse', d: 'diamond' };
+const TEMPLATES: WbTemplate[] = ['flow', 'mindmap', 'kanban', 'retro', 'swot'];
+const TEMPLATE_ICONS: Record<WbTemplate, string> = { flow: 'workflow', mindmap: 'share', kanban: 'kanban', retro: 'message-square', swot: 'layout-grid' };
 
-function color(key: string, map: Record<string, string>): string {
+function color(key: string | undefined, map: Record<string, string>): string {
   if (!key || key === 'none') return 'none';
-  return map[key] ? `var(${map[key]})` : key;
+  const v = map[key] || STROKES[key] || FILLS[key];
+  if (!v) return key;
+  return v.indexOf('--') === 0 ? `var(${v})` : v;
 }
 
-/** Caja que ocupa un elemento (normalizada). */
-function bounds(e: WbElement): { x: number; y: number; w: number; h: number } {
-  if (e.type === 'path' && e.points && e.points.length) {
-    let x0 = Infinity,
-      y0 = Infinity,
-      x1 = -Infinity,
-      y1 = -Infinity;
-    for (let i = 0; i < e.points.length; i += 2) {
-      x0 = Math.min(x0, e.points[i]);
-      x1 = Math.max(x1, e.points[i]);
-      y0 = Math.min(y0, e.points[i + 1]);
-      y1 = Math.max(y1, e.points[i + 1]);
-    }
-    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
-  }
-  return { x: Math.min(e.x, e.x + e.w), y: Math.min(e.y, e.y + e.h), w: Math.abs(e.w), h: Math.abs(e.h) };
-}
-
-/** Parte el texto en líneas que caben en `max` px (aproximado: 0,56 em por carácter). */
-function wrapText(text: string, max: number, size: number): string[] {
-  const per = Math.max(1, Math.floor(max / (size * 0.56)));
-  const out: string[] = [];
-  String(text || '')
-    .split('\n')
-    .forEach(par => {
-      let line = '';
-      par.split(' ').forEach(word => {
-        while (word.length > per) {
-          if (line) {
-            out.push(line);
-            line = '';
-          }
-          out.push(word.slice(0, per));
-          word = word.slice(per);
-        }
-        const next = line ? `${line} ${word}` : word;
-        if (next.length > per) {
-          out.push(line);
-          line = word;
-        } else line = next;
-      });
-      out.push(line);
-    });
-  return out;
-}
-
-function smooth(p: number[]): string {
-  if (p.length < 4) return p.length === 2 ? `M${p[0]} ${p[1]} l0.1 0` : '';
-  let d = `M${p[0]} ${p[1]}`;
-  for (let i = 2; i < p.length - 2; i += 2) {
-    const mx = (p[i] + p[i + 2]) / 2;
-    const my = (p[i + 1] + p[i + 3]) / 2;
-    d += ` Q${p[i]} ${p[i + 1]} ${mx} ${my}`;
-  }
-  return d + ` L${p[p.length - 2]} ${p[p.length - 1]}`;
+function dashArray(dash: WbDash | undefined, sw: number): string | undefined {
+  if (dash === 'dashed') return `${sw * 3} ${sw * 2.5}`;
+  if (dash === 'dotted') return `0 ${sw * 2.2}`;
+  return undefined;
 }
 
 /**
- * Pizarra para dibujar y organizar ideas: selección, mano, lápiz,
- * rectángulo, elipse, rombo, flecha, línea, texto, notas adhesivas y borrador;
- * colores y grosores de SAMI (siguen el tema), mover y redimensionar, zoom
- * con la rueda (Ctrl) o los botones, deshacer y rehacer, duplicar, atajos de
- * teclado, guardado automático (`storage-key`) y exportación a PNG, SVG y
- * JSON. Con teclado: la letra de cada herramienta e Intro crea la forma en el
- * centro; flechas mueven lo elegido.
+ * Pizarra para pensar y diagramar en equipo.
+ *
+ * - Herramientas: seleccionar, mano, lápiz, resaltador, puntero láser, borrador,
+ *   10 figuras (rectángulo, píldora, elipse, rombo, triángulo, hexágono,
+ *   paralelogramo, cilindro, estrella y globo), flecha, línea, texto, notas
+ *   adhesivas, marcos e imágenes (botón, pegar o soltar).
+ * - Conectores enganchados a las figuras: siguen a la figura al moverla; recorrido
+ *   recto, en ángulo o curvo; puntas en cada extremo; etiqueta con doble clic.
+ *   Los «+» alrededor de una figura crean otra conectada con un clic.
+ * - Estilo: 11 colores de trazo y de relleno (o uno propio), grosor, tipo de línea,
+ *   opacidad, esquinas, fuente, tamaño y alineación del texto.
+ * - Organizar: traer al frente o al fondo, alinear, repartir, agrupar y bloquear;
+ *   guías inteligentes y ajuste a la cuadrícula al mover; menú contextual.
+ * - Plantillas: diagrama de flujo, mapa mental, kanban, retrospectiva y FODA.
+ * - Navegación: zoom, ajustar a la vista o a la selección, minimapa y pantalla completa.
+ * - Deshacer y rehacer, copiar y pegar (también entre pizarras), guardado automático
+ *   (`storage-key`) y exportación a PNG, SVG o JSON (o copiar como imagen).
+ * - Teclado: la letra de cada herramienta; Intro inserta en el centro; Tab recorre
+ *   los elementos; flechas mueven; «?» muestra todos los atajos.
  */
 @Component({
   tag: 'sami-whiteboard',
@@ -148,11 +224,17 @@ export class Whiteboard {
   /** Alto del área de dibujo. */
   @Prop() height: string = '560px';
 
-  /** Solo ver (desplazar y acercar). */
+  /** Solo ver (desplazar, acercar y puntero láser). */
   @Prop({ reflect: true }) readonly: boolean = false;
 
   /** Muestra la cuadrícula de puntos. */
   @Prop({ mutable: true }) grid: boolean = true;
+
+  /** Ajusta a la cuadrícula y a las guías al mover. */
+  @Prop({ mutable: true }) snap: boolean = true;
+
+  /** Muestra el minimapa. */
+  @Prop({ mutable: true }) minimap: boolean = true;
 
   /** Nombre del archivo al exportar. */
   @Prop() filename: string = 'pizarra';
@@ -166,27 +248,46 @@ export class Whiteboard {
   @State() elements: WbElement[] = [];
   @State() selected: string[] = [];
   @State() tool: WbTool = 'select';
+  @State() shapeKind: WbType = 'rect';
   @State() view = { x: 0, y: 0, z: 1 };
   @State() strokeKey = 'ink';
   @State() fillKey = 'none';
   @State() strokeWidth = 2;
-  @State() fontSize = 22;
+  @State() fontSize = 18;
+  @State() dash: WbDash = 'solid';
+  @State() font: WbFont = 'sans';
+  @State() route: WbRoute = 'straight';
   @State() editing?: string;
   @State() editText = '';
-  @State() marquee?: { x: number; y: number; w: number; h: number };
+  @State() marquee?: WbBox;
   @State() spaceHand = false;
   @State() notice = '';
   @State() past: WbElement[][] = [];
   @State() future: WbElement[][] = [];
+  @State() bindHint?: string;
+  @State() guides: { gx?: number; gy?: number } = {};
+  @State() laser: Array<{ x: number; y: number; t: number }> = [];
+  @State() ctx?: { x: number; y: number };
+  @State() fullscreen = false;
+  @State() dropping = false;
+  @State() stageSize = { w: 0, h: 0 };
 
   private id = uniqueId('sami-wb');
   private svg?: SVGSVGElement;
+  private stage?: HTMLElement;
   private drag: any = null;
   private saveTimer?: number;
+  private laserTimer?: number;
+  private clip: WbElement[] = [];
+  private pasteTimer?: number;
+  private pasteCount = 0;
+  private resizeObs?: ResizeObserver;
+  private warnedStorage = false;
+  private probe?: HTMLElement;
 
   @Watch('value')
   onValue() {
-    this.elements = parseJson<WbElement[]>(this.value, []);
+    this.elements = relink(parseJson<WbElement[]>(this.value, []));
   }
 
   componentWillLoad() {
@@ -199,16 +300,35 @@ export class Whiteboard {
         /* sin almacenamiento */
       }
     }
-    this.elements = els;
+    this.elements = relink(els);
   }
 
   componentDidLoad() {
     this.svg?.addEventListener('wheel', this.onWheel, { passive: false });
+    if (this.stage && typeof ResizeObserver !== 'undefined') {
+      this.resizeObs = new ResizeObserver(() => this.measure());
+      this.resizeObs.observe(this.stage);
+    }
+    this.measure();
     if (this.elements.length) requestAnimationFrame(() => this.zoomToFit(false));
   }
 
   disconnectedCallback() {
     this.svg?.removeEventListener('wheel', this.onWheel);
+    this.resizeObs?.disconnect();
+    window.clearInterval(this.laserTimer);
+  }
+
+  @Listen('fullscreenchange', { target: 'document' })
+  onFullscreenChange() {
+    const on = document.fullscreenElement === this.el;
+    if (!on && this.fullscreen) this.fullscreen = false;
+    requestAnimationFrame(() => this.measure());
+  }
+
+  @Listen('pointerdown', { target: 'document' })
+  onDocDown(ev: PointerEvent) {
+    if (this.ctx && !(ev.target as Element)?.closest?.('.sami-wb__ctx')) this.ctx = undefined;
   }
 
   // ------------------------------------------------------------ API pública
@@ -222,7 +342,7 @@ export class Whiteboard {
   /** Sustituye el dibujo (se puede deshacer). */
   @Method()
   async setElements(elements: WbElement[]) {
-    this.commit(elements.map(e => ({ ...e })));
+    this.commit(relink(elements.map(e => ({ ...e }))));
   }
 
   /** Borra todo (se puede deshacer). */
@@ -233,35 +353,55 @@ export class Whiteboard {
     this.announce(t('wbCleared'));
   }
 
-  /** Encaja todo el dibujo en la vista. */
+  /** Encaja todo el dibujo (o la selección) en la vista. */
   @Method()
-  async zoomToFit(animate = true) {
+  async zoomToFit(animate = true, onlySelection = false) {
     void animate;
-    const r = this.el.querySelector('.sami-wb__stage')?.getBoundingClientRect();
-    if (!r || !this.elements.length) {
+    const r = this.stage?.getBoundingClientRect();
+    const els = onlySelection ? this.elements.filter(e => this.selected.indexOf(e.id) >= 0) : this.elements;
+    if (!r || !els.length) {
       this.view = { x: 0, y: 0, z: 1 };
       return;
     }
-    const b = this.contentBounds();
-    const z = Math.min(2, Math.max(0.2, Math.min((r.width - 64) / Math.max(1, b.w), (r.height - 64) / Math.max(1, b.h))));
+    const b = unionBounds(els);
+    const z = Math.min(2, Math.max(0.1, Math.min((r.width - 80) / Math.max(1, b.w), (r.height - 80) / Math.max(1, b.h))));
     this.view = { z, x: r.width / 2 - (b.x + b.w / 2) * z, y: r.height / 2 - (b.y + b.h / 2) * z };
+  }
+
+  /** Inserta una plantilla en el centro de la vista. */
+  @Method()
+  async insertTemplate(kind: WbTemplate) {
+    const c = this.viewCenter();
+    const els = templateElements(kind, c.x, c.y, () => this.newId(), k => t(k));
+    this.commit([...this.elements, ...els]);
+    this.tool = 'select';
+    this.selected = els.map(e => e.id);
+    requestAnimationFrame(() => this.zoomToFit(true, true));
+    this.announce(t('wbTplInserted', { name: t('wbTpl_' + kind) }));
   }
 
   /** Dibujo en SVG (colores ya resueltos). */
   @Method()
   async exportSvg(): Promise<string> {
     const world = this.el.querySelector('.sami-wb__world') as SVGGElement;
-    const b = this.contentBounds();
+    const b = unionBounds(this.elements);
     const pad = 24;
     const css = getComputedStyle(this.el);
-    const resolve = (s: string) => s.replace(/var\((--[a-z0-9-]+)\)/gi, (_, v) => css.getPropertyValue(v).trim() || '#000');
     const clone = world.cloneNode(true) as SVGGElement;
     clone.querySelectorAll('[data-ui]').forEach(n => n.remove());
     clone.removeAttribute('transform');
-    clone.querySelectorAll('[style]').forEach(n => n.setAttribute('style', resolve(n.getAttribute('style') || '')));
-    const bg = css.getPropertyValue('--sami-surface').trim() || '#ffffff';
-    const font = css.getPropertyValue('--sami-font').trim() || 'system-ui, sans-serif';
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b.x - pad} ${b.y - pad} ${b.w + pad * 2} ${b.h + pad * 2}" width="${Math.ceil(b.w + pad * 2)}" height="${Math.ceil(b.h + pad * 2)}" font-family="${font.replace(/"/g, "'")}"><rect x="${b.x - pad}" y="${b.y - pad}" width="${b.w + pad * 2}" height="${b.h + pad * 2}" fill="${bg}"/>${clone.innerHTML}</svg>`;
+    clone.querySelectorAll('[style]').forEach(n => {
+      const s = (n as SVGElement).style;
+      ['fill', 'stroke', 'color'].forEach(p => {
+        const v = s.getPropertyValue(p);
+        if (v && v !== 'none' && /var\(|color-mix/.test(v)) s.setProperty(p, this.resolveColor(v));
+      });
+      const ff = s.getPropertyValue('font-family');
+      if (ff && ff.indexOf('var(') >= 0) s.setProperty('font-family', ff.replace(/var\((--[a-z0-9-]+)(?:,([^)]*))?\)/gi, (_, v, fb) => css.getPropertyValue(v).trim() || fb || 'sans-serif'));
+    });
+    const bg = this.resolveColor('var(--sami-surface)') || '#ffffff';
+    const font = (css.getPropertyValue('--sami-font').trim() || 'system-ui, sans-serif').replace(/"/g, "'");
+    return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${b.x - pad} ${b.y - pad} ${b.w + pad * 2} ${b.h + pad * 2}" width="${Math.ceil(b.w + pad * 2)}" height="${Math.ceil(b.h + pad * 2)}" font-family="${font}"><rect x="${b.x - pad}" y="${b.y - pad}" width="${b.w + pad * 2}" height="${b.h + pad * 2}" fill="${bg}"/>${clone.innerHTML}</svg>`;
   }
 
   /** Dibujo en PNG. */
@@ -278,30 +418,29 @@ export class Whiteboard {
     const c = document.createElement('canvas');
     c.width = Math.ceil(img.width * scale);
     c.height = Math.ceil(img.height * scale);
-    const ctx = c.getContext('2d')!;
-    ctx.scale(scale, scale);
-    ctx.drawImage(img, 0, 0);
+    const g = c.getContext('2d')!;
+    g.scale(scale, scale);
+    g.drawImage(img, 0, 0);
     URL.revokeObjectURL(url);
     return new Promise(res => c.toBlob(b => res(b!), 'image/png'));
   }
 
   // ---------------------------------------------------------------- estado
 
-  private contentBounds() {
-    const els = this.elements;
-    if (!els.length) return { x: 0, y: 0, w: 1, h: 1 };
-    let x0 = Infinity,
-      y0 = Infinity,
-      x1 = -Infinity,
-      y1 = -Infinity;
-    els.forEach(e => {
-      const b = bounds(e);
-      x0 = Math.min(x0, b.x);
-      y0 = Math.min(y0, b.y);
-      x1 = Math.max(x1, b.x + b.w);
-      y1 = Math.max(y1, b.y + b.h);
-    });
-    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  private resolveColor(v: string): string {
+    if (!this.probe) {
+      this.probe = document.createElement('span');
+      this.probe.style.display = 'none';
+      this.el.appendChild(this.probe);
+    }
+    this.probe.style.color = '';
+    this.probe.style.color = v;
+    return getComputedStyle(this.probe).color || v;
+  }
+
+  private measure() {
+    const r = this.stage?.getBoundingClientRect();
+    if (r && (r.width !== this.stageSize.w || r.height !== this.stageSize.h)) this.stageSize = { w: r.width, h: r.height };
   }
 
   private snapshot() {
@@ -323,9 +462,12 @@ export class Whiteboard {
       try {
         window.localStorage.setItem(this.storageKey!, JSON.stringify(this.elements));
       } catch (e) {
-        /* sin almacenamiento */
+        if (!this.warnedStorage) {
+          this.warnedStorage = true;
+          this.announce(t('wbStorageFull'));
+        }
       }
-    }, 250);
+    }, 300);
   }
 
   private undo() {
@@ -353,13 +495,18 @@ export class Whiteboard {
   }
 
   private newId() {
-    return `el-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+    return `el-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
   }
 
   private setTool(tool: WbTool) {
     this.tool = tool;
     if (tool !== 'select') this.selected = [];
-    this.announce(t('wbTool_' + tool));
+    this.announce(tool === 'shape' ? t('wbType_' + this.shapeKind) : t('wbTool_' + tool));
+  }
+
+  private setShape(kind: WbType) {
+    this.shapeKind = kind;
+    this.setTool('shape');
   }
 
   private world(ev: { clientX: number; clientY: number }) {
@@ -367,22 +514,43 @@ export class Whiteboard {
     return { x: (ev.clientX - r.left - this.view.x) / this.view.z, y: (ev.clientY - r.top - this.view.y) / this.view.z };
   }
 
+  private viewCenter() {
+    const r = this.svg!.getBoundingClientRect();
+    return this.world({ clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 });
+  }
+
   private zoomAt(factor: number, cx?: number, cy?: number) {
     const r = this.svg!.getBoundingClientRect();
     const px = cx ?? r.width / 2;
     const py = cy ?? r.height / 2;
-    const z = Math.min(4, Math.max(0.2, this.view.z * factor));
+    const z = Math.min(4, Math.max(0.1, this.view.z * factor));
     const k = z / this.view.z;
     this.view = { z, x: px - (px - this.view.x) * k, y: py - (py - this.view.y) * k };
   }
 
   private onWheel = (ev: WheelEvent) => {
     ev.preventDefault();
+    if (this.ctx) this.ctx = undefined;
     if (ev.ctrlKey || ev.metaKey) {
       const r = this.svg!.getBoundingClientRect();
       this.zoomAt(Math.exp(-ev.deltaY * 0.0015), ev.clientX - r.left, ev.clientY - r.top);
-    } else this.view = { ...this.view, x: this.view.x - ev.deltaX, y: this.view.y - ev.deltaY };
+    } else this.view = { ...this.view, x: this.view.x - (ev.shiftKey ? ev.deltaY : ev.deltaX), y: this.view.y - (ev.shiftKey ? 0 : ev.deltaY) };
   };
+
+  private byId(id?: string) {
+    return id ? this.elements.find(e => e.id === id) : undefined;
+  }
+
+  /** Todos los ids del grupo del elemento (o solo el suyo). */
+  private groupOf(id: string): string[] {
+    const e = this.byId(id);
+    if (!e || !e.groupId) return [id];
+    return this.elements.filter(x => x.groupId === e.groupId).map(x => x.id);
+  }
+
+  private selectedEls() {
+    return this.elements.filter(e => this.selected.indexOf(e.id) >= 0);
+  }
 
   // --------------------------------------------------------------- puntero
 
@@ -392,45 +560,94 @@ export class Whiteboard {
   }
 
   private defaultsFor(type: WbType, x: number, y: number): WbElement {
-    const base = { id: this.newId(), type, x, y, w: 0, h: 0, stroke: this.strokeKey, fill: this.fillKey, width: this.strokeWidth };
-    if (type === 'note') return { ...base, w: 0, h: 0, fill: this.fillKey === 'none' ? 'warning-soft' : this.fillKey, stroke: 'ink', width: 1, text: '', fontSize: 16 };
-    if (type === 'text') return { ...base, w: 10, h: this.fontSize * 1.3, fill: 'none', text: '', fontSize: this.fontSize };
-    if (type === 'line' || type === 'arrow' || type === 'path') return { ...base, fill: 'none', points: type === 'path' ? [x, y] : undefined };
-    return base;
+    const base: WbElement = { id: this.newId(), type, x, y, w: 0, h: 0, stroke: this.strokeKey, fill: this.fillKey, width: this.strokeWidth };
+    if (this.dash !== 'solid') base.dash = this.dash;
+    if (type === 'note') return { ...base, fill: this.fillKey === 'none' ? 'warning-soft' : this.fillKey, stroke: 'ink', width: 1, text: '', fontSize: 16, font: this.font, dash: undefined };
+    if (type === 'text') return { ...base, w: 10, h: this.fontSize * 1.3, fill: 'none', text: '', fontSize: this.fontSize, font: this.font };
+    if (type === 'frame') return { ...base, stroke: 'muted', fill: 'none', width: 1, text: t('wbType_frame'), fontSize: 14, dash: undefined };
+    if (isConnector({ ...base, type })) return { ...base, fill: 'none', route: this.route };
+    if (type === 'path') {
+      const marker = this.tool === 'marker';
+      return { ...base, fill: 'none', points: [x, y], width: marker ? 16 : this.strokeWidth, opacity: marker ? 0.4 : undefined, stroke: marker && this.strokeKey === 'ink' ? 'warning' : this.strokeKey };
+    }
+    return { ...base, font: this.font, fontSize: 16 };
+  }
+
+  private snapPoint(p: { x: number; y: number }, ev?: { altKey?: boolean }) {
+    if (!this.snap || ev?.altKey) return p;
+    return { x: snapValue(p.x, 8), y: snapValue(p.y, 8) };
   }
 
   private onDown = (ev: PointerEvent) => {
+    if (this.ctx) this.ctx = undefined;
     if (this.editing) this.finishEdit();
     if (ev.button === 2) return;
     const p = this.world(ev);
     const handle = (ev.target as Element)?.closest?.('[data-handle]')?.getAttribute('data-handle');
     const hit = this.hitId(ev);
     this.svg!.setPointerCapture(ev.pointerId);
-    (this.el.querySelector('.sami-wb__stage') as HTMLElement)?.focus({ preventScroll: true });
+    this.stage?.focus({ preventScroll: true });
 
-    if (this.tool === 'hand' || this.spaceHand || ev.button === 1 || (this.readonly && !hit)) {
+    if (this.tool === 'hand' || this.spaceHand || ev.button === 1 || (this.readonly && this.tool !== 'laser')) {
       this.drag = { kind: 'pan', sx: ev.clientX, sy: ev.clientY, vx: this.view.x, vy: this.view.y };
       return;
     }
-    if (this.readonly) return;
+    if (this.tool === 'laser') {
+      this.drag = { kind: 'laser' };
+      this.laser = [...this.laser, { x: p.x, y: p.y, t: Date.now() }];
+      this.startLaserFade();
+      return;
+    }
 
     if (this.tool === 'select') {
-      if (handle && this.selected.length === 1) {
+      if (handle && handle.indexOf('link-') === 0) {
+        const src = this.byId(this.selected[0]);
+        if (!src) return;
         this.snapshot();
-        this.drag = { kind: 'resize', handle, id: this.selected[0], start: p, orig: { ...this.elements.find(e => e.id === this.selected[0])! } };
+        const e: WbElement = { ...this.defaultsFor('arrow', p.x, p.y), start: src.id, stroke: src.stroke && STROKES[src.stroke] ? src.stroke : 'ink', width: 2 };
+        this.elements = [...this.elements, e];
+        this.drag = { kind: 'create', id: e.id, start: p, linkFrom: src.id, side: handle.slice(5), moved: false };
+        return;
+      }
+      if (handle === 'start' || handle === 'end') {
+        this.snapshot();
+        this.drag = { kind: 'endpoint', which: handle, id: this.selected[0] };
+        return;
+      }
+      if (handle && RESIZE_HANDLES.indexOf(handle) >= 0) {
+        const origs = this.selectedEls()
+          .filter(e => !e.locked)
+          .map(e => ({ ...e, points: e.points ? [...e.points] : undefined }));
+        if (!origs.length) return;
+        this.snapshot();
+        this.drag = { kind: 'resize', handle, box: unionBounds(origs), origs };
         return;
       }
       if (hit) {
-        if (ev.shiftKey) this.selected = this.selected.includes(hit) ? this.selected.filter(i => i !== hit) : [...this.selected, hit];
-        else if (!this.selected.includes(hit)) this.selected = [hit];
+        const ids = this.groupOf(hit);
+        if (ev.shiftKey) {
+          const on = this.selected.indexOf(hit) >= 0;
+          this.selected = on ? this.selected.filter(i => ids.indexOf(i) < 0) : Array.from(new Set([...this.selected, ...ids]));
+        } else if (this.selected.indexOf(hit) < 0) this.selected = ids;
+        const sel = this.selectedEls();
+        const moving = new Set<string>();
+        sel.forEach(e => {
+          if (e.locked) return;
+          moving.add(e.id);
+          if (e.type === 'frame') frameChildren(this.elements, e).forEach(id => !this.byId(id)?.locked && moving.add(id));
+        });
+        const orig = this.elements.filter(e => moving.has(e.id)).map(e => ({ ...e, points: e.points ? [...e.points] : undefined }));
+        const others = this.elements.filter(e => !moving.has(e.id) && !isConnector(e) && e.type !== 'path').map(e => bounds(e));
         this.snapshot();
-        this.drag = { kind: 'move', start: p, orig: this.elements.filter(e => this.selected.includes(e.id)).map(e => ({ ...e, points: e.points ? [...e.points] : undefined })), moved: false };
+        this.drag = { kind: 'move', start: p, orig, ids: Array.from(moving), box0: unionBounds(orig.filter(e => !isConnector(e) || (!e.start && !e.end))), others, moved: false };
         return;
       }
       if (!ev.shiftKey) this.selected = [];
       this.drag = { kind: 'marquee', start: p, base: [...this.selected] };
       return;
     }
+
+    if (this.readonly) return;
 
     if (this.tool === 'eraser') {
       this.snapshot();
@@ -440,17 +657,23 @@ export class Whiteboard {
     }
 
     if (this.tool === 'text') {
-      const e = this.defaultsFor('text', p.x, p.y - this.fontSize * 0.65);
+      const sp = this.snapPoint(p, ev);
+      const e = this.defaultsFor('text', sp.x, sp.y - this.fontSize * 0.65);
       this.commit([...this.elements, e]);
       this.startEdit(e.id);
       return;
     }
 
-    const type: WbType = this.tool === 'pen' ? 'path' : (this.tool as WbType);
-    const e = this.defaultsFor(type, p.x, p.y);
+    const type: WbType = this.tool === 'pen' || this.tool === 'marker' ? 'path' : this.tool === 'shape' ? this.shapeKind : (this.tool as WbType);
+    const sp = type === 'path' ? p : this.snapPoint(p, ev);
+    const e = this.defaultsFor(type, sp.x, sp.y);
+    if (isConnector(e)) {
+      const target = shapeAt(this.elements, p, undefined, 4 / this.view.z);
+      if (target) e.start = target.id;
+    }
     this.snapshot();
-    this.elements = [...this.elements, e];
-    this.drag = { kind: 'create', id: e.id, start: p, shift: false };
+    this.elements = relink([...this.elements, e]);
+    this.drag = { kind: 'create', id: e.id, start: sp };
   };
 
   private onMove = (ev: PointerEvent) => {
@@ -461,6 +684,11 @@ export class Whiteboard {
       return;
     }
     const p = this.world(ev);
+    if (d.kind === 'laser') {
+      const now = Date.now();
+      this.laser = [...this.laser.filter(q => now - q.t < 700), { x: p.x, y: p.y, t: now }];
+      return;
+    }
     if (d.kind === 'erase') {
       const el = document.elementFromPoint(ev.clientX, ev.clientY);
       const id = el?.closest?.('[data-id]')?.getAttribute('data-id');
@@ -468,36 +696,59 @@ export class Whiteboard {
       return;
     }
     if (d.kind === 'move') {
-      const dx = p.x - d.start.x;
-      const dy = p.y - d.start.y;
+      let dx = p.x - d.start.x;
+      let dy = p.y - d.start.y;
       d.moved = d.moved || Math.abs(dx) + Math.abs(dy) > 1;
+      let guides: { gx?: number; gy?: number } = {};
+      if (this.snap && !ev.altKey && d.box0.w + d.box0.h > 0) {
+        const moved = { ...d.box0, x: d.box0.x + dx, y: d.box0.y + dy };
+        const s = snapToGuides(moved, d.others, 6 / this.view.z);
+        if (s.gx !== undefined) dx += s.dx;
+        else dx = snapValue(d.box0.x + dx, 8) - d.box0.x;
+        if (s.gy !== undefined) dy += s.dy;
+        else dy = snapValue(d.box0.y + dy, 8) - d.box0.y;
+        guides = { gx: s.gx, gy: s.gy };
+      }
+      this.guides = guides;
       const byId: Record<string, WbElement> = {};
       d.orig.forEach((o: WbElement) => (byId[o.id] = o));
-      this.elements = this.elements.map(e => {
-        const o = byId[e.id];
-        if (!o) return e;
-        return { ...e, x: o.x + dx, y: o.y + dy, points: o.points ? o.points.map((v, i) => v + (i % 2 ? dy : dx)) : undefined };
-      });
+      this.elements = relink(this.elements.map(e => (byId[e.id] ? moveEl(byId[e.id], dx, dy) : e)));
       return;
     }
     if (d.kind === 'resize') {
-      const o: WbElement = d.orig;
-      this.elements = this.elements.map(e => {
-        if (e.id !== d.id) return e;
-        if (o.type === 'line' || o.type === 'arrow') {
-          if (d.handle === 'start') return { ...e, x: p.x, y: p.y, w: o.x + o.w - p.x, h: o.y + o.h - p.y };
-          return { ...e, w: p.x - o.x, h: p.y - o.y };
-        }
-        const b = bounds(o);
-        let w = Math.max(16, p.x - b.x);
-        let hh = Math.max(16, p.y - b.y);
-        if (ev.shiftKey && b.w && b.h) {
-          const k = Math.max(w / b.w, hh / b.h);
-          w = b.w * k;
-          hh = b.h * k;
-        }
-        return { ...e, x: b.x, y: b.y, w, h: hh };
-      });
+      const single = d.origs.length === 1 ? d.origs[0] : undefined;
+      const keep = ev.shiftKey || (single && (single.type === 'image' || single.type === 'text'));
+      const nb = resizeBox(d.box, d.handle, this.snapPoint(p, ev), !!keep);
+      const scaled: Record<string, WbElement> = {};
+      scaleInto(d.origs, d.box, nb).forEach(e => (scaled[e.id] = e));
+      this.elements = relink(this.elements.map(e => scaled[e.id] || e));
+      return;
+    }
+    if (d.kind === 'endpoint') {
+      const target = shapeAt(this.elements, p, d.id, 4 / this.view.z);
+      this.bindHint = target?.id;
+      this.elements = relink(
+        this.elements.map(e => {
+          if (e.id !== d.id) return e;
+          const n = { ...e };
+          if (d.which === 'start') {
+            const ex = e.x + e.w;
+            const ey = e.y + e.h;
+            if (target) n.start = target.id;
+            else delete n.start;
+            n.x = p.x;
+            n.y = p.y;
+            n.w = ex - p.x;
+            n.h = ey - p.y;
+          } else {
+            if (target) n.end = target.id;
+            else delete n.end;
+            n.w = p.x - e.x;
+            n.h = p.y - e.y;
+          }
+          return n;
+        }),
+      );
       return;
     }
     if (d.kind === 'marquee') {
@@ -505,36 +756,51 @@ export class Whiteboard {
       const y = Math.min(d.start.y, p.y);
       const m = { x, y, w: Math.abs(p.x - d.start.x), h: Math.abs(p.y - d.start.y) };
       this.marquee = m;
-      const inside = this.elements
-        .filter(e => {
-          const b = bounds(e);
-          return b.x >= m.x && b.y >= m.y && b.x + b.w <= m.x + m.w && b.y + b.h <= m.y + m.h;
-        })
-        .map(e => e.id);
+      const inside: string[] = [];
+      this.elements.forEach(e => {
+        const b = bounds(e);
+        if (b.x >= m.x && b.y >= m.y && b.x + b.w <= m.x + m.w && b.y + b.h <= m.y + m.h) this.groupOf(e.id).forEach(id => inside.push(id));
+      });
       this.selected = Array.from(new Set([...d.base, ...inside]));
       return;
     }
     if (d.kind === 'create') {
-      this.elements = this.elements.map(e => {
-        if (e.id !== d.id) return e;
-        if (e.type === 'path') return { ...e, points: [...(e.points || []), Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10] };
-        let w = p.x - d.start.x;
-        let hh = p.y - d.start.y;
-        if (ev.shiftKey) {
-          if (e.type === 'line' || e.type === 'arrow') {
-            const a = Math.round(Math.atan2(hh, w) / (Math.PI / 4)) * (Math.PI / 4);
-            const len = Math.hypot(w, hh);
-            w = Math.cos(a) * len;
-            hh = Math.sin(a) * len;
-          } else {
+      d.moved = d.moved || Math.hypot(p.x - d.start.x, p.y - d.start.y) > 4;
+      const cur = this.byId(d.id);
+      if (cur && isConnector(cur)) {
+        const target = shapeAt(this.elements, p, cur.start, 4 / this.view.z);
+        this.bindHint = target && target.id !== cur.id ? target.id : undefined;
+      }
+      const sp = cur && cur.type === 'path' ? p : this.snapPoint(p, ev);
+      this.elements = relink(
+        this.elements.map(e => {
+          if (e.id !== d.id) return e;
+          if (e.type === 'path') return { ...e, points: [...(e.points || []), Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10] };
+          let w = sp.x - d.start.x;
+          let hh = sp.y - d.start.y;
+          if (isConnector(e)) {
+            const sx = e.start ? e.x : d.start.x;
+            const sy = e.start ? e.y : d.start.y;
+            w = sp.x - sx;
+            hh = sp.y - sy;
+            if (ev.shiftKey) {
+              const a = Math.round(Math.atan2(hh, w) / (Math.PI / 4)) * (Math.PI / 4);
+              const len = Math.hypot(w, hh);
+              w = Math.cos(a) * len;
+              hh = Math.sin(a) * len;
+            }
+            const n = { ...e, x: sx, y: sy, w, h: hh };
+            delete n.end;
+            return n;
+          }
+          if (ev.shiftKey) {
             const s = Math.max(Math.abs(w), Math.abs(hh));
             w = Math.sign(w || 1) * s;
             hh = Math.sign(hh || 1) * s;
           }
-        }
-        if (e.type === 'line' || e.type === 'arrow') return { ...e, w, h: hh };
-        return { ...e, x: Math.min(d.start.x, d.start.x + w), y: Math.min(d.start.y, d.start.y + hh), w: Math.abs(w), h: Math.abs(hh) };
-      });
+          return { ...e, x: Math.min(d.start.x, d.start.x + w), y: Math.min(d.start.y, d.start.y + hh), w: Math.abs(w), h: Math.abs(hh) };
+        }),
+      );
     }
   };
 
@@ -547,14 +813,37 @@ export class Whiteboard {
       /* ya liberado */
     }
     if (!d) return;
+    this.guides = {};
+    if (d.kind === 'laser' || d.kind === 'pan') return;
     if (d.kind === 'marquee') {
       this.marquee = undefined;
       if (this.selected.length) this.announce(t('wbSelected', { n: this.selected.length }));
       return;
     }
     if (d.kind === 'move') {
-      if (!d.moved) this.past = this.past.slice(0, -1);
-      else this.changed();
+      if (!d.moved) {
+        this.past = this.past.slice(0, -1);
+        return;
+      }
+      // Un conector que se mueve sin su figura se suelta de ella
+      const moving = new Set<string>(d.ids);
+      this.elements = relink(
+        this.elements.map(e => {
+          if (!isConnector(e) || !moving.has(e.id)) return e;
+          const n = { ...e };
+          if (n.start && !moving.has(n.start)) delete n.start;
+          if (n.end && !moving.has(n.end)) delete n.end;
+          return n;
+        }),
+      );
+      this.changed();
+      return;
+    }
+    if (d.kind === 'endpoint') {
+      const hint = this.bindHint;
+      this.bindHint = undefined;
+      if (hint) this.announce(t('wbConnected', { type: t('wbType_' + this.byId(hint)!.type) }));
+      this.changed();
       return;
     }
     if (d.kind === 'resize' || d.kind === 'erase') {
@@ -562,47 +851,84 @@ export class Whiteboard {
       return;
     }
     if (d.kind === 'create') {
-      let created: WbElement | undefined;
-      this.elements = this.elements.map(e => {
-        if (e.id !== d.id) return e;
-        let n = e;
-        const tiny = e.type === 'path' ? (e.points || []).length < 4 : Math.abs(e.w) < 4 && Math.abs(e.h) < 4;
-        if (tiny && e.type !== 'path') {
-          if (e.type === 'line' || e.type === 'arrow') n = { ...e, w: 120, h: 0 };
-          else if (e.type === 'note') n = { ...e, x: e.x - 80, y: e.y - 80, w: 160, h: 160 };
-          else n = { ...e, x: e.x - 60, y: e.y - 40, w: 120, h: 80 };
-        }
-        if (e.type === 'path' && e.points) {
-          const b = bounds(e);
-          n = { ...e, x: b.x, y: b.y, w: b.w, h: b.h };
-        }
-        created = n;
-        return n;
-      });
-      this.changed();
-      if (created) {
-        this.announce(t('wbCreated', { type: t('wbType_' + created.type) }));
-        if (created.type !== 'path') {
-          this.tool = 'select';
-          this.selected = [created.id];
-        }
-        if (created.type === 'note') this.startEdit(created.id);
+      const hint = this.bindHint;
+      this.bindHint = undefined;
+      const cur = this.byId(d.id);
+      if (!cur) return;
+      // «+» sin arrastrar: crea una figura igual al lado y la conecta
+      if (d.linkFrom && !d.moved) {
+        this.quickAdd(d.linkFrom, d.side, d.id);
+        return;
       }
+      let n = cur;
+      const tiny = cur.type === 'path' ? (cur.points || []).length < 4 : Math.abs(cur.w) < 4 && Math.abs(cur.h) < 4;
+      if (tiny && cur.type !== 'path') {
+        if (isConnector(cur)) n = { ...cur, w: 120, h: 0 };
+        else if (cur.type === 'note') n = { ...cur, x: cur.x - 80, y: cur.y - 80, w: 160, h: 160 };
+        else if (cur.type === 'frame') n = { ...cur, x: cur.x - 160, y: cur.y - 120, w: 320, h: 240 };
+        else n = { ...cur, x: cur.x - 60, y: cur.y - 40, w: 120, h: 80 };
+      }
+      if (isConnector(n) && hint && hint !== n.start) n = { ...n, end: hint };
+      if (cur.type === 'path' && cur.points) {
+        const b = bounds(cur);
+        n = { ...cur, x: b.x, y: b.y, w: b.w, h: b.h };
+      }
+      this.elements = relink(this.elements.map(e => (e.id === cur.id ? n : e)));
+      this.changed();
+      this.announce(t('wbCreated', { type: t('wbType_' + n.type) }));
+      if (n.type !== 'path') {
+        this.tool = 'select';
+        this.selected = [n.id];
+      }
+      if (n.type === 'note' || n.type === 'frame') this.startEdit(n.id);
     }
   };
 
+  /** Crea al lado de `fromId` una figura igual y la une con el conector `connId`. */
+  private quickAdd(fromId: string, side: string, connId: string) {
+    const src = this.byId(fromId);
+    if (!src) return;
+    const b = bounds(src);
+    const gap = 80;
+    const dx = side === 'e' ? b.w + gap : side === 'w' ? -(b.w + gap) : 0;
+    const dy = side === 's' ? b.h + gap : side === 'n' ? -(b.h + gap) : 0;
+    const copy: WbElement = { ...src, id: this.newId(), x: src.x + dx, y: src.y + dy, text: '', locked: undefined, groupId: undefined };
+    if (copy.points) copy.points = copy.points.map((v, i) => v + (i % 2 ? dy : dx));
+    const els = this.elements.map(e => (e.id === connId ? { ...e, end: copy.id } : e));
+    this.elements = relink([...els, copy]);
+    this.changed();
+    this.selected = [copy.id];
+    this.tool = 'select';
+    this.announce(t('wbCreated', { type: t('wbType_' + copy.type) }));
+    if (copy.type !== 'image') this.startEdit(copy.id);
+  }
+
   private erase(id: string) {
-    if (!this.elements.some(e => e.id === id)) return;
-    this.elements = this.elements.filter(e => e.id !== id);
+    const e = this.byId(id);
+    if (!e || e.locked) return;
+    this.elements = relink(this.elements.filter(x => x.id !== id));
     this.drag && (this.drag.removed += 1);
     this.announce(t('wbDeleted', { n: 1 }));
+  }
+
+  private startLaserFade() {
+    if (this.laserTimer) return;
+    this.laserTimer = window.setInterval(() => {
+      const now = Date.now();
+      const keep = this.laser.filter(q => now - q.t < 700);
+      if (keep.length !== this.laser.length) this.laser = keep;
+      if (!keep.length && this.drag?.kind !== 'laser') {
+        window.clearInterval(this.laserTimer);
+        this.laserTimer = undefined;
+      }
+    }, 50);
   }
 
   // ----------------------------------------------------------------- texto
 
   private startEdit(id: string) {
-    const e = this.elements.find(x => x.id === id);
-    if (!e || e.type === 'line' || e.type === 'arrow' || e.type === 'path') return;
+    const e = this.byId(id);
+    if (!e || e.type === 'path' || e.type === 'image' || e.locked || this.readonly) return;
     this.editing = id;
     this.editText = e.text || '';
     requestAnimationFrame(() => {
@@ -612,12 +938,17 @@ export class Whiteboard {
     });
   }
 
+  private textSize(text: string, fs: number, font?: WbFont) {
+    const lines = text.split('\n');
+    return { w: Math.max(20, Math.max(...lines.map(l => l.length)) * fs * charWidth(font)), h: lines.length * fs * 1.3 };
+  }
+
   private finishEdit() {
     const id = this.editing;
     if (!id) return;
     this.editing = undefined;
     const text = this.editText.replace(/\s+$/, '');
-    const e = this.elements.find(x => x.id === id);
+    const e = this.byId(id);
     if (!e) return;
     if (e.type === 'text' && !text) {
       this.commit(this.elements.filter(x => x.id !== id));
@@ -629,35 +960,188 @@ export class Whiteboard {
       this.elements.map(x => {
         if (x.id !== id) return x;
         if (x.type !== 'text') return { ...x, text };
-        const fs = x.fontSize || 22;
-        const lines = text.split('\n');
-        return { ...x, text, w: Math.max(20, Math.max(...lines.map(l => l.length)) * fs * 0.56), h: lines.length * fs * 1.3 };
+        return { ...x, text, ...this.textSize(text, x.fontSize || 18, x.font) };
       }),
     );
-    (this.el.querySelector('.sami-wb__stage') as HTMLElement)?.focus({ preventScroll: true });
+    this.stage?.focus({ preventScroll: true });
   }
+
+  // --------------------------------------------------------- portapapeles
+
+  private copySelection(cut = false) {
+    const sel = this.selectedEls();
+    if (!sel.length) return;
+    const ids = new Set(sel.map(e => e.id));
+    // Incluye los conectores que unen dos elementos copiados
+    const extra = this.elements.filter(e => isConnector(e) && !ids.has(e.id) && e.start && e.end && ids.has(e.start) && ids.has(e.end));
+    this.clip = [...sel, ...extra].map(e => ({ ...e }));
+    this.pasteCount = 0;
+    try {
+      navigator.clipboard?.writeText(JSON.stringify({ type: 'sami-whiteboard', version: 2, elements: this.clip }));
+    } catch (e) {
+      /* sin portapapeles del sistema */
+    }
+    if (cut) {
+      this.commit(relink(this.elements.filter(e => !ids.has(e.id) || e.locked)));
+      this.selected = [];
+    }
+    this.announce(t('wbCopied', { n: this.clip.length }));
+  }
+
+  private pasteElements(src: WbElement[], at?: { x: number; y: number }) {
+    if (!src.length) return;
+    this.pasteCount += 1;
+    const map: Record<string, string> = {};
+    const groups: Record<string, string> = {};
+    src.forEach(e => (map[e.id] = this.newId()));
+    const box = unionBounds(src);
+    const off = at ? { x: at.x - (box.x + box.w / 2), y: at.y - (box.y + box.h / 2) } : { x: 24 * this.pasteCount, y: 24 * this.pasteCount };
+    const copies = src.map(e => {
+      const n: WbElement = moveEl({ ...e, id: map[e.id], locked: undefined }, off.x, off.y);
+      if (e.groupId) n.groupId = groups[e.groupId] = groups[e.groupId] || this.newId();
+      if (e.start) map[e.start] ? (n.start = map[e.start]) : delete n.start;
+      if (e.end) map[e.end] ? (n.end = map[e.end]) : delete n.end;
+      return n;
+    });
+    this.commit(relink([...this.elements, ...copies]));
+    this.selected = copies.map(c => c.id);
+    this.tool = 'select';
+    this.announce(t('wbPasted', { n: copies.length }));
+  }
+
+  private onPaste = (ev: ClipboardEvent) => {
+    if (this.editing || this.readonly) return;
+    window.clearTimeout(this.pasteTimer);
+    const dt = ev.clipboardData;
+    if (!dt) return;
+    const file = Array.from(dt.files || []).find(f => f.type.indexOf('image/') === 0);
+    if (file) {
+      ev.preventDefault();
+      this.insertImage(file);
+      return;
+    }
+    const text = dt.getData('text/plain');
+    if (!text) {
+      this.pasteElements(this.clip);
+      return;
+    }
+    ev.preventDefault();
+    try {
+      const data = JSON.parse(text);
+      if (data && data.type === 'sami-whiteboard' && Array.isArray(data.elements)) {
+        this.pasteElements(data.elements);
+        return;
+      }
+    } catch (e) {
+      /* texto normal */
+    }
+    const c = this.viewCenter();
+    const long = text.length > 60 || text.indexOf('\n') >= 0;
+    const fs = 16;
+    const el: WbElement = long
+      ? { ...this.defaultsFor('note', c.x - 100, c.y - 80), w: 200, h: 160, text: text.slice(0, 2000) }
+      : { ...this.defaultsFor('text', c.x, c.y), text, fontSize: fs, ...this.textSize(text, fs, this.font) };
+    this.commit([...this.elements, el]);
+    this.selected = [el.id];
+    this.tool = 'select';
+    this.announce(t('wbPasted', { n: 1 }));
+  };
+
+  // -------------------------------------------------------------- imágenes
+
+  private insertImage(file: File, at?: { x: number; y: number }) {
+    const r = new FileReader();
+    r.onerror = () => this.announce(t('wbImageError'));
+    r.onload = () => {
+      const img = new Image();
+      img.onerror = () => this.announce(t('wbImageError'));
+      img.onload = () => {
+        let src = String(r.result);
+        let w = img.naturalWidth || 320;
+        let h = img.naturalHeight || 240;
+        // Las fotos grandes se reducen para que quepan en localStorage
+        const max = 1600;
+        if (Math.max(w, h) > max) {
+          const k = max / Math.max(w, h);
+          const c = document.createElement('canvas');
+          c.width = Math.round(w * k);
+          c.height = Math.round(h * k);
+          c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height);
+          src = c.toDataURL(file.type === 'image/png' ? 'image/png' : 'image/jpeg', 0.85);
+        }
+        const k = Math.min(1, 420 / w, 320 / h);
+        w = Math.round(w * k);
+        h = Math.round(h * k);
+        const c = at || this.viewCenter();
+        const el: WbElement = { id: this.newId(), type: 'image', x: Math.round(c.x - w / 2), y: Math.round(c.y - h / 2), w, h, stroke: 'none', fill: 'none', width: 0, src };
+        this.commit([...this.elements, el]);
+        this.selected = [el.id];
+        this.tool = 'select';
+        this.announce(t('wbCreated', { type: t('wbType_image') }));
+      };
+      img.src = String(r.result);
+    };
+    r.readAsDataURL(file);
+  }
+
+  private onDrop = (ev: DragEvent) => {
+    ev.preventDefault();
+    this.dropping = false;
+    if (this.readonly) return;
+    const files = Array.from(ev.dataTransfer?.files || []);
+    const p = this.world(ev);
+    files.forEach((f, i) => {
+      if (f.type.indexOf('image/') === 0) this.insertImage(f, { x: p.x + i * 24, y: p.y + i * 24 });
+      else if (/json$/i.test(f.type) || /\.json$/i.test(f.name)) this.importJson(f);
+    });
+  };
 
   // --------------------------------------------------------------- teclado
 
   private insertAtCenter() {
-    const r = this.svg!.getBoundingClientRect();
-    const c = this.world({ clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 });
-    const type: WbType = this.tool === 'pen' ? 'rect' : (this.tool as WbType);
+    const c = this.viewCenter();
+    const type: WbType = this.tool === 'pen' || this.tool === 'marker' ? 'rect' : this.tool === 'shape' ? this.shapeKind : (this.tool as WbType);
     let e = this.defaultsFor(type, c.x, c.y);
-    if (type === 'line' || type === 'arrow') e = { ...e, x: c.x - 60, w: 120, h: 0 };
+    if (isConnector(e)) e = { ...e, x: c.x - 60, w: 120, h: 0 };
     else if (type === 'note') e = { ...e, x: c.x - 80, y: c.y - 80, w: 160, h: 160 };
+    else if (type === 'frame') e = { ...e, x: c.x - 160, y: c.y - 120, w: 320, h: 240 };
     else if (type !== 'text') e = { ...e, x: c.x - 60, y: c.y - 40, w: 120, h: 80 };
     this.commit([...this.elements, e]);
     this.tool = 'select';
     this.selected = [e.id];
     this.announce(t('wbCreated', { type: t('wbType_' + type) }));
-    if (type === 'text' || type === 'note') this.startEdit(e.id);
+    if (type === 'text' || type === 'note' || type === 'frame') this.startEdit(e.id);
+  }
+
+  /** Tab / Mayús+Tab recorren los elementos (y los centran si no se ven). */
+  private cycle(back: boolean) {
+    if (!this.elements.length) return;
+    const cur = this.selected.length ? this.elements.findIndex(e => e.id === this.selected[this.selected.length - 1]) : -1;
+    const n = this.elements.length;
+    const i = cur < 0 ? (back ? n - 1 : 0) : (cur + (back ? -1 : 1) + n) % n;
+    const e = this.elements[i];
+    this.tool = 'select';
+    this.selected = [e.id];
+    const r = this.stage!.getBoundingClientRect();
+    const c = center(e);
+    const sx = this.view.x + c.x * this.view.z;
+    const sy = this.view.y + c.y * this.view.z;
+    if (sx < 40 || sy < 40 || sx > r.width - 40 || sy > r.height - 40) this.view = { ...this.view, x: r.width / 2 - c.x * this.view.z, y: r.height / 2 - c.y * this.view.z };
+    this.announce(`${t('wbType_' + e.type)}${e.text ? `: ${e.text.slice(0, 80)}` : ''} (${i + 1}/${n})`);
   }
 
   private onKey = (ev: KeyboardEvent) => {
     if (this.editing) return;
     const mod = ev.ctrlKey || ev.metaKey;
     const k = ev.key.toLowerCase();
+    if (k === 'escape') {
+      if (this.ctx) this.ctx = undefined;
+      else {
+        this.selected = [];
+        this.tool = 'select';
+      }
+      return;
+    }
     if (mod && k === 'z') {
       ev.preventDefault();
       ev.shiftKey ? this.redo() : this.undo();
@@ -683,6 +1167,30 @@ export class Whiteboard {
       this.view = { x: 0, y: 0, z: 1 };
       return;
     }
+    if (ev.shiftKey && (ev.code === 'Digit1' || k === '!')) {
+      ev.preventDefault();
+      this.zoomToFit();
+      return;
+    }
+    if (ev.shiftKey && (ev.code === 'Digit2' || k === '"' || k === '@')) {
+      ev.preventDefault();
+      if (this.selected.length) this.zoomToFit(true, true);
+      return;
+    }
+    if (k === '?') {
+      ev.preventDefault();
+      this.openShortcuts();
+      return;
+    }
+    if (k === 'tab') {
+      ev.preventDefault();
+      this.cycle(ev.shiftKey);
+      return;
+    }
+    if (k === 'k' && !mod) {
+      this.setTool('laser');
+      return;
+    }
     if (this.readonly) return;
     if (mod && k === 'a') {
       ev.preventDefault();
@@ -696,6 +1204,32 @@ export class Whiteboard {
       this.duplicate();
       return;
     }
+    if (mod && (k === 'c' || k === 'x')) {
+      ev.preventDefault();
+      this.copySelection(k === 'x');
+      return;
+    }
+    if (mod && k === 'v') {
+      // El evento «paste» trae lo del sistema; si no llega, se pega lo copiado aquí
+      window.clearTimeout(this.pasteTimer);
+      this.pasteTimer = window.setTimeout(() => this.pasteElements(this.clip), 80);
+      return;
+    }
+    if (mod && k === 'g') {
+      ev.preventDefault();
+      ev.shiftKey ? this.ungroup() : this.group();
+      return;
+    }
+    if (mod && ev.shiftKey && k === 'l') {
+      ev.preventDefault();
+      this.toggleLock();
+      return;
+    }
+    if (mod && (k === ']' || k === '[')) {
+      ev.preventDefault();
+      this.order(k === ']' ? (ev.shiftKey ? 'front' : 'forward') : ev.shiftKey ? 'back' : 'backward');
+      return;
+    }
     if (k === ' ' && !this.spaceHand) {
       ev.preventDefault();
       this.spaceHand = true;
@@ -706,26 +1240,37 @@ export class Whiteboard {
       this.removeSelected();
       return;
     }
-    if (k === 'escape') {
-      this.selected = [];
-      this.tool = 'select';
-      return;
-    }
     if (k === 'enter') {
       ev.preventDefault();
-      if (this.tool !== 'select' && this.tool !== 'hand' && this.tool !== 'eraser') this.insertAtCenter();
+      if (['select', 'hand', 'eraser', 'laser'].indexOf(this.tool) < 0) this.insertAtCenter();
       else if (this.selected.length === 1) this.startEdit(this.selected[0]);
       return;
     }
-    if (k.startsWith('arrow') && this.selected.length) {
+    if (k.indexOf('arrow') === 0 && this.selected.length) {
       ev.preventDefault();
       const s = ev.shiftKey ? 10 : 1;
       const dx = k === 'arrowleft' ? -s : k === 'arrowright' ? s : 0;
       const dy = k === 'arrowup' ? -s : k === 'arrowdown' ? s : 0;
-      this.commit(this.elements.map(e => (this.selected.includes(e.id) ? { ...e, x: e.x + dx, y: e.y + dy, points: e.points ? e.points.map((v, i) => v + (i % 2 ? dy : dx)) : undefined } : e)));
+      this.commit(relink(this.elements.map(e => (this.selected.indexOf(e.id) >= 0 && !e.locked ? moveEl(e, dx, dy) : e))));
       return;
     }
-    if (!mod && !ev.altKey && KEYMAP[k]) {
+    if (mod || ev.altKey) return;
+    if (k === 'i') {
+      ev.preventDefault();
+      (this.el.querySelector('.sami-wb__img-file') as HTMLInputElement)?.click();
+      return;
+    }
+    if (SHAPE_KEYS[k]) {
+      ev.preventDefault();
+      this.setShape(SHAPE_KEYS[k]);
+      return;
+    }
+    if (k === 's') {
+      ev.preventDefault();
+      this.setShape(this.shapeKind);
+      return;
+    }
+    if (KEYMAP[k]) {
       ev.preventDefault();
       this.setTool(KEYMAP[k]);
     }
@@ -735,36 +1280,111 @@ export class Whiteboard {
     if (ev.key === ' ') this.spaceHand = false;
   };
 
+  // --------------------------------------------------------- operaciones
+
   private removeSelected() {
-    const n = this.selected.length;
-    this.commit(this.elements.filter(e => !this.selected.includes(e.id)));
-    this.selected = [];
-    this.announce(t('wbDeleted', { n }));
+    const del = this.selected.filter(id => !this.byId(id)?.locked);
+    if (!del.length) return;
+    this.commit(relink(this.elements.filter(e => del.indexOf(e.id) < 0)));
+    this.selected = this.selected.filter(id => del.indexOf(id) < 0);
+    this.announce(t('wbDeleted', { n: del.length }));
   }
 
   private duplicate() {
     if (!this.selected.length) return;
-    const copies = this.elements
-      .filter(e => this.selected.includes(e.id))
-      .map(e => ({ ...e, id: this.newId(), x: e.x + 16, y: e.y + 16, points: e.points ? e.points.map(v => v + 16) : undefined }));
-    this.commit([...this.elements, ...copies]);
-    this.selected = copies.map(c => c.id);
-    this.announce(t('wbDuplicated', { n: copies.length }));
+    const src = this.selectedEls();
+    this.pasteCount = 0;
+    const keep = this.clip;
+    this.clip = src;
+    this.pasteElements(src);
+    this.clip = keep;
+    this.announce(t('wbDuplicated', { n: src.length }));
+  }
+
+  private order(op: WbOrder) {
+    if (!this.selected.length) return;
+    this.commit(reorder(this.elements, this.selected, op));
+    this.announce(t('wbOrder_' + op));
+  }
+
+  private align(mode: WbAlign) {
+    this.commit(alignElements(this.elements, this.selected, mode));
+    this.announce(t('wbAlign_' + mode));
+  }
+
+  private spread(axis: 'h' | 'v') {
+    this.commit(distribute(this.elements, this.selected, axis));
+    this.announce(t('wbDistribute_' + axis));
+  }
+
+  private group() {
+    if (this.selected.length < 2) return;
+    const gid = this.newId();
+    this.commit(this.elements.map(e => (this.selected.indexOf(e.id) >= 0 ? { ...e, groupId: gid } : e)));
+    this.announce(t('wbGrouped'));
+  }
+
+  private ungroup() {
+    if (!this.selectedEls().some(e => e.groupId)) return;
+    this.commit(
+      this.elements.map(e => {
+        if (this.selected.indexOf(e.id) < 0 || !e.groupId) return e;
+        const n = { ...e };
+        delete n.groupId;
+        return n;
+      }),
+    );
+    this.announce(t('wbUngrouped'));
+  }
+
+  private toggleLock() {
+    const sel = this.selectedEls();
+    if (!sel.length) return;
+    const lock = sel.some(e => !e.locked);
+    this.commit(
+      this.elements.map(e => {
+        if (this.selected.indexOf(e.id) < 0) return e;
+        const n = { ...e };
+        if (lock) n.locked = true;
+        else delete n.locked;
+        return n;
+      }),
+    );
+    this.announce(lock ? t('wbLockedMsg', { n: sel.length }) : t('wbUnlockedMsg'));
+  }
+
+  private unlockAll() {
+    if (!this.elements.some(e => e.locked)) return;
+    this.commit(
+      this.elements.map(e => {
+        if (!e.locked) return e;
+        const n = { ...e };
+        delete n.locked;
+        return n;
+      }),
+    );
+    this.announce(t('wbUnlockedMsg'));
   }
 
   private applyStyle(patch: Partial<WbElement>) {
     if (!this.selected.length) return;
     this.commit(
-      this.elements.map(e => {
-        if (!this.selected.includes(e.id)) return e;
-        const p: Partial<WbElement> = { ...patch };
-        if ((e.type === 'line' || e.type === 'arrow' || e.type === 'path' || e.type === 'text') && 'fill' in p) delete p.fill;
-        if (e.type === 'text' && p.fontSize) {
-          const lines = (e.text || '').split('\n');
-          return { ...e, ...p, w: Math.max(20, Math.max(...lines.map(l => l.length)) * p.fontSize * 0.56), h: lines.length * p.fontSize * 1.3 };
-        }
-        return { ...e, ...p };
-      }),
+      relink(
+        this.elements.map(e => {
+          if (this.selected.indexOf(e.id) < 0) return e;
+          const p: Partial<WbElement> = { ...patch };
+          if ((isConnector(e) || e.type === 'path' || e.type === 'text' || e.type === 'image') && 'fill' in p) delete p.fill;
+          if (e.type === 'image' && ('stroke' in p || 'width' in p)) {
+            delete p.stroke;
+            delete p.width;
+          }
+          if (e.type === 'text' && (p.fontSize || p.font)) {
+            const fs = p.fontSize || e.fontSize || 18;
+            return { ...e, ...p, ...this.textSize(e.text || '', fs, p.font || e.font) };
+          }
+          return { ...e, ...p };
+        }),
+      ),
     );
   }
 
@@ -772,7 +1392,7 @@ export class Whiteboard {
     let blob: Blob;
     if (kind === 'png') blob = await this.exportPng(2);
     else if (kind === 'svg') blob = new Blob([await this.exportSvg()], { type: 'image/svg+xml' });
-    else blob = new Blob([JSON.stringify({ type: 'sami-whiteboard', version: 1, elements: this.elements }, null, 2)], { type: 'application/json' });
+    else blob = new Blob([JSON.stringify({ type: 'sami-whiteboard', version: 2, elements: this.elements }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = `${this.filename}.${kind}`;
@@ -782,6 +1402,18 @@ export class Whiteboard {
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
+  private async copyImage() {
+    try {
+      const blob = await this.exportPng(2);
+      const Item = (window as any).ClipboardItem;
+      if (!Item || !navigator.clipboard || !(navigator.clipboard as any).write) throw new Error('clipboard');
+      await (navigator.clipboard as any).write([new Item({ 'image/png': blob })]);
+      this.announce(t('wbImageCopied'));
+    } catch (e) {
+      this.announce(t('wbCopyImageError'));
+    }
+  }
+
   private importJson(file: File) {
     const r = new FileReader();
     r.onload = () => {
@@ -789,7 +1421,7 @@ export class Whiteboard {
         const data = JSON.parse(String(r.result));
         const els = Array.isArray(data) ? data : data.elements;
         if (!Array.isArray(els)) throw new Error('formato');
-        this.commit(els);
+        this.commit(relink(els));
         this.selected = [];
         requestAnimationFrame(() => this.zoomToFit());
         this.announce(t('wbImported', { n: els.length }));
@@ -800,68 +1432,135 @@ export class Whiteboard {
     r.readAsText(file);
   }
 
+  private async toggleFullscreen() {
+    const on = !this.fullscreen;
+    try {
+      if (on && this.el.requestFullscreen) await this.el.requestFullscreen();
+      else if (!on && document.fullscreenElement) await document.exitFullscreen();
+    } catch (e) {
+      /* sin API: queda el modo de página completa por CSS */
+    }
+    this.fullscreen = on;
+    requestAnimationFrame(() => this.measure());
+  }
+
+  private openShortcuts() {
+    const m = this.el.querySelector('.sami-wb__keys') as any;
+    m?.show?.();
+  }
+
+  private openContext = (ev: MouseEvent) => {
+    ev.preventDefault();
+    if (this.editing) this.finishEdit();
+    const hit = this.hitId(ev);
+    if (hit && this.selected.indexOf(hit) < 0) {
+      this.selected = this.groupOf(hit);
+      this.tool = 'select';
+    }
+    const r = this.stage!.getBoundingClientRect();
+    this.ctx = { x: Math.min(ev.clientX - r.left, r.width - 230), y: Math.min(ev.clientY - r.top, r.height - 16) };
+    requestAnimationFrame(() => (this.el.querySelector('.sami-wb__ctx button') as HTMLElement)?.focus());
+  };
+
   // ---------------------------------------------------------------- dibujo
+
+  private renderLabel(e: WbElement, cx: number, cy: number, maxW: number) {
+    if (!e.text || this.editing === e.id) return null;
+    const fs = e.fontSize || 16;
+    const lines = wrapText(e.text, Math.max(10, maxW), fs, e.font);
+    const top = cy - ((lines.length - 1) * fs * 1.3) / 2;
+    const align = e.align || 'center';
+    const ax = align === 'left' ? cx - maxW / 2 : align === 'right' ? cx + maxW / 2 : cx;
+    return (
+      <text
+        class="sami-wb__label"
+        style={{ fill: color('ink', STROKES), fontFamily: FONTS[e.font || 'sans'] }}
+        font-size={fs}
+        text-anchor={align === 'left' ? 'start' : align === 'right' ? 'end' : 'middle'}
+        dominant-baseline="central"
+      >
+        {lines.map((l, i) => (
+          <tspan x={ax} y={top + i * fs * 1.3}>
+            {l || ' '}
+          </tspan>
+        ))}
+      </text>
+    );
+  }
 
   private renderEl(e: WbElement) {
     const sw = e.width || 2;
-    const st: any = { stroke: color(e.stroke, STROKES), fill: color(e.fill, { ...FILLS, ...STROKES }) };
-    const fs = e.fontSize || 18;
-    const textFill = { fill: color(e.type === 'text' ? e.stroke : 'ink', STROKES) };
-    const label = (cx: number, cy: number, maxW: number) => {
-      if (!e.text || this.editing === e.id) return null;
-      const lines = wrapText(e.text, maxW, fs);
-      const top = cy - ((lines.length - 1) * fs * 1.3) / 2;
-      return (
-        <text class="sami-wb__label" style={textFill} font-size={fs} text-anchor="middle" dominant-baseline="central">
-          {lines.map((l, i) => (
-            <tspan x={cx} y={top + i * fs * 1.3}>
-              {l || ' '}
-            </tspan>
-          ))}
-        </text>
-      );
-    };
+    const st: any = { stroke: color(e.stroke, STROKES), fill: color(e.fill, FILLS) };
+    const da = dashArray(e.dash, sw);
+    const common: any = { style: st, 'stroke-width': sw, 'stroke-dasharray': da, 'stroke-linecap': e.dash === 'dotted' ? 'round' : undefined, 'stroke-linejoin': 'round' };
+    const fs = e.fontSize || 16;
+    if (isShape(e)) {
+      const b = bounds(e);
+      const la = labelArea(e);
+      let body: any;
+      if (e.type === 'rect' || e.type === 'pill') {
+        const rx = e.type === 'pill' ? Math.min(b.w, b.h) / 2 : e.corners === 'sharp' ? 0 : Math.min(10, b.w / 4, b.h / 4);
+        body = <rect x={b.x} y={b.y} width={Math.max(1, b.w)} height={Math.max(1, b.h)} rx={rx} {...common} pointer-events="all" />;
+      } else if (e.type === 'ellipse') body = <ellipse cx={b.x + b.w / 2} cy={b.y + b.h / 2} rx={Math.max(0.5, b.w / 2)} ry={Math.max(0.5, b.h / 2)} {...common} pointer-events="all" />;
+      else body = <path d={shapePath(e)} {...common} pointer-events="all" />;
+      return [body, e.type === 'cylinder' ? <path d={cylinderRim(e)} {...common} style={{ stroke: st.stroke, fill: 'none' }} /> : null, this.renderLabel(e, la.cx, la.cy, la.w)];
+    }
     switch (e.type) {
-      case 'rect':
-        return [<rect x={e.x} y={e.y} width={Math.max(1, e.w)} height={Math.max(1, e.h)} rx={8} style={st} stroke-width={sw} pointer-events="all" />, label(e.x + e.w / 2, e.y + e.h / 2, e.w - 16)];
-      case 'ellipse':
-        return [<ellipse cx={e.x + e.w / 2} cy={e.y + e.h / 2} rx={Math.max(0.5, e.w / 2)} ry={Math.max(0.5, e.h / 2)} style={st} stroke-width={sw} pointer-events="all" />, label(e.x + e.w / 2, e.y + e.h / 2, e.w * 0.7)];
-      case 'diamond': {
-        const cx = e.x + e.w / 2;
-        const cy = e.y + e.h / 2;
-        return [<polygon points={`${cx},${e.y} ${e.x + e.w},${cy} ${cx},${e.y + e.h} ${e.x},${cy}`} style={st} stroke-width={sw} stroke-linejoin="round" pointer-events="all" />, label(cx, cy, e.w * 0.55)];
-      }
       case 'line':
       case 'arrow': {
+        const g = connectorGeometry(e);
+        const heads = headsOf(e);
         const x2 = e.x + e.w;
         const y2 = e.y + e.h;
-        const a = Math.atan2(e.h, e.w);
-        const L = 10 + sw * 2;
-        const head =
-          e.type === 'arrow' && (e.w || e.h)
-            ? `M${x2 - L * Math.cos(a - 0.45)} ${y2 - L * Math.sin(a - 0.45)} L${x2} ${y2} L${x2 - L * Math.cos(a + 0.45)} ${y2 - L * Math.sin(a + 0.45)}`
-            : '';
-        return [
-          <line x1={e.x} y1={e.y} x2={x2} y2={y2} style={{ stroke: st.stroke }} stroke-width={sw} stroke-linecap="round" />,
-          head ? <path d={head} style={{ stroke: st.stroke, fill: 'none' }} stroke-width={sw} stroke-linecap="round" stroke-linejoin="round" /> : null,
-          <line data-ui="hit" x1={e.x} y1={e.y} x2={x2} y2={y2} stroke="transparent" stroke-width={Math.max(14, sw + 10)} pointer-events="stroke" />,
+        const hs = headPath(heads.start, e.x, e.y, g.startAngle, sw);
+        const he = headPath(heads.end, x2, y2, g.endAngle, sw);
+        const head = (hp: { d: string; filled: boolean } | null) =>
+          hp ? <path d={hp.d} style={{ stroke: st.stroke, fill: hp.filled ? st.stroke : 'none' }} stroke-width={sw} stroke-linecap="round" stroke-linejoin="round" /> : null;
+        const out: any[] = [
+          <path d={g.d} style={{ stroke: st.stroke, fill: 'none' }} stroke-width={sw} stroke-dasharray={da} stroke-linecap="round" stroke-linejoin="round" />,
+          head(hs),
+          head(he),
+          <path data-ui="hit" d={g.d} stroke="transparent" fill="none" stroke-width={Math.max(14, sw + 10)} pointer-events="stroke" />,
         ];
+        if (e.text && this.editing !== e.id) {
+          const lines = wrapText(e.text, 180, fs, e.font);
+          const lw = Math.min(180, Math.max(...lines.map(l => l.length)) * fs * charWidth(e.font)) + 12;
+          const lh = lines.length * fs * 1.3 + 6;
+          out.push(<rect x={g.mid.x - lw / 2} y={g.mid.y - lh / 2} width={lw} height={lh} rx={4} style={{ fill: color('surface', FILLS) }} pointer-events="all" />);
+          out.push(
+            <text class="sami-wb__label" style={{ fill: color('ink', STROKES), fontFamily: FONTS[e.font || 'sans'] }} font-size={fs} text-anchor="middle" dominant-baseline="central">
+              {lines.map((l, i) => (
+                <tspan x={g.mid.x} y={g.mid.y - ((lines.length - 1) * fs * 1.3) / 2 + i * fs * 1.3}>
+                  {l || ' '}
+                </tspan>
+              ))}
+            </text>,
+          );
+        }
+        return out;
       }
       case 'path': {
         const d = smooth(e.points || []);
         return [
-          <path d={d} style={{ stroke: st.stroke, fill: 'none' }} stroke-width={sw} stroke-linecap="round" stroke-linejoin="round" />,
+          <path d={d} style={{ stroke: st.stroke, fill: 'none' }} stroke-width={sw} stroke-dasharray={da} stroke-linecap="round" stroke-linejoin="round" />,
           <path data-ui="hit" d={d} stroke="transparent" fill="none" stroke-width={Math.max(14, sw + 10)} pointer-events="stroke" />,
         ];
       }
       case 'text': {
         if (this.editing === e.id) return <rect x={e.x} y={e.y} width={Math.max(20, e.w)} height={e.h} fill="transparent" />;
         const lines = (e.text || '').split('\n');
+        const align = e.align || 'left';
+        const ax = align === 'center' ? e.x + e.w / 2 : align === 'right' ? e.x + e.w : e.x;
         return [
           <rect data-ui="hit" x={e.x} y={e.y} width={Math.max(20, e.w)} height={Math.max(fs, e.h)} fill="transparent" pointer-events="all" />,
-          <text class="sami-wb__label" style={textFill} font-size={fs}>
+          <text
+            class="sami-wb__label"
+            style={{ fill: color(e.stroke, STROKES), fontFamily: FONTS[e.font || 'sans'] }}
+            font-size={fs}
+            text-anchor={align === 'center' ? 'middle' : align === 'right' ? 'end' : 'start'}
+          >
             {lines.map((l, i) => (
-              <tspan x={e.x} y={e.y + fs * 0.95 + i * fs * 1.3}>
+              <tspan x={ax} y={e.y + fs * 0.95 + i * fs * 1.3}>
                 {l || ' '}
               </tspan>
             ))}
@@ -869,19 +1568,44 @@ export class Whiteboard {
         ];
       }
       case 'note': {
-        const lines = this.editing === e.id ? [] : wrapText(e.text || '', e.w - 24, fs);
+        const lines = this.editing === e.id ? [] : wrapText(e.text || '', e.w - 24, fs, e.font);
+        const align = e.align || 'left';
+        const ax = align === 'center' ? e.x + e.w / 2 : align === 'right' ? e.x + e.w - 12 : e.x + 12;
         return [
           <rect x={e.x + 2} y={e.y + 3} width={e.w} height={e.h} rx={4} style={{ fill: 'rgba(0,0,0,0.08)' }} />,
           <rect x={e.x} y={e.y} width={e.w} height={e.h} rx={4} style={{ fill: st.fill, stroke: 'rgba(0,0,0,0.08)' }} stroke-width={1} pointer-events="all" />,
           lines.length ? (
-            <text class="sami-wb__label" style={{ fill: color('ink', STROKES) }} font-size={fs}>
+            <text
+              class="sami-wb__label"
+              style={{ fill: color('ink', STROKES), fontFamily: FONTS[e.font || 'sans'] }}
+              font-size={fs}
+              text-anchor={align === 'center' ? 'middle' : align === 'right' ? 'end' : 'start'}
+            >
               {lines.map((l, i) => (
-                <tspan x={e.x + 12} y={e.y + 12 + fs + i * fs * 1.3}>
+                <tspan x={ax} y={e.y + 12 + fs + i * fs * 1.3}>
                   {l || ' '}
                 </tspan>
               ))}
             </text>
           ) : null,
+        ];
+      }
+      case 'frame': {
+        const b = bounds(e);
+        const title = this.editing === e.id ? '' : e.text || t('wbType_frame');
+        return [
+          <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={8} style={{ fill: e.fill && e.fill !== 'none' ? st.fill : color('muted-soft', FILLS), stroke: st.stroke }} stroke-width={1} pointer-events="none" />,
+          <rect data-ui="hit" x={b.x} y={b.y} width={b.w} height={b.h} rx={8} fill="none" stroke="transparent" stroke-width={12} pointer-events="stroke" />,
+          <text class="sami-wb__frame-title" x={b.x + 4} y={b.y - 8} font-size={e.fontSize || 14} style={{ fill: color('muted', STROKES) }} pointer-events="all">
+            {title}
+          </text>,
+        ];
+      }
+      case 'image': {
+        const b = bounds(e);
+        return [
+          <image href={e.src} x={b.x} y={b.y} width={b.w} height={b.h} preserveAspectRatio="none" />,
+          <rect data-ui="hit" x={b.x} y={b.y} width={b.w} height={b.h} fill="transparent" pointer-events="all" />,
         ];
       }
       default:
@@ -890,66 +1614,140 @@ export class Whiteboard {
   }
 
   private renderSelection() {
-    const sel = this.elements.filter(e => this.selected.includes(e.id));
+    const sel = this.selectedEls();
     if (!sel.length) return null;
     const z = this.view.z;
-    const out: any[] = sel.map(e => {
+    const out: any[] = sel.filter(e => !isConnector(e)).map(e => {
       const b = bounds(e);
-      return <rect data-ui="sel" class="sami-wb__sel" x={b.x - 4 / z} y={b.y - 4 / z} width={b.w + 8 / z} height={b.h + 8 / z} stroke-width={1.5 / z} stroke-dasharray={`${4 / z} ${3 / z}`} />;
+      return <rect data-ui="sel" class={{ 'sami-wb__sel': true, 'is-locked': !!e.locked }} x={b.x - 4 / z} y={b.y - 4 / z} width={b.w + 8 / z} height={b.h + 8 / z} rx={3 / z} stroke-width={1.5 / z} stroke-dasharray={`${4 / z} ${3 / z}`} />;
     });
-    if (sel.length === 1 && !this.readonly) {
-      const e = sel[0];
-      const r = 6 / z;
-      if (e.type === 'line' || e.type === 'arrow') {
-        out.push(<circle data-ui="h" data-handle="start" class="sami-wb__handle" cx={e.x} cy={e.y} r={r} stroke-width={1.5 / z} />);
-        out.push(<circle data-ui="h" data-handle="end" class="sami-wb__handle" cx={e.x + e.w} cy={e.y + e.h} r={r} stroke-width={1.5 / z} />);
-      } else if (e.type !== 'path' && e.type !== 'text') {
-        const b = bounds(e);
-        out.push(<rect data-ui="h" data-handle="se" class="sami-wb__handle is-se" x={b.x + b.w + 4 / z - r} y={b.y + b.h + 4 / z - r} width={r * 2} height={r * 2} rx={2 / z} stroke-width={1.5 / z} />);
+    if (this.readonly) return out;
+    const r = 5 / z;
+    const single = sel.length === 1 ? sel[0] : undefined;
+    if (single && isConnector(single)) {
+      if (!single.locked) {
+        out.push(<circle data-ui="h" data-handle="start" class={{ 'sami-wb__handle': true, 'is-bound': !!single.start }} cx={single.x} cy={single.y} r={r * 1.2} stroke-width={1.5 / z} />);
+        out.push(<circle data-ui="h" data-handle="end" class={{ 'sami-wb__handle': true, 'is-bound': !!single.end }} cx={single.x + single.w} cy={single.y + single.h} r={r * 1.2} stroke-width={1.5 / z} />);
       }
+      return out;
+    }
+    const movable = sel.filter(e => !e.locked);
+    if (!movable.length) return out;
+    const b = unionBounds(movable);
+    const pad = 4 / z;
+    const x0 = b.x - pad;
+    const y0 = b.y - pad;
+    const x1 = b.x + b.w + pad;
+    const y1 = b.y + b.h + pad;
+    if (sel.length > 1) out.push(<rect data-ui="sel" class="sami-wb__selbox" x={x0} y={y0} width={x1 - x0} height={y1 - y0} stroke-width={1 / z} />);
+    const pos: Record<string, [number, number]> = { nw: [x0, y0], n: [(x0 + x1) / 2, y0], ne: [x1, y0], e: [x1, (y0 + y1) / 2], se: [x1, y1], s: [(x0 + x1) / 2, y1], sw: [x0, y1], w: [x0, (y0 + y1) / 2] };
+    const small = b.w * z < 40 || b.h * z < 40;
+    RESIZE_HANDLES.forEach(hd => {
+      if (small && hd.length === 1) return;
+      const [hx, hy] = pos[hd];
+      out.push(<rect data-ui="h" data-handle={hd} class={`sami-wb__handle is-${hd}`} x={hx - r} y={hy - r} width={r * 2} height={r * 2} rx={1.5 / z} stroke-width={1.5 / z} />);
+    });
+    // «+» para crear una figura conectada
+    if (single && isBindable(single) && single.type !== 'text' && !this.editing) {
+      const off = 22 / z;
+      const pts: Record<string, [number, number]> = { n: [(x0 + x1) / 2, y0 - off], e: [x1 + off, (y0 + y1) / 2], s: [(x0 + x1) / 2, y1 + off], w: [x0 - off, (y0 + y1) / 2] };
+      Object.keys(pts).forEach(side => {
+        const [px, py] = pts[side];
+        out.push(
+          <g data-ui="h" data-handle={`link-${side}`} class="sami-wb__link">
+            <title>{t('wbLinkAdd')}</title>
+            <circle cx={px} cy={py} r={9 / z} stroke-width={1.5 / z} />
+            <path d={`M${px - 4 / z} ${py}H${px + 4 / z}M${px} ${py - 4 / z}V${py + 4 / z}`} stroke-width={1.6 / z} />
+          </g>,
+        );
+      });
     }
     return out;
   }
 
-  private renderEditor() {
-    const e = this.elements.find(x => x.id === this.editing);
+  private renderHint() {
+    const e = this.byId(this.bindHint);
     if (!e) return null;
     const z = this.view.z;
-    const fs = (e.fontSize || 18) * z;
-    const style: any = {
-      left: `${this.view.x + e.x * z}px`,
-      top: `${this.view.y + e.y * z}px`,
-      fontSize: `${fs}px`,
-      lineHeight: '1.3',
-    };
-    if (e.type === 'text') {
+    const b = bounds(e);
+    return <rect data-ui="hint" class="sami-wb__hint" x={b.x - 6 / z} y={b.y - 6 / z} width={b.w + 12 / z} height={b.h + 12 / z} rx={8 / z} stroke-width={2 / z} />;
+  }
+
+  private renderGuides() {
+    const { gx, gy } = this.guides;
+    const z = this.view.z;
+    const out: any[] = [];
+    if (gx !== undefined) out.push(<line data-ui="guide" class="sami-wb__guide" x1={gx} x2={gx} y1={-1e5} y2={1e5} stroke-width={1 / z} />);
+    if (gy !== undefined) out.push(<line data-ui="guide" class="sami-wb__guide" y1={gy} y2={gy} x1={-1e5} x2={1e5} stroke-width={1 / z} />);
+    return out;
+  }
+
+  private renderLaser() {
+    if (this.laser.length < 2) return null;
+    const pts: number[] = [];
+    this.laser.forEach(q => pts.push(q.x, q.y));
+    const z = this.view.z;
+    const last = this.laser[this.laser.length - 1];
+    return [
+      <path data-ui="laser" class="sami-wb__laser" d={smooth(pts)} stroke-width={5 / z} />,
+      <circle data-ui="laser" class="sami-wb__laser-dot" cx={last.x} cy={last.y} r={5 / z} />,
+    ];
+  }
+
+  private renderEditor() {
+    const e = this.byId(this.editing);
+    if (!e) return null;
+    const z = this.view.z;
+    const fs = (e.fontSize || 16) * z;
+    const style: any = { fontSize: `${fs}px`, lineHeight: '1.3', fontFamily: FONTS[e.font || 'sans'], textAlign: e.align || (e.type === 'text' || e.type === 'note' ? 'left' : 'center') };
+    if (isConnector(e)) {
+      const g = connectorGeometry(e);
+      style.left = `${this.view.x + g.mid.x * z - 90}px`;
+      style.top = `${this.view.y + g.mid.y * z - fs}px`;
+      style.width = '180px';
+      style.height = `${fs * 2.6}px`;
+      style.textAlign = 'center';
+    } else if (e.type === 'frame') {
+      const b = bounds(e);
+      style.left = `${this.view.x + b.x * z}px`;
+      style.top = `${this.view.y + b.y * z - fs * 1.8}px`;
+      style.width = `${Math.max(160, b.w * z)}px`;
+      style.height = `${fs * 1.6}px`;
+      style.textAlign = 'left';
+    } else if (e.type === 'text') {
+      style.left = `${this.view.x + e.x * z}px`;
+      style.top = `${this.view.y + e.y * z}px`;
       style.minWidth = `${Math.max(40, e.w * z)}px`;
       style.height = `${Math.max(fs * 1.3, e.h * z) + 4}px`;
       style.color = color(e.stroke, STROKES);
     } else {
-      style.width = `${e.w * z}px`;
-      style.height = `${e.h * z}px`;
+      const b = bounds(e);
+      const la = labelArea(e);
+      const w = e.type === 'note' ? b.w : Math.max(60, la.w + 16);
+      style.left = `${this.view.x + (e.type === 'note' ? b.x : la.cx - w / 2) * z}px`;
+      style.top = `${this.view.y + b.y * z}px`;
+      style.width = `${w * z}px`;
+      style.height = `${b.h * z}px`;
       style.padding = e.type === 'note' ? `${12 * z}px` : `${8 * z}px`;
-      style.textAlign = e.type === 'note' ? 'left' : 'center';
-      if (e.type !== 'note') style.paddingTop = `${Math.max(0, e.h * z / 2 - fs * 0.7)}px`;
+      if (e.type !== 'note') style.paddingTop = `${Math.max(0, (la.cy - b.y) * z - fs * 0.7)}px`;
     }
     return (
       <textarea
         class={{ 'sami-wb__editor': true, [`is-${e.type}`]: true }}
         style={style}
-        aria-label={t('wbEditText')}
+        aria-label={e.type === 'frame' ? t('wbFrameTitle') : t('wbEditText')}
         value={this.editText}
         onInput={(ev: any) => {
           this.editText = ev.target.value;
           if (e.type === 'text') {
-            const lines = this.editText.split('\n');
-            ev.target.style.width = `${Math.max(40, Math.max(...lines.map(l => l.length)) * fs * 0.6 + 8)}px`;
-            ev.target.style.height = `${lines.length * fs * 1.3 + 4}px`;
+            const s = this.textSize(this.editText, fs, e.font);
+            ev.target.style.width = `${s.w + 8}px`;
+            ev.target.style.height = `${s.h + 4}px`;
           }
         }}
         onKeyDown={(ev: KeyboardEvent) => {
           ev.stopPropagation();
-          if (ev.key === 'Escape' || (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey))) {
+          if (ev.key === 'Escape' || (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey || e.type === 'frame'))) {
             ev.preventDefault();
             this.finishEdit();
           }
@@ -959,9 +1757,54 @@ export class Whiteboard {
     );
   }
 
-  private swatches(kind: 'stroke' | 'fill') {
+  private renderMinimap() {
+    if (!this.minimap || !this.elements.length || this.stageSize.w < 480) return null;
+    const W = 168;
+    const H = 108;
+    const z = this.view.z;
+    const vp = { x: -this.view.x / z, y: -this.view.y / z, w: this.stageSize.w / z, h: this.stageSize.h / z };
+    const cb = unionBounds(this.elements);
+    const x0 = Math.min(cb.x, vp.x);
+    const y0 = Math.min(cb.y, vp.y);
+    const x1 = Math.max(cb.x + cb.w, vp.x + vp.w);
+    const y1 = Math.max(cb.y + cb.h, vp.y + vp.h);
+    const k = Math.min(W / Math.max(1, x1 - x0), H / Math.max(1, y1 - y0)) * 0.9;
+    const ox = (W - (x1 - x0) * k) / 2 - x0 * k;
+    const oy = (H - (y1 - y0) * k) / 2 - y0 * k;
+    const go = (ev: PointerEvent) => {
+      const r = (ev.currentTarget as Element).getBoundingClientRect();
+      const wx = (ev.clientX - r.left - ox) / k;
+      const wy = (ev.clientY - r.top - oy) / k;
+      this.view = { ...this.view, x: this.stageSize.w / 2 - wx * z, y: this.stageSize.h / 2 - wy * z };
+    };
+    return (
+      <svg
+        class="sami-wb__map"
+        width={W}
+        height={H}
+        role="img"
+        aria-label={t('wbMinimapLabel')}
+        onPointerDown={(ev: PointerEvent) => {
+          ev.stopPropagation();
+          (ev.currentTarget as Element).setPointerCapture(ev.pointerId);
+          go(ev);
+        }}
+        onPointerMove={(ev: PointerEvent) => ev.buttons & 1 && go(ev)}
+      >
+        {this.elements.map(e => {
+          if (isConnector(e)) return null;
+          const b = bounds(e);
+          return <rect class={{ 'sami-wb__map-el': true, 'is-frame': e.type === 'frame' }} x={ox + b.x * k} y={oy + b.y * k} width={Math.max(1.5, b.w * k)} height={Math.max(1.5, b.h * k)} rx={1} />;
+        })}
+        <rect class="sami-wb__map-vp" x={ox + vp.x * k} y={oy + vp.y * k} width={vp.w * k} height={vp.h * k} rx={2} />
+      </svg>
+    );
+  }
+
+  private swatches(kind: 'stroke' | 'fill', current: string) {
     const keys = kind === 'stroke' ? Object.keys(STROKES) : ['none', ...Object.keys(FILLS)];
-    const current = kind === 'stroke' ? this.strokeKey : this.fillKey;
+    const custom = !(kind === 'stroke' ? STROKES : { none: 1, ...FILLS })[current];
+    const name = (k: string) => t('wbColor_' + k);
     return (
       <div class="sami-wb__swatches" role="radiogroup" aria-label={kind === 'stroke' ? t('wbStroke') : t('wbFill')}>
         {keys.map(k => (
@@ -971,8 +1814,8 @@ export class Whiteboard {
             aria-checked={k === current ? 'true' : 'false'}
             class={{ 'sami-wb__swatch': true, 'is-none': k === 'none' }}
             style={k === 'none' ? {} : { background: color(k, kind === 'stroke' ? STROKES : FILLS) }}
-            title={t('wbColor_' + k)}
-            aria-label={t('wbColor_' + k)}
+            title={name(k)}
+            aria-label={name(k)}
             onClick={() => {
               if (kind === 'stroke') this.strokeKey = k;
               else this.fillKey = k;
@@ -980,162 +1823,571 @@ export class Whiteboard {
             }}
           ></button>
         ))}
+        <label class={{ 'sami-wb__swatch': true, 'is-custom': true, 'is-on': custom }} title={t('wbColor_custom')} style={custom ? { background: current } : {}}>
+          <span class="sami-visually-hidden">{t('wbColor_custom')}</span>
+          <input
+            type="color"
+            value={custom && /^#[0-9a-f]{6}$/i.test(current) ? current : '#2f6bea'}
+            onChange={(ev: any) => {
+              const v = ev.target.value;
+              if (kind === 'stroke') this.strokeKey = v;
+              else this.fillKey = v;
+              this.applyStyle(kind === 'stroke' ? { stroke: v } : { fill: v });
+            }}
+          />
+        </label>
       </div>
     );
   }
 
+  private opts<T extends string | number>(label: string, values: T[], current: T | undefined, render: (v: T) => any, name: (v: T) => string, pick: (v: T) => void) {
+    return (
+      <div class="sami-wb__group">
+        <span class="sami-wb__glabel">{label}</span>
+        <div class="sami-wb__opts" role="radiogroup" aria-label={label}>
+          {values.map(v => (
+            <button type="button" role="radio" aria-checked={current === v ? 'true' : 'false'} class="sami-wb__opt" title={name(v)} aria-label={name(v)} onClick={() => pick(v)}>
+              {render(v)}
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  private headIcon(kind: WbHead, flip = false) {
+    const hp = headPath(kind, 20, 8, 0, 1.5);
+    return (
+      <svg width="24" height="16" viewBox="0 0 24 16" aria-hidden="true" style={flip ? { transform: 'scaleX(-1)' } : {}}>
+        <path d="M3 8H20" stroke="currentColor" stroke-width="1.5" fill="none" />
+        {hp ? <path d={hp.d} stroke="currentColor" stroke-width="1.5" fill={hp.filled ? 'currentColor' : 'none'} stroke-linejoin="round" stroke-linecap="round" /> : null}
+      </svg>
+    );
+  }
+
+  private actionBtn(icon: string, label: string, onClick: () => void, opts: { disabled?: boolean; pressed?: boolean; keys?: string } = {}) {
+    return (
+      <button
+        type="button"
+        class="sami-wb__btn"
+        disabled={opts.disabled}
+        aria-pressed={opts.pressed === undefined ? undefined : opts.pressed ? 'true' : 'false'}
+        title={opts.keys ? `${label} (${opts.keys})` : label}
+        aria-label={label}
+        onClick={onClick}
+      >
+        <sami-icon name={icon} size={16}></sami-icon>
+      </button>
+    );
+  }
+
   private renderPanel() {
-    const sel = this.elements.filter(e => this.selected.includes(e.id));
+    const sel = this.selectedEls();
     const types = new Set<string>(sel.map(e => e.type));
-    if (this.tool !== 'select' && this.tool !== 'hand' && this.tool !== 'eraser') types.add(this.tool === 'pen' ? 'path' : this.tool);
-    if (!types.size || this.readonly) return null;
-    const hasFill = ['rect', 'ellipse', 'diamond', 'note'].some(x => types.has(x));
-    const hasStroke = ['rect', 'ellipse', 'diamond', 'line', 'arrow', 'path', 'text'].some(x => types.has(x));
-    const hasWidth = ['rect', 'ellipse', 'diamond', 'line', 'arrow', 'path'].some(x => types.has(x));
-    const hasSize = types.has('text') || types.has('note');
+    const drawing = ['select', 'hand', 'eraser', 'laser'].indexOf(this.tool) < 0;
+    if (drawing) types.add(this.tool === 'pen' || this.tool === 'marker' ? 'path' : this.tool === 'shape' ? this.shapeKind : this.tool);
+    if (!types.size || this.readonly || this.editing) return null;
+    const has = (...xs: string[]) => xs.some(x => types.has(x));
+    const shapeTypes = WB_SHAPES as string[];
+    const hasShape = shapeTypes.some(x => types.has(x));
+    const hasConn = has('line', 'arrow');
+    const hasFill = hasShape || has('note', 'frame');
+    const hasStroke = hasShape || hasConn || has('path', 'text', 'frame');
+    const hasWidth = hasShape || hasConn || types.has('path');
+    const hasText = hasShape || hasConn || has('text', 'note');
+    const first = sel[0];
+    const cur = <K extends keyof WbElement>(k: K, fallback: any) => (first && first[k] !== undefined ? first[k] : fallback);
+    const locked = sel.length > 0 && sel.every(e => e.locked);
+    const grouped = sel.some(e => e.groupId);
     return (
       <div class="sami-wb__panel" role="group" aria-label={t('wbStyle')}>
         {hasStroke ? (
           <div class="sami-wb__group">
             <span class="sami-wb__glabel">{t('wbStroke')}</span>
-            {this.swatches('stroke')}
+            {this.swatches('stroke', cur('stroke', this.strokeKey))}
           </div>
         ) : null}
         {hasFill ? (
           <div class="sami-wb__group">
             <span class="sami-wb__glabel">{t('wbFill')}</span>
-            {this.swatches('fill')}
+            {this.swatches('fill', cur('fill', this.fillKey))}
           </div>
         ) : null}
-        {hasWidth ? (
+        {hasWidth
+          ? this.opts(
+              t('wbWidth'),
+              WIDTHS,
+              cur('width', this.strokeWidth),
+              w => <span class="sami-wb__line" style={{ height: `${w}px` }}></span>,
+              w => t(['wbThin', 'wbMedium', 'wbThick'][WIDTHS.indexOf(w)]),
+              w => {
+                this.strokeWidth = w;
+                this.applyStyle({ width: w });
+              },
+            )
+          : null}
+        {hasWidth
+          ? this.opts<WbDash>(
+              t('wbLineStyle'),
+              ['solid', 'dashed', 'dotted'],
+              cur('dash', this.dash),
+              v => <span class={`sami-wb__line is-${v}`}></span>,
+              v => t('wbDash_' + v),
+              v => {
+                this.dash = v;
+                this.applyStyle({ dash: v === 'solid' ? undefined : v });
+              },
+            )
+          : null}
+        {hasConn
+          ? this.opts<WbRoute>(
+              t('wbRoute'),
+              ['straight', 'elbow', 'curve'],
+              cur('route', this.route),
+              v => <sami-icon name={v === 'straight' ? 'route-straight' : v === 'elbow' ? 'route-elbow' : 'spline'} size={16}></sami-icon>,
+              v => t('wbRoute_' + v),
+              v => {
+                this.route = v;
+                this.applyStyle({ route: v });
+              },
+            )
+          : null}
+        {hasConn && sel.length
+          ? this.opts<WbHead>(
+              t('wbHeadStart'),
+              HEADS,
+              headsOf(first).start,
+              v => this.headIcon(v, true),
+              v => t('wbHead_' + v),
+              v => this.applyStyle({ headStart: v }),
+            )
+          : null}
+        {hasConn && sel.length
+          ? this.opts<WbHead>(
+              t('wbHeadEnd'),
+              HEADS,
+              headsOf(first).end,
+              v => this.headIcon(v),
+              v => t('wbHead_' + v),
+              v => this.applyStyle({ headEnd: v }),
+            )
+          : null}
+        {types.has('rect') && sel.length
+          ? this.opts<'round' | 'sharp'>(
+              t('wbCorners'),
+              ['round', 'sharp'],
+              cur('corners', 'round'),
+              v => <span class={`sami-wb__corner is-${v}`}></span>,
+              v => t('wbCorners_' + v),
+              v => this.applyStyle({ corners: v === 'round' ? undefined : v }),
+            )
+          : null}
+        {hasText
+          ? this.opts<WbFont>(
+              t('wbFont'),
+              ['sans', 'hand', 'mono'],
+              cur('font', this.font),
+              v => <span style={{ fontFamily: FONTS[v] }}>Aa</span>,
+              v => t('wbFont_' + v),
+              v => {
+                this.font = v;
+                this.applyStyle({ font: v });
+              },
+            )
+          : null}
+        {hasText
+          ? this.opts<number>(
+              t('wbFontSize'),
+              SIZES,
+              cur('fontSize', this.fontSize),
+              v => ['S', 'M', 'L', 'XL'][SIZES.indexOf(v)],
+              v => `${v} px`,
+              v => {
+                this.fontSize = v;
+                this.applyStyle({ fontSize: v });
+              },
+            )
+          : null}
+        {hasText && sel.length
+          ? this.opts<WbTextAlign>(
+              t('wbTextAlign'),
+              ['left', 'center', 'right'],
+              cur('align', types.has('text') || types.has('note') ? 'left' : 'center'),
+              v => <sami-icon name={`align-${v}`} size={16}></sami-icon>,
+              v => t('wbAlignText_' + v),
+              v => this.applyStyle({ align: v }),
+            )
+          : null}
+        {sel.length ? (
           <div class="sami-wb__group">
-            <span class="sami-wb__glabel">{t('wbWidth')}</span>
-            <div class="sami-wb__opts" role="radiogroup" aria-label={t('wbWidth')}>
-              {WIDTHS.map((w, i) => (
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={this.strokeWidth === w ? 'true' : 'false'}
-                  class="sami-wb__opt"
-                  aria-label={t(['wbThin', 'wbMedium', 'wbThick'][i])}
-                  title={t(['wbThin', 'wbMedium', 'wbThick'][i])}
-                  onClick={() => {
-                    this.strokeWidth = w;
-                    this.applyStyle({ width: w });
-                  }}
-                >
-                  <span style={{ height: `${w}px` }}></span>
-                </button>
-              ))}
+            <label class="sami-wb__glabel" htmlFor={`${this.id}-op`}>
+              {t('wbOpacity')} <span class="sami-wb__val">{Math.round(cur('opacity', 1) * 100)} %</span>
+            </label>
+            <input
+              id={`${this.id}-op`}
+              class="sami-wb__range"
+              type="range"
+              min="10"
+              max="100"
+              step="10"
+              value={String(Math.round(cur('opacity', 1) * 100))}
+              onChange={(ev: any) => {
+                const v = Number(ev.target.value) / 100;
+                this.applyStyle({ opacity: v >= 1 ? undefined : v });
+              }}
+            />
+          </div>
+        ) : null}
+        {sel.length ? (
+          <div class="sami-wb__group">
+            <span class="sami-wb__glabel">{t('wbArrange')}</span>
+            <div class="sami-wb__row">
+              {this.actionBtn('bring-to-front', t('wbOrder_front'), () => this.order('front'), { keys: 'Ctrl+Mayús+]' })}
+              {this.actionBtn('chevron-up', t('wbOrder_forward'), () => this.order('forward'), { keys: 'Ctrl+]' })}
+              {this.actionBtn('chevron-down', t('wbOrder_backward'), () => this.order('backward'), { keys: 'Ctrl+[' })}
+              {this.actionBtn('send-to-back', t('wbOrder_back'), () => this.order('back'), { keys: 'Ctrl+Mayús+[' })}
             </div>
           </div>
         ) : null}
-        {hasSize ? (
+        {sel.length > 1 ? (
           <div class="sami-wb__group">
-            <span class="sami-wb__glabel">{t('wbFontSize')}</span>
-            <div class="sami-wb__opts" role="radiogroup" aria-label={t('wbFontSize')}>
-              {SIZES.map((s, i) => (
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={this.fontSize === s ? 'true' : 'false'}
-                  class="sami-wb__opt is-text"
-                  onClick={() => {
-                    this.fontSize = s;
-                    this.applyStyle({ fontSize: types.has('note') && !types.has('text') ? Math.round(s * 0.75) : s });
-                  }}
-                >
-                  {['S', 'M', 'L'][i]}
-                </button>
-              ))}
+            <span class="sami-wb__glabel">{t('wbAlign')}</span>
+            <div class="sami-wb__row">
+              {this.actionBtn('align-start-vertical', t('wbAlign_left'), () => this.align('left'))}
+              {this.actionBtn('align-center-vertical', t('wbAlign_hcenter'), () => this.align('hcenter'))}
+              {this.actionBtn('align-end-vertical', t('wbAlign_right'), () => this.align('right'))}
+              {this.actionBtn('align-start-horizontal', t('wbAlign_top'), () => this.align('top'))}
+              {this.actionBtn('align-center-horizontal', t('wbAlign_vcenter'), () => this.align('vcenter'))}
+              {this.actionBtn('align-end-horizontal', t('wbAlign_bottom'), () => this.align('bottom'))}
+              {this.actionBtn('distribute-horizontal', t('wbDistribute_h'), () => this.spread('h'), { disabled: sel.length < 3 })}
+              {this.actionBtn('distribute-vertical', t('wbDistribute_v'), () => this.spread('v'), { disabled: sel.length < 3 })}
             </div>
           </div>
         ) : null}
         {sel.length ? (
           <div class="sami-wb__group is-actions">
-            <button type="button" class="sami-wb__btn" title={`${t('wbDuplicate')} (Ctrl+D)`} aria-label={t('wbDuplicate')} onClick={() => this.duplicate()}>
-              <sami-icon name="copy" size={16}></sami-icon>
-            </button>
-            <button type="button" class="sami-wb__btn" title={`${t('delete')} (Supr)`} aria-label={t('delete')} onClick={() => this.removeSelected()}>
-              <sami-icon name="trash" size={16}></sami-icon>
-            </button>
+            <div class="sami-wb__row">
+              {sel.length > 1 && !grouped ? this.actionBtn('group', t('wbGroup'), () => this.group(), { keys: 'Ctrl+G' }) : null}
+              {grouped ? this.actionBtn('ungroup', t('wbUngroup'), () => this.ungroup(), { keys: 'Ctrl+Mayús+G' }) : null}
+              {this.actionBtn(locked ? 'lock-open' : 'lock', locked ? t('wbUnlock') : t('wbLock'), () => this.toggleLock(), { keys: 'Ctrl+Mayús+L', pressed: locked })}
+              {this.actionBtn('copy', t('wbDuplicate'), () => this.duplicate(), { keys: 'Ctrl+D' })}
+              {this.actionBtn('trash', t('delete'), () => this.removeSelected(), { keys: 'Supr', disabled: locked })}
+            </div>
           </div>
         ) : null}
       </div>
+    );
+  }
+
+  private renderContext() {
+    if (!this.ctx) return null;
+    const sel = this.selectedEls();
+    const has = sel.length > 0;
+    const locked = has && sel.every(e => e.locked);
+    const item = (icon: string, label: string, run: () => void, opts: { keys?: string; disabled?: boolean; danger?: boolean } = {}) => (
+      <button
+        type="button"
+        role="menuitem"
+        class={{ 'sami-wb__ctx-item': true, 'is-danger': !!opts.danger }}
+        disabled={opts.disabled}
+        onClick={() => {
+          this.ctx = undefined;
+          run();
+          this.stage?.focus({ preventScroll: true });
+        }}
+      >
+        <sami-icon name={icon} size={16}></sami-icon>
+        <span>{label}</span>
+        {opts.keys ? <kbd>{opts.keys}</kbd> : null}
+      </button>
+    );
+    const sep = () => <div class="sami-wb__ctx-sep" role="separator"></div>;
+    const ro = this.readonly;
+    return (
+      <div
+        class="sami-wb__ctx"
+        role="menu"
+        aria-label={t('wbContextMenu')}
+        style={{ left: `${this.ctx.x}px`, top: `${this.ctx.y}px` }}
+        onKeyDown={(ev: KeyboardEvent) => {
+          ev.stopPropagation();
+          const items = Array.from(this.el.querySelectorAll('.sami-wb__ctx-item:not([disabled])')) as HTMLElement[];
+          const i = items.indexOf(document.activeElement as HTMLElement);
+          if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+            ev.preventDefault();
+            items[(i + (ev.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length]?.focus();
+          } else if (ev.key === 'Escape' || ev.key === 'Tab') {
+            ev.preventDefault();
+            this.ctx = undefined;
+            this.stage?.focus({ preventScroll: true });
+          }
+        }}
+      >
+        {has && !ro
+          ? [
+              item('scissors', t('wbCut'), () => this.copySelection(true), { keys: 'Ctrl+X', disabled: locked }),
+              item('copy', t('wbCopy'), () => this.copySelection(), { keys: 'Ctrl+C' }),
+            ]
+          : null}
+        {!ro ? item('clipboard', t('wbPaste'), () => this.pasteElements(this.clip), { keys: 'Ctrl+V', disabled: !this.clip.length }) : null}
+        {has && !ro ? item('layers', t('wbDuplicate'), () => this.duplicate(), { keys: 'Ctrl+D' }) : null}
+        {has && !ro
+          ? [
+              sep(),
+              item('bring-to-front', t('wbOrder_front'), () => this.order('front'), { keys: 'Ctrl+Mayús+]' }),
+              item('chevron-up', t('wbOrder_forward'), () => this.order('forward'), { keys: 'Ctrl+]' }),
+              item('chevron-down', t('wbOrder_backward'), () => this.order('backward'), { keys: 'Ctrl+[' }),
+              item('send-to-back', t('wbOrder_back'), () => this.order('back'), { keys: 'Ctrl+Mayús+[' }),
+              sep(),
+              sel.some(e => e.groupId) ? item('ungroup', t('wbUngroup'), () => this.ungroup(), { keys: 'Ctrl+Mayús+G' }) : item('group', t('wbGroup'), () => this.group(), { keys: 'Ctrl+G', disabled: sel.length < 2 }),
+              item(locked ? 'lock-open' : 'lock', locked ? t('wbUnlock') : t('wbLock'), () => this.toggleLock(), { keys: 'Ctrl+Mayús+L' }),
+              item('target', t('wbZoomSelection'), () => this.zoomToFit(true, true), { keys: 'Mayús+2' }),
+              sep(),
+              item('trash', t('delete'), () => this.removeSelected(), { keys: 'Supr', danger: true, disabled: locked }),
+            ]
+          : [
+              !ro ? item('mouse-pointer', t('wbSelectAll'), () => (this.selected = this.elements.map(e => e.id)), { keys: 'Ctrl+A', disabled: !this.elements.length }) : null,
+              item('maximize', t('wbFit'), () => this.zoomToFit(), { keys: 'Mayús+1' }),
+              item('grid-3x3', this.grid ? t('wbHideGrid') : t('wbShowGrid'), () => (this.grid = !this.grid)),
+              !ro && this.elements.some(e => e.locked) ? item('lock-open', t('wbUnlockAll'), () => this.unlockAll()) : null,
+            ]}
+      </div>
+    );
+  }
+
+  private shapeIcon(kind: WbType) {
+    const e: WbElement = { id: 'i', type: kind, x: 3, y: 4, w: 18, h: 16, stroke: 'ink', fill: 'none', width: 1.6 };
+    const common: any = { stroke: 'currentColor', 'stroke-width': 1.6, fill: 'none', 'stroke-linejoin': 'round' };
+    let body: any;
+    if (kind === 'rect') body = <rect x={3} y={5} width={18} height={14} rx={2.5} {...common} />;
+    else if (kind === 'pill') body = <rect x={2} y={7} width={20} height={10} rx={5} {...common} />;
+    else if (kind === 'ellipse') body = <ellipse cx={12} cy={12} rx={9} ry={7.5} {...common} />;
+    else if (kind === 'cylinder') body = [<path d={shapePath(e)} {...common} />, <path d={cylinderRim(e)} {...common} />];
+    else body = <path d={shapePath(e)} {...common} />;
+    return (
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        {body}
+      </svg>
+    );
+  }
+
+  private renderShortcuts() {
+    const rows: Array<[string, string]> = [
+      ['V', t('wbTool_select')],
+      ['H · ' + t('wbKeySpaceDrag'), t('wbTool_hand')],
+      ['P / M', `${t('wbTool_pen')} / ${t('wbTool_marker')}`],
+      ['K', t('wbTool_laser')],
+      ['E', t('wbTool_eraser')],
+      ['R / O / D', `${t('wbType_rect')} / ${t('wbType_ellipse')} / ${t('wbType_diamond')}`],
+      ['S', t('wbShapes')],
+      ['A / L', `${t('wbTool_arrow')} / ${t('wbTool_line')}`],
+      ['T / N / F', `${t('wbTool_text')} / ${t('wbTool_note')} / ${t('wbTool_frame')}`],
+      ['I', t('wbInsertImage')],
+      ['Enter', t('wbKeyInsert')],
+      ['Tab / Mayús+Tab', t('wbKeyCycle')],
+      ['← ↑ → ↓', t('wbKeyNudge')],
+      ['Ctrl+Z / Ctrl+Y', `${t('wbUndo')} / ${t('wbRedo')}`],
+      ['Ctrl+C / X / V', `${t('wbCopy')} / ${t('wbCut')} / ${t('wbPaste')}`],
+      ['Ctrl+D', t('wbDuplicate')],
+      ['Ctrl+G / Ctrl+Mayús+G', `${t('wbGroup')} / ${t('wbUngroup')}`],
+      ['Ctrl+Mayús+L', `${t('wbLock')} / ${t('wbUnlock')}`],
+      ['Ctrl+] / Ctrl+[', `${t('wbOrder_forward')} / ${t('wbOrder_backward')}`],
+      ['Ctrl + ' + t('wbKeyWheel'), t('wbZoom')],
+      ['Mayús+1 / Mayús+2', `${t('wbFit')} / ${t('wbZoomSelection')}`],
+      ['Alt', t('wbKeyNoSnap')],
+      ['?', t('wbShortcuts')],
+    ];
+    return (
+      <sami-modal class="sami-wb__keys" heading={t('wbShortcuts')} size="lg">
+        <dl class="sami-wb__keylist">
+          {rows.map(([k, label]) => [<dt>{label}</dt>, <dd>{k}</dd>])}
+        </dl>
+      </sami-modal>
     );
   }
 
   render() {
     const z = this.view.z;
     const gs = 24 * z;
-    const cursor = this.spaceHand || this.tool === 'hand' ? (this.drag?.kind === 'pan' ? 'grabbing' : 'grab') : this.tool === 'select' ? 'default' : this.tool === 'text' ? 'text' : 'crosshair';
+    const cursor =
+      this.spaceHand || this.tool === 'hand' ? (this.drag?.kind === 'pan' ? 'grabbing' : 'grab') : this.tool === 'select' ? 'default' : this.tool === 'text' ? 'text' : this.tool === 'laser' ? 'none' : 'crosshair';
+    const ordered = [...this.elements.filter(e => e.type === 'frame'), ...this.elements.filter(e => e.type !== 'frame')];
+    const toolBtn = (x: ToolDef) => (
+      <button
+        type="button"
+        class="sami-wb__btn"
+        aria-pressed={this.tool === x.tool ? 'true' : 'false'}
+        title={`${t('wbTool_' + x.tool)} (${x.key})`}
+        aria-label={t('wbTool_' + x.tool)}
+        aria-keyshortcuts={x.key}
+        onClick={() => this.setTool(x.tool)}
+      >
+        <sami-icon name={x.icon} size={18}></sami-icon>
+      </button>
+    );
+    const sep = () => <span class="sami-wb__sep" aria-hidden="true"></span>;
     return (
-      <Host style={{ '--sami-wb-height': this.height }}>
-        <div class="sami-wb">
-          {this.readonly ? null : (
-            <div class="sami-wb__toolbar" role="toolbar" aria-label={t('wbTools')}>
-              <div class="sami-wb__tools">
-                {TOOLS.map(x => (
-                  <button type="button" class="sami-wb__btn" aria-pressed={this.tool === x.tool ? 'true' : 'false'} title={`${t('wbTool_' + x.tool)} (${x.key})`} aria-label={t('wbTool_' + x.tool)} aria-keyshortcuts={x.key} onClick={() => this.setTool(x.tool)}>
-                    <sami-icon name={x.icon} size={18}></sami-icon>
+      <Host style={{ '--sami-wb-height': this.height }} class={{ 'is-fullscreen': this.fullscreen }}>
+        <div class={{ 'sami-wb': true, 'is-fullscreen': this.fullscreen }}>
+          <div class="sami-wb__toolbar" role="toolbar" aria-label={t('wbTools')}>
+            {this.readonly ? (
+              <div class="sami-wb__tools">{[toolBtn(TOOL_GROUPS[0][1]), toolBtn(TOOL_GROUPS[1][2])]}</div>
+            ) : (
+              [
+                <div class="sami-wb__tools">{TOOL_GROUPS[0].map(toolBtn)}</div>,
+                sep(),
+                <div class="sami-wb__tools">{TOOL_GROUPS[1].map(toolBtn)}</div>,
+                sep(),
+                <div class="sami-wb__tools">
+                  <button
+                    type="button"
+                    class="sami-wb__btn"
+                    aria-pressed={this.tool === 'shape' ? 'true' : 'false'}
+                    title={`${t('wbType_' + this.shapeKind)} (S)`}
+                    aria-label={t('wbType_' + this.shapeKind)}
+                    aria-keyshortcuts="S"
+                    onClick={() => this.setShape(this.shapeKind)}
+                  >
+                    {this.shapeIcon(this.shapeKind)}
                   </button>
-                ))}
-              </div>
-              <span class="sami-wb__sep" aria-hidden="true"></span>
-              <button type="button" class="sami-wb__btn" disabled={!this.past.length} title={`${t('wbUndo')} (Ctrl+Z)`} aria-label={t('wbUndo')} aria-keyshortcuts="Control+Z" onClick={() => this.undo()}>
-                <sami-icon name="undo" size={18}></sami-icon>
-              </button>
-              <button type="button" class="sami-wb__btn" disabled={!this.future.length} title={`${t('wbRedo')} (Ctrl+Y)`} aria-label={t('wbRedo')} aria-keyshortcuts="Control+Y" onClick={() => this.redo()}>
-                <sami-icon name="redo" size={18}></sami-icon>
-              </button>
-              <span class="sami-wb__sep" aria-hidden="true"></span>
-              <sami-popover kind="menu" label={t('wbMore')} placement="bottom-end">
-                <sami-button slot="trigger" variant="ghost" size="sm" icon="download" label={t('wbExport')}></sami-button>
-                <sami-menu-item icon="image" onSamiSelect={() => this.download('png')}>
-                  {t('wbExportPng')}
-                </sami-menu-item>
-                <sami-menu-item icon="code" onSamiSelect={() => this.download('svg')}>
-                  {t('wbExportSvg')}
-                </sami-menu-item>
-                <sami-menu-item icon="file-json" onSamiSelect={() => this.download('json')}>
-                  {t('wbExportJson')}
-                </sami-menu-item>
+                  <sami-popover class="sami-wb__shapes-pop" kind="dialog" label={t('wbShapes')} placement="bottom-start" width="232px">
+                    <button slot="trigger" type="button" class="sami-wb__btn is-narrow" title={t('wbShapes')} aria-label={t('wbShapes')}>
+                      <sami-icon name="chevron-down" size={14}></sami-icon>
+                    </button>
+                    <div class="sami-wb__shapes" role="group" aria-label={t('wbShapes')}>
+                      {WB_SHAPES.map(k => (
+                        <button
+                          type="button"
+                          class="sami-wb__shape"
+                          aria-pressed={this.tool === 'shape' && this.shapeKind === k ? 'true' : 'false'}
+                          title={t('wbType_' + k)}
+                          aria-label={t('wbType_' + k)}
+                          onClick={(ev: MouseEvent) => {
+                            this.setShape(k);
+                            ((ev.currentTarget as Element).closest('sami-popover') as any)?.hide?.(true);
+                          }}
+                        >
+                          {this.shapeIcon(k)}
+                          <span>{t('wbType_' + k)}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </sami-popover>
+                  {TOOL_GROUPS[2].map(toolBtn)}
+                </div>,
+                sep(),
+                <div class="sami-wb__tools">
+                  {TOOL_GROUPS[3].map(toolBtn)}
+                  <button type="button" class="sami-wb__btn" title={`${t('wbInsertImage')} (I)`} aria-label={t('wbInsertImage')} aria-keyshortcuts="I" onClick={() => (this.el.querySelector('.sami-wb__img-file') as HTMLInputElement)?.click()}>
+                    <sami-icon name="image" size={18}></sami-icon>
+                  </button>
+                </div>,
+                sep(),
+                <sami-popover kind="menu" label={t('wbTemplates')} placement="bottom-start" width="232px">
+                  <button slot="trigger" type="button" class="sami-wb__btn is-wide" title={t('wbTemplates')}>
+                    <sami-icon name="layout-template" size={18}></sami-icon>
+                    <span class="sami-wb__btn-text">{t('wbTemplates')}</span>
+                  </button>
+                  {TEMPLATES.map(k => (
+                    <sami-menu-item icon={TEMPLATE_ICONS[k]} onSamiSelect={() => this.insertTemplate(k)}>
+                      {t('wbTpl_' + k)}
+                    </sami-menu-item>
+                  ))}
+                </sami-popover>,
+              ]
+            )}
+            <span class="sami-wb__spacer"></span>
+            {this.readonly
+              ? null
+              : [
+                  <button type="button" class="sami-wb__btn" disabled={!this.past.length} title={`${t('wbUndo')} (Ctrl+Z)`} aria-label={t('wbUndo')} aria-keyshortcuts="Control+Z" onClick={() => this.undo()}>
+                    <sami-icon name="undo" size={18}></sami-icon>
+                  </button>,
+                  <button type="button" class="sami-wb__btn" disabled={!this.future.length} title={`${t('wbRedo')} (Ctrl+Y)`} aria-label={t('wbRedo')} aria-keyshortcuts="Control+Y" onClick={() => this.redo()}>
+                    <sami-icon name="redo" size={18}></sami-icon>
+                  </button>,
+                  sep(),
+                ]}
+            <sami-popover kind="menu" label={t('wbMore')} placement="bottom-end" width="260px">
+              <sami-button slot="trigger" variant="ghost" size="sm" icon="download" label={t('wbExport')}></sami-button>
+              <sami-menu-item icon="image" onSamiSelect={() => this.download('png')}>
+                {t('wbExportPng')}
+              </sami-menu-item>
+              <sami-menu-item icon="code" onSamiSelect={() => this.download('svg')}>
+                {t('wbExportSvg')}
+              </sami-menu-item>
+              <sami-menu-item icon="file-json" onSamiSelect={() => this.download('json')}>
+                {t('wbExportJson')}
+              </sami-menu-item>
+              <sami-menu-item icon="clipboard" onSamiSelect={() => this.copyImage()}>
+                {t('wbCopyImage')}
+              </sami-menu-item>
+              {this.readonly ? null : (
                 <sami-menu-item icon="upload" onSamiSelect={() => (this.el.querySelector('.sami-wb__file') as HTMLInputElement)?.click()}>
                   {t('wbImport')}
                 </sami-menu-item>
-                <sami-menu-item
-                  icon={this.grid ? 'eye-off' : 'eye'}
-                  onSamiSelect={() => {
-                    this.grid = !this.grid;
-                  }}
-                >
-                  {this.grid ? t('wbHideGrid') : t('wbShowGrid')}
+              )}
+              <div class="sami-menu-separator" role="separator"></div>
+              <sami-menu-item type="checkbox" checked={this.grid} onSamiSelect={() => (this.grid = !this.grid)}>
+                {t('wbGrid')}
+              </sami-menu-item>
+              {this.readonly ? null : (
+                <sami-menu-item type="checkbox" checked={this.snap} onSamiSelect={() => (this.snap = !this.snap)}>
+                  {t('wbSnap')}
                 </sami-menu-item>
+              )}
+              <sami-menu-item type="checkbox" checked={this.minimap} onSamiSelect={() => (this.minimap = !this.minimap)}>
+                {t('wbMinimap')}
+              </sami-menu-item>
+              <sami-menu-item icon="keyboard" hint="?" onSamiSelect={() => this.openShortcuts()}>
+                {t('wbShortcuts')}
+              </sami-menu-item>
+              {this.readonly ? null : <div class="sami-menu-separator" role="separator"></div>}
+              {this.readonly ? null : (
                 <sami-menu-item
                   icon="trash"
+                  tone="danger"
                   onSamiSelect={async () => {
                     if (await confirmDialog({ title: t('wbClearTitle'), message: t('wbClearMsg'), confirmLabel: t('wbClear'), tone: 'danger' })) this.clear();
                   }}
                 >
                   {t('wbClear')}
                 </sami-menu-item>
-              </sami-popover>
-              <input
-                type="file"
-                class="sami-wb__file"
-                accept="application/json,.json"
-                hidden
-                onChange={(ev: any) => {
-                  const f = ev.target.files && ev.target.files[0];
-                  if (f) this.importJson(f);
-                  ev.target.value = '';
-                }}
-              />
-            </div>
-          )}
+              )}
+            </sami-popover>
+            <button type="button" class="sami-wb__btn" aria-pressed={this.fullscreen ? 'true' : 'false'} title={this.fullscreen ? t('wbExitFullscreen') : t('wbFullscreen')} aria-label={t('wbFullscreen')} onClick={() => this.toggleFullscreen()}>
+              <sami-icon name={this.fullscreen ? 'minimize' : 'maximize'} size={18}></sami-icon>
+            </button>
+            <input
+              type="file"
+              class="sami-wb__file"
+              accept="application/json,.json"
+              hidden
+              onChange={(ev: any) => {
+                const f = ev.target.files && ev.target.files[0];
+                if (f) this.importJson(f);
+                ev.target.value = '';
+              }}
+            />
+            <input
+              type="file"
+              class="sami-wb__img-file"
+              accept="image/*"
+              hidden
+              multiple
+              onChange={(ev: any) => {
+                Array.from((ev.target.files || []) as FileList).forEach((f, i) => {
+                  const c = this.viewCenter();
+                  this.insertImage(f, { x: c.x + i * 24, y: c.y + i * 24 });
+                });
+                ev.target.value = '';
+              }}
+            />
+          </div>
 
           <div
-            class="sami-wb__stage"
+            class={{ 'sami-wb__stage': true, 'is-dropping': this.dropping }}
+            ref={el => (this.stage = el as HTMLElement)}
             tabindex={0}
             role="application"
             aria-roledescription={t('wbRole')}
@@ -1143,6 +2395,14 @@ export class Whiteboard {
             aria-describedby={`${this.id}-help`}
             onKeyDown={this.onKey}
             onKeyUp={this.onKeyUp}
+            onPaste={this.onPaste}
+            onDragOver={(ev: DragEvent) => {
+              if (this.readonly) return;
+              ev.preventDefault();
+              this.dropping = true;
+            }}
+            onDragLeave={() => (this.dropping = false)}
+            onDrop={this.onDrop}
           >
             <svg
               class="sami-wb__svg"
@@ -1152,6 +2412,7 @@ export class Whiteboard {
               onPointerMove={this.onMove}
               onPointerUp={this.onUp}
               onPointerCancel={this.onUp}
+              onContextMenu={this.openContext}
               onDblClick={(ev: MouseEvent) => {
                 if (this.readonly) return;
                 const id = this.hitId(ev);
@@ -1171,22 +2432,37 @@ export class Whiteboard {
               </defs>
               {this.grid ? <rect class="sami-wb__bg" width="100%" height="100%" fill={`url(#${this.id}-grid)`} /> : null}
               <g class="sami-wb__world" transform={`translate(${this.view.x} ${this.view.y}) scale(${z})`}>
-                {this.elements.map(e => (
-                  <g class={{ 'sami-wb__el': true, 'is-selected': this.selected.includes(e.id) }} data-id={e.id}>
+                {ordered.map(e => (
+                  <g class={{ 'sami-wb__el': true, 'is-selected': this.selected.indexOf(e.id) >= 0, [`is-${e.type}`]: true }} data-id={e.id} opacity={e.opacity}>
                     {this.renderEl(e)}
                   </g>
                 ))}
+                {this.renderHint()}
                 {this.renderSelection()}
+                {this.renderGuides()}
+                {this.renderLaser()}
                 {this.marquee ? <rect data-ui="marquee" class="sami-wb__marquee" x={this.marquee.x} y={this.marquee.y} width={this.marquee.w} height={this.marquee.h} stroke-width={1 / z} /> : null}
               </g>
             </svg>
             {this.renderEditor()}
             {this.renderPanel()}
+            {this.renderContext()}
             {this.elements.length || this.readonly ? null : (
-              <p class="sami-wb__empty" aria-hidden="true">
-                {t('wbEmpty')}
-              </p>
+              <div class="sami-wb__empty">
+                <p>{t('wbEmpty')}</p>
+                <div class="sami-wb__empty-tpls">
+                  {TEMPLATES.map(k => (
+                    <sami-button size="sm" variant="secondary" icon={TEMPLATE_ICONS[k]} label={t('wbTpl_' + k)} onClick={() => this.insertTemplate(k)}></sami-button>
+                  ))}
+                </div>
+              </div>
             )}
+            {this.dropping ? (
+              <p class="sami-wb__drop" aria-hidden="true">
+                {t('wbDropHint')}
+              </p>
+            ) : null}
+            {this.renderMinimap()}
             <div class="sami-wb__zoom" role="group" aria-label={t('wbZoom')}>
               <button type="button" class="sami-wb__btn" aria-label={t('wbZoomOut')} title={`${t('wbZoomOut')} (Ctrl −)`} onClick={() => this.zoomAt(1 / 1.2)}>
                 <sami-icon name="zoom-out" size={16}></sami-icon>
@@ -1197,8 +2473,11 @@ export class Whiteboard {
               <button type="button" class="sami-wb__btn" aria-label={t('wbZoomIn')} title={`${t('wbZoomIn')} (Ctrl +)`} onClick={() => this.zoomAt(1.2)}>
                 <sami-icon name="zoom-in" size={16}></sami-icon>
               </button>
-              <button type="button" class="sami-wb__btn" aria-label={t('wbFit')} title={t('wbFit')} onClick={() => this.zoomToFit()}>
+              <button type="button" class="sami-wb__btn" aria-label={t('wbFit')} title={`${t('wbFit')} (Mayús+1)`} onClick={() => this.zoomToFit()}>
                 <sami-icon name="maximize" size={16}></sami-icon>
+              </button>
+              <button type="button" class="sami-wb__btn" aria-label={t('wbShortcuts')} title={`${t('wbShortcuts')} (?)`} onClick={() => this.openShortcuts()}>
+                <sami-icon name="keyboard" size={16}></sami-icon>
               </button>
             </div>
           </div>
@@ -1208,6 +2487,7 @@ export class Whiteboard {
           <p class="sami-visually-hidden" aria-live="polite">
             {this.notice}
           </p>
+          {this.renderShortcuts()}
         </div>
       </Host>
     );

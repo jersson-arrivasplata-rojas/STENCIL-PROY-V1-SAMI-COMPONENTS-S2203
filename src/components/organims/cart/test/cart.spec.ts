@@ -42,4 +42,12 @@ describe('sami-cart', () => {
     await page.waitForChanges();
     expect(page.root.querySelector('.sami-cart__goal')).toBeNull();
   });
+
+  it('hide-summary oculta el resumen de importes', async () => {
+    const page = await newSpecPage({ components: [Cart], html: `<sami-cart currency="PEN" hide-summary hide-checkout></sami-cart>` });
+    page.root.items = items;
+    await page.waitForChanges();
+    expect(page.root.querySelector('.sami-cart__sum')).toBeNull();
+    expect(page.root.querySelectorAll('.sami-cart__item').length).toBe(2);
+  });
 });

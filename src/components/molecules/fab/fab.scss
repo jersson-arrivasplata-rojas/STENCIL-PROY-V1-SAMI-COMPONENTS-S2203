@@ -29,6 +29,9 @@ sami-fab[position='bottom-left'] {
   .sami-shell sami-fab[position='bottom-left'] {
     left: calc(var(--sami-rail-width, 0px) + var(--sami-fab-offset));
   }
+  .sami-shell.is-collapsed sami-fab[position='bottom-left'] {
+    left: calc(var(--sami-rail-collapsed, 64px) + var(--sami-fab-offset));
+  }
 }
 
 sami-fab[tone='success'] {

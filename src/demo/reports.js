@@ -345,20 +345,13 @@ function renderReports(d = lastDataset) {
   host.style.setProperty('--sami-gap', state.reportView === 'list' ? 'var(--sami-space-2)' : 'var(--sami-space-4)');
   host.replaceChildren();
 
-  const counters = $('#counters');
   const scheduled = reports.filter(r => r.schedule).length;
-  counters.innerHTML = '';
-  [
-    [reports.length, reports.length === 1 ? 'informe guardado' : 'informes guardados'],
-    [scheduled, scheduled === 1 ? 'con envío programado' : 'con envío programado'],
-    [scheduled * 2 - 1 > 0 ? scheduled * 2 - 1 : 0, 'envíos en los próximos 7 días'],
-  ].forEach(([n, text]) => {
-    const li = document.createElement('li');
-    const strong = document.createElement('strong');
-    strong.textContent = nf(n);
-    li.append(strong, ` ${text}`);
-    counters.append(li);
-  });
+  const upcoming = scheduled * 2 - 1 > 0 ? scheduled * 2 - 1 : 0;
+  $('#counters').items = [
+    { value: nf(reports.length), label: reports.length === 1 ? 'informe guardado' : 'informes guardados', icon: 'file-text' },
+    { value: nf(scheduled), label: 'con envío programado', icon: 'calendar' },
+    { value: nf(upcoming), label: 'envíos en los próximos 7 días', icon: 'send' },
+  ];
 
   if (!list.length) {
     const empty = document.createElement('sami-empty-state');
@@ -980,6 +973,22 @@ async function init() {
     toast('Todo marcado como leído');
   });
   $('#menu-shortcuts').addEventListener('samiSelect', () => $('#cmd').show());
+  $('#side-shortcuts').addEventListener('samiSelect', () => $('#cmd').show());
+
+  // Selector de espacio de trabajo (barra lateral): datos ilustrativos
+  const SPACES = {
+    'norte-labs': ['Norte Labs', 'Plan Growth'],
+    'norte-retail': ['Norte Retail', 'Plan Pro'],
+    'norte-educacion': ['Norte Educación', 'Plan Starter'],
+  };
+  $('#workspace-menu').addEventListener('samiSelect', ev => {
+    const v = ev.detail && ev.detail.value;
+    if (v === 'nuevo') return toast('Crear espacios está desactivado en la demo');
+    if (!SPACES[v]) return;
+    const [name, plan] = SPACES[v];
+    $('#workspace-menu .sami-sidebar__sub').textContent = `${name} · ${plan}`;
+    toast.success(`Ahora trabajas en ${name}`);
+  });
 
   setupTable();
   setupCommand();

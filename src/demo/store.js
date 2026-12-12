@@ -3,7 +3,7 @@
   Mismo patrón que pages.js: cada página devuelve { html, init(root) }.
   Datos ficticios y deterministas; las imágenes de producto son SVG generados aquí.
 */
-import { esc, j, ago, wave, money, num, ok, info, fail, header, stats, panel, grid, chart, table, drawer, dl, labeled, badge, $in, summaryRows } from './kit.js';
+import { esc, j, ago, wave, money, num, ok, info, fail, header, stats, panel, grid, chart, table, drawer, dl, labeled, badge, $in } from './kit.js';
 
 /* ------------------------------------------------------------ productos */
 export const SHAPES = {
@@ -731,13 +731,8 @@ function tiendaCheckout() {
       `<sami-stepper id="co-steps" clickable current="0"></sami-stepper>
       <div class="sami-grid sami-items-start sami-mt-5">
         <div class="sami-g-col-12 sami-g-col-lg-8 sami-vstack sami-gap-4 sami-min-w-0">
-          <section class="sami-panel" data-step="0" aria-labelledby="co-h0">
-            <h2 class="sami-panel__title sami-mb-4" id="co-h0">Tu carrito</h2>
-            <ul class="sami-list-unstyled sami-m-0 sami-divide-y sami-border-bottom" id="co-cart"></ul>
-            <form class="sami-input-group sami-mt-4" style="max-width: 420px" id="co-coupon" novalidate>
-              <sami-text-field id="co-code" class="sami-input-group__grow" label="Cupón de descuento" hide-label icon="tag" placeholder="Cupón de descuento"></sami-text-field>
-              <sami-button type="submit" label="Aplicar"></sami-button>
-            </form>
+          <section class="sami-panel" data-step="0">
+            <sami-cart id="co-cart" heading="Tu carrito" merchant="Casa Norte" currency="USD" promo hide-checkout hide-summary></sami-cart>
           </section>
           <section class="sami-panel" data-step="1" hidden aria-labelledby="co-h1">
             <h2 class="sami-panel__title sami-mb-4" id="co-h1">Envío</h2>
@@ -787,8 +782,9 @@ function tiendaCheckout() {
         </div>
         <aside class="sami-g-col-12 sami-g-col-lg-4 sami-panel sami-sticky-top sami-min-w-0" style="top: calc(var(--sami-topbar-height, 60px) + var(--sami-space-4)); z-index: 1" aria-labelledby="co-sum-h">
           <h2 class="sami-panel__title sami-mb-4" id="co-sum-h">Resumen</h2>
-          <dl class="sami-dl sami-tabular-nums sami-mb-4" id="co-sum"></dl>
-          <p class="sami-hstack sami-gap-2 sami-m-0 sami-text-muted sami-fs-xs"><sami-icon name="shield" size="14"></sami-icon> Pago seguro · devoluciones gratis en 30 días</p>
+          <sami-price-breakdown id="co-sum" currency="USD">
+            <p class="sami-hstack sami-gap-2 sami-m-0 sami-text-muted sami-fs-xs"><sami-icon name="shield" size="14"></sami-icon> Pago seguro · devoluciones gratis en 30 días</p>
+          </sami-price-breakdown>
         </aside>
       </div>
       <sami-modal id="co-otp-modal" heading="Confirma el pago" description="Tu banco envió un código por SMS al +51 ••• ••• 482." size="sm">
@@ -821,39 +817,23 @@ function tiendaCheckout() {
         { value: 'bank', label: 'Transferencia', icon: 'briefcase' },
       ];
       const fmt = v => window.sami.formatValue(v, 'currency', { maximumFractionDigits: 2 });
+      const cartEl = $in(root, '#co-cart');
+      const toItems = () => cart.map(p => ({ id: p.id, name: p.name, image: p.img, options: p.cat, price: p.price, quantity: p.qty, max: 9 }));
       const renderCart = () => {
-        $in(root, '#co-cart').innerHTML = cart.length
-          ? cart
-              .map(
-                (p, i) => `<li class="sami-hstack sami-items-start sami-gap-3 sami-py-3">
-                <img class="sami-rounded-md" src="${p.img}" alt="" width="64" height="64" />
-                <div class="sami-hstack sami-flex-wrap sami-justify-between sami-gap-3 sami-flex-grow-1 sami-min-w-0">
-                  <div class="sami-vstack sami-gap-0 sami-min-w-0"><strong>${esc(p.name)}</strong><span class="sami-text-muted sami-fs-sm">${esc(p.cat)} · ${money(p.price)}</span></div>
-                  <div class="sami-hstack sami-gap-3 sami-ms-auto">
-                    <sami-text-field style="inline-size: 76px" size="sm" type="number" min="1" max="9" label="Cantidad de ${esc(p.name)}" hide-label value="${p.qty}" data-i="${i}"></sami-text-field>
-                    <strong class="sami-text-end sami-tabular-nums" style="min-inline-size: 80px" data-line-total>${fmt(p.price * p.qty)}</strong>
-                    <sami-tooltip text="Quitar del carrito"><sami-close-button size="sm" label="Quitar ${esc(p.name)}" data-rm="${i}"></sami-close-button></sami-tooltip>
-                  </div>
-                </div>
-              </li>`,
-              )
-              .join('')
-          : `<li><sami-empty-state icon="shopping-cart" heading="Tu carrito está vacío" description="Vuelve a la vitrina para añadir productos."><sami-button href="#/tienda/vitrina" label="Ir a la vitrina"></sami-button></sami-empty-state></li>`;
+        cartEl.items = toItems();
         summary();
       };
       const summary = () => {
         const sub = cart.reduce((s, p) => s + p.price * p.qty, 0);
         const ship = step >= 1 ? shipCost[$in(root, '#co-ship').value] : null;
         const off = Math.round(sub * discount * 100) / 100;
-        const total = sub - off + (ship || 0);
         const n = cart.reduce((s, p) => s + p.qty, 0);
-        $in(root, '#co-sum').innerHTML =
-          `<dt>Productos (${n})</dt><dd>${fmt(sub)}</dd>` +
-          (discount ? `<dt>Cupón NAVIDAD15</dt><dd class="sami-text-success">−${fmt(off)}</dd>` : '') +
-          summaryRows([
-            ['Envío', ship === null ? '<span class="sami-text-muted">Se calcula después</span>' : ship ? fmt(ship) : 'Gratis'],
-            ['Total', fmt(total)],
-          ]);
+        cartEl.discount = off;
+        $in(root, '#co-sum').lines = [
+          { label: `Productos (${n})`, amount: sub },
+          ...(discount ? [{ label: 'Cupón NAVIDAD15', amount: -off, tone: 'discount', icon: 'tag' }] : []),
+          ship === null ? { label: 'Envío', amount: 0, value: 'Se calcula después' } : { label: 'Envío', amount: ship, value: ship ? undefined : 'Gratis' },
+        ];
         $in(root, '#co-next').disabled = !cart.length;
       };
       const labels = ['Continuar con el envío', 'Continuar con el pago', 'Pagar', ''];
@@ -865,7 +845,8 @@ function tiendaCheckout() {
         $in(root, '#co-back').disabled = n === 0;
         $in(root, '#co-next').label = labels[n];
         summary();
-        const h = $in(root, `#co-h${n}`);
+        // En el paso 0 el título es el del carrito (sami-cart)
+        const h = n === 0 ? $in(root, '#co-cart .sami-cart__title') : $in(root, `#co-h${n}`);
         if (h) {
           h.setAttribute('tabindex', '-1');
           h.focus({ preventScroll: false });
@@ -880,34 +861,32 @@ function tiendaCheckout() {
         if (bad) bad.setFocus && bad.setFocus();
         return !bad;
       };
-      root.addEventListener('samiInput', ev => {
-        const i = ev.target.dataset && ev.target.dataset.i;
-        if (i === undefined) return;
-        cart[i].qty = Math.max(1, Math.min(9, Number(ev.detail) || 1));
-        ev.target.closest('li').querySelector('[data-line-total]').textContent = fmt(cart[i].price * cart[i].qty);
+      // El carrito de SAMI cambia cantidades y quita productos; la demo guarda el estado
+      cartEl.addEventListener('samiChange', ev => {
+        const qty = {};
+        ev.detail.items.forEach(i => (qty[i.id] = i.quantity));
+        for (let i = cart.length - 1; i >= 0; i--) {
+          if (qty[cart[i].id] == null) cart.splice(i, 1);
+          else cart[i].qty = qty[cart[i].id];
+        }
         summary();
       });
-      root.addEventListener('click', ev => {
-        const rm = ev.target.closest && ev.target.closest('[data-rm]');
-        if (!rm) return;
-        const [p] = cart.splice(Number(rm.dataset.rm), 1);
-        renderCart();
-        info('Producto quitado', p.name);
-      });
-      $in(root, '#co-coupon').addEventListener('submit', ev => {
-        ev.preventDefault();
-        const f = $in(root, '#co-code');
-        const code = (f.value || '').trim().toUpperCase();
-        if (code === 'NAVIDAD15') {
-          discount = 0.15;
-          f.error = undefined;
-          f.hint = 'Cupón aplicado: 15 % de descuento.';
+      cartEl.addEventListener('samiRemove', ev => {
+        if (ev.detail && ev.detail.item) info('Producto quitado', ev.detail.item.name);
+        else if (ev.detail && ev.detail.code) {
+          discount = 0;
           summary();
-          ok('Cupón aplicado', '15 % de descuento');
-        } else {
-          f.error = code ? `El cupón «${code}» no existe o ya venció.` : 'Escribe un cupón.';
         }
       });
+      // Cupón: sami-promo-code (dentro del carrito) valida con esta función
+      cartEl.promoValidate = code => {
+        if (code === 'NAVIDAD15') {
+          discount = 0.15;
+          setTimeout(summary);
+          return { ok: true, message: 'Cupón aplicado: 15 % de descuento.' };
+        }
+        return { ok: false, message: `El cupón «${code}» no existe o ya venció.` };
+      };
       $in(root, '#co-ship').addEventListener('samiChange', ev => {
         $in(root, '#co-slot').hidden = ev.detail === 'pickup';
         $in(root, '#co-time').disabled = ev.detail === 'std';
@@ -965,7 +944,7 @@ function tiendaCheckout() {
       renderCart();
       go(0);
       // el primer paso no roba el foco al llegar a la página
-      document.activeElement && document.activeElement.id === 'co-h0' && document.activeElement.blur();
+      document.activeElement && document.activeElement.classList.contains('sami-cart__title') && document.activeElement.blur();
     },
   };
 }
@@ -1314,32 +1293,26 @@ function tiendaVitrina() {
         }
       });
       $in(root, '#vt-cats').options = [{ value: 'all', label: 'Todo' }, ...CATS.map(c => ({ value: c, label: c }))];
+      // Tarjetas de producto de SAMI: «Añadir» (samiAdd) o «Avísame» si está agotado (samiNotify)
       const render = cat => {
         $in(root, '#vt-grid').innerHTML = featured
           .filter(p => cat === 'all' || p.cat === cat)
-          .map(p =>
-            productCard(
-              p,
-              p.stock === 0
-                ? `<sami-button class="sami-ms-auto" size="sm" variant="ghost" icon="bell" data-notify="${p.id}" label="Avísame"></sami-button>`
-                : `<sami-button class="sami-ms-auto" size="sm" variant="primary" icon="plus" data-add="${p.id}" label="Añadir"></sami-button>`,
-            ),
+          .map(
+            p => `<sami-product-card data-id="${p.id}" heading="${esc(p.name)}" merchant="${esc(p.cat)}" image="${p.img}" image-alt="${esc(p.name)}" currency="USD" price="${p.price}"${p.compare ? ` old-price="${p.compare}"` : ''}${
+              p.reviews ? ` rating="${p.rating}" rating-count="${p.reviews}"` : ''
+            }${p.sold ? ` sold-count="${p.sold}"` : ''}${p.stock > 0 && p.stock < 15 ? ' badge="Pocas unidades"' : ''} action="button" action-label="Añadir"${p.stock === 0 ? ' sold-out notify-label="Avísame"' : ''}></sami-product-card>`,
           )
           .join('');
       };
       $in(root, '#vt-cats').addEventListener('samiChange', ev => render(ev.detail || 'all'));
-      root.addEventListener('click', ev => {
-        const add = ev.target.closest && ev.target.closest('[data-add]');
-        const notify = ev.target.closest && ev.target.closest('[data-notify]');
-        if (add) {
-          const p = PRODUCTS.find(x => x.id === add.dataset.add);
-          addToCart(p);
-          setCount();
-          window.sami.toast.success('Añadido al carrito', { description: p.name, action: { label: 'Ir a pagar', onClick: () => (location.hash = '#/tienda/checkout') } });
-        } else if (notify) {
-          ok('Te avisaremos', 'Recibirás un correo cuando vuelva a estar disponible.');
-        }
+      const grid = $in(root, '#vt-grid');
+      grid.addEventListener('samiAdd', ev => {
+        const p = PRODUCTS.find(x => x.id === ev.target.dataset.id);
+        addToCart(p);
+        setCount();
+        window.sami.toast.success('Añadido al carrito', { description: p.name, action: { label: 'Ir a pagar', onClick: () => (location.hash = '#/tienda/checkout') } });
       });
+      grid.addEventListener('samiNotify', () => ok('Te avisaremos', 'Recibirás un correo cuando vuelva a estar disponible.'));
       $in(root, '#vt-device').options = [
         { value: 'desktop', label: 'Escritorio', icon: 'layout-dashboard' },
         { value: 'mobile', label: 'Móvil', icon: 'phone' },

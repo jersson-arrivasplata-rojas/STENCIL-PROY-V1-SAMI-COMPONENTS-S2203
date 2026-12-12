@@ -1426,7 +1426,7 @@
 
       <section class="g-card g-card--wide" aria-labelledby="h-wb">
           <h3 class="g-card__title" id="h-wb">Pizarra</h3>
-          <p class="sami-small sami-text-muted sami-mb-3">Formas, flechas, texto, notas y lápiz; mover, zoom, deshacer y exportar a PNG, SVG o JSON.</p>
+          <p class="sami-small sami-text-muted sami-mb-3">10 figuras, conectores que siguen a las figuras, marcos, notas, imágenes, resaltador y puntero láser; plantillas, guías al mover, agrupar, bloquear, minimapa y exportar a PNG, SVG o JSON. Pulsa <kbd>?</kbd> para ver los atajos.</p>
           <sami-whiteboard id="g-wb" height="420px" label="Pizarra de ejemplo"></sami-whiteboard>
         </section>
 
@@ -2367,12 +2367,15 @@
         var wb = $('g-wb');
         (wb.componentOnReady ? wb.componentOnReady() : Promise.resolve()).then(function () {
           wb.setElements([
-            { id: 't1', type: 'text', x: 40, y: 20, w: 380, h: 40, stroke: 'ink', fill: 'none', width: 2, text: 'Ideas para el lanzamiento', fontSize: 28 },
-            { id: 'n1', type: 'note', x: 40, y: 90, w: 170, h: 120, stroke: 'ink', fill: 'warning-soft', width: 1, text: 'Pedidos con un toque', fontSize: 16 },
-            { id: 'n2', type: 'note', x: 240, y: 90, w: 170, h: 120, stroke: 'ink', fill: 'success-soft', width: 1, text: 'Cupones por cumpleaños', fontSize: 16 },
-            { id: 'r1', type: 'rect', x: 40, y: 260, w: 170, h: 70, stroke: 'accent', fill: 'accent-soft', width: 2, text: 'Investigar', fontSize: 18 },
-            { id: 'r2', type: 'rect', x: 320, y: 260, w: 170, h: 70, stroke: 'accent', fill: 'accent-soft', width: 2, text: 'Diseñar', fontSize: 18 },
-            { id: 'a1', type: 'arrow', x: 210, y: 295, w: 110, h: 0, stroke: 'ink', fill: 'none', width: 2 }
+            { id: 't1', type: 'text', x: 40, y: 10, w: 380, h: 40, stroke: 'ink', fill: 'none', width: 2, text: 'Ideas para el lanzamiento', fontSize: 28 },
+            { id: 'n1', type: 'note', x: 40, y: 80, w: 170, h: 120, stroke: 'ink', fill: 'warning-soft', width: 1, text: 'Pedidos con un toque', fontSize: 16 },
+            { id: 'n2', type: 'note', x: 230, y: 80, w: 170, h: 120, stroke: 'ink', fill: 'pink-soft', width: 1, text: 'Cupones por cumpleaños', fontSize: 16, font: 'hand' },
+            { id: 'r1', type: 'pill', x: 40, y: 260, w: 150, h: 56, stroke: 'success', fill: 'success-soft', width: 2, text: 'Investigar', fontSize: 18 },
+            { id: 'r2', type: 'diamond', x: 260, y: 238, w: 160, h: 100, stroke: 'warning', fill: 'warning-soft', width: 2, text: '¿Viable?', fontSize: 16 },
+            { id: 'r3', type: 'hexagon', x: 500, y: 250, w: 160, h: 76, stroke: 'violet', fill: 'violet-soft', width: 2, text: 'Construir', fontSize: 18 },
+            { id: 'a1', type: 'arrow', x: 0, y: 0, w: 0, h: 0, stroke: 'ink', fill: 'none', width: 2, start: 'r1', end: 'r2' },
+            { id: 'a2', type: 'arrow', x: 0, y: 0, w: 0, h: 0, stroke: 'ink', fill: 'none', width: 2, start: 'r2', end: 'r3', text: 'Sí', fontSize: 14 },
+            { id: 'a3', type: 'arrow', x: 0, y: 0, w: 0, h: 0, stroke: 'accent', fill: 'none', width: 2, start: 'r3', end: 'n2', route: 'curve', dash: 'dashed' }
           ]);
         });
       });

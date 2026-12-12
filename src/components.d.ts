@@ -88,6 +88,7 @@ import { TransferOption } from "./components/molecules/transfer/transfer";
 import { TreeItem } from "./components/molecules/tree/tree";
 import { WeeklyHoursValue } from "./components/atoms/fields/weekly-hours/weekly-hours";
 import { WbElement } from "./components/organims/whiteboard/whiteboard";
+import { WbTemplate } from "./utils/whiteboard";
 export namespace Components {
     /**
      * Agrupa varias <sami-accordion-item>. Sin `multiple`, abrir una sección
@@ -291,12 +292,29 @@ export namespace Components {
      * - < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;
      *   se cierra al elegir un enlace. Lo abre el botón de <sami-topbar>.
      * - Incluye "Saltar al contenido" como primer elemento enfocable.
+     * - `collapsed` (solo ≥ 1024px) reduce el rail a iconos (64px). Si el rail lleva una
+     *   barra `.sami-sidebar`, el shell le pone `.is-collapsed` y `collapsed` a sus
+     *   <sami-nav>. Un botón con `data-shell-collapse` dentro del rail lo alterna
+     *   (el shell actualiza su `aria-expanded`, su nombre y el icono panel-left-*).
+     *   Con `storage-key` recuerda la elección.
      */
     interface SamiAppShell {
+        /**
+          * Rail contraído a iconos en escritorio.
+         */
+        "collapsed": boolean;
         /**
           * Aplica la textura de grano al rail (el único efecto de la página).
          */
         "railTexture": boolean;
+        /**
+          * Guarda en `localStorage` si el rail está contraído.
+         */
+        "storageKey"?: string;
+        /**
+          * Contrae o expande el rail (escritorio).
+         */
+        "toggleCollapsed": (force?: boolean) => Promise<void>;
         /**
           * Abre o cierra el rail en pantallas pequeñas.
          */
@@ -970,6 +988,10 @@ export namespace Components {
           * Oculta el botón de pago (resumen de un pedido ya hecho).
          */
         "hideCheckout": boolean;
+        /**
+          * Oculta el resumen de importes (cuando la página lo muestra aparte, p. ej. en el pago).
+         */
+        "hideSummary": boolean;
         /**
           * Productos (array o JSON).
          */
@@ -4618,6 +4640,10 @@ export namespace Components {
          */
         "merchant"?: string;
         /**
+          * Agotado: muestra este botón («Avísame») en lugar de la acción y emite `samiNotify`.
+         */
+        "notifyLabel"?: string;
+        /**
           * Precio anterior (tachado). Calcula el % de descuento.
          */
         "oldPrice"?: number;
@@ -7003,13 +7029,24 @@ export namespace Components {
         "value": string | WeeklyHoursValue;
     }
     /**
-     * Pizarra para dibujar y organizar ideas: selección, mano, lápiz,
-     * rectángulo, elipse, rombo, flecha, línea, texto, notas adhesivas y borrador;
-     * colores y grosores de SAMI (siguen el tema), mover y redimensionar, zoom
-     * con la rueda (Ctrl) o los botones, deshacer y rehacer, duplicar, atajos de
-     * teclado, guardado automático (`storage-key`) y exportación a PNG, SVG y
-     * JSON. Con teclado: la letra de cada herramienta e Intro crea la forma en el
-     * centro; flechas mueven lo elegido.
+     * Pizarra para pensar y diagramar en equipo.
+     * - Herramientas: seleccionar, mano, lápiz, resaltador, puntero láser, borrador,
+     *   10 figuras (rectángulo, píldora, elipse, rombo, triángulo, hexágono,
+     *   paralelogramo, cilindro, estrella y globo), flecha, línea, texto, notas
+     *   adhesivas, marcos e imágenes (botón, pegar o soltar).
+     * - Conectores enganchados a las figuras: siguen a la figura al moverla; recorrido
+     *   recto, en ángulo o curvo; puntas en cada extremo; etiqueta con doble clic.
+     *   Los «+» alrededor de una figura crean otra conectada con un clic.
+     * - Estilo: 11 colores de trazo y de relleno (o uno propio), grosor, tipo de línea,
+     *   opacidad, esquinas, fuente, tamaño y alineación del texto.
+     * - Organizar: traer al frente o al fondo, alinear, repartir, agrupar y bloquear;
+     *   guías inteligentes y ajuste a la cuadrícula al mover; menú contextual.
+     * - Plantillas: diagrama de flujo, mapa mental, kanban, retrospectiva y FODA.
+     * - Navegación: zoom, ajustar a la vista o a la selección, minimapa y pantalla completa.
+     * - Deshacer y rehacer, copiar y pegar (también entre pizarras), guardado automático
+     *   (`storage-key`) y exportación a PNG, SVG o JSON (o copiar como imagen).
+     * - Teclado: la letra de cada herramienta; Intro inserta en el centro; Tab recorre
+     *   los elementos; flechas mueven; «?» muestra todos los atajos.
      */
     interface SamiWhiteboard {
         /**
@@ -7041,17 +7078,29 @@ export namespace Components {
          */
         "height": string;
         /**
+          * Inserta una plantilla en el centro de la vista.
+         */
+        "insertTemplate": (kind: WbTemplate) => Promise<void>;
+        /**
           * Nombre accesible.
          */
         "label"?: string;
         /**
-          * Solo ver (desplazar y acercar).
+          * Muestra el minimapa.
+         */
+        "minimap": boolean;
+        /**
+          * Solo ver (desplazar, acercar y puntero láser).
          */
         "readonly": boolean;
         /**
           * Sustituye el dibujo (se puede deshacer).
          */
         "setElements": (elements: WbElement[]) => Promise<void>;
+        /**
+          * Ajusta a la cuadrícula y a las guías al mover.
+         */
+        "snap": boolean;
         /**
           * Guarda y recupera el dibujo en `localStorage`.
          */
@@ -7061,9 +7110,9 @@ export namespace Components {
          */
         "value": string | WbElement[];
         /**
-          * Encaja todo el dibujo en la vista.
+          * Encaja todo el dibujo (o la selección) en la vista.
          */
-        "zoomToFit": (animate?: boolean) => Promise<void>;
+        "zoomToFit": (animate?: boolean, onlySelection?: boolean) => Promise<void>;
     }
 }
 export interface SamiAccordionItemCustomEvent<T> extends CustomEvent<T> {
@@ -7077,6 +7126,10 @@ export interface SamiAlertCustomEvent<T> extends CustomEvent<T> {
 export interface SamiAlertDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiAlertDialogElement;
+}
+export interface SamiAppShellCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiAppShellElement;
 }
 export interface SamiArrangeCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -7533,6 +7586,11 @@ declare global {
      * - < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;
      *   se cierra al elegir un enlace. Lo abre el botón de <sami-topbar>.
      * - Incluye "Saltar al contenido" como primer elemento enfocable.
+     * - `collapsed` (solo ≥ 1024px) reduce el rail a iconos (64px). Si el rail lleva una
+     *   barra `.sami-sidebar`, el shell le pone `.is-collapsed` y `collapsed` a sus
+     *   <sami-nav>. Un botón con `data-shell-collapse` dentro del rail lo alterna
+     *   (el shell actualiza su `aria-expanded`, su nombre y el icono panel-left-*).
+     *   Con `storage-key` recuerda la elección.
      */
     interface HTMLSamiAppShellElement extends Components.SamiAppShell, HTMLStencilElement {
     }
@@ -9268,13 +9326,24 @@ declare global {
         new (): HTMLSamiWeeklyHoursElement;
     };
     /**
-     * Pizarra para dibujar y organizar ideas: selección, mano, lápiz,
-     * rectángulo, elipse, rombo, flecha, línea, texto, notas adhesivas y borrador;
-     * colores y grosores de SAMI (siguen el tema), mover y redimensionar, zoom
-     * con la rueda (Ctrl) o los botones, deshacer y rehacer, duplicar, atajos de
-     * teclado, guardado automático (`storage-key`) y exportación a PNG, SVG y
-     * JSON. Con teclado: la letra de cada herramienta e Intro crea la forma en el
-     * centro; flechas mueven lo elegido.
+     * Pizarra para pensar y diagramar en equipo.
+     * - Herramientas: seleccionar, mano, lápiz, resaltador, puntero láser, borrador,
+     *   10 figuras (rectángulo, píldora, elipse, rombo, triángulo, hexágono,
+     *   paralelogramo, cilindro, estrella y globo), flecha, línea, texto, notas
+     *   adhesivas, marcos e imágenes (botón, pegar o soltar).
+     * - Conectores enganchados a las figuras: siguen a la figura al moverla; recorrido
+     *   recto, en ángulo o curvo; puntas en cada extremo; etiqueta con doble clic.
+     *   Los «+» alrededor de una figura crean otra conectada con un clic.
+     * - Estilo: 11 colores de trazo y de relleno (o uno propio), grosor, tipo de línea,
+     *   opacidad, esquinas, fuente, tamaño y alineación del texto.
+     * - Organizar: traer al frente o al fondo, alinear, repartir, agrupar y bloquear;
+     *   guías inteligentes y ajuste a la cuadrícula al mover; menú contextual.
+     * - Plantillas: diagrama de flujo, mapa mental, kanban, retrospectiva y FODA.
+     * - Navegación: zoom, ajustar a la vista o a la selección, minimapa y pantalla completa.
+     * - Deshacer y rehacer, copiar y pegar (también entre pizarras), guardado automático
+     *   (`storage-key`) y exportación a PNG, SVG o JSON (o copiar como imagen).
+     * - Teclado: la letra de cada herramienta; Intro inserta en el centro; Tab recorre
+     *   los elementos; flechas mueven; «?» muestra todos los atajos.
      */
     interface HTMLSamiWhiteboardElement extends Components.SamiWhiteboard, HTMLStencilElement {
     }
@@ -9657,12 +9726,29 @@ declare namespace LocalJSX {
      * - < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;
      *   se cierra al elegir un enlace. Lo abre el botón de <sami-topbar>.
      * - Incluye "Saltar al contenido" como primer elemento enfocable.
+     * - `collapsed` (solo ≥ 1024px) reduce el rail a iconos (64px). Si el rail lleva una
+     *   barra `.sami-sidebar`, el shell le pone `.is-collapsed` y `collapsed` a sus
+     *   <sami-nav>. Un botón con `data-shell-collapse` dentro del rail lo alterna
+     *   (el shell actualiza su `aria-expanded`, su nombre y el icono panel-left-*).
+     *   Con `storage-key` recuerda la elección.
      */
     interface SamiAppShell {
+        /**
+          * Rail contraído a iconos en escritorio.
+         */
+        "collapsed"?: boolean;
+        /**
+          * Al contraer o expandir el rail.
+         */
+        "onSamiCollapse"?: (event: SamiAppShellCustomEvent<{ collapsed: boolean }>) => void;
         /**
           * Aplica la textura de grano al rail (el único efecto de la página).
          */
         "railTexture"?: boolean;
+        /**
+          * Guarda en `localStorage` si el rail está contraído.
+         */
+        "storageKey"?: string;
     }
     /**
      * Área ordenable: cualquier componente o bloque que pongas dentro (tarjetas,
@@ -10360,6 +10446,10 @@ declare namespace LocalJSX {
           * Oculta el botón de pago (resumen de un pedido ya hecho).
          */
         "hideCheckout"?: boolean;
+        /**
+          * Oculta el resumen de importes (cuando la página lo muestra aparte, p. ej. en el pago).
+         */
+        "hideSummary"?: boolean;
         /**
           * Productos (array o JSON).
          */
@@ -14134,6 +14224,10 @@ declare namespace LocalJSX {
          */
         "merchant"?: string;
         /**
+          * Agotado: muestra este botón («Avísame») en lugar de la acción y emite `samiNotify`.
+         */
+        "notifyLabel"?: string;
+        /**
           * Precio anterior (tachado). Calcula el % de descuento.
          */
         "oldPrice"?: number;
@@ -14141,6 +14235,10 @@ declare namespace LocalJSX {
           * Al pulsar el botón (`action="button"`).
          */
         "onSamiAdd"?: (event: SamiProductCardCustomEvent<void>) => void;
+        /**
+          * Al pedir aviso de un producto agotado (`notify-label`).
+         */
+        "onSamiNotify"?: (event: SamiProductCardCustomEvent<void>) => void;
         /**
           * Al pulsar la tarjeta (con `openable`).
          */
@@ -16636,13 +16734,24 @@ declare namespace LocalJSX {
         "value"?: string | WeeklyHoursValue;
     }
     /**
-     * Pizarra para dibujar y organizar ideas: selección, mano, lápiz,
-     * rectángulo, elipse, rombo, flecha, línea, texto, notas adhesivas y borrador;
-     * colores y grosores de SAMI (siguen el tema), mover y redimensionar, zoom
-     * con la rueda (Ctrl) o los botones, deshacer y rehacer, duplicar, atajos de
-     * teclado, guardado automático (`storage-key`) y exportación a PNG, SVG y
-     * JSON. Con teclado: la letra de cada herramienta e Intro crea la forma en el
-     * centro; flechas mueven lo elegido.
+     * Pizarra para pensar y diagramar en equipo.
+     * - Herramientas: seleccionar, mano, lápiz, resaltador, puntero láser, borrador,
+     *   10 figuras (rectángulo, píldora, elipse, rombo, triángulo, hexágono,
+     *   paralelogramo, cilindro, estrella y globo), flecha, línea, texto, notas
+     *   adhesivas, marcos e imágenes (botón, pegar o soltar).
+     * - Conectores enganchados a las figuras: siguen a la figura al moverla; recorrido
+     *   recto, en ángulo o curvo; puntas en cada extremo; etiqueta con doble clic.
+     *   Los «+» alrededor de una figura crean otra conectada con un clic.
+     * - Estilo: 11 colores de trazo y de relleno (o uno propio), grosor, tipo de línea,
+     *   opacidad, esquinas, fuente, tamaño y alineación del texto.
+     * - Organizar: traer al frente o al fondo, alinear, repartir, agrupar y bloquear;
+     *   guías inteligentes y ajuste a la cuadrícula al mover; menú contextual.
+     * - Plantillas: diagrama de flujo, mapa mental, kanban, retrospectiva y FODA.
+     * - Navegación: zoom, ajustar a la vista o a la selección, minimapa y pantalla completa.
+     * - Deshacer y rehacer, copiar y pegar (también entre pizarras), guardado automático
+     *   (`storage-key`) y exportación a PNG, SVG o JSON (o copiar como imagen).
+     * - Teclado: la letra de cada herramienta; Intro inserta en el centro; Tab recorre
+     *   los elementos; flechas mueven; «?» muestra todos los atajos.
      */
     interface SamiWhiteboard {
         /**
@@ -16662,13 +16771,21 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * Muestra el minimapa.
+         */
+        "minimap"?: boolean;
+        /**
           * Al cambiar el dibujo.
          */
         "onSamiChange"?: (event: SamiWhiteboardCustomEvent<{ elements: WbElement[] }>) => void;
         /**
-          * Solo ver (desplazar y acercar).
+          * Solo ver (desplazar, acercar y puntero láser).
          */
         "readonly"?: boolean;
+        /**
+          * Ajusta a la cuadrícula y a las guías al mover.
+         */
+        "snap"?: boolean;
         /**
           * Guarda y recupera el dibujo en `localStorage`.
          */
@@ -16894,6 +17011,11 @@ declare module "@stencil/core" {
              * - < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;
              *   se cierra al elegir un enlace. Lo abre el botón de <sami-topbar>.
              * - Incluye "Saltar al contenido" como primer elemento enfocable.
+             * - `collapsed` (solo ≥ 1024px) reduce el rail a iconos (64px). Si el rail lleva una
+             *   barra `.sami-sidebar`, el shell le pone `.is-collapsed` y `collapsed` a sus
+             *   <sami-nav>. Un botón con `data-shell-collapse` dentro del rail lo alterna
+             *   (el shell actualiza su `aria-expanded`, su nombre y el icono panel-left-*).
+             *   Con `storage-key` recuerda la elección.
              */
             "sami-app-shell": LocalJSX.SamiAppShell & JSXBase.HTMLAttributes<HTMLSamiAppShellElement>;
             /**
@@ -17859,13 +17981,24 @@ declare module "@stencil/core" {
              */
             "sami-weekly-hours": LocalJSX.SamiWeeklyHours & JSXBase.HTMLAttributes<HTMLSamiWeeklyHoursElement>;
             /**
-             * Pizarra para dibujar y organizar ideas: selección, mano, lápiz,
-             * rectángulo, elipse, rombo, flecha, línea, texto, notas adhesivas y borrador;
-             * colores y grosores de SAMI (siguen el tema), mover y redimensionar, zoom
-             * con la rueda (Ctrl) o los botones, deshacer y rehacer, duplicar, atajos de
-             * teclado, guardado automático (`storage-key`) y exportación a PNG, SVG y
-             * JSON. Con teclado: la letra de cada herramienta e Intro crea la forma en el
-             * centro; flechas mueven lo elegido.
+             * Pizarra para pensar y diagramar en equipo.
+             * - Herramientas: seleccionar, mano, lápiz, resaltador, puntero láser, borrador,
+             *   10 figuras (rectángulo, píldora, elipse, rombo, triángulo, hexágono,
+             *   paralelogramo, cilindro, estrella y globo), flecha, línea, texto, notas
+             *   adhesivas, marcos e imágenes (botón, pegar o soltar).
+             * - Conectores enganchados a las figuras: siguen a la figura al moverla; recorrido
+             *   recto, en ángulo o curvo; puntas en cada extremo; etiqueta con doble clic.
+             *   Los «+» alrededor de una figura crean otra conectada con un clic.
+             * - Estilo: 11 colores de trazo y de relleno (o uno propio), grosor, tipo de línea,
+             *   opacidad, esquinas, fuente, tamaño y alineación del texto.
+             * - Organizar: traer al frente o al fondo, alinear, repartir, agrupar y bloquear;
+             *   guías inteligentes y ajuste a la cuadrícula al mover; menú contextual.
+             * - Plantillas: diagrama de flujo, mapa mental, kanban, retrospectiva y FODA.
+             * - Navegación: zoom, ajustar a la vista o a la selección, minimapa y pantalla completa.
+             * - Deshacer y rehacer, copiar y pegar (también entre pizarras), guardado automático
+             *   (`storage-key`) y exportación a PNG, SVG o JSON (o copiar como imagen).
+             * - Teclado: la letra de cada herramienta; Intro inserta en el centro; Tab recorre
+             *   los elementos; flechas mueven; «?» muestra todos los atajos.
              */
             "sami-whiteboard": LocalJSX.SamiWhiteboard & JSXBase.HTMLAttributes<HTMLSamiWhiteboardElement>;
         }

@@ -18,6 +18,9 @@ sami-cookie-consent {
   .sami-shell sami-cookie-consent {
     left: var(--sami-rail-width, 0px);
   }
+  .sami-shell.is-collapsed sami-cookie-consent {
+    left: var(--sami-rail-collapsed, 64px);
+  }
 }
 
 sami-cookie-consent[variant='card'] {

@@ -75,6 +75,12 @@ sami-price-breakdown {
     margin: 0;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+
+    &.is-text {
+      color: var(--sami-muted);
+      white-space: normal;
+      text-align: right;
+    }
   }
 
   &.is-discount dd,

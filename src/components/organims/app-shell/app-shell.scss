@@ -14,6 +14,15 @@ html.sami-shell-locked {
   min-height: 100dvh;
   background: var(--sami-bg);
   color: var(--sami-ink);
+  transition: grid-template-columns var(--sami-duration-2) var(--sami-ease-out);
+
+  &.is-collapsed {
+    grid-template-columns: var(--sami-rail-collapsed, 64px) minmax(0, 1fr);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 .sami-shell__skip {
@@ -34,6 +43,18 @@ html.sami-shell-locked {
     outline: 2px solid var(--sami-accent-ink);
     outline-offset: -4px;
   }
+}
+
+/* Con una barra .sami-sidebar dentro, el rail le cede todo el alto y el relleno */
+.sami-shell__rail.has-sidebar .sami-shell__rail-inner {
+  padding: 0;
+  overflow: hidden;
+}
+
+.sami-shell__rail .sami-sidebar {
+  width: 100%;
+  height: 100%;
+  background: transparent;
 }
 
 /* Rail: segunda capa del shell en el tono profundo de la marca, con grano fino */
@@ -95,8 +116,14 @@ html.sami-shell-locked {
 }
 
 @media (max-width: 1023.98px) {
-  .sami-shell {
+  .sami-shell,
+  .sami-shell.is-collapsed {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* En el panel móvil no se contrae: el botón sobra */
+  .sami-shell__rail [data-shell-collapse] {
+    display: none;
   }
 
   .sami-shell__rail {

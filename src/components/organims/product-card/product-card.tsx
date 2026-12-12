@@ -84,6 +84,9 @@ export class ProductCard {
   /** Agotado: atenúa la tarjeta y desactiva la acción. */
   @Prop({ reflect: true }) soldOut: boolean = false;
 
+  /** Agotado: muestra este botón («Avísame») en lugar de la acción y emite `samiNotify`. */
+  @Prop() notifyLabel?: string;
+
   /** Enlace al detalle. */
   @Prop() href?: string;
 
@@ -98,6 +101,9 @@ export class ProductCard {
 
   /** Al pulsar la tarjeta (con `openable`). */
   @Event() samiOpen: EventEmitter<void>;
+
+  /** Al pedir aviso de un producto agotado (`notify-label`). */
+  @Event() samiNotify: EventEmitter<void>;
 
   @State() now = Date.now();
   private timer?: number;
@@ -219,7 +225,11 @@ export class ProductCard {
                   </p>
                 ) : null}
               </div>
-              {this.action === 'stepper' ? (
+              {this.soldOut && this.notifyLabel && this.action !== 'none' ? (
+                <sami-button class="sami-pcard__action" size="sm" variant="secondary" icon="bell" onClick={() => this.samiNotify.emit()}>
+                  {this.notifyLabel}
+                </sami-button>
+              ) : this.action === 'stepper' ? (
                 <sami-quantity-stepper
                   class="sami-pcard__action"
                   size="sm"

@@ -14,6 +14,8 @@ export interface PriceLine {
   icon?: string;
   /** Línea informativa que no suma al total. */
   info?: boolean;
+  /** Texto en lugar del importe («Gratis», «Se calcula después»). */
+  value?: string;
 }
 
 /**
@@ -88,7 +90,7 @@ export class PriceBreakdown {
                     {l.hint ? <span class="sami-pbd__hint">{l.hint}</span> : null}
                   </span>
                 </dt>
-                <dd>{this.money(Number(l.amount) || 0)}</dd>
+                <dd class={{ 'is-text': !!l.value }}>{l.value || this.money(Number(l.amount) || 0)}</dd>
               </div>
             ))}
           </dl>

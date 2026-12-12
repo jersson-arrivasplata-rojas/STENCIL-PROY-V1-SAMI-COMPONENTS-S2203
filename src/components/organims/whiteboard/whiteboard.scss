@@ -41,8 +41,14 @@ sami-whiteboard {
   background: var(--sami-line);
 }
 
-.sami-wb__toolbar sami-popover {
-  margin-left: auto;
+.sami-wb__spacer {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.sami-wb__btn-text {
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
 }
 
 .sami-wb__btn {
@@ -73,6 +79,55 @@ sami-whiteboard {
   &:disabled {
     opacity: 0.35;
     cursor: default;
+  }
+  &.is-narrow {
+    width: 20px;
+    margin-left: -2px;
+  }
+  &.is-wide {
+    display: inline-flex;
+    gap: var(--sami-space-2);
+    width: auto;
+    padding: 0 var(--sami-space-3) 0 var(--sami-space-2);
+  }
+}
+
+/* Selector de figuras */
+.sami-wb__shapes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  padding: var(--sami-space-1);
+}
+
+.sami-wb__shape {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  min-height: 36px;
+  padding: 0 var(--sami-space-2);
+  border: 0;
+  border-radius: var(--sami-radius-md);
+  background: transparent;
+  color: var(--sami-ink);
+  font: inherit;
+  font-size: var(--sami-text-sm);
+  text-align: left;
+  cursor: pointer;
+
+  svg {
+    flex: none;
+  }
+  &:hover {
+    background: var(--sami-surface-2);
+  }
+  &[aria-pressed='true'] {
+    background: var(--sami-accent-soft);
+    color: var(--sami-accent-text);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: -2px;
   }
 }
 
@@ -114,14 +169,100 @@ sami-whiteboard {
   pointer-events: none;
 }
 
+.sami-wb__sel.is-locked {
+  stroke: var(--sami-muted);
+}
+
+.sami-wb__selbox {
+  fill: none;
+  stroke: var(--sami-accent);
+  pointer-events: none;
+}
+
 .sami-wb__handle {
   fill: var(--sami-surface);
   stroke: var(--sami-accent);
   cursor: move;
 
+  &.is-nw,
   &.is-se {
     cursor: nwse-resize;
   }
+  &.is-ne,
+  &.is-sw {
+    cursor: nesw-resize;
+  }
+  &.is-n,
+  &.is-s {
+    cursor: ns-resize;
+  }
+  &.is-e,
+  &.is-w {
+    cursor: ew-resize;
+  }
+  &.is-bound {
+    fill: var(--sami-accent);
+  }
+}
+
+/* «+» alrededor de la figura elegida */
+.sami-wb__link {
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.12s;
+
+  circle {
+    fill: var(--sami-surface);
+    stroke: var(--sami-accent);
+  }
+  path {
+    stroke: var(--sami-accent);
+    stroke-linecap: round;
+  }
+  &:hover {
+    opacity: 1;
+
+    circle {
+      fill: var(--sami-accent);
+    }
+    path {
+      stroke: var(--sami-accent-contrast, #fff);
+    }
+  }
+}
+
+.sami-wb__hint {
+  fill: var(--sami-accent-soft);
+  fill-opacity: 0.35;
+  stroke: var(--sami-accent);
+  pointer-events: none;
+}
+
+.sami-wb__guide {
+  stroke: var(--sami-series-5, var(--sami-danger));
+  stroke-dasharray: 4 3;
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.sami-wb__laser {
+  fill: none;
+  stroke: var(--sami-danger-solid, var(--sami-danger));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.sami-wb__laser-dot {
+  fill: var(--sami-danger-solid, var(--sami-danger));
+  pointer-events: none;
+}
+
+.sami-wb__frame-title {
+  font-family: var(--sami-font);
+  font-weight: 600;
+  cursor: move;
 }
 
 .sami-wb__marquee {
@@ -157,13 +298,48 @@ sami-whiteboard {
   position: absolute;
   top: 50%;
   left: 50%;
-  max-width: 80%;
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sami-space-3);
+  width: min(560px, 86%);
   color: var(--sami-muted);
   font-size: var(--sami-text-sm);
   text-align: center;
   pointer-events: none;
   transform: translate(-50%, -50%);
+
+  p {
+    margin: 0;
+  }
+}
+
+.sami-wb__empty-tpls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sami-space-2);
+  pointer-events: auto;
+}
+
+.sami-wb__stage.is-dropping {
+  box-shadow: inset 0 0 0 3px var(--sami-accent);
+}
+
+.sami-wb__drop {
+  position: absolute;
+  top: var(--sami-space-3);
+  left: 50%;
+  z-index: 4;
+  margin: 0;
+  padding: var(--sami-space-2) var(--sami-space-4);
+  border-radius: 999px;
+  background: var(--sami-accent);
+  color: var(--sami-accent-contrast, #fff);
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+  pointer-events: none;
+  transform: translateX(-50%);
 }
 
 /* ------------------------------------------------------------ panel estilo */
@@ -176,8 +352,10 @@ sami-whiteboard {
   display: flex;
   flex-direction: column;
   gap: var(--sami-space-3);
+  width: 212px;
   max-height: calc(100% - 24px);
   overflow: auto;
+  overscroll-behavior: contain;
   padding: var(--sami-space-3);
   border: 1px solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
@@ -208,7 +386,31 @@ sami-whiteboard {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  max-width: 172px;
+  max-width: 188px;
+}
+
+.sami-wb__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+
+  .sami-wb__btn {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.sami-wb__val {
+  float: right;
+  color: var(--sami-ink-2);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.sami-wb__range {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--sami-accent);
 }
 
 .sami-wb__swatch {
@@ -220,6 +422,26 @@ sami-whiteboard {
   border-radius: 6px;
   cursor: pointer;
 
+  &.is-custom {
+    overflow: hidden;
+    background: conic-gradient(from 90deg, #e5484d, #f5a524, #30a46c, #0ea5b7, #2f6bea, #8e4ec6, #e5484d);
+
+    input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+    &.is-on {
+      box-shadow: 0 0 0 2px var(--sami-surface), 0 0 0 4px var(--sami-accent);
+    }
+    &:focus-within {
+      outline: 2px solid var(--sami-focus, var(--sami-accent));
+      outline-offset: 3px;
+    }
+  }
   &.is-none {
     background: linear-gradient(135deg, transparent 45%, var(--sami-danger) 45% 55%, transparent 55%), var(--sami-surface);
   }
@@ -247,11 +469,38 @@ sami-whiteboard {
   font-weight: 700;
   cursor: pointer;
 
-  span {
+  .sami-wb__line {
     display: block;
     width: 18px;
     border-radius: 4px;
     background: var(--sami-ink);
+
+    &.is-solid,
+    &.is-dashed,
+    &.is-dotted {
+      height: 0;
+      border-top: 2px solid var(--sami-ink);
+      border-radius: 0;
+      background: none;
+    }
+    &.is-dashed {
+      border-top-style: dashed;
+    }
+    &.is-dotted {
+      border-top-style: dotted;
+    }
+  }
+  .sami-wb__corner {
+    display: block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-right: 0;
+    border-bottom: 0;
+
+    &.is-round {
+      border-top-left-radius: 8px;
+    }
   }
   &[aria-checked='true'] {
     border-color: var(--sami-accent);
@@ -261,6 +510,146 @@ sami-whiteboard {
   &:focus-visible {
     outline: 2px solid var(--sami-focus, var(--sami-accent));
     outline-offset: 1px;
+  }
+}
+
+/* ------------------------------------------------------- menú contextual */
+
+.sami-wb__ctx {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+  max-height: calc(100% - 16px);
+  overflow: auto;
+  padding: var(--sami-space-1);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-3, var(--sami-shadow-2));
+}
+
+.sami-wb__ctx-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  min-height: 34px;
+  padding: 0 var(--sami-space-2);
+  border: 0;
+  border-radius: var(--sami-radius-md);
+  background: transparent;
+  color: var(--sami-ink);
+  font: inherit;
+  font-size: var(--sami-text-sm);
+  text-align: left;
+  cursor: pointer;
+
+  span {
+    flex: 1;
+  }
+  kbd {
+    color: var(--sami-muted);
+    font-family: inherit;
+    font-size: var(--sami-text-xs);
+  }
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background: var(--sami-surface-2);
+    outline: none;
+  }
+  &:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--sami-focus, var(--sami-accent));
+  }
+  &.is-danger {
+    color: var(--sami-danger-text, var(--sami-danger));
+  }
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+.sami-wb__ctx-sep {
+  height: 1px;
+  margin: var(--sami-space-1) 0;
+  background: var(--sami-line);
+}
+
+/* --------------------------------------------------------------- minimapa */
+
+.sami-wb__map {
+  position: absolute;
+  right: var(--sami-space-3);
+  bottom: 60px;
+  z-index: 2;
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-1);
+  cursor: pointer;
+  touch-action: none;
+}
+
+.sami-wb__map-el {
+  fill: var(--sami-line-strong);
+
+  &.is-frame {
+    fill: var(--sami-surface-2);
+    stroke: var(--sami-line-strong);
+    stroke-width: 0.5;
+  }
+}
+
+.sami-wb__map-vp {
+  fill: var(--sami-accent-soft);
+  fill-opacity: 0.35;
+  stroke: var(--sami-accent);
+  stroke-width: 1.5;
+}
+
+/* ------------------------------------------------------------ atajos */
+
+.sami-wb__keylist {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sami-space-2) var(--sami-space-4);
+  margin: 0;
+  font-size: var(--sami-text-sm);
+
+  dt {
+    color: var(--sami-ink);
+  }
+  dd {
+    margin: 0;
+    color: var(--sami-ink-2);
+    font-family: var(--sami-font-mono, ui-monospace, monospace);
+    font-size: var(--sami-text-xs);
+    text-align: right;
+  }
+}
+
+/* --------------------------------------------------- pantalla completa */
+
+sami-whiteboard.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--sami-z-modal, 80);
+  background: var(--sami-surface);
+}
+
+sami-whiteboard:fullscreen {
+  background: var(--sami-surface);
+}
+
+.sami-wb.is-fullscreen {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+
+  .sami-wb__stage {
+    flex: 1;
+    height: auto;
   }
 }
 
@@ -309,17 +698,25 @@ sami-whiteboard {
 }
 
 @media (max-width: 600px) {
+  .sami-wb__btn-text {
+    display: none;
+  }
+  .sami-wb__btn.is-wide {
+    width: 36px;
+    padding: 0;
+  }
   .sami-wb__panel {
     top: auto;
+    right: var(--sami-space-2);
     bottom: 56px;
+    left: var(--sami-space-2);
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: auto;
+    max-height: 45%;
   }
   .sami-wb__swatches,
   .sami-wb__opts {
     max-width: none;
-  }
-  .sami-wb__panel {
-    flex-direction: row;
-    flex-wrap: wrap;
-    right: var(--sami-space-3);
   }
 }

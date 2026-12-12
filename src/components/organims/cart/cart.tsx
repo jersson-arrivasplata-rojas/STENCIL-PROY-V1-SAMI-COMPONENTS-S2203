@@ -83,6 +83,9 @@ export class Cart {
   /** Oculta el botón de pago (resumen de un pedido ya hecho). */
   @Prop() hideCheckout: boolean = false;
 
+  /** Oculta el resumen de importes (cuando la página lo muestra aparte, p. ej. en el pago). */
+  @Prop() hideSummary: boolean = false;
+
   /** Permite cambiar cantidades y quitar productos. */
   @Prop() editable: boolean = true;
 
@@ -219,6 +222,7 @@ export class Cart {
             <sami-promo-code class="sami-cart__promo" collapsed validate={this.promoValidate}></sami-promo-code>
           ) : null}
 
+          {this.hideSummary ? null : (
           <dl class="sami-cart__sum">
             <div>
               <dt>{t('subtotal')}</dt>
@@ -247,6 +251,7 @@ export class Cart {
               <dd>{this.money(tt.total)}</dd>
             </div>
           </dl>
+          )}
 
           {tt.missingForMin > 0 && !this.hideCheckout ? (
             <p class="sami-cart__min" role="status">
