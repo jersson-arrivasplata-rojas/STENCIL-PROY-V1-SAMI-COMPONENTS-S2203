@@ -15,7 +15,7 @@ sami-segmented {
   padding: 3px;
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface-2);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   max-width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
@@ -31,12 +31,12 @@ sami-segmented {
   .sami-seg__btn {
     padding: 0 10px;
     font-size: var(--sami-text-xs);
-    border-radius: 4px;
+    border-radius: var(--sami-radius-xs);
   }
   .sami-seg__indicator {
     top: 2px;
     bottom: 2px;
-    border-radius: 4px;
+    border-radius: var(--sami-radius-xs);
   }
 }
 

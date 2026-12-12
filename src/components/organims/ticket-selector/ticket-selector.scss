@@ -33,7 +33,7 @@ sami-ticket-selector {
   align-items: center;
   gap: var(--sami-space-3);
   padding: var(--sami-space-3) var(--sami-space-4);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-left: 4px solid var(--sami-line-strong);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
@@ -90,7 +90,7 @@ sami-ticket-selector {
 .sami-tsel__state {
   flex: none;
   padding: 2px 10px;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-ink);
   color: var(--sami-surface);
   font-size: var(--sami-text-xs);
@@ -121,7 +121,7 @@ sami-ticket-selector {
   justify-content: space-between;
   gap: var(--sami-space-3);
   padding-top: var(--sami-space-3);
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
 }
 
 .sami-tsel__sum {

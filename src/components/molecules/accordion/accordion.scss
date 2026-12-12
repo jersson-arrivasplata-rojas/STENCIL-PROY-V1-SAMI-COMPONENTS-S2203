@@ -3,12 +3,12 @@ sami-accordion {
 }
 
 .sami-accordion {
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
 }
 
 .sami-accordion--bordered {
   padding: 0 var(--sami-space-4);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   background: var(--sami-surface);
 }

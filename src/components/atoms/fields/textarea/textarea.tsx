@@ -1,6 +1,7 @@
-import { Component, Event, EventEmitter, h, Host, Method, Prop } from '@stencil/core';
+import { Component, Event, EventEmitter, Host, Method, Prop, State, h } from '@stencil/core';
 import { uniqueId } from '../../../../utils/format';
 import { t } from '../../../../utils/i18n';
+import { patternError } from '../../../../utils/pattern';
 
 /**
  * Área de texto con etiqueta, ayuda, error y contador opcional de caracteres.
@@ -59,6 +60,32 @@ export class Textarea {
   /** Se emite al confirmar el cambio (blur). */
   @Event() samiChange: EventEmitter<string>;
 
+  /** Patrón de validación (expresión regular sin `/`; debe cubrir todo el valor). */
+  @Prop() pattern?: string;
+
+  /** Mensaje si el valor no cumple `pattern`. Por defecto: «El formato no es válido». */
+  @Prop() patternMessage?: string;
+
+  /** Error de formato calculado con `pattern` (se muestra si no hay `error`). */
+  @State() patternError?: string;
+
+  /** Tras el primer cambio o salida del campo se valida mientras se escribe. */
+  private touched = false;
+
+  private validate(): boolean {
+    this.patternError = patternError(this.value, this.pattern, this.patternMessage);
+    return !this.patternError;
+  }
+
+  /** Valida el formato ahora y muestra el error si lo hay. Devuelve si es válido. */
+  @Method()
+  async checkValidity(): Promise<boolean> {
+    this.touched = true;
+    const ok = this.validate();
+    const el = this.el as any;
+    return ok && (!el || !el.checkValidity || el.checkValidity());
+  }
+
   private inputId = uniqueId('sami-ta');
   private el?: HTMLTextAreaElement;
 
@@ -89,15 +116,16 @@ export class Textarea {
   }
 
   render() {
+    const err = this.error || this.patternError;
     const hintId = `${this.inputId}-hint`;
     const errId = `${this.inputId}-err`;
     const countId = `${this.inputId}-count`;
-    const describedBy = [this.error ? errId : null, this.hint ? hintId : null, this.maxlength ? countId : null].filter(Boolean).join(' ') || undefined;
+    const describedBy = [err ? errId : null, this.hint ? hintId : null, this.maxlength ? countId : null].filter(Boolean).join(' ') || undefined;
     const len = (this.value || '').length;
     const near = this.maxlength && len >= this.maxlength * 0.9;
     return (
       <Host>
-        <div class={{ 'sami-field': true, 'sami-field--invalid': !!this.error, 'sami-field--disabled': this.disabled }}>
+        <div class={{ 'sami-field': true, 'sami-field--invalid': !!err, 'sami-field--disabled': this.disabled }}>
           {this.label ? (
             <label class={{ 'sami-field__label': true, 'sami-visually-hidden': this.hideLabel }} htmlFor={this.inputId}>
               {this.label}
@@ -116,23 +144,26 @@ export class Textarea {
               required={this.required}
               disabled={this.disabled}
               readOnly={this.readonly}
-              aria-invalid={this.error ? 'true' : undefined}
+              aria-invalid={err ? 'true' : undefined}
               aria-describedby={describedBy}
               value={this.value}
               onInput={(ev: Event) => {
                 this.value = (ev.target as HTMLTextAreaElement).value;
                 this.samiInput.emit(this.value);
+                if (this.touched) this.validate();
               }}
               onChange={(ev: Event) => {
                 this.value = (ev.target as HTMLTextAreaElement).value;
                 this.samiChange.emit(this.value);
+                this.touched = true;
+                this.validate();
               }}
             ></textarea>
           </div>
-          {this.error ? (
+          {err ? (
             <p class="sami-field__error" id={errId}>
               <sami-icon name="alert-triangle" size={14}></sami-icon>
-              <span>{this.error}</span>
+              <span>{err}</span>
             </p>
           ) : null}
           {this.hint || this.maxlength ? (

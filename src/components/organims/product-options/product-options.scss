@@ -34,7 +34,7 @@ sami-product-options {
 .sami-popt__req {
   flex: none;
   padding: 1px 8px;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-ink);
   color: var(--sami-surface);
   font-size: var(--sami-text-xs);
@@ -57,7 +57,7 @@ sami-product-options {
 
 .sami-popt__group.is-error .sami-popt__req {
   background: var(--sami-danger-solid);
-  color: #fff;
+  color: var(--sami-on-solid);
 }
 
 .sami-popt__rule {
@@ -74,7 +74,7 @@ sami-product-options {
   margin: 0;
   padding: 0;
   list-style: none;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
 }
 
@@ -91,7 +91,7 @@ sami-product-options {
   padding: var(--sami-space-2) var(--sami-space-3);
 
   & + & {
-    border-top: 1px solid var(--sami-line);
+    border-top: var(--sami-border-width) solid var(--sami-line);
   }
   &.is-on {
     background: var(--sami-accent-soft);

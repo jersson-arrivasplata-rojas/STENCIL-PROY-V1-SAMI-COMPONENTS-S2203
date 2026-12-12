@@ -44,6 +44,7 @@ import { FacetOption } from "./components/molecules/facet/facet";
 import { FactItem } from "./components/molecules/facts/facts";
 import { ConvertResult, TargetFormat } from "./utils/convert";
 import { GuestRow, GuestValue } from "./components/molecules/guest-picker/guest-picker";
+import { HeroStat } from "./components/organims/hero/hero";
 import { CropArea } from "./components/organims/image-cropper/image-cropper";
 import { ZoomImage } from "./components/organims/image-zoom/image-zoom";
 import { InvoiceItem, InvoiceParty, InvoiceTotals } from "./components/organims/invoice/invoice";
@@ -63,6 +64,7 @@ import { Courier, TrackerStep } from "./components/organims/order-tracker/order-
 import { PaymentCardBrand } from "./components/molecules/payment-card/payment-card";
 import { PriceLine } from "./components/molecules/price-breakdown/price-breakdown";
 import { PricingPlan } from "./components/organims/pricing/pricing";
+import { ProcessStep } from "./components/organims/process/process";
 import { Fulfilment } from "./components/organims/product-card/product-card";
 import { ProductOptionGroup, ProductOptionsDetail, ProductOptionsValue } from "./components/organims/product-options/product-options";
 import { PromoResult as PromoResult1 } from "./components/molecules/promo-code/promo-code";
@@ -79,6 +81,7 @@ import { SeatInfo, SeatRow, SeatZone } from "./components/organims/seat-map/seat
 import { SegmentedOption } from "./components/molecules/segmented/segmented";
 import { SelectOption } from "./components/atoms/fields/select/select";
 import { ShareNetwork } from "./utils/links";
+import { FooterColumn, FooterLink } from "./components/organims/site-footer/site-footer";
 import { SortableChange, SortableItem } from "./components/molecules/sortable/sortable";
 import { StepItem } from "./components/molecules/stepper/stepper";
 import { TabItem } from "./components/molecules/tabs-nav/tabs-nav";
@@ -91,6 +94,7 @@ import { TreeItem } from "./components/molecules/tree/tree";
 import { WeeklyHoursValue } from "./components/atoms/fields/weekly-hours/weekly-hours";
 import { WbElement } from "./components/organims/whiteboard/whiteboard";
 import { WbTemplate } from "./utils/whiteboard";
+import { WizardStepChange, WizardSubmit } from "./components/organims/wizard/wizard";
 export namespace Components {
     /**
      * Agrupa varias <sami-accordion-item>. Sin `multiple`, abrir una sección
@@ -1488,6 +1492,14 @@ export namespace Components {
          */
         "options": string | ChipsOption[];
         /**
+          * Patrón que debe cumplir cada valor (expresión regular sin `/`), p. ej. `[A-Z]{3}-[0-9]{3}`.
+         */
+        "pattern"?: string;
+        /**
+          * Mensaje si un valor no cumple `pattern`. `{v}` es el valor.
+         */
+        "patternMessage"?: string;
+        /**
           * Placeholder.
          */
         "placeholder"?: string;
@@ -2298,9 +2310,9 @@ export namespace Components {
          */
         "emptyDescription"?: string;
         /**
-          * Titular del estado vacío sin búsqueda.
+          * Titular del estado vacío sin búsqueda (por defecto, «Aún no hay datos» en el idioma de la página).
          */
-        "emptyHeading": string;
+        "emptyHeading"?: string;
         /**
           * Columnas visibles y filas tal como se ven (con la búsqueda y el orden aplicados), para exportarlas o imprimirlas. Lo usa `sami-export-button`.
          */
@@ -2858,6 +2870,57 @@ export namespace Components {
         "size": 'sm' | 'md' | 'lg';
     }
     /**
+     * Tarjeta de servicio, característica o sector: número de orden («01»),
+     * icono o imagen, título, descripción, viñetas, insignia y un enlace.
+     * Con `href`, toda la tarjeta es clicable (un solo enlace, en el título).
+     */
+    interface SamiFeatureCard {
+        /**
+          * Insignia junto al título («Nuevo», «Popular»).
+         */
+        "badge"?: string;
+        /**
+          * Descripción corta.
+         */
+        "description"?: string;
+        /**
+          * Título.
+         */
+        "heading": string;
+        /**
+          * Destino: convierte la tarjeta en enlace.
+         */
+        "href"?: string;
+        /**
+          * Icono (nombre de sami-icon).
+         */
+        "icon"?: string;
+        /**
+          * Imagen superior (URL); decorativa.
+         */
+        "image"?: string;
+        /**
+          * Viñetas: array o JSON `["Planos", "Montaje"]`.
+         */
+        "items": string | string[];
+        /**
+          * Nivel del título.
+         */
+        "level": 2 | 3 | 4;
+        /**
+          * Texto del enlace visible al pie (por defecto «Ver más»).
+         */
+        "linkLabel"?: string;
+        /**
+          * Número de orden visible («01», «02»…).
+         */
+        "number"?: string;
+        /**
+          * Aspecto.
+         */
+        "variant": 'outline' | 'filled' | 'plain';
+    }
+    /**
      * Conversor de archivos en el navegador: PDF a imagen, imágenes a PDF (una o
      * todas en un solo PDF), Word a PDF/HTML/Markdown/TXT, Excel a CSV/JSON/PDF/Word,
      * CSV y JSON a Excel/PDF/Word, Markdown/HTML/TXT a PDF y Word.
@@ -3115,6 +3178,46 @@ export namespace Components {
           * Posición CSS: `fixed`, `absolute`, `relative` o `sticky`.
          */
         "position"?: string;
+    }
+    /**
+     * Portada de un sitio o de una página de servicio: antetítulo, título (h1),
+     * descripción, acciones, cifras y una imagen. Tres disposiciones: `split`
+     * (texto e imagen lado a lado), `cover` (imagen de fondo con velo) y `center`.
+     * Colores y medidas en tokens: --sami-hero-overlay, --sami-hero-min-height.
+     */
+    interface SamiHero {
+        /**
+          * Texto de apoyo.
+         */
+        "description"?: string;
+        /**
+          * Antetítulo («Consultoría», «Ingeniería industrial»).
+         */
+        "eyebrow"?: string;
+        /**
+          * Título principal.
+         */
+        "heading": string;
+        /**
+          * Imagen (URL): lateral en `split`, de fondo en `cover`.
+         */
+        "image"?: string;
+        /**
+          * Texto alternativo de la imagen en `split` (en `cover` es decorativa).
+         */
+        "imageAlt": string;
+        /**
+          * Disposición.
+         */
+        "layout": 'split' | 'cover' | 'center';
+        /**
+          * Nivel del título: 1 en la portada, 2 si va dentro de una página.
+         */
+        "level": 1 | 2;
+        /**
+          * Cifras bajo las acciones: array o JSON `[{ "value": "+120", "label": "Proyectos" }]`.
+         */
+        "stats": string | HeroStat[];
     }
     interface SamiHyperlink {
         /**
@@ -4503,6 +4606,10 @@ export namespace Components {
          */
         "name"?: string;
         /**
+          * Caracteres permitidos en cada casilla (patrón de UN carácter), p. ej. `[0-9A-F]`. Sustituye al filtro de `type`.
+         */
+        "pattern"?: string;
+        /**
           * Enfoca la primera casilla vacía.
          */
         "setFocus": () => Promise<void>;
@@ -4591,6 +4698,10 @@ export namespace Components {
          */
         "autocomplete": 'new-password' | 'current-password';
         /**
+          * Valida el formato ahora y muestra el error si lo hay. Devuelve si es válido.
+         */
+        "checkValidity": () => Promise<boolean>;
+        /**
           * Desactiva el campo y el botón mostrar.
          */
         "disabled": boolean;
@@ -4626,6 +4737,14 @@ export namespace Components {
           * Nombre del campo en el formulario.
          */
         "name"?: string;
+        /**
+          * Patrón de validación (expresión regular sin `/`; debe cubrir todo el valor).
+         */
+        "pattern"?: string;
+        /**
+          * Mensaje si el valor no cumple `pattern`. Por defecto: «El formato no es válido».
+         */
+        "patternMessage"?: string;
         /**
           * Texto de ejemplo dentro del campo.
          */
@@ -4753,6 +4872,57 @@ export namespace Components {
         "width": string;
     }
     /**
+     * Tarjeta de artículo, noticia o entrada de blog: imagen, categoría, fecha
+     * (formateada con Intl en el idioma de la página), tiempo de lectura, extracto,
+     * etiquetas y autor. Un único enlace (en el título) cubre toda la tarjeta.
+     */
+    interface SamiPostCard {
+        /**
+          * Autor.
+         */
+        "author"?: string;
+        /**
+          * Categoría o sección («Arquitectura», «Derecho de familia»).
+         */
+        "category"?: string;
+        /**
+          * Fecha de publicación (ISO `2026-03-14`).
+         */
+        "date"?: string;
+        /**
+          * Extracto (2–3 líneas; se recorta con puntos suspensivos).
+         */
+        "excerpt"?: string;
+        /**
+          * Título del artículo.
+         */
+        "heading": string;
+        /**
+          * Destino del artículo.
+         */
+        "href"?: string;
+        /**
+          * Imagen de portada (URL); decorativa.
+         */
+        "image"?: string;
+        /**
+          * `vertical` (rejilla) u `horizontal` (lista).
+         */
+        "layout": 'vertical' | 'horizontal';
+        /**
+          * Nivel del título.
+         */
+        "level": 2 | 3 | 4;
+        /**
+          * Minutos de lectura.
+         */
+        "readTime"?: number;
+        /**
+          * Etiquetas: array o JSON `["Stencil", "Accesibilidad"]`.
+         */
+        "tags": string | string[];
+    }
+    /**
      * Marco de vista previa: muestra una pantalla como se vería en un navegador
      * de escritorio o en un móvil. Lo de dentro se adapta al ancho del marco
      * (container queries), así que sirve para enseñar diseños responsive.
@@ -4842,6 +5012,32 @@ export namespace Components {
           * Muestra el selector mensual/anual (por defecto, si algún plan tiene los dos precios).
          */
         "showToggle"?: boolean;
+    }
+    /**
+     * Proceso de trabajo o trayectoria. `steps`: pasos numerados en rejilla
+     * («1. Diagnóstico · 2. Propuesta · 3. Ejecución»). `timeline`: línea vertical
+     * con fechas (experiencia profesional, historia de la empresa, hitos).
+     * Es una lista ordenada: los lectores de pantalla anuncian «paso n de N».
+     * Para el progreso de un formulario usa sami-stepper; para actividad
+     * con fechas relativas, sami-timeline.
+     */
+    interface SamiProcess {
+        /**
+          * Pasos: array o JSON `[{ "title": "Diagnóstico", "description": "…", "meta": "Semana 1" }]`.
+         */
+        "items": string | ProcessStep[];
+        /**
+          * Nombre accesible de la lista.
+         */
+        "label"?: string;
+        /**
+          * Nivel de los títulos de cada paso.
+         */
+        "level": 3 | 4;
+        /**
+          * Disposición.
+         */
+        "variant": 'steps' | 'timeline';
     }
     /**
      * Tarjeta de producto para menús, tiendas y ofertas: foto, nombre,
@@ -5091,6 +5287,14 @@ export namespace Components {
          */
         "message"?: string;
         /**
+          * Formato del código (expresión regular sin `/`), p. ej. `[A-Z0-9]{6,12}`. Se comprueba antes de `validate`.
+         */
+        "pattern"?: string;
+        /**
+          * Mensaje si el código no cumple `pattern`.
+         */
+        "patternMessage"?: string;
+        /**
           * Texto de ejemplo.
          */
         "placeholder"?: string;
@@ -5285,6 +5489,10 @@ export namespace Components {
           * Valor seleccionado.
          */
         "value": string;
+        /**
+          * Aspecto: radios clásicos o tarjetas seleccionables (planes, paquetes, tipos de servicio).
+         */
+        "variant": 'default' | 'cards';
     }
     /**
      * Deslizador sobre <input type="range"> nativo (teclado, táctil y lectores de
@@ -5900,6 +6108,33 @@ export namespace Components {
         "zones": string | SeatZone[];
     }
     /**
+     * Encabezado de una sección de sitio web: antetítulo, título (h2 por defecto),
+     * descripción y acciones. Para el título de la página de una app usa
+     * sami-page-header; para la portada, sami-hero.
+     */
+    interface SamiSectionHeading {
+        /**
+          * Alineación.
+         */
+        "align": 'start' | 'center';
+        /**
+          * Texto de apoyo bajo el título.
+         */
+        "description"?: string;
+        /**
+          * Antetítulo corto sobre el título («Servicios», «Blog»).
+         */
+        "eyebrow"?: string;
+        /**
+          * Título de la sección.
+         */
+        "heading": string;
+        /**
+          * Nivel del título (2–4) para respetar la jerarquía de la página.
+         */
+        "level": 2 | 3 | 4;
+    }
+    /**
      * Control segmentado (radiogroup): rangos de fecha, vistas, frecuencias.
      * Teclado: flechas mueven y seleccionan, Home/End van a los extremos.
      */
@@ -6037,6 +6272,50 @@ export namespace Components {
           * Abre o cierra el menú lateral.
          */
         "show": () => Promise<void>;
+    }
+    /**
+     * Pie de un sitio web: marca y descripción, columnas de enlaces, redes y
+     * contacto, enlaces legales y copyright. Colores en tokens propios
+     * (--sami-footer-bg, -ink, -muted, -line, -link-hover) para que el pie pueda
+     * ser oscuro aunque la página sea clara.
+     */
+    interface SamiSiteFooter {
+        /**
+          * Nombre de la marca.
+         */
+        "brand": string;
+        /**
+          * Destino del enlace de la marca.
+         */
+        "brandHref": string;
+        /**
+          * Columnas: array o JSON `[{ "heading": "Servicios", "links": [{ "label": "…", "href": "…" }] }]`.
+         */
+        "columns": string | FooterColumn[];
+        /**
+          * Texto de derechos. Por defecto «© {año} {brand}».
+         */
+        "copyright"?: string;
+        /**
+          * Texto bajo la marca.
+         */
+        "description"?: string;
+        /**
+          * Enlaces legales (privacidad, términos, libro de reclamaciones).
+         */
+        "legal": string | FooterLink[];
+        /**
+          * Logo (URL); decorativo, el nombre va en `brand`.
+         */
+        "logo"?: string;
+        /**
+          * Redes y canales: array o JSON `[{ "label": "Correo", "href": "mailto:…", "icon": "mail" }]`.
+         */
+        "social": string | FooterLink[];
+        /**
+          * Aspecto: `inverse` (fondo oscuro de --sami-footer-bg) o `surface` (como la página).
+         */
+        "variant": 'inverse' | 'surface';
     }
     /**
      * Marcador de carga con la forma del contenido final (evita saltos de layout).
@@ -6444,6 +6723,10 @@ export namespace Components {
          */
         "checkSpelling"?: boolean;
         /**
+          * Valida el formato ahora y muestra el error si lo hay. Devuelve si es válido.
+         */
+        "checkValidity": () => Promise<boolean>;
+        /**
           * Deshabilitado.
          */
         "disabled": boolean;
@@ -6500,6 +6783,10 @@ export namespace Components {
          */
         "pattern"?: string;
         /**
+          * Mensaje si el valor no cumple `pattern`. Por defecto: «El formato no es válido».
+         */
+        "patternMessage"?: string;
+        /**
           * Placeholder (con contraste ≥ 4.5:1).
          */
         "placeholder"?: string;
@@ -6550,6 +6837,10 @@ export namespace Components {
          */
         "autoResize": boolean;
         /**
+          * Valida el formato ahora y muestra el error si lo hay. Devuelve si es válido.
+         */
+        "checkValidity": () => Promise<boolean>;
+        /**
           * Deshabilitado.
          */
         "disabled": boolean;
@@ -6581,6 +6872,14 @@ export namespace Components {
           * name del campo (formularios).
          */
         "name"?: string;
+        /**
+          * Patrón de validación (expresión regular sin `/`; debe cubrir todo el valor).
+         */
+        "pattern"?: string;
+        /**
+          * Mensaje si el valor no cumple `pattern`. Por defecto: «El formato no es válido».
+         */
+        "patternMessage"?: string;
         /**
           * Placeholder.
          */
@@ -7408,6 +7707,64 @@ export namespace Components {
          */
         "zoomToFit": (animate?: boolean, onlySelection?: boolean) => Promise<void>;
     }
+    /**
+     * Formulario por pasos (cotizaciones, reservas, altas). Cada hijo con
+     * `data-step="Título"` es un paso; se muestra uno a la vez con su progreso
+     * arriba (sami-stepper). «Siguiente» valida el paso actual: llama a
+     * `checkValidity()` de los campos de SAMI y a la validación nativa
+     * (required, pattern, min, type…) de los demás; el primer campo inválido
+     * recibe el foco. «Enviar» emite `samiSubmit` con los datos de todos los pasos.
+     */
+    interface SamiWizard {
+        /**
+          * Paso anterior.
+         */
+        "back": () => Promise<boolean>;
+        /**
+          * Texto de «Atrás».
+         */
+        "backLabel"?: string;
+        /**
+          * Paso visible (desde 0).
+         */
+        "current": number;
+        /**
+          * Datos de todos los campos con `name` (los repetidos o casillas, como array), nativos o de SAMI.
+         */
+        "getData": () => Promise<Record<string, string | string[]>>;
+        /**
+          * Va al paso `index`. Hacia adelante, con `linear`, valida los pasos intermedios.
+         */
+        "goTo": (index: number) => Promise<boolean>;
+        /**
+          * Nombre accesible del asistente.
+         */
+        "label"?: string;
+        /**
+          * Valida cada paso antes de avanzar. Sin validación se puede saltar libremente.
+         */
+        "linear": boolean;
+        /**
+          * Siguiente paso (valida el actual).
+         */
+        "next": () => Promise<boolean>;
+        /**
+          * Texto de «Siguiente».
+         */
+        "nextLabel"?: string;
+        /**
+          * Valida el último paso y emite `samiSubmit`.
+         */
+        "submit": () => Promise<boolean>;
+        /**
+          * Texto de «Enviar».
+         */
+        "submitLabel"?: string;
+        /**
+          * Valida el paso indicado (por defecto el actual). Enfoca el primer campo inválido.
+         */
+        "validateStep": (index?: number) => Promise<boolean>;
+    }
 }
 export interface SamiAccordionItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -7816,6 +8173,10 @@ export interface SamiWeeklyHoursCustomEvent<T> extends CustomEvent<T> {
 export interface SamiWhiteboardCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiWhiteboardElement;
+}
+export interface SamiWizardCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiWizardElement;
 }
 declare global {
     /**
@@ -8572,6 +8933,17 @@ declare global {
         new (): HTMLSamiFavoriteButtonElement;
     };
     /**
+     * Tarjeta de servicio, característica o sector: número de orden («01»),
+     * icono o imagen, título, descripción, viñetas, insignia y un enlace.
+     * Con `href`, toda la tarjeta es clicable (un solo enlace, en el título).
+     */
+    interface HTMLSamiFeatureCardElement extends Components.SamiFeatureCard, HTMLStencilElement {
+    }
+    var HTMLSamiFeatureCardElement: {
+        prototype: HTMLSamiFeatureCardElement;
+        new (): HTMLSamiFeatureCardElement;
+    };
+    /**
      * Conversor de archivos en el navegador: PDF a imagen, imágenes a PDF (una o
      * todas en un solo PDF), Word a PDF/HTML/Markdown/TXT, Excel a CSV/JSON/PDF/Word,
      * CSV y JSON a Excel/PDF/Word, Markdown/HTML/TXT a PDF y Word.
@@ -8653,6 +9025,18 @@ declare global {
     var HTMLSamiHeaderMobileElement: {
         prototype: HTMLSamiHeaderMobileElement;
         new (): HTMLSamiHeaderMobileElement;
+    };
+    /**
+     * Portada de un sitio o de una página de servicio: antetítulo, título (h1),
+     * descripción, acciones, cifras y una imagen. Tres disposiciones: `split`
+     * (texto e imagen lado a lado), `cover` (imagen de fondo con velo) y `center`.
+     * Colores y medidas en tokens: --sami-hero-overlay, --sami-hero-min-height.
+     */
+    interface HTMLSamiHeroElement extends Components.SamiHero, HTMLStencilElement {
+    }
+    var HTMLSamiHeroElement: {
+        prototype: HTMLSamiHeroElement;
+        new (): HTMLSamiHeroElement;
     };
     interface HTMLSamiHyperlinkElement extends Components.SamiHyperlink, HTMLStencilElement {
     }
@@ -9050,6 +9434,17 @@ declare global {
         new (): HTMLSamiPopoverElement;
     };
     /**
+     * Tarjeta de artículo, noticia o entrada de blog: imagen, categoría, fecha
+     * (formateada con Intl en el idioma de la página), tiempo de lectura, extracto,
+     * etiquetas y autor. Un único enlace (en el título) cubre toda la tarjeta.
+     */
+    interface HTMLSamiPostCardElement extends Components.SamiPostCard, HTMLStencilElement {
+    }
+    var HTMLSamiPostCardElement: {
+        prototype: HTMLSamiPostCardElement;
+        new (): HTMLSamiPostCardElement;
+    };
+    /**
      * Marco de vista previa: muestra una pantalla como se vería en un navegador
      * de escritorio o en un móvil. Lo de dentro se adapta al ancho del marco
      * (container queries), así que sirve para enseñar diseños responsive.
@@ -9083,6 +9478,20 @@ declare global {
     var HTMLSamiPricingElement: {
         prototype: HTMLSamiPricingElement;
         new (): HTMLSamiPricingElement;
+    };
+    /**
+     * Proceso de trabajo o trayectoria. `steps`: pasos numerados en rejilla
+     * («1. Diagnóstico · 2. Propuesta · 3. Ejecución»). `timeline`: línea vertical
+     * con fechas (experiencia profesional, historia de la empresa, hitos).
+     * Es una lista ordenada: los lectores de pantalla anuncian «paso n de N».
+     * Para el progreso de un formulario usa sami-stepper; para actividad
+     * con fechas relativas, sami-timeline.
+     */
+    interface HTMLSamiProcessElement extends Components.SamiProcess, HTMLStencilElement {
+    }
+    var HTMLSamiProcessElement: {
+        prototype: HTMLSamiProcessElement;
+        new (): HTMLSamiProcessElement;
     };
     /**
      * Tarjeta de producto para menús, tiendas y ofertas: foto, nombre,
@@ -9325,6 +9734,17 @@ declare global {
         new (): HTMLSamiSeatMapElement;
     };
     /**
+     * Encabezado de una sección de sitio web: antetítulo, título (h2 por defecto),
+     * descripción y acciones. Para el título de la página de una app usa
+     * sami-page-header; para la portada, sami-hero.
+     */
+    interface HTMLSamiSectionHeadingElement extends Components.SamiSectionHeading, HTMLStencilElement {
+    }
+    var HTMLSamiSectionHeadingElement: {
+        prototype: HTMLSamiSectionHeadingElement;
+        new (): HTMLSamiSectionHeadingElement;
+    };
+    /**
      * Control segmentado (radiogroup): rangos de fecha, vistas, frecuencias.
      * Teclado: flechas mueven y seleccionan, Home/End van a los extremos.
      */
@@ -9370,6 +9790,18 @@ declare global {
     var HTMLSamiSidebarDashboardElement: {
         prototype: HTMLSamiSidebarDashboardElement;
         new (): HTMLSamiSidebarDashboardElement;
+    };
+    /**
+     * Pie de un sitio web: marca y descripción, columnas de enlaces, redes y
+     * contacto, enlaces legales y copyright. Colores en tokens propios
+     * (--sami-footer-bg, -ink, -muted, -line, -link-hover) para que el pie pueda
+     * ser oscuro aunque la página sea clara.
+     */
+    interface HTMLSamiSiteFooterElement extends Components.SamiSiteFooter, HTMLStencilElement {
+    }
+    var HTMLSamiSiteFooterElement: {
+        prototype: HTMLSamiSiteFooterElement;
+        new (): HTMLSamiSiteFooterElement;
     };
     /**
      * Marcador de carga con la forma del contenido final (evita saltos de layout).
@@ -9741,6 +10173,20 @@ declare global {
         prototype: HTMLSamiWhiteboardElement;
         new (): HTMLSamiWhiteboardElement;
     };
+    /**
+     * Formulario por pasos (cotizaciones, reservas, altas). Cada hijo con
+     * `data-step="Título"` es un paso; se muestra uno a la vez con su progreso
+     * arriba (sami-stepper). «Siguiente» valida el paso actual: llama a
+     * `checkValidity()` de los campos de SAMI y a la validación nativa
+     * (required, pattern, min, type…) de los demás; el primer campo inválido
+     * recibe el foco. «Enviar» emite `samiSubmit` con los datos de todos los pasos.
+     */
+    interface HTMLSamiWizardElement extends Components.SamiWizard, HTMLStencilElement {
+    }
+    var HTMLSamiWizardElement: {
+        prototype: HTMLSamiWizardElement;
+        new (): HTMLSamiWizardElement;
+    };
     interface HTMLElementTagNameMap {
         "sami-accordion": HTMLSamiAccordionElement;
         "sami-accordion-item": HTMLSamiAccordionItemElement;
@@ -9803,6 +10249,7 @@ declare global {
         "sami-facet": HTMLSamiFacetElement;
         "sami-facts": HTMLSamiFactsElement;
         "sami-favorite-button": HTMLSamiFavoriteButtonElement;
+        "sami-feature-card": HTMLSamiFeatureCardElement;
         "sami-file-converter": HTMLSamiFileConverterElement;
         "sami-file-upload": HTMLSamiFileUploadElement;
         "sami-filter-pill": HTMLSamiFilterPillElement;
@@ -9812,6 +10259,7 @@ declare global {
         "sami-guest-picker": HTMLSamiGuestPickerElement;
         "sami-header": HTMLSamiHeaderElement;
         "sami-header-mobile": HTMLSamiHeaderMobileElement;
+        "sami-hero": HTMLSamiHeroElement;
         "sami-hyperlink": HTMLSamiHyperlinkElement;
         "sami-icon": HTMLSamiIconElement;
         "sami-image-cropper": HTMLSamiImageCropperElement;
@@ -9848,9 +10296,11 @@ declare global {
         "sami-password-field": HTMLSamiPasswordFieldElement;
         "sami-payment-card": HTMLSamiPaymentCardElement;
         "sami-popover": HTMLSamiPopoverElement;
+        "sami-post-card": HTMLSamiPostCardElement;
         "sami-preview-frame": HTMLSamiPreviewFrameElement;
         "sami-price-breakdown": HTMLSamiPriceBreakdownElement;
         "sami-pricing": HTMLSamiPricingElement;
+        "sami-process": HTMLSamiProcessElement;
         "sami-product-card": HTMLSamiProductCardElement;
         "sami-product-options": HTMLSamiProductOptionsElement;
         "sami-progress": HTMLSamiProgressElement;
@@ -9870,11 +10320,13 @@ declare global {
         "sami-search-bar": HTMLSamiSearchBarElement;
         "sami-search-field": HTMLSamiSearchFieldElement;
         "sami-seat-map": HTMLSamiSeatMapElement;
+        "sami-section-heading": HTMLSamiSectionHeadingElement;
         "sami-segmented": HTMLSamiSegmentedElement;
         "sami-select": HTMLSamiSelectElement;
         "sami-share": HTMLSamiShareElement;
         "sami-sidebar": HTMLSamiSidebarElement;
         "sami-sidebar-dashboard": HTMLSamiSidebarDashboardElement;
+        "sami-site-footer": HTMLSamiSiteFooterElement;
         "sami-skeleton": HTMLSamiSkeletonElement;
         "sami-slider": HTMLSamiSliderElement;
         "sami-sortable": HTMLSamiSortableElement;
@@ -9907,6 +10359,7 @@ declare global {
         "sami-video-card": HTMLSamiVideoCardElement;
         "sami-weekly-hours": HTMLSamiWeeklyHoursElement;
         "sami-whiteboard": HTMLSamiWhiteboardElement;
+        "sami-wizard": HTMLSamiWizardElement;
     }
 }
 declare namespace LocalJSX {
@@ -11358,6 +11811,14 @@ declare namespace LocalJSX {
          */
         "options"?: string | ChipsOption[];
         /**
+          * Patrón que debe cumplir cada valor (expresión regular sin `/`), p. ej. `[A-Z]{3}-[0-9]{3}`.
+         */
+        "pattern"?: string;
+        /**
+          * Mensaje si un valor no cumple `pattern`. `{v}` es el valor.
+         */
+        "patternMessage"?: string;
+        /**
           * Placeholder.
          */
         "placeholder"?: string;
@@ -12208,7 +12669,7 @@ declare namespace LocalJSX {
          */
         "emptyDescription"?: string;
         /**
-          * Titular del estado vacío sin búsqueda.
+          * Titular del estado vacío sin búsqueda (por defecto, «Aún no hay datos» en el idioma de la página).
          */
         "emptyHeading"?: string;
         /**
@@ -12788,6 +13249,57 @@ declare namespace LocalJSX {
         "size"?: 'sm' | 'md' | 'lg';
     }
     /**
+     * Tarjeta de servicio, característica o sector: número de orden («01»),
+     * icono o imagen, título, descripción, viñetas, insignia y un enlace.
+     * Con `href`, toda la tarjeta es clicable (un solo enlace, en el título).
+     */
+    interface SamiFeatureCard {
+        /**
+          * Insignia junto al título («Nuevo», «Popular»).
+         */
+        "badge"?: string;
+        /**
+          * Descripción corta.
+         */
+        "description"?: string;
+        /**
+          * Título.
+         */
+        "heading"?: string;
+        /**
+          * Destino: convierte la tarjeta en enlace.
+         */
+        "href"?: string;
+        /**
+          * Icono (nombre de sami-icon).
+         */
+        "icon"?: string;
+        /**
+          * Imagen superior (URL); decorativa.
+         */
+        "image"?: string;
+        /**
+          * Viñetas: array o JSON `["Planos", "Montaje"]`.
+         */
+        "items"?: string | string[];
+        /**
+          * Nivel del título.
+         */
+        "level"?: 2 | 3 | 4;
+        /**
+          * Texto del enlace visible al pie (por defecto «Ver más»).
+         */
+        "linkLabel"?: string;
+        /**
+          * Número de orden visible («01», «02»…).
+         */
+        "number"?: string;
+        /**
+          * Aspecto.
+         */
+        "variant"?: 'outline' | 'filled' | 'plain';
+    }
+    /**
      * Conversor de archivos en el navegador: PDF a imagen, imágenes a PDF (una o
      * todas en un solo PDF), Word a PDF/HTML/Markdown/TXT, Excel a CSV/JSON/PDF/Word,
      * CSV y JSON a Excel/PDF/Word, Markdown/HTML/TXT a PDF y Word.
@@ -13042,6 +13554,46 @@ declare namespace LocalJSX {
           * Posición CSS: `fixed`, `absolute`, `relative` o `sticky`.
          */
         "position"?: string;
+    }
+    /**
+     * Portada de un sitio o de una página de servicio: antetítulo, título (h1),
+     * descripción, acciones, cifras y una imagen. Tres disposiciones: `split`
+     * (texto e imagen lado a lado), `cover` (imagen de fondo con velo) y `center`.
+     * Colores y medidas en tokens: --sami-hero-overlay, --sami-hero-min-height.
+     */
+    interface SamiHero {
+        /**
+          * Texto de apoyo.
+         */
+        "description"?: string;
+        /**
+          * Antetítulo («Consultoría», «Ingeniería industrial»).
+         */
+        "eyebrow"?: string;
+        /**
+          * Título principal.
+         */
+        "heading"?: string;
+        /**
+          * Imagen (URL): lateral en `split`, de fondo en `cover`.
+         */
+        "image"?: string;
+        /**
+          * Texto alternativo de la imagen en `split` (en `cover` es decorativa).
+         */
+        "imageAlt"?: string;
+        /**
+          * Disposición.
+         */
+        "layout"?: 'split' | 'cover' | 'center';
+        /**
+          * Nivel del título: 1 en la portada, 2 si va dentro de una página.
+         */
+        "level"?: 1 | 2;
+        /**
+          * Cifras bajo las acciones: array o JSON `[{ "value": "+120", "label": "Proyectos" }]`.
+         */
+        "stats"?: string | HeroStat[];
     }
     interface SamiHyperlink {
         /**
@@ -14475,6 +15027,10 @@ declare namespace LocalJSX {
          */
         "onSamiInput"?: (event: SamiOtpInputCustomEvent<string>) => void;
         /**
+          * Caracteres permitidos en cada casilla (patrón de UN carácter), p. ej. `[0-9A-F]`. Sustituye al filtro de `type`.
+         */
+        "pattern"?: string;
+        /**
           * Solo dígitos (teclado numérico en móvil) o alfanumérico.
          */
         "type"?: 'numeric' | 'alphanumeric';
@@ -14603,6 +15159,14 @@ declare namespace LocalJSX {
          */
         "onSamiInput"?: (event: SamiPasswordFieldCustomEvent<string>) => void;
         /**
+          * Patrón de validación (expresión regular sin `/`; debe cubrir todo el valor).
+         */
+        "pattern"?: string;
+        /**
+          * Mensaje si el valor no cumple `pattern`. Por defecto: «El formato no es válido».
+         */
+        "patternMessage"?: string;
+        /**
           * Texto de ejemplo dentro del campo.
          */
         "placeholder"?: string;
@@ -14725,6 +15289,57 @@ declare namespace LocalJSX {
         "width"?: string;
     }
     /**
+     * Tarjeta de artículo, noticia o entrada de blog: imagen, categoría, fecha
+     * (formateada con Intl en el idioma de la página), tiempo de lectura, extracto,
+     * etiquetas y autor. Un único enlace (en el título) cubre toda la tarjeta.
+     */
+    interface SamiPostCard {
+        /**
+          * Autor.
+         */
+        "author"?: string;
+        /**
+          * Categoría o sección («Arquitectura», «Derecho de familia»).
+         */
+        "category"?: string;
+        /**
+          * Fecha de publicación (ISO `2026-03-14`).
+         */
+        "date"?: string;
+        /**
+          * Extracto (2–3 líneas; se recorta con puntos suspensivos).
+         */
+        "excerpt"?: string;
+        /**
+          * Título del artículo.
+         */
+        "heading"?: string;
+        /**
+          * Destino del artículo.
+         */
+        "href"?: string;
+        /**
+          * Imagen de portada (URL); decorativa.
+         */
+        "image"?: string;
+        /**
+          * `vertical` (rejilla) u `horizontal` (lista).
+         */
+        "layout"?: 'vertical' | 'horizontal';
+        /**
+          * Nivel del título.
+         */
+        "level"?: 2 | 3 | 4;
+        /**
+          * Minutos de lectura.
+         */
+        "readTime"?: number;
+        /**
+          * Etiquetas: array o JSON `["Stencil", "Accesibilidad"]`.
+         */
+        "tags"?: string | string[];
+    }
+    /**
      * Marco de vista previa: muestra una pantalla como se vería en un navegador
      * de escritorio o en un móvil. Lo de dentro se adapta al ancho del marco
      * (container queries), así que sirve para enseñar diseños responsive.
@@ -14822,6 +15437,32 @@ declare namespace LocalJSX {
           * Muestra el selector mensual/anual (por defecto, si algún plan tiene los dos precios).
          */
         "showToggle"?: boolean;
+    }
+    /**
+     * Proceso de trabajo o trayectoria. `steps`: pasos numerados en rejilla
+     * («1. Diagnóstico · 2. Propuesta · 3. Ejecución»). `timeline`: línea vertical
+     * con fechas (experiencia profesional, historia de la empresa, hitos).
+     * Es una lista ordenada: los lectores de pantalla anuncian «paso n de N».
+     * Para el progreso de un formulario usa sami-stepper; para actividad
+     * con fechas relativas, sami-timeline.
+     */
+    interface SamiProcess {
+        /**
+          * Pasos: array o JSON `[{ "title": "Diagnóstico", "description": "…", "meta": "Semana 1" }]`.
+         */
+        "items"?: string | ProcessStep[];
+        /**
+          * Nombre accesible de la lista.
+         */
+        "label"?: string;
+        /**
+          * Nivel de los títulos de cada paso.
+         */
+        "level"?: 3 | 4;
+        /**
+          * Disposición.
+         */
+        "variant"?: 'steps' | 'timeline';
     }
     /**
      * Tarjeta de producto para menús, tiendas y ofertas: foto, nombre,
@@ -15091,6 +15732,14 @@ declare namespace LocalJSX {
          */
         "onSamiRemove"?: (event: SamiPromoCodeCustomEvent<{ code: string }>) => void;
         /**
+          * Formato del código (expresión regular sin `/`), p. ej. `[A-Z0-9]{6,12}`. Se comprueba antes de `validate`.
+         */
+        "pattern"?: string;
+        /**
+          * Mensaje si el código no cumple `pattern`.
+         */
+        "patternMessage"?: string;
+        /**
           * Texto de ejemplo.
          */
         "placeholder"?: string;
@@ -15289,6 +15938,10 @@ declare namespace LocalJSX {
           * Valor seleccionado.
          */
         "value"?: string;
+        /**
+          * Aspecto: radios clásicos o tarjetas seleccionables (planes, paquetes, tipos de servicio).
+         */
+        "variant"?: 'default' | 'cards';
     }
     /**
      * Deslizador sobre <input type="range"> nativo (teclado, táctil y lectores de
@@ -15940,6 +16593,33 @@ declare namespace LocalJSX {
         "zones"?: string | SeatZone[];
     }
     /**
+     * Encabezado de una sección de sitio web: antetítulo, título (h2 por defecto),
+     * descripción y acciones. Para el título de la página de una app usa
+     * sami-page-header; para la portada, sami-hero.
+     */
+    interface SamiSectionHeading {
+        /**
+          * Alineación.
+         */
+        "align"?: 'start' | 'center';
+        /**
+          * Texto de apoyo bajo el título.
+         */
+        "description"?: string;
+        /**
+          * Antetítulo corto sobre el título («Servicios», «Blog»).
+         */
+        "eyebrow"?: string;
+        /**
+          * Título de la sección.
+         */
+        "heading"?: string;
+        /**
+          * Nivel del título (2–4) para respetar la jerarquía de la página.
+         */
+        "level"?: 2 | 3 | 4;
+    }
+    /**
      * Control segmentado (radiogroup): rangos de fecha, vistas, frecuencias.
      * Teclado: flechas mueven y seleccionan, Home/End van a los extremos.
      */
@@ -16077,6 +16757,50 @@ declare namespace LocalJSX {
     interface SamiSidebar {
     }
     interface SamiSidebarDashboard {
+    }
+    /**
+     * Pie de un sitio web: marca y descripción, columnas de enlaces, redes y
+     * contacto, enlaces legales y copyright. Colores en tokens propios
+     * (--sami-footer-bg, -ink, -muted, -line, -link-hover) para que el pie pueda
+     * ser oscuro aunque la página sea clara.
+     */
+    interface SamiSiteFooter {
+        /**
+          * Nombre de la marca.
+         */
+        "brand"?: string;
+        /**
+          * Destino del enlace de la marca.
+         */
+        "brandHref"?: string;
+        /**
+          * Columnas: array o JSON `[{ "heading": "Servicios", "links": [{ "label": "…", "href": "…" }] }]`.
+         */
+        "columns"?: string | FooterColumn[];
+        /**
+          * Texto de derechos. Por defecto «© {año} {brand}».
+         */
+        "copyright"?: string;
+        /**
+          * Texto bajo la marca.
+         */
+        "description"?: string;
+        /**
+          * Enlaces legales (privacidad, términos, libro de reclamaciones).
+         */
+        "legal"?: string | FooterLink[];
+        /**
+          * Logo (URL); decorativo, el nombre va en `brand`.
+         */
+        "logo"?: string;
+        /**
+          * Redes y canales: array o JSON `[{ "label": "Correo", "href": "mailto:…", "icon": "mail" }]`.
+         */
+        "social"?: string | FooterLink[];
+        /**
+          * Aspecto: `inverse` (fondo oscuro de --sami-footer-bg) o `surface` (como la página).
+         */
+        "variant"?: 'inverse' | 'surface';
     }
     /**
      * Marcador de carga con la forma del contenido final (evita saltos de layout).
@@ -16552,6 +17276,10 @@ declare namespace LocalJSX {
          */
         "pattern"?: string;
         /**
+          * Mensaje si el valor no cumple `pattern`. Por defecto: «El formato no es válido».
+         */
+        "patternMessage"?: string;
+        /**
           * Placeholder (con contraste ≥ 4.5:1).
          */
         "placeholder"?: string;
@@ -16633,6 +17361,14 @@ declare namespace LocalJSX {
           * Se emite en cada pulsación.
          */
         "onSamiInput"?: (event: SamiTextareaCustomEvent<string>) => void;
+        /**
+          * Patrón de validación (expresión regular sin `/`; debe cubrir todo el valor).
+         */
+        "pattern"?: string;
+        /**
+          * Mensaje si el valor no cumple `pattern`. Por defecto: «El formato no es válido».
+         */
+        "patternMessage"?: string;
         /**
           * Placeholder.
          */
@@ -17485,6 +18221,48 @@ declare namespace LocalJSX {
          */
         "value"?: string | WbElement[];
     }
+    /**
+     * Formulario por pasos (cotizaciones, reservas, altas). Cada hijo con
+     * `data-step="Título"` es un paso; se muestra uno a la vez con su progreso
+     * arriba (sami-stepper). «Siguiente» valida el paso actual: llama a
+     * `checkValidity()` de los campos de SAMI y a la validación nativa
+     * (required, pattern, min, type…) de los demás; el primer campo inválido
+     * recibe el foco. «Enviar» emite `samiSubmit` con los datos de todos los pasos.
+     */
+    interface SamiWizard {
+        /**
+          * Texto de «Atrás».
+         */
+        "backLabel"?: string;
+        /**
+          * Paso visible (desde 0).
+         */
+        "current"?: number;
+        /**
+          * Nombre accesible del asistente.
+         */
+        "label"?: string;
+        /**
+          * Valida cada paso antes de avanzar. Sin validación se puede saltar libremente.
+         */
+        "linear"?: boolean;
+        /**
+          * Texto de «Siguiente».
+         */
+        "nextLabel"?: string;
+        /**
+          * Al cambiar de paso.
+         */
+        "onSamiStepChange"?: (event: SamiWizardCustomEvent<WizardStepChange>) => void;
+        /**
+          * Al pulsar «Enviar» con el último paso válido.
+         */
+        "onSamiSubmit"?: (event: SamiWizardCustomEvent<WizardSubmit>) => void;
+        /**
+          * Texto de «Enviar».
+         */
+        "submitLabel"?: string;
+    }
     interface IntrinsicElements {
         "sami-accordion": SamiAccordion;
         "sami-accordion-item": SamiAccordionItem;
@@ -17547,6 +18325,7 @@ declare namespace LocalJSX {
         "sami-facet": SamiFacet;
         "sami-facts": SamiFacts;
         "sami-favorite-button": SamiFavoriteButton;
+        "sami-feature-card": SamiFeatureCard;
         "sami-file-converter": SamiFileConverter;
         "sami-file-upload": SamiFileUpload;
         "sami-filter-pill": SamiFilterPill;
@@ -17556,6 +18335,7 @@ declare namespace LocalJSX {
         "sami-guest-picker": SamiGuestPicker;
         "sami-header": SamiHeader;
         "sami-header-mobile": SamiHeaderMobile;
+        "sami-hero": SamiHero;
         "sami-hyperlink": SamiHyperlink;
         "sami-icon": SamiIcon;
         "sami-image-cropper": SamiImageCropper;
@@ -17592,9 +18372,11 @@ declare namespace LocalJSX {
         "sami-password-field": SamiPasswordField;
         "sami-payment-card": SamiPaymentCard;
         "sami-popover": SamiPopover;
+        "sami-post-card": SamiPostCard;
         "sami-preview-frame": SamiPreviewFrame;
         "sami-price-breakdown": SamiPriceBreakdown;
         "sami-pricing": SamiPricing;
+        "sami-process": SamiProcess;
         "sami-product-card": SamiProductCard;
         "sami-product-options": SamiProductOptions;
         "sami-progress": SamiProgress;
@@ -17614,11 +18396,13 @@ declare namespace LocalJSX {
         "sami-search-bar": SamiSearchBar;
         "sami-search-field": SamiSearchField;
         "sami-seat-map": SamiSeatMap;
+        "sami-section-heading": SamiSectionHeading;
         "sami-segmented": SamiSegmented;
         "sami-select": SamiSelect;
         "sami-share": SamiShare;
         "sami-sidebar": SamiSidebar;
         "sami-sidebar-dashboard": SamiSidebarDashboard;
+        "sami-site-footer": SamiSiteFooter;
         "sami-skeleton": SamiSkeleton;
         "sami-slider": SamiSlider;
         "sami-sortable": SamiSortable;
@@ -17651,6 +18435,7 @@ declare namespace LocalJSX {
         "sami-video-card": SamiVideoCard;
         "sami-weekly-hours": SamiWeeklyHours;
         "sami-whiteboard": SamiWhiteboard;
+        "sami-wizard": SamiWizard;
     }
 }
 export { LocalJSX as JSX };
@@ -18106,6 +18891,12 @@ declare module "@stencil/core" {
              */
             "sami-favorite-button": LocalJSX.SamiFavoriteButton & JSXBase.HTMLAttributes<HTMLSamiFavoriteButtonElement>;
             /**
+             * Tarjeta de servicio, característica o sector: número de orden («01»),
+             * icono o imagen, título, descripción, viñetas, insignia y un enlace.
+             * Con `href`, toda la tarjeta es clicable (un solo enlace, en el título).
+             */
+            "sami-feature-card": LocalJSX.SamiFeatureCard & JSXBase.HTMLAttributes<HTMLSamiFeatureCardElement>;
+            /**
              * Conversor de archivos en el navegador: PDF a imagen, imágenes a PDF (una o
              * todas en un solo PDF), Word a PDF/HTML/Markdown/TXT, Excel a CSV/JSON/PDF/Word,
              * CSV y JSON a Excel/PDF/Word, Markdown/HTML/TXT a PDF y Word.
@@ -18143,6 +18934,13 @@ declare module "@stencil/core" {
             "sami-guest-picker": LocalJSX.SamiGuestPicker & JSXBase.HTMLAttributes<HTMLSamiGuestPickerElement>;
             "sami-header": LocalJSX.SamiHeader & JSXBase.HTMLAttributes<HTMLSamiHeaderElement>;
             "sami-header-mobile": LocalJSX.SamiHeaderMobile & JSXBase.HTMLAttributes<HTMLSamiHeaderMobileElement>;
+            /**
+             * Portada de un sitio o de una página de servicio: antetítulo, título (h1),
+             * descripción, acciones, cifras y una imagen. Tres disposiciones: `split`
+             * (texto e imagen lado a lado), `cover` (imagen de fondo con velo) y `center`.
+             * Colores y medidas en tokens: --sami-hero-overlay, --sami-hero-min-height.
+             */
+            "sami-hero": LocalJSX.SamiHero & JSXBase.HTMLAttributes<HTMLSamiHeroElement>;
             "sami-hyperlink": LocalJSX.SamiHyperlink & JSXBase.HTMLAttributes<HTMLSamiHyperlinkElement>;
             /**
              * Icono de interfaz.
@@ -18359,6 +19157,12 @@ declare module "@stencil/core" {
              */
             "sami-popover": LocalJSX.SamiPopover & JSXBase.HTMLAttributes<HTMLSamiPopoverElement>;
             /**
+             * Tarjeta de artículo, noticia o entrada de blog: imagen, categoría, fecha
+             * (formateada con Intl en el idioma de la página), tiempo de lectura, extracto,
+             * etiquetas y autor. Un único enlace (en el título) cubre toda la tarjeta.
+             */
+            "sami-post-card": LocalJSX.SamiPostCard & JSXBase.HTMLAttributes<HTMLSamiPostCardElement>;
+            /**
              * Marco de vista previa: muestra una pantalla como se vería en un navegador
              * de escritorio o en un móvil. Lo de dentro se adapta al ancho del marco
              * (container queries), así que sirve para enseñar diseños responsive.
@@ -18378,6 +19182,15 @@ declare module "@stencil/core" {
              * anual se muestra por mes y con el total del año debajo.
              */
             "sami-pricing": LocalJSX.SamiPricing & JSXBase.HTMLAttributes<HTMLSamiPricingElement>;
+            /**
+             * Proceso de trabajo o trayectoria. `steps`: pasos numerados en rejilla
+             * («1. Diagnóstico · 2. Propuesta · 3. Ejecución»). `timeline`: línea vertical
+             * con fechas (experiencia profesional, historia de la empresa, hitos).
+             * Es una lista ordenada: los lectores de pantalla anuncian «paso n de N».
+             * Para el progreso de un formulario usa sami-stepper; para actividad
+             * con fechas relativas, sami-timeline.
+             */
+            "sami-process": LocalJSX.SamiProcess & JSXBase.HTMLAttributes<HTMLSamiProcessElement>;
             /**
              * Tarjeta de producto para menús, tiendas y ofertas: foto, nombre,
              * descripción, precio con precio anterior y % de descuento, etiquetas
@@ -18524,6 +19337,12 @@ declare module "@stencil/core" {
              */
             "sami-seat-map": LocalJSX.SamiSeatMap & JSXBase.HTMLAttributes<HTMLSamiSeatMapElement>;
             /**
+             * Encabezado de una sección de sitio web: antetítulo, título (h2 por defecto),
+             * descripción y acciones. Para el título de la página de una app usa
+             * sami-page-header; para la portada, sami-hero.
+             */
+            "sami-section-heading": LocalJSX.SamiSectionHeading & JSXBase.HTMLAttributes<HTMLSamiSectionHeadingElement>;
+            /**
              * Control segmentado (radiogroup): rangos de fecha, vistas, frecuencias.
              * Teclado: flechas mueven y seleccionan, Home/End van a los extremos.
              */
@@ -18545,6 +19364,13 @@ declare module "@stencil/core" {
             "sami-share": LocalJSX.SamiShare & JSXBase.HTMLAttributes<HTMLSamiShareElement>;
             "sami-sidebar": LocalJSX.SamiSidebar & JSXBase.HTMLAttributes<HTMLSamiSidebarElement>;
             "sami-sidebar-dashboard": LocalJSX.SamiSidebarDashboard & JSXBase.HTMLAttributes<HTMLSamiSidebarDashboardElement>;
+            /**
+             * Pie de un sitio web: marca y descripción, columnas de enlaces, redes y
+             * contacto, enlaces legales y copyright. Colores en tokens propios
+             * (--sami-footer-bg, -ink, -muted, -line, -link-hover) para que el pie pueda
+             * ser oscuro aunque la página sea clara.
+             */
+            "sami-site-footer": LocalJSX.SamiSiteFooter & JSXBase.HTMLAttributes<HTMLSamiSiteFooterElement>;
             /**
              * Marcador de carga con la forma del contenido final (evita saltos de layout).
              */
@@ -18755,6 +19581,15 @@ declare module "@stencil/core" {
              *   los elementos; flechas mueven; «?» muestra todos los atajos.
              */
             "sami-whiteboard": LocalJSX.SamiWhiteboard & JSXBase.HTMLAttributes<HTMLSamiWhiteboardElement>;
+            /**
+             * Formulario por pasos (cotizaciones, reservas, altas). Cada hijo con
+             * `data-step="Título"` es un paso; se muestra uno a la vez con su progreso
+             * arriba (sami-stepper). «Siguiente» valida el paso actual: llama a
+             * `checkValidity()` de los campos de SAMI y a la validación nativa
+             * (required, pattern, min, type…) de los demás; el primer campo inválido
+             * recibe el foco. «Enviar» emite `samiSubmit` con los datos de todos los pasos.
+             */
+            "sami-wizard": LocalJSX.SamiWizard & JSXBase.HTMLAttributes<HTMLSamiWizardElement>;
         }
     }
 }

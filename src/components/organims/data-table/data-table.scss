@@ -36,7 +36,7 @@ sami-data-table {
 .sami-table__scroll {
   position: relative; /* recorta también lo posicionado dentro (etiquetas ocultas de las casillas) */
   overflow-x: auto;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   outline: none;
@@ -54,7 +54,7 @@ sami-data-table {
   th,
   td {
     padding: 12px 16px;
-    border-bottom: 1px solid var(--sami-line);
+    border-bottom: var(--sami-border-width) solid var(--sami-line);
     text-align: left;
     vertical-align: middle;
     white-space: nowrap;
@@ -207,7 +207,7 @@ sami-data-table {
   th + td,
   td + td,
   td + th {
-    border-left: 1px solid var(--sami-line);
+    border-left: var(--sami-border-width) solid var(--sami-line);
   }
 }
 
@@ -306,7 +306,7 @@ html.sami-col-resizing * {
   background: none;
   color: var(--sami-accent-text);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--sami-text-sm);
   font-weight: 600;
   cursor: pointer;
   @include sami-focus-ring(2px);

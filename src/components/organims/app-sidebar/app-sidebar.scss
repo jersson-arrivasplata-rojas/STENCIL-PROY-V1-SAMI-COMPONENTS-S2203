@@ -54,7 +54,7 @@ sami-app-sidebar {
   --sami-rail-hover: var(--sami-surface-2);
   --sami-rail-active: var(--sami-accent-soft);
   --sami-rail-accent: var(--sami-accent-text);
-  border-inline-end: 1px solid var(--sami-line);
+  border-inline-end: var(--sami-border-width) solid var(--sami-line);
 }
 
 /* En el shell el fondo lo pone el rail (con su textura) */

@@ -70,7 +70,7 @@ sami-select .sami-field__input.sami-select__trigger {
   list-style: none;
   background: var(--sami-surface);
   color: var(--sami-ink);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   box-shadow: var(--sami-shadow-pop);
   visibility: hidden;
@@ -171,7 +171,7 @@ sami-select {
     gap: 0;
     box-sizing: border-box;
     min-height: var(--sami-control-md);
-    border: 1px solid var(--sami-line-strong);
+    border: var(--sami-border-width) solid var(--sami-line-strong);
     border-radius: var(--sami-radius-md);
     background: var(--sami-surface);
     transition:

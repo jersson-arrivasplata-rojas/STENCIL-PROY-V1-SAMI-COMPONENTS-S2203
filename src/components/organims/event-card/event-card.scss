@@ -9,7 +9,7 @@ sami-event-card {
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   background: var(--sami-surface);
   color: var(--sami-ink);
@@ -59,7 +59,7 @@ sami-event-card {
 
 .sami-ev__wd,
 .sami-ev__mon {
-  font-size: 11px;
+  font-size: var(--sami-text-2xs);
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -83,7 +83,7 @@ sami-event-card {
   top: var(--sami-space-2);
   right: var(--sami-space-2);
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-surface);
   color: var(--sami-ink);
   font-size: var(--sami-text-xs);
@@ -92,7 +92,7 @@ sami-event-card {
 
   &.is-few {
     background: var(--sami-warning-solid);
-    color: #1a1300;
+    color: var(--sami-on-warning);
   }
   &.is-soldout,
   &.is-cancelled {

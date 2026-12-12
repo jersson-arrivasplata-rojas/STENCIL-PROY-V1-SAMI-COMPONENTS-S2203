@@ -36,7 +36,7 @@ sami-quiz {
   flex: 1;
   height: 6px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-line);
 
   span {
@@ -93,7 +93,7 @@ sami-quiz {
   gap: var(--sami-space-3);
   min-height: 48px;
   padding: var(--sami-space-2) var(--sami-space-3);
-  border: 1px solid var(--sami-line-strong);
+  border: var(--sami-border-width) solid var(--sami-line-strong);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   transition: border-color var(--sami-duration-1) var(--sami-ease-out), background var(--sami-duration-1) var(--sami-ease-out);
@@ -213,7 +213,7 @@ sami-quiz {
   place-items: center;
   width: 80px;
   height: 80px;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: conic-gradient(var(--sami-danger-solid) calc(var(--p) * 1%), var(--sami-line) 0);
 
   span {
@@ -221,7 +221,7 @@ sami-quiz {
     place-items: center;
     width: 64px;
     height: 64px;
-    border-radius: 999px;
+    border-radius: var(--sami-radius-full);
     background: var(--sami-surface);
     color: var(--sami-ink);
     font-size: var(--sami-text-base);

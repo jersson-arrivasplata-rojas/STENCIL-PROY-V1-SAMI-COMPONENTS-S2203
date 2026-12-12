@@ -36,7 +36,7 @@ sami-sortable {
   align-items: center;
   gap: var(--sami-space-3);
   padding: var(--sami-space-3) var(--sami-space-3) var(--sami-space-3) var(--sami-space-1);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   box-shadow: var(--sami-shadow-1);

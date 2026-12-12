@@ -76,7 +76,7 @@ sami-range-calendar {
   min-height: 40px;
   padding: 2px 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -107,7 +107,7 @@ sami-range-calendar {
 
 .sami-rcal__price {
   color: var(--sami-muted);
-  font-size: 10px;
+  font-size: var(--sami-text-3xs);
   line-height: 1.2;
 }
 
@@ -180,8 +180,8 @@ sami-range-calendar {
 .sami-rcal__chip {
   height: 32px;
   padding: 0 14px;
-  border: 1px solid var(--sami-line-strong);
-  border-radius: 999px;
+  border: var(--sami-border-width) solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-full);
   background: var(--sami-surface);
   color: var(--sami-ink-2);
   font: inherit;

@@ -1,6 +1,7 @@
 import { Component, Element, Event, EventEmitter, h, Host, Method, Prop } from '@stencil/core';
 import { uniqueId } from '../../../../utils/format';
 import { t } from '../../../../utils/i18n';
+import { matchesPattern } from '../../../../utils/pattern';
 
 /**
  * Código de verificación (OTP) en casillas: avanza solo al escribir, Retroceso
@@ -25,6 +26,9 @@ export class OtpInput {
 
   /** Solo dígitos (teclado numérico en móvil) o alfanumérico. */
   @Prop() type: 'numeric' | 'alphanumeric' = 'numeric';
+
+  /** Caracteres permitidos en cada casilla (patrón de UN carácter), p. ej. `[0-9A-F]`. Sustituye al filtro de `type`. */
+  @Prop() pattern?: string;
 
   /** Oculta los caracteres (como una contraseña). */
   @Prop() mask: boolean = false;
@@ -61,6 +65,13 @@ export class OtpInput {
   }
 
   private clean(s: string): string {
+    if (this.pattern) {
+      const out: string[] = [];
+      (s || '').split('').forEach(c => {
+        if (matchesPattern(c, this.pattern)) out.push(c);
+      });
+      return out.join('');
+    }
     const re = this.type === 'numeric' ? /[^0-9]/g : /[^0-9a-zA-Z]/g;
     return (s || '').replace(re, '');
   }

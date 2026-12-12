@@ -81,7 +81,7 @@ sami-progress {
 
 /* Rayas: sobre el relleno, en blanco translúcido */
 .sami-progress--striped .sami-progress__fill {
-  background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.22) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0.22) 75%, transparent 75%, transparent);
+  background-image: linear-gradient(45deg, rgba(var(--sami-light-rgb), 0.22) 25%, transparent 25%, transparent 50%, rgba(var(--sami-light-rgb), 0.22) 50%, rgba(var(--sami-light-rgb), 0.22) 75%, transparent 75%, transparent);
   background-size: 12px 12px;
 }
 .sami-progress--striped.sami-progress--md .sami-progress__track,

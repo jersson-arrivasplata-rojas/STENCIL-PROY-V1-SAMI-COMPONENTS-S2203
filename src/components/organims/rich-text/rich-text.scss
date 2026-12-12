@@ -3,7 +3,7 @@ sami-rich-text {
 }
 
 .sami-rte__box {
-  border: 1px solid var(--sami-line-strong);
+  border: var(--sami-border-width) solid var(--sami-line-strong);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   transition:
@@ -27,7 +27,7 @@ sami-rich-text {
   align-items: center;
   gap: 2px;
   padding: 4px;
-  border-bottom: 1px solid var(--sami-line);
+  border-bottom: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md) var(--sami-radius-md) 0 0;
   background: var(--sami-surface-2);
 }
@@ -76,7 +76,7 @@ sami-rich-text {
   align-items: center;
   gap: var(--sami-space-2);
   padding: var(--sami-space-2);
-  border-bottom: 1px solid var(--sami-line);
+  border-bottom: var(--sami-border-width) solid var(--sami-line);
   background: var(--sami-surface);
 }
 
@@ -154,7 +154,7 @@ sami-rich-text {
     overflow-x: auto;
     border-radius: var(--sami-radius-sm);
     background: var(--sami-surface-2);
-    border: 1px solid var(--sami-line);
+    border: var(--sami-border-width) solid var(--sami-line);
     font-family: var(--sami-font-mono);
     font-size: var(--sami-text-sm);
     line-height: 1.55;
@@ -167,7 +167,7 @@ sami-rich-text {
   hr {
     margin: 1em 0;
     border: 0;
-    border-top: 1px solid var(--sami-line-strong);
+    border-top: var(--sami-border-width) solid var(--sami-line-strong);
   }
 
   &.is-empty::before {

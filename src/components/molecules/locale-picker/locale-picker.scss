@@ -9,8 +9,8 @@ sami-locale-picker {
   height: 38px;
   max-width: 320px;
   padding: 0 10px 0 12px;
-  border: 1px solid var(--sami-line-strong);
-  border-radius: 999px;
+  border: var(--sami-border-width) solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-full);
   background: var(--sami-surface);
   color: var(--sami-ink);
   font: inherit;
@@ -42,7 +42,7 @@ sami-locale-picker {
 }
 
 .sami-locale__flag {
-  font-size: 18px;
+  font-size: var(--sami-text-lg);
   line-height: 1;
 }
 
@@ -58,7 +58,7 @@ sami-locale-picker {
   max-height: min(72vh, 560px);
   overflow: auto;
   padding: var(--sami-space-3);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   background: var(--sami-surface);
   color: var(--sami-ink);
@@ -76,7 +76,7 @@ sami-locale-picker {
 
   & + & {
     padding-top: var(--sami-space-2);
-    border-top: 1px solid var(--sami-line);
+    border-top: var(--sami-border-width) solid var(--sami-line);
   }
 }
 

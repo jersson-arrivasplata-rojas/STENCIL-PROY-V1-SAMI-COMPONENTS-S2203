@@ -24,9 +24,9 @@ sami-weekly-hours {
   align-items: start;
   gap: var(--sami-space-2) var(--sami-space-4);
   padding: var(--sami-space-3) 0;
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
   &:last-of-type {
-    border-bottom: 1px solid var(--sami-line);
+    border-bottom: var(--sami-border-width) solid var(--sami-line);
   }
 }
 .sami-hours__head {

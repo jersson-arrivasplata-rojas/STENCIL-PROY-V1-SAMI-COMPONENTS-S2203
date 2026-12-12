@@ -33,21 +33,40 @@ const GUIDE = [
       { label: 'Tipografía y espacios', href: '#sami-docs-foundations', icon: 'type' },
     ],
   },
+  {
+    heading: 'Personalizar y extender',
+    items: [
+      { label: 'Estilos desde un solo lugar', href: '#sami-docs-tokens', icon: 'settings' },
+      { label: 'Validación con pattern', href: '#sami-docs-pattern', icon: 'check' },
+      { label: 'Añadir un idioma', href: '#sami-docs-i18n', icon: 'globe' },
+      { label: 'Extender componentes', href: '#sami-docs-extend', icon: 'puzzle' },
+      { label: 'Microfrontends y eventos', href: '#sami-docs-mfe', icon: 'share' },
+      { label: 'Sitios web con SAMI', href: '#sami-docs-sites', icon: 'monitor' },
+    ],
+  },
 ];
 
 const CATEGORIES = [
-  ['fundamentos', 'Fundamentos', 'layers'],
-  ['formularios', 'Formularios', 'type'],
+  ['diseno', 'Diseño y rejilla', 'layout-grid'],
+  ['botones', 'Botones', 'square'],
+  ['identidad', 'Avatares, insignias y marca', 'user'],
+  ['formularios', 'Formularios y campos', 'type'],
+  ['fechas', 'Fechas y horas', 'calendar'],
   ['navegacion', 'Navegación', 'compass'],
-  ['avisos', 'Avisos y capas', 'bell'],
-  ['datos', 'Datos y listas', 'table'],
-  ['contenido', 'Contenido y medios', 'image'],
+  ['busqueda', 'Búsqueda y filtros', 'search'],
+  ['alertas', 'Alertas y avisos', 'bell'],
+  ['capas', 'Modales y capas', 'layers'],
+  ['tablas', 'Tablas', 'table'],
+  ['listas', 'Listas y árboles', 'list'],
+  ['graficos', 'Gráficos e indicadores', 'bar-chart'],
+  ['tarjetas', 'Tarjetas', 'credit-card'],
+  ['medios', 'Medios e imágenes', 'image'],
+  ['mapas', 'Mapas', 'map'],
+  ['comercio', 'Carrito, precios y pagos', 'shopping-cart'],
   ['documentos', 'Documentos y exportación', 'file-text'],
-  ['trabajo', 'Trabajo en equipo', 'users'],
-  ['pantallas', 'Pantallas y comercio', 'monitor'],
-  ['viajes', 'Viajes y reservas', 'plane'],
-  ['pedidos', 'Pedidos, ofertas y finanzas', 'shopping-cart'],
-  ['aprender', 'Aprendizaje, eventos y herramientas', 'book-open'],
+  ['colaboracion', 'Colaboración', 'users'],
+  ['herramientas', 'Herramientas', 'wrench'],
+  ['sitios', 'Secciones de sitio web', 'globe'],
 ];
 
 const PROJECT = {
@@ -95,9 +114,6 @@ function navData() {
   const cats = CATEGORIES.filter(c => $('sami-gallery-cat-' + c[0])).map(c => {
     const sec = $('sami-gallery-cat-' + c[0]);
     const n = sec.querySelectorAll('.sami-gallery-card').length;
-    // El índice de categorías muestra el mismo número que el menú
-    const chip = document.querySelector('.sami-gallery-toc a[href="#sami-gallery-cat-' + c[0] + '"] .sami-gallery-toc__n');
-    if (chip) chip.textContent = String(n);
     return { label: c[1], href: '#sami-gallery-cat-' + c[0], icon: c[2], badge: n };
   });
   return GUIDE.map(g => ({ heading: tr(g.heading), items: mark(g.items) }))

@@ -69,7 +69,7 @@ sami-category-nav {
     height: 100%;
     min-height: 104px;
     padding: var(--sami-space-3);
-    border: 1px solid var(--sami-line);
+    border: var(--sami-border-width) solid var(--sami-line);
     border-radius: var(--sami-radius-lg);
     background: var(--sami-surface);
     text-align: center;
@@ -175,8 +175,8 @@ sami-category-nav {
   height: 30px;
   margin-top: -18px;
   padding: 0;
-  border: 1px solid var(--sami-line-strong);
-  border-radius: 999px;
+  border: var(--sami-border-width) solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-full);
   background: var(--sami-surface);
   color: var(--sami-ink);
   box-shadow: 0 0 0 8px var(--sami-bg, var(--sami-surface));

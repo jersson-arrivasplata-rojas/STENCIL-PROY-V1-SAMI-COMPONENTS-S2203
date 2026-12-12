@@ -115,3 +115,19 @@ instalada se usa la del sistema.
 Trazo de 2 px sobre 24 × 24, derivados de [Lucide](https://lucide.dev) (ISC).
 Añade los tuyos con `registerIcons({ nombre: '<path d="…"/>' })` e indica su
 licencia en [credits.md](credits.md).
+
+## Colores propios de algunos componentes
+
+Algunos componentes tienen colores que no son de marca: los degradados de la tarjeta de pago, el tema del bloque de código, el pie del sitio o el velo de la portada. Ninguno va escrito dentro del componente: todos son tokens en `src/global/component-tokens.scss` y se cambian igual que el acento.
+
+```css
+:root {
+  --sami-pcard-blue-start: #0b3d91;  /* sami-payment-card variant="blue" */
+  --sami-pcard-blue-end: #3a7bd5;
+  --sami-code-bg: #111827;           /* sami-code-snippet */
+  --sami-footer-bg: #1b1b2f;         /* sami-site-footer */
+  --sami-hero-overlay: rgba(0, 0, 0, 0.5); /* sami-hero layout="cover" */
+}
+```
+
+La lista completa, con bordes, radios y tipografía, está en [Personalizar y extender](customization.md).

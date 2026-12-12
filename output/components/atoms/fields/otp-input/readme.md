@@ -13,17 +13,18 @@ Usa autocomplete="one-time-code" para que el móvil sugiera el SMS.
 
 ## Properties
 
-| Property   | Attribute  | Description                                                  | Type                          | Default     |
-| ---------- | ---------- | ------------------------------------------------------------ | ----------------------------- | ----------- |
-| `disabled` | `disabled` | Deshabilitado.                                               | `boolean`                     | `false`     |
-| `error`    | `error`    | Mensaje de error.                                            | `string`                      | `undefined` |
-| `hint`     | `hint`     | Texto de ayuda.                                              | `string`                      | `undefined` |
-| `label`    | `label`    | Etiqueta del grupo.                                          | `string`                      | `undefined` |
-| `length`   | `length`   | Número de casillas.                                          | `number`                      | `6`         |
-| `mask`     | `mask`     | Oculta los caracteres (como una contraseña).                 | `boolean`                     | `false`     |
-| `name`     | `name`     | name para formularios (input oculto con el código completo). | `string`                      | `undefined` |
-| `type`     | `type`     | Solo dígitos (teclado numérico en móvil) o alfanumérico.     | `"alphanumeric" \| "numeric"` | `'numeric'` |
-| `value`    | `value`    | Valor actual.                                                | `string`                      | `''`        |
+| Property   | Attribute  | Description                                                                                                      | Type                          | Default     |
+| ---------- | ---------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------- | ----------- |
+| `disabled` | `disabled` | Deshabilitado.                                                                                                   | `boolean`                     | `false`     |
+| `error`    | `error`    | Mensaje de error.                                                                                                | `string`                      | `undefined` |
+| `hint`     | `hint`     | Texto de ayuda.                                                                                                  | `string`                      | `undefined` |
+| `label`    | `label`    | Etiqueta del grupo.                                                                                              | `string`                      | `undefined` |
+| `length`   | `length`   | Número de casillas.                                                                                              | `number`                      | `6`         |
+| `mask`     | `mask`     | Oculta los caracteres (como una contraseña).                                                                     | `boolean`                     | `false`     |
+| `name`     | `name`     | name para formularios (input oculto con el código completo).                                                     | `string`                      | `undefined` |
+| `pattern`  | `pattern`  | Caracteres permitidos en cada casilla (patrón de UN carácter), p. ej. `[0-9A-F]`. Sustituye al filtro de `type`. | `string`                      | `undefined` |
+| `type`     | `type`     | Solo dígitos (teclado numérico en móvil) o alfanumérico.                                                         | `"alphanumeric" \| "numeric"` | `'numeric'` |
+| `value`    | `value`    | Valor actual.                                                                                                    | `string`                      | `''`        |
 
 
 ## Events

@@ -25,7 +25,7 @@
   /* border-box: el borde cuenta dentro de la altura, así campos, botones y segmentados miden lo mismo */
   box-sizing: border-box;
   min-height: var(--sami-control-md);
-  border: 1px solid var(--sami-line-strong);
+  border: var(--sami-border-width) solid var(--sami-line-strong);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   transition:

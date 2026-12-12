@@ -7,15 +7,15 @@ sami-coupon {
 
 sami-coupon[tone='success'] {
   --sami-coupon-tone: var(--sami-success-solid);
-  --sami-coupon-ink: #fff;
+  --sami-coupon-ink: var(--sami-on-solid);
 }
 sami-coupon[tone='warning'] {
   --sami-coupon-tone: var(--sami-warning-solid);
-  --sami-coupon-ink: #1a1300;
+  --sami-coupon-ink: var(--sami-on-warning);
 }
 sami-coupon[tone='danger'] {
   --sami-coupon-tone: var(--sami-danger-solid);
-  --sami-coupon-ink: #fff;
+  --sami-coupon-ink: var(--sami-on-solid);
 }
 
 .sami-coupon {
@@ -70,7 +70,7 @@ sami-coupon[tone='danger'] {
   gap: 2px;
   min-width: 0;
   padding: var(--sami-space-3) var(--sami-space-4);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-left: 2px dashed var(--sami-line-strong);
   border-radius: 0 var(--sami-radius-lg) var(--sami-radius-lg) 0;
   background: var(--sami-surface);

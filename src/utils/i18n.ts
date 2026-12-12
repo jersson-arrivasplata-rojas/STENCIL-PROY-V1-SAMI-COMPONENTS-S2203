@@ -1138,6 +1138,22 @@ const es: Dict = {
   calcShuffleHintLoad: 'Teclado aleatorio: los números se ordenan al azar al abrir.',
   calcCopy: 'Copiar resultado',
   calcCopied: 'Resultado copiado',
+  fieldPattern: 'El formato no es válido.',
+  chipsPattern: '«{v}» no tiene el formato esperado.',
+  heroStats: 'Cifras destacadas',
+  featureMore: 'Ver más',
+  processLabel: 'Pasos del proceso',
+  postReadTime: '{n} min de lectura',
+  postBy: 'Por {name}',
+  footerSocial: 'Redes y contacto',
+  footerNav: 'Enlaces del pie de página',
+  footerLegal: 'Información legal',
+  wizardLabel: 'Formulario por pasos',
+  wizardNext: 'Siguiente',
+  wizardBack: 'Atrás',
+  wizardSubmit: 'Enviar',
+  wizardStepOf: 'Paso {n} de {total}: {title}',
+  tableEmpty: 'Aún no hay datos',
 };
 
 const en: Dict = {
@@ -2264,6 +2280,22 @@ const en: Dict = {
   calcShuffleHintLoad: 'Random keypad: the numbers are shuffled when it opens.',
   calcCopy: 'Copy result',
   calcCopied: 'Result copied',
+  fieldPattern: 'The format is not valid.',
+  chipsPattern: '“{v}” does not have the expected format.',
+  heroStats: 'Key figures',
+  featureMore: 'Learn more',
+  processLabel: 'Process steps',
+  postReadTime: '{n} min read',
+  postBy: 'By {name}',
+  footerSocial: 'Social and contact',
+  footerNav: 'Footer links',
+  footerLegal: 'Legal information',
+  wizardLabel: 'Step-by-step form',
+  wizardNext: 'Next',
+  wizardBack: 'Back',
+  wizardSubmit: 'Submit',
+  wizardStepOf: 'Step {n} of {total}: {title}',
+  tableEmpty: 'No data yet',
 };
 
 const pt: Dict = {
@@ -3390,18 +3422,36 @@ const pt: Dict = {
   calcShuffleHintLoad: 'Teclado aleatório: os números são embaralhados ao abrir.',
   calcCopy: 'Copiar resultado',
   calcCopied: 'Resultado copiado',
+  fieldPattern: 'O formato não é válido.',
+  chipsPattern: '«{v}» não tem o formato esperado.',
+  heroStats: 'Números em destaque',
+  featureMore: 'Saiba mais',
+  processLabel: 'Etapas do processo',
+  postReadTime: '{n} min de leitura',
+  postBy: 'Por {name}',
+  footerSocial: 'Redes e contato',
+  footerNav: 'Links do rodapé',
+  footerLegal: 'Informações legais',
+  wizardLabel: 'Formulário em etapas',
+  wizardNext: 'Próximo',
+  wizardBack: 'Voltar',
+  wizardSubmit: 'Enviar',
+  wizardStepOf: 'Etapa {n} de {total}: {title}',
+  tableEmpty: 'Ainda não há dados',
 };
 
 const dictionaries: Record<string, Dict> = { es, en, pt };
 
 /**
  * Añade un idioma o reemplaza textos de uno existente. Las claves que falten
- * caen al español. Ejemplo: `registerDictionary('fr', { searchPlaceholder: 'Rechercher…' })`.
+ * caen al español. Ejemplo: `registerDictionary('fr', { searchPlaceholder: 'Rechercher…' }, 'Français')`.
+ * El tercer argumento es el nombre que muestra sami-language-switcher.
  * Llama luego a `setLocale()` para volver a pintar los componentes.
  */
-export function registerDictionary(lang: string, entries: Record<string, string>): void {
+export function registerDictionary(lang: string, entries: Record<string, string>, name?: string): void {
   const code = String(lang || '').slice(0, 2).toLowerCase();
   if (!code || !entries) return;
+  if (name) LOCALE_NAMES[code] = String(name);
   const base = dictionaries[code] || {};
   const next: Dict = { ...base };
   Object.keys(entries).forEach(k => {

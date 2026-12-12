@@ -1,4 +1,4 @@
-import { availableLocales, LOCALES, registerDictionary, setLocale, t } from './i18n';
+import { availableLocales, LOCALE_NAMES, LOCALES, registerDictionary, setLocale, t } from './i18n';
 
 describe('i18n', () => {
   afterEach(() => document.documentElement.setAttribute('lang', 'es'));
@@ -25,5 +25,10 @@ describe('i18n', () => {
     expect(t('bad')).toBe('bad');
     setLocale('es');
     expect(t('codeCopy')).toBe('Copiar código');
+  });
+
+  it('registerDictionary guarda el nombre visible del idioma', () => {
+    registerDictionary('it', { close: 'Chiudi' }, 'Italiano');
+    expect(LOCALE_NAMES.it).toBe('Italiano');
   });
 });

@@ -63,7 +63,7 @@ sami-invoice {
 .sami-invoice__logo {
   flex: none;
   display: block;
-  border-radius: 10px;
+  border-radius: var(--sami-radius-md);
   object-fit: contain;
 }
 .sami-invoice__logo--initials {
@@ -105,7 +105,7 @@ sami-invoice {
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: var(--sami-space-3) var(--sami-space-6);
   padding: var(--sami-space-4);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
 }
 .sami-invoice__dl {
@@ -133,7 +133,7 @@ sami-invoice {
   th,
   td {
     padding: 8px 10px;
-    border: 1px solid var(--sami-line);
+    border: var(--sami-border-width) solid var(--sami-line);
     text-align: left;
     vertical-align: top;
   }
@@ -205,7 +205,7 @@ sami-invoice {
   }
   .is-total {
     padding-top: 8px;
-    border-top: 1px solid var(--sami-line-strong, var(--sami-line));
+    border-top: var(--sami-border-width) solid var(--sami-line-strong, var(--sami-line));
     color: var(--sami-ink);
     font-size: var(--sami-text-base);
     font-weight: 700;
@@ -228,7 +228,7 @@ sami-invoice {
   max-width: 80mm;
   margin-inline: auto;
   padding: var(--sami-space-4);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   font-family: var(--sami-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
@@ -274,7 +274,7 @@ sami-invoice {
   transform: translate(-50%, -50%) rotate(-24deg);
   border: 0.08em solid currentColor;
   border-radius: 0.15em;
-  color: rgba(214, 52, 52, 0.24);
+  color: var(--sami-invoice-void);
   font-family: var(--sami-font-sans, inherit);
   font-size: clamp(2.5rem, 9vw, 5.5rem);
   font-weight: 800;
@@ -288,12 +288,12 @@ sami-invoice {
   font-size: 2.25rem;
 }
 sami-invoice[status='draft'] .sami-invoice__watermark {
-  color: rgba(110, 118, 135, 0.22);
+  color: var(--sami-invoice-watermark);
 }
 
 @media print {
   .sami-invoice {
-    color: #000;
+    color: var(--sami-print-ink);
   }
   .sami-invoice--ticket {
     border: 0;

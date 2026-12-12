@@ -162,6 +162,9 @@
   /* Tipografía: una sola familia sans para todo el producto */
   --sami-font: "Inter var", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --sami-font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --sami-font-heading: var(--sami-font); /* títulos de sitio (hero, secciones); cámbialo para una tipografía de marca */
+  --sami-text-3xs: 10px;
+  --sami-text-2xs: 11px;
   --sami-text-xs: 12px;
   --sami-text-sm: 13px;
   --sami-text-base: 14px;
@@ -185,6 +188,9 @@
   --sami-space-10: 40px;
   --sami-space-12: 48px;
   --sami-space-16: 64px;
+
+  /* Bordes: grosor de todas las líneas de contorno */
+  --sami-border-width: 1px;
 
   /* Radios: una sola familia */
   --sami-radius-xs: 4px;

@@ -62,7 +62,7 @@ sami-curriculum {
   flex: 1;
   height: 6px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-line);
 
   span {
@@ -77,13 +77,13 @@ sami-curriculum {
   margin: 0;
   padding: 0;
   list-style: none;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   overflow: hidden;
 }
 
 .sami-curr__module + .sami-curr__module {
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
 }
 
 .sami-curr__mh {
@@ -197,13 +197,13 @@ sami-curriculum {
   place-items: center;
   width: 26px;
   height: 26px;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-surface-2);
   color: var(--sami-ink-2);
 
   &.is-done {
     background: var(--sami-success-solid);
-    color: #fff;
+    color: var(--sami-on-solid);
   }
   &.is-current {
     background: var(--sami-accent);
@@ -243,7 +243,7 @@ sami-curriculum {
   flex: none;
   padding: 1px 8px;
   border: 1px solid var(--sami-accent);
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   color: var(--sami-accent-text);
   font-size: var(--sami-text-xs);
   font-weight: 600;

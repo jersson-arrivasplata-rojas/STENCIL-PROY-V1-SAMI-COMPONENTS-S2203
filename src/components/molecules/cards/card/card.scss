@@ -6,7 +6,7 @@ $wrap: "sami-card";
   & div.#{$wrap} {
     display: block;
     border: solid var(--sami-white) 2px;
-    border-radius: 10px;
+    border-radius: var(--sami-radius-md);
     background: var(--sami-white);
     max-width: 300px;
     margin: 0px auto;

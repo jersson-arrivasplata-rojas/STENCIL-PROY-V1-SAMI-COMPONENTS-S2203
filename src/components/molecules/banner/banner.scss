@@ -54,14 +54,14 @@ sami-banner[sticky] {
 
 .sami-banner--solid {
   --sami-banner-bg: var(--sami-banner-solid);
-  --sami-banner-ink: #fff;
-  --sami-banner-icon: #fff;
+  --sami-banner-ink: var(--sami-on-solid);
+  --sami-banner-icon: var(--sami-on-solid);
   border-bottom-color: transparent;
 }
 /* El amarillo intenso necesita texto oscuro */
 .sami-banner--solid.sami-banner--warning {
-  --sami-banner-ink: #1d1503;
-  --sami-banner-icon: #1d1503;
+  --sami-banner-ink: var(--sami-on-warning);
+  --sami-banner-icon: var(--sami-on-warning);
 }
 
 .sami-banner__inner {

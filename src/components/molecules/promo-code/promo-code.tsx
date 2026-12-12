@@ -1,6 +1,7 @@
 import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State } from '@stencil/core';
 import { uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { patternError } from '../../../utils/pattern';
 
 export interface PromoResult {
   ok: boolean;
@@ -46,6 +47,12 @@ export class PromoCode {
   /** Convierte el código a mayúsculas al escribir. */
   @Prop() uppercase: boolean = true;
 
+  /** Formato del código (expresión regular sin `/`), p. ej. `[A-Z0-9]{6,12}`. Se comprueba antes de `validate`. */
+  @Prop() pattern?: string;
+
+  /** Mensaje si el código no cumple `pattern`. */
+  @Prop() patternMessage?: string;
+
   /** Valida el código: `(code) => ({ ok, message })` o una promesa. */
   @Prop() validate?: (code: string) => PromoResult | Promise<PromoResult>;
 
@@ -83,6 +90,12 @@ export class PromoCode {
         this.message = t('promoEmpty');
         (this.el.querySelector('input') as HTMLInputElement)?.focus();
       }
+      return;
+    }
+    const bad = patternError(code, this.pattern, this.patternMessage);
+    if (bad) {
+      this.status = 'error';
+      this.message = bad;
       return;
     }
     if (!this.validate) {

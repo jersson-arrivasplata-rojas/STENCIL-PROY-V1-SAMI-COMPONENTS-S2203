@@ -34,7 +34,7 @@ $wrap: "sami-slider";
 		z-index: 1;
 		top: calc(50% - 32px);
 		padding: 5px;
-		font-size: 18px;
+		font-size: var(--sami-text-lg);
 		line-height: 20px;
 		font-weight: bolder;
 		opacity: 0.5;

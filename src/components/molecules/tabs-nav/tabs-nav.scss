@@ -60,7 +60,7 @@ sami-tabs {
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-surface-3);
   color: var(--sami-ink-2);
   font-size: var(--sami-text-xs);
@@ -72,7 +72,7 @@ sami-tabs {
 
 /* line: subrayado en la pestaña activa sobre una línea base */
 .sami-tabs--line .sami-tabs__list {
-  border-bottom: 1px solid var(--sami-line);
+  border-bottom: var(--sami-border-width) solid var(--sami-line);
 }
 .sami-tabs--line .sami-tabs__tab.is-active::after {
   content: "";
@@ -148,7 +148,7 @@ sami-tabs {
   .sami-tabs--vertical.sami-tabs--line {
     .sami-tabs__list {
       border-bottom: 0;
-      border-left: 1px solid var(--sami-line);
+      border-left: var(--sami-border-width) solid var(--sami-line);
     }
     .sami-tabs__tab {
       border-radius: 0 var(--sami-radius-sm) var(--sami-radius-sm) 0;

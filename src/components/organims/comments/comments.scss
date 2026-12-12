@@ -57,7 +57,7 @@ sami-comments {
   width: 36px;
   height: 36px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-accent-soft);
   color: var(--sami-accent-text);
   font-size: var(--sami-text-xs);
@@ -77,7 +77,7 @@ sami-comments {
 .is-replies .sami-cmt__avatar {
   width: 28px;
   height: 28px;
-  font-size: 10px;
+  font-size: var(--sami-text-3xs);
 }
 
 .sami-cmt__main {
@@ -114,10 +114,10 @@ sami-comments {
 
 .sami-cmt__badge {
   padding: 0 8px;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-ink);
   color: var(--sami-surface);
-  font-size: 11px;
+  font-size: var(--sami-text-2xs);
   font-weight: 600;
   line-height: 1.6;
 }
@@ -149,7 +149,7 @@ sami-comments {
   gap: 4px;
   padding: 4px 8px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: none;
   color: var(--sami-ink-2);
   font: inherit;
@@ -220,7 +220,7 @@ sami-comments {
   min-height: 36px;
   padding: var(--sami-space-2) 0;
   border: 0;
-  border-bottom: 1px solid var(--sami-line-strong);
+  border-bottom: var(--sami-border-width) solid var(--sami-line-strong);
   outline: 0;
   background: transparent;
   color: var(--sami-ink);

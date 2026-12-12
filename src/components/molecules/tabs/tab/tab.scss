@@ -26,11 +26,11 @@ $wrap: "sami-tab";
                     color: black;
                 }
                 & a:hover {
-                    background-color: #ddd;
+                    background-color: var(--sami-surface-3);
                 }
             }
             & .#{$wrap}___active a{
-                background-color: #ddd;
+                background-color: var(--sami-surface-3);
             }
         }
 

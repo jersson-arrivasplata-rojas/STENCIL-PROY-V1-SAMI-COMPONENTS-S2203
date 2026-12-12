@@ -29,7 +29,7 @@ sami-switch {
   width: 100%;
   height: 100%;
   margin: 0;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-line-strong);
   cursor: pointer;
   transition: background-color var(--sami-duration-2) var(--sami-ease-out);
@@ -56,8 +56,8 @@ sami-switch {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(15, 23, 40, 0.25);
+  background: var(--sami-on-solid);
+  box-shadow: 0 1px 2px rgba(var(--sami-shade-rgb), 0.25);
   pointer-events: none;
   transition: -webkit-transform var(--sami-duration-2) var(--sami-ease-out);
   transition: transform var(--sami-duration-2) var(--sami-ease-out);

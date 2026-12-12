@@ -21,7 +21,7 @@ sami-transfer {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   overflow: hidden;
@@ -36,7 +36,7 @@ sami-transfer {
   align-items: center;
   gap: var(--sami-space-2);
   padding: var(--sami-space-2) var(--sami-space-3);
-  border-bottom: 1px solid var(--sami-line);
+  border-bottom: var(--sami-border-width) solid var(--sami-line);
   background: var(--sami-surface-2);
 }
 
@@ -73,7 +73,7 @@ sami-transfer {
   align-items: center;
   gap: var(--sami-space-2);
   padding: 0 var(--sami-space-3);
-  border-bottom: 1px solid var(--sami-line);
+  border-bottom: var(--sami-border-width) solid var(--sami-line);
   color: var(--sami-muted);
 }
 

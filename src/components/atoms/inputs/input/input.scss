@@ -9,7 +9,7 @@ $wrap: "sami-input";
     outline: none;
     border-style: solid;
     border-color: var(--sami-dark);
-    font-size: 14px;
+    font-size: var(--sami-text-base);
     text-align: center;
   }
 
@@ -20,7 +20,7 @@ $wrap: "sami-input";
     color: var(--sami-white);
     font-weight: bold;
     text-transform: uppercase;
-    font-size: 14px;
+    font-size: var(--sami-text-base);
     letter-spacing: 0.2rem;
     border-width: 2px;
     background: var(--sami-screen);

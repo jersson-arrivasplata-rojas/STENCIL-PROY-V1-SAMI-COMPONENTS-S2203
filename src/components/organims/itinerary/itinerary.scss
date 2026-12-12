@@ -61,7 +61,7 @@ sami-itinerary {
   width: 12px;
   height: 12px;
   border: 2px solid var(--sami-accent);
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-surface);
 }
 
@@ -165,7 +165,7 @@ a.sami-itin__name:hover {
   min-height: 40px;
   margin-top: var(--sami-space-1);
   border: 1px dashed var(--sami-accent);
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-accent-soft);
   color: var(--sami-accent-text);
   font: inherit;
@@ -187,7 +187,7 @@ a.sami-itin__name:hover {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: var(--sami-space-4) 0 0;
   padding: var(--sami-space-3) 0 0;
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
   list-style: none;
 
   li {
@@ -200,7 +200,7 @@ a.sami-itin__name:hover {
     text-align: center;
 
     & + li {
-      border-left: 1px solid var(--sami-line);
+      border-left: var(--sami-border-width) solid var(--sami-line);
     }
   }
   sami-icon {

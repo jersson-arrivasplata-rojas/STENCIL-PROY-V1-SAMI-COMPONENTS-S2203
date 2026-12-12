@@ -9,7 +9,7 @@ sami-ticket {
   position: relative;
   display: flex;
   overflow: hidden;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   background: var(--sami-surface);
   color: var(--sami-ink);
@@ -52,7 +52,7 @@ sami-ticket[status='cancelled'] .sami-ticket__main {
 .sami-ticket__kind {
   align-self: flex-start;
   padding: 1px 8px;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-accent-soft);
   color: var(--sami-accent-text);
   font-size: var(--sami-text-xs);
@@ -83,7 +83,7 @@ sami-ticket[status='cancelled'] .sami-ticket__main {
 
   dt {
     color: var(--sami-muted);
-    font-size: 11px;
+    font-size: var(--sami-text-2xs);
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -118,8 +118,8 @@ sami-ticket[status='cancelled'] .sami-ticket__main {
     left: calc(var(--sami-ticket-notch) * -1 - 1px);
     width: calc(var(--sami-ticket-notch) * 2);
     height: calc(var(--sami-ticket-notch) * 2);
-    border: 1px solid var(--sami-line);
-    border-radius: 999px;
+    border: var(--sami-border-width) solid var(--sami-line);
+    border-radius: var(--sami-radius-full);
     background: var(--sami-bg, var(--sami-surface));
   }
   &::before {
@@ -144,7 +144,7 @@ sami-ticket[status='cancelled'] .sami-ticket__main {
 
 .sami-ticket__status {
   padding: 2px 10px;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-ink);
   color: var(--sami-surface);
   font-size: var(--sami-text-xs);
@@ -153,7 +153,7 @@ sami-ticket[status='cancelled'] .sami-ticket__main {
 
   &.is-cancelled {
     background: var(--sami-danger-solid);
-    color: #fff;
+    color: var(--sami-on-solid);
   }
 }
 
@@ -196,6 +196,6 @@ sami-ticket[layout='vertical'] {
 
 @media print {
   .sami-ticket {
-    border-color: #000;
+    border-color: var(--sami-print-ink);
   }
 }

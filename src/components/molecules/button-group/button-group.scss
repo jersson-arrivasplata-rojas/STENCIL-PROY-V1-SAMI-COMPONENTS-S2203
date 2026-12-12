@@ -40,7 +40,7 @@ sami-button-group:not([detached]):not([orientation="vertical"]) {
   }
   /* Separador fino entre botones primarios (no tienen borde visible) */
   > * + * .sami-btn--primary {
-    box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.28);
+    box-shadow: inset 1px 0 0 rgba(var(--sami-light-rgb), 0.28);
   }
 }
 

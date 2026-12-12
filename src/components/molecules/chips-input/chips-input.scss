@@ -26,7 +26,7 @@ sami-chips-input {
   padding: 0 2px 0 8px;
   border-radius: var(--sami-radius-sm);
   background: var(--sami-surface-2);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   font-size: var(--sami-text-sm);
   color: var(--sami-ink);
   animation: sami-chip-in var(--sami-duration-2) var(--sami-ease-out);
@@ -57,7 +57,7 @@ sami-chips-input {
   width: 20px;
   height: 20px;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--sami-radius-xs);
   background: transparent;
   color: var(--sami-muted);
   cursor: pointer;
@@ -87,9 +87,9 @@ sami-chips-input {
 .sami-chips__chip--person {
   gap: 6px;
   padding-left: 3px;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   .sami-chips__remove {
-    border-radius: 999px;
+    border-radius: var(--sami-radius-full);
   }
 }
 
@@ -105,7 +105,7 @@ sami-chips-input {
   padding: var(--sami-space-1);
   overflow-y: auto;
   list-style: none;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   box-shadow: var(--sami-shadow-pop);

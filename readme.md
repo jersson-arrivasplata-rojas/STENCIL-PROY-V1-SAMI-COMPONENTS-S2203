@@ -30,6 +30,8 @@ Funciona con o sin framework, en navegadores actuales y antiguos.
 | [Seguridad](docs/security.md) | Qué protege SAMI por su cuenta, CSP recomendada y lista de lo que te toca a ti. |
 | [SEO y buscadores](docs/seo.md) | `<head>` modelo, `hreflang`, Open Graph, prerenderizado, sitemap y lista de comprobación. |
 | [Compatibilidad con navegadores](docs/browser-support.md) | Soporte por motor (Blink, Gecko, WebKit, Goanna, EdgeHTML, Presto, Trident…) y qué se simplifica en cada caso. |
+| [Personalizar y extender](docs/customization.md) | Bordes, colores y tipografía desde un solo lugar (`tokens.scss` y `component-tokens.scss`), `pattern` en los campos, nuevos idiomas y cómo extender componentes. |
+| [Microfrontends y eventos](docs/microfrontends.md) | Varias apps en una página: `createBus()` (misma página, pestañas e iframes), idioma y tema compartidos y reglas para cargar SAMI una sola vez. |
 | [Marca y tokens](docs/branding.md) | Logo, colores claro/oscuro, `applyBrand()` para cambiar la marca con un color, variantes y colores propios sin romper el sistema. |
 | [Créditos y licencias](docs/credits.md) | Lucide, Stencil, OpenStreetMap, Inter y las referencias de diseño, con su licencia. |
 | [Cómo aportar](CONTRIBUTING.md) | Pasos para enviar un *pull request* y reglas del proyecto. |
@@ -74,6 +76,7 @@ Todo el estilo sale de variables CSS `--sami-*` (`src/global/tokens.scss`): colo
 
 - **Claro / oscuro:** sigue `prefers-color-scheme`; se fuerza con `data-theme="light|dark"` en `<html>`. `<sami-theme-toggle>` lo alterna y lo recuerda en `localStorage`.
 - **Marca:** `applyBrand('#6d28d9')` calcula los ocho tokens del acento (claro y oscuro, con contraste comprobado); `brandCss()` te da el CSS. Con `{ selector: '.mi-promo' }` solo cambia ese bloque. Ver [Marca y tokens](docs/branding.md).
+- **Desde un solo lugar:** bordes (`--sami-border-width`, `--sami-radius-*`), tipografía (`--sami-font`, `--sami-font-heading`, `--sami-text-*`) y los colores propios de algunos componentes (tarjeta de pago, código, pie de sitio, portada…) en `src/global/component-tokens.scss`. Ningún componente lleva colores fijos. Ver [Personalizar y extender](docs/customization.md).
 - **Estado reservado:** `success`, `warning`, `danger` e `info` solo comunican estado. No los uses como colores de serie.
 
 ## Texturas
@@ -247,7 +250,8 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 |---|---|
 | `sami-checkbox` | Casilla con etiqueta, ayuda, error (la casilla se pone roja, también marcada) y estado `indeterminate` ("seleccionar todo"). `hide-label` deja la etiqueta solo para lectores de pantalla. |
 | `sami-switch` | Interruptor (`role="switch"`) para ajustes que se aplican al momento. |
-| `sami-radio-group` | Opciones excluyentes en `fieldset`/`legend`, vertical u horizontal, con ayuda por opción. |
+| `sami-radio-group` | Opciones excluyentes en `fieldset`/`legend`, vertical u horizontal, con ayuda por opción. `variant="cards"`: tarjetas seleccionables con icono, descripción, insignia y precio (`meta`). |
+| `sami-wizard` | Formulario por pasos: cada hijo con `data-step` es un paso, con su progreso arriba. «Siguiente» valida el paso (campos SAMI con `pattern` y validación nativa); `samiSubmit` entrega los datos de todos los pasos. Métodos `next()`, `back()`, `goTo()`, `validateStep()`, `getData()`, `submit()`. |
 | `sami-textarea` | Texto largo con contador (`maxlength`) y altura automática (`auto-resize`, `max-rows`). |
 | `sami-file-upload` | Arrastrar y soltar o elegir desde el equipo; valida tipo (`accept`), tamaño (`max-size-mb`) y número (`max-files`) con mensajes claros. Toda la zona abre el selector de archivos. No sube nada: entrega los `File` en `samiChange` y `getFiles()`. |
 | `sami-stepper` | Pasos de un formulario largo (horizontal o vertical); en móvil se resume como "Paso 2 de 4". |
@@ -273,7 +277,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-tabs` | Pestañas accesibles (flechas, Inicio/Fin). Los paneles son hijos con `data-tab`; sin paneles sirven como filtro. Variantes `line` y `pill`; `orientation="vertical"` las pone en columna desde 768 px. |
 | `sami-breadcrumbs` | Migas de pan; las rutas largas se colapsan con "…". `separator`: `chevron`, `slash`, `arrow`, `pipe` o `dot`. `samiNavigate` es cancelable para routers. |
 | `sami-accordion` + `sami-accordion-item` | Secciones plegables (una o varias abiertas con `multiple`). |
-| `sami-navbar` | Barra de navegación para sitios y portales: marca, enlaces con submenús y slot `actions`. Por debajo de `expand` (`sm`, `md`, `lg`) los enlaces pasan a un panel lateral. `sticky`, `translucent`, `variant="inverse"`. |
+| `sami-navbar` | Barra de navegación para sitios y portales: marca, enlaces con submenús y slot `actions`. Por debajo de `expand` (`sm`, `md`, `lg`) los enlaces pasan a un panel lateral. `sticky`, `translucent`, `variant="inverse"`. Megamenú: subenlaces con `group` (columnas), `image` (miniatura) o `mega: true`. |
 | `sami-nav-overflow` | Pestañas o filtros que nunca se salen de la fila: lo que no cabe pasa a un menú «Más» (patrón priority+). `keep` fija un elemento; `variant` `underline` o `pill`. |
 | `sami-scrollspy` | Índice «En esta página» que marca la sección visible. Lee los títulos de `target` (`headings`, por defecto `h2[id], h3[id]`) o usa `items`. |
 | `sami-collapse` | Bloque plegable animado con su botón (`label`, `label-open`) o con disparadores externos (`data-sami-toggle="collapse"` + `aria-controls`). Métodos `toggle`, `show`, `hide`. |
@@ -333,6 +337,17 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-facts` | Datos clave en línea, mosaicos o lista. |
 | `sami-contact-card`, `sami-share` | Contacto de un anunciante y botones para compartir. |
 | `sami-pricing` | Planes y precios con facturación mensual o anual. |
+
+**Sitios web**
+
+| Componente | Para qué |
+|---|---|
+| `sami-hero` | Portada: antetítulo, título (h1), descripción, acciones, cifras e imagen. `layout` `split`, `cover` (imagen de fondo con velo) o `center`; slot `media`. |
+| `sami-section-heading` | Encabezado de sección: antetítulo, título (h2–h4), descripción, `align` y slot `actions`. |
+| `sami-feature-card` | Servicio, sector o característica: número («01»), icono o imagen, viñetas, insignia y enlace que cubre la tarjeta. |
+| `sami-process` | Proceso en pasos numerados (`steps`) o trayectoria con fechas (`timeline`), con subtítulo, viñetas y etiquetas. |
+| `sami-post-card` | Artículo de blog o noticia: imagen, categoría, fecha con `Intl`, minutos de lectura, extracto, etiquetas y autor; vertical u horizontal. |
+| `sami-site-footer` | Pie del sitio: marca, columnas de enlaces, redes y canales, enlaces legales y copyright; colores en `--sami-footer-*`. |
 
 **Aprendizaje, eventos y herramientas**
 
@@ -652,7 +667,7 @@ Se tomó como referencia el menú de una plantilla de administración comercial 
 - **Stencil 2.22:** es la última versión 2. Stencil 3 y 4 ya no generan la versión ES5, así que actualizar quitaría el soporte de navegadores antiguos de la tabla de arriba.
 - **Teselas del mapa:** `sami-map` usa por defecto los servidores de OpenStreetMap, pensados para uso moderado. Para producción con tráfico, apunta `tile-url` a un proveedor propio o de pago y respeta su atribución (`attribution`).
 - **Calendario:** desde esta versión `start-hour` y `end-hour` valen 0 y 24 por defecto (antes 7 y 21) y la vista abre en el horario laboral. Si dependías de la rejilla corta, pásalos de forma explícita.
-- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 161 suites, 519 pruebas.
+- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 171 suites, 548 pruebas.
 
 ## Creador
 

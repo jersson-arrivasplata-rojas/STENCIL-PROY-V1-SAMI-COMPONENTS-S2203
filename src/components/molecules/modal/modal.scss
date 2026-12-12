@@ -15,7 +15,7 @@ html.sami-modal-open {
   max-height: calc(100dvh - 48px);
   padding: 0;
   margin: auto;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   background: var(--sami-surface);
   color: var(--sami-ink);
@@ -127,7 +127,7 @@ html.sami-modal-open {
   justify-content: flex-end;
   gap: var(--sami-space-2);
   padding: var(--sami-space-4) var(--sami-space-6);
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
   background: var(--sami-surface-2);
 
   &.is-empty {

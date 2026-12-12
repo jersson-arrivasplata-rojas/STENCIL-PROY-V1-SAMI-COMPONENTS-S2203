@@ -31,7 +31,7 @@ sami-cookie-consent[variant='card'] {
 .sami-cookie {
   max-width: 1120px;
   margin: 0 auto;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   background: var(--sami-surface);
   color: var(--sami-ink);
@@ -80,7 +80,7 @@ sami-cookie-consent[variant='card'] {
   gap: var(--sami-space-3) var(--sami-space-5);
   margin: 0;
   padding: var(--sami-space-3) 0 0;
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
   list-style: none;
 
   li {

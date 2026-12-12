@@ -43,7 +43,7 @@ sami-cart {
 .sami-cart__bar {
   height: 6px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-line);
 
   span {
@@ -72,7 +72,7 @@ sami-cart {
   padding: var(--sami-space-3) 0;
 
   & + & {
-    border-top: 1px solid var(--sami-line);
+    border-top: var(--sami-border-width) solid var(--sami-line);
   }
   sami-quantity-stepper {
     margin-top: 2px;
@@ -144,7 +144,7 @@ sami-cart {
   gap: var(--sami-space-2);
   margin: 0;
   padding-top: var(--sami-space-3);
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
 
   > div {
     display: flex;

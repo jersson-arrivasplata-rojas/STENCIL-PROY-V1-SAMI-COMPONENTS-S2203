@@ -14,7 +14,7 @@ sami-topbar {
   padding: 0 var(--sami-space-6);
   position: relative;
   isolation: isolate;
-  border-bottom: 1px solid var(--sami-line);
+  border-bottom: var(--sami-border-width) solid var(--sami-line);
 
   /* El fondo translúcido va en una capa aparte: un backdrop-filter en la barra
      la convertiría en el bloque contenedor de los paneles position: fixed
@@ -65,7 +65,7 @@ sami-topbar {
   width: min(380px, 100%);
   height: var(--sami-control-md);
   padding: 0 8px 0 12px;
-  border: 1px solid var(--sami-line-strong);
+  border: var(--sami-border-width) solid var(--sami-line-strong);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   color: var(--sami-muted);

@@ -38,7 +38,7 @@ sami-nav {
   }
   &:focus {
     border-color: var(--sami-rail-accent);
-    background: var(--sami-rail-input-focus, rgba(255, 255, 255, 0.08));
+    background: var(--sami-rail-input-focus, rgba(var(--sami-light-rgb), 0.08));
   }
 }
 
@@ -136,27 +136,27 @@ sami-nav {
   height: 20px;
   padding: 0 6px;
   border-radius: var(--sami-radius-full);
-  background: var(--sami-rail-badge, rgba(255, 255, 255, 0.1));
+  background: var(--sami-rail-badge, rgba(var(--sami-light-rgb), 0.1));
   color: var(--sami-rail-ink);
-  font-size: 11px;
+  font-size: var(--sami-text-2xs);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .sami-nav__badge--accent {
   background: var(--sami-accent);
-  color: #fff;
+  color: var(--sami-on-solid);
 }
 .sami-nav__badge--danger {
   background: var(--sami-danger-solid);
-  color: #fff;
+  color: var(--sami-on-solid);
 }
 .sami-nav__badge--warning {
   background: var(--sami-warning-solid);
-  color: #0b0b0b;
+  color: var(--sami-on-warning);
 }
 .sami-nav__badge--success {
   background: var(--sami-success-solid);
-  color: #fff;
+  color: var(--sami-on-solid);
 }
 
 .sami-nav__chevron {
@@ -285,7 +285,7 @@ sami-nav {
     min-width: 16px;
     height: 16px;
     padding: 0 4px;
-    font-size: 10px;
+    font-size: var(--sami-text-3xs);
     box-shadow: 0 0 0 2px var(--sami-rail-bg);
   }
   .sami-nav__group + .sami-nav__group {

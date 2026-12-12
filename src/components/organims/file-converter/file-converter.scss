@@ -109,8 +109,8 @@ sami-file-converter {
 
   li {
     padding: 2px 8px;
-    border: 1px solid var(--sami-line);
-    border-radius: 999px;
+    border: var(--sami-border-width) solid var(--sami-line);
+    border-radius: var(--sami-radius-full);
     background: var(--sami-surface-2);
     color: var(--sami-ink-2);
     font-size: var(--sami-text-xs);
@@ -164,7 +164,7 @@ sami-file-converter {
   align-items: center;
   gap: var(--sami-space-3);
   padding: var(--sami-space-2) var(--sami-space-2) var(--sami-space-2) var(--sami-space-3);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
 
@@ -189,7 +189,7 @@ sami-file-converter {
   border-radius: var(--sami-radius-sm);
   background: var(--sami-accent-soft);
   color: var(--sami-accent-text);
-  font-size: 10px;
+  font-size: var(--sami-text-3xs);
   font-weight: 700;
   letter-spacing: 0.02em;
 

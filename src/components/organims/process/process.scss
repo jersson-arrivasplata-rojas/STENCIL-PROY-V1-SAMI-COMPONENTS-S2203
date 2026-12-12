@@ -1,0 +1,134 @@
+sami-process {
+  display: block;
+}
+
+.sami-process {
+  @include sami-type(var(--sami-text-base));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--sami-ink);
+}
+.sami-process__marker {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--sami-process-marker, 40px);
+  height: var(--sami-process-marker, 40px);
+  border-radius: var(--sami-radius-full);
+  background: var(--sami-accent);
+  color: var(--sami-accent-ink);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.sami-process__meta {
+  margin: 0 0 4px;
+  font-size: var(--sami-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sami-accent-text);
+}
+.sami-process__title {
+  margin: 0;
+  font-family: var(--sami-font-heading);
+  font-size: var(--sami-text-md);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.sami-process__subtitle {
+  margin: 2px 0 0;
+  font-weight: 500;
+  color: var(--sami-muted);
+}
+.sami-process__desc {
+  margin: var(--sami-space-2) 0 0;
+  line-height: 1.6;
+  color: var(--sami-muted);
+}
+.sami-process__list {
+  margin: var(--sami-space-2) 0 0;
+  padding-left: 1.2em;
+  line-height: 1.55;
+  li + li {
+    margin-top: 2px;
+  }
+}
+.sami-process__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: var(--sami-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  li {
+    padding: 2px 10px;
+    border-radius: var(--sami-radius-full);
+    background: var(--sami-surface-2);
+    font-size: var(--sami-text-xs);
+    font-weight: 500;
+  }
+}
+
+/* steps: rejilla de pasos numerados, unidos por una línea en pantallas anchas */
+.sami-process--steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--sami-process-min, 200px), 1fr));
+  gap: var(--sami-space-6);
+  .sami-process__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sami-space-3);
+  }
+}
+
+/* timeline: línea vertical con un punto por hito */
+.sami-process--timeline {
+  position: relative;
+  .sami-process__item {
+    position: relative;
+    display: flex;
+    gap: var(--sami-space-4);
+    padding-bottom: var(--sami-space-6);
+    &::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      bottom: 0;
+      left: 7px;
+      width: 2px;
+      background: var(--sami-line);
+    }
+    &:last-child {
+      padding-bottom: 0;
+      &::before {
+        display: none;
+      }
+    }
+  }
+  .sami-process__marker {
+    position: relative;
+    z-index: 1;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    border: 3px solid var(--sami-surface);
+    box-shadow: 0 0 0 2px var(--sami-accent);
+  }
+  /* con icono, el punto crece para alojarlo */
+  .sami-process__marker:not(:empty) {
+    width: 32px;
+    height: 32px;
+    margin-top: -6px;
+    margin-left: -8px;
+    border: 0;
+    box-shadow: none;
+  }
+  .sami-process__body {
+    flex: 1;
+    min-width: 0;
+  }
+}

@@ -13,7 +13,7 @@ sami-toggle-button {
   box-sizing: border-box;
   height: var(--sami-control-md);
   padding: 0 var(--sami-space-3);
-  border: 1px solid var(--sami-line-strong);
+  border: var(--sami-border-width) solid var(--sami-line-strong);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   color: var(--sami-ink);

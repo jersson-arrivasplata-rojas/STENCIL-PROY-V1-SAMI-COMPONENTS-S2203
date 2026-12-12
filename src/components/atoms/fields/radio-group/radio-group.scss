@@ -78,3 +78,103 @@ sami-radio-group {
     background: Highlight;
   }
 }
+
+/* Variante cards: cada opción es una tarjeta seleccionable (todo el área es la etiqueta) */
+.sami-radio-group--cards .sami-radio-group__options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sami-space-3);
+}
+.sami-radio-group--cards.sami-radio-group--horizontal .sami-radio-group__options {
+  grid-template-columns: repeat(auto-fit, minmax(var(--sami-choice-min, 200px), 1fr));
+}
+.sami-choice {
+  @include sami-type(var(--sami-text-sm));
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sami-space-3);
+  padding: var(--sami-space-4);
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+  cursor: pointer;
+  transition:
+    border-color var(--sami-duration-1) var(--sami-ease-out),
+    box-shadow var(--sami-duration-1) var(--sami-ease-out),
+    background var(--sami-duration-1) var(--sami-ease-out);
+  &:hover {
+    border-color: var(--sami-line-strong);
+  }
+  &.is-checked {
+    border-color: var(--sami-accent);
+    background: var(--sami-accent-soft);
+    box-shadow: 0 0 0 1px var(--sami-accent);
+  }
+  &:focus-within {
+    outline: 2px solid var(--sami-focus);
+    outline-offset: 2px;
+  }
+}
+.sami-choice__input {
+  flex: none;
+  margin-top: 2px;
+  &:focus-visible {
+    outline: none; /* el foco lo pinta la tarjeta */
+  }
+}
+.sami-choice--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.sami-choice__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface-2);
+  color: var(--sami-accent-text);
+}
+.sami-choice__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.sami-choice__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sami-space-2);
+}
+.sami-choice__label {
+  font-weight: 600;
+  color: var(--sami-ink);
+}
+.sami-choice__badge {
+  padding: 1px 8px;
+  border-radius: var(--sami-radius-full);
+  background: var(--sami-success-soft);
+  color: var(--sami-success);
+  font-size: var(--sami-text-2xs);
+  font-weight: 600;
+}
+.sami-choice__desc {
+  color: var(--sami-muted);
+  line-height: 1.45;
+}
+.sami-choice__meta {
+  flex: none;
+  font-weight: 700;
+  color: var(--sami-ink);
+  font-variant-numeric: tabular-nums;
+}
+@media (forced-colors: active) {
+  .sami-choice.is-checked {
+    border: 2px solid Highlight;
+  }
+}

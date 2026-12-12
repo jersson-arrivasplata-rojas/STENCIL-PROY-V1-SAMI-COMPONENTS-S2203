@@ -19,7 +19,7 @@ sami-scrollspy {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-left: 1px solid var(--sami-line);
+  border-left: var(--sami-border-width) solid var(--sami-line);
 }
 
 .sami-spy__link {

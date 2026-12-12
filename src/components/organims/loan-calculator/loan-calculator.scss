@@ -72,7 +72,7 @@ sami-loan-calculator {
   height: 10px;
   margin: var(--sami-space-4) 0 var(--sami-space-3);
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
 
   span {
     min-width: 4px;

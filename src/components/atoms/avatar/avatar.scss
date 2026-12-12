@@ -34,7 +34,7 @@ sami-avatar {
   object-fit: cover;
   border-radius: inherit;
   /* contorno fino para que la foto no se funda con la superficie */
-  outline: 1px solid rgba(0, 0, 0, 0.08);
+  outline: 1px solid rgba(var(--sami-shade-rgb), 0.08);
   outline-offset: -1px;
 }
 

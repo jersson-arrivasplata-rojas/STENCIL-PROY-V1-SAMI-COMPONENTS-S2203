@@ -73,7 +73,7 @@ sami-button[block] {
 .sami-btn--primary {
   background: var(--sami-accent);
   color: var(--sami-accent-ink);
-  box-shadow: var(--sami-shadow-1), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: var(--sami-shadow-1), inset 0 1px 0 rgba(var(--sami-light-rgb), 0.12);
   &:hover:not(:disabled):not([aria-disabled="true"]) {
     background: var(--sami-accent-hover);
   }
@@ -107,10 +107,10 @@ sami-button[block] {
 
 .sami-btn--danger {
   background: var(--sami-danger-solid);
-  color: #fff;
+  color: var(--sami-on-solid);
   &:hover:not(:disabled):not([aria-disabled="true"]) {
     background: var(--sami-danger-solid); /* respaldo sin color-mix() */
-    background: color-mix(in oklab, var(--sami-danger-solid) 88%, #000);
+    background: color-mix(in oklab, var(--sami-danger-solid) 88%, rgb(var(--sami-shade-rgb)));
   }
 }
 

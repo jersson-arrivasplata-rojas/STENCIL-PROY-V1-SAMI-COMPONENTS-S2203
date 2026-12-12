@@ -55,22 +55,22 @@ sami-video-card {
 
 .sami-vcard__dur {
   right: var(--sami-space-2);
-  background: rgba(0, 0, 0, 0.78);
-  color: #fff;
+  background: rgba(var(--sami-shade-rgb), 0.78);
+  color: var(--sami-on-solid);
 }
 
 .sami-vcard__live {
   right: var(--sami-space-2);
   background: var(--sami-danger-solid);
-  color: #fff;
+  color: var(--sami-on-solid);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .sami-vcard__badge {
   left: var(--sami-space-2);
-  background: rgba(0, 0, 0, 0.78);
-  color: #fff;
+  background: rgba(var(--sami-shade-rgb), 0.78);
+  color: var(--sami-on-solid);
 }
 
 .sami-vcard__seen {
@@ -79,7 +79,7 @@ sami-video-card {
   bottom: 0;
   left: 0;
   height: 4px;
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(var(--sami-light-rgb), 0.45);
 
   span {
     display: block;
@@ -101,7 +101,7 @@ sami-video-card {
   width: 36px;
   height: 36px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-accent-soft);
   color: var(--sami-accent-text);
   font-size: var(--sami-text-xs);

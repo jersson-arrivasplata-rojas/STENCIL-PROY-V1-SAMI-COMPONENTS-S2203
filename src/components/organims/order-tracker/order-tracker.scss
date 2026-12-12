@@ -60,7 +60,7 @@ sami-order-tracker[status='cancelled'] .sami-track__title {
   span {
     flex: 1;
     height: 6px;
-    border-radius: 999px;
+    border-radius: var(--sami-radius-full);
     background: var(--sami-line);
   }
   .is-done {
@@ -130,7 +130,7 @@ sami-order-tracker[status='cancelled'] .sami-track__title {
   width: 24px;
   height: 24px;
   border: 2px solid var(--sami-line-strong);
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-surface);
   color: var(--sami-muted);
 
@@ -192,7 +192,7 @@ sami-order-tracker[status='cancelled'] .sami-track__title {
   align-items: center;
   gap: var(--sami-space-3);
   padding: var(--sami-space-3);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface-2);
 }
@@ -204,7 +204,7 @@ sami-order-tracker[status='cancelled'] .sami-track__title {
   width: 40px;
   height: 40px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-accent-soft);
   color: var(--sami-accent-text);
   font-size: var(--sami-text-sm);

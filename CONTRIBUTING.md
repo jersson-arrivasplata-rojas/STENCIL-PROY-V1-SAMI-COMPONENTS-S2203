@@ -21,8 +21,11 @@ Para errores o ideas, [abre un issue](https://github.com/jersson-arrivasplata-ro
 - **Tres idiomas**: todo texto visible o accesible usa `t('clave')` con su
   traducción en `es`, `en` y `pt` (`src/utils/i18n.ts`). Los textos de la demo
   van en `src/demo/i18n-gallery.js`.
-- **Tokens**: nada de colores sueltos; usa `var(--sami-…)`. Para nuevos colores,
-  ver [docs/branding.md](docs/branding.md).
+- **Tokens**: nada de colores, bordes ni tamaños de letra sueltos; usa `var(--sami-…)`
+  (`--sami-border-width`, `--sami-radius-*`, `--sami-text-*`). Si un componente
+  necesita un color propio, decláralo en `src/global/component-tokens.scss` (claro
+  y oscuro). Ver [docs/customization.md](docs/customization.md) y
+  [docs/branding.md](docs/branding.md).
 - **Navegadores antiguos y actuales**: ver [docs/browser-support.md](docs/browser-support.md).
   Si usas `color-mix()`, `inset`, `dvh`, `:has()` o similares, añade antes una
   línea de respaldo.

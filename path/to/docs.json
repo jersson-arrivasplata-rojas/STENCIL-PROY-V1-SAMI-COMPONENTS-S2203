@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T21:03:16",
+  "timestamp": "2026-12-12T21:44:55",
   "compiler": {
     "name": "@stencil/core",
     "version": "2.22.3",
@@ -3479,7 +3479,8 @@
         "sami-topbar",
         "sami-tour",
         "sami-transfer",
-        "sami-whiteboard"
+        "sami-whiteboard",
+        "sami-wizard"
       ],
       "dependencies": [
         "sami-icon"
@@ -3612,6 +3613,9 @@
           "sami-button"
         ],
         "sami-whiteboard": [
+          "sami-button"
+        ],
+        "sami-wizard": [
           "sami-button"
         ]
       }
@@ -6704,6 +6708,38 @@
             }
           ],
           "optional": false,
+          "required": false
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mutable": false,
+          "attr": "pattern",
+          "reflectToAttr": false,
+          "docs": "Patrón que debe cumplir cada valor (expresión regular sin `/`), p. ej. `[A-Z]{3}-[0-9]{3}`.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "patternMessage",
+          "type": "string",
+          "mutable": false,
+          "attr": "pattern-message",
+          "reflectToAttr": false,
+          "docs": "Mensaje si un valor no cumple `pattern`. `{v}` es el valor.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false
         },
         {
@@ -10349,15 +10385,14 @@
           "mutable": false,
           "attr": "empty-heading",
           "reflectToAttr": false,
-          "docs": "Titular del estado vacío sin búsqueda.",
+          "docs": "Titular del estado vacío sin búsqueda (por defecto, «Aún no hay datos» en el idioma de la página).",
           "docsTags": [],
-          "default": "'Aún no hay datos'",
           "values": [
             {
               "type": "string"
             }
           ],
-          "optional": false,
+          "optional": true,
           "required": false
         },
         {
@@ -13170,6 +13205,244 @@
       }
     },
     {
+      "filePath": "./src/components/molecules/feature-card/feature-card.tsx",
+      "encapsulation": "none",
+      "tag": "sami-feature-card",
+      "docs": "Tarjeta de servicio, característica o sector: número de orden («01»),\nicono o imagen, título, descripción, viñetas, insignia y un enlace.\nCon `href`, toda la tarjeta es clicable (un solo enlace, en el título).",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Contenido extra al final (precio, botones propios)."
+        }
+      ],
+      "usage": {
+        "html": "```html\n<div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px\">\n  <sami-feature-card number=\"01\" heading=\"Estructuras metálicas\" description=\"Diseño, fabricación y montaje.\"\n    items='[\"Planos de taller\",\"Montaje en obra\"]' href=\"/servicios/estructuras\"></sami-feature-card>\n  <sami-feature-card icon=\"scale\" heading=\"Conciliación\" badge=\"Popular\" description=\"Acuerdos sin juicio.\" href=\"/conciliacion\" link-label=\"Ver costos\"></sami-feature-card>\n  <sami-feature-card image=\"/img/sector-mineria.jpg\" heading=\"Minería\" variant=\"filled\"></sami-feature-card>\n</div>\n```\n\n- Con `href` toda la tarjeta es clicable con un solo enlace (en el título).\n- Tokens: `--sami-feature-radius`, `--sami-feature-pad`, `--sami-feature-media-ratio`.\n"
+      },
+      "props": [
+        {
+          "name": "badge",
+          "type": "string",
+          "mutable": false,
+          "attr": "badge",
+          "reflectToAttr": false,
+          "docs": "Insignia junto al título («Nuevo», «Popular»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "mutable": false,
+          "attr": "description",
+          "reflectToAttr": false,
+          "docs": "Descripción corta.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título.",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "mutable": false,
+          "attr": "href",
+          "reflectToAttr": false,
+          "docs": "Destino: convierte la tarjeta en enlace.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "mutable": false,
+          "attr": "icon",
+          "reflectToAttr": false,
+          "docs": "Icono (nombre de sami-icon).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "image",
+          "type": "string",
+          "mutable": false,
+          "attr": "image",
+          "reflectToAttr": false,
+          "docs": "Imagen superior (URL); decorativa.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "items",
+          "type": "string | string[]",
+          "mutable": false,
+          "attr": "items",
+          "reflectToAttr": false,
+          "docs": "Viñetas: array o JSON `[\"Planos\", \"Montaje\"]`.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string[]"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "level",
+          "type": "2 | 3 | 4",
+          "mutable": false,
+          "attr": "level",
+          "reflectToAttr": false,
+          "docs": "Nivel del título.",
+          "docsTags": [],
+          "default": "3",
+          "values": [
+            {
+              "value": "2",
+              "type": "number"
+            },
+            {
+              "value": "3",
+              "type": "number"
+            },
+            {
+              "value": "4",
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "linkLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "link-label",
+          "reflectToAttr": false,
+          "docs": "Texto del enlace visible al pie (por defecto «Ver más»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "number",
+          "type": "string",
+          "mutable": false,
+          "attr": "number",
+          "reflectToAttr": false,
+          "docs": "Número de orden visible («01», «02»…).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "\"filled\" | \"outline\" | \"plain\"",
+          "mutable": false,
+          "attr": "variant",
+          "reflectToAttr": true,
+          "docs": "Aspecto.",
+          "docsTags": [],
+          "default": "'outline'",
+          "values": [
+            {
+              "value": "filled",
+              "type": "string"
+            },
+            {
+              "value": "outline",
+              "type": "string"
+            },
+            {
+              "value": "plain",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Contenido extra al final (precio, botones propios)."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-feature-card": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/organims/file-converter/file-converter.tsx",
       "encapsulation": "none",
       "tag": "sami-file-converter",
@@ -14386,6 +14659,203 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "./src/components/organims/hero/hero.tsx",
+      "encapsulation": "none",
+      "tag": "sami-hero",
+      "docs": "Portada de un sitio o de una página de servicio: antetítulo, título (h1),\ndescripción, acciones, cifras y una imagen. Tres disposiciones: `split`\n(texto e imagen lado a lado), `cover` (imagen de fondo con velo) y `center`.\nColores y medidas en tokens: --sami-hero-overlay, --sami-hero-min-height.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "actions - Botones o enlaces (la acción principal primero)."
+        },
+        {
+          "name": "slot",
+          "text": "media - Sustituye a la imagen en `split` (vídeo, carrusel, terminal…)."
+        },
+        {
+          "name": "slot",
+          "text": "- Contenido extra bajo la descripción."
+        }
+      ],
+      "usage": {
+        "html": "```html\n<!-- split: texto e imagen lado a lado -->\n<sami-hero\n  eyebrow=\"Norte Labs · Consultoría\"\n  heading=\"Productos digitales accesibles, rápidos y fáciles de mantener\"\n  description=\"Diseñamos y construimos interfaces con componentes web que funcionan en cualquier framework.\"\n  image=\"/img/equipo.jpg\"\n  image-alt=\"Equipo de Norte Labs revisando un prototipo\"\n  stats='[{\"value\":\"+120\",\"label\":\"Proyectos\"},{\"value\":\"12 años\",\"label\":\"De experiencia\"}]'\n>\n  <sami-button slot=\"actions\" variant=\"primary\" href=\"#contacto\">Hablemos</sami-button>\n  <sami-button slot=\"actions\" href=\"#servicios\">Ver servicios</sami-button>\n</sami-hero>\n\n<!-- cover: imagen de fondo con velo (--sami-hero-overlay) -->\n<sami-hero layout=\"cover\" heading=\"Estructuras metálicas a medida\" image=\"/img/planta.jpg\"></sami-hero>\n\n<!-- center, con contenido propio en el slot media de split -->\n<sami-hero layout=\"center\" heading=\"Clases particulares de Derecho\" description=\"Elige tu paquete y reserva tu horario.\"></sami-hero>\n```\n\nTokens: `--sami-hero-overlay`, `--sami-hero-min-height`, `--sami-hero-bg`, `--sami-hero-title-size`, `--sami-hero-max`, `--sami-hero-media-ratio`.\n"
+      },
+      "props": [
+        {
+          "name": "description",
+          "type": "string",
+          "mutable": false,
+          "attr": "description",
+          "reflectToAttr": false,
+          "docs": "Texto de apoyo.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "mutable": false,
+          "attr": "eyebrow",
+          "reflectToAttr": false,
+          "docs": "Antetítulo («Consultoría», «Ingeniería industrial»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título principal.",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "image",
+          "type": "string",
+          "mutable": false,
+          "attr": "image",
+          "reflectToAttr": false,
+          "docs": "Imagen (URL): lateral en `split`, de fondo en `cover`.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "imageAlt",
+          "type": "string",
+          "mutable": false,
+          "attr": "image-alt",
+          "reflectToAttr": false,
+          "docs": "Texto alternativo de la imagen en `split` (en `cover` es decorativa).",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "layout",
+          "type": "\"center\" | \"cover\" | \"split\"",
+          "mutable": false,
+          "attr": "layout",
+          "reflectToAttr": true,
+          "docs": "Disposición.",
+          "docsTags": [],
+          "default": "'split'",
+          "values": [
+            {
+              "value": "center",
+              "type": "string"
+            },
+            {
+              "value": "cover",
+              "type": "string"
+            },
+            {
+              "value": "split",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "level",
+          "type": "1 | 2",
+          "mutable": false,
+          "attr": "level",
+          "reflectToAttr": false,
+          "docs": "Nivel del título: 1 en la portada, 2 si va dentro de una página.",
+          "docsTags": [],
+          "default": "1",
+          "values": [
+            {
+              "value": "1",
+              "type": "number"
+            },
+            {
+              "value": "2",
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "stats",
+          "type": "HeroStat[] | string",
+          "mutable": false,
+          "attr": "stats",
+          "reflectToAttr": false,
+          "docs": "Cifras bajo las acciones: array o JSON `[{ \"value\": \"+120\", \"label\": \"Proyectos\" }]`.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "HeroStat[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Contenido extra bajo la descripción."
+        },
+        {
+          "name": "actions",
+          "docs": "Botones o enlaces (la acción principal primero)."
+        },
+        {
+          "name": "media",
+          "docs": "Sustituye a la imagen en `split` (vídeo, carrusel, terminal…)."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "./src/components/atoms/hyperlinks/hyperlink/hyperlink.tsx",
       "encapsulation": "none",
       "tag": "sami-hyperlink",
@@ -14685,6 +15155,7 @@
         "sami-fab",
         "sami-facet",
         "sami-facts",
+        "sami-feature-card",
         "sami-file-converter",
         "sami-file-upload",
         "sami-filter-pill",
@@ -14713,6 +15184,7 @@
         "sami-payment-card",
         "sami-price-breakdown",
         "sami-pricing",
+        "sami-process",
         "sami-product-card",
         "sami-product-options",
         "sami-promo-code",
@@ -14727,6 +15199,7 @@
         "sami-segmented",
         "sami-select",
         "sami-share",
+        "sami-site-footer",
         "sami-sortable",
         "sami-stat",
         "sami-stepper",
@@ -14876,6 +15349,9 @@
         "sami-facts": [
           "sami-icon"
         ],
+        "sami-feature-card": [
+          "sami-icon"
+        ],
         "sami-file-converter": [
           "sami-icon"
         ],
@@ -14960,6 +15436,9 @@
         "sami-pricing": [
           "sami-icon"
         ],
+        "sami-process": [
+          "sami-icon"
+        ],
         "sami-product-card": [
           "sami-icon"
         ],
@@ -15000,6 +15479,9 @@
           "sami-icon"
         ],
         "sami-share": [
+          "sami-icon"
+        ],
+        "sami-site-footer": [
           "sami-icon"
         ],
         "sami-sortable": [
@@ -21252,6 +21734,22 @@
           "required": false
         },
         {
+          "name": "pattern",
+          "type": "string",
+          "mutable": false,
+          "attr": "pattern",
+          "reflectToAttr": false,
+          "docs": "Caracteres permitidos en cada casilla (patrón de UN carácter), p. ej. `[0-9A-F]`. Sustituye al filtro de `type`.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
           "name": "type",
           "type": "\"alphanumeric\" | \"numeric\"",
           "mutable": false,
@@ -21820,6 +22318,38 @@
           "required": false
         },
         {
+          "name": "pattern",
+          "type": "string",
+          "mutable": false,
+          "attr": "pattern",
+          "reflectToAttr": false,
+          "docs": "Patrón de validación (expresión regular sin `/`; debe cubrir todo el valor).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "patternMessage",
+          "type": "string",
+          "mutable": false,
+          "attr": "pattern-message",
+          "reflectToAttr": false,
+          "docs": "Mensaje si el valor no cumple `pattern`. Por defecto: «El formato no es válido».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
           "name": "placeholder",
           "type": "string",
           "mutable": false,
@@ -21907,6 +22437,17 @@
         }
       ],
       "methods": [
+        {
+          "name": "checkValidity",
+          "returns": {
+            "type": "Promise<boolean>",
+            "docs": ""
+          },
+          "signature": "checkValidity() => Promise<boolean>",
+          "parameters": [],
+          "docs": "Valida el formato ahora y muestra el error si lo hay. Devuelve si es válido.",
+          "docsTags": []
+        },
         {
           "name": "isValid",
           "returns": {
@@ -22504,6 +23045,224 @@
       }
     },
     {
+      "filePath": "./src/components/molecules/post-card/post-card.tsx",
+      "encapsulation": "none",
+      "tag": "sami-post-card",
+      "docs": "Tarjeta de artículo, noticia o entrada de blog: imagen, categoría, fecha\n(formateada con Intl en el idioma de la página), tiempo de lectura, extracto,\netiquetas y autor. Un único enlace (en el título) cubre toda la tarjeta.",
+      "docsTags": [],
+      "usage": {
+        "html": "```html\n<sami-post-card\n  heading=\"Cómo construir formularios accesibles con patrones\"\n  href=\"/blog/formularios-accesibles\"\n  image=\"/img/blog-formularios.jpg\"\n  category=\"Frontend\"\n  date=\"2026-03-14\"\n  read-time=\"6\"\n  excerpt=\"Validación con pattern, mensajes claros y foco en el primer error.\"\n  tags='[\"Accesibilidad\",\"Formularios\"]'\n  author=\"Norte Labs\"\n></sami-post-card>\n\n<sami-post-card layout=\"horizontal\" heading=\"Guía de conciliación\" href=\"/blog/conciliacion\" date=\"2026-02-02\"></sami-post-card>\n```\n\n- La fecha se escribe con `Intl` en el idioma de `<html lang>`.\n- Tokens: `--sami-post-media-ratio`, `--sami-post-lines` (líneas del extracto), `--sami-post-media-width` (horizontal).\n"
+      },
+      "props": [
+        {
+          "name": "author",
+          "type": "string",
+          "mutable": false,
+          "attr": "author",
+          "reflectToAttr": false,
+          "docs": "Autor.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "mutable": false,
+          "attr": "category",
+          "reflectToAttr": false,
+          "docs": "Categoría o sección («Arquitectura», «Derecho de familia»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "date",
+          "type": "string",
+          "mutable": false,
+          "attr": "date",
+          "reflectToAttr": false,
+          "docs": "Fecha de publicación (ISO `2026-03-14`).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "excerpt",
+          "type": "string",
+          "mutable": false,
+          "attr": "excerpt",
+          "reflectToAttr": false,
+          "docs": "Extracto (2–3 líneas; se recorta con puntos suspensivos).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título del artículo.",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "mutable": false,
+          "attr": "href",
+          "reflectToAttr": false,
+          "docs": "Destino del artículo.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "image",
+          "type": "string",
+          "mutable": false,
+          "attr": "image",
+          "reflectToAttr": false,
+          "docs": "Imagen de portada (URL); decorativa.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "layout",
+          "type": "\"horizontal\" | \"vertical\"",
+          "mutable": false,
+          "attr": "layout",
+          "reflectToAttr": true,
+          "docs": "`vertical` (rejilla) u `horizontal` (lista).",
+          "docsTags": [],
+          "default": "'vertical'",
+          "values": [
+            {
+              "value": "horizontal",
+              "type": "string"
+            },
+            {
+              "value": "vertical",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "level",
+          "type": "2 | 3 | 4",
+          "mutable": false,
+          "attr": "level",
+          "reflectToAttr": false,
+          "docs": "Nivel del título.",
+          "docsTags": [],
+          "default": "3",
+          "values": [
+            {
+              "value": "2",
+              "type": "number"
+            },
+            {
+              "value": "3",
+              "type": "number"
+            },
+            {
+              "value": "4",
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "readTime",
+          "type": "number",
+          "mutable": false,
+          "attr": "read-time",
+          "reflectToAttr": false,
+          "docs": "Minutos de lectura.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "tags",
+          "type": "string | string[]",
+          "mutable": false,
+          "attr": "tags",
+          "reflectToAttr": false,
+          "docs": "Etiquetas: array o JSON `[\"Stencil\", \"Accesibilidad\"]`.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string[]"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "./src/components/molecules/preview-frame/preview-frame.tsx",
       "encapsulation": "none",
       "tag": "sami-preview-frame",
@@ -22919,6 +23678,113 @@
           "sami-icon"
         ],
         "sami-button": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/organims/process/process.tsx",
+      "encapsulation": "none",
+      "tag": "sami-process",
+      "docs": "Proceso de trabajo o trayectoria. `steps`: pasos numerados en rejilla\n(«1. Diagnóstico · 2. Propuesta · 3. Ejecución»). `timeline`: línea vertical\ncon fechas (experiencia profesional, historia de la empresa, hitos).\nEs una lista ordenada: los lectores de pantalla anuncian «paso n de N».\nPara el progreso de un formulario usa sami-stepper; para actividad\ncon fechas relativas, sami-timeline.",
+      "docsTags": [],
+      "usage": {
+        "html": "```html\n<!-- Pasos numerados -->\n<sami-process items='[\n  {\"title\":\"Diagnóstico\",\"description\":\"Revisamos tu caso y objetivos.\",\"meta\":\"Semana 1\"},\n  {\"title\":\"Propuesta\",\"description\":\"Alcance, plazos y costo cerrado.\"},\n  {\"title\":\"Ejecución\",\"description\":\"Entregas cada dos semanas.\"}\n]'></sami-process>\n\n<!-- Trayectoria / experiencia -->\n<sami-process variant=\"timeline\" label=\"Experiencia\" items='[\n  {\"meta\":\"2022 – hoy\",\"title\":\"Líder técnico\",\"subtitle\":\"Norte Labs S.A.C.\",\"tags\":[\"Stencil\",\"Angular\"]},\n  {\"meta\":\"2018 – 2022\",\"title\":\"Desarrollador frontend\",\"subtitle\":\"Norte Retail\",\"items\":[\"Sistema de diseño\",\"Accesibilidad AA\"]}\n]'></sami-process>\n```\n\n- Tokens: `--sami-process-marker` (tamaño del número), `--sami-process-min` (ancho mínimo de cada paso).\n"
+      },
+      "props": [
+        {
+          "name": "items",
+          "type": "ProcessStep[] | string",
+          "mutable": false,
+          "attr": "items",
+          "reflectToAttr": false,
+          "docs": "Pasos: array o JSON `[{ \"title\": \"Diagnóstico\", \"description\": \"…\", \"meta\": \"Semana 1\" }]`.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "ProcessStep[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible de la lista.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "level",
+          "type": "3 | 4",
+          "mutable": false,
+          "attr": "level",
+          "reflectToAttr": false,
+          "docs": "Nivel de los títulos de cada paso.",
+          "docsTags": [],
+          "default": "3",
+          "values": [
+            {
+              "value": "3",
+              "type": "number"
+            },
+            {
+              "value": "4",
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "\"steps\" | \"timeline\"",
+          "mutable": false,
+          "attr": "variant",
+          "reflectToAttr": true,
+          "docs": "Disposición.",
+          "docsTags": [],
+          "default": "'steps'",
+          "values": [
+            {
+              "value": "steps",
+              "type": "string"
+            },
+            {
+              "value": "timeline",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-process": [
           "sami-icon"
         ]
       }
@@ -24012,6 +24878,38 @@
           "required": false
         },
         {
+          "name": "pattern",
+          "type": "string",
+          "mutable": false,
+          "attr": "pattern",
+          "reflectToAttr": false,
+          "docs": "Formato del código (expresión regular sin `/`), p. ej. `[A-Z0-9]{6,12}`. Se comprueba antes de `validate`.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "patternMessage",
+          "type": "string",
+          "mutable": false,
+          "attr": "pattern-message",
+          "reflectToAttr": false,
+          "docs": "Mensaje si el código no cumple `pattern`.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
           "name": "placeholder",
           "type": "string",
           "mutable": false,
@@ -24934,6 +25832,28 @@
           "default": "''",
           "values": [
             {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "\"cards\" | \"default\"",
+          "mutable": false,
+          "attr": "variant",
+          "reflectToAttr": false,
+          "docs": "Aspecto: radios clásicos o tarjetas seleccionables (planes, paquetes, tipos de servicio).",
+          "docsTags": [],
+          "default": "'default'",
+          "values": [
+            {
+              "value": "cards",
+              "type": "string"
+            },
+            {
+              "value": "default",
               "type": "string"
             }
           ],
@@ -27774,6 +28694,142 @@
       }
     },
     {
+      "filePath": "./src/components/molecules/section-heading/section-heading.tsx",
+      "encapsulation": "none",
+      "tag": "sami-section-heading",
+      "docs": "Encabezado de una sección de sitio web: antetítulo, título (h2 por defecto),\ndescripción y acciones. Para el título de la página de una app usa\nsami-page-header; para la portada, sami-hero.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "actions - Enlaces o botones junto al encabezado («Ver todos»)."
+        },
+        {
+          "name": "slot",
+          "text": "- Contenido extra bajo la descripción."
+        }
+      ],
+      "usage": {
+        "html": "```html\n<sami-section-heading\n  eyebrow=\"Servicios\"\n  heading=\"Qué hacemos en Norte Labs\"\n  description=\"Tres líneas de trabajo para empresas que necesitan resultados medibles.\"\n>\n  <sami-button slot=\"actions\" href=\"/servicios\" icon-end=\"arrow-right\">Ver todos</sami-button>\n</sami-section-heading>\n\n<!-- Centrado y con nivel 3 dentro de otra sección -->\n<sami-section-heading align=\"center\" level=\"3\" heading=\"Preguntas frecuentes\"></sami-section-heading>\n```\n\n- Tamaño del título: `--sami-section-heading-size`; tipografía: `--sami-font-heading`.\n"
+      },
+      "props": [
+        {
+          "name": "align",
+          "type": "\"center\" | \"start\"",
+          "mutable": false,
+          "attr": "align",
+          "reflectToAttr": true,
+          "docs": "Alineación.",
+          "docsTags": [],
+          "default": "'start'",
+          "values": [
+            {
+              "value": "center",
+              "type": "string"
+            },
+            {
+              "value": "start",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "mutable": false,
+          "attr": "description",
+          "reflectToAttr": false,
+          "docs": "Texto de apoyo bajo el título.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "mutable": false,
+          "attr": "eyebrow",
+          "reflectToAttr": false,
+          "docs": "Antetítulo corto sobre el título («Servicios», «Blog»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título de la sección.",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "level",
+          "type": "2 | 3 | 4",
+          "mutable": false,
+          "attr": "level",
+          "reflectToAttr": false,
+          "docs": "Nivel del título (2–4) para respetar la jerarquía de la página.",
+          "docsTags": [],
+          "default": "2",
+          "values": [
+            {
+              "value": "2",
+              "type": "number"
+            },
+            {
+              "value": "3",
+              "type": "number"
+            },
+            {
+              "value": "4",
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Contenido extra bajo la descripción."
+        },
+        {
+          "name": "actions",
+          "docs": "Enlaces o botones junto al encabezado («Ver todos»)."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "./src/components/molecules/segmented/segmented.tsx",
       "encapsulation": "none",
       "tag": "sami-segmented",
@@ -28466,6 +29522,215 @@
       "dependents": [],
       "dependencies": [],
       "dependencyGraph": {}
+    },
+    {
+      "filePath": "./src/components/organims/site-footer/site-footer.tsx",
+      "encapsulation": "none",
+      "tag": "sami-site-footer",
+      "docs": "Pie de un sitio web: marca y descripción, columnas de enlaces, redes y\ncontacto, enlaces legales y copyright. Colores en tokens propios\n(--sami-footer-bg, -ink, -muted, -line, -link-hover) para que el pie pueda\nser oscuro aunque la página sea clara.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Contenido junto a la marca (boletín, horario, dirección)."
+        },
+        {
+          "name": "slot",
+          "text": "brand - Marca propia (sustituye a `brand`/`logo`)."
+        }
+      ],
+      "usage": {
+        "html": "```html\n<sami-site-footer\n  brand=\"Norte Labs\"\n  description=\"Consultoría y desarrollo de productos digitales. Lima, Perú.\"\n  columns='[\n    {\"heading\":\"Servicios\",\"links\":[{\"label\":\"Consultoría\",\"href\":\"/consultoria\"},{\"label\":\"Desarrollo\",\"href\":\"/desarrollo\"}]},\n    {\"heading\":\"Empresa\",\"links\":[{\"label\":\"Nosotros\",\"href\":\"/nosotros\"},{\"label\":\"Blog\",\"href\":\"/blog\"}]}\n  ]'\n  social='[\n    {\"label\":\"Correo\",\"href\":\"mailto:hola@norte.example\",\"icon\":\"mail\"},\n    {\"label\":\"Teléfono\",\"href\":\"tel:+51900000000\",\"icon\":\"phone\"},\n    {\"label\":\"Sitio\",\"href\":\"https://norte.example\",\"icon\":\"globe\",\"external\":true}\n  ]'\n  legal='[{\"label\":\"Privacidad\",\"href\":\"/privacidad\"},{\"label\":\"Libro de reclamaciones\",\"href\":\"/reclamaciones\"}]'\n></sami-site-footer>\n```\n\n- Colores en `:root`: `--sami-footer-bg`, `--sami-footer-ink`, `--sami-footer-muted`, `--sami-footer-line`, `--sami-footer-link-hover`. `variant=\"surface\"` usa los colores de la página.\n- Iconos de redes con marca (LinkedIn, GitHub…): regístralos tú con `registerIcons({ linkedin: '<path …/>' })` respetando su licencia; SAMI solo trae iconos genéricos.\n"
+      },
+      "props": [
+        {
+          "name": "brand",
+          "type": "string",
+          "mutable": false,
+          "attr": "brand",
+          "reflectToAttr": false,
+          "docs": "Nombre de la marca.",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "brandHref",
+          "type": "string",
+          "mutable": false,
+          "attr": "brand-href",
+          "reflectToAttr": false,
+          "docs": "Destino del enlace de la marca.",
+          "docsTags": [],
+          "default": "'/'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "columns",
+          "type": "FooterColumn[] | string",
+          "mutable": false,
+          "attr": "columns",
+          "reflectToAttr": false,
+          "docs": "Columnas: array o JSON `[{ \"heading\": \"Servicios\", \"links\": [{ \"label\": \"…\", \"href\": \"…\" }] }]`.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "FooterColumn[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "copyright",
+          "type": "string",
+          "mutable": false,
+          "attr": "copyright",
+          "reflectToAttr": false,
+          "docs": "Texto de derechos. Por defecto «© {año} {brand}».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "mutable": false,
+          "attr": "description",
+          "reflectToAttr": false,
+          "docs": "Texto bajo la marca.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "legal",
+          "type": "FooterLink[] | string",
+          "mutable": false,
+          "attr": "legal",
+          "reflectToAttr": false,
+          "docs": "Enlaces legales (privacidad, términos, libro de reclamaciones).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "FooterLink[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "logo",
+          "type": "string",
+          "mutable": false,
+          "attr": "logo",
+          "reflectToAttr": false,
+          "docs": "Logo (URL); decorativo, el nombre va en `brand`.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "social",
+          "type": "FooterLink[] | string",
+          "mutable": false,
+          "attr": "social",
+          "reflectToAttr": false,
+          "docs": "Redes y canales: array o JSON `[{ \"label\": \"Correo\", \"href\": \"mailto:…\", \"icon\": \"mail\" }]`.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "FooterLink[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "\"inverse\" | \"surface\"",
+          "mutable": false,
+          "attr": "variant",
+          "reflectToAttr": true,
+          "docs": "Aspecto: `inverse` (fondo oscuro de --sami-footer-bg) o `surface` (como la página).",
+          "docsTags": [],
+          "default": "'inverse'",
+          "values": [
+            {
+              "value": "inverse",
+              "type": "string"
+            },
+            {
+              "value": "surface",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Contenido junto a la marca (boletín, horario, dirección)."
+        },
+        {
+          "name": "brand",
+          "docs": "Marca propia (sustituye a `brand`/`logo`)."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-site-footer": [
+          "sami-icon"
+        ]
+      }
     },
     {
       "filePath": "./src/components/atoms/skeleton/skeleton.tsx",
@@ -29241,13 +30506,18 @@
       "styles": [],
       "slots": [],
       "parts": [],
-      "dependents": [],
+      "dependents": [
+        "sami-wizard"
+      ],
       "dependencies": [
         "sami-icon"
       ],
       "dependencyGraph": {
         "sami-stepper": [
           "sami-icon"
+        ],
+        "sami-wizard": [
+          "sami-stepper"
         ]
       }
     },
@@ -30553,6 +31823,22 @@
           "required": false
         },
         {
+          "name": "patternMessage",
+          "type": "string",
+          "mutable": false,
+          "attr": "pattern-message",
+          "reflectToAttr": false,
+          "docs": "Mensaje si el valor no cumple `pattern`. Por defecto: «El formato no es válido».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
           "name": "placeholder",
           "type": "string",
           "mutable": false,
@@ -30692,6 +31978,17 @@
         }
       ],
       "methods": [
+        {
+          "name": "checkValidity",
+          "returns": {
+            "type": "Promise<boolean>",
+            "docs": ""
+          },
+          "signature": "checkValidity() => Promise<boolean>",
+          "parameters": [],
+          "docs": "Valida el formato ahora y muestra el error si lo hay. Devuelve si es válido.",
+          "docsTags": []
+        },
         {
           "name": "selectAll",
           "returns": {
@@ -30920,6 +32217,38 @@
           "required": false
         },
         {
+          "name": "pattern",
+          "type": "string",
+          "mutable": false,
+          "attr": "pattern",
+          "reflectToAttr": false,
+          "docs": "Patrón de validación (expresión regular sin `/`; debe cubrir todo el valor).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "patternMessage",
+          "type": "string",
+          "mutable": false,
+          "attr": "pattern-message",
+          "reflectToAttr": false,
+          "docs": "Mensaje si el valor no cumple `pattern`. Por defecto: «El formato no es válido».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
           "name": "placeholder",
           "type": "string",
           "mutable": false,
@@ -31005,6 +32334,17 @@
         }
       ],
       "methods": [
+        {
+          "name": "checkValidity",
+          "returns": {
+            "type": "Promise<boolean>",
+            "docs": ""
+          },
+          "signature": "checkValidity() => Promise<boolean>",
+          "parameters": [],
+          "docs": "Valida el formato ahora y muestra el error si lo hay. Devuelve si es válido.",
+          "docsTags": []
+        },
         {
           "name": "setFocus",
           "returns": {
@@ -34552,6 +35892,235 @@
           "sami-icon"
         ],
         "sami-menu-item": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/organims/wizard/wizard.tsx",
+      "encapsulation": "none",
+      "tag": "sami-wizard",
+      "docs": "Formulario por pasos (cotizaciones, reservas, altas). Cada hijo con\n`data-step=\"Título\"` es un paso; se muestra uno a la vez con su progreso\narriba (sami-stepper). «Siguiente» valida el paso actual: llama a\n`checkValidity()` de los campos de SAMI y a la validación nativa\n(required, pattern, min, type…) de los demás; el primer campo inválido\nrecibe el foco. «Enviar» emite `samiSubmit` con los datos de todos los pasos.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Los pasos: elementos con `data-step` (y opcionalmente `data-description`)."
+        }
+      ],
+      "usage": {
+        "html": "```html\n<sami-wizard id=\"cotizar\" submit-label=\"Solicitar cotización\">\n  <div data-step=\"Servicio\" data-description=\"Qué necesitas\">\n    <sami-radio-group name=\"servicio\" label=\"Servicio\" variant=\"cards\" required options='[\n      {\"value\":\"estructuras\",\"label\":\"Estructuras\",\"description\":\"Naves, mezzanines\",\"icon\":\"layers\"},\n      {\"value\":\"mantenimiento\",\"label\":\"Mantenimiento\",\"description\":\"Preventivo y correctivo\",\"icon\":\"settings\"}\n    ]'></sami-radio-group>\n  </div>\n  <div data-step=\"Detalles\">\n    <sami-quantity-stepper name=\"cantidad\" label=\"Unidades\" value=\"1\"></sami-quantity-stepper>\n    <sami-radio-group name=\"moneda\" label=\"Moneda\" orientation=\"horizontal\" value=\"PEN\" options='[{\"value\":\"PEN\",\"label\":\"Soles (PEN)\"},{\"value\":\"USD\",\"label\":\"Dólares (USD)\"}]'></sami-radio-group>\n  </div>\n  <div data-step=\"Contacto\">\n    <sami-text-field name=\"ruc\" label=\"RUC\" required pattern=\"(10|20)[0-9]{9}\" pattern-message=\"11 dígitos, empieza por 10 o 20\"></sami-text-field>\n    <sami-text-field name=\"correo\" label=\"Correo\" type=\"email\" required></sami-text-field>\n    <sami-checkbox name=\"acepto\" required>Acepto la política de privacidad</sami-checkbox>\n  </div>\n</sami-wizard>\n\n<script>\n  document.getElementById('cotizar').addEventListener('samiSubmit', e => {\n    console.log(e.detail.data); // { servicio, cantidad, moneda, ruc, correo, acepto }\n  });\n</script>\n```\n\n- «Siguiente» valida el paso: `checkValidity()` de los campos SAMI (con `pattern`) y la validación nativa del resto.\n- Métodos: `next()`, `back()`, `goTo(i)`, `validateStep(i?)`, `getData()`, `submit()`.\n- `linear=\"false\"` permite saltar pasos sin validar.\n"
+      },
+      "props": [
+        {
+          "name": "backLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "back-label",
+          "reflectToAttr": false,
+          "docs": "Texto de «Atrás».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "current",
+          "type": "number",
+          "mutable": true,
+          "attr": "current",
+          "reflectToAttr": true,
+          "docs": "Paso visible (desde 0).",
+          "docsTags": [],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible del asistente.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "linear",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "linear",
+          "reflectToAttr": false,
+          "docs": "Valida cada paso antes de avanzar. Sin validación se puede saltar libremente.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "next-label",
+          "reflectToAttr": false,
+          "docs": "Texto de «Siguiente».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "submit-label",
+          "reflectToAttr": false,
+          "docs": "Texto de «Enviar».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "back",
+          "returns": {
+            "type": "Promise<boolean>",
+            "docs": ""
+          },
+          "signature": "back() => Promise<boolean>",
+          "parameters": [],
+          "docs": "Paso anterior.",
+          "docsTags": []
+        },
+        {
+          "name": "getData",
+          "returns": {
+            "type": "Promise<Record<string, string | string[]>>",
+            "docs": ""
+          },
+          "signature": "getData() => Promise<Record<string, string | string[]>>",
+          "parameters": [],
+          "docs": "Datos de todos los campos con `name` (los repetidos o casillas, como array), nativos o de SAMI.",
+          "docsTags": []
+        },
+        {
+          "name": "goTo",
+          "returns": {
+            "type": "Promise<boolean>",
+            "docs": ""
+          },
+          "signature": "goTo(index: number) => Promise<boolean>",
+          "parameters": [],
+          "docs": "Va al paso `index`. Hacia adelante, con `linear`, valida los pasos intermedios.",
+          "docsTags": []
+        },
+        {
+          "name": "next",
+          "returns": {
+            "type": "Promise<boolean>",
+            "docs": ""
+          },
+          "signature": "next() => Promise<boolean>",
+          "parameters": [],
+          "docs": "Siguiente paso (valida el actual).",
+          "docsTags": []
+        },
+        {
+          "name": "submit",
+          "returns": {
+            "type": "Promise<boolean>",
+            "docs": ""
+          },
+          "signature": "submit() => Promise<boolean>",
+          "parameters": [],
+          "docs": "Valida el último paso y emite `samiSubmit`.",
+          "docsTags": []
+        },
+        {
+          "name": "validateStep",
+          "returns": {
+            "type": "Promise<boolean>",
+            "docs": ""
+          },
+          "signature": "validateStep(index?: number) => Promise<boolean>",
+          "parameters": [],
+          "docs": "Valida el paso indicado (por defecto el actual). Enfoca el primer campo inválido.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiStepChange",
+          "detail": "WizardStepChange",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al cambiar de paso.",
+          "docsTags": []
+        },
+        {
+          "event": "samiSubmit",
+          "detail": "WizardSubmit",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al pulsar «Enviar» con el último paso válido.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Los pasos: elementos con `data-step` (y opcionalmente `data-description`)."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-stepper",
+        "sami-button"
+      ],
+      "dependencyGraph": {
+        "sami-wizard": [
+          "sami-stepper",
+          "sami-button"
+        ],
+        "sami-stepper": [
+          "sami-icon"
+        ],
+        "sami-button": [
           "sami-icon"
         ]
       }

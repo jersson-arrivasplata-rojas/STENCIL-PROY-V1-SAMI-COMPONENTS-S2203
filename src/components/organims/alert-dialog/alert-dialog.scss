@@ -11,7 +11,7 @@ sami-alert-dialog {
   margin: auto;
   padding: 0;
   overflow: auto;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   background: var(--sami-surface);
   color: var(--sami-ink);
@@ -19,7 +19,7 @@ sami-alert-dialog {
   font-family: var(--sami-font);
 
   &::backdrop {
-    background: var(--sami-overlay, rgba(10, 14, 24, 0.5));
+    background: var(--sami-overlay, rgba(var(--sami-shade-rgb), 0.5));
   }
   &[open] {
     animation: sami-adlg-in var(--sami-duration-3) var(--sami-ease-out);
@@ -63,7 +63,7 @@ sami-alert-dialog {
   width: 64px;
   height: 64px;
   margin-bottom: var(--sami-space-4);
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-adlg-soft);
   color: var(--sami-adlg-tone);
 
@@ -116,7 +116,7 @@ sami-alert-dialog {
   input {
     height: 40px;
     padding: 0 12px;
-    border: 1px solid var(--sami-line-strong);
+    border: var(--sami-border-width) solid var(--sami-line-strong);
     border-radius: var(--sami-radius-md);
     background: var(--sami-surface);
     color: var(--sami-ink);

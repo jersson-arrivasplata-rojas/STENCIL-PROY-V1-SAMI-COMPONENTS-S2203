@@ -4,7 +4,7 @@ sami-accordion-item {
 
 .sami-acc {
   @include sami-type;
-  border-bottom: 1px solid var(--sami-line);
+  border-bottom: var(--sami-border-width) solid var(--sami-line);
 }
 
 .sami-acc__heading {

@@ -17,7 +17,7 @@ sami-currency-converter {
 
   > div {
     padding: var(--sami-space-2) var(--sami-space-3);
-    border: 1px solid var(--sami-line);
+    border: var(--sami-border-width) solid var(--sami-line);
     border-radius: var(--sami-radius-md);
     text-align: center;
   }
@@ -65,7 +65,7 @@ sami-currency-converter {
   display: flex;
   align-items: stretch;
   overflow: hidden;
-  border: 1px solid var(--sami-line-strong);
+  border: var(--sami-border-width) solid var(--sami-line-strong);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   transition: border-color var(--sami-duration-1) var(--sami-ease-out), box-shadow var(--sami-duration-1) var(--sami-ease-out);
@@ -95,7 +95,7 @@ sami-currency-converter {
   display: flex;
   align-items: center;
   padding: 0 var(--sami-space-4);
-  border-left: 1px solid var(--sami-line);
+  border-left: var(--sami-border-width) solid var(--sami-line);
   background: var(--sami-surface-2);
   color: var(--sami-ink);
   font-size: var(--sami-text-sm);
@@ -114,8 +114,8 @@ sami-currency-converter {
   height: 36px;
   margin-top: 1px;
   padding: 0;
-  border: 1px solid var(--sami-line-strong);
-  border-radius: 999px;
+  border: var(--sami-border-width) solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-full);
   background: var(--sami-surface);
   color: var(--sami-accent-text);
   box-shadow: var(--sami-shadow-1);
@@ -152,7 +152,7 @@ sami-currency-converter {
 
 .sami-fx__bonus {
   padding: 1px 8px;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-success-soft);
   color: var(--sami-success);
   font-size: var(--sami-text-xs);
@@ -189,7 +189,7 @@ sami-currency-converter {
 .sami-fx__live {
   width: 8px;
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-success-solid);
   box-shadow: 0 0 0 3px var(--sami-success-soft);
 }

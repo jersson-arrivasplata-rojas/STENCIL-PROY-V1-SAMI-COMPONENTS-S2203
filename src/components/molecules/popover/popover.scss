@@ -19,7 +19,7 @@ sami-popover {
   padding: var(--sami-space-1);
   background: var(--sami-surface);
   color: var(--sami-ink);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   box-shadow: var(--sami-shadow-pop);
   outline: none;

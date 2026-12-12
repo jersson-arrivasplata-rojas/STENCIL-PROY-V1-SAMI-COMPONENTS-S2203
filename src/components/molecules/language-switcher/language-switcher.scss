@@ -10,7 +10,7 @@ sami-language-switcher {
   gap: 6px;
   min-height: var(--sami-control-h-md, 36px);
   padding: 0 10px;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   color: var(--sami-ink);

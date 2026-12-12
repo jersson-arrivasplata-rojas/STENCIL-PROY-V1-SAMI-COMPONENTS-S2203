@@ -22,13 +22,13 @@ sami-contact-card {
   width: 52px;
   height: 52px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-accent-soft);
   color: var(--sami-accent-text);
   font-weight: 700;
 
   &.is-logo {
-    border: 1px solid var(--sami-line);
+    border: var(--sami-border-width) solid var(--sami-line);
     border-radius: var(--sami-radius-md);
     background: var(--sami-surface);
   }
@@ -115,7 +115,7 @@ sami-contact-card {
   width: 100%;
   min-height: var(--sami-control-md);
   padding: 0 var(--sami-space-4);
-  border: 1px solid var(--sami-line-strong);
+  border: var(--sami-border-width) solid var(--sami-line-strong);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   color: var(--sami-ink);
@@ -138,7 +138,7 @@ sami-contact-card {
 .sami-contact__wa {
   border-color: var(--sami-success-solid);
   background: var(--sami-success-solid);
-  color: #fff;
+  color: var(--sami-on-solid);
 
   &:hover {
     background: var(--sami-success-solid);

@@ -1,18 +1,8 @@
 /* Cuadro de código: cabecera (título), barra (lenguaje o pestañas + copiar) y código.
    El código va siempre sobre fondo oscuro, con colores de contraste ≥ 4.5:1. */
 
+/* Colores del tema de código: --sami-code-* en src/global/component-tokens.scss */
 sami-code-snippet {
-  --sami-code-bg: #0e1729;
-  --sami-code-bar: #16213a;
-  --sami-code-ink: #e6ebf5;
-  --sami-code-muted: #a9b4c8;
-  --sami-code-line: rgba(255, 255, 255, 0.1);
-  --sami-code-tag: #7cc4ff;
-  --sami-code-attr: #c9b0ff;
-  --sami-code-string: #9be3b0;
-  --sami-code-comment: #93a0b8;
-  --sami-code-keyword: #ff9fc6;
-  --sami-code-number: #ffcf87;
   display: block;
   min-width: 0;
 }
@@ -25,7 +15,7 @@ sami-code-snippet {
   @include sami-type(var(--sami-text-sm));
   margin: 0;
   min-width: 0;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   color: var(--sami-ink);
@@ -76,14 +66,14 @@ sami-code-snippet {
 }
 
 details[open] > .sami-code-snippet__summary {
-  border-bottom: 1px solid var(--sami-line);
+  border-bottom: var(--sami-border-width) solid var(--sami-line);
   .sami-code-snippet__chevron {
     transform: rotate(180deg);
   }
 }
 
 figure.sami-code-snippet > .sami-code-snippet__summary {
-  border-bottom: 1px solid var(--sami-line);
+  border-bottom: var(--sami-border-width) solid var(--sami-line);
 }
 
 .sami-code-snippet__body {
@@ -105,8 +95,8 @@ figure.sami-code-snippet > .sami-code-snippet__summary {
   .sami-code-snippet__copy {
     --sami-ink: var(--sami-code-ink);
     --sami-ink-2: var(--sami-code-ink);
-    --sami-surface-2: rgba(255, 255, 255, 0.1);
-    --sami-success: #6ee7a8;
+    --sami-surface-2: rgba(var(--sami-light-rgb), 0.1);
+    --sami-success: var(--sami-code-success);
   }
 }
 
@@ -139,11 +129,11 @@ figure.sami-code-snippet > .sami-code-snippet__summary {
 
   &:hover {
     color: var(--sami-code-ink);
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(var(--sami-light-rgb), 0.06);
   }
   &.is-active {
     color: var(--sami-code-ink);
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(var(--sami-light-rgb), 0.12);
   }
   &:focus-visible {
     outline: 2px solid var(--sami-code-tag);
@@ -157,12 +147,12 @@ figure.sami-code-snippet > .sami-code-snippet__summary {
   overflow: auto;
   -webkit-overflow-scrolling: touch;
   font-family: var(--sami-font-mono);
-  font-size: 13px;
+  font-size: var(--sami-text-sm);
   line-height: 1.6;
   white-space: pre;
   tab-size: 2;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  scrollbar-color: rgba(var(--sami-light-rgb), 0.2) transparent;
 
   &:focus-visible {
     outline: 2px solid var(--sami-code-tag);
@@ -234,11 +224,11 @@ figure.sami-code-snippet > .sami-code-snippet__summary {
   .sami-code-snippet__body,
   .sami-code-snippet__pre {
     background: none;
-    color: #000;
+    color: var(--sami-print-ink);
     max-height: none !important;
     white-space: pre-wrap;
   }
   [class*='sami-code-snippet__tk--'] {
-    color: #000;
+    color: var(--sami-print-ink);
   }
 }

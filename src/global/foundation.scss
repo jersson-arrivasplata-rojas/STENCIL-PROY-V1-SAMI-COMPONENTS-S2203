@@ -40,7 +40,7 @@
 }
 .sami-body ::-webkit-scrollbar-thumb {
   background: var(--sami-line-strong);
-  border-radius: 10px;
+  border-radius: var(--sami-radius-md);
   border: 3px solid transparent;
   background-clip: content-box;
 }
@@ -184,7 +184,7 @@ sami-map[hidden],
 /* Panel: superficie plana con borde fino (no se anidan) */
 .sami-panel {
   background: var(--sami-surface);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   padding: var(--sami-space-5);
 }

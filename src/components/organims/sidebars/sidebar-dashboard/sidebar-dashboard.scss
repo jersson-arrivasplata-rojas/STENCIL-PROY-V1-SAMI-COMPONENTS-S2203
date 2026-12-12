@@ -23,7 +23,7 @@ $wrap: "sami-sidebar-dashboard";
     content: "";
     width: 100%;
     height: 100%;
-    background: #00000042;
+    background: rgba(var(--sami-shade-rgb), 0.26);
     left: 0;
     top: 0;
     z-index: 1;
@@ -88,11 +88,11 @@ $wrap: "sami-sidebar-dashboard";
           border-bottom-color: var(--sami-dark-200);
           display: block;
           padding-bottom: 10px;
-          font-size: 12px;
+          font-size: var(--sami-text-xs);
         }
         & sami-list-item li a {
           padding: 10px 34px 10px 35px;
-          font-size: 14px;
+          font-size: var(--sami-text-base);
           text-decoration: none;
           color: var(--sami-dark);
           height: 40px;

@@ -21,7 +21,7 @@ sami-list-group {
   margin: 0;
   padding: 0;
   list-style: none;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-lg-radius);
   background: var(--sami-surface);
   overflow: hidden;
@@ -35,7 +35,7 @@ sami-list-group {
 }
 
 .sami-lg__item + .sami-lg__item {
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
 }
 
 .sami-lg__row {

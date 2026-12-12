@@ -2,6 +2,20 @@
 
 ## Sin publicar
 
+### Sitios web, personalización y microfrontends
+- Componentes nuevos para sitios: `sami-hero`, `sami-section-heading`, `sami-feature-card`, `sami-process`, `sami-post-card`, `sami-site-footer` y `sami-wizard` (formulario por pasos con validación por paso y `samiSubmit` con los datos).
+- `sami-navbar`: megamenú en columnas cuando los subenlaces tienen `group`, `image` o el enlace lleva `mega: true`; en móvil, los grupos se ven en el panel lateral. Nuevo tipo `NavbarSublink`.
+- `sami-radio-group variant="cards"`: opciones como tarjetas con `description`, `icon`, `badge` y `meta` (precio).
+- Validación con `pattern`: `sami-text-field`, `sami-textarea` y `sami-password-field` aceptan `pattern` y `pattern-message`, validan al salir del campo y tienen `checkValidity()`; `sami-chips-input` y `sami-promo-code` validan cada valor y `sami-otp-input` filtra cada carácter. Se exportan `matchesPattern`, `patternError` y `PATTERNS` (RUC, DNI, teléfono, correo, URL…).
+- `createBus()` (`utils/bus`): eventos con nombre de tema entre microfrontends de la misma página, entre pestañas (BroadcastChannel) y con iframes (postMessage con origen comprobado); `replay` entrega el último valor a quien llega tarde.
+- Estilos desde un solo lugar:
+  - ningún componente lleva colores fijos; los colores propios (tarjeta de pago, código, favoritos, mapa, reproductor, comprobante, pie, portada) pasan a `src/global/component-tokens.scss`, y las sombras y velos usan `--sami-shade-rgb` y `--sami-light-rgb`;
+  - bordes con `--sami-border-width`, radios con `--sami-radius-*` y tamaños de letra con `--sami-text-*` en todos los componentes; nuevos `--sami-text-3xs`, `--sami-text-2xs` y `--sami-font-heading`.
+- `registerDictionary(lang, textos, nombre)`: el tercer argumento es el nombre del idioma en `sami-language-switcher`.
+- `sami-data-table`: el titular del estado vacío se traduce (antes siempre en español).
+- Galería: categorías por tipo de componente (Tablas, Alertas, Tarjetas, Formularios…), títulos con el nombre del componente, sin el índice de chips (lo cubre el menú lateral, ahora claro) y secciones nuevas: estilos desde un solo lugar, `pattern`, añadir un idioma, extender componentes, microfrontends y sitios web con SAMI.
+- Documentos nuevos: `docs/customization.md` y `docs/microfrontends.md`. 1139 claves de idioma.
+
 ### Marca, documentación y calculadora
 - `sami-calculator`: calculadora con precedencia (× ÷ antes que + −), porcentaje, cambio de signo, retroceso y teclado físico, sin `eval` y sin ruido de coma flotante. Anuncia el resultado a lectores de pantalla y usa el separador decimal del idioma. Con `shuffle="press"` o `"load"`, los dígitos cambian de lugar (teclado aleatorio, mezclado con `crypto.getRandomValues`). Eventos `samiInput` y `samiCalculate`; métodos `clear()`, `getValue()` y `reshuffle()`. El motor se exporta como `calcEvaluate` y `calcPress`.
 - `applyBrand()`, `brandCss()`, `brandTokens()` y `resetBrand()` (`utils/brand`): a partir de un color calculan los ocho tokens del acento para el tema claro y el oscuro, con contraste AA comprobado, en hexadecimal y `rgba()` con comas (sin `color-mix()`). Con `{ selector: '.mi-clase' }` cambian solo ese bloque. También se exportan `normalizeHex`, `contrastRatio` y `readableInk`.

@@ -154,7 +154,7 @@ $sami-displays-type: (
   margin: 0;
   padding: var(--sami-space-4);
   overflow-x: auto;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface-2);
   font-family: var(--sami-font-mono);
@@ -172,7 +172,7 @@ $sami-displays-type: (
   max-width: 100%;
   height: auto;
   padding: 4px;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
 }
@@ -199,7 +199,7 @@ $sami-displays-type: (
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   background: var(--sami-surface);
 }
@@ -223,7 +223,7 @@ $sami-displays-type: (
   th,
   td {
     padding: var(--sami-space-3) var(--sami-space-4);
-    border-bottom: 1px solid var(--sami-line);
+    border-bottom: var(--sami-border-width) solid var(--sami-line);
     text-align: left;
     vertical-align: middle;
   }
@@ -244,7 +244,7 @@ $sami-displays-type: (
 
   tfoot td,
   tfoot th {
-    border-top: 1px solid var(--sami-line-strong);
+    border-top: var(--sami-border-width) solid var(--sami-line-strong);
     border-bottom: 0;
     font-weight: 600;
   }
@@ -266,7 +266,7 @@ $sami-displays-type: (
 .sami-tbl--bordered {
   th,
   td {
-    border: 1px solid var(--sami-line);
+    border: var(--sami-border-width) solid var(--sami-line);
   }
 }
 .sami-tbl--compact {
@@ -381,7 +381,7 @@ $sami-displays-type: (
     overflow-x: auto;
     border-radius: var(--sami-radius-md);
     background: var(--sami-surface-2);
-    border: 1px solid var(--sami-line);
+    border: var(--sami-border-width) solid var(--sami-line);
     font-size: var(--sami-text-sm);
     line-height: 1.6;
     code {
@@ -392,7 +392,7 @@ $sami-displays-type: (
   hr {
     margin: 2em 0;
     border: 0;
-    border-top: 1px solid var(--sami-line);
+    border-top: var(--sami-border-width) solid var(--sami-line);
   }
   img,
   video {
@@ -414,7 +414,7 @@ $sami-displays-type: (
   th,
   td {
     padding: 0.55em 0.75em;
-    border-bottom: 1px solid var(--sami-line);
+    border-bottom: var(--sami-border-width) solid var(--sami-line);
     text-align: left;
   }
   th {

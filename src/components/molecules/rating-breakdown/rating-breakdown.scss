@@ -68,7 +68,7 @@ sami-rating-breakdown {
 .sami-rbd__cat-track {
   height: 6px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-surface-2);
 }
 
@@ -91,7 +91,7 @@ sami-rating-breakdown {
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: var(--sami-space-3) var(--sami-space-8);
   padding-top: var(--sami-space-4);
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
 }
 
 .sami-rbd__cat {

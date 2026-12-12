@@ -165,7 +165,7 @@ sami-tree {
   width: 16px;
   height: 16px;
   border: 1.5px solid var(--sami-line-strong);
-  border-radius: 4px;
+  border-radius: var(--sami-radius-xs);
   background: var(--sami-surface);
   color: var(--sami-accent-ink, #fff);
   cursor: pointer;

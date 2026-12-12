@@ -7,6 +7,14 @@ export interface RadioOption {
   /** Texto secundario bajo la opción. */
   hint?: string;
   disabled?: boolean;
+  /** Variante cards: descripción más larga bajo el título. */
+  description?: string;
+  /** Variante cards: icono (nombre de sami-icon). */
+  icon?: string;
+  /** Variante cards: insignia (p. ej. «-15 %», «Popular»). */
+  badge?: string;
+  /** Variante cards: dato destacado a la derecha (precio, duración). */
+  meta?: string;
 }
 
 /**
@@ -34,6 +42,9 @@ export class RadioGroup {
   /** name compartido por los radios (formularios). Se genera si no se indica. */
   @Prop() name?: string;
 
+  /** Aspecto: radios clásicos o tarjetas seleccionables (planes, paquetes, tipos de servicio). */
+  @Prop() variant: 'default' | 'cards' = 'default';
+
   /** Disposición. */
   @Prop() orientation: 'vertical' | 'horizontal' = 'vertical';
 
@@ -54,6 +65,54 @@ export class RadioGroup {
 
   private id = uniqueId('sami-rg');
 
+  private renderCard(opt: RadioOption, i: number, name: string) {
+    const id = `${this.id}-${i}`;
+    const descId = opt.description || opt.hint ? `${id}-desc` : undefined;
+    return (
+      <label
+        class={{
+          'sami-choice': true,
+          'is-checked': opt.value === this.value,
+          'sami-choice--disabled': this.disabled || !!opt.disabled,
+        }}
+        htmlFor={id}
+      >
+        <input
+          id={id}
+          class="sami-radio sami-choice__input"
+          type="radio"
+          name={name}
+          value={opt.value}
+          checked={opt.value === this.value}
+          disabled={opt.disabled}
+          required={this.required}
+          aria-describedby={descId}
+          onChange={() => {
+            this.value = opt.value;
+            this.samiChange.emit(this.value);
+          }}
+        />
+        {opt.icon ? (
+          <span class="sami-choice__icon" aria-hidden="true">
+            <sami-icon name={opt.icon} size={20}></sami-icon>
+          </span>
+        ) : null}
+        <span class="sami-choice__body">
+          <span class="sami-choice__title">
+            <span class="sami-choice__label">{opt.label}</span>
+            {opt.badge ? <span class="sami-choice__badge">{opt.badge}</span> : null}
+          </span>
+          {descId ? (
+            <span class="sami-choice__desc" id={descId}>
+              {opt.description || opt.hint}
+            </span>
+          ) : null}
+        </span>
+        {opt.meta ? <span class="sami-choice__meta">{opt.meta}</span> : null}
+      </label>
+    );
+  }
+
   render() {
     const options = parseJson<RadioOption[]>(this.options, []);
     const name = this.name || this.id;
@@ -63,7 +122,7 @@ export class RadioGroup {
     return (
       <Host>
         <fieldset
-          class={{ 'sami-radio-group': true, [`sami-radio-group--${this.orientation}`]: true, 'sami-radio-group--invalid': !!this.error }}
+          class={{ 'sami-radio-group': true, [`sami-radio-group--${this.orientation}`]: true, 'sami-radio-group--cards': this.variant === 'cards', 'sami-radio-group--invalid': !!this.error }}
           disabled={this.disabled}
           aria-describedby={describedBy}
           aria-invalid={this.error ? 'true' : undefined}
@@ -76,7 +135,8 @@ export class RadioGroup {
             </legend>
           ) : null}
           <div class="sami-radio-group__options">
-            {options.map((opt, i) => {
+            {this.variant === 'cards' ? options.map((opt, i) => this.renderCard(opt, i, name)) : null}
+            {this.variant === 'cards' ? null : options.map((opt, i) => {
               const id = `${this.id}-${i}`;
               return (
                 <div class={{ 'sami-check': true, 'sami-check--disabled': this.disabled || !!opt.disabled }}>

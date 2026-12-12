@@ -9,7 +9,7 @@ sami-course-card {
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   background: var(--sami-surface);
   color: var(--sami-ink);
@@ -41,7 +41,7 @@ sami-course-card {
   top: var(--sami-space-2);
   left: var(--sami-space-2);
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-surface);
   color: var(--sami-ink);
   font-size: var(--sami-text-xs);
@@ -57,9 +57,9 @@ sami-course-card {
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.55);
-  color: #fff;
+  border-radius: var(--sami-radius-full);
+  background: rgba(var(--sami-shade-rgb), 0.55);
+  color: var(--sami-on-solid);
   transform: translate(-50%, -50%);
 }
 
@@ -69,8 +69,8 @@ sami-course-card {
   bottom: var(--sami-space-2);
   padding: 1px 6px;
   border-radius: var(--sami-radius-xs);
-  background: rgba(0, 0, 0, 0.75);
-  color: #fff;
+  background: rgba(var(--sami-shade-rgb), 0.75);
+  color: var(--sami-on-solid);
   font-size: var(--sami-text-xs);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -110,7 +110,7 @@ sami-course-card {
     place-items: center;
     background: var(--sami-accent-soft);
     color: var(--sami-accent-text);
-    font-size: 10px;
+    font-size: var(--sami-text-3xs);
     font-weight: 700;
   }
 }
@@ -248,7 +248,7 @@ sami-course-card {
   flex: 1;
   height: 6px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-line);
 
   span {

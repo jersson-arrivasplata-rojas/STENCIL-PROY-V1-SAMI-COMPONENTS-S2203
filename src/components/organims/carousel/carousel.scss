@@ -55,7 +55,7 @@ sami-carousel {
   height: 36px;
   margin-top: -18px;
   padding: 0;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: 50%;
   background: var(--sami-surface);
   color: var(--sami-ink);
@@ -121,7 +121,7 @@ sami-carousel {
     width: 8px;
     height: 8px;
     margin: -4px 0 0 -4px;
-    border-radius: 999px;
+    border-radius: var(--sami-radius-full);
     background: var(--sami-line-strong);
     transition:
       width var(--sami-duration-2) var(--sami-ease-out),
@@ -155,7 +155,7 @@ sami-carousel {
     width: 24px;
     height: 8px;
     margin: -4px 0 0 -12px;
-    border-radius: 999px;
+    border-radius: var(--sami-radius-full);
     background: var(--sami-accent);
     transform-origin: left center;
     animation: sami-carousel-progress var(--sami-carousel-interval) linear both;
@@ -184,7 +184,7 @@ sami-carousel {
   width: 28px;
   height: 28px;
   padding: 0;
-  border: 1px solid var(--sami-line-strong);
+  border: var(--sami-border-width) solid var(--sami-line-strong);
   border-radius: 50%;
   background: var(--sami-surface);
   color: var(--sami-ink-2);

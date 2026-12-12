@@ -24,7 +24,7 @@ sami-empty-state {
   margin-bottom: var(--sami-space-4);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface-2);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   color: var(--sami-muted);
 }
 

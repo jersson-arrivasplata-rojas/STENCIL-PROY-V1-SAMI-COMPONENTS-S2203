@@ -112,7 +112,7 @@ sami-price-breakdown {
 .sami-pbd__total {
   margin-top: var(--sami-space-3);
   padding-top: var(--sami-space-3);
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
   font-size: var(--sami-text-base);
 
   span {

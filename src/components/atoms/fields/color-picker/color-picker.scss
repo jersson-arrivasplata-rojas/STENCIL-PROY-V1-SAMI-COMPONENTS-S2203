@@ -39,7 +39,7 @@ sami-color-picker {
   border-radius: var(--sami-radius-full);
   background: var(--sami-swatch, var(--sami-surface-2));
   /* Borde interior: las muestras claras no se funden con la superficie */
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(var(--sami-shade-rgb), 0.12);
   cursor: pointer;
   transition: transform var(--sami-duration-1) var(--sami-ease-out);
 
@@ -100,12 +100,12 @@ button.sami-color__swatch {
 .sami-color__custom:not(.is-on) {
   /* Muestra «arcoíris» que anuncia el selector libre */
   background: conic-gradient(#ef4444, #f59e0b, #22c55e, #06b6d4, #6366f1, #d946ef, #ef4444);
-  color: #fff;
+  color: var(--sami-on-solid);
   sami-icon {
     display: inline-flex;
     padding: 2px;
     border-radius: 50%;
-    background: rgba(0, 0, 0, 0.35);
+    background: rgba(var(--sami-shade-rgb), 0.35);
   }
 }
 
@@ -120,7 +120,7 @@ button.sami-color__swatch {
   width: 32px;
   height: 32px;
   border-radius: var(--sami-radius-sm);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(var(--sami-shade-rgb), 0.12);
   /* Sin color: tablero de ajedrez */
   background-image: linear-gradient(45deg, var(--sami-line) 25%, transparent 25%, transparent 75%, var(--sami-line) 75%), linear-gradient(45deg, var(--sami-line) 25%, transparent 25%, transparent 75%, var(--sami-line) 75%);
   background-size: 10px 10px;
@@ -162,7 +162,7 @@ button.sami-color__swatch {
   gap: var(--sami-space-3);
   max-width: 280px;
   padding: var(--sami-space-3);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   animation: sami-fade-in var(--sami-duration-2) var(--sami-ease-out);
@@ -188,9 +188,9 @@ button.sami-color__swatch {
   width: 16px;
   height: 16px;
   margin: -8px 0 0 -8px;
-  border: 2px solid #fff;
+  border: 2px solid var(--sami-on-solid);
   border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 1px 4px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 1px rgba(var(--sami-shade-rgb), 0.35), 0 1px 4px rgba(var(--sami-shade-rgb), 0.35);
   pointer-events: none;
 }
 
@@ -204,7 +204,7 @@ button.sami-color__swatch {
   flex: 1;
   height: 12px;
   margin: 0;
-  border-radius: 6px;
+  border-radius: var(--sami-radius-sm);
   background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
   -webkit-appearance: none;
   appearance: none;
@@ -217,18 +217,18 @@ button.sami-color__swatch {
     -webkit-appearance: none;
     width: 18px;
     height: 18px;
-    border: 2px solid #fff;
+    border: 2px solid var(--sami-on-solid);
     border-radius: 50%;
     background: transparent;
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 1px 4px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 0 0 1px rgba(var(--sami-shade-rgb), 0.35), 0 1px 4px rgba(var(--sami-shade-rgb), 0.35);
   }
   &::-moz-range-thumb {
     width: 14px;
     height: 14px;
-    border: 2px solid #fff;
+    border: 2px solid var(--sami-on-solid);
     border-radius: 50%;
     background: transparent;
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 0 0 1px rgba(var(--sami-shade-rgb), 0.35);
   }
   &::-moz-range-track {
     background: transparent;
@@ -257,9 +257,9 @@ button.sami-color__swatch {
   width: 32px;
   height: 22px;
   border-radius: var(--sami-radius-xs);
-  font-size: 12px;
+  font-size: var(--sami-text-xs);
   font-weight: 700;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(var(--sami-shade-rgb), 0.1);
 }
 .sami-color__ratio {
   margin-left: auto;

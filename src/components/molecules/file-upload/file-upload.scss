@@ -85,7 +85,7 @@ sami-file-upload {
   gap: var(--sami-space-2);
   min-height: 40px;
   padding: 0 4px 0 var(--sami-space-3);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
 }

@@ -11,7 +11,7 @@ sami-guest-picker {
   padding: var(--sami-space-3) 0;
 
   & + & {
-    border-top: 1px solid var(--sami-line);
+    border-top: var(--sami-border-width) solid var(--sami-line);
   }
 }
 
@@ -46,8 +46,8 @@ sami-guest-picker {
   width: 32px;
   height: 32px;
   padding: 0;
-  border: 1px solid var(--sami-line-strong);
-  border-radius: 999px;
+  border: var(--sami-border-width) solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-full);
   background: var(--sami-surface);
   color: var(--sami-ink-2);
   cursor: pointer;

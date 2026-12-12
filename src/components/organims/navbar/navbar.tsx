@@ -8,8 +8,35 @@ export interface NavbarLink {
   href?: string;
   /** Página actual. */
   current?: boolean;
-  /** Submenú. */
-  children?: Array<{ label: string; href: string; description?: string; icon?: string }>;
+  /** Submenú. Con `group` o `mega` se muestra como megamenú en columnas. */
+  children?: NavbarSublink[];
+  /** Fuerza el megamenú (panel ancho en columnas) aunque no haya grupos. */
+  mega?: boolean;
+}
+
+export interface NavbarSublink {
+  label: string;
+  href: string;
+  description?: string;
+  icon?: string;
+  /** Columna del megamenú (encabezado). Los enlaces con el mismo grupo van juntos. */
+  group?: string;
+  /** Miniatura (URL) a la izquierda del enlace en el megamenú; decorativa. */
+  image?: string;
+}
+
+function groupsOf(children: NavbarSublink[]): Array<{ name: string; links: NavbarSublink[] }> {
+  const out: Array<{ name: string; links: NavbarSublink[] }> = [];
+  children.forEach(c => {
+    const name = c.group || '';
+    let g = out.filter(x => x.name === name)[0];
+    if (!g) {
+      g = { name, links: [] };
+      out.push(g);
+    }
+    g.links.push(c);
+  });
+  return out;
 }
 
 /**
@@ -60,6 +87,17 @@ export class Navbar {
     return parseJson<NavbarLink[]>(this.items, []);
   }
 
+  private isMega(it: NavbarLink): boolean {
+    return !!it.mega || (it.children || []).some(c => !!c.group);
+  }
+
+  /** Ancho del megamenú según el número de columnas (máx. 4), sin salirse de la ventana. */
+  private megaWidth(it: NavbarLink): string {
+    const cols = Math.min(4, Math.max(1, groupsOf(it.children || []).length));
+    const w = it.mega && cols === 1 ? 560 : cols * 240 + 32;
+    return `min(${w}px, calc(100vw - 16px))`;
+  }
+
   private hasBrandSlot = false;
 
   componentWillLoad() {
@@ -94,7 +132,42 @@ export class Navbar {
             <nav class="sami-navbar__nav" aria-label={label}>
               <ul class="sami-navbar__links">
                 {items.map(it =>
-                  it.children && it.children.length ? (
+                  it.children && it.children.length && this.isMega(it) ? (
+                    <li>
+                      <sami-popover placement="bottom-start" kind="dialog" width={this.megaWidth(it)} label={it.label}>
+                        <button slot="trigger" type="button" class={{ 'sami-navbar__link': true, 'is-current': !!it.current }}>
+                          <span>{it.label}</span>
+                          <sami-icon name="chevron-down" size={14}></sami-icon>
+                        </button>
+                        <div class={{ 'sami-navbar__mega': true, 'sami-navbar__mega--single': groupsOf(it.children).length === 1 }}>
+                          {groupsOf(it.children).map(g => (
+                            <div class="sami-navbar__mcol">
+                              {g.name ? <p class="sami-navbar__mhead">{g.name}</p> : null}
+                              <ul class="sami-navbar__mlist">
+                                {g.links.map(c => (
+                                  <li>
+                                    <a class="sami-navbar__mlink" href={safeUrl(c.href)}>
+                                      {c.image ? (
+                                        <img class="sami-navbar__mimg" src={safeUrl(c.image, { images: true })} alt="" loading="lazy" />
+                                      ) : c.icon ? (
+                                        <span class="sami-navbar__micon">
+                                          <sami-icon name={c.icon} size={18}></sami-icon>
+                                        </span>
+                                      ) : null}
+                                      <span class="sami-navbar__mtext">
+                                        <span class="sami-navbar__mlabel">{c.label}</span>
+                                        {c.description ? <span class="sami-navbar__mdesc">{c.description}</span> : null}
+                                      </span>
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      </sami-popover>
+                    </li>
+                  ) : it.children && it.children.length ? (
                     <li>
                       <sami-popover placement="bottom-start" width="280px" label={it.label}>
                         <button slot="trigger" type="button" class={{ 'sami-navbar__link': true, 'is-current': !!it.current }} aria-haspopup="menu">
@@ -141,17 +214,20 @@ export class Navbar {
                     ) : (
                       <span class="sami-navbar__pgroup">{it.label}</span>
                     )}
-                    {it.children && it.children.length ? (
-                      <ul class="sami-navbar__psub">
-                        {it.children.map(c => (
-                          <li>
-                            <a class="sami-navbar__plink" href={safeUrl(c.href)} onClick={() => (this.menuOpen = false)}>
-                              {c.label}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
+                    {it.children && it.children.length
+                      ? groupsOf(it.children).map(g => [
+                          g.name ? <span class="sami-navbar__pghead">{g.name}</span> : null,
+                          <ul class="sami-navbar__psub">
+                            {g.links.map(c => (
+                              <li>
+                                <a class="sami-navbar__plink" href={safeUrl(c.href)} onClick={() => (this.menuOpen = false)}>
+                                  {c.label}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>,
+                        ])
+                      : null}
                   </li>
                 ))}
               </ul>

@@ -1,6 +1,7 @@
 import { Component, Event, EventEmitter, h, Host, Method, Prop, State } from '@stencil/core';
 import { parseJson, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { matchesPattern } from '../../../utils/pattern';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -61,6 +62,12 @@ export class ChipsInput {
   /** Máximo de elementos. */
   @Prop() max?: number;
 
+  /** Patrón que debe cumplir cada valor (expresión regular sin `/`), p. ej. `[A-Z]{3}-[0-9]{3}`. */
+  @Prop() pattern?: string;
+
+  /** Mensaje si un valor no cumple `pattern`. `{v}` es el valor. */
+  @Prop() patternMessage?: string;
+
   @State() draft = '';
   @State() localError?: string;
   @State() open = false;
@@ -119,8 +126,10 @@ export class ChipsInput {
     for (const raw of parts) {
       const known = this.type !== 'text' ? this.match(raw) : undefined;
       const p = known ? known.value : raw;
-      if (!known && this.type !== 'text' && !EMAIL_RE.test(p)) {
-        this.localError = t(this.type === 'person' ? 'personInvalid' : 'invalidEmail', { v: p });
+      const badFormat = !known && this.type !== 'text' && !EMAIL_RE.test(p);
+      const badPattern = !known && !matchesPattern(p, this.pattern);
+      if (badFormat || badPattern) {
+        this.localError = badFormat ? t(this.type === 'person' ? 'personInvalid' : 'invalidEmail', { v: p }) : (this.patternMessage || t('chipsPattern')).replace('{v}', p);
         this.draft = p;
         this.value = next;
         if (next.length !== current.length) this.samiChange.emit(next);

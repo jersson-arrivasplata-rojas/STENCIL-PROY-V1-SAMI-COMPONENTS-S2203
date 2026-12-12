@@ -67,7 +67,7 @@ sami-facts {
     align-items: center;
     column-gap: var(--sami-space-2);
     padding: var(--sami-space-3);
-    border: 1px solid var(--sami-line);
+    border: var(--sami-border-width) solid var(--sami-line);
     border-radius: var(--sami-radius-md);
     background: var(--sami-surface);
   }
@@ -128,7 +128,7 @@ sami-facts {
     justify-content: space-between;
     gap: var(--sami-space-3);
     padding: var(--sami-space-2) 0;
-    border-bottom: 1px solid var(--sami-line);
+    border-bottom: var(--sami-border-width) solid var(--sami-line);
     font-size: var(--sami-text-sm);
   }
   dt {

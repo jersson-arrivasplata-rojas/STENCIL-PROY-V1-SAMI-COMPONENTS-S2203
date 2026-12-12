@@ -30,7 +30,7 @@ sami-drawer {
 .sami-drawer--right {
   right: 0;
   left: auto;
-  border-left: 1px solid var(--sami-line);
+  border-left: var(--sami-border-width) solid var(--sami-line);
   &[open] {
     animation: sami-drawer-in-right var(--sami-duration-3) var(--sami-ease-out);
   }
@@ -38,7 +38,7 @@ sami-drawer {
 .sami-drawer--left {
   left: 0;
   right: auto;
-  border-right: 1px solid var(--sami-line);
+  border-right: var(--sami-border-width) solid var(--sami-line);
   &[open] {
     animation: sami-drawer-in-left var(--sami-duration-3) var(--sami-ease-out);
   }
@@ -56,7 +56,7 @@ sami-drawer {
 .sami-drawer--top {
   top: 0;
   bottom: auto;
-  border-bottom: 1px solid var(--sami-line);
+  border-bottom: var(--sami-border-width) solid var(--sami-line);
   border-radius: 0 0 var(--sami-radius-lg) var(--sami-radius-lg);
   &[open] {
     animation: sami-drawer-in-top var(--sami-duration-3) var(--sami-ease-out);
@@ -65,7 +65,7 @@ sami-drawer {
 .sami-drawer--bottom {
   top: auto;
   bottom: 0;
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg) var(--sami-radius-lg) 0 0;
   &[open] {
     animation: sami-drawer-in-bottom var(--sami-duration-3) var(--sami-ease-out);
@@ -131,7 +131,7 @@ sami-drawer {
   justify-content: space-between;
   gap: var(--sami-space-3);
   padding: var(--sami-space-5) var(--sami-space-6) var(--sami-space-4);
-  border-bottom: 1px solid var(--sami-line);
+  border-bottom: var(--sami-border-width) solid var(--sami-line);
 }
 
 .sami-drawer__title {
@@ -162,7 +162,7 @@ sami-drawer {
   padding: var(--sami-space-4) var(--sami-space-6);
   /* Respeta la barra de inicio de iPhone */
   padding-bottom: calc(var(--sami-space-4) + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
   background: var(--sami-surface-2);
   &.is-empty {
     display: none;

@@ -15,17 +15,19 @@ el código se acepta y la página escucha `samiApply`.
 
 ## Properties
 
-| Property      | Attribute     | Description                                                    | Type                                                    | Default     |
-| ------------- | ------------- | -------------------------------------------------------------- | ------------------------------------------------------- | ----------- |
-| `applyLabel`  | `apply-label` | Texto del botón.                                               | `string`                                                | `undefined` |
-| `collapsed`   | `collapsed`   | Oculto tras un enlace hasta que se pulsa.                      | `boolean`                                               | `false`     |
-| `label`       | `label`       | Etiqueta del campo.                                            | `string`                                                | `undefined` |
-| `message`     | `message`     | Mensaje de éxito o de error.                                   | `string`                                                | `undefined` |
-| `placeholder` | `placeholder` | Texto de ejemplo.                                              | `string`                                                | `undefined` |
-| `status`      | `status`      | Estado.                                                        | `"applied" \| "error" \| "idle" \| "loading"`           | `'idle'`    |
-| `uppercase`   | `uppercase`   | Convierte el código a mayúsculas al escribir.                  | `boolean`                                               | `true`      |
-| `validate`    | --            | Valida el código: `(code) => ({ ok, message })` o una promesa. | `(code: string) => PromoResult \| Promise<PromoResult>` | `undefined` |
-| `value`       | `value`       | Código (el aplicado, si `status="applied"`).                   | `string`                                                | `''`        |
+| Property         | Attribute         | Description                                                                                                | Type                                                    | Default     |
+| ---------------- | ----------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ----------- |
+| `applyLabel`     | `apply-label`     | Texto del botón.                                                                                           | `string`                                                | `undefined` |
+| `collapsed`      | `collapsed`       | Oculto tras un enlace hasta que se pulsa.                                                                  | `boolean`                                               | `false`     |
+| `label`          | `label`           | Etiqueta del campo.                                                                                        | `string`                                                | `undefined` |
+| `message`        | `message`         | Mensaje de éxito o de error.                                                                               | `string`                                                | `undefined` |
+| `pattern`        | `pattern`         | Formato del código (expresión regular sin `/`), p. ej. `[A-Z0-9]{6,12}`. Se comprueba antes de `validate`. | `string`                                                | `undefined` |
+| `patternMessage` | `pattern-message` | Mensaje si el código no cumple `pattern`.                                                                  | `string`                                                | `undefined` |
+| `placeholder`    | `placeholder`     | Texto de ejemplo.                                                                                          | `string`                                                | `undefined` |
+| `status`         | `status`          | Estado.                                                                                                    | `"applied" \| "error" \| "idle" \| "loading"`           | `'idle'`    |
+| `uppercase`      | `uppercase`       | Convierte el código a mayúsculas al escribir.                                                              | `boolean`                                               | `true`      |
+| `validate`       | --                | Valida el código: `(code) => ({ ok, message })` o una promesa.                                             | `(code: string) => PromoResult \| Promise<PromoResult>` | `undefined` |
+| `value`          | `value`           | Código (el aplicado, si `status="applied"`).                                                               | `string`                                                | `''`        |
 
 
 ## Events

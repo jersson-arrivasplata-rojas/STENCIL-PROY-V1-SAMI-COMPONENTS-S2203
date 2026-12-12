@@ -34,7 +34,11 @@ export type { TreeItem } from './components/molecules/tree/tree';
 export type { ListGroupItem } from './components/molecules/list-group/list-group';
 export type { NavOverflowItem } from './components/molecules/nav-overflow/nav-overflow';
 export type { ScrollspyItem } from './components/molecules/scrollspy/scrollspy';
-export type { NavbarLink } from './components/organims/navbar/navbar';
+export type { NavbarLink, NavbarSublink } from './components/organims/navbar/navbar';
+export type { HeroStat } from './components/organims/hero/hero';
+export type { ProcessStep } from './components/organims/process/process';
+export type { FooterLink, FooterColumn } from './components/organims/site-footer/site-footer';
+export type { WizardStepChange, WizardSubmit } from './components/organims/wizard/wizard';
 export type { MapMarker } from './components/organims/map/map';
 export { sanitizeHtml, safeUrl, relFor } from './utils/sanitize';
 /* Idiomas: es, en y pt de serie; registerDictionary() añade otros */
@@ -46,6 +50,11 @@ export { amountInWords, numberToWords } from './utils/words';
 export { applyBrand, resetBrand, brandCss, brandTokens } from './utils/brand';
 export type { BrandTokens, BrandTokenMap, BrandCssOptions, ApplyBrandOptions } from './utils/brand';
 export { normalizeHex, contrastRatio, readableInk } from './utils/color';
+/* Microfrontends: bus de eventos entre apps, pestañas e iframes */
+export { createBus } from './utils/bus';
+export type { SamiBus, BusHandler, BusMeta, BusOptions, OnOptions } from './utils/bus';
+/* Validación con pattern y patrones listos */
+export { matchesPattern, patternError, PATTERNS } from './utils/pattern';
 /* Calculadora (motor puro, también sin el componente) */
 export { evaluate as calcEvaluate, press as calcPress } from './utils/calc';
 export type { CalcToken } from './utils/calc';

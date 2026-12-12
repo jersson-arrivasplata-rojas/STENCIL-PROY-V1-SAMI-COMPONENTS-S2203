@@ -30,7 +30,7 @@ sami-amenities {
 
   .sami-amen__item {
     padding: var(--sami-space-3) 0;
-    border-bottom: 1px solid var(--sami-line);
+    border-bottom: var(--sami-border-width) solid var(--sami-line);
   }
 }
 

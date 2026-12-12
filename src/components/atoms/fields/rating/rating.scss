@@ -87,7 +87,7 @@ sami-rating[readonly] {
 .sami-rating__option:has(.sami-rating__input:focus-visible) .sami-rating__star {
   outline: 2px solid var(--sami-focus);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: var(--sami-radius-xs);
 }
 /* Respaldo sin :has() */
 .sami-rating__input:focus-visible {
@@ -97,7 +97,7 @@ sami-rating[readonly] {
   appearance: none;
   -webkit-appearance: none;
   background: transparent;
-  border-radius: 4px;
+  border-radius: var(--sami-radius-xs);
 }
 @supports selector(:has(a)) {
   .sami-rating__input:focus-visible {

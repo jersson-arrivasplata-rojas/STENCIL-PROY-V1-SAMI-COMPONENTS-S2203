@@ -10,8 +10,8 @@ sami-filter-pill {
   height: 36px;
   max-width: 260px;
   padding: 0 12px 0 14px;
-  border: 1px solid var(--sami-line-strong);
-  border-radius: 999px;
+  border: var(--sami-border-width) solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-full);
   background: var(--sami-surface);
   color: var(--sami-ink);
   font: inherit;
@@ -51,7 +51,7 @@ sami-filter-pill {
   min-width: 20px;
   height: 20px;
   padding: 0 6px;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-accent);
   color: var(--sami-accent-ink);
   font-size: var(--sami-text-xs);
@@ -74,7 +74,7 @@ sami-filter-pill {
   display: flex;
   flex-direction: column;
   max-height: min(70vh, 520px);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   background: var(--sami-surface);
   color: var(--sami-ink);
@@ -98,7 +98,7 @@ sami-filter-pill {
   justify-content: space-between;
   gap: var(--sami-space-2);
   padding: var(--sami-space-3) var(--sami-space-4);
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
 }
 
 @keyframes sami-fpill-in {

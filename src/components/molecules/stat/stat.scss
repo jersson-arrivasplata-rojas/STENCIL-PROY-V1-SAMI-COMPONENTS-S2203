@@ -29,7 +29,7 @@ sami-stat {
 .sami-stat--panel {
   padding: var(--sami-space-5);
   background: var(--sami-surface);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
 }
 

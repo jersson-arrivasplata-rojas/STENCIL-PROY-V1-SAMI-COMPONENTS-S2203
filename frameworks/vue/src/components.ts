@@ -431,6 +431,8 @@ export const SamiChipsInput = /*@__PURE__*/ defineContainer<JSX.SamiChipsInput>(
   'options',
   'hideLabel',
   'max',
+  'pattern',
+  'patternMessage',
   'samiChange'
 ]);
 
@@ -853,6 +855,21 @@ export const SamiFavoriteButton = /*@__PURE__*/ defineContainer<JSX.SamiFavorite
 ]);
 
 
+export const SamiFeatureCard = /*@__PURE__*/ defineContainer<JSX.SamiFeatureCard>('sami-feature-card', undefined, [
+  'heading',
+  'description',
+  'number',
+  'icon',
+  'image',
+  'items',
+  'badge',
+  'href',
+  'linkLabel',
+  'level',
+  'variant'
+]);
+
+
 export const SamiFileConverter = /*@__PURE__*/ defineContainer<JSX.SamiFileConverter>('sami-file-converter', undefined, [
   'heading',
   'description',
@@ -937,6 +954,18 @@ export const SamiHeader = /*@__PURE__*/ defineContainer<JSX.SamiHeader>('sami-he
 
 export const SamiHeaderMobile = /*@__PURE__*/ defineContainer<JSX.SamiHeaderMobile>('sami-header-mobile', undefined, [
   'position'
+]);
+
+
+export const SamiHero = /*@__PURE__*/ defineContainer<JSX.SamiHero>('sami-hero', undefined, [
+  'eyebrow',
+  'heading',
+  'description',
+  'image',
+  'imageAlt',
+  'layout',
+  'stats',
+  'level'
 ]);
 
 
@@ -1364,6 +1393,7 @@ export const SamiOtpInput = /*@__PURE__*/ defineContainer<JSX.SamiOtpInput, JSX.
   'length',
   'value',
   'type',
+  'pattern',
   'mask',
   'hint',
   'error',
@@ -1416,6 +1446,8 @@ export const SamiPasswordField = /*@__PURE__*/ defineContainer<JSX.SamiPasswordF
   'minLength',
   'maxLength',
   'rules',
+  'pattern',
+  'patternMessage',
   'samiInput',
   'samiChange'
 ],
@@ -1451,6 +1483,21 @@ export const SamiPopover = /*@__PURE__*/ defineContainer<JSX.SamiPopover>('sami-
 ]);
 
 
+export const SamiPostCard = /*@__PURE__*/ defineContainer<JSX.SamiPostCard>('sami-post-card', undefined, [
+  'heading',
+  'href',
+  'image',
+  'category',
+  'date',
+  'readTime',
+  'excerpt',
+  'tags',
+  'author',
+  'layout',
+  'level'
+]);
+
+
 export const SamiPreviewFrame = /*@__PURE__*/ defineContainer<JSX.SamiPreviewFrame>('sami-preview-frame', undefined, [
   'device',
   'url',
@@ -1479,6 +1526,14 @@ export const SamiPricing = /*@__PURE__*/ defineContainer<JSX.SamiPricing>('sami-
   'currency',
   'samiSelect',
   'samiChange'
+]);
+
+
+export const SamiProcess = /*@__PURE__*/ defineContainer<JSX.SamiProcess>('sami-process', undefined, [
+  'items',
+  'variant',
+  'label',
+  'level'
 ]);
 
 
@@ -1556,6 +1611,8 @@ export const SamiPromoCode = /*@__PURE__*/ defineContainer<JSX.SamiPromoCode>('s
   'applyLabel',
   'collapsed',
   'uppercase',
+  'pattern',
+  'patternMessage',
   'validate',
   'samiApply',
   'samiRemove'
@@ -1607,6 +1664,7 @@ export const SamiRadioGroup = /*@__PURE__*/ defineContainer<JSX.SamiRadioGroup, 
   'options',
   'value',
   'name',
+  'variant',
   'orientation',
   'hint',
   'error',
@@ -1801,6 +1859,15 @@ export const SamiSeatMap = /*@__PURE__*/ defineContainer<JSX.SamiSeatMap>('sami-
 ]);
 
 
+export const SamiSectionHeading = /*@__PURE__*/ defineContainer<JSX.SamiSectionHeading>('sami-section-heading', undefined, [
+  'eyebrow',
+  'heading',
+  'description',
+  'level',
+  'align'
+]);
+
+
 export const SamiSegmented = /*@__PURE__*/ defineContainer<JSX.SamiSegmented, JSX.SamiSegmented["value"]>('sami-segmented', undefined, [
   'options',
   'value',
@@ -1847,6 +1914,19 @@ export const SamiSidebar = /*@__PURE__*/ defineContainer<JSX.SamiSidebar>('sami-
 
 
 export const SamiSidebarDashboard = /*@__PURE__*/ defineContainer<JSX.SamiSidebarDashboard>('sami-sidebar-dashboard', undefined);
+
+
+export const SamiSiteFooter = /*@__PURE__*/ defineContainer<JSX.SamiSiteFooter>('sami-site-footer', undefined, [
+  'brand',
+  'logo',
+  'brandHref',
+  'description',
+  'columns',
+  'social',
+  'legal',
+  'copyright',
+  'variant'
+]);
 
 
 export const SamiSkeleton = /*@__PURE__*/ defineContainer<JSX.SamiSkeleton>('sami-skeleton', undefined, [
@@ -2007,6 +2087,7 @@ export const SamiTextField = /*@__PURE__*/ defineContainer<JSX.SamiTextField, JS
   'pattern',
   'inputmode',
   'checkSpelling',
+  'patternMessage',
   'samiInput',
   'samiChange'
 ],
@@ -2028,6 +2109,8 @@ export const SamiTextarea = /*@__PURE__*/ defineContainer<JSX.SamiTextarea, JSX.
   'required',
   'disabled',
   'readonly',
+  'pattern',
+  'patternMessage',
   'samiInput',
   'samiChange'
 ],
@@ -2271,5 +2354,17 @@ export const SamiWhiteboard = /*@__PURE__*/ defineContainer<JSX.SamiWhiteboard>(
   'filename',
   'label',
   'samiChange'
+]);
+
+
+export const SamiWizard = /*@__PURE__*/ defineContainer<JSX.SamiWizard>('sami-wizard', undefined, [
+  'current',
+  'linear',
+  'nextLabel',
+  'backLabel',
+  'submitLabel',
+  'label',
+  'samiStepChange',
+  'samiSubmit'
 ]);
 

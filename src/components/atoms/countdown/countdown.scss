@@ -16,7 +16,7 @@ sami-countdown {
   align-items: center;
   min-width: 76px;
   padding: var(--sami-space-3) var(--sami-space-2);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   background: var(--sami-surface);
 }

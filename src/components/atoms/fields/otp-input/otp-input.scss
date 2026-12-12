@@ -12,7 +12,7 @@ sami-otp-input {
   width: 44px;
   height: 48px;
   padding: 0;
-  border: 1px solid var(--sami-line-strong);
+  border: var(--sami-border-width) solid var(--sami-line-strong);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   color: var(--sami-ink);

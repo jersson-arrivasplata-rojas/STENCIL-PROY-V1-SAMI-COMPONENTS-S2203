@@ -46,8 +46,8 @@ sami-time-slots {
   width: 32px;
   height: 32px;
   padding: 0;
-  border: 1px solid var(--sami-line);
-  border-radius: 999px;
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-full);
   background: var(--sami-surface);
   color: var(--sami-ink-2);
   cursor: pointer;
@@ -78,7 +78,7 @@ sami-time-slots {
   align-items: center;
   gap: 1px;
   padding: 8px 4px;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   color: var(--sami-ink);
@@ -120,7 +120,7 @@ sami-time-slots {
   font-variant-numeric: tabular-nums;
 }
 .sami-slots__mo {
-  font-size: 11px;
+  font-size: var(--sami-text-2xs);
   color: var(--sami-muted);
   white-space: nowrap;
 }
@@ -139,7 +139,7 @@ sami-time-slots {
   place-items: center;
   min-height: var(--sami-control-md);
   padding: 0 var(--sami-space-2);
-  border: 1px solid var(--sami-line-strong);
+  border: var(--sami-border-width) solid var(--sami-line-strong);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   color: var(--sami-ink);

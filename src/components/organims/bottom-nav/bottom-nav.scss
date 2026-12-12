@@ -20,9 +20,9 @@ sami-bottom-nav[always] {
   bottom: 0;
   z-index: var(--sami-z-sticky);
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
   background: var(--sami-surface);
-  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 -4px 16px rgba(var(--sami-shade-rgb), 0.04);
 }
 
 /* Dentro de una demo o maqueta: sin fijar */
@@ -88,8 +88,8 @@ sami-bottom-nav[always] .sami-bottom-nav,
   box-sizing: border-box;
   border-radius: var(--sami-radius-full);
   background: var(--sami-danger);
-  color: #fff;
-  font-size: 10px;
+  color: var(--sami-on-solid);
+  font-size: var(--sami-text-3xs);
   font-weight: 700;
   line-height: 16px;
   text-align: center;

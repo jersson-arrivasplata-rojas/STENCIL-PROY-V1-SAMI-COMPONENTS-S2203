@@ -108,7 +108,7 @@ sami-alert {
 
 /* solid: relleno del tono; el texto pasa a blanco (oscuro sobre el ámbar, por contraste) */
 .sami-alert--solid {
-  --sami-alert-ink: #fff;
+  --sami-alert-ink: var(--sami-on-solid);
   color: var(--sami-alert-ink);
   .sami-alert__text,
   .sami-alert__icon {
@@ -117,7 +117,7 @@ sami-alert {
   .sami-alert__close .sami-btn {
     color: var(--sami-alert-ink);
     &:hover {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(var(--sami-light-rgb), 0.16);
     }
   }
 }
@@ -130,11 +130,11 @@ sami-alert {
   border-color: var(--sami-success-solid);
 }
 .sami-alert--solid.sami-alert--warning {
-  --sami-alert-ink: #1b1400;
+  --sami-alert-ink: var(--sami-on-warning);
   background: var(--sami-warning-solid);
   border-color: var(--sami-warning-solid);
   .sami-alert__close .sami-btn:hover {
-    background: rgba(0, 0, 0, 0.08);
+    background: rgba(var(--sami-shade-rgb), 0.08);
   }
 }
 .sami-alert--solid.sami-alert--danger {

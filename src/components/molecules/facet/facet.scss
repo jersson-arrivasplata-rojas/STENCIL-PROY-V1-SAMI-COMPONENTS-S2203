@@ -3,7 +3,7 @@ sami-facet {
   min-width: 0;
 
   & + sami-facet {
-    border-top: 1px solid var(--sami-line);
+    border-top: var(--sami-border-width) solid var(--sami-line);
   }
 }
 
@@ -55,7 +55,7 @@ sami-facet {
 
 .sami-facet__badge {
   padding: 1px 8px;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-accent-soft);
   color: var(--sami-accent-text);
   font-size: var(--sami-text-xs);

@@ -7,7 +7,7 @@ sami-preview-frame {
   margin: 0 auto;
   max-width: 100%;
   overflow: hidden;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   background: var(--sami-bg);
   box-shadow: var(--sami-shadow-1);
@@ -26,7 +26,7 @@ sami-preview-frame {
   align-items: center;
   gap: 6px;
   padding: 8px 12px;
-  border-bottom: 1px solid var(--sami-line);
+  border-bottom: var(--sami-border-width) solid var(--sami-line);
   background: var(--sami-surface-2);
 }
 .sami-frame__bar i {
@@ -45,7 +45,7 @@ sami-preview-frame {
 .sami-frame__notch {
   width: 96px;
   height: 18px;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-ink);
 }
 
@@ -55,7 +55,7 @@ sami-preview-frame {
   margin-left: 8px;
   padding: 2px 10px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: var(--sami-surface);
   color: var(--sami-muted);
   font-size: var(--sami-text-xs);

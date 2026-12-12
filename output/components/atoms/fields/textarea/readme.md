@@ -12,22 +12,24 @@ Con `autoResize` crece con el contenido hasta `maxRows`.
 
 ## Properties
 
-| Property      | Attribute     | Description                                                        | Type      | Default     |
-| ------------- | ------------- | ------------------------------------------------------------------ | --------- | ----------- |
-| `autoResize`  | `auto-resize` | Crece con el contenido.                                            | `boolean` | `false`     |
-| `disabled`    | `disabled`    | Deshabilitado.                                                     | `boolean` | `false`     |
-| `error`       | `error`       | Mensaje de error; activa aria-invalid.                             | `string`  | `undefined` |
-| `hideLabel`   | `hide-label`  | Oculta la etiqueta visualmente (sigue siendo el nombre accesible). | `boolean` | `false`     |
-| `hint`        | `hint`        | Texto de ayuda bajo el campo.                                      | `string`  | `undefined` |
-| `label`       | `label`       | Etiqueta visible.                                                  | `string`  | `undefined` |
-| `maxRows`     | `max-rows`    | Filas máximas con autoResize; después aparece scroll.              | `number`  | `12`        |
-| `maxlength`   | `maxlength`   | Longitud máxima; muestra un contador "n de máx".                   | `number`  | `undefined` |
-| `name`        | `name`        | name del campo (formularios).                                      | `string`  | `undefined` |
-| `placeholder` | `placeholder` | Placeholder.                                                       | `string`  | `undefined` |
-| `readonly`    | `readonly`    | Solo lectura.                                                      | `boolean` | `false`     |
-| `required`    | `required`    | Obligatorio.                                                       | `boolean` | `false`     |
-| `rows`        | `rows`        | Filas visibles iniciales.                                          | `number`  | `4`         |
-| `value`       | `value`       | Valor.                                                             | `string`  | `''`        |
+| Property         | Attribute         | Description                                                                      | Type      | Default     |
+| ---------------- | ----------------- | -------------------------------------------------------------------------------- | --------- | ----------- |
+| `autoResize`     | `auto-resize`     | Crece con el contenido.                                                          | `boolean` | `false`     |
+| `disabled`       | `disabled`        | Deshabilitado.                                                                   | `boolean` | `false`     |
+| `error`          | `error`           | Mensaje de error; activa aria-invalid.                                           | `string`  | `undefined` |
+| `hideLabel`      | `hide-label`      | Oculta la etiqueta visualmente (sigue siendo el nombre accesible).               | `boolean` | `false`     |
+| `hint`           | `hint`            | Texto de ayuda bajo el campo.                                                    | `string`  | `undefined` |
+| `label`          | `label`           | Etiqueta visible.                                                                | `string`  | `undefined` |
+| `maxRows`        | `max-rows`        | Filas máximas con autoResize; después aparece scroll.                            | `number`  | `12`        |
+| `maxlength`      | `maxlength`       | Longitud máxima; muestra un contador "n de máx".                                 | `number`  | `undefined` |
+| `name`           | `name`            | name del campo (formularios).                                                    | `string`  | `undefined` |
+| `pattern`        | `pattern`         | Patrón de validación (expresión regular sin `/`; debe cubrir todo el valor).     | `string`  | `undefined` |
+| `patternMessage` | `pattern-message` | Mensaje si el valor no cumple `pattern`. Por defecto: «El formato no es válido». | `string`  | `undefined` |
+| `placeholder`    | `placeholder`     | Placeholder.                                                                     | `string`  | `undefined` |
+| `readonly`       | `readonly`        | Solo lectura.                                                                    | `boolean` | `false`     |
+| `required`       | `required`        | Obligatorio.                                                                     | `boolean` | `false`     |
+| `rows`           | `rows`            | Filas visibles iniciales.                                                        | `number`  | `4`         |
+| `value`          | `value`           | Valor.                                                                           | `string`  | `''`        |
 
 
 ## Events
@@ -39,6 +41,16 @@ Con `autoResize` crece con el contenido hasta `maxRows`.
 
 
 ## Methods
+
+### `checkValidity() => Promise<boolean>`
+
+Valida el formato ahora y muestra el error si lo hay. Devuelve si es válido.
+
+#### Returns
+
+Type: `Promise<boolean>`
+
+
 
 ### `setFocus() => Promise<void>`
 

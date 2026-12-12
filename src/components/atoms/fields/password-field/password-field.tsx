@@ -1,7 +1,8 @@
-import { Component, Event, EventEmitter, h, Host, Method, Prop, State } from '@stencil/core';
+import { Component, Event, EventEmitter, Host, Method, Prop, State, h } from '@stencil/core';
 import { parseJson, uniqueId } from '../../../../utils/format';
 import { t } from '../../../../utils/i18n';
 import { passwordStrength } from '../../../../utils/password';
+import { patternError } from '../../../../utils/pattern';
 
 interface RuleDef {
   id: string;
@@ -73,6 +74,32 @@ export class PasswordField {
   /** Al confirmar el valor (salir del campo); detalle: valor. */
   @Event() samiChange: EventEmitter<string>;
 
+  /** Patrón de validación (expresión regular sin `/`; debe cubrir todo el valor). */
+  @Prop() pattern?: string;
+
+  /** Mensaje si el valor no cumple `pattern`. Por defecto: «El formato no es válido». */
+  @Prop() patternMessage?: string;
+
+  /** Error de formato calculado con `pattern` (se muestra si no hay `error`). */
+  @State() patternError?: string;
+
+  /** Tras el primer cambio o salida del campo se valida mientras se escribe. */
+  private touched = false;
+
+  private validate(): boolean {
+    this.patternError = patternError(this.value, this.pattern, this.patternMessage);
+    return !this.patternError;
+  }
+
+  /** Valida el formato ahora y muestra el error si lo hay. Devuelve si es válido. */
+  @Method()
+  async checkValidity(): Promise<boolean> {
+    this.touched = true;
+    const ok = this.validate();
+    const el = this.inputEl as any;
+    return ok && (!el || !el.checkValidity || el.checkValidity());
+  }
+
   @State() visible = false;
 
   private inputId = uniqueId('sami-pw');
@@ -113,6 +140,7 @@ export class PasswordField {
   }
 
   render() {
+    const err = this.error || this.patternError;
     const isNew = this.autocomplete === 'new-password';
     const score = passwordStrength(this.value);
     const levels = [t('pwVeryWeak'), t('pwWeak'), t('pwFair'), t('pwGood'), t('pwStrong')];
@@ -121,11 +149,11 @@ export class PasswordField {
     const rulesId = `${this.inputId}-rules`;
     const hintId = `${this.inputId}-hint`;
     const errId = `${this.inputId}-err`;
-    const describedBy = [this.error ? errId : null, this.hint ? hintId : null, rules.length ? rulesId : null, isNew && this.showStrength ? meterId : null].filter(Boolean).join(' ') || undefined;
+    const describedBy = [err ? errId : null, this.hint ? hintId : null, rules.length ? rulesId : null, isNew && this.showStrength ? meterId : null].filter(Boolean).join(' ') || undefined;
     const tone = score <= 1 ? 'danger' : score === 2 ? 'warning' : 'success';
     return (
       <Host>
-        <div class={{ 'sami-field': true, 'sami-field--invalid': !!this.error, 'sami-field--disabled': this.disabled }}>
+        <div class={{ 'sami-field': true, 'sami-field--invalid': !!err, 'sami-field--disabled': this.disabled }}>
           <label class={{ 'sami-field__label': true, 'sami-visually-hidden': this.hideLabel }} htmlFor={this.inputId}>
             {this.label}
             {this.required ? <span class="sami-field__req" aria-hidden="true"> *</span> : null}
@@ -145,16 +173,20 @@ export class PasswordField {
               autoCapitalize="off"
               {...({ autocorrect: 'off' } as any)}
               maxLength={this.maxLength}
+              pattern={this.pattern}
               spellcheck={false}
-              aria-invalid={this.error ? 'true' : undefined}
+              aria-invalid={err ? 'true' : undefined}
               aria-describedby={describedBy}
               onInput={(ev: Event) => {
                 this.value = (ev.target as HTMLInputElement).value;
                 this.samiInput.emit(this.value);
+                if (this.touched) this.validate();
               }}
               onChange={(ev: Event) => {
                 this.value = (ev.target as HTMLInputElement).value;
                 this.samiChange.emit(this.value);
+                this.touched = true;
+                this.validate();
               }}
             />
             <button
@@ -198,10 +230,10 @@ export class PasswordField {
               })}
             </ul>
           ) : null}
-          {this.error ? (
+          {err ? (
             <p class="sami-field__error" id={errId}>
               <sami-icon name="alert-triangle" size={14}></sami-icon>
-              <span>{this.error}</span>
+              <span>{err}</span>
             </p>
           ) : null}
           {this.hint ? (

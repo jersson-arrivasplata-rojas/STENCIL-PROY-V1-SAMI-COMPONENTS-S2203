@@ -84,6 +84,7 @@ Estados: hover, active (scale .97), focus-visible, disabled y loading.
  - [sami-tour](../../organims/tour)
  - [sami-transfer](../../molecules/transfer)
  - [sami-whiteboard](../../organims/whiteboard)
+ - [sami-wizard](../../organims/wizard)
 
 ### Depends on
 
@@ -135,6 +136,7 @@ graph TD;
   sami-tour --> sami-button
   sami-transfer --> sami-button
   sami-whiteboard --> sami-button
+  sami-wizard --> sami-button
   style sami-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

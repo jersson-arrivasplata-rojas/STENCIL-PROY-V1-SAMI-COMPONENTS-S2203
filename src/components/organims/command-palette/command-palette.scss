@@ -11,7 +11,7 @@ sami-command-palette {
   max-height: min(520px, calc(100vh - 96px));
   margin: 12vh auto auto;
   padding: 0;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   background: var(--sami-surface);
   color: var(--sami-ink);
@@ -56,7 +56,7 @@ sami-command-palette {
   align-items: center;
   gap: 12px;
   padding: 0 16px;
-  border-bottom: 1px solid var(--sami-line);
+  border-bottom: var(--sami-border-width) solid var(--sami-line);
   color: var(--sami-muted);
 }
 
@@ -148,7 +148,7 @@ sami-command-palette {
   flex-wrap: wrap;
   gap: 16px;
   padding: 10px 16px;
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
   background: var(--sami-surface-2);
   color: var(--sami-muted);
   font-size: var(--sami-text-xs);

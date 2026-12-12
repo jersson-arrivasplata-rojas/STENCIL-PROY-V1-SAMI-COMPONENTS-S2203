@@ -79,6 +79,7 @@ Icono de interfaz.
  - [sami-fab](../../molecules/fab)
  - [sami-facet](../../molecules/facet)
  - [sami-facts](../../molecules/facts)
+ - [sami-feature-card](../../molecules/feature-card)
  - [sami-file-converter](../../organims/file-converter)
  - [sami-file-upload](../../molecules/file-upload)
  - [sami-filter-pill](../../molecules/filter-pill)
@@ -107,6 +108,7 @@ Icono de interfaz.
  - [sami-payment-card](../../molecules/payment-card)
  - [sami-price-breakdown](../../molecules/price-breakdown)
  - [sami-pricing](../../organims/pricing)
+ - [sami-process](../../organims/process)
  - [sami-product-card](../../organims/product-card)
  - [sami-product-options](../../organims/product-options)
  - [sami-promo-code](../../molecules/promo-code)
@@ -121,6 +123,7 @@ Icono de interfaz.
  - [sami-segmented](../../molecules/segmented)
  - [sami-select](../fields/select)
  - [sami-share](../../molecules/share)
+ - [sami-site-footer](../../organims/site-footer)
  - [sami-sortable](../../molecules/sortable)
  - [sami-stat](../../molecules/stat)
  - [sami-stepper](../../molecules/stepper)
@@ -187,6 +190,7 @@ graph TD;
   sami-fab --> sami-icon
   sami-facet --> sami-icon
   sami-facts --> sami-icon
+  sami-feature-card --> sami-icon
   sami-file-converter --> sami-icon
   sami-file-upload --> sami-icon
   sami-filter-pill --> sami-icon
@@ -215,6 +219,7 @@ graph TD;
   sami-payment-card --> sami-icon
   sami-price-breakdown --> sami-icon
   sami-pricing --> sami-icon
+  sami-process --> sami-icon
   sami-product-card --> sami-icon
   sami-product-options --> sami-icon
   sami-promo-code --> sami-icon
@@ -229,6 +234,7 @@ graph TD;
   sami-segmented --> sami-icon
   sami-select --> sami-icon
   sami-share --> sami-icon
+  sami-site-footer --> sami-icon
   sami-sortable --> sami-icon
   sami-stat --> sami-icon
   sami-stepper --> sami-icon

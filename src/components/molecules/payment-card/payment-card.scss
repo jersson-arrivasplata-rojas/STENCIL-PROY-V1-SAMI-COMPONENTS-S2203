@@ -33,9 +33,9 @@ sami-payment-card {
   overflow: hidden;
   padding: 18px 20px;
   border-radius: 14px;
-  color: #fff;
+  color: var(--sami-on-solid);
   background: linear-gradient(135deg, var(--c1), var(--c2));
-  box-shadow: 0 10px 24px -12px rgba(15, 20, 40, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 24px -12px rgba(var(--sami-shade-rgb), 0.55), inset 0 1px 0 rgba(var(--sami-light-rgb), 0.18);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
@@ -49,7 +49,7 @@ sami-payment-card {
   width: 70%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(var(--sami-light-rgb), 0.08);
   pointer-events: none;
 }
 .sami-pcard__face--back {
@@ -59,27 +59,27 @@ sami-payment-card {
 }
 
 .sami-pcard--blue {
-  --c1: #1f4fd1;
-  --c2: #4d86f7;
+  --c1: var(--sami-pcard-blue-start);
+  --c2: var(--sami-pcard-blue-end);
 }
 .sami-pcard--dark {
-  --c1: #15171f;
-  --c2: #3a3f52;
+  --c1: var(--sami-pcard-dark-start);
+  --c2: var(--sami-pcard-dark-end);
 }
 .sami-pcard--green {
-  --c1: #0f6e4a;
-  --c2: #2fa57a;
+  --c1: var(--sami-pcard-green-start);
+  --c2: var(--sami-pcard-green-end);
 }
 .sami-pcard--violet {
-  --c1: #4b25a8;
-  --c2: #8a5cf0;
+  --c1: var(--sami-pcard-violet-start);
+  --c2: var(--sami-pcard-violet-end);
 }
 
 .sami-pcard__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: var(--sami-text-sm);
   font-weight: 600;
   letter-spacing: 0.02em;
 }
@@ -98,13 +98,13 @@ sami-payment-card {
   font-size: clamp(14px, 5.6cqi, 20px);
   letter-spacing: 0.08em;
   white-space: nowrap;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+  text-shadow: 0 1px 1px rgba(var(--sami-shade-rgb), 0.25);
 }
 .sami-pcard__bottom {
   display: flex;
   align-items: flex-end;
   gap: 16px;
-  font-size: 12px;
+  font-size: var(--sami-text-xs);
   font-weight: 600;
   text-transform: uppercase;
 }
@@ -127,7 +127,7 @@ sami-payment-card {
   opacity: 0.75;
 }
 .sami-pcard__brand {
-  font-size: 14px;
+  font-size: var(--sami-text-base);
   font-style: italic;
   font-weight: 800;
   text-transform: none;
@@ -136,16 +136,16 @@ sami-payment-card {
 
 .sami-pcard__stripe {
   height: 40px;
-  background: #0b0c10;
+  background: var(--sami-pcard-stripe);
 }
 .sami-pcard__cvc {
   display: flex;
   justify-content: flex-end;
   margin: 16px 20px 0;
   padding: 8px 12px;
-  border-radius: 4px;
-  background: repeating-linear-gradient(-45deg, #f3f3f3 0 6px, #e6e6e6 6px 12px);
-  color: #111;
+  border-radius: var(--sami-radius-xs);
+  background: repeating-linear-gradient(-45deg, var(--sami-pcard-sign-1) 0 6px, var(--sami-pcard-sign-2) 6px 12px);
+  color: var(--sami-on-light);
   font-family: var(--sami-font-mono);
   font-size: 15px;
   font-style: italic;
@@ -159,9 +159,9 @@ sami-payment-card {
   align-items: center;
   gap: 6px;
   padding: 4px 12px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.65);
-  font-size: 13px;
+  border-radius: var(--sami-radius-full);
+  background: rgba(var(--sami-shade-rgb), 0.65);
+  font-size: var(--sami-text-sm);
   font-weight: 600;
   transform: translate(-50%, -50%);
 }

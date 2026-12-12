@@ -9,7 +9,7 @@ sami-store-card {
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   background: var(--sami-surface);
   color: var(--sami-ink);
@@ -46,7 +46,7 @@ sami-store-card {
   align-items: center;
   gap: 4px;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   font-size: var(--sami-text-xs);
   font-weight: 700;
   line-height: 1.5;
@@ -60,13 +60,13 @@ sami-store-card {
 
 .sami-scard__status--busy {
   background: var(--sami-warning-solid);
-  color: #1a1300;
+  color: var(--sami-on-warning);
 }
 
 .sami-scard__promo {
   bottom: var(--sami-space-2);
   background: var(--sami-danger-solid);
-  color: #fff;
+  color: var(--sami-on-solid);
 }
 
 .sami-scard__fav {

@@ -13,22 +13,24 @@ valida siempre en el servidor.
 
 ## Properties
 
-| Property       | Attribute       | Description                                                                                                                                              | Type                                   | Default          |
-| -------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ---------------- |
-| `autocomplete` | `autocomplete`  | `new-password` (alta o cambio, por defecto) o `current-password` (inicio de sesión: sin medidor).                                                        | `"current-password" \| "new-password"` | `'new-password'` |
-| `disabled`     | `disabled`      | Desactiva el campo y el botón mostrar.                                                                                                                   | `boolean`                              | `false`          |
-| `error`        | `error`         | Mensaje de error (marca el campo como inválido).                                                                                                         | `string`                               | `undefined`      |
-| `hideLabel`    | `hide-label`    | Oculta la etiqueta visualmente (sigue disponible para lectores de pantalla).                                                                             | `boolean`                              | `false`          |
-| `hint`         | `hint`          | Ayuda bajo el campo.                                                                                                                                     | `string`                               | `undefined`      |
-| `label`        | `label`         | Etiqueta visible (y nombre accesible).                                                                                                                   | `string`                               | `''`             |
-| `maxLength`    | `max-length`    | Longitud máxima admitida (evita cargas enormes hacia el servidor).                                                                                       | `number`                               | `128`            |
-| `minLength`    | `min-length`    | Longitud mínima (regla por defecto).                                                                                                                     | `number`                               | `8`              |
-| `name`         | `name`          | Nombre del campo en el formulario.                                                                                                                       | `string`                               | `undefined`      |
-| `placeholder`  | `placeholder`   | Texto de ejemplo dentro del campo.                                                                                                                       | `string`                               | `undefined`      |
-| `required`     | `required`      | Campo obligatorio.                                                                                                                                       | `boolean`                              | `false`          |
-| `rules`        | `rules`         | Requisitos propios: `[{ id, label, pattern?, min? }]` (array o JSON). Por defecto: longitud mínima, mayúsculas y minúsculas, un número. `[]` los oculta. | `RuleDef[] \| string`                  | `undefined`      |
-| `showStrength` | `show-strength` | Muestra el medidor de fuerza (solo con `new-password`).                                                                                                  | `boolean`                              | `true`           |
-| `value`        | `value`         | Contraseña actual.                                                                                                                                       | `string`                               | `''`             |
+| Property         | Attribute         | Description                                                                                                                                              | Type                                   | Default          |
+| ---------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ---------------- |
+| `autocomplete`   | `autocomplete`    | `new-password` (alta o cambio, por defecto) o `current-password` (inicio de sesión: sin medidor).                                                        | `"current-password" \| "new-password"` | `'new-password'` |
+| `disabled`       | `disabled`        | Desactiva el campo y el botón mostrar.                                                                                                                   | `boolean`                              | `false`          |
+| `error`          | `error`           | Mensaje de error (marca el campo como inválido).                                                                                                         | `string`                               | `undefined`      |
+| `hideLabel`      | `hide-label`      | Oculta la etiqueta visualmente (sigue disponible para lectores de pantalla).                                                                             | `boolean`                              | `false`          |
+| `hint`           | `hint`            | Ayuda bajo el campo.                                                                                                                                     | `string`                               | `undefined`      |
+| `label`          | `label`           | Etiqueta visible (y nombre accesible).                                                                                                                   | `string`                               | `''`             |
+| `maxLength`      | `max-length`      | Longitud máxima admitida (evita cargas enormes hacia el servidor).                                                                                       | `number`                               | `128`            |
+| `minLength`      | `min-length`      | Longitud mínima (regla por defecto).                                                                                                                     | `number`                               | `8`              |
+| `name`           | `name`            | Nombre del campo en el formulario.                                                                                                                       | `string`                               | `undefined`      |
+| `pattern`        | `pattern`         | Patrón de validación (expresión regular sin `/`; debe cubrir todo el valor).                                                                             | `string`                               | `undefined`      |
+| `patternMessage` | `pattern-message` | Mensaje si el valor no cumple `pattern`. Por defecto: «El formato no es válido».                                                                         | `string`                               | `undefined`      |
+| `placeholder`    | `placeholder`     | Texto de ejemplo dentro del campo.                                                                                                                       | `string`                               | `undefined`      |
+| `required`       | `required`        | Campo obligatorio.                                                                                                                                       | `boolean`                              | `false`          |
+| `rules`          | `rules`           | Requisitos propios: `[{ id, label, pattern?, min? }]` (array o JSON). Por defecto: longitud mínima, mayúsculas y minúsculas, un número. `[]` los oculta. | `RuleDef[] \| string`                  | `undefined`      |
+| `showStrength`   | `show-strength`   | Muestra el medidor de fuerza (solo con `new-password`).                                                                                                  | `boolean`                              | `true`           |
+| `value`          | `value`           | Contraseña actual.                                                                                                                                       | `string`                               | `''`             |
 
 
 ## Events
@@ -40,6 +42,16 @@ valida siempre en el servidor.
 
 
 ## Methods
+
+### `checkValidity() => Promise<boolean>`
+
+Valida el formato ahora y muestra el error si lo hay. Devuelve si es válido.
+
+#### Returns
+
+Type: `Promise<boolean>`
+
+
 
 ### `isValid() => Promise<boolean>`
 

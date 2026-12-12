@@ -38,12 +38,12 @@ sami-calendar {
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
 
   th {
     padding: var(--sami-space-2);
-    border-bottom: 1px solid var(--sami-line);
+    border-bottom: var(--sami-border-width) solid var(--sami-line);
     font-size: var(--sami-text-xs);
     font-weight: 500;
     color: var(--sami-muted);
@@ -55,7 +55,7 @@ sami-calendar {
     position: relative;
     height: 112px;
     padding: 4px;
-    border: 1px solid var(--sami-line);
+    border: var(--sami-border-width) solid var(--sami-line);
     vertical-align: top;
     background: var(--sami-surface);
   }
@@ -270,7 +270,7 @@ sami-calendar {
   gap: var(--sami-space-3);
   width: 100%;
   padding: var(--sami-space-2) var(--sami-space-3);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-left: 3px solid var(--cal-tone, var(--sami-accent));
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
@@ -340,7 +340,7 @@ sami-calendar {
 /* ------------------------------------------------------------ semana */
 .sami-cal__week {
   --sami-cal-gutter: 56px;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   overflow: hidden;
 }
@@ -362,12 +362,12 @@ sami-calendar {
 }
 
 .sami-cal__wk-head {
-  border-bottom: 1px solid var(--sami-line);
+  border-bottom: var(--sami-border-width) solid var(--sami-line);
   background: var(--sami-surface);
 }
 
 .sami-cal__wk-gutter {
-  border-right: 1px solid var(--sami-line);
+  border-right: var(--sami-border-width) solid var(--sami-line);
 }
 
 .sami-cal__wk-day {
@@ -378,7 +378,7 @@ sami-calendar {
   gap: 2px;
   padding: 8px 4px;
   border: 0;
-  border-left: 1px solid var(--sami-line);
+  border-left: var(--sami-border-width) solid var(--sami-line);
   background: none;
   color: var(--sami-muted);
   cursor: pointer;
@@ -418,7 +418,7 @@ sami-calendar {
 }
 
 .sami-cal__wk-allday {
-  border-bottom: 1px solid var(--sami-line);
+  border-bottom: var(--sami-border-width) solid var(--sami-line);
   background: var(--sami-surface-2);
 }
 
@@ -455,7 +455,7 @@ sami-calendar {
 }
 
 .sami-cal__wk-times {
-  border-right: 1px solid var(--sami-line);
+  border-right: var(--sami-border-width) solid var(--sami-line);
 }
 
 .sami-cal__wk-hour {
@@ -463,7 +463,7 @@ sami-calendar {
   display: block;
   box-sizing: border-box;
   padding-right: 8px;
-  font-size: 11px;
+  font-size: var(--sami-text-2xs);
   color: var(--sami-muted);
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -473,7 +473,7 @@ sami-calendar {
 
 .sami-cal__wk-col {
   position: relative;
-  border-left: 1px solid var(--sami-line);
+  border-left: var(--sami-border-width) solid var(--sami-line);
   /* Línea por hora y punteada a la media hora */
   background-image:
     linear-gradient(to bottom, var(--sami-line) 1px, transparent 1px),
@@ -655,7 +655,7 @@ sami-calendar {
   z-index: var(--sami-z-popover);
   width: 264px;
   padding: var(--sami-space-3);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   background: var(--sami-surface);
   box-shadow: var(--sami-shadow-pop);
@@ -681,7 +681,7 @@ sami-calendar {
   table-layout: fixed;
   th {
     padding-bottom: 4px;
-    font-size: 11px;
+    font-size: var(--sami-text-2xs);
     font-weight: 500;
     color: var(--sami-muted);
     text-transform: uppercase;
@@ -728,7 +728,7 @@ sami-calendar {
   align-items: flex-end;
   justify-content: center;
   padding: 0 4px 8px;
-  font-size: 10px;
+  font-size: var(--sami-text-3xs);
   color: var(--sami-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -749,7 +749,7 @@ sami-calendar {
   border-radius: 3px;
   background: var(--sami-surface);
   color: var(--sami-danger);
-  font-size: 10px;
+  font-size: var(--sami-text-3xs);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 14px;
@@ -839,7 +839,7 @@ sami-calendar {
   border-radius: var(--sami-radius-xs);
   background: var(--sami-accent-soft);
   color: var(--sami-accent-text);
-  font-size: 11px;
+  font-size: var(--sami-text-2xs);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   pointer-events: none;
@@ -880,7 +880,7 @@ sami-calendar {
   border-radius: var(--sami-radius-xs);
   background: var(--sami-accent);
   color: var(--sami-accent-ink, #fff);
-  font-size: 11px;
+  font-size: var(--sami-text-2xs);
   font-weight: 600;
   text-decoration: none;
   &:hover {
@@ -959,7 +959,7 @@ sami-calendar {
   max-height: calc(100vh - 16px);
   overflow: auto;
   padding: var(--sami-space-4);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   background: var(--sami-surface);
   box-shadow: var(--sami-shadow-pop);
@@ -1057,7 +1057,7 @@ sami-calendar {
 .sami-cal__peek-desc {
   margin: var(--sami-space-3) 0 0;
   padding-top: var(--sami-space-3);
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
   color: var(--sami-ink-2);
   font-size: var(--sami-text-sm);
   white-space: pre-line;

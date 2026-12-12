@@ -12,33 +12,34 @@ El error nombra el problema y cómo resolverlo; aparece junto al campo.
 
 ## Properties
 
-| Property        | Attribute        | Description                                                                                                                 | Type           | Default     |
-| --------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------- | ----------- |
-| `autoFocus`     | `auto-focus`     | Enfoca el campo al montarse.                                                                                                | `boolean`      | `false`     |
-| `autocomplete`  | `autocomplete`   | Autocompletado nativo.                                                                                                      | `string`       | `undefined` |
-| `checkSpelling` | `check-spelling` | Corrector ortográfico. Si se omite, se apaga en email, url, tel y password.                                                 | `boolean`      | `undefined` |
-| `disabled`      | `disabled`       | Deshabilitado.                                                                                                              | `boolean`      | `false`     |
-| `error`         | `error`          | Mensaje de error; activa aria-invalid.                                                                                      | `string`       | `undefined` |
-| `floating`      | `floating`       | Etiqueta flotante: dentro del campo y sube al escribir o enfocar.                                                           | `boolean`      | `false`     |
-| `hideLabel`     | `hide-label`     | Oculta la etiqueta visualmente (sigue siendo el nombre accesible).                                                          | `boolean`      | `false`     |
-| `hint`          | `hint`           | Texto de ayuda bajo el campo.                                                                                               | `string`       | `undefined` |
-| `icon`          | `icon`           | Icono a la izquierda.                                                                                                       | `string`       | `undefined` |
-| `inputmode`     | `inputmode`      | Teclado virtual. Si se omite, se deduce del `type`: email → email, tel → tel, url → url, number → decimal, search → search. | `string`       | `undefined` |
-| `label`         | `label`          | Etiqueta visible.                                                                                                           | `string`       | `undefined` |
-| `max`           | `max`            | Valor máximo (number, month, date).                                                                                         | `string`       | `undefined` |
-| `maxlength`     | `maxlength`      | Longitud máxima (el navegador no deja escribir más). Por defecto 524 288, el límite nativo.                                 | `number`       | `undefined` |
-| `min`           | `min`            | Valor mínimo (number, month, date).                                                                                         | `string`       | `undefined` |
-| `minlength`     | `minlength`      | Longitud mínima (validación nativa del formulario).                                                                         | `number`       | `undefined` |
-| `name`          | `name`           | name del input (formularios).                                                                                               | `string`       | `undefined` |
-| `pattern`       | `pattern`        | Patrón de validación nativo (expresión regular, sin `/`).                                                                   | `string`       | `undefined` |
-| `placeholder`   | `placeholder`    | Placeholder (con contraste ≥ 4.5:1).                                                                                        | `string`       | `undefined` |
-| `prefixText`    | `prefix-text`    | Texto fijo antes del valor, dentro del campo (`https://`, `$`). No forma parte del valor.                                   | `string`       | `undefined` |
-| `readonly`      | `readonly`       | Solo lectura (p. ej. un enlace para copiar).                                                                                | `boolean`      | `false`     |
-| `required`      | `required`       | Obligatorio.                                                                                                                | `boolean`      | `false`     |
-| `size`          | `size`           | Tamaño del control.                                                                                                         | `"md" \| "sm"` | `'md'`      |
-| `suffixText`    | `suffix-text`    | Texto fijo después del valor, dentro del campo (`kg`, `.com`, `USD`). No forma parte del valor.                             | `string`       | `undefined` |
-| `type`          | `type`           | Tipo nativo (text, email, search, month, number, password, url…).                                                           | `string`       | `'text'`    |
-| `value`         | `value`          | Valor.                                                                                                                      | `string`       | `''`        |
+| Property         | Attribute         | Description                                                                                                                 | Type           | Default     |
+| ---------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------- | ----------- |
+| `autoFocus`      | `auto-focus`      | Enfoca el campo al montarse.                                                                                                | `boolean`      | `false`     |
+| `autocomplete`   | `autocomplete`    | Autocompletado nativo.                                                                                                      | `string`       | `undefined` |
+| `checkSpelling`  | `check-spelling`  | Corrector ortográfico. Si se omite, se apaga en email, url, tel y password.                                                 | `boolean`      | `undefined` |
+| `disabled`       | `disabled`        | Deshabilitado.                                                                                                              | `boolean`      | `false`     |
+| `error`          | `error`           | Mensaje de error; activa aria-invalid.                                                                                      | `string`       | `undefined` |
+| `floating`       | `floating`        | Etiqueta flotante: dentro del campo y sube al escribir o enfocar.                                                           | `boolean`      | `false`     |
+| `hideLabel`      | `hide-label`      | Oculta la etiqueta visualmente (sigue siendo el nombre accesible).                                                          | `boolean`      | `false`     |
+| `hint`           | `hint`            | Texto de ayuda bajo el campo.                                                                                               | `string`       | `undefined` |
+| `icon`           | `icon`            | Icono a la izquierda.                                                                                                       | `string`       | `undefined` |
+| `inputmode`      | `inputmode`       | Teclado virtual. Si se omite, se deduce del `type`: email → email, tel → tel, url → url, number → decimal, search → search. | `string`       | `undefined` |
+| `label`          | `label`           | Etiqueta visible.                                                                                                           | `string`       | `undefined` |
+| `max`            | `max`             | Valor máximo (number, month, date).                                                                                         | `string`       | `undefined` |
+| `maxlength`      | `maxlength`       | Longitud máxima (el navegador no deja escribir más). Por defecto 524 288, el límite nativo.                                 | `number`       | `undefined` |
+| `min`            | `min`             | Valor mínimo (number, month, date).                                                                                         | `string`       | `undefined` |
+| `minlength`      | `minlength`       | Longitud mínima (validación nativa del formulario).                                                                         | `number`       | `undefined` |
+| `name`           | `name`            | name del input (formularios).                                                                                               | `string`       | `undefined` |
+| `pattern`        | `pattern`         | Patrón de validación nativo (expresión regular, sin `/`).                                                                   | `string`       | `undefined` |
+| `patternMessage` | `pattern-message` | Mensaje si el valor no cumple `pattern`. Por defecto: «El formato no es válido».                                            | `string`       | `undefined` |
+| `placeholder`    | `placeholder`     | Placeholder (con contraste ≥ 4.5:1).                                                                                        | `string`       | `undefined` |
+| `prefixText`     | `prefix-text`     | Texto fijo antes del valor, dentro del campo (`https://`, `$`). No forma parte del valor.                                   | `string`       | `undefined` |
+| `readonly`       | `readonly`        | Solo lectura (p. ej. un enlace para copiar).                                                                                | `boolean`      | `false`     |
+| `required`       | `required`        | Obligatorio.                                                                                                                | `boolean`      | `false`     |
+| `size`           | `size`            | Tamaño del control.                                                                                                         | `"md" \| "sm"` | `'md'`      |
+| `suffixText`     | `suffix-text`     | Texto fijo después del valor, dentro del campo (`kg`, `.com`, `USD`). No forma parte del valor.                             | `string`       | `undefined` |
+| `type`           | `type`            | Tipo nativo (text, email, search, month, number, password, url…).                                                           | `string`       | `'text'`    |
+| `value`          | `value`           | Valor.                                                                                                                      | `string`       | `''`        |
 
 
 ## Events
@@ -50,6 +51,16 @@ El error nombra el problema y cómo resolverlo; aparece junto al campo.
 
 
 ## Methods
+
+### `checkValidity() => Promise<boolean>`
+
+Valida el formato ahora y muestra el error si lo hay. Devuelve si es válido.
+
+#### Returns
+
+Type: `Promise<boolean>`
+
+
 
 ### `selectAll() => Promise<void>`
 

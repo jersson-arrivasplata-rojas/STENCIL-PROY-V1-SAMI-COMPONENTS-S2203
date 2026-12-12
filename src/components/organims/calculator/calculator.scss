@@ -22,7 +22,7 @@ sami-calculator[size="lg"] {
   @include sami-type(var(--sami-text-base));
   position: relative;
   padding: var(--sami-space-3);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   background: var(--sami-surface);
   color: var(--sami-ink);
@@ -53,7 +53,7 @@ sami-calculator[size="lg"] {
   align-items: center;
   min-height: 28px;
   padding: 0 var(--sami-space-2);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-full);
   background: transparent;
   color: var(--sami-muted);
@@ -144,7 +144,7 @@ sami-calculator[size="lg"] {
   min-height: var(--sami-calc-key);
   margin: calc(var(--sami-calc-gap) / 2);
   padding: 0;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   color: var(--sami-ink);

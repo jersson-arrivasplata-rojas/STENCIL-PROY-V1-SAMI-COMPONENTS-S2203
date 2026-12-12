@@ -24,7 +24,7 @@ sami-chip-group {
   gap: 6px;
   height: 32px;
   padding: 0 var(--sami-space-3);
-  border: 1px solid var(--sami-line-strong);
+  border: var(--sami-border-width) solid var(--sami-line-strong);
   border-radius: var(--sami-radius-full);
   background: var(--sami-surface);
   color: var(--sami-ink-2);

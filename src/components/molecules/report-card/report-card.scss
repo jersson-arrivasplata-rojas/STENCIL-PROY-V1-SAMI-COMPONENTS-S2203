@@ -12,7 +12,7 @@ sami-report-card {
   height: 100%;
   padding: var(--sami-space-5);
   background: var(--sami-surface);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   transition:
     border-color var(--sami-duration-1) var(--sami-ease-out),

@@ -1,5 +1,6 @@
-import { Component, Element, Event, EventEmitter, h, Host, Method, Prop } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, Host, Method, Prop, State, h } from '@stencil/core';
 import { uniqueId } from '../../../../utils/format';
+import { patternError } from '../../../../utils/pattern';
 
 /**
  * Campo de texto con etiqueta, ayuda y error asociados (aria-describedby).
@@ -98,6 +99,29 @@ export class TextField {
   /** Se emite al confirmar el cambio (blur / Enter). */
   @Event() samiChange: EventEmitter<string>;
 
+  /** Mensaje si el valor no cumple `pattern`. Por defecto: «El formato no es válido». */
+  @Prop() patternMessage?: string;
+
+  /** Error de formato calculado con `pattern` (se muestra si no hay `error`). */
+  @State() patternError?: string;
+
+  /** Tras el primer cambio o salida del campo se valida mientras se escribe. */
+  private touched = false;
+
+  private validate(): boolean {
+    this.patternError = patternError(this.value, this.pattern, this.patternMessage);
+    return !this.patternError;
+  }
+
+  /** Valida el formato ahora y muestra el error si lo hay. Devuelve si es válido. */
+  @Method()
+  async checkValidity(): Promise<boolean> {
+    this.touched = true;
+    const ok = this.validate();
+    const el = this.inputEl as any;
+    return ok && (!el || !el.checkValidity || el.checkValidity());
+  }
+
   private inputId = uniqueId('sami-tf');
   private inputEl?: HTMLInputElement;
 
@@ -131,12 +155,13 @@ export class TextField {
   }
 
   render() {
+    const err = this.error || this.patternError;
     const hintId = `${this.inputId}-hint`;
     const errId = `${this.inputId}-err`;
-    const describedBy = [this.error ? errId : null, this.hint ? hintId : null].filter(Boolean).join(' ') || undefined;
+    const describedBy = [err ? errId : null, this.hint ? hintId : null].filter(Boolean).join(' ') || undefined;
     return (
       <Host>
-        <div class={{ 'sami-field': true, 'sami-field--invalid': !!this.error, 'sami-field--disabled': this.disabled }}>
+        <div class={{ 'sami-field': true, 'sami-field--invalid': !!err, 'sami-field--disabled': this.disabled }}>
           {this.label && !this.floating ? (
             <label class={{ 'sami-field__label': true, 'sami-visually-hidden': this.hideLabel }} htmlFor={this.inputId}>
               {this.label}
@@ -168,16 +193,19 @@ export class TextField {
               minLength={this.minlength}
               pattern={this.pattern}
               {...(this.keyboardAttrs() as any)}
-              aria-invalid={this.error ? 'true' : undefined}
+              aria-invalid={err ? 'true' : undefined}
               aria-describedby={describedBy}
               aria-label={this.prefixText || this.suffixText ? [this.label, this.prefixText && `(${this.prefixText}…)`, this.suffixText && `(…${this.suffixText})`].filter(Boolean).join(' ') : undefined}
               onInput={(ev: Event) => {
                 this.value = (ev.target as HTMLInputElement).value;
                 this.samiInput.emit(this.value);
+                if (this.touched) this.validate();
               }}
               onChange={(ev: Event) => {
                 this.value = (ev.target as HTMLInputElement).value;
                 this.samiChange.emit(this.value);
+                this.touched = true;
+                this.validate();
               }}
             />
             {this.floating && this.label ? (
@@ -193,10 +221,10 @@ export class TextField {
             ) : null}
             <slot name="end"></slot>
           </div>
-          {this.error ? (
+          {err ? (
             <p class="sami-field__error" id={errId}>
               <sami-icon name="alert-triangle" size={14}></sami-icon>
-              <span>{this.error}</span>
+              <span>{err}</span>
             </p>
           ) : null}
           {this.hint ? (

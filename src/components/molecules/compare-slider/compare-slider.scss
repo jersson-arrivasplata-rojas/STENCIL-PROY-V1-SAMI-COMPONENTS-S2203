@@ -39,9 +39,9 @@ sami-compare-slider {
   position: absolute;
   top: var(--sami-space-3);
   padding: 2px 10px;
-  border-radius: 999px;
-  background: rgba(10, 14, 24, 0.66);
-  color: #fff;
+  border-radius: var(--sami-radius-full);
+  background: rgba(var(--sami-shade-rgb), 0.66);
+  color: var(--sami-on-solid);
   font-size: var(--sami-text-xs);
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -89,8 +89,8 @@ sami-compare-slider {
   z-index: 1;
   width: 2px;
   margin-left: -1px;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+  background: var(--sami-on-solid);
+  box-shadow: 0 0 0 1px rgba(var(--sami-shade-rgb), 0.15);
   pointer-events: none;
 }
 .sami-compare__handle {
@@ -104,9 +104,9 @@ sami-compare-slider {
   height: 40px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: #fff;
-  color: #1d2230;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  background: var(--sami-on-solid);
+  color: var(--sami-on-light);
+  box-shadow: 0 4px 14px rgba(var(--sami-shade-rgb), 0.28);
   transition: transform var(--sami-duration-2) var(--sami-ease-out);
 }
 .sami-compare__range:focus-visible ~ .sami-compare__divider .sami-compare__handle {

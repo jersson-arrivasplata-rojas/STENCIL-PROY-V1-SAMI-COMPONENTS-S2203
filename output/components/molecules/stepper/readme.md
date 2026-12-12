@@ -31,6 +31,10 @@ permiten volver atrás.
 
 ## Dependencies
 
+### Used by
+
+ - [sami-wizard](../../organims/wizard)
+
 ### Depends on
 
 - [sami-icon](../../atoms/icon)
@@ -39,6 +43,7 @@ permiten volver atrás.
 ```mermaid
 graph TD;
   sami-stepper --> sami-icon
+  sami-wizard --> sami-stepper
   style sami-stepper fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

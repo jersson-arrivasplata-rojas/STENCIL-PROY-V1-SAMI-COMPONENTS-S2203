@@ -12,7 +12,7 @@ sami-quantity-stepper[size='sm'] {
 .sami-qty__add,
 .sami-qty {
   height: var(--sami-qty-h);
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   font-family: var(--sami-font);
 }
 
@@ -51,7 +51,7 @@ sami-quantity-stepper[variant='outline'] .sami-qty__add {
   align-items: center;
   gap: 2px;
   padding: 2px;
-  border: 1px solid var(--sami-line-strong);
+  border: var(--sami-border-width) solid var(--sami-line-strong);
   background: var(--sami-surface);
 }
 
@@ -62,7 +62,7 @@ sami-quantity-stepper[variant='outline'] .sami-qty__add {
   height: calc(var(--sami-qty-h) - 6px);
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--sami-radius-full);
   background: transparent;
   color: var(--sami-ink-2);
   cursor: pointer;

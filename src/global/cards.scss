@@ -47,7 +47,7 @@
   align-items: center;
   gap: var(--sami-space-3);
   padding: var(--sami-space-3) var(--sami-space-5);
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
   background: var(--sami-surface-2);
   font-size: var(--sami-text-sm);
   color: var(--sami-muted);
@@ -124,7 +124,7 @@
   justify-content: space-between;
   gap: var(--sami-space-3);
   padding: var(--sami-space-4) var(--sami-space-5);
-  border-bottom: 1px solid var(--sami-line);
+  border-bottom: var(--sami-border-width) solid var(--sami-line);
 }
 
 /* Horizontal: imagen a la izquierda desde 640 px */

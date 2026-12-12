@@ -257,7 +257,7 @@ $sami-spacers: (
   height: 0;
   margin: var(--sami-space-4) 0;
   border: 0;
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
 }
 
 /* Espacio entre hijos (alternativa a gap en flujo normal) */
@@ -272,10 +272,10 @@ $sami-spacers: (
 
 /* Bordes entre hijos */
 .sami-divide-y > * + * {
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
 }
 .sami-divide-x > * + * {
-  border-inline-start: 1px solid var(--sami-line);
+  border-inline-start: var(--sami-border-width) solid var(--sami-line);
 }
 
 /* ========================================================================
@@ -859,24 +859,24 @@ $sami-bg-colors: (
 }
 /* Bordes */
 .sami-border {
-  border: 1px solid var(--sami-line) !important;
+  border: var(--sami-border-width) solid var(--sami-line) !important;
 }
 .sami-border-0 {
   border: 0 !important;
 }
 @each $side in top, bottom {
   .sami-border-#{$side} {
-    border-#{$side}: 1px solid var(--sami-line) !important;
+    border-#{$side}: var(--sami-border-width) solid var(--sami-line) !important;
   }
   .sami-border-#{$side}-0 {
     border-#{$side}: 0 !important;
   }
 }
 .sami-border-start {
-  border-inline-start: 1px solid var(--sami-line) !important;
+  border-inline-start: var(--sami-border-width) solid var(--sami-line) !important;
 }
 .sami-border-end {
-  border-inline-end: 1px solid var(--sami-line) !important;
+  border-inline-end: var(--sami-border-width) solid var(--sami-line) !important;
 }
 @each $n in 1, 2, 3 {
   .sami-border-w-#{$n} {

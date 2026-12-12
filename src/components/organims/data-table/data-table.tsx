@@ -80,8 +80,8 @@ export class DataTable {
   /** Moneda de las columnas currency. */
   @Prop() currency: string = 'USD';
 
-  /** Titular del estado vacío sin búsqueda. */
-  @Prop() emptyHeading: string = 'Aún no hay datos';
+  /** Titular del estado vacío sin búsqueda (por defecto, «Aún no hay datos» en el idioma de la página). */
+  @Prop() emptyHeading?: string;
 
   /** Descripción del estado vacío. */
   @Prop() emptyDescription?: string;
@@ -857,7 +857,7 @@ export class DataTable {
                   </sami-button>
                 </sami-empty-state>
               ) : (
-                <sami-empty-state size="compact" icon="table" heading={this.emptyHeading} description={this.emptyDescription}></sami-empty-state>
+                <sami-empty-state size="compact" icon="table" heading={this.emptyHeading || t('tableEmpty')} description={this.emptyDescription}></sami-empty-state>
               )
             ) : null}
           </div>

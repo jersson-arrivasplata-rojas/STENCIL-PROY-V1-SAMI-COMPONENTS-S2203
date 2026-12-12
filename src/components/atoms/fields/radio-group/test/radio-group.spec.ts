@@ -28,4 +28,24 @@ describe('sami-radio-group', () => {
     expect(spy).toHaveBeenCalledWith('m');
     expect(page.root.getAttribute('value')).toBe('m');
   });
+
+  it('variant cards: tarjetas con descripción, insignia y precio', async () => {
+    const opts = JSON.stringify([
+      { value: '4', label: 'Paquete 4 clases', description: 'Una por semana', meta: 'S/ 200' },
+      { value: '8', label: 'Paquete 8 clases', badge: '-10 %', meta: 'S/ 360', icon: 'calendar' },
+    ]);
+    const page = await newSpecPage({ components: [RadioGroup], html: `<sami-radio-group label="Paquete" variant="cards" value="8" options='${opts}'></sami-radio-group>` });
+    const cards = page.root.querySelectorAll('label.sami-choice');
+    expect(cards.length).toBe(2);
+    expect(cards[1].classList.contains('is-checked')).toBe(true);
+    expect(cards[1].querySelector('.sami-choice__badge').textContent).toBe('-10 %');
+    expect(cards[0].querySelector('.sami-choice__meta').textContent).toBe('S/ 200');
+    const input = cards[0].querySelector('input');
+    expect(input.getAttribute('aria-describedby')).toBe(cards[0].querySelector('.sami-choice__desc').id);
+    const spy = jest.fn();
+    page.root.addEventListener('samiChange', (e: any) => spy(e.detail));
+    input.dispatchEvent(new Event('change'));
+    await page.waitForChanges();
+    expect(spy).toHaveBeenCalledWith('4');
+  });
 });

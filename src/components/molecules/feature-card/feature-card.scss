@@ -1,0 +1,152 @@
+sami-feature-card {
+  display: block;
+}
+
+.sami-feature {
+  @include sami-type(var(--sami-text-base));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--sami-feature-radius, var(--sami-radius-lg));
+  color: var(--sami-ink);
+  transition:
+    border-color var(--sami-duration-2) var(--sami-ease-out),
+    box-shadow var(--sami-duration-2) var(--sami-ease-out),
+    transform var(--sami-duration-2) var(--sami-ease-out);
+}
+.sami-feature--outline {
+  border: var(--sami-border-width) solid var(--sami-line);
+  background: var(--sami-surface);
+}
+.sami-feature--filled {
+  border: var(--sami-border-width) solid transparent;
+  background: var(--sami-surface-2);
+}
+.sami-feature--link {
+  &:hover {
+    border-color: var(--sami-line-strong);
+    box-shadow: var(--sami-shadow-2);
+    transform: translateY(-2px);
+  }
+  &:focus-within {
+    outline: 2px solid var(--sami-focus);
+    outline-offset: 2px;
+  }
+  @include sami-reduced-motion {
+    &:hover {
+      transform: none;
+    }
+  }
+}
+.sami-feature__media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--sami-feature-media-ratio, 16 / 9);
+  object-fit: cover;
+  background: var(--sami-surface-2);
+}
+.sami-feature__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sami-space-3);
+  padding: var(--sami-feature-pad, var(--sami-space-6));
+}
+.sami-feature--plain .sami-feature__body {
+  padding: 0;
+}
+.sami-feature__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sami-space-3);
+}
+.sami-feature__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-accent-soft);
+  color: var(--sami-accent-text);
+}
+.sami-feature__num {
+  font-size: var(--sami-text-2xl);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--sami-accent-text);
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+.sami-feature__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sami-space-2);
+  margin: 0;
+  font-family: var(--sami-font-heading);
+  font-size: var(--sami-text-lg);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.sami-feature__link {
+  color: inherit;
+  text-decoration: none;
+  &:focus {
+    outline: none;
+  }
+  /* El enlace cubre toda la tarjeta */
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+}
+.sami-feature__badge {
+  padding: 2px 8px;
+  border-radius: var(--sami-radius-full);
+  background: var(--sami-accent-soft);
+  color: var(--sami-accent-text);
+  font-size: var(--sami-text-2xs);
+  font-weight: 700;
+}
+.sami-feature__desc {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--sami-muted);
+}
+.sami-feature__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sami-space-2);
+    line-height: 1.45;
+  }
+  sami-icon {
+    flex: none;
+    margin-top: 3px;
+    color: var(--sami-success);
+  }
+}
+.sami-feature__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: var(--sami-space-2);
+  font-weight: 600;
+  color: var(--sami-accent-text);
+}

@@ -7,7 +7,7 @@ sami-map {
   position: relative;
   min-height: 200px;
   overflow: hidden;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-lg);
   background: var(--sami-surface-3);
   isolation: isolate;
@@ -232,7 +232,7 @@ sami-map {
   border: 2px solid var(--sami-surface);
   border-radius: 50% 50% 50% 0;
   background: var(--sami-pin);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 6px rgba(var(--sami-shade-rgb), 0.3);
   transform: rotate(-45deg);
   transform-origin: center;
   transition: transform var(--sami-duration-2) var(--sami-ease-out);
@@ -245,8 +245,8 @@ sami-map {
   }
   > b {
     transform: rotate(45deg);
-    color: #fff;
-    font-size: 11px;
+    color: var(--sami-on-solid);
+    font-size: var(--sami-text-2xs);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
@@ -268,7 +268,7 @@ sami-map {
   cursor: grabbing;
   .sami-map__pin {
     transform: rotate(-45deg) translate(3px, -3px) scale(1.12);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 16px rgba(var(--sami-shade-rgb), 0.3);
   }
 }
 
@@ -288,11 +288,11 @@ sami-map {
   left: 0;
   display: block;
   padding: 5px 10px;
-  border: 1px solid var(--sami-line);
-  border-radius: 999px;
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-full);
   background: var(--sami-surface);
   color: var(--sami-ink);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 2px 8px rgba(var(--sami-shade-rgb), 0.22);
   font-size: var(--sami-text-sm);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -309,7 +309,7 @@ sami-map {
 .sami-map__marker--pill.is-selected .sami-map__pill {
   border-color: var(--sami-pin);
   background: var(--sami-pin);
-  color: #fff;
+  color: var(--sami-on-solid);
 }
 
 @media (forced-colors: active) {
@@ -331,10 +331,10 @@ sami-map {
   width: 16px;
   height: 16px;
   margin: -8px 0 0 -8px;
-  border: 3px solid #fff;
+  border: 3px solid var(--sami-on-solid);
   border-radius: 50%;
-  background: #2f6bff;
-  box-shadow: 0 0 0 6px rgba(47, 107, 255, 0.22), 0 1px 4px rgba(0, 0, 0, 0.3);
+  background: var(--sami-map-me);
+  box-shadow: 0 0 0 6px var(--sami-map-me-halo), 0 1px 4px rgba(var(--sami-shade-rgb), 0.3);
 }
 
 /* ---------- Ficha del marcador ---------- */
@@ -354,7 +354,7 @@ sami-map {
   box-sizing: border-box;
   width: 240px;
   padding: var(--sami-space-3) var(--sami-space-8) var(--sami-space-3) var(--sami-space-4);
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   box-shadow: var(--sami-shadow-pop);
@@ -369,8 +369,8 @@ sami-map {
     left: calc(50% - 6px);
     width: 12px;
     height: 12px;
-    border-right: 1px solid var(--sami-line);
-    border-bottom: 1px solid var(--sami-line);
+    border-right: var(--sami-border-width) solid var(--sami-line);
+    border-bottom: var(--sami-border-width) solid var(--sami-line);
     background: var(--sami-surface);
     transform: rotate(45deg);
   }
@@ -416,12 +416,12 @@ sami-map {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   background: var(--sami-surface);
   box-shadow: var(--sami-shadow-1);
   .sami-map__ctl + .sami-map__ctl {
-    border-top: 1px solid var(--sami-line);
+    border-top: var(--sami-border-width) solid var(--sami-line);
   }
 }
 .sami-map__ctl {
@@ -445,7 +445,7 @@ sami-map {
   }
 }
 .sami-map__ctl--solo {
-  border: 1px solid var(--sami-line);
+  border: var(--sami-border-width) solid var(--sami-line);
   border-radius: var(--sami-radius-md);
   box-shadow: var(--sami-shadow-1);
 }
@@ -460,9 +460,9 @@ sami-map {
   gap: 6px;
   padding: 2px 6px;
   border-radius: var(--sami-radius-xs);
-  background: rgba(255, 255, 255, 0.8);
-  color: #1d2230;
-  font-size: 11px;
+  background: rgba(var(--sami-light-rgb), 0.8);
+  color: var(--sami-on-light);
+  font-size: var(--sami-text-2xs);
   pointer-events: none;
 }
 .sami-map__scale-bar {
@@ -478,10 +478,10 @@ sami-map {
   z-index: 5;
   padding: 2px 6px;
   border-top-left-radius: var(--sami-radius-xs);
-  background: rgba(255, 255, 255, 0.8);
-  font-size: 11px;
+  background: rgba(var(--sami-light-rgb), 0.8);
+  font-size: var(--sami-text-2xs);
   a {
-    color: #1d2230;
+    color: var(--sami-on-light);
     text-decoration: none;
     &:hover,
     &:focus-visible {
@@ -501,8 +501,8 @@ sami-map {
   align-items: center;
   justify-content: center;
   padding: var(--sami-space-6);
-  background: rgba(10, 12, 18, 0.5);
-  color: #fff;
+  background: rgba(var(--sami-shade-rgb), 0.5);
+  color: var(--sami-on-solid);
   font-size: var(--sami-text-md);
   font-weight: 500;
   text-align: center;

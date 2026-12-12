@@ -13,12 +13,12 @@ sami-divider[orientation='vertical'] {
 
 .sami-divider--horizontal {
   height: 0;
-  border-top: 1px solid var(--sami-line);
+  border-top: var(--sami-border-width) solid var(--sami-line);
 }
 .sami-divider--vertical {
   width: 0;
   min-height: 1em;
-  border-left: 1px solid var(--sami-line);
+  border-left: var(--sami-border-width) solid var(--sami-line);
 }
 
 .sami-divider--label {

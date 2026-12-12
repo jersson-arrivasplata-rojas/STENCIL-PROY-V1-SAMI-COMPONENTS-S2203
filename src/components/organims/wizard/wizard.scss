@@ -1,0 +1,37 @@
+sami-wizard {
+  display: block;
+}
+
+.sami-wizard {
+  @include sami-type(var(--sami-text-base));
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-6);
+  color: var(--sami-ink);
+}
+.sami-wizard__progress {
+  overflow-x: auto;
+}
+.sami-wizard__body {
+  min-width: 0;
+  /* Los pasos ocultos no ocupan sitio aunque el autor les dé display */
+  [data-step][hidden] {
+    display: none !important;
+  }
+  [data-step]:focus {
+    outline: none;
+  }
+}
+.sami-wizard__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sami-space-3);
+  padding-top: var(--sami-space-4);
+  border-top: var(--sami-border-width) solid var(--sami-line);
+}
+.sami-wizard__count {
+  font-size: var(--sami-text-sm);
+  color: var(--sami-muted);
+  font-variant-numeric: tabular-nums;
+}

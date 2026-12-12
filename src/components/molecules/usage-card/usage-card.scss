@@ -12,7 +12,7 @@ sami-usage-card {
   --sami-usage-ink: var(--sami-rail-ink);
   --sami-usage-muted: var(--sami-rail-muted);
   --sami-usage-line: var(--sami-rail-line);
-  --sami-usage-bg: rgba(255, 255, 255, 0.03);
+  --sami-usage-bg: rgba(var(--sami-light-rgb), 0.03);
   --sami-usage-link: var(--sami-rail-accent);
   --sami-accent: var(--sami-rail-accent);
 }
@@ -90,7 +90,7 @@ sami-usage-card {
   }
   text {
     fill: currentColor;
-    font-size: 11px;
+    font-size: var(--sami-text-2xs);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
