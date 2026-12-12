@@ -33,6 +33,7 @@ import { MapMarker, MapShape } from "./components/organims/map/map";
 import { NavGroup, NavItem } from "./components/organims/nav/nav";
 import { NavOverflowItem } from "./components/molecules/nav-overflow/nav-overflow";
 import { NavbarLink } from "./components/organims/navbar/navbar";
+import { PaymentCardBrand } from "./components/molecules/payment-card/payment-card";
 import { RadioOption } from "./components/atoms/fields/radio-group/radio-group";
 import { ChartType as ChartType1 } from "./components/organims/chart/chart";
 import { ReportAction } from "./components/molecules/report-card/report-card";
@@ -141,6 +142,42 @@ export namespace Components {
           * Abre o cierra el rail en pantallas pequeñas.
          */
         "toggleSidebar": (force?: boolean) => Promise<void>;
+    }
+    /**
+     * Pantalla de acceso: inicio de sesión, registro, recuperación, verificación,
+     * bloqueo o estados de cuenta. Centra el formulario en una tarjeta (`card`) o
+     * lo pone junto a un panel de marca (`split`), que se oculta en anchos estrechos.
+     * Se adapta al ancho de su contenedor, no solo al de la ventana.
+     */
+    interface SamiAuthLayout {
+        /**
+          * Nombre del producto (panel de marca y logotipo por defecto).
+         */
+        "brand"?: string;
+        /**
+          * Texto bajo el titular.
+         */
+        "description"?: string;
+        /**
+          * Titular de la pantalla («Te damos la bienvenida»).
+         */
+        "heading": string;
+        /**
+          * Nivel del titular (1 en una página propia; 2 si va dentro de otra).
+         */
+        "headingLevel": 1 | 2 | 3;
+        /**
+          * Icono de estado en lugar del logotipo (p. ej. `mail`, `lock`, `alert-triangle`).
+         */
+        "icon"?: string;
+        /**
+          * Tono del icono de estado.
+         */
+        "tone": 'accent' | 'success' | 'warning' | 'danger';
+        /**
+          * card: tarjeta centrada. split: panel de marca a la izquierda y formulario a la derecha.
+         */
+        "variant": 'card' | 'split';
     }
     /**
      * Avatar con imagen o iniciales. Si la imagen falla, cae a las iniciales.
@@ -1106,6 +1143,29 @@ export namespace Components {
         "variant": ButtonVariant1;
     }
     /**
+     * Cuenta atrás hasta una fecha: lanzamientos, ofertas, vuelta de un mantenimiento.
+     * Se actualiza cada segundo y se detiene al llegar a cero (`samiEnd`). Los lectores
+     * de pantalla leen el tiempo que falta al llegar al elemento, sin anuncios cada segundo.
+     */
+    interface SamiCountdown {
+        /**
+          * Nombre accesible («Faltan para el lanzamiento»).
+         */
+        "label": string;
+        /**
+          * Tamaño.
+         */
+        "size": 'sm' | 'md' | 'lg';
+        /**
+          * Fecha de destino: ISO («2026-12-24T00:00») o milisegundos.
+         */
+        "target": string | number;
+        /**
+          * Unidades visibles, separadas por coma.
+         */
+        "units": string;
+    }
+    /**
      * Tabla de datos: búsqueda, orden por columna (aria-sort), paginación,
      * esqueleto de carga, estado vacío que enseña y filas clicables opcionales.
      * Cifras con tabular-nums y alineadas a la derecha.
@@ -1275,6 +1335,28 @@ export namespace Components {
           * Fecha ISO (`YYYY-MM-DD`, o `YYYY-MM` con `type="month"`) o rango `inicio/fin` con `range`.
          */
         "value": string;
+    }
+    /**
+     * Separador entre bloques: una línea, o una línea con texto en medio
+     * («o», «Hoy», «Mensajes nuevos»). En vertical separa elementos de una fila.
+     */
+    interface SamiDivider {
+        /**
+          * Posición del texto.
+         */
+        "align": 'start' | 'center' | 'end';
+        /**
+          * Texto en medio de la línea (solo en horizontal).
+         */
+        "label"?: string;
+        /**
+          * Orientación.
+         */
+        "orientation": 'horizontal' | 'vertical';
+        /**
+          * Espacio antes y después: none, sm (8 px), md (16 px) o lg (24 px).
+         */
+        "spacing": 'none' | 'sm' | 'md' | 'lg';
     }
     /**
      * Panel lateral modal (offcanvas) para detalles, filtros o formularios largos
@@ -2377,6 +2459,62 @@ export namespace Components {
         "value": string;
     }
     /**
+     * Tarjeta de pago dibujada: vista previa en el formulario de pago, tarjetas
+     * guardadas o virtuales. Es una imagen (role="img") con un nombre que dice
+     * marca, últimas cifras, titular y vencimiento; no muestra el número completo
+     * salvo con `reveal`. `flipped` gira la tarjeta para enseñar el CVC.
+     */
+    interface SamiPaymentCard {
+        /**
+          * Banco o emisor (arriba a la izquierda).
+         */
+        "bank"?: string;
+        /**
+          * Marca.
+         */
+        "brand": PaymentCardBrand;
+        /**
+          * CVC que se dibuja en el reverso (se enmascara con puntos).
+         */
+        "cvc"?: string;
+        /**
+          * Vencimiento («MM/AA»).
+         */
+        "expiry": string;
+        /**
+          * Muestra el reverso (banda y CVC).
+         */
+        "flipped": boolean;
+        /**
+          * Congelada: se ve apagada y lo dice en el nombre accesible.
+         */
+        "frozen": boolean;
+        /**
+          * Titular.
+         */
+        "holder": string;
+        /**
+          * Nombre accesible propio (si no, se compone con los datos).
+         */
+        "label"?: string;
+        /**
+          * Últimas 4 cifras.
+         */
+        "last4": string;
+        /**
+          * Número completo (solo se muestra con `reveal`).
+         */
+        "number"?: string;
+        /**
+          * Muestra el número completo en lugar de •••• 1234.
+         */
+        "reveal": boolean;
+        /**
+          * Color.
+         */
+        "theme": 'blue' | 'dark' | 'green' | 'violet';
+    }
+    /**
      * Menú desplegable o panel flotante anclado a un disparador.
      * - Escapa de contenedores con overflow (position: fixed, se recoloca al hacer scroll).
      * - Se abre hacia arriba si no cabe abajo; transform-origin en el disparador.
@@ -2420,6 +2558,29 @@ export namespace Components {
           * Ancho del panel (CSS).
          */
         "width": string;
+    }
+    /**
+     * Marco de vista previa: muestra una pantalla como se vería en un navegador
+     * de escritorio o en un móvil. Lo de dentro se adapta al ancho del marco
+     * (container queries), así que sirve para enseñar diseños responsive.
+     */
+    interface SamiPreviewFrame {
+        /**
+          * Dispositivo.
+         */
+        "device": 'desktop' | 'mobile';
+        /**
+          * Nombre accesible de la región («Vista previa: inicio de sesión»).
+         */
+        "label": string;
+        /**
+          * Alto mínimo del área de la pantalla, en px.
+         */
+        "minHeight": number;
+        /**
+          * Dirección que se muestra en la barra (solo decorativa).
+         */
+        "url"?: string;
     }
     /**
      * Medidor: el relleno lleva la severidad y la pista es un paso más claro
@@ -3842,6 +4003,10 @@ export interface SamiCopyButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiCopyButtonElement;
 }
+export interface SamiCountdownCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiCountdownElement;
+}
 export interface SamiDataTableCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiDataTableElement;
@@ -4045,6 +4210,18 @@ declare global {
     var HTMLSamiAppShellElement: {
         prototype: HTMLSamiAppShellElement;
         new (): HTMLSamiAppShellElement;
+    };
+    /**
+     * Pantalla de acceso: inicio de sesión, registro, recuperación, verificación,
+     * bloqueo o estados de cuenta. Centra el formulario en una tarjeta (`card`) o
+     * lo pone junto a un panel de marca (`split`), que se oculta en anchos estrechos.
+     * Se adapta al ancho de su contenedor, no solo al de la ventana.
+     */
+    interface HTMLSamiAuthLayoutElement extends Components.SamiAuthLayout, HTMLStencilElement {
+    }
+    var HTMLSamiAuthLayoutElement: {
+        prototype: HTMLSamiAuthLayoutElement;
+        new (): HTMLSamiAuthLayoutElement;
     };
     /**
      * Avatar con imagen o iniciales. Si la imagen falla, cae a las iniciales.
@@ -4306,6 +4483,17 @@ declare global {
         new (): HTMLSamiCopyButtonElement;
     };
     /**
+     * Cuenta atrás hasta una fecha: lanzamientos, ofertas, vuelta de un mantenimiento.
+     * Se actualiza cada segundo y se detiene al llegar a cero (`samiEnd`). Los lectores
+     * de pantalla leen el tiempo que falta al llegar al elemento, sin anuncios cada segundo.
+     */
+    interface HTMLSamiCountdownElement extends Components.SamiCountdown, HTMLStencilElement {
+    }
+    var HTMLSamiCountdownElement: {
+        prototype: HTMLSamiCountdownElement;
+        new (): HTMLSamiCountdownElement;
+    };
+    /**
      * Tabla de datos: búsqueda, orden por columna (aria-sort), paginación,
      * esqueleto de carga, estado vacío que enseña y filas clicables opcionales.
      * Cifras con tabular-nums y alineadas a la derecha.
@@ -4331,6 +4519,16 @@ declare global {
     var HTMLSamiDatePickerElement: {
         prototype: HTMLSamiDatePickerElement;
         new (): HTMLSamiDatePickerElement;
+    };
+    /**
+     * Separador entre bloques: una línea, o una línea con texto en medio
+     * («o», «Hoy», «Mensajes nuevos»). En vertical separa elementos de una fila.
+     */
+    interface HTMLSamiDividerElement extends Components.SamiDivider, HTMLStencilElement {
+    }
+    var HTMLSamiDividerElement: {
+        prototype: HTMLSamiDividerElement;
+        new (): HTMLSamiDividerElement;
     };
     /**
      * Panel lateral modal (offcanvas) para detalles, filtros o formularios largos
@@ -4653,6 +4851,18 @@ declare global {
         new (): HTMLSamiPasswordFieldElement;
     };
     /**
+     * Tarjeta de pago dibujada: vista previa en el formulario de pago, tarjetas
+     * guardadas o virtuales. Es una imagen (role="img") con un nombre que dice
+     * marca, últimas cifras, titular y vencimiento; no muestra el número completo
+     * salvo con `reveal`. `flipped` gira la tarjeta para enseñar el CVC.
+     */
+    interface HTMLSamiPaymentCardElement extends Components.SamiPaymentCard, HTMLStencilElement {
+    }
+    var HTMLSamiPaymentCardElement: {
+        prototype: HTMLSamiPaymentCardElement;
+        new (): HTMLSamiPaymentCardElement;
+    };
+    /**
      * Menú desplegable o panel flotante anclado a un disparador.
      * - Escapa de contenedores con overflow (position: fixed, se recoloca al hacer scroll).
      * - Se abre hacia arriba si no cabe abajo; transform-origin en el disparador.
@@ -4664,6 +4874,17 @@ declare global {
     var HTMLSamiPopoverElement: {
         prototype: HTMLSamiPopoverElement;
         new (): HTMLSamiPopoverElement;
+    };
+    /**
+     * Marco de vista previa: muestra una pantalla como se vería en un navegador
+     * de escritorio o en un móvil. Lo de dentro se adapta al ancho del marco
+     * (container queries), así que sirve para enseñar diseños responsive.
+     */
+    interface HTMLSamiPreviewFrameElement extends Components.SamiPreviewFrame, HTMLStencilElement {
+    }
+    var HTMLSamiPreviewFrameElement: {
+        prototype: HTMLSamiPreviewFrameElement;
+        new (): HTMLSamiPreviewFrameElement;
     };
     /**
      * Medidor: el relleno lleva la severidad y la pista es un paso más claro
@@ -5046,6 +5267,7 @@ declare global {
         "sami-accordion-item": HTMLSamiAccordionItemElement;
         "sami-alert": HTMLSamiAlertElement;
         "sami-app-shell": HTMLSamiAppShellElement;
+        "sami-auth-layout": HTMLSamiAuthLayoutElement;
         "sami-avatar": HTMLSamiAvatarElement;
         "sami-avatar-group": HTMLSamiAvatarGroupElement;
         "sami-badge": HTMLSamiBadgeElement;
@@ -5069,8 +5291,10 @@ declare global {
         "sami-combobox": HTMLSamiComboboxElement;
         "sami-command-palette": HTMLSamiCommandPaletteElement;
         "sami-copy-button": HTMLSamiCopyButtonElement;
+        "sami-countdown": HTMLSamiCountdownElement;
         "sami-data-table": HTMLSamiDataTableElement;
         "sami-date-picker": HTMLSamiDatePickerElement;
+        "sami-divider": HTMLSamiDividerElement;
         "sami-drawer": HTMLSamiDrawerElement;
         "sami-dropdown": HTMLSamiDropdownElement;
         "sami-empty-state": HTMLSamiEmptyStateElement;
@@ -5105,7 +5329,9 @@ declare global {
         "sami-pagination": HTMLSamiPaginationElement;
         "sami-paragraph": HTMLSamiParagraphElement;
         "sami-password-field": HTMLSamiPasswordFieldElement;
+        "sami-payment-card": HTMLSamiPaymentCardElement;
         "sami-popover": HTMLSamiPopoverElement;
+        "sami-preview-frame": HTMLSamiPreviewFrameElement;
         "sami-progress": HTMLSamiProgressElement;
         "sami-radio-group": HTMLSamiRadioGroupElement;
         "sami-range": HTMLSamiRangeElement;
@@ -5238,6 +5464,42 @@ declare namespace LocalJSX {
           * Aplica la textura de grano al rail (el único efecto de la página).
          */
         "railTexture"?: boolean;
+    }
+    /**
+     * Pantalla de acceso: inicio de sesión, registro, recuperación, verificación,
+     * bloqueo o estados de cuenta. Centra el formulario en una tarjeta (`card`) o
+     * lo pone junto a un panel de marca (`split`), que se oculta en anchos estrechos.
+     * Se adapta al ancho de su contenedor, no solo al de la ventana.
+     */
+    interface SamiAuthLayout {
+        /**
+          * Nombre del producto (panel de marca y logotipo por defecto).
+         */
+        "brand"?: string;
+        /**
+          * Texto bajo el titular.
+         */
+        "description"?: string;
+        /**
+          * Titular de la pantalla («Te damos la bienvenida»).
+         */
+        "heading": string;
+        /**
+          * Nivel del titular (1 en una página propia; 2 si va dentro de otra).
+         */
+        "headingLevel"?: 1 | 2 | 3;
+        /**
+          * Icono de estado en lugar del logotipo (p. ej. `mail`, `lock`, `alert-triangle`).
+         */
+        "icon"?: string;
+        /**
+          * Tono del icono de estado.
+         */
+        "tone"?: 'accent' | 'success' | 'warning' | 'danger';
+        /**
+          * card: tarjeta centrada. split: panel de marca a la izquierda y formulario a la derecha.
+         */
+        "variant"?: 'card' | 'split';
     }
     /**
      * Avatar con imagen o iniciales. Si la imagen falla, cae a las iniciales.
@@ -6239,6 +6501,33 @@ declare namespace LocalJSX {
         "variant"?: ButtonVariant1;
     }
     /**
+     * Cuenta atrás hasta una fecha: lanzamientos, ofertas, vuelta de un mantenimiento.
+     * Se actualiza cada segundo y se detiene al llegar a cero (`samiEnd`). Los lectores
+     * de pantalla leen el tiempo que falta al llegar al elemento, sin anuncios cada segundo.
+     */
+    interface SamiCountdown {
+        /**
+          * Nombre accesible («Faltan para el lanzamiento»).
+         */
+        "label"?: string;
+        /**
+          * Al llegar a cero.
+         */
+        "onSamiEnd"?: (event: SamiCountdownCustomEvent<void>) => void;
+        /**
+          * Tamaño.
+         */
+        "size"?: 'sm' | 'md' | 'lg';
+        /**
+          * Fecha de destino: ISO («2026-12-24T00:00») o milisegundos.
+         */
+        "target": string | number;
+        /**
+          * Unidades visibles, separadas por coma.
+         */
+        "units"?: string;
+    }
+    /**
      * Tabla de datos: búsqueda, orden por columna (aria-sort), paginación,
      * esqueleto de carga, estado vacío que enseña y filas clicables opcionales.
      * Cifras con tabular-nums y alineadas a la derecha.
@@ -6436,6 +6725,28 @@ declare namespace LocalJSX {
           * Fecha ISO (`YYYY-MM-DD`, o `YYYY-MM` con `type="month"`) o rango `inicio/fin` con `range`.
          */
         "value"?: string;
+    }
+    /**
+     * Separador entre bloques: una línea, o una línea con texto en medio
+     * («o», «Hoy», «Mensajes nuevos»). En vertical separa elementos de una fila.
+     */
+    interface SamiDivider {
+        /**
+          * Posición del texto.
+         */
+        "align"?: 'start' | 'center' | 'end';
+        /**
+          * Texto en medio de la línea (solo en horizontal).
+         */
+        "label"?: string;
+        /**
+          * Orientación.
+         */
+        "orientation"?: 'horizontal' | 'vertical';
+        /**
+          * Espacio antes y después: none, sm (8 px), md (16 px) o lg (24 px).
+         */
+        "spacing"?: 'none' | 'sm' | 'md' | 'lg';
     }
     /**
      * Panel lateral modal (offcanvas) para detalles, filtros o formularios largos
@@ -7566,6 +7877,62 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * Tarjeta de pago dibujada: vista previa en el formulario de pago, tarjetas
+     * guardadas o virtuales. Es una imagen (role="img") con un nombre que dice
+     * marca, últimas cifras, titular y vencimiento; no muestra el número completo
+     * salvo con `reveal`. `flipped` gira la tarjeta para enseñar el CVC.
+     */
+    interface SamiPaymentCard {
+        /**
+          * Banco o emisor (arriba a la izquierda).
+         */
+        "bank"?: string;
+        /**
+          * Marca.
+         */
+        "brand"?: PaymentCardBrand;
+        /**
+          * CVC que se dibuja en el reverso (se enmascara con puntos).
+         */
+        "cvc"?: string;
+        /**
+          * Vencimiento («MM/AA»).
+         */
+        "expiry"?: string;
+        /**
+          * Muestra el reverso (banda y CVC).
+         */
+        "flipped"?: boolean;
+        /**
+          * Congelada: se ve apagada y lo dice en el nombre accesible.
+         */
+        "frozen"?: boolean;
+        /**
+          * Titular.
+         */
+        "holder"?: string;
+        /**
+          * Nombre accesible propio (si no, se compone con los datos).
+         */
+        "label"?: string;
+        /**
+          * Últimas 4 cifras.
+         */
+        "last4"?: string;
+        /**
+          * Número completo (solo se muestra con `reveal`).
+         */
+        "number"?: string;
+        /**
+          * Muestra el número completo en lugar de •••• 1234.
+         */
+        "reveal"?: boolean;
+        /**
+          * Color.
+         */
+        "theme"?: 'blue' | 'dark' | 'green' | 'violet';
+    }
+    /**
      * Menú desplegable o panel flotante anclado a un disparador.
      * - Escapa de contenedores con overflow (position: fixed, se recoloca al hacer scroll).
      * - Se abre hacia arriba si no cabe abajo; transform-origin en el disparador.
@@ -7609,6 +7976,29 @@ declare namespace LocalJSX {
           * Ancho del panel (CSS).
          */
         "width"?: string;
+    }
+    /**
+     * Marco de vista previa: muestra una pantalla como se vería en un navegador
+     * de escritorio o en un móvil. Lo de dentro se adapta al ancho del marco
+     * (container queries), así que sirve para enseñar diseños responsive.
+     */
+    interface SamiPreviewFrame {
+        /**
+          * Dispositivo.
+         */
+        "device"?: 'desktop' | 'mobile';
+        /**
+          * Nombre accesible de la región («Vista previa: inicio de sesión»).
+         */
+        "label"?: string;
+        /**
+          * Alto mínimo del área de la pantalla, en px.
+         */
+        "minHeight"?: number;
+        /**
+          * Dirección que se muestra en la barra (solo decorativa).
+         */
+        "url"?: string;
     }
     /**
      * Medidor: el relleno lleva la severidad y la pista es un paso más claro
@@ -9047,6 +9437,7 @@ declare namespace LocalJSX {
         "sami-accordion-item": SamiAccordionItem;
         "sami-alert": SamiAlert;
         "sami-app-shell": SamiAppShell;
+        "sami-auth-layout": SamiAuthLayout;
         "sami-avatar": SamiAvatar;
         "sami-avatar-group": SamiAvatarGroup;
         "sami-badge": SamiBadge;
@@ -9070,8 +9461,10 @@ declare namespace LocalJSX {
         "sami-combobox": SamiCombobox;
         "sami-command-palette": SamiCommandPalette;
         "sami-copy-button": SamiCopyButton;
+        "sami-countdown": SamiCountdown;
         "sami-data-table": SamiDataTable;
         "sami-date-picker": SamiDatePicker;
+        "sami-divider": SamiDivider;
         "sami-drawer": SamiDrawer;
         "sami-dropdown": SamiDropdown;
         "sami-empty-state": SamiEmptyState;
@@ -9106,7 +9499,9 @@ declare namespace LocalJSX {
         "sami-pagination": SamiPagination;
         "sami-paragraph": SamiParagraph;
         "sami-password-field": SamiPasswordField;
+        "sami-payment-card": SamiPaymentCard;
         "sami-popover": SamiPopover;
+        "sami-preview-frame": SamiPreviewFrame;
         "sami-progress": SamiProgress;
         "sami-radio-group": SamiRadioGroup;
         "sami-range": SamiRange;
@@ -9175,6 +9570,13 @@ declare module "@stencil/core" {
              * - Incluye "Saltar al contenido" como primer elemento enfocable.
              */
             "sami-app-shell": LocalJSX.SamiAppShell & JSXBase.HTMLAttributes<HTMLSamiAppShellElement>;
+            /**
+             * Pantalla de acceso: inicio de sesión, registro, recuperación, verificación,
+             * bloqueo o estados de cuenta. Centra el formulario en una tarjeta (`card`) o
+             * lo pone junto a un panel de marca (`split`), que se oculta en anchos estrechos.
+             * Se adapta al ancho de su contenedor, no solo al de la ventana.
+             */
+            "sami-auth-layout": LocalJSX.SamiAuthLayout & JSXBase.HTMLAttributes<HTMLSamiAuthLayoutElement>;
             /**
              * Avatar con imagen o iniciales. Si la imagen falla, cae a las iniciales.
              */
@@ -9320,6 +9722,12 @@ declare module "@stencil/core" {
              */
             "sami-copy-button": LocalJSX.SamiCopyButton & JSXBase.HTMLAttributes<HTMLSamiCopyButtonElement>;
             /**
+             * Cuenta atrás hasta una fecha: lanzamientos, ofertas, vuelta de un mantenimiento.
+             * Se actualiza cada segundo y se detiene al llegar a cero (`samiEnd`). Los lectores
+             * de pantalla leen el tiempo que falta al llegar al elemento, sin anuncios cada segundo.
+             */
+            "sami-countdown": LocalJSX.SamiCountdown & JSXBase.HTMLAttributes<HTMLSamiCountdownElement>;
+            /**
              * Tabla de datos: búsqueda, orden por columna (aria-sort), paginación,
              * esqueleto de carga, estado vacío que enseña y filas clicables opcionales.
              * Cifras con tabular-nums y alineadas a la derecha.
@@ -9336,6 +9744,11 @@ declare module "@stencil/core" {
              * Para la hora usa un sami-text-field type="time": el selector nativo ya es accesible.
              */
             "sami-date-picker": LocalJSX.SamiDatePicker & JSXBase.HTMLAttributes<HTMLSamiDatePickerElement>;
+            /**
+             * Separador entre bloques: una línea, o una línea con texto en medio
+             * («o», «Hoy», «Mensajes nuevos»). En vertical separa elementos de una fila.
+             */
+            "sami-divider": LocalJSX.SamiDivider & JSXBase.HTMLAttributes<HTMLSamiDividerElement>;
             /**
              * Panel lateral modal (offcanvas) para detalles, filtros o formularios largos
              * sin salir de la página. Atrapa el foco, se cierra con Esc o con clic en el
@@ -9487,6 +9900,13 @@ declare module "@stencil/core" {
              */
             "sami-password-field": LocalJSX.SamiPasswordField & JSXBase.HTMLAttributes<HTMLSamiPasswordFieldElement>;
             /**
+             * Tarjeta de pago dibujada: vista previa en el formulario de pago, tarjetas
+             * guardadas o virtuales. Es una imagen (role="img") con un nombre que dice
+             * marca, últimas cifras, titular y vencimiento; no muestra el número completo
+             * salvo con `reveal`. `flipped` gira la tarjeta para enseñar el CVC.
+             */
+            "sami-payment-card": LocalJSX.SamiPaymentCard & JSXBase.HTMLAttributes<HTMLSamiPaymentCardElement>;
+            /**
              * Menú desplegable o panel flotante anclado a un disparador.
              * - Escapa de contenedores con overflow (position: fixed, se recoloca al hacer scroll).
              * - Se abre hacia arriba si no cabe abajo; transform-origin en el disparador.
@@ -9494,6 +9914,12 @@ declare module "@stencil/core" {
              * - Clic fuera cierra. Seleccionar un <sami-menu-item> cierra (close-on-select).
              */
             "sami-popover": LocalJSX.SamiPopover & JSXBase.HTMLAttributes<HTMLSamiPopoverElement>;
+            /**
+             * Marco de vista previa: muestra una pantalla como se vería en un navegador
+             * de escritorio o en un móvil. Lo de dentro se adapta al ancho del marco
+             * (container queries), así que sirve para enseñar diseños responsive.
+             */
+            "sami-preview-frame": LocalJSX.SamiPreviewFrame & JSXBase.HTMLAttributes<HTMLSamiPreviewFrameElement>;
             /**
              * Medidor: el relleno lleva la severidad y la pista es un paso más claro
              * de la misma rampa, así el estado se lee en toda la barra.

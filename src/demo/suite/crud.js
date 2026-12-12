@@ -6,8 +6,12 @@
     (resumen, actividad, notas, archivos) y registros relacionados con enlace.
   Los cambios viven en memoria mientras la pestaña esté abierta.
 */
-import { esc, j, ok, info, fail, header, stats, panel, grid, chart, drawer, dl, badge, $in } from '../kit.js';
+import { esc, j, ok, info, fail, header, stats, panel, grid, chart, drawer, dl, badge, $in, cols, summary } from '../kit.js';
 import { rng, seedOf, dateShort, usd, nf, pct, person, PEOPLE } from './data.js';
+
+/** Nota del equipo: avatar, autor, cuándo y texto. */
+const note = (who, when, txt) =>
+  `<li class="sami-hstack sami-items-start sami-gap-3"><sami-avatar name="${esc(who)}" size="28" decorative></sami-avatar><div class="sami-vstack sami-gap-1 sami-min-w-0"><span><strong>${esc(who)}</strong> <span class="sami-text-muted sami-small">${when}</span></span><p class="sami-m-0">${esc(txt)}</p></div></li>`;
 
 export const ENTITIES = {};
 const CACHE = {};
@@ -33,13 +37,13 @@ export const titleOf = (e, row) => (e.titleOf ? e.titleOf(row) : row.name && row
 export const relLink = (id, key, text) => {
   const e = ENTITIES[id];
   if (!e || !e.detail || key === undefined || key === null) return esc(text);
-  return `<a class="demo-link" href="${detailHref(id, key)}">${esc(text)}</a>`;
+  return `<a href="${detailHref(id, key)}">${esc(text)}</a>`;
 };
 /** Primera fila cuyo campo coincide (para enlazar por nombre). */
 export const rowBy = (id, field, value) => rowsOf(id).find(x => (x[field] && x[field].name ? x[field].name : x[field]) === value);
 
 const show = (c, v) => {
-  if (v === null || v === undefined || v === '') return '<span class="demo-muted">—</span>';
+  if (v === null || v === undefined || v === '') return '<span class="sami-text-muted">—</span>';
   switch (c.t) {
     case 'currency':
       return usd(Number(v));
@@ -52,7 +56,7 @@ const show = (c, v) => {
     case 'badge':
       return badge(v, (c.tones || {})[v] || 'neutral');
     case 'user':
-      return esc(v.name || v) + (v.sub ? ` <span class="demo-muted">· ${esc(v.sub)}</span>` : '');
+      return esc(v.name || v) + (v.sub ? ` <span class="sami-text-muted">· ${esc(v.sub)}</span>` : '');
     case 'delta':
       return `${v > 0 ? '+' : ''}${String(v).replace('.', ',')} %`;
     default:
@@ -130,22 +134,22 @@ export function listPage(id) {
       ) +
       stats(e.stats ? e.stats(rows) : defaultStats()) +
       (e.charts ? grid(...e.charts(rows).map(c => panel(c.title, c.sub, chart(c), c.span || 6))) : '') +
-      `<section class="demo-section" aria-labelledby="cx-h">
-        <div class="demo-section__head"><div><h2 class="sami-section-title" id="cx-h">${esc(e.listHeading || `Todos los ${e.title.toLowerCase()}`)}</h2><p class="sami-section-sub">${esc(e.listSub || 'Pulsa una fila para abrir el detalle. Marca varias para archivarlas a la vez.')}</p></div>
-          <div class="demo-row">${statuses.length && statuses.length <= 5 ? `<sami-segmented id="cx-filter" label="${esc(statusCol.l)}" value="all"></sami-segmented>` : statuses.length ? `<sami-select id="cx-filter" label="${esc(statusCol.l)}" hide-label value="all" size="sm"></sami-select>` : ''}${
+      `<section class="sami-mt-10" aria-labelledby="cx-h">
+        <div class="sami-hstack sami-flex-wrap sami-items-end sami-justify-between sami-gap-3 sami-mb-4"><div><h2 class="sami-section-title" id="cx-h">${esc(e.listHeading || `Todos los ${e.title.toLowerCase()}`)}</h2><p class="sami-section-sub">${esc(e.listSub || 'Pulsa una fila para abrir el detalle. Marca varias para archivarlas a la vez.')}</p></div>
+          <div class="sami-hstack sami-flex-wrap sami-row-gap-2">${statuses.length && statuses.length <= 5 ? `<sami-segmented id="cx-filter" label="${esc(statusCol.l)}" value="all"></sami-segmented>` : statuses.length ? `<sami-select id="cx-filter" label="${esc(statusCol.l)}" hide-label value="all" size="sm"></sami-select>` : ''}${
             e.card ? `<sami-segmented id="cx-view" label="Vista" value="table" icon-only></sami-segmented>` : ''
           }</div></div>
         <div id="cx-table-wrap"><sami-data-table id="cx-table" caption="${esc(e.title)}" page-size="10" row-clickable selectable search-placeholder="${esc(e.search || 'Buscar…')}">
           <sami-button slot="toolbar" size="sm" variant="danger-ghost" icon="archive" id="cx-archive" label="Archivar" disabled></sami-button>
         </sami-data-table></div>
-        <div id="cx-cards" class="demo-cardgrid" hidden></div>
+        <div id="cx-cards" class="sami-grid-fit" style="--sami-min: 220px" hidden></div>
       </section>` +
       (e.noCreate
         ? ''
         : drawer(
             'cx-drawer',
             newLabel,
-            `<form class="demo-form demo-form--one" id="cx-form" novalidate>${formCols(e).map(c => field(c, 'cx-f')).join('')}</form>`,
+            `<form class="sami-vstack sami-gap-4" id="cx-form" novalidate>${formCols(e).map(c => field(c, 'cx-f')).join('')}</form>`,
             `<div slot="footer" style="display: contents"><sami-button id="cx-cancel" label="Cancelar"></sami-button><sami-button variant="primary" id="cx-save" label="Guardar"></sami-button></div>`,
           ));
     return {
@@ -163,7 +167,7 @@ export function listPage(id) {
           const list = visible();
           t.rows = list;
           if (e.card) {
-            $in(root, '#cx-cards').innerHTML = list.map(r => `<a class="demo-cardlink" href="${detailHref(id, r.id)}">${e.card(r)}</a>`).join('') || '<sami-empty-state icon="search" heading="Nada con este filtro"></sami-empty-state>';
+            $in(root, '#cx-cards').innerHTML = list.map(r => `<a class="sami-panel sami-panel--interactive sami-vstack sami-items-start sami-gap-2 sami-text-decoration-none sami-text-ink sami-min-w-0" href="${detailHref(id, r.id)}">${e.card(r)}</a>`).join('') || '<sami-empty-state icon="search" heading="Nada con este filtro"></sami-empty-state>';
             $in(root, '#cx-table-wrap').hidden = view !== 'table';
             $in(root, '#cx-cards').hidden = view === 'table';
           }
@@ -274,16 +278,15 @@ export function detailPage(id) {
           <sami-menu-item icon="trash" tone="danger" data-act="del">Eliminar</sami-menu-item>
         </sami-popover>`,
       ) +
-      `<div class="demo-factbar">
-        ${statusCol ? `<div class="demo-fact"><span>${esc(statusCol.l)}</span><sami-select id="cx-status" label="${esc(statusCol.l)}" hide-label size="sm" value="${esc(row[e.status])}"></sami-select></div>` : ''}
-        ${facts.map(([k, v]) => `<div class="demo-fact"><span>${esc(k)}</span><strong>${v}</strong></div>`).join('')}
+      `<div class="sami-panel sami-hstack sami-flex-wrap sami-items-start sami-gap-6 sami-row-gap-3 sami-py-3">
+        ${statusCol ? `<div class="sami-vstack sami-gap-1 sami-min-w-0"><span class="sami-fs-xs sami-text-muted">${esc(statusCol.l)}</span><sami-select id="cx-status" label="${esc(statusCol.l)}" hide-label size="sm" value="${esc(row[e.status])}"></sami-select></div>` : ''}
+        ${facts.map(([k, v]) => `<div class="sami-vstack sami-gap-1 sami-min-w-0"><span class="sami-fs-xs sami-text-muted">${esc(k)}</span><strong class="sami-fw-semibold sami-text-break">${v}</strong></div>`).join('')}
       </div>
-      <div class="demo-detail">
-        <div class="demo-detail__main">
+      ${cols([8, 4], `
           <sami-tabs id="cx-tabs" label="Secciones" value="summary"></sami-tabs>
           <div data-tab="summary">
             ${panel('Datos', null, dl(e.cols.filter(c => !c.hideDetail).map(c => [c.l, c.rel ? relLink(c.rel, row[c.k + 'Id'] || (rowBy(c.rel, 'name', plain(c, row[c.k])) || {}).id, plain(c, row[c.k]) || '—') : show(c, row[c.k])])), 12)}
-            ${lines ? panel(lines.title || 'Detalle', lines.sub, `<sami-data-table id="cx-lines" searchable="false" page-size="0" density="compact" caption="${esc(lines.title || 'Detalle')}"></sami-data-table>${lines.total ? `<dl class="demo-summary demo-mt">${lines.total.map(([k, v, strong]) => `<dt${strong ? ' class="demo-summary__total"' : ''}>${esc(k)}</dt><dd${strong ? ' class="demo-summary__total"' : ''}>${v}</dd>`).join('')}</dl>` : ''}`, 12) : ''}
+            ${lines ? panel(lines.title || 'Detalle', lines.sub, `<sami-data-table id="cx-lines" searchable="false" page-size="0" density="compact" caption="${esc(lines.title || 'Detalle')}"></sami-data-table>${lines.total ? `<div class="sami-mt-4 sami-ms-auto" style="max-width: 360px">${summary(lines.total.map(([k, v]) => [esc(k), v]))}</div>` : ''}`, 12) : ''}
             ${e.extra ? e.extra(row) : ''}
           </div>
           ${extraTabs.map(x => `<div data-tab="${x.value}" hidden>${x.html}</div>`).join('')}
@@ -291,12 +294,12 @@ export function detailPage(id) {
           <div data-tab="notes" hidden>${panel(
             'Notas',
             'Solo las ve tu equipo.',
-            `<form id="cx-note-form" class="demo-stack" novalidate><sami-textarea id="cx-note" label="Nueva nota" hide-label placeholder="Escribe una nota… (@ para mencionar)" rows="3" auto-resize></sami-textarea><div class="demo-row demo-row--end"><sami-button type="submit" variant="primary" size="sm" label="Añadir nota"></sami-button></div></form>
-            <ul class="demo-notes" id="cx-notes">${[
+            `<form id="cx-note-form" class="sami-vstack sami-gap-4" novalidate><sami-textarea id="cx-note" label="Nueva nota" hide-label placeholder="Escribe una nota… (@ para mencionar)" rows="3" auto-resize></sami-textarea><div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-justify-end sami-mt-4"><sami-button type="submit" variant="primary" size="sm" label="Añadir nota"></sami-button></div></form>
+            <ul class="sami-list-unstyled sami-vstack sami-gap-4 sami-mt-4" id="cx-notes">${[
               [r.pick(PEOPLE), 'Llamé y quedamos en revisar los datos el jueves.', 26],
               [r.pick(PEOPLE), 'Adjunté el último documento firmado.', 72],
             ]
-              .map(([who, txt, h]) => `<li><sami-avatar name="${esc(who)}" size="28" decorative></sami-avatar><div><strong>${esc(who)}</strong> <span class="demo-muted">hace ${h} h</span><p>${esc(txt)}</p></div></li>`)
+              .map(([who, txt, h]) => note(who, `hace ${h} h`, txt))
               .join('')}</ul>`,
             12,
           )}</div>
@@ -304,22 +307,20 @@ export function detailPage(id) {
             'Archivos',
             null,
             `<sami-file-upload id="cx-up" label="Añadir archivos" hint="PDF, imágenes u hojas de cálculo, hasta 20 MB" multiple max-size-mb="20"></sami-file-upload>
-            <sami-list-group class="demo-mt" label="Archivos" items="${j([
+            <sami-list-group class="sami-mt-4" label="Archivos" items="${j([
               { id: 'f1', label: `${String(name).slice(0, 24).replace(/\s+/g, '-').toLowerCase()}.pdf`, description: `PDF · 284 KB · ${r.pick(PEOPLE)}`, icon: 'file-text' },
               { id: 'f2', label: 'detalle.xlsx', description: `Hoja de cálculo · 48 KB · ${r.pick(PEOPLE)}`, icon: 'table' },
             ])}"></sami-list-group>`,
             12,
           )}</div>
-        </div>
-        <aside class="demo-detail__side">
-          ${owner ? panel('Responsable', null, `<div class="demo-row"><sami-avatar name="${esc(owner)}" size="40"></sami-avatar><div><strong>${esc(owner)}</strong><br /><span class="demo-muted">${esc(e.ownerRole || 'Responsable')}</span></div></div>`, 12) : ''}
-          ${related.length ? panel('Relacionado', null, `<ul class="demo-rel">${related.map(x => `<li><sami-icon name="${x.icon || 'link'}" size="16"></sami-icon><span class="demo-muted">${esc(x.label)}</span>${x.href ? `<a class="demo-link" href="${x.href}">${esc(x.text)}</a>` : `<strong>${esc(x.text)}</strong>`}</li>`).join('')}</ul>`, 12) : ''}
+        `,
+        `${owner ? panel('Responsable', null, `<div class="sami-hstack sami-flex-wrap sami-row-gap-2"><sami-avatar name="${esc(owner)}" size="40"></sami-avatar><div><strong>${esc(owner)}</strong><br /><span class="sami-text-muted">${esc(e.ownerRole || 'Responsable')}</span></div></div>`, 12) : ''}
+          ${related.length ? panel('Relacionado', null, `<ul class="sami-list-unstyled sami-vstack sami-gap-3">${related.map(x => `<li class="sami-hstack sami-items-start sami-gap-2"><sami-icon class="sami-text-muted sami-mt-1" name="${x.icon || 'link'}" size="16"></sami-icon><div class="sami-vstack sami-min-w-0"><span class="sami-text-muted sami-fs-xs">${esc(x.label)}</span>${x.href ? `<a class="sami-text-break" href="${x.href}">${esc(x.text)}</a>` : `<strong class="sami-text-break">${esc(x.text)}</strong>`}</div></li>`).join('')}</ul>`, 12) : ''}
           ${e.side ? e.side(row) : ''}
-          ${panel('Siguientes pasos', null, `<div class="demo-stack">${(e.steps || ['Revisar los datos', 'Avisar al equipo', 'Programar seguimiento']).map((s, i) => `<sami-checkbox label="${esc(s)}" ${i === 0 ? 'checked' : ''}></sami-checkbox>`).join('')}</div>`, 12)}
-          <p class="demo-muted"><a class="demo-link" href="${e.list}">← Volver a ${esc(e.title.toLowerCase())}</a></p>
-        </aside>
-      </div>` +
-      drawer('cx-edit-d', `Editar ${e.one}`, `<form class="demo-form demo-form--one" id="cx-edit-form" novalidate>${formCols(e).map(c => field(c, 'cx-e', row)).join('')}</form>`, `<div slot="footer" style="display: contents"><sami-button id="cx-e-cancel" label="Cancelar"></sami-button><sami-button variant="primary" id="cx-e-save" label="Guardar cambios"></sami-button></div>`);
+          ${panel('Siguientes pasos', null, `<div class="sami-vstack sami-gap-4">${(e.steps || ['Revisar los datos', 'Avisar al equipo', 'Programar seguimiento']).map((s, i) => `<sami-checkbox label="${esc(s)}" ${i === 0 ? 'checked' : ''}></sami-checkbox>`).join('')}</div>`, 12)}
+          <p class="sami-text-muted sami-m-0"><a href="${e.list}">← Volver a ${esc(e.title.toLowerCase())}</a></p>`,
+      )}` +
+      drawer('cx-edit-d', `Editar ${e.one}`, `<form class="sami-vstack sami-gap-4" id="cx-edit-form" novalidate>${formCols(e).map(c => field(c, 'cx-e', row)).join('')}</form>`, `<div slot="footer" style="display: contents"><sami-button id="cx-e-cancel" label="Cancelar"></sami-button><sami-button variant="primary" id="cx-e-save" label="Guardar cambios"></sami-button></div>`);
     return {
       html,
       init(root, reload) {
@@ -377,7 +378,7 @@ export function detailPage(id) {
             return;
           }
           ta.error = undefined;
-          $in(root, '#cx-notes').insertAdjacentHTML('afterbegin', `<li><sami-avatar name="Ana Torres" size="28" decorative></sami-avatar><div><strong>Ana Torres</strong> <span class="demo-muted">ahora</span><p>${esc(txt)}</p></div></li>`);
+          $in(root, '#cx-notes').insertAdjacentHTML('afterbegin', note('Ana Torres', 'ahora', txt));
           ta.value = '';
           ok('Nota añadida');
         });

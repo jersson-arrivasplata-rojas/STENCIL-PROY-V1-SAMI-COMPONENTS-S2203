@@ -1,0 +1,65 @@
+sami-divider {
+  display: block;
+}
+sami-divider[orientation='vertical'] {
+  display: inline-flex;
+  align-self: stretch;
+}
+
+.sami-divider {
+  @include sami-type(var(--sami-text-sm));
+  color: var(--sami-muted);
+}
+
+.sami-divider--horizontal {
+  height: 0;
+  border-top: 1px solid var(--sami-line);
+}
+.sami-divider--vertical {
+  width: 0;
+  min-height: 1em;
+  border-left: 1px solid var(--sami-line);
+}
+
+.sami-divider--label {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-3);
+  height: auto;
+  border: 0;
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--sami-line);
+  }
+}
+.sami-divider--start::before,
+.sami-divider--end::after {
+  flex: 0 0 var(--sami-space-4);
+}
+.sami-divider__label {
+  flex: 0 1 auto;
+  min-width: 0;
+  text-align: center;
+}
+
+.sami-divider--horizontal.sami-divider--space-sm {
+  margin-block: var(--sami-space-2);
+}
+.sami-divider--horizontal.sami-divider--space-md {
+  margin-block: var(--sami-space-4);
+}
+.sami-divider--horizontal.sami-divider--space-lg {
+  margin-block: var(--sami-space-6);
+}
+.sami-divider--vertical.sami-divider--space-sm {
+  margin-inline: var(--sami-space-2);
+}
+.sami-divider--vertical.sami-divider--space-md {
+  margin-inline: var(--sami-space-3);
+}
+.sami-divider--vertical.sami-divider--space-lg {
+  margin-inline: var(--sami-space-5);
+}

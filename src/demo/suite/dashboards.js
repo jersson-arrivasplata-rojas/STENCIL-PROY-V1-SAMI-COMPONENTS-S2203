@@ -69,11 +69,11 @@ function liveDash() {
   return {
     html:
       header('Tiempo real', 'Lo que pasa ahora mismo. Se actualiza cada 2 segundos.', `<sami-switch id="lv-on" label="Actualizar en vivo" checked></sami-switch>`) +
-      `<div class="demo-stats" id="lv-stats"></div>` +
+      `<div class="sami-grid sami-grid-cols-1 sami-grid-cols-sm-2 sami-grid-cols-xl-4" id="lv-stats"></div>` +
       grid(
         panel('Personas conectadas', 'Últimos 60 segundos.', chart({ id: 'lv-chart', type: 'line', label: 'Personas conectadas, últimos 60 segundos', height: 240, data: { labels: seed.map((_, i) => `${i * 2 - 58}s`), series: [{ name: 'Conectadas', values: seed }] } }), 8),
         panel('Carga del servidor', null, chart({ id: 'lv-gauge', type: 'gauge', label: 'Uso de CPU', format: 'percent', max: 100, target: 85, targetLabel: 'Alerta', data: { labels: ['CPU'], series: [{ name: 'CPU', values: [46] }] } }), 4),
-        panel('Eventos', 'Lo último primero.', `<ul class="demo-feed" id="lv-feed" aria-live="polite"></ul>`, 12),
+        panel('Eventos', 'Lo último primero.', `<ul class="sami-list-unstyled sami-divide-y" id="lv-feed" aria-live="polite"></ul>`, 12),
       ),
     init(root) {
       const ch = $in(root, '#lv-chart');
@@ -96,7 +96,7 @@ function liveDash() {
           first = false;
           orders += 1;
           rev += Math.round(20 + Math.random() * 140);
-          feed.insertAdjacentHTML('afterbegin', `<li><sami-icon name="zap" size="16"></sami-icon><span>${esc(events[Math.floor(Math.random() * events.length)])}</span><time class="demo-muted">${new Date().toLocaleTimeString('es')}</time></li>`);
+          feed.insertAdjacentHTML('afterbegin', `<li class="sami-hstack sami-gap-2 sami-py-2"><sami-icon class="sami-text-accent" name="zap" size="16"></sami-icon><span class="sami-flex-grow-1 sami-min-w-0">${esc(events[Math.floor(Math.random() * events.length)])}</span><time class="sami-text-muted sami-small sami-tabular-nums">${new Date().toLocaleTimeString('es')}</time></li>`);
           while (feed.children.length > 8) feed.lastElementChild.remove();
         }
         drawStats(next);

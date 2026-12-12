@@ -1,0 +1,181 @@
+sami-auth-layout {
+  display: block;
+  container-type: inline-size;
+}
+
+.sami-auth {
+  @include sami-type;
+  display: grid;
+  min-height: var(--sami-auth-min-height, 100vh);
+  color: var(--sami-ink);
+}
+
+/* ---------- Columna del formulario ---------- */
+.sami-auth__main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sami-space-4);
+  min-width: 0;
+  padding: var(--sami-space-8) var(--sami-space-4);
+  background: color-mix(in oklab, var(--sami-accent) 6%, var(--sami-bg));
+}
+
+.sami-auth__card {
+  width: 100%;
+  max-width: var(--sami-auth-width, 400px);
+  padding: var(--sami-space-6);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-1);
+}
+
+.sami-auth__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sami-space-2);
+  margin-bottom: var(--sami-space-5);
+  text-align: center;
+}
+
+.sami-auth__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-accent);
+  color: var(--sami-accent-ink);
+  font-weight: 700;
+  font-size: var(--sami-text-md);
+  letter-spacing: -0.02em;
+}
+
+.sami-auth__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--sami-space-1);
+  border-radius: 50%;
+  background: var(--sami-accent-soft);
+  color: var(--sami-accent-text);
+}
+.sami-auth__icon--success {
+  background: var(--sami-success-soft);
+  color: var(--sami-success);
+}
+.sami-auth__icon--warning {
+  background: var(--sami-warning-soft);
+  color: var(--sami-warning);
+}
+.sami-auth__icon--danger {
+  background: var(--sami-danger-soft);
+  color: var(--sami-danger);
+}
+
+.sami-auth__title {
+  margin: var(--sami-space-2) 0 0;
+  font-size: var(--sami-text-xl);
+  font-weight: 600;
+  line-height: var(--sami-leading-tight);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.sami-auth__desc {
+  margin: 0;
+  max-width: 36ch;
+  color: var(--sami-ink-2);
+  font-size: var(--sami-text-sm);
+  text-wrap: pretty;
+}
+
+/* Pila del formulario: campos, botones a todo el ancho y textos de ayuda */
+.sami-auth__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-4);
+  font-size: var(--sami-text-sm);
+  color: var(--sami-ink-2);
+}
+.sami-auth__body > p {
+  margin: 0;
+}
+
+.sami-auth__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sami-space-2) var(--sami-space-4);
+  font-size: var(--sami-text-xs);
+  color: var(--sami-muted);
+}
+.sami-auth__foot[hidden] {
+  display: none;
+}
+
+/* ---------- Panel de marca (split) ---------- */
+.sami-auth__aside {
+  display: none;
+}
+
+.sami-auth--split .sami-auth__main {
+  background: var(--sami-bg);
+}
+.sami-auth--split .sami-auth__card {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@container (min-width: 860px) {
+  .sami-auth--split {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  }
+  .sami-auth--split .sami-auth__aside:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--sami-space-8);
+    padding: var(--sami-space-8);
+    background: var(--sami-accent);
+    background-image: linear-gradient(160deg, color-mix(in oklab, var(--sami-accent) 70%, #000), var(--sami-accent) 60%, color-mix(in oklab, var(--sami-accent) 75%, #fff));
+    color: var(--sami-accent-ink);
+  }
+  .sami-auth--split .sami-auth__aside .sami-auth__mark {
+    background: color-mix(in oklab, var(--sami-accent-ink) 18%, transparent);
+  }
+}
+
+.sami-auth__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-3);
+  font-size: var(--sami-text-lg);
+  font-weight: 600;
+}
+
+.sami-auth__aside-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-6);
+  font-size: var(--sami-text-md);
+  line-height: 1.5;
+}
+.sami-auth__aside-body :where(a) {
+  color: inherit;
+}
+.sami-auth__aside-body .sami-blockquote {
+  border-left-color: currentColor;
+  color: inherit;
+  font-size: var(--sami-text-lg);
+}
+.sami-auth__aside-body .sami-blockquote > footer {
+  color: inherit;
+  opacity: 0.85;
+  font-size: var(--sami-text-sm);
+}

@@ -2,7 +2,7 @@
   Páginas especiales de IA, marketing y analítica. Las «generaciones» son simuladas:
   no se llama a ningún servicio externo.
 */
-import { esc, j, ok, info, fail, header, stats, panel, grid, chart, table, labeled, MONTHS, wave, $in } from '../kit.js';
+import { esc, j, ok, info, fail, header, stats, panel, grid, chart, table, labeled, MONTHS, wave, $in, cols, media, mediaStyle } from '../kit.js';
 import { usd, nf, PEOPLE, PRODUCTS } from './data.js';
 import { rowsOf, detailHref } from './crud.js';
 
@@ -31,7 +31,7 @@ function uso() {
       header('Uso y créditos', 'Cuántos créditos de IA quedan, quién los usa y en qué.', `<sami-button variant="primary" icon="plus" id="us-buy" label="Comprar créditos"></sami-button>`) +
       stats([{ label: 'Créditos restantes', value: '38.400', period: 'de 100.000' }, { label: 'Usados este mes', value: '61.600', delta: 14, invert: true, trend: [30, 36, 41, 48, 55, 61.6] }, { label: 'Se acaban en', value: '9 días', period: 'al ritmo actual' }, { label: 'Coste del mes', value: usd(1284), period: 'diciembre' }]) +
       grid(
-        panel('Créditos del plan', null, '<sami-progress label="Créditos usados" value="62" max="100" show-value tone="warning" value-text="61.600 de 100.000" size="lg"></sami-progress><sami-alert class="demo-mt" tone="warning" heading="Vas a quedarte sin créditos antes de fin de mes">Activa la recarga automática o compra un paquete.</sami-alert><sami-switch class="demo-mt" id="us-auto" label="Recarga automática de 20.000 créditos"></sami-switch>', 5),
+        panel('Créditos del plan', null, '<sami-progress label="Créditos usados" value="62" max="100" show-value tone="warning" value-text="61.600 de 100.000" size="lg"></sami-progress><sami-alert class="sami-mt-4" tone="warning" heading="Vas a quedarte sin créditos antes de fin de mes">Activa la recarga automática o compra un paquete.</sami-alert><sami-switch class="sami-mt-4" id="us-auto" label="Recarga automática de 20.000 créditos"></sami-switch>', 5),
         panel('Uso diario por tipo', null, chart({ type: 'bar', stacked: true, label: 'Créditos por día y tipo', height: 240, data: { labels: Array.from({ length: 14 }, (_, i) => `${i + 1}`), series: [{ name: 'Texto', values: wave(2200, 40, 14, 400) }, { name: 'Imágenes', values: wave(900, 20, 14, 300, 2) }, { name: 'Voz', values: wave(300, 10, 14, 120, 3) }] } }), 7),
         panel('Por persona', null, table({ caption: 'Uso por persona', searchable: false, pageSize: 8, columns: [{ key: 'who', label: 'Persona' }, { key: 'credits', label: 'Créditos', type: 'number' }, { key: 'share', label: 'Del total', type: 'percent' }], rows: PEOPLE.map((p, i) => ({ id: i, who: p, credits: [14200, 11800, 9600, 8100, 6400, 5200, 3900, 2400][i], share: [23, 19, 16, 13, 10, 8, 6, 4][i] })) }), 12),
       ),
@@ -46,12 +46,13 @@ function genImagen() {
   return {
     html:
       header('Generar imagen', 'Describe la imagen, elige estilo y formato. Se generan 4 opciones.') +
-      `<div class="demo-gen"><aside>${panel('Indicaciones', null, `<form id="gi-f" class="demo-stack" novalidate><sami-textarea id="gi-p" label="¿Qué quieres ver?" rows="4" auto-resize placeholder="Una taza de cerámica sobre una mesa de madera, luz de mañana" required></sami-textarea>
+      cols([4, 8], `${panel('Indicaciones', null, `<form id="gi-f" class="sami-vstack sami-gap-4" novalidate><sami-textarea id="gi-p" label="¿Qué quieres ver?" rows="4" auto-resize placeholder="Una taza de cerámica sobre una mesa de madera, luz de mañana" required></sami-textarea>
         <sami-chip-group id="gi-style" label="Estilo" value="foto" options='[{"value":"foto","label":"Foto"},{"value":"ilus","label":"Ilustración"},{"value":"3d","label":"3D"},{"value":"plano","label":"Plano"}]'></sami-chip-group>
         <sami-segmented id="gi-ratio" label="Formato" value="1:1"></sami-segmented>
         <sami-range label="Creatividad" value="60" show-value suffix=" %"></sami-range>
-        <sami-button id="gi-go" type="submit" variant="primary" icon="wand" label="Generar"></sami-button><sami-progress id="gi-prog" label="Generando" value="0" max="100" hidden></sami-progress></form>`)}</aside>
-      <div>${panel('Resultados', 'Pulsa una imagen para guardarla en la biblioteca.', '<div class="demo-genout" id="gi-out"><sami-empty-state icon="image" heading="Aún no hay imágenes" description="Escribe qué quieres ver y pulsa «Generar»." size="compact"></sami-empty-state></div>')}</div></div>`,
+        <sami-button id="gi-go" type="submit" variant="primary" icon="wand" label="Generar"></sami-button><sami-progress id="gi-prog" label="Generando" value="0" max="100" hidden></sami-progress></form>`)}`,
+        panel('Resultados', 'Pulsa una imagen para guardarla en la biblioteca.', '<div class="sami-grid sami-grid-cols-2 sami-gap-3" id="gi-out"><sami-empty-state class="sami-g-col-full" icon="image" heading="Aún no hay imágenes" description="Escribe qué quieres ver y pulsa «Generar»." size="compact"></sami-empty-state></div>'),
+      ),
     init(root) {
       $in(root, '#gi-ratio').options = optsOf([['1:1', 'Cuadrado'], ['16:9', 'Horizontal'], ['9:16', 'Vertical']]);
       const go = ev => {
@@ -61,7 +62,7 @@ function genImagen() {
         if (p.error) return p.setFocus && p.setFocus();
         fakeRun(root, '#gi-go', '#gi-prog', 2200, () => {
           const r = $in(root, '#gi-ratio').value.replace(':', '/');
-          $in(root, '#gi-out').innerHTML = [0, 1, 2, 3].map(i => `<button type="button" class="demo-media demo-media--img" style="--h:${(p.value.length * 37 + i * 70) % 360};aspect-ratio:${r}" data-save="${i}" aria-label="Opción ${i + 1}: ${esc(p.value)}. Guardar en la biblioteca"><sami-icon name="image" size="28"></sami-icon></button>`).join('');
+          $in(root, '#gi-out').innerHTML = [0, 1, 2, 3].map(i => `<button type="button" class="sami-d-grid sami-place-items-center sami-rounded-md sami-border-0 sami-cursor-pointer sami-hover-lift sami-text-color-white" style="${mediaStyle((p.value.length * 37 + i * 70) % 360, r)}" data-save="${i}" aria-label="Opción ${i + 1}: ${esc(p.value)}. Guardar en la biblioteca"><sami-icon name="image" size="28"></sami-icon></button>`).join('');
           ok('4 imágenes listas', '40 créditos');
         });
       };
@@ -75,8 +76,8 @@ function genVideo() {
   return {
     html:
       header('Generar vídeo', 'De un guion corto a un vídeo con escenas, voz y música.') +
-      `<div class="demo-gen"><aside>${panel('Guion', null, `<form id="gv-f" class="demo-stack" novalidate><sami-textarea id="gv-p" label="Guion o idea" rows="5" auto-resize value="Presenta la nueva colección de tazas: hechas a mano, en 4 colores, con envío gratis." required></sami-textarea><sami-select id="gv-len" label="Duración" value="15"></sami-select><sami-select id="gv-voice" label="Voz" value="Lucía"></sami-select><sami-switch label="Añadir subtítulos" checked></sami-switch><sami-button id="gv-go" type="submit" variant="primary" icon="film" label="Generar vídeo"></sami-button><sami-progress id="gv-prog" label="Generando vídeo" value="0" max="100" hidden show-value></sami-progress></form>`)}</aside>
-      <div>${panel('Escenas', null, `<div class="demo-scenes" id="gv-out">${['Apertura con el logo', 'Tazas en 4 colores', 'Manos modelando la arcilla', 'Envío gratis · llamada a la acción'].map((s, i) => `<div class="demo-scene"><div class="demo-media demo-media--video" style="--h:${i * 60 + 20}" aria-hidden="true"><sami-icon name="film" size="24"></sami-icon></div><strong>${i + 1}. ${s}</strong><span class="demo-muted">${[3, 4, 4, 4][i]} s</span></div>`).join('')}</div>`)}</div></div>`,
+      cols([4, 8], `${panel('Guion', null, `<form id="gv-f" class="sami-vstack sami-gap-4" novalidate><sami-textarea id="gv-p" label="Guion o idea" rows="5" auto-resize value="Presenta la nueva colección de tazas: hechas a mano, en 4 colores, con envío gratis." required></sami-textarea><sami-select id="gv-len" label="Duración" value="15"></sami-select><sami-select id="gv-voice" label="Voz" value="Lucía"></sami-select><sami-switch label="Añadir subtítulos" checked></sami-switch><sami-button id="gv-go" type="submit" variant="primary" icon="film" label="Generar vídeo"></sami-button><sami-progress id="gv-prog" label="Generando vídeo" value="0" max="100" hidden show-value></sami-progress></form>`)}`,
+      panel('Escenas', null, `<div class="sami-grid-fit" style="--sami-min: 180px" id="gv-out">${['Apertura con el logo', 'Tazas en 4 colores', 'Manos modelando la arcilla', 'Envío gratis · llamada a la acción'].map((s, i) => `<div class="sami-vstack sami-gap-1">${media(i * 60 + 20, { icon: 'film', size: 24 })}<strong class="sami-small">${i + 1}. ${s}</strong><span class="sami-text-muted sami-fs-xs">${[3, 4, 4, 4][i]} s</span></div>`).join('')}</div>`)),
     init(root) {
       $in(root, '#gv-len').options = optsOf([['15', '15 segundos'], ['30', '30 segundos'], ['60', '1 minuto']]);
       $in(root, '#gv-voice').options = optsOf(['Lucía', 'Mateo', 'Sin voz']);
@@ -90,12 +91,12 @@ function voz() {
     html:
       header('Voz', 'Convierte texto en voz o transcribe un audio.') +
       grid(
-        panel('Texto a voz', null, `<form id="vz-f" class="demo-stack" novalidate><sami-textarea id="vz-t" label="Texto" rows="4" auto-resize value="Hola, gracias por llamar a Casa Norte. En un momento te atendemos."></sami-textarea><div class="demo-form"><sami-select id="vz-v" label="Voz" value="Lucía · cálida"></sami-select><sami-range label="Velocidad" min="0.5" max="2" step="0.1" value="1" suffix="×" show-value></sami-range></div><sami-button id="vz-go" type="submit" variant="primary" icon="play" label="Generar y escuchar"></sami-button><sami-progress id="vz-prog" label="Generando audio" value="0" max="100" hidden></sami-progress><div id="vz-out"></div></form>`, 6),
-        panel('Voz a texto', null, `<sami-file-upload id="vz-up" label="Sube un audio" hint="MP3 o WAV, hasta 25 MB" accept="audio/*"></sami-file-upload><div class="demo-row demo-mt"><sami-toggle-button id="vz-rec" icon="mic" label="Grabar" label-pressed="Detener"></sami-toggle-button></div><div id="vz-tr" class="demo-transcript demo-mt" aria-live="polite"></div>`, 6),
+        panel('Texto a voz', null, `<form id="vz-f" class="sami-vstack sami-gap-4" novalidate><sami-textarea id="vz-t" label="Texto" rows="4" auto-resize value="Hola, gracias por llamar a Casa Norte. En un momento te atendemos."></sami-textarea><div class="sami-grid-fit sami-mb-4"><sami-select id="vz-v" label="Voz" value="Lucía · cálida"></sami-select><sami-range label="Velocidad" min="0.5" max="2" step="0.1" value="1" suffix="×" show-value></sami-range></div><sami-button id="vz-go" type="submit" variant="primary" icon="play" label="Generar y escuchar"></sami-button><sami-progress id="vz-prog" label="Generando audio" value="0" max="100" hidden></sami-progress><div id="vz-out"></div></form>`, 6),
+        panel('Voz a texto', null, `<sami-file-upload id="vz-up" label="Sube un audio" hint="MP3 o WAV, hasta 25 MB" accept="audio/*"></sami-file-upload><div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-mt-4"><sami-toggle-button id="vz-rec" icon="mic" label="Grabar" label-pressed="Detener"></sami-toggle-button></div><div id="vz-tr" class="sami-mt-4 sami-vstack sami-gap-2" aria-live="polite"></div>`, 6),
       ),
     init(root) {
       $in(root, '#vz-v').options = optsOf(['Lucía · cálida', 'Mateo · serena', 'Valeria · enérgica']);
-      $in(root, '#vz-f').addEventListener('submit', ev => (ev.preventDefault(), fakeRun(root, '#vz-go', '#vz-prog', 1500, () => ($in(root, '#vz-out').innerHTML = `<div class="demo-wave" role="img" aria-label="Audio generado de 6 segundos">${Array.from({ length: 48 }, (_, i) => `<i style="height:${8 + ((i * 37) % 28)}px"></i>`).join('')}</div><span class="demo-muted">0:06 · ${esc($in(root, '#vz-v').value)}</span>`))));
+      $in(root, '#vz-f').addEventListener('submit', ev => (ev.preventDefault(), fakeRun(root, '#vz-go', '#vz-prog', 1500, () => ($in(root, '#vz-out').innerHTML = `<div class="sami-hstack sami-items-center sami-gap-1 sami-text-accent" style="height: 40px" role="img" aria-label="Audio generado de 6 segundos">${Array.from({ length: 48 }, (_, i) => `<span class="sami-flex-grow-1 sami-rounded-pill sami-bg-accent" style="height:${8 + ((i * 37) % 28)}px"></span>`).join('')}</div><span class="sami-text-muted">0:06 · ${esc($in(root, '#vz-v').value)}</span>`))));
       const tr = () => ($in(root, '#vz-tr').innerHTML = '<p><strong>00:00</strong> Buenos días, llamo por el pedido 10482.</p><p><strong>00:04</strong> Quería saber cuándo llega a Arequipa.</p>');
       $in(root, '#vz-up').addEventListener('samiChange', ev => ev.detail && ev.detail.length && (tr(), ok('Transcripción lista')));
       $in(root, '#vz-rec').addEventListener('samiChange', ev => (ev.detail ? info('Grabando…', 'Pulsa «Detener» para terminar') : (tr(), ok('Grabación transcrita'))));
@@ -107,8 +108,8 @@ function redactor() {
   return {
     html:
       header('Redactor de documentos', 'Escribe con ayuda: pide un borrador, mejora el tono o resume.', `<sami-button icon="download" id="rd-exp" label="Exportar"></sami-button>`) +
-      `<div class="demo-writer"><div>${panel('Documento', null, '<sami-text-field id="rd-title" label="Título" value="Propuesta para Delta SAC"></sami-text-field><sami-rich-text id="rd-doc" class="demo-mt" label="Contenido" rows="14" word-count value="<p>Delta SAC necesita integrar su ERP con la facturación electrónica.</p>"></sami-rich-text>')}</div>
-      <aside>${panel('Asistente', null, `<div class="demo-stack">${[['draft', 'Escribir un borrador', 'pencil'], ['tone', 'Hacerlo más cercano', 'smile'], ['short', 'Acortar a la mitad', 'minus'], ['sum', 'Resumir en 3 puntos', 'list'], ['en', 'Traducir al inglés', 'globe']].map(([k, l, ic]) => `<sami-button data-ai="${k}" icon="${ic}" label="${l}"></sami-button>`).join('')}<sami-textarea id="rd-ask" label="O pide otra cosa" rows="2" auto-resize placeholder="Añade una tabla de precios…"></sami-textarea><sami-button id="rd-go" variant="primary" icon="sparkles" label="Pedir"></sami-button></div>`)}</aside></div>`,
+      cols([8, 4], `${panel('Documento', null, '<sami-text-field id="rd-title" label="Título" value="Propuesta para Delta SAC"></sami-text-field><sami-rich-text id="rd-doc" class="sami-mt-4" label="Contenido" rows="14" word-count value="<p>Delta SAC necesita integrar su ERP con la facturación electrónica.</p>"></sami-rich-text>')}`,
+      panel('Asistente', null, `<div class="sami-vstack sami-gap-4">${[['draft', 'Escribir un borrador', 'pencil'], ['tone', 'Hacerlo más cercano', 'smile'], ['short', 'Acortar a la mitad', 'minus'], ['sum', 'Resumir en 3 puntos', 'list'], ['en', 'Traducir al inglés', 'globe']].map(([k, l, ic]) => `<sami-button data-ai="${k}" icon="${ic}" label="${l}"></sami-button>`).join('')}<sami-textarea id="rd-ask" label="O pide otra cosa" rows="2" auto-resize placeholder="Añade una tabla de precios…"></sami-textarea><sami-button id="rd-go" variant="primary" icon="sparkles" label="Pedir"></sami-button></div>`)),
     init(root) {
       const doc = $in(root, '#rd-doc');
       const add = html => { doc.value = (doc.value || '') + html; ok('Texto añadido al documento'); };
@@ -131,14 +132,13 @@ function constructorAgente() {
     html:
       header('Constructor de agentes', 'Define qué hace el agente, qué herramientas puede usar y pruébalo antes de activarlo.', `<sami-button id="ab-save" label="Guardar borrador"></sami-button><sami-button variant="primary" id="ab-pub" icon="check" label="Activar agente"></sami-button>`) +
       `<sami-stepper id="ab-steps" label="Pasos" clickable current="0" steps='${JSON.stringify([{ label: 'Identidad' }, { label: 'Instrucciones' }, { label: 'Herramientas' }, { label: 'Límites' }])}'></sami-stepper>
-      <div class="demo-builder2"><div>
-        <div data-s="0">${panel('Identidad', null, '<div class="demo-form"><sami-text-field id="ab-name" label="Nombre" value="Asistente de envíos" required></sami-text-field><sami-select id="ab-model" label="Modelo" value="SAMI Preciso"></sami-select><sami-textarea class="demo-span-full" label="Descripción" rows="2" value="Responde dudas sobre el estado de los pedidos."></sami-textarea></div>')}</div>
+      ${cols([7, 5], `
+        <div data-s="0">${panel('Identidad', null, '<div class="sami-grid-fit sami-mb-4"><sami-text-field id="ab-name" label="Nombre" value="Asistente de envíos" required></sami-text-field><sami-select id="ab-model" label="Modelo" value="SAMI Preciso"></sami-select><sami-textarea class="sami-g-col-full" label="Descripción" rows="2" value="Responde dudas sobre el estado de los pedidos."></sami-textarea></div>')}</div>
         <div data-s="1" hidden>${panel('Instrucciones', null, '<sami-textarea id="ab-ins" label="Instrucciones" rows="8" auto-resize value="Eres el asistente de envíos de Casa Norte. Busca el pedido por número o correo. Si el pedido lleva más de 5 días de retraso, ofrece un cupón del 10 % y deriva a una persona."></sami-textarea>')}</div>
-        <div data-s="2" hidden>${panel('Herramientas', 'Qué puede hacer por sí solo.', `<div class="demo-stack">${['Consultar pedidos', 'Consultar envíos', 'Crear tickets', 'Emitir cupones', 'Enviar correos', 'Reembolsar'].map((t, i) => `<sami-switch label="${t}" hint="${i === 5 ? 'Requiere aprobación humana' : ''}" ${i < 4 ? 'checked' : ''}></sami-switch>`).join('')}</div>`)}</div>
-        <div data-s="3" hidden>${panel('Límites', null, '<div class="demo-stack"><sami-number-field label="Máximo de pasos por tarea" value="8" min="1" max="30"></sami-number-field><sami-number-field label="Gasto máximo diario" value="20" prefix-text="US$" min="1"></sami-number-field><sami-weekly-hours label="Horario en que trabaja"></sami-weekly-hours></div>')}</div>
-        <div class="demo-row demo-row--end demo-mt"><sami-button id="ab-prev" label="Atrás" disabled></sami-button><sami-button id="ab-next" variant="primary" label="Siguiente"></sami-button></div>
-      </div>
-      <aside>${panel('Probar', 'Habla con el agente como lo haría un cliente.', `<sami-chat id="ab-chat" heading="Asistente de envíos" me="Cliente de prueba" height="380px" placeholder="¿Dónde está mi pedido 10482?" messages="${j([{ id: '1', author: 'Asistente de envíos', text: 'Hola, soy el asistente de envíos. ¿En qué te ayudo?', time: iso(0.1) }])}"></sami-chat>`)}</aside></div>`,
+        <div data-s="2" hidden>${panel('Herramientas', 'Qué puede hacer por sí solo.', `<div class="sami-vstack sami-gap-4">${['Consultar pedidos', 'Consultar envíos', 'Crear tickets', 'Emitir cupones', 'Enviar correos', 'Reembolsar'].map((t, i) => `<sami-switch label="${t}" hint="${i === 5 ? 'Requiere aprobación humana' : ''}" ${i < 4 ? 'checked' : ''}></sami-switch>`).join('')}</div>`)}</div>
+        <div data-s="3" hidden>${panel('Límites', null, '<div class="sami-vstack sami-gap-4"><sami-number-field label="Máximo de pasos por tarea" value="8" min="1" max="30"></sami-number-field><sami-number-field label="Gasto máximo diario" value="20" prefix-text="US$" min="1"></sami-number-field><sami-weekly-hours label="Horario en que trabaja"></sami-weekly-hours></div>')}</div>
+        <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-justify-end sami-mt-4 sami-mt-4"><sami-button id="ab-prev" label="Atrás" disabled></sami-button><sami-button id="ab-next" variant="primary" label="Siguiente"></sami-button></div>`,
+      panel('Probar', 'Habla con el agente como lo haría un cliente.', `<sami-chat id="ab-chat" heading="Asistente de envíos" me="Cliente de prueba" height="380px" placeholder="¿Dónde está mi pedido 10482?" messages="${j([{ id: '1', author: 'Asistente de envíos', text: 'Hola, soy el asistente de envíos. ¿En qué te ayudo?', time: iso(0.1) }])}"></sami-chat>`))}`,
     init(root) {
       let s = 0;
       $in(root, '#ab-model').options = optsOf(['SAMI Rápido', 'SAMI Preciso', 'SAMI Visión']);
@@ -160,18 +160,17 @@ function constructorFlujo() {
   return {
     html:
       header('Constructor de flujos', 'Encadena pasos: cuando pasa algo, la IA y tus herramientas actúan en orden.', `<sami-button id="wf-test" icon="play" label="Probar"></sami-button><sami-button variant="primary" id="wf-on" label="Activar flujo"></sami-button>`) +
-      `<div class="demo-flowbuilder"><aside>${panel('Pasos disponibles', 'Pulsa para añadir al final.', `<div class="demo-stack">${[['bot', 'IA: resumir'], ['mail', 'Enviar correo'], ['message-square', 'Mensaje al equipo'], ['clock', 'Esperar'], ['check-circle', 'Pedir aprobación'], ['database', 'Guardar en hoja']].map(([ic, l]) => `<sami-button size="sm" icon="${ic}" data-node="${l}" label="${l}"></sami-button>`).join('')}</div>`)}</aside>
-      <ol class="demo-flowcanvas" id="wf-c" aria-label="Pasos del flujo"></ol></div>`,
+      cols([4, 8], panel('Pasos disponibles', 'Pulsa para añadir al final.', `<div class="sami-vstack sami-gap-4">${[['bot', 'IA: resumir'], ['mail', 'Enviar correo'], ['message-square', 'Mensaje al equipo'], ['clock', 'Esperar'], ['check-circle', 'Pedir aprobación'], ['database', 'Guardar en hoja']].map(([ic, l]) => `<sami-button size="sm" icon="${ic}" data-node="${l}" label="${l}"></sami-button>`).join('')}</div>`), '<ol class="sami-list-unstyled sami-vstack sami-items-center sami-gap-0" id="wf-c" aria-label="Pasos del flujo"></ol>'),
     init(root) {
       const nodes = NODES.slice();
-      const draw = () => ($in(root, '#wf-c').innerHTML = nodes.map(([ic, k, l], i) => `<li class="demo-node"><span class="demo-node__icon"><sami-icon name="${ic}" size="18"></sami-icon></span><div><span class="demo-muted">${k}</span><strong>${esc(l)}</strong></div>${i ? `<sami-button size="sm" variant="ghost" icon="trash" icon-only label="Quitar paso ${i + 1}" data-rm="${i}"></sami-button>` : ''}</li>`).join(''));
+      const draw = () => ($in(root, '#wf-c').innerHTML = nodes.map(([ic, k, l], i) => `${i ? '<li aria-hidden="true" class="sami-text-muted sami-py-1"><sami-icon name="arrow-down" size="16"></sami-icon></li>' : ''}<li data-node-item class="sami-panel sami-hstack sami-gap-3 sami-w-100 sami-transition" style="max-width: 440px"><span class="sami-d-inline-grid sami-place-items-center sami-rounded-md sami-bg-accent-soft sami-text-accent" style="width: 36px; height: 36px"><sami-icon name="${ic}" size="18"></sami-icon></span><div class="sami-vstack sami-flex-grow-1 sami-min-w-0"><span class="sami-text-muted sami-fs-xs">${k}</span><strong class="sami-truncate">${esc(l)}</strong></div>${i ? `<sami-button size="sm" variant="ghost" icon="trash" icon-only label="Quitar paso ${i + 1}" data-rm="${i}"></sami-button>` : ''}</li>`).join(''));
       root.addEventListener('click', ev => {
         const a = ev.target.closest && ev.target.closest('[data-node]');
         const r = ev.target.closest && ev.target.closest('[data-rm]');
         if (a) (nodes.push(['plus', 'Acción', a.dataset.node]), draw(), ok('Paso añadido', a.dataset.node));
         if (r) (nodes.splice(Number(r.dataset.rm), 1), draw());
       });
-      $in(root, '#wf-test').addEventListener('click', () => { const lis = [...root.querySelectorAll('.demo-node')]; lis.forEach((li, i) => setTimeout(() => root.isConnected && li.classList.add('is-run'), 300 * i)); setTimeout(() => root.isConnected && (lis.forEach(li => li.classList.remove('is-run')), ok('Prueba correcta', `${lis.length} pasos sin errores`)), 300 * lis.length + 400); });
+      $in(root, '#wf-test').addEventListener('click', () => { const lis = [...root.querySelectorAll('[data-node-item]')]; lis.forEach((li, i) => setTimeout(() => root.isConnected && li.classList.add('sami-panel--selected'), 300 * i)); setTimeout(() => root.isConnected && (lis.forEach(li => li.classList.remove('sami-panel--selected')), ok('Prueba correcta', `${lis.length} pasos sin errores`)), 300 * lis.length + 400); });
       $in(root, '#wf-on').addEventListener('click', () => ok('Flujo activado', 'Se ejecutará con el próximo ticket'));
       draw();
     },
@@ -182,15 +181,15 @@ function modoRevision() {
   const items = rowsOf('aiReviews').filter(r => r.state === 'Pendiente');
   return {
     html:
-      header('Modo revisión', 'Revisa una por una las respuestas de los agentes. Atajos: A aprobar, E editar, D descartar.', `<span class="demo-muted" id="mr-count" role="status"></span>`) +
-      `<div class="demo-review" id="mr-card"></div>`,
+      header('Modo revisión', 'Revisa una por una las respuestas de los agentes. Atajos: A aprobar, E editar, D descartar.', `<span class="sami-text-muted" id="mr-count" role="status"></span>`) +
+      `<div class="sami-container-md sami-px-0 sami-mx-0" id="mr-card"></div>`,
     init(root) {
       let i = 0;
       const draw = () => {
         $in(root, '#mr-count').textContent = items.length ? `${Math.min(i + 1, items.length)} de ${items.length}` : '';
         const r = items[i];
         if (!r) return ($in(root, '#mr-card').innerHTML = '<sami-empty-state icon="check-circle" heading="¡Todo revisado!" description="No quedan respuestas pendientes."><sami-button slot="actions" href="#/ia/revisiones" label="Ver historial"></sami-button></sami-empty-state>');
-        $in(root, '#mr-card').innerHTML = panel(r.name, `${r.agent} · confianza ${r.confidence} %`, `<sami-progress label="Confianza del agente" value="${r.confidence}" max="100" show-value tone="${r.confidence > 80 ? 'success' : 'warning'}"></sami-progress><sami-textarea id="mr-text" class="demo-mt" label="Respuesta propuesta" rows="5" auto-resize value="Hola, gracias por escribirnos. Revisamos tu caso (${esc(r.name.toLowerCase())}) y ya está resuelto."></sami-textarea><div class="demo-row demo-row--end demo-mt"><sami-button data-r="d" variant="danger-ghost" label="Descartar (D)"></sami-button><sami-button data-r="e" label="Editar (E)"></sami-button><sami-button data-r="a" variant="primary" label="Aprobar (A)"></sami-button></div>`);
+        $in(root, '#mr-card').innerHTML = panel(r.name, `${r.agent} · confianza ${r.confidence} %`, `<sami-progress label="Confianza del agente" value="${r.confidence}" max="100" show-value tone="${r.confidence > 80 ? 'success' : 'warning'}"></sami-progress><sami-textarea id="mr-text" class="sami-mt-4" label="Respuesta propuesta" rows="5" auto-resize value="Hola, gracias por escribirnos. Revisamos tu caso (${esc(r.name.toLowerCase())}) y ya está resuelto."></sami-textarea><div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-justify-end sami-mt-4 sami-mt-4"><sami-button data-r="d" variant="danger-ghost" label="Descartar (D)"></sami-button><sami-button data-r="e" label="Editar (E)"></sami-button><sami-button data-r="a" variant="primary" label="Aprobar (A)"></sami-button></div>`);
       };
       const act = k => { const r = items[i]; if (!r) return; if (k === 'e') return $in(root, '#mr-text').setFocus && $in(root, '#mr-text').setFocus(); r.state = k === 'a' ? 'Aprobada' : 'Descartada'; ok(k === 'a' ? 'Aprobada y enviada' : 'Descartada', r.name); i += 1; draw(); };
       root.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-r]'); if (b) act(b.dataset.r); });
@@ -205,7 +204,7 @@ function espacio() {
   return {
     html:
       header('Espacio del equipo', 'Proyectos de IA compartidos: prompts, fuentes, agentes y conversaciones del equipo.', `<sami-button variant="primary" icon="user-plus" id="ws-inv" label="Invitar"></sami-button>`) +
-      `<div class="demo-row"><sami-avatar-group label="Miembros" max="5" items="${j(PEOPLE.map(name => ({ name })))}"></sami-avatar-group><span class="demo-muted">8 miembros</span></div>` +
+      `<div class="sami-hstack sami-flex-wrap sami-row-gap-2"><sami-avatar-group label="Miembros" max="5" items="${j(PEOPLE.map(name => ({ name })))}"></sami-avatar-group><span class="sami-text-muted">8 miembros</span></div>` +
       grid(
         panel('Proyectos', null, `<sami-list-group label="Proyectos" mode="action" items="${j([['Atención al cliente', 'Agente + 4 fuentes', 'life-buoy'], ['Contenido para redes', '12 prompts', 'share'], ['Análisis de ventas', '3 informes', 'bar-chart'], ['Onboarding', '2 flujos', 'workflow']].map(([l, d, ic], i) => ({ id: `p${i}`, label: l, description: d, icon: ic, href: ['#/ia/agentes', '#/ia/prompts', '#/analitica/ventas', '#/ia/flujos'][i] })))}"></sami-list-group>`, 6),
         panel('Conversaciones recientes', null, `<sami-list-group label="Conversaciones" mode="action" items="${j([['Ideas de campaña de verano', PEOPLE[0]], ['Resumen del cierre', PEOPLE[2]], ['Respuestas a reclamos', PEOPLE[4]]].map(([l, who], i) => ({ id: `c${i}`, label: l, description: who, avatar: who, href: '#/ia/asistente' })))}"></sami-list-group>`, 6),
@@ -220,9 +219,9 @@ function ajustesIA() {
     html:
       header('Ajustes de IA', 'Modelos por defecto, privacidad de los datos y límites del espacio.', `<sami-button variant="primary" id="ia-save" label="Guardar"></sami-button>`) +
       grid(
-        panel('Modelos por defecto', null, '<div class="demo-stack"><sami-select id="ia-m1" label="Para conversar" value="SAMI Rápido"></sami-select><sami-select id="ia-m2" label="Para analizar documentos" value="SAMI Preciso"></sami-select><sami-select id="ia-m3" label="Para imágenes" value="SAMI Imagen"></sami-select></div>', 6),
-        panel('Privacidad', null, '<div class="demo-stack"><sami-switch label="No usar nuestros datos para entrenar modelos" checked></sami-switch><sami-switch label="Ocultar datos personales antes de enviarlos" checked></sami-switch><sami-switch label="Guardar el historial de conversaciones"></sami-switch><sami-select id="ia-ret" label="Borrar historial tras" value="30"></sami-select></div>', 6),
-        panel('Límites', null, '<div class="demo-form"><sami-number-field label="Créditos por persona al mes" value="10000" min="0" step="1000"></sami-number-field><sami-number-field label="Alerta al llegar al" value="80" min="10" max="100" suffix-text="%"></sami-number-field></div>', 12),
+        panel('Modelos por defecto', null, '<div class="sami-vstack sami-gap-4"><sami-select id="ia-m1" label="Para conversar" value="SAMI Rápido"></sami-select><sami-select id="ia-m2" label="Para analizar documentos" value="SAMI Preciso"></sami-select><sami-select id="ia-m3" label="Para imágenes" value="SAMI Imagen"></sami-select></div>', 6),
+        panel('Privacidad', null, '<div class="sami-vstack sami-gap-4"><sami-switch label="No usar nuestros datos para entrenar modelos" checked></sami-switch><sami-switch label="Ocultar datos personales antes de enviarlos" checked></sami-switch><sami-switch label="Guardar el historial de conversaciones"></sami-switch><sami-select id="ia-ret" label="Borrar historial tras" value="30"></sami-select></div>', 6),
+        panel('Límites', null, '<div class="sami-grid-fit sami-mb-4"><sami-number-field label="Créditos por persona al mes" value="10000" min="0" step="1000"></sami-number-field><sami-number-field label="Alerta al llegar al" value="80" min="10" max="100" suffix-text="%"></sami-number-field></div>', 12),
       ),
     init(root) {
       const m = ['SAMI Rápido', 'SAMI Preciso', 'SAMI Visión', 'SAMI Imagen'];
@@ -238,9 +237,9 @@ function asistente() {
   return {
     html:
       header('Asistente', 'Pregunta en lenguaje normal sobre tu negocio. Usa los datos de SAMI Suite.') +
-      `<div class="demo-assistant"><div class="demo-row demo-row--wrap" id="as-sugg">${['¿Cuánto vendí en noviembre?', '¿Cuántos clientes activos tengo?', '¿Cómo va soporte?', '¿Hay facturas vencidas?'].map(s => `<sami-button size="sm" shape="pill" data-q="${s}" label="${s}"></sami-button>`).join('')}</div>
-      <sami-chat id="as-chat" class="demo-mt" heading="Asistente SAMI" me="Ana Torres" height="480px" placeholder="Escribe tu pregunta…" messages="${j([{ id: '0', author: 'Asistente SAMI', text: 'Hola, Ana. ¿Qué quieres saber hoy?', time: iso(0.05) }])}"></sami-chat>
-      <p class="demo-muted">Las respuestas son de ejemplo. Revisa los datos importantes antes de decidir.</p></div>`,
+      `<div class="sami-container-md sami-px-0 sami-mx-0 sami-vstack sami-gap-4"><div class="sami-hstack sami-flex-wrap sami-row-gap-2" id="as-sugg">${['¿Cuánto vendí en noviembre?', '¿Cuántos clientes activos tengo?', '¿Cómo va soporte?', '¿Hay facturas vencidas?'].map(s => `<sami-button size="sm" shape="pill" data-q="${s}" label="${s}"></sami-button>`).join('')}</div>
+      <sami-chat id="as-chat" heading="Asistente SAMI" me="Ana Torres" height="480px" placeholder="Escribe tu pregunta…" messages="${j([{ id: '0', author: 'Asistente SAMI', text: 'Hola, Ana. ¿Qué quieres saber hoy?', time: iso(0.05) }])}"></sami-chat>
+      <p class="sami-text-muted sami-small sami-m-0">Las respuestas son de ejemplo. Revisa los datos importantes antes de decidir.</p></div>`,
     init(root) {
       const c = $in(root, '#as-chat');
       const reply = q => setTimeout(() => root.isConnected && c.addMessage({ id: `${Date.now()}`, author: 'Asistente SAMI', text: (answers.find(([re]) => re.test(q)) || [0, 'Puedo ayudarte con ventas, clientes, soporte y facturas. Prueba con una de las sugerencias.'])[1], time: new Date().toISOString() }), 800);
@@ -285,12 +284,11 @@ function editorPublicacion() {
   return {
     html:
       header('Editor de publicación', 'Escribe una vez y adapta a cada red, con vista previa.', `<sami-button id="ep-draft" label="Guardar borrador"></sami-button><sami-button variant="primary" icon="send" id="ep-pub" label="Programar"></sami-button>`) +
-      `<div class="demo-writer"><div>${panel('Contenido', null, `<div class="demo-stack"><sami-chip-group id="ep-nets" label="Publicar en" multiple value='["Instagram","LinkedIn"]' options='["Instagram","LinkedIn","Facebook","TikTok","X"]'></sami-chip-group><sami-textarea id="ep-text" label="Texto" rows="5" auto-resize maxlength="280" value="¡Llegó la colección de verano! ☀️ Tazas hechas a mano en 4 colores."></sami-textarea><p class="demo-muted" id="ep-count" role="status"></p><sami-file-upload label="Imágenes o vídeo" accept="image/*,video/*" multiple></sami-file-upload><div class="demo-form"><sami-date-picker id="ep-date" label="Día"></sami-date-picker><sami-time-picker id="ep-time" label="Hora" value="18:00"></sami-time-picker></div></div>`)}</div>
-      <aside>${panel('Vista previa', null, '<div class="demo-post" id="ep-prev"></div>')}</aside></div>`,
+      cols([7, 5], `${panel('Contenido', null, `<div class="sami-vstack sami-gap-4"><sami-chip-group id="ep-nets" label="Publicar en" multiple value='["Instagram","LinkedIn"]' options='["Instagram","LinkedIn","Facebook","TikTok","X"]'></sami-chip-group><sami-textarea id="ep-text" label="Texto" rows="5" auto-resize maxlength="280" value="¡Llegó la colección de verano! ☀️ Tazas hechas a mano en 4 colores."></sami-textarea><p class="sami-text-muted" id="ep-count" role="status"></p><sami-file-upload label="Imágenes o vídeo" accept="image/*,video/*" multiple></sami-file-upload><div class="sami-grid-fit sami-mb-4"><sami-date-picker id="ep-date" label="Día"></sami-date-picker><sami-time-picker id="ep-time" label="Hora" value="18:00"></sami-time-picker></div></div>`)}`, panel('Vista previa', null, '<div class="sami-panel sami-vstack sami-gap-3 sami-shadow-sm" id="ep-prev"></div>')),
     init(root) {
       const t = $in(root, '#ep-text');
       $in(root, '#ep-date').value = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
-      const draw = () => { const v = t.value || ''; $in(root, '#ep-count').textContent = `${v.length} de 280 caracteres`; $in(root, '#ep-prev').innerHTML = `<div class="demo-row"><sami-avatar name="Casa Norte" size="32" decorative></sami-avatar><strong>Casa Norte</strong></div><p>${esc(v)}</p><div class="demo-media demo-media--img" style="--h:30" aria-hidden="true"><sami-icon name="image" size="28"></sami-icon></div>`; };
+      const draw = () => { const v = t.value || ''; $in(root, '#ep-count').textContent = `${v.length} de 280 caracteres`; $in(root, '#ep-prev').innerHTML = `<div class="sami-hstack sami-flex-wrap sami-row-gap-2"><sami-avatar name="Casa Norte" size="32" decorative></sami-avatar><strong>Casa Norte</strong></div><p class="sami-m-0">${esc(v)}</p>${media(30, { ratio: '1 / 1' })}`; };
       t.addEventListener('samiInput', draw);
       draw();
       $in(root, '#ep-draft').addEventListener('click', () => ok('Borrador guardado'));
@@ -304,17 +302,16 @@ function editorPagina() {
   return {
     html:
       header('Editor de páginas', 'Construye una página con bloques. Reordena con el teclado o arrastrando.', `<sami-button id="pe-prev" icon="eye" label="Vista previa"></sami-button><sami-button variant="primary" id="pe-pub" icon="globe" label="Publicar"></sami-button>`) +
-      `<div class="demo-pagebuilder"><aside>${panel('Bloques', 'Pulsa para añadir.', `<div class="demo-stack">${Object.entries(BLOCKS).map(([k, [l, ic]]) => `<sami-button size="sm" icon="${ic}" data-b="${k}" label="${l}"></sami-button>`).join('')}</div>`)}${panel('Estructura', null, '<sami-sortable id="pe-list" label="Bloques de la página" handle></sami-sortable>')}</aside>
-      <div class="demo-canvas" id="pe-canvas" aria-label="Vista de la página"></div></div>`,
+      cols([4, 8], `${panel('Bloques', 'Pulsa para añadir.', `<div class="sami-vstack sami-gap-4">${Object.entries(BLOCKS).map(([k, [l, ic]]) => `<sami-button size="sm" icon="${ic}" data-b="${k}" label="${l}"></sami-button>`).join('')}</div>`)}${panel('Estructura', null, '<sami-sortable id="pe-list" label="Bloques de la página" handle></sami-sortable>')}`, '<div class="sami-panel sami-p-0 sami-overflow-hidden sami-divide-y" id="pe-canvas" aria-label="Vista de la página"></div>'),
     init(root) {
       let blocks = ['hero', 'feats', 'quote', 'cta'].map((k, i) => ({ id: `b${i}`, k }));
       const render = b => ({
-        hero: '<section class="demo-pb demo-pb--hero"><h2>Ordena tu negocio en un solo lugar</h2><p>Facturas, pagos e informes, en español.</p><sami-button variant="primary" label="Probar gratis"></sami-button></section>',
-        feats: `<section class="demo-pb demo-pb--grid">${['Informes en vivo', 'Pagos integrados', 'IA que ayuda'].map(t => `<div><sami-icon name="check-circle" size="20"></sami-icon><strong>${t}</strong></div>`).join('')}</section>`,
-        quote: '<section class="demo-pb"><blockquote>«Cerramos el mes en dos días.»</blockquote><span class="demo-muted">— Valeria Soto, Norte Labs</span></section>',
-        price: '<section class="demo-pb demo-pb--grid"><div><strong>Starter</strong><span>Gratis</span></div><div><strong>Growth</strong><span>US$ 29</span></div><div><strong>Business</strong><span>US$ 79</span></div></section>',
-        cta: '<section class="demo-pb demo-pb--cta"><h2>¿Empezamos?</h2><sami-button variant="primary" label="Crear cuenta"></sami-button></section>',
-        faq: '<section class="demo-pb"><sami-accordion label="Preguntas"><sami-accordion-item heading="¿Hay prueba gratis?"><p>Sí, 14 días.</p></sami-accordion-item></sami-accordion></section>',
+        hero: '<section class="sami-px-6 sami-py-8 sami-vstack sami-gap-3 sami-items-center sami-text-center sami-bg-accent-soft"><h2 class="sami-display-4">Ordena tu negocio en un solo lugar</h2><p class="sami-lead sami-m-0">Facturas, pagos e informes, en español.</p><sami-button variant="primary" label="Probar gratis"></sami-button></section>',
+        feats: `<section class="sami-px-6 sami-py-8 sami-grid-fit" style="--sami-min: 160px">${['Informes en vivo', 'Pagos integrados', 'IA que ayuda'].map(t => `<div class="sami-vstack sami-items-center sami-text-center sami-gap-2"><sami-icon class="sami-text-accent" name="check-circle" size="24"></sami-icon><strong>${t}</strong></div>`).join('')}</section>`,
+        quote: '<section class="sami-px-6 sami-py-8 sami-vstack sami-gap-3"><blockquote class="sami-blockquote"><p>«Cerramos el mes en dos días.»</p><footer>— Valeria Soto, Norte Labs</footer></blockquote></section>',
+        price: `<section class="sami-px-6 sami-py-8 sami-grid-fit" style="--sami-min: 160px">${[['Starter', 'Gratis'], ['Growth', 'US$ 29'], ['Business', 'US$ 79']].map(([n, v]) => `<div class="sami-panel sami-vstack sami-items-center sami-gap-1"><strong>${n}</strong><span class="sami-heading-3">${v}</span></div>`).join('')}</section>`,
+        cta: '<section class="sami-px-6 sami-py-8 sami-vstack sami-gap-3 sami-items-center sami-text-center sami-bg-surface-2"><h2 class="sami-heading-2">¿Empezamos?</h2><sami-button variant="primary" label="Crear cuenta"></sami-button></section>',
+        faq: '<section class="sami-px-6 sami-py-8 sami-vstack sami-gap-3"><sami-accordion label="Preguntas"><sami-accordion-item heading="¿Hay prueba gratis?"><p>Sí, 14 días.</p></sami-accordion-item></sami-accordion></section>',
       }[b.k]);
       const draw = () => {
         $in(root, '#pe-list').items = blocks.map(b => ({ id: b.id, label: BLOCKS[b.k][0], icon: BLOCKS[b.k][1] }));
@@ -335,7 +332,7 @@ function menus() {
     html:
       header('Menús del sitio', 'Enlaces del menú principal y del pie. Ordena arrastrando o con el teclado.', `<sami-button variant="primary" id="mn-save" label="Guardar menú"></sami-button>`) +
       grid(
-        panel('Menú principal', null, `<sami-sortable id="mn-main" label="Menú principal" group="menus" items="${j(MENU)}"></sami-sortable><form id="mn-f" class="demo-row demo-mt" novalidate><sami-text-field id="mn-l" label="Texto" size="sm"></sami-text-field><sami-text-field id="mn-u" label="Enlace" size="sm" placeholder="/ruta"></sami-text-field><sami-button type="submit" size="sm" icon="plus" label="Añadir"></sami-button></form>`, 6),
+        panel('Menú principal', null, `<sami-sortable id="mn-main" label="Menú principal" group="menus" items="${j(MENU)}"></sami-sortable><form id="mn-f" class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-mt-4" novalidate><sami-text-field id="mn-l" label="Texto" size="sm"></sami-text-field><sami-text-field id="mn-u" label="Enlace" size="sm" placeholder="/ruta"></sami-text-field><sami-button type="submit" size="sm" icon="plus" label="Añadir"></sami-button></form>`, 6),
         panel('Pie de página', 'Arrastra enlaces entre los dos menús.', `<sami-sortable id="mn-foot" label="Menú del pie" group="menus" items="${j([{ id: 'f1', label: 'Términos', meta: '/terminos' }, { id: 'f2', label: 'Privacidad', meta: '/privacidad' }])}"></sami-sortable>`, 6),
       ),
     init(root) {
@@ -399,7 +396,7 @@ function anCliente() {
         panel('Uso del producto', null, chart({ type: 'area', label: 'Personas activas por semana', height: 220, data: { labels: Array.from({ length: 12 }, (_, i) => `S${i + 1}`), series: [{ name: 'Activas', values: wave(40, 2, 12, 5) }] } }), 7),
         panel('Salud', null, chart({ type: 'radar', label: 'Salud de la cuenta por dimensión', height: 220, data: { labels: ['Uso', 'Pagos', 'Soporte', 'Satisfacción', 'Crecimiento'], series: [{ name: 'Cuenta', values: [86, 95, 70, 80, 78] }] } }), 5),
         panel('Línea de tiempo', null, `<sami-timeline items="${j([{ title: 'Amplió a 55 licencias', icon: 'trending-up', tone: 'success', time: iso(300) }, { title: 'Ticket urgente resuelto', icon: 'life-buoy', time: iso(700) }, { title: 'Renovó el contrato anual', icon: 'repeat', tone: 'accent', time: iso(4000) }])}"></sami-timeline>`, 6),
-        panel('Recomendaciones', null, '<ul class="demo-checklist"><li><sami-icon name="sparkles" size="16"></sami-icon>Ofrecer el plan Business: usa el 92 % de sus licencias.</li><li><sami-icon name="sparkles" size="16"></sami-icon>Agendar revisión trimestral con Lucía Paredes.</li><li><sami-icon name="alert-triangle" size="16"></sami-icon>2 tickets en la última semana sobre exportación.</li></ul>', 6),
+        panel('Recomendaciones', null, '<ul class="sami-list-unstyled sami-vstack sami-gap-2 sami-my-3"><li><sami-icon name="sparkles" size="16"></sami-icon>Ofrecer el plan Business: usa el 92 % de sus licencias.</li><li><sami-icon name="sparkles" size="16"></sami-icon>Agendar revisión trimestral con Lucía Paredes.</li><li><sami-icon name="alert-triangle" size="16"></sami-icon>2 tickets en la última semana sobre exportación.</li></ul>', 6),
       ),
     init(root) {
       const cb = $in(root, '#ci-c');

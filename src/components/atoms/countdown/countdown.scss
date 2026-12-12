@@ -1,0 +1,52 @@
+sami-countdown {
+  display: block;
+}
+
+.sami-countdown {
+  @include sami-type;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sami-space-3);
+}
+
+.sami-countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 76px;
+  padding: var(--sami-space-3) var(--sami-space-2);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+}
+
+.sami-countdown__value {
+  font-size: var(--sami-text-2xl);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--sami-ink);
+}
+
+.sami-countdown__name {
+  font-size: var(--sami-text-xs);
+  color: var(--sami-muted);
+}
+
+.sami-countdown--sm .sami-countdown__unit {
+  min-width: 56px;
+  padding: var(--sami-space-2);
+}
+.sami-countdown--sm .sami-countdown__value {
+  font-size: var(--sami-text-lg);
+}
+
+.sami-countdown--lg .sami-countdown__unit {
+  min-width: 96px;
+  padding: var(--sami-space-4) var(--sami-space-3);
+}
+.sami-countdown--lg .sami-countdown__value {
+  font-size: var(--sami-text-3xl);
+}

@@ -129,7 +129,7 @@ entity({
   status: 'state',
   cols: [C('name', 'Cuenta', 'text', { rel: 'companies', req: true }), C('plan', 'Plan', 'text', { form: 'select', opts: PLANS }), C('usage', 'Uso', 'percent'), C('days', 'Días restantes', 'number'), C('state', 'Estado', 'badge', { tones: TRIAL }), C('started', 'Inicio', 'date', { hide: 1000 })],
   gen: (i, r) => ({ id: `TR-${80 + i}`, name: company(r), plan: r.pick(PLANS), usage: r.int(5, 98), days: r.int(0, 14), state: r.pick(Object.keys(TRIAL)), started: daysAgo(r.int(2, 30)) }),
-  side: row => `<article class="sami-panel"><h3 class="sami-panel__title">Uso de la prueba</h3><sami-progress label="Funciones probadas" value="${row.usage}" max="100" show-value tone="${row.usage > 60 ? 'success' : 'accent'}"></sami-progress><p class="demo-muted demo-mt">${row.days} días restantes</p></article>`,
+  side: row => `<article class="sami-panel"><h3 class="sami-panel__title">Uso de la prueba</h3><sami-progress label="Funciones probadas" value="${row.usage}" max="100" show-value tone="${row.usage > 60 ? 'success' : 'accent'}"></sami-progress><p class="sami-text-muted sami-mt-4">${row.days} días restantes</p></article>`,
   primary: { label: 'Extender 7 días', icon: 'calendar-plus', run: row => { row.days += 7; window.sami.toast.success('Prueba extendida', { description: `${row.name}: ${row.days} días` }); } },
 });
 
@@ -217,8 +217,8 @@ entity({
     const p = [['Starter', 19, 5], ['Growth', 49, 20], ['Business', 99, 50], ['Enterprise', 249, 200], ['Growth 2023', 39, 15], ['Educación', 9, 30]][i];
     return { id: `PL-${i + 1}`, name: p[0], price: p[1], yearly: Math.round(p[1] * 12 * 0.8), seats: p[2], subs: r.int(12, 900), state: i === 4 ? 'Retirado' : i === 5 ? 'Oculto' : 'Público' };
   },
-  card: row => `<article class="sami-panel demo-plan"><p class="sami-eyebrow">${row.state}</p><h3 class="sami-panel__title">${row.name}</h3><p class="demo-plan__price">${usd(row.price, 0)}<span>/mes</span></p><p class="demo-muted">${row.seats} usuarios · ${nf(row.subs)} suscriptores</p></article>`,
-  side: row => `<article class="sami-panel"><h3 class="sami-panel__title">Incluye</h3><ul class="demo-checks"><li>${row.seats} usuarios</li><li>Informes ${row.price > 40 ? 'avanzados' : 'básicos'}</li><li>Soporte ${row.price > 90 ? 'prioritario 24/7' : 'por correo'}</li><li>${row.price > 90 ? 'SSO y auditoría' : 'Exportación CSV'}</li></ul></article>`,
+  card: row => `<p class="sami-eyebrow">${row.state}</p><h3 class="sami-panel__title">${row.name}</h3><p class="sami-m-0 sami-hstack sami-items-baseline sami-gap-1"><span class="sami-heading-3 sami-tabular-nums">${usd(row.price, 0)}</span><span class="sami-text-muted sami-small">/mes</span></p><p class="sami-text-muted">${row.seats} usuarios · ${nf(row.subs)} suscriptores</p></article>`,
+  side: row => `<article class="sami-panel"><h3 class="sami-panel__title">Incluye</h3><ul class="sami-list-unstyled sami-vstack sami-gap-2 sami-my-3"><li>${row.seats} usuarios</li><li>Informes ${row.price > 40 ? 'avanzados' : 'básicos'}</li><li>Soporte ${row.price > 90 ? 'prioritario 24/7' : 'por correo'}</li><li>${row.price > 90 ? 'SSO y auditoría' : 'Exportación CSV'}</li></ul></article>`,
 });
 
 entity({
@@ -238,7 +238,7 @@ entity({
     const b = ['Norte Home', 'Lumen', 'Ruta', 'Aire Audio', 'Andino Té', 'Pulso', 'Verde Vivo', 'Papelería Inca', 'Kuro'][i];
     return { id: `M-${i + 1}`, name: u(b, r.pick(['Marca propia', 'Distribuidor', 'Fabricante'])), country: r.pick(['Perú', 'Chile', 'Colombia', 'México', 'España']), products: r.int(2, 40), margin: r.int(18, 62), sales: r.int(5, 200) * 100 };
   },
-  card: row => `<article class="sami-panel demo-brand"><sami-avatar name="${row.name.name}" size="48" shape="square"></sami-avatar><h3 class="sami-panel__title">${row.name.name}</h3><p class="demo-muted">${row.products} productos · margen ${row.margin} %</p></article>`,
+  card: row => `<sami-avatar name="${row.name.name}" size="48" shape="square"></sami-avatar><h3 class="sami-panel__title">${row.name.name}</h3><p class="sami-text-muted">${row.products} productos · margen ${row.margin} %</p></article>`,
 });
 
 /* ======================================================= PEDIDOS Y COBROS */
@@ -395,7 +395,7 @@ entity({
   cols: [C('customer', 'Cliente', 'user', { req: true }), C('service', 'Servicio', 'text', { rel: 'services', form: 'select', opts: ['Corte y peinado', 'Masaje 60 min', 'Clase de cerámica', 'Asesoría de imagen', 'Demo de producto'] }), C('when', 'Fecha y hora', 'date'), C('staff', 'Profesional', 'text', { form: 'select', opts: PEOPLE, hide: 900 }), C('price', 'Precio', 'currency', { hide: 1000 }), C('state', 'Estado', 'badge', { tones: BOOK })],
   titleOf: row => `Reserva de ${row.customer.name}`,
   gen: (i, r) => ({ id: `RS-${1200 + i}`, customer: u(person(r), phone(r)), service: r.pick(['Corte y peinado', 'Masaje 60 min', 'Clase de cerámica', 'Asesoría de imagen', 'Demo de producto']), when: hoursAgo(-r.int(-48, 240)), staff: r.pick(PEOPLE), price: r.pick([25, 40, 45, 60, 0]), state: r.pick(Object.keys(BOOK)) }),
-  extra: row => `<article class="sami-panel"><h3 class="sami-panel__title">Reprogramar</h3><sami-time-slots id="bk-slots" label="Elige otro día y hora" days="6" from="09:00" to="18:00" interval="30" taken='["10:00","15:30"]' hint="Las horas tachadas ya están ocupadas."></sami-time-slots><div class="demo-row demo-row--end"><sami-button id="bk-move" variant="primary" label="Mover la reserva" disabled></sami-button></div></article>`,
+  extra: row => `<article class="sami-panel"><h3 class="sami-panel__title">Reprogramar</h3><sami-time-slots id="bk-slots" label="Elige otro día y hora" days="6" from="09:00" to="18:00" interval="30" taken='["10:00","15:30"]' hint="Las horas tachadas ya están ocupadas."></sami-time-slots><div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-justify-end sami-mt-4"><sami-button id="bk-move" variant="primary" label="Mover la reserva" disabled></sami-button></div></article>`,
   onDetail: (root, row) => {
     const s = root.querySelector('#bk-slots');
     const b = root.querySelector('#bk-move');

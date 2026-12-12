@@ -1,0 +1,114 @@
+import { Component, Element, h, Host, Prop } from '@stencil/core';
+
+/**
+ * Pantalla de acceso: inicio de sesión, registro, recuperación, verificación,
+ * bloqueo o estados de cuenta. Centra el formulario en una tarjeta (`card`) o
+ * lo pone junto a un panel de marca (`split`), que se oculta en anchos estrechos.
+ * Se adapta al ancho de su contenedor, no solo al de la ventana.
+ *
+ * @slot - Formulario y acciones.
+ * @slot logo - Logotipo propio (si no, se dibuja uno con las iniciales de `brand`).
+ * @slot aside - Contenido del panel de marca (`variant="split"`): cita, ventajas…
+ * @slot footer - Bajo la tarjeta: enlaces legales, idioma, ayuda.
+ */
+@Component({
+  tag: 'sami-auth-layout',
+  styleUrl: 'auth-layout.scss',
+})
+export class AuthLayout {
+  @Element() el!: HTMLElement;
+
+  /** card: tarjeta centrada. split: panel de marca a la izquierda y formulario a la derecha. */
+  @Prop({ reflect: true }) variant: 'card' | 'split' = 'card';
+
+  /** Nombre del producto (panel de marca y logotipo por defecto). */
+  @Prop() brand?: string;
+
+  /** Titular de la pantalla («Te damos la bienvenida»). */
+  @Prop() heading!: string;
+
+  /** Texto bajo el titular. */
+  @Prop() description?: string;
+
+  /** Icono de estado en lugar del logotipo (p. ej. `mail`, `lock`, `alert-triangle`). */
+  @Prop() icon?: string;
+
+  /** Tono del icono de estado. */
+  @Prop() tone: 'accent' | 'success' | 'warning' | 'danger' = 'accent';
+
+  /** Nivel del titular (1 en una página propia; 2 si va dentro de otra). */
+  @Prop() headingLevel: 1 | 2 | 3 = 1;
+
+  private hasLogo = false;
+  private hasAside = false;
+  private hasFooter = false;
+
+  componentWillLoad() {
+    const kids = Array.from(this.el.children);
+    this.hasLogo = kids.some(k => k.getAttribute('slot') === 'logo');
+    this.hasAside = kids.some(k => k.getAttribute('slot') === 'aside');
+    this.hasFooter = kids.some(k => k.getAttribute('slot') === 'footer');
+  }
+
+  private initials() {
+    return (this.brand || '')
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(w => w[0].toUpperCase())
+      .join('');
+  }
+
+  private mark() {
+    return this.hasLogo ? (
+      <slot name="logo"></slot>
+    ) : this.brand ? (
+      <span class="sami-auth__mark" aria-hidden="true">
+        {this.initials()}
+      </span>
+    ) : null;
+  }
+
+  render() {
+    const Heading = `h${this.headingLevel}`;
+    const split = this.variant === 'split';
+    return (
+      <Host>
+        <div class={{ 'sami-auth': true, [`sami-auth--${this.variant}`]: true, 'sami-auth--has-aside': split && this.hasAside }}>
+          <div class="sami-auth__aside" hidden={!split}>
+            {split && this.brand ? (
+              <div class="sami-auth__brand">
+                {this.mark()}
+                <span>{this.brand}</span>
+              </div>
+            ) : null}
+            <div class="sami-auth__aside-body">
+              <slot name="aside"></slot>
+            </div>
+          </div>
+          <div class="sami-auth__main">
+            <div class="sami-auth__card">
+              <div class="sami-auth__head">
+                {this.icon ? (
+                  <span class={`sami-auth__icon sami-auth__icon--${this.tone}`} aria-hidden="true">
+                    <sami-icon name={this.icon} size={26}></sami-icon>
+                  </span>
+                ) : split && this.brand ? null : (
+                  this.mark()
+                )}
+                <Heading class="sami-auth__title">{this.heading}</Heading>
+                {this.description ? <p class="sami-auth__desc">{this.description}</p> : null}
+              </div>
+              <div class="sami-auth__body">
+                <slot></slot>
+              </div>
+            </div>
+            <div class="sami-auth__foot" hidden={!this.hasFooter}>
+              <slot name="footer"></slot>
+            </div>
+          </div>
+        </div>
+      </Host>
+    );
+  }
+}

@@ -3,7 +3,7 @@
   Todo es ficticio: no se envía nada a ningún sitio. Las tarjetas de prueba siguen
   el formato habitual de los entornos de prueba (4242…, 4000…0002).
 */
-import { esc, j, ago, wave, ok, info, fail, header, stats, panel, grid, chart, drawer, dl, labeled, badge, $in, COMPANIES, PEOPLE } from './kit.js';
+import { esc, j, ago, wave, ok, info, fail, header, stats, panel, grid, chart, drawer, dl, labeled, badge, $in, COMPANIES, PEOPLE, cols, qr } from './kit.js';
 
 /** Importes con céntimos: en pagos cada céntimo cuenta (kit.money los redondea). */
 const money = v => new Intl.NumberFormat('es', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
@@ -38,21 +38,11 @@ export const luhn = n => {
 const groupChars = (d, brand) => (brand === 'amex' ? [d.slice(0, 4), d.slice(4, 10), d.slice(10)] : d.match(/.{1,4}/g) || []).filter(Boolean).join(' ');
 const groupNum = (n, brand) => groupChars(String(n).replace(/\D/g, '').slice(0, brand === 'amex' ? 15 : 19), brand);
 
-const CHIP = `<svg class="demo-ccard__chip" viewBox="0 0 40 30" aria-hidden="true"><rect x=".5" y=".5" width="39" height="29" rx="6" fill="#e9c46a" stroke="#b8902f"/><path d="M0 10h13M0 20h13M27 10h13M27 20h13M13 0v30M27 0v30" stroke="#b8902f" stroke-width="1.2" fill="none"/></svg>`;
-const CONTACTLESS = `<svg class="demo-ccard__nfc" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 6a8.5 8.5 0 0 1 0 12"/><path d="M15.5 3.5a12 12 0 0 1 0 17"/></svg>`;
-
-/** Tarjeta visual (solo decorativa; el texto accesible va en `label`). */
+/** Tarjeta dibujada con sami-payment-card (imagen con nombre accesible). */
 const ccard = c =>
-  `<div class="demo-ccard demo-ccard--${c.theme || 'blue'}" role="img" aria-label="${esc(c.label || `${BRAND[c.brand]} terminada en ${c.last4}`)}">
-    <div class="demo-ccard__top"><span class="demo-ccard__bank">${esc(c.bank || 'Banco Andino')}</span>${CONTACTLESS}</div>
-    ${CHIP}
-    <p class="demo-ccard__num">${c.hidden === false && c.number ? esc(c.number) : `•••• •••• •••• ${esc(c.last4)}`}</p>
-    <div class="demo-ccard__bottom">
-      <span><small>Titular</small>${esc(c.holder)}</span>
-      <span><small>Vence</small>${esc(c.exp)}</span>
-      <span class="demo-ccard__brand">${esc(BRAND[c.brand] || '')}</span>
-    </div>
-  </div>`;
+  `<sami-payment-card brand="${c.brand || 'other'}" last4="${esc(c.last4 || '')}" holder="${esc(c.holder || '')}" expiry="${esc(c.exp || '')}" bank="${esc(c.bank || 'Banco Andino')}" theme="${c.theme || 'blue'}"${
+    c.number ? ` number="${esc(c.number)}"` : ''
+  }${c.hidden === false ? ' reveal' : ''}${c.frozen ? ' frozen' : ''}${c.label ? ` label="${esc(c.label)}"` : ''}></sami-payment-card>`;
 
 /* ============================================================ PASARELA */
 const STATES = { Aprobado: 'success', Rechazado: 'danger', Reembolsado: 'neutral', Pendiente: 'warning', Contracargo: 'danger' };
@@ -111,18 +101,18 @@ function pasarela() {
         panel(
           'Enlaces de pago',
           'Compártelos por chat o correo: el cliente paga sin crear cuenta.',
-          `<ul class="demo-links" id="pg-links">${[
+          `<ul class="sami-list-unstyled sami-vstack sami-gap-2" id="pg-links">${[
             ['Mochila urbana 22 L', 89, 14],
             ['Taller de cerámica · 20 dic', 45, 32],
             ['Pedido mayorista Delta SAC', 1240, 1],
           ]
-            .map(([t, a, n], i) => `<li><div><strong>${esc(t)}</strong><span class="demo-muted">${money(a)} · ${n} pago${n === 1 ? '' : 's'}</span></div><code id="pg-l${i}">pay.casanorte.example/${['mochila', 'taller-ceramica', 'delta-sac'][i]}</code><sami-copy-button size="sm" variant="ghost" icon-only target="#pg-l${i}" label="Copiar el enlace de ${esc(t)}"></sami-copy-button></li>`)
+            .map(([t, a, n], i) => `<li class="sami-grid sami-items-center sami-gap-1 sami-col-gap-3 sami-border sami-rounded-md sami-p-3" style="grid-template-columns: minmax(0, 1fr) auto"><div class="sami-vstack sami-min-w-0"><strong>${esc(t)}</strong><span class="sami-text-muted sami-small">${money(a)} · ${n} pago${n === 1 ? '' : 's'}</span></div><sami-copy-button style="grid-column: 2; grid-row: 1 / span 2" size="sm" variant="ghost" icon-only target="#pg-l${i}" label="Copiar el enlace de ${esc(t)}"></sami-copy-button><code class="sami-truncate sami-small sami-text-ink-2" id="pg-l${i}">pay.casanorte.example/${['mochila', 'taller-ceramica', 'delta-sac'][i]}</code></li>`)
             .join('')}</ul>`,
           6,
         ),
       ) +
-      `<section class="demo-section" aria-labelledby="pg-tx-h">
-        <div class="demo-section__head"><div><h2 class="sami-section-title" id="pg-tx-h">Transacciones</h2><p class="sami-section-sub">Busca por cliente o identificador. Pulsa una fila para ver el detalle.</p></div>
+      `<section class="sami-mt-10" aria-labelledby="pg-tx-h">
+        <div class="sami-hstack sami-flex-wrap sami-items-end sami-justify-between sami-gap-3 sami-mb-4"><div><h2 class="sami-section-title" id="pg-tx-h">Transacciones</h2><p class="sami-section-sub">Busca por cliente o identificador. Pulsa una fila para ver el detalle.</p></div>
           <sami-segmented id="pg-filter" label="Estado" value="all"></sami-segmented></div>
         <sami-data-table id="pg-table" caption="Transacciones" page-size="8" row-clickable search-placeholder="Buscar cliente, método o ID">
           <sami-button slot="toolbar" size="sm" icon="download" id="pg-export" label="Exportar CSV"></sami-button>
@@ -132,10 +122,10 @@ function pasarela() {
         panel(
           'Claves de la API',
           'La clave pública va en tu web; la secreta, solo en tu servidor.',
-          `<div class="demo-form demo-form--one">
+          `<div class="sami-vstack sami-gap-4">
             <sami-text-field id="pg-pk" label="Clave pública" readonly value="pk_test_51NorteLabsCasaNorte8f2a"><sami-copy-button slot="end" size="sm" variant="ghost" icon-only target="#pg-pk" label="Copiar la clave pública"></sami-copy-button></sami-text-field>
             <sami-text-field id="pg-sk" label="Clave secreta" type="password" readonly value="sk_test_51NorteLabs9cd1e77b03a4f6" hint="No la compartas ni la subas a tu repositorio."><sami-toggle-button slot="end" size="sm" icon-only icon="eye" icon-pressed="eye-off" label="Mostrar la clave secreta" label-pressed="Ocultar la clave secreta" id="pg-sk-eye"></sami-toggle-button></sami-text-field>
-            <div class="demo-row"><sami-button size="sm" variant="danger-ghost" icon="refresh" id="pg-roll" label="Regenerar la clave secreta"></sami-button></div>
+            <div class="sami-hstack sami-flex-wrap sami-row-gap-2"><sami-button size="sm" variant="danger-ghost" icon="refresh" id="pg-roll" label="Regenerar la clave secreta"></sami-button></div>
           </div>`,
           6,
         ),
@@ -146,7 +136,7 @@ function pasarela() {
             { id: 'w1', label: 'https://api.casanorte.example/pagos', description: 'payment.succeeded, payment.failed, refund.created', icon: 'send', badge: '99,8 %', badgeTone: 'success' },
             { id: 'w2', label: 'https://erp.casanorte.example/hooks', description: 'payout.paid', icon: 'send', badge: 'Fallando', badgeTone: 'danger' },
           ])}"></sami-list-group>
-          <div class="demo-row demo-row--end"><sami-button size="sm" icon="zap" id="pg-ping" label="Enviar evento de prueba"></sami-button></div>`,
+          <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-justify-end sami-mt-4"><sami-button size="sm" icon="zap" id="pg-ping" label="Enviar evento de prueba"></sami-button></div>`,
           6,
         ),
       ) +
@@ -160,7 +150,7 @@ function pasarela() {
       drawer(
         'pg-link-d',
         'Nuevo enlace de pago',
-        `<div class="demo-form demo-form--one">
+        `<div class="sami-vstack sami-gap-4">
           <sami-text-field id="pg-l-title" label="Concepto" required placeholder="Por ejemplo: Taller de cerámica"></sami-text-field>
           <sami-text-field id="pg-l-amount" label="Importe" type="number" prefix-text="US$" required></sami-text-field>
           <sami-select id="pg-l-cur" label="Moneda" value="USD"></sami-select>
@@ -209,7 +199,7 @@ function pasarela() {
             ['Comisión', money(Math.round(r.amount * 0.034 * 100) / 100)],
             ['Neto', money(Math.round(r.amount * 0.966 * 100) / 100)],
           ]) +
-          `<h3 class="demo-subtitle">Recorrido</h3><sami-timeline items="${j(
+          `<h3 class="sami-heading-6 sami-fs-sm sami-mt-5 sami-mb-3">Recorrido</h3><sami-timeline items="${j(
             [
               { title: 'Pago creado', description: 'Formulario de Casa Norte', icon: 'plus', time: r.date },
               { title: 'Verificación 3-D Secure', description: 'El cliente confirmó con el código del banco', icon: 'shield', tone: 'accent', time: r.date },
@@ -274,7 +264,7 @@ function pasarela() {
         const i = $in(root, '#pg-links').children.length;
         $in(root, '#pg-links').insertAdjacentHTML(
           'afterbegin',
-          `<li><div><strong>${esc(title.value)}</strong><span class="demo-muted">${window.sami.formatValue(Number(amount.value), 'currency', { currency: $in(root, '#pg-l-cur').value })} · nuevo</span></div><code id="pg-l${i}">pay.casanorte.example/${esc(slug)}</code><sami-copy-button size="sm" variant="ghost" icon-only target="#pg-l${i}" label="Copiar el enlace"></sami-copy-button></li>`,
+          `<li><div><strong>${esc(title.value)}</strong><span class="sami-text-muted">${window.sami.formatValue(Number(amount.value), 'currency', { currency: $in(root, '#pg-l-cur').value })} · nuevo</span></div><code id="pg-l${i}">pay.casanorte.example/${esc(slug)}</code><sami-copy-button size="sm" variant="ghost" icon-only target="#pg-l${i}" label="Copiar el enlace"></sami-copy-button></li>`,
         );
         ld.close();
         ok('Enlace creado', `pay.casanorte.example/${slug}`);
@@ -296,64 +286,64 @@ function checkoutPago() {
   return {
     html:
       header('Formulario de pago', 'Así se ve el pago de la pasarela dentro de tu tienda, hecho con componentes SAMI. Prueba las tarjetas de prueba de abajo.') +
-      `<div class="demo-pay">
-        <aside class="demo-pay__summary sami-panel">
+      `${cols([5, 7],
+        `<aside class="sami-panel sami-vstack sami-gap-4" aria-label="Resumen de la compra">
           <p class="sami-eyebrow">Casa Norte</p>
-          <p class="demo-pay__total">${money(total)}</p>
-          <ul class="demo-pay__items">
-            <li><span>Mochila urbana 22 L</span><span>89,00 US$</span></li>
-            <li><span>Botella térmica 750 ml × 2</span><span>58,00 US$</span></li>
-            <li><span>Envío estándar</span><span>6,00 US$</span></li>
-            <li class="demo-good"><span>Cupón NAVIDAD15</span><span>−5,75 US$</span></li>
+          <p class="sami-display-4 sami-tabular-nums sami-m-0">${money(total)}</p>
+          <ul class="sami-list-unstyled sami-divide-y sami-small">
+            <li class="sami-hstack sami-justify-between sami-py-2"><span>Mochila urbana 22 L</span><span class="sami-tabular-nums">89,00 US$</span></li>
+            <li class="sami-hstack sami-justify-between sami-py-2"><span>Botella térmica 750 ml × 2</span><span class="sami-tabular-nums">58,00 US$</span></li>
+            <li class="sami-hstack sami-justify-between sami-py-2"><span>Envío estándar</span><span class="sami-tabular-nums">6,00 US$</span></li>
+            <li class="sami-hstack sami-justify-between sami-py-2 sami-text-success"><span>Cupón NAVIDAD15</span><span class="sami-tabular-nums">−5,75 US$</span></li>
           </ul>
           <sami-collapse label="Tarjetas de prueba" label-open="Ocultar tarjetas de prueba">
-            <ul class="demo-testcards">${TEST_CARDS.map(
-              ([n, d], i) => `<li><code id="tc${i}">${n}</code><span>${esc(d)}</span><sami-button size="sm" variant="ghost" data-fill="${n}" label="Usar"></sami-button></li>`,
+            <ul class="sami-list-unstyled sami-vstack sami-gap-2 sami-mt-2">${TEST_CARDS.map(
+              ([n, d], i) => `<li class="sami-hstack sami-flex-wrap sami-gap-2"><code class="sami-code" id="tc${i}">${n}</code><span class="sami-small sami-text-muted sami-flex-grow-1">${esc(d)}</span><sami-button size="sm" variant="ghost" data-fill="${n}" label="Usar"></sami-button></li>`,
             ).join('')}</ul>
           </sami-collapse>
-          <p class="demo-muted demo-pay__secure"><sami-icon name="lock" size="14"></sami-icon> Pago cifrado. Casa Norte no ve ni guarda el número de tu tarjeta.</p>
-        </aside>
-        <section class="sami-panel demo-pay__form" aria-labelledby="cp-h">
+          <p class="sami-hstack sami-gap-2 sami-text-muted sami-small sami-m-0"><sami-icon name="lock" size="14"></sami-icon> Pago cifrado. Casa Norte no ve ni guarda el número de tu tarjeta.</p>
+        </aside>`,
+        `<section class="sami-panel sami-vstack sami-gap-4" id="cp-pane" aria-labelledby="cp-h">
           <h2 class="sami-panel__title" id="cp-h">Paga ${money(total)}</h2>
           <sami-tabs id="cp-tabs" label="Forma de pago" value="card"></sami-tabs>
           <div data-pane="card">
-            <div class="demo-ccard-wrap" id="cp-preview"></div>
-            <form class="demo-form" id="cp-form" novalidate>
-              <sami-text-field id="cp-num" class="demo-span-full" label="Número de tarjeta" autocomplete="cc-number" placeholder="1234 1234 1234 1234" icon="credit-card" required></sami-text-field>
+            <div class="sami-hstack sami-justify-center sami-my-4" id="cp-preview"><sami-payment-card id="cp-card" bank="Banco Andino" label="Vista previa de la tarjeta"></sami-payment-card></div>
+            <form class="sami-grid-fit sami-mb-4" id="cp-form" novalidate>
+              <sami-text-field id="cp-num" class="sami-g-col-full" label="Número de tarjeta" autocomplete="cc-number" placeholder="1234 1234 1234 1234" icon="credit-card" required></sami-text-field>
               <sami-text-field id="cp-exp" label="Vencimiento" autocomplete="cc-exp" placeholder="MM/AA" required></sami-text-field>
               <sami-text-field id="cp-cvc" label="Código de seguridad" autocomplete="cc-csc" placeholder="CVC" required hint="3 dígitos detrás (4 delante en Amex)."></sami-text-field>
-              <sami-text-field id="cp-name" class="demo-span-full" label="Nombre del titular" autocomplete="cc-name" placeholder="Como aparece en la tarjeta" required></sami-text-field>
-              <sami-select id="cp-inst" class="demo-span-full" label="Cuotas" value="1"></sami-select>
-              <sami-checkbox id="cp-save" class="demo-span-full" label="Guardar la tarjeta para la próxima compra" checked></sami-checkbox>
-              <sami-button class="demo-span-full demo-pay__btn" type="submit" variant="primary" icon="lock" id="cp-pay" label="Pagar ${money(total)}"></sami-button>
+              <sami-text-field id="cp-name" class="sami-g-col-full" label="Nombre del titular" autocomplete="cc-name" placeholder="Como aparece en la tarjeta" required></sami-text-field>
+              <sami-select id="cp-inst" class="sami-g-col-full" label="Cuotas" value="1"></sami-select>
+              <sami-checkbox id="cp-save" class="sami-g-col-full" label="Guardar la tarjeta para la próxima compra" checked></sami-checkbox>
+              <sami-button block class="sami-g-col-full" type="submit" variant="primary" icon="lock" id="cp-pay" label="Pagar ${money(total)}"></sami-button>
             </form>
           </div>
           <div data-pane="wallet" hidden>
-            <div class="demo-wallet">
-              <div class="demo-qr" role="img" aria-label="Código QR para pagar con la billetera móvil"></div>
-              <ol class="demo-steps">
+            <div class="sami-hstack sami-flex-wrap sami-items-start sami-gap-4">
+              ${qr('Código QR para pagar con la billetera móvil')}
+              <ol class="sami-small sami-text-ink-2 sami-lh-loose">
                 <li>Abre tu billetera móvil y elige «Escanear QR».</li>
                 <li>Confirma el pago de <strong>${money(total)}</strong> a Casa Norte.</li>
                 <li>Esta página se actualiza sola al recibir el pago.</li>
               </ol>
             </div>
-            <div class="demo-row demo-mt"><sami-spinner size="sm" label="Esperando el pago" show-label></sami-spinner><sami-button size="sm" variant="ghost" id="cp-wallet-sim" label="Simular pago recibido"></sami-button></div>
+            <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-mt-4"><sami-spinner size="sm" label="Esperando el pago" show-label></sami-spinner><sami-button size="sm" variant="ghost" id="cp-wallet-sim" label="Simular pago recibido"></sami-button></div>
           </div>
           <div data-pane="cash" hidden>
-            <p class="demo-muted">Paga en efectivo en cualquier agente o banca por internet con este código. Vence en 48 horas.</p>
-            <div class="demo-cashcode"><code id="cp-cip">CIP 4821 7736</code><sami-copy-button size="sm" target="#cp-cip" label="Copiar el código"></sami-copy-button></div>
+            <p class="sami-text-muted">Paga en efectivo en cualquier agente o banca por internet con este código. Vence en 48 horas.</p>
+            <div class="sami-hstack sami-gap-2 sami-my-3"><code class="sami-code sami-fs-lg sami-fw-semibold sami-px-3 sami-py-2" id="cp-cip">CIP 4821 7736</code><sami-copy-button size="sm" target="#cp-cip" label="Copiar el código"></sami-copy-button></div>
             ${dl([
               ['Importe', money(total)],
               ['Vence', '14 de diciembre de 2026, 23:59'],
             ])}
           </div>
-        </section>
-      </div>
+        </section>`,
+      )}
       <sami-modal id="cp-3ds" heading="Verifica que eres tú" description="Banco Andino envió un código de 6 dígitos al +51 ••• ••• 482." size="sm">
-        <div class="demo-otp"><sami-otp-input id="cp-otp" label="Código de verificación" length="6" hint="En modo de prueba: 123456"></sami-otp-input></div>
+        <div class="sami-hstack sami-justify-center sami-py-2"><sami-otp-input id="cp-otp" label="Código de verificación" length="6" hint="En modo de prueba: 123456"></sami-otp-input></div>
         <div slot="footer" style="display: contents"><sami-button id="cp-3ds-cancel" label="Cancelar el pago"></sami-button><sami-button variant="primary" id="cp-3ds-ok" label="Verificar"></sami-button></div>
       </sami-modal>
-      <div class="demo-paying" id="cp-paying" hidden role="status"><sami-spinner size="lg" label="Procesando el pago" show-label></sami-spinner></div>`,
+      <div class="sami-pos-fixed sami-inset-0 sami-d-grid sami-place-items-center sami-z-modal" style="background: var(--sami-overlay)" id="cp-paying" hidden role="status"><sami-spinner size="lg" label="Procesando el pago" show-label></sami-spinner></div>`,
     init(root, reload) {
       const tabs = $in(root, '#cp-tabs');
       tabs.items = [
@@ -374,10 +364,17 @@ function checkoutPago() {
         const digits = (num.value || '').replace(/\D/g, '');
         const brand = brandOf(digits);
         const shown = groupChars(digits.slice(0, 19).padEnd(brand === 'amex' ? 15 : 16, '•'), brand);
-        $in(root, '#cp-preview').innerHTML = `<div class="demo-ccard-flip${st.flip ? ' is-flipped' : ''}">
-          ${ccard({ brand, holder: (name.value || 'NOMBRE APELLIDO').toUpperCase(), exp: exp.value || 'MM/AA', number: shown, hidden: false, theme: brand === 'mastercard' ? 'dark' : brand === 'amex' ? 'green' : 'blue', label: 'Vista previa de la tarjeta' })}
-          <div class="demo-ccard demo-ccard--back demo-ccard--${brand === 'mastercard' ? 'dark' : brand === 'amex' ? 'green' : 'blue'}" aria-hidden="true"><div class="demo-ccard__stripe"></div><div class="demo-ccard__cvc"><span>${esc((cvc.value || '').replace(/./g, '•') || 'CVC')}</span></div></div>
-        </div>`;
+        Object.assign($in(root, '#cp-card'), {
+          brand: brand || 'other',
+          holder: (name.value || 'NOMBRE APELLIDO').toUpperCase(),
+          expiry: exp.value || 'MM/AA',
+          number: shown,
+          reveal: true,
+          last4: digits.slice(-4),
+          cvc: cvc.value || '',
+          flipped: st.flip,
+          theme: brand === 'mastercard' ? 'dark' : brand === 'amex' ? 'green' : 'blue',
+        });
         inst.disabled = brand === '' && digits.length > 0;
       };
       const fmtNum = () => {
@@ -435,13 +432,13 @@ function checkoutPago() {
       const success = method => {
         modal.close();
         const op = `OP-${String(Date.now()).slice(-8)}`;
-        $in(root, '.demo-pay__form').innerHTML = `<sami-empty-state icon="check-circle" heading="Pago aprobado" description="Te enviamos el comprobante a ana.torres@nortelabs.example.">
-            <div class="demo-row"><span>Operación <strong id="cp-op">${op}</strong></span><sami-copy-button size="sm" target="#cp-op" label="Copiar"></sami-copy-button><sami-button icon="download" id="cp-receipt" label="Descargar comprobante"></sami-button></div>
+        $in(root, '#cp-pane').innerHTML = `<sami-empty-state icon="check-circle" heading="Pago aprobado" description="Te enviamos el comprobante a ana.torres@nortelabs.example.">
+            <div class="sami-hstack sami-flex-wrap sami-row-gap-2"><span>Operación <strong id="cp-op">${op}</strong></span><sami-copy-button size="sm" target="#cp-op" label="Copiar"></sami-copy-button><sami-button icon="download" id="cp-receipt" label="Descargar comprobante"></sami-button></div>
           </sami-empty-state>${dl([
             ['Importe', money(total)],
             ['Método', esc(method)],
             ['Fecha', new Date().toLocaleString('es', { dateStyle: 'long', timeStyle: 'short' })],
-          ])}<div class="demo-row demo-row--center"><sami-button variant="ghost" id="cp-again" label="Hacer otro pago de prueba"></sami-button></div>`;
+          ])}<div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-justify-center"><sami-button variant="ghost" id="cp-again" label="Hacer otro pago de prueba"></sami-button></div>`;
         ok('Pago aprobado', `${money(total)} · ${op}`);
         $in(root, '#cp-receipt').addEventListener('click', () => ok('Comprobante descargado', `${op}.pdf`));
         $in(root, '#cp-again').addEventListener('click', () => reload());
@@ -502,12 +499,12 @@ function tarjetas() {
       `<section aria-labelledby="tj-saved-h">
         <h2 class="sami-section-title" id="tj-saved-h">Tarjetas guardadas</h2>
         <p class="sami-section-sub">La predeterminada se usa en las suscripciones y compras con un clic.</p>
-        <div class="demo-cards-grid" id="tj-saved"></div>
+        <div class="sami-grid-fit sami-mt-4" id="tj-saved"></div>
       </section>
-      <section class="demo-section" aria-labelledby="tj-virt-h">
+      <section class="sami-mt-10" aria-labelledby="tj-virt-h">
         <h2 class="sami-section-title" id="tj-virt-h">Tarjetas virtuales del equipo</h2>
         <p class="sami-section-sub">Una tarjeta por persona y uso. Congélala si no la reconoces: ningún cobro pasará hasta que la reactives.</p>
-        <div class="demo-cards-grid" id="tj-virtual"></div>
+        <div class="sami-grid-fit sami-mt-4" id="tj-virtual"></div>
       </section>` +
       grid(
         panel(
@@ -532,9 +529,9 @@ function tarjetas() {
       drawer(
         'tj-add-d',
         'Añadir tarjeta',
-        `<div class="demo-form demo-form--one">
+        `<div class="sami-vstack sami-gap-4">
           <sami-text-field id="tj-num" label="Número de tarjeta" icon="credit-card" placeholder="1234 1234 1234 1234" required></sami-text-field>
-          <div class="demo-form-row">
+          <div class="sami-grid-fit">
             <sami-text-field id="tj-exp" label="Vencimiento" placeholder="MM/AA" required></sami-text-field>
             <sami-text-field id="tj-cvc" label="CVC" required></sami-text-field>
           </div>
@@ -545,7 +542,7 @@ function tarjetas() {
       drawer(
         'tj-new-d',
         'Nueva tarjeta virtual',
-        `<div class="demo-form demo-form--one">
+        `<div class="sami-vstack sami-gap-4">
           <sami-combobox id="tj-who" label="Para" required placeholder="Busca a una persona"></sami-combobox>
           <sami-text-field id="tj-use" label="Uso" required placeholder="Por ejemplo: Publicidad digital"></sami-text-field>
           <sami-range id="tj-limit" label="Límite mensual" min="100" max="10000" step="100" value="2000" value-format="currency"></sami-range>
@@ -560,10 +557,10 @@ function tarjetas() {
       const renderSaved = () => {
         $in(root, '#tj-saved').innerHTML = saved
           .map(
-            c => `<article class="demo-cardbox" data-card="${c.id}">
-            ${ccard(c)}
-            <div class="demo-cardbox__foot">
-              <div><strong>${BRAND[c.brand]} ···· ${c.last4}</strong><span class="demo-muted">Vence ${c.exp}</span></div>
+            c => `<article class="sami-panel sami-vstack sami-gap-4" data-card="${c.id}">
+            <div class="sami-hstack sami-justify-center" style="--sami-pcard-width: 100%">${ccard(c)}</div>
+            <div class="sami-hstack sami-flex-wrap sami-gap-2">
+              <div class="sami-vstack sami-flex-grow-1 sami-min-w-0"><strong>${BRAND[c.brand]} ···· ${c.last4}</strong><span class="sami-text-muted sami-small">Vence ${c.exp}</span></div>
               ${c.def ? `<sami-badge tone="accent" dot>Predeterminada</sami-badge>` : `<sami-button size="sm" variant="ghost" data-def="${c.id}" label="Hacer predeterminada"></sami-button>`}
               <sami-tooltip text="Eliminar"><sami-close-button size="sm" label="Eliminar ${BRAND[c.brand]} ···· ${c.last4}" data-del="${c.id}"></sami-close-button></sami-tooltip>
             </div>
@@ -575,14 +572,14 @@ function tarjetas() {
         $in(root, '#tj-virtual').innerHTML = virtual
           .map(v => {
             const pct = Math.round((v.spent / v.limit) * 100);
-            return `<article class="demo-cardbox${v.frozen ? ' is-frozen' : ''}" data-v="${v.id}">
-            <div class="demo-cardbox__media">${ccard({ brand: 'visa', last4: v.last4, exp: '12/28', holder: v.who.toUpperCase(), theme: v.theme, bank: 'Norte Labs · Virtual', hidden: !v.reveal, number: `4815 9302 6617 ${v.last4}` })}${v.frozen ? '<span class="demo-cardbox__frozen"><sami-icon name="lock" size="16"></sami-icon> Congelada</span>' : ''}</div>
-            <div class="demo-cardbox__body">
-              <div class="demo-row"><sami-avatar name="${esc(v.who)}" size="28" decorative></sami-avatar><div><strong>${esc(v.who)}</strong><br /><span class="demo-muted">${esc(v.use)}</span></div></div>
+            return `<article class="sami-panel sami-vstack sami-gap-4" data-v="${v.id}">
+            <div class="sami-hstack sami-justify-center" style="--sami-pcard-width: 100%">${ccard({ brand: 'visa', last4: v.last4, exp: '12/28', holder: v.who.toUpperCase(), theme: v.theme, bank: 'Norte Labs · Virtual', hidden: !v.reveal, number: `4815 9302 6617 ${v.last4}`, frozen: v.frozen })}</div>
+            <div class="sami-vstack sami-gap-3">
+              <div class="sami-hstack sami-flex-wrap sami-row-gap-2"><sami-avatar name="${esc(v.who)}" size="28" decorative></sami-avatar><div><strong>${esc(v.who)}</strong><br /><span class="sami-text-muted">${esc(v.use)}</span></div></div>
               <sami-progress label="Gastado este mes" value="${v.spent}" max="${v.limit}" tone="${pct >= 90 ? 'danger' : pct >= 70 ? 'warning' : 'accent'}" value-text="${money(v.spent)} de ${money(v.limit)}"></sami-progress>
-              <div class="demo-row">
+              <div class="sami-hstack sami-flex-wrap sami-row-gap-2">
                 <sami-switch label="Congelar" ${v.frozen ? 'checked' : ''} data-freeze="${v.id}"></sami-switch>
-                <sami-toggle-button class="demo-ms-auto" size="sm" icon="eye" icon-pressed="eye-off" label="Ver número" label-pressed="Ocultar" ${v.reveal ? 'pressed' : ''} data-reveal="${v.id}"></sami-toggle-button>
+                <sami-toggle-button class="sami-ms-auto" size="sm" icon="eye" icon-pressed="eye-off" label="Ver número" label-pressed="Ocultar" ${v.reveal ? 'pressed' : ''} data-reveal="${v.id}"></sami-toggle-button>
               </div>
             </div>
           </article>`;

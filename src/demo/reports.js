@@ -341,7 +341,8 @@ function renderReports(d = lastDataset) {
   lastDataset = d;
   const host = $('#reports');
   const list = visibleReports();
-  host.classList.toggle('is-list', state.reportView === 'list');
+  host.style.setProperty('--sami-min', state.reportView === 'list' ? '100%' : '300px');
+  host.style.setProperty('--sami-gap', state.reportView === 'list' ? 'var(--sami-space-2)' : 'var(--sami-space-4)');
   host.replaceChildren();
 
   const counters = $('#counters');
@@ -361,7 +362,7 @@ function renderReports(d = lastDataset) {
 
   if (!list.length) {
     const empty = document.createElement('sami-empty-state');
-    empty.className = 'demo-reports-empty';
+    empty.className = 'sami-d-block sami-border sami-rounded-lg';
     if (state.reportQuery.trim()) {
       empty.icon = 'search';
       empty.heading = `Ningún informe coincide con “${state.reportQuery.trim()}”`;
@@ -598,7 +599,9 @@ function renderNext() {
   const fmt = new Intl.DateTimeFormat(LOCALE, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
   nextSends().forEach(d => {
     const li = document.createElement('li');
+    li.className = 'sami-hstack sami-gap-2';
     const icon = document.createElement('sami-icon');
+    icon.className = 'sami-text-muted';
     icon.name = 'calendar';
     icon.size = 14;
     const span = document.createElement('span');
@@ -883,7 +886,7 @@ async function init() {
   // filtros
   $('#range').addEventListener('samiChange', ev => {
     const custom = ev.detail === 'custom';
-    $('#custom-range').classList.toggle('is-open', custom);
+    $('#custom-range').hidden = !custom;
     if (custom) {
       $('#from').setFocus();
       return; // espera a "Aplicar rango"
@@ -942,7 +945,7 @@ async function init() {
     $('#f-plan').value = '';
     $('#f-region').value = '';
     $('#f-segment').value = '';
-    $('#custom-range').classList.remove('is-open');
+    $('#custom-range').hidden = true;
     refresh();
     toast('Filtros restablecidos');
   });
@@ -971,8 +974,8 @@ async function init() {
   $('#export-accounts').addEventListener('click', () => toast.success('CSV de cuentas descargado'));
   $('#mark-read').addEventListener('click', () => {
     document.querySelectorAll('sami-menu-item[unread]').forEach(el => (el.unread = false));
-    document.querySelectorAll('.demo-count').forEach(el => el.remove());
-    document.querySelectorAll('.demo-trigger-count sami-button').forEach(b => (b.label = b.label.split(',')[0]));
+    document.querySelectorAll('[data-count]').forEach(el => el.remove());
+    document.querySelectorAll('[data-count-wrap] sami-button').forEach(b => (b.label = b.label.split(',')[0]));
     toast('Todo marcado como leído');
   });
   $('#menu-shortcuts').addEventListener('samiSelect', () => $('#cmd').show());

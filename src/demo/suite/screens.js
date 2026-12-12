@@ -1,27 +1,25 @@
 /*
   Pantallas sueltas: acceso (11 tipos × 2 estilos), precios, búsqueda, historial,
-  próximamente, mantenimiento y errores. Se muestran dentro de un marco con vista
-  de escritorio o móvil, para verlas tal como las vería alguien fuera del panel.
+  próximamente, mantenimiento y errores. Se muestran dentro de sami-preview-frame
+  (escritorio o móvil), para verlas tal como las vería alguien fuera del panel.
+  Todo se arma con componentes y clases de SAMI: sami-auth-layout, sami-divider,
+  sami-countdown, sami-panel, sami-vstack/hstack, sami-grid-fit…
 */
 import { esc, j, ok, info, fail, header, labeled, $in } from '../kit.js';
 import { PEOPLE } from './data.js';
 
-const LOGO = `<svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--sami-accent)" /><rect x="8" y="16" width="4" height="8" rx="2" fill="#fff" opacity=".55" /><rect x="14" y="11" width="4" height="13" rx="2" fill="#fff" opacity=".8" /><rect x="20" y="7" width="4" height="17" rx="2" fill="#fff" /></svg>`;
+const LOGO = `<svg slot="logo" width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--sami-accent)" /><rect x="8" y="16" width="4" height="8" rx="2" fill="#fff" opacity=".55" /><rect x="14" y="11" width="4" height="13" rx="2" fill="#fff" opacity=".8" /><rect x="20" y="7" width="4" height="17" rx="2" fill="#fff" /></svg>`;
 const mailOk = v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v || '');
 
-/** Marco con barra de navegador y conmutadores de estilo y vista. */
+/** Vista previa con conmutadores de estilo (tarjeta/dividida) y dispositivo. */
 function framed(slug, title, desc, inner, o = {}) {
   return (
     header(title, desc) +
-    `<div class="demo-frame-tools">
+    `<div class="sami-hstack sami-flex-wrap sami-items-end sami-gap-4 sami-my-4">
       ${o.styles ? labeled('Estilo', `<sami-segmented id="sc-style" label="Estilo" value="card"></sami-segmented>`) : ''}
       ${labeled('Vista', `<sami-segmented id="sc-device" label="Vista" value="desktop"></sami-segmented>`)}
-      ${o.tools || ''}
     </div>
-    <div class="demo-frame" id="sc-frame" data-device="desktop">
-      <div class="demo-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span class="demo-frame__url">app.samisuite.example/${esc(slug)}</span></div>
-      <div class="demo-frame__view">${inner}</div>
-    </div>`
+    <sami-preview-frame id="sc-frame" url="app.samisuite.example/${esc(slug)}" label="Vista previa: ${esc(title)}">${inner}</sami-preview-frame>`
   );
 }
 function wireFrame(root) {
@@ -30,50 +28,60 @@ function wireFrame(root) {
     { value: 'desktop', label: 'Escritorio', icon: 'monitor' },
     { value: 'mobile', label: 'Móvil', icon: 'smartphone' },
   ];
-  dev.addEventListener('samiChange', ev => ($in(root, '#sc-frame').dataset.device = ev.detail));
+  dev.addEventListener('samiChange', ev => ($in(root, '#sc-frame').device = ev.detail));
   const st = $in(root, '#sc-style');
   if (st) {
     st.options = [
       { value: 'card', label: 'Tarjeta' },
       { value: 'split', label: 'Dividida' },
     ];
-    st.addEventListener('samiChange', ev => ($in(root, '#sc-auth').className = `demo-authx demo-authx--${ev.detail}`));
+    st.addEventListener('samiChange', ev => ($in(root, '#sc-auth').variant = ev.detail));
   }
 }
 
 /* ================================================================ acceso */
-const aside = `<aside class="demo-authx__aside" aria-hidden="true">
-  <div class="demo-authx__brand">${LOGO}<strong>SAMI Suite</strong></div>
-  <blockquote>«Pasamos de cinco hojas de cálculo a un solo panel. Cerramos el mes en dos días.»<footer>— Valeria Soto, Finanzas en Norte Labs</footer></blockquote>
-  <ul><li><sami-icon name="check" size="16"></sami-icon>Informes en tiempo real</li><li><sami-icon name="check" size="16"></sami-icon>Facturación y pagos</li><li><sami-icon name="check" size="16"></sami-icon>Accesible y en español</li></ul>
-</aside>`;
-const authShell = (head, body, foot = '') => `<div class="demo-authx demo-authx--card" id="sc-auth">${aside}
-  <div class="demo-authx__main"><article class="demo-authx__card">
-    <div class="demo-authx__head">${LOGO}${head}</div>
-    ${body}
-  </article>${foot ? `<p class="demo-authx__foot">${foot}</p>` : ''}</div></div>`;
-const h1 = (t, sub) => `<h1 class="demo-authx__title">${esc(t)}</h1>${sub ? `<p class="demo-authx__sub">${sub}</p>` : ''}`;
-const legal = '<a href="#/terminos">Términos</a> · <a href="#/privacidad">Privacidad</a> · <a href="#/ayuda">Ayuda</a>';
-const btn = (id, label, variant = 'primary', extra = '') => `<sami-button class="demo-authx__btn" id="${id}" variant="${variant}" label="${esc(label)}"${extra}></sami-button>`;
-const or = '<div class="demo-authx__or"><span>o</span></div>';
-const sso = `${btn('sc-google', 'Continuar con Google', 'secondary', ' icon="globe"')}${btn('sc-sso-btn', 'Entrar con SSO de tu empresa', 'secondary', ' icon="key" href="#/pantallas/sso"')}`;
+const aside = `<div slot="aside" class="sami-vstack sami-gap-6">
+  <blockquote class="sami-blockquote"><p>«Pasamos de cinco hojas de cálculo a un solo panel. Cerramos el mes en dos días.»</p><footer>— Valeria Soto, Finanzas en Norte Labs</footer></blockquote>
+  <ul class="sami-list-unstyled sami-vstack sami-gap-2">${['Informes en tiempo real', 'Facturación y pagos', 'Accesible y en español']
+    .map(t => `<li class="sami-hstack sami-gap-2"><sami-icon name="check" size="16"></sami-icon>${t}</li>`)
+    .join('')}</ul>
+</div>`;
+const legal = `<nav slot="footer" aria-label="Enlaces legales" class="sami-hstack sami-gap-4"><a href="#/terminos">Términos</a><a href="#/privacidad">Privacidad</a><a href="#/ayuda">Ayuda</a></nav>`;
+
+/** Pantalla de acceso con sami-auth-layout. */
+const auth = o =>
+  `<sami-auth-layout id="sc-auth" brand="SAMI Suite" heading="${esc(o.heading)}"${o.description ? ` description="${esc(o.description)}"` : ''}${
+    o.icon ? ` icon="${o.icon}" tone="${o.tone || 'accent'}"` : ''
+  }>${o.logo || LOGO}${aside}${o.body}${o.footer === false ? '' : legal}</sami-auth-layout>`;
+
+const btn = (id, label, variant = 'primary', extra = '') => `<sami-button block id="${id}" variant="${variant}" label="${esc(label)}"${extra}></sami-button>`;
+const form = inner => `<form id="sc-form" class="sami-vstack sami-gap-4" novalidate>${inner}</form>`;
+const alt = html => `<p class="sami-text-center">${html}</p>`;
+const or = '<sami-divider label="o" spacing="none"></sami-divider>';
+const sso = `<div class="sami-vstack sami-gap-2">${btn('sc-google', 'Continuar con Google', 'secondary', ' icon="globe"')}${btn(
+  'sc-sso-btn',
+  'Entrar con SSO de tu empresa',
+  'secondary',
+  ' icon="key" href="#/pantallas/sso"',
+)}</div>`;
 
 const AUTH = {
   acceso: {
     title: 'Inicio de sesión',
     desc: 'La entrada habitual: correo y contraseña, recordar sesión, SSO y enlace a registro.',
     html: () =>
-      authShell(
-        h1('Te damos la bienvenida', 'Entra para seguir con tu trabajo.'),
-        `<form id="sc-form" class="demo-stack" novalidate>
-          <sami-text-field id="sc-mail" label="Correo" type="email" autocomplete="email" required></sami-text-field>
+      auth({
+        heading: 'Te damos la bienvenida',
+        description: 'Entra para seguir con tu trabajo.',
+        body:
+          form(`<sami-text-field id="sc-mail" label="Correo" type="email" autocomplete="email" required></sami-text-field>
           <sami-password-field id="sc-pass" label="Contraseña" autocomplete="current-password" show-strength="false" min-length="6" required></sami-password-field>
-          <div class="demo-row demo-authx__row"><sami-checkbox label="Mantener la sesión iniciada" checked></sami-checkbox><a href="#/pantallas/olvido">¿Olvidaste tu contraseña?</a></div>
-          ${btn('sc-submit', 'Entrar')}
-        </form>${or}${sso}
-        <p class="demo-authx__alt">¿No tienes cuenta? <a href="#/pantallas/registro">Crea una gratis</a></p>`,
-        legal,
-      ),
+          <div class="sami-hstack sami-flex-wrap sami-justify-between sami-gap-2"><sami-checkbox label="Mantener la sesión iniciada" checked></sami-checkbox><a href="#/pantallas/olvido">¿Olvidaste tu contraseña?</a></div>
+          ${btn('sc-submit', 'Entrar', 'primary', ' type="submit"')}`) +
+          or +
+          sso +
+          alt('¿No tienes cuenta? <a href="#/pantallas/registro">Crea una gratis</a>'),
+      }),
     init(root) {
       submitOn(root, () => {
         const m = $in(root, '#sc-mail');
@@ -92,19 +100,20 @@ const AUTH = {
     title: 'Registro',
     desc: 'Crear cuenta con nombre, correo, empresa y contraseña con indicador de seguridad.',
     html: () =>
-      authShell(
-        h1('Crea tu cuenta', '14 días gratis. Sin tarjeta.'),
-        `<form id="sc-form" class="demo-stack" novalidate>
-          <div class="demo-form demo-form--two"><sami-text-field id="sc-first" label="Nombre" autocomplete="given-name" required></sami-text-field><sami-text-field id="sc-last" label="Apellido" autocomplete="family-name"></sami-text-field></div>
+      auth({
+        heading: 'Crea tu cuenta',
+        description: '14 días gratis. Sin tarjeta.',
+        body:
+          form(`<div class="sami-grid-fit" style="--sami-min: 150px"><sami-text-field id="sc-first" label="Nombre" autocomplete="given-name" required></sami-text-field><sami-text-field id="sc-last" label="Apellido" autocomplete="family-name"></sami-text-field></div>
           <sami-text-field id="sc-mail" label="Correo de trabajo" type="email" autocomplete="email" required></sami-text-field>
           <sami-text-field id="sc-company" label="Empresa" autocomplete="organization"></sami-text-field>
           <sami-password-field id="sc-pass" label="Contraseña" autocomplete="new-password" required></sami-password-field>
           <sami-checkbox id="sc-terms" label="Acepto los términos y la política de privacidad" required></sami-checkbox>
-          ${btn('sc-submit', 'Crear cuenta')}
-        </form>${or}${btn('sc-google', 'Registrarme con Google', 'secondary', ' icon="globe"')}
-        <p class="demo-authx__alt">¿Ya tienes cuenta? <a href="#/pantallas/acceso">Entra</a></p>`,
-        legal,
-      ),
+          ${btn('sc-submit', 'Crear cuenta', 'primary', ' type="submit"')}`) +
+          or +
+          btn('sc-google', 'Registrarme con Google', 'secondary', ' icon="globe"') +
+          alt('¿Ya tienes cuenta? <a href="#/pantallas/acceso">Entra</a>'),
+      }),
     init(root) {
       submitOn(root, () => {
         const f = $in(root, '#sc-first');
@@ -126,13 +135,14 @@ const AUTH = {
     title: 'Contraseña olvidada',
     desc: 'Pide un enlace para crear otra contraseña. Muestra el estado «enviado».',
     html: () =>
-      authShell(
-        h1('¿Olvidaste tu contraseña?', 'Te enviamos un enlace para crear otra.'),
-        `<form id="sc-form" class="demo-stack" novalidate><sami-text-field id="sc-mail" label="Correo" type="email" autocomplete="email" required></sami-text-field>${btn('sc-submit', 'Enviar enlace')}</form>
-        <div id="sc-sent" hidden><sami-alert tone="success" heading="Revisa tu correo">Si existe una cuenta con ese correo, te llegará un enlace en unos minutos. <a href="#/pantallas/restablecer">Abrir el enlace de ejemplo</a></sami-alert></div>
-        <p class="demo-authx__alt"><a href="#/pantallas/acceso">← Volver a entrar</a></p>`,
-        legal,
-      ),
+      auth({
+        heading: '¿Olvidaste tu contraseña?',
+        description: 'Te enviamos un enlace para crear otra.',
+        body:
+          form(`<sami-text-field id="sc-mail" label="Correo" type="email" autocomplete="email" required></sami-text-field>${btn('sc-submit', 'Enviar enlace', 'primary', ' type="submit"')}`) +
+          `<sami-alert id="sc-sent" hidden tone="success" heading="Revisa tu correo">Si existe una cuenta con ese correo, te llegará un enlace en unos minutos. <a href="#/pantallas/restablecer">Abrir el enlace de ejemplo</a></sami-alert>` +
+          alt('<a href="#/pantallas/acceso">← Volver a entrar</a>'),
+      }),
     init(root) {
       submitOn(root, () => {
         const m = $in(root, '#sc-mail');
@@ -147,11 +157,18 @@ const AUTH = {
     title: 'Nueva contraseña',
     desc: 'Crear la contraseña nueva desde el enlace del correo, con confirmación.',
     html: () =>
-      authShell(
-        h1('Crea una contraseña nueva', 'Para ana.torres@nortelabs.example'),
-        `<form id="sc-form" class="demo-stack" novalidate><sami-password-field id="sc-pass" label="Contraseña nueva" autocomplete="new-password" required></sami-password-field><sami-password-field id="sc-pass2" label="Repite la contraseña" autocomplete="new-password" show-strength="false" required></sami-password-field>${btn('sc-submit', 'Guardar y entrar')}</form>`,
-        legal,
-      ),
+      auth({
+        heading: 'Crea una contraseña nueva',
+        description: 'Para ana.torres@nortelabs.example',
+        body: form(
+          `<sami-password-field id="sc-pass" label="Contraseña nueva" autocomplete="new-password" required></sami-password-field><sami-password-field id="sc-pass2" label="Repite la contraseña" autocomplete="new-password" show-strength="false" required></sami-password-field>${btn(
+            'sc-submit',
+            'Guardar y entrar',
+            'primary',
+            ' type="submit"',
+          )}`,
+        ),
+      }),
     init(root) {
       submitOn(root, () => {
         const a = $in(root, '#sc-pass');
@@ -168,11 +185,15 @@ const AUTH = {
     title: 'Pantalla bloqueada',
     desc: 'Tras un rato sin actividad: se mantiene la sesión y solo pide la contraseña.',
     html: () =>
-      authShell(
-        `<sami-avatar name="Ana Torres" size="64"></sami-avatar>${h1('Hola de nuevo, Ana', 'Bloqueamos la pantalla tras 15 minutos sin actividad.')}`,
-        `<form id="sc-form" class="demo-stack" novalidate><sami-password-field id="sc-pass" label="Contraseña" autocomplete="current-password" show-strength="false" required></sami-password-field>${btn('sc-submit', 'Desbloquear')}</form>
-        <p class="demo-authx__alt">¿No eres Ana? <a href="#/pantallas/acceso">Entra con otra cuenta</a></p>`,
-      ),
+      auth({
+        heading: 'Hola de nuevo, Ana',
+        description: 'Bloqueamos la pantalla tras 15 minutos sin actividad.',
+        logo: '<sami-avatar slot="logo" name="Ana Torres" size="64"></sami-avatar>',
+        footer: false,
+        body:
+          form(`<sami-password-field id="sc-pass" label="Contraseña" autocomplete="current-password" show-strength="false" required></sami-password-field>${btn('sc-submit', 'Desbloquear', 'primary', ' type="submit"')}`) +
+          alt('¿No eres Ana? <a href="#/pantallas/acceso">Entra con otra cuenta</a>'),
+      }),
     init(root) {
       submitOn(root, () => {
         const p = $in(root, '#sc-pass');
@@ -185,12 +206,14 @@ const AUTH = {
     title: 'Verificación en dos pasos',
     desc: 'Código de 6 cifras de la app de autenticación, con alternativa por SMS.',
     html: () =>
-      authShell(
-        h1('Confirma que eres tú', 'Escribe el código de 6 cifras de tu app de autenticación. Prueba con 123456.'),
-        `<form id="sc-form" class="demo-stack" novalidate><sami-otp-input id="sc-otp" label="Código de verificación" length="6"></sami-otp-input><sami-checkbox label="Confiar en este dispositivo 30 días"></sami-checkbox>${btn('sc-submit', 'Verificar')}</form>
-        <p class="demo-authx__alt">¿No tienes el móvil? <a href="#" id="sc-sms">Enviar un SMS</a> · <a href="#" id="sc-codes">Usar un código de respaldo</a></p>`,
-        legal,
-      ),
+      auth({
+        heading: 'Confirma que eres tú',
+        description: 'Escribe el código de 6 cifras de tu app de autenticación. Prueba con 123456.',
+        icon: 'shield',
+        body:
+          form(`<sami-otp-input id="sc-otp" label="Código de verificación" length="6"></sami-otp-input><sami-checkbox label="Confiar en este dispositivo 30 días"></sami-checkbox>${btn('sc-submit', 'Verificar', 'primary', ' type="submit"')}`) +
+          alt('¿No tienes el móvil? <a href="#" id="sc-sms">Enviar un SMS</a> · <a href="#" id="sc-codes">Usar un código de respaldo</a>'),
+      }),
     init(root) {
       const o = $in(root, '#sc-otp');
       const check = () => {
@@ -210,12 +233,14 @@ const AUTH = {
     title: 'Verificar correo',
     desc: 'Después de registrarse: abrir el correo o reenviarlo con cuenta atrás.',
     html: () =>
-      authShell(
-        `<span class="demo-authx__icon"><sami-icon name="mail" size="28"></sami-icon></span>${h1('Revisa tu correo', 'Enviamos un enlace a <strong>ana.torres@nortelabs.example</strong>. Ábrelo para activar tu cuenta.')}`,
-        `<div class="demo-stack">${btn('sc-open', 'Abrir mi correo', 'primary', ' icon="external-link"')}${btn('sc-resend', 'Reenviar el correo', 'secondary')}</div>
-        <p class="demo-authx__alt">¿Correo equivocado? <a href="#/pantallas/registro">Cámbialo</a></p>`,
-        legal,
-      ),
+      auth({
+        heading: 'Revisa tu correo',
+        description: 'Enviamos un enlace a ana.torres@nortelabs.example. Ábrelo para activar tu cuenta.',
+        icon: 'mail',
+        body:
+          `<div class="sami-vstack sami-gap-2">${btn('sc-open', 'Abrir mi correo', 'primary', ' icon="external-link"')}${btn('sc-resend', 'Reenviar el correo', 'secondary')}</div>` +
+          alt('¿Correo equivocado? <a href="#/pantallas/registro">Cámbialo</a>'),
+      }),
     init(root) {
       const b = $in(root, '#sc-resend');
       let left = 0;
@@ -238,13 +263,14 @@ const AUTH = {
     title: 'Enlace mágico',
     desc: 'Entrar sin contraseña: se envía un enlace de un solo uso al correo.',
     html: () =>
-      authShell(
-        h1('Entra sin contraseña', 'Te enviamos un enlace que sirve una vez y caduca en 15 minutos.'),
-        `<form id="sc-form" class="demo-stack" novalidate><sami-text-field id="sc-mail" label="Correo" type="email" autocomplete="email" required></sami-text-field>${btn('sc-submit', 'Enviarme el enlace', 'primary', ' icon="send"')}</form>
-        <div id="sc-sent" hidden><sami-alert tone="success" heading="Enlace enviado">Abre el correo desde este mismo dispositivo.</sami-alert></div>
-        <p class="demo-authx__alt"><a href="#/pantallas/acceso">Prefiero usar contraseña</a></p>`,
-        legal,
-      ),
+      auth({
+        heading: 'Entra sin contraseña',
+        description: 'Te enviamos un enlace que sirve una vez y caduca en 15 minutos.',
+        body:
+          form(`<sami-text-field id="sc-mail" label="Correo" type="email" autocomplete="email" required></sami-text-field>${btn('sc-submit', 'Enviarme el enlace', 'primary', ' type="submit" icon="send"')}`) +
+          `<sami-alert id="sc-sent" hidden tone="success" heading="Enlace enviado">Abre el correo desde este mismo dispositivo.</sami-alert>` +
+          alt('<a href="#/pantallas/acceso">Prefiero usar contraseña</a>'),
+      }),
     init(root) {
       submitOn(root, () => {
         const m = $in(root, '#sc-mail');
@@ -257,12 +283,19 @@ const AUTH = {
     title: 'Inicio de sesión único (SSO)',
     desc: 'Entrar con el proveedor de identidad de la empresa a partir del dominio.',
     html: () =>
-      authShell(
-        h1('Entra con tu empresa', 'Usa la cuenta de trabajo que te dio tu organización.'),
-        `<form id="sc-form" class="demo-stack" novalidate><sami-text-field id="sc-domain" label="Dominio de la empresa" placeholder="nortelabs.example" hint="Lo que va después de la @ en tu correo" required></sami-text-field>${btn('sc-submit', 'Continuar', 'primary', ' icon="key"')}</form>
-        <p class="demo-authx__alt"><a href="#/pantallas/acceso">← Otras formas de entrar</a></p>`,
-        legal,
-      ),
+      auth({
+        heading: 'Entra con tu empresa',
+        description: 'Usa la cuenta de trabajo que te dio tu organización.',
+        body:
+          form(
+            `<sami-text-field id="sc-domain" label="Dominio de la empresa" placeholder="nortelabs.example" hint="Lo que va después de la @ en tu correo" required></sami-text-field>${btn(
+              'sc-submit',
+              'Continuar',
+              'primary',
+              ' type="submit" icon="key"',
+            )}`,
+          ) + alt('<a href="#/pantallas/acceso">← Otras formas de entrar</a>'),
+      }),
     init(root) {
       submitOn(root, () => {
         const d = $in(root, '#sc-domain');
@@ -278,30 +311,33 @@ const AUTH = {
     title: 'Sesión caducada',
     desc: 'Cuando la sesión vence: explica qué pasó y conserva el trabajo sin guardar.',
     html: () =>
-      authShell(
-        `<span class="demo-authx__icon demo-authx__icon--warn"><sami-icon name="clock" size="28"></sami-icon></span>${h1('Tu sesión caducó', 'Por seguridad, cerramos la sesión tras 8 horas. Guardamos un borrador de lo que estabas escribiendo.')}`,
-        `<div class="demo-stack">${btn('sc-again', 'Volver a entrar', 'primary', ' href="#/pantallas/acceso"')}${btn('sc-home', 'Ir a la página principal', 'ghost', ' href="#/panel/general"')}</div>`,
-        legal,
-      ),
+      auth({
+        heading: 'Tu sesión caducó',
+        description: 'Por seguridad, cerramos la sesión tras 8 horas. Guardamos un borrador de lo que estabas escribiendo.',
+        icon: 'clock',
+        tone: 'warning',
+        body: `<div class="sami-vstack sami-gap-2">${btn('sc-again', 'Volver a entrar', 'primary', ' href="#/pantallas/acceso"')}${btn('sc-home', 'Ir a la página principal', 'ghost', ' href="#/panel/general"')}</div>`,
+      }),
     init() {},
   },
   'cuenta-suspendida': {
     title: 'Cuenta suspendida',
     desc: 'Cuando no se puede entrar: motivo, qué hacer y contacto con soporte.',
     html: () =>
-      authShell(
-        `<span class="demo-authx__icon demo-authx__icon--danger"><sami-icon name="lock" size="28"></sami-icon></span>${h1('Tu cuenta está suspendida', 'No puedes entrar por ahora.')}`,
-        `<sami-alert tone="danger" heading="Pago pendiente desde el 2 de diciembre">Actualiza el método de pago o escribe a soporte. Tus datos están a salvo durante 30 días.</sami-alert>
-        <div class="demo-stack demo-mt">${btn('sc-pay', 'Actualizar el pago', 'primary', ' href="#/pagos/tarjetas"')}${btn('sc-help', 'Hablar con soporte', 'secondary', ' icon="life-buoy" href="#/ayuda"')}</div>`,
-        legal,
-      ),
+      auth({
+        heading: 'Tu cuenta está suspendida',
+        description: 'No puedes entrar por ahora.',
+        icon: 'lock',
+        tone: 'danger',
+        body: `<sami-alert tone="danger" heading="Pago pendiente desde el 2 de diciembre">Actualiza el método de pago o escribe a soporte. Tus datos están a salvo durante 30 días.</sami-alert>
+        <div class="sami-vstack sami-gap-2">${btn('sc-pay', 'Actualizar el pago', 'primary', ' href="#/pagos/tarjetas"')}${btn('sc-help', 'Hablar con soporte', 'secondary', ' icon="life-buoy" href="#/ayuda"')}</div>`,
+      }),
     init() {},
   },
 };
 function submitOn(root, fn) {
   const f = $in(root, '#sc-form');
-  const b = $in(root, '#sc-submit');
-  if (b) b.addEventListener('click', fn);
+  // sami-button type="submit" envía el formulario (también con Intro)
   if (f) f.addEventListener('submit', ev => (ev.preventDefault(), fn()));
 }
 const authPage = key => () => {
@@ -315,6 +351,16 @@ const authPage = key => () => {
   };
 };
 
+/* ===================================================== piezas de pantalla */
+/** Pantalla pública: contenedor centrado con relleno. */
+const screen = (inner, size = 'lg') => `<div class="sami-container-${size} sami-py-10 sami-vstack sami-gap-6">${inner}</div>`;
+/** Bloque centrado: icono o cifra, titular, texto y acciones. */
+const centered = inner => `<div class="sami-container-sm sami-py-10 sami-vstack sami-items-center sami-text-center sami-gap-4">${inner}</div>`;
+const statusIcon = (name, tone = 'accent') =>
+  `<span class="sami-d-inline-grid sami-place-items-center sami-rounded-circle sami-bg-${tone}-soft sami-text-${tone === 'accent' ? 'accent' : tone}" style="width: 64px; height: 64px" aria-hidden="true"><sami-icon name="${name}" size="28"></sami-icon></span>`;
+const lead = t => `<p class="sami-lead sami-text-muted">${t}</p>`;
+const row = (inner, cls = '') => `<div class="sami-hstack sami-flex-wrap sami-gap-2 ${cls}">${inner}</div>`;
+
 /* ================================================================ precios */
 const TIERS = [
   { id: 'starter', name: 'Starter', m: 0, y: 0, desc: 'Para empezar a ordenar tu negocio.', feats: ['1 persona', 'Informes básicos', '100 facturas al mes', 'Soporte por correo'] },
@@ -322,28 +368,34 @@ const TIERS = [
   { id: 'business', name: 'Business', m: 79, y: 66, desc: 'Para empresas con varias sedes.', feats: ['Personas ilimitadas', 'Agentes de IA', 'Roles y permisos', 'SSO y auditoría', 'Soporte prioritario'] },
 ];
 function precios() {
-  const card = t => `<article class="demo-tier${t.best ? ' demo-tier--best' : ''}">
-    ${t.best ? '<sami-badge tone="accent">El más elegido</sami-badge>' : ''}
-    <h2 class="demo-tier__name">${t.name}</h2><p class="demo-muted">${t.desc}</p>
-    <p class="demo-tier__price"><strong data-m="${t.m}" data-y="${t.y}">${t.m ? `US$ ${t.m}` : 'Gratis'}</strong>${t.m ? '<span>por persona al mes</span>' : ''}</p>
-    <sami-button class="demo-authx__btn" variant="${t.best ? 'primary' : 'secondary'}" data-plan="${t.name}" label="${t.m ? `Elegir ${t.name}` : 'Empezar gratis'}"></sami-button>
-    <ul>${t.feats.map(f => `<li><sami-icon name="check" size="16"></sami-icon>${f}</li>`).join('')}</ul>
+  const card = t => `<article class="sami-panel sami-vstack sami-gap-4${t.best ? ' sami-panel--selected sami-shadow' : ''}">
+    <div class="sami-hstack sami-justify-between sami-gap-2"><h2 class="sami-heading-4">${t.name}</h2>${t.best ? '<sami-badge tone="accent">El más elegido</sami-badge>' : ''}</div>
+    <p class="sami-text-muted sami-m-0">${t.desc}</p>
+    <p class="sami-m-0 sami-hstack sami-items-baseline sami-gap-2"><span class="sami-display-4" data-m="${t.m}" data-y="${t.y}">${t.m ? `US$ ${t.m}` : 'Gratis'}</span>${
+      t.m ? '<span class="sami-small sami-text-muted">por persona al mes</span>' : ''
+    }</p>
+    <sami-button block variant="${t.best ? 'primary' : 'secondary'}" data-plan="${t.name}" label="${t.m ? `Elegir ${t.name}` : 'Empezar gratis'}"></sami-button>
+    <sami-divider spacing="none"></sami-divider>
+    <ul class="sami-list-unstyled sami-vstack sami-gap-2 sami-small">${t.feats.map(f => `<li class="sami-hstack sami-gap-2"><sami-icon class="sami-text-success" name="check" size="16"></sami-icon>${f}</li>`).join('')}</ul>
   </article>`;
-  const inner = `<div class="demo-scr">
-    <div class="demo-scr__hero"><h1>Precios simples, sin sorpresas</h1><p class="demo-muted">Cambia de plan cuando quieras. Precios sin impuestos.</p>
-    ${labeled('Facturación', '<sami-segmented id="pr-cycle" label="Facturación" value="m"></sami-segmented>')}</div>
-    <div class="demo-tiers">${TIERS.map(card).join('')}</div>
-    <h2 class="sami-section-title demo-mt">Comparar planes</h2>
-    <sami-data-table caption="Comparar planes" searchable="false" page-size="0" density="compact" columns="${j([{ key: 'f', label: 'Función' }, { key: 's', label: 'Starter' }, { key: 'g', label: 'Growth' }, { key: 'b', label: 'Business' }])}" rows="${j([
+  const inner = screen(`<div class="sami-vstack sami-items-center sami-text-center sami-gap-3"><h1 class="sami-display-4">Precios simples, sin sorpresas</h1>${lead('Cambia de plan cuando quieras. Precios sin impuestos.')}
+    <sami-segmented id="pr-cycle" label="Facturación" value="m"></sami-segmented></div>
+    <div class="sami-grid-fit" style="--sami-min: 220px">${TIERS.map(card).join('')}</div>
+    <h2 class="sami-heading-4 sami-mt-4">Comparar planes</h2>
+    <sami-data-table caption="Comparar planes" searchable="false" page-size="0" density="compact" columns="${j([
+      { key: 'f', label: 'Función' },
+      { key: 's', label: 'Starter' },
+      { key: 'g', label: 'Growth' },
+      { key: 'b', label: 'Business' },
+    ])}" rows="${j([
       { id: 1, f: 'Personas', s: '1', g: '10', b: 'Ilimitadas' },
       { id: 2, f: 'Facturas al mes', s: '100', g: 'Ilimitadas', b: 'Ilimitadas' },
       { id: 3, f: 'Agentes de IA', s: '—', g: '—', b: 'Incluidos' },
       { id: 4, f: 'SSO', s: '—', g: '—', b: 'Sí' },
       { id: 5, f: 'Soporte', s: 'Correo', g: 'Chat', b: 'Prioritario' },
     ])}"></sami-data-table>
-    <h2 class="sami-section-title demo-mt">Preguntas frecuentes</h2>
-    <sami-accordion label="Preguntas frecuentes"><sami-accordion-item heading="¿Puedo cambiar de plan?"><p>Sí, cuando quieras. Se prorratea lo que ya pagaste.</p></sami-accordion-item><sami-accordion-item heading="¿Necesito tarjeta para probar?"><p>No. Los 14 días de prueba no piden tarjeta.</p></sami-accordion-item><sami-accordion-item heading="¿Hay descuento para ONG?"><p>Sí, un 50 % en cualquier plan.</p></sami-accordion-item></sami-accordion>
-  </div>`;
+    <h2 class="sami-heading-4 sami-mt-4">Preguntas frecuentes</h2>
+    <sami-accordion label="Preguntas frecuentes"><sami-accordion-item heading="¿Puedo cambiar de plan?"><p>Sí, cuando quieras. Se prorratea lo que ya pagaste.</p></sami-accordion-item><sami-accordion-item heading="¿Necesito tarjeta para probar?"><p>No. Los 14 días de prueba no piden tarjeta.</p></sami-accordion-item><sami-accordion-item heading="¿Hay descuento para ONG?"><p>Sí, un 50 % en cualquier plan.</p></sami-accordion-item></sami-accordion>`);
   return {
     html: framed('precios', 'Planes y precios', 'Página pública de precios: ciclo mensual o anual, tarjetas de planes, comparación y preguntas.', inner),
     init(root) {
@@ -369,13 +421,10 @@ const RESULTS = [
   { kind: 'Artículos', icon: 'newspaper', title: 'Novedades de Norte Labs en 2026', text: 'Todo lo que lanzamos este año…', href: '#/marketing/blog' },
 ];
 function busqueda() {
-  const inner = `<div class="demo-scr">
-    <form id="sr-form" class="demo-row" role="search"><sami-text-field id="sr-q" label="Buscar" hide-label icon="search" value="norte" class="demo-grow"></sami-text-field><sami-button type="submit" variant="primary" label="Buscar"></sami-button></form>
-    <sami-tabs id="sr-tabs" label="Tipo de resultado" value="all" class="demo-mt"></sami-tabs>
-    <div class="demo-search">
-      <aside class="demo-search__filters" aria-label="Filtros"><h2 class="sami-section-title">Filtros</h2><div class="demo-stack"><sami-checkbox label="Solo este año" checked></sami-checkbox><sami-checkbox label="Incluir archivados"></sami-checkbox><sami-select id="sr-sort" label="Ordenar por" value="rel" size="sm"></sami-select></div></aside>
-      <div><p class="demo-muted" id="sr-count" role="status"></p><ul class="demo-results" id="sr-list"></ul></div>
-    </div></div>`;
+  const inner = screen(`<form id="sr-form" class="sami-hstack sami-items-end sami-gap-2" role="search"><sami-text-field id="sr-q" label="Buscar" hide-label icon="search" value="norte" class="sami-flex-grow-1 sami-min-w-0"></sami-text-field><sami-button type="submit" variant="primary" label="Buscar"></sami-button></form>
+    <sami-tabs id="sr-tabs" label="Tipo de resultado" value="all"></sami-tabs>
+    <div class="sami-hstack sami-flex-wrap sami-items-end sami-gap-4" role="group" aria-label="Filtros"><sami-checkbox label="Solo este año" checked></sami-checkbox><sami-checkbox label="Incluir archivados"></sami-checkbox><sami-select id="sr-sort" label="Ordenar por" value="rel" size="sm"></sami-select></div>
+    <div class="sami-vstack sami-gap-2"><p class="sami-text-muted sami-small sami-m-0" id="sr-count" role="status"></p><ul class="sami-list-unstyled sami-divide-y" id="sr-list"></ul></div>`, 'md');
   return {
     html: framed('buscar?q=norte', 'Resultados de búsqueda', 'Buscador global con pestañas por tipo, filtros, resaltado del término y estado sin resultados.', inner),
     init(root) {
@@ -390,11 +439,17 @@ function busqueda() {
         const term = (q.value || '').trim().toLowerCase();
         const tab = tabs.value || 'all';
         const list = RESULTS.filter(r => (tab === 'all' || r.kind === tab) && term && (r.title + r.text).toLowerCase().includes(term));
-        const mark = s => (term ? esc(s).replace(new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'), '<mark>$1</mark>') : esc(s));
+        const mark = s => (term ? esc(s).replace(new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'), '<mark class="sami-mark">$1</mark>') : esc(s));
         $in(root, '#sr-count').textContent = list.length ? `${list.length} resultado${list.length === 1 ? '' : 's'} para «${q.value}»` : '';
         $in(root, '#sr-list').innerHTML = list.length
-          ? list.map(r => `<li><sami-icon name="${r.icon}" size="20"></sami-icon><div><a class="demo-link" href="${r.href}">${mark(r.title)}</a><p>${mark(r.text)}</p><span class="demo-muted">${r.kind}</span></div></li>`).join('')
-          : `<li class="demo-results__empty"><sami-empty-state icon="search" heading="Sin resultados para «${esc(q.value || '')}»" description="Revisa cómo está escrito o prueba con otra palabra."></sami-empty-state></li>`;
+          ? list
+              .map(
+                r => `<li class="sami-hstack sami-items-start sami-gap-3 sami-py-3"><sami-icon class="sami-text-muted sami-mt-1" name="${r.icon}" size="20"></sami-icon><div class="sami-vstack sami-gap-1 sami-min-w-0"><a href="${r.href}" class="sami-fw-semibold">${mark(
+                  r.title,
+                )}</a><p class="sami-m-0 sami-small">${mark(r.text)}</p><span class="sami-text-muted sami-fs-xs">${r.kind}</span></div></li>`,
+              )
+              .join('')
+          : `<li><sami-empty-state icon="search" heading="Sin resultados para «${esc(q.value || '')}»" description="Revisa cómo está escrito o prueba con otra palabra."></sami-empty-state></li>`;
       };
       tabs.items = [
         { value: 'all', label: 'Todo' },
@@ -412,10 +467,9 @@ function busqueda() {
 
 /* ============================================================== historial */
 function historial() {
-  const day = (label, items) => `<section class="demo-histday"><h2 class="sami-section-title">${label}</h2><sami-timeline items="${j(items)}"></sami-timeline></section>`;
-  const inner = `<div class="demo-scr">
-    <div class="demo-row">${labeled('Mostrar', '<sami-segmented id="hs-f" label="Mostrar" value="all"></sami-segmented>')}</div>
-    <div id="hs-feed">${day('Hoy', [
+  const day = (label, items) => `<section class="sami-vstack sami-gap-3"><h2 class="sami-heading-5">${label}</h2><sami-timeline items="${j(items)}"></sami-timeline></section>`;
+  const inner = screen(`<sami-segmented id="hs-f" label="Mostrar" value="all"></sami-segmented>
+    <div id="hs-feed" class="sami-vstack sami-gap-8">${day('Hoy', [
       { title: 'Pagaste la factura FAC-2041', description: 'US$ 4.820 con Visa ···· 4242', icon: 'credit-card', tone: 'success', time: new Date(Date.now() - 3600e3).toISOString(), kind: 'pagos' },
       { title: 'Lucía Paredes comentó en «Cierre de mes»', description: '«Ya están los números de noviembre.»', user: PEOPLE[0], time: new Date(Date.now() - 7200e3).toISOString(), kind: 'equipo' },
       { title: 'Iniciaste sesión desde un dispositivo nuevo', description: 'Chrome en Windows · Lima', icon: 'shield', tone: 'warning', time: new Date(Date.now() - 4 * 3600e3).toISOString(), kind: 'seguridad' },
@@ -423,8 +477,7 @@ function historial() {
       { title: 'Exportaste 1.284 clientes', description: 'CSV · 312 KB', icon: 'download', time: new Date(Date.now() - 26 * 3600e3).toISOString(), kind: 'equipo' },
       { title: 'Cambiaste la contraseña', icon: 'lock', tone: 'info', time: new Date(Date.now() - 30 * 3600e3).toISOString(), kind: 'seguridad' },
       { title: 'Reembolso de US$ 89 aprobado', description: 'Pedido PED-10482', icon: 'refresh', time: new Date(Date.now() - 33 * 3600e3).toISOString(), kind: 'pagos' },
-    ])}</div>
-  </div>`;
+    ])}</div>`, 'md');
   return {
     html: framed('historial', 'Historial de actividad', 'Lo que pasó en tu cuenta, agrupado por día y filtrable por tipo.', inner),
     init(root) {
@@ -444,66 +497,71 @@ function historial() {
 }
 
 /* ========================================================== próximamente */
-function countdown(root, id, target) {
-  const el = $in(root, id);
-  const draw = () => {
-    if (!root.isConnected) return clearInterval(t);
-    let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
-    const d = Math.floor(s / 86400);
-    s -= d * 86400;
-    const h = Math.floor(s / 3600);
-    s -= h * 3600;
-    const m = Math.floor(s / 60);
-    s -= m * 60;
-    el.innerHTML = [
-      [d, 'días'],
-      [h, 'horas'],
-      [m, 'minutos'],
-      [s, 'segundos'],
-    ].map(([v, l]) => `<div><strong>${String(v).padStart(2, '0')}</strong><span>${l}</span></div>`).join('');
-    el.setAttribute('aria-label', `Faltan ${d} días, ${h} horas y ${m} minutos`);
-  };
-  draw();
-  const t = setInterval(draw, 1000);
-}
-const subscribe = `<form id="cs-form" class="demo-row demo-scr__sub" novalidate><sami-text-field id="cs-mail" label="Tu correo" hide-label type="email" placeholder="nombre@empresa.com" class="demo-grow"></sami-text-field><sami-button type="submit" variant="primary" label="Avisarme"></sami-button></form>`;
-const wireSubscribe = root =>
-  $in(root, '#cs-form').addEventListener('submit', ev => {
+const subscribe = `<form id="cs-form" class="sami-hstack sami-items-start sami-gap-2 sami-w-100" style="max-width: 440px" novalidate><sami-text-field id="cs-mail" label="Tu correo" hide-label type="email" placeholder="nombre@empresa.com" class="sami-flex-grow-1 sami-min-w-0"></sami-text-field><sami-button type="submit" variant="primary" label="Avisarme"></sami-button></form>`;
+const wireSubscribe = root => {
+  const send = ev => {
     ev.preventDefault();
     const m = $in(root, '#cs-mail');
     m.error = mailOk(m.value) ? undefined : 'Escribe un correo válido';
     if (!m.error) (ok('¡Listo! Te avisaremos'), (m.value = ''));
-  });
+  };
+  $in(root, '#cs-form').addEventListener('submit', send);
+};
 function proximamente() {
-  const inner = `<div class="demo-scr demo-scr--center"><span class="demo-authx__icon"><sami-icon name="sparkles" size="28"></sami-icon></span><h1>Algo nuevo llega a SAMI Suite</h1><p class="demo-muted">Estamos terminando la app móvil. Déjanos tu correo y te avisamos el día del lanzamiento.</p><div class="demo-countdown" id="cs-count" role="timer"></div>${subscribe}</div>`;
-  return { html: framed('pronto', 'Próximamente (cuenta atrás)', 'Pantalla de espera con cuenta atrás en vivo y suscripción.', inner), init: root => (wireFrame(root), countdown(root, '#cs-count', Date.now() + 12 * 864e5 + 5 * 36e5), wireSubscribe(root)) };
+  const target = Date.now() + 12 * 864e5 + 5 * 36e5;
+  const inner = centered(
+    `${statusIcon('sparkles')}<h1 class="sami-display-4">Algo nuevo llega a SAMI Suite</h1>${lead(
+      'Estamos terminando la app móvil. Déjanos tu correo y te avisamos el día del lanzamiento.',
+    )}<sami-countdown target="${target}" label="Faltan para el lanzamiento" size="lg"></sami-countdown>${subscribe}`,
+  );
+  return { html: framed('pronto', 'Próximamente (cuenta atrás)', 'Pantalla de espera con cuenta atrás en vivo y suscripción.', inner), init: root => (wireFrame(root), wireSubscribe(root)) };
 }
 function lanzamiento() {
-  const inner = `<div class="demo-scr demo-scr--split"><div><sami-badge tone="accent">En construcción</sami-badge><h1>Portal de clientes</h1><p class="demo-muted">Tus clientes podrán ver sus facturas, pagar y abrir tickets sin escribirte.</p>
-    ${prog('Avance del proyecto', 72)}
-    <ul class="demo-checklist"><li class="is-done"><sami-icon name="check-circle" size="16"></sami-icon>Facturas y pagos</li><li class="is-done"><sami-icon name="check-circle" size="16"></sami-icon>Tickets</li><li><sami-icon name="clock" size="16"></sami-icon>Documentos compartidos</li><li><sami-icon name="clock" size="16"></sami-icon>App móvil</li></ul>${subscribe}</div>
-    <div class="demo-scr__art" aria-hidden="true"><sami-icon name="layers" size="64"></sami-icon></div></div>`;
+  const step = (done, t) =>
+    `<li class="sami-hstack sami-gap-2${done ? '' : ' sami-text-muted'}"><sami-icon class="${done ? 'sami-text-success' : ''}" name="${done ? 'check-circle' : 'clock'}" size="16"></sami-icon>${t}${
+      done ? '<span class="sami-visually-hidden">(listo)</span>' : '<span class="sami-visually-hidden">(pendiente)</span>'
+    }</li>`;
+  const inner = screen(`<div class="sami-grid-fit sami-items-center" style="--sami-min: 280px; --sami-gap: var(--sami-space-10)">
+    <div class="sami-vstack sami-items-start sami-gap-4"><sami-badge tone="accent">En construcción</sami-badge><h1 class="sami-display-4">Portal de clientes</h1>${lead(
+      'Tus clientes podrán ver sus facturas, pagar y abrir tickets sin escribirte.',
+    )}
+      <sami-progress class="sami-w-100" label="Avance del proyecto" value="72" max="100" show-value></sami-progress>
+      <ul class="sami-list-unstyled sami-vstack sami-gap-2">${step(true, 'Facturas y pagos')}${step(true, 'Tickets')}${step(false, 'Documentos compartidos')}${step(false, 'App móvil')}</ul>${subscribe}</div>
+    <div class="sami-ratio sami-ratio-1x1 sami-rounded-lg sami-bg-accent-soft sami-text-accent" aria-hidden="true"><div class="sami-d-grid sami-place-items-center"><sami-icon name="layers" size="72"></sami-icon></div></div></div>`);
   return { html: framed('portal', 'Próximamente (avance)', 'Variante con avance del proyecto, lista de lo que ya está y suscripción.', inner), init: root => (wireFrame(root), wireSubscribe(root)) };
 }
-const prog = (label, v) => `<sami-progress label="${label}" value="${v}" max="100" show-value></sami-progress>`;
 
 function mantenimiento() {
-  const inner = `<div class="demo-scr demo-scr--center"><span class="demo-authx__icon demo-authx__icon--warn"><sami-icon name="wrench" size="28"></sami-icon></span><h1>Estamos haciendo mejoras</h1><p class="demo-muted">SAMI Suite vuelve hoy a las 03:00 (hora de Lima). Tus datos están a salvo.</p>${prog('Avance del mantenimiento', 64)}<div class="demo-row demo-row--center demo-mt"><sami-button href="#/sistema/estado" icon="activity" label="Ver estado del servicio"></sami-button><sami-button variant="ghost" href="#/sistema/mantenimientos" label="Calendario de mantenimientos"></sami-button></div></div>`;
+  const inner = centered(
+    `${statusIcon('wrench', 'warning')}<h1 class="sami-display-4">Estamos haciendo mejoras</h1>${lead(
+      'SAMI Suite vuelve hoy a las 03:00 (hora de Lima). Tus datos están a salvo.',
+    )}<sami-progress class="sami-w-100" label="Avance del mantenimiento" value="64" max="100" show-value></sami-progress>${row(
+      '<sami-button href="#/sistema/estado" icon="activity" label="Ver estado del servicio"></sami-button><sami-button variant="ghost" href="#/sistema/mantenimientos" label="Calendario de mantenimientos"></sami-button>',
+      'sami-justify-center',
+    )}`,
+  );
   return { html: framed('mantenimiento', 'Mantenimiento', 'Aviso de parada planificada con hora de vuelta y avance.', inner), init: wireFrame };
 }
 function err404() {
-  const inner = `<div class="demo-scr demo-scr--center"><p class="demo-errcode" aria-hidden="true">404</p><h1>No encontramos esta página</h1><p class="demo-muted">Puede que el enlace esté roto o que la página se haya movido.</p><form id="e4-form" class="demo-row demo-scr__sub" role="search"><sami-text-field id="e4-q" label="Buscar en SAMI Suite" hide-label icon="search" placeholder="Buscar en SAMI Suite" class="demo-grow"></sami-text-field><sami-button type="submit" label="Buscar"></sami-button></form>
-    <ul class="demo-errlinks"><li><a class="demo-link" href="#/panel/general">Panel general</a></li><li><a class="demo-link" href="#/ayuda">Centro de ayuda</a></li><li><a class="demo-link" href="#/tickets">Contactar a soporte</a></li></ul></div>`;
+  const inner = centered(`<p class="sami-display-1 sami-text-accent sami-m-0" aria-hidden="true">404</p><h1 class="sami-heading-2">No encontramos esta página</h1>${lead('Puede que el enlace esté roto o que la página se haya movido.')}
+    <form id="e4-form" class="sami-hstack sami-gap-2 sami-w-100" style="max-width: 440px" role="search"><sami-text-field id="e4-q" label="Buscar en SAMI Suite" hide-label icon="search" placeholder="Buscar en SAMI Suite" class="sami-flex-grow-1 sami-min-w-0"></sami-text-field><sami-button type="submit" label="Buscar"></sami-button></form>
+    <ul class="sami-list-inline sami-justify-center"><li><a href="#/panel/general">Panel general</a></li><li><a href="#/ayuda">Centro de ayuda</a></li><li><a href="#/tickets">Contactar a soporte</a></li></ul>`);
   return {
     html: framed('esta-pagina-no-existe', 'Error 404', 'Página no encontrada: qué pasó, buscador y enlaces útiles.', inner),
     init(root) {
       wireFrame(root);
-      $in(root, '#e4-form').addEventListener('submit', ev => (ev.preventDefault(), (location.hash = '#/pantallas/busqueda')));
+      const go = ev => (ev.preventDefault(), (location.hash = '#/pantallas/busqueda'));
+      $in(root, '#e4-form').addEventListener('submit', go);
     },
   };
 }
 function err500() {
-  const inner = `<div class="demo-scr demo-scr--center"><p class="demo-errcode demo-errcode--danger" aria-hidden="true">500</p><h1>Algo falló de nuestro lado</h1><p class="demo-muted">No es tu culpa. Ya avisamos al equipo técnico. Prueba de nuevo en unos minutos.</p><p class="demo-muted">Código del error: <code>ERR-7F3A-21</code> <sami-copy-button text="ERR-7F3A-21" label="Copiar código" icon-only size="sm" variant="ghost"></sami-copy-button></p><div class="demo-row demo-row--center"><sami-button variant="primary" id="e5-retry" icon="refresh" label="Reintentar"></sami-button><sami-button href="#/sistema/estado" label="Estado del servicio"></sami-button></div></div>`;
+  const inner = centered(`<p class="sami-display-1 sami-text-danger sami-m-0" aria-hidden="true">500</p><h1 class="sami-heading-2">Algo falló de nuestro lado</h1>${lead(
+    'No es tu culpa. Ya avisamos al equipo técnico. Prueba de nuevo en unos minutos.',
+  )}<p class="sami-hstack sami-gap-2 sami-text-muted sami-m-0">Código del error: <code class="sami-code">ERR-7F3A-21</code> <sami-copy-button text="ERR-7F3A-21" label="Copiar código" icon-only size="sm" variant="ghost"></sami-copy-button></p>${row(
+    '<sami-button variant="primary" id="e5-retry" icon="refresh" label="Reintentar"></sami-button><sami-button href="#/sistema/estado" label="Estado del servicio"></sami-button>',
+    'sami-justify-center',
+  )}`);
   return {
     html: framed('error', 'Error 500', 'Error del servidor: disculpa, código para soporte y reintento.', inner),
     init(root) {

@@ -4,7 +4,7 @@
   Las listas se pasan como JSON en atributos. Datos ficticios y deterministas.
 */
 
-import { esc, j, H, NOW, ago, inH, MONTHS, wave, pick, money, num, dateLong, ok, info, fail, COMPANIES, PEOPLE, mail, header, stat, stats, panel, grid, chart, table, drawer, dl, labeled, badge, $in, valueOf } from './kit.js';
+import { esc, j, H, NOW, ago, inH, MONTHS, wave, pick, money, num, dateLong, ok, info, fail, COMPANIES, PEOPLE, mail, header, stat, stats, panel, grid, chart, table, drawer, dl, labeled, badge, $in, valueOf, tone, qr } from './kit.js';
 import { STORE_PAGES } from './store.js';
 import { DEV_PAGES } from './dev.js';
 import { PAYMENT_PAGES } from './payments.js';
@@ -56,7 +56,7 @@ function panelGeneral() {
         panel(
           'Tareas de hoy',
           'Tu lista, ordenada por vencimiento.',
-          `<div class="demo-stack" id="pg-tasks">
+          `<div class="sami-vstack sami-gap-4" id="pg-tasks">
             <sami-progress id="pg-progress" label="Completadas" value="1" max="4" value-text="1 de 4"></sami-progress>
             <sami-checkbox label="Revisar el cierre de noviembre" hint="Vence hoy, 12:00" checked></sami-checkbox>
             <sami-checkbox label="Aprobar el descuento de Andes Software" hint="Vence hoy, 17:00"></sami-checkbox>
@@ -143,7 +143,7 @@ function panelVentas() {
       drawer(
         'pv-new-drawer',
         'Nueva oportunidad',
-        `<div class="demo-stack">
+        `<div class="sami-vstack sami-gap-4">
           <sami-select id="pv-n-account" label="Cuenta" placeholder="Elige una cuenta" options="${j(COMPANIES)}"></sami-select>
           <sami-text-field id="pv-n-value" label="Valor estimado" type="number" hint="En US$, sin impuestos"></sami-text-field>
           <sami-select id="pv-n-stage" label="Etapa" value="Calificación" options="${j(stages.slice(0, 4))}"></sami-select>
@@ -281,7 +281,7 @@ function miDia() {
         panel(
           'Tareas',
           'Marca lo que vayas terminando.',
-          `<div class="demo-stack" id="md-tasks">
+          `<div class="sami-vstack sami-gap-4" id="md-tasks">
             <sami-progress id="md-progress" label="Completadas" value="2" max="5" value-text="2 de 5"></sami-progress>
             <sami-checkbox label="Revisar el cierre de noviembre" checked></sami-checkbox>
             <sami-checkbox label="Enviar la previsión de caja" checked></sami-checkbox>
@@ -331,7 +331,7 @@ function analisisDetalle() {
         'MRR Enterprise',
         'Ingresos recurrentes de las cuentas Enterprise, mes a mes, frente al año anterior.',
         `<sami-button icon="share" id="ad-share">Compartir</sami-button><sami-button icon="download" id="ad-export">Exportar</sami-button>`,
-        `<ul class="demo-counters"><li><strong>68</strong> cuentas</li><li>Actualizado <strong>hace 2 horas</strong></li><li>Creado por <strong>Ana Torres</strong></li></ul>`,
+        `<ul class="sami-list-unstyled sami-hstack sami-flex-wrap sami-col-gap-5 sami-row-gap-1 sami-m-0 sami-text-muted sami-fs-sm"><li><strong class="sami-text-ink sami-tabular-nums">68</strong> cuentas</li><li>Actualizado <strong class="sami-text-ink">hace 2 horas</strong></li><li>Creado por <strong class="sami-text-ink">Ana Torres</strong></li></ul>`,
       ) +
       stats([
         { label: 'MRR actual', value: '61.200 US$', delta: 4.1, trend: values.slice(-6) },
@@ -371,7 +371,7 @@ function analisisDetalle() {
         <div data-tab="schedule">${panel(
           'Envío programado',
           'Recibe este informe por correo.',
-          `<div class="demo-form">
+          `<div class="sami-grid-fit sami-mb-4">
             <sami-switch id="ad-s-on" label="Enviar automáticamente" checked></sami-switch>
             <sami-radio-group id="ad-s-freq" label="Frecuencia" value="weekly" orientation="horizontal" options="${j([
               { value: 'daily', label: 'Diaria' },
@@ -381,7 +381,7 @@ function analisisDetalle() {
             <sami-select id="ad-s-day" label="Día de envío" value="lunes" options="${j(['lunes', 'martes', 'miércoles', 'jueves', 'viernes'])}"></sami-select>
             <sami-chips-input id="ad-s-to" label="Destinatarios" hint="Escribe un correo y pulsa Enter" value="${j(['direccion@nortelabs.example', 'finanzas@nortelabs.example'])}"></sami-chips-input>
           </div>
-          <div class="demo-row demo-row--end"><sami-button variant="primary" id="ad-s-save" label="Guardar programación"></sami-button></div>`,
+          <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-justify-end sami-mt-4"><sami-button variant="primary" id="ad-s-save" label="Guardar programación"></sami-button></div>`,
         )}</div>
       </sami-tabs>`,
     init(root) {
@@ -411,9 +411,9 @@ function analisisConstructor() {
       header('Constructor de informes', 'Crea un informe en cuatro pasos. La vista previa se actualiza mientras eliges.') +
       `<article class="sami-panel">
         <sami-stepper id="ac-stepper" clickable current="0" steps="${j(steps)}"></sami-stepper>
-        <div class="demo-builder">
-          <div class="demo-builder__form">
-            <div data-step="0" class="demo-stack">
+        <div class="sami-grid sami-gap-6 sami-mt-6" id="ac-builder">
+          <div class="sami-g-col-12 sami-g-col-lg-5 sami-min-w-0">
+            <div data-step="0" class="sami-vstack sami-gap-4">
               <sami-select id="ac-source" label="Fuente de datos" value="subs" options="${j([
                 { value: 'subs', label: 'Suscripciones' },
                 { value: 'billing', label: 'Facturación' },
@@ -425,7 +425,7 @@ function analisisConstructor() {
                 { value: '12', label: '12 meses' },
               ])}"></sami-segmented>`)}
             </div>
-            <div data-step="1" class="demo-stack" hidden>
+            <div data-step="1" class="sami-vstack sami-gap-4" hidden>
               <sami-radio-group id="ac-metric" label="Métrica" value="mrr" options="${j([
                 { value: 'mrr', label: 'MRR', hint: 'Ingresos recurrentes al cierre del mes' },
                 { value: 'customers', label: 'Clientes activos' },
@@ -433,24 +433,24 @@ function analisisConstructor() {
               ])}"></sami-radio-group>
               <sami-checkbox id="ac-compare" label="Comparar con el periodo anterior" checked></sami-checkbox>
             </div>
-            <div data-step="2" class="demo-stack" hidden>
+            <div data-step="2" class="sami-vstack sami-gap-4" hidden>
               ${labeled('Tipo de gráfico', `<sami-segmented id="ac-type" label="Tipo de gráfico" value="area" options="${j([
                 { value: 'line', label: 'Línea', icon: 'line-chart' },
                 { value: 'area', label: 'Área', icon: 'area-chart' },
                 { value: 'bar', label: 'Barras', icon: 'bar-chart' },
               ])}"></sami-segmented>`)}
             </div>
-            <div data-step="3" class="demo-stack" hidden>
+            <div data-step="3" class="sami-vstack sami-gap-4" hidden>
               <sami-text-field id="ac-name" label="Nombre del informe" required placeholder="Ej.: MRR por mes"></sami-text-field>
               <sami-textarea id="ac-desc" label="Descripción" hint="Opcional. Ayuda a otros a entender el informe." rows="3"></sami-textarea>
               <sami-switch id="ac-schedule" label="Enviarlo por correo cada lunes"></sami-switch>
             </div>
-            <div class="demo-row demo-builder__nav">
+            <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-justify-between sami-mt-6">
               <sami-button id="ac-back" icon="chevron-left" label="Atrás" disabled></sami-button>
               <sami-button id="ac-next" variant="primary" label="Siguiente"></sami-button>
             </div>
           </div>
-          <div class="demo-builder__preview">
+          <div class="sami-g-col-12 sami-g-col-lg-7 sami-min-w-0">
             <p class="sami-panel__sub">Vista previa</p>
             <sami-chart id="ac-chart" type="area" label="Vista previa" height="260" value-format="currency"></sami-chart>
           </div>
@@ -481,7 +481,7 @@ function analisisConstructor() {
         next.label = step === 3 ? 'Guardar informe' : 'Siguiente';
       };
       // Escucha en el panel de la página (no en root, que se reutiliza entre páginas)
-      $in(root, '.demo-builder').addEventListener('samiChange', preview);
+      $in(root, '#ac-builder').addEventListener('samiChange', preview);
       stepper.addEventListener('samiStepClick', ev => go(ev.detail));
       back.addEventListener('click', () => go(step - 1));
       next.addEventListener('click', () => {
@@ -642,7 +642,7 @@ function uso() {
         panel(
           'Adopción de funciones',
           '% de cuentas que la usaron este mes.',
-          `<div class="demo-stack">
+          `<div class="sami-vstack sami-gap-4">
             <sami-progress label="Informes programados" value="72"></sami-progress>
             <sami-progress label="Paneles compartidos" value="58"></sami-progress>
             <sami-progress label="Alertas de métricas" value="41"></sami-progress>
@@ -735,7 +735,7 @@ function pedidos() {
             ['Artículos', String(o.items)],
             ['Total', money(o.total)],
             ['Fecha', dateLong(o.date)],
-          ]) + `<h3 class="demo-subtitle">Historial</h3><sami-timeline compact items="${j(history)}"></sami-timeline>`;
+          ]) + `<h3 class="sami-heading-6 sami-fs-sm sami-mt-5 sami-mb-3">Historial</h3><sami-timeline compact items="${j(history)}"></sami-timeline>`;
         const adv = $in(root, '#pe-advance');
         adv.hidden = !next[o.state];
         adv.label = nextLabel[o.state] || '';
@@ -813,7 +813,7 @@ function facturas() {
       drawer(
         'fa-new-drawer',
         'Nueva factura',
-        `<div class="demo-stack">
+        `<div class="sami-vstack sami-gap-4">
           <sami-select id="fa-n-customer" label="Cliente" placeholder="Elige un cliente" options="${j(COMPANIES)}"></sami-select>
           <sami-text-field id="fa-n-amount" label="Importe" type="number" hint="En US$, impuestos incluidos"></sami-text-field>
           <sami-date-picker id="fa-n-due" label="Vencimiento"></sami-date-picker>
@@ -969,7 +969,7 @@ function clientes() {
       drawer(
         'cl-new-drawer',
         'Nuevo cliente',
-        `<div class="demo-stack">
+        `<div class="sami-vstack sami-gap-4">
           <sami-text-field id="cl-n-name" label="Empresa" required></sami-text-field>
           <sami-text-field id="cl-n-contact" label="Persona de contacto"></sami-text-field>
           <sami-text-field id="cl-n-mail" label="Correo" type="email" autocomplete="email"></sami-text-field>
@@ -1102,7 +1102,7 @@ function tickets() {
       drawer(
         'tk-new-drawer',
         'Nuevo ticket',
-        `<div class="demo-stack">
+        `<div class="sami-vstack sami-gap-4">
           <sami-select id="tk-n-customer" label="Cliente" placeholder="Elige un cliente" options="${j(COMPANIES)}"></sami-select>
           <sami-text-field id="tk-n-subject" label="Asunto" required></sami-text-field>
           ${labeled('Prioridad', `<sami-segmented id="tk-n-priority" label="Prioridad" value="Media" options="${j(['Baja', 'Media', 'Alta', 'Urgente'].map(p => ({ value: p, label: p })))}"></sami-segmented>`)}
@@ -1130,7 +1130,7 @@ function tickets() {
             ['Estado', badge(current.state, TICKET_TONES[current.state])],
             ['Asignado a', esc(current.agent.name)],
           ]) +
-          `<h3 class="demo-subtitle">Conversación</h3><sami-timeline items="${j(msgs)}"></sami-timeline>
+          `<h3 class="sami-heading-6 sami-fs-sm sami-mt-5 sami-mb-3">Conversación</h3><sami-timeline items="${j(msgs)}"></sami-timeline>
           <sami-textarea id="tk-answer" label="Tu respuesta" rows="3" auto-resize placeholder="Escribe al cliente…"></sami-textarea>`;
         $in(root, '#tk-resolve').hidden = current.state === 'Resuelto';
       };
@@ -1231,7 +1231,7 @@ function aprobaciones() {
             ['Importe', current.amount ? money(current.amount) : '—'],
             ['Recibida', dateLong(current.date)],
           ]) +
-          `<p class="demo-muted">${esc(current.requester.name)} adjuntó la justificación y el visto bueno de su responsable.</p>
+          `<p class="sami-text-muted">${esc(current.requester.name)} adjuntó la justificación y el visto bueno de su responsable.</p>
           <sami-textarea id="ap-comment" label="Comentario" hint="Obligatorio si rechazas" rows="3"></sami-textarea>`;
         d.show();
       });
@@ -1272,25 +1272,25 @@ function ayuda() {
       `<div id="ay-groups">${cats
         .map(
           c =>
-            `<section class="demo-help-group" data-cat="${esc(c)}"><h2 class="sami-section-title">${esc(c)}</h2><sami-accordion bordered>${faqs
+            `<section class="sami-mt-6" data-help-group data-cat="${esc(c)}"><h2 class="sami-section-title sami-mb-3">${esc(c)}</h2><sami-accordion bordered>${faqs
               .filter(f => f[0] === c)
               .map(f => `<sami-accordion-item heading="${esc(f[1])}" data-text="${esc((f[1] + ' ' + f[2]).toLowerCase())}">${esc(f[2])}</sami-accordion-item>`)
               .join('')}</sami-accordion></section>`,
         )
         .join('')}</div>` +
-      `<div id="ay-empty" hidden class="demo-reports-empty"><sami-empty-state icon="search" heading="No encontramos nada" description="Prueba con otras palabras o abre un ticket y te respondemos.">
+      `<div id="ay-empty" hidden class="sami-panel sami-panel--muted"><sami-empty-state icon="search" heading="No encontramos nada" description="Prueba con otras palabras o abre un ticket y te respondemos.">
         <sami-button href="#/tickets" variant="primary" label="Abrir un ticket"></sami-button></sami-empty-state></div>` +
       panel(
         '¿No encuentras lo que buscas?',
         'Nuestro equipo responde en menos de 2 horas en horario laboral.',
-        `<div class="demo-row"><sami-button variant="primary" icon="life-buoy" href="#/tickets" label="Abrir un ticket"></sami-button><sami-button icon="mail" href="#/mensajes" label="Escribir al equipo"></sami-button></div>`,
+        `<div class="sami-hstack sami-flex-wrap sami-row-gap-2"><sami-button variant="primary" icon="life-buoy" href="#/tickets" label="Abrir un ticket"></sami-button><sami-button icon="mail" href="#/mensajes" label="Escribir al equipo"></sami-button></div>`,
       ),
     init(root) {
       const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
       $in(root, '#ay-search').addEventListener('samiInput', ev => {
         const q = norm(ev.detail || '').trim();
         let any = 0;
-        root.querySelectorAll('.demo-help-group').forEach(g => {
+        root.querySelectorAll('[data-help-group]').forEach(g => {
           let visible = 0;
           g.querySelectorAll('sami-accordion-item').forEach(it => {
             const show = !q || norm(it.getAttribute('data-text')).indexOf(q) >= 0;
@@ -1346,7 +1346,7 @@ function equipo() {
       drawer(
         'eq-drawer',
         'Invitar a una persona',
-        `<div class="demo-stack">
+        `<div class="sami-vstack sami-gap-4">
           <sami-text-field id="eq-mail" label="Correo" type="email" required autocomplete="email" placeholder="nombre@nortelabs.example"></sami-text-field>
           <sami-radio-group id="eq-role" label="Rol" value="Editor" options="${j([
             { value: 'Administrador', label: 'Administrador', hint: 'Todo, incluida la facturación y los accesos' },
@@ -1425,7 +1425,7 @@ function ajustes(param) {
         <div data-tab="general">${panel(
           'Empresa',
           'Se muestra en informes y facturas.',
-          `<div class="demo-form">
+          `<div class="sami-grid-fit sami-mb-4">
             <sami-text-field label="Nombre de la empresa" value="Norte Labs S.A.C."></sami-text-field>
             <sami-text-field label="RUC" value="20601234567"></sami-text-field>
             <sami-select label="Zona horaria" value="America/Lima" options="${j([
@@ -1452,7 +1452,7 @@ function ajustes(param) {
         <div data-tab="notificaciones">${panel(
           'Qué te avisamos',
           'Por correo y en la campana de notificaciones.',
-          `<div class="demo-stack">
+          `<div class="sami-vstack sami-gap-4">
             <sami-switch label="Pagos rechazados" hint="En cuanto ocurren" checked></sami-switch>
             <sami-switch label="Tickets urgentes" hint="Cuando un cliente abre uno con prioridad urgente" checked></sami-switch>
             <sami-switch label="Aprobaciones pendientes" hint="Resumen diario a las 9:00" checked></sami-switch>
@@ -1468,7 +1468,7 @@ function ajustes(param) {
         <div data-tab="seguridad">${panel(
           'Acceso',
           'Protege la cuenta de tu empresa.',
-          `<div class="demo-stack">
+          `<div class="sami-vstack sami-gap-4">
             <sami-switch label="Exigir verificación en dos pasos a todo el equipo" hint="3 personas tendrán que activarla en su próximo acceso"></sami-switch>
             <sami-radio-group label="Cerrar la sesión tras" value="8h" orientation="horizontal" options="${j([
               { value: '1h', label: '1 hora' },
@@ -1479,7 +1479,7 @@ function ajustes(param) {
             <sami-alert tone="warning" heading="Sesiones abiertas">Tienes 3 sesiones activas en otros dispositivos.<sami-button slot="actions" size="sm" id="aj-sessions" label="Cerrar las demás sesiones"></sami-button></sami-alert>
           </div>`,
         )}</div>
-        <div data-tab="integraciones"><div class="demo-plans">${integrations
+        <div data-tab="integraciones"><div class="sami-grid-fit" style="--sami-min: 260px">${integrations
           .map(
             ([name, desc, on], i) => `<article class="sami-panel">
               <header class="sami-panel__head"><div><h3 class="sami-panel__title">${esc(name)}</h3><p class="sami-panel__sub">${esc(desc)}</p></div>
@@ -1515,14 +1515,14 @@ function perfil() {
         panel(
           'Ana Torres',
           'Directora de Finanzas · Norte Labs',
-          `<div class="demo-profile"><sami-avatar name="Ana Torres" size="72" status="online"></sami-avatar>
-          <sami-file-upload label="Foto" hint="JPG o PNG, hasta 2 MB" accept="image/*" max-size-mb="2"></sami-file-upload></div>`,
+          `<div class="sami-vstack sami-items-center sami-gap-4"><sami-avatar name="Ana Torres" size="72" status="online"></sami-avatar>
+          <sami-file-upload class="sami-w-100" label="Foto" hint="JPG o PNG, hasta 2 MB" accept="image/*" max-size-mb="2"></sami-file-upload></div>`,
           4,
         ),
         panel(
           'Datos personales',
           '',
-          `<div class="demo-form">
+          `<div class="sami-grid-fit sami-mb-4">
             <sami-text-field id="pr-name" label="Nombre" value="Ana Torres" required autocomplete="name"></sami-text-field>
             <sami-text-field id="pr-mail" label="Correo" type="email" value="ana.torres@nortelabs.example" autocomplete="email"></sami-text-field>
             <sami-text-field label="Cargo" value="Directora de Finanzas"></sami-text-field>
@@ -1557,7 +1557,7 @@ function suscripcion() {
         panel(
           'Plan Growth',
           'Se renueva el 1 de enero de 2027 · 1.240 US$ al mes',
-          `<div class="demo-stack">
+          `<div class="sami-vstack sami-gap-4">
             <sami-progress label="Créditos de análisis" value="6800" max="10000" tone="auto" value-text="6.800 de 10.000"></sami-progress>
             <sami-progress label="Usuarios" value="18" max="25" tone="auto" value-text="18 de 25"></sami-progress>
             <sami-progress label="Informes programados" value="17" max="20" tone="auto" value-text="17 de 20"></sami-progress>
@@ -1566,14 +1566,14 @@ function suscripcion() {
         ),
         panel('Método de pago', 'Tarjeta terminada en 4821 · vence 08/28', `<sami-button icon="credit-card" id="su-card" label="Cambiar tarjeta"></sami-button>`, 4),
       ) +
-      `<h2 class="sami-section-title">Planes</h2><div class="demo-plans">${plans
+      `<h2 class="sami-section-title">Planes</h2><div class="sami-grid-fit sami-mt-3" style="--sami-min: 260px">${plans
         .map(
-          p => `<article class="sami-panel demo-plan${p.id === 'growth' ? ' is-current' : ''}">
+          p => `<article class="sami-panel sami-d-flex sami-flex-column${p.id === 'growth' ? ' sami-panel--selected' : ''}">
             <header class="sami-panel__head"><div><h3 class="sami-panel__title">${p.name}</h3><p class="sami-panel__sub">${esc(p.desc)}</p></div>${
             p.id === 'growth' ? badge('Tu plan', 'accent') : ''
           }</header>
-            <p class="demo-plan__price">${p.price ? `${num(p.price)} US$ <span>/ mes</span>` : 'A medida'}</p>
-            <ul class="demo-plan__list">${p.features.map(f => `<li><sami-icon name="check" size="14"></sami-icon>${esc(f)}</li>`).join('')}</ul>
+            <p class="sami-mt-0 sami-mb-3 sami-fs-2xl sami-fw-semibold sami-tabular-nums">${p.price ? `${num(p.price)} US$ <span class="sami-fs-sm sami-fw-normal sami-text-muted">/ mes</span>` : 'A medida'}</p>
+            <ul class="sami-list-unstyled sami-vstack sami-gap-1 sami-flex-grow-1 sami-mt-0 sami-mb-4 sami-text-ink-2">${p.features.map(f => `<li class="sami-hstack sami-gap-2"><sami-icon class="sami-text-success" name="check" size="14"></sami-icon>${esc(f)}</li>`).join('')}</ul>
             ${
               p.id === 'growth'
                 ? `<sami-button disabled label="Plan actual"></sami-button>`
@@ -1666,12 +1666,12 @@ function mensajes(param) {
   return {
     html:
       header('Mensajes', 'Conversaciones con tu equipo.') +
-      `<div class="demo-split">
-        <article class="sami-panel demo-split__list" aria-label="Conversaciones">
-          <div class="demo-row demo-split__head"><h2 class="sami-panel__title">Bandeja</h2><sami-button size="sm" variant="ghost" id="ms-read" label="Marcar todo como leído"></sami-button></div>
+      `<div class="sami-grid sami-items-start">
+        <article class="sami-g-col-12 sami-g-col-lg-4 sami-panel sami-min-w-0" aria-label="Conversaciones">
+          <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-justify-between sami-mb-2"><h2 class="sami-panel__title">Bandeja</h2><sami-button size="sm" variant="ghost" id="ms-read" label="Marcar todo como leído"></sami-button></div>
           <div id="ms-list"></div>
         </article>
-        <article class="sami-panel demo-split__pane" id="ms-pane"></article>
+        <div class="sami-g-col-12 sami-g-col-lg-8 sami-min-w-0" id="ms-pane"></div>
       </div>`,
     init(root) {
       const list = $in(root, '#ms-list');
@@ -1689,7 +1689,7 @@ function mensajes(param) {
         list.innerHTML = CONVERSATIONS.map(
           c =>
             `<sami-menu-item value="${c.id}"${c.unread ? ' unread' : ''} description="${esc(c.preview)}" meta="${esc(relative(c.time))}" class="${
-              c.id === active.id ? 'is-current' : ''
+              c.id === active.id ? 'sami-bg-surface-2 sami-rounded-md' : ''
             }"><sami-avatar slot="start" name="${esc(c.name)}" size="32" decorative></sami-avatar>${esc(c.name)}</sami-menu-item>`,
         ).join('');
       };
@@ -1746,20 +1746,18 @@ function notificaciones() {
         { value: 'all', label: 'Todas' },
         { value: 'unread', label: 'No leídas', badge: 3 },
       ])}"></sami-tabs>
-      <article class="sami-panel"><div id="nt-list" class="demo-pop-list"></div></article>`,
+      <article class="sami-panel"><div id="nt-list" class="sami-p-1"></div></article>`,
     init(root) {
       let filter = 'all';
       const list = $in(root, '#nt-list');
-      const tones = { success: 'is-success', danger: 'is-danger', accent: 'is-accent' };
+      const iconCls = t => `sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle ${tone(t)}`;
       const render = () => {
         const shown = items.filter(i => filter === 'all' || i.unread);
         list.innerHTML = shown.length
           ? shown
               .map(
                 i =>
-                  `<sami-menu-item href="${i.href}"${i.unread ? ' unread' : ''} description="${esc(i.description)}" meta="${esc(dateLong(i.time))}"><span slot="start" class="demo-notif-icon ${
-                    tones[i.tone] || ''
-                  }"><sami-icon name="${i.icon}" size="15"></sami-icon></span>${esc(i.title)}</sami-menu-item>`,
+                  `<sami-menu-item href="${i.href}"${i.unread ? ' unread' : ''} description="${esc(i.description)}" meta="${esc(dateLong(i.time))}"><span slot="start" class="${iconCls(i.tone)}" style="inline-size: 32px; block-size: 32px; flex: none"><sami-icon name="${i.icon}" size="15"></sami-icon></span>${esc(i.title)}</sami-menu-item>`,
               )
               .join('')
           : `<sami-empty-state icon="bell" heading="Estás al día" description="No tienes notificaciones sin leer."></sami-empty-state>`;
@@ -1799,7 +1797,7 @@ function legal(kind) {
   return {
     html:
       header(privacy ? 'Política de privacidad' : 'Términos del servicio', `Última actualización: ${updated}.`, `<sami-button icon="download" id="lg-pdf" label="Descargar PDF"></sami-button>`) +
-      `<article class="sami-panel demo-prose">
+      `<article class="sami-panel sami-prose">
         <sami-alert tone="neutral" icon="info">Texto de ejemplo para la demo. No es un documento legal.</sami-alert>
         ${sections.map(([h, p]) => `<h2>${esc(h)}</h2><p>${esc(p)}</p>`).join('')}
         <p>¿Dudas? Escríbenos desde el <a href="#/ayuda">centro de ayuda</a>${privacy ? '' : ' o revisa la <a href="#/privacidad">política de privacidad</a>'}.</p>
@@ -1812,22 +1810,16 @@ function legal(kind) {
 
 function acceso() {
   return {
-    html: `<div class="demo-auth">
-      <article class="sami-panel">
-        <div class="demo-auth__brand">
-          <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2f6bea" /><rect x="8" y="16" width="4" height="8" rx="2" fill="#fff" opacity=".55" /><rect x="14" y="11" width="4" height="13" rx="2" fill="#fff" opacity=".8" /><rect x="20" y="7" width="4" height="17" rx="2" fill="#fff" /></svg>
-          <h1 class="demo-auth__title">Cerraste sesión</h1>
-          <p class="sami-panel__sub">Vuelve a entrar para seguir en SAMI Suite.</p>
-        </div>
-        <form id="ac-form" class="demo-stack" novalidate>
-          <sami-text-field id="ac-mail" label="Correo" type="email" autocomplete="email" value="ana.torres@nortelabs.example" required></sami-text-field>
-          <sami-text-field id="ac-pass" label="Contraseña" type="password" autocomplete="current-password" required></sami-text-field>
-          <div class="demo-row demo-auth__row"><sami-checkbox label="Mantener la sesión iniciada" checked></sami-checkbox><a href="#/acceso" id="ac-forgot">¿Olvidaste tu contraseña?</a></div>
-          <sami-button variant="primary" class="demo-auth__submit" id="ac-submit" label="Entrar"></sami-button>
-        </form>
-      </article>
-      <p class="demo-auth__foot"><a href="#/terminos">Términos</a> · <a href="#/privacidad">Privacidad</a></p>
-    </div>`,
+    html: `<sami-auth-layout brand="SAMI Suite" heading="Cerraste sesión" description="Vuelve a entrar para seguir en SAMI Suite." style="--sami-auth-min-height: 72vh">
+      <svg slot="logo" width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--sami-accent)" /><rect x="8" y="16" width="4" height="8" rx="2" fill="#fff" opacity=".55" /><rect x="14" y="11" width="4" height="13" rx="2" fill="#fff" opacity=".8" /><rect x="20" y="7" width="4" height="17" rx="2" fill="#fff" /></svg>
+      <form id="ac-form" class="sami-vstack sami-gap-4" novalidate>
+        <sami-text-field id="ac-mail" label="Correo" type="email" autocomplete="email" value="ana.torres@nortelabs.example" required></sami-text-field>
+        <sami-password-field id="ac-pass" label="Contraseña" autocomplete="current-password" show-strength="false" rules="[]" required></sami-password-field>
+        <div class="sami-hstack sami-flex-wrap sami-justify-between sami-row-gap-2 sami-fs-sm"><sami-checkbox label="Mantener la sesión iniciada" checked></sami-checkbox><a href="#/acceso" id="ac-forgot">¿Olvidaste tu contraseña?</a></div>
+        <sami-button block type="submit" variant="primary" id="ac-submit" label="Entrar"></sami-button>
+      </form>
+      <nav slot="footer" class="sami-hstack sami-justify-center sami-gap-2 sami-fs-xs sami-text-muted" aria-label="Legal"><a href="#/terminos">Términos</a><span aria-hidden="true">·</span><a href="#/privacidad">Privacidad</a></nav>
+    </sami-auth-layout>`,
     init(root) {
       const submit = () => {
         const m = $in(root, '#ac-mail');
@@ -1838,7 +1830,6 @@ function acceso() {
         ok('Bienvenida de nuevo, Ana');
         location.hash = '#/panel/general';
       };
-      $in(root, '#ac-submit').addEventListener('click', submit);
       $in(root, '#ac-form').addEventListener('submit', ev => {
         ev.preventDefault();
         submit();
@@ -1884,14 +1875,14 @@ function pipeline() {
         'Arrastra las oportunidades entre etapas. Con teclado: asa de la tarjeta, Espacio y flechas.',
         `<sami-button variant="primary" icon="plus" id="pl-new" label="Nueva oportunidad"></sami-button>`,
       ) +
-      `<div class="demo-toolbar"><sami-chip-group id="pl-owner" label="Responsable" show-label size="sm"></sami-chip-group><sami-avatar-group id="pl-team" label="Equipo comercial" max="5" size="28"></sami-avatar-group></div>
+      `<div class="sami-hstack sami-flex-wrap sami-justify-between sami-gap-3"><sami-chip-group id="pl-owner" label="Responsable" show-label size="sm"></sami-chip-group><sami-avatar-group id="pl-team" label="Equipo comercial" max="5" size="28"></sami-avatar-group></div>
       <div id="pl-stats"></div>
       <sami-kanban id="pl-board" label="Oportunidades por etapa" addable></sami-kanban>` +
       drawer('pl-detail', 'Oportunidad', '', `<sami-button slot="footer" variant="danger-ghost" id="pl-lost" label="Marcar perdida" data-align="start"></sami-button><sami-button slot="footer" variant="primary" id="pl-advance" label="Avanzar etapa"></sami-button>`) +
       drawer(
         'pl-create',
         'Nueva oportunidad',
-        `<div class="demo-form">
+        `<div class="sami-grid-fit sami-mb-4">
           <sami-combobox id="pl-account" label="Cuenta" required placeholder="Busca o elige una cuenta" options="${j(COMPANIES.map(c => ({ value: c, label: c })))}"></sami-combobox>
           <sami-text-field id="pl-amount" label="Importe estimado (USD)" type="number" min="0" required></sami-text-field>
           <sami-select id="pl-stage" label="Etapa" value="lead" options="${j(STAGES.map(st => ({ value: st.id, label: st.title })))}"></sami-select>
@@ -1952,7 +1943,7 @@ function pipeline() {
             ['Importe', money(current.value)],
             ['Cierre previsto', current.due ? dateLong(current.due + 'T12:00:00') : '—'],
             ['Responsables', `<sami-avatar-group max="4" size="28" items="${j((current.assignees || []).map(n => ({ name: n })))}"></sami-avatar-group>`],
-          ]) + (current.description ? `<p class="demo-muted">${esc(current.description)}</p>` : '');
+          ]) + (current.description ? `<p class="sami-text-muted">${esc(current.description)}</p>` : '');
         $in(root, '#pl-advance').disabled = current.column === 'won';
         det.show();
       });
@@ -2157,17 +2148,24 @@ function sedes() {
         panel(
           'Ruta de hoy',
           'Reparto 07 · trazado aproximado; el último tramo es el previsto.',
-          `<sami-map id="sd-route" label="Ruta de reparto de hoy" height="380px" fit-markers map-style="muted"></sami-map><div class="demo-subtitle">Paradas</div><sami-timeline id="sd-stops" compact></sami-timeline>`,
+          `<sami-map id="sd-route" label="Ruta de reparto de hoy" height="380px" fit-markers map-style="muted"></sami-map><div class="sami-heading-6 sami-fs-sm sami-mt-5 sami-mb-3">Paradas</div><sami-timeline id="sd-stops" compact></sami-timeline>`,
           6,
         ),
         panel(
           'Zonas de cobertura',
           'Pulsa una zona para ver su superficie.',
           `<sami-map id="sd-zones" label="Zonas de cobertura" height="380px" fit-markers map-style="gray"></sami-map>
-          <ul class="demo-legend" aria-label="Leyenda">
-            <li><span class="demo-legend__sw demo-legend__sw--success"></span>Entrega el mismo día</li>
-            <li><span class="demo-legend__sw demo-legend__sw--warning"></span>Entrega en 24 h</li>
-            <li><span class="demo-legend__sw demo-legend__sw--accent demo-legend__sw--ring"></span>Radio de 2,5 km de la tienda</li>
+          <ul class="sami-list-unstyled sami-hstack sami-flex-wrap sami-col-gap-4 sami-row-gap-2 sami-mt-3 sami-mb-0 sami-fs-sm sami-text-ink-2" aria-label="Leyenda">
+            ${[
+              ['success-solid', 'Entrega el mismo día', 'sami-rounded-xs'],
+              ['warning-solid', 'Entrega en 24 h', 'sami-rounded-xs'],
+              ['accent', 'Radio de 2,5 km de la tienda', 'sami-rounded-circle'],
+            ]
+              .map(
+                ([c, t, r]) =>
+                  `<li class="sami-hstack sami-gap-2"><span class="${r}" style="inline-size: 14px; block-size: 14px; border: 2px solid var(--sami-${c}); background: color-mix(in oklab, var(--sami-${c}) 22%, transparent)"></span>${t}</li>`,
+              )
+              .join('')}
           </ul>`,
           6,
         ),
@@ -2175,15 +2173,15 @@ function sedes() {
       drawer(
         'sd-new',
         'Nueva sede',
-        `<div class="demo-form demo-form--one">
+        `<div class="sami-vstack sami-gap-4">
           <sami-text-field id="sd-name" label="Nombre" required placeholder="Por ejemplo: Oficina Miraflores"></sami-text-field>
           <sami-text-field id="sd-addr" label="Dirección" placeholder="Calle, número y distrito"></sami-text-field>
           <div>
-            <span class="demo-label" id="sd-pick-label">Ubicación</span>
+            <span class="sami-d-block sami-mb-2 sami-small sami-fw-medium" id="sd-pick-label">Ubicación</span>
             <sami-map id="sd-pick" label="Elige la ubicación de la sede" height="260px" center="-12.1211,-77.0297" zoom="13" pin-mode map-style="muted"></sami-map>
-            <p class="demo-muted sami-small" id="sd-pick-help" style="margin: 6px 0 0">Pulsa en el mapa para poner el pin; arrástralo para ajustarlo.</p>
+            <p class="sami-text-muted sami-small" id="sd-pick-help" style="margin: 6px 0 0">Pulsa en el mapa para poner el pin; arrástralo para ajustarlo.</p>
           </div>
-          <div class="demo-form-row">
+          <div class="sami-grid-fit">
             <sami-text-field id="sd-lat" label="Latitud" readonly placeholder="—"></sami-text-field>
             <sami-text-field id="sd-lng" label="Longitud" readonly placeholder="—"></sami-text-field>
           </div>
@@ -2351,39 +2349,39 @@ function conocimiento(param) {
         'Guías para clientes y para el equipo de soporte. Edítalas sin salir de la página.',
         `<sami-button icon="plus" id="kb-new" label="Nuevo artículo"></sami-button>`,
       ) +
-      `<div class="demo-split">
-        <article class="sami-panel">
+      `<div class="sami-grid sami-items-start">
+        <article class="sami-g-col-12 sami-g-col-lg-4 sami-g-col-xl-3 sami-panel sami-min-w-0">
           <sami-tree id="kb-tree" label="Artículos" filterable filter-placeholder="Filtrar artículos" guides></sami-tree>
         </article>
-        <article class="sami-panel" id="kb-article">
-          <header class="demo-kb__head">
+        <article class="sami-g-col-12 sami-g-col-lg-8 sami-g-col-xl-9 sami-panel sami-min-w-0" id="kb-article">
+          <header class="sami-hstack sami-flex-wrap sami-items-start sami-justify-between sami-gap-3 sami-pb-4 sami-mb-4 sami-border-bottom">
             <div>
-              <p class="sami-eyebrow" id="kb-cat"></p>
-              <h2 class="demo-kb__title" id="kb-title" tabindex="-1"></h2>
-              <p class="demo-muted sami-small" id="kb-meta"></p>
-              <div class="demo-row" id="kb-tags"></div>
+              <p class="sami-eyebrow sami-mt-0 sami-mb-1" id="kb-cat"></p>
+              <h2 class="sami-heading-4 sami-mt-0 sami-mb-1" id="kb-title" tabindex="-1"></h2>
+              <p class="sami-text-muted sami-small" id="kb-meta"></p>
+              <div class="sami-hstack sami-flex-wrap sami-row-gap-2" id="kb-tags"></div>
             </div>
-            <div class="demo-row">
+            <div class="sami-hstack sami-flex-wrap sami-row-gap-2">
               <sami-copy-button id="kb-link" size="sm" label="Copiar enlace" copied-label="Enlace copiado"></sami-copy-button>
               <sami-toggle-button id="kb-edit" size="sm" icon="pencil" label="Editar" label-pressed="Editando"></sami-toggle-button>
             </div>
           </header>
-          <div class="demo-kb">
-            <div>
-              <div class="demo-prose" id="kb-body"></div>
+          <div class="sami-grid sami-gap-6 sami-items-start">
+            <div class="sami-g-col-12 sami-g-col-xl-9 sami-min-w-0">
+              <div class="sami-prose" id="kb-body"></div>
               <div id="kb-editor-wrap" hidden>
                 <sami-rich-text id="kb-editor" label="Contenido del artículo" hide-label rows="14" word-count></sami-rich-text>
-                <div class="demo-row demo-row--end">
+                <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-justify-end sami-mt-4">
                   <sami-button variant="secondary" id="kb-discard" label="Descartar"></sami-button>
                   <sami-button variant="primary" id="kb-publish" icon="check" label="Publicar cambios"></sami-button>
                 </div>
               </div>
             </div>
-            <aside class="demo-kb__toc">
-              <sami-scrollspy id="kb-toc" target="#kb-body" headings="h2[id]" label="En este artículo"></sami-scrollspy>
+            <aside class="sami-d-none sami-d-xl-block sami-g-col-xl-3 sami-sticky-top" style="top: var(--sami-space-4)">
+              <div id="kb-toc-wrap"><sami-scrollspy id="kb-toc" target="#kb-body" headings="h2[id]" label="En este artículo"></sami-scrollspy></div>
             </aside>
           </div>
-          <footer class="demo-kb__foot">
+          <footer class="sami-vstack sami-gap-4 sami-mt-6 sami-pt-4 sami-border-top">
             <sami-rating id="kb-rate" label="¿Te resultó útil este artículo?" clearable labels='["No me sirvió","Poco útil","Útil","Muy útil","Me resolvió todo"]'></sami-rating>
             <sami-collapse label="Historial de cambios" label-open="Ocultar historial">
               <sami-timeline id="kb-history" compact></sami-timeline>
@@ -2403,7 +2401,7 @@ function conocimiento(param) {
         edit.pressed = on;
         $in(root, '#kb-editor-wrap').hidden = !on;
         body.hidden = on;
-        $in(root, '.demo-kb__toc').hidden = on;
+        $in(root, '#kb-toc-wrap').hidden = on;
         if (on) editor.value = ARTICLES[current].html;
       };
       const load = (id, focus) => {
@@ -2487,26 +2485,26 @@ function medios() {
         `<sami-button-group label="Descargar todo"><sami-button icon="download" id="md-zip" label="ZIP"></sami-button><sami-button id="md-pdf" label="PDF"></sami-button></sami-button-group><sami-button variant="primary" icon="upload" id="md-up" label="Subir imágenes"></sami-button>`,
       ) +
       `<sami-carousel label="Campañas destacadas" per-view="3" per-view-mobile="1" peek="48" show-dots>${IMGS.slice(0, 5)
-        .map(([f, , cap]) => `<figure class="demo-slide"><img src="demo/img/${f}.svg" alt="" /><figcaption><strong>${esc(cap)}</strong><span>Campaña de diciembre</span></figcaption></figure>`)
+        .map(([f, , cap]) => `<figure class="sami-panel sami-panel--flush sami-m-0"><img class="sami-panel__media" src="demo/img/${f}.svg" alt="" /><figcaption class="sami-vstack sami-gap-0 sami-px-4 sami-py-3 sami-fs-sm sami-text-muted"><strong class="sami-text-ink">${esc(cap)}</strong><span>Campaña de diciembre</span></figcaption></figure>`)
         .join('')}</sami-carousel>` +
-      `<div class="demo-toolbar">
-        <div class="demo-row">
+      `<div class="sami-hstack sami-flex-wrap sami-justify-between sami-gap-3">
+        <div class="sami-hstack sami-flex-wrap sami-row-gap-2">
           <sami-text-field id="md-q" label="Buscar imágenes" hide-label icon="search" placeholder="Buscar por nombre" size="sm"></sami-text-field>
           <sami-segmented id="md-cat" size="sm" label="Categoría"></sami-segmented>
         </div>
         <sami-toggle-button id="md-captions" size="sm" icon="eye" icon-pressed="eye-off" label="Mostrar pies de foto" label-pressed="Ocultar pies de foto" pressed></sami-toggle-button>
       </div>` +
-      `<article class="sami-panel"><div id="md-loading" hidden><div class="demo-skel">${'<sami-skeleton height="120px" radius="12px"></sami-skeleton>'.repeat(4)}</div></div>
+      `<article class="sami-panel"><div id="md-loading" hidden><div class="sami-grid sami-grid-cols-2 sami-grid-cols-md-4 sami-gap-3">${'<sami-skeleton height="120px" radius="12px"></sami-skeleton>'.repeat(4)}</div></div>
         <div id="md-lb-wrap"><sami-lightbox id="md-lb" label="Imágenes de la biblioteca" columns="4" ratio="landscape" captions></sami-lightbox></div>
         <div id="md-empty" hidden><sami-empty-state icon="image" heading="No hay imágenes" description="Prueba con otra búsqueda o categoría."></sami-empty-state></div>
-        <div class="demo-row demo-row--end" id="md-pages-wrap"><sami-pagination id="md-pages" page-size="8" show-range></sami-pagination></div>
+        <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-justify-end sami-mt-4" id="md-pages-wrap"><sami-pagination id="md-pages" page-size="8" show-range></sami-pagination></div>
       </article>` +
       grid(
         panel(
           'Colores de marca',
           'Elige un color para ver su contraste; copia el código para usarlo.',
           `<sami-color-picker id="md-color" label="Color de marca" show-input show-contrast></sami-color-picker>
-          <ul class="demo-swatches" id="md-swatches"></ul>`,
+          <ul class="sami-list-unstyled sami-vstack sami-gap-2 sami-mt-4 sami-mb-0" id="md-swatches"></ul>`,
           6,
         ),
         panel('Subir imágenes', 'PNG, JPG o SVG de hasta 5 MB.', `<sami-file-upload id="md-file" label="Imágenes" hide-label accept="image/*" multiple max-size-mb="5"></sami-file-upload>`, 6),
@@ -2553,7 +2551,7 @@ function medios() {
       color.value = brand[0].value;
       $in(root, '#md-swatches').innerHTML = brand
         .map(
-          b => `<li><span class="demo-swatch" style="background:${b.value}"></span><span><strong>${esc(b.label)}</strong><code>${b.value}</code></span>
+          b => `<li class="sami-hstack sami-gap-3 sami-fs-sm"><span class="sami-rounded-sm sami-border" style="inline-size: 28px; block-size: 28px; flex: none; background: ${b.value}"></span><span class="sami-vstack sami-gap-0 sami-flex-grow-1"><strong>${esc(b.label)}</strong><code class="sami-text-muted sami-fs-xs">${b.value}</code></span>
             <sami-copy-button size="sm" variant="ghost" icon-only text="${b.value}" label="Copiar ${esc(b.label)}"></sami-copy-button></li>`,
         )
         .join('');
@@ -2575,9 +2573,9 @@ function seguridad() {
     { id: 's3', label: 'Firefox en macOS', description: 'Arequipa, Perú', meta: 'Hace 3 días', icon: 'layout-dashboard' },
     { id: 's4', label: 'App de escritorio', description: 'Cusco, Perú', meta: 'Hace 2 semanas', icon: 'package' },
   ];
-  const row = s => `<li class="demo-session" data-id="${s.id}">
-      <span class="demo-session__icon"><sami-icon name="${s.icon}" size="18"></sami-icon></span>
-      <span class="demo-session__text"><strong>${esc(s.label)}</strong><span>${esc(s.description)} · ${esc(s.meta)}</span></span>
+  const row = s => `<li class="sami-hstack sami-gap-3 sami-py-3" data-id="${s.id}">
+      <span class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-md sami-bg-surface-2 sami-text-ink-2" style="inline-size: 36px; block-size: 36px; flex: none"><sami-icon name="${s.icon}" size="18"></sami-icon></span>
+      <span class="sami-vstack sami-gap-0 sami-flex-grow-1 sami-min-w-0 sami-fs-sm"><strong>${esc(s.label)}</strong><span class="sami-text-muted">${esc(s.description)} · ${esc(s.meta)}</span></span>
       ${s.current ? '<sami-badge tone="success" dot>Esta sesión</sami-badge>' : `<sami-tooltip text="Cerrar esta sesión" placement="left"><sami-close-button size="sm" label="Cerrar la sesión de ${esc(s.label)}" data-close="${s.id}"></sami-close-button></sami-tooltip>`}
     </li>`;
   return {
@@ -2587,21 +2585,21 @@ function seguridad() {
         panel(
           'Cambiar la contraseña',
           'Usa una frase larga que no uses en otros sitios.',
-          `<form class="demo-form demo-form--one" id="se-pass" novalidate>
+          `<form class="sami-vstack sami-gap-4" id="se-pass" novalidate>
             <sami-password-field id="se-old" label="Contraseña actual" autocomplete="current-password" required></sami-password-field>
             <sami-password-field id="se-new" label="Contraseña nueva" show-strength min-length="10" required></sami-password-field>
             <sami-password-field id="se-rep" label="Repite la contraseña nueva" show-strength="false" rules="[]" required></sami-password-field>
-            <div class="demo-row"><sami-button type="submit" variant="primary" label="Guardar contraseña"></sami-button></div>
+            <div class="sami-hstack sami-flex-wrap sami-row-gap-2"><sami-button type="submit" variant="primary" label="Guardar contraseña"></sami-button></div>
           </form>`,
           6,
         ),
         panel(
           'Verificación en dos pasos',
           'Pide un código de tu teléfono además de la contraseña.',
-          `<div class="demo-2fa">
-            <div class="demo-qr" role="img" aria-label="Código QR para tu app de autenticación"></div>
-            <div class="demo-form demo-form--one">
-              <ol class="demo-steps">
+          `<div class="sami-hstack sami-flex-wrap sami-items-start sami-gap-5">
+            ${qr('Código QR para tu app de autenticación', 132)}
+            <div class="sami-vstack sami-gap-4 sami-flex-grow-1 sami-min-w-0" style="flex-basis: 220px">
+              <ol class="sami-small sami-text-ink-2 sami-lh-loose">
                 <li>Escanea el código con tu app de autenticación.</li>
                 <li>¿No puedes escanearlo? Escribe esta clave: <code id="se-key">K7QF 2M4X PL9D 3RTA</code> <sami-copy-button size="sm" variant="ghost" icon-only target="#se-key" label="Copiar la clave"></sami-copy-button></li>
                 <li>Escribe el código de 6 dígitos que muestra la app.</li>
@@ -2609,20 +2607,20 @@ function seguridad() {
               <sami-otp-input id="se-otp" label="Código de verificación" length="6" hint="Prueba con 123456"></sami-otp-input>
             </div>
           </div>
-          <div class="demo-row" style="margin-top: var(--sami-space-4)"><sami-badge id="se-2fa-state" tone="warning" dot>Desactivada</sami-badge></div>`,
+          <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-mt-4"><sami-badge id="se-2fa-state" tone="warning" dot>Desactivada</sami-badge></div>`,
           6,
         ),
         panel(
           'Sesiones abiertas',
           'Si no reconoces un dispositivo, cierra su sesión y cambia la contraseña.',
-          `<ul class="demo-sessions" id="se-sessions">${sessions.map(row).join('')}</ul>
-          <div class="demo-row demo-row--end"><sami-button variant="danger-ghost" icon="log-out" id="se-all" label="Cerrar las demás sesiones"></sami-button></div>`,
+          `<ul class="sami-list-unstyled sami-m-0 sami-divide-y" id="se-sessions">${sessions.map(row).join('')}</ul>
+          <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-justify-end sami-mt-4"><sami-button variant="danger-ghost" icon="log-out" id="se-all" label="Cerrar las demás sesiones"></sami-button></div>`,
           8,
         ),
         panel(
           'Avisos',
           'Te escribimos cuando pasa algo importante en tu cuenta.',
-          `<div class="demo-form demo-form--one">
+          `<div class="sami-vstack sami-gap-4">
             <sami-switch label="Inicio de sesión desde un dispositivo nuevo" checked></sami-switch>
             <sami-switch label="Cambio de contraseña" checked></sami-switch>
             <sami-switch label="Exportación de datos" hint="Útil para detectar fugas de información"></sami-switch>
@@ -2689,7 +2687,7 @@ function tareas() {
   return {
     html:
       header('Tareas', 'Arrastra para ordenar por prioridad o para moverlas entre listas. Con el teclado: Espacio para tomar, flechas para mover.') +
-      `<form class="sami-input-group demo-quick" id="tk-form" novalidate>
+      `<form class="sami-input-group sami-container-md sami-px-0 sami-mx-0" id="tk-form" novalidate>
         <sami-text-field id="tk-new" class="sami-input-group__grow" label="Nueva tarea" hide-label icon="plus" placeholder="Añade una tarea para hoy y pulsa Enter"></sami-text-field>
         <sami-button type="submit" variant="primary" label="Añadir"></sami-button>
       </form>` +
@@ -2791,7 +2789,7 @@ export function renderPage(route, root, param) {
   // Cada página recibe un contenedor nuevo: los oyentes que añade a `host` desaparecen con él.
   // (Si se añadieran a #page-root, cada visita sumaría otra copia y los avisos saldrían repetidos.)
   const host = document.createElement('div');
-  host.className = 'demo-page';
+  host.className = 'sami-space-y-6';
   host.innerHTML = page.html;
   root.replaceChildren(host);
   page.init(host, () => renderPage(route, root, param));

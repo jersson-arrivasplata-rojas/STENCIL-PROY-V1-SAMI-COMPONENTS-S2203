@@ -4,7 +4,7 @@
 */
 import { esc, ok, info, header, panel, grid, $in } from './kit.js';
 
-const code = s => `<pre class="sami-pre demo-code"><code>${esc(s.trim())}</code></pre>`;
+const code = s => `<pre class="sami-pre sami-pre"><code>${esc(s.trim())}</code></pre>`;
 
 /* ============================================================== ICONOS */
 function iconos() {
@@ -15,16 +15,16 @@ function iconos() {
         'El set de iconos de SAMI: línea de 2 px, esquinas redondeadas y el mismo tamaño óptico. Pulsa uno para copiar su código.',
         `<sami-button icon="download" id="ic-copy-all" label="Copiar la lista"></sami-button>`,
       ) +
-      `<section class="sami-panel demo-icon-tools" aria-label="Opciones de la vista">
+      `<section class="sami-panel sami-hstack sami-flex-wrap sami-justify-between sami-gap-3" aria-label="Opciones de la vista">
         <sami-text-field id="ic-q" type="search" icon="search" label="Buscar un icono" hide-label placeholder="Buscar: flecha, usuario, carrito…"></sami-text-field>
-        <div class="demo-row">
-          ${'<span class="demo-label demo-label--inline">Tamaño</span>'}<sami-segmented id="ic-size" label="Tamaño" value="24"></sami-segmented>
+        <div class="sami-hstack sami-flex-wrap sami-row-gap-2">
+          ${'<span class="sami-small sami-fw-medium sami-m-0 sami-text-muted">Tamaño</span>'}<sami-segmented id="ic-size" label="Tamaño" value="24"></sami-segmented>
           <sami-range id="ic-stroke" label="Grosor" min="1" max="3" step="0.25" value="2" show-limits="false"></sami-range>
           <sami-select id="ic-copy" label="Copiar como" label-position="inline" value="html"></sami-select>
         </div>
       </section>
-      <p class="demo-muted" id="ic-count" aria-live="polite"></p>
-      <ul class="demo-icons" id="ic-grid" aria-label="Iconos"></ul>
+      <p class="sami-text-muted" id="ic-count" aria-live="polite"></p>
+      <ul class="sami-list-unstyled sami-m-0 sami-grid-fit" style="--sami-min: 118px; --sami-gap: var(--sami-space-2)" id="ic-grid" aria-label="Iconos"></ul>
       <div id="ic-empty" hidden><sami-empty-state icon="search" heading="Ningún icono se llama así" description="Prueba con otra palabra o en inglés: los nombres siguen a Lucide."></sami-empty-state></div>` +
       grid(
         panel(
@@ -43,7 +43,7 @@ function iconos() {
           code(`
 window.sami.registerIcons({
   llama: '<path d="M12 3c-3 4-6 6-6 10a6 6 0 0 0 12 0c0-4-3-6-6-10Z"/>'
-});`) + `<div class="demo-row demo-mt"><sami-button id="ic-register" icon="plus" label="Registrar «llama»"></sami-button><span id="ic-registered" class="demo-row" hidden><sami-icon name="llama" size="28"></sami-icon> ¡Ya está en el catálogo!</span></div>`,
+});`) + `<div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-mt-4"><sami-button id="ic-register" icon="plus" label="Registrar «llama»"></sami-button><span id="ic-registered" class="sami-hstack sami-flex-wrap sami-row-gap-2" hidden><sami-icon name="llama" size="28"></sami-icon> ¡Ya está en el catálogo!</span></div>`,
           6,
         ),
       ),
@@ -64,8 +64,8 @@ window.sami.registerIcons({
         $in(root, '#ic-empty').hidden = list.length > 0;
         $in(root, '#ic-grid').innerHTML = list
           .map(
-            n => `<li><button type="button" class="demo-icon" data-name="${esc(n)}" title="Copiar ${esc(n)}">
-            <sami-icon name="${esc(n)}" size="${st.size}" stroke-width="${st.stroke}"></sami-icon><span>${esc(n)}</span></button></li>`,
+            n => `<li><button type="button" class="sami-panel sami-panel--interactive sami-vstack sami-items-center sami-justify-center sami-gap-2 sami-w-100 sami-px-2 sami-py-3 sami-text-ink sami-cursor-pointer" style="min-height: 104px; font: inherit" data-name="${esc(n)}" title="Copiar ${esc(n)}">
+            <sami-icon name="${esc(n)}" size="${st.size}" stroke-width="${st.stroke}"></sami-icon><span class="sami-truncate sami-mw-100 sami-text-muted sami-fs-xs">${esc(n)}</span></button></li>`,
           )
           .join('');
       };
@@ -79,7 +79,7 @@ window.sami.registerIcons({
       });
       $in(root, '#ic-stroke').addEventListener('samiInput', ev => {
         st.stroke = Number(ev.detail);
-        root.querySelectorAll('.demo-icon sami-icon').forEach(i => (i.strokeWidth = st.stroke));
+        root.querySelectorAll('#ic-grid sami-icon').forEach(i => (i.strokeWidth = st.stroke));
       });
       $in(root, '#ic-copy').addEventListener('samiChange', ev => (st.copy = ev.detail));
       const copy = async (text, msg) => {
@@ -120,7 +120,7 @@ function funciones() {
         panel(
           'Avisos · toast',
           'Mensajes breves que no interrumpen. Se apilan, se pausan al pasar el ratón y se anuncian a lectores de pantalla.',
-          `<div class="demo-row">
+          `<div class="sami-hstack sami-flex-wrap sami-row-gap-2">
             <sami-button id="fn-t1" label="Neutro"></sami-button>
             <sami-button id="fn-t2" icon="check-circle" label="Éxito"></sami-button>
             <sami-button id="fn-t3" icon="alert-triangle" label="Aviso"></sami-button>
@@ -138,10 +138,10 @@ sami.toast('Producto archivado', {
         panel(
           'Diálogos · confirm y alert',
           'Devuelven una promesa: true si la persona acepta. Con tone="danger" usan role="alertdialog".',
-          `<div class="demo-row">
+          `<div class="sami-hstack sami-flex-wrap sami-row-gap-2">
             <sami-button id="fn-c1" variant="danger" icon="trash" label="Eliminar cliente"></sami-button>
             <sami-button id="fn-c2" icon="info" label="Mostrar aviso"></sami-button>
-            <span class="demo-muted" id="fn-c-out" aria-live="polite"></span>
+            <span class="sami-text-muted" id="fn-c-out" aria-live="polite"></span>
           </div>` +
             code(`
 const yes = await sami.confirm({
@@ -154,50 +154,50 @@ const yes = await sami.confirm({
         panel(
           'Números · formatValue',
           'Un solo formato por rol del dato, en el idioma de la página.',
-          `<div class="demo-form">
+          `<div class="sami-grid-fit sami-mb-4">
             <sami-text-field id="fn-n" label="Valor" type="number" value="1284567.5"></sami-text-field>
             <sami-select id="fn-cur" label="Moneda" value="USD"></sami-select>
           </div>
-          <dl class="demo-dl demo-dl--mono" id="fn-n-out"></dl>` + code(`sami.formatValue(1284567.5, 'compact')            // "1,3 M"\nsami.formatValue(12.5, 'percent')                  // "12,5 %"\nsami.formatValue(99, 'currency', { currency: 'PEN' })`),
+          <dl class="sami-dl sami-tabular-nums sami-my-4" id="fn-n-out"></dl>` + code(`sami.formatValue(1284567.5, 'compact')            // "1,3 M"\nsami.formatValue(12.5, 'percent')                  // "12,5 %"\nsami.formatValue(99, 'currency', { currency: 'PEN' })`),
           6,
         ),
         panel(
           'Fechas y textos · relativeTime, plural, initials',
           'Textos que cambian con el número o con el tiempo.',
-          `<div class="demo-form">
+          `<div class="sami-grid-fit sami-mb-4">
             <sami-range id="fn-h" label="Hace cuántas horas" min="0" max="2000" step="1" value="26" suffix=" h"></sami-range>
             <sami-text-field id="fn-name" label="Nombre" value="Lucía Paredes"></sami-text-field>
           </div>
-          <dl class="demo-dl demo-dl--mono" id="fn-t-out"></dl>` + code(`sami.relativeTime(fecha)              // "hace 2 días"\nsami.plural(3, 'pedido', 'pedidos')   // "3 pedidos"\nsami.initials('Lucía Paredes')        // "LP"\nsami.formatDelta(-4.2)                // "−4,2 %"`),
+          <dl class="sami-dl sami-tabular-nums sami-my-4" id="fn-t-out"></dl>` + code(`sami.relativeTime(fecha)              // "hace 2 días"\nsami.plural(3, 'pedido', 'pedidos')   // "3 pedidos"\nsami.initials('Lucía Paredes')        // "LP"\nsami.formatDelta(-4.2)                // "−4,2 %"`),
           6,
         ),
         panel(
           'Contraseñas · passwordStrength',
           'Puntúa de 0 a 4 sin enviar nada a ningún servidor. Es lo que usa sami-password-field.',
           `<sami-text-field id="fn-pw" label="Prueba una contraseña" type="password" value="norte2026"></sami-text-field>
-          <div class="demo-mt"><sami-progress id="fn-pw-bar" label="Fuerza" max="4"></sami-progress></div>` + code(`sami.passwordStrength('norte2026')   // 0 a 4`),
+          <div class="sami-mt-4"><sami-progress id="fn-pw-bar" label="Fuerza" max="4"></sami-progress></div>` + code(`sami.passwordStrength('norte2026')   // 0 a 4`),
           6,
         ),
         panel(
           'Horas · parseTime',
           'Entiende cómo escribe la gente la hora y devuelve minutos desde las 00:00.',
           `<sami-text-field id="fn-time" label="Escribe una hora" value="9 pm" hint="Prueba 930, 21h, 9:30 am, 18.45…"></sami-text-field>
-          <p class="demo-result" id="fn-time-out" aria-live="polite"></p>` + code(`sami.parseTime('9 pm')    // 1260  (21:00)\nsami.parseTime('930')     // 570   (09:30)`),
+          <p class="sami-mt-3 sami-mb-0" id="fn-time-out" aria-live="polite"></p>` + code(`sami.parseTime('9 pm')    // 1260  (21:00)\nsami.parseTime('930')     // 570   (09:30)`),
           6,
         ),
         panel(
           'HTML seguro · sanitizeHtml',
           'Limpia HTML de terceros antes de pintarlo: quita scripts, eventos y enlaces javascript:.',
           `<sami-textarea id="fn-html" label="HTML de entrada" rows="4" value="${esc('<p onclick="robar()">Hola <b>equipo</b> <img src=x onerror="alert(1)"><a href="javascript:alert(1)">pulsa</a> <script>alert(1)</script></p>')}"></sami-textarea>
-          <p class="demo-label demo-mt">Resultado</p>
-          <pre class="sami-pre demo-code" id="fn-html-out"></pre>`,
+          <p class="sami-d-block sami-mb-2 sami-small sami-fw-medium sami-mt-4">Resultado</p>
+          <pre class="sami-pre sami-pre" id="fn-html-out"></pre>`,
           6,
         ),
         panel(
           'Color · contrastRatio y readableInk',
           'Comprueba si un texto se lee sobre un color y elige tinta clara u oscura.',
           `<sami-color-picker id="fn-color" label="Color de fondo" value="#2f6bea" show-contrast></sami-color-picker>
-          <div class="demo-swatch-big" id="fn-color-out"></div>` + code(`sami.readableInk('#2f6bea')               // "#ffffff"\nsami.contrastRatio('#2f6bea', '#ffffff')  // 4.8`),
+          <div class="sami-vstack sami-gap-1 sami-mt-4 sami-p-4 sami-rounded-md sami-fs-sm" id="fn-color-out"></div>` + code(`sami.readableInk('#2f6bea')               // "#ffffff"\nsami.contrastRatio('#2f6bea', '#ffffff')  // 4.8`),
           6,
         ),
       ),

@@ -3,7 +3,7 @@
   Mismo patrón que pages.js: cada página devuelve { html, init(root) }.
   Datos ficticios y deterministas; las imágenes de producto son SVG generados aquí.
 */
-import { esc, j, ago, wave, money, num, ok, info, fail, header, stats, panel, grid, chart, table, drawer, dl, labeled, badge, $in } from './kit.js';
+import { esc, j, ago, wave, money, num, ok, info, fail, header, stats, panel, grid, chart, table, drawer, dl, labeled, badge, $in, summaryRows } from './kit.js';
 
 /* ------------------------------------------------------------ productos */
 const SHAPES = {
@@ -41,28 +41,28 @@ export const PRODUCTS = [
 const CATS = ['Hogar', 'Accesorios', 'Tecnología', 'Oficina', 'Moda'];
 const stockState = p => (p.draft ? ['Borrador', 'neutral'] : p.stock === 0 ? ['Agotado', 'danger'] : p.stock < 15 ? ['Pocas unidades', 'warning'] : ['En stock', 'success']);
 const priceHtml = p =>
-  `<span class="demo-price">${money(p.price)}</span>${p.compare ? ` <s class="demo-price-old" aria-label="Antes ${money(p.compare)}">${money(p.compare)}</s>` : ''}`;
+  `<span class="sami-fs-md sami-fw-semibold sami-tabular-nums">${money(p.price)}</span>${p.compare ? ` <s class="sami-text-muted sami-fs-sm" aria-label="Antes ${money(p.compare)}">${money(p.compare)}</s>` : ''}`;
 
 /** Tarjeta de producto (sami-panel con imagen, valoración, precio y estado). */
 const productCard = (p, actions) => {
   const [st, tone] = stockState(p);
   const off = p.compare ? Math.round((1 - p.price / p.compare) * 100) : 0;
-  return `<article class="sami-panel sami-panel--flush demo-product" data-id="${p.id}">
-    <div class="demo-product__media">
+  return `<article class="sami-panel sami-panel--flush sami-d-flex sami-flex-column" data-id="${p.id}">
+    <div class="sami-pos-relative">
       <img class="sami-panel__media sami-panel__media--square" src="${p.img}" alt="${esc(p.name)}" loading="lazy" />
-      ${off ? `<sami-badge class="demo-product__off" tone="danger" shape="square">−${off} %</sami-badge>` : ''}
+      ${off ? `<sami-badge class="sami-pos-absolute sami-top-0 sami-start-0 sami-m-3" tone="danger" shape="square">−${off} %</sami-badge>` : ''}
     </div>
-    <div class="sami-panel__body">
+    <div class="sami-panel__body sami-flex-grow-1">
       <p class="sami-panel__eyebrow">${esc(p.cat)}</p>
-      <h3 class="sami-panel__title demo-product__name">${esc(p.name)}</h3>
+      <h3 class="sami-panel__title sami-fs-base">${esc(p.name)}</h3>
       ${
         p.reviews
-          ? `<div class="demo-product__rating"><sami-rating value="${p.rating}" precision="0.5" readonly size="sm" label="Valoración de ${esc(p.name)}"></sami-rating><span>${String(p.rating).replace('.', ',')} · ${num(p.reviews)}</span></div>`
-          : `<div class="demo-product__rating"><span>Sin reseñas todavía</span></div>`
+          ? `<div class="sami-hstack sami-gap-2 sami-mt-2 sami-text-muted sami-fs-xs sami-tabular-nums"><sami-rating value="${p.rating}" precision="0.5" readonly size="sm" label="Valoración de ${esc(p.name)}"></sami-rating><span>${String(p.rating).replace('.', ',')} · ${num(p.reviews)}</span></div>`
+          : `<div class="sami-mt-2 sami-text-muted sami-fs-xs"><span>Sin reseñas todavía</span></div>`
       }
-      <p class="demo-product__price">${priceHtml(p)}</p>
+      <p class="sami-mt-2 sami-mb-0">${priceHtml(p)}</p>
     </div>
-    <div class="sami-panel__foot">${badge(st, tone)}${actions || ''}</div>
+    <div class="sami-panel__foot sami-gap-2">${badge(st, tone)}${actions || ''}</div>
   </article>`;
 };
 
@@ -158,29 +158,29 @@ function tiendaProductos() {
         'Catálogo de Casa Norte: filtra, ordena y edita. Cambia a la vista de tabla para acciones en lote.',
         `<sami-button icon="upload" id="tp-import" label="Importar CSV"></sami-button><sami-button variant="primary" icon="plus" href="#/tienda/producto" label="Nuevo producto"></sami-button>`,
       ) +
-      `<section class="sami-panel demo-catalog-filters" aria-label="Filtros del catálogo">
-        <div class="demo-toolbar">
+      `<section class="sami-panel sami-vstack sami-gap-4" aria-label="Filtros del catálogo">
+        <div class="sami-hstack sami-flex-wrap sami-justify-between sami-gap-3">
           <sami-text-field id="tp-q" type="search" icon="search" label="Buscar productos" hide-label placeholder="Buscar por nombre o SKU"></sami-text-field>
-          <div class="demo-row">
+          <div class="sami-hstack sami-flex-wrap sami-row-gap-2">
             <sami-select id="tp-sort" label="Ordenar" label-position="inline" value="sold"></sami-select>
             <sami-select id="tp-stock" label="Stock" label-position="inline" placeholder="Todos" value=""></sami-select>
             <sami-segmented id="tp-view" label="Vista" value="grid" icon-only></sami-segmented>
           </div>
         </div>
-        <div class="demo-catalog-filters__row">
+        <div class="sami-hstack sami-flex-wrap sami-justify-between sami-items-end sami-gap-4">
           <sami-chip-group id="tp-cats" label="Categorías" multiple></sami-chip-group>
           <sami-range id="tp-price" label="Precio" dual min="0" max="200" step="5" value="[0,200]" value-format="currency"></sami-range>
         </div>
       </section>
-      <p class="demo-muted" id="tp-count" aria-live="polite"></p>
-      <div id="tp-grid" class="demo-products"></div>
+      <p class="sami-text-muted" id="tp-count" aria-live="polite"></p>
+      <div id="tp-grid" class="sami-grid-fit" style="--sami-min: 220px"></div>
       <div id="tp-table-wrap" hidden>
         <sami-data-table id="tp-table" caption="Productos" selectable searchable="false" page-size="8" row-clickable>
-          <div slot="toolbar" class="demo-row"><span class="demo-muted" id="tp-sel">Ninguno seleccionado</span><sami-button size="sm" variant="danger-ghost" icon="archive" id="tp-archive" label="Archivar" disabled></sami-button></div>
+          <div slot="toolbar" class="sami-hstack sami-flex-wrap sami-row-gap-2"><span class="sami-text-muted" id="tp-sel">Ninguno seleccionado</span><sami-button size="sm" variant="danger-ghost" icon="archive" id="tp-archive" label="Archivar" disabled></sami-button></div>
         </sami-data-table>
       </div>
       <div id="tp-empty-wrap" hidden><sami-empty-state icon="search" heading="Ningún producto coincide" description="Quita algún filtro o amplía el rango de precio."><sami-button id="tp-clear" label="Quitar filtros"></sami-button></sami-empty-state></div>
-      <div id="tp-pages-wrap" class="demo-row demo-row--center"><sami-pagination id="tp-pages" page-size="${per}"></sami-pagination></div>` +
+      <div id="tp-pages-wrap" class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-justify-center"><sami-pagination id="tp-pages" page-size="${per}"></sami-pagination></div>` +
       `<sami-modal id="tp-import-modal" heading="Importar productos" description="Sube un CSV con columnas nombre, sku, precio y stock." size="md">
         <sami-file-upload id="tp-file" label="Archivo CSV" accept=".csv,text/csv" max-size-mb="5" hint="Hasta 5 MB. La primera fila son los nombres de columna."></sami-file-upload>
         <div slot="footer" style="display: contents"><sami-button id="tp-import-cancel" label="Cancelar"></sami-button><sami-button variant="primary" id="tp-import-go" label="Importar"></sami-button></div>
@@ -250,7 +250,7 @@ function tiendaProductos() {
             .map(p =>
               productCard(
                 p,
-                `<sami-button class="demo-ms-auto" size="sm" variant="ghost" icon="pencil" href="#/tienda/producto" label="Editar"></sami-button>`,
+                `<sami-button class="sami-ms-auto" size="sm" variant="ghost" icon="pencil" href="#/tienda/producto" label="Editar"></sami-button>`,
               ),
             )
             .join('');
@@ -358,14 +358,14 @@ function tiendaProducto() {
         `SKU ${p.sku} · última edición hace 2 días por Lucía Paredes.`,
         `<sami-button icon="eye" href="#/tienda/vitrina" label="Vista previa"></sami-button><sami-button variant="primary" id="pe-save" label="Guardar"></sami-button>`,
       ) +
-      `<div class="demo-editor">
-        <div class="demo-stack">
+      `<div class="sami-grid sami-items-start">
+        <div class="sami-g-col-12 sami-g-col-xl-8 sami-vstack sami-gap-4 sami-min-w-0">
           ${panel(
             'Información',
             '',
-            `<div class="demo-form demo-form--one">
+            `<div class="sami-vstack sami-gap-4">
               <sami-text-field id="pe-name" label="Nombre" required value="${esc(p.name)}" hint="Hasta 70 caracteres. Aparece en la tienda y en Google."></sami-text-field>
-              <div><span class="demo-label" id="pe-desc-l">Descripción</span>
+              <div><span class="sami-d-block sami-mb-2 sami-small sami-fw-medium" id="pe-desc-l">Descripción</span>
               <sami-rich-text id="pe-desc" label="Descripción" hide-label value="${esc(
                 '<p>Mochila de <strong>22 litros</strong> para el día a día: compartimento acolchado para portátil de 15″, bolsillo oculto para el pasaporte y tela resistente al agua.</p><ul><li>Peso: 780 g</li><li>Garantía de 2 años</li></ul>',
               )}"></sami-rich-text></div>
@@ -374,7 +374,7 @@ function tiendaProducto() {
           ${panel(
             'Imágenes',
             'Arrastra para elegir el orden: la primera es la portada.',
-            `<div class="demo-gallery-edit">
+            `<div class="sami-grid sami-grid-cols-1 sami-grid-cols-md-2 sami-items-start">
               <sami-sortable id="pe-imgs" label="Orden de las imágenes" handle></sami-sortable>
               <sami-file-upload id="pe-upload" label="Añadir imágenes" accept="image/*" multiple max-files="8" max-size-mb="10" hint="PNG o JPG, hasta 10 MB cada una."></sami-file-upload>
             </div>`,
@@ -382,45 +382,45 @@ function tiendaProducto() {
           ${panel(
             'Variantes',
             'Combinaciones de talla y color con su propio stock.',
-            `<div class="demo-form">
+            `<div class="sami-grid-fit sami-mb-4">
               <sami-chips-input id="pe-sizes" type="text" label="Tallas" hint="Pulsa Enter para añadir"></sami-chips-input>
               <sami-color-picker id="pe-color" label="Color principal" value="#2f6bea"></sami-color-picker>
             </div>
             <sami-data-table id="pe-variants" caption="Variantes" searchable="false" page-size="6" density="compact"></sami-data-table>`,
           )}
-          <sami-collapse label="Búsqueda y redes (SEO)" class="sami-panel demo-collapse-panel">
-            <div class="demo-form demo-form--one">
+          <sami-collapse label="Búsqueda y redes (SEO)" class="sami-panel sami-d-block">
+            <div class="sami-vstack sami-gap-4">
               <sami-text-field id="pe-seo-t" label="Título para buscadores" value="Mochila urbana 22 L impermeable | Casa Norte" hint="Hasta 60 caracteres."></sami-text-field>
               <sami-textarea id="pe-seo-d" label="Descripción para buscadores" maxlength="160" value="Mochila de 22 L con compartimento para portátil, bolsillo oculto y tela resistente al agua. Envío en 48 h."></sami-textarea>
               <sami-text-field id="pe-slug" label="URL" prefix-text="casanorte.example/p/" value="mochila-urbana-22-l"></sami-text-field>
             </div>
           </sami-collapse>
         </div>
-        <div class="demo-stack">
+        <div class="sami-g-col-12 sami-g-col-xl-4 sami-vstack sami-gap-4 sami-min-w-0">
           ${panel(
             'Estado',
             '',
             `<sami-segmented id="pe-state" label="Estado" value="active" block></sami-segmented>
-            <div id="pe-when" class="demo-form demo-form--one" hidden>
+            <div id="pe-when" class="sami-vstack sami-gap-4" hidden>
               <sami-date-picker id="pe-date" label="Publicar el" min="2026-12-12"></sami-date-picker>
               <sami-time-picker id="pe-time" label="A las" step="30" value="09:00"></sami-time-picker>
             </div>
-            <p class="demo-muted demo-mt" id="pe-state-note">Visible en la tienda y en la app.</p>`,
+            <p class="sami-text-muted sami-mt-4" id="pe-state-note">Visible en la tienda y en la app.</p>`,
           )}
           ${panel(
             'Precio',
             '',
-            `<div class="demo-form demo-form--one">
+            `<div class="sami-vstack sami-gap-4">
               <sami-text-field id="pe-price" label="Precio" type="number" prefix-text="US$" value="${p.price}"></sami-text-field>
               <sami-text-field id="pe-compare" label="Precio anterior" type="number" prefix-text="US$" hint="Se muestra tachado si es mayor que el precio."></sami-text-field>
               <sami-text-field id="pe-cost" label="Coste" type="number" prefix-text="US$" value="41"></sami-text-field>
-              <p class="demo-margin" id="pe-margin" aria-live="polite"></p>
+              <p class="sami-m-0 sami-px-3 sami-py-2 sami-rounded-md sami-bg-surface-2 sami-text-ink-2 sami-small" id="pe-margin" aria-live="polite"></p>
             </div>`,
           )}
           ${panel(
             'Organización',
             '',
-            `<div class="demo-form demo-form--one">
+            `<div class="sami-vstack sami-gap-4">
               <sami-combobox id="pe-cat" label="Categoría" value="Accesorios" clearable></sami-combobox>
               <sami-select id="pe-vendor" label="Proveedor" value="andes"></sami-select>
               <sami-chips-input id="pe-tags" type="text" label="Etiquetas" hint="Ayudan a encontrar el producto en la tienda."></sami-chips-input>
@@ -429,7 +429,7 @@ function tiendaProducto() {
           ${panel(
             'Inventario',
             '',
-            `<div class="demo-form demo-form--one">
+            `<div class="sami-vstack sami-gap-4">
               <sami-text-field id="pe-sku" label="SKU" value="${p.sku}"></sami-text-field>
               <sami-switch id="pe-track" label="Llevar el control del stock" checked></sami-switch>
               <sami-checkbox id="pe-oversell" label="Seguir vendiendo sin stock" hint="Los pedidos quedarán como «Reserva»."></sami-checkbox>
@@ -551,7 +551,7 @@ function tiendaInventario() {
         panel(
           'Ocupación de almacenes',
           'Capacidad usada de cada almacén.',
-          `<div class="demo-stack">${WAREHOUSES.slice(0, 6)
+          `<div class="sami-vstack sami-gap-4">${WAREHOUSES.slice(0, 6)
             .map((w, i) => {
               const v = [82, 64, 91, 47, 35, 58][i];
               return `<sami-progress label="${esc(w)}" value="${v}" tone="${v > 88 ? 'danger' : v > 75 ? 'warning' : 'accent'}" value-text="${v} % ocupado"></sami-progress>`;
@@ -563,7 +563,7 @@ function tiendaInventario() {
       drawer(
         'in-drawer',
         'Ajustar stock',
-        `<div class="demo-form demo-form--one">
+        `<div class="sami-vstack sami-gap-4">
           <sami-select id="in-a-prod" label="Producto" placeholder="Elige un producto"></sami-select>
           <sami-select id="in-a-wh" label="Almacén" value="Almacén Central"></sami-select>
           <sami-radio-group id="in-a-why" label="Motivo" value="count"></sami-radio-group>
@@ -638,75 +638,75 @@ function tiendaCheckout() {
     html:
       header('Flujo de compra', 'Así compra un cliente en Casa Norte: carrito, envío, pago y confirmación. Todo funciona: prueba el cupón NAVIDAD15.') +
       `<sami-stepper id="co-steps" clickable current="0"></sami-stepper>
-      <div class="demo-checkout">
-        <div class="demo-stack">
+      <div class="sami-grid sami-items-start sami-mt-5">
+        <div class="sami-g-col-12 sami-g-col-lg-8 sami-vstack sami-gap-4 sami-min-w-0">
           <section class="sami-panel" data-step="0" aria-labelledby="co-h0">
-            <h2 class="sami-panel__title" id="co-h0">Tu carrito</h2>
-            <ul class="demo-cart" id="co-cart"></ul>
-            <form class="sami-input-group demo-coupon" id="co-coupon" novalidate>
+            <h2 class="sami-panel__title sami-mb-4" id="co-h0">Tu carrito</h2>
+            <ul class="sami-list-unstyled sami-m-0 sami-divide-y sami-border-bottom" id="co-cart"></ul>
+            <form class="sami-input-group sami-mt-4" style="max-width: 420px" id="co-coupon" novalidate>
               <sami-text-field id="co-code" class="sami-input-group__grow" label="Cupón de descuento" hide-label icon="tag" placeholder="Cupón de descuento"></sami-text-field>
               <sami-button type="submit" label="Aplicar"></sami-button>
             </form>
           </section>
           <section class="sami-panel" data-step="1" hidden aria-labelledby="co-h1">
-            <h2 class="sami-panel__title" id="co-h1">Envío</h2>
-            <div class="demo-form">
+            <h2 class="sami-panel__title sami-mb-4" id="co-h1">Envío</h2>
+            <div class="sami-grid-fit sami-mb-4">
               <sami-text-field id="co-name" label="Nombre y apellidos" required autocomplete="name" value="Ana Torres"></sami-text-field>
               <sami-text-field id="co-phone" label="Teléfono" type="tel" prefix-text="+51" autocomplete="tel" required></sami-text-field>
               <sami-text-field id="co-addr" label="Dirección" required autocomplete="street-address" placeholder="Calle, número, piso"></sami-text-field>
               <sami-select id="co-district" label="Distrito" placeholder="Elige el distrito" required></sami-select>
             </div>
             <sami-radio-group id="co-ship" label="Método de envío" value="std"></sami-radio-group>
-            <div class="demo-form demo-mt" id="co-slot">
+            <div class="sami-grid-fit sami-mb-4 sami-mt-4" id="co-slot">
               <sami-date-picker id="co-date" label="Día de entrega" min="2026-12-14" max="2026-12-31" value="2026-12-15"></sami-date-picker>
               <sami-time-picker id="co-time" label="Franja (desde)" min="09:00" max="20:00" step="60" value="10:00" hint="Te llamamos 30 min antes."></sami-time-picker>
             </div>
           </section>
           <section class="sami-panel" data-step="2" hidden aria-labelledby="co-h2">
-            <h2 class="sami-panel__title" id="co-h2">Pago</h2>
+            <h2 class="sami-panel__title sami-mb-4" id="co-h2">Pago</h2>
             <sami-segmented id="co-pay" label="Forma de pago" value="card" block></sami-segmented>
-            <div id="co-card" class="demo-form demo-mt">
+            <div id="co-card" class="sami-grid-fit sami-mb-4 sami-mt-4">
               <sami-text-field id="co-cc" label="Número de tarjeta" autocomplete="cc-number" placeholder="4111 1111 1111 1111" icon="credit-card"></sami-text-field>
               <sami-text-field id="co-exp" label="Vence" placeholder="MM/AA" autocomplete="cc-exp"></sami-text-field>
               <sami-text-field id="co-cvc" label="CVC" autocomplete="cc-csc"></sami-text-field>
             </div>
-            <div id="co-wallet" class="demo-mt" hidden><sami-alert tone="info" heading="Paga con tu billetera">Al confirmar te enviaremos una notificación a tu teléfono para aprobar el pago.</sami-alert></div>
-            <div id="co-bank" class="demo-mt" hidden>${dl([
+            <div id="co-wallet" class="sami-mt-4" hidden><sami-alert tone="info" heading="Paga con tu billetera">Al confirmar te enviaremos una notificación a tu teléfono para aprobar el pago.</sami-alert></div>
+            <div id="co-bank" class="sami-mt-4" hidden>${dl([
               ['Banco', 'Banco Andino'],
               ['Cuenta', '<code id="co-acc">191-2459876-0-12</code> <sami-copy-button size="sm" variant="ghost" icon-only target="#co-acc" label="Copiar la cuenta"></sami-copy-button>'],
               ['Titular', 'Casa Norte SAC'],
             ])}</div>
-            <sami-checkbox id="co-terms" class="demo-mt" label="Acepto los términos y la política de devoluciones" required></sami-checkbox>
+            <sami-checkbox id="co-terms" class="sami-mt-4" label="Acepto los términos y la política de devoluciones" required></sami-checkbox>
           </section>
-          <section class="sami-panel demo-done" data-step="3" hidden aria-labelledby="co-h3">
+          <section class="sami-panel" data-step="3" hidden aria-labelledby="co-h3">
             <sami-empty-state icon="check-circle" heading="¡Gracias por tu compra!" description="Te enviamos la confirmación a ana.torres@nortelabs.example.">
-              <div class="demo-row"><span>Pedido <strong id="co-order">#4822</strong></span><sami-copy-button size="sm" target="#co-order" label="Copiar número"></sami-copy-button><sami-button id="co-again" variant="primary" label="Seguir comprando"></sami-button></div>
+              <div class="sami-hstack sami-flex-wrap sami-row-gap-2"><span>Pedido <strong id="co-order">#4822</strong></span><sami-copy-button size="sm" target="#co-order" label="Copiar número"></sami-copy-button><sami-button id="co-again" variant="primary" label="Seguir comprando"></sami-button></div>
             </sami-empty-state>
-            <sami-timeline items="${j([
+            <sami-timeline class="sami-d-block sami-mx-auto sami-mt-4" style="max-width: 420px" items="${j([
               { title: 'Pedido recibido', description: 'Ahora mismo', tone: 'success', icon: 'check' },
               { title: 'En preparación', description: 'Hoy antes de las 18:00', icon: 'package' },
               { title: 'En camino', description: 'Te avisamos por WhatsApp', icon: 'truck' },
               { title: 'Entregado', description: 'El día y la franja que elegiste', icon: 'home' },
             ])}"></sami-timeline>
           </section>
-          <div class="demo-row demo-checkout__nav" id="co-nav">
+          <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-justify-between" id="co-nav">
             <sami-button id="co-back" variant="ghost" icon="chevron-left" label="Atrás" disabled></sami-button>
             <sami-button id="co-next" variant="primary" label="Continuar con el envío"></sami-button>
           </div>
         </div>
-        <aside class="sami-panel demo-summary" aria-labelledby="co-sum-h">
-          <h2 class="sami-panel__title" id="co-sum-h">Resumen</h2>
-          <dl class="demo-dl demo-summary__dl" id="co-sum"></dl>
-          <p class="demo-muted demo-summary__note"><sami-icon name="shield" size="14"></sami-icon> Pago seguro · devoluciones gratis en 30 días</p>
+        <aside class="sami-g-col-12 sami-g-col-lg-4 sami-panel sami-sticky-top sami-min-w-0" style="top: calc(var(--sami-topbar-height, 60px) + var(--sami-space-4)); z-index: 1" aria-labelledby="co-sum-h">
+          <h2 class="sami-panel__title sami-mb-4" id="co-sum-h">Resumen</h2>
+          <dl class="sami-dl sami-tabular-nums sami-mb-4" id="co-sum"></dl>
+          <p class="sami-hstack sami-gap-2 sami-m-0 sami-text-muted sami-fs-xs"><sami-icon name="shield" size="14"></sami-icon> Pago seguro · devoluciones gratis en 30 días</p>
         </aside>
       </div>
       <sami-modal id="co-otp-modal" heading="Confirma el pago" description="Tu banco envió un código por SMS al +51 ••• ••• 482." size="sm">
-        <div class="demo-otp">
+        <div class="sami-hstack sami-justify-center">
           <sami-otp-input id="co-otp" label="Código de 6 dígitos" length="6" hint="Prueba con 123456"></sami-otp-input>
         </div>
         <div slot="footer" style="display: contents"><sami-button id="co-otp-cancel" label="Cancelar"></sami-button><sami-button variant="primary" id="co-otp-ok" label="Confirmar"></sami-button></div>
       </sami-modal>
-      <div class="demo-paying" id="co-paying" hidden role="status"><sami-spinner size="lg" label="Procesando el pago" show-label></sami-spinner></div>`,
+      <div class="sami-pos-fixed sami-inset-0 sami-z-modal sami-place-items-center" style="display: grid; background: color-mix(in oklab, var(--sami-bg) 70%, transparent)" id="co-paying" hidden role="status"><sami-spinner size="lg" label="Procesando el pago" show-label></sami-spinner></div>`,
     init(root) {
       const steps = $in(root, '#co-steps');
       steps.steps = [
@@ -734,11 +734,11 @@ function tiendaCheckout() {
         $in(root, '#co-cart').innerHTML = cart.length
           ? cart
               .map(
-                (p, i) => `<li class="demo-cart__item">
-                <img src="${p.img}" alt="" width="64" height="64" />
-                <div class="demo-cart__text"><strong>${esc(p.name)}</strong><span>${esc(p.cat)} · ${money(p.price)}</span></div>
-                <sami-text-field class="demo-cart__qty" size="sm" type="number" min="1" max="9" label="Cantidad de ${esc(p.name)}" hide-label value="${p.qty}" data-i="${i}"></sami-text-field>
-                <strong class="demo-cart__total">${fmt(p.price * p.qty)}</strong>
+                (p, i) => `<li class="sami-hstack sami-flex-wrap sami-gap-3 sami-py-3">
+                <img class="sami-rounded-md" src="${p.img}" alt="" width="64" height="64" />
+                <div class="sami-vstack sami-gap-0 sami-flex-grow-1 sami-min-w-0"><strong>${esc(p.name)}</strong><span class="sami-text-muted sami-fs-sm">${esc(p.cat)} · ${money(p.price)}</span></div>
+                <sami-text-field style="inline-size: 84px" size="sm" type="number" min="1" max="9" label="Cantidad de ${esc(p.name)}" hide-label value="${p.qty}" data-i="${i}"></sami-text-field>
+                <strong class="sami-text-end sami-tabular-nums" style="min-inline-size: 84px" data-line-total>${fmt(p.price * p.qty)}</strong>
                 <sami-tooltip text="Quitar del carrito"><sami-close-button size="sm" label="Quitar ${esc(p.name)}" data-rm="${i}"></sami-close-button></sami-tooltip>
               </li>`,
               )
@@ -754,9 +754,11 @@ function tiendaCheckout() {
         const n = cart.reduce((s, p) => s + p.qty, 0);
         $in(root, '#co-sum').innerHTML =
           `<dt>Productos (${n})</dt><dd>${fmt(sub)}</dd>` +
-          (discount ? `<dt>Cupón NAVIDAD15</dt><dd class="demo-good">−${fmt(off)}</dd>` : '') +
-          `<dt>Envío</dt><dd>${ship === null ? '<span class="demo-muted">Se calcula después</span>' : ship ? fmt(ship) : 'Gratis'}</dd>` +
-          `<dt class="demo-summary__total">Total</dt><dd class="demo-summary__total">${fmt(total)}</dd>`;
+          (discount ? `<dt>Cupón NAVIDAD15</dt><dd class="sami-text-success">−${fmt(off)}</dd>` : '') +
+          summaryRows([
+            ['Envío', ship === null ? '<span class="sami-text-muted">Se calcula después</span>' : ship ? fmt(ship) : 'Gratis'],
+            ['Total', fmt(total)],
+          ]);
         $in(root, '#co-next').disabled = !cart.length;
       };
       const labels = ['Continuar con el envío', 'Continuar con el pago', 'Pagar', ''];
@@ -787,7 +789,7 @@ function tiendaCheckout() {
         const i = ev.target.dataset && ev.target.dataset.i;
         if (i === undefined) return;
         cart[i].qty = Math.max(1, Math.min(9, Number(ev.detail) || 1));
-        ev.target.closest('li').querySelector('.demo-cart__total').textContent = fmt(cart[i].price * cart[i].qty);
+        ev.target.closest('li').querySelector('[data-line-total]').textContent = fmt(cart[i].price * cart[i].qty);
         summary();
       });
       root.addEventListener('click', ev => {
@@ -884,11 +886,11 @@ function tiendaPromociones() {
   const icon = { percent: 'percent', amount: 'tag', shipping: 'truck' };
   const card = (c, i) => {
     const pct = c.limit ? Math.round((c.used / c.limit) * 100) : 0;
-    return `<article class="sami-panel demo-coupon-card${c.active ? '' : ' is-off'}" data-i="${i}">
-      <div class="demo-coupon-card__head">
-        <span class="demo-coupon-card__icon"><sami-icon name="${icon[c.kind]}" size="18"></sami-icon></span>
-        <div class="demo-coupon-card__code"><code>${esc(c.code)}</code><sami-copy-button size="sm" variant="ghost" icon-only text="${esc(c.code)}" label="Copiar ${esc(c.code)}"></sami-copy-button></div>
-        <sami-popover class="demo-ms-auto" label="Acciones de ${esc(c.code)}">
+    return `<article class="sami-panel sami-vstack sami-gap-2${c.active ? '' : ' sami-panel--muted'}" data-i="${i}">
+      <div class="sami-hstack sami-gap-2">
+        <span class="sami-d-inline-flex sami-rounded-md sami-bg-accent-soft sami-text-accent" style="inline-size: 36px; block-size: 36px; justify-content: center; align-items: center"><sami-icon name="${icon[c.kind]}" size="18"></sami-icon></span>
+        <div class="sami-hstack sami-gap-1"><code class="sami-code sami-fw-semibold">${esc(c.code)}</code><sami-copy-button size="sm" variant="ghost" icon-only text="${esc(c.code)}" label="Copiar ${esc(c.code)}"></sami-copy-button></div>
+        <sami-popover class="sami-ms-auto" label="Acciones de ${esc(c.code)}">
           <sami-button slot="trigger" size="sm" variant="ghost" icon-only icon="more-horizontal" label="Acciones de ${esc(c.code)}"></sami-button>
           <sami-menu-item icon="pencil" data-act="edit">Editar</sami-menu-item>
           <sami-menu-item icon="copy" data-act="dup">Duplicar</sami-menu-item>
@@ -897,11 +899,11 @@ function tiendaPromociones() {
         </sami-popover>
       </div>
       <h3 class="sami-panel__title">${esc(c.title)}</h3>
-      <p class="demo-muted">${esc(c.from.split('-').reverse().join('/'))} – ${esc(c.to.split('-').reverse().join('/'))}</p>
+      <p class="sami-text-muted sami-m-0">${esc(c.from.split('-').reverse().join('/'))} – ${esc(c.to.split('-').reverse().join('/'))}</p>
       ${
         c.limit
           ? `<sami-progress label="Usos" value="${c.used}" max="${c.limit}" tone="${pct >= 100 ? 'danger' : pct > 80 ? 'warning' : 'accent'}" value-text="${num(c.used)} de ${num(c.limit)}"></sami-progress>`
-          : `<p class="demo-muted"><strong class="demo-ink">${num(c.used)}</strong> usos · sin límite</p>`
+          : `<p class="sami-text-muted sami-m-0"><strong class="sami-text-ink">${num(c.used)}</strong> usos · sin límite</p>`
       }
       <div class="sami-panel__foot"><sami-switch label="Activa" ${c.active ? 'checked' : ''} data-sw="${i}"></sami-switch></div>
     </article>`;
@@ -910,11 +912,11 @@ function tiendaPromociones() {
     html:
       header('Promociones', 'Cupones y descuentos de Casa Norte. Copia un código para compartirlo o desactívalo sin borrarlo.', `<sami-button variant="primary" icon="plus" id="pr-new" label="Nueva promoción"></sami-button>`) +
       `<sami-tabs id="pr-tabs" label="Filtrar promociones" value="all"></sami-tabs>
-      <div class="demo-coupons" id="pr-list"></div>` +
+      <div class="sami-grid-fit sami-mt-4" style="--sami-min: 280px" id="pr-list"></div>` +
       drawer(
         'pr-drawer',
         'Nueva promoción',
-        `<div class="demo-form demo-form--one">
+        `<div class="sami-vstack sami-gap-4">
           <sami-text-field id="pr-code" label="Código" required placeholder="VERANO20" hint="Solo letras y números, sin espacios."></sami-text-field>
           <sami-text-field id="pr-title" label="Descripción" required placeholder="20 % en accesorios"></sami-text-field>
           ${labeled('Tipo', `<sami-segmented id="pr-kind" label="Tipo de descuento" value="percent" block></sami-segmented>`)}
@@ -1023,22 +1025,22 @@ function tiendaResenas() {
   return {
     html:
       header('Reseñas', 'Lo que opinan tus clientes. Responde las negativas primero: una respuesta rápida recupera a la mitad de ellos.') +
-      `<div class="demo-reviews">
-        <aside class="sami-panel demo-reviews__sum">
-          <p class="demo-reviews__avg">${String(avg.toFixed(1)).replace('.', ',')}</p>
+      `<div class="sami-grid sami-items-start">
+        <aside class="sami-g-col-12 sami-g-col-lg-4 sami-g-col-xl-3 sami-panel sami-text-center sami-min-w-0">
+          <p class="sami-display-3 sami-fw-bold sami-tabular-nums sami-m-0">${String(avg.toFixed(1)).replace('.', ',')}</p>
           <sami-rating value="${Math.round(avg * 2) / 2}" precision="0.5" readonly label="Valoración media"></sami-rating>
-          <p class="demo-muted">${num(total)} reseñas</p>
-          <div class="demo-stack">${dist
+          <p class="sami-text-muted">${num(total)} reseñas</p>
+          <div class="sami-vstack sami-gap-4 sami-mt-4 sami-text-start">${dist
             .map(([s, n]) => `<sami-progress size="sm" label="${s} estrella${s === 1 ? '' : 's'}" value="${n}" max="${total}" tone="${s >= 4 ? 'success' : s === 3 ? 'warning' : 'danger'}" value-text="${n}"></sami-progress>`)
             .join('')}</div>
         </aside>
-        <div class="demo-stack">
-          <div class="demo-toolbar">
+        <div class="sami-g-col-12 sami-g-col-lg-8 sami-g-col-xl-9 sami-vstack sami-gap-4 sami-min-w-0">
+          <div class="sami-hstack sami-flex-wrap sami-justify-between sami-gap-3">
             <sami-chip-group id="rv-filter" label="Filtrar reseñas" value="all"></sami-chip-group>
             <sami-select id="rv-sort" label="Ordenar" label-position="inline" value="recent"></sami-select>
           </div>
-          <ul class="demo-review-list" id="rv-list" aria-live="polite"></ul>
-          <div class="demo-row demo-row--center" id="rv-pages-wrap"><sami-pagination id="rv-pages" page-size="4"></sami-pagination></div>
+          <ul class="sami-list-unstyled sami-m-0 sami-vstack sami-gap-3" id="rv-list" aria-live="polite"></ul>
+          <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-justify-center" id="rv-pages-wrap"><sami-pagination id="rv-pages" page-size="4"></sami-pagination></div>
         </div>
       </div>`,
     init(root) {
@@ -1070,23 +1072,23 @@ function tiendaResenas() {
           ? rows
               .map(r => {
                 const p = PRODUCTS[r.p];
-                return `<li class="sami-panel demo-review" data-r="${r.id}">
-              <div class="demo-review__head">
+                return `<li class="sami-panel" data-r="${r.id}">
+              <div class="sami-hstack sami-items-start sami-gap-3">
                 <sami-avatar name="${esc(r.who)}" size="36" decorative></sami-avatar>
-                <div><strong>${esc(r.who)}</strong><span class="demo-muted"> · ${rel(r.h)}</span><br /><sami-rating value="${r.stars}" readonly size="sm" label="${r.stars} de 5"></sami-rating></div>
-                ${r.open && !r.replied ? `<sami-badge class="demo-ms-auto" tone="warning" dot>Sin responder</sami-badge>` : r.replied ? `<sami-badge class="demo-ms-auto" tone="success" dot>Respondida</sami-badge>` : ''}
+                <div><strong>${esc(r.who)}</strong><span class="sami-text-muted"> · ${rel(r.h)}</span><br /><sami-rating value="${r.stars}" readonly size="sm" label="${r.stars} de 5"></sami-rating></div>
+                ${r.open && !r.replied ? `<sami-badge class="sami-ms-auto" tone="warning" dot>Sin responder</sami-badge>` : r.replied ? `<sami-badge class="sami-ms-auto" tone="success" dot>Respondida</sami-badge>` : ''}
               </div>
-              <p class="demo-review__text">${esc(r.text)}</p>
-              <p class="demo-review__product"><img src="${p.img}" alt="" width="28" height="28" />${esc(p.name)}${r.photo ? ' · <sami-icon name="image" size="14"></sami-icon> con fotos' : ''}</p>
-              ${r.replied ? `<blockquote class="demo-review__reply"><strong>Casa Norte</strong> respondió: ${esc(r.reply)}</blockquote>` : ''}
-              <div class="demo-row">
+              <p class="sami-mt-3 sami-mb-2 sami-text-ink-2">${esc(r.text)}</p>
+              <p class="sami-hstack sami-gap-2 sami-mt-0 sami-mb-3 sami-text-muted sami-fs-sm"><img class="sami-rounded-sm" src="${p.img}" alt="" width="28" height="28" />${esc(p.name)}${r.photo ? ' · <sami-icon name="image" size="14"></sami-icon> con fotos' : ''}</p>
+              ${r.replied ? `<blockquote class="sami-blockquote sami-mt-0 sami-mb-3 sami-fs-sm"><strong>Casa Norte</strong> respondió: ${esc(r.reply)}</blockquote>` : ''}
+              <div class="sami-hstack sami-flex-wrap sami-row-gap-2">
                 <sami-toggle-button size="sm" icon="thumbs-up" label="Útil (${r.helpful})" data-help="${r.id}"></sami-toggle-button>
                 <sami-toggle-button size="sm" icon="star" icon-pressed="star-filled" label="Destacar" label-pressed="Destacada" ${r.featured ? 'pressed' : ''} data-feat="${r.id}"></sami-toggle-button>
                 ${r.replied ? '' : `<sami-button size="sm" variant="ghost" icon="message-square" data-reply="${r.id}" label="Responder"></sami-button>`}
               </div>
-              <form class="demo-review__form" data-form="${r.id}" hidden novalidate>
+              <form class="sami-vstack sami-gap-2 sami-mt-3" data-form="${r.id}" hidden novalidate>
                 <sami-textarea label="Tu respuesta" rows="3" maxlength="500" hint="Se publica con el nombre de la tienda."></sami-textarea>
-                <div class="demo-row"><sami-button type="submit" size="sm" variant="primary" label="Publicar respuesta"></sami-button><sami-button size="sm" variant="ghost" data-cancel="${r.id}" label="Cancelar"></sami-button></div>
+                <div class="sami-hstack sami-flex-wrap sami-row-gap-2"><sami-button type="submit" size="sm" variant="primary" label="Publicar respuesta"></sami-button><sami-button size="sm" variant="ghost" data-cancel="${r.id}" label="Cancelar"></sami-button></div>
               </form>
             </li>`;
               })
@@ -1168,29 +1170,29 @@ function tiendaVitrina() {
         'Vista previa de la tienda que ven tus clientes, hecha con los mismos componentes. Cambia a móvil para ver cómo se adapta.',
         `<sami-segmented id="vt-device" label="Dispositivo" value="desktop"></sami-segmented>`,
       ) +
-      `<div class="demo-device" id="vt-frame">
+      `<sami-preview-frame id="vt-frame" url="casanorte.example" label="Vista previa de la tienda" min-height="640">
         <sami-navbar id="vt-nav" brand="Casa Norte" brand-href="#/tienda/vitrina" label="Tienda" expand="md" translucent>
           <div slot="actions" style="display: contents">
             <sami-button variant="ghost" icon-only icon="search" label="Buscar en la tienda"></sami-button>
-            <span class="demo-trigger-count"><sami-button variant="ghost" icon-only icon="shopping-cart" id="vt-cart-btn" href="#/tienda/checkout" label="Carrito, 0 productos"></sami-button><span class="demo-count" id="vt-cart-n" hidden aria-hidden="true">0</span></span>
+            <span class="sami-pos-relative sami-d-inline-flex"><sami-button variant="ghost" icon-only icon="shopping-cart" id="vt-cart-btn" href="#/tienda/checkout" label="Carrito, 0 productos"></sami-button><sami-badge class="sami-pos-absolute sami-top-0 sami-start-100 sami-translate-middle sami-pe-none" tone="danger" size="sm" shape="pill" id="vt-cart-n" hidden aria-hidden="true">0</sami-badge></span>
           </div>
         </sami-navbar>
-        <div class="demo-device__body">
+        <div class="sami-p-5" id="vt-body">
           <sami-carousel label="Destacados" autoplay="6000" loop peek="0">
             ${slides
               .map(
-                ([t, s, c, bg]) => `<div class="demo-hero" style="--c:${c};--bg:${bg}"><div><p class="sami-eyebrow">Casa Norte</p><h2>${esc(t)}</h2><p>${esc(s)}</p><sami-button variant="primary" label="Comprar ahora"></sami-button></div></div>`,
+                ([t, s, c, bg]) => `<div class="sami-hstack sami-rounded-lg sami-py-6 sami-px-16" style="min-height: 220px; background: ${bg}; color: #0f1729"><div><p class="sami-eyebrow sami-m-0" style="color: ${c}">Casa Norte</p><h2 class="sami-heading-2 sami-my-1" style="color: ${c}">${esc(t)}</h2><p class="sami-mt-0 sami-mb-4">${esc(s)}</p><sami-button variant="primary" label="Comprar ahora"></sami-button></div></div>`,
               )
               .join('')}
           </sami-carousel>
-          <div class="demo-toolbar demo-mt">
+          <div class="sami-hstack sami-flex-wrap sami-justify-between sami-gap-3 sami-mt-4">
             <h2 class="sami-section-title">Lo más vendido</h2>
             <sami-chip-group id="vt-cats" label="Categoría" value="all" size="sm"></sami-chip-group>
           </div>
-          <div class="demo-products demo-products--shop" id="vt-grid"></div>
+          <div class="sami-grid-fit sami-mt-4" style="--sami-min: 220px" id="vt-grid"></div>
         </div>
-        <sami-bottom-nav id="vt-bottom" always label="Navegación de la tienda" active="#/tienda/vitrina"></sami-bottom-nav>
-      </div>`,
+        <sami-bottom-nav id="vt-bottom" always hidden label="Navegación de la tienda" active="#/tienda/vitrina"></sami-bottom-nav>
+      </sami-preview-frame>`,
     init(root) {
       const n = $in(root, '#vt-nav');
       n.items = nav;
@@ -1225,8 +1227,8 @@ function tiendaVitrina() {
             productCard(
               p,
               p.stock === 0
-                ? `<sami-button class="demo-ms-auto" size="sm" variant="ghost" icon="bell" data-notify="${p.id}" label="Avísame"></sami-button>`
-                : `<sami-button class="demo-ms-auto" size="sm" variant="primary" icon="plus" data-add="${p.id}" label="Añadir"></sami-button>`,
+                ? `<sami-button class="sami-ms-auto" size="sm" variant="ghost" icon="bell" data-notify="${p.id}" label="Avísame"></sami-button>`
+                : `<sami-button class="sami-ms-auto" size="sm" variant="primary" icon="plus" data-add="${p.id}" label="Añadir"></sami-button>`,
             ),
           )
           .join('');
@@ -1248,7 +1250,12 @@ function tiendaVitrina() {
         { value: 'desktop', label: 'Escritorio', icon: 'layout-dashboard' },
         { value: 'mobile', label: 'Móvil', icon: 'phone' },
       ];
-      $in(root, '#vt-device').addEventListener('samiChange', ev => $in(root, '#vt-frame').classList.toggle('demo-device--mobile', ev.detail === 'mobile'));
+      $in(root, '#vt-device').addEventListener('samiChange', ev => {
+        const mobile = ev.detail === 'mobile';
+        $in(root, '#vt-frame').device = mobile ? 'mobile' : 'desktop';
+        $in(root, '#vt-body').className = mobile ? 'sami-p-3' : 'sami-p-5';
+        bottom.hidden = !mobile;
+      });
       render('all');
     },
   };
