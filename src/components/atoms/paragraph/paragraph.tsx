@@ -13,18 +13,25 @@ export class Paragraph {
   children: Element[];
   class: string[] = [];
 
+  /** Variante: `title` o `subtitle`. */
   @Prop() type="";
 
+  /** Decoración del texto (`none`, `underline`…). */
   @Prop() decoration?: string = '';
 
+  /** Color del texto (nombre del enum de colores de SAMI). */
   @Prop() color?: string = '';
 
+  /** Alineación del texto. */
   @Prop() align?: string = '';
 
+  /** Transformación del texto (`uppercase`…). */
   @Prop() transform?: string = '';
 
+  /** Peso de la fuente (`bold`, `600`…). */
   @Prop() weigth?: string = '';
 
+  /** Aplica el estilo de encabezado `sami-{heading}` (p. ej. `h1`). */
   @Prop() heading?: string = '';
 
   constructor(){

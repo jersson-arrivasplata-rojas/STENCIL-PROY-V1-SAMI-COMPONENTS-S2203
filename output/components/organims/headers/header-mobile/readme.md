@@ -18,9 +18,9 @@
 
 ## Properties
 
-| Property   | Attribute  | Description | Type     | Default   |
-| ---------- | ---------- | ----------- | -------- | --------- |
-| `position` | `position` |             | `string` | `'fixed'` |
+| Property   | Attribute  | Description                                               | Type     | Default   |
+| ---------- | ---------- | --------------------------------------------------------- | -------- | --------- |
+| `position` | `position` | Posición CSS: `fixed`, `absolute`, `relative` o `sticky`. | `string` | `'fixed'` |
 
 
 ----------------------------------------------

@@ -5,153 +5,3142 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { AvatarGroupItem } from "./components/molecules/avatar-group/avatar-group";
+import { Tone } from "./components/atoms/badge/badge";
+import { BottomNavItem } from "./components/organims/bottom-nav/bottom-nav";
+import { BreadcrumbItem } from "./components/molecules/breadcrumbs/breadcrumbs";
+import { ButtonSize, ButtonVariant } from "./components/atoms/button/button";
+import { CalendarEvent } from "./components/organims/calendar/calendar";
+import { ChartType } from "./components/organims/chart/chart";
+import { ChartData } from "./utils/chart";
+import { ValueFormat } from "./utils/format";
+import { ChatMessage } from "./components/organims/chat/chat";
+import { ChipOption } from "./components/molecules/chip-group/chip-group";
+import { ColorSwatch } from "./components/atoms/fields/color-picker/color-picker";
+import { ComboboxOption } from "./components/atoms/fields/combobox/combobox";
+import { CommandItem } from "./components/organims/command-palette/command-palette";
+import { ButtonSize as ButtonSize1, ButtonVariant as ButtonVariant1 } from "./components/atoms/button/button";
+import { DataTableColumn, DataTableRow } from "./components/organims/data-table/data-table";
 import { IListGroup } from "./components/molecules/lists/interfaces/list-group.interface";
+import { KanbanCard, KanbanColumn, KanbanMove } from "./components/organims/kanban/kanban";
+import { LightboxImage } from "./components/organims/lightbox/lightbox";
+import { NavGroup, NavItem } from "./components/organims/nav/nav";
+import { RadioOption } from "./components/atoms/fields/radio-group/radio-group";
+import { ChartType as ChartType1 } from "./components/organims/chart/chart";
+import { ReportAction } from "./components/molecules/report-card/report-card";
+import { SegmentedOption } from "./components/molecules/segmented/segmented";
+import { SelectOption } from "./components/atoms/fields/select/select";
+import { SortableChange, SortableItem } from "./components/molecules/sortable/sortable";
+import { StepItem } from "./components/molecules/stepper/stepper";
+import { TabItem } from "./components/molecules/tabs-nav/tabs-nav";
+import { TimelineItem } from "./components/molecules/timeline/timeline";
+import { ToastOptions } from "./utils/toast";
+import { TreeItem } from "./components/molecules/tree/tree";
 export namespace Components {
+    /**
+     * Agrupa varias <sami-accordion-item>. Sin `multiple`, abrir una sección
+     * cierra las demás (útil en preguntas frecuentes y ajustes largos).
+     */
+    interface SamiAccordion {
+        /**
+          * Con borde y fondo de tarjeta.
+         */
+        "bordered": boolean;
+        /**
+          * Permite varias secciones abiertas a la vez.
+         */
+        "multiple": boolean;
+    }
+    /**
+     * Sección plegable. Úsala sola o dentro de <sami-accordion> (que puede
+     * limitar a una sección abierta a la vez).
+     * El título es un botón con aria-expanded dentro de un encabezado (h2–h6),
+     * así se puede navegar por encabezados con un lector de pantalla.
+     */
+    interface SamiAccordionItem {
+        /**
+          * Texto secundario bajo el título.
+         */
+        "description"?: string;
+        /**
+          * Deshabilitada.
+         */
+        "disabled": boolean;
+        /**
+          * Título de la sección.
+         */
+        "heading": string;
+        /**
+          * Icono a la izquierda del título.
+         */
+        "icon"?: string;
+        /**
+          * Nivel del encabezado que envuelve al botón (2–6).
+         */
+        "level": number;
+        /**
+          * Abierta.
+         */
+        "open": boolean;
+        /**
+          * Alterna la sección (o la fija si se pasa `force`).
+         */
+        "toggle": (force?: boolean) => Promise<void>;
+    }
+    /**
+     * Aviso en línea sobre el estado de la página o de una sección.
+     * El color nunca va solo: lleva icono y, para lectores de pantalla, el nombre del tono.
+     * `danger` se anuncia de inmediato (role="alert"); el resto, de forma educada (role="status").
+     * Para confirmaciones pasajeras de una acción, usa toast().
+     */
+    interface SamiAlert {
+        /**
+          * Muestra un botón para descartar el aviso.
+         */
+        "dismissible": boolean;
+        /**
+          * Título en negrita.
+         */
+        "heading"?: string;
+        /**
+          * Icono propio (por defecto, el del tono). `none` lo oculta.
+         */
+        "icon"?: string;
+        /**
+          * Tono semántico.
+         */
+        "tone": AlertTone;
+        /**
+          * Estilo: fondo suave (por defecto), solo borde, o relleno sólido para avisos críticos de página.
+         */
+        "variant": 'soft' | 'outline' | 'solid';
+    }
+    /**
+     * Estructura del dashboard: rail lateral + barra superior + contenido + pie.
+     * - ≥ 1024px: rail fijo a la izquierda, con su propio scroll.
+     * - < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;
+     *   se cierra al elegir un enlace. Lo abre el botón de <sami-topbar>.
+     * - Incluye "Saltar al contenido" como primer elemento enfocable.
+     */
+    interface SamiAppShell {
+        /**
+          * Aplica la textura de grano al rail (el único efecto de la página).
+         */
+        "railTexture": boolean;
+        /**
+          * Abre o cierra el rail en pantallas pequeñas.
+         */
+        "toggleSidebar": (force?: boolean) => Promise<void>;
+    }
+    /**
+     * Avatar con imagen o iniciales. Si la imagen falla, cae a las iniciales.
+     */
+    interface SamiAvatar {
+        /**
+          * Decorativo: cuando el nombre ya aparece al lado.
+         */
+        "decorative": boolean;
+        /**
+          * Nombre de la persona: genera las iniciales y el texto alternativo.
+         */
+        "name": string;
+        /**
+          * Forma: círculo o cuadrado redondeado (organizaciones).
+         */
+        "shape": 'circle' | 'square';
+        /**
+          * Tamaño en px.
+         */
+        "size": number;
+        /**
+          * URL de la imagen.
+         */
+        "src"?: string;
+        /**
+          * Estado de presencia.
+         */
+        "status"?: 'online' | 'away' | 'busy' | 'offline';
+    }
+    /**
+     * Avatares apilados con un contador «+N» para el resto (equipo de un
+     * proyecto, participantes). El contador lista los nombres ocultos en su
+     * nombre accesible y en el tooltip nativo.
+     */
+    interface SamiAvatarGroup {
+        /**
+          * Personas: array o JSON `[{ "name": "Ana Torres", "src": "…" }]`.
+         */
+        "items": string | AvatarGroupItem[];
+        /**
+          * Nombre accesible del grupo (p. ej. «Equipo del proyecto»).
+         */
+        "label"?: string;
+        /**
+          * Máximo de avatares visibles antes del «+N».
+         */
+        "max": number;
+        /**
+          * Forma de los avatares.
+         */
+        "shape": 'circle' | 'square';
+        /**
+          * Tamaño en px.
+         */
+        "size": number;
+    }
+    /**
+     * Etiqueta de estado o contador. El color nunca va solo: el texto (y opcionalmente
+     * el punto o el icono) nombra el estado.
+     */
+    interface SamiBadge {
+        /**
+          * Muestra un punto de estado antes del texto.
+         */
+        "dot": boolean;
+        /**
+          * Icono opcional antes del texto.
+         */
+        "icon"?: string;
+        /**
+          * Forma: píldora (por defecto) o esquinas rectas para etiquetas de categoría.
+         */
+        "shape": 'pill' | 'square';
+        /**
+          * Tamaño.
+         */
+        "size": 'sm' | 'md';
+        /**
+          * Tono semántico.
+         */
+        "tone": Tone;
+        /**
+          * soft (fondo tenue), solid (contadores) u outline.
+         */
+        "variant": 'soft' | 'solid' | 'outline';
+    }
+    /**
+     * Barra de navegación inferior para móvil (3–5 destinos principales).
+     * Fija al pie, respeta la zona segura del iPhone y marca la página actual con
+     * aria-current. Por defecto solo se ve por debajo de `breakpoint`.
+     */
+    interface SamiBottomNav {
+        /**
+          * href del destino actual.
+         */
+        "active"?: string;
+        /**
+          * Visible siempre (no solo en móvil).
+         */
+        "always": boolean;
+        /**
+          * Destinos: array o JSON `[{ "label": "Inicio", "icon": "home", "href": "#/" }]`.
+         */
+        "items": string | BottomNavItem[];
+        /**
+          * Nombre accesible.
+         */
+        "label"?: string;
+    }
+    /**
+     * Ruta de navegación. El último elemento es la página actual (aria-current="page").
+     * Con más de `maxItems` elementos, los intermedios se pliegan en "…" (se despliegan al pulsar).
+     */
+    interface SamiBreadcrumbs {
+        /**
+          * Elementos: array o JSON `[{ "label": "Inicio", "href": "/" }, { "label": "Informes" }]`.
+         */
+        "items": string | BreadcrumbItem[];
+        /**
+          * A partir de cuántos elementos se pliegan los intermedios.
+         */
+        "maxItems": number;
+        /**
+          * Separador entre elementos.
+         */
+        "separator": 'chevron' | 'slash' | 'arrow' | 'pipe' | 'dot';
+    }
+    /**
+     * Botón del sistema. Renderiza <button> o, con `href`, un <a>.
+     * Estados: hover, active (scale .97), focus-visible, disabled y loading.
+     */
+    interface SamiButton {
+        /**
+          * Ocupa todo el ancho disponible.
+         */
+        "block": boolean;
+        /**
+          * Deshabilita el botón.
+         */
+        "disabled": boolean;
+        /**
+          * Indica que el botón abre un menú (lo gestiona sami-popover).
+         */
+        "haspopup"?: string;
+        /**
+          * Convierte el botón en enlace.
+         */
+        "href"?: string;
+        /**
+          * Icono antes del texto (nombre de sami-icon).
+         */
+        "icon"?: string;
+        /**
+          * Icono después del texto.
+         */
+        "iconEnd"?: string;
+        /**
+          * Botón solo-icono: cuadrado. Requiere `label` para lectores de pantalla.
+         */
+        "iconOnly": boolean;
+        /**
+          * Texto del botón. Úsalo en vez de cambiar `textContent` (que borraría el botón interno). En botones solo-icono es el nombre accesible y el tooltip nativo.
+         */
+        "label"?: string;
+        /**
+          * Muestra un indicador de carga, bloquea el botón y anuncia aria-busy.
+         */
+        "loading": boolean;
+        /**
+          * Estado presionado (botones de alternancia, p. ej. "Destacar").
+         */
+        "pressed"?: boolean;
+        /**
+          * Forma: esquinas del sistema, píldora, o círculo (para botones solo-icono).
+         */
+        "shape": 'default' | 'pill' | 'circle';
+        /**
+          * Tamaño: sm (30px), md (36px), lg (44px).
+         */
+        "size": ButtonSize;
+        /**
+          * Destino del enlace.
+         */
+        "target"?: string;
+        /**
+          * Tipo nativo del botón.
+         */
+        "type": 'button' | 'submit' | 'reset';
+        /**
+          * Variante visual: primary (acción principal, una por zona), secondary, ghost, danger, danger-ghost.
+         */
+        "variant": ButtonVariant;
+    }
+    /**
+     * Agrupa botones relacionados en una sola pieza (bordes unidos) con
+     * role="group". Admite sami-button, sami-copy-button y sami-popover con un
+     * botón dentro (botón dividido con menú).
+     * Para elegir una opción entre varias usa sami-segmented: este grupo es para acciones.
+     */
+    interface SamiButtonGroup {
+        /**
+          * Separa los botones en lugar de unirlos.
+         */
+        "detached": boolean;
+        /**
+          * Nombre accesible del grupo (p. ej. «Formato de texto»).
+         */
+        "label"?: string;
+        /**
+          * Disposición.
+         */
+        "orientation": 'horizontal' | 'vertical';
+    }
+    /**
+     * Calendario mensual con eventos (y vista agenda para listas o pantallas
+     * pequeñas). No gestiona datos: emite samiDateClick para crear y
+     * samiEventClick para abrir, y la app decide (p. ej. con un sami-drawer).
+     */
+    interface SamiCalendar {
+        /**
+          * Última hora visible en la vista semanal.
+         */
+        "endHour": number;
+        /**
+          * Eventos: array o JSON.
+         */
+        "events": string | CalendarEvent[];
+        /**
+          * Primer día de la semana: 1 = lunes, 0 = domingo.
+         */
+        "firstDayOfWeek": number;
+        /**
+          * Nombre accesible.
+         */
+        "label"?: string;
+        /**
+          * Eventos visibles por día antes de «+N más».
+         */
+        "maxPerDay": number;
+        /**
+          * Mes visible (`YYYY-MM`) o una fecha ISO (la vista semanal abre en esa semana). Por defecto, el actual.
+         */
+        "month"?: string;
+        /**
+          * Muestra el selector Mes/Semana/Agenda en la cabecera.
+         */
+        "showViewToggle": boolean;
+        /**
+          * Primera hora visible en la vista semanal.
+         */
+        "startHour": number;
+        /**
+          * Vista.
+         */
+        "view": 'month' | 'week' | 'agenda';
+    }
     interface SamiCard {
     }
     interface SamiCardCode {
+        /**
+          * Nombre del autor.
+         */
         "author"?: string;
+        /**
+          * Correo del autor, mostrado al pie.
+         */
         "authorEmail"?: string;
+        /**
+          * Tamaño de fuente del autor (valor CSS).
+         */
         "authorFontSize"?: string;
+        /**
+          * Color de fondo de la primera sección y del borde de la tarjeta.
+         */
         "backgroundColor"?: string;
+        /**
+          * URL de la imagen de la primera sección.
+         */
         "backgroundImage"?: string;
+        /**
+          * Resalta la tarjeta con el estilo activo (borde marcado).
+         */
         "box"?: boolean;
+        /**
+          * Subtítulo del contenido.
+         */
         "contentSubtitle"?: string;
+        /**
+          * Tamaño de fuente del subtítulo del contenido (valor CSS).
+         */
         "contentSubtitleFontSize"?: string;
+        /**
+          * Título del contenido.
+         */
         "contentTitle"?: string;
+        /**
+          * Tamaño de fuente del título del contenido (valor CSS).
+         */
         "contentTitleFontSize"?: string;
+        /**
+          * Alinea la segunda sección a la derecha.
+         */
         "directionRight"?: boolean;
+        /**
+          * Dirección flex del contenedor (valor CSS de flex-direction).
+         */
         "flexDirection"?: string;
+        /**
+          * Sufijo del id del contenedor: `sami-card-code___{identify}`.
+         */
         "identify"?: string;
+        /**
+          * Margen superior del contenido (valor CSS).
+         */
         "marginTop"?: string;
+        /**
+          * Padding izquierdo del contenido (valor CSS).
+         */
         "paddingLeft"?: string;
+        /**
+          * Padding derecho del contenido (valor CSS).
+         */
         "paddingRight"?: string;
+        /**
+          * Muestra el slot `view-html` dentro de un marco de vista previa.
+         */
         "preview"?: boolean;
+        /**
+          * Subtítulo que se muestra sobre la imagen.
+         */
         "subtitleImage"?: string;
+        /**
+          * Tamaño de fuente del subtítulo de la imagen (valor CSS).
+         */
         "subtitleImageFontSize"?: string;
+        /**
+          * Título que se muestra sobre la imagen.
+         */
         "titleImage"?: string;
+        /**
+          * Tamaño de fuente del título de la imagen (valor CSS).
+         */
         "titleImageFontSize"?: string;
+        /**
+          * Clase que se aplica a la imagen.
+         */
         "type"?: string;
     }
     interface SamiCardImage {
+        /**
+          * Destino del enlace de la tarjeta.
+         */
         "url": string;
     }
+    /**
+     * Carrusel de contenido (banners, tarjetas, testimonios). Cada hijo es una
+     * diapositiva. Usa scroll nativo con scroll-snap: deslizar con el dedo, la
+     * rueda o el trackpad funciona sin código extra.
+     * - Flechas y puntos para ir a cada posición; `per-view` muestra varias a la vez.
+     * - `autoplay` avanza solo, con botón de pausa (WCAG 2.2.2). Se detiene al pasar
+     *   el ratón o enfocar, y no arranca si el sistema pide reducir el movimiento.
+     */
+    interface SamiCarousel {
+        /**
+          * Milisegundos entre pases automáticos (0 = desactivado).
+         */
+        "autoplay": number;
+        /**
+          * Separación entre diapositivas en px.
+         */
+        "gap": number;
+        /**
+          * Va a una posición (desde 0).
+         */
+        "goTo": (index: number) => Promise<void>;
+        /**
+          * Nombre accesible (p. ej. «Novedades»).
+         */
+        "label"?: string;
+        /**
+          * Al llegar al final, «siguiente» vuelve al principio.
+         */
+        "loop": boolean;
+        /**
+          * Diapositivas visibles a la vez (desde 640 px).
+         */
+        "perView": number;
+        /**
+          * Diapositivas visibles en móvil (menos de 640 px).
+         */
+        "perViewMobile": number;
+        /**
+          * Muestra las flechas.
+         */
+        "showArrows": boolean;
+        /**
+          * Muestra los puntos de posición.
+         */
+        "showDots": boolean;
+    }
+    /**
+     * Gráfico SVG sin dependencias, con las reglas de dataviz:
+     * - Colores categóricos en orden fijo (--sami-series-1…8), validados para daltonismo.
+     * - Marcas finas: líneas de 2px, barras ≤ 24px con extremo de dato redondeado (4px)
+     *   y esquina recta en la base, 2px de hueco entre barras/segmentos, anillo de superficie en los puntos.
+     * - Leyenda con ≥ 2 series; tooltip con crosshair (línea/área) o por banda (barras); mismo detalle con teclado.
+     * - Vista de tabla siempre disponible; textura 45°/135° opcional (CVD, impresión).
+     * - Al recargar (`loading`) conserva el render anterior con opacidad reducida: sin saltos.
+     * Tipos: line, area, bar (vertical u `horizontal`, agrupadas o `stacked`), donut, pie,
+     * scatter (series con `points: [[x, y], …]`) y gauge (un valor sobre `max`).
+     */
+    interface SamiChart {
+        /**
+          * Vista previa sin ejes, leyenda ni interacción (tarjetas).
+         */
+        "compact": boolean;
+        /**
+          * Moneda para valueFormat="currency".
+         */
+        "currency": string;
+        /**
+          * Datos: { labels: string[], series: [{ name, values, slot?, comparison? }] } (objeto o JSON).
+         */
+        "data": string | ChartData;
+        /**
+          * Alto del área de dibujo en px.
+         */
+        "height": number;
+        /**
+          * Barras horizontales (etiquetas largas o rankings). Solo type="bar".
+         */
+        "horizontal": boolean;
+        /**
+          * Nombre accesible del gráfico (y título de la tabla).
+         */
+        "label": string;
+        /**
+          * Leyenda: auto (≥ 2 series) o none.
+         */
+        "legend": 'auto' | 'none';
+        /**
+          * Recargando: mantiene el marco anterior atenuado.
+         */
+        "loading": boolean;
+        /**
+          * Máximo de la escala del indicador (type="gauge").
+         */
+        "max": number;
+        /**
+          * Muestra el botón para alternar gráfico / tabla.
+         */
+        "showViewToggle": boolean;
+        /**
+          * Barras apiladas en lugar de agrupadas.
+         */
+        "stacked": boolean;
+        /**
+          * Línea de referencia (objetivo, límite).
+         */
+        "target"?: number;
+        /**
+          * Nombre de la línea de referencia.
+         */
+        "targetLabel"?: string;
+        /**
+          * Activa la textura de rayas (canal de accesibilidad, no decorativo).
+         */
+        "texture": boolean;
+        /**
+          * Tipo de gráfico.
+         */
+        "type": ChartType;
+        /**
+          * Formato de los valores.
+         */
+        "valueFormat": ValueFormat;
+        /**
+          * Vista actual.
+         */
+        "view": 'chart' | 'table';
+        /**
+          * Formato de los valores del eje X (type="scatter").
+         */
+        "xFormat": ValueFormat;
+        /**
+          * Título del eje X (type="scatter").
+         */
+        "xLabel"?: string;
+        /**
+          * Título del eje Y (type="scatter").
+         */
+        "yLabel"?: string;
+    }
+    /**
+     * Conversación: burbujas agrupadas por autor y por día, desplazamiento al
+     * último mensaje y redactor (Enter envía, Mayús+Enter salta de línea).
+     * El hilo es un role="log": los lectores de pantalla anuncian lo nuevo.
+     * samiSend se puede cancelar (preventDefault) si la app añade el mensaje por su cuenta.
+     */
+    interface SamiChat {
+        /**
+          * Añade un mensaje al final (p. ej. la respuesta recibida por websocket).
+         */
+        "addMessage": (msg: ChatMessage) => Promise<void>;
+        /**
+          * Avatar del contacto en la cabecera.
+         */
+        "avatar"?: string;
+        /**
+          * Muestra el redactor.
+         */
+        "composer": boolean;
+        /**
+          * Nombre del contacto o del canal (cabecera).
+         */
+        "heading"?: string;
+        /**
+          * Altura del hilo (CSS); por defecto ocupa el alto disponible.
+         */
+        "height"?: string;
+        /**
+          * Tu nombre, para los mensajes enviados desde el redactor.
+         */
+        "me": string;
+        /**
+          * Mensajes: array o JSON, del más antiguo al más reciente.
+         */
+        "messages": string | ChatMessage[];
+        /**
+          * Placeholder del redactor.
+         */
+        "placeholder"?: string;
+        /**
+          * Enfoca el redactor.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Estado del contacto.
+         */
+        "status"?: 'online' | 'away' | 'busy' | 'offline';
+        /**
+          * Texto bajo el nombre (p. ej. «En línea»).
+         */
+        "subheading"?: string;
+    }
+    /**
+     * Casilla de verificación sobre un <input type="checkbox"> nativo: funciona en
+     * formularios, con teclado (Espacio) y con lectores de pantalla.
+     * Admite estado indeterminado para "seleccionar todo".
+     */
+    interface SamiCheckbox {
+        /**
+          * Marcada.
+         */
+        "checked": boolean;
+        /**
+          * Deshabilitada.
+         */
+        "disabled": boolean;
+        /**
+          * Mensaje de error; activa aria-invalid.
+         */
+        "error"?: string;
+        /**
+          * Oculta el texto visualmente (sigue siendo el nombre accesible), p. ej. en tablas.
+         */
+        "hideLabel": boolean;
+        /**
+          * Texto secundario bajo la etiqueta.
+         */
+        "hint"?: string;
+        /**
+          * Estado mixto (algunos hijos marcados). Se limpia al hacer clic.
+         */
+        "indeterminate": boolean;
+        /**
+          * Texto de la casilla.
+         */
+        "label"?: string;
+        /**
+          * name del input (formularios).
+         */
+        "name"?: string;
+        /**
+          * Obligatoria.
+         */
+        "required": boolean;
+        /**
+          * Enfoca la casilla.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * value enviado con el formulario cuando está marcada.
+         */
+        "value": string;
+    }
+    /**
+     * Chips de filtro que se activan y desactivan (botones con aria-pressed).
+     * Con `multiple` se combinan; sin él, uno a la vez (y se puede desmarcar).
+     * Para valores que escribe el usuario (correos, etiquetas) usa sami-chips-input.
+     */
+    interface SamiChipGroup {
+        /**
+          * Nombre accesible del grupo.
+         */
+        "label"?: string;
+        /**
+          * Permite varias activas.
+         */
+        "multiple": boolean;
+        /**
+          * Opciones: array o JSON `[{ "value": "a", "label": "A", "count": 12 }]`.
+         */
+        "options": string | Array<ChipOption | string>;
+        /**
+          * Muestra el nombre como título visible.
+         */
+        "showLabel": boolean;
+        /**
+          * Tamaño.
+         */
+        "size": 'sm' | 'md';
+        /**
+          * Valor: string, o array/JSON con `multiple`.
+         */
+        "value": string | string[];
+    }
+    /**
+     * Lista de destinatarios como chips. Enter o coma añaden, Retroceso en vacío
+     * quita el último, pegar "a@x.com, b@y.com" añade varios. Valida correos
+     * y explica el error junto al campo.
+     */
+    interface SamiChipsInput {
+        /**
+          * Error externo (p. ej. "Añade al menos una persona").
+         */
+        "error"?: string;
+        /**
+          * Devuelve los valores actuales.
+         */
+        "getValues": () => Promise<string[]>;
+        /**
+          * Ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Máximo de elementos.
+         */
+        "max"?: number;
+        /**
+          * Placeholder.
+         */
+        "placeholder"?: string;
+        /**
+          * Valida cada entrada como correo.
+         */
+        "type": 'email' | 'text';
+        /**
+          * Valores (array o JSON).
+         */
+        "value": string | string[];
+    }
+    /**
+     * Selector de color: muestras predefinidas (grupo de radios), un color
+     * personalizado con el selector del sistema y un campo hexadecimal.
+     * El valor siempre es `#rrggbb` en minúsculas.
+     */
+    interface SamiColorPicker {
+        /**
+          * Permite un color fuera de la paleta (selector del sistema).
+         */
+        "allowCustom": boolean;
+        /**
+          * Deshabilitado.
+         */
+        "disabled": boolean;
+        /**
+          * Oculta la etiqueta visible.
+         */
+        "hideLabel": boolean;
+        /**
+          * Ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta.
+         */
+        "label"?: string;
+        /**
+          * Nombre para formularios.
+         */
+        "name"?: string;
+        /**
+          * Muestra el campo con el código hexadecimal.
+         */
+        "showInput": boolean;
+        /**
+          * Muestras: array o JSON de códigos o `{ value, label }`.
+         */
+        "swatches": string | Array<ColorSwatch | string>;
+        /**
+          * Color elegido (`#rrggbb`).
+         */
+        "value": string;
+    }
+    /**
+     * Select con búsqueda (patrón combobox ARIA 1.2): se escribe para filtrar,
+     * flechas para recorrer, Enter para elegir y Esc para cerrar. Con `multiple`
+     * las elecciones se muestran como chips y Retroceso quita la última.
+     * Úsalo cuando la lista pasa de ~10 opciones o se elige más de una; para
+     * listas cortas un sami-select nativo es más rápido en móvil.
+     */
+    interface SamiCombobox {
+        /**
+          * Muestra un botón para vaciar la selección.
+         */
+        "clearable": boolean;
+        /**
+          * Deshabilitado.
+         */
+        "disabled": boolean;
+        /**
+          * Mensaje de error; activa aria-invalid.
+         */
+        "error"?: string;
+        /**
+          * Oculta la etiqueta visualmente (sigue siendo el nombre accesible).
+         */
+        "hideLabel": boolean;
+        /**
+          * Texto de ayuda.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Límite de elecciones con `multiple` (0 = sin límite).
+         */
+        "max": number;
+        /**
+          * Permite elegir varias opciones.
+         */
+        "multiple": boolean;
+        /**
+          * name para formularios: se envía un input oculto por valor.
+         */
+        "name"?: string;
+        /**
+          * Opciones: array o JSON. Acepta strings o `{ value, label, hint, group, disabled }`.
+         */
+        "options": string | Array<ComboboxOption | string>;
+        /**
+          * Texto cuando no hay nada elegido.
+         */
+        "placeholder"?: string;
+        /**
+          * Obligatorio.
+         */
+        "required": boolean;
+        /**
+          * Tamaño.
+         */
+        "size": 'sm' | 'md';
+        /**
+          * Valor: string, o array/JSON de strings con `multiple`.
+         */
+        "value": string | string[];
+    }
+    /**
+     * Paleta de comandos / buscador global (⌘K o Ctrl K, o el buscador de <sami-topbar>).
+     * Patrón combobox + listbox: ↑↓ mueven, Enter abre, Esc limpia y luego cierra.
+     */
+    interface SamiCommandPalette {
+        /**
+          * Cierra la paleta.
+         */
+        "hide": () => Promise<void>;
+        /**
+          * Atajo global ⌘K / Ctrl K.
+         */
+        "hotkey": boolean;
+        /**
+          * Elementos buscables (array o JSON).
+         */
+        "items": string | CommandItem[];
+        /**
+          * Placeholder del campo.
+         */
+        "placeholder": string;
+        /**
+          * Abre la paleta.
+         */
+        "show": () => Promise<void>;
+    }
+    /**
+     * Copia texto al portapapeles y lo confirma (icono ✓ y aviso para lectores
+     * de pantalla). El texto sale de `text` o de otro elemento con `target`
+     * (su value si es un campo; si no, su texto visible).
+     * Funciona sin la Clipboard API (http, navegadores antiguos) con execCommand.
+     */
+    interface SamiCopyButton {
+        /**
+          * Texto tras copiar.
+         */
+        "copiedLabel"?: string;
+        /**
+          * Milisegundos que dura la confirmación.
+         */
+        "feedbackDuration": number;
+        /**
+          * Solo icono.
+         */
+        "iconOnly": boolean;
+        /**
+          * Texto del botón (y nombre accesible con `iconOnly`).
+         */
+        "label"?: string;
+        /**
+          * Tamaño.
+         */
+        "size": ButtonSize1;
+        /**
+          * Selector CSS (p. ej. `#api-key`) del elemento cuyo contenido se copia.
+         */
+        "target"?: string;
+        /**
+          * Texto a copiar.
+         */
+        "text"?: string;
+        /**
+          * Variante del botón.
+         */
+        "variant": ButtonVariant1;
+    }
+    /**
+     * Tabla de datos: búsqueda, orden por columna (aria-sort), paginación,
+     * esqueleto de carga, estado vacío que enseña y filas clicables opcionales.
+     * Cifras con tabular-nums y alineadas a la derecha.
+     */
+    interface SamiDataTable {
+        /**
+          * Bordes entre todas las celdas.
+         */
+        "bordered": boolean;
+        /**
+          * Título accesible (caption).
+         */
+        "caption"?: string;
+        /**
+          * Columnas (array o JSON).
+         */
+        "columns": string | DataTableColumn[];
+        /**
+          * Moneda de las columnas currency.
+         */
+        "currency": string;
+        /**
+          * Densidad.
+         */
+        "density": 'comfortable' | 'compact';
+        /**
+          * Descripción del estado vacío.
+         */
+        "emptyDescription"?: string;
+        /**
+          * Titular del estado vacío sin búsqueda.
+         */
+        "emptyHeading": string;
+        /**
+          * Estado de carga (esqueleto).
+         */
+        "loading": boolean;
+        /**
+          * Filas por página (0 = sin paginar).
+         */
+        "pageSize": number;
+        /**
+          * Permite cambiar el ancho de las columnas arrastrando el borde de la cabecera (o con ← → desde su asa). Doble clic restablece.
+         */
+        "resizable": boolean;
+        /**
+          * Filas clicables: emiten samiRowClick y son accesibles con teclado.
+         */
+        "rowClickable": boolean;
+        /**
+          * Clave única de fila.
+         */
+        "rowKey": string;
+        /**
+          * Filas (array o JSON).
+         */
+        "rows": string | DataTableRow[];
+        /**
+          * Placeholder del buscador.
+         */
+        "searchPlaceholder"?: string;
+        /**
+          * Muestra el buscador.
+         */
+        "searchable": boolean;
+        /**
+          * Casillas para seleccionar filas (acciones en lote). Usa `rowKey` como identificador.
+         */
+        "selectable": boolean;
+        /**
+          * Claves de las filas seleccionadas: array o JSON.
+         */
+        "selected": string | Array<string | number>;
+        /**
+          * Filas alternas sombreadas (tablas largas de muchas columnas).
+         */
+        "striped": boolean;
+    }
+    /**
+     * Campo de fecha con calendario desplegable. Una fecha (`2025-03-14`) o un
+     * rango con `range` (`2025-03-01/2025-03-31`); el valor siempre va en ISO.
+     * Teclado en el calendario: flechas día/semana, Re Pág/Av Pág mes,
+     * Mayús + Re Pág/Av Pág año, Inicio/Fin semana, Enter elige, Esc cierra.
+     * Para la hora usa un sami-text-field type="time": el selector nativo ya es accesible.
+     */
+    interface SamiDatePicker {
+        /**
+          * Deshabilitado.
+         */
+        "disabled": boolean;
+        /**
+          * Mensaje de error.
+         */
+        "error"?: string;
+        /**
+          * Primer día de la semana: 1 = lunes (por defecto), 0 = domingo.
+         */
+        "firstDayOfWeek": number;
+        /**
+          * Oculta la etiqueta visualmente.
+         */
+        "hideLabel": boolean;
+        /**
+          * Texto de ayuda.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Fecha máxima elegible (ISO).
+         */
+        "max"?: string;
+        /**
+          * Fecha mínima elegible (ISO).
+         */
+        "min"?: string;
+        /**
+          * name para formularios (input oculto con el valor ISO).
+         */
+        "name"?: string;
+        /**
+          * Texto cuando no hay fecha.
+         */
+        "placeholder"?: string;
+        /**
+          * Elegir un rango de dos fechas.
+         */
+        "range": boolean;
+        /**
+          * Obligatorio.
+         */
+        "required": boolean;
+        /**
+          * Tamaño.
+         */
+        "size": 'sm' | 'md';
+        /**
+          * Fecha ISO (`YYYY-MM-DD`) o rango `inicio/fin` con `range`.
+         */
+        "value": string;
+    }
+    /**
+     * Panel lateral modal (offcanvas) para detalles, filtros o formularios largos
+     * sin salir de la página. Atrapa el foco, se cierra con Esc o con clic en el
+     * fondo y devuelve el foco al elemento que lo abrió.
+     * En móvil ocupa todo el ancho.
+     */
+    interface SamiDrawer {
+        /**
+          * Cierra el panel.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Texto bajo el título.
+         */
+        "description"?: string;
+        /**
+          * Título del panel.
+         */
+        "heading": string;
+        /**
+          * Abierto.
+         */
+        "open": boolean;
+        /**
+          * No se cierra con clic en el fondo (sí con Esc y con el botón cerrar).
+         */
+        "persistent": boolean;
+        /**
+          * Abre el panel.
+         */
+        "show": () => Promise<void>;
+        /**
+          * Lado desde el que entra. top/bottom: hoja horizontal (filtros rápidos, acciones en móvil).
+         */
+        "side": 'right' | 'left' | 'top' | 'bottom';
+        /**
+          * Ancho.
+         */
+        "size": 'sm' | 'md' | 'lg';
+    }
     interface SamiDropdown {
+        /**
+          * Muestra un borde decorativo sobre el desplegable.
+         */
         "border"?: boolean;
+        /**
+          * Grupos de la lista, como array o JSON.
+         */
         "data": string | Array<IListGroup>;
+        /**
+          * Desplazamiento derecho del contenido (valor CSS de `right`).
+         */
         "right": string;
+        /**
+          * Texto del encabezado (reservado; no se renderiza actualmente).
+         */
         "text": string;
+        /**
+          * Ancho del desplegable (reservado; no se renderiza actualmente).
+         */
         "width": string;
+    }
+    /**
+     * Estado vacío que enseña la interfaz: dice qué pasó y cuál es el siguiente paso.
+     */
+    interface SamiEmptyState {
+        /**
+          * Explicación y siguiente paso.
+         */
+        "description"?: string;
+        /**
+          * Titular corto.
+         */
+        "heading": string;
+        /**
+          * Icono.
+         */
+        "icon": string;
+        /**
+          * compact: dentro de tablas, gráficos y paneles pequeños.
+         */
+        "size": 'md' | 'compact';
+    }
+    /**
+     * Subida de archivos con zona para arrastrar y soltar y un botón para elegir
+     * desde el equipo (la vía principal en táctil y con teclado).
+     * Valida tipo, tamaño y número de archivos con mensajes que dicen qué falló.
+     * Los archivos se leen con getFiles() o con el evento samiChange; el componente
+     * no los envía a ningún servidor.
+     */
+    interface SamiFileUpload {
+        /**
+          * Tipos aceptados, como el atributo accept: ".pdf,.csv,image/*".
+         */
+        "accept"?: string;
+        /**
+          * Vacía la lista.
+         */
+        "clear": () => Promise<void>;
+        /**
+          * Deshabilitado.
+         */
+        "disabled": boolean;
+        /**
+          * Error externo (p. ej. del servidor).
+         */
+        "error"?: string;
+        /**
+          * Archivos aceptados actualmente.
+         */
+        "getFiles": () => Promise<File[]>;
+        /**
+          * Texto de ayuda (p. ej. "PDF o CSV, hasta 10 MB").
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Número máximo de archivos (con `multiple`).
+         */
+        "maxFiles"?: number;
+        /**
+          * Tamaño máximo por archivo, en MB.
+         */
+        "maxSizeMb"?: number;
+        /**
+          * Permite varios archivos.
+         */
+        "multiple": boolean;
+        /**
+          * name del input (formularios).
+         */
+        "name"?: string;
     }
     interface SamiFooter {
     }
     interface SamiForm {
     }
     interface SamiGrid {
+        /**
+          * Alineación de los elementos (`center`).
+         */
         "align"?: string;
+        /**
+          * Padding del contenedor (valor CSS).
+         */
         "padding"?: string;
+        /**
+          * Disposición: `card` o `slider`.
+         */
         "type"?: string;
     }
     interface SamiHeader {
+        /**
+          * Alineación vertical de los elementos (align-items).
+         */
         "align"?: string;
+        /**
+          * Aplica el estilo de escritorio.
+         */
         "desktop"?: boolean;
+        /**
+          * Valor de display (`flex`, `block`…).
+         */
         "display"?: string;
+        /**
+          * Posición CSS: `fixed`, `absolute`, `relative` o `sticky`.
+         */
         "position"?: string;
     }
     interface SamiHeaderMobile {
+        /**
+          * Posición CSS: `fixed`, `absolute`, `relative` o `sticky`.
+         */
         "position"?: string;
     }
     interface SamiHyperlink {
+        /**
+          * Color de fondo (nombre del enum de colores de SAMI).
+         */
         "background"?: string;
+        /**
+          * Estilo de borde (`solid`, `dashed`…).
+         */
         "borderStyle"?: string;
+        /**
+          * Grosor de borde en px (número).
+         */
         "borderWidth"?: string;
+        /**
+          * Color del texto (nombre del enum de colores de SAMI).
+         */
         "color"?: string;
+        /**
+          * Decoración del texto (`none`, `underline`…).
+         */
         "decoration"?: string;
+        /**
+          * Variante: `back` u `outline-danger`.
+         */
         "hyperlinkType"?: string;
+        /**
+          * Solo se muestra en escritorio.
+         */
         "onlyDesktop"?: boolean;
+        /**
+          * Posición CSS del enlace.
+         */
         "position"?: string;
     }
+    /**
+     * Icono de interfaz.
+     * - Con `name`: dibuja un SVG del registro (un solo set de línea, ver utils/icons.ts).
+     * - Sin `name`: modo legacy, renderiza <i class="..."> para fuentes de iconos.
+     */
     interface SamiIcon {
+        /**
+          * Relleno con color actual (p. ej. estrella activa).
+         */
+        "filled": boolean;
+        /**
+          * Texto alternativo. Si se omite, el icono es decorativo (aria-hidden).
+         */
+        "label"?: string;
+        /**
+          * Nombre del icono del registro (p. ej. "search", "bell", "chevron-down").
+         */
+        "name"?: string;
+        /**
+          * Tamaño en px.
+         */
+        "size": number;
+        /**
+          * Grosor de trazo.
+         */
+        "strokeWidth": number;
     }
     interface SamiImg {
+        /**
+          * Texto alternativo. Déjalo vacío solo si la imagen es decorativa.
+         */
         "alt"?: string;
+        /**
+          * Valor de display.
+         */
         "display"?: string;
+        /**
+          * Inversión de color (0–10, según el enum de SAMI).
+         */
         "filterInvert"?: string;
+        /**
+          * Alto (atributo height).
+         */
         "height"?: string;
+        /**
+          * Margen (`auto`…).
+         */
         "margin"?: string;
+        /**
+          * Ajuste de la imagen: `cover` o `contain`.
+         */
         "objectFit"?: string;
+        /**
+          * Opacidad (0–10, según el enum de SAMI).
+         */
         "opacity"?: string;
+        /**
+          * URL de la imagen.
+         */
         "src"?: string;
+        /**
+          * Ancho (atributo width).
+         */
         "width"?: string;
     }
     interface SamiInput {
+        /**
+          * Alineación del texto (`left`, `center`, `right`).
+         */
         "align"?: string;
+        /**
+          * Variante visual: `inline`, `subscribe` o `doc-search`.
+         */
         "inputType"?: string;
+        /**
+          * Tipo nativo del input (también se lee del atributo `type`).
+         */
         "type"?: string;
     }
+    /**
+     * Tablero kanban: columnas con recuento y total, tarjetas que se arrastran
+     * entre columnas (ratón o táctil) y movimiento con teclado desde el asa de
+     * cada tarjeta: Espacio levanta, ↑/↓ cambian el orden, ←/→ cambian de
+     * columna, Espacio suelta y Esc cancela.
+     */
+    interface SamiKanban {
+        /**
+          * Muestra en cada columna el botón «Añadir tarjeta» (emite samiAddCard).
+         */
+        "addable": boolean;
+        /**
+          * Tarjetas: array o JSON `[{ "id": "1", "column": "nuevo", "title": "…" }]`.
+         */
+        "cards": string | KanbanCard[];
+        /**
+          * Columnas: array o JSON `[{ "id": "nuevo", "title": "Nuevo" }]`.
+         */
+        "columns": string | KanbanColumn[];
+        /**
+          * Moneda para valueFormat="currency".
+         */
+        "currency": string;
+        /**
+          * Nombre accesible del tablero.
+         */
+        "label"?: string;
+        /**
+          * Formato de `value` en tarjetas y totales.
+         */
+        "valueFormat": ValueFormat;
+    }
+    /**
+     * Atajo de teclado. Con `shortcut="mod+k"` muestra ⌘K en Mac y Ctrl K en el resto.
+     */
+    interface SamiKbd {
+        /**
+          * Atajo con modificadores: "mod+k", "shift+enter"… `mod` = ⌘ en Mac, Ctrl en el resto.
+         */
+        "shortcut"?: string;
+    }
+    /**
+     * Galería de miniaturas que abre un visor a pantalla completa: flechas ←/→
+     * (o deslizar en táctil) para pasar, Esc para cerrar. El foco queda atrapado
+     * dentro y vuelve a la miniatura al cerrar.
+     */
+    interface SamiLightbox {
+        /**
+          * Cierra el visor.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Columnas de la galería de miniaturas (0 = automático por ancho).
+         */
+        "columns": number;
+        /**
+          * Imágenes: array o JSON `[{ "src": "…", "alt": "…", "caption": "…" }]`.
+         */
+        "images": string | LightboxImage[];
+        /**
+          * Nombre accesible de la galería.
+         */
+        "label"?: string;
+        /**
+          * Proporción de las miniaturas.
+         */
+        "ratio": 'square' | 'landscape' | 'portrait';
+        /**
+          * Abre el visor en la imagen `index`.
+         */
+        "show": (index?: number) => Promise<void>;
+        /**
+          * Oculta la galería y usa solo el visor (ábrelo con `show(index)`).
+         */
+        "viewerOnly": boolean;
+    }
     interface SamiList {
+        /**
+          * Inversión de color (0–10, según el enum de SAMI).
+         */
         "filterInvert"?: string;
+        /**
+          * Estilo de viñeta (`none`, `disc`…).
+         */
         "listStyle"?: string;
+        /**
+          * Opacidad (0–10, según el enum de SAMI).
+         */
         "opacity"?: string;
+        /**
+          * `unorder` (ul) u `order` (ol).
+         */
         "type"?: string;
     }
     interface SamiListItem {
+        /**
+          * Tipo de lista a la que pertenece (`unorder` u `order`).
+         */
         "type"?: string;
     }
     interface SamiLoader {
+        /**
+          * Oculta el loader.
+         */
         "close": () => Promise<void>;
+        /**
+          * Muestra el loader.
+         */
         "show": () => Promise<void>;
+        /**
+          * Variante del loader: añade la clase `sami-loader___{type}`.
+         */
         "type": string;
     }
     interface SamiMain {
+        /**
+          * Ancho del contenedor (valor CSS).
+         */
         "width"?: string;
+        /**
+          * Corte de palabras (`break-all`, `break-word`…).
+         */
         "wordBreak"?: string;
     }
+    /**
+     * Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.
+     * Variante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y slot "start".
+     */
+    interface SamiMenuItem {
+        /**
+          * Segunda línea (notificaciones).
+         */
+        "description"?: string;
+        /**
+          * Deshabilitado (sigue siendo legible y anunciado).
+         */
+        "disabled": boolean;
+        /**
+          * Texto secundario a la derecha (atajo, contador).
+         */
+        "hint"?: string;
+        /**
+          * Convierte el ítem en enlace.
+         */
+        "href"?: string;
+        /**
+          * Icono inicial.
+         */
+        "icon"?: string;
+        /**
+          * Metadato bajo la descripción (p. ej. "hace 12 minutos").
+         */
+        "meta"?: string;
+        /**
+          * Destino del enlace.
+         */
+        "target"?: string;
+        /**
+          * danger para acciones destructivas.
+         */
+        "tone": 'default' | 'danger';
+        /**
+          * Marca de no leído (punto + texto accesible).
+         */
+        "unread": boolean;
+        /**
+          * Valor que viaja en samiSelect.
+         */
+        "value"?: string;
+    }
+    /**
+     * Diálogo modal sobre <dialog> nativo: foco atrapado, Esc, capa superior y
+     * devolución del foco al cerrar. Úsalo solo cuando la tarea necesite foco
+     * protegido (crear, programar, compartir); lo demás va en línea.
+     */
+    interface SamiModal {
+        /**
+          * Cierra el diálogo.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Descripción bajo el título.
+         */
+        "description"?: string;
+        /**
+          * Título del diálogo (nombre accesible).
+         */
+        "heading": string;
+        /**
+          * Abierto/cerrado.
+         */
+        "open": boolean;
+        /**
+          * Si true, el clic en el fondo no cierra (formularios largos con cambios).
+         */
+        "persistent": boolean;
+        /**
+          * Abre el diálogo.
+         */
+        "show": () => Promise<void>;
+        /**
+          * Ancho: sm 420px, md 560px, lg 760px.
+         */
+        "size": 'sm' | 'md' | 'lg' | 'xl' | 'fullscreen';
+    }
+    /**
+     * Navegación lateral agrupada: secciones, ítems con icono y contador,
+     * subgrupos plegables (aria-expanded) y filtro "Ir a una página".
+     * El grupo que contiene el ítem activo se abre solo; aria-current="page" en el activo.
+     * Pensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*).
+     */
+    interface SamiNav {
+        /**
+          * Grupos de navegación (array o JSON).
+         */
+        "data": string | NavGroup[];
+        /**
+          * Muestra el filtro de páginas.
+         */
+        "filterable": boolean;
+        /**
+          * Nombre accesible del <nav>.
+         */
+        "label"?: string;
+    }
+    /**
+     * Código de verificación (OTP) en casillas: avanza solo al escribir, Retroceso
+     * vuelve atrás, flechas se mueven y pegar el código completo lo reparte.
+     * Usa autocomplete="one-time-code" para que el móvil sugiera el SMS.
+     */
+    interface SamiOtpInput {
+        /**
+          * Deshabilitado.
+         */
+        "disabled": boolean;
+        /**
+          * Mensaje de error.
+         */
+        "error"?: string;
+        /**
+          * Texto de ayuda.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta del grupo.
+         */
+        "label"?: string;
+        /**
+          * Número de casillas.
+         */
+        "length": number;
+        /**
+          * Oculta los caracteres (como una contraseña).
+         */
+        "mask": boolean;
+        /**
+          * name para formularios (input oculto con el código completo).
+         */
+        "name"?: string;
+        /**
+          * Enfoca la primera casilla vacía.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Solo dígitos (teclado numérico en móvil) o alfanumérico.
+         */
+        "type": 'numeric' | 'alphanumeric';
+        /**
+          * Valor actual.
+         */
+        "value": string;
+    }
+    /**
+     * Encabezado de página: título (h1), descripción y acciones a la derecha.
+     */
+    interface SamiPageHeader {
+        /**
+          * Descripción (máx. ~65 caracteres por línea).
+         */
+        "description"?: string;
+        /**
+          * Título de la página.
+         */
+        "heading": string;
+    }
+    /**
+     * Paginación con rango legible ("Mostrando 1–8 de 42"), anterior/siguiente
+     * y páginas con elipsis. aria-current marca la página actual.
+     */
+    interface SamiPagination {
+        /**
+          * Página actual (1-based).
+         */
+        "page": number;
+        /**
+          * Elementos por página.
+         */
+        "pageSize": number;
+        /**
+          * Muestra el texto del rango.
+         */
+        "showRange": boolean;
+        /**
+          * Total de elementos.
+         */
+        "total": number;
+    }
     interface SamiParagraph {
+        /**
+          * Alineación del texto.
+         */
         "align"?: string;
+        /**
+          * Color del texto (nombre del enum de colores de SAMI).
+         */
         "color"?: string;
+        /**
+          * Decoración del texto (`none`, `underline`…).
+         */
         "decoration"?: string;
+        /**
+          * Aplica el estilo de encabezado `sami-{heading}` (p. ej. `h1`).
+         */
         "heading"?: string;
+        /**
+          * Transformación del texto (`uppercase`…).
+         */
         "transform"?: string;
+        /**
+          * Variante: `title` o `subtitle`.
+         */
         "type": string;
+        /**
+          * Peso de la fuente (`bold`, `600`…).
+         */
         "weigth"?: string;
     }
+    /**
+     * Menú desplegable o panel flotante anclado a un disparador.
+     * - Escapa de contenedores con overflow (position: fixed, se recoloca al hacer scroll).
+     * - Se abre hacia arriba si no cabe abajo; transform-origin en el disparador.
+     * - Teclado: Enter/Espacio/↓ abre, ↑↓ Home End recorren, Esc cierra y devuelve el foco, Tab cierra.
+     * - Clic fuera cierra. Seleccionar un <sami-menu-item> cierra (close-on-select).
+     */
+    interface SamiPopover {
+        /**
+          * Selector de un ancestro al que alinear el panel en vez del disparador (p. ej. `sami-button-group` en un botón dividido). El panel mide al menos lo que él.
+         */
+        "anchor"?: string;
+        /**
+          * Cierra al elegir un ítem.
+         */
+        "closeOnSelect": boolean;
+        /**
+          * Cierra el panel.
+         */
+        "hide": (returnFocus?: boolean) => Promise<void>;
+        /**
+          * menu: lista de acciones (role=menu). dialog: panel con contenido libre (notificaciones).
+         */
+        "kind": 'menu' | 'dialog';
+        /**
+          * Nombre accesible del panel.
+         */
+        "label"?: string;
+        /**
+          * Abierto/cerrado.
+         */
+        "open": boolean;
+        /**
+          * Alineación respecto al disparador.
+         */
+        "placement": 'bottom-start' | 'bottom-end';
+        /**
+          * Abre el panel.
+         */
+        "show": (focusFirst?: boolean) => Promise<void>;
+        /**
+          * Ancho del panel (CSS).
+         */
+        "width": string;
+    }
+    /**
+     * Medidor: el relleno lleva la severidad y la pista es un paso más claro
+     * de la misma rampa, así el estado se lee en toda la barra.
+     */
+    interface SamiProgress {
+        /**
+          * Rayas en movimiento (implica `striped`; se detiene con «reducir movimiento»).
+         */
+        "animated": boolean;
+        /**
+          * Progreso sin valor conocido (carga en curso).
+         */
+        "indeterminate": boolean;
+        /**
+          * Etiqueta visible (y nombre accesible).
+         */
+        "label"?: string;
+        /**
+          * Valor máximo.
+         */
+        "max": number;
+        /**
+          * Varios tramos en la misma barra (p. ej. almacenamiento por tipo): array o JSON `[{ "label": "Fotos", "value": 30 }]`. Colores de serie en orden; muestra leyenda.
+         */
+        "segments"?: string | Array<{ label: string; value: number }>;
+        /**
+          * Muestra el porcentaje a la derecha de la etiqueta.
+         */
+        "showValue": boolean;
+        /**
+          * Grosor de la barra.
+         */
+        "size": 'sm' | 'md' | 'lg';
+        /**
+          * Relleno con rayas diagonales.
+         */
+        "striped": boolean;
+        /**
+          * Tono. `auto` pasa a warning ≥ 80 % y a danger ≥ 95 %.
+         */
+        "tone": 'accent' | 'success' | 'warning' | 'danger' | 'auto';
+        /**
+          * Valor actual.
+         */
+        "value": number;
+        /**
+          * Texto alternativo del valor (p. ej. "6.800 de 10.000 créditos").
+         */
+        "valueText"?: string;
+    }
+    /**
+     * Grupo de opciones excluyentes sobre radios nativos dentro de un <fieldset>:
+     * flechas para moverse, envío con el formulario y anuncio correcto del grupo.
+     * Para 2–4 opciones cortas en una barra de filtros, usa sami-segmented.
+     */
+    interface SamiRadioGroup {
+        /**
+          * Deshabilita todo el grupo.
+         */
+        "disabled": boolean;
+        /**
+          * Mensaje de error; activa aria-invalid.
+         */
+        "error"?: string;
+        /**
+          * Oculta el título visualmente (sigue siendo el nombre accesible).
+         */
+        "hideLabel": boolean;
+        /**
+          * Texto de ayuda bajo el grupo.
+         */
+        "hint"?: string;
+        /**
+          * Título del grupo (legend).
+         */
+        "label"?: string;
+        /**
+          * name compartido por los radios (formularios). Se genera si no se indica.
+         */
+        "name"?: string;
+        /**
+          * Opciones: array o JSON `[{ "value": "a", "label": "A", "hint": "…" }]`.
+         */
+        "options": string | RadioOption[];
+        /**
+          * Disposición.
+         */
+        "orientation": 'vertical' | 'horizontal';
+        /**
+          * Obligatorio.
+         */
+        "required": boolean;
+        /**
+          * Valor seleccionado.
+         */
+        "value": string;
+    }
+    /**
+     * Deslizador sobre <input type="range"> nativo (teclado, táctil y lectores de
+     * pantalla sin trabajo extra). Con `dual` elige un intervalo con dos tiradores.
+     * Úsalo para valores aproximados (presupuesto, umbral); si el número exacto
+     * importa, acompáñalo de un campo numérico.
+     */
+    interface SamiRange {
+        /**
+          * Moneda para valueFormat="currency".
+         */
+        "currency": string;
+        /**
+          * Deshabilitado.
+         */
+        "disabled": boolean;
+        /**
+          * Dos tiradores para elegir un intervalo.
+         */
+        "dual": boolean;
+        /**
+          * Oculta la etiqueta visualmente.
+         */
+        "hideLabel": boolean;
+        /**
+          * Texto de ayuda.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Máximo.
+         */
+        "max": number;
+        /**
+          * Mínimo.
+         */
+        "min": number;
+        /**
+          * name para formularios (con `dual` se envían `name` dos veces).
+         */
+        "name"?: string;
+        /**
+          * Muestra el mínimo y el máximo bajo la pista.
+         */
+        "showLimits": boolean;
+        /**
+          * Muestra el valor actual junto a la etiqueta.
+         */
+        "showValue": boolean;
+        /**
+          * Paso.
+         */
+        "step": number;
+        /**
+          * Sufijo tras el valor (p. ej. " GB").
+         */
+        "suffix": string;
+        /**
+          * Valor: número, o `[desde, hasta]` (array o JSON) con `dual`.
+         */
+        "value": number | string | number[];
+        /**
+          * Formato del valor mostrado.
+         */
+        "valueFormat": ValueFormat;
+    }
+    /**
+     * Valoración con estrellas.
+     * - Editable: grupo de radios nativos (flechas para cambiar, como cualquier
+     *   radio). Pulsar la estrella elegida, o Supr/Retroceso, la quita (`clearable`).
+     * - `readonly`: imagen con texto alternativo («4,5 de 5») y medias estrellas.
+     */
+    interface SamiRating {
+        /**
+          * Texto tras el número en `readonly` (p. ej. «(128 reseñas)»).
+         */
+        "caption"?: string;
+        /**
+          * Permite quitar la valoración.
+         */
+        "clearable": boolean;
+        /**
+          * Deshabilitado.
+         */
+        "disabled": boolean;
+        /**
+          * Oculta la etiqueta visible.
+         */
+        "hideLabel": boolean;
+        /**
+          * Ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta (pregunta o criterio).
+         */
+        "label"?: string;
+        /**
+          * Número de estrellas.
+         */
+        "max": number;
+        /**
+          * Nombre para formularios.
+         */
+        "name"?: string;
+        /**
+          * Solo lectura (muestra un promedio).
+         */
+        "readonly": boolean;
+        /**
+          * Muestra el número junto a las estrellas.
+         */
+        "showValue": boolean;
+        /**
+          * Tamaño.
+         */
+        "size": 'sm' | 'md' | 'lg';
+        /**
+          * Valor (0 = sin valorar). En `readonly` admite decimales.
+         */
+        "value": number;
+    }
+    /**
+     * Tarjeta de informe guardado: título enlazado (toda la tarjeta es clicable),
+     * vista previa del gráfico, cifra principal, programación y menú de acciones.
+     * Vista `card` (cuadrícula) o `list` (fila).
+     */
+    interface SamiReportCard {
+        /**
+          * Variación para la cifra principal (p. ej. "+6,8 %").
+         */
+        "change"?: string;
+        /**
+          * Tono de la variación.
+         */
+        "changeTone": 'success' | 'danger' | 'neutral';
+        /**
+          * Tipo de la vista previa.
+         */
+        "chartType": ChartType1;
+        /**
+          * Datos de la vista previa (objeto o JSON).
+         */
+        "data"?: string | ChartData;
+        /**
+          * Qué mide y cómo se divide.
+         */
+        "description"?: string;
+        /**
+          * Nombre del informe.
+         */
+        "heading": string;
+        /**
+          * Enlace a la página completa.
+         */
+        "href"?: string;
+        /**
+          * Cargando (esqueleto).
+         */
+        "loading": boolean;
+        /**
+          * Metadatos: "Actualizado hace 2 h · Abierto 34 veces".
+         */
+        "meta"?: string;
+        /**
+          * Identificador que viaja en los eventos.
+         */
+        "reportId"?: string;
+        /**
+          * Programación de envío: "Lunes 8:00".
+         */
+        "schedule"?: string;
+        /**
+          * Barras apiladas en la vista previa.
+         */
+        "stacked": boolean;
+        /**
+          * Destacado.
+         */
+        "starred": boolean;
+        /**
+          * Cifra principal ya formateada (p. ej. "$184,2 mil").
+         */
+        "value"?: string;
+        /**
+          * Formato de valores.
+         */
+        "valueFormat": ValueFormat;
+        /**
+          * Disposición.
+         */
+        "view": 'card' | 'list';
+    }
+    /**
+     * Editor de texto enriquecido ligero: negrita, cursiva, subrayado, tachado,
+     * título, listas, cita y enlaces. El valor es HTML saneado (solo etiquetas
+     * básicas, sin estilos ni scripts), también al pegar desde Word o la web.
+     * Teclado: Ctrl/⌘ + B, I, U, K (enlace), Z, Y. En la barra, ← → recorren
+     * los botones y Tab vuelve al texto.
+     */
+    interface SamiRichText {
+        /**
+          * Deshabilitado.
+         */
+        "disabled": boolean;
+        /**
+          * Mensaje de error; activa aria-invalid.
+         */
+        "error"?: string;
+        /**
+          * Oculta la etiqueta visible.
+         */
+        "hideLabel": boolean;
+        /**
+          * Ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta.
+         */
+        "label"?: string;
+        /**
+          * Máximo de caracteres (de texto, sin etiquetas). Muestra contador.
+         */
+        "maxlength"?: number;
+        /**
+          * Nombre para formularios (se envía el HTML saneado).
+         */
+        "name"?: string;
+        /**
+          * Texto cuando está vacío.
+         */
+        "placeholder"?: string;
+        /**
+          * Obligatorio.
+         */
+        "required": boolean;
+        /**
+          * Altura mínima en líneas.
+         */
+        "rows": number;
+        /**
+          * Herramientas, separadas por espacios; `|` agrupa.
+         */
+        "toolbar": string;
+        /**
+          * Contenido HTML. Se sanea al asignarlo.
+         */
+        "value": string;
+    }
+    /**
+     * Control segmentado (radiogroup): rangos de fecha, vistas, frecuencias.
+     * Teclado: flechas mueven y seleccionan, Home/End van a los extremos.
+     */
+    interface SamiSegmented {
+        /**
+          * Ocupa todo el ancho con segmentos iguales.
+         */
+        "block": boolean;
+        /**
+          * Solo iconos (usa `title` como nombre accesible).
+         */
+        "iconOnly": boolean;
+        /**
+          * Nombre accesible del grupo (obligatorio si no hay etiqueta visible).
+         */
+        "label"?: string;
+        /**
+          * Opciones (array o JSON).
+         */
+        "options": string | SegmentedOption[];
+        /**
+          * Tamaño.
+         */
+        "size": 'sm' | 'md';
+        /**
+          * Valor seleccionado.
+         */
+        "value": string;
+    }
+    /**
+     * Select nativo con el estilo del sistema (teclado, móvil y lectores de
+     * pantalla funcionan como el usuario espera).
+     */
+    interface SamiSelect {
+        /**
+          * Deshabilitado.
+         */
+        "disabled": boolean;
+        /**
+          * Error.
+         */
+        "error"?: string;
+        /**
+          * Oculta la etiqueta visualmente.
+         */
+        "hideLabel": boolean;
+        /**
+          * Texto de ayuda.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Disposición de la etiqueta: arriba o a la izquierda (barras de filtros).
+         */
+        "labelPosition": 'top' | 'inline';
+        /**
+          * name del select.
+         */
+        "name"?: string;
+        /**
+          * Opciones: array o JSON. Acepta strings o {value,label,disabled}.
+         */
+        "options": string | Array<SelectOption | string>;
+        /**
+          * Opción vacía inicial (p. ej. "Todos los planes").
+         */
+        "placeholder"?: string;
+        /**
+          * Tamaño.
+         */
+        "size": 'sm' | 'md';
+        /**
+          * Valor seleccionado.
+         */
+        "value": string;
+    }
     interface SamiSidebar {
+        /**
+          * Abre o cierra el menú lateral.
+         */
         "show": () => Promise<void>;
     }
     interface SamiSidebarDashboard {
+        /**
+          * Abre o cierra el menú lateral.
+         */
         "show": () => Promise<void>;
     }
+    /**
+     * Marcador de carga con la forma del contenido final (evita saltos de layout).
+     */
+    interface SamiSkeleton {
+        /**
+          * Alto CSS (por línea).
+         */
+        "height": string;
+        /**
+          * Número de líneas de texto; la última es más corta.
+         */
+        "lines": number;
+        /**
+          * Radio CSS.
+         */
+        "radius": string;
+        /**
+          * Ancho CSS.
+         */
+        "width": string;
+    }
     interface SamiSlider {
+        /**
+          * Muestra el indicador "Slide n/total".
+         */
         "showStatus": boolean;
+    }
+    /**
+     * Lista reordenable con arrastre (ratón, táctil) y con teclado: en el asa,
+     * Espacio levanta, ↑/↓ mueven, Espacio suelta y Esc cancela.
+     * Listas con el mismo `group` intercambian elementos; con teclado,
+     * ←/→ pasan el elemento levantado a la lista anterior o siguiente del grupo.
+     */
+    interface SamiSortable {
+        /**
+          * Texto cuando la lista está vacía.
+         */
+        "emptyText"?: string;
+        /**
+          * Listas con el mismo group comparten elementos.
+         */
+        "group"?: string;
+        /**
+          * Solo se arrastra desde el asa (deja el resto del elemento para clics y selección de texto).
+         */
+        "handle": boolean;
+        /**
+          * Elementos: array o JSON `[{ "id": "1", "label": "…", "description": "…" }]`.
+         */
+        "items": string | SortableItem[];
+        /**
+          * Nombre accesible de la lista.
+         */
+        "label"?: string;
+        /**
+          * Inserta un elemento llegado desde otra lista del grupo (uso interno).
+         */
+        "receive": (item: SortableItem, index: number, fromList?: string, focus?: boolean) => Promise<void>;
+        /**
+          * Quita un elemento sin emitir (uso interno al moverlo a otra lista).
+         */
+        "release": (id: string) => Promise<void>;
     }
     interface SamiSpan {
     }
+    /**
+     * Cifra clave (stat tile): etiqueta · valor · delta firmado vs. un periodo nombrado
+     * · tendencia opcional (12 puntos, tono de baja énfasis, el punto actual en acento).
+     * El color del delta = dirección × si subir es bueno; nunca va sin flecha y texto.
+     */
+    interface SamiStat {
+        /**
+          * Variación numérica (en puntos o %).
+         */
+        "delta"?: number;
+        /**
+          * Sufijo del delta: "%" o "pp" (puntos porcentuales).
+         */
+        "deltaSuffix": string;
+        /**
+          * Nota bajo el valor (p. ej. "Objetivo: 2.500").
+         */
+        "hint"?: string;
+        /**
+          * Si true, bajar es bueno (churn, tiempo de respuesta, costes).
+         */
+        "invert": boolean;
+        /**
+          * Etiqueta (sin dos puntos al final).
+         */
+        "label": string;
+        /**
+          * Estado de carga: esqueleto con la forma final.
+         */
+        "loading": boolean;
+        /**
+          * Periodo de comparación.
+         */
+        "period"?: string;
+        /**
+          * Serie de tendencia (array o JSON).
+         */
+        "trend"?: string | number[];
+        /**
+          * Valor ya formateado: "$184,2 mil", "2.431", "2,4 %".
+         */
+        "value": string;
+        /**
+          * Superficie: con borde (por defecto) o plana (dentro de otro panel).
+         */
+        "variant": 'panel' | 'plain';
+    }
+    /**
+     * Progreso en formularios por pasos (alta, configuración, checkout…).
+     * Cada paso se anuncia con su estado (completado, actual, pendiente) y el
+     * actual lleva aria-current="step". Con `clickable`, los pasos completados
+     * permiten volver atrás.
+     */
+    interface SamiStepper {
+        /**
+          * Permite volver a pasos completados haciendo clic.
+         */
+        "clickable": boolean;
+        /**
+          * Índice del paso actual (desde 0).
+         */
+        "current": number;
+        /**
+          * Disposición. En pantallas estrechas el horizontal muestra solo el paso actual.
+         */
+        "orientation": 'horizontal' | 'vertical';
+        /**
+          * Pasos: array o JSON `[{ "label": "Cuenta", "description": "Datos básicos" }]`.
+         */
+        "steps": string | StepItem[];
+    }
     interface SamiSubscriber {
+        /**
+          * Abre o cierra el panel de suscripción.
+         */
         "show": () => Promise<void>;
+        /**
+          * Manejador de clic opcional (reservado).
+         */
         "toggle": (e: MouseEvent) => void;
+    }
+    /**
+     * Interruptor para ajustes que se aplican al instante (activar/desactivar).
+     * Para opciones que se confirman con un botón "Guardar", usa sami-checkbox.
+     * Es un <input type="checkbox" role="switch">: se envía con el formulario y
+     * los lectores de pantalla lo anuncian como "activado/desactivado".
+     */
+    interface SamiSwitch {
+        /**
+          * Activado.
+         */
+        "checked": boolean;
+        /**
+          * Deshabilitado.
+         */
+        "disabled": boolean;
+        /**
+          * Texto secundario bajo la etiqueta.
+         */
+        "hint"?: string;
+        /**
+          * Texto del interruptor.
+         */
+        "label"?: string;
+        /**
+          * Coloca el interruptor después del texto (filas de ajustes).
+         */
+        "labelFirst": boolean;
+        /**
+          * name del input (formularios).
+         */
+        "name"?: string;
+        /**
+          * Enfoca el interruptor.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * value enviado con el formulario cuando está activado.
+         */
+        "value": string;
     }
     interface SamiTab {
     }
+    /**
+     * Pestañas accesibles (patrón WAI-ARIA Tabs).
+     * Los paneles son hijos con `data-tab="<value>"`; el componente les asigna
+     * role="tabpanel", los enlaza con su pestaña y oculta los inactivos.
+     * Teclado: ← → cambian de pestaña, Inicio/Fin van a la primera/última.
+     */
+    interface SamiTabs {
+        /**
+          * Pestañas: array o JSON `[{ "value": "resumen", "label": "Resumen" }]`.
+         */
+        "items": string | TabItem[];
+        /**
+          * Nombre accesible de la lista de pestañas.
+         */
+        "label"?: string;
+        /**
+          * Disposición: pestañas arriba o en columna a la izquierda (ajustes, perfiles). En móvil la vertical pasa a horizontal.
+         */
+        "orientation": 'horizontal' | 'vertical';
+        /**
+          * Pestaña activa. Por defecto, la primera habilitada.
+         */
+        "value"?: string;
+        /**
+          * Estilo: subrayado (`line`) o píldora (`pill`).
+         */
+        "variant": 'line' | 'pill';
+    }
     interface SamiTag {
+        /**
+          * Alineación del texto.
+         */
         "align"?: string;
+        /**
+          * Fondo (valor CSS).
+         */
         "background": string;
+        /**
+          * Valor CSS de `border-radius`.
+         */
         "borderRadius": string;
+        /**
+          * Valor CSS de `bottom`.
+         */
         "bottom": string;
+        /**
+          * Color del texto (valor CSS).
+         */
         "color": string;
+        /**
+          * Valor CSS de `font-weight`.
+         */
         "fontWeight": string;
+        /**
+          * Alto (valor CSS).
+         */
         "height": string;
+        /**
+          * Valor CSS de `left`.
+         */
         "left": string;
+        /**
+          * Valor CSS de `line-height`.
+         */
         "lineHeight": string;
+        /**
+          * Posición CSS de la etiqueta.
+         */
         "position"?: string;
+        /**
+          * Valor CSS de `right`.
+         */
         "right": string;
+        /**
+          * Valor CSS de `top`.
+         */
         "top": string;
+        /**
+          * Transición CSS, p. ej. `filter 200ms linear, transform 200ms linear`.
+         */
         "transition": string;
+        /**
+          * Ancho (valor CSS).
+         */
         "width": string;
+        /**
+          * Valor CSS de `z-index`.
+         */
         "zIndex": string;
     }
+    /**
+     * Campo de texto con etiqueta, ayuda y error asociados (aria-describedby).
+     * El error nombra el problema y cómo resolverlo; aparece junto al campo.
+     */
+    interface SamiTextField {
+        /**
+          * Enfoca el campo al montarse.
+         */
+        "autoFocus": boolean;
+        /**
+          * Autocompletado nativo.
+         */
+        "autocomplete"?: string;
+        /**
+          * Deshabilitado.
+         */
+        "disabled": boolean;
+        /**
+          * Mensaje de error; activa aria-invalid.
+         */
+        "error"?: string;
+        /**
+          * Oculta la etiqueta visualmente (sigue siendo el nombre accesible).
+         */
+        "hideLabel": boolean;
+        /**
+          * Texto de ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Icono a la izquierda.
+         */
+        "icon"?: string;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Valor máximo (number, month, date).
+         */
+        "max"?: string;
+        /**
+          * Valor mínimo (number, month, date).
+         */
+        "min"?: string;
+        /**
+          * name del input (formularios).
+         */
+        "name"?: string;
+        /**
+          * Placeholder (con contraste ≥ 4.5:1).
+         */
+        "placeholder"?: string;
+        /**
+          * Solo lectura (p. ej. un enlace para copiar).
+         */
+        "readonly": boolean;
+        /**
+          * Obligatorio.
+         */
+        "required": boolean;
+        /**
+          * Selecciona todo el texto (útil para enlaces).
+         */
+        "selectAll": () => Promise<void>;
+        /**
+          * Enfoca el campo.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Tamaño del control.
+         */
+        "size": 'sm' | 'md';
+        /**
+          * Tipo nativo (text, email, search, month, number, password, url…).
+         */
+        "type": string;
+        /**
+          * Valor.
+         */
+        "value": string;
+    }
+    /**
+     * Área de texto con etiqueta, ayuda, error y contador opcional de caracteres.
+     * Con `autoResize` crece con el contenido hasta `maxRows`.
+     */
+    interface SamiTextarea {
+        /**
+          * Crece con el contenido.
+         */
+        "autoResize": boolean;
+        /**
+          * Deshabilitado.
+         */
+        "disabled": boolean;
+        /**
+          * Mensaje de error; activa aria-invalid.
+         */
+        "error"?: string;
+        /**
+          * Oculta la etiqueta visualmente (sigue siendo el nombre accesible).
+         */
+        "hideLabel": boolean;
+        /**
+          * Texto de ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Filas máximas con autoResize; después aparece scroll.
+         */
+        "maxRows": number;
+        /**
+          * Longitud máxima; muestra un contador "n de máx".
+         */
+        "maxlength"?: number;
+        /**
+          * name del campo (formularios).
+         */
+        "name"?: string;
+        /**
+          * Placeholder.
+         */
+        "placeholder"?: string;
+        /**
+          * Solo lectura.
+         */
+        "readonly": boolean;
+        /**
+          * Obligatorio.
+         */
+        "required": boolean;
+        /**
+          * Filas visibles iniciales.
+         */
+        "rows": number;
+        /**
+          * Enfoca el campo.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Valor.
+         */
+        "value": string;
+    }
+    /**
+     * Alterna entre tema claro y oscuro escribiendo <html data-theme>.
+     * La elección se guarda en localStorage; sin elección se sigue al sistema.
+     */
+    interface SamiThemeToggle {
+        /**
+          * Tamaño del botón.
+         */
+        "size": 'sm' | 'md';
+    }
+    /**
+     * Campo de hora con lista de horas propia (no el selector nativo, cuyo estilo
+     * cambia en cada navegador). Se puede escribir la hora con el formato que sea
+     * o elegirla de la lista con ratón o flechas. Patrón combobox de ARIA 1.2.
+     * El valor siempre es "HH:MM" en 24 h; lo que se muestra sigue el idioma
+     * (24 h en español, 12 h en inglés de EE. UU.) o `hour-cycle`.
+     */
+    interface SamiTimePicker {
+        /**
+          * Deshabilitado.
+         */
+        "disabled": boolean;
+        /**
+          * Mensaje de error; activa aria-invalid.
+         */
+        "error"?: string;
+        /**
+          * Oculta la etiqueta (sigue disponible para lectores de pantalla).
+         */
+        "hideLabel": boolean;
+        /**
+          * Ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Reloj de 12 o 24 horas; `auto` sigue el idioma de la página.
+         */
+        "hourCycle": 'auto' | '12' | '24';
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Hora máxima "HH:MM".
+         */
+        "max"?: string;
+        /**
+          * Hora mínima "HH:MM".
+         */
+        "min"?: string;
+        /**
+          * Nombre para formularios (se envía "HH:MM").
+         */
+        "name"?: string;
+        /**
+          * Texto de ejemplo.
+         */
+        "placeholder"?: string;
+        /**
+          * Obligatorio.
+         */
+        "required": boolean;
+        /**
+          * Tamaño.
+         */
+        "size": 'sm' | 'md';
+        /**
+          * Minutos entre opciones de la lista.
+         */
+        "step": number;
+        /**
+          * Valor "HH:MM" (24 h).
+         */
+        "value": string;
+    }
+    /**
+     * Línea de tiempo de actividad (historial de un pedido, auditoría, feed del equipo).
+     * Las fechas recientes se muestran en relativo ("hace 3 horas") y, pasada una
+     * semana, en absoluto; la fecha exacta queda en un <time datetime>.
+     */
+    interface SamiTimeline {
+        /**
+          * Variante compacta (menos espacio vertical).
+         */
+        "compact": boolean;
+        /**
+          * Texto cuando no hay eventos.
+         */
+        "emptyText"?: string;
+        /**
+          * Eventos: array o JSON, del más reciente al más antiguo.
+         */
+        "items": string | TimelineItem[];
+    }
+    /**
+     * Contenedor de avisos temporales. Úsalo con la API `toast` / `window.samiToast`.
+     * - Avisos breves para resultados de acciones; los errores de campo van junto al campo.
+     * - Pausa al pasar el puntero o enfocar; Esc no los cierra (no roban foco).
+     * - Región aria-live: polite (danger usa assertive).
+     */
+    interface SamiToaster {
+        /**
+          * Cierra un aviso por id.
+         */
+        "dismiss": (id: number) => Promise<void>;
+        /**
+          * Máximo de avisos visibles a la vez.
+         */
+        "max": number;
+        /**
+          * Posición en pantalla.
+         */
+        "position": 'bottom-right' | 'bottom-center' | 'top-right';
+        /**
+          * Muestra un aviso. Devuelve su id.
+         */
+        "present": (opts: ToastOptions) => Promise<number>;
+    }
+    /**
+     * Pista breve sobre un control: aparece al pasar el ratón (tras `delay` ms) o al
+     * enfocarlo con teclado, y se cierra con Esc. Queda enlazada con aria-describedby.
+     * Solo para información complementaria: en pantallas táctiles no hay hover,
+     * así que nada imprescindible debe vivir únicamente en un tooltip.
+     * Un botón solo-icono ya muestra su `label` como tooltip nativo.
+     */
+    interface SamiTooltip {
+        /**
+          * Retraso antes de mostrarse con el ratón (ms). Con teclado aparece al instante.
+         */
+        "delay": number;
+        /**
+          * Posición preferida; si no cabe, se coloca en el lado opuesto.
+         */
+        "placement": 'top' | 'bottom' | 'left' | 'right';
+        /**
+          * Texto de la pista.
+         */
+        "text": string;
+    }
+    /**
+     * Barra superior del dashboard: botón de navegación (móvil), buscador que abre
+     * la paleta de comandos (⌘K / Ctrl K) y acciones a la derecha.
+     */
+    interface SamiTopbar {
+        /**
+          * Texto del disparador de búsqueda. Si se omite, no se muestra el buscador.
+         */
+        "searchLabel"?: string;
+    }
+    /**
+     * Árbol navegable (carpetas, categorías, organigrama). Patrón treeview de ARIA:
+     * ↑↓ recorren, → abre o entra, ← cierra o sube al padre, Inicio/Fin,
+     * Intro/Espacio eligen, * abre los hermanos, y teclear salta por la inicial.
+     */
+    interface SamiTree {
+        /**
+          * Ids de los nodos abiertos.
+         */
+        "expanded": string | string[];
+        /**
+          * Líneas guía de cada nivel.
+         */
+        "guides": boolean;
+        /**
+          * Nodos: array o JSON `[{ "id": "a", "label": "A", "children": [...] }]`.
+         */
+        "items": string | TreeItem[];
+        /**
+          * Nombre accesible del árbol.
+         */
+        "label"?: string;
+        /**
+          * Id del nodo elegido.
+         */
+        "selected": string;
+        /**
+          * `files`: iconos de carpeta y archivo cuando el nodo no trae icono.
+         */
+        "variant": 'default' | 'files';
+    }
+}
+export interface SamiAccordionItemCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiAccordionItemElement;
+}
+export interface SamiAlertCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiAlertElement;
+}
+export interface SamiBottomNavCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiBottomNavElement;
+}
+export interface SamiBreadcrumbsCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiBreadcrumbsElement;
+}
+export interface SamiCalendarCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiCalendarElement;
+}
+export interface SamiCarouselCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiCarouselElement;
+}
+export interface SamiChatCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiChatElement;
+}
+export interface SamiCheckboxCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiCheckboxElement;
+}
+export interface SamiChipGroupCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiChipGroupElement;
+}
+export interface SamiChipsInputCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiChipsInputElement;
+}
+export interface SamiColorPickerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiColorPickerElement;
+}
+export interface SamiComboboxCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiComboboxElement;
+}
+export interface SamiCommandPaletteCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiCommandPaletteElement;
+}
+export interface SamiCopyButtonCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiCopyButtonElement;
+}
+export interface SamiDataTableCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiDataTableElement;
+}
+export interface SamiDatePickerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiDatePickerElement;
+}
+export interface SamiDrawerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiDrawerElement;
+}
+export interface SamiFileUploadCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiFileUploadElement;
+}
+export interface SamiKanbanCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiKanbanElement;
+}
+export interface SamiLightboxCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiLightboxElement;
+}
+export interface SamiMenuItemCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiMenuItemElement;
+}
+export interface SamiModalCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiModalElement;
+}
+export interface SamiNavCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiNavElement;
+}
+export interface SamiOtpInputCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiOtpInputElement;
+}
+export interface SamiPaginationCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiPaginationElement;
+}
+export interface SamiPopoverCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiPopoverElement;
+}
+export interface SamiRadioGroupCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiRadioGroupElement;
+}
+export interface SamiRangeCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiRangeElement;
+}
+export interface SamiRatingCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiRatingElement;
+}
+export interface SamiReportCardCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiReportCardElement;
+}
+export interface SamiRichTextCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiRichTextElement;
+}
+export interface SamiSegmentedCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiSegmentedElement;
+}
+export interface SamiSelectCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiSelectElement;
+}
+export interface SamiSortableCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiSortableElement;
+}
+export interface SamiStepperCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiStepperElement;
+}
+export interface SamiSwitchCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiSwitchElement;
+}
+export interface SamiTabsCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiTabsElement;
+}
+export interface SamiTextFieldCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiTextFieldElement;
+}
+export interface SamiTextareaCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiTextareaElement;
+}
+export interface SamiThemeToggleCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiThemeToggleElement;
+}
+export interface SamiTimePickerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiTimePickerElement;
+}
+export interface SamiTopbarCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiTopbarElement;
+}
+export interface SamiTreeCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiTreeElement;
 }
 declare global {
+    /**
+     * Agrupa varias <sami-accordion-item>. Sin `multiple`, abrir una sección
+     * cierra las demás (útil en preguntas frecuentes y ajustes largos).
+     */
+    interface HTMLSamiAccordionElement extends Components.SamiAccordion, HTMLStencilElement {
+    }
+    var HTMLSamiAccordionElement: {
+        prototype: HTMLSamiAccordionElement;
+        new (): HTMLSamiAccordionElement;
+    };
+    /**
+     * Sección plegable. Úsala sola o dentro de <sami-accordion> (que puede
+     * limitar a una sección abierta a la vez).
+     * El título es un botón con aria-expanded dentro de un encabezado (h2–h6),
+     * así se puede navegar por encabezados con un lector de pantalla.
+     */
+    interface HTMLSamiAccordionItemElement extends Components.SamiAccordionItem, HTMLStencilElement {
+    }
+    var HTMLSamiAccordionItemElement: {
+        prototype: HTMLSamiAccordionItemElement;
+        new (): HTMLSamiAccordionItemElement;
+    };
+    /**
+     * Aviso en línea sobre el estado de la página o de una sección.
+     * El color nunca va solo: lleva icono y, para lectores de pantalla, el nombre del tono.
+     * `danger` se anuncia de inmediato (role="alert"); el resto, de forma educada (role="status").
+     * Para confirmaciones pasajeras de una acción, usa toast().
+     */
+    interface HTMLSamiAlertElement extends Components.SamiAlert, HTMLStencilElement {
+    }
+    var HTMLSamiAlertElement: {
+        prototype: HTMLSamiAlertElement;
+        new (): HTMLSamiAlertElement;
+    };
+    /**
+     * Estructura del dashboard: rail lateral + barra superior + contenido + pie.
+     * - ≥ 1024px: rail fijo a la izquierda, con su propio scroll.
+     * - < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;
+     *   se cierra al elegir un enlace. Lo abre el botón de <sami-topbar>.
+     * - Incluye "Saltar al contenido" como primer elemento enfocable.
+     */
+    interface HTMLSamiAppShellElement extends Components.SamiAppShell, HTMLStencilElement {
+    }
+    var HTMLSamiAppShellElement: {
+        prototype: HTMLSamiAppShellElement;
+        new (): HTMLSamiAppShellElement;
+    };
+    /**
+     * Avatar con imagen o iniciales. Si la imagen falla, cae a las iniciales.
+     */
+    interface HTMLSamiAvatarElement extends Components.SamiAvatar, HTMLStencilElement {
+    }
+    var HTMLSamiAvatarElement: {
+        prototype: HTMLSamiAvatarElement;
+        new (): HTMLSamiAvatarElement;
+    };
+    /**
+     * Avatares apilados con un contador «+N» para el resto (equipo de un
+     * proyecto, participantes). El contador lista los nombres ocultos en su
+     * nombre accesible y en el tooltip nativo.
+     */
+    interface HTMLSamiAvatarGroupElement extends Components.SamiAvatarGroup, HTMLStencilElement {
+    }
+    var HTMLSamiAvatarGroupElement: {
+        prototype: HTMLSamiAvatarGroupElement;
+        new (): HTMLSamiAvatarGroupElement;
+    };
+    /**
+     * Etiqueta de estado o contador. El color nunca va solo: el texto (y opcionalmente
+     * el punto o el icono) nombra el estado.
+     */
+    interface HTMLSamiBadgeElement extends Components.SamiBadge, HTMLStencilElement {
+    }
+    var HTMLSamiBadgeElement: {
+        prototype: HTMLSamiBadgeElement;
+        new (): HTMLSamiBadgeElement;
+    };
+    /**
+     * Barra de navegación inferior para móvil (3–5 destinos principales).
+     * Fija al pie, respeta la zona segura del iPhone y marca la página actual con
+     * aria-current. Por defecto solo se ve por debajo de `breakpoint`.
+     */
+    interface HTMLSamiBottomNavElement extends Components.SamiBottomNav, HTMLStencilElement {
+    }
+    var HTMLSamiBottomNavElement: {
+        prototype: HTMLSamiBottomNavElement;
+        new (): HTMLSamiBottomNavElement;
+    };
+    /**
+     * Ruta de navegación. El último elemento es la página actual (aria-current="page").
+     * Con más de `maxItems` elementos, los intermedios se pliegan en "…" (se despliegan al pulsar).
+     */
+    interface HTMLSamiBreadcrumbsElement extends Components.SamiBreadcrumbs, HTMLStencilElement {
+    }
+    var HTMLSamiBreadcrumbsElement: {
+        prototype: HTMLSamiBreadcrumbsElement;
+        new (): HTMLSamiBreadcrumbsElement;
+    };
+    /**
+     * Botón del sistema. Renderiza <button> o, con `href`, un <a>.
+     * Estados: hover, active (scale .97), focus-visible, disabled y loading.
+     */
+    interface HTMLSamiButtonElement extends Components.SamiButton, HTMLStencilElement {
+    }
+    var HTMLSamiButtonElement: {
+        prototype: HTMLSamiButtonElement;
+        new (): HTMLSamiButtonElement;
+    };
+    /**
+     * Agrupa botones relacionados en una sola pieza (bordes unidos) con
+     * role="group". Admite sami-button, sami-copy-button y sami-popover con un
+     * botón dentro (botón dividido con menú).
+     * Para elegir una opción entre varias usa sami-segmented: este grupo es para acciones.
+     */
+    interface HTMLSamiButtonGroupElement extends Components.SamiButtonGroup, HTMLStencilElement {
+    }
+    var HTMLSamiButtonGroupElement: {
+        prototype: HTMLSamiButtonGroupElement;
+        new (): HTMLSamiButtonGroupElement;
+    };
+    /**
+     * Calendario mensual con eventos (y vista agenda para listas o pantallas
+     * pequeñas). No gestiona datos: emite samiDateClick para crear y
+     * samiEventClick para abrir, y la app decide (p. ej. con un sami-drawer).
+     */
+    interface HTMLSamiCalendarElement extends Components.SamiCalendar, HTMLStencilElement {
+    }
+    var HTMLSamiCalendarElement: {
+        prototype: HTMLSamiCalendarElement;
+        new (): HTMLSamiCalendarElement;
+    };
     interface HTMLSamiCardElement extends Components.SamiCard, HTMLStencilElement {
     }
     var HTMLSamiCardElement: {
@@ -170,11 +3159,191 @@ declare global {
         prototype: HTMLSamiCardImageElement;
         new (): HTMLSamiCardImageElement;
     };
+    /**
+     * Carrusel de contenido (banners, tarjetas, testimonios). Cada hijo es una
+     * diapositiva. Usa scroll nativo con scroll-snap: deslizar con el dedo, la
+     * rueda o el trackpad funciona sin código extra.
+     * - Flechas y puntos para ir a cada posición; `per-view` muestra varias a la vez.
+     * - `autoplay` avanza solo, con botón de pausa (WCAG 2.2.2). Se detiene al pasar
+     *   el ratón o enfocar, y no arranca si el sistema pide reducir el movimiento.
+     */
+    interface HTMLSamiCarouselElement extends Components.SamiCarousel, HTMLStencilElement {
+    }
+    var HTMLSamiCarouselElement: {
+        prototype: HTMLSamiCarouselElement;
+        new (): HTMLSamiCarouselElement;
+    };
+    /**
+     * Gráfico SVG sin dependencias, con las reglas de dataviz:
+     * - Colores categóricos en orden fijo (--sami-series-1…8), validados para daltonismo.
+     * - Marcas finas: líneas de 2px, barras ≤ 24px con extremo de dato redondeado (4px)
+     *   y esquina recta en la base, 2px de hueco entre barras/segmentos, anillo de superficie en los puntos.
+     * - Leyenda con ≥ 2 series; tooltip con crosshair (línea/área) o por banda (barras); mismo detalle con teclado.
+     * - Vista de tabla siempre disponible; textura 45°/135° opcional (CVD, impresión).
+     * - Al recargar (`loading`) conserva el render anterior con opacidad reducida: sin saltos.
+     * Tipos: line, area, bar (vertical u `horizontal`, agrupadas o `stacked`), donut, pie,
+     * scatter (series con `points: [[x, y], …]`) y gauge (un valor sobre `max`).
+     */
+    interface HTMLSamiChartElement extends Components.SamiChart, HTMLStencilElement {
+    }
+    var HTMLSamiChartElement: {
+        prototype: HTMLSamiChartElement;
+        new (): HTMLSamiChartElement;
+    };
+    /**
+     * Conversación: burbujas agrupadas por autor y por día, desplazamiento al
+     * último mensaje y redactor (Enter envía, Mayús+Enter salta de línea).
+     * El hilo es un role="log": los lectores de pantalla anuncian lo nuevo.
+     * samiSend se puede cancelar (preventDefault) si la app añade el mensaje por su cuenta.
+     */
+    interface HTMLSamiChatElement extends Components.SamiChat, HTMLStencilElement {
+    }
+    var HTMLSamiChatElement: {
+        prototype: HTMLSamiChatElement;
+        new (): HTMLSamiChatElement;
+    };
+    /**
+     * Casilla de verificación sobre un <input type="checkbox"> nativo: funciona en
+     * formularios, con teclado (Espacio) y con lectores de pantalla.
+     * Admite estado indeterminado para "seleccionar todo".
+     */
+    interface HTMLSamiCheckboxElement extends Components.SamiCheckbox, HTMLStencilElement {
+    }
+    var HTMLSamiCheckboxElement: {
+        prototype: HTMLSamiCheckboxElement;
+        new (): HTMLSamiCheckboxElement;
+    };
+    /**
+     * Chips de filtro que se activan y desactivan (botones con aria-pressed).
+     * Con `multiple` se combinan; sin él, uno a la vez (y se puede desmarcar).
+     * Para valores que escribe el usuario (correos, etiquetas) usa sami-chips-input.
+     */
+    interface HTMLSamiChipGroupElement extends Components.SamiChipGroup, HTMLStencilElement {
+    }
+    var HTMLSamiChipGroupElement: {
+        prototype: HTMLSamiChipGroupElement;
+        new (): HTMLSamiChipGroupElement;
+    };
+    /**
+     * Lista de destinatarios como chips. Enter o coma añaden, Retroceso en vacío
+     * quita el último, pegar "a@x.com, b@y.com" añade varios. Valida correos
+     * y explica el error junto al campo.
+     */
+    interface HTMLSamiChipsInputElement extends Components.SamiChipsInput, HTMLStencilElement {
+    }
+    var HTMLSamiChipsInputElement: {
+        prototype: HTMLSamiChipsInputElement;
+        new (): HTMLSamiChipsInputElement;
+    };
+    /**
+     * Selector de color: muestras predefinidas (grupo de radios), un color
+     * personalizado con el selector del sistema y un campo hexadecimal.
+     * El valor siempre es `#rrggbb` en minúsculas.
+     */
+    interface HTMLSamiColorPickerElement extends Components.SamiColorPicker, HTMLStencilElement {
+    }
+    var HTMLSamiColorPickerElement: {
+        prototype: HTMLSamiColorPickerElement;
+        new (): HTMLSamiColorPickerElement;
+    };
+    /**
+     * Select con búsqueda (patrón combobox ARIA 1.2): se escribe para filtrar,
+     * flechas para recorrer, Enter para elegir y Esc para cerrar. Con `multiple`
+     * las elecciones se muestran como chips y Retroceso quita la última.
+     * Úsalo cuando la lista pasa de ~10 opciones o se elige más de una; para
+     * listas cortas un sami-select nativo es más rápido en móvil.
+     */
+    interface HTMLSamiComboboxElement extends Components.SamiCombobox, HTMLStencilElement {
+    }
+    var HTMLSamiComboboxElement: {
+        prototype: HTMLSamiComboboxElement;
+        new (): HTMLSamiComboboxElement;
+    };
+    /**
+     * Paleta de comandos / buscador global (⌘K o Ctrl K, o el buscador de <sami-topbar>).
+     * Patrón combobox + listbox: ↑↓ mueven, Enter abre, Esc limpia y luego cierra.
+     */
+    interface HTMLSamiCommandPaletteElement extends Components.SamiCommandPalette, HTMLStencilElement {
+    }
+    var HTMLSamiCommandPaletteElement: {
+        prototype: HTMLSamiCommandPaletteElement;
+        new (): HTMLSamiCommandPaletteElement;
+    };
+    /**
+     * Copia texto al portapapeles y lo confirma (icono ✓ y aviso para lectores
+     * de pantalla). El texto sale de `text` o de otro elemento con `target`
+     * (su value si es un campo; si no, su texto visible).
+     * Funciona sin la Clipboard API (http, navegadores antiguos) con execCommand.
+     */
+    interface HTMLSamiCopyButtonElement extends Components.SamiCopyButton, HTMLStencilElement {
+    }
+    var HTMLSamiCopyButtonElement: {
+        prototype: HTMLSamiCopyButtonElement;
+        new (): HTMLSamiCopyButtonElement;
+    };
+    /**
+     * Tabla de datos: búsqueda, orden por columna (aria-sort), paginación,
+     * esqueleto de carga, estado vacío que enseña y filas clicables opcionales.
+     * Cifras con tabular-nums y alineadas a la derecha.
+     */
+    interface HTMLSamiDataTableElement extends Components.SamiDataTable, HTMLStencilElement {
+    }
+    var HTMLSamiDataTableElement: {
+        prototype: HTMLSamiDataTableElement;
+        new (): HTMLSamiDataTableElement;
+    };
+    /**
+     * Campo de fecha con calendario desplegable. Una fecha (`2025-03-14`) o un
+     * rango con `range` (`2025-03-01/2025-03-31`); el valor siempre va en ISO.
+     * Teclado en el calendario: flechas día/semana, Re Pág/Av Pág mes,
+     * Mayús + Re Pág/Av Pág año, Inicio/Fin semana, Enter elige, Esc cierra.
+     * Para la hora usa un sami-text-field type="time": el selector nativo ya es accesible.
+     */
+    interface HTMLSamiDatePickerElement extends Components.SamiDatePicker, HTMLStencilElement {
+    }
+    var HTMLSamiDatePickerElement: {
+        prototype: HTMLSamiDatePickerElement;
+        new (): HTMLSamiDatePickerElement;
+    };
+    /**
+     * Panel lateral modal (offcanvas) para detalles, filtros o formularios largos
+     * sin salir de la página. Atrapa el foco, se cierra con Esc o con clic en el
+     * fondo y devuelve el foco al elemento que lo abrió.
+     * En móvil ocupa todo el ancho.
+     */
+    interface HTMLSamiDrawerElement extends Components.SamiDrawer, HTMLStencilElement {
+    }
+    var HTMLSamiDrawerElement: {
+        prototype: HTMLSamiDrawerElement;
+        new (): HTMLSamiDrawerElement;
+    };
     interface HTMLSamiDropdownElement extends Components.SamiDropdown, HTMLStencilElement {
     }
     var HTMLSamiDropdownElement: {
         prototype: HTMLSamiDropdownElement;
         new (): HTMLSamiDropdownElement;
+    };
+    /**
+     * Estado vacío que enseña la interfaz: dice qué pasó y cuál es el siguiente paso.
+     */
+    interface HTMLSamiEmptyStateElement extends Components.SamiEmptyState, HTMLStencilElement {
+    }
+    var HTMLSamiEmptyStateElement: {
+        prototype: HTMLSamiEmptyStateElement;
+        new (): HTMLSamiEmptyStateElement;
+    };
+    /**
+     * Subida de archivos con zona para arrastrar y soltar y un botón para elegir
+     * desde el equipo (la vía principal en táctil y con teclado).
+     * Valida tipo, tamaño y número de archivos con mensajes que dicen qué falló.
+     * Los archivos se leen con getFiles() o con el evento samiChange; el componente
+     * no los envía a ningún servidor.
+     */
+    interface HTMLSamiFileUploadElement extends Components.SamiFileUpload, HTMLStencilElement {
+    }
+    var HTMLSamiFileUploadElement: {
+        prototype: HTMLSamiFileUploadElement;
+        new (): HTMLSamiFileUploadElement;
     };
     interface HTMLSamiFooterElement extends Components.SamiFooter, HTMLStencilElement {
     }
@@ -212,6 +3381,11 @@ declare global {
         prototype: HTMLSamiHyperlinkElement;
         new (): HTMLSamiHyperlinkElement;
     };
+    /**
+     * Icono de interfaz.
+     * - Con `name`: dibuja un SVG del registro (un solo set de línea, ver utils/icons.ts).
+     * - Sin `name`: modo legacy, renderiza <i class="..."> para fuentes de iconos.
+     */
     interface HTMLSamiIconElement extends Components.SamiIcon, HTMLStencilElement {
     }
     var HTMLSamiIconElement: {
@@ -229,6 +3403,38 @@ declare global {
     var HTMLSamiInputElement: {
         prototype: HTMLSamiInputElement;
         new (): HTMLSamiInputElement;
+    };
+    /**
+     * Tablero kanban: columnas con recuento y total, tarjetas que se arrastran
+     * entre columnas (ratón o táctil) y movimiento con teclado desde el asa de
+     * cada tarjeta: Espacio levanta, ↑/↓ cambian el orden, ←/→ cambian de
+     * columna, Espacio suelta y Esc cancela.
+     */
+    interface HTMLSamiKanbanElement extends Components.SamiKanban, HTMLStencilElement {
+    }
+    var HTMLSamiKanbanElement: {
+        prototype: HTMLSamiKanbanElement;
+        new (): HTMLSamiKanbanElement;
+    };
+    /**
+     * Atajo de teclado. Con `shortcut="mod+k"` muestra ⌘K en Mac y Ctrl K en el resto.
+     */
+    interface HTMLSamiKbdElement extends Components.SamiKbd, HTMLStencilElement {
+    }
+    var HTMLSamiKbdElement: {
+        prototype: HTMLSamiKbdElement;
+        new (): HTMLSamiKbdElement;
+    };
+    /**
+     * Galería de miniaturas que abre un visor a pantalla completa: flechas ←/→
+     * (o deslizar en táctil) para pasar, Esc para cerrar. El foco queda atrapado
+     * dentro y vuelve a la miniatura al cerrar.
+     */
+    interface HTMLSamiLightboxElement extends Components.SamiLightbox, HTMLStencilElement {
+    }
+    var HTMLSamiLightboxElement: {
+        prototype: HTMLSamiLightboxElement;
+        new (): HTMLSamiLightboxElement;
     };
     interface HTMLSamiListElement extends Components.SamiList, HTMLStencilElement {
     }
@@ -254,11 +3460,176 @@ declare global {
         prototype: HTMLSamiMainElement;
         new (): HTMLSamiMainElement;
     };
+    /**
+     * Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.
+     * Variante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y slot "start".
+     */
+    interface HTMLSamiMenuItemElement extends Components.SamiMenuItem, HTMLStencilElement {
+    }
+    var HTMLSamiMenuItemElement: {
+        prototype: HTMLSamiMenuItemElement;
+        new (): HTMLSamiMenuItemElement;
+    };
+    /**
+     * Diálogo modal sobre <dialog> nativo: foco atrapado, Esc, capa superior y
+     * devolución del foco al cerrar. Úsalo solo cuando la tarea necesite foco
+     * protegido (crear, programar, compartir); lo demás va en línea.
+     */
+    interface HTMLSamiModalElement extends Components.SamiModal, HTMLStencilElement {
+    }
+    var HTMLSamiModalElement: {
+        prototype: HTMLSamiModalElement;
+        new (): HTMLSamiModalElement;
+    };
+    /**
+     * Navegación lateral agrupada: secciones, ítems con icono y contador,
+     * subgrupos plegables (aria-expanded) y filtro "Ir a una página".
+     * El grupo que contiene el ítem activo se abre solo; aria-current="page" en el activo.
+     * Pensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*).
+     */
+    interface HTMLSamiNavElement extends Components.SamiNav, HTMLStencilElement {
+    }
+    var HTMLSamiNavElement: {
+        prototype: HTMLSamiNavElement;
+        new (): HTMLSamiNavElement;
+    };
+    /**
+     * Código de verificación (OTP) en casillas: avanza solo al escribir, Retroceso
+     * vuelve atrás, flechas se mueven y pegar el código completo lo reparte.
+     * Usa autocomplete="one-time-code" para que el móvil sugiera el SMS.
+     */
+    interface HTMLSamiOtpInputElement extends Components.SamiOtpInput, HTMLStencilElement {
+    }
+    var HTMLSamiOtpInputElement: {
+        prototype: HTMLSamiOtpInputElement;
+        new (): HTMLSamiOtpInputElement;
+    };
+    /**
+     * Encabezado de página: título (h1), descripción y acciones a la derecha.
+     */
+    interface HTMLSamiPageHeaderElement extends Components.SamiPageHeader, HTMLStencilElement {
+    }
+    var HTMLSamiPageHeaderElement: {
+        prototype: HTMLSamiPageHeaderElement;
+        new (): HTMLSamiPageHeaderElement;
+    };
+    /**
+     * Paginación con rango legible ("Mostrando 1–8 de 42"), anterior/siguiente
+     * y páginas con elipsis. aria-current marca la página actual.
+     */
+    interface HTMLSamiPaginationElement extends Components.SamiPagination, HTMLStencilElement {
+    }
+    var HTMLSamiPaginationElement: {
+        prototype: HTMLSamiPaginationElement;
+        new (): HTMLSamiPaginationElement;
+    };
     interface HTMLSamiParagraphElement extends Components.SamiParagraph, HTMLStencilElement {
     }
     var HTMLSamiParagraphElement: {
         prototype: HTMLSamiParagraphElement;
         new (): HTMLSamiParagraphElement;
+    };
+    /**
+     * Menú desplegable o panel flotante anclado a un disparador.
+     * - Escapa de contenedores con overflow (position: fixed, se recoloca al hacer scroll).
+     * - Se abre hacia arriba si no cabe abajo; transform-origin en el disparador.
+     * - Teclado: Enter/Espacio/↓ abre, ↑↓ Home End recorren, Esc cierra y devuelve el foco, Tab cierra.
+     * - Clic fuera cierra. Seleccionar un <sami-menu-item> cierra (close-on-select).
+     */
+    interface HTMLSamiPopoverElement extends Components.SamiPopover, HTMLStencilElement {
+    }
+    var HTMLSamiPopoverElement: {
+        prototype: HTMLSamiPopoverElement;
+        new (): HTMLSamiPopoverElement;
+    };
+    /**
+     * Medidor: el relleno lleva la severidad y la pista es un paso más claro
+     * de la misma rampa, así el estado se lee en toda la barra.
+     */
+    interface HTMLSamiProgressElement extends Components.SamiProgress, HTMLStencilElement {
+    }
+    var HTMLSamiProgressElement: {
+        prototype: HTMLSamiProgressElement;
+        new (): HTMLSamiProgressElement;
+    };
+    /**
+     * Grupo de opciones excluyentes sobre radios nativos dentro de un <fieldset>:
+     * flechas para moverse, envío con el formulario y anuncio correcto del grupo.
+     * Para 2–4 opciones cortas en una barra de filtros, usa sami-segmented.
+     */
+    interface HTMLSamiRadioGroupElement extends Components.SamiRadioGroup, HTMLStencilElement {
+    }
+    var HTMLSamiRadioGroupElement: {
+        prototype: HTMLSamiRadioGroupElement;
+        new (): HTMLSamiRadioGroupElement;
+    };
+    /**
+     * Deslizador sobre <input type="range"> nativo (teclado, táctil y lectores de
+     * pantalla sin trabajo extra). Con `dual` elige un intervalo con dos tiradores.
+     * Úsalo para valores aproximados (presupuesto, umbral); si el número exacto
+     * importa, acompáñalo de un campo numérico.
+     */
+    interface HTMLSamiRangeElement extends Components.SamiRange, HTMLStencilElement {
+    }
+    var HTMLSamiRangeElement: {
+        prototype: HTMLSamiRangeElement;
+        new (): HTMLSamiRangeElement;
+    };
+    /**
+     * Valoración con estrellas.
+     * - Editable: grupo de radios nativos (flechas para cambiar, como cualquier
+     *   radio). Pulsar la estrella elegida, o Supr/Retroceso, la quita (`clearable`).
+     * - `readonly`: imagen con texto alternativo («4,5 de 5») y medias estrellas.
+     */
+    interface HTMLSamiRatingElement extends Components.SamiRating, HTMLStencilElement {
+    }
+    var HTMLSamiRatingElement: {
+        prototype: HTMLSamiRatingElement;
+        new (): HTMLSamiRatingElement;
+    };
+    /**
+     * Tarjeta de informe guardado: título enlazado (toda la tarjeta es clicable),
+     * vista previa del gráfico, cifra principal, programación y menú de acciones.
+     * Vista `card` (cuadrícula) o `list` (fila).
+     */
+    interface HTMLSamiReportCardElement extends Components.SamiReportCard, HTMLStencilElement {
+    }
+    var HTMLSamiReportCardElement: {
+        prototype: HTMLSamiReportCardElement;
+        new (): HTMLSamiReportCardElement;
+    };
+    /**
+     * Editor de texto enriquecido ligero: negrita, cursiva, subrayado, tachado,
+     * título, listas, cita y enlaces. El valor es HTML saneado (solo etiquetas
+     * básicas, sin estilos ni scripts), también al pegar desde Word o la web.
+     * Teclado: Ctrl/⌘ + B, I, U, K (enlace), Z, Y. En la barra, ← → recorren
+     * los botones y Tab vuelve al texto.
+     */
+    interface HTMLSamiRichTextElement extends Components.SamiRichText, HTMLStencilElement {
+    }
+    var HTMLSamiRichTextElement: {
+        prototype: HTMLSamiRichTextElement;
+        new (): HTMLSamiRichTextElement;
+    };
+    /**
+     * Control segmentado (radiogroup): rangos de fecha, vistas, frecuencias.
+     * Teclado: flechas mueven y seleccionan, Home/End van a los extremos.
+     */
+    interface HTMLSamiSegmentedElement extends Components.SamiSegmented, HTMLStencilElement {
+    }
+    var HTMLSamiSegmentedElement: {
+        prototype: HTMLSamiSegmentedElement;
+        new (): HTMLSamiSegmentedElement;
+    };
+    /**
+     * Select nativo con el estilo del sistema (teclado, móvil y lectores de
+     * pantalla funcionan como el usuario espera).
+     */
+    interface HTMLSamiSelectElement extends Components.SamiSelect, HTMLStencilElement {
+    }
+    var HTMLSamiSelectElement: {
+        prototype: HTMLSamiSelectElement;
+        new (): HTMLSamiSelectElement;
     };
     interface HTMLSamiSidebarElement extends Components.SamiSidebar, HTMLStencilElement {
     }
@@ -272,11 +3643,32 @@ declare global {
         prototype: HTMLSamiSidebarDashboardElement;
         new (): HTMLSamiSidebarDashboardElement;
     };
+    /**
+     * Marcador de carga con la forma del contenido final (evita saltos de layout).
+     */
+    interface HTMLSamiSkeletonElement extends Components.SamiSkeleton, HTMLStencilElement {
+    }
+    var HTMLSamiSkeletonElement: {
+        prototype: HTMLSamiSkeletonElement;
+        new (): HTMLSamiSkeletonElement;
+    };
     interface HTMLSamiSliderElement extends Components.SamiSlider, HTMLStencilElement {
     }
     var HTMLSamiSliderElement: {
         prototype: HTMLSamiSliderElement;
         new (): HTMLSamiSliderElement;
+    };
+    /**
+     * Lista reordenable con arrastre (ratón, táctil) y con teclado: en el asa,
+     * Espacio levanta, ↑/↓ mueven, Espacio suelta y Esc cancela.
+     * Listas con el mismo `group` intercambian elementos; con teclado,
+     * ←/→ pasan el elemento levantado a la lista anterior o siguiente del grupo.
+     */
+    interface HTMLSamiSortableElement extends Components.SamiSortable, HTMLStencilElement {
+    }
+    var HTMLSamiSortableElement: {
+        prototype: HTMLSamiSortableElement;
+        new (): HTMLSamiSortableElement;
     };
     interface HTMLSamiSpanElement extends Components.SamiSpan, HTMLStencilElement {
     }
@@ -284,11 +3676,46 @@ declare global {
         prototype: HTMLSamiSpanElement;
         new (): HTMLSamiSpanElement;
     };
+    /**
+     * Cifra clave (stat tile): etiqueta · valor · delta firmado vs. un periodo nombrado
+     * · tendencia opcional (12 puntos, tono de baja énfasis, el punto actual en acento).
+     * El color del delta = dirección × si subir es bueno; nunca va sin flecha y texto.
+     */
+    interface HTMLSamiStatElement extends Components.SamiStat, HTMLStencilElement {
+    }
+    var HTMLSamiStatElement: {
+        prototype: HTMLSamiStatElement;
+        new (): HTMLSamiStatElement;
+    };
+    /**
+     * Progreso en formularios por pasos (alta, configuración, checkout…).
+     * Cada paso se anuncia con su estado (completado, actual, pendiente) y el
+     * actual lleva aria-current="step". Con `clickable`, los pasos completados
+     * permiten volver atrás.
+     */
+    interface HTMLSamiStepperElement extends Components.SamiStepper, HTMLStencilElement {
+    }
+    var HTMLSamiStepperElement: {
+        prototype: HTMLSamiStepperElement;
+        new (): HTMLSamiStepperElement;
+    };
     interface HTMLSamiSubscriberElement extends Components.SamiSubscriber, HTMLStencilElement {
     }
     var HTMLSamiSubscriberElement: {
         prototype: HTMLSamiSubscriberElement;
         new (): HTMLSamiSubscriberElement;
+    };
+    /**
+     * Interruptor para ajustes que se aplican al instante (activar/desactivar).
+     * Para opciones que se confirman con un botón "Guardar", usa sami-checkbox.
+     * Es un <input type="checkbox" role="switch">: se envía con el formulario y
+     * los lectores de pantalla lo anuncian como "activado/desactivado".
+     */
+    interface HTMLSamiSwitchElement extends Components.SamiSwitch, HTMLStencilElement {
+    }
+    var HTMLSamiSwitchElement: {
+        prototype: HTMLSamiSwitchElement;
+        new (): HTMLSamiSwitchElement;
     };
     interface HTMLSamiTabElement extends Components.SamiTab, HTMLStencilElement {
     }
@@ -296,17 +3723,156 @@ declare global {
         prototype: HTMLSamiTabElement;
         new (): HTMLSamiTabElement;
     };
+    /**
+     * Pestañas accesibles (patrón WAI-ARIA Tabs).
+     * Los paneles son hijos con `data-tab="<value>"`; el componente les asigna
+     * role="tabpanel", los enlaza con su pestaña y oculta los inactivos.
+     * Teclado: ← → cambian de pestaña, Inicio/Fin van a la primera/última.
+     */
+    interface HTMLSamiTabsElement extends Components.SamiTabs, HTMLStencilElement {
+    }
+    var HTMLSamiTabsElement: {
+        prototype: HTMLSamiTabsElement;
+        new (): HTMLSamiTabsElement;
+    };
     interface HTMLSamiTagElement extends Components.SamiTag, HTMLStencilElement {
     }
     var HTMLSamiTagElement: {
         prototype: HTMLSamiTagElement;
         new (): HTMLSamiTagElement;
     };
+    /**
+     * Campo de texto con etiqueta, ayuda y error asociados (aria-describedby).
+     * El error nombra el problema y cómo resolverlo; aparece junto al campo.
+     */
+    interface HTMLSamiTextFieldElement extends Components.SamiTextField, HTMLStencilElement {
+    }
+    var HTMLSamiTextFieldElement: {
+        prototype: HTMLSamiTextFieldElement;
+        new (): HTMLSamiTextFieldElement;
+    };
+    /**
+     * Área de texto con etiqueta, ayuda, error y contador opcional de caracteres.
+     * Con `autoResize` crece con el contenido hasta `maxRows`.
+     */
+    interface HTMLSamiTextareaElement extends Components.SamiTextarea, HTMLStencilElement {
+    }
+    var HTMLSamiTextareaElement: {
+        prototype: HTMLSamiTextareaElement;
+        new (): HTMLSamiTextareaElement;
+    };
+    /**
+     * Alterna entre tema claro y oscuro escribiendo <html data-theme>.
+     * La elección se guarda en localStorage; sin elección se sigue al sistema.
+     */
+    interface HTMLSamiThemeToggleElement extends Components.SamiThemeToggle, HTMLStencilElement {
+    }
+    var HTMLSamiThemeToggleElement: {
+        prototype: HTMLSamiThemeToggleElement;
+        new (): HTMLSamiThemeToggleElement;
+    };
+    /**
+     * Campo de hora con lista de horas propia (no el selector nativo, cuyo estilo
+     * cambia en cada navegador). Se puede escribir la hora con el formato que sea
+     * o elegirla de la lista con ratón o flechas. Patrón combobox de ARIA 1.2.
+     * El valor siempre es "HH:MM" en 24 h; lo que se muestra sigue el idioma
+     * (24 h en español, 12 h en inglés de EE. UU.) o `hour-cycle`.
+     */
+    interface HTMLSamiTimePickerElement extends Components.SamiTimePicker, HTMLStencilElement {
+    }
+    var HTMLSamiTimePickerElement: {
+        prototype: HTMLSamiTimePickerElement;
+        new (): HTMLSamiTimePickerElement;
+    };
+    /**
+     * Línea de tiempo de actividad (historial de un pedido, auditoría, feed del equipo).
+     * Las fechas recientes se muestran en relativo ("hace 3 horas") y, pasada una
+     * semana, en absoluto; la fecha exacta queda en un <time datetime>.
+     */
+    interface HTMLSamiTimelineElement extends Components.SamiTimeline, HTMLStencilElement {
+    }
+    var HTMLSamiTimelineElement: {
+        prototype: HTMLSamiTimelineElement;
+        new (): HTMLSamiTimelineElement;
+    };
+    /**
+     * Contenedor de avisos temporales. Úsalo con la API `toast` / `window.samiToast`.
+     * - Avisos breves para resultados de acciones; los errores de campo van junto al campo.
+     * - Pausa al pasar el puntero o enfocar; Esc no los cierra (no roban foco).
+     * - Región aria-live: polite (danger usa assertive).
+     */
+    interface HTMLSamiToasterElement extends Components.SamiToaster, HTMLStencilElement {
+    }
+    var HTMLSamiToasterElement: {
+        prototype: HTMLSamiToasterElement;
+        new (): HTMLSamiToasterElement;
+    };
+    /**
+     * Pista breve sobre un control: aparece al pasar el ratón (tras `delay` ms) o al
+     * enfocarlo con teclado, y se cierra con Esc. Queda enlazada con aria-describedby.
+     * Solo para información complementaria: en pantallas táctiles no hay hover,
+     * así que nada imprescindible debe vivir únicamente en un tooltip.
+     * Un botón solo-icono ya muestra su `label` como tooltip nativo.
+     */
+    interface HTMLSamiTooltipElement extends Components.SamiTooltip, HTMLStencilElement {
+    }
+    var HTMLSamiTooltipElement: {
+        prototype: HTMLSamiTooltipElement;
+        new (): HTMLSamiTooltipElement;
+    };
+    /**
+     * Barra superior del dashboard: botón de navegación (móvil), buscador que abre
+     * la paleta de comandos (⌘K / Ctrl K) y acciones a la derecha.
+     */
+    interface HTMLSamiTopbarElement extends Components.SamiTopbar, HTMLStencilElement {
+    }
+    var HTMLSamiTopbarElement: {
+        prototype: HTMLSamiTopbarElement;
+        new (): HTMLSamiTopbarElement;
+    };
+    /**
+     * Árbol navegable (carpetas, categorías, organigrama). Patrón treeview de ARIA:
+     * ↑↓ recorren, → abre o entra, ← cierra o sube al padre, Inicio/Fin,
+     * Intro/Espacio eligen, * abre los hermanos, y teclear salta por la inicial.
+     */
+    interface HTMLSamiTreeElement extends Components.SamiTree, HTMLStencilElement {
+    }
+    var HTMLSamiTreeElement: {
+        prototype: HTMLSamiTreeElement;
+        new (): HTMLSamiTreeElement;
+    };
     interface HTMLElementTagNameMap {
+        "sami-accordion": HTMLSamiAccordionElement;
+        "sami-accordion-item": HTMLSamiAccordionItemElement;
+        "sami-alert": HTMLSamiAlertElement;
+        "sami-app-shell": HTMLSamiAppShellElement;
+        "sami-avatar": HTMLSamiAvatarElement;
+        "sami-avatar-group": HTMLSamiAvatarGroupElement;
+        "sami-badge": HTMLSamiBadgeElement;
+        "sami-bottom-nav": HTMLSamiBottomNavElement;
+        "sami-breadcrumbs": HTMLSamiBreadcrumbsElement;
+        "sami-button": HTMLSamiButtonElement;
+        "sami-button-group": HTMLSamiButtonGroupElement;
+        "sami-calendar": HTMLSamiCalendarElement;
         "sami-card": HTMLSamiCardElement;
         "sami-card-code": HTMLSamiCardCodeElement;
         "sami-card-image": HTMLSamiCardImageElement;
+        "sami-carousel": HTMLSamiCarouselElement;
+        "sami-chart": HTMLSamiChartElement;
+        "sami-chat": HTMLSamiChatElement;
+        "sami-checkbox": HTMLSamiCheckboxElement;
+        "sami-chip-group": HTMLSamiChipGroupElement;
+        "sami-chips-input": HTMLSamiChipsInputElement;
+        "sami-color-picker": HTMLSamiColorPickerElement;
+        "sami-combobox": HTMLSamiComboboxElement;
+        "sami-command-palette": HTMLSamiCommandPaletteElement;
+        "sami-copy-button": HTMLSamiCopyButtonElement;
+        "sami-data-table": HTMLSamiDataTableElement;
+        "sami-date-picker": HTMLSamiDatePickerElement;
+        "sami-drawer": HTMLSamiDrawerElement;
         "sami-dropdown": HTMLSamiDropdownElement;
+        "sami-empty-state": HTMLSamiEmptyStateElement;
+        "sami-file-upload": HTMLSamiFileUploadElement;
         "sami-footer": HTMLSamiFooterElement;
         "sami-form": HTMLSamiFormElement;
         "sami-grid": HTMLSamiGridElement;
@@ -316,164 +3882,2997 @@ declare global {
         "sami-icon": HTMLSamiIconElement;
         "sami-img": HTMLSamiImgElement;
         "sami-input": HTMLSamiInputElement;
+        "sami-kanban": HTMLSamiKanbanElement;
+        "sami-kbd": HTMLSamiKbdElement;
+        "sami-lightbox": HTMLSamiLightboxElement;
         "sami-list": HTMLSamiListElement;
         "sami-list-item": HTMLSamiListItemElement;
         "sami-loader": HTMLSamiLoaderElement;
         "sami-main": HTMLSamiMainElement;
+        "sami-menu-item": HTMLSamiMenuItemElement;
+        "sami-modal": HTMLSamiModalElement;
+        "sami-nav": HTMLSamiNavElement;
+        "sami-otp-input": HTMLSamiOtpInputElement;
+        "sami-page-header": HTMLSamiPageHeaderElement;
+        "sami-pagination": HTMLSamiPaginationElement;
         "sami-paragraph": HTMLSamiParagraphElement;
+        "sami-popover": HTMLSamiPopoverElement;
+        "sami-progress": HTMLSamiProgressElement;
+        "sami-radio-group": HTMLSamiRadioGroupElement;
+        "sami-range": HTMLSamiRangeElement;
+        "sami-rating": HTMLSamiRatingElement;
+        "sami-report-card": HTMLSamiReportCardElement;
+        "sami-rich-text": HTMLSamiRichTextElement;
+        "sami-segmented": HTMLSamiSegmentedElement;
+        "sami-select": HTMLSamiSelectElement;
         "sami-sidebar": HTMLSamiSidebarElement;
         "sami-sidebar-dashboard": HTMLSamiSidebarDashboardElement;
+        "sami-skeleton": HTMLSamiSkeletonElement;
         "sami-slider": HTMLSamiSliderElement;
+        "sami-sortable": HTMLSamiSortableElement;
         "sami-span": HTMLSamiSpanElement;
+        "sami-stat": HTMLSamiStatElement;
+        "sami-stepper": HTMLSamiStepperElement;
         "sami-subscriber": HTMLSamiSubscriberElement;
+        "sami-switch": HTMLSamiSwitchElement;
         "sami-tab": HTMLSamiTabElement;
+        "sami-tabs": HTMLSamiTabsElement;
         "sami-tag": HTMLSamiTagElement;
+        "sami-text-field": HTMLSamiTextFieldElement;
+        "sami-textarea": HTMLSamiTextareaElement;
+        "sami-theme-toggle": HTMLSamiThemeToggleElement;
+        "sami-time-picker": HTMLSamiTimePickerElement;
+        "sami-timeline": HTMLSamiTimelineElement;
+        "sami-toaster": HTMLSamiToasterElement;
+        "sami-tooltip": HTMLSamiTooltipElement;
+        "sami-topbar": HTMLSamiTopbarElement;
+        "sami-tree": HTMLSamiTreeElement;
     }
 }
 declare namespace LocalJSX {
+    /**
+     * Agrupa varias <sami-accordion-item>. Sin `multiple`, abrir una sección
+     * cierra las demás (útil en preguntas frecuentes y ajustes largos).
+     */
+    interface SamiAccordion {
+        /**
+          * Con borde y fondo de tarjeta.
+         */
+        "bordered"?: boolean;
+        /**
+          * Permite varias secciones abiertas a la vez.
+         */
+        "multiple"?: boolean;
+    }
+    /**
+     * Sección plegable. Úsala sola o dentro de <sami-accordion> (que puede
+     * limitar a una sección abierta a la vez).
+     * El título es un botón con aria-expanded dentro de un encabezado (h2–h6),
+     * así se puede navegar por encabezados con un lector de pantalla.
+     */
+    interface SamiAccordionItem {
+        /**
+          * Texto secundario bajo el título.
+         */
+        "description"?: string;
+        /**
+          * Deshabilitada.
+         */
+        "disabled"?: boolean;
+        /**
+          * Título de la sección.
+         */
+        "heading"?: string;
+        /**
+          * Icono a la izquierda del título.
+         */
+        "icon"?: string;
+        /**
+          * Nivel del encabezado que envuelve al botón (2–6).
+         */
+        "level"?: number;
+        /**
+          * Se emite al abrir o cerrar; el detalle es el nuevo estado.
+         */
+        "onSamiToggle"?: (event: SamiAccordionItemCustomEvent<boolean>) => void;
+        /**
+          * Abierta.
+         */
+        "open"?: boolean;
+    }
+    /**
+     * Aviso en línea sobre el estado de la página o de una sección.
+     * El color nunca va solo: lleva icono y, para lectores de pantalla, el nombre del tono.
+     * `danger` se anuncia de inmediato (role="alert"); el resto, de forma educada (role="status").
+     * Para confirmaciones pasajeras de una acción, usa toast().
+     */
+    interface SamiAlert {
+        /**
+          * Muestra un botón para descartar el aviso.
+         */
+        "dismissible"?: boolean;
+        /**
+          * Título en negrita.
+         */
+        "heading"?: string;
+        /**
+          * Icono propio (por defecto, el del tono). `none` lo oculta.
+         */
+        "icon"?: string;
+        /**
+          * Se emite al descartar el aviso.
+         */
+        "onSamiDismiss"?: (event: SamiAlertCustomEvent<void>) => void;
+        /**
+          * Tono semántico.
+         */
+        "tone"?: AlertTone;
+        /**
+          * Estilo: fondo suave (por defecto), solo borde, o relleno sólido para avisos críticos de página.
+         */
+        "variant"?: 'soft' | 'outline' | 'solid';
+    }
+    /**
+     * Estructura del dashboard: rail lateral + barra superior + contenido + pie.
+     * - ≥ 1024px: rail fijo a la izquierda, con su propio scroll.
+     * - < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;
+     *   se cierra al elegir un enlace. Lo abre el botón de <sami-topbar>.
+     * - Incluye "Saltar al contenido" como primer elemento enfocable.
+     */
+    interface SamiAppShell {
+        /**
+          * Aplica la textura de grano al rail (el único efecto de la página).
+         */
+        "railTexture"?: boolean;
+    }
+    /**
+     * Avatar con imagen o iniciales. Si la imagen falla, cae a las iniciales.
+     */
+    interface SamiAvatar {
+        /**
+          * Decorativo: cuando el nombre ya aparece al lado.
+         */
+        "decorative"?: boolean;
+        /**
+          * Nombre de la persona: genera las iniciales y el texto alternativo.
+         */
+        "name"?: string;
+        /**
+          * Forma: círculo o cuadrado redondeado (organizaciones).
+         */
+        "shape"?: 'circle' | 'square';
+        /**
+          * Tamaño en px.
+         */
+        "size"?: number;
+        /**
+          * URL de la imagen.
+         */
+        "src"?: string;
+        /**
+          * Estado de presencia.
+         */
+        "status"?: 'online' | 'away' | 'busy' | 'offline';
+    }
+    /**
+     * Avatares apilados con un contador «+N» para el resto (equipo de un
+     * proyecto, participantes). El contador lista los nombres ocultos en su
+     * nombre accesible y en el tooltip nativo.
+     */
+    interface SamiAvatarGroup {
+        /**
+          * Personas: array o JSON `[{ "name": "Ana Torres", "src": "…" }]`.
+         */
+        "items"?: string | AvatarGroupItem[];
+        /**
+          * Nombre accesible del grupo (p. ej. «Equipo del proyecto»).
+         */
+        "label"?: string;
+        /**
+          * Máximo de avatares visibles antes del «+N».
+         */
+        "max"?: number;
+        /**
+          * Forma de los avatares.
+         */
+        "shape"?: 'circle' | 'square';
+        /**
+          * Tamaño en px.
+         */
+        "size"?: number;
+    }
+    /**
+     * Etiqueta de estado o contador. El color nunca va solo: el texto (y opcionalmente
+     * el punto o el icono) nombra el estado.
+     */
+    interface SamiBadge {
+        /**
+          * Muestra un punto de estado antes del texto.
+         */
+        "dot"?: boolean;
+        /**
+          * Icono opcional antes del texto.
+         */
+        "icon"?: string;
+        /**
+          * Forma: píldora (por defecto) o esquinas rectas para etiquetas de categoría.
+         */
+        "shape"?: 'pill' | 'square';
+        /**
+          * Tamaño.
+         */
+        "size"?: 'sm' | 'md';
+        /**
+          * Tono semántico.
+         */
+        "tone"?: Tone;
+        /**
+          * soft (fondo tenue), solid (contadores) u outline.
+         */
+        "variant"?: 'soft' | 'solid' | 'outline';
+    }
+    /**
+     * Barra de navegación inferior para móvil (3–5 destinos principales).
+     * Fija al pie, respeta la zona segura del iPhone y marca la página actual con
+     * aria-current. Por defecto solo se ve por debajo de `breakpoint`.
+     */
+    interface SamiBottomNav {
+        /**
+          * href del destino actual.
+         */
+        "active"?: string;
+        /**
+          * Visible siempre (no solo en móvil).
+         */
+        "always"?: boolean;
+        /**
+          * Destinos: array o JSON `[{ "label": "Inicio", "icon": "home", "href": "#/" }]`.
+         */
+        "items"?: string | BottomNavItem[];
+        /**
+          * Nombre accesible.
+         */
+        "label"?: string;
+        /**
+          * Al pulsar un destino; detalle: el destino. Cancelable para routers propios.
+         */
+        "onSamiNavigate"?: (event: SamiBottomNavCustomEvent<BottomNavItem>) => void;
+    }
+    /**
+     * Ruta de navegación. El último elemento es la página actual (aria-current="page").
+     * Con más de `maxItems` elementos, los intermedios se pliegan en "…" (se despliegan al pulsar).
+     */
+    interface SamiBreadcrumbs {
+        /**
+          * Elementos: array o JSON `[{ "label": "Inicio", "href": "/" }, { "label": "Informes" }]`.
+         */
+        "items"?: string | BreadcrumbItem[];
+        /**
+          * A partir de cuántos elementos se pliegan los intermedios.
+         */
+        "maxItems"?: number;
+        /**
+          * Se emite al pulsar un enlace (cancelable para usar un router propio).
+         */
+        "onSamiNavigate"?: (event: SamiBreadcrumbsCustomEvent<{ item: BreadcrumbItem; originalEvent: MouseEvent }>) => void;
+        /**
+          * Separador entre elementos.
+         */
+        "separator"?: 'chevron' | 'slash' | 'arrow' | 'pipe' | 'dot';
+    }
+    /**
+     * Botón del sistema. Renderiza <button> o, con `href`, un <a>.
+     * Estados: hover, active (scale .97), focus-visible, disabled y loading.
+     */
+    interface SamiButton {
+        /**
+          * Ocupa todo el ancho disponible.
+         */
+        "block"?: boolean;
+        /**
+          * Deshabilita el botón.
+         */
+        "disabled"?: boolean;
+        /**
+          * Indica que el botón abre un menú (lo gestiona sami-popover).
+         */
+        "haspopup"?: string;
+        /**
+          * Convierte el botón en enlace.
+         */
+        "href"?: string;
+        /**
+          * Icono antes del texto (nombre de sami-icon).
+         */
+        "icon"?: string;
+        /**
+          * Icono después del texto.
+         */
+        "iconEnd"?: string;
+        /**
+          * Botón solo-icono: cuadrado. Requiere `label` para lectores de pantalla.
+         */
+        "iconOnly"?: boolean;
+        /**
+          * Texto del botón. Úsalo en vez de cambiar `textContent` (que borraría el botón interno). En botones solo-icono es el nombre accesible y el tooltip nativo.
+         */
+        "label"?: string;
+        /**
+          * Muestra un indicador de carga, bloquea el botón y anuncia aria-busy.
+         */
+        "loading"?: boolean;
+        /**
+          * Estado presionado (botones de alternancia, p. ej. "Destacar").
+         */
+        "pressed"?: boolean;
+        /**
+          * Forma: esquinas del sistema, píldora, o círculo (para botones solo-icono).
+         */
+        "shape"?: 'default' | 'pill' | 'circle';
+        /**
+          * Tamaño: sm (30px), md (36px), lg (44px).
+         */
+        "size"?: ButtonSize;
+        /**
+          * Destino del enlace.
+         */
+        "target"?: string;
+        /**
+          * Tipo nativo del botón.
+         */
+        "type"?: 'button' | 'submit' | 'reset';
+        /**
+          * Variante visual: primary (acción principal, una por zona), secondary, ghost, danger, danger-ghost.
+         */
+        "variant"?: ButtonVariant;
+    }
+    /**
+     * Agrupa botones relacionados en una sola pieza (bordes unidos) con
+     * role="group". Admite sami-button, sami-copy-button y sami-popover con un
+     * botón dentro (botón dividido con menú).
+     * Para elegir una opción entre varias usa sami-segmented: este grupo es para acciones.
+     */
+    interface SamiButtonGroup {
+        /**
+          * Separa los botones en lugar de unirlos.
+         */
+        "detached"?: boolean;
+        /**
+          * Nombre accesible del grupo (p. ej. «Formato de texto»).
+         */
+        "label"?: string;
+        /**
+          * Disposición.
+         */
+        "orientation"?: 'horizontal' | 'vertical';
+    }
+    /**
+     * Calendario mensual con eventos (y vista agenda para listas o pantallas
+     * pequeñas). No gestiona datos: emite samiDateClick para crear y
+     * samiEventClick para abrir, y la app decide (p. ej. con un sami-drawer).
+     */
+    interface SamiCalendar {
+        /**
+          * Última hora visible en la vista semanal.
+         */
+        "endHour"?: number;
+        /**
+          * Eventos: array o JSON.
+         */
+        "events"?: string | CalendarEvent[];
+        /**
+          * Primer día de la semana: 1 = lunes, 0 = domingo.
+         */
+        "firstDayOfWeek"?: number;
+        /**
+          * Nombre accesible.
+         */
+        "label"?: string;
+        /**
+          * Eventos visibles por día antes de «+N más».
+         */
+        "maxPerDay"?: number;
+        /**
+          * Mes visible (`YYYY-MM`) o una fecha ISO (la vista semanal abre en esa semana). Por defecto, el actual.
+         */
+        "month"?: string;
+        /**
+          * Clic en un día (número del día); detalle: fecha ISO.
+         */
+        "onSamiDateClick"?: (event: SamiCalendarCustomEvent<string>) => void;
+        /**
+          * Clic en un evento; detalle: el evento.
+         */
+        "onSamiEventClick"?: (event: SamiCalendarCustomEvent<CalendarEvent>) => void;
+        /**
+          * Cambio de mes; detalle: `YYYY-MM`.
+         */
+        "onSamiMonthChange"?: (event: SamiCalendarCustomEvent<string>) => void;
+        /**
+          * Muestra el selector Mes/Semana/Agenda en la cabecera.
+         */
+        "showViewToggle"?: boolean;
+        /**
+          * Primera hora visible en la vista semanal.
+         */
+        "startHour"?: number;
+        /**
+          * Vista.
+         */
+        "view"?: 'month' | 'week' | 'agenda';
+    }
     interface SamiCard {
     }
     interface SamiCardCode {
+        /**
+          * Nombre del autor.
+         */
         "author"?: string;
+        /**
+          * Correo del autor, mostrado al pie.
+         */
         "authorEmail"?: string;
+        /**
+          * Tamaño de fuente del autor (valor CSS).
+         */
         "authorFontSize"?: string;
+        /**
+          * Color de fondo de la primera sección y del borde de la tarjeta.
+         */
         "backgroundColor"?: string;
+        /**
+          * URL de la imagen de la primera sección.
+         */
         "backgroundImage"?: string;
+        /**
+          * Resalta la tarjeta con el estilo activo (borde marcado).
+         */
         "box"?: boolean;
+        /**
+          * Subtítulo del contenido.
+         */
         "contentSubtitle"?: string;
+        /**
+          * Tamaño de fuente del subtítulo del contenido (valor CSS).
+         */
         "contentSubtitleFontSize"?: string;
+        /**
+          * Título del contenido.
+         */
         "contentTitle"?: string;
+        /**
+          * Tamaño de fuente del título del contenido (valor CSS).
+         */
         "contentTitleFontSize"?: string;
+        /**
+          * Alinea la segunda sección a la derecha.
+         */
         "directionRight"?: boolean;
+        /**
+          * Dirección flex del contenedor (valor CSS de flex-direction).
+         */
         "flexDirection"?: string;
+        /**
+          * Sufijo del id del contenedor: `sami-card-code___{identify}`.
+         */
         "identify"?: string;
+        /**
+          * Margen superior del contenido (valor CSS).
+         */
         "marginTop"?: string;
+        /**
+          * Padding izquierdo del contenido (valor CSS).
+         */
         "paddingLeft"?: string;
+        /**
+          * Padding derecho del contenido (valor CSS).
+         */
         "paddingRight"?: string;
+        /**
+          * Muestra el slot `view-html` dentro de un marco de vista previa.
+         */
         "preview"?: boolean;
+        /**
+          * Subtítulo que se muestra sobre la imagen.
+         */
         "subtitleImage"?: string;
+        /**
+          * Tamaño de fuente del subtítulo de la imagen (valor CSS).
+         */
         "subtitleImageFontSize"?: string;
+        /**
+          * Título que se muestra sobre la imagen.
+         */
         "titleImage"?: string;
+        /**
+          * Tamaño de fuente del título de la imagen (valor CSS).
+         */
         "titleImageFontSize"?: string;
+        /**
+          * Clase que se aplica a la imagen.
+         */
         "type"?: string;
     }
     interface SamiCardImage {
+        /**
+          * Destino del enlace de la tarjeta.
+         */
         "url"?: string;
     }
-    interface SamiDropdown {
-        "border"?: boolean;
-        "data"?: string | Array<IListGroup>;
-        "right"?: string;
+    /**
+     * Carrusel de contenido (banners, tarjetas, testimonios). Cada hijo es una
+     * diapositiva. Usa scroll nativo con scroll-snap: deslizar con el dedo, la
+     * rueda o el trackpad funciona sin código extra.
+     * - Flechas y puntos para ir a cada posición; `per-view` muestra varias a la vez.
+     * - `autoplay` avanza solo, con botón de pausa (WCAG 2.2.2). Se detiene al pasar
+     *   el ratón o enfocar, y no arranca si el sistema pide reducir el movimiento.
+     */
+    interface SamiCarousel {
+        /**
+          * Milisegundos entre pases automáticos (0 = desactivado).
+         */
+        "autoplay"?: number;
+        /**
+          * Separación entre diapositivas en px.
+         */
+        "gap"?: number;
+        /**
+          * Nombre accesible (p. ej. «Novedades»).
+         */
+        "label"?: string;
+        /**
+          * Al llegar al final, «siguiente» vuelve al principio.
+         */
+        "loop"?: boolean;
+        /**
+          * Se emite al cambiar de posición; detalle: índice (desde 0).
+         */
+        "onSamiChange"?: (event: SamiCarouselCustomEvent<number>) => void;
+        /**
+          * Diapositivas visibles a la vez (desde 640 px).
+         */
+        "perView"?: number;
+        /**
+          * Diapositivas visibles en móvil (menos de 640 px).
+         */
+        "perViewMobile"?: number;
+        /**
+          * Muestra las flechas.
+         */
+        "showArrows"?: boolean;
+        /**
+          * Muestra los puntos de posición.
+         */
+        "showDots"?: boolean;
+    }
+    /**
+     * Gráfico SVG sin dependencias, con las reglas de dataviz:
+     * - Colores categóricos en orden fijo (--sami-series-1…8), validados para daltonismo.
+     * - Marcas finas: líneas de 2px, barras ≤ 24px con extremo de dato redondeado (4px)
+     *   y esquina recta en la base, 2px de hueco entre barras/segmentos, anillo de superficie en los puntos.
+     * - Leyenda con ≥ 2 series; tooltip con crosshair (línea/área) o por banda (barras); mismo detalle con teclado.
+     * - Vista de tabla siempre disponible; textura 45°/135° opcional (CVD, impresión).
+     * - Al recargar (`loading`) conserva el render anterior con opacidad reducida: sin saltos.
+     * Tipos: line, area, bar (vertical u `horizontal`, agrupadas o `stacked`), donut, pie,
+     * scatter (series con `points: [[x, y], …]`) y gauge (un valor sobre `max`).
+     */
+    interface SamiChart {
+        /**
+          * Vista previa sin ejes, leyenda ni interacción (tarjetas).
+         */
+        "compact"?: boolean;
+        /**
+          * Moneda para valueFormat="currency".
+         */
+        "currency"?: string;
+        /**
+          * Datos: { labels: string[], series: [{ name, values, slot?, comparison? }] } (objeto o JSON).
+         */
+        "data"?: string | ChartData;
+        /**
+          * Alto del área de dibujo en px.
+         */
+        "height"?: number;
+        /**
+          * Barras horizontales (etiquetas largas o rankings). Solo type="bar".
+         */
+        "horizontal"?: boolean;
+        /**
+          * Nombre accesible del gráfico (y título de la tabla).
+         */
+        "label"?: string;
+        /**
+          * Leyenda: auto (≥ 2 series) o none.
+         */
+        "legend"?: 'auto' | 'none';
+        /**
+          * Recargando: mantiene el marco anterior atenuado.
+         */
+        "loading"?: boolean;
+        /**
+          * Máximo de la escala del indicador (type="gauge").
+         */
+        "max"?: number;
+        /**
+          * Muestra el botón para alternar gráfico / tabla.
+         */
+        "showViewToggle"?: boolean;
+        /**
+          * Barras apiladas en lugar de agrupadas.
+         */
+        "stacked"?: boolean;
+        /**
+          * Línea de referencia (objetivo, límite).
+         */
+        "target"?: number;
+        /**
+          * Nombre de la línea de referencia.
+         */
+        "targetLabel"?: string;
+        /**
+          * Activa la textura de rayas (canal de accesibilidad, no decorativo).
+         */
+        "texture"?: boolean;
+        /**
+          * Tipo de gráfico.
+         */
+        "type"?: ChartType;
+        /**
+          * Formato de los valores.
+         */
+        "valueFormat"?: ValueFormat;
+        /**
+          * Vista actual.
+         */
+        "view"?: 'chart' | 'table';
+        /**
+          * Formato de los valores del eje X (type="scatter").
+         */
+        "xFormat"?: ValueFormat;
+        /**
+          * Título del eje X (type="scatter").
+         */
+        "xLabel"?: string;
+        /**
+          * Título del eje Y (type="scatter").
+         */
+        "yLabel"?: string;
+    }
+    /**
+     * Conversación: burbujas agrupadas por autor y por día, desplazamiento al
+     * último mensaje y redactor (Enter envía, Mayús+Enter salta de línea).
+     * El hilo es un role="log": los lectores de pantalla anuncian lo nuevo.
+     * samiSend se puede cancelar (preventDefault) si la app añade el mensaje por su cuenta.
+     */
+    interface SamiChat {
+        /**
+          * Avatar del contacto en la cabecera.
+         */
+        "avatar"?: string;
+        /**
+          * Muestra el redactor.
+         */
+        "composer"?: boolean;
+        /**
+          * Nombre del contacto o del canal (cabecera).
+         */
+        "heading"?: string;
+        /**
+          * Altura del hilo (CSS); por defecto ocupa el alto disponible.
+         */
+        "height"?: string;
+        /**
+          * Tu nombre, para los mensajes enviados desde el redactor.
+         */
+        "me"?: string;
+        /**
+          * Mensajes: array o JSON, del más antiguo al más reciente.
+         */
+        "messages"?: string | ChatMessage[];
+        /**
+          * Envío desde el redactor; detalle: el texto. Cancelable.
+         */
+        "onSamiSend"?: (event: SamiChatCustomEvent<string>) => void;
+        /**
+          * Placeholder del redactor.
+         */
+        "placeholder"?: string;
+        /**
+          * Estado del contacto.
+         */
+        "status"?: 'online' | 'away' | 'busy' | 'offline';
+        /**
+          * Texto bajo el nombre (p. ej. «En línea»).
+         */
+        "subheading"?: string;
+    }
+    /**
+     * Casilla de verificación sobre un <input type="checkbox"> nativo: funciona en
+     * formularios, con teclado (Espacio) y con lectores de pantalla.
+     * Admite estado indeterminado para "seleccionar todo".
+     */
+    interface SamiCheckbox {
+        /**
+          * Marcada.
+         */
+        "checked"?: boolean;
+        /**
+          * Deshabilitada.
+         */
+        "disabled"?: boolean;
+        /**
+          * Mensaje de error; activa aria-invalid.
+         */
+        "error"?: string;
+        /**
+          * Oculta el texto visualmente (sigue siendo el nombre accesible), p. ej. en tablas.
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Texto secundario bajo la etiqueta.
+         */
+        "hint"?: string;
+        /**
+          * Estado mixto (algunos hijos marcados). Se limpia al hacer clic.
+         */
+        "indeterminate"?: boolean;
+        /**
+          * Texto de la casilla.
+         */
+        "label"?: string;
+        /**
+          * name del input (formularios).
+         */
+        "name"?: string;
+        /**
+          * Se emite al cambiar; el detalle es el nuevo estado.
+         */
+        "onSamiChange"?: (event: SamiCheckboxCustomEvent<boolean>) => void;
+        /**
+          * Obligatoria.
+         */
+        "required"?: boolean;
+        /**
+          * value enviado con el formulario cuando está marcada.
+         */
+        "value"?: string;
+    }
+    /**
+     * Chips de filtro que se activan y desactivan (botones con aria-pressed).
+     * Con `multiple` se combinan; sin él, uno a la vez (y se puede desmarcar).
+     * Para valores que escribe el usuario (correos, etiquetas) usa sami-chips-input.
+     */
+    interface SamiChipGroup {
+        /**
+          * Nombre accesible del grupo.
+         */
+        "label"?: string;
+        /**
+          * Permite varias activas.
+         */
+        "multiple"?: boolean;
+        /**
+          * Se emite al cambiar: string, o string[] con `multiple`.
+         */
+        "onSamiChange"?: (event: SamiChipGroupCustomEvent<string | string[]>) => void;
+        /**
+          * Opciones: array o JSON `[{ "value": "a", "label": "A", "count": 12 }]`.
+         */
+        "options"?: string | Array<ChipOption | string>;
+        /**
+          * Muestra el nombre como título visible.
+         */
+        "showLabel"?: boolean;
+        /**
+          * Tamaño.
+         */
+        "size"?: 'sm' | 'md';
+        /**
+          * Valor: string, o array/JSON con `multiple`.
+         */
+        "value"?: string | string[];
+    }
+    /**
+     * Lista de destinatarios como chips. Enter o coma añaden, Retroceso en vacío
+     * quita el último, pegar "a@x.com, b@y.com" añade varios. Valida correos
+     * y explica el error junto al campo.
+     */
+    interface SamiChipsInput {
+        /**
+          * Error externo (p. ej. "Añade al menos una persona").
+         */
+        "error"?: string;
+        /**
+          * Ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Máximo de elementos.
+         */
+        "max"?: number;
+        /**
+          * Se emite con la lista completa al cambiar.
+         */
+        "onSamiChange"?: (event: SamiChipsInputCustomEvent<string[]>) => void;
+        /**
+          * Placeholder.
+         */
+        "placeholder"?: string;
+        /**
+          * Valida cada entrada como correo.
+         */
+        "type"?: 'email' | 'text';
+        /**
+          * Valores (array o JSON).
+         */
+        "value"?: string | string[];
+    }
+    /**
+     * Selector de color: muestras predefinidas (grupo de radios), un color
+     * personalizado con el selector del sistema y un campo hexadecimal.
+     * El valor siempre es `#rrggbb` en minúsculas.
+     */
+    interface SamiColorPicker {
+        /**
+          * Permite un color fuera de la paleta (selector del sistema).
+         */
+        "allowCustom"?: boolean;
+        /**
+          * Deshabilitado.
+         */
+        "disabled"?: boolean;
+        /**
+          * Oculta la etiqueta visible.
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta.
+         */
+        "label"?: string;
+        /**
+          * Nombre para formularios.
+         */
+        "name"?: string;
+        /**
+          * Se emite al cambiar; detalle `#rrggbb`.
+         */
+        "onSamiChange"?: (event: SamiColorPickerCustomEvent<string>) => void;
+        /**
+          * Muestra el campo con el código hexadecimal.
+         */
+        "showInput"?: boolean;
+        /**
+          * Muestras: array o JSON de códigos o `{ value, label }`.
+         */
+        "swatches"?: string | Array<ColorSwatch | string>;
+        /**
+          * Color elegido (`#rrggbb`).
+         */
+        "value"?: string;
+    }
+    /**
+     * Select con búsqueda (patrón combobox ARIA 1.2): se escribe para filtrar,
+     * flechas para recorrer, Enter para elegir y Esc para cerrar. Con `multiple`
+     * las elecciones se muestran como chips y Retroceso quita la última.
+     * Úsalo cuando la lista pasa de ~10 opciones o se elige más de una; para
+     * listas cortas un sami-select nativo es más rápido en móvil.
+     */
+    interface SamiCombobox {
+        /**
+          * Muestra un botón para vaciar la selección.
+         */
+        "clearable"?: boolean;
+        /**
+          * Deshabilitado.
+         */
+        "disabled"?: boolean;
+        /**
+          * Mensaje de error; activa aria-invalid.
+         */
+        "error"?: string;
+        /**
+          * Oculta la etiqueta visualmente (sigue siendo el nombre accesible).
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Texto de ayuda.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Límite de elecciones con `multiple` (0 = sin límite).
+         */
+        "max"?: number;
+        /**
+          * Permite elegir varias opciones.
+         */
+        "multiple"?: boolean;
+        /**
+          * name para formularios: se envía un input oculto por valor.
+         */
+        "name"?: string;
+        /**
+          * Se emite al cambiar la selección: string, o string[] con `multiple`.
+         */
+        "onSamiChange"?: (event: SamiComboboxCustomEvent<string | string[]>) => void;
+        /**
+          * Opciones: array o JSON. Acepta strings o `{ value, label, hint, group, disabled }`.
+         */
+        "options"?: string | Array<ComboboxOption | string>;
+        /**
+          * Texto cuando no hay nada elegido.
+         */
+        "placeholder"?: string;
+        /**
+          * Obligatorio.
+         */
+        "required"?: boolean;
+        /**
+          * Tamaño.
+         */
+        "size"?: 'sm' | 'md';
+        /**
+          * Valor: string, o array/JSON de strings con `multiple`.
+         */
+        "value"?: string | string[];
+    }
+    /**
+     * Paleta de comandos / buscador global (⌘K o Ctrl K, o el buscador de <sami-topbar>).
+     * Patrón combobox + listbox: ↑↓ mueven, Enter abre, Esc limpia y luego cierra.
+     */
+    interface SamiCommandPalette {
+        /**
+          * Atajo global ⌘K / Ctrl K.
+         */
+        "hotkey"?: boolean;
+        /**
+          * Elementos buscables (array o JSON).
+         */
+        "items"?: string | CommandItem[];
+        /**
+          * Se emite al elegir un elemento (si no tiene href, gestiona tú la acción).
+         */
+        "onSamiSelect"?: (event: SamiCommandPaletteCustomEvent<CommandItem>) => void;
+        /**
+          * Placeholder del campo.
+         */
+        "placeholder"?: string;
+    }
+    /**
+     * Copia texto al portapapeles y lo confirma (icono ✓ y aviso para lectores
+     * de pantalla). El texto sale de `text` o de otro elemento con `target`
+     * (su value si es un campo; si no, su texto visible).
+     * Funciona sin la Clipboard API (http, navegadores antiguos) con execCommand.
+     */
+    interface SamiCopyButton {
+        /**
+          * Texto tras copiar.
+         */
+        "copiedLabel"?: string;
+        /**
+          * Milisegundos que dura la confirmación.
+         */
+        "feedbackDuration"?: number;
+        /**
+          * Solo icono.
+         */
+        "iconOnly"?: boolean;
+        /**
+          * Texto del botón (y nombre accesible con `iconOnly`).
+         */
+        "label"?: string;
+        /**
+          * Se emite tras copiar; detalle: el texto copiado.
+         */
+        "onSamiCopy"?: (event: SamiCopyButtonCustomEvent<string>) => void;
+        /**
+          * Tamaño.
+         */
+        "size"?: ButtonSize1;
+        /**
+          * Selector CSS (p. ej. `#api-key`) del elemento cuyo contenido se copia.
+         */
+        "target"?: string;
+        /**
+          * Texto a copiar.
+         */
         "text"?: string;
+        /**
+          * Variante del botón.
+         */
+        "variant"?: ButtonVariant1;
+    }
+    /**
+     * Tabla de datos: búsqueda, orden por columna (aria-sort), paginación,
+     * esqueleto de carga, estado vacío que enseña y filas clicables opcionales.
+     * Cifras con tabular-nums y alineadas a la derecha.
+     */
+    interface SamiDataTable {
+        /**
+          * Bordes entre todas las celdas.
+         */
+        "bordered"?: boolean;
+        /**
+          * Título accesible (caption).
+         */
+        "caption"?: string;
+        /**
+          * Columnas (array o JSON).
+         */
+        "columns"?: string | DataTableColumn[];
+        /**
+          * Moneda de las columnas currency.
+         */
+        "currency"?: string;
+        /**
+          * Densidad.
+         */
+        "density"?: 'comfortable' | 'compact';
+        /**
+          * Descripción del estado vacío.
+         */
+        "emptyDescription"?: string;
+        /**
+          * Titular del estado vacío sin búsqueda.
+         */
+        "emptyHeading"?: string;
+        /**
+          * Estado de carga (esqueleto).
+         */
+        "loading"?: boolean;
+        /**
+          * Se cambió el ancho de una columna.
+         */
+        "onSamiColumnResize"?: (event: SamiDataTableCustomEvent<{ key: string; width: number }>) => void;
+        /**
+          * Clic o Enter sobre una fila.
+         */
+        "onSamiRowClick"?: (event: SamiDataTableCustomEvent<DataTableRow>) => void;
+        /**
+          * Cambio de selección (con `selectable`); detalle: claves seleccionadas.
+         */
+        "onSamiSelectionChange"?: (event: SamiDataTableCustomEvent<Array<string | number>>) => void;
+        /**
+          * Cambio de orden.
+         */
+        "onSamiSort"?: (event: SamiDataTableCustomEvent<{ key: string; direction: 'asc' | 'desc' }>) => void;
+        /**
+          * Filas por página (0 = sin paginar).
+         */
+        "pageSize"?: number;
+        /**
+          * Permite cambiar el ancho de las columnas arrastrando el borde de la cabecera (o con ← → desde su asa). Doble clic restablece.
+         */
+        "resizable"?: boolean;
+        /**
+          * Filas clicables: emiten samiRowClick y son accesibles con teclado.
+         */
+        "rowClickable"?: boolean;
+        /**
+          * Clave única de fila.
+         */
+        "rowKey"?: string;
+        /**
+          * Filas (array o JSON).
+         */
+        "rows"?: string | DataTableRow[];
+        /**
+          * Placeholder del buscador.
+         */
+        "searchPlaceholder"?: string;
+        /**
+          * Muestra el buscador.
+         */
+        "searchable"?: boolean;
+        /**
+          * Casillas para seleccionar filas (acciones en lote). Usa `rowKey` como identificador.
+         */
+        "selectable"?: boolean;
+        /**
+          * Claves de las filas seleccionadas: array o JSON.
+         */
+        "selected"?: string | Array<string | number>;
+        /**
+          * Filas alternas sombreadas (tablas largas de muchas columnas).
+         */
+        "striped"?: boolean;
+    }
+    /**
+     * Campo de fecha con calendario desplegable. Una fecha (`2025-03-14`) o un
+     * rango con `range` (`2025-03-01/2025-03-31`); el valor siempre va en ISO.
+     * Teclado en el calendario: flechas día/semana, Re Pág/Av Pág mes,
+     * Mayús + Re Pág/Av Pág año, Inicio/Fin semana, Enter elige, Esc cierra.
+     * Para la hora usa un sami-text-field type="time": el selector nativo ya es accesible.
+     */
+    interface SamiDatePicker {
+        /**
+          * Deshabilitado.
+         */
+        "disabled"?: boolean;
+        /**
+          * Mensaje de error.
+         */
+        "error"?: string;
+        /**
+          * Primer día de la semana: 1 = lunes (por defecto), 0 = domingo.
+         */
+        "firstDayOfWeek"?: number;
+        /**
+          * Oculta la etiqueta visualmente.
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Texto de ayuda.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Fecha máxima elegible (ISO).
+         */
+        "max"?: string;
+        /**
+          * Fecha mínima elegible (ISO).
+         */
+        "min"?: string;
+        /**
+          * name para formularios (input oculto con el valor ISO).
+         */
+        "name"?: string;
+        /**
+          * Se emite al elegir; el detalle es el valor ISO (o `inicio/fin`).
+         */
+        "onSamiChange"?: (event: SamiDatePickerCustomEvent<string>) => void;
+        /**
+          * Texto cuando no hay fecha.
+         */
+        "placeholder"?: string;
+        /**
+          * Elegir un rango de dos fechas.
+         */
+        "range"?: boolean;
+        /**
+          * Obligatorio.
+         */
+        "required"?: boolean;
+        /**
+          * Tamaño.
+         */
+        "size"?: 'sm' | 'md';
+        /**
+          * Fecha ISO (`YYYY-MM-DD`) o rango `inicio/fin` con `range`.
+         */
+        "value"?: string;
+    }
+    /**
+     * Panel lateral modal (offcanvas) para detalles, filtros o formularios largos
+     * sin salir de la página. Atrapa el foco, se cierra con Esc o con clic en el
+     * fondo y devuelve el foco al elemento que lo abrió.
+     * En móvil ocupa todo el ancho.
+     */
+    interface SamiDrawer {
+        /**
+          * Texto bajo el título.
+         */
+        "description"?: string;
+        /**
+          * Título del panel.
+         */
+        "heading"?: string;
+        /**
+          * Se emite al cerrar.
+         */
+        "onSamiClose"?: (event: SamiDrawerCustomEvent<void>) => void;
+        /**
+          * Se emite al abrir.
+         */
+        "onSamiOpen"?: (event: SamiDrawerCustomEvent<void>) => void;
+        /**
+          * Abierto.
+         */
+        "open"?: boolean;
+        /**
+          * No se cierra con clic en el fondo (sí con Esc y con el botón cerrar).
+         */
+        "persistent"?: boolean;
+        /**
+          * Lado desde el que entra. top/bottom: hoja horizontal (filtros rápidos, acciones en móvil).
+         */
+        "side"?: 'right' | 'left' | 'top' | 'bottom';
+        /**
+          * Ancho.
+         */
+        "size"?: 'sm' | 'md' | 'lg';
+    }
+    interface SamiDropdown {
+        /**
+          * Muestra un borde decorativo sobre el desplegable.
+         */
+        "border"?: boolean;
+        /**
+          * Grupos de la lista, como array o JSON.
+         */
+        "data"?: string | Array<IListGroup>;
+        /**
+          * Desplazamiento derecho del contenido (valor CSS de `right`).
+         */
+        "right"?: string;
+        /**
+          * Texto del encabezado (reservado; no se renderiza actualmente).
+         */
+        "text"?: string;
+        /**
+          * Ancho del desplegable (reservado; no se renderiza actualmente).
+         */
         "width"?: string;
+    }
+    /**
+     * Estado vacío que enseña la interfaz: dice qué pasó y cuál es el siguiente paso.
+     */
+    interface SamiEmptyState {
+        /**
+          * Explicación y siguiente paso.
+         */
+        "description"?: string;
+        /**
+          * Titular corto.
+         */
+        "heading"?: string;
+        /**
+          * Icono.
+         */
+        "icon"?: string;
+        /**
+          * compact: dentro de tablas, gráficos y paneles pequeños.
+         */
+        "size"?: 'md' | 'compact';
+    }
+    /**
+     * Subida de archivos con zona para arrastrar y soltar y un botón para elegir
+     * desde el equipo (la vía principal en táctil y con teclado).
+     * Valida tipo, tamaño y número de archivos con mensajes que dicen qué falló.
+     * Los archivos se leen con getFiles() o con el evento samiChange; el componente
+     * no los envía a ningún servidor.
+     */
+    interface SamiFileUpload {
+        /**
+          * Tipos aceptados, como el atributo accept: ".pdf,.csv,image/*".
+         */
+        "accept"?: string;
+        /**
+          * Deshabilitado.
+         */
+        "disabled"?: boolean;
+        /**
+          * Error externo (p. ej. del servidor).
+         */
+        "error"?: string;
+        /**
+          * Texto de ayuda (p. ej. "PDF o CSV, hasta 10 MB").
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Número máximo de archivos (con `multiple`).
+         */
+        "maxFiles"?: number;
+        /**
+          * Tamaño máximo por archivo, en MB.
+         */
+        "maxSizeMb"?: number;
+        /**
+          * Permite varios archivos.
+         */
+        "multiple"?: boolean;
+        /**
+          * name del input (formularios).
+         */
+        "name"?: string;
+        /**
+          * Se emite al cambiar la lista; el detalle son los archivos aceptados.
+         */
+        "onSamiChange"?: (event: SamiFileUploadCustomEvent<File[]>) => void;
     }
     interface SamiFooter {
     }
     interface SamiForm {
     }
     interface SamiGrid {
+        /**
+          * Alineación de los elementos (`center`).
+         */
         "align"?: string;
+        /**
+          * Padding del contenedor (valor CSS).
+         */
         "padding"?: string;
+        /**
+          * Disposición: `card` o `slider`.
+         */
         "type"?: string;
     }
     interface SamiHeader {
+        /**
+          * Alineación vertical de los elementos (align-items).
+         */
         "align"?: string;
+        /**
+          * Aplica el estilo de escritorio.
+         */
         "desktop"?: boolean;
+        /**
+          * Valor de display (`flex`, `block`…).
+         */
         "display"?: string;
+        /**
+          * Posición CSS: `fixed`, `absolute`, `relative` o `sticky`.
+         */
         "position"?: string;
     }
     interface SamiHeaderMobile {
+        /**
+          * Posición CSS: `fixed`, `absolute`, `relative` o `sticky`.
+         */
         "position"?: string;
     }
     interface SamiHyperlink {
+        /**
+          * Color de fondo (nombre del enum de colores de SAMI).
+         */
         "background"?: string;
+        /**
+          * Estilo de borde (`solid`, `dashed`…).
+         */
         "borderStyle"?: string;
+        /**
+          * Grosor de borde en px (número).
+         */
         "borderWidth"?: string;
+        /**
+          * Color del texto (nombre del enum de colores de SAMI).
+         */
         "color"?: string;
+        /**
+          * Decoración del texto (`none`, `underline`…).
+         */
         "decoration"?: string;
+        /**
+          * Variante: `back` u `outline-danger`.
+         */
         "hyperlinkType"?: string;
+        /**
+          * Solo se muestra en escritorio.
+         */
         "onlyDesktop"?: boolean;
+        /**
+          * Posición CSS del enlace.
+         */
         "position"?: string;
     }
+    /**
+     * Icono de interfaz.
+     * - Con `name`: dibuja un SVG del registro (un solo set de línea, ver utils/icons.ts).
+     * - Sin `name`: modo legacy, renderiza <i class="..."> para fuentes de iconos.
+     */
     interface SamiIcon {
+        /**
+          * Relleno con color actual (p. ej. estrella activa).
+         */
+        "filled"?: boolean;
+        /**
+          * Texto alternativo. Si se omite, el icono es decorativo (aria-hidden).
+         */
+        "label"?: string;
+        /**
+          * Nombre del icono del registro (p. ej. "search", "bell", "chevron-down").
+         */
+        "name"?: string;
+        /**
+          * Tamaño en px.
+         */
+        "size"?: number;
+        /**
+          * Grosor de trazo.
+         */
+        "strokeWidth"?: number;
     }
     interface SamiImg {
+        /**
+          * Texto alternativo. Déjalo vacío solo si la imagen es decorativa.
+         */
         "alt"?: string;
+        /**
+          * Valor de display.
+         */
         "display"?: string;
+        /**
+          * Inversión de color (0–10, según el enum de SAMI).
+         */
         "filterInvert"?: string;
+        /**
+          * Alto (atributo height).
+         */
         "height"?: string;
+        /**
+          * Margen (`auto`…).
+         */
         "margin"?: string;
+        /**
+          * Ajuste de la imagen: `cover` o `contain`.
+         */
         "objectFit"?: string;
+        /**
+          * Opacidad (0–10, según el enum de SAMI).
+         */
         "opacity"?: string;
+        /**
+          * URL de la imagen.
+         */
         "src"?: string;
+        /**
+          * Ancho (atributo width).
+         */
         "width"?: string;
     }
     interface SamiInput {
+        /**
+          * Alineación del texto (`left`, `center`, `right`).
+         */
         "align"?: string;
+        /**
+          * Variante visual: `inline`, `subscribe` o `doc-search`.
+         */
         "inputType"?: string;
+        /**
+          * Tipo nativo del input (también se lee del atributo `type`).
+         */
         "type"?: string;
     }
+    /**
+     * Tablero kanban: columnas con recuento y total, tarjetas que se arrastran
+     * entre columnas (ratón o táctil) y movimiento con teclado desde el asa de
+     * cada tarjeta: Espacio levanta, ↑/↓ cambian el orden, ←/→ cambian de
+     * columna, Espacio suelta y Esc cancela.
+     */
+    interface SamiKanban {
+        /**
+          * Muestra en cada columna el botón «Añadir tarjeta» (emite samiAddCard).
+         */
+        "addable"?: boolean;
+        /**
+          * Tarjetas: array o JSON `[{ "id": "1", "column": "nuevo", "title": "…" }]`.
+         */
+        "cards"?: string | KanbanCard[];
+        /**
+          * Columnas: array o JSON `[{ "id": "nuevo", "title": "Nuevo" }]`.
+         */
+        "columns"?: string | KanbanColumn[];
+        /**
+          * Moneda para valueFormat="currency".
+         */
+        "currency"?: string;
+        /**
+          * Nombre accesible del tablero.
+         */
+        "label"?: string;
+        /**
+          * Clic en «Añadir tarjeta»; detalle: id de la columna.
+         */
+        "onSamiAddCard"?: (event: SamiKanbanCustomEvent<string>) => void;
+        /**
+          * Clic o Enter en una tarjeta; detalle: la tarjeta.
+         */
+        "onSamiCardClick"?: (event: SamiKanbanCustomEvent<KanbanCard>) => void;
+        /**
+          * Se emite al mover una tarjeta.
+         */
+        "onSamiCardMove"?: (event: SamiKanbanCustomEvent<KanbanMove>) => void;
+        /**
+          * Formato de `value` en tarjetas y totales.
+         */
+        "valueFormat"?: ValueFormat;
+    }
+    /**
+     * Atajo de teclado. Con `shortcut="mod+k"` muestra ⌘K en Mac y Ctrl K en el resto.
+     */
+    interface SamiKbd {
+        /**
+          * Atajo con modificadores: "mod+k", "shift+enter"… `mod` = ⌘ en Mac, Ctrl en el resto.
+         */
+        "shortcut"?: string;
+    }
+    /**
+     * Galería de miniaturas que abre un visor a pantalla completa: flechas ←/→
+     * (o deslizar en táctil) para pasar, Esc para cerrar. El foco queda atrapado
+     * dentro y vuelve a la miniatura al cerrar.
+     */
+    interface SamiLightbox {
+        /**
+          * Columnas de la galería de miniaturas (0 = automático por ancho).
+         */
+        "columns"?: number;
+        /**
+          * Imágenes: array o JSON `[{ "src": "…", "alt": "…", "caption": "…" }]`.
+         */
+        "images"?: string | LightboxImage[];
+        /**
+          * Nombre accesible de la galería.
+         */
+        "label"?: string;
+        /**
+          * Se emite al cambiar de imagen o abrir; detalle: índice.
+         */
+        "onSamiChange"?: (event: SamiLightboxCustomEvent<number>) => void;
+        /**
+          * Se emite al cerrar.
+         */
+        "onSamiClose"?: (event: SamiLightboxCustomEvent<void>) => void;
+        /**
+          * Proporción de las miniaturas.
+         */
+        "ratio"?: 'square' | 'landscape' | 'portrait';
+        /**
+          * Oculta la galería y usa solo el visor (ábrelo con `show(index)`).
+         */
+        "viewerOnly"?: boolean;
+    }
     interface SamiList {
+        /**
+          * Inversión de color (0–10, según el enum de SAMI).
+         */
         "filterInvert"?: string;
+        /**
+          * Estilo de viñeta (`none`, `disc`…).
+         */
         "listStyle"?: string;
+        /**
+          * Opacidad (0–10, según el enum de SAMI).
+         */
         "opacity"?: string;
+        /**
+          * `unorder` (ul) u `order` (ol).
+         */
         "type"?: string;
     }
     interface SamiListItem {
+        /**
+          * Tipo de lista a la que pertenece (`unorder` u `order`).
+         */
         "type"?: string;
     }
     interface SamiLoader {
+        /**
+          * Variante del loader: añade la clase `sami-loader___{type}`.
+         */
         "type"?: string;
     }
     interface SamiMain {
+        /**
+          * Ancho del contenedor (valor CSS).
+         */
         "width"?: string;
+        /**
+          * Corte de palabras (`break-all`, `break-word`…).
+         */
         "wordBreak"?: string;
     }
-    interface SamiParagraph {
-        "align"?: string;
-        "color"?: string;
-        "decoration"?: string;
+    /**
+     * Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.
+     * Variante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y slot "start".
+     */
+    interface SamiMenuItem {
+        /**
+          * Segunda línea (notificaciones).
+         */
+        "description"?: string;
+        /**
+          * Deshabilitado (sigue siendo legible y anunciado).
+         */
+        "disabled"?: boolean;
+        /**
+          * Texto secundario a la derecha (atajo, contador).
+         */
+        "hint"?: string;
+        /**
+          * Convierte el ítem en enlace.
+         */
+        "href"?: string;
+        /**
+          * Icono inicial.
+         */
+        "icon"?: string;
+        /**
+          * Metadato bajo la descripción (p. ej. "hace 12 minutos").
+         */
+        "meta"?: string;
+        /**
+          * Se emite al activar el ítem.
+         */
+        "onSamiSelect"?: (event: SamiMenuItemCustomEvent<{ value?: string }>) => void;
+        /**
+          * Destino del enlace.
+         */
+        "target"?: string;
+        /**
+          * danger para acciones destructivas.
+         */
+        "tone"?: 'default' | 'danger';
+        /**
+          * Marca de no leído (punto + texto accesible).
+         */
+        "unread"?: boolean;
+        /**
+          * Valor que viaja en samiSelect.
+         */
+        "value"?: string;
+    }
+    /**
+     * Diálogo modal sobre <dialog> nativo: foco atrapado, Esc, capa superior y
+     * devolución del foco al cerrar. Úsalo solo cuando la tarea necesite foco
+     * protegido (crear, programar, compartir); lo demás va en línea.
+     */
+    interface SamiModal {
+        /**
+          * Descripción bajo el título.
+         */
+        "description"?: string;
+        /**
+          * Título del diálogo (nombre accesible).
+         */
         "heading"?: string;
+        /**
+          * Se emite al cerrar (Esc, fondo, botón X o close()).
+         */
+        "onSamiClose"?: (event: SamiModalCustomEvent<void>) => void;
+        /**
+          * Se emite al abrir.
+         */
+        "onSamiOpen"?: (event: SamiModalCustomEvent<void>) => void;
+        /**
+          * Abierto/cerrado.
+         */
+        "open"?: boolean;
+        /**
+          * Si true, el clic en el fondo no cierra (formularios largos con cambios).
+         */
+        "persistent"?: boolean;
+        /**
+          * Ancho: sm 420px, md 560px, lg 760px.
+         */
+        "size"?: 'sm' | 'md' | 'lg' | 'xl' | 'fullscreen';
+    }
+    /**
+     * Navegación lateral agrupada: secciones, ítems con icono y contador,
+     * subgrupos plegables (aria-expanded) y filtro "Ir a una página".
+     * El grupo que contiene el ítem activo se abre solo; aria-current="page" en el activo.
+     * Pensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*).
+     */
+    interface SamiNav {
+        /**
+          * Grupos de navegación (array o JSON).
+         */
+        "data"?: string | NavGroup[];
+        /**
+          * Muestra el filtro de páginas.
+         */
+        "filterable"?: boolean;
+        /**
+          * Nombre accesible del <nav>.
+         */
+        "label"?: string;
+        /**
+          * Se emite al activar un ítem (útil en SPA: haz preventDefault y navega).
+         */
+        "onSamiNavigate"?: (event: SamiNavCustomEvent<{ item: NavItem; originalEvent: MouseEvent }>) => void;
+    }
+    /**
+     * Código de verificación (OTP) en casillas: avanza solo al escribir, Retroceso
+     * vuelve atrás, flechas se mueven y pegar el código completo lo reparte.
+     * Usa autocomplete="one-time-code" para que el móvil sugiera el SMS.
+     */
+    interface SamiOtpInput {
+        /**
+          * Deshabilitado.
+         */
+        "disabled"?: boolean;
+        /**
+          * Mensaje de error.
+         */
+        "error"?: string;
+        /**
+          * Texto de ayuda.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta del grupo.
+         */
+        "label"?: string;
+        /**
+          * Número de casillas.
+         */
+        "length"?: number;
+        /**
+          * Oculta los caracteres (como una contraseña).
+         */
+        "mask"?: boolean;
+        /**
+          * name para formularios (input oculto con el código completo).
+         */
+        "name"?: string;
+        /**
+          * Se emite cuando están todas las casillas; detalle: el código.
+         */
+        "onSamiComplete"?: (event: SamiOtpInputCustomEvent<string>) => void;
+        /**
+          * Cada cambio; detalle: el valor parcial.
+         */
+        "onSamiInput"?: (event: SamiOtpInputCustomEvent<string>) => void;
+        /**
+          * Solo dígitos (teclado numérico en móvil) o alfanumérico.
+         */
+        "type"?: 'numeric' | 'alphanumeric';
+        /**
+          * Valor actual.
+         */
+        "value"?: string;
+    }
+    /**
+     * Encabezado de página: título (h1), descripción y acciones a la derecha.
+     */
+    interface SamiPageHeader {
+        /**
+          * Descripción (máx. ~65 caracteres por línea).
+         */
+        "description"?: string;
+        /**
+          * Título de la página.
+         */
+        "heading"?: string;
+    }
+    /**
+     * Paginación con rango legible ("Mostrando 1–8 de 42"), anterior/siguiente
+     * y páginas con elipsis. aria-current marca la página actual.
+     */
+    interface SamiPagination {
+        /**
+          * Se emite con la nueva página.
+         */
+        "onSamiPageChange"?: (event: SamiPaginationCustomEvent<number>) => void;
+        /**
+          * Página actual (1-based).
+         */
+        "page"?: number;
+        /**
+          * Elementos por página.
+         */
+        "pageSize"?: number;
+        /**
+          * Muestra el texto del rango.
+         */
+        "showRange"?: boolean;
+        /**
+          * Total de elementos.
+         */
+        "total"?: number;
+    }
+    interface SamiParagraph {
+        /**
+          * Alineación del texto.
+         */
+        "align"?: string;
+        /**
+          * Color del texto (nombre del enum de colores de SAMI).
+         */
+        "color"?: string;
+        /**
+          * Decoración del texto (`none`, `underline`…).
+         */
+        "decoration"?: string;
+        /**
+          * Aplica el estilo de encabezado `sami-{heading}` (p. ej. `h1`).
+         */
+        "heading"?: string;
+        /**
+          * Transformación del texto (`uppercase`…).
+         */
         "transform"?: string;
+        /**
+          * Variante: `title` o `subtitle`.
+         */
         "type"?: string;
+        /**
+          * Peso de la fuente (`bold`, `600`…).
+         */
         "weigth"?: string;
+    }
+    /**
+     * Menú desplegable o panel flotante anclado a un disparador.
+     * - Escapa de contenedores con overflow (position: fixed, se recoloca al hacer scroll).
+     * - Se abre hacia arriba si no cabe abajo; transform-origin en el disparador.
+     * - Teclado: Enter/Espacio/↓ abre, ↑↓ Home End recorren, Esc cierra y devuelve el foco, Tab cierra.
+     * - Clic fuera cierra. Seleccionar un <sami-menu-item> cierra (close-on-select).
+     */
+    interface SamiPopover {
+        /**
+          * Selector de un ancestro al que alinear el panel en vez del disparador (p. ej. `sami-button-group` en un botón dividido). El panel mide al menos lo que él.
+         */
+        "anchor"?: string;
+        /**
+          * Cierra al elegir un ítem.
+         */
+        "closeOnSelect"?: boolean;
+        /**
+          * menu: lista de acciones (role=menu). dialog: panel con contenido libre (notificaciones).
+         */
+        "kind"?: 'menu' | 'dialog';
+        /**
+          * Nombre accesible del panel.
+         */
+        "label"?: string;
+        /**
+          * Se cerró el panel.
+         */
+        "onSamiClose"?: (event: SamiPopoverCustomEvent<void>) => void;
+        /**
+          * Se abrió el panel.
+         */
+        "onSamiOpen"?: (event: SamiPopoverCustomEvent<void>) => void;
+        /**
+          * Abierto/cerrado.
+         */
+        "open"?: boolean;
+        /**
+          * Alineación respecto al disparador.
+         */
+        "placement"?: 'bottom-start' | 'bottom-end';
+        /**
+          * Ancho del panel (CSS).
+         */
+        "width"?: string;
+    }
+    /**
+     * Medidor: el relleno lleva la severidad y la pista es un paso más claro
+     * de la misma rampa, así el estado se lee en toda la barra.
+     */
+    interface SamiProgress {
+        /**
+          * Rayas en movimiento (implica `striped`; se detiene con «reducir movimiento»).
+         */
+        "animated"?: boolean;
+        /**
+          * Progreso sin valor conocido (carga en curso).
+         */
+        "indeterminate"?: boolean;
+        /**
+          * Etiqueta visible (y nombre accesible).
+         */
+        "label"?: string;
+        /**
+          * Valor máximo.
+         */
+        "max"?: number;
+        /**
+          * Varios tramos en la misma barra (p. ej. almacenamiento por tipo): array o JSON `[{ "label": "Fotos", "value": 30 }]`. Colores de serie en orden; muestra leyenda.
+         */
+        "segments"?: string | Array<{ label: string; value: number }>;
+        /**
+          * Muestra el porcentaje a la derecha de la etiqueta.
+         */
+        "showValue"?: boolean;
+        /**
+          * Grosor de la barra.
+         */
+        "size"?: 'sm' | 'md' | 'lg';
+        /**
+          * Relleno con rayas diagonales.
+         */
+        "striped"?: boolean;
+        /**
+          * Tono. `auto` pasa a warning ≥ 80 % y a danger ≥ 95 %.
+         */
+        "tone"?: 'accent' | 'success' | 'warning' | 'danger' | 'auto';
+        /**
+          * Valor actual.
+         */
+        "value"?: number;
+        /**
+          * Texto alternativo del valor (p. ej. "6.800 de 10.000 créditos").
+         */
+        "valueText"?: string;
+    }
+    /**
+     * Grupo de opciones excluyentes sobre radios nativos dentro de un <fieldset>:
+     * flechas para moverse, envío con el formulario y anuncio correcto del grupo.
+     * Para 2–4 opciones cortas en una barra de filtros, usa sami-segmented.
+     */
+    interface SamiRadioGroup {
+        /**
+          * Deshabilita todo el grupo.
+         */
+        "disabled"?: boolean;
+        /**
+          * Mensaje de error; activa aria-invalid.
+         */
+        "error"?: string;
+        /**
+          * Oculta el título visualmente (sigue siendo el nombre accesible).
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Texto de ayuda bajo el grupo.
+         */
+        "hint"?: string;
+        /**
+          * Título del grupo (legend).
+         */
+        "label"?: string;
+        /**
+          * name compartido por los radios (formularios). Se genera si no se indica.
+         */
+        "name"?: string;
+        /**
+          * Se emite al elegir una opción; el detalle es su value.
+         */
+        "onSamiChange"?: (event: SamiRadioGroupCustomEvent<string>) => void;
+        /**
+          * Opciones: array o JSON `[{ "value": "a", "label": "A", "hint": "…" }]`.
+         */
+        "options"?: string | RadioOption[];
+        /**
+          * Disposición.
+         */
+        "orientation"?: 'vertical' | 'horizontal';
+        /**
+          * Obligatorio.
+         */
+        "required"?: boolean;
+        /**
+          * Valor seleccionado.
+         */
+        "value"?: string;
+    }
+    /**
+     * Deslizador sobre <input type="range"> nativo (teclado, táctil y lectores de
+     * pantalla sin trabajo extra). Con `dual` elige un intervalo con dos tiradores.
+     * Úsalo para valores aproximados (presupuesto, umbral); si el número exacto
+     * importa, acompáñalo de un campo numérico.
+     */
+    interface SamiRange {
+        /**
+          * Moneda para valueFormat="currency".
+         */
+        "currency"?: string;
+        /**
+          * Deshabilitado.
+         */
+        "disabled"?: boolean;
+        /**
+          * Dos tiradores para elegir un intervalo.
+         */
+        "dual"?: boolean;
+        /**
+          * Oculta la etiqueta visualmente.
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Texto de ayuda.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Máximo.
+         */
+        "max"?: number;
+        /**
+          * Mínimo.
+         */
+        "min"?: number;
+        /**
+          * name para formularios (con `dual` se envían `name` dos veces).
+         */
+        "name"?: string;
+        /**
+          * Al soltar; detalle: número o [desde, hasta].
+         */
+        "onSamiChange"?: (event: SamiRangeCustomEvent<number | number[]>) => void;
+        /**
+          * Mientras se arrastra; detalle: número o [desde, hasta].
+         */
+        "onSamiInput"?: (event: SamiRangeCustomEvent<number | number[]>) => void;
+        /**
+          * Muestra el mínimo y el máximo bajo la pista.
+         */
+        "showLimits"?: boolean;
+        /**
+          * Muestra el valor actual junto a la etiqueta.
+         */
+        "showValue"?: boolean;
+        /**
+          * Paso.
+         */
+        "step"?: number;
+        /**
+          * Sufijo tras el valor (p. ej. " GB").
+         */
+        "suffix"?: string;
+        /**
+          * Valor: número, o `[desde, hasta]` (array o JSON) con `dual`.
+         */
+        "value"?: number | string | number[];
+        /**
+          * Formato del valor mostrado.
+         */
+        "valueFormat"?: ValueFormat;
+    }
+    /**
+     * Valoración con estrellas.
+     * - Editable: grupo de radios nativos (flechas para cambiar, como cualquier
+     *   radio). Pulsar la estrella elegida, o Supr/Retroceso, la quita (`clearable`).
+     * - `readonly`: imagen con texto alternativo («4,5 de 5») y medias estrellas.
+     */
+    interface SamiRating {
+        /**
+          * Texto tras el número en `readonly` (p. ej. «(128 reseñas)»).
+         */
+        "caption"?: string;
+        /**
+          * Permite quitar la valoración.
+         */
+        "clearable"?: boolean;
+        /**
+          * Deshabilitado.
+         */
+        "disabled"?: boolean;
+        /**
+          * Oculta la etiqueta visible.
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta (pregunta o criterio).
+         */
+        "label"?: string;
+        /**
+          * Número de estrellas.
+         */
+        "max"?: number;
+        /**
+          * Nombre para formularios.
+         */
+        "name"?: string;
+        /**
+          * Se emite al cambiar; detalle: el nuevo valor (0 al quitar).
+         */
+        "onSamiChange"?: (event: SamiRatingCustomEvent<number>) => void;
+        /**
+          * Solo lectura (muestra un promedio).
+         */
+        "readonly"?: boolean;
+        /**
+          * Muestra el número junto a las estrellas.
+         */
+        "showValue"?: boolean;
+        /**
+          * Tamaño.
+         */
+        "size"?: 'sm' | 'md' | 'lg';
+        /**
+          * Valor (0 = sin valorar). En `readonly` admite decimales.
+         */
+        "value"?: number;
+    }
+    /**
+     * Tarjeta de informe guardado: título enlazado (toda la tarjeta es clicable),
+     * vista previa del gráfico, cifra principal, programación y menú de acciones.
+     * Vista `card` (cuadrícula) o `list` (fila).
+     */
+    interface SamiReportCard {
+        /**
+          * Variación para la cifra principal (p. ej. "+6,8 %").
+         */
+        "change"?: string;
+        /**
+          * Tono de la variación.
+         */
+        "changeTone"?: 'success' | 'danger' | 'neutral';
+        /**
+          * Tipo de la vista previa.
+         */
+        "chartType"?: ChartType1;
+        /**
+          * Datos de la vista previa (objeto o JSON).
+         */
+        "data"?: string | ChartData;
+        /**
+          * Qué mide y cómo se divide.
+         */
+        "description"?: string;
+        /**
+          * Nombre del informe.
+         */
+        "heading"?: string;
+        /**
+          * Enlace a la página completa.
+         */
+        "href"?: string;
+        /**
+          * Cargando (esqueleto).
+         */
+        "loading"?: boolean;
+        /**
+          * Metadatos: "Actualizado hace 2 h · Abierto 34 veces".
+         */
+        "meta"?: string;
+        /**
+          * Acción elegida en la tarjeta o en su menú.
+         */
+        "onSamiAction"?: (event: SamiReportCardCustomEvent<{ action: ReportAction; id?: string; heading: string }>) => void;
+        /**
+          * Identificador que viaja en los eventos.
+         */
+        "reportId"?: string;
+        /**
+          * Programación de envío: "Lunes 8:00".
+         */
+        "schedule"?: string;
+        /**
+          * Barras apiladas en la vista previa.
+         */
+        "stacked"?: boolean;
+        /**
+          * Destacado.
+         */
+        "starred"?: boolean;
+        /**
+          * Cifra principal ya formateada (p. ej. "$184,2 mil").
+         */
+        "value"?: string;
+        /**
+          * Formato de valores.
+         */
+        "valueFormat"?: ValueFormat;
+        /**
+          * Disposición.
+         */
+        "view"?: 'card' | 'list';
+    }
+    /**
+     * Editor de texto enriquecido ligero: negrita, cursiva, subrayado, tachado,
+     * título, listas, cita y enlaces. El valor es HTML saneado (solo etiquetas
+     * básicas, sin estilos ni scripts), también al pegar desde Word o la web.
+     * Teclado: Ctrl/⌘ + B, I, U, K (enlace), Z, Y. En la barra, ← → recorren
+     * los botones y Tab vuelve al texto.
+     */
+    interface SamiRichText {
+        /**
+          * Deshabilitado.
+         */
+        "disabled"?: boolean;
+        /**
+          * Mensaje de error; activa aria-invalid.
+         */
+        "error"?: string;
+        /**
+          * Oculta la etiqueta visible.
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta.
+         */
+        "label"?: string;
+        /**
+          * Máximo de caracteres (de texto, sin etiquetas). Muestra contador.
+         */
+        "maxlength"?: number;
+        /**
+          * Nombre para formularios (se envía el HTML saneado).
+         */
+        "name"?: string;
+        /**
+          * Al salir del editor si el contenido cambió.
+         */
+        "onSamiChange"?: (event: SamiRichTextCustomEvent<string>) => void;
+        /**
+          * En cada cambio; detalle: HTML saneado.
+         */
+        "onSamiInput"?: (event: SamiRichTextCustomEvent<string>) => void;
+        /**
+          * Texto cuando está vacío.
+         */
+        "placeholder"?: string;
+        /**
+          * Obligatorio.
+         */
+        "required"?: boolean;
+        /**
+          * Altura mínima en líneas.
+         */
+        "rows"?: number;
+        /**
+          * Herramientas, separadas por espacios; `|` agrupa.
+         */
+        "toolbar"?: string;
+        /**
+          * Contenido HTML. Se sanea al asignarlo.
+         */
+        "value"?: string;
+    }
+    /**
+     * Control segmentado (radiogroup): rangos de fecha, vistas, frecuencias.
+     * Teclado: flechas mueven y seleccionan, Home/End van a los extremos.
+     */
+    interface SamiSegmented {
+        /**
+          * Ocupa todo el ancho con segmentos iguales.
+         */
+        "block"?: boolean;
+        /**
+          * Solo iconos (usa `title` como nombre accesible).
+         */
+        "iconOnly"?: boolean;
+        /**
+          * Nombre accesible del grupo (obligatorio si no hay etiqueta visible).
+         */
+        "label"?: string;
+        /**
+          * Se emite al seleccionar un valor.
+         */
+        "onSamiChange"?: (event: SamiSegmentedCustomEvent<string>) => void;
+        /**
+          * Opciones (array o JSON).
+         */
+        "options"?: string | SegmentedOption[];
+        /**
+          * Tamaño.
+         */
+        "size"?: 'sm' | 'md';
+        /**
+          * Valor seleccionado.
+         */
+        "value"?: string;
+    }
+    /**
+     * Select nativo con el estilo del sistema (teclado, móvil y lectores de
+     * pantalla funcionan como el usuario espera).
+     */
+    interface SamiSelect {
+        /**
+          * Deshabilitado.
+         */
+        "disabled"?: boolean;
+        /**
+          * Error.
+         */
+        "error"?: string;
+        /**
+          * Oculta la etiqueta visualmente.
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Texto de ayuda.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Disposición de la etiqueta: arriba o a la izquierda (barras de filtros).
+         */
+        "labelPosition"?: 'top' | 'inline';
+        /**
+          * name del select.
+         */
+        "name"?: string;
+        /**
+          * Se emite al cambiar la selección.
+         */
+        "onSamiChange"?: (event: SamiSelectCustomEvent<string>) => void;
+        /**
+          * Opciones: array o JSON. Acepta strings o {value,label,disabled}.
+         */
+        "options"?: string | Array<SelectOption | string>;
+        /**
+          * Opción vacía inicial (p. ej. "Todos los planes").
+         */
+        "placeholder"?: string;
+        /**
+          * Tamaño.
+         */
+        "size"?: 'sm' | 'md';
+        /**
+          * Valor seleccionado.
+         */
+        "value"?: string;
     }
     interface SamiSidebar {
     }
     interface SamiSidebarDashboard {
     }
+    /**
+     * Marcador de carga con la forma del contenido final (evita saltos de layout).
+     */
+    interface SamiSkeleton {
+        /**
+          * Alto CSS (por línea).
+         */
+        "height"?: string;
+        /**
+          * Número de líneas de texto; la última es más corta.
+         */
+        "lines"?: number;
+        /**
+          * Radio CSS.
+         */
+        "radius"?: string;
+        /**
+          * Ancho CSS.
+         */
+        "width"?: string;
+    }
     interface SamiSlider {
+        /**
+          * Muestra el indicador "Slide n/total".
+         */
         "showStatus"?: boolean;
+    }
+    /**
+     * Lista reordenable con arrastre (ratón, táctil) y con teclado: en el asa,
+     * Espacio levanta, ↑/↓ mueven, Espacio suelta y Esc cancela.
+     * Listas con el mismo `group` intercambian elementos; con teclado,
+     * ←/→ pasan el elemento levantado a la lista anterior o siguiente del grupo.
+     */
+    interface SamiSortable {
+        /**
+          * Texto cuando la lista está vacía.
+         */
+        "emptyText"?: string;
+        /**
+          * Listas con el mismo group comparten elementos.
+         */
+        "group"?: string;
+        /**
+          * Solo se arrastra desde el asa (deja el resto del elemento para clics y selección de texto).
+         */
+        "handle"?: boolean;
+        /**
+          * Elementos: array o JSON `[{ "id": "1", "label": "…", "description": "…" }]`.
+         */
+        "items"?: string | SortableItem[];
+        /**
+          * Nombre accesible de la lista.
+         */
+        "label"?: string;
+        /**
+          * Se emite tras reordenar o recibir un elemento; detalle con la lista nueva.
+         */
+        "onSamiChange"?: (event: SamiSortableCustomEvent<SortableChange>) => void;
     }
     interface SamiSpan {
     }
+    /**
+     * Cifra clave (stat tile): etiqueta · valor · delta firmado vs. un periodo nombrado
+     * · tendencia opcional (12 puntos, tono de baja énfasis, el punto actual en acento).
+     * El color del delta = dirección × si subir es bueno; nunca va sin flecha y texto.
+     */
+    interface SamiStat {
+        /**
+          * Variación numérica (en puntos o %).
+         */
+        "delta"?: number;
+        /**
+          * Sufijo del delta: "%" o "pp" (puntos porcentuales).
+         */
+        "deltaSuffix"?: string;
+        /**
+          * Nota bajo el valor (p. ej. "Objetivo: 2.500").
+         */
+        "hint"?: string;
+        /**
+          * Si true, bajar es bueno (churn, tiempo de respuesta, costes).
+         */
+        "invert"?: boolean;
+        /**
+          * Etiqueta (sin dos puntos al final).
+         */
+        "label"?: string;
+        /**
+          * Estado de carga: esqueleto con la forma final.
+         */
+        "loading"?: boolean;
+        /**
+          * Periodo de comparación.
+         */
+        "period"?: string;
+        /**
+          * Serie de tendencia (array o JSON).
+         */
+        "trend"?: string | number[];
+        /**
+          * Valor ya formateado: "$184,2 mil", "2.431", "2,4 %".
+         */
+        "value"?: string;
+        /**
+          * Superficie: con borde (por defecto) o plana (dentro de otro panel).
+         */
+        "variant"?: 'panel' | 'plain';
+    }
+    /**
+     * Progreso en formularios por pasos (alta, configuración, checkout…).
+     * Cada paso se anuncia con su estado (completado, actual, pendiente) y el
+     * actual lleva aria-current="step". Con `clickable`, los pasos completados
+     * permiten volver atrás.
+     */
+    interface SamiStepper {
+        /**
+          * Permite volver a pasos completados haciendo clic.
+         */
+        "clickable"?: boolean;
+        /**
+          * Índice del paso actual (desde 0).
+         */
+        "current"?: number;
+        /**
+          * Se emite al pulsar un paso completado (con `clickable`); el detalle es su índice.
+         */
+        "onSamiStepClick"?: (event: SamiStepperCustomEvent<number>) => void;
+        /**
+          * Disposición. En pantallas estrechas el horizontal muestra solo el paso actual.
+         */
+        "orientation"?: 'horizontal' | 'vertical';
+        /**
+          * Pasos: array o JSON `[{ "label": "Cuenta", "description": "Datos básicos" }]`.
+         */
+        "steps"?: string | StepItem[];
+    }
     interface SamiSubscriber {
+        /**
+          * Manejador de clic opcional (reservado).
+         */
         "toggle"?: (e: MouseEvent) => void;
+    }
+    /**
+     * Interruptor para ajustes que se aplican al instante (activar/desactivar).
+     * Para opciones que se confirman con un botón "Guardar", usa sami-checkbox.
+     * Es un <input type="checkbox" role="switch">: se envía con el formulario y
+     * los lectores de pantalla lo anuncian como "activado/desactivado".
+     */
+    interface SamiSwitch {
+        /**
+          * Activado.
+         */
+        "checked"?: boolean;
+        /**
+          * Deshabilitado.
+         */
+        "disabled"?: boolean;
+        /**
+          * Texto secundario bajo la etiqueta.
+         */
+        "hint"?: string;
+        /**
+          * Texto del interruptor.
+         */
+        "label"?: string;
+        /**
+          * Coloca el interruptor después del texto (filas de ajustes).
+         */
+        "labelFirst"?: boolean;
+        /**
+          * name del input (formularios).
+         */
+        "name"?: string;
+        /**
+          * Se emite al cambiar; el detalle es el nuevo estado.
+         */
+        "onSamiChange"?: (event: SamiSwitchCustomEvent<boolean>) => void;
+        /**
+          * value enviado con el formulario cuando está activado.
+         */
+        "value"?: string;
     }
     interface SamiTab {
     }
+    /**
+     * Pestañas accesibles (patrón WAI-ARIA Tabs).
+     * Los paneles son hijos con `data-tab="<value>"`; el componente les asigna
+     * role="tabpanel", los enlaza con su pestaña y oculta los inactivos.
+     * Teclado: ← → cambian de pestaña, Inicio/Fin van a la primera/última.
+     */
+    interface SamiTabs {
+        /**
+          * Pestañas: array o JSON `[{ "value": "resumen", "label": "Resumen" }]`.
+         */
+        "items"?: string | TabItem[];
+        /**
+          * Nombre accesible de la lista de pestañas.
+         */
+        "label"?: string;
+        /**
+          * Se emite al cambiar de pestaña; el detalle es su value.
+         */
+        "onSamiChange"?: (event: SamiTabsCustomEvent<string>) => void;
+        /**
+          * Disposición: pestañas arriba o en columna a la izquierda (ajustes, perfiles). En móvil la vertical pasa a horizontal.
+         */
+        "orientation"?: 'horizontal' | 'vertical';
+        /**
+          * Pestaña activa. Por defecto, la primera habilitada.
+         */
+        "value"?: string;
+        /**
+          * Estilo: subrayado (`line`) o píldora (`pill`).
+         */
+        "variant"?: 'line' | 'pill';
+    }
     interface SamiTag {
+        /**
+          * Alineación del texto.
+         */
         "align"?: string;
+        /**
+          * Fondo (valor CSS).
+         */
         "background"?: string;
+        /**
+          * Valor CSS de `border-radius`.
+         */
         "borderRadius"?: string;
+        /**
+          * Valor CSS de `bottom`.
+         */
         "bottom"?: string;
+        /**
+          * Color del texto (valor CSS).
+         */
         "color"?: string;
+        /**
+          * Valor CSS de `font-weight`.
+         */
         "fontWeight"?: string;
+        /**
+          * Alto (valor CSS).
+         */
         "height"?: string;
+        /**
+          * Valor CSS de `left`.
+         */
         "left"?: string;
+        /**
+          * Valor CSS de `line-height`.
+         */
         "lineHeight"?: string;
+        /**
+          * Posición CSS de la etiqueta.
+         */
         "position"?: string;
+        /**
+          * Valor CSS de `right`.
+         */
         "right"?: string;
+        /**
+          * Valor CSS de `top`.
+         */
         "top"?: string;
+        /**
+          * Transición CSS, p. ej. `filter 200ms linear, transform 200ms linear`.
+         */
         "transition"?: string;
+        /**
+          * Ancho (valor CSS).
+         */
         "width"?: string;
+        /**
+          * Valor CSS de `z-index`.
+         */
         "zIndex"?: string;
     }
+    /**
+     * Campo de texto con etiqueta, ayuda y error asociados (aria-describedby).
+     * El error nombra el problema y cómo resolverlo; aparece junto al campo.
+     */
+    interface SamiTextField {
+        /**
+          * Enfoca el campo al montarse.
+         */
+        "autoFocus"?: boolean;
+        /**
+          * Autocompletado nativo.
+         */
+        "autocomplete"?: string;
+        /**
+          * Deshabilitado.
+         */
+        "disabled"?: boolean;
+        /**
+          * Mensaje de error; activa aria-invalid.
+         */
+        "error"?: string;
+        /**
+          * Oculta la etiqueta visualmente (sigue siendo el nombre accesible).
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Texto de ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Icono a la izquierda.
+         */
+        "icon"?: string;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Valor máximo (number, month, date).
+         */
+        "max"?: string;
+        /**
+          * Valor mínimo (number, month, date).
+         */
+        "min"?: string;
+        /**
+          * name del input (formularios).
+         */
+        "name"?: string;
+        /**
+          * Se emite al confirmar el cambio (blur / Enter).
+         */
+        "onSamiChange"?: (event: SamiTextFieldCustomEvent<string>) => void;
+        /**
+          * Se emite en cada pulsación.
+         */
+        "onSamiInput"?: (event: SamiTextFieldCustomEvent<string>) => void;
+        /**
+          * Placeholder (con contraste ≥ 4.5:1).
+         */
+        "placeholder"?: string;
+        /**
+          * Solo lectura (p. ej. un enlace para copiar).
+         */
+        "readonly"?: boolean;
+        /**
+          * Obligatorio.
+         */
+        "required"?: boolean;
+        /**
+          * Tamaño del control.
+         */
+        "size"?: 'sm' | 'md';
+        /**
+          * Tipo nativo (text, email, search, month, number, password, url…).
+         */
+        "type"?: string;
+        /**
+          * Valor.
+         */
+        "value"?: string;
+    }
+    /**
+     * Área de texto con etiqueta, ayuda, error y contador opcional de caracteres.
+     * Con `autoResize` crece con el contenido hasta `maxRows`.
+     */
+    interface SamiTextarea {
+        /**
+          * Crece con el contenido.
+         */
+        "autoResize"?: boolean;
+        /**
+          * Deshabilitado.
+         */
+        "disabled"?: boolean;
+        /**
+          * Mensaje de error; activa aria-invalid.
+         */
+        "error"?: string;
+        /**
+          * Oculta la etiqueta visualmente (sigue siendo el nombre accesible).
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Texto de ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Filas máximas con autoResize; después aparece scroll.
+         */
+        "maxRows"?: number;
+        /**
+          * Longitud máxima; muestra un contador "n de máx".
+         */
+        "maxlength"?: number;
+        /**
+          * name del campo (formularios).
+         */
+        "name"?: string;
+        /**
+          * Se emite al confirmar el cambio (blur).
+         */
+        "onSamiChange"?: (event: SamiTextareaCustomEvent<string>) => void;
+        /**
+          * Se emite en cada pulsación.
+         */
+        "onSamiInput"?: (event: SamiTextareaCustomEvent<string>) => void;
+        /**
+          * Placeholder.
+         */
+        "placeholder"?: string;
+        /**
+          * Solo lectura.
+         */
+        "readonly"?: boolean;
+        /**
+          * Obligatorio.
+         */
+        "required"?: boolean;
+        /**
+          * Filas visibles iniciales.
+         */
+        "rows"?: number;
+        /**
+          * Valor.
+         */
+        "value"?: string;
+    }
+    /**
+     * Alterna entre tema claro y oscuro escribiendo <html data-theme>.
+     * La elección se guarda en localStorage; sin elección se sigue al sistema.
+     */
+    interface SamiThemeToggle {
+        /**
+          * Se emite al cambiar el tema.
+         */
+        "onSamiThemeChange"?: (event: SamiThemeToggleCustomEvent<'light' | 'dark'>) => void;
+        /**
+          * Tamaño del botón.
+         */
+        "size"?: 'sm' | 'md';
+    }
+    /**
+     * Campo de hora con lista de horas propia (no el selector nativo, cuyo estilo
+     * cambia en cada navegador). Se puede escribir la hora con el formato que sea
+     * o elegirla de la lista con ratón o flechas. Patrón combobox de ARIA 1.2.
+     * El valor siempre es "HH:MM" en 24 h; lo que se muestra sigue el idioma
+     * (24 h en español, 12 h en inglés de EE. UU.) o `hour-cycle`.
+     */
+    interface SamiTimePicker {
+        /**
+          * Deshabilitado.
+         */
+        "disabled"?: boolean;
+        /**
+          * Mensaje de error; activa aria-invalid.
+         */
+        "error"?: string;
+        /**
+          * Oculta la etiqueta (sigue disponible para lectores de pantalla).
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Reloj de 12 o 24 horas; `auto` sigue el idioma de la página.
+         */
+        "hourCycle"?: 'auto' | '12' | '24';
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Hora máxima "HH:MM".
+         */
+        "max"?: string;
+        /**
+          * Hora mínima "HH:MM".
+         */
+        "min"?: string;
+        /**
+          * Nombre para formularios (se envía "HH:MM").
+         */
+        "name"?: string;
+        /**
+          * Se emite al elegir o escribir una hora válida; detalle "HH:MM" (o "" al borrar).
+         */
+        "onSamiChange"?: (event: SamiTimePickerCustomEvent<string>) => void;
+        /**
+          * Texto de ejemplo.
+         */
+        "placeholder"?: string;
+        /**
+          * Obligatorio.
+         */
+        "required"?: boolean;
+        /**
+          * Tamaño.
+         */
+        "size"?: 'sm' | 'md';
+        /**
+          * Minutos entre opciones de la lista.
+         */
+        "step"?: number;
+        /**
+          * Valor "HH:MM" (24 h).
+         */
+        "value"?: string;
+    }
+    /**
+     * Línea de tiempo de actividad (historial de un pedido, auditoría, feed del equipo).
+     * Las fechas recientes se muestran en relativo ("hace 3 horas") y, pasada una
+     * semana, en absoluto; la fecha exacta queda en un <time datetime>.
+     */
+    interface SamiTimeline {
+        /**
+          * Variante compacta (menos espacio vertical).
+         */
+        "compact"?: boolean;
+        /**
+          * Texto cuando no hay eventos.
+         */
+        "emptyText"?: string;
+        /**
+          * Eventos: array o JSON, del más reciente al más antiguo.
+         */
+        "items"?: string | TimelineItem[];
+    }
+    /**
+     * Contenedor de avisos temporales. Úsalo con la API `toast` / `window.samiToast`.
+     * - Avisos breves para resultados de acciones; los errores de campo van junto al campo.
+     * - Pausa al pasar el puntero o enfocar; Esc no los cierra (no roban foco).
+     * - Región aria-live: polite (danger usa assertive).
+     */
+    interface SamiToaster {
+        /**
+          * Máximo de avisos visibles a la vez.
+         */
+        "max"?: number;
+        /**
+          * Posición en pantalla.
+         */
+        "position"?: 'bottom-right' | 'bottom-center' | 'top-right';
+    }
+    /**
+     * Pista breve sobre un control: aparece al pasar el ratón (tras `delay` ms) o al
+     * enfocarlo con teclado, y se cierra con Esc. Queda enlazada con aria-describedby.
+     * Solo para información complementaria: en pantallas táctiles no hay hover,
+     * así que nada imprescindible debe vivir únicamente en un tooltip.
+     * Un botón solo-icono ya muestra su `label` como tooltip nativo.
+     */
+    interface SamiTooltip {
+        /**
+          * Retraso antes de mostrarse con el ratón (ms). Con teclado aparece al instante.
+         */
+        "delay"?: number;
+        /**
+          * Posición preferida; si no cabe, se coloca en el lado opuesto.
+         */
+        "placement"?: 'top' | 'bottom' | 'left' | 'right';
+        /**
+          * Texto de la pista.
+         */
+        "text"?: string;
+    }
+    /**
+     * Barra superior del dashboard: botón de navegación (móvil), buscador que abre
+     * la paleta de comandos (⌘K / Ctrl K) y acciones a la derecha.
+     */
+    interface SamiTopbar {
+        /**
+          * Pide abrir la paleta de comandos (lo escucha sami-command-palette).
+         */
+        "onSamiOpenCommand"?: (event: SamiTopbarCustomEvent<void>) => void;
+        /**
+          * Pide abrir/cerrar la navegación lateral (lo escucha sami-app-shell).
+         */
+        "onSamiToggleSidebar"?: (event: SamiTopbarCustomEvent<void>) => void;
+        /**
+          * Texto del disparador de búsqueda. Si se omite, no se muestra el buscador.
+         */
+        "searchLabel"?: string;
+    }
+    /**
+     * Árbol navegable (carpetas, categorías, organigrama). Patrón treeview de ARIA:
+     * ↑↓ recorren, → abre o entra, ← cierra o sube al padre, Inicio/Fin,
+     * Intro/Espacio eligen, * abre los hermanos, y teclear salta por la inicial.
+     */
+    interface SamiTree {
+        /**
+          * Ids de los nodos abiertos.
+         */
+        "expanded"?: string | string[];
+        /**
+          * Líneas guía de cada nivel.
+         */
+        "guides"?: boolean;
+        /**
+          * Nodos: array o JSON `[{ "id": "a", "label": "A", "children": [...] }]`.
+         */
+        "items"?: string | TreeItem[];
+        /**
+          * Nombre accesible del árbol.
+         */
+        "label"?: string;
+        /**
+          * Se eligió un nodo.
+         */
+        "onSamiSelect"?: (event: SamiTreeCustomEvent<TreeItem>) => void;
+        /**
+          * Se abrió o cerró un nodo.
+         */
+        "onSamiToggle"?: (event: SamiTreeCustomEvent<{ id: string; expanded: boolean }>) => void;
+        /**
+          * Id del nodo elegido.
+         */
+        "selected"?: string;
+        /**
+          * `files`: iconos de carpeta y archivo cuando el nodo no trae icono.
+         */
+        "variant"?: 'default' | 'files';
+    }
     interface IntrinsicElements {
+        "sami-accordion": SamiAccordion;
+        "sami-accordion-item": SamiAccordionItem;
+        "sami-alert": SamiAlert;
+        "sami-app-shell": SamiAppShell;
+        "sami-avatar": SamiAvatar;
+        "sami-avatar-group": SamiAvatarGroup;
+        "sami-badge": SamiBadge;
+        "sami-bottom-nav": SamiBottomNav;
+        "sami-breadcrumbs": SamiBreadcrumbs;
+        "sami-button": SamiButton;
+        "sami-button-group": SamiButtonGroup;
+        "sami-calendar": SamiCalendar;
         "sami-card": SamiCard;
         "sami-card-code": SamiCardCode;
         "sami-card-image": SamiCardImage;
+        "sami-carousel": SamiCarousel;
+        "sami-chart": SamiChart;
+        "sami-chat": SamiChat;
+        "sami-checkbox": SamiCheckbox;
+        "sami-chip-group": SamiChipGroup;
+        "sami-chips-input": SamiChipsInput;
+        "sami-color-picker": SamiColorPicker;
+        "sami-combobox": SamiCombobox;
+        "sami-command-palette": SamiCommandPalette;
+        "sami-copy-button": SamiCopyButton;
+        "sami-data-table": SamiDataTable;
+        "sami-date-picker": SamiDatePicker;
+        "sami-drawer": SamiDrawer;
         "sami-dropdown": SamiDropdown;
+        "sami-empty-state": SamiEmptyState;
+        "sami-file-upload": SamiFileUpload;
         "sami-footer": SamiFooter;
         "sami-form": SamiForm;
         "sami-grid": SamiGrid;
@@ -483,49 +6882,463 @@ declare namespace LocalJSX {
         "sami-icon": SamiIcon;
         "sami-img": SamiImg;
         "sami-input": SamiInput;
+        "sami-kanban": SamiKanban;
+        "sami-kbd": SamiKbd;
+        "sami-lightbox": SamiLightbox;
         "sami-list": SamiList;
         "sami-list-item": SamiListItem;
         "sami-loader": SamiLoader;
         "sami-main": SamiMain;
+        "sami-menu-item": SamiMenuItem;
+        "sami-modal": SamiModal;
+        "sami-nav": SamiNav;
+        "sami-otp-input": SamiOtpInput;
+        "sami-page-header": SamiPageHeader;
+        "sami-pagination": SamiPagination;
         "sami-paragraph": SamiParagraph;
+        "sami-popover": SamiPopover;
+        "sami-progress": SamiProgress;
+        "sami-radio-group": SamiRadioGroup;
+        "sami-range": SamiRange;
+        "sami-rating": SamiRating;
+        "sami-report-card": SamiReportCard;
+        "sami-rich-text": SamiRichText;
+        "sami-segmented": SamiSegmented;
+        "sami-select": SamiSelect;
         "sami-sidebar": SamiSidebar;
         "sami-sidebar-dashboard": SamiSidebarDashboard;
+        "sami-skeleton": SamiSkeleton;
         "sami-slider": SamiSlider;
+        "sami-sortable": SamiSortable;
         "sami-span": SamiSpan;
+        "sami-stat": SamiStat;
+        "sami-stepper": SamiStepper;
         "sami-subscriber": SamiSubscriber;
+        "sami-switch": SamiSwitch;
         "sami-tab": SamiTab;
+        "sami-tabs": SamiTabs;
         "sami-tag": SamiTag;
+        "sami-text-field": SamiTextField;
+        "sami-textarea": SamiTextarea;
+        "sami-theme-toggle": SamiThemeToggle;
+        "sami-time-picker": SamiTimePicker;
+        "sami-timeline": SamiTimeline;
+        "sami-toaster": SamiToaster;
+        "sami-tooltip": SamiTooltip;
+        "sami-topbar": SamiTopbar;
+        "sami-tree": SamiTree;
     }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
+            /**
+             * Agrupa varias <sami-accordion-item>. Sin `multiple`, abrir una sección
+             * cierra las demás (útil en preguntas frecuentes y ajustes largos).
+             */
+            "sami-accordion": LocalJSX.SamiAccordion & JSXBase.HTMLAttributes<HTMLSamiAccordionElement>;
+            /**
+             * Sección plegable. Úsala sola o dentro de <sami-accordion> (que puede
+             * limitar a una sección abierta a la vez).
+             * El título es un botón con aria-expanded dentro de un encabezado (h2–h6),
+             * así se puede navegar por encabezados con un lector de pantalla.
+             */
+            "sami-accordion-item": LocalJSX.SamiAccordionItem & JSXBase.HTMLAttributes<HTMLSamiAccordionItemElement>;
+            /**
+             * Aviso en línea sobre el estado de la página o de una sección.
+             * El color nunca va solo: lleva icono y, para lectores de pantalla, el nombre del tono.
+             * `danger` se anuncia de inmediato (role="alert"); el resto, de forma educada (role="status").
+             * Para confirmaciones pasajeras de una acción, usa toast().
+             */
+            "sami-alert": LocalJSX.SamiAlert & JSXBase.HTMLAttributes<HTMLSamiAlertElement>;
+            /**
+             * Estructura del dashboard: rail lateral + barra superior + contenido + pie.
+             * - ≥ 1024px: rail fijo a la izquierda, con su propio scroll.
+             * - < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;
+             *   se cierra al elegir un enlace. Lo abre el botón de <sami-topbar>.
+             * - Incluye "Saltar al contenido" como primer elemento enfocable.
+             */
+            "sami-app-shell": LocalJSX.SamiAppShell & JSXBase.HTMLAttributes<HTMLSamiAppShellElement>;
+            /**
+             * Avatar con imagen o iniciales. Si la imagen falla, cae a las iniciales.
+             */
+            "sami-avatar": LocalJSX.SamiAvatar & JSXBase.HTMLAttributes<HTMLSamiAvatarElement>;
+            /**
+             * Avatares apilados con un contador «+N» para el resto (equipo de un
+             * proyecto, participantes). El contador lista los nombres ocultos en su
+             * nombre accesible y en el tooltip nativo.
+             */
+            "sami-avatar-group": LocalJSX.SamiAvatarGroup & JSXBase.HTMLAttributes<HTMLSamiAvatarGroupElement>;
+            /**
+             * Etiqueta de estado o contador. El color nunca va solo: el texto (y opcionalmente
+             * el punto o el icono) nombra el estado.
+             */
+            "sami-badge": LocalJSX.SamiBadge & JSXBase.HTMLAttributes<HTMLSamiBadgeElement>;
+            /**
+             * Barra de navegación inferior para móvil (3–5 destinos principales).
+             * Fija al pie, respeta la zona segura del iPhone y marca la página actual con
+             * aria-current. Por defecto solo se ve por debajo de `breakpoint`.
+             */
+            "sami-bottom-nav": LocalJSX.SamiBottomNav & JSXBase.HTMLAttributes<HTMLSamiBottomNavElement>;
+            /**
+             * Ruta de navegación. El último elemento es la página actual (aria-current="page").
+             * Con más de `maxItems` elementos, los intermedios se pliegan en "…" (se despliegan al pulsar).
+             */
+            "sami-breadcrumbs": LocalJSX.SamiBreadcrumbs & JSXBase.HTMLAttributes<HTMLSamiBreadcrumbsElement>;
+            /**
+             * Botón del sistema. Renderiza <button> o, con `href`, un <a>.
+             * Estados: hover, active (scale .97), focus-visible, disabled y loading.
+             */
+            "sami-button": LocalJSX.SamiButton & JSXBase.HTMLAttributes<HTMLSamiButtonElement>;
+            /**
+             * Agrupa botones relacionados en una sola pieza (bordes unidos) con
+             * role="group". Admite sami-button, sami-copy-button y sami-popover con un
+             * botón dentro (botón dividido con menú).
+             * Para elegir una opción entre varias usa sami-segmented: este grupo es para acciones.
+             */
+            "sami-button-group": LocalJSX.SamiButtonGroup & JSXBase.HTMLAttributes<HTMLSamiButtonGroupElement>;
+            /**
+             * Calendario mensual con eventos (y vista agenda para listas o pantallas
+             * pequeñas). No gestiona datos: emite samiDateClick para crear y
+             * samiEventClick para abrir, y la app decide (p. ej. con un sami-drawer).
+             */
+            "sami-calendar": LocalJSX.SamiCalendar & JSXBase.HTMLAttributes<HTMLSamiCalendarElement>;
             "sami-card": LocalJSX.SamiCard & JSXBase.HTMLAttributes<HTMLSamiCardElement>;
             "sami-card-code": LocalJSX.SamiCardCode & JSXBase.HTMLAttributes<HTMLSamiCardCodeElement>;
             "sami-card-image": LocalJSX.SamiCardImage & JSXBase.HTMLAttributes<HTMLSamiCardImageElement>;
+            /**
+             * Carrusel de contenido (banners, tarjetas, testimonios). Cada hijo es una
+             * diapositiva. Usa scroll nativo con scroll-snap: deslizar con el dedo, la
+             * rueda o el trackpad funciona sin código extra.
+             * - Flechas y puntos para ir a cada posición; `per-view` muestra varias a la vez.
+             * - `autoplay` avanza solo, con botón de pausa (WCAG 2.2.2). Se detiene al pasar
+             *   el ratón o enfocar, y no arranca si el sistema pide reducir el movimiento.
+             */
+            "sami-carousel": LocalJSX.SamiCarousel & JSXBase.HTMLAttributes<HTMLSamiCarouselElement>;
+            /**
+             * Gráfico SVG sin dependencias, con las reglas de dataviz:
+             * - Colores categóricos en orden fijo (--sami-series-1…8), validados para daltonismo.
+             * - Marcas finas: líneas de 2px, barras ≤ 24px con extremo de dato redondeado (4px)
+             *   y esquina recta en la base, 2px de hueco entre barras/segmentos, anillo de superficie en los puntos.
+             * - Leyenda con ≥ 2 series; tooltip con crosshair (línea/área) o por banda (barras); mismo detalle con teclado.
+             * - Vista de tabla siempre disponible; textura 45°/135° opcional (CVD, impresión).
+             * - Al recargar (`loading`) conserva el render anterior con opacidad reducida: sin saltos.
+             * Tipos: line, area, bar (vertical u `horizontal`, agrupadas o `stacked`), donut, pie,
+             * scatter (series con `points: [[x, y], …]`) y gauge (un valor sobre `max`).
+             */
+            "sami-chart": LocalJSX.SamiChart & JSXBase.HTMLAttributes<HTMLSamiChartElement>;
+            /**
+             * Conversación: burbujas agrupadas por autor y por día, desplazamiento al
+             * último mensaje y redactor (Enter envía, Mayús+Enter salta de línea).
+             * El hilo es un role="log": los lectores de pantalla anuncian lo nuevo.
+             * samiSend se puede cancelar (preventDefault) si la app añade el mensaje por su cuenta.
+             */
+            "sami-chat": LocalJSX.SamiChat & JSXBase.HTMLAttributes<HTMLSamiChatElement>;
+            /**
+             * Casilla de verificación sobre un <input type="checkbox"> nativo: funciona en
+             * formularios, con teclado (Espacio) y con lectores de pantalla.
+             * Admite estado indeterminado para "seleccionar todo".
+             */
+            "sami-checkbox": LocalJSX.SamiCheckbox & JSXBase.HTMLAttributes<HTMLSamiCheckboxElement>;
+            /**
+             * Chips de filtro que se activan y desactivan (botones con aria-pressed).
+             * Con `multiple` se combinan; sin él, uno a la vez (y se puede desmarcar).
+             * Para valores que escribe el usuario (correos, etiquetas) usa sami-chips-input.
+             */
+            "sami-chip-group": LocalJSX.SamiChipGroup & JSXBase.HTMLAttributes<HTMLSamiChipGroupElement>;
+            /**
+             * Lista de destinatarios como chips. Enter o coma añaden, Retroceso en vacío
+             * quita el último, pegar "a@x.com, b@y.com" añade varios. Valida correos
+             * y explica el error junto al campo.
+             */
+            "sami-chips-input": LocalJSX.SamiChipsInput & JSXBase.HTMLAttributes<HTMLSamiChipsInputElement>;
+            /**
+             * Selector de color: muestras predefinidas (grupo de radios), un color
+             * personalizado con el selector del sistema y un campo hexadecimal.
+             * El valor siempre es `#rrggbb` en minúsculas.
+             */
+            "sami-color-picker": LocalJSX.SamiColorPicker & JSXBase.HTMLAttributes<HTMLSamiColorPickerElement>;
+            /**
+             * Select con búsqueda (patrón combobox ARIA 1.2): se escribe para filtrar,
+             * flechas para recorrer, Enter para elegir y Esc para cerrar. Con `multiple`
+             * las elecciones se muestran como chips y Retroceso quita la última.
+             * Úsalo cuando la lista pasa de ~10 opciones o se elige más de una; para
+             * listas cortas un sami-select nativo es más rápido en móvil.
+             */
+            "sami-combobox": LocalJSX.SamiCombobox & JSXBase.HTMLAttributes<HTMLSamiComboboxElement>;
+            /**
+             * Paleta de comandos / buscador global (⌘K o Ctrl K, o el buscador de <sami-topbar>).
+             * Patrón combobox + listbox: ↑↓ mueven, Enter abre, Esc limpia y luego cierra.
+             */
+            "sami-command-palette": LocalJSX.SamiCommandPalette & JSXBase.HTMLAttributes<HTMLSamiCommandPaletteElement>;
+            /**
+             * Copia texto al portapapeles y lo confirma (icono ✓ y aviso para lectores
+             * de pantalla). El texto sale de `text` o de otro elemento con `target`
+             * (su value si es un campo; si no, su texto visible).
+             * Funciona sin la Clipboard API (http, navegadores antiguos) con execCommand.
+             */
+            "sami-copy-button": LocalJSX.SamiCopyButton & JSXBase.HTMLAttributes<HTMLSamiCopyButtonElement>;
+            /**
+             * Tabla de datos: búsqueda, orden por columna (aria-sort), paginación,
+             * esqueleto de carga, estado vacío que enseña y filas clicables opcionales.
+             * Cifras con tabular-nums y alineadas a la derecha.
+             */
+            "sami-data-table": LocalJSX.SamiDataTable & JSXBase.HTMLAttributes<HTMLSamiDataTableElement>;
+            /**
+             * Campo de fecha con calendario desplegable. Una fecha (`2025-03-14`) o un
+             * rango con `range` (`2025-03-01/2025-03-31`); el valor siempre va en ISO.
+             * Teclado en el calendario: flechas día/semana, Re Pág/Av Pág mes,
+             * Mayús + Re Pág/Av Pág año, Inicio/Fin semana, Enter elige, Esc cierra.
+             * Para la hora usa un sami-text-field type="time": el selector nativo ya es accesible.
+             */
+            "sami-date-picker": LocalJSX.SamiDatePicker & JSXBase.HTMLAttributes<HTMLSamiDatePickerElement>;
+            /**
+             * Panel lateral modal (offcanvas) para detalles, filtros o formularios largos
+             * sin salir de la página. Atrapa el foco, se cierra con Esc o con clic en el
+             * fondo y devuelve el foco al elemento que lo abrió.
+             * En móvil ocupa todo el ancho.
+             */
+            "sami-drawer": LocalJSX.SamiDrawer & JSXBase.HTMLAttributes<HTMLSamiDrawerElement>;
             "sami-dropdown": LocalJSX.SamiDropdown & JSXBase.HTMLAttributes<HTMLSamiDropdownElement>;
+            /**
+             * Estado vacío que enseña la interfaz: dice qué pasó y cuál es el siguiente paso.
+             */
+            "sami-empty-state": LocalJSX.SamiEmptyState & JSXBase.HTMLAttributes<HTMLSamiEmptyStateElement>;
+            /**
+             * Subida de archivos con zona para arrastrar y soltar y un botón para elegir
+             * desde el equipo (la vía principal en táctil y con teclado).
+             * Valida tipo, tamaño y número de archivos con mensajes que dicen qué falló.
+             * Los archivos se leen con getFiles() o con el evento samiChange; el componente
+             * no los envía a ningún servidor.
+             */
+            "sami-file-upload": LocalJSX.SamiFileUpload & JSXBase.HTMLAttributes<HTMLSamiFileUploadElement>;
             "sami-footer": LocalJSX.SamiFooter & JSXBase.HTMLAttributes<HTMLSamiFooterElement>;
             "sami-form": LocalJSX.SamiForm & JSXBase.HTMLAttributes<HTMLSamiFormElement>;
             "sami-grid": LocalJSX.SamiGrid & JSXBase.HTMLAttributes<HTMLSamiGridElement>;
             "sami-header": LocalJSX.SamiHeader & JSXBase.HTMLAttributes<HTMLSamiHeaderElement>;
             "sami-header-mobile": LocalJSX.SamiHeaderMobile & JSXBase.HTMLAttributes<HTMLSamiHeaderMobileElement>;
             "sami-hyperlink": LocalJSX.SamiHyperlink & JSXBase.HTMLAttributes<HTMLSamiHyperlinkElement>;
+            /**
+             * Icono de interfaz.
+             * - Con `name`: dibuja un SVG del registro (un solo set de línea, ver utils/icons.ts).
+             * - Sin `name`: modo legacy, renderiza <i class="..."> para fuentes de iconos.
+             */
             "sami-icon": LocalJSX.SamiIcon & JSXBase.HTMLAttributes<HTMLSamiIconElement>;
             "sami-img": LocalJSX.SamiImg & JSXBase.HTMLAttributes<HTMLSamiImgElement>;
             "sami-input": LocalJSX.SamiInput & JSXBase.HTMLAttributes<HTMLSamiInputElement>;
+            /**
+             * Tablero kanban: columnas con recuento y total, tarjetas que se arrastran
+             * entre columnas (ratón o táctil) y movimiento con teclado desde el asa de
+             * cada tarjeta: Espacio levanta, ↑/↓ cambian el orden, ←/→ cambian de
+             * columna, Espacio suelta y Esc cancela.
+             */
+            "sami-kanban": LocalJSX.SamiKanban & JSXBase.HTMLAttributes<HTMLSamiKanbanElement>;
+            /**
+             * Atajo de teclado. Con `shortcut="mod+k"` muestra ⌘K en Mac y Ctrl K en el resto.
+             */
+            "sami-kbd": LocalJSX.SamiKbd & JSXBase.HTMLAttributes<HTMLSamiKbdElement>;
+            /**
+             * Galería de miniaturas que abre un visor a pantalla completa: flechas ←/→
+             * (o deslizar en táctil) para pasar, Esc para cerrar. El foco queda atrapado
+             * dentro y vuelve a la miniatura al cerrar.
+             */
+            "sami-lightbox": LocalJSX.SamiLightbox & JSXBase.HTMLAttributes<HTMLSamiLightboxElement>;
             "sami-list": LocalJSX.SamiList & JSXBase.HTMLAttributes<HTMLSamiListElement>;
             "sami-list-item": LocalJSX.SamiListItem & JSXBase.HTMLAttributes<HTMLSamiListItemElement>;
             "sami-loader": LocalJSX.SamiLoader & JSXBase.HTMLAttributes<HTMLSamiLoaderElement>;
             "sami-main": LocalJSX.SamiMain & JSXBase.HTMLAttributes<HTMLSamiMainElement>;
+            /**
+             * Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.
+             * Variante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y slot "start".
+             */
+            "sami-menu-item": LocalJSX.SamiMenuItem & JSXBase.HTMLAttributes<HTMLSamiMenuItemElement>;
+            /**
+             * Diálogo modal sobre <dialog> nativo: foco atrapado, Esc, capa superior y
+             * devolución del foco al cerrar. Úsalo solo cuando la tarea necesite foco
+             * protegido (crear, programar, compartir); lo demás va en línea.
+             */
+            "sami-modal": LocalJSX.SamiModal & JSXBase.HTMLAttributes<HTMLSamiModalElement>;
+            /**
+             * Navegación lateral agrupada: secciones, ítems con icono y contador,
+             * subgrupos plegables (aria-expanded) y filtro "Ir a una página".
+             * El grupo que contiene el ítem activo se abre solo; aria-current="page" en el activo.
+             * Pensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*).
+             */
+            "sami-nav": LocalJSX.SamiNav & JSXBase.HTMLAttributes<HTMLSamiNavElement>;
+            /**
+             * Código de verificación (OTP) en casillas: avanza solo al escribir, Retroceso
+             * vuelve atrás, flechas se mueven y pegar el código completo lo reparte.
+             * Usa autocomplete="one-time-code" para que el móvil sugiera el SMS.
+             */
+            "sami-otp-input": LocalJSX.SamiOtpInput & JSXBase.HTMLAttributes<HTMLSamiOtpInputElement>;
+            /**
+             * Encabezado de página: título (h1), descripción y acciones a la derecha.
+             */
+            "sami-page-header": LocalJSX.SamiPageHeader & JSXBase.HTMLAttributes<HTMLSamiPageHeaderElement>;
+            /**
+             * Paginación con rango legible ("Mostrando 1–8 de 42"), anterior/siguiente
+             * y páginas con elipsis. aria-current marca la página actual.
+             */
+            "sami-pagination": LocalJSX.SamiPagination & JSXBase.HTMLAttributes<HTMLSamiPaginationElement>;
             "sami-paragraph": LocalJSX.SamiParagraph & JSXBase.HTMLAttributes<HTMLSamiParagraphElement>;
+            /**
+             * Menú desplegable o panel flotante anclado a un disparador.
+             * - Escapa de contenedores con overflow (position: fixed, se recoloca al hacer scroll).
+             * - Se abre hacia arriba si no cabe abajo; transform-origin en el disparador.
+             * - Teclado: Enter/Espacio/↓ abre, ↑↓ Home End recorren, Esc cierra y devuelve el foco, Tab cierra.
+             * - Clic fuera cierra. Seleccionar un <sami-menu-item> cierra (close-on-select).
+             */
+            "sami-popover": LocalJSX.SamiPopover & JSXBase.HTMLAttributes<HTMLSamiPopoverElement>;
+            /**
+             * Medidor: el relleno lleva la severidad y la pista es un paso más claro
+             * de la misma rampa, así el estado se lee en toda la barra.
+             */
+            "sami-progress": LocalJSX.SamiProgress & JSXBase.HTMLAttributes<HTMLSamiProgressElement>;
+            /**
+             * Grupo de opciones excluyentes sobre radios nativos dentro de un <fieldset>:
+             * flechas para moverse, envío con el formulario y anuncio correcto del grupo.
+             * Para 2–4 opciones cortas en una barra de filtros, usa sami-segmented.
+             */
+            "sami-radio-group": LocalJSX.SamiRadioGroup & JSXBase.HTMLAttributes<HTMLSamiRadioGroupElement>;
+            /**
+             * Deslizador sobre <input type="range"> nativo (teclado, táctil y lectores de
+             * pantalla sin trabajo extra). Con `dual` elige un intervalo con dos tiradores.
+             * Úsalo para valores aproximados (presupuesto, umbral); si el número exacto
+             * importa, acompáñalo de un campo numérico.
+             */
+            "sami-range": LocalJSX.SamiRange & JSXBase.HTMLAttributes<HTMLSamiRangeElement>;
+            /**
+             * Valoración con estrellas.
+             * - Editable: grupo de radios nativos (flechas para cambiar, como cualquier
+             *   radio). Pulsar la estrella elegida, o Supr/Retroceso, la quita (`clearable`).
+             * - `readonly`: imagen con texto alternativo («4,5 de 5») y medias estrellas.
+             */
+            "sami-rating": LocalJSX.SamiRating & JSXBase.HTMLAttributes<HTMLSamiRatingElement>;
+            /**
+             * Tarjeta de informe guardado: título enlazado (toda la tarjeta es clicable),
+             * vista previa del gráfico, cifra principal, programación y menú de acciones.
+             * Vista `card` (cuadrícula) o `list` (fila).
+             */
+            "sami-report-card": LocalJSX.SamiReportCard & JSXBase.HTMLAttributes<HTMLSamiReportCardElement>;
+            /**
+             * Editor de texto enriquecido ligero: negrita, cursiva, subrayado, tachado,
+             * título, listas, cita y enlaces. El valor es HTML saneado (solo etiquetas
+             * básicas, sin estilos ni scripts), también al pegar desde Word o la web.
+             * Teclado: Ctrl/⌘ + B, I, U, K (enlace), Z, Y. En la barra, ← → recorren
+             * los botones y Tab vuelve al texto.
+             */
+            "sami-rich-text": LocalJSX.SamiRichText & JSXBase.HTMLAttributes<HTMLSamiRichTextElement>;
+            /**
+             * Control segmentado (radiogroup): rangos de fecha, vistas, frecuencias.
+             * Teclado: flechas mueven y seleccionan, Home/End van a los extremos.
+             */
+            "sami-segmented": LocalJSX.SamiSegmented & JSXBase.HTMLAttributes<HTMLSamiSegmentedElement>;
+            /**
+             * Select nativo con el estilo del sistema (teclado, móvil y lectores de
+             * pantalla funcionan como el usuario espera).
+             */
+            "sami-select": LocalJSX.SamiSelect & JSXBase.HTMLAttributes<HTMLSamiSelectElement>;
             "sami-sidebar": LocalJSX.SamiSidebar & JSXBase.HTMLAttributes<HTMLSamiSidebarElement>;
             "sami-sidebar-dashboard": LocalJSX.SamiSidebarDashboard & JSXBase.HTMLAttributes<HTMLSamiSidebarDashboardElement>;
+            /**
+             * Marcador de carga con la forma del contenido final (evita saltos de layout).
+             */
+            "sami-skeleton": LocalJSX.SamiSkeleton & JSXBase.HTMLAttributes<HTMLSamiSkeletonElement>;
             "sami-slider": LocalJSX.SamiSlider & JSXBase.HTMLAttributes<HTMLSamiSliderElement>;
+            /**
+             * Lista reordenable con arrastre (ratón, táctil) y con teclado: en el asa,
+             * Espacio levanta, ↑/↓ mueven, Espacio suelta y Esc cancela.
+             * Listas con el mismo `group` intercambian elementos; con teclado,
+             * ←/→ pasan el elemento levantado a la lista anterior o siguiente del grupo.
+             */
+            "sami-sortable": LocalJSX.SamiSortable & JSXBase.HTMLAttributes<HTMLSamiSortableElement>;
             "sami-span": LocalJSX.SamiSpan & JSXBase.HTMLAttributes<HTMLSamiSpanElement>;
+            /**
+             * Cifra clave (stat tile): etiqueta · valor · delta firmado vs. un periodo nombrado
+             * · tendencia opcional (12 puntos, tono de baja énfasis, el punto actual en acento).
+             * El color del delta = dirección × si subir es bueno; nunca va sin flecha y texto.
+             */
+            "sami-stat": LocalJSX.SamiStat & JSXBase.HTMLAttributes<HTMLSamiStatElement>;
+            /**
+             * Progreso en formularios por pasos (alta, configuración, checkout…).
+             * Cada paso se anuncia con su estado (completado, actual, pendiente) y el
+             * actual lleva aria-current="step". Con `clickable`, los pasos completados
+             * permiten volver atrás.
+             */
+            "sami-stepper": LocalJSX.SamiStepper & JSXBase.HTMLAttributes<HTMLSamiStepperElement>;
             "sami-subscriber": LocalJSX.SamiSubscriber & JSXBase.HTMLAttributes<HTMLSamiSubscriberElement>;
+            /**
+             * Interruptor para ajustes que se aplican al instante (activar/desactivar).
+             * Para opciones que se confirman con un botón "Guardar", usa sami-checkbox.
+             * Es un <input type="checkbox" role="switch">: se envía con el formulario y
+             * los lectores de pantalla lo anuncian como "activado/desactivado".
+             */
+            "sami-switch": LocalJSX.SamiSwitch & JSXBase.HTMLAttributes<HTMLSamiSwitchElement>;
             "sami-tab": LocalJSX.SamiTab & JSXBase.HTMLAttributes<HTMLSamiTabElement>;
+            /**
+             * Pestañas accesibles (patrón WAI-ARIA Tabs).
+             * Los paneles son hijos con `data-tab="<value>"`; el componente les asigna
+             * role="tabpanel", los enlaza con su pestaña y oculta los inactivos.
+             * Teclado: ← → cambian de pestaña, Inicio/Fin van a la primera/última.
+             */
+            "sami-tabs": LocalJSX.SamiTabs & JSXBase.HTMLAttributes<HTMLSamiTabsElement>;
             "sami-tag": LocalJSX.SamiTag & JSXBase.HTMLAttributes<HTMLSamiTagElement>;
+            /**
+             * Campo de texto con etiqueta, ayuda y error asociados (aria-describedby).
+             * El error nombra el problema y cómo resolverlo; aparece junto al campo.
+             */
+            "sami-text-field": LocalJSX.SamiTextField & JSXBase.HTMLAttributes<HTMLSamiTextFieldElement>;
+            /**
+             * Área de texto con etiqueta, ayuda, error y contador opcional de caracteres.
+             * Con `autoResize` crece con el contenido hasta `maxRows`.
+             */
+            "sami-textarea": LocalJSX.SamiTextarea & JSXBase.HTMLAttributes<HTMLSamiTextareaElement>;
+            /**
+             * Alterna entre tema claro y oscuro escribiendo <html data-theme>.
+             * La elección se guarda en localStorage; sin elección se sigue al sistema.
+             */
+            "sami-theme-toggle": LocalJSX.SamiThemeToggle & JSXBase.HTMLAttributes<HTMLSamiThemeToggleElement>;
+            /**
+             * Campo de hora con lista de horas propia (no el selector nativo, cuyo estilo
+             * cambia en cada navegador). Se puede escribir la hora con el formato que sea
+             * o elegirla de la lista con ratón o flechas. Patrón combobox de ARIA 1.2.
+             * El valor siempre es "HH:MM" en 24 h; lo que se muestra sigue el idioma
+             * (24 h en español, 12 h en inglés de EE. UU.) o `hour-cycle`.
+             */
+            "sami-time-picker": LocalJSX.SamiTimePicker & JSXBase.HTMLAttributes<HTMLSamiTimePickerElement>;
+            /**
+             * Línea de tiempo de actividad (historial de un pedido, auditoría, feed del equipo).
+             * Las fechas recientes se muestran en relativo ("hace 3 horas") y, pasada una
+             * semana, en absoluto; la fecha exacta queda en un <time datetime>.
+             */
+            "sami-timeline": LocalJSX.SamiTimeline & JSXBase.HTMLAttributes<HTMLSamiTimelineElement>;
+            /**
+             * Contenedor de avisos temporales. Úsalo con la API `toast` / `window.samiToast`.
+             * - Avisos breves para resultados de acciones; los errores de campo van junto al campo.
+             * - Pausa al pasar el puntero o enfocar; Esc no los cierra (no roban foco).
+             * - Región aria-live: polite (danger usa assertive).
+             */
+            "sami-toaster": LocalJSX.SamiToaster & JSXBase.HTMLAttributes<HTMLSamiToasterElement>;
+            /**
+             * Pista breve sobre un control: aparece al pasar el ratón (tras `delay` ms) o al
+             * enfocarlo con teclado, y se cierra con Esc. Queda enlazada con aria-describedby.
+             * Solo para información complementaria: en pantallas táctiles no hay hover,
+             * así que nada imprescindible debe vivir únicamente en un tooltip.
+             * Un botón solo-icono ya muestra su `label` como tooltip nativo.
+             */
+            "sami-tooltip": LocalJSX.SamiTooltip & JSXBase.HTMLAttributes<HTMLSamiTooltipElement>;
+            /**
+             * Barra superior del dashboard: botón de navegación (móvil), buscador que abre
+             * la paleta de comandos (⌘K / Ctrl K) y acciones a la derecha.
+             */
+            "sami-topbar": LocalJSX.SamiTopbar & JSXBase.HTMLAttributes<HTMLSamiTopbarElement>;
+            /**
+             * Árbol navegable (carpetas, categorías, organigrama). Patrón treeview de ARIA:
+             * ↑↓ recorren, → abre o entra, ← cierra o sube al padre, Inicio/Fin,
+             * Intro/Espacio eligen, * abre los hermanos, y teclear salta por la inicial.
+             */
+            "sami-tree": LocalJSX.SamiTree & JSXBase.HTMLAttributes<HTMLSamiTreeElement>;
         }
     }
 }

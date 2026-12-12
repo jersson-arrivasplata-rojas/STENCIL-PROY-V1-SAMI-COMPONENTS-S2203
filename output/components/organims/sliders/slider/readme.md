@@ -7,9 +7,9 @@
 
 ## Properties
 
-| Property     | Attribute     | Description | Type      | Default |
-| ------------ | ------------- | ----------- | --------- | ------- |
-| `showStatus` | `show-status` |             | `boolean` | `false` |
+| Property     | Attribute     | Description                           | Type      | Default |
+| ------------ | ------------- | ------------------------------------- | --------- | ------- |
+| `showStatus` | `show-status` | Muestra el indicador "Slide n/total". | `boolean` | `false` |
 
 
 ----------------------------------------------

@@ -1,25 +1,20 @@
 import { newSpecPage } from '@stencil/core/testing';
 import { Form } from '../form';
 
-describe('@Form', () => {
+describe('sami-form', () => {
+  it('renderiza un <form> con method y action del host', async () => {
+    const page = await newSpecPage({ components: [Form], html: `<sami-form method="post" action="/enviar"><input name="q" /></sami-form>` });
+    const form = page.root.querySelector('form');
+    expect(form.classList.contains('sami-form')).toBe(true);
+    expect(form.getAttribute('method')).toBe('post');
+    expect(form.getAttribute('action')).toBe('/enviar');
+    expect(page.root.querySelector('input[name="q"]')).not.toBeNull();
+  });
 
-  it('#should render a square avatar', async () => {
-    const page = await newSpecPage({
-      components: [Form],
-      html: `<sami-card-tag></sami-card-tag>`
-    });
-
-    expect(page.root).toEqualHtml(`
-    <a class="sami-card-image" href="#">
-        <sami-card-tag text="1">
-          <div>1</div>
-        </sami-card-tag>
-        <div class="sami-card-image___background" style="">
-        </div>
-        <div class="sami-card-image___content">
-          <p class="sami-card-image___subtitle">{this.title}</p>
-          <p class="sami-card-image___title">{this.subtitle}</p>
-        </div>
-      </a>`);
+  it('sin method ni action no los inventa', async () => {
+    const page = await newSpecPage({ components: [Form], html: `<sami-form></sami-form>` });
+    const form = page.root.querySelector('form');
+    expect(form.hasAttribute('method')).toBe(false);
+    expect(form.hasAttribute('action')).toBe(false);
   });
 });

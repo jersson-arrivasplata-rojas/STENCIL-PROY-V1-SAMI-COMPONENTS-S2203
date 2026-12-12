@@ -18,17 +18,17 @@
 
 ## Properties
 
-| Property       | Attribute       | Description | Type     | Default     |
-| -------------- | --------------- | ----------- | -------- | ----------- |
-| `alt`          | `alt`           |             | `string` | `undefined` |
-| `display`      | `display`       |             | `string` | `'block'`   |
-| `filterInvert` | `filter-invert` |             | `string` | `'0'`       |
-| `height`       | `height`        |             | `string` | `undefined` |
-| `margin`       | `margin`        |             | `string` | `'auto'`    |
-| `objectFit`    | `object-fit`    |             | `string` | `'cover'`   |
-| `opacity`      | `opacity`       |             | `string` | `'0'`       |
-| `src`          | `src`           |             | `string` | `undefined` |
-| `width`        | `width`         |             | `string` | `undefined` |
+| Property       | Attribute       | Description                                                      | Type     | Default     |
+| -------------- | --------------- | ---------------------------------------------------------------- | -------- | ----------- |
+| `alt`          | `alt`           | Texto alternativo. Déjalo vacío solo si la imagen es decorativa. | `string` | `undefined` |
+| `display`      | `display`       | Valor de display.                                                | `string` | `'block'`   |
+| `filterInvert` | `filter-invert` | Inversión de color (0–10, según el enum de SAMI).                | `string` | `'0'`       |
+| `height`       | `height`        | Alto (atributo height).                                          | `string` | `undefined` |
+| `margin`       | `margin`        | Margen (`auto`…).                                                | `string` | `'auto'`    |
+| `objectFit`    | `object-fit`    | Ajuste de la imagen: `cover` o `contain`.                        | `string` | `'cover'`   |
+| `opacity`      | `opacity`       | Opacidad (0–10, según el enum de SAMI).                          | `string` | `'0'`       |
+| `src`          | `src`           | URL de la imagen.                                                | `string` | `undefined` |
+| `width`        | `width`         | Ancho (atributo width).                                          | `string` | `undefined` |
 
 
 ----------------------------------------------

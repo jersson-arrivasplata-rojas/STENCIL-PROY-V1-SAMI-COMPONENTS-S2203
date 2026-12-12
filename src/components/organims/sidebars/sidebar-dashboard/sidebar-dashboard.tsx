@@ -37,16 +37,16 @@ export class SidebarDashboard {
     this.children = Array.from(this.host.children);
 
     (this.children).forEach(x => {
-      const part = Array.from(x['part']);
-      if (part && part[0] == 'menu') x.slot = 'menu';
-      if (part && part[0] == 'body') x.slot = 'body';
-      if (part && part[0] == 'footer') x.slot = 'footer';
+      const part = (x.getAttribute('part') || '').split(/\s+/);
+      if (part && part[0] == 'menu') x.setAttribute('slot', 'menu');
+      if (part && part[0] == 'body') x.setAttribute('slot', 'body');
+      if (part && part[0] == 'footer') x.setAttribute('slot', 'footer');
 
-      if (x.slot == 'menu') {
+      if (x.getAttribute('slot') == 'menu') {
         x.classList.add('sami-sidebar-dashboard___menu')
-      } else if (x.slot == 'body') {
+      } else if (x.getAttribute('slot') == 'body') {
         x.classList.add('sami-sidebar-dashboard___body')
-      } else if (x.slot == 'footer') {
+      } else if (x.getAttribute('slot') == 'footer') {
         x.classList.add('sami-sidebar-dashboard___footer')
       }
     });
@@ -67,6 +67,7 @@ export class SidebarDashboard {
     this.isMenuOpen = true;
   }
 
+  /** Abre o cierra el menú lateral. */
   @Method()
   async show() {
     this.isMenuOpen = !this.isMenuOpen;

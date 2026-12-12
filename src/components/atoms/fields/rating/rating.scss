@@ -1,0 +1,156 @@
+sami-rating {
+  display: block;
+  --sami-rating-color: var(--sami-warning-solid);
+}
+
+sami-rating[readonly] {
+  display: inline-block;
+}
+
+.sami-rating {
+  @include sami-type(var(--sami-text-sm));
+  --sami-rating-size: 24px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sami-rating--sm {
+  --sami-rating-size: 16px;
+}
+.sami-rating--lg {
+  --sami-rating-size: 32px;
+}
+
+.sami-rating__legend {
+  display: block;
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.sami-rating__row,
+.sami-rating.is-readonly {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+}
+
+.sami-rating__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.sami-rating__option {
+  position: relative;
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--sami-radius-sm);
+  cursor: pointer;
+}
+
+/* El radio cubre la estrella: recibe clics y foco, pero no se ve */
+.sami-rating__input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+/* Foco: el contorno lo dibuja la estrella que sigue al radio */
+.sami-rating__input:focus-visible + .sami-rating__star {
+  outline: 2px solid var(--sami-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.sami-rating__star {
+  position: relative;
+  display: inline-flex;
+  width: var(--sami-rating-size);
+  height: var(--sami-rating-size);
+  pointer-events: none;
+
+  svg {
+    width: var(--sami-rating-size);
+    height: var(--sami-rating-size);
+    flex-shrink: 0;
+  }
+}
+
+.sami-rating__empty path {
+  fill: var(--sami-surface-3);
+  stroke: var(--sami-line-strong);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.sami-rating__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  overflow: hidden;
+  path {
+    fill: var(--sami-rating-color);
+    stroke: var(--sami-rating-color);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+  }
+}
+
+.sami-rating__option {
+  transition: transform var(--sami-duration-1) var(--sami-ease-out);
+  &:hover {
+    transform: scale(1.08);
+  }
+}
+
+/* Vista previa al pasar el ratón: algo más clara que el valor fijado */
+.sami-rating__option.is-preview .sami-rating__fill {
+  opacity: 0.75;
+}
+
+.sami-rating.is-disabled {
+  opacity: 0.55;
+  .sami-rating__option {
+    cursor: not-allowed;
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+.sami-rating__value {
+  font-weight: 600;
+  color: var(--sami-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.sami-rating__caption {
+  color: var(--sami-muted);
+}
+
+@include sami-reduced-motion {
+  .sami-rating__option,
+  .sami-rating__option:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-rating__fill path {
+    fill: CanvasText;
+    stroke: CanvasText;
+  }
+  .sami-rating__empty path {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+}

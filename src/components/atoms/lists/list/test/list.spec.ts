@@ -1,25 +1,14 @@
 import { newSpecPage } from '@stencil/core/testing';
 import { List } from '../list';
 
-describe('@List', () => {
+describe('sami-list', () => {
+  it('por defecto es una lista no ordenada', async () => {
+    const page = await newSpecPage({ components: [List], html: `<sami-list><li>a</li></sami-list>` });
+    expect(page.root.querySelector('ul.sami-list')).not.toBeNull();
+  });
 
-  it('#should render a square avatar', async () => {
-    const page = await newSpecPage({
-      components: [List],
-      html: `<sami-card-tag></sami-card-tag>`
-    });
-
-    expect(page.root).toEqualHtml(`
-    <a class="sami-card-image" href="#">
-        <sami-card-tag text="1">
-          <div>1</div>
-        </sami-card-tag>
-        <div class="sami-card-image___background" style="">
-        </div>
-        <div class="sami-card-image___content">
-          <p class="sami-card-image___subtitle">{this.title}</p>
-          <p class="sami-card-image___title">{this.subtitle}</p>
-        </div>
-      </a>`);
+  it('type="order" renderiza <ol>', async () => {
+    const page = await newSpecPage({ components: [List], html: `<sami-list type="order"><li>a</li></sami-list>` });
+    expect(page.root.querySelector('ol.sami-list')).not.toBeNull();
   });
 });

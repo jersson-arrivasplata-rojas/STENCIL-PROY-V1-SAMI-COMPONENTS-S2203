@@ -9,6 +9,7 @@ export class HeaderMobile {
 
   @Element() host: HTMLAnchorElement;
 
+  /** Posición CSS: `fixed`, `absolute`, `relative` o `sticky`. */
   @Prop() position?: string = 'fixed';
 
   class: string[] = [];

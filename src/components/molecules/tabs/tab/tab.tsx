@@ -22,24 +22,24 @@ export class Tab {
     this.children = Array.from(this.host.children);
 
     (this.children).forEach(x => {
-      const part = Array.from(x['part']);
+      const part = (x.getAttribute('part') || '').split(/\s+/);
       if (part && part[0] == 'header') {
-        x.slot = 'header';
+        x.setAttribute('slot', 'header');
         this.header = Array.from(x.children);
         this.updateHeader();
       }
       if (part && part[0] == 'body') {
-        x.slot = 'body';
+        x.setAttribute('slot', 'body');
         this.body = Array.from(x.children);
         this.updateBody();
       }
-      if (part && part[0] == 'search') x.slot = 'search';
+      if (part && part[0] == 'search') x.setAttribute('slot', 'search');
 
-      if (x.slot == 'header') {
+      if (x.getAttribute('slot') == 'header') {
         x.classList.add('sami-tab___header');
-      } else if (x.slot == 'body') {
+      } else if (x.getAttribute('slot') == 'body') {
         x.classList.add('sami-tab___body');
-      } else if (x.slot == 'search') {
+      } else if (x.getAttribute('slot') == 'search') {
         x.classList.add('sami-tab___search');
       }
     });
@@ -67,10 +67,8 @@ export class Tab {
 
   show(position: number) {
     (this.header).forEach((x, pos) => {
-      x.firstElementChild.classList.remove('sami-tab___active');
-      if (pos === position) {
-        x.firstElementChild.classList.add('sami-tab___active');
-      }
+      // La clase va en el propio elemento de cabecera (igual que al cargar y como espera el CSS).
+      x.classList.toggle('sami-tab___active', pos === position);
     });
     (this.body).forEach((x, pos) => {
       x.classList.remove('sami-tab___active');

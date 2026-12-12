@@ -1,0 +1,10 @@
+sami-theme-toggle {
+  display: inline-flex;
+}
+
+/* Durante el cambio de tema, sin transiciones de color (cambio instantáneo y limpio) */
+html.sami-theme-switching *,
+html.sami-theme-switching *::before,
+html.sami-theme-switching *::after {
+  transition: none !important;
+}

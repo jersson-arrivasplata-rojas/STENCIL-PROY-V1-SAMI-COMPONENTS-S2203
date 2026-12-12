@@ -1,25 +1,18 @@
 import { newSpecPage } from '@stencil/core/testing';
 import { Paragraph } from '../paragraph';
 
-describe('@Tag', () => {
+describe('sami-paragraph', () => {
+  it('renderiza <p> con la variante y el encabezado', async () => {
+    const page = await newSpecPage({ components: [Paragraph], html: `<sami-paragraph type="title" heading="h2">Informes</sami-paragraph>` });
+    const p = page.root.querySelector('p');
+    expect(p.classList.contains('sami-paragraph')).toBe(true);
+    expect(p.classList.contains('sami-paragraph___title')).toBe(true);
+    expect(p.classList.contains('sami-h2')).toBe(true);
+    expect(p.textContent).toContain('Informes');
+  });
 
-  it('#should render a square avatar', async () => {
-    const page = await newSpecPage({
-      components: [Paragraph],
-      html: `<sami-card-tag></sami-card-tag>`
-    });
-
-    expect(page.root).toEqualHtml(`
-    <a class="sami-card-image" href="#">
-        <sami-card-tag text="1">
-          <div>1</div>
-        </sami-card-tag>
-        <div class="sami-card-image___background" style="">
-        </div>
-        <div class="sami-card-image___content">
-          <p class="sami-card-image___subtitle">{this.title}</p>
-          <p class="sami-card-image___title">{this.subtitle}</p>
-        </div>
-      </a>`);
+  it('subtitle usa su propia clase', async () => {
+    const page = await newSpecPage({ components: [Paragraph], html: `<sami-paragraph type="subtitle">x</sami-paragraph>` });
+    expect(page.root.querySelector('p').classList.contains('sami-paragraph___subtitle')).toBe(true);
   });
 });

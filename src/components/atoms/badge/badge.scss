@@ -1,0 +1,85 @@
+sami-badge {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.sami-badge {
+  @include sami-type(var(--sami-text-xs), 500);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--sami-radius-full);
+  border: 1px solid transparent;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  --tone-text: var(--sami-ink-2);
+  --tone-soft: var(--sami-surface-2);
+  --tone-solid: var(--sami-ink-2);
+}
+
+.sami-badge--sm {
+  height: 18px;
+  padding: 0 6px;
+  font-size: 11px;
+}
+
+.sami-badge--accent {
+  --tone-text: var(--sami-accent-text);
+  --tone-soft: var(--sami-accent-soft);
+  --tone-solid: var(--sami-accent);
+}
+.sami-badge--success {
+  --tone-text: var(--sami-success);
+  --tone-soft: var(--sami-success-soft);
+  --tone-solid: var(--sami-success-solid);
+}
+.sami-badge--warning {
+  --tone-text: var(--sami-warning);
+  --tone-soft: var(--sami-warning-soft);
+  --tone-solid: var(--sami-warning-solid);
+}
+.sami-badge--danger {
+  --tone-text: var(--sami-danger);
+  --tone-soft: var(--sami-danger-soft);
+  --tone-solid: var(--sami-danger-solid);
+}
+.sami-badge--info {
+  --tone-text: var(--sami-info);
+  --tone-soft: var(--sami-info-soft);
+  --tone-solid: var(--sami-info-solid);
+}
+
+.sami-badge--soft {
+  background: var(--tone-soft);
+  color: var(--tone-text);
+}
+
+.sami-badge--outline {
+  background: transparent;
+  border-color: var(--sami-line-strong);
+  color: var(--sami-ink-2);
+}
+
+.sami-badge--solid {
+  background: var(--tone-solid);
+  color: #fff;
+  font-weight: 600;
+}
+.sami-badge--solid.sami-badge--warning {
+  color: #0b0b0b;
+}
+
+.sami-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone-solid);
+  flex-shrink: 0;
+}
+
+.sami-badge--square {
+  border-radius: var(--sami-radius-xs);
+}

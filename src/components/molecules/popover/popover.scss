@@ -1,0 +1,59 @@
+sami-popover {
+  display: inline-flex;
+  position: relative;
+}
+
+.sami-popover__trigger {
+  display: inline-flex;
+}
+
+.sami-popover__panel {
+  @include sami-type;
+  position: fixed;
+  z-index: var(--sami-z-popover);
+  max-width: calc(100vw - 16px);
+  max-height: 480px;
+  max-height: min(480px, calc(100vh - 32px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--sami-space-1);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  box-shadow: var(--sami-shadow-pop);
+  outline: none;
+
+  /* Cerrado: fuera del árbol de accesibilidad y del orden de tabulación */
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0.97) translateY(-4px);
+  pointer-events: none;
+  transition:
+    opacity 100ms ease-out,
+    transform 100ms ease-out,
+    visibility 0s linear 100ms;
+
+  &[data-open="true"] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition:
+      opacity var(--sami-duration-2) var(--sami-ease-out),
+      transform var(--sami-duration-2) var(--sami-ease-out),
+      visibility 0s;
+  }
+
+  @include sami-reduced-motion {
+    transform: none !important;
+    transition: opacity 80ms linear, visibility 0s linear 80ms;
+    &[data-open="true"] {
+      transition: opacity 80ms linear, visibility 0s;
+    }
+  }
+}
+
+.sami-popover__panel--dialog {
+  padding: 0;
+}

@@ -1,0 +1,59 @@
+sami-otp-input {
+  display: block;
+}
+
+.sami-otp__boxes {
+  display: flex;
+  gap: var(--sami-space-2);
+}
+
+.sami-otp__box {
+  box-sizing: border-box;
+  width: 44px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  font: inherit;
+  font-size: var(--sami-text-xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  text-transform: uppercase;
+  caret-color: var(--sami-accent);
+  transition:
+    border-color var(--sami-duration-1) var(--sami-ease-out),
+    box-shadow var(--sami-duration-1) var(--sami-ease-out);
+
+  &:hover:not(:disabled) {
+    border-color: var(--sami-muted);
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--sami-accent);
+    box-shadow: 0 0 0 3px var(--sami-accent-soft);
+  }
+  &.is-filled {
+    border-color: var(--sami-ink-2);
+  }
+  &:disabled {
+    background: var(--sami-surface-2);
+    cursor: not-allowed;
+  }
+}
+
+.sami-field--invalid .sami-otp__box {
+  border-color: var(--sami-danger);
+}
+
+@include sami-media-down(420px) {
+  .sami-otp__boxes {
+    gap: 6px;
+  }
+  .sami-otp__box {
+    width: 38px;
+    height: 44px;
+  }
+}

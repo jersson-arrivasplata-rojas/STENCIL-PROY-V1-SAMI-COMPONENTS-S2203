@@ -1,0 +1,64 @@
+sami-tooltip {
+  display: inline-block;
+  position: relative;
+}
+
+.sami-tooltip {
+  @include sami-type(var(--sami-text-xs));
+  position: fixed;
+  z-index: 70;
+  max-width: 260px;
+  padding: 6px 9px;
+  border-radius: var(--sami-radius-sm);
+  background: var(--sami-ink);
+  color: var(--sami-surface);
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  white-space: normal;
+  pointer-events: none;
+  /* Oculto pero en el DOM: aria-describedby sigue resolviendo el texto */
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--sami-duration-1) var(--sami-ease-out),
+    visibility 0s linear var(--sami-duration-1);
+}
+
+.sami-tooltip--top {
+  -webkit-transform: translate(-50%, -100%);
+  transform: translate(-50%, -100%);
+}
+.sami-tooltip--bottom {
+  -webkit-transform: translate(-50%, 0);
+  transform: translate(-50%, 0);
+}
+
+.sami-tooltip--left {
+  -webkit-transform: translate(-100%, -50%);
+  transform: translate(-100%, -50%);
+}
+.sami-tooltip--right {
+  -webkit-transform: translate(0, -50%);
+  transform: translate(0, -50%);
+}
+
+.sami-tooltip.is-visible {
+  visibility: visible;
+  opacity: 1;
+  transition:
+    opacity var(--sami-duration-1) var(--sami-ease-out),
+    visibility 0s linear 0s;
+}
+
+@media (forced-colors: active) {
+  .sami-tooltip {
+    border: 1px solid CanvasText;
+  }
+}
+
+@include sami-reduced-motion {
+  .sami-tooltip {
+    transition: none;
+  }
+}

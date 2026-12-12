@@ -1,0 +1,113 @@
+sami-stat {
+  display: block;
+  min-width: 0;
+}
+
+.sami-stat {
+  @include sami-type;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+.sami-stat__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sami-space-3);
+  min-width: 0;
+}
+
+.sami-stat[aria-busy="true"] {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: var(--sami-space-3);
+}
+
+.sami-stat--panel {
+  padding: var(--sami-space-5);
+  background: var(--sami-surface);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+}
+
+.sami-stat__label {
+  margin: 0;
+  font-size: var(--sami-text-sm);
+  font-weight: 500;
+  color: var(--sami-muted);
+}
+
+/* Cifra grande: figuras proporcionales (no tabulares). Usa todo el ancho
+   y escala con la tarjeta para no truncarse en rejillas de 4 columnas. */
+.sami-stat__value {
+  margin: var(--sami-space-2) 0 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--sami-text-3xl);
+  font-size: clamp(22px, 11cqi, var(--sami-text-3xl));
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--sami-ink);
+  white-space: nowrap;
+}
+
+.sami-stat__delta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: var(--sami-space-3) 0 0;
+  font-size: var(--sami-text-sm);
+}
+
+.sami-stat__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 22px;
+  padding: 0 7px 0 5px;
+  border-radius: var(--sami-radius-full);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sami-stat__chip--good {
+  color: var(--sami-success);
+  background: var(--sami-success-soft);
+}
+.sami-stat__chip--bad {
+  color: var(--sami-danger);
+  background: var(--sami-danger-soft);
+}
+.sami-stat__chip--flat {
+  color: var(--sami-ink-2);
+  background: var(--sami-surface-2);
+}
+
+.sami-stat__period {
+  color: var(--sami-muted);
+}
+
+.sami-stat__hint {
+  margin: var(--sami-space-2) 0 0;
+  font-size: var(--sami-text-sm);
+  color: var(--sami-muted);
+}
+
+.sami-stat__trend {
+  flex-shrink: 0;
+  margin-top: -2px;
+}
+
+sami-stat {
+  container-type: inline-size;
+}
+@container (max-width: 200px) {
+  .sami-stat__trend {
+    display: none;
+  }
+}

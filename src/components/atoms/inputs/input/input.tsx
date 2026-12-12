@@ -7,8 +7,11 @@ import { textAlign } from '../../../../functions/class.function';
 })
 export class Input {
   @Element() host: HTMLInputElement;
+  /** Alineación del texto (`left`, `center`, `right`). */
   @Prop() align?: string = '';
+  /** Tipo nativo del input (también se lee del atributo `type`). */
   @Prop() type?: string = '';
+  /** Variante visual: `inline`, `subscribe` o `doc-search`. */
   @Prop() inputType?: string = '';
 
   children: Element[];

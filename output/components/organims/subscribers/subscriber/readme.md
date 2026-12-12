@@ -18,16 +18,16 @@
 
 ## Properties
 
-| Property | Attribute | Description | Type                      | Default     |
-| -------- | --------- | ----------- | ------------------------- | ----------- |
-| `toggle` | --        |             | `(e: MouseEvent) => void` | `undefined` |
+| Property | Attribute | Description                             | Type                      | Default     |
+| -------- | --------- | --------------------------------------- | ------------------------- | ----------- |
+| `toggle` | --        | Manejador de clic opcional (reservado). | `(e: MouseEvent) => void` | `undefined` |
 
 
 ## Methods
 
 ### `show() => Promise<void>`
 
-
+Abre o cierra el panel de suscripción.
 
 #### Returns
 

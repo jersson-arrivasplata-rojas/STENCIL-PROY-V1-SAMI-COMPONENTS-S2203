@@ -1,0 +1,8 @@
+sami-copy-button {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+sami-copy-button.is-copied .sami-btn__icon {
+  color: var(--sami-success);
+}

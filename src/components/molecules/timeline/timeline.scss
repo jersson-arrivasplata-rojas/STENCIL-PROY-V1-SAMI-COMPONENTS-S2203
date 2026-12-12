@@ -1,0 +1,104 @@
+sami-timeline {
+  display: block;
+}
+
+.sami-timeline {
+  @include sami-type;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sami-timeline__item {
+  position: relative;
+  display: flex;
+  gap: var(--sami-space-3);
+  padding-bottom: var(--sami-space-5);
+
+  /* Línea que une los marcadores */
+  &:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 32px;
+    bottom: 4px;
+    left: 13.5px;
+    width: 1px;
+    background: var(--sami-line);
+  }
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.sami-timeline__marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sami-surface-2);
+  color: var(--sami-muted);
+}
+
+.sami-timeline__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sami-timeline__item--accent .sami-timeline__marker {
+  background: var(--sami-accent-soft);
+  color: var(--sami-accent-text);
+}
+.sami-timeline__item--success .sami-timeline__marker {
+  background: var(--sami-success-soft);
+  color: var(--sami-success);
+}
+.sami-timeline__item--warning .sami-timeline__marker {
+  background: var(--sami-warning-soft);
+  color: var(--sami-warning);
+}
+.sami-timeline__item--danger .sami-timeline__marker {
+  background: var(--sami-danger-soft);
+  color: var(--sami-danger);
+}
+.sami-timeline__item--info .sami-timeline__marker {
+  background: var(--sami-info-soft);
+  color: var(--sami-info);
+}
+
+.sami-timeline__body {
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.sami-timeline__title {
+  margin: 0;
+  color: var(--sami-ink);
+  font-weight: 500;
+}
+
+.sami-timeline__desc {
+  margin: 2px 0 0;
+  color: var(--sami-ink-2);
+  font-size: var(--sami-text-sm);
+}
+
+.sami-timeline__time {
+  display: block;
+  margin-top: 2px;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+}
+
+.sami-timeline--compact .sami-timeline__item {
+  padding-bottom: var(--sami-space-3);
+}
+
+.sami-timeline__empty {
+  margin: 0;
+  color: var(--sami-muted);
+}

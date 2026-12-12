@@ -20,7 +20,7 @@
 
 ### `show() => Promise<void>`
 
-
+Abre o cierra el menú lateral.
 
 #### Returns
 

@@ -7,14 +7,17 @@ import { Component, h, Method, Prop, State } from '@stencil/core';
 export class Loader {
 
   @State() isOpen: boolean = false;
+  /** Variante del loader: añade la clase `sami-loader___{type}`. */
   @Prop() type: string = "";
 
+  /** Muestra el loader. */
   @Method()
   async show() {
     this.isOpen = true;
   }
 
 
+  /** Oculta el loader. */
   @Method()
   async close() {
     this.isOpen = false;

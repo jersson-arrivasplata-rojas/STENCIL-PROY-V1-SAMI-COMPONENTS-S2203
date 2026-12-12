@@ -18,11 +18,11 @@
 
 ## Properties
 
-| Property  | Attribute | Description | Type     | Default     |
-| --------- | --------- | ----------- | -------- | ----------- |
-| `align`   | `align`   |             | `string` | `'center'`  |
-| `padding` | `padding` |             | `string` | `undefined` |
-| `type`    | `type`    |             | `string` | `'card'`    |
+| Property  | Attribute | Description                             | Type     | Default     |
+| --------- | --------- | --------------------------------------- | -------- | ----------- |
+| `align`   | `align`   | Alineación de los elementos (`center`). | `string` | `'center'`  |
+| `padding` | `padding` | Padding del contenedor (valor CSS).     | `string` | `undefined` |
+| `type`    | `type`    | Disposición: `card` o `slider`.         | `string` | `'card'`    |
 
 
 ----------------------------------------------

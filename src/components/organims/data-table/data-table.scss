@@ -1,0 +1,284 @@
+sami-data-table {
+  display: block;
+  min-width: 0;
+}
+
+.sami-table {
+  @include sami-type;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sami-table__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sami-space-2);
+  margin-bottom: var(--sami-space-3);
+}
+
+.sami-table__search {
+  flex: 0 1 300px;
+  min-width: 200px;
+}
+
+.sami-table__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sami-space-2);
+  margin-left: auto;
+  &:empty {
+    display: none;
+  }
+}
+
+.sami-table__scroll {
+  position: relative; /* recorta también lo posicionado dentro (etiquetas ocultas de las casillas) */
+  overflow-x: auto;
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  outline: none;
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--sami-focus);
+  }
+}
+
+.sami-table__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+
+  th,
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--sami-line);
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    background: var(--sami-surface-2);
+    color: var(--sami-muted);
+    font-size: var(--sami-text-xs);
+    font-weight: 500;
+  }
+
+  tbody th {
+    font-weight: 500;
+    color: var(--sami-ink);
+  }
+  tbody td {
+    color: var(--sami-ink-2);
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  tbody tr {
+    transition: background-color 80ms ease-out;
+  }
+  tbody tr:hover {
+    background: var(--sami-surface-2); /* respaldo sin color-mix() */
+    background: color-mix(in oklab, var(--sami-surface-2) 60%, transparent);
+  }
+
+  .is-end {
+    text-align: right;
+  }
+  .is-center {
+    text-align: center;
+  }
+}
+
+.sami-table--compact .sami-table__table {
+  th,
+  td {
+    padding: 8px 12px;
+  }
+}
+
+.is-clickable {
+  cursor: pointer;
+  outline: none;
+  &:focus-visible > * {
+    box-shadow: inset 0 2px 0 var(--sami-focus), inset 0 -2px 0 var(--sami-focus);
+  }
+}
+
+.sami-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: -4px -6px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: var(--sami-radius-xs);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  @include sami-focus-ring(0);
+  sami-icon {
+    opacity: 0.55;
+  }
+  &:hover {
+    color: var(--sami-ink);
+    sami-icon {
+      opacity: 1;
+    }
+  }
+  &.is-sorted {
+    color: var(--sami-ink);
+    sami-icon {
+      opacity: 1;
+    }
+  }
+}
+
+.is-end .sami-table__sort {
+  flex-direction: row-reverse;
+}
+
+.sami-table__none {
+  color: var(--sami-subtle);
+}
+
+.sami-table__user {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.sami-table__user-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+.sami-table__user-name {
+  color: var(--sami-ink);
+  font-weight: 500;
+}
+.sami-table__user-sub {
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+  font-weight: 400;
+}
+
+.sami-table__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 500;
+}
+.sami-table__delta--good {
+  color: var(--sami-success);
+}
+.sami-table__delta--bad {
+  color: var(--sami-danger);
+}
+.sami-table__delta--flat {
+  color: var(--sami-muted);
+}
+
+.sami-table__footer {
+  margin-top: var(--sami-space-3);
+}
+
+/* Rayada: filas pares sombreadas */
+.sami-table--striped .sami-table__table tbody tr:nth-child(even):not(.is-selected) {
+  background: var(--sami-surface-2);
+  background: color-mix(in oklab, var(--sami-surface-2) 70%, transparent);
+}
+
+/* Con bordes: separadores verticales también */
+.sami-table--bordered .sami-table__table {
+  th + th,
+  th + td,
+  td + td,
+  td + th {
+    border-left: 1px solid var(--sami-line);
+  }
+}
+
+.sami-table__selcount {
+  align-self: center;
+  font-size: var(--sami-text-sm);
+  font-weight: 500;
+  color: var(--sami-accent-text);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------ columnas redimensionables */
+.sami-table__table.is-fixed {
+  table-layout: fixed;
+  max-width: none;
+
+  td,
+  th {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.sami-table__table th.is-resizable {
+  position: relative;
+}
+
+/* Asa de 12px dentro de la celda, junto al borde derecho (la cabecera es
+   sticky: lo que sobresaliera quedaría tapado por la columna siguiente) */
+.sami-table__resizer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 12px;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 25%;
+    bottom: 25%;
+    right: 0;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--sami-line-strong);
+    opacity: 0;
+    transition: opacity var(--sami-duration-1) var(--sami-ease-out);
+  }
+  &:hover::after,
+  &:focus-visible::after {
+    top: 0;
+    bottom: 0;
+    opacity: 1;
+    background: var(--sami-accent);
+  }
+  &:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--sami-focus);
+    border-radius: 2px;
+  }
+}
+
+th.is-resizable:hover .sami-table__resizer::after {
+  opacity: 1;
+}
+
+html.sami-col-resizing,
+html.sami-col-resizing * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}

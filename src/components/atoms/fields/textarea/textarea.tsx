@@ -1,0 +1,158 @@
+import { Component, Event, EventEmitter, h, Host, Method, Prop } from '@stencil/core';
+import { uniqueId } from '../../../../utils/format';
+import { t } from '../../../../utils/i18n';
+
+/**
+ * Área de texto con etiqueta, ayuda, error y contador opcional de caracteres.
+ * Con `autoResize` crece con el contenido hasta `maxRows`.
+ */
+@Component({
+  tag: 'sami-textarea',
+  styleUrl: 'textarea.scss',
+})
+export class Textarea {
+  /** Etiqueta visible. */
+  @Prop() label?: string;
+
+  /** Oculta la etiqueta visualmente (sigue siendo el nombre accesible). */
+  @Prop() hideLabel: boolean = false;
+
+  /** Texto de ayuda bajo el campo. */
+  @Prop() hint?: string;
+
+  /** Mensaje de error; activa aria-invalid. */
+  @Prop() error?: string;
+
+  /** Valor. */
+  @Prop({ mutable: true }) value: string = '';
+
+  /** Placeholder. */
+  @Prop() placeholder?: string;
+
+  /** name del campo (formularios). */
+  @Prop() name?: string;
+
+  /** Filas visibles iniciales. */
+  @Prop() rows: number = 4;
+
+  /** Crece con el contenido. */
+  @Prop() autoResize: boolean = false;
+
+  /** Filas máximas con autoResize; después aparece scroll. */
+  @Prop() maxRows: number = 12;
+
+  /** Longitud máxima; muestra un contador "n de máx". */
+  @Prop() maxlength?: number;
+
+  /** Obligatorio. */
+  @Prop() required: boolean = false;
+
+  /** Deshabilitado. */
+  @Prop() disabled: boolean = false;
+
+  /** Solo lectura. */
+  @Prop() readonly: boolean = false;
+
+  /** Se emite en cada pulsación. */
+  @Event() samiInput: EventEmitter<string>;
+
+  /** Se emite al confirmar el cambio (blur). */
+  @Event() samiChange: EventEmitter<string>;
+
+  private inputId = uniqueId('sami-ta');
+  private el?: HTMLTextAreaElement;
+
+  /** Enfoca el campo. */
+  @Method()
+  async setFocus() {
+    this.el?.focus();
+  }
+
+  componentDidLoad() {
+    this.resize();
+  }
+
+  componentDidUpdate() {
+    this.resize();
+  }
+
+  private resize() {
+    if (!this.autoResize || !this.el) return;
+    const el = this.el;
+    const cs = window.getComputedStyle(el);
+    const line = parseFloat(cs.lineHeight) || 21;
+    const extra = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    el.style.height = 'auto';
+    const max = line * this.maxRows + extra;
+    el.style.height = `${Math.min(el.scrollHeight, max)}px`;
+    el.style.overflowY = el.scrollHeight > max ? 'auto' : 'hidden';
+  }
+
+  render() {
+    const hintId = `${this.inputId}-hint`;
+    const errId = `${this.inputId}-err`;
+    const countId = `${this.inputId}-count`;
+    const describedBy = [this.error ? errId : null, this.hint ? hintId : null, this.maxlength ? countId : null].filter(Boolean).join(' ') || undefined;
+    const len = (this.value || '').length;
+    const near = this.maxlength && len >= this.maxlength * 0.9;
+    return (
+      <Host>
+        <div class={{ 'sami-field': true, 'sami-field--invalid': !!this.error, 'sami-field--disabled': this.disabled }}>
+          {this.label ? (
+            <label class={{ 'sami-field__label': true, 'sami-visually-hidden': this.hideLabel }} htmlFor={this.inputId}>
+              {this.label}
+              {this.required ? <span class="sami-field__req" aria-hidden="true"> *</span> : null}
+            </label>
+          ) : null}
+          <div class="sami-field__control sami-textarea__control">
+            <textarea
+              ref={el => (this.el = el)}
+              id={this.inputId}
+              class="sami-field__input sami-textarea__input"
+              name={this.name}
+              rows={this.rows}
+              placeholder={this.placeholder}
+              maxLength={this.maxlength}
+              required={this.required}
+              disabled={this.disabled}
+              readOnly={this.readonly}
+              aria-invalid={this.error ? 'true' : undefined}
+              aria-describedby={describedBy}
+              value={this.value}
+              onInput={(ev: Event) => {
+                this.value = (ev.target as HTMLTextAreaElement).value;
+                this.samiInput.emit(this.value);
+              }}
+              onChange={(ev: Event) => {
+                this.value = (ev.target as HTMLTextAreaElement).value;
+                this.samiChange.emit(this.value);
+              }}
+            ></textarea>
+          </div>
+          {this.error ? (
+            <p class="sami-field__error" id={errId}>
+              <sami-icon name="alert-triangle" size={14}></sami-icon>
+              <span>{this.error}</span>
+            </p>
+          ) : null}
+          {this.hint || this.maxlength ? (
+            <div class="sami-textarea__foot">
+              {this.hint ? (
+                <p class="sami-field__hint" id={hintId}>
+                  {this.hint}
+                </p>
+              ) : (
+                <span></span>
+              )}
+              {this.maxlength ? (
+                <span class={{ 'sami-textarea__count': true, 'sami-textarea__count--near': !!near }} id={countId}>
+                  {t('characters', { n: len, max: this.maxlength })}
+                </span>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+      </Host>
+    );
+  }
+}

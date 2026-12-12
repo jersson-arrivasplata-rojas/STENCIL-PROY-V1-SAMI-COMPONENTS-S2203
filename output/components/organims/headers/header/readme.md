@@ -18,12 +18,12 @@
 
 ## Properties
 
-| Property   | Attribute  | Description | Type      | Default   |
-| ---------- | ---------- | ----------- | --------- | --------- |
-| `align`    | `align`    |             | `string`  | `'flex'`  |
-| `desktop`  | `desktop`  |             | `boolean` | `false`   |
-| `display`  | `display`  |             | `string`  | `'flex'`  |
-| `position` | `position` |             | `string`  | `'fixed'` |
+| Property   | Attribute  | Description                                               | Type      | Default   |
+| ---------- | ---------- | --------------------------------------------------------- | --------- | --------- |
+| `align`    | `align`    | Alineación vertical de los elementos (align-items).       | `string`  | `'flex'`  |
+| `desktop`  | `desktop`  | Aplica el estilo de escritorio.                           | `boolean` | `false`   |
+| `display`  | `display`  | Valor de display (`flex`, `block`…).                      | `string`  | `'flex'`  |
+| `position` | `position` | Posición CSS: `fixed`, `absolute`, `relative` o `sticky`. | `string`  | `'fixed'` |
 
 
 ----------------------------------------------

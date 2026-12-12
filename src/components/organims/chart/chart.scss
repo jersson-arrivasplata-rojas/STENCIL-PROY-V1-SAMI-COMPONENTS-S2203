@@ -1,0 +1,465 @@
+sami-chart {
+  display: block;
+  min-width: 0;
+}
+
+.sami-chart {
+  @include sami-type(var(--sami-text-sm));
+  position: relative;
+  min-width: 0;
+  transition: opacity var(--sami-duration-2) ease-out;
+}
+
+/* Recarga: conserva el marco, atenuado, sin saltos */
+.sami-chart--refetching {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.sami-chart__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sami-space-2) var(--sami-space-4);
+  margin-bottom: var(--sami-space-3);
+}
+
+.sami-chart__view {
+  margin-left: auto;
+}
+
+.sami-chart__frame {
+  position: relative;
+  width: 100%;
+  outline: none;
+  border-radius: var(--sami-radius-sm);
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--sami-focus);
+  }
+}
+
+.sami-chart__svg {
+  display: block;
+  overflow: visible;
+  font-family: var(--sami-font);
+}
+
+/* Ejes y rejilla: línea fina, recesiva y sólida */
+.sami-chart__grid {
+  stroke: var(--sami-chart-grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.sami-chart__axis {
+  stroke: var(--sami-chart-axis);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.sami-chart__tick {
+  fill: var(--sami-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Marcas */
+.sami-chart__line {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sami-chart__line--comparison {
+  stroke-dasharray: 4 4;
+}
+.sami-chart__area {
+  opacity: 0.1;
+}
+.sami-chart__dot {
+  stroke: var(--sami-surface);
+  stroke-width: 2;
+}
+.sami-chart__bar,
+.sami-chart__seg {
+  transition: opacity var(--sami-duration-1) ease-out;
+  &.is-dim {
+    opacity: 0.55;
+  }
+}
+.sami-chart__seg {
+  stroke: var(--sami-surface);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  cursor: default;
+}
+
+.sami-chart__crosshair {
+  stroke: var(--sami-chart-axis);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.sami-chart__band {
+  fill: var(--sami-ink);
+  opacity: 0.04;
+}
+
+/* Línea de referencia: 1.5px discontinua en tono de texto secundario */
+.sami-chart__target {
+  line {
+    stroke: var(--sami-muted);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 4;
+  }
+  text {
+    fill: var(--sami-muted);
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+/* Leyenda: el color va en la marca, nunca en el texto */
+.sami-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--sami-ink-2);
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.sami-chart__key {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--key);
+}
+.sami-chart__key--line {
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+}
+.sami-chart__key--dashed {
+  width: 14px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--key) 0 4px, transparent 4px 7px);
+}
+
+/* Tooltip: el valor manda, el nombre acompaña; claves de línea, no cajas */
+.sami-chart__tooltip {
+  position: absolute;
+  top: 4px;
+  z-index: 2;
+  min-width: 150px;
+  max-width: 260px;
+  padding: 10px 12px;
+  margin-left: 12px;
+  background: var(--sami-surface);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  box-shadow: var(--sami-shadow-pop);
+  pointer-events: none;
+  animation: sami-fade-in 100ms ease-out;
+
+  &.is-right {
+    transform: translateX(calc(-100% - 24px));
+  }
+
+  ul {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .sami-chart__key {
+    width: 12px;
+    height: 2px;
+    border-radius: 2px;
+  }
+  strong {
+    font-weight: 600;
+    color: var(--sami-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  span:not(.sami-chart__key) {
+    color: var(--sami-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.sami-chart__tooltip-label {
+  margin: 0 0 6px;
+  font-size: var(--sami-text-xs);
+  color: var(--sami-muted);
+}
+
+.sami-chart__tooltip-total {
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 1px solid var(--sami-line);
+}
+
+/* Donut */
+.sami-chart__donut {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-6);
+  height: 100%;
+}
+.sami-chart__donut--stack {
+  flex-direction: column;
+  align-items: stretch;
+  .sami-chart__svg {
+    align-self: center;
+  }
+}
+.sami-chart--compact .sami-chart__donut {
+  justify-content: center;
+}
+
+.sami-chart__center-value {
+  fill: var(--sami-ink);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.sami-chart__center-label {
+  fill: var(--sami-muted);
+  font-size: 12px;
+}
+
+.sami-chart__donut-legend {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 10px minmax(0, 1fr) auto 44px;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    border-radius: var(--sami-radius-sm);
+    transition: background-color var(--sami-duration-1) ease-out;
+    &.is-active {
+      background: var(--sami-surface-2);
+    }
+  }
+}
+
+.sami-chart__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.sami-chart__donut-name {
+  color: var(--sami-ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sami-chart__donut-val {
+  color: var(--sami-ink);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.sami-chart__donut-share {
+  color: var(--sami-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Vista de tabla */
+.sami-chart__table-wrap {
+  max-height: 340px;
+  overflow: auto;
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+}
+.sami-chart__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  th,
+  td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--sami-line);
+    white-space: nowrap;
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: var(--sami-surface-2);
+    font-weight: 500;
+    color: var(--sami-muted);
+    font-size: var(--sami-text-xs);
+  }
+  tbody th {
+    font-weight: 500;
+    color: var(--sami-ink);
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .is-num {
+    text-align: right;
+  }
+}
+
+.sami-chart__compact-empty {
+  border-radius: var(--sami-radius-sm);
+  background: repeating-linear-gradient(135deg, var(--sami-surface-2) 0 6px, transparent 6px 12px);
+}
+
+@media (forced-colors: active) {
+  .sami-chart__key,
+  .sami-chart__swatch {
+    forced-color-adjust: none;
+  }
+}
+
+/* Barras horizontales: etiquetas de categoría en tinta, no en gris de eje */
+.sami-chart__tick--cat {
+  fill: var(--sami-ink-2);
+}
+
+/* Dispersión */
+.sami-chart__axis-title {
+  font-size: var(--sami-text-xs);
+  fill: var(--sami-muted);
+}
+.sami-chart__scatter-dot {
+  transition: opacity var(--sami-duration-1) ease-out, r var(--sami-duration-1) ease-out;
+  &.is-dim {
+    opacity: 0.35;
+  }
+}
+
+/* Indicador (gauge) */
+.sami-chart__gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sami-chart__gauge-track {
+  fill: var(--sami-surface-3);
+}
+.sami-chart__gauge-fill {
+  transition: d var(--sami-duration-3) var(--sami-ease-out);
+}
+.sami-chart__gauge-target {
+  stroke: var(--sami-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.sami-chart__gauge-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--sami-text-xs);
+  color: var(--sami-muted);
+}
+.sami-chart__gauge-tick {
+  width: 2px;
+  height: 10px;
+  border-radius: 1px;
+  background: var(--sami-ink);
+}
+
+/* ------------------------------------------------------------------ radar */
+.sami-chart__radar-ring {
+  fill: none;
+}
+
+.sami-chart__grid.is-active {
+  stroke: var(--sami-line-strong);
+}
+
+.sami-chart__radar-area {
+  fill: var(--key);
+  fill-opacity: 0.14;
+  stroke: var(--key);
+  stroke-width: 2;
+  stroke-linejoin: round;
+
+  &.is-comparison {
+    fill: none;
+    stroke-dasharray: 4 4;
+  }
+}
+
+.sami-chart__radar-tick {
+  font-size: 10px;
+}
+
+.sami-chart__tick--cat.is-active {
+  fill: var(--sami-ink);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------- mapa de calor */
+.sami-chart__heat {
+  width: 100%;
+}
+
+.sami-chart__heat-cell {
+  fill: var(--sami-accent);
+  transition: stroke-width var(--sami-duration-1) var(--sami-ease-out);
+
+  &.is-empty {
+    fill: var(--sami-surface-2);
+  }
+  &.is-active {
+    stroke: var(--sami-ink);
+    stroke-width: 2;
+  }
+}
+
+.sami-chart__heat-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sami-space-2);
+  margin-top: var(--sami-space-2);
+  font-size: var(--sami-text-xs);
+  color: var(--sami-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sami-chart__heat-scale {
+  display: inline-flex;
+  gap: 2px;
+
+  span {
+    width: 18px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--sami-accent);
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-chart__heat-cell {
+    stroke: CanvasText;
+    stroke-width: 0.5;
+  }
+}

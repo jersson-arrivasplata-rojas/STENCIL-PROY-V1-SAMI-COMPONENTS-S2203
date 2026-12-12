@@ -1,0 +1,164 @@
+sami-stepper {
+  display: block;
+}
+
+.sami-stepper {
+  @include sami-type(var(--sami-text-sm));
+}
+
+.sami-stepper__summary {
+  display: none;
+  margin: 0 0 var(--sami-space-2);
+  color: var(--sami-muted);
+  strong {
+    color: var(--sami-ink);
+    font-weight: 600;
+  }
+}
+
+.sami-stepper__list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sami-stepper__step {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.sami-stepper__btn {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sami-space-2);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+button.sami-stepper__btn {
+  cursor: pointer;
+  border-radius: var(--sami-radius-sm);
+  &:hover .sami-stepper__label {
+    text-decoration: underline;
+  }
+  &:focus {
+    outline: none;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus);
+    outline-offset: 3px;
+  }
+}
+
+.sami-stepper__dot {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--sami-line-strong);
+  border-radius: 50%;
+  background: var(--sami-surface);
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sami-stepper__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: 3px;
+}
+
+.sami-stepper__label {
+  color: var(--sami-muted);
+  font-weight: 500;
+}
+
+.sami-stepper__desc {
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+}
+
+.sami-stepper__step.is-done {
+  .sami-stepper__dot {
+    border-color: var(--sami-accent);
+    background: var(--sami-accent);
+    color: var(--sami-accent-ink);
+  }
+  .sami-stepper__label {
+    color: var(--sami-ink);
+  }
+}
+
+.sami-stepper__step.is-current {
+  .sami-stepper__dot {
+    border-color: var(--sami-accent);
+    color: var(--sami-accent-text);
+    box-shadow: 0 0 0 3px var(--sami-accent-soft);
+  }
+  .sami-stepper__label {
+    color: var(--sami-ink);
+    font-weight: 600;
+  }
+}
+
+/* Conector entre pasos */
+.sami-stepper--horizontal .sami-stepper__step:not(:last-child)::after {
+  content: "";
+  -webkit-box-flex: 1;
+  flex: 1;
+  height: 1.5px;
+  min-width: 16px;
+  margin: 12px var(--sami-space-3) 0;
+  background: var(--sami-line-strong);
+}
+.sami-stepper--horizontal .sami-stepper__step.is-done::after {
+  background: var(--sami-accent);
+}
+
+.sami-stepper--vertical .sami-stepper__list {
+  flex-direction: column;
+}
+.sami-stepper--vertical .sami-stepper__step {
+  padding-bottom: var(--sami-space-5);
+}
+.sami-stepper--vertical .sami-stepper__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  bottom: 2px;
+  left: 12px;
+  width: 1.5px;
+  background: var(--sami-line-strong);
+}
+.sami-stepper--vertical .sami-stepper__step.is-done::after {
+  background: var(--sami-accent);
+}
+
+/* Pantallas estrechas: el horizontal muestra el resumen y solo los puntos */
+@media (max-width: 639px) {
+  .sami-stepper--horizontal .sami-stepper__summary {
+    display: block;
+  }
+  .sami-stepper--horizontal .sami-stepper__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}

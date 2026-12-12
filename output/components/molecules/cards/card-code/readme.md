@@ -18,30 +18,30 @@
 
 ## Properties
 
-| Property                  | Attribute                    | Description | Type      | Default     |
-| ------------------------- | ---------------------------- | ----------- | --------- | ----------- |
-| `author`                  | `author`                     |             | `string`  | `""`        |
-| `authorEmail`             | `author-email`               |             | `string`  | `""`        |
-| `authorFontSize`          | `author-font-size`           |             | `string`  | `""`        |
-| `backgroundColor`         | `background-color`           |             | `string`  | `"#ffffff"` |
-| `backgroundImage`         | `background-image`           |             | `string`  | `""`        |
-| `box`                     | `box`                        |             | `boolean` | `false`     |
-| `contentSubtitle`         | `content-subtitle`           |             | `string`  | `""`        |
-| `contentSubtitleFontSize` | `content-subtitle-font-size` |             | `string`  | `""`        |
-| `contentTitle`            | `content-title`              |             | `string`  | `""`        |
-| `contentTitleFontSize`    | `content-title-font-size`    |             | `string`  | `""`        |
-| `directionRight`          | `direction-right`            |             | `boolean` | `false`     |
-| `flexDirection`           | `flex-direction`             |             | `string`  | `undefined` |
-| `identify`                | `identify`                   |             | `string`  | `""`        |
-| `marginTop`               | `margin-top`                 |             | `string`  | `undefined` |
-| `paddingLeft`             | `padding-left`               |             | `string`  | `undefined` |
-| `paddingRight`            | `padding-right`              |             | `string`  | `undefined` |
-| `preview`                 | `preview`                    |             | `boolean` | `false`     |
-| `subtitleImage`           | `subtitle-image`             |             | `string`  | `""`        |
-| `subtitleImageFontSize`   | `subtitle-image-font-size`   |             | `string`  | `""`        |
-| `titleImage`              | `title-image`                |             | `string`  | `""`        |
-| `titleImageFontSize`      | `title-image-font-size`      |             | `string`  | `""`        |
-| `type`                    | `type`                       |             | `string`  | `""`        |
+| Property                  | Attribute                    | Description                                                     | Type      | Default     |
+| ------------------------- | ---------------------------- | --------------------------------------------------------------- | --------- | ----------- |
+| `author`                  | `author`                     | Nombre del autor.                                               | `string`  | `""`        |
+| `authorEmail`             | `author-email`               | Correo del autor, mostrado al pie.                              | `string`  | `""`        |
+| `authorFontSize`          | `author-font-size`           | Tamaño de fuente del autor (valor CSS).                         | `string`  | `""`        |
+| `backgroundColor`         | `background-color`           | Color de fondo de la primera sección y del borde de la tarjeta. | `string`  | `"#ffffff"` |
+| `backgroundImage`         | `background-image`           | URL de la imagen de la primera sección.                         | `string`  | `""`        |
+| `box`                     | `box`                        | Resalta la tarjeta con el estilo activo (borde marcado).        | `boolean` | `false`     |
+| `contentSubtitle`         | `content-subtitle`           | Subtítulo del contenido.                                        | `string`  | `""`        |
+| `contentSubtitleFontSize` | `content-subtitle-font-size` | Tamaño de fuente del subtítulo del contenido (valor CSS).       | `string`  | `""`        |
+| `contentTitle`            | `content-title`              | Título del contenido.                                           | `string`  | `""`        |
+| `contentTitleFontSize`    | `content-title-font-size`    | Tamaño de fuente del título del contenido (valor CSS).          | `string`  | `""`        |
+| `directionRight`          | `direction-right`            | Alinea la segunda sección a la derecha.                         | `boolean` | `false`     |
+| `flexDirection`           | `flex-direction`             | Dirección flex del contenedor (valor CSS de flex-direction).    | `string`  | `undefined` |
+| `identify`                | `identify`                   | Sufijo del id del contenedor: `sami-card-code___{identify}`.    | `string`  | `""`        |
+| `marginTop`               | `margin-top`                 | Margen superior del contenido (valor CSS).                      | `string`  | `undefined` |
+| `paddingLeft`             | `padding-left`               | Padding izquierdo del contenido (valor CSS).                    | `string`  | `undefined` |
+| `paddingRight`            | `padding-right`              | Padding derecho del contenido (valor CSS).                      | `string`  | `undefined` |
+| `preview`                 | `preview`                    | Muestra el slot `view-html` dentro de un marco de vista previa. | `boolean` | `false`     |
+| `subtitleImage`           | `subtitle-image`             | Subtítulo que se muestra sobre la imagen.                       | `string`  | `""`        |
+| `subtitleImageFontSize`   | `subtitle-image-font-size`   | Tamaño de fuente del subtítulo de la imagen (valor CSS).        | `string`  | `""`        |
+| `titleImage`              | `title-image`                | Título que se muestra sobre la imagen.                          | `string`  | `""`        |
+| `titleImageFontSize`      | `title-image-font-size`      | Tamaño de fuente del título de la imagen (valor CSS).           | `string`  | `""`        |
+| `type`                    | `type`                       | Clase que se aplica a la imagen.                                | `string`  | `""`        |
 
 
 ----------------------------------------------

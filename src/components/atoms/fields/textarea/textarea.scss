@@ -1,0 +1,35 @@
+sami-textarea {
+  display: block;
+}
+
+.sami-field__control.sami-textarea__control {
+  align-items: stretch;
+}
+
+.sami-field__control .sami-field__input.sami-textarea__input {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: var(--sami-space-2) var(--sami-space-3);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.sami-textarea__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--sami-space-3);
+}
+
+.sami-textarea__count {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: var(--sami-text-xs);
+  color: var(--sami-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sami-textarea__count--near {
+  color: var(--sami-warning);
+}

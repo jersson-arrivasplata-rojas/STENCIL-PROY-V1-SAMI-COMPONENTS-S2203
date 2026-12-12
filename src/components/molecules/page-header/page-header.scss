@@ -1,0 +1,60 @@
+sami-page-header {
+  display: block;
+}
+
+.sami-page-header {
+  @include sami-type;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sami-space-4) var(--sami-space-6);
+}
+
+.sami-page-header__text {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.sami-page-header__title {
+  margin: 0;
+  font-size: var(--sami-text-3xl);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--sami-ink);
+  text-wrap: balance;
+}
+
+.sami-page-header__desc {
+  margin: var(--sami-space-2) 0 0;
+  max-width: 65ch;
+  font-size: var(--sami-text-md);
+  color: var(--sami-muted);
+  text-wrap: pretty;
+}
+
+.sami-page-header__extra:empty {
+  display: none;
+}
+.sami-page-header__extra {
+  margin-top: var(--sami-space-3);
+}
+
+.sami-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sami-space-2);
+  &:empty {
+    display: none;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .sami-page-header__title {
+    font-size: var(--sami-text-2xl);
+  }
+  .sami-page-header__actions {
+    width: 100%;
+  }
+}

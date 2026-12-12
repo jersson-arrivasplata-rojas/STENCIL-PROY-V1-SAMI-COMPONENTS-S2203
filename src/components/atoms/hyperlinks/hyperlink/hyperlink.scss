@@ -1,4 +1,3 @@
-@import "../../../../global/base.scss";
 $wrap: "sami-hyperlink";
 
 #{$wrap} {
@@ -68,4 +67,12 @@ $wrap: "sami-hyperlink";
     }
   }
 
+}
+
+/* Foco visible para teclado (el componente quita el outline nativo) */
+#{$wrap} a:focus-visible,
+#{$wrap} button:focus-visible,
+#{$wrap} input:focus-visible {
+  outline: 2px solid var(--sami-focus);
+  outline-offset: 2px;
 }

@@ -1,0 +1,118 @@
+sami-accordion-item {
+  display: block;
+}
+
+.sami-acc {
+  @include sami-type;
+  border-bottom: 1px solid var(--sami-line);
+}
+
+.sami-acc__heading {
+  margin: 0;
+  font: inherit;
+}
+
+.sami-acc__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-3);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--sami-space-3) var(--sami-space-1);
+  border: 0;
+  background: transparent;
+  color: var(--sami-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover .sami-acc__title {
+    color: var(--sami-accent-text);
+  }
+  &:focus {
+    outline: none;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus);
+    outline-offset: -2px;
+    border-radius: var(--sami-radius-sm);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+
+.sami-acc__icon {
+  flex-shrink: 0;
+  color: var(--sami-muted);
+}
+
+.sami-acc__titles {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sami-acc__title {
+  font-weight: 600;
+  transition: color var(--sami-duration-1) var(--sami-ease-out);
+}
+
+.sami-acc__desc {
+  font-size: var(--sami-text-sm);
+  color: var(--sami-muted);
+}
+
+.sami-acc__caret {
+  flex-shrink: 0;
+  color: var(--sami-muted);
+  transition: -webkit-transform var(--sami-duration-2) var(--sami-ease-out);
+  transition: transform var(--sami-duration-2) var(--sami-ease-out);
+}
+.sami-acc.is-open .sami-acc__caret {
+  -webkit-transform: rotate(180deg);
+  transform: rotate(180deg);
+}
+
+.sami-acc__content {
+  padding: 0 var(--sami-space-1) var(--sami-space-4);
+  color: var(--sami-ink-2);
+}
+
+/* Cerrada: fuera de la vista, del orden de tabulación y del árbol de accesibilidad */
+.sami-acc:not(.is-open) .sami-acc__panel {
+  display: none;
+}
+
+/* Apertura animada donde el navegador lo permite (en el resto, al instante) */
+@supports (grid-template-rows: 0fr) {
+  .sami-acc__panel,
+  .sami-acc:not(.is-open) .sami-acc__panel {
+    display: grid;
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows var(--sami-duration-2) var(--sami-ease-out),
+      visibility 0s linear 0s;
+  }
+  .sami-acc:not(.is-open) .sami-acc__panel {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows var(--sami-duration-2) var(--sami-ease-out),
+      visibility 0s linear var(--sami-duration-2);
+  }
+  .sami-acc__inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+@include sami-reduced-motion {
+  .sami-acc__caret,
+  .sami-acc__panel {
+    transition: none;
+  }
+}

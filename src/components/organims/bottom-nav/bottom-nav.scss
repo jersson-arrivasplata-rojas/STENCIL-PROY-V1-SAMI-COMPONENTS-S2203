@@ -1,0 +1,102 @@
+sami-bottom-nav {
+  display: none;
+}
+
+sami-bottom-nav[always] {
+  display: block;
+}
+
+@include sami-media-down(768px) {
+  sami-bottom-nav {
+    display: block;
+  }
+}
+
+.sami-bottom-nav {
+  @include sami-type(var(--sami-text-xs), 500);
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--sami-z-sticky);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-top: 1px solid var(--sami-line);
+  background: var(--sami-surface);
+  box-shadow: 0 -4px 16px rgb(0 0 0 / 0.04);
+}
+
+/* Dentro de una demo o maqueta: sin fijar */
+sami-bottom-nav[always] .sami-bottom-nav,
+.sami-bottom-nav--static {
+  position: static;
+}
+
+.sami-bottom-nav__list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.sami-bottom-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: 6px 4px;
+  color: var(--sami-muted);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  &:hover {
+    color: var(--sami-ink);
+  }
+  &.is-active {
+    color: var(--sami-accent-text);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus);
+    outline-offset: -4px;
+    border-radius: var(--sami-radius-md);
+  }
+}
+
+.sami-bottom-nav__icon {
+  position: relative;
+  display: inline-flex;
+  padding: 2px 14px;
+  border-radius: var(--sami-radius-full);
+  transition: background-color var(--sami-duration-1) var(--sami-ease-out);
+}
+
+.is-active .sami-bottom-nav__icon {
+  background: var(--sami-accent-soft);
+}
+
+.sami-bottom-nav__badge {
+  position: absolute;
+  top: -4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: var(--sami-radius-full);
+  background: var(--sami-danger);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--sami-surface);
+}
+
+.sami-bottom-nav__label {
+  max-width: 100%;
+  @include sami-truncate;
+}

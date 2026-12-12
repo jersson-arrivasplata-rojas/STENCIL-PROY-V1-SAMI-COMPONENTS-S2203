@@ -1,30 +1,522 @@
 <!DOCTYPE html>
-<html dir="ltr" lang="en">
+<html dir="ltr" lang="es">
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0,
-      minimum-scale=1.0, maximum-scale=5.0" />
-  <title>Stencil Component Starter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Informes · SAMI</title>
+  <meta name="description" content="Demostración de SAMI Components: dashboard de informes construido con Stencil." />
+  <meta name="color-scheme" content="light dark" />
 
-  <script type="module" src="/build/sami.esm.js"></script>
-  <script nomodule src="/build/sami.js"></script>
+  <!-- Aplica el tema guardado antes del primer pintado (sin destello) -->
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="build/sami.css" />
+  <!-- Rutas relativas: evitan la reescritura del entry de Stencil 2.15 en el build www (bug: apuntaba a chunks de dist/esm) -->
+  <script type="module" src="build/sami.esm.js"></script>
+  <script nomodule src="build/sami.js"></script>
 
   <style>
-    #sami-tag {
-      --sami-tag-background: red;
-      --sami-tag-right: 30px;
+    /* Composición de la página de demostración: solo layout, todo lo visual viene de los tokens */
+    .demo-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 2px 6px 0;
+      margin-bottom: var(--sami-space-5);
+      color: var(--sami-rail-ink);
+      text-decoration: none;
     }
-    *, body{
-      background: #b61332;
+    .demo-brand__mark { flex-shrink: 0; }
+    .demo-brand__name { font-weight: 650; font-size: var(--sami-text-md); letter-spacing: -0.01em; line-height: 1.2; }
+    .demo-brand__ws { display: block; font-size: var(--sami-text-xs); color: var(--sami-rail-muted); font-weight: 400; letter-spacing: 0; }
+
+    .demo-rail-spacer { flex: 1; min-height: var(--sami-space-6); }
+    .demo-usage {
+      padding: var(--sami-space-4);
+      border: 1px solid var(--sami-rail-line);
+      border-radius: var(--sami-radius-md);
+      background: rgb(255 255 255 / 0.03);
+      color: var(--sami-rail-ink);
+      --sami-accent: var(--sami-rail-accent);
     }
+    .demo-usage p { margin: 0; }
+    .demo-usage__title { font-weight: 500; font-size: var(--sami-text-sm); }
+    .demo-usage__sub { margin-top: 2px !important; color: var(--sami-rail-muted); font-size: var(--sami-text-xs); }
+    .demo-usage sami-progress { margin-top: var(--sami-space-3); color: var(--sami-rail-ink); font-size: var(--sami-text-xs); }
+    .demo-usage a { display: inline-block; margin-top: var(--sami-space-3); color: var(--sami-rail-accent); font-size: var(--sami-text-sm); font-weight: 500; text-decoration: none; }
+    .demo-usage a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .demo-trigger-count { position: relative; display: inline-flex; }
+    .demo-count {
+      position: absolute; top: 3px; right: 3px;
+      min-width: 16px; height: 16px; padding: 0 4px;
+      border-radius: 999px; border: 2px solid var(--sami-bg);
+      background: var(--sami-danger-solid); color: #fff;
+      font-size: 10px; font-weight: 700; line-height: 12px; text-align: center;
+      pointer-events: none; box-sizing: content-box;
+    }
+    .demo-user-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      height: 40px; padding: 0 8px 0 4px; margin-left: 4px;
+      border: 0; border-radius: var(--sami-radius-md);
+      background: transparent; color: var(--sami-ink); font: inherit; cursor: pointer;
+      transition: background-color var(--sami-duration-1) ease-out;
+    }
+    .demo-user-btn:hover { background: var(--sami-surface-2); }
+    .demo-user-btn:focus-visible { outline: 2px solid var(--sami-focus); outline-offset: 2px; }
+    .demo-user-btn__text { display: flex; flex-direction: column; text-align: left; line-height: 1.25; }
+    .demo-user-btn__name { font-weight: 500; font-size: var(--sami-text-sm); }
+    .demo-user-btn__role { color: var(--sami-muted); font-size: var(--sami-text-xs); }
+    @media (max-width: 899.98px) { .demo-user-btn__text, .demo-user-btn > sami-icon { display: none; } }
+
+    .demo-user-head { display: flex; align-items: center; gap: 10px; padding: 10px 10px 8px; }
+    .demo-user-head p { margin: 0; line-height: 1.3; }
+    .demo-user-head .name { font-weight: 600; }
+    .demo-user-head .mail { color: var(--sami-muted); font-size: var(--sami-text-sm); }
+
+    .demo-pop-foot { padding: 8px 12px 10px; border-top: 1px solid var(--sami-line); }
+    .demo-pop-foot a { font-size: var(--sami-text-sm); font-weight: 500; color: var(--sami-accent-text); text-decoration: none; }
+    .demo-pop-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .demo-pop-list { padding: 4px; }
+    .demo-notif-icon {
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--sami-surface-2); color: var(--sami-ink-2);
+    }
+    .demo-notif-icon.is-danger { background: var(--sami-danger-soft); color: var(--sami-danger); }
+    .demo-notif-icon.is-success { background: var(--sami-success-soft); color: var(--sami-success); }
+    .demo-notif-icon.is-accent { background: var(--sami-accent-soft); color: var(--sami-accent-text); }
+
+    .demo-counters { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; color: var(--sami-muted); font-size: var(--sami-text-sm); }
+    .demo-counters strong { color: var(--sami-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    .demo-section { margin-top: var(--sami-space-10); }
+    [data-view][hidden] { display: none !important; }
+    /* Páginas de demo/pages.js */
+    .demo-page > * + * { margin-top: var(--sami-space-6); }
+    .demo-page > .demo-charts { margin-top: var(--sami-space-4); }
+    .demo-span-12 { grid-column: span 12; }
+    .demo-stack > * + * { margin-top: var(--sami-space-4); }
+    .demo-form { display: grid; gap: var(--sami-space-4); grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-bottom: var(--sami-space-4); }
+    .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sami-space-2) var(--sami-space-3); }
+    .demo-row--end { justify-content: flex-end; margin-top: var(--sami-space-4); }
+    .demo-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px var(--sami-space-5); margin: 0 0 var(--sami-space-5); }
+    .demo-dl dt { color: var(--sami-muted); }
+    .demo-dl dd { margin: 0; color: var(--sami-ink); }
+    .demo-subtitle { margin: var(--sami-space-5) 0 var(--sami-space-3); font-size: var(--sami-text-sm); font-weight: 600; color: var(--sami-ink); }
+    .demo-muted { color: var(--sami-muted); }
+    .demo-help-group > .sami-section-title { margin-bottom: var(--sami-space-3); }
+    .demo-plans { display: grid; gap: var(--sami-space-4); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .demo-plans + * { margin-top: var(--sami-space-6); }
+    .sami-section-title + .demo-plans { margin-top: var(--sami-space-3); }
+    .demo-plan { display: flex; flex-direction: column; }
+    .demo-plan.is-current { border-color: var(--sami-accent); }
+    .demo-plan__price { margin: 0 0 var(--sami-space-3); font-size: var(--sami-text-2xl); font-weight: 650; font-variant-numeric: tabular-nums; }
+    .demo-plan__price span { color: var(--sami-muted); font-size: var(--sami-text-sm); font-weight: 400; }
+    .demo-plan__list { flex: 1; margin: 0 0 var(--sami-space-4); padding: 0; list-style: none; color: var(--sami-ink-2); }
+    .demo-plan__list li { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+    .demo-plan__list sami-icon { color: var(--sami-success); }
+    .demo-builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--sami-space-6); margin-top: var(--sami-space-6); }
+    .demo-builder__nav { justify-content: space-between; margin-top: var(--sami-space-6); }
+    @media (max-width: 899.98px) { .demo-builder { grid-template-columns: minmax(0, 1fr); } }
+    .demo-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sami-space-3); }
+    .demo-split__pane { overflow: hidden; }
+    .demo-split__pane sami-chat { margin: calc(-1 * var(--sami-space-5)); }
+    .demo-split { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: var(--sami-space-4); align-items: start; }
+    .demo-split__head { justify-content: space-between; margin-bottom: var(--sami-space-2); }
+    .demo-split__list sami-menu-item.is-current { background: var(--sami-surface-2); border-radius: var(--sami-radius-md); }
+    .demo-split__reply { margin-top: var(--sami-space-5); padding-top: var(--sami-space-4); border-top: 1px solid var(--sami-line); }
+    @media (max-width: 899.98px) { .demo-split { grid-template-columns: minmax(0, 1fr); } }
+    .demo-profile { display: flex; flex-direction: column; align-items: center; gap: var(--sami-space-4); }
+    .demo-profile sami-file-upload { align-self: stretch; }
+    .demo-prose { max-width: 760px; }
+    .demo-prose h2 { margin: var(--sami-space-6) 0 var(--sami-space-2); font-size: var(--sami-text-md); }
+    .demo-prose p { margin: 0; color: var(--sami-ink-2); line-height: 1.65; }
+    .demo-prose a { color: var(--sami-accent-text); }
+    .demo-auth { max-width: 420px; margin: 6vh auto 0; }
+    .demo-auth__brand { text-align: center; margin-bottom: var(--sami-space-6); }
+    .demo-auth__title { margin: var(--sami-space-3) 0 4px; font-size: var(--sami-text-xl); }
+    .demo-auth__row { justify-content: space-between; }
+    .demo-auth__row a, .demo-auth__foot a { color: var(--sami-accent-text); font-size: var(--sami-text-sm); }
+    .demo-auth__foot { text-align: center; color: var(--sami-muted); }
+    .demo-auth__submit { display: block; }
+    .demo-auth__submit button { width: 100%; justify-content: center; }
+    .demo-help-group + .demo-help-group { margin-top: var(--sami-space-6); }
+    .demo-labeled { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+
+    /* El título recibe el foco al cambiar de página (para lectores de pantalla); no es un control, no lleva anillo */
+    .sami-page-header__title[tabindex="-1"]:focus, #page-root h1[tabindex="-1"]:focus { outline: none !important; }
+    .demo-section__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sami-space-3) var(--sami-space-6); margin-bottom: var(--sami-space-4); }
+
+    .demo-filters {
+      display: flex; flex-wrap: wrap; align-items: center; gap: var(--sami-space-2) var(--sami-space-3);
+      margin-top: var(--sami-space-8); padding: var(--sami-space-3);
+      border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); background: var(--sami-surface);
+    }
+    .demo-filters__divider { width: 1px; align-self: stretch; background: var(--sami-line); margin: 2px 4px; }
+    .demo-filters__end { margin-left: auto; }
+    .demo-filters__summary { width: 100%; margin: 2px 2px 0; color: var(--sami-muted); font-size: var(--sami-text-sm); }
+    .demo-custom {
+      display: none; width: 100%; flex-wrap: wrap; align-items: flex-end; gap: var(--sami-space-3);
+      padding-top: var(--sami-space-3); border-top: 1px solid var(--sami-line);
+    }
+    .demo-custom.is-open { display: flex; }
+    .demo-custom sami-text-field { width: 190px; }
+    .demo-custom__hint { margin: 0 0 8px; color: var(--sami-muted); font-size: var(--sami-text-sm); }
+    @media (max-width: 899.98px) { .demo-filters__divider { display: none; } .demo-filters__end { margin-left: 0; } }
+
+    .demo-stats { display: grid; gap: var(--sami-space-4); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 1279.98px) { .demo-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 559.98px) { .demo-stats { grid-template-columns: minmax(0, 1fr); } }
+
+    .demo-charts { display: grid; gap: var(--sami-space-4); grid-template-columns: repeat(12, minmax(0, 1fr)); margin-top: var(--sami-space-4); }
+    .demo-span-8 { grid-column: span 8; }
+    .demo-span-4 { grid-column: span 4; }
+    .demo-span-6 { grid-column: span 6; }
+    @media (max-width: 1199.98px) { .demo-span-8, .demo-span-4, .demo-span-6 { grid-column: span 12; } }
+
+    .demo-reports-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sami-space-2) var(--sami-space-3); margin-bottom: var(--sami-space-4); }
+    .demo-reports-toolbar sami-text-field { flex: 0 1 300px; min-width: 200px; }
+    .demo-reports-toolbar__end { display: flex; flex-wrap: wrap; gap: var(--sami-space-2); margin-left: auto; }
+    .demo-reports { display: grid; gap: var(--sami-space-4); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+    .demo-reports.is-list { grid-template-columns: minmax(0, 1fr); gap: var(--sami-space-2); }
+    .demo-reports-empty { border: 1px dashed var(--sami-line-strong); border-radius: var(--sami-radius-lg); }
+
+    .demo-footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sami-space-3) var(--sami-space-5); }
+    .demo-footer a { color: var(--sami-muted); text-decoration: none; }
+    .demo-footer a:hover { color: var(--sami-ink); text-decoration: underline; text-underline-offset: 3px; }
+    .demo-footer__end { margin-left: auto; }
+
+    .demo-form { display: grid; gap: var(--sami-space-4); }
+    .demo-form-row { display: grid; gap: var(--sami-space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 639.98px) { .demo-form-row { grid-template-columns: minmax(0, 1fr); } }
+    .demo-builder { display: grid; gap: var(--sami-space-6); grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+    @media (max-width: 799.98px) { .demo-builder { grid-template-columns: minmax(0, 1fr); } }
+    .demo-preview { padding: var(--sami-space-4); border: 1px solid var(--sami-line); border-radius: var(--sami-radius-md); background: var(--sami-bg); }
+    .demo-preview__label { margin: 0 0 var(--sami-space-3); font-size: var(--sami-text-sm); color: var(--sami-muted); }
+    .demo-label { display: block; margin-bottom: 6px; font-size: var(--sami-text-sm); font-weight: 500; }
+    .demo-next { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+    .demo-next li { display: flex; align-items: center; gap: 8px; color: var(--sami-ink-2); font-variant-numeric: tabular-nums; }
+    .demo-next li sami-icon { color: var(--sami-muted); }
+    .demo-note { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px 12px; border-radius: var(--sami-radius-md); background: var(--sami-surface-2); color: var(--sami-ink-2); font-size: var(--sami-text-sm); }
+    .demo-note sami-icon { margin-top: 2px; color: var(--sami-muted); }
   </style>
 </head>
 
-<body>
-  <sami-hyperlink color="white" class="border-solid border-width-2 border-color-white-900 text-decoration-none p-1 right-0 position-absolute" href="#" target="_self" onclick="subscriberToggle()">
-    CLICK SUSCRIBETE
-</sami-hyperlink>
+<body class="sami-body">
+  <sami-app-shell>
+
+    <!-- ============================ RAIL ============================ -->
+    <div slot="sidebar" style="display: contents">
+      <a class="demo-brand" href="#/informes" aria-label="SAMI, inicio">
+        <svg class="demo-brand__mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#2f6bea" />
+          <rect x="8" y="16" width="4" height="8" rx="2" fill="#fff" opacity=".55" />
+          <rect x="14" y="11" width="4" height="13" rx="2" fill="#fff" opacity=".8" />
+          <rect x="20" y="7" width="4" height="17" rx="2" fill="#fff" />
+        </svg>
+        <span class="demo-brand__name">SAMI Analytics <span class="demo-brand__ws">Norte Labs · Plan Growth</span></span>
+      </a>
+
+      <sami-nav id="nav" filterable></sami-nav>
+
+      <div class="demo-rail-spacer"></div>
+
+      <div class="demo-usage">
+        <p class="demo-usage__title">Créditos de análisis</p>
+        <p class="demo-usage__sub">Se renuevan el 1 de enero</p>
+        <sami-progress value="6800" max="10000" tone="auto" label="Usados" value-text="6.800 de 10.000"></sami-progress>
+        <a href="#/suscripcion">Ampliar el plan</a>
+      </div>
+    </div>
+
+    <!-- ============================ TOPBAR ============================ -->
+    <sami-topbar slot="topbar" search-label="Buscar páginas, informes…">
+      <div slot="actions" style="display: contents">
+
+        <sami-popover kind="dialog" width="360px" label="Mensajes">
+          <span slot="trigger" class="demo-trigger-count">
+            <sami-button variant="ghost" icon-only icon="mail" label="Mensajes, 2 sin leer"></sami-button>
+            <span class="demo-count" aria-hidden="true">2</span>
+          </span>
+          <div class="sami-menu-header">
+            <span>Mensajes</span>
+            <sami-button size="sm" variant="ghost" id="mark-read">Marcar todo como leído</sami-button>
+          </div>
+          <div class="demo-pop-list">
+            <sami-menu-item href="#/mensajes/lucia" unread description="¿Podemos mover la revisión trimestral al jueves por la tarde?" meta="hace 8 minutos">
+              <sami-avatar slot="start" name="Lucía Paredes" size="32" decorative></sami-avatar>Lucía Paredes
+            </sami-menu-item>
+            <sami-menu-item href="#/mensajes/mateo" unread description="Te dejé comentarios en el informe de churn por región." meta="hace 1 hora">
+              <sami-avatar slot="start" name="Mateo Quispe" size="32" decorative></sami-avatar>Mateo Quispe
+            </sami-menu-item>
+            <sami-menu-item href="#/mensajes/valeria" description="Listo, ya actualicé los objetivos de MRR para 2027." meta="ayer">
+              <sami-avatar slot="start" name="Valeria Soto" size="32" decorative></sami-avatar>Valeria Soto
+            </sami-menu-item>
+          </div>
+          <div class="demo-pop-foot"><a href="#/mensajes">Ir a la bandeja de mensajes</a></div>
+        </sami-popover>
+
+        <sami-popover kind="dialog" width="380px" label="Notificaciones">
+          <span slot="trigger" class="demo-trigger-count">
+            <sami-button variant="ghost" icon-only icon="bell" label="Notificaciones, 3 nuevas"></sami-button>
+            <span class="demo-count" aria-hidden="true">3</span>
+          </span>
+          <div class="sami-menu-header">
+            <span>Notificaciones</span>
+            <sami-badge tone="accent" size="sm">3 nuevas</sami-badge>
+          </div>
+          <div class="demo-pop-list">
+            <sami-menu-item href="#/informes" unread description="El informe «Ingresos recurrentes mensuales» se envió a 6 personas." meta="ahora mismo">
+              <span slot="start" class="demo-notif-icon is-success"><sami-icon name="send" size="15"></sami-icon></span>Envío programado completado
+            </sami-menu-item>
+            <sami-menu-item href="#/facturas" unread description="El pago de Altiplano Foods fue rechazado. Se reintentará mañana a las 9:00." meta="hace 25 minutos">
+              <span slot="start" class="demo-notif-icon is-danger"><sami-icon name="credit-card" size="15"></sami-icon></span>Pago rechazado
+            </sami-menu-item>
+            <sami-menu-item href="#/clientes" unread description="Rumbo Logística pasó de 40 a 55 licencias." meta="hace 2 horas">
+              <span slot="start" class="demo-notif-icon is-accent"><sami-icon name="trending-up" size="15"></sami-icon></span>Expansión de cuenta
+            </sami-menu-item>
+            <sami-menu-item href="#/analisis/detalle" description="Mateo Quispe compartió «Churn de clientes» contigo." meta="ayer, 16:10">
+              <span slot="start" class="demo-notif-icon"><sami-icon name="share" size="15"></sami-icon></span>Informe compartido
+            </sami-menu-item>
+          </div>
+          <div class="demo-pop-foot"><a href="#/notificaciones">Abrir el centro de notificaciones</a></div>
+        </sami-popover>
+
+        <sami-theme-toggle></sami-theme-toggle>
+
+        <sami-popover width="240px" label="Menú de la cuenta">
+          <button slot="trigger" class="demo-user-btn" type="button" aria-label="Cuenta de Ana Torres">
+            <sami-avatar name="Ana Torres" size="32" status="online" decorative></sami-avatar>
+            <span class="demo-user-btn__text">
+              <span class="demo-user-btn__name">Ana Torres</span>
+              <span class="demo-user-btn__role">Directora de Finanzas</span>
+            </span>
+            <sami-icon name="chevron-down" size="14"></sami-icon>
+          </button>
+          <div class="demo-user-head" role="presentation">
+            <sami-avatar name="Ana Torres" size="36" decorative></sami-avatar>
+            <div><p class="name">Ana Torres</p><p class="mail">ana.torres@nortelabs.example</p></div>
+          </div>
+          <div class="sami-menu-separator" role="separator"></div>
+          <sami-menu-item icon="user" href="#/perfil">Mi perfil</sami-menu-item>
+          <sami-menu-item icon="settings" href="#/ajustes/notificaciones">Preferencias</sami-menu-item>
+          <sami-menu-item icon="credit-card" href="#/suscripcion">Suscripción</sami-menu-item>
+          <div class="sami-menu-separator" role="separator"></div>
+          <sami-menu-item icon="command" id="menu-shortcuts" hint="⌘K">Buscar y atajos</sami-menu-item>
+          <sami-menu-item icon="help-circle" href="#/ayuda">Ayuda</sami-menu-item>
+          <div class="sami-menu-separator" role="separator"></div>
+          <sami-menu-item icon="log-out" tone="danger" href="#/acceso">Cerrar sesión</sami-menu-item>
+        </sami-popover>
+      </div>
+    </sami-topbar>
+
+    <!-- ============================ MAIN ============================ -->
+    <sami-page-header data-view="informes" heading="Informes" description="Vistas guardadas del negocio de suscripciones, listas para abrir, compartir o enviar con programación. Cada vista previa sigue el rango y los filtros de abajo.">
+      <ul class="demo-counters" id="counters" aria-live="polite"></ul>
+      <div slot="actions" style="display: contents">
+        <sami-button icon="download" id="export-all">Exportar</sami-button>
+        <sami-button variant="primary" icon="plus" id="new-report">Nuevo informe</sami-button>
+      </div>
+    </sami-page-header>
+
+    <!-- Filtros: una fila, encima de todo lo que afectan -->
+    <section class="demo-filters" data-view="informes" aria-label="Rango de fechas y filtros">
+      <sami-segmented id="range" label="Rango de fechas" value="12M"></sami-segmented>
+      <span class="demo-filters__divider" aria-hidden="true"></span>
+      <sami-select id="compare" label="Comparar con" label-position="inline" size="md" value="previous"></sami-select>
+      <sami-select id="f-plan" label="Plan" label-position="inline" placeholder="Todos" value=""></sami-select>
+      <sami-select id="f-region" label="Región" label-position="inline" placeholder="Todas" value=""></sami-select>
+      <sami-select id="f-segment" label="Segmento" label-position="inline" placeholder="Todos" value=""></sami-select>
+      <sami-button class="demo-filters__end" variant="ghost" icon="refresh" id="reset" disabled>Restablecer</sami-button>
+
+      <div class="demo-custom" id="custom-range">
+        <sami-text-field id="from" type="month" label="Desde" min="2025-10" max="2026-11" value="2026-01"></sami-text-field>
+        <sami-text-field id="to" type="month" label="Hasta" min="2025-10" max="2026-11" value="2026-11"></sami-text-field>
+        <sami-button variant="secondary" id="apply-range">Aplicar rango</sami-button>
+        <p class="demo-custom__hint" id="custom-hint">Hasta 12 meses completos, desde octubre de 2025.</p>
+      </div>
+      <p class="demo-filters__summary" id="filters-summary" aria-live="polite"></p>
+    </section>
+
+    <!-- Cifras fijadas -->
+    <section class="demo-section" data-view="informes" aria-labelledby="pinned-title">
+      <div class="demo-section__head">
+        <div>
+          <h2 class="sami-section-title" id="pinned-title">Cifras fijadas</h2>
+          <p class="sami-section-sub">Los cuatro números que el equipo directivo lee primero, para el rango y los filtros de arriba.</p>
+        </div>
+        <sami-button icon="download" size="sm" id="export-figures">Exportar cifras</sami-button>
+      </div>
+      <div class="demo-stats">
+        <sami-stat id="stat-mrr" label="MRR" loading></sami-stat>
+        <sami-stat id="stat-customers" label="Clientes activos" loading></sami-stat>
+        <sami-stat id="stat-churn" label="Churn mensual" delta-suffix="pp" invert loading></sami-stat>
+        <sami-stat id="stat-arpa" label="Ingreso medio por cuenta" loading></sami-stat>
+      </div>
+
+      <div class="demo-charts">
+        <article class="sami-panel demo-span-8">
+          <header class="sami-panel__head">
+            <div>
+              <h3 class="sami-panel__title">Ingresos recurrentes</h3>
+              <p class="sami-panel__sub">MRR al cierre de cada mes frente al periodo de comparación.</p>
+            </div>
+          </header>
+          <sami-chart id="chart-mrr" type="area" label="Ingresos recurrentes por mes" value-format="currency" height="280" target-label="Objetivo"></sami-chart>
+        </article>
+        <article class="sami-panel demo-span-4">
+          <header class="sami-panel__head">
+            <div>
+              <h3 class="sami-panel__title">MRR por plan</h3>
+              <p class="sami-panel__sub">Reparto al cierre del rango.</p>
+            </div>
+          </header>
+          <sami-chart id="chart-plan" type="donut" label="MRR por plan" value-format="currency" height="220"></sami-chart>
+        </article>
+        <article class="sami-panel demo-span-6">
+          <header class="sami-panel__head">
+            <div>
+              <h3 class="sami-panel__title">Altas y bajas de clientes</h3>
+              <p class="sami-panel__sub">Cuentas nuevas y cancelaciones por mes.</p>
+            </div>
+          </header>
+          <sami-chart id="chart-flow" type="bar" label="Altas y bajas de clientes por mes" height="240"></sami-chart>
+        </article>
+        <article class="sami-panel demo-span-6">
+          <header class="sami-panel__head">
+            <div>
+              <h3 class="sami-panel__title">Nuevo MRR por origen</h3>
+              <p class="sami-panel__sub">Ventas nuevas, expansión y reactivación, apilados.</p>
+            </div>
+          </header>
+          <sami-chart id="chart-sources" type="bar" stacked label="Nuevo MRR por origen" value-format="currency" height="240"></sami-chart>
+        </article>
+      </div>
+    </section>
+
+    <!-- Informes guardados -->
+    <section class="demo-section" data-view="informes" aria-labelledby="reports-title">
+      <div class="demo-section__head">
+        <div>
+          <h2 class="sami-section-title" id="reports-title">Informes guardados y compartidos</h2>
+          <p class="sami-section-sub">Abre un informe para ver el gráfico completo y sus números, o usa el menú de cada tarjeta para programarlo, compartirlo o exportarlo.</p>
+        </div>
+      </div>
+      <div class="demo-reports-toolbar">
+        <sami-text-field id="report-search" type="search" icon="search" label="Buscar un informe" hide-label placeholder="Buscar un informe"></sami-text-field>
+        <sami-segmented id="report-filter" label="Mostrar" size="md" value="all"></sami-segmented>
+        <div class="demo-reports-toolbar__end">
+          <sami-select id="report-sort" label="Ordenar" label-position="inline" value="recent"></sami-select>
+          <sami-segmented id="report-view" label="Vista" value="card" icon-only></sami-segmented>
+        </div>
+      </div>
+      <div class="demo-reports" id="reports" aria-live="polite"></div>
+    </section>
+
+    <!-- Tabla -->
+    <section class="demo-section" data-view="informes" aria-labelledby="accounts-title">
+      <div class="demo-section__head">
+        <div>
+          <h2 class="sami-section-title" id="accounts-title">Cuentas con más ingresos</h2>
+          <p class="sami-section-sub">Ordena por cualquier columna o busca una cuenta. Las cuentas en riesgo tienen uso a la baja en los últimos 30 días.</p>
+        </div>
+      </div>
+      <sami-data-table id="accounts" caption="Cuentas con más ingresos" search-placeholder="Buscar cuenta, responsable o plan" page-size="6" row-clickable loading>
+        <sami-button slot="toolbar" size="sm" icon="download" id="export-accounts">Exportar CSV</sami-button>
+      </sami-data-table>
+    </section>
+
+    <!-- Resto de páginas: las dibuja demo/pages.js según la ruta (#/pedidos, #/tickets…) -->
+    <div id="page-root" data-view="page" hidden></div>
+
+    <!-- ============================ FOOTER ============================ -->
+    <div slot="footer" class="demo-footer">
+      <span>© 2026 SAMI</span>
+      <a href="#/privacidad">Privacidad</a>
+      <a href="#/terminos">Términos</a>
+      <a href="#/ayuda">Ayuda</a>
+      <span class="demo-footer__end"><sami-badge tone="success" dot>Todos los sistemas operativos</sami-badge></span>
+    </div>
+  </sami-app-shell>
+
+  <!-- ============================ DIÁLOGOS ============================ -->
+  <sami-modal id="modal-new" heading="Nuevo informe" description="Elige una métrica, cómo dividirla y cómo dibujarla. La vista previa se actualiza mientras editas." size="lg">
+    <div class="demo-builder">
+      <form class="demo-form" id="new-form" novalidate>
+        <sami-text-field id="nr-name" label="Nombre" required placeholder="Por ejemplo: MRR de clientes Enterprise" hint="Así aparecerá en tus informes y en los envíos." auto-focus></sami-text-field>
+        <div class="demo-form-row">
+          <sami-select id="nr-metric" label="Métrica" value="mrr"></sami-select>
+          <sami-select id="nr-split" label="Dividir por" value="none"></sami-select>
+        </div>
+        <div>
+          <span class="demo-label" id="nr-chart-label">Gráfico</span>
+          <sami-segmented id="nr-chart" label="Tipo de gráfico" value="area" block></sami-segmented>
+        </div>
+        <sami-select id="nr-range" label="Rango de fechas" value="page"></sami-select>
+      </form>
+      <div class="demo-preview">
+        <p class="demo-preview__label">Vista previa</p>
+        <sami-chart id="nr-preview" type="area" label="Vista previa del informe" height="220" show-view-toggle="false"></sami-chart>
+      </div>
+    </div>
+    <div slot="footer" style="display: contents">
+      <sami-button id="nr-cancel">Cancelar</sami-button>
+      <sami-button variant="primary" id="nr-save" label="Guardar en mis informes"></sami-button>
+    </div>
+  </sami-modal>
+
+  <sami-modal id="modal-schedule" heading="Programar envío" description="Envía este informe por correo de forma periódica.">
+    <div class="demo-form">
+      <div>
+        <span class="demo-label">Frecuencia</span>
+        <sami-segmented id="sc-freq" label="Frecuencia" value="weekly" block></sami-segmented>
+      </div>
+      <div class="demo-form-row">
+        <sami-select id="sc-day" label="Día" value="1"></sami-select>
+        <sami-select id="sc-time" label="Hora" value="08:00"></sami-select>
+      </div>
+      <sami-chips-input id="sc-to" label="Enviar a" placeholder="nombre@empresa.com" hint="Pulsa Enter o escribe una coma para añadir a alguien."></sami-chips-input>
+      <div>
+        <span class="demo-label">Adjuntar como</span>
+        <sami-segmented id="sc-format" label="Adjuntar como" value="pdf"></sami-segmented>
+      </div>
+      <div>
+        <span class="demo-label">Próximos envíos</span>
+        <ul class="demo-next" id="sc-next"></ul>
+      </div>
+    </div>
+    <div slot="footer" style="display: contents">
+      <sami-button variant="danger-ghost" id="sc-stop" data-align="start">Detener envíos</sami-button>
+      <sami-button id="sc-cancel">Cancelar</sami-button>
+      <sami-button variant="primary" id="sc-save">Guardar programación</sami-button>
+    </div>
+  </sami-modal>
+
+  <sami-modal id="modal-share" heading="Compartir informe" size="sm">
+    <div class="demo-form">
+      <sami-select id="sh-perm" label="Las personas con acceso" value="view"></sami-select>
+      <p class="demo-note"><sami-icon name="users" size="15"></sami-icon><span>Cualquier persona de Norte Labs con el enlace puede ver este informe.</span></p>
+      <sami-text-field id="sh-link" label="Enlace" readonly value="">
+        <sami-button slot="end" size="sm" icon="link" id="sh-copy">Copiar</sami-button>
+      </sami-text-field>
+    </div>
+    <div slot="footer" style="display: contents">
+      <sami-button id="sh-cancel">Cancelar</sami-button>
+      <sami-button variant="primary" id="sh-save">Guardar acceso</sami-button>
+    </div>
+  </sami-modal>
+
+  <sami-command-palette id="cmd"></sami-command-palette>
+  <sami-toaster></sami-toaster>
+
+  <script type="module" src="demo/reports.js"></script>
 </body>
 
 </html>

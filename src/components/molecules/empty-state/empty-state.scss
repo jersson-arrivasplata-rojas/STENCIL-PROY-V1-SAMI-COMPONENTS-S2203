@@ -1,0 +1,61 @@
+sami-empty-state {
+  display: block;
+}
+
+.sami-empty {
+  @include sami-type;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--sami-space-12) var(--sami-space-6);
+}
+
+.sami-empty--compact {
+  padding: var(--sami-space-8) var(--sami-space-4);
+}
+
+.sami-empty__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--sami-space-4);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface-2);
+  border: 1px solid var(--sami-line);
+  color: var(--sami-muted);
+}
+
+.sami-empty--compact .sami-empty__icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: var(--sami-space-3);
+}
+
+.sami-empty__heading {
+  margin: 0;
+  font-size: var(--sami-text-md);
+  font-weight: 600;
+  color: var(--sami-ink);
+  text-wrap: balance;
+}
+
+.sami-empty__desc {
+  margin: 6px 0 0;
+  max-width: 44ch;
+  color: var(--sami-muted);
+  text-wrap: pretty;
+}
+
+.sami-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sami-space-2);
+  margin-top: var(--sami-space-5);
+  &:empty {
+    display: none;
+  }
+}

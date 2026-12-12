@@ -1,25 +1,32 @@
-@import "../../../../global/base.scss";
 $wrap: "sami-card-image";
 
-:is(#{$wrap}, #{$wrap} a, #{$wrap} sami-img .#{$wrap}___background, #{$wrap} sami-img .#{$wrap}___background img) {
+#{$wrap},
+#{$wrap} a,
+#{$wrap} sami-img .#{$wrap}___background,
+#{$wrap} sami-img .#{$wrap}___background img {
   height: 100%;
   width: 100%;
 }
-:is(#{$wrap} a.#{$wrap}, #{$wrap} sami-span, #{$wrap} div.#{$wrap}___content, sami-img .#{$wrap}___background) {
+#{$wrap} a.#{$wrap},
+#{$wrap} sami-span,
+#{$wrap} div.#{$wrap}___content,
+sami-img .#{$wrap}___background {
   position: absolute;
 }
 
-:is(#{$wrap} sami-img .#{$wrap}___background, #{$wrap} div.#{$wrap}___content) {
+#{$wrap} sami-img .#{$wrap}___background,
+#{$wrap} div.#{$wrap}___content {
   top: 0;
   left: 0;
 }
 /*, #{$wrap} sami-span span*/
-:is(#{$wrap} sami-span) {
+#{$wrap} sami-span {
   background: var(--sami-white-900);
   color: var(--sami-dark);
 }
 
-:is(#{$wrap} div.sami-card-image___content, #{$wrap} p) {
+#{$wrap} div.sami-card-image___content,
+#{$wrap} p {
   background: transparent;
 }
 

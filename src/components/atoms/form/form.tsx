@@ -17,8 +17,9 @@ export class Form {
     this.class = (className).split(' ');
     this.host.className = '';
     
-    this.method = this.host.method;
-    this.action = this.host.action;
+    // Un custom element no tiene .method/.action: se leen los atributos del host.
+    this.method = this.host.getAttribute('method') || undefined;
+    this.action = this.host.getAttribute('action') || undefined;
   }
 
   private getClass(): string {
@@ -28,7 +29,7 @@ export class Form {
   render() {
     return (
       <form
-        class={`sami-input ${this.getClass()}`}
+        class={`sami-form ${this.getClass()}`.trim()}
         method={this.method}
         action={this.action}>
         <slot />

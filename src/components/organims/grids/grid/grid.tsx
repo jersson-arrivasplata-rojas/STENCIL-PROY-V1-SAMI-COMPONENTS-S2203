@@ -7,8 +7,11 @@ import { justifyItems } from '../../../../functions/class.function';
 })
 export class Grid {
   @Element() host: HTMLDivElement;
+  /** Alineación de los elementos (`center`). */
   @Prop() align?: string = 'center';
+  /** Disposición: `card` o `slider`. */
   @Prop() type?: string = 'card';
+  /** Padding del contenedor (valor CSS). */
   @Prop() padding?: string;
   class: string[] = [];
 

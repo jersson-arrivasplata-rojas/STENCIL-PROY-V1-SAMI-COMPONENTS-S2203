@@ -8,6 +8,7 @@ export class Slider {
 	//@Element() el: HTMLElement;
 	@Element() host: HTMLDivElement;
 
+	/** Muestra el indicador "Slide n/total". */
 	@Prop() showStatus: boolean = false;
 	@State() currentSlideNumber: number = 0;
 	private slidesCount: number = 0;

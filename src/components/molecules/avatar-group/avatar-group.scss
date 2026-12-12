@@ -1,0 +1,55 @@
+sami-avatar-group {
+  display: flex;
+  width: -moz-fit-content;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.sami-avatar-group {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sami-avatar-group__item {
+  position: relative;
+  display: flex;
+  & + & {
+    margin-left: var(--sami-avatar-overlap, -9px);
+  }
+  /* El que está bajo el ratón sube, para leer sus iniciales completas */
+  &:hover {
+    z-index: 1;
+  }
+}
+
+/* Anillo del color de la superficie: separa cada avatar del que tapa.
+   Va en el propio círculo (no en el <li>) para que siga su forma exacta. */
+.sami-avatar-group .sami-avatar,
+.sami-avatar-group__more {
+  box-shadow: 0 0 0 2px var(--sami-avatar-ring, var(--sami-surface));
+}
+
+.sami-avatar-group__more {
+  @include sami-type(var(--sami-text-xs), 600);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--sami-surface-3);
+  color: var(--sami-ink-2);
+  font-variant-numeric: tabular-nums;
+  cursor: default;
+}
+
+.sami-avatar-group--square .sami-avatar-group__more {
+  border-radius: 28%;
+}
+
+/* Apilados, el punto de estado queda medio tapado por el siguiente avatar y
+   se lee como una mancha. Se oculta; el estado sigue en el nombre accesible. */
+.sami-avatar-group .sami-avatar__status {
+  display: none;
+}

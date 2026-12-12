@@ -8,46 +8,68 @@ import { Devices } from '@jersson-arrivasplata-rojas/sami-utils/core/build';
 export class CardCode {
   @Element() host: HTMLDivElement;
 
+  /** Resalta la tarjeta con el estilo activo (borde marcado). */
   @Prop() box?: boolean = false;
 
+  /** Muestra el slot `view-html` dentro de un marco de vista previa. */
   @Prop() preview?: boolean = false;
 
+  /** Alinea la segunda sección a la derecha. */
   @Prop() directionRight?: boolean = false;
 
+  /** Dirección flex del contenedor (valor CSS de flex-direction). */
   @Prop() flexDirection?: string;
 
+  /** Sufijo del id del contenedor: `sami-card-code___{identify}`. */
   @Prop() identify?: string = "";
 
+  /** Nombre del autor. */
   @Prop() author?: string = "";
 
+  /** Correo del autor, mostrado al pie. */
   @Prop() authorEmail?: string = "";
 
+  /** Color de fondo de la primera sección y del borde de la tarjeta. */
   @Prop() backgroundColor?: string = "#ffffff";
 
+  /** Tamaño de fuente del autor (valor CSS). */
   @Prop() authorFontSize?: string = "";
 
+  /** Tamaño de fuente del título del contenido (valor CSS). */
   @Prop() contentTitleFontSize?: string = "";
 
+  /** Título del contenido. */
   @Prop() contentTitle?: string = "";
 
+  /** Tamaño de fuente del subtítulo del contenido (valor CSS). */
   @Prop() contentSubtitleFontSize?: string = "";
 
+  /** Subtítulo del contenido. */
   @Prop() contentSubtitle?: string = "";
 
 
+  /** Título que se muestra sobre la imagen. */
   @Prop() titleImage?: string = "";
 
+  /** Tamaño de fuente del título de la imagen (valor CSS). */
   @Prop() titleImageFontSize?: string = "";
 
 
+  /** Subtítulo que se muestra sobre la imagen. */
   @Prop() subtitleImage?: string = "";
 
+  /** Tamaño de fuente del subtítulo de la imagen (valor CSS). */
   @Prop() subtitleImageFontSize?: string = "";
 
+  /** URL de la imagen de la primera sección. */
   @Prop() backgroundImage?: string = "";
+  /** Padding derecho del contenido (valor CSS). */
   @Prop() paddingRight?: string;
+  /** Padding izquierdo del contenido (valor CSS). */
   @Prop() paddingLeft?: string;
+  /** Margen superior del contenido (valor CSS). */
   @Prop() marginTop?: string;
+  /** Clase que se aplica a la imagen. */
   @Prop() type?: string = "";
   @State() width: string = "";
   class: string[] = [];

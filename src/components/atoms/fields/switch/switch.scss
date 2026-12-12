@@ -1,0 +1,85 @@
+sami-switch {
+  display: block;
+}
+
+.sami-switch--end {
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: reverse;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+
+.sami-switch__track {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 36px;
+  height: 20px;
+  margin-top: 1px;
+}
+
+/* El input ocupa toda la pista: área de clic y foco nativos */
+.sami-switch__input {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--sami-line-strong);
+  cursor: pointer;
+  transition: background-color var(--sami-duration-2) var(--sami-ease-out);
+
+  &:checked {
+    background: var(--sami-accent);
+  }
+  &:focus {
+    outline: none;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus);
+    outline-offset: 2px;
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.sami-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 40, 0.25);
+  pointer-events: none;
+  transition: -webkit-transform var(--sami-duration-2) var(--sami-ease-out);
+  transition: transform var(--sami-duration-2) var(--sami-ease-out);
+}
+.sami-switch__input:checked + .sami-switch__thumb {
+  -webkit-transform: translateX(16px);
+  transform: translateX(16px);
+}
+
+/* Alto contraste de Windows: la pista no tiene borde propio */
+@media (forced-colors: active) {
+  .sami-switch__input {
+    border: 1px solid ButtonText;
+  }
+  .sami-switch__thumb {
+    background: ButtonText;
+  }
+}
+
+@include sami-reduced-motion {
+  .sami-switch__input,
+  .sami-switch__thumb {
+    transition: none;
+  }
+}

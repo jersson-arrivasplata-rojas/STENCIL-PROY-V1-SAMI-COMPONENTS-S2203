@@ -1,0 +1,174 @@
+sami-button {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+sami-button[block] {
+  display: flex;
+  width: 100%;
+}
+
+.sami-btn {
+  @include sami-type(var(--sami-text-base), 500);
+  @include sami-press;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sami-space-2);
+  height: var(--sami-control-md);
+  padding: 0 var(--sami-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--sami-radius-md);
+  background: transparent;
+  color: var(--sami-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--sami-duration-1) var(--sami-ease-out),
+    border-color var(--sami-duration-1) var(--sami-ease-out),
+    color var(--sami-duration-1) var(--sami-ease-out),
+    box-shadow var(--sami-duration-1) var(--sami-ease-out),
+    transform 140ms var(--sami-ease-out);
+  @include sami-focus-ring(2px);
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.sami-btn--block {
+  width: 100%;
+}
+
+/* Tamaños */
+.sami-btn--sm {
+  height: var(--sami-control-sm);
+  padding: 0 var(--sami-space-3);
+  font-size: var(--sami-text-sm);
+  gap: 6px;
+  border-radius: var(--sami-radius-sm);
+}
+.sami-btn--lg {
+  height: var(--sami-control-lg);
+  padding: 0 var(--sami-space-5);
+  font-size: var(--sami-text-md);
+}
+.sami-btn--icon-only {
+  padding: 0;
+  width: var(--sami-control-md);
+  &.sami-btn--sm {
+    width: var(--sami-control-sm);
+  }
+  &.sami-btn--lg {
+    width: var(--sami-control-lg);
+  }
+}
+
+/* Variantes */
+.sami-btn--primary {
+  background: var(--sami-accent);
+  color: var(--sami-accent-ink);
+  box-shadow: var(--sami-shadow-1), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: var(--sami-accent-hover);
+  }
+  &:active:not(:disabled) {
+    background: var(--sami-accent-press);
+  }
+}
+
+.sami-btn--secondary {
+  background: var(--sami-surface);
+  border-color: var(--sami-line-strong);
+  color: var(--sami-ink);
+  box-shadow: var(--sami-shadow-1);
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: var(--sami-surface-2);
+    border-color: var(--sami-muted); /* respaldo sin color-mix() */
+    border-color: color-mix(in oklab, var(--sami-line-strong) 70%, var(--sami-ink));
+  }
+}
+
+.sami-btn--ghost {
+  color: var(--sami-ink-2);
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: var(--sami-surface-2);
+    color: var(--sami-ink);
+  }
+  &[aria-pressed="true"] {
+    color: var(--sami-ink);
+  }
+}
+
+.sami-btn--danger {
+  background: var(--sami-danger-solid);
+  color: #fff;
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: var(--sami-danger-solid); /* respaldo sin color-mix() */
+    background: color-mix(in oklab, var(--sami-danger-solid) 88%, #000);
+  }
+}
+
+.sami-btn--danger-ghost {
+  color: var(--sami-danger);
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: var(--sami-danger-soft);
+  }
+}
+
+.sami-btn__label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sami-btn--pill {
+  border-radius: var(--sami-radius-full);
+}
+.sami-btn--circle {
+  border-radius: 50%;
+  padding: 0;
+  width: var(--sami-control-md);
+  &.sami-btn--sm {
+    width: var(--sami-control-sm);
+    border-radius: 50%;
+  }
+  &.sami-btn--lg {
+    width: var(--sami-control-lg);
+  }
+}
+
+.sami-btn--icon-only .sami-btn__label:empty {
+  display: none;
+}
+
+/* Carga: el texto conserva su ancho (sin salto de layout) */
+.sami-btn--loading {
+  cursor: progress;
+  .sami-btn__label,
+  .sami-btn__icon {
+    opacity: 0;
+  }
+}
+
+.sami-btn__spinner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: sami-spin 700ms linear infinite;
+  @include sami-reduced-motion {
+    animation-duration: 2s;
+  }
+}

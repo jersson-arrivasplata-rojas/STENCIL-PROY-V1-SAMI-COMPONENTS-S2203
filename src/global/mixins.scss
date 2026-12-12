@@ -1,0 +1,72 @@
+/*
+  mixins.scss — se inyecta en cada componente. Solo mixins: no emite CSS por sí mismo.
+*/
+
+/* Anillo de foco visible solo con teclado */
+@mixin sami-focus-ring($offset: 2px) {
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus);
+    outline-offset: $offset;
+  }
+}
+
+/* Respeta prefers-reduced-motion */
+@mixin sami-reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin sami-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin sami-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tipografía base de los componentes del sistema */
+@mixin sami-type($size: var(--sami-text-base), $weight: 400) {
+  font-family: var(--sami-font);
+  font-size: $size;
+  font-weight: $weight;
+  line-height: var(--sami-leading);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Feedback táctil de pulsación (Base/resources/animations-dev.md) */
+@mixin sami-press {
+  transition: transform 140ms var(--sami-ease-out);
+  &:active:not([disabled]):not([aria-disabled="true"]) {
+    transform: scale(0.97);
+  }
+  @include sami-reduced-motion {
+    transition: none;
+    &:active:not([disabled]) {
+      transform: none;
+    }
+  }
+}
+
+@mixin sami-media-up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin sami-media-down($bp) {
+  @media (max-width: ($bp - 0.02px)) {
+    @content;
+  }
+}

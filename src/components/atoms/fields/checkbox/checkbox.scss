@@ -1,0 +1,73 @@
+sami-checkbox {
+  display: block;
+}
+
+.sami-check__input {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-xs);
+  background: var(--sami-surface);
+  cursor: pointer;
+  transition:
+    background-color var(--sami-duration-1) var(--sami-ease-out),
+    border-color var(--sami-duration-1) var(--sami-ease-out);
+
+  &:hover {
+    border-color: var(--sami-muted);
+  }
+  &:checked,
+  &:indeterminate {
+    background: var(--sami-accent);
+    border-color: var(--sami-accent);
+  }
+  &:focus {
+    outline: none;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus);
+    outline-offset: 2px;
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.sami-check__mark {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  color: var(--sami-accent-ink, #fff);
+  pointer-events: none;
+  opacity: 0;
+  -webkit-transform: scale(0.6);
+  transform: scale(0.6);
+  transition:
+    opacity var(--sami-duration-1) var(--sami-ease-out),
+    transform var(--sami-duration-1) var(--sami-ease-out);
+}
+.sami-check__input:checked + .sami-check__mark,
+.sami-check__input:indeterminate + .sami-check__mark {
+  opacity: 1;
+  -webkit-transform: none;
+  transform: none;
+}
+
+@include sami-reduced-motion {
+  .sami-check__input,
+  .sami-check__mark {
+    transition: none;
+  }
+}
+
+/* Sin texto visible: solo la casilla, sin hueco a la derecha */
+.sami-check--bare {
+  gap: 0;
+  .sami-check__box {
+    margin-top: 0;
+  }
+}

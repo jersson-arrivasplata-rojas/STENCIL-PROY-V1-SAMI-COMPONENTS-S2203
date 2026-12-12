@@ -18,9 +18,9 @@
 
 ## Properties
 
-| Property | Attribute | Description | Type     | Default |
-| -------- | --------- | ----------- | -------- | ------- |
-| `url`    | `url`     |             | `string` | `'#'`   |
+| Property | Attribute | Description                       | Type     | Default |
+| -------- | --------- | --------------------------------- | -------- | ------- |
+| `url`    | `url`     | Destino del enlace de la tarjeta. | `string` | `'#'`   |
 
 
 ----------------------------------------------

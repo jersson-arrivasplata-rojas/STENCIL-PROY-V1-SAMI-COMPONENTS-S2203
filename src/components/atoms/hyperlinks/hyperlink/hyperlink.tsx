@@ -9,20 +9,28 @@ import { backgroundColor, borderStyle, borderWidth, position, textColor, textDec
 export class Hyperlink {
   @Element() host: HTMLAnchorElement;
 
+  /** Color del texto (nombre del enum de colores de SAMI). */
   @Prop() color?: string = '';
 
+  /** Posición CSS del enlace. */
   @Prop() position?: string = 'relative';
 
+  /** Estilo de borde (`solid`, `dashed`…). */
   @Prop() borderStyle?: string = '';
 
+  /** Grosor de borde en px (número). */
   @Prop() borderWidth?: string = '';
 
+  /** Decoración del texto (`none`, `underline`…). */
   @Prop() decoration?: string = '';
 
+  /** Color de fondo (nombre del enum de colores de SAMI). */
   @Prop() background?: string = '';
 
+  /** Variante: `back` u `outline-danger`. */
   @Prop() hyperlinkType?: string = '';
 
+  /** Solo se muestra en escritorio. */
   @Prop() onlyDesktop?: boolean = false;
   //@Event() ctrlClick?: () => void = () => { };
   //ctrlClick?: () => void = () => { };

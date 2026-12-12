@@ -1,0 +1,19 @@
+sami-accordion {
+  display: block;
+}
+
+.sami-accordion {
+  border-top: 1px solid var(--sami-line);
+}
+
+.sami-accordion--bordered {
+  padding: 0 var(--sami-space-4);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+}
+
+/* La última sección no repite el borde del contenedor */
+.sami-accordion--bordered > sami-accordion-item:last-child .sami-acc {
+  border-bottom: 0;
+}

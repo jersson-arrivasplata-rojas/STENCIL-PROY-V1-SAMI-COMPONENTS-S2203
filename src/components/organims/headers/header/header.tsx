@@ -9,12 +9,16 @@ export class Header {
 
   @Element() host: HTMLAnchorElement;
 
+  /** Posición CSS: `fixed`, `absolute`, `relative` o `sticky`. */
   @Prop() position?: string = 'fixed';
 
+  /** Aplica el estilo de escritorio. */
   @Prop() desktop?: boolean = false;
 
+  /** Valor de display (`flex`, `block`…). */
   @Prop() display?: string = 'flex';
 
+  /** Alineación vertical de los elementos (align-items). */
   @Prop() align?: string = 'flex';
   
   //  @Prop() zIndex?: number = 0;

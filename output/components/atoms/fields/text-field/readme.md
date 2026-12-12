@@ -1,0 +1,94 @@
+# sami-text-field
+
+
+
+<!-- Auto Generated Below -->
+
+
+## Overview
+
+Campo de texto con etiqueta, ayuda y error asociados (aria-describedby).
+El error nombra el problema y cómo resolverlo; aparece junto al campo.
+
+## Properties
+
+| Property       | Attribute      | Description                                                        | Type           | Default     |
+| -------------- | -------------- | ------------------------------------------------------------------ | -------------- | ----------- |
+| `autoFocus`    | `auto-focus`   | Enfoca el campo al montarse.                                       | `boolean`      | `false`     |
+| `autocomplete` | `autocomplete` | Autocompletado nativo.                                             | `string`       | `undefined` |
+| `disabled`     | `disabled`     | Deshabilitado.                                                     | `boolean`      | `false`     |
+| `error`        | `error`        | Mensaje de error; activa aria-invalid.                             | `string`       | `undefined` |
+| `hideLabel`    | `hide-label`   | Oculta la etiqueta visualmente (sigue siendo el nombre accesible). | `boolean`      | `false`     |
+| `hint`         | `hint`         | Texto de ayuda bajo el campo.                                      | `string`       | `undefined` |
+| `icon`         | `icon`         | Icono a la izquierda.                                              | `string`       | `undefined` |
+| `label`        | `label`        | Etiqueta visible.                                                  | `string`       | `undefined` |
+| `max`          | `max`          | Valor máximo (number, month, date).                                | `string`       | `undefined` |
+| `min`          | `min`          | Valor mínimo (number, month, date).                                | `string`       | `undefined` |
+| `name`         | `name`         | name del input (formularios).                                      | `string`       | `undefined` |
+| `placeholder`  | `placeholder`  | Placeholder (con contraste ≥ 4.5:1).                               | `string`       | `undefined` |
+| `readonly`     | `readonly`     | Solo lectura (p. ej. un enlace para copiar).                       | `boolean`      | `false`     |
+| `required`     | `required`     | Obligatorio.                                                       | `boolean`      | `false`     |
+| `size`         | `size`         | Tamaño del control.                                                | `"md" \| "sm"` | `'md'`      |
+| `type`         | `type`         | Tipo nativo (text, email, search, month, number, password, url…).  | `string`       | `'text'`    |
+| `value`        | `value`        | Valor.                                                             | `string`       | `''`        |
+
+
+## Events
+
+| Event        | Description                                     | Type                  |
+| ------------ | ----------------------------------------------- | --------------------- |
+| `samiChange` | Se emite al confirmar el cambio (blur / Enter). | `CustomEvent<string>` |
+| `samiInput`  | Se emite en cada pulsación.                     | `CustomEvent<string>` |
+
+
+## Methods
+
+### `selectAll() => Promise<void>`
+
+Selecciona todo el texto (útil para enlaces).
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `setFocus() => Promise<void>`
+
+Enfoca el campo.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+
+## Slots
+
+| Slot    | Description                                              |
+| ------- | -------------------------------------------------------- |
+| `"end"` | Contenido al final del campo (p. ej. un botón "Copiar"). |
+
+
+## Dependencies
+
+### Used by
+
+ - [sami-data-table](../../../organims/data-table)
+
+### Depends on
+
+- [sami-icon](../../icon)
+
+### Graph
+```mermaid
+graph TD;
+  sami-text-field --> sami-icon
+  sami-data-table --> sami-text-field
+  style sami-text-field fill:#f9f,stroke:#333,stroke-width:4px
+```
+
+----------------------------------------------
+
+*Built with [StencilJS](https://stenciljs.com/)*

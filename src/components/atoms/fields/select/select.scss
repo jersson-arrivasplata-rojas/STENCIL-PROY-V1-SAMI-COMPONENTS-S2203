@@ -1,0 +1,98 @@
+sami-select {
+  display: block;
+}
+
+sami-select .sami-field__input.sami-select__native {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 34px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+
+  option {
+    background: var(--sami-surface);
+    color: var(--sami-ink);
+  }
+}
+
+.sami-select__chevron {
+  position: absolute;
+  right: 10px;
+  color: var(--sami-muted);
+  pointer-events: none;
+}
+
+/* Etiqueta en línea para barras de filtros: "Plan  Todos ▾".
+   Una sola caja: el borde, el hover y el foco van en el contenedor, no en la etiqueta y el control
+   por separado (así no hay costura ni diferencias de altura entre las dos partes). */
+sami-select {
+  .sami-field.sami-select--inline {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+    box-sizing: border-box;
+    min-height: var(--sami-control-md);
+    border: 1px solid var(--sami-line-strong);
+    border-radius: var(--sami-radius-md);
+    background: var(--sami-surface);
+    transition:
+      border-color var(--sami-duration-1) var(--sami-ease-out),
+      box-shadow var(--sami-duration-1) var(--sami-ease-out);
+
+    &:hover {
+      border-color: var(--sami-muted); /* respaldo sin color-mix() */
+      border-color: color-mix(in oklab, var(--sami-line-strong) 60%, var(--sami-ink));
+    }
+    &:focus-within {
+      border-color: var(--sami-accent);
+      box-shadow: 0 0 0 3px var(--sami-accent-soft); /* respaldo sin color-mix() */
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--sami-accent) 22%, transparent);
+    }
+    &.sami-field--invalid {
+      border-color: var(--sami-danger);
+    }
+    &.sami-field--disabled {
+      background: var(--sami-surface-2);
+      opacity: 0.7;
+    }
+
+    .sami-field__label {
+      display: flex;
+      align-items: center;
+      padding: 0 0 0 var(--sami-space-3);
+      color: var(--sami-muted);
+      font-weight: 400;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .sami-field__control,
+    .sami-field__control:hover,
+    .sami-field__control:focus-within {
+      flex: 1 1 auto;
+      min-height: 0;
+      border: 0;
+      border-radius: inherit;
+      background: none;
+      box-shadow: none;
+    }
+
+    .sami-select__native {
+      padding-left: 6px;
+      font-weight: 500;
+      /* Ancho según la opción elegida (Chrome 123+); en el resto, según la opción más larga */
+      field-sizing: content;
+    }
+
+    /* Error y ayuda no caben en la fila: se ocultan visualmente pero siguen anunciándose */
+    .sami-field__error,
+    .sami-field__hint {
+      @include sami-visually-hidden;
+    }
+  }
+
+  .sami-field.sami-select--inline.sami-select--sm {
+    min-height: var(--sami-control-sm);
+    border-radius: var(--sami-radius-sm);
+  }
+}

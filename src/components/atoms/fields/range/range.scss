@@ -1,0 +1,144 @@
+sami-range {
+  display: block;
+}
+
+.sami-range__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sami-space-3);
+}
+
+.sami-range__value {
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--sami-ink);
+}
+
+.sami-range__track-wrap {
+  position: relative;
+  height: 24px;
+}
+
+.sami-range__track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: var(--sami-radius-full);
+  background: var(--sami-surface-3);
+}
+
+.sami-range__fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: var(--sami-accent);
+}
+
+/* El input nativo queda encima, transparente salvo el tirador */
+.sami-range__input {
+  position: absolute;
+  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+
+  &:focus {
+    outline: none;
+  }
+
+  &::-webkit-slider-runnable-track {
+    height: 24px;
+    background: none;
+  }
+  &::-moz-range-track {
+    height: 24px;
+    background: none;
+  }
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    border: 2px solid var(--sami-accent);
+    border-radius: 50%;
+    background: var(--sami-surface);
+    box-shadow: var(--sami-shadow-1);
+    transition: transform var(--sami-duration-1) var(--sami-ease-out);
+  }
+  &::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--sami-accent);
+    border-radius: 50%;
+    background: var(--sami-surface);
+    box-shadow: var(--sami-shadow-1);
+  }
+
+  &:active::-webkit-slider-thumb {
+    transform: scale(1.12);
+  }
+  &:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--sami-focus);
+    outline-offset: 2px;
+  }
+  &:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--sami-focus);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Doble: las pistas no reciben eventos, solo los tiradores */
+.sami-range--dual .sami-range__input {
+  pointer-events: none;
+  &::-webkit-slider-thumb {
+    pointer-events: auto;
+    cursor: grab;
+  }
+  &::-moz-range-thumb {
+    pointer-events: auto;
+    cursor: grab;
+  }
+  /* Si el tirador «desde» llega al máximo, debe quedar arriba para poder bajarlo */
+  &.is-top {
+    z-index: 1;
+  }
+}
+
+.sami-range__limits {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--sami-text-xs);
+  color: var(--sami-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sami-field--disabled .sami-range__fill {
+  background: var(--sami-line-strong);
+}
+
+@media (forced-colors: active) {
+  .sami-range__fill {
+    background: Highlight;
+  }
+  .sami-range__track {
+    border: 1px solid CanvasText;
+  }
+}

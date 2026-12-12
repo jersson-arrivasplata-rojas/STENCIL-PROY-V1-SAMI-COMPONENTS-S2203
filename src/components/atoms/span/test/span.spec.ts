@@ -1,25 +1,13 @@
 import { newSpecPage } from '@stencil/core/testing';
 import { Span } from '../span';
 
-describe('@Span', () => {
-
-  it('#should render a square avatar', async () => {
-    const page = await newSpecPage({
-      components: [Span],
-      html: `<sami-card-tag></sami-card-tag>`
-    });
-
-    expect(page.root).toEqualHtml(`
-    <a class="sami-card-image" href="#">
-        <sami-card-tag text="1">
-          <div>1</div>
-        </sami-card-tag>
-        <div class="sami-card-image___background" style="">
-        </div>
-        <div class="sami-card-image___content">
-          <p class="sami-card-image___subtitle">{this.title}</p>
-          <p class="sami-card-image___title">{this.subtitle}</p>
-        </div>
-      </a>`);
+describe('sami-span', () => {
+  it('pasa las clases del host al <span>', async () => {
+    const page = await newSpecPage({ components: [Span], html: `<sami-span class="etiqueta">Nuevo</sami-span>` });
+    const span = page.root.querySelector('span');
+    expect(span.classList.contains('sami-span')).toBe(true);
+    expect(span.classList.contains('etiqueta')).toBe(true);
+    expect(span.textContent).toContain('Nuevo');
+    expect(page.root.className).toBe('');
   });
 });

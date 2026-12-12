@@ -18,13 +18,13 @@
 
 ## Properties
 
-| Property | Attribute | Description | Type                     | Default     |
-| -------- | --------- | ----------- | ------------------------ | ----------- |
-| `border` | `border`  |             | `boolean`                | `false`     |
-| `data`   | `data`    |             | `IListGroup[] \| string` | `undefined` |
-| `right`  | `right`   |             | `string`                 | `""`        |
-| `text`   | `text`    |             | `string`                 | `""`        |
-| `width`  | `width`   |             | `string`                 | `""`        |
+| Property | Attribute | Description                                                     | Type                     | Default     |
+| -------- | --------- | --------------------------------------------------------------- | ------------------------ | ----------- |
+| `border` | `border`  | Muestra un borde decorativo sobre el desplegable.               | `boolean`                | `false`     |
+| `data`   | `data`    | Grupos de la lista, como array o JSON.                          | `IListGroup[] \| string` | `undefined` |
+| `right`  | `right`   | Desplazamiento derecho del contenido (valor CSS de `right`).    | `string`                 | `""`        |
+| `text`   | `text`    | Texto del encabezado (reservado; no se renderiza actualmente).  | `string`                 | `""`        |
+| `width`  | `width`   | Ancho del desplegable (reservado; no se renderiza actualmente). | `string`                 | `""`        |
 
 
 ----------------------------------------------

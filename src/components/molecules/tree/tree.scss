@@ -1,0 +1,139 @@
+sami-tree {
+  display: block;
+}
+
+.sami-tree,
+.sami-tree__group {
+  @include sami-type(var(--sami-text-sm));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sami-tree__group {
+  position: relative;
+}
+
+/* Línea guía bajo el chevron del padre */
+.sami-tree__group.has-guides::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 4px;
+  left: calc(var(--sami-tree-level) * 20px - 20px + 8px + 10px);
+  width: 1px;
+  background: var(--sami-line);
+}
+
+.sami-tree__item {
+  outline: none;
+}
+
+.sami-tree__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 var(--sami-space-2) 0 calc(var(--sami-tree-level) * 20px + 8px);
+  border-radius: var(--sami-radius-sm);
+  color: var(--sami-ink-2);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--sami-duration-1) var(--sami-ease-out);
+
+  &:hover {
+    background: var(--sami-surface-2);
+    color: var(--sami-ink);
+  }
+}
+
+.sami-tree__item:focus-visible > .sami-tree__row {
+  outline: 2px solid var(--sami-focus);
+  outline-offset: -2px;
+}
+
+.sami-tree__item.is-selected > .sami-tree__row {
+  background: var(--sami-accent-soft);
+  color: var(--sami-accent-text);
+  font-weight: 500;
+  .sami-tree__icon {
+    color: var(--sami-accent);
+  }
+}
+
+.sami-tree__item.is-disabled > .sami-tree__row {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sami-tree__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--sami-radius-xs);
+  color: var(--sami-muted);
+  transition: transform var(--sami-duration-1) var(--sami-ease-out);
+
+  &:hover {
+    background: var(--sami-line);
+    color: var(--sami-ink);
+  }
+}
+
+.sami-tree__toggle--leaf:hover {
+  background: none;
+}
+
+.sami-tree__item[aria-expanded="true"] > .sami-tree__row > .sami-tree__toggle {
+  transform: rotate(90deg);
+}
+
+.sami-tree__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--sami-muted);
+}
+
+.sami-tree__label {
+  @include sami-truncate;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sami-tree__meta {
+  flex-shrink: 0;
+  font-size: var(--sami-text-xs);
+  color: var(--sami-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sami-tree__badge {
+  flex-shrink: 0;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: var(--sami-radius-full);
+  background: var(--sami-surface-3);
+  color: var(--sami-ink-2);
+  font-size: var(--sami-text-xs);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@include sami-reduced-motion {
+  .sami-tree__row,
+  .sami-tree__toggle {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-tree__item.is-selected > .sami-tree__row {
+    outline: 2px solid Highlight;
+  }
+}

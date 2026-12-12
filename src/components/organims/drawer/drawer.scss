@@ -1,0 +1,209 @@
+sami-drawer {
+  display: contents;
+}
+
+.sami-drawer {
+  @include sami-type;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 440px;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  box-shadow: var(--sami-shadow-modal);
+  overflow: hidden;
+
+  &::backdrop {
+    background: var(--sami-overlay);
+  }
+  &[open]::backdrop {
+    animation: sami-fade-in var(--sami-duration-2) ease-out;
+  }
+}
+
+.sami-drawer--right {
+  right: 0;
+  left: auto;
+  border-left: 1px solid var(--sami-line);
+  &[open] {
+    animation: sami-drawer-in-right var(--sami-duration-3) var(--sami-ease-out);
+  }
+}
+.sami-drawer--left {
+  left: 0;
+  right: auto;
+  border-right: 1px solid var(--sami-line);
+  &[open] {
+    animation: sami-drawer-in-left var(--sami-duration-3) var(--sami-ease-out);
+  }
+}
+
+.sami-drawer--top,
+.sami-drawer--bottom {
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: 85vh;
+}
+.sami-drawer--top {
+  top: 0;
+  bottom: auto;
+  border-bottom: 1px solid var(--sami-line);
+  border-radius: 0 0 var(--sami-radius-lg) var(--sami-radius-lg);
+  &[open] {
+    animation: sami-drawer-in-top var(--sami-duration-3) var(--sami-ease-out);
+  }
+}
+.sami-drawer--bottom {
+  top: auto;
+  bottom: 0;
+  border-top: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-lg) var(--sami-radius-lg) 0 0;
+  &[open] {
+    animation: sami-drawer-in-bottom var(--sami-duration-3) var(--sami-ease-out);
+  }
+}
+/* Alto de las hojas horizontales según size */
+.sami-drawer--top.sami-drawer--sm,
+.sami-drawer--bottom.sami-drawer--sm {
+  max-height: 40vh;
+}
+.sami-drawer--top.sami-drawer--md,
+.sami-drawer--bottom.sami-drawer--md {
+  max-height: 60vh;
+}
+.sami-drawer--top.sami-drawer--lg,
+.sami-drawer--bottom.sami-drawer--lg {
+  max-height: 85vh;
+}
+.sami-drawer--top .sami-drawer__box,
+.sami-drawer--bottom .sami-drawer__box {
+  height: auto;
+  max-height: inherit;
+}
+
+.sami-drawer--sm:not(.sami-drawer--top):not(.sami-drawer--bottom) {
+  max-width: 360px;
+}
+.sami-drawer--lg:not(.sami-drawer--top):not(.sami-drawer--bottom) {
+  max-width: 640px;
+}
+
+/* En el modo alternativo (sin <dialog>) no se centra: se pega al lado */
+.sami-drawer.sami-dialog-fallback[open] {
+  top: 0;
+  -webkit-transform: none;
+  transform: none;
+}
+.sami-drawer--right.sami-dialog-fallback[open] {
+  left: auto;
+  right: 0;
+}
+.sami-drawer--left.sami-dialog-fallback[open] {
+  left: 0;
+}
+.sami-drawer--bottom.sami-dialog-fallback[open] {
+  top: auto;
+  bottom: 0;
+  left: 0;
+}
+.sami-drawer--top.sami-dialog-fallback[open] {
+  left: 0;
+}
+
+.sami-drawer__box {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sami-drawer__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sami-space-3);
+  padding: var(--sami-space-5) var(--sami-space-6) var(--sami-space-4);
+  border-bottom: 1px solid var(--sami-line);
+}
+
+.sami-drawer__title {
+  margin: 0;
+  font-size: var(--sami-text-lg);
+  font-weight: 600;
+}
+
+.sami-drawer__desc {
+  margin: 4px 0 0;
+  font-size: var(--sami-text-sm);
+  color: var(--sami-muted);
+}
+
+.sami-drawer__body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--sami-space-5) var(--sami-space-6);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.sami-drawer__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sami-space-2);
+  padding: var(--sami-space-4) var(--sami-space-6);
+  /* Respeta la barra de inicio de iPhone */
+  padding-bottom: calc(var(--sami-space-4) + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--sami-line);
+  background: var(--sami-surface-2);
+  &.is-empty {
+    display: none;
+  }
+}
+
+@keyframes sami-drawer-in-right {
+  from {
+    -webkit-transform: translateX(24px);
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+@keyframes sami-drawer-in-left {
+  from {
+    -webkit-transform: translateX(-24px);
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+}
+
+@keyframes sami-drawer-in-top {
+  from {
+    -webkit-transform: translateY(-24px);
+    transform: translateY(-24px);
+    opacity: 0;
+  }
+}
+@keyframes sami-drawer-in-bottom {
+  from {
+    -webkit-transform: translateY(24px);
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+@include sami-reduced-motion {
+  .sami-drawer--top[open],
+  .sami-drawer--bottom[open],
+  .sami-drawer--right[open],
+  .sami-drawer--left[open] {
+    animation: sami-fade-in 120ms linear;
+  }
+}

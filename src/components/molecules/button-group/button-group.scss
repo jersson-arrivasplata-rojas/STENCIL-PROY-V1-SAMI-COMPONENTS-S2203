@@ -1,0 +1,72 @@
+sami-button-group {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  isolation: isolate;
+}
+
+sami-button-group[orientation="vertical"] {
+  flex-direction: column;
+}
+
+sami-button-group[detached] {
+  gap: var(--sami-space-2);
+}
+
+/* Unidos: cada hijo pierde los radios interiores y se solapa 1px */
+sami-button-group:not([detached]) {
+  > * .sami-btn {
+    border-radius: 0;
+  }
+  > *:hover .sami-btn,
+  > * .sami-btn:focus-visible {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+sami-button-group:not([detached]):not([orientation="vertical"]) {
+  > * + * {
+    margin-left: -1px;
+  }
+  > *:first-child .sami-btn {
+    border-top-left-radius: var(--sami-radius-md);
+    border-bottom-left-radius: var(--sami-radius-md);
+  }
+  > *:last-child .sami-btn {
+    border-top-right-radius: var(--sami-radius-md);
+    border-bottom-right-radius: var(--sami-radius-md);
+  }
+  /* Separador fino entre botones primarios (no tienen borde visible) */
+  > * + * .sami-btn--primary {
+    box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.28);
+  }
+}
+
+sami-button-group[orientation="vertical"]:not([detached]) {
+  > * + * {
+    margin-top: -1px;
+  }
+  > * .sami-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  > *:first-child .sami-btn {
+    border-top-left-radius: var(--sami-radius-md);
+    border-top-right-radius: var(--sami-radius-md);
+  }
+  > *:last-child .sami-btn {
+    border-bottom-left-radius: var(--sami-radius-md);
+    border-bottom-right-radius: var(--sami-radius-md);
+  }
+}
+
+/* Los botones ghost no tienen borde: dentro de un grupo se les da uno */
+sami-button-group:not([detached]) .sami-btn--ghost {
+  border-color: var(--sami-line-strong);
+}
+
+sami-button-group .sami-btn .sami-badge,
+sami-button-group .sami-btn sami-badge {
+  margin-left: 2px;
+}

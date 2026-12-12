@@ -1,3 +1,32 @@
 export { Components, JSX } from './components';
 
-export type Color = 'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'light' | 'dark';
+/* API pública de utilidades */
+export { toast, showToast } from './utils/toast';
+export type { ToastOptions, ToastTone } from './utils/toast';
+export { registerIcons, iconNames } from './utils/icons';
+export { formatValue, formatDelta, initials, plural, relativeTime } from './utils/format';
+export type { ValueFormat } from './utils/format';
+export type { ChartData, ChartSeries } from './utils/chart';
+export type { NavGroup, NavItem } from './components/organims/nav/nav';
+export type { DataTableColumn, DataTableRow } from './components/organims/data-table/data-table';
+export type { CommandItem } from './components/organims/command-palette/command-palette';
+export type { SelectOption } from './components/atoms/fields/select/select';
+export type { SegmentedOption } from './components/molecules/segmented/segmented';
+export type { RadioOption } from './components/atoms/fields/radio-group/radio-group';
+export type { TabItem } from './components/molecules/tabs-nav/tabs-nav';
+export type { BreadcrumbItem } from './components/molecules/breadcrumbs/breadcrumbs';
+export type { StepItem } from './components/molecules/stepper/stepper';
+export type { TimelineItem } from './components/molecules/timeline/timeline';
+export type { ComboboxOption } from './components/atoms/fields/combobox/combobox';
+export type { ChipOption } from './components/molecules/chip-group/chip-group';
+export type { AvatarGroupItem } from './components/molecules/avatar-group/avatar-group';
+export type { SortableItem, SortableChange } from './components/molecules/sortable/sortable';
+export type { KanbanColumn, KanbanCard, KanbanMove } from './components/organims/kanban/kanban';
+export type { CalendarEvent } from './components/organims/calendar/calendar';
+export type { LightboxImage } from './components/organims/lightbox/lightbox';
+export type { ChatMessage } from './components/organims/chat/chat';
+export type { BottomNavItem } from './components/organims/bottom-nav/bottom-nav';
+export type { ColorSwatch } from './components/atoms/fields/color-picker/color-picker';
+export type { TreeItem } from './components/molecules/tree/tree';
+export { sanitizeHtml } from './utils/sanitize';
+export { parseTime } from './utils/time';

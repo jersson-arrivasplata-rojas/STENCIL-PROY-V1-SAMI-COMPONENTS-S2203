@@ -1,0 +1,84 @@
+sami-chips-input {
+  display: block;
+}
+
+.sami-chips__control {
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px 6px;
+  cursor: text;
+  min-height: var(--sami-control-md);
+}
+
+.sami-chips__list {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sami-chips__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 24px;
+  max-width: 100%;
+  padding: 0 2px 0 8px;
+  border-radius: var(--sami-radius-sm);
+  background: var(--sami-surface-2);
+  border: 1px solid var(--sami-line);
+  font-size: var(--sami-text-sm);
+  color: var(--sami-ink);
+  animation: sami-chip-in var(--sami-duration-2) var(--sami-ease-out);
+  @include sami-reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes sami-chip-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sami-chips__text {
+  @include sami-truncate;
+}
+
+.sami-chips__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--sami-muted);
+  cursor: pointer;
+  &:hover {
+    background: var(--sami-surface-3);
+    color: var(--sami-ink);
+  }
+  @include sami-focus-ring(0);
+}
+
+.sami-chips__input {
+  flex: 1;
+  min-width: 140px;
+  height: 24px;
+  padding: 0 4px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--sami-ink);
+  font: inherit;
+  &::placeholder {
+    color: var(--sami-muted);
+  }
+}

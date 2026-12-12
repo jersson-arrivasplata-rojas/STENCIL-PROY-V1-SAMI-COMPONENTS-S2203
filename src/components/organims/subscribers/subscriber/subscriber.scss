@@ -1,4 +1,3 @@
-@import url("../../../../global/base.scss");
 
 $box-shadow: 0 4px 8px 0 var(--sami-dark-200), 0 6px 20px 0 var(--sami-dark-200);
 $width: 320px;
@@ -82,7 +81,10 @@ $wrap: "sami-subscriber";
     }
 }
 
-:is(#{$wrap} .#{$wrap} .#{$wrap}___body, #{$wrap} sami-paragraph, #{$wrap} sami-paragraph p, #{$wrap}
-        sami-form, #{$wrap} form) {
+#{$wrap} .#{$wrap} .#{$wrap}___body,
+#{$wrap} sami-paragraph,
+#{$wrap} sami-paragraph p,
+#{$wrap} sami-form,
+#{$wrap} form {
     background: var(--sami-white);
 }

@@ -19,16 +19,16 @@ export class Card {
     this.children = Array.from(this.host.children);
 
     (this.children).forEach(x => {
-      const part = Array.from(x['part']);
-      if (part && part[0] == 'header') x.slot = 'header';
-      if (part && part[0] == 'body') x.slot = 'body';
-      if (part && part[0] == 'footer') x.slot = 'footer';
+      const part = (x.getAttribute('part') || '').split(/\s+/);
+      if (part && part[0] == 'header') x.setAttribute('slot', 'header');
+      if (part && part[0] == 'body') x.setAttribute('slot', 'body');
+      if (part && part[0] == 'footer') x.setAttribute('slot', 'footer');
 
-      if (x.slot == 'header') {
+      if (x.getAttribute('slot') == 'header') {
         x.classList.add('sami-card___header')
-      } else if (x.slot == 'body') {
+      } else if (x.getAttribute('slot') == 'body') {
         x.classList.add('sami-card___body')
-      } else if (x.slot == 'footer') {
+      } else if (x.getAttribute('slot') == 'footer') {
         x.classList.add('sami-card___footer')
       }
     });

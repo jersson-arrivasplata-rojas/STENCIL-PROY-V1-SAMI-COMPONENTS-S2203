@@ -14,15 +14,24 @@ export class Img {
    * Example: filter 200ms linear, transform 200ms linear
    */
   class: string[] = [];
+  /** URL de la imagen. */
   @Prop() src?: string;
+  /** Texto alternativo. Déjalo vacío solo si la imagen es decorativa. */
   @Prop() alt?: string;
+  /** Alto (atributo height). */
   @Prop() height?: string;
+  /** Ancho (atributo width). */
   @Prop() width?: string;
 
+  /** Opacidad (0–10, según el enum de SAMI). */
   @Prop() opacity?: string = '0';
+  /** Inversión de color (0–10, según el enum de SAMI). */
   @Prop() filterInvert?: string = '0';
+  /** Ajuste de la imagen: `cover` o `contain`. */
   @Prop() objectFit?: string = 'cover';
+  /** Valor de display. */
   @Prop() display?: string = 'block';
+  /** Margen (`auto`…). */
   @Prop() margin?: string = 'auto';
 
   constructor() {

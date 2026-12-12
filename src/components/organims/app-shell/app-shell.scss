@@ -1,0 +1,177 @@
+sami-app-shell {
+  display: block;
+}
+
+html.sami-shell-locked {
+  overflow: hidden;
+}
+
+.sami-shell {
+  @include sami-type;
+  display: grid;
+  grid-template-columns: var(--sami-rail-width) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--sami-bg);
+  color: var(--sami-ink);
+}
+
+.sami-shell__skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: calc(var(--sami-z-toast) + 1);
+  padding: 8px 14px;
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-accent);
+  color: var(--sami-accent-ink);
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--sami-duration-2) var(--sami-ease-out);
+  &:focus {
+    transform: none;
+    outline: 2px solid var(--sami-accent-ink);
+    outline-offset: -4px;
+  }
+}
+
+/* Rail: segunda capa del shell en el tono profundo de la marca, con grano fino */
+.sami-shell__rail {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--sami-rail-bg);
+  color: var(--sami-rail-ink);
+  outline: none;
+  z-index: var(--sami-z-rail);
+  --sami-grain-blend: overlay;
+  --sami-grain-opacity: 0.55;
+  --sami-avatar-ring: var(--sami-rail-bg);
+}
+
+.sami-shell__rail-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--sami-space-5) var(--sami-space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.15) transparent;
+}
+
+.sami-shell__scrim {
+  display: none;
+}
+
+.sami-shell__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sami-shell__main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--sami-content-max);
+  margin: 0 auto;
+  padding: var(--sami-space-8) var(--sami-space-8) var(--sami-space-12);
+  outline: none;
+}
+
+.sami-shell__footer {
+  width: 100%;
+  max-width: var(--sami-content-max);
+  margin: 0 auto;
+  padding: var(--sami-space-5) var(--sami-space-8);
+  border-top: 1px solid var(--sami-line);
+  color: var(--sami-muted);
+  font-size: var(--sami-text-sm);
+  &.is-empty {
+    display: none;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .sami-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sami-shell__rail {
+    position: fixed;
+    top: 0;
+    right: auto;
+    bottom: 0;
+    left: 0;
+    width: var(--sami-rail-width);
+    max-width: 86vw;
+    width: min(var(--sami-rail-width), 86vw);
+    transform: translateX(-100%);
+    visibility: hidden;
+    box-shadow: none;
+    transition:
+      transform var(--sami-duration-3) var(--sami-ease-out),
+      visibility 0s linear var(--sami-duration-3),
+      box-shadow var(--sami-duration-3) ease-out;
+  }
+
+  .sami-shell__scrim {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: calc(var(--sami-z-rail) - 1);
+    background: var(--sami-overlay);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--sami-duration-3) ease-out,
+      visibility 0s linear var(--sami-duration-3);
+  }
+
+  .sami-shell.is-open {
+    .sami-shell__rail {
+      transform: none;
+      visibility: visible;
+      box-shadow: var(--sami-shadow-modal);
+      transition:
+        transform var(--sami-duration-3) var(--sami-ease-out),
+        visibility 0s,
+        box-shadow var(--sami-duration-3) ease-out;
+    }
+    .sami-shell__scrim {
+      opacity: 1;
+      visibility: visible;
+      transition:
+        opacity var(--sami-duration-3) ease-out,
+        visibility 0s;
+    }
+  }
+
+  .sami-shell__main {
+    padding: var(--sami-space-6) var(--sami-space-6) var(--sami-space-10);
+  }
+  .sami-shell__footer {
+    padding: var(--sami-space-5) var(--sami-space-6);
+  }
+}
+
+@media (max-width: 639.98px) {
+  .sami-shell__main {
+    padding: var(--sami-space-5) var(--sami-space-4) var(--sami-space-10);
+  }
+  .sami-shell__footer {
+    padding: var(--sami-space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sami-shell__rail,
+  .sami-shell.is-open .sami-shell__rail {
+    transition: visibility 0s, opacity 120ms linear;
+  }
+}

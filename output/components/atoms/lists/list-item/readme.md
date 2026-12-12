@@ -18,9 +18,9 @@
 
 ## Properties
 
-| Property | Attribute | Description | Type     | Default     |
-| -------- | --------- | ----------- | -------- | ----------- |
-| `type`   | `type`    |             | `string` | `'unorder'` |
+| Property | Attribute | Description                                             | Type     | Default     |
+| -------- | --------- | ------------------------------------------------------- | -------- | ----------- |
+| `type`   | `type`    | Tipo de lista a la que pertenece (`unorder` u `order`). | `string` | `'unorder'` |
 
 
 ----------------------------------------------

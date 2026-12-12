@@ -1,0 +1,113 @@
+sami-menu-item {
+  display: block;
+}
+
+.sami-menu-item {
+  @include sami-type(var(--sami-text-base));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--sami-radius-sm);
+  background: transparent;
+  color: var(--sami-ink);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 80ms ease-out;
+
+  &:hover {
+    background: var(--sami-surface-2);
+  }
+  /* Separado del :hover: un navegador sin :focus-visible descarta la regla entera */
+  &:focus-visible {
+    background: var(--sami-surface-2);
+  }
+  &:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--sami-focus);
+  }
+  &[aria-disabled="true"] {
+    color: var(--sami-subtle);
+    cursor: not-allowed;
+    background: transparent;
+  }
+}
+
+.sami-menu-item__icon {
+  color: var(--sami-muted);
+}
+
+.sami-menu-item--danger {
+  color: var(--sami-danger);
+  .sami-menu-item__icon {
+    color: currentColor;
+  }
+  &:hover {
+    background: var(--sami-danger-soft);
+  }
+  &:focus-visible {
+    background: var(--sami-danger-soft);
+  }
+}
+
+.sami-menu-item__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.sami-menu-item__label {
+  @include sami-truncate;
+}
+
+.sami-menu-item__hint {
+  margin-left: auto;
+  padding-left: var(--sami-space-2);
+  font-size: var(--sami-text-xs);
+  color: var(--sami-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Variante rica: notificaciones y mensajes */
+.sami-menu-item--rich {
+  align-items: flex-start;
+  padding: 10px 12px;
+  gap: 12px;
+  .sami-menu-item__label {
+    font-weight: 500;
+    white-space: normal;
+  }
+  .sami-menu-item__icon {
+    margin-top: 2px;
+  }
+}
+
+.sami-menu-item__desc {
+  margin-top: 2px;
+  font-size: var(--sami-text-sm);
+  color: var(--sami-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sami-menu-item__meta {
+  margin-top: 4px;
+  font-size: var(--sami-text-xs);
+  color: var(--sami-muted);
+}
+
+.sami-menu-item__unread {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--sami-accent);
+}

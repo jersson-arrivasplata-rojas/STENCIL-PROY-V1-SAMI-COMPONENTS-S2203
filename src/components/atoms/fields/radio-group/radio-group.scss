@@ -1,0 +1,80 @@
+sami-radio-group {
+  display: block;
+}
+
+.sami-radio-group {
+  @include sami-type(var(--sami-text-base));
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sami-radio-group__legend {
+  float: left; /* hace que el legend respete el flujo del fieldset en todos los navegadores */
+  width: 100%;
+  padding: 0;
+  margin-bottom: var(--sami-space-2);
+}
+
+.sami-radio-group__options {
+  clear: both;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-3);
+}
+
+.sami-radio-group--horizontal .sami-radio-group__options {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--sami-space-3) var(--sami-space-6);
+}
+
+.sami-radio {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid var(--sami-line-strong);
+  border-radius: 50%;
+  background: var(--sami-surface);
+  cursor: pointer;
+  transition:
+    border-color var(--sami-duration-1) var(--sami-ease-out),
+    box-shadow var(--sami-duration-1) var(--sami-ease-out);
+
+  &:hover {
+    border-color: var(--sami-muted);
+  }
+  /* Punto central con un box-shadow interior: no necesita pseudo-elementos */
+  &:checked {
+    border-color: var(--sami-accent);
+    box-shadow: inset 0 0 0 4px var(--sami-surface);
+    background: var(--sami-accent);
+  }
+  &:focus {
+    outline: none;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus);
+    outline-offset: 2px;
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.sami-radio-group--invalid .sami-radio {
+  border-color: var(--sami-danger);
+}
+
+@media (forced-colors: active) {
+  .sami-radio:checked {
+    background: Highlight;
+  }
+}

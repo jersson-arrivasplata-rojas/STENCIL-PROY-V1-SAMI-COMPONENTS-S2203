@@ -1,30 +1,40 @@
-export default async () => {
-  /**
-   * The code to be executed should be placed within a default function that is
-   * exported by the global script. Ensure all of the code in the global script
-   * is wrapped in the function() that is exported.
-   */
-};
+import { toast } from '../utils/toast';
+import { registerIcons } from '../utils/icons';
+
 /**
-
-
-  function socialMediaLinkedin(url) {
-    window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, 'sharer', 'toolbar=0,status=0,width=626,height=436');
-    return false;
-  }
-
-  function socialMediaFacebook(url, description) {
-    var pageTitle = String(description).replace(/\&/g, '%26');
-    window.open(`http://www.facebook.com/sharer.php?u=${url}&quote=${pageTitle}`, 'sharer', 'toolbar=0,status=0,width=626,height=436');
-    return false;
-  }
-
-  function socialMediaWhatsapp(url) {
-    window.open(`https://api.whatsapp.com/send?phone=&text=${url}`);
-    return false;
-  }
-
-
-
-
+ * Script global de SAMI: se ejecuta una vez al cargar la librería.
+ * - Aplica el tema guardado antes de que se pinten los componentes.
+ * - Marca <html> con clases de compatibilidad para navegadores antiguos.
+ * - Expone helpers para HTML plano: window.samiToast y window.samiRegisterIcons.
  */
+export default async () => {
+  if (typeof window === 'undefined') return;
+
+  try {
+    const stored = localStorage.getItem('sami-theme');
+    if ((stored === 'dark' || stored === 'light') && !document.documentElement.hasAttribute('data-theme')) {
+      document.documentElement.setAttribute('data-theme', stored);
+    }
+  } catch (e) {
+    /* almacenamiento no disponible */
+  }
+
+  markCompat(document.documentElement);
+
+  const w = window as any;
+  w.samiToast = toast;
+  w.samiRegisterIcons = registerIcons;
+};
+
+/**
+ * Clases de compatibilidad en <html>:
+ * - sami-no-focus-visible: el navegador no entiende :focus-visible (Safari < 15.4,
+ *   Chrome < 86). foundation.scss usa entonces :focus para que el foco siga visible.
+ */
+function markCompat(root: HTMLElement) {
+  try {
+    document.querySelector(':focus-visible');
+  } catch (e) {
+    root.classList.add('sami-no-focus-visible');
+  }
+}

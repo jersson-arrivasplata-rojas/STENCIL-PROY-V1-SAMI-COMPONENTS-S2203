@@ -1,0 +1,117 @@
+sami-time-picker {
+  display: block;
+}
+
+.sami-time__control {
+  padding-right: 34px;
+}
+
+.sami-time__input {
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+}
+
+.sami-time__toggle {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sami-radius-sm);
+  background: none;
+  color: var(--sami-muted);
+  cursor: pointer;
+  &:hover:not(:disabled) {
+    background: var(--sami-surface-2);
+    color: var(--sami-ink);
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.sami-time__list {
+  @include sami-type;
+  position: fixed;
+  z-index: var(--sami-z-popover);
+  box-sizing: border-box;
+  max-width: calc(100vw - 16px);
+  max-height: 264px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: var(--sami-space-1);
+  list-style: none;
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  box-shadow: var(--sami-shadow-pop);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition:
+    opacity 100ms ease-out,
+    transform 100ms ease-out,
+    visibility 0s linear 100ms;
+
+  &[data-open="true"] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition:
+      opacity var(--sami-duration-2) var(--sami-ease-out),
+      transform var(--sami-duration-2) var(--sami-ease-out),
+      visibility 0s;
+  }
+}
+
+.sami-time__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sami-space-2);
+  min-height: 34px;
+  padding: 0 var(--sami-space-3);
+  border-radius: var(--sami-radius-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+
+  &.is-active {
+    background: var(--sami-surface-2);
+  }
+  &.is-selected {
+    color: var(--sami-accent-text);
+    font-weight: 600;
+  }
+  &.is-selected.is-active {
+    background: var(--sami-accent-soft);
+  }
+}
+
+.sami-time__check {
+  display: inline-flex;
+  color: var(--sami-accent);
+}
+
+@include sami-reduced-motion {
+  .sami-time__list,
+  .sami-time__list[data-open="true"] {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-time__option.is-active {
+    outline: 2px solid Highlight;
+  }
+}

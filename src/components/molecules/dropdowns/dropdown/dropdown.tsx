@@ -6,11 +6,16 @@ import { IListGroup } from '../../lists/interfaces/list-group.interface';
   styleUrl: 'dropdown.scss'
 })
 export class Dropdown {
+  /** Muestra un borde decorativo sobre el desplegable. */
   @Prop() border?: boolean = false;
 
+  /** Texto del encabezado (reservado; no se renderiza actualmente). */
   @Prop() text: string = "";
+  /** Ancho del desplegable (reservado; no se renderiza actualmente). */
   @Prop() width: string = "";
+  /** Desplazamiento derecho del contenido (valor CSS de `right`). */
   @Prop() right: string = "";
+  /** Grupos de la lista, como array o JSON. */
   @Prop({ mutable: true }) data: string | Array<IListGroup>;
   @Watch('data')
   parseListGroupData(newValue) {

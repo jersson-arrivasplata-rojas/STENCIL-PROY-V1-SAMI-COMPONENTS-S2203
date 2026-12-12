@@ -1,0 +1,334 @@
+/*
+  foundation.scss — Superficies del navegador y piezas compartidas.
+  Las partes que nadie dibuja (selección, scrollbars, foco, cifras) también
+  llevan el diseño (Base/skills/impeccable/reference/craft-floor.md).
+*/
+
+/* Página de aplicación (opt-in): <body class="sami-body"> */
+.sami-body {
+  margin: 0;
+  background: var(--sami-bg);
+  color: var(--sami-ink);
+  font-family: var(--sami-font);
+  font-size: var(--sami-text-base);
+  line-height: var(--sami-leading);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.sami-body *,
+.sami-body *::before,
+.sami-body *::after {
+  box-sizing: border-box;
+}
+
+.sami-body ::selection {
+  background: var(--sami-accent-soft); /* respaldo sin color-mix() */
+  background: color-mix(in oklab, var(--sami-accent) 24%, transparent);
+  color: inherit;
+}
+
+.sami-body {
+  caret-color: var(--sami-accent);
+  scrollbar-color: var(--sami-line-strong) transparent;
+}
+
+.sami-body ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.sami-body ::-webkit-scrollbar-thumb {
+  background: var(--sami-line-strong);
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+.sami-body ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sami-body a:not([class]) {
+  color: var(--sami-accent-text);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+:where(.sami-body :focus-visible) {
+  outline: 2px solid var(--sami-focus);
+  outline-offset: 2px;
+}
+
+/* [hidden] debe ganar a los display propios de los componentes */
+/* Selectores simples (sin :where) para que funcione también en navegadores antiguos */
+sami-button[hidden],
+sami-badge[hidden],
+sami-text-field[hidden],
+sami-select[hidden],
+sami-segmented[hidden],
+sami-chart[hidden],
+sami-stat[hidden],
+sami-report-card[hidden],
+sami-empty-state[hidden],
+sami-popover[hidden],
+sami-checkbox[hidden],
+sami-switch[hidden],
+sami-textarea[hidden],
+sami-radio-group[hidden],
+sami-tabs[hidden],
+sami-accordion[hidden],
+sami-accordion-item[hidden],
+sami-alert[hidden],
+sami-breadcrumbs[hidden],
+sami-tooltip[hidden],
+sami-stepper[hidden],
+sami-file-upload[hidden],
+sami-timeline[hidden],
+sami-combobox[hidden],
+sami-date-picker[hidden],
+sami-range[hidden],
+sami-otp-input[hidden],
+sami-copy-button[hidden],
+sami-button-group[hidden],
+sami-avatar-group[hidden],
+sami-chip-group[hidden],
+sami-sortable[hidden],
+sami-kanban[hidden],
+sami-calendar[hidden],
+sami-lightbox[hidden],
+sami-chat[hidden],
+sami-bottom-nav[hidden],
+sami-time-picker[hidden],
+sami-rating[hidden],
+sami-color-picker[hidden],
+sami-tree[hidden],
+sami-carousel[hidden],
+sami-rich-text[hidden],
+[data-tab][hidden] {
+  display: none !important;
+}
+
+/* Cifras alineadas en columnas */
+.sami-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.sami-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Piezas de menú (dentro de <sami-popover>) ---------- */
+.sami-menu-separator {
+  height: 1px;
+  margin: var(--sami-space-1) calc(var(--sami-space-1) * -1);
+  background: var(--sami-line);
+  border: 0;
+}
+
+.sami-menu-label {
+  padding: var(--sami-space-2) var(--sami-space-3) var(--sami-space-1);
+  font-size: var(--sami-text-xs);
+  font-weight: 500;
+  color: var(--sami-muted);
+}
+
+.sami-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sami-space-3);
+  padding: var(--sami-space-2) var(--sami-space-3);
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+  color: var(--sami-ink);
+}
+
+/* ---------- Layout helpers del dashboard ---------- */
+.sami-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-gap, var(--sami-space-4));
+}
+
+.sami-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sami-gap, var(--sami-space-3));
+}
+
+.sami-grid-auto {
+  display: grid;
+  gap: var(--sami-gap, var(--sami-space-4));
+  grid-template-columns: repeat(auto-fill, minmax(var(--sami-min, 280px), 1fr));
+}
+
+/* Panel: superficie plana con borde fino (no se anidan) */
+.sami-panel {
+  background: var(--sami-surface);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  padding: var(--sami-space-5);
+}
+
+.sami-panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sami-space-3);
+  margin-bottom: var(--sami-space-4);
+}
+
+.sami-panel__title {
+  margin: 0;
+  font-size: var(--sami-text-md);
+  font-weight: 600;
+  line-height: var(--sami-leading-tight);
+  letter-spacing: -0.01em;
+  color: var(--sami-ink);
+}
+
+.sami-panel__sub {
+  margin: var(--sami-space-1) 0 0;
+  font-size: var(--sami-text-sm);
+  color: var(--sami-muted);
+}
+
+.sami-section-title {
+  margin: 0;
+  font-size: var(--sami-text-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: var(--sami-leading-tight);
+  color: var(--sami-ink);
+}
+
+.sami-section-sub {
+  margin: var(--sami-space-1) 0 0;
+  max-width: 65ch;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-base);
+}
+
+/* Animación de entrada compartida (popovers, toasts) */
+@keyframes sami-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sami-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes sami-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------------------------------------------------------
+   Alternativa a <dialog> para navegadores sin HTMLDialogElement
+   (la activa utils/dialog.ts). Con soporte nativo no se usa.
+   --------------------------------------------------------------- */
+dialog:not([open]) {
+  display: none;
+}
+.sami-dialog-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 80;
+  z-index: var(--sami-z-modal);
+  background: rgba(15, 23, 40, 0.5);
+  background: var(--sami-overlay);
+}
+.sami-dialog-fallback[open] {
+  display: block;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 81;
+  margin: 0;
+  -webkit-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  -webkit-animation: none;
+  animation: none;
+  overflow: auto;
+}
+.sami-cmd.sami-dialog-fallback[open] {
+  top: 12vh;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+}
+
+/* Foco visible en navegadores sin :focus-visible (lo detecta global/app.ts).
+   !important porque varios componentes quitan el outline y dibujan su foco con :focus-visible. */
+html.sami-no-focus-visible :focus {
+  outline: 2px solid var(--sami-focus) !important;
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------
+   Arrastrar y soltar (utils/drag.ts): sami-sortable y sami-kanban.
+   Global porque el fantasma se dibuja en <body>, fuera del componente.
+   --------------------------------------------------------------- */
+html.sami-dragging,
+html.sami-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.sami-drag-ghost {
+  opacity: 0.95;
+  box-shadow: var(--sami-shadow-modal) !important;
+  will-change: transform;
+}
+
+/* Pulsación larga en táctil: la tarjeta «se hunde» mientras se arma el arrastre */
+.is-pressing {
+  transform: scale(0.98);
+  transition: transform 300ms ease-out;
+}
+
+.is-drag-source {
+  opacity: 0.4;
+}
+
+/* Línea que marca dónde caerá el elemento */
+[data-drop="before"]::before,
+[data-drop="after"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--sami-accent);
+  pointer-events: none;
+}
+[data-drop="before"]::before {
+  top: -5px;
+}
+[data-drop="after"]::after {
+  bottom: -5px;
+}

@@ -1,0 +1,192 @@
+/* field.scss — Estilos compartidos de campos (.sami-field*): text-field, select, chips-input. */
+
+.sami-field {
+  @include sami-type(var(--sami-text-base));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sami-field__label {
+  font-size: var(--sami-text-sm);
+  font-weight: 500;
+  color: var(--sami-ink);
+}
+
+.sami-field__req {
+  color: var(--sami-danger);
+}
+
+.sami-field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  /* border-box: el borde cuenta dentro de la altura, así campos, botones y segmentados miden lo mismo */
+  box-sizing: border-box;
+  min-height: var(--sami-control-md);
+  border: 1px solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  transition:
+    border-color var(--sami-duration-1) var(--sami-ease-out),
+    box-shadow var(--sami-duration-1) var(--sami-ease-out);
+
+  &:hover {
+    border-color: var(--sami-muted); /* respaldo sin color-mix() */
+    border-color: color-mix(in oklab, var(--sami-line-strong) 60%, var(--sami-ink));
+  }
+
+  &:focus-within {
+    border-color: var(--sami-accent);
+    box-shadow: 0 0 0 3px var(--sami-accent-soft); /* respaldo sin color-mix() */
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--sami-accent) 22%, transparent);
+  }
+}
+
+.sami-field__control--sm {
+  min-height: var(--sami-control-sm);
+  border-radius: var(--sami-radius-sm);
+  .sami-field__input {
+    font-size: var(--sami-text-sm);
+  }
+}
+
+.sami-field--invalid .sami-field__control {
+  border-color: var(--sami-danger);
+  &:focus-within {
+    box-shadow: 0 0 0 3px var(--sami-danger-soft); /* respaldo sin color-mix() */
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--sami-danger) 20%, transparent);
+  }
+}
+
+.sami-field--disabled .sami-field__control {
+  background: var(--sami-surface-2);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.sami-field__icon {
+  position: absolute;
+  left: 10px;
+  color: var(--sami-muted);
+  pointer-events: none;
+}
+
+.sami-field__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  min-height: inherit;
+  padding: 0 var(--sami-space-3);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--sami-ink);
+  font: inherit;
+  border-radius: inherit;
+
+  &::placeholder {
+    color: var(--sami-muted);
+    opacity: 1;
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+  &[readonly] {
+    color: var(--sami-ink-2);
+  }
+  &::-webkit-search-cancel-button {
+    cursor: pointer;
+  }
+}
+
+.sami-field__input--icon {
+  padding-left: 34px;
+}
+
+.sami-field__control > [slot="end"] {
+  margin-right: 4px;
+}
+
+.sami-field__hint {
+  margin: 0;
+  font-size: var(--sami-text-sm);
+  color: var(--sami-muted);
+}
+
+.sami-field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--sami-text-sm);
+  color: var(--sami-danger);
+  sami-icon {
+    margin-top: 2px;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Fila control + texto: sami-checkbox, sami-switch, sami-radio-group.
+   Global porque los tres la usan y cada componente carga su CSS por separado.
+   --------------------------------------------------------------- */
+/* Compartido con sami-switch y sami-radio-group: fila control + texto */
+.sami-check {
+  @include sami-type(var(--sami-text-base));
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--sami-ink);
+}
+
+.sami-check__box {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  /* Centra la casilla con la primera línea de texto (line-height 1.5 × 14px) */
+  margin-top: 2px;
+}
+
+.sami-check__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sami-check__label {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.sami-check__hint {
+  font-size: var(--sami-text-sm);
+  color: var(--sami-muted);
+}
+
+.sami-check__error {
+  font-size: var(--sami-text-sm);
+  color: var(--sami-danger);
+}
+
+.sami-check--invalid .sami-check__input {
+  border-color: var(--sami-danger);
+  &:hover {
+    border-color: var(--sami-danger);
+  }
+  &:checked,
+  &:indeterminate {
+    background: var(--sami-danger-solid);
+    border-color: var(--sami-danger-solid);
+  }
+}
+
+
+.sami-check--disabled {
+  opacity: 0.6;
+  .sami-check__label {
+    cursor: not-allowed;
+  }
+}
+

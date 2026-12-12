@@ -1,25 +1,26 @@
 import { newSpecPage } from '@stencil/core/testing';
 import { Icon } from '../icon';
 
-describe('@Icon', () => {
+describe('sami-icon', () => {
+  it('con name renderiza un SVG decorativo', async () => {
+    const page = await newSpecPage({ components: [Icon], html: `<sami-icon name="plus" size="20"></sami-icon>` });
+    const svg = page.root.querySelector('svg');
+    expect(svg.getAttribute('width')).toBe('20');
+    expect(svg.getAttribute('aria-hidden')).toBe('true');
+    expect(svg.innerHTML).toContain('path');
+  });
 
-  it('#should render a square avatar', async () => {
-    const page = await newSpecPage({
-      components: [Icon],
-      html: `<sami-card-tag></sami-card-tag>`
-    });
+  it('con label es una imagen accesible', async () => {
+    const page = await newSpecPage({ components: [Icon], html: `<sami-icon name="plus" label="Añadir"></sami-icon>` });
+    const svg = page.root.querySelector('svg');
+    expect(svg.getAttribute('role')).toBe('img');
+    expect(svg.getAttribute('aria-label')).toBe('Añadir');
+  });
 
-    expect(page.root).toEqualHtml(`
-    <a class="sami-card-image" href="#">
-        <sami-card-tag text="1">
-          <div>1</div>
-        </sami-card-tag>
-        <div class="sami-card-image___background" style="">
-        </div>
-        <div class="sami-card-image___content">
-          <p class="sami-card-image___subtitle">{this.title}</p>
-          <p class="sami-card-image___title">{this.subtitle}</p>
-        </div>
-      </a>`);
+  it('sin name mantiene el modo anterior: <i> con las clases del host', async () => {
+    const page = await newSpecPage({ components: [Icon], html: `<sami-icon class="fa fa-home"></sami-icon>` });
+    const i = page.root.querySelector('i');
+    expect(i.className).toBe('sami-icon fa fa-home');
+    expect(page.root.className).toBe('');
   });
 });

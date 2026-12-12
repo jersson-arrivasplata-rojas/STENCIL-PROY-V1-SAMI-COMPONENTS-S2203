@@ -8,7 +8,9 @@ import { wordBreak } from '../../../../functions/class.function';
 })
 export class Main {
   @Element() host: HTMLDivElement;
+  /** Ancho del contenedor (valor CSS). */
   @Prop() width?: string;
+  /** Corte de palabras (`break-all`, `break-word`…). */
   @Prop() wordBreak?: string;
   class: string[] = [];
 

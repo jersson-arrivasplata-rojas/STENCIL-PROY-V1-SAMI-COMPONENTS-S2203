@@ -18,15 +18,15 @@
 
 ## Properties
 
-| Property     | Attribute    | Description | Type     | Default |
-| ------------ | ------------ | ----------- | -------- | ------- |
-| `align`      | `align`      |             | `string` | `''`    |
-| `color`      | `color`      |             | `string` | `''`    |
-| `decoration` | `decoration` |             | `string` | `''`    |
-| `heading`    | `heading`    |             | `string` | `''`    |
-| `transform`  | `transform`  |             | `string` | `''`    |
-| `type`       | `type`       |             | `string` | `""`    |
-| `weigth`     | `weigth`     |             | `string` | `''`    |
+| Property     | Attribute    | Description                                                    | Type     | Default |
+| ------------ | ------------ | -------------------------------------------------------------- | -------- | ------- |
+| `align`      | `align`      | Alineación del texto.                                          | `string` | `''`    |
+| `color`      | `color`      | Color del texto (nombre del enum de colores de SAMI).          | `string` | `''`    |
+| `decoration` | `decoration` | Decoración del texto (`none`, `underline`…).                   | `string` | `''`    |
+| `heading`    | `heading`    | Aplica el estilo de encabezado `sami-{heading}` (p. ej. `h1`). | `string` | `''`    |
+| `transform`  | `transform`  | Transformación del texto (`uppercase`…).                       | `string` | `''`    |
+| `type`       | `type`       | Variante: `title` o `subtitle`.                                | `string` | `""`    |
+| `weigth`     | `weigth`     | Peso de la fuente (`bold`, `600`…).                            | `string` | `''`    |
 
 
 ----------------------------------------------

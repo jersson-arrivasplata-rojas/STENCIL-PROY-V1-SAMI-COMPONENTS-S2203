@@ -1,0 +1,170 @@
+sami-progress {
+  display: block;
+}
+
+.sami-progress {
+  @include sami-type(var(--sami-text-sm));
+  --fill: var(--sami-accent);
+  --track: var(--sami-accent-soft);
+}
+.sami-progress--success {
+  --fill: var(--sami-success-solid);
+  --track: var(--sami-success-soft);
+}
+.sami-progress--warning {
+  --fill: var(--sami-warning-solid);
+  --track: var(--sami-warning-soft);
+}
+.sami-progress--danger {
+  --fill: var(--sami-danger-solid);
+  --track: var(--sami-danger-soft);
+}
+
+/* Pista más fiel al color de relleno donde hay color-mix() (Safari 16.2+, Chrome 111+) */
+@supports (color: color-mix(in oklab, red, red)) {
+  .sami-progress {
+    --track: color-mix(in oklab, var(--sami-accent) 16%, transparent);
+  }
+  .sami-progress--success {
+    --track: color-mix(in oklab, var(--sami-success-solid) 18%, transparent);
+  }
+  .sami-progress--warning {
+    --track: color-mix(in oklab, var(--sami-warning-solid) 20%, transparent);
+  }
+  .sami-progress--danger {
+    --track: color-mix(in oklab, var(--sami-danger-solid) 18%, transparent);
+  }
+}
+
+.sami-progress__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sami-space-2);
+  margin-bottom: 6px;
+}
+
+.sami-progress__label {
+  color: inherit;
+}
+
+.sami-progress__value {
+  color: inherit;
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+.sami-progress__track {
+  height: 6px;
+  border-radius: var(--sami-radius-full);
+  background: var(--track);
+  overflow: hidden;
+}
+
+.sami-progress__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--fill);
+  transform-origin: left center;
+  transition: transform var(--sami-duration-3) var(--sami-ease-out);
+  @include sami-reduced-motion {
+    transition: none;
+  }
+}
+
+/* Grosor */
+.sami-progress--sm .sami-progress__track {
+  height: 4px;
+}
+.sami-progress--lg .sami-progress__track {
+  height: 10px;
+}
+
+/* Rayas: sobre el relleno, en blanco translúcido */
+.sami-progress--striped .sami-progress__fill {
+  background-image: linear-gradient(45deg, rgb(255 255 255 / 0.22) 25%, transparent 25%, transparent 50%, rgb(255 255 255 / 0.22) 50%, rgb(255 255 255 / 0.22) 75%, transparent 75%, transparent);
+  background-size: 12px 12px;
+}
+.sami-progress--striped.sami-progress--md .sami-progress__track,
+.sami-progress--striped.sami-progress--lg .sami-progress__track {
+  min-height: 8px;
+}
+.sami-progress--animated .sami-progress__fill {
+  animation: sami-progress-stripes 0.8s linear infinite;
+  @include sami-reduced-motion {
+    animation: none;
+  }
+}
+@keyframes sami-progress-stripes {
+  from {
+    background-position: 12px 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* Indeterminado: un tramo que recorre la pista */
+.sami-progress--indeterminate .sami-progress__fill {
+  width: 40%;
+  transform: none;
+  animation: sami-progress-indeterminate 1.4s var(--sami-ease-in-out) infinite;
+  @include sami-reduced-motion {
+    width: 100%;
+    opacity: 0.5;
+    animation: none;
+  }
+}
+@keyframes sami-progress-indeterminate {
+  from {
+    margin-left: -40%;
+  }
+  to {
+    margin-left: 100%;
+  }
+}
+
+/* Tramos: separados por 2px del color de la superficie */
+.sami-progress__track--segments {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  background: var(--sami-surface-3);
+}
+.sami-progress--sm .sami-progress__track--segments {
+  height: 6px;
+}
+.sami-progress--lg .sami-progress__track--segments {
+  height: 12px;
+}
+.sami-progress__seg {
+  height: 100%;
+  min-width: 2px;
+  &:first-child {
+    border-radius: var(--sami-radius-full) 0 0 var(--sami-radius-full);
+  }
+}
+
+.sami-progress__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sami-space-1) var(--sami-space-4);
+  margin: var(--sami-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--sami-text-xs);
+  color: var(--sami-ink-2);
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  i {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+  }
+  span {
+    color: var(--sami-muted);
+    font-variant-numeric: tabular-nums;
+  }
+}

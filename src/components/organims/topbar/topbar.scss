@@ -1,0 +1,101 @@
+sami-topbar {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: var(--sami-z-sticky);
+}
+
+.sami-topbar {
+  @include sami-type;
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-3);
+  height: var(--sami-topbar-height);
+  padding: 0 var(--sami-space-6);
+  background: var(--sami-bg); /* respaldo sin color-mix() */
+  background: color-mix(in oklab, var(--sami-bg) 88%, transparent);
+  border-bottom: 1px solid var(--sami-line);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .sami-topbar {
+    background: var(--sami-bg);
+  }
+}
+
+.sami-topbar__menu {
+  display: none;
+  margin-left: -6px;
+}
+
+.sami-topbar__start {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-3);
+  min-width: 0;
+  &:empty {
+    display: none;
+  }
+}
+
+.sami-topbar__search {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: 380px;
+  max-width: 100%;
+  width: min(380px, 100%);
+  height: var(--sami-control-md);
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  color: var(--sami-muted);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color var(--sami-duration-1) ease-out, box-shadow var(--sami-duration-1) ease-out;
+  @include sami-focus-ring(2px);
+  &:hover {
+    border-color: var(--sami-muted); /* respaldo sin color-mix() */
+    border-color: color-mix(in oklab, var(--sami-line-strong) 60%, var(--sami-ink));
+  }
+}
+
+.sami-topbar__search-label {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sami-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-1);
+  margin-left: auto;
+}
+
+@media (max-width: 1023.98px) {
+  .sami-topbar__menu {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .sami-topbar {
+    padding: 0 var(--sami-space-4);
+    gap: var(--sami-space-2);
+  }
+  .sami-topbar__search {
+    width: var(--sami-control-md);
+    padding: 0;
+    justify-content: center;
+  }
+  .sami-topbar__search-label,
+  .sami-topbar__kbd {
+    display: none;
+  }
+}

@@ -1,8 +1,14 @@
 /*
+  variables.scss
+  --------------------------------------------------------------------------
+  Se inyecta (injectGlobalPaths) al inicio de CADA componente.
+  Regla: este archivo NO debe emitir CSS, solo variables SCSS. Todo lo que
+  sea CSS real (custom properties, utilidades) vive en la hoja global
+  `base.scss` -> `build/sami.css`, que se carga una sola vez.
 */
-/* COLORS - Variable Assignation */
 @import "./functions.scss";
 
+/* Legacy (v0.0.x) — se mantienen para los componentes existentes */
 $sami-screen: #0652dd;
 $sami-screen-100: rgba(6, 82, 221, 0.1);
 $sami-border: #0652dd;
@@ -15,8 +21,8 @@ $sami-warning: #ffc107;
 $sami-info: #0dcaf0;
 $sami-light: #adb5bd;
 $sami-dark: #000000;
-$sami-dark-200: rgba(0, 0, 0 , 0.2);
-$sami-dark-500: rgba(0, 0, 0 , 0.5);
+$sami-dark-200: rgba(0, 0, 0, 0.2);
+$sami-dark-500: rgba(0, 0, 0, 0.5);
 $sami-white: #ffffff;
 $sami-white-900: rgba(255, 255, 255, 0.9);
 $sami-white-800: rgba(255, 255, 255, 0.8);
@@ -28,81 +34,13 @@ $sami-spacing-xl: 32px;
 $sami-spacing-xxl: 64px;
 $sami-width-container: 1200px;
 $sami-muted: #6c757d;
-:root {
-  --sami-screen: rgb(#{hexToRGB($sami-screen)});
-  --sami-screen-100: rgb(#{hexToRGB($sami-screen-100)});
-  --sami-border: rgb(#{hexToRGB($sami-border)});
-  --sami-border-900: rgb(#{hexToRGB($sami-border-900)});
-  --sami-primary: rgb(#{hexToRGB($sami-primary)});
-  --sami-secondary: rgb(#{hexToRGB($sami-secondary)});
-  --sami-success: rgb(#{hexToRGB($sami-success)});
-  --sami-danger: rgb(#{hexToRGB($sami-danger)});
-  --sami-warning: rgb(#{hexToRGB($sami-warning)});
-  --sami-info: rgb(#{hexToRGB($sami-info)});
-  --sami-light: rgb(#{hexToRGB($sami-light)});
-  --sami-dark: rgb(#{hexToRGB($sami-dark)});
-  --sami-dark-200: #{$sami-dark-200};
-  --sami-dark-500: #{$sami-dark-500};
-  --sami-white: rgb(#{hexToRGB($sami-white)});
-  --sami-white-900: #{$sami-white-900};
-  --sami-white-800: #{$sami-white-800};
-  --sami-white-500: #{$sami-white-500};
-  --sami-spacing-s: #{$sami-spacing-s};
-  --sami-spacing-m: #{$sami-spacing-m};
-  --sami-spacing-l: #{$sami-spacing-l};
-  --sami-spacing-xl: #{$sami-spacing-xl};
-  --sami-spacing-xxl: #{$sami-spacing-xxl};
-  --sami-width-container: #{$sami-width-container};
-  --sami-muted: rgb(#{hexToRGB($sami-muted)});
-}
 
-.text-end{
-  text-align: end;
-}
-.mb-1{
-  margin-bottom: 1rem;
-}
+/* Breakpoints del sistema (dashboard) */
+$sami-bp-sm: 640px;
+$sami-bp-md: 900px;
+$sami-bp-lg: 1024px;
+$sami-bp-xl: 1280px;
 
-/*
-Opacity %   255 Step        2 digit HEX prefix
-0%          0.00            00
-5%          12.75           0C
-10%         25.50           19
-15%         38.25           26
-20%         51.00           33
-25%         63.75           3F
-30%         76.50           4C
-35%         89.25           59
-40%         102.00          66
-45%         114.75          72
-50%         127.50          7F
-55%         140.25          8C
-60%         153.00          99
-65%         165.75          A5
-70%         178.50          B2
-75%         191.25          BF
-80%         204.00          CC
-85%         216.75          D8
-90%         229.50          E5
-95%         242.25          F2
-100%        255.00          FF
-
-  --sami-screen: rgb(#{hexToRGB($sami-screen)});
-  --sami-primary: rgb(#{hexToRGB($sami-primary)});
-  --sami-secondary: rgb(#{hexToRGB($sami-secondary)});
-  --sami-success: rgb(#{hexToRGB($sami-success)});
-  --sami-danger: rgb(#{hexToRGB($sami-danger)});
-  --sami-warning: rgb(#{hexToRGB($sami-warning)});
-  --sami-info: rgb(#{hexToRGB($sami-info)});
-  --sami-light: rgb(#{hexToRGB($sami-light)});
-  --sami-dark: rgb(#{hexToRGB($sami-dark)});
-  --sami-white: rgb(#{hexToRGB($sami-white)});
-  --sami-spacing-s: #{$sami-spacing-s};
-  --sami-spacing-m: #{$sami-spacing-m};
-  --sami-spacing-l: #{$sami-spacing-l};
-  --sami-spacing-xl: #{$sami-spacing-xl};
-  --sami-spacing-xxl: #{$sami-spacing-xxl};
-  --sami-width-container: #{$sami-width-container};
-  --sami-muted: rgb(#{hexToRGB($sami-muted)});
-
-*/
+/* Movimiento */
+$sami-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+$sami-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);

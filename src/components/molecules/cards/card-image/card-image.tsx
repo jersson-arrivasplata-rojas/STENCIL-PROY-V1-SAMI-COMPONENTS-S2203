@@ -8,6 +8,7 @@ export class CardImage {
   @Element() host: HTMLDivElement;
   children: Element[];
 
+  /** Destino del enlace de la tarjeta. */
   @Prop() url: string = '#';
 
   samiImage: Element;
@@ -23,17 +24,17 @@ export class CardImage {
     
     this.children = Array.from(this.host.children);
     const samTag = (this.children.find(element => (element.tagName).toLowerCase() === 'sami-span'));
-    (samTag) ? samTag.slot = "tag" : null;
+    (samTag) ? samTag.setAttribute('slot', "tag") : null;
     const samImg = (this.children.find(element => (element.tagName).toLowerCase() === 'sami-img'));
-    (samImg) ? samImg.slot = "background" : null;
+    (samImg) ? samImg.setAttribute('slot', "background") : null;
     (samImg) ? samImg.classList.add('sami-card-image___background') : null;
 
     const samParagraphs = (this.children.filter(element => (element.tagName).toLowerCase() === 'sami-paragraph'));
     if (samParagraphs) {
-      (samParagraphs.length > 0) ? samParagraphs[0].slot = "subtitle" : null;
+      (samParagraphs.length > 0) ? samParagraphs[0].setAttribute('slot', "subtitle") : null;
       (samParagraphs.length > 0) ? samParagraphs[0].classList.add('sami-card-image___content-subtitle') : null;
 
-      (samParagraphs.length > 1) ? samParagraphs[1].slot = "title" : null;
+      (samParagraphs.length > 1) ? samParagraphs[1].setAttribute('slot', "title") : null;
       (samParagraphs.length > 1) ? samParagraphs[1].classList.add('sami-card-image___content-title') : null;
 
     }

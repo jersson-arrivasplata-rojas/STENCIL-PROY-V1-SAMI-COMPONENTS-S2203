@@ -1,0 +1,275 @@
+sami-kanban {
+  display: block;
+  min-width: 0;
+}
+
+.sami-kanban {
+  @include sami-type;
+  /* Bloque contenedor de lo posicionado dentro (textos ocultos, asas): así el scroll los recorta */
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(272px, 1fr);
+  gap: var(--sami-space-4);
+  align-items: start;
+  overflow-x: auto;
+  padding-bottom: var(--sami-space-2);
+  scroll-snap-type: x proximity;
+  outline: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sami-kanban__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-3);
+  min-width: 0;
+  padding: var(--sami-space-3);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface-2);
+  scroll-snap-align: start;
+}
+
+.sami-kanban__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  padding: 0 var(--sami-space-1);
+
+  &::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--sami-muted);
+  }
+}
+
+.sami-kanban__head--accent::before {
+  background: var(--sami-accent);
+}
+.sami-kanban__head--success::before {
+  background: var(--sami-success);
+}
+.sami-kanban__head--warning::before {
+  background: var(--sami-warning);
+}
+.sami-kanban__head--danger::before {
+  background: var(--sami-danger);
+}
+.sami-kanban__head--info::before {
+  background: var(--sami-info);
+}
+
+.sami-kanban__col-title {
+  margin: 0;
+  font-size: var(--sami-text-base);
+  font-weight: 600;
+  color: var(--sami-ink);
+  @include sami-truncate;
+}
+
+.sami-kanban__count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: var(--sami-radius-full);
+  background: var(--sami-surface);
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  &.is-over {
+    background: var(--sami-danger-soft);
+    color: var(--sami-danger);
+  }
+}
+
+.sami-kanban__total {
+  margin-left: auto;
+  font-size: var(--sami-text-sm);
+  font-weight: 500;
+  color: var(--sami-ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sami-kanban__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-2);
+  min-height: 72px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--sami-radius-md);
+  transition: background-color var(--sami-duration-1) var(--sami-ease-out);
+
+  &.is-empty {
+    border: 1px dashed var(--sami-line-strong);
+    &::before {
+      content: attr(data-empty);
+      margin: auto;
+      color: var(--sami-muted);
+      font-size: var(--sami-text-sm);
+    }
+  }
+  &[data-drop-over] {
+    background: var(--sami-surface-3);
+  }
+}
+
+.sami-kanban__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-2);
+  padding: var(--sami-space-3);
+  padding-right: 32px;
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-1);
+  cursor: grab;
+  /* Táctil: deslizar desplaza la página; mantener pulsado (300 ms) levanta la tarjeta */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition:
+    box-shadow var(--sami-duration-1) var(--sami-ease-out),
+    border-color var(--sami-duration-1) var(--sami-ease-out);
+
+  &:hover {
+    border-color: var(--sami-line-strong);
+  }
+  &.is-grabbed {
+    border-color: var(--sami-accent);
+    box-shadow: 0 0 0 3px var(--sami-accent-soft), var(--sami-shadow-2);
+  }
+}
+
+.sami-kanban__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.sami-kanban__title {
+  @include sami-type(var(--sami-text-base), 600);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sami-ink);
+  text-align: left;
+  cursor: pointer;
+  &:hover {
+    color: var(--sami-accent-text);
+  }
+  @include sami-focus-ring(2px);
+  /* Toda la tarjeta es zona de clic */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.sami-kanban__desc {
+  margin: 0;
+  font-size: var(--sami-text-sm);
+  color: var(--sami-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sami-kanban__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sami-space-3);
+  font-size: var(--sami-text-xs);
+  color: var(--sami-muted);
+}
+
+.sami-kanban__value {
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+  color: var(--sami-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.sami-kanban__due,
+.sami-kanban__comments {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sami-kanban__due.is-overdue {
+  color: var(--sami-danger);
+  font-weight: 500;
+}
+
+.sami-kanban__people {
+  margin-left: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.sami-kanban__handle {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sami-radius-xs);
+  background: none;
+  color: var(--sami-muted);
+  cursor: grab;
+  touch-action: none;
+  opacity: 0.6;
+  &:hover,
+  &:focus-visible,
+  &[aria-pressed="true"] {
+    opacity: 1;
+    color: var(--sami-ink);
+    background: var(--sami-surface-2);
+  }
+  @include sami-focus-ring(0);
+}
+
+.sami-kanban__add {
+  @include sami-type(var(--sami-text-sm), 500);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  border: 1px dashed var(--sami-line-strong);
+  border-radius: var(--sami-radius-md);
+  background: none;
+  color: var(--sami-ink-2);
+  cursor: pointer;
+  &:hover {
+    background: var(--sami-surface);
+    color: var(--sami-ink);
+  }
+  @include sami-focus-ring(2px);
+}
+
+@include sami-media-down(640px) {
+  .sami-kanban {
+    grid-auto-columns: 85%;
+  }
+}

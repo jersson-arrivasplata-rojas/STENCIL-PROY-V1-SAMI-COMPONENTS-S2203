@@ -6,7 +6,7 @@
     "experimentalDecorators": true,
     "lib": [
       "dom",
-      "es2017"
+      "es2020"
     ],
     "moduleResolution": "node",
     "sourceMap": false,
@@ -21,6 +21,7 @@
     "skipLibCheck": true
   },
   "include": [
+    "src",
     "src/**/*.ts",
     "src/**/*.tsx",
     "node_modules/@types/**/*.d.ts",

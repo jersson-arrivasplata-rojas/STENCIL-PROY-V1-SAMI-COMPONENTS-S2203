@@ -1,25 +1,20 @@
 import { newSpecPage } from '@stencil/core/testing';
 import { Hyperlink } from '../hyperlink';
 
-describe('@CardTag', () => {
+describe('sami-hyperlink', () => {
+  it('copia href, target e id al <a>', async () => {
+    const page = await newSpecPage({ components: [Hyperlink], html: `<sami-hyperlink href="/docs" target="_blank" id="docs">Docs</sami-hyperlink>` });
+    const a = page.root.querySelector('a');
+    expect(a.getAttribute('href')).toBe('/docs');
+    expect(a.getAttribute('target')).toBe('_blank');
+    expect(a.getAttribute('id')).toBe('docs');
+    expect(a.textContent).toContain('Docs');
+  });
 
-  it('#should render a square avatar', async () => {
-    const page = await newSpecPage({
-      components: [Hyperlink],
-      html: `<sami-card-tag></sami-card-tag>`
-    });
-
-    expect(page.root).toEqualHtml(`
-    <a class="sami-card-image" href="#">
-        <sami-card-tag text="1">
-          <div>1</div>
-        </sami-card-tag>
-        <div class="sami-card-image___background" style="">
-        </div>
-        <div class="sami-card-image___content">
-          <p class="sami-card-image___subtitle">{this.title}</p>
-          <p class="sami-card-image___title">{this.subtitle}</p>
-        </div>
-      </a>`);
+  it('aplica la variante y la posición', async () => {
+    const page = await newSpecPage({ components: [Hyperlink], html: `<sami-hyperlink hyperlink-type="back" position="absolute">Volver</sami-hyperlink>` });
+    const a = page.root.querySelector('a');
+    expect(a.classList.contains('sami-hyperlink-back')).toBe(true);
+    expect(a.classList.contains('sami-position-absolute')).toBe(true);
   });
 });

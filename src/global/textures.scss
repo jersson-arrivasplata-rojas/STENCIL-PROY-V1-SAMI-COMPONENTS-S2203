@@ -1,0 +1,80 @@
+/*
+  textures.scss — Texturas opt-in (Base/skills/taste/references/backgrounds.md)
+  ---------------------------------------------------------------------------
+  Reglas de uso en superficies de producto:
+  - Una textura es EL efecto de la página: úsala una sola vez (p. ej. el rail).
+  - Nunca sobre tarjetas, tablas ni gráficos: los datos van sobre fondo plano.
+  - La textura nunca baja el contraste del texto: se pinta detrás (z-index -1)
+    con blend multiply (claro) / screen (oscuro).
+  - Desaparece con prefers-reduced-transparency y forced-colors.
+*/
+
+/* :where() = especificidad 0: no pisa un position sticky/fixed del propio elemento */
+:where(.sami-texture-grain, .sami-texture-dots, .sami-texture-grid) {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Grano de película fino (no arena) */
+.sami-texture-grain::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--sami-noise);
+  background-size: 240px 240px;
+  mix-blend-mode: var(--sami-grain-blend);
+  opacity: var(--sami-grain-opacity);
+}
+
+/* Puntos en retícula de 16px, muy tenues */
+.sami-texture-dots::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(color-mix(in oklab, currentColor 14%, transparent) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+  mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+}
+
+/* Retícula de líneas finas que se desvanece hacia el centro */
+.sami-texture-grid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in oklab, currentColor 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, currentColor 7%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+}
+
+/* Patrón de rayas 45° — canal de accesibilidad para gráficos (CVD / impresión).
+   Lo usa <sami-chart texture>, no es decorativo. */
+.sami-texture-hatch {
+  background-image: repeating-linear-gradient(45deg, currentColor 0 1px, transparent 1px 6px);
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .sami-texture-grain::before,
+  .sami-texture-dots::before,
+  .sami-texture-grid::before {
+    display: none;
+  }
+}

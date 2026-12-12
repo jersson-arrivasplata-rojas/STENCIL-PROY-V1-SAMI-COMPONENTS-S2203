@@ -1,25 +1,13 @@
 import { newSpecPage } from '@stencil/core/testing';
 import { Footer } from '../footer';
 
-describe('@Footer', () => {
-
-  it('#should render a square avatar', async () => {
-    const page = await newSpecPage({
-      components: [Footer],
-      html: `<sami-card-tag></sami-card-tag>`
-    });
-
-    expect(page.root).toEqualHtml(`
-    <a class="sami-card-image" href="#">
-        <sami-card-tag text="1">
-          <div>1</div>
-        </sami-card-tag>
-        <div class="sami-card-image___background" style="">
-        </div>
-        <div class="sami-card-image___content">
-          <p class="sami-card-image___subtitle">{this.title}</p>
-          <p class="sami-card-image___title">{this.subtitle}</p>
-        </div>
-      </a>`);
+describe('sami-footer', () => {
+  it('renderiza <footer>, pasa las clases del host y asigna el párrafo al slot', async () => {
+    const page = await newSpecPage({ components: [Footer], html: `<sami-footer class="pie"><sami-paragraph>© 2026</sami-paragraph></sami-footer>` });
+    const footer = page.root.querySelector('footer');
+    expect(footer.classList.contains('sami-footer')).toBe(true);
+    expect(footer.classList.contains('pie')).toBe(true);
+    expect(page.root.className).toBe('');
+    expect(page.root.querySelector('sami-paragraph').getAttribute('slot')).toBe('footer');
   });
 });

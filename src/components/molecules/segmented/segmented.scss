@@ -1,0 +1,98 @@
+sami-segmented {
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.sami-seg {
+  @include sami-type(var(--sami-text-sm), 500);
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+  height: var(--sami-control-md);
+  padding: 3px;
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface-2);
+  border: 1px solid var(--sami-line);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.sami-seg--sm {
+  height: var(--sami-control-sm);
+  padding: 2px;
+  border-radius: var(--sami-radius-sm);
+  .sami-seg__btn {
+    padding: 0 10px;
+    font-size: var(--sami-text-xs);
+    border-radius: 4px;
+  }
+  .sami-seg__indicator {
+    top: 2px;
+    bottom: 2px;
+    border-radius: 4px;
+  }
+}
+
+.sami-seg--block {
+  display: flex;
+  width: 100%;
+  .sami-seg__btn {
+    flex: 1;
+  }
+}
+
+sami-segmented[block] {
+  display: flex;
+}
+
+.sami-seg__indicator {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 7px;
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-1), 0 0 0 1px var(--sami-line);
+  transition:
+    transform var(--sami-duration-2) var(--sami-ease-out),
+    width var(--sami-duration-2) var(--sami-ease-out);
+  @include sami-reduced-motion {
+    transition: none;
+  }
+}
+
+.sami-seg__btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 var(--sami-space-3);
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--sami-muted);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--sami-duration-1) var(--sami-ease-out);
+  @include sami-focus-ring(0px);
+
+  &:hover:not(:disabled) {
+    color: var(--sami-ink);
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.sami-seg__btn--checked {
+  color: var(--sami-ink);
+}

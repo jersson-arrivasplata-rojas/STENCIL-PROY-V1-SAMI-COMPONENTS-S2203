@@ -1,25 +1,22 @@
 import { newSpecPage } from '@stencil/core/testing';
 import { Tag } from '../tag';
 
-describe('@Tag', () => {
+describe('sami-tag', () => {
+  it('aplica posición y estilos en línea', async () => {
+    const page = await newSpecPage({ components: [Tag], html: `<sami-tag position="absolute" color="#fff" background="#0652dd" top="8px" border-radius="15px">1</sami-tag>` });
+    const span = page.root.querySelector('span');
+    expect(span.classList.contains('sami-position-absolute')).toBe(true);
+    expect(span.style.color).toBe('#fff');
+    expect(span.style.background).toBe('#0652dd');
+    expect(span.style.top).toBe('8px');
+    expect(span.style.borderRadius).toBe('15px');
+    expect(span.textContent).toContain('1');
+  });
 
-  it('#should render a square avatar', async () => {
-    const page = await newSpecPage({
-      components: [Tag],
-      html: `<sami-card-tag></sami-card-tag>`
-    });
-
-    expect(page.root).toEqualHtml(`
-    <a class="sami-card-image" href="#">
-        <sami-card-tag text="1">
-          <div>1</div>
-        </sami-card-tag>
-        <div class="sami-card-image___background" style="">
-        </div>
-        <div class="sami-card-image___content">
-          <p class="sami-card-image___subtitle">{this.title}</p>
-          <p class="sami-card-image___title">{this.subtitle}</p>
-        </div>
-      </a>`);
+  it('no escribe estilos vacíos', async () => {
+    const page = await newSpecPage({ components: [Tag], html: `<sami-tag>1</sami-tag>` });
+    const span = page.root.querySelector('span');
+    expect(span.style.color).toBe('');
+    expect(span.style.top).toBe('');
   });
 });

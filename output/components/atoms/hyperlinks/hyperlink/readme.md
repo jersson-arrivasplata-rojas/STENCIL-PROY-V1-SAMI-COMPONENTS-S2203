@@ -18,16 +18,16 @@
 
 ## Properties
 
-| Property        | Attribute        | Description | Type      | Default      |
-| --------------- | ---------------- | ----------- | --------- | ------------ |
-| `background`    | `background`     |             | `string`  | `''`         |
-| `borderStyle`   | `border-style`   |             | `string`  | `''`         |
-| `borderWidth`   | `border-width`   |             | `string`  | `''`         |
-| `color`         | `color`          |             | `string`  | `''`         |
-| `decoration`    | `decoration`     |             | `string`  | `''`         |
-| `hyperlinkType` | `hyperlink-type` |             | `string`  | `''`         |
-| `onlyDesktop`   | `only-desktop`   |             | `boolean` | `false`      |
-| `position`      | `position`       |             | `string`  | `'relative'` |
+| Property        | Attribute        | Description                                           | Type      | Default      |
+| --------------- | ---------------- | ----------------------------------------------------- | --------- | ------------ |
+| `background`    | `background`     | Color de fondo (nombre del enum de colores de SAMI).  | `string`  | `''`         |
+| `borderStyle`   | `border-style`   | Estilo de borde (`solid`, `dashed`…).                 | `string`  | `''`         |
+| `borderWidth`   | `border-width`   | Grosor de borde en px (número).                       | `string`  | `''`         |
+| `color`         | `color`          | Color del texto (nombre del enum de colores de SAMI). | `string`  | `''`         |
+| `decoration`    | `decoration`     | Decoración del texto (`none`, `underline`…).          | `string`  | `''`         |
+| `hyperlinkType` | `hyperlink-type` | Variante: `back` u `outline-danger`.                  | `string`  | `''`         |
+| `onlyDesktop`   | `only-desktop`   | Solo se muestra en escritorio.                        | `boolean` | `false`      |
+| `position`      | `position`       | Posición CSS del enlace.                              | `string`  | `'relative'` |
 
 
 ----------------------------------------------

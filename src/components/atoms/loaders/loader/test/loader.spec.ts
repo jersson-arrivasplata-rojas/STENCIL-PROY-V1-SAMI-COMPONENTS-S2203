@@ -1,25 +1,19 @@
 import { newSpecPage } from '@stencil/core/testing';
 import { Loader } from '../loader';
 
-describe('@CardTag', () => {
+describe('sami-loader', () => {
+  it('empieza oculto y show()/close() lo alternan', async () => {
+    const page = await newSpecPage({ components: [Loader], html: `<sami-loader type="page"></sami-loader>` });
+    const box = () => page.root.querySelector('.sami-loader');
+    expect(box().classList.contains('sami-loader___active')).toBe(false);
+    expect(box().classList.contains('sami-loader___page')).toBe(true);
 
-  it('#should render a square avatar', async () => {
-    const page = await newSpecPage({
-      components: [Loader],
-      html: `<sami-card-tag></sami-card-tag>`
-    });
+    await page.root.show();
+    await page.waitForChanges();
+    expect(box().classList.contains('sami-loader___active')).toBe(true);
 
-    expect(page.root).toEqualHtml(`
-    <a class="sami-card-image" href="#">
-        <sami-card-tag text="1">
-          <div>1</div>
-        </sami-card-tag>
-        <div class="sami-card-image___background" style="">
-        </div>
-        <div class="sami-card-image___content">
-          <p class="sami-card-image___subtitle">{this.title}</p>
-          <p class="sami-card-image___title">{this.subtitle}</p>
-        </div>
-      </a>`);
+    await page.root.close();
+    await page.waitForChanges();
+    expect(box().classList.contains('sami-loader___active')).toBe(false);
   });
 });

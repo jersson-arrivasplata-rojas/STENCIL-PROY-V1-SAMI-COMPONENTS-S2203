@@ -1,0 +1,100 @@
+sami-file-upload {
+  display: block;
+}
+
+.sami-upload__zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: var(--sami-space-6) var(--sami-space-4);
+  border: 1.5px dashed var(--sami-line-strong);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  text-align: center;
+  transition:
+    border-color var(--sami-duration-1) var(--sami-ease-out),
+    background-color var(--sami-duration-1) var(--sami-ease-out);
+
+  &.is-dragging {
+    border-color: var(--sami-accent);
+    background: var(--sami-accent-soft);
+  }
+}
+
+.sami-upload__icon {
+  color: var(--sami-muted);
+}
+
+.sami-upload__text {
+  margin: 0;
+  color: var(--sami-ink-2);
+}
+
+.sami-upload__browse {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sami-accent-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  &:focus {
+    outline: none;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  &:disabled {
+    cursor: not-allowed;
+    color: var(--sami-muted);
+  }
+}
+
+.sami-upload__error {
+  display: block;
+}
+
+.sami-upload__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: var(--sami-space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sami-upload__file {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  min-height: 40px;
+  padding: 0 4px 0 var(--sami-space-3);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+}
+
+.sami-upload__file-icon {
+  flex-shrink: 0;
+  color: var(--sami-muted);
+}
+
+.sami-upload__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sami-upload__size {
+  flex-shrink: 0;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-sm);
+  font-variant-numeric: tabular-nums;
+}

@@ -10,6 +10,7 @@ export class Subscriber {
   class: string[] = [];
   children: Element[];
 
+  /** Manejador de clic opcional (reservado). */
   @Prop() toggle: (e: MouseEvent) => void;
 
   @State() isOpen: boolean = false;
@@ -24,18 +25,19 @@ export class Subscriber {
 
     this.children = Array.from(this.host.children);
     (this.children).forEach(x => {
-      const part = Array.from(x['part']);
-      if (part && part[0] == 'close') x.slot = 'close';
-      if (part && part[0] == 'body') x.slot = 'body';
+      const part = (x.getAttribute('part') || '').split(/\s+/);
+      if (part && part[0] == 'close') x.setAttribute('slot', 'close');
+      if (part && part[0] == 'body') x.setAttribute('slot', 'body');
 
-      if (x.slot == 'close') {
+      if (x.getAttribute('slot') == 'close') {
         x.classList.add('sami-subscriber___close')
         x.addEventListener('click', this.show.bind(this))
-      }/* else if (x.slot == 'body') {
+      }/* else if (x.getAttribute('slot') == 'body') {
         x.classList.add('sami-subscriber___body')
       }*/
     })
 	}
+  /** Abre o cierra el panel de suscripción. */
   @Method()
   async show() {
     this.isOpen = !this.isOpen;

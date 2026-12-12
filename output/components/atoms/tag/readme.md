@@ -18,23 +18,23 @@
 
 ## Properties
 
-| Property       | Attribute       | Description | Type     | Default      |
-| -------------- | --------------- | ----------- | -------- | ------------ |
-| `align`        | `align`         |             | `string` | `'left'`     |
-| `background`   | `background`    |             | `string` | `''`         |
-| `borderRadius` | `border-radius` |             | `string` | `''`         |
-| `bottom`       | `bottom`        |             | `string` | `''`         |
-| `color`        | `color`         |             | `string` | `''`         |
-| `fontWeight`   | `font-weight`   |             | `string` | `''`         |
-| `height`       | `height`        |             | `string` | `''`         |
-| `left`         | `left`          |             | `string` | `'initial'`  |
-| `lineHeight`   | `line-height`   |             | `string` | `''`         |
-| `position`     | `position`      |             | `string` | `'relative'` |
-| `right`        | `right`         |             | `string` | `''`         |
-| `top`          | `top`           |             | `string` | `''`         |
-| `transition`   | `transition`    |             | `string` | `''`         |
-| `width`        | `width`         |             | `string` | `''`         |
-| `zIndex`       | `z-index`       |             | `string` | `''`         |
+| Property       | Attribute       | Description                                                           | Type     | Default      |
+| -------------- | --------------- | --------------------------------------------------------------------- | -------- | ------------ |
+| `align`        | `align`         | Alineación del texto.                                                 | `string` | `'left'`     |
+| `background`   | `background`    | Fondo (valor CSS).                                                    | `string` | `''`         |
+| `borderRadius` | `border-radius` | Valor CSS de `border-radius`.                                         | `string` | `''`         |
+| `bottom`       | `bottom`        | Valor CSS de `bottom`.                                                | `string` | `''`         |
+| `color`        | `color`         | Color del texto (valor CSS).                                          | `string` | `''`         |
+| `fontWeight`   | `font-weight`   | Valor CSS de `font-weight`.                                           | `string` | `''`         |
+| `height`       | `height`        | Alto (valor CSS).                                                     | `string` | `''`         |
+| `left`         | `left`          | Valor CSS de `left`.                                                  | `string` | `'initial'`  |
+| `lineHeight`   | `line-height`   | Valor CSS de `line-height`.                                           | `string` | `''`         |
+| `position`     | `position`      | Posición CSS de la etiqueta.                                          | `string` | `'relative'` |
+| `right`        | `right`         | Valor CSS de `right`.                                                 | `string` | `''`         |
+| `top`          | `top`           | Valor CSS de `top`.                                                   | `string` | `''`         |
+| `transition`   | `transition`    | Transición CSS, p. ej. `filter 200ms linear, transform 200ms linear`. | `string` | `''`         |
+| `width`        | `width`         | Ancho (valor CSS).                                                    | `string` | `''`         |
+| `zIndex`       | `z-index`       | Valor CSS de `z-index`.                                               | `string` | `''`         |
 
 
 ----------------------------------------------

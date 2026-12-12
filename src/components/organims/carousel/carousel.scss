@@ -1,0 +1,170 @@
+sami-carousel {
+  display: block;
+  --sami-carousel-per-view: 1;
+  --sami-carousel-per-view-mobile: 1;
+  --sami-carousel-gap: 16px;
+}
+
+.sami-carousel {
+  position: relative;
+}
+
+.sami-carousel__viewport {
+  position: relative;
+}
+
+.sami-carousel__track {
+  --sami-carousel-n: var(--sami-carousel-per-view-mobile);
+  display: flex;
+  gap: var(--sami-carousel-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--sami-radius-lg);
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  > * {
+    flex: 0 0 calc((100% - (var(--sami-carousel-n) - 1) * var(--sami-carousel-gap)) / var(--sami-carousel-n));
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  @include sami-media-up(640px) {
+    --sami-carousel-n: var(--sami-carousel-per-view);
+  }
+}
+
+.sami-carousel__arrow {
+  @include sami-press;
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-top: -18px;
+  padding: 0;
+  border: 1px solid var(--sami-line);
+  border-radius: 50%;
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  box-shadow: var(--sami-shadow-2);
+  cursor: pointer;
+  transition: opacity var(--sami-duration-2) var(--sami-ease-out);
+  @include sami-focus-ring(2px);
+
+  &:hover:not(:disabled) {
+    background: var(--sami-surface-2);
+  }
+  &:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.sami-carousel__arrow--prev {
+  left: 12px;
+}
+.sami-carousel__arrow--next {
+  right: 12px;
+}
+
+/* En táctil se desliza con el dedo: las flechas sobran y tapan contenido */
+@media (hover: none) and (pointer: coarse) {
+  .sami-carousel__arrow {
+    display: none;
+  }
+}
+
+.sami-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sami-space-3);
+  margin-top: var(--sami-space-3);
+}
+
+.sami-carousel__dots {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Punto pequeño con área de toque de 24px */
+.sami-carousel__dot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  @include sami-focus-ring(0);
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 999px;
+    background: var(--sami-line-strong);
+    transition:
+      width var(--sami-duration-2) var(--sami-ease-out),
+      margin var(--sami-duration-2) var(--sami-ease-out),
+      background-color var(--sami-duration-2) var(--sami-ease-out);
+  }
+  &:hover::after {
+    background: var(--sami-muted);
+  }
+  &.is-current::after {
+    width: 18px;
+    margin-left: -9px;
+    background: var(--sami-accent);
+  }
+}
+
+.sami-carousel__play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--sami-line-strong);
+  border-radius: 50%;
+  background: var(--sami-surface);
+  color: var(--sami-ink-2);
+  cursor: pointer;
+  @include sami-focus-ring(2px);
+  &:hover {
+    color: var(--sami-ink);
+  }
+}
+
+@include sami-reduced-motion {
+  .sami-carousel__dot::after,
+  .sami-carousel__arrow {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-carousel__dot::after {
+    background: CanvasText;
+  }
+  .sami-carousel__dot.is-current::after {
+    background: Highlight;
+  }
+}

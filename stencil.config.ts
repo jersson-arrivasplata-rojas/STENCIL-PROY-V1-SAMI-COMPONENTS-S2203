@@ -1,28 +1,55 @@
 import { Config } from '@stencil/core';
 import { sass } from '@stencil/sass';
+import { angularOutputTarget } from '@stencil/angular-output-target';
+import { reactOutputTarget } from '@stencil/react-output-target';
+import { vueOutputTarget } from '@stencil/vue-output-target';
 import nodePolyfills from 'rollup-plugin-node-polyfills';
+
+const PACKAGE = '@jersson-arrivasplata-rojas/sami';
+
+/** Campos de formulario: enlazan su valor con ngModel (Angular) y v-model (Vue). */
+const TEXT_FIELDS = ['sami-text-field', 'sami-textarea', 'sami-rich-text'];
+const CHOICE_FIELDS = ['sami-select', 'sami-segmented', 'sami-radio-group', 'sami-combobox', 'sami-date-picker', 'sami-chip-group', 'sami-range', 'sami-time-picker', 'sami-color-picker', 'sami-rating'];
+/** Emiten el valor en cada pulsación (samiInput). */
+const CODE_FIELDS = ['sami-otp-input'];
+const BOOLEAN_FIELDS = ['sami-checkbox', 'sami-switch'];
 
 export const config: Config = {
   namespace: 'sami',
   srcDir: 'src',
   globalStyle: 'src/global/base.scss',
   globalScript: 'src/global/app.ts',
+
+  /*
+   * Compatibilidad con navegadores antiguos.
+   * Los navegadores modernos cargan el build ES2017 (type="module"); los que no
+   * soportan módulos ES (Safari 10, Edge 16–18, Chrome < 61, Firefox < 60…)
+   * cargan el build ES5 (nomodule) con los polyfills que necesitan.
+   * Stencil 3+ eliminó este build, por eso el proyecto se mantiene en Stencil 2.
+   */
+  buildEs5: 'prod',
+  extras: {
+    appendChildSlotFix: true,
+    cloneNodeFix: true,
+    cssVarsShim: true,
+    dynamicImportShim: true,
+    safari10: true,
+    scriptDataOpts: true,
+    shadowDomShim: true,
+    slotChildNodesFix: true,
+  },
+
   nodeResolve: {
-      browser: true,
-      preferBuiltins: true
+    browser: true,
+    preferBuiltins: true,
   },
   rollupPlugins: {
-      after: [
-        nodePolyfills()
-      ]
+    after: [nodePolyfills()],
   },
   plugins: [
     sass({
-      injectGlobalPaths: [
-        'src/global/variables.scss',
-        'src/global/mixins.scss'
-      ]
-    })
+      injectGlobalPaths: ['src/global/variables.scss', 'src/global/mixins.scss'],
+    }),
   ],
   outputTargets: [
     {
@@ -30,37 +57,51 @@ export const config: Config = {
       esmLoaderPath: '../loader',
     },
     {
+      // Un custom element por archivo, para importar solo lo que se usa (tree-shaking)
       type: 'dist-custom-elements',
     },
     {
       type: 'docs-readme',
       dir: 'output',
-      strict: true
+      strict: true,
     },
     {
       type: 'docs-json',
-      file: 'path/to/docs.json'
+      file: 'path/to/docs.json',
     },
+
+    /* Wrappers para frameworks: se generan en frameworks/<framework>/ */
+    reactOutputTarget({
+      componentCorePackage: PACKAGE,
+      proxiesFile: 'frameworks/react/src/components.ts',
+      includeDefineCustomElements: true,
+    }),
+    angularOutputTarget({
+      componentCorePackage: PACKAGE,
+      directivesProxyFile: 'frameworks/angular/src/directives/proxies.ts',
+      directivesArrayFile: 'frameworks/angular/src/directives/index.ts',
+      valueAccessorConfigs: [
+        { elementSelectors: TEXT_FIELDS, event: 'samiInput', targetAttr: 'value', type: 'text' },
+        { elementSelectors: CODE_FIELDS, event: 'samiInput', targetAttr: 'value', type: 'text' },
+        { elementSelectors: CHOICE_FIELDS, event: 'samiChange', targetAttr: 'value', type: 'select' },
+        { elementSelectors: BOOLEAN_FIELDS, event: 'samiChange', targetAttr: 'checked', type: 'boolean' },
+      ],
+    }),
+    vueOutputTarget({
+      componentCorePackage: PACKAGE,
+      proxiesFile: 'frameworks/vue/src/components.ts',
+      componentModels: [
+        { elements: TEXT_FIELDS, event: 'samiInput', targetAttr: 'value' },
+        { elements: CODE_FIELDS, event: 'samiInput', targetAttr: 'value' },
+        { elements: CHOICE_FIELDS, event: 'samiChange', targetAttr: 'value' },
+        { elements: BOOLEAN_FIELDS, event: 'samiChange', targetAttr: 'checked' },
+      ],
+    }),
+
     {
       type: 'www',
-      /*copy: [
-        {
-          src: '../node_modules/html2canvas/dist/html2canvas.js',
-          dest: 'lib/html2canvas.js'
-        },
-        {
-          src: '../node_modules/sweetalert2/dist/sweetalert2.js',
-          dest: 'lib/sweetalert2.js'
-        },
-        {
-          src: '../node_modules/@highlightjs/cdn-assets/highlight.js',
-          dest: 'lib/highlight.js'
-        },
-        {
-          src: '../node_modules/@highlightjs/cdn-assets/styles/default.min.css',
-          dest: 'lib/default.min.css'
-        }
-      ],*/
+      // Demo del dashboard (src/demo) servida en /demo
+      copy: [{ src: 'demo', dest: 'demo' }],
       baseUrl: 'http://localhost:8016/',
       prerenderConfig: './prerender.config.ts',
       serviceWorker: null, // disable service workers

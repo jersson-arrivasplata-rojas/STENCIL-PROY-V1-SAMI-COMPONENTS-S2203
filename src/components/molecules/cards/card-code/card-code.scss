@@ -168,7 +168,7 @@ $wrap: "sami-card-code";
       }
       & div.#{$wrap}___img {
         display: flex;
-        justify-content: end;
+        justify-content: flex-end;
         & img {
           width: 80px;
         }

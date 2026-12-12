@@ -9,20 +9,35 @@ export class Tag {
   @Element() host: HTMLDivElement;
   class: string[] = [];
 
+  /** Posición CSS de la etiqueta. */
   @Prop() position?: string = 'relative';
+  /** Alineación del texto. */
   @Prop() align?: string = 'left';
+  /** Color del texto (valor CSS). */
   @Prop() color = '';
+  /** Fondo (valor CSS). */
   @Prop() background = '';
+  /** Valor CSS de `top`. */
   @Prop() top = '';
+  /** Valor CSS de `bottom`. */
   @Prop() bottom = '';
+  /** Ancho (valor CSS). */
   @Prop() width = '';
+  /** Alto (valor CSS). */
   @Prop() height = '';
+  /** Valor CSS de `z-index`. */
   @Prop() zIndex = '';
+  /** Valor CSS de `line-height`. */
   @Prop() lineHeight = '';
+  /** Valor CSS de `font-weight`. */
   @Prop() fontWeight = '';
+  /** Valor CSS de `right`. */
   @Prop() right = '';
+  /** Valor CSS de `left`. */
   @Prop() left = 'initial';
+  /** Valor CSS de `border-radius`. */
   @Prop() borderRadius = '';
+  /** Transición CSS, p. ej. `filter 200ms linear, transform 200ms linear`. */
   @Prop() transition = '';
   /**
    * es: Transición del Tag

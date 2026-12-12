@@ -18,10 +18,10 @@
 
 ## Properties
 
-| Property    | Attribute    | Description | Type     | Default     |
-| ----------- | ------------ | ----------- | -------- | ----------- |
-| `width`     | `width`      |             | `string` | `undefined` |
-| `wordBreak` | `word-break` |             | `string` | `undefined` |
+| Property    | Attribute    | Description                                     | Type     | Default     |
+| ----------- | ------------ | ----------------------------------------------- | -------- | ----------- |
+| `width`     | `width`      | Ancho del contenedor (valor CSS).               | `string` | `undefined` |
+| `wordBreak` | `word-break` | Corte de palabras (`break-all`, `break-word`…). | `string` | `undefined` |
 
 
 ----------------------------------------------

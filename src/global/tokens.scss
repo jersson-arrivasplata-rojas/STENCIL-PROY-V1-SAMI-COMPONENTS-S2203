@@ -1,0 +1,268 @@
+/*
+  tokens.scss — Design tokens de SAMI (custom properties).
+  ---------------------------------------------------------------------------
+  Tema claro por defecto; tema oscuro con <html data-theme="dark"> o, si no hay
+  data-theme, siguiendo prefers-color-scheme. El oscuro tiene sus propios pasos
+  (no es una inversión automática) y los colores de series vienen de la paleta
+  categórica validada para daltonismo (orden fijo, nunca ciclado).
+
+  Contraste verificado:
+    --sami-ink sobre --sami-surface ............. > 15:1
+    --sami-muted sobre --sami-bg / surface ...... ≥ 5.2:1 (claro) / ≥ 6.8:1 (oscuro)
+    texto blanco sobre --sami-accent ............ 6.4:1 (claro) / 4.8:1 (oscuro)
+    --sami-rail-muted sobre --sami-rail-bg ...... ≥ 6.5:1
+*/
+
+@mixin sami-tokens-light {
+  color-scheme: light;
+
+  /* Superficies */
+  --sami-bg: #f5f7fa;
+  --sami-surface: #ffffff;
+  --sami-surface-2: #f1f4f8;
+  --sami-surface-3: #e6ebf2;
+  --sami-overlay: rgb(9 14 25 / 0.45);
+
+  /* Tinta */
+  --sami-ink: #0f1728;
+  --sami-ink-2: #344054;
+  --sami-muted: #5d6779;
+  --sami-subtle: #8a93a3;
+
+  /* Líneas */
+  --sami-line: #e3e8ef;
+  --sami-line-strong: #cdd5df;
+
+  /* Acento (marca SAMI) */
+  --sami-accent: #0652dd;
+  --sami-accent-hover: #0546bd;
+  --sami-accent-press: #043b9f;
+  --sami-accent-ink: #ffffff;
+  --sami-accent-text: #0547c2;
+  --sami-accent-soft: #e9f0fd;
+  --sami-focus: #0652dd;
+
+  /* Estados (texto / fondo suave / sólido) */
+  --sami-success: #0e7a3d;
+  --sami-success-soft: #e5f4ec;
+  --sami-success-solid: #12a150;
+  --sami-warning: #9a5b00;
+  --sami-warning-soft: #fdf3e1;
+  --sami-warning-solid: #f2a600;
+  --sami-danger: #c0262d;
+  --sami-danger-soft: #fdeceb;
+  --sami-danger-solid: #dc3c3d;
+  --sami-info: #0b6aa8;
+  --sami-info-soft: #e5f2fb;
+  --sami-info-solid: #1d8fd6;
+
+  /* Rail (sidebar): la segunda capa del shell, en el tono más profundo de la marca */
+  --sami-rail-bg: #0b1631;
+  --sami-rail-ink: #e6ebf5;
+  --sami-rail-muted: #93a1bd;
+  --sami-rail-line: rgb(255 255 255 / 0.08);
+  --sami-rail-hover: rgb(255 255 255 / 0.06);
+  --sami-rail-active: rgb(255 255 255 / 0.11);
+  --sami-rail-accent: #8fb3ff;
+  --sami-rail-input: rgb(255 255 255 / 0.06);
+
+  /* Sombras: siempre con desplazamiento y desenfoque suave */
+  --sami-shadow-1: 0 1px 2px rgb(15 23 40 / 0.06);
+  --sami-shadow-2: 0 1px 2px rgb(15 23 40 / 0.05), 0 4px 12px -2px rgb(15 23 40 / 0.08);
+  --sami-shadow-pop: 0 2px 4px rgb(15 23 40 / 0.06), 0 12px 32px -6px rgb(15 23 40 / 0.18);
+  --sami-shadow-modal: 0 8px 16px rgb(15 23 40 / 0.08), 0 32px 64px -12px rgb(15 23 40 / 0.32);
+
+  /* Gráficos — paleta categórica validada (dataviz), modo claro */
+  --sami-series-1: #257de0;
+  --sami-series-2: #f47230;
+  --sami-series-3: #00b894;
+  --sami-series-4: #f2a600;
+  --sami-series-5: #ee7fac;
+  --sami-series-6: #008a17;
+  --sami-series-7: #6a4ce2;
+  --sami-series-8: #ec4647;
+  --sami-chart-grid: #e7eaf0;
+  --sami-chart-axis: #c2c8d2;
+  --sami-chart-muted-series: #b8c2d1;
+
+  /* Texturas */
+  --sami-grain-opacity: 0.5;
+  --sami-grain-blend: multiply;
+}
+
+@mixin sami-tokens-dark {
+  color-scheme: dark;
+
+  --sami-bg: #0a0e16;
+  --sami-surface: #111723;
+  --sami-surface-2: #182030;
+  --sami-surface-3: #202a3c;
+  --sami-overlay: rgb(0 0 0 / 0.6);
+
+  --sami-ink: #e8ecf3;
+  --sami-ink-2: #c3cad6;
+  --sami-muted: #97a1b3;
+  --sami-subtle: #637086;
+
+  --sami-line: #222c3d;
+  --sami-line-strong: #303c51;
+
+  --sami-accent: #2f6bea;
+  --sami-accent-hover: #3d78f2;
+  --sami-accent-press: #285fd4;
+  --sami-accent-ink: #ffffff;
+  --sami-accent-text: #82adff;
+  --sami-accent-soft: rgb(91 147 255 / 0.14);
+  --sami-focus: #82adff;
+
+  --sami-success: #4cc57a;
+  --sami-success-soft: rgb(76 197 122 / 0.14);
+  --sami-success-solid: #2fa860;
+  --sami-warning: #f0b54a;
+  --sami-warning-soft: rgb(240 181 74 / 0.14);
+  --sami-warning-solid: #d28e05;
+  --sami-danger: #ff7d75;
+  --sami-danger-soft: rgb(255 125 117 / 0.14);
+  --sami-danger-solid: #e5484d;
+  --sami-info: #5cb8f0;
+  --sami-info-soft: rgb(92 184 240 / 0.14);
+  --sami-info-solid: #1d8fd6;
+
+  --sami-rail-bg: #070b13;
+  --sami-rail-ink: #e6ebf5;
+  --sami-rail-muted: #8e9bb3;
+  --sami-rail-line: rgb(255 255 255 / 0.07);
+  --sami-rail-hover: rgb(255 255 255 / 0.05);
+  --sami-rail-active: rgb(255 255 255 / 0.09);
+  --sami-rail-accent: #8fb3ff;
+  --sami-rail-input: rgb(255 255 255 / 0.05);
+
+  --sami-shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --sami-shadow-2: 0 1px 2px rgb(0 0 0 / 0.35), 0 4px 12px -2px rgb(0 0 0 / 0.4);
+  --sami-shadow-pop: 0 2px 4px rgb(0 0 0 / 0.35), 0 16px 40px -8px rgb(0 0 0 / 0.65);
+  --sami-shadow-modal: 0 8px 16px rgb(0 0 0 / 0.4), 0 32px 64px -12px rgb(0 0 0 / 0.7);
+
+  --sami-series-1: #338ced;
+  --sami-series-2: #e76624;
+  --sami-series-3: #00a888;
+  --sami-series-4: #d28e05;
+  --sami-series-5: #e24d8b;
+  --sami-series-6: #0aac23;
+  --sami-series-7: #9887ef;
+  --sami-series-8: #eb6263;
+  --sami-chart-grid: #222b3a;
+  --sami-chart-axis: #3a4659;
+  --sami-chart-muted-series: #46536a;
+
+  --sami-grain-opacity: 0.35;
+  --sami-grain-blend: screen;
+}
+
+:root {
+  /* Tipografía: una sola familia sans para todo el producto */
+  --sami-font: "Inter var", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sami-font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --sami-text-xs: 12px;
+  --sami-text-sm: 13px;
+  --sami-text-base: 14px;
+  --sami-text-md: 16px;
+  --sami-text-lg: 18px;
+  --sami-text-xl: 22px;
+  --sami-text-2xl: 26px;
+  --sami-text-3xl: 32px;
+  --sami-leading: 1.5;
+  --sami-leading-tight: 1.25;
+  --sami-tracking-tight: -0.02em;
+
+  /* Espaciado (escala 4) */
+  --sami-space-1: 4px;
+  --sami-space-2: 8px;
+  --sami-space-3: 12px;
+  --sami-space-4: 16px;
+  --sami-space-5: 20px;
+  --sami-space-6: 24px;
+  --sami-space-8: 32px;
+  --sami-space-10: 40px;
+  --sami-space-12: 48px;
+  --sami-space-16: 64px;
+
+  /* Radios: una sola familia */
+  --sami-radius-xs: 4px;
+  --sami-radius-sm: 6px;
+  --sami-radius-md: 10px;
+  --sami-radius-lg: 14px;
+  --sami-radius-full: 999px;
+
+  /* Controles */
+  --sami-control-sm: 30px;
+  --sami-control-md: 36px;
+  --sami-control-lg: 44px;
+
+  /* Movimiento: 150–250 ms, ease-out exponencial */
+  --sami-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --sami-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --sami-duration-1: 120ms;
+  --sami-duration-2: 180ms;
+  --sami-duration-3: 240ms;
+
+  /* Capas */
+  --sami-z-sticky: 20;
+  --sami-z-rail: 40;
+  --sami-z-popover: 60;
+  --sami-z-modal: 80;
+  --sami-z-toast: 100;
+
+  /* Layout */
+  --sami-rail-width: 272px;
+  --sami-topbar-height: 60px;
+  --sami-content-max: 1360px;
+
+  /* Grano SVG (fractal noise), mosaico de 240px — ver .sami-texture-grain */
+  --sami-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='.26' intercept='.84'/%3E%3CfeFuncG type='linear' slope='.26' intercept='.84'/%3E%3CfeFuncB type='linear' slope='.26' intercept='.84'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  @include sami-tokens-light;
+
+  /* Legacy v0.0.x */
+  --sami-screen: rgb(#{hexToRGB($sami-screen)});
+  --sami-screen-100: #{$sami-screen-100};
+  --sami-border: rgb(#{hexToRGB($sami-border)});
+  --sami-border-900: #{$sami-border-900};
+  --sami-primary: rgb(#{hexToRGB($sami-primary)});
+  --sami-secondary: rgb(#{hexToRGB($sami-secondary)});
+  --sami-light: rgb(#{hexToRGB($sami-light)});
+  --sami-dark: rgb(#{hexToRGB($sami-dark)});
+  --sami-dark-200: #{$sami-dark-200};
+  --sami-dark-500: #{$sami-dark-500};
+  --sami-white: rgb(#{hexToRGB($sami-white)});
+  --sami-white-900: #{$sami-white-900};
+  --sami-white-800: #{$sami-white-800};
+  --sami-white-500: #{$sami-white-500};
+  --sami-spacing-s: #{$sami-spacing-s};
+  --sami-spacing-m: #{$sami-spacing-m};
+  --sami-spacing-l: #{$sami-spacing-l};
+  --sami-spacing-xl: #{$sami-spacing-xl};
+  --sami-spacing-xxl: #{$sami-spacing-xxl};
+  --sami-width-container: #{$sami-width-container};
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include sami-tokens-dark;
+  }
+}
+
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  @include sami-tokens-dark;
+}
+
+:root[data-theme="light"],
+[data-theme="light"] {
+  @include sami-tokens-light;
+}
+
+@media (max-width: 639.98px) {
+  :root {
+    --sami-topbar-height: 56px;
+  }
+}

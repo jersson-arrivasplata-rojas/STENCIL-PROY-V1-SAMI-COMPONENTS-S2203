@@ -10,12 +10,16 @@ export class List {
   children: Element[];
   class: string[] = [];
 
+  /** `unorder` (ul) u `order` (ol). */
   @Prop() type?: string = 'unorder';
 
+  /** Estilo de viñeta (`none`, `disc`…). */
   @Prop() listStyle?: string = 'none';
 
+  /** Opacidad (0–10, según el enum de SAMI). */
   @Prop() opacity?: string = '0';
 
+  /** Inversión de color (0–10, según el enum de SAMI). */
   @Prop() filterInvert?: string = '0';
 
   constructor() {

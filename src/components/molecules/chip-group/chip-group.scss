@@ -1,0 +1,81 @@
+sami-chip-group {
+  display: block;
+}
+
+.sami-chip-group {
+  @include sami-type(var(--sami-text-sm));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sami-space-2);
+}
+
+.sami-chip-group__label {
+  margin-right: var(--sami-space-1);
+  font-weight: 500;
+  color: var(--sami-muted);
+}
+
+.sami-chip {
+  @include sami-type(var(--sami-text-sm), 500);
+  @include sami-press;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 var(--sami-space-3);
+  border: 1px solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-full);
+  background: var(--sami-surface);
+  color: var(--sami-ink-2);
+  cursor: pointer;
+  transition:
+    background-color var(--sami-duration-1) var(--sami-ease-out),
+    border-color var(--sami-duration-1) var(--sami-ease-out),
+    color var(--sami-duration-1) var(--sami-ease-out);
+  @include sami-focus-ring(2px);
+
+  &:hover:not(:disabled) {
+    border-color: var(--sami-muted);
+    color: var(--sami-ink);
+  }
+  &.is-on {
+    border-color: var(--sami-accent);
+    background: var(--sami-accent-soft);
+    color: var(--sami-accent-text);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.sami-chip-group--sm .sami-chip {
+  height: 26px;
+  padding: 0 10px;
+  font-size: var(--sami-text-xs);
+}
+
+.sami-chip__count {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: var(--sami-radius-full);
+  background: var(--sami-surface-2);
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  line-height: 18px;
+}
+
+.sami-chip.is-on .sami-chip__count {
+  background: var(--sami-surface);
+  color: var(--sami-accent-text);
+}
+
+@media (forced-colors: active) {
+  .sami-chip.is-on {
+    border-width: 2px;
+    border-color: Highlight;
+  }
+}

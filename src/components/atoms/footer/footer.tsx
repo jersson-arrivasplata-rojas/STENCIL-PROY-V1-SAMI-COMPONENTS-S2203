@@ -25,7 +25,7 @@ export class Footer {
   
     this.children = Array.from(this.host.children);
     const samParagraph = (this.children.find(element => (element.tagName).toLowerCase() === 'sami-paragraph'));
-    (samParagraph) ? samParagraph.slot = "footer" : null;
+    (samParagraph) ? samParagraph.setAttribute('slot', "footer") : null;
 
     
   }

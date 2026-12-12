@@ -1,0 +1,20 @@
+sami-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sami-skeleton {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    var(--sami-surface-2) 0%,
+    var(--sami-surface-3) 50%,
+    var(--sami-surface-2) 100%
+  );
+  background-size: 200% 100%;
+  animation: sami-shimmer 1.6s linear infinite;
+  @include sami-reduced-motion {
+    animation: none;
+  }
+}

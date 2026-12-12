@@ -18,12 +18,12 @@
 
 ## Properties
 
-| Property       | Attribute       | Description | Type     | Default     |
-| -------------- | --------------- | ----------- | -------- | ----------- |
-| `filterInvert` | `filter-invert` |             | `string` | `'0'`       |
-| `listStyle`    | `list-style`    |             | `string` | `'none'`    |
-| `opacity`      | `opacity`       |             | `string` | `'0'`       |
-| `type`         | `type`          |             | `string` | `'unorder'` |
+| Property       | Attribute       | Description                                       | Type     | Default     |
+| -------------- | --------------- | ------------------------------------------------- | -------- | ----------- |
+| `filterInvert` | `filter-invert` | Inversión de color (0–10, según el enum de SAMI). | `string` | `'0'`       |
+| `listStyle`    | `list-style`    | Estilo de viñeta (`none`, `disc`…).               | `string` | `'none'`    |
+| `opacity`      | `opacity`       | Opacidad (0–10, según el enum de SAMI).           | `string` | `'0'`       |
+| `type`         | `type`          | `unorder` (ul) u `order` (ol).                    | `string` | `'unorder'` |
 
 
 ----------------------------------------------

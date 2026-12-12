@@ -9,6 +9,7 @@ export class ListItem {
   children: Element[];
   class: string[] = [];
 
+  /** Tipo de lista a la que pertenece (`unorder` u `order`). */
   @Prop() type?: string = 'unorder';
 
   //@Element() el: HTMLElement;
