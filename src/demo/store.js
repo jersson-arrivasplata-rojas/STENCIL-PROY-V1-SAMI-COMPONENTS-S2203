@@ -551,14 +551,23 @@ function tiendaProducto() {
         $in(root, '#pe-upload').clear();
         if (!current) nextCrop();
       });
+      let busy = false;
       $in(root, '#pe-crop-ok').addEventListener('click', async () => {
-        const c = await cropper.getCanvas();
-        if (c && current) {
-          const blob = await cropper.toBlob('image/jpeg', 0.88);
-          addPhoto(URL.createObjectURL(blob), c.width, c.height, current.file.name);
-          ok('Foto recortada y añadida', `${c.width} × ${c.height} px · ${Math.round(blob.size / 1024)} KB`);
+        // Se guarda la foto en curso: el recorte es asíncrono y no debe mezclarse con la siguiente
+        const cur = current;
+        if (busy || !cur) return;
+        busy = true;
+        try {
+          const c = await cropper.getCanvas();
+          const blob = c && (await new Promise(res => c.toBlob(res, 'image/jpeg', 0.88)));
+          if (blob) {
+            addPhoto(URL.createObjectURL(blob), c.width, c.height, cur.file.name);
+            ok('Foto recortada y añadida', `${c.width} × ${c.height} px · ${Math.round(blob.size / 1024)} KB`);
+          }
+        } finally {
+          busy = false;
         }
-        nextCrop();
+        if (current === cur) nextCrop();
       });
       $in(root, '#pe-crop-skip').addEventListener('click', () => {
         if (current) {
@@ -572,7 +581,9 @@ function tiendaProducto() {
         nextCrop();
       });
       $in(root, '#pe-crop-cancel').addEventListener('click', () => nextCrop());
-      modal.addEventListener('samiClose', () => {
+      modal.addEventListener('samiClose', ev => {
+        // samiClose burbujea: solo cuenta el del propio modal (no el de un tooltip de dentro)
+        if (ev.target !== modal) return;
         // Cerrar con Esc o la X descarta el resto de la cola
         if (current) URL.revokeObjectURL(current.url);
         queue.splice(0).forEach(x => URL.revokeObjectURL(x.url));

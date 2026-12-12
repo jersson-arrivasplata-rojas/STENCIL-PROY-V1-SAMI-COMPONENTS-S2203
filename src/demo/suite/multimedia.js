@@ -257,7 +257,8 @@ function sliders() {
         if (b) ok('Añadido al carrito', b.dataset.add);
       });
       const draw = () => {
-        const [lo, hi] = $in(root, '#sl-price').value || [0, 200];
+        const pv = $in(root, '#sl-price').value;
+        const [lo, hi] = Array.isArray(pv) ? pv : typeof pv === 'string' && pv.trim().charAt(0) === '[' ? JSON.parse(pv) : [0, 200];
         const minR = Number($in(root, '#sl-rating').value) || 0;
         const list = visible.filter(p => p.price >= lo && p.price <= hi && p.rating >= minR);
         $in(root, '#sl-count').textContent = `${list.length} de ${visible.length} productos entre ${usd(lo)} y ${usd(hi)} con ${minR} estrellas o más.`;

@@ -346,7 +346,9 @@ export class ImageCropper {
     if (!this.work) return null;
     const a = this.area();
     const outW = this.outputWidth > 0 ? Math.round(this.outputWidth) : a.width;
-    const outH = Math.round((outW * a.height) / a.width);
+    // Con proporción fija se usa la exacta (el área en píxeles enteros puede desviarse en 1 px)
+    const r = this.ratio();
+    const outH = Math.max(1, Math.round(r > 0 ? outW / r : (outW * a.height) / a.width));
     const c = document.createElement('canvas');
     c.width = outW;
     c.height = outH;
