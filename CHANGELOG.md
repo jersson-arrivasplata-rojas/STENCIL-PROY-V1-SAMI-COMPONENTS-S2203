@@ -3,10 +3,16 @@
 ## Sin publicar
 
 ### Cambio de comportamiento
+- `sami-select` ya no usa el `<select>` nativo: abre una lista propia con el estilo de SAMI (igual en todos los navegadores y en tema oscuro), con teclado completo (flechas, Inicio/Fin, Re Pág/Av Pág, escribir para saltar, Esc) y el patrón «combobox de solo selección» de WAI-ARIA. Las opciones admiten `description` e `icon`. Para volver al nativo, `native`. Nuevo método `setFocus()`.
 - `sami-calendar`: `start-hour` y `end-hour` pasan de 7/21 a 0/24 por defecto (la rejilla abre desplazada al horario laboral). Pásalos explícitamente para conservar la rejilla corta.
 
 ### Nuevo
-- `sami-event-form`: formulario de reunión al estilo de Teams (título obligatorio, asistentes, fecha, inicio y fin con duración, «Todo el día», zona horaria, repetición con fecha de fin, ubicación y reunión en línea, opciones —mostrar como, aviso, color, privado— y descripción con `sami-rich-text`). Métodos `validate`, `getValue`, `submit` y `reset`; evento `samiSubmit`; slot `notice`.
+- `sami-date-picker`: `type="month"` elige un mes (`2026-03`, o un rango `2026-01/2026-06` con `range`) en una rejilla de 12 meses; sustituye al `input type="month"` nativo. Nuevo método `setFocus()`.
+- `window.sami`: todas las funciones de la librería para HTML plano (`toast`, `confirm`, `alert`, `formatValue`, `formatDelta`, `relativeTime`, `plural`, `initials`, `passwordStrength`, `sanitizeHtml`, `parseTime`, `contrastRatio`, `readableInk`, `registerIcons`, `iconNames`, `getLocale`). Los globales anteriores (`samiToast`, `samiConfirm`…) siguen funcionando.
+- Iconos `tag`, `truck`, `store`, `receipt`, `percent`, `gift`, `message-square`, `thumbs-up`, `printer`, `zap` y `barcode` (134 en total).
+- `sami-navbar` también se contrae según el ancho de su contenedor (`container-type`), no solo el de la ventana: sirve en vistas previas y paneles estrechos.
+- Demo: la app pasa a llamarse **SAMI Suite** y suma una tienda online completa (resumen, productos, editor de producto, inventario, promociones, reseñas, flujo de compra y vitrina con vista móvil) y la sección «Desarrolladores» con el catálogo de iconos y las funciones de la librería. Los campos de mes y fecha del dashboard usan `sami-date-picker`.
+: formulario de reunión al estilo de Teams (título obligatorio, asistentes, fecha, inicio y fin con duración, «Todo el día», zona horaria, repetición con fecha de fin, ubicación y reunión en línea, opciones —mostrar como, aviso, color, privado— y descripción con `sami-rich-text`). Métodos `validate`, `getValue`, `submit` y `reset`; evento `samiSubmit`; slot `notice`.
 - Repeticiones (`utils/recurrence`): diaria, días laborables, semanal, mensual, mensual relativa («el segundo sábado»), anual y anual relativa, con `recurrenceEnd`. `sami-calendar` expande las series en el rango visible (`recurrence`, `recurrenceEnd`, `seriesId`); las repeticiones no se arrastran.
 - `sami-chips-input`: `type="person"` con sugerencias (`options`, combobox con teclado), avatar en cada chip y error si no es una persona ni un correo; `hide-label`.
 - `sami-map`: formas (`shapes`: rutas, polígonos y círculos con distancia, área o radio en su ficha y lista para lectores de pantalla), estilos `map-style` (`standard`, `gray`, `muted`), marcadores arrastrables (`draggable`, también con Alt + flechas), `pin-mode` para colocar un pin al pulsar, mapa estático (`interactive="false"`) y eventos `samiMapClick`, `samiMarkerMove` y `samiShapeClick`.
@@ -37,7 +43,7 @@
 - `sami-lightbox`: `captions` y `max` («+N» en la última miniatura).
 - Iconos `panel-left`, `panel-left-close`, `panel-left-open` y `archive`.
 - Demo: secciones «Tarjetas» y «Barras laterales y menús»; las imágenes de ejemplo ya no llevan texto incrustado.
-- Specs: 80 suites, 258 pruebas.
+- Specs: 81 suites, 266 pruebas.
 - Campos: `sami-time-picker` (hora con lista propia y escritura libre: `930`, `21h`, `9 pm`), `sami-rating` (estrellas, `clearable`, media en solo lectura), `sami-color-picker` (muestras, color propio y hexadecimal) y `sami-rich-text` (editor con barra configurable, enlaces con Ctrl/⌘ K y HTML siempre saneado).
 - Navegación y contenido: `sami-tree` (treeview de ARIA, variante `files`) y `sami-carousel` (scroll-snap, varias por vista, autoplay con pausa).
 - Campos: `sami-combobox` (búsqueda, grupos, selección múltiple con chips), `sami-date-picker` (fecha o rango, teclado completo), `sami-range` (simple o doble), `sami-otp-input` y `sami-chip-group`.
@@ -62,6 +68,8 @@
 - Demo: páginas `#/pipeline` (kanban con alta y detalle de oportunidades) y `#/calendario`; el chat de `#/mensajes` usa `sami-chat`. La galería de componentes muestra todo lo nuevo.
 
 ### Arreglado
+- `sami-topbar` y `sami-navbar` translúcida: su `backdrop-filter` hacía de bloque contenedor de los paneles `position: fixed`, y los menús de la barra (p. ej. el de la cuenta) se abrían desplazados o fuera de la pantalla. El desenfoque va ahora en una capa aparte.
+- Demo: los contadores de mensajes y notificaciones tapaban los iconos de la barra superior.
 - Campos de texto: medían 2 px más que los botones y el grupo campo + botón no quedaba alineado. Ahora miden 36 px (30 px en `size="sm"`).
 - `sami-dropdown` (heredado) usaba un `sami-list-group` que no existía; ahora usa el nuevo componente.
 - `sami-avatar-group`: los avatares se veían pequeños y el aro se cortaba. Ahora miden 36 px por defecto, el aro rodea cada avatar, el "+N" es redondo y el grupo ocupa una sola fila.

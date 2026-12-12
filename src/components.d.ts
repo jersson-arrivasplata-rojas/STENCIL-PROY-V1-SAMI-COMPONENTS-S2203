@@ -1194,8 +1194,11 @@ export namespace Components {
     /**
      * Campo de fecha con calendario desplegable. Una fecha (`2025-03-14`) o un
      * rango con `range` (`2025-03-01/2025-03-31`); el valor siempre va en ISO.
+     * Con `type="month"` se elige un mes (`2025-03`, o `2025-01/2025-06` con `range`)
+     * en una rejilla de 12 meses: sustituye al input nativo type="month".
      * Teclado en el calendario: flechas día/semana, Re Pág/Av Pág mes,
      * Mayús + Re Pág/Av Pág año, Inicio/Fin semana, Enter elige, Esc cierra.
+     * En meses: flechas mes/fila, Re Pág/Av Pág año, Inicio/Fin fila.
      * Para la hora usa un sami-text-field type="time": el selector nativo ya es accesible.
      */
     interface SamiDatePicker {
@@ -1224,11 +1227,11 @@ export namespace Components {
          */
         "label"?: string;
         /**
-          * Fecha máxima elegible (ISO).
+          * Fecha (o mes) máxima elegible (ISO).
          */
         "max"?: string;
         /**
-          * Fecha mínima elegible (ISO).
+          * Fecha (o mes) mínima elegible (ISO).
          */
         "min"?: string;
         /**
@@ -1248,11 +1251,19 @@ export namespace Components {
          */
         "required": boolean;
         /**
+          * Lleva el foco al campo.
+         */
+        "setFocus": () => Promise<void>;
+        /**
           * Tamaño.
          */
         "size": 'sm' | 'md';
         /**
-          * Fecha ISO (`YYYY-MM-DD`) o rango `inicio/fin` con `range`.
+          * Qué se elige: un día o un mes.
+         */
+        "type": 'date' | 'month';
+        /**
+          * Fecha ISO (`YYYY-MM-DD`, o `YYYY-MM` con `type="month"`) o rango `inicio/fin` con `range`.
          */
         "value": string;
     }
@@ -2759,8 +2770,11 @@ export namespace Components {
         "value": string;
     }
     /**
-     * Select nativo con el estilo del sistema (teclado, móvil y lectores de
-     * pantalla funcionan como el usuario espera).
+     * Selector de una opción con lista propia (mismo estilo en todos los navegadores y temas).
+     * Sigue el patrón «combobox de solo selección» de WAI-ARIA:
+     * ↓ ↑ Enter o Espacio abren; dentro, ↑ ↓ Inicio Fin Re Pág Av Pág recorren,
+     * Enter o Espacio eligen, Esc cierra sin cambiar y escribir salta a la opción que empieza así.
+     * Con `native` usa el <select> del sistema (útil en formularios muy largos en móvil).
      */
     interface SamiSelect {
         /**
@@ -2788,17 +2802,25 @@ export namespace Components {
          */
         "labelPosition": 'top' | 'inline';
         /**
-          * name del select.
+          * name para formularios.
          */
         "name"?: string;
         /**
-          * Opciones: array o JSON. Acepta strings o {value,label,disabled}.
+          * Usa el <select> nativo del sistema en lugar de la lista propia.
+         */
+        "native": boolean;
+        /**
+          * Opciones: array o JSON. Acepta strings o {value,label,disabled,description,icon}.
          */
         "options": string | Array<SelectOption | string>;
         /**
           * Opción vacía inicial (p. ej. "Todos los planes").
          */
         "placeholder"?: string;
+        /**
+          * Lleva el foco al control.
+         */
+        "setFocus": () => Promise<void>;
         /**
           * Tamaño.
          */
@@ -4072,8 +4094,11 @@ declare global {
     /**
      * Campo de fecha con calendario desplegable. Una fecha (`2025-03-14`) o un
      * rango con `range` (`2025-03-01/2025-03-31`); el valor siempre va en ISO.
+     * Con `type="month"` se elige un mes (`2025-03`, o `2025-01/2025-06` con `range`)
+     * en una rejilla de 12 meses: sustituye al input nativo type="month".
      * Teclado en el calendario: flechas día/semana, Re Pág/Av Pág mes,
      * Mayús + Re Pág/Av Pág año, Inicio/Fin semana, Enter elige, Esc cierra.
+     * En meses: flechas mes/fila, Re Pág/Av Pág año, Inicio/Fin fila.
      * Para la hora usa un sami-text-field type="time": el selector nativo ya es accesible.
      */
     interface HTMLSamiDatePickerElement extends Components.SamiDatePicker, HTMLStencilElement {
@@ -4497,8 +4522,11 @@ declare global {
         new (): HTMLSamiSegmentedElement;
     };
     /**
-     * Select nativo con el estilo del sistema (teclado, móvil y lectores de
-     * pantalla funcionan como el usuario espera).
+     * Selector de una opción con lista propia (mismo estilo en todos los navegadores y temas).
+     * Sigue el patrón «combobox de solo selección» de WAI-ARIA:
+     * ↓ ↑ Enter o Espacio abren; dentro, ↑ ↓ Inicio Fin Re Pág Av Pág recorren,
+     * Enter o Espacio eligen, Esc cierra sin cambiar y escribir salta a la opción que empieza así.
+     * Con `native` usa el <select> del sistema (útil en formularios muy largos en móvil).
      */
     interface HTMLSamiSelectElement extends Components.SamiSelect, HTMLStencilElement {
     }
@@ -6048,8 +6076,11 @@ declare namespace LocalJSX {
     /**
      * Campo de fecha con calendario desplegable. Una fecha (`2025-03-14`) o un
      * rango con `range` (`2025-03-01/2025-03-31`); el valor siempre va en ISO.
+     * Con `type="month"` se elige un mes (`2025-03`, o `2025-01/2025-06` con `range`)
+     * en una rejilla de 12 meses: sustituye al input nativo type="month".
      * Teclado en el calendario: flechas día/semana, Re Pág/Av Pág mes,
      * Mayús + Re Pág/Av Pág año, Inicio/Fin semana, Enter elige, Esc cierra.
+     * En meses: flechas mes/fila, Re Pág/Av Pág año, Inicio/Fin fila.
      * Para la hora usa un sami-text-field type="time": el selector nativo ya es accesible.
      */
     interface SamiDatePicker {
@@ -6078,11 +6109,11 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
-          * Fecha máxima elegible (ISO).
+          * Fecha (o mes) máxima elegible (ISO).
          */
         "max"?: string;
         /**
-          * Fecha mínima elegible (ISO).
+          * Fecha (o mes) mínima elegible (ISO).
          */
         "min"?: string;
         /**
@@ -6110,7 +6141,11 @@ declare namespace LocalJSX {
          */
         "size"?: 'sm' | 'md';
         /**
-          * Fecha ISO (`YYYY-MM-DD`) o rango `inicio/fin` con `range`.
+          * Qué se elige: un día o un mes.
+         */
+        "type"?: 'date' | 'month';
+        /**
+          * Fecha ISO (`YYYY-MM-DD`, o `YYYY-MM` con `type="month"`) o rango `inicio/fin` con `range`.
          */
         "value"?: string;
     }
@@ -7677,8 +7712,11 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * Select nativo con el estilo del sistema (teclado, móvil y lectores de
-     * pantalla funcionan como el usuario espera).
+     * Selector de una opción con lista propia (mismo estilo en todos los navegadores y temas).
+     * Sigue el patrón «combobox de solo selección» de WAI-ARIA:
+     * ↓ ↑ Enter o Espacio abren; dentro, ↑ ↓ Inicio Fin Re Pág Av Pág recorren,
+     * Enter o Espacio eligen, Esc cierra sin cambiar y escribir salta a la opción que empieza así.
+     * Con `native` usa el <select> del sistema (útil en formularios muy largos en móvil).
      */
     interface SamiSelect {
         /**
@@ -7706,15 +7744,19 @@ declare namespace LocalJSX {
          */
         "labelPosition"?: 'top' | 'inline';
         /**
-          * name del select.
+          * name para formularios.
          */
         "name"?: string;
+        /**
+          * Usa el <select> nativo del sistema en lugar de la lista propia.
+         */
+        "native"?: boolean;
         /**
           * Se emite al cambiar la selección.
          */
         "onSamiChange"?: (event: SamiSelectCustomEvent<string>) => void;
         /**
-          * Opciones: array o JSON. Acepta strings o {value,label,disabled}.
+          * Opciones: array o JSON. Acepta strings o {value,label,disabled,description,icon}.
          */
         "options"?: string | Array<SelectOption | string>;
         /**
@@ -8775,8 +8817,11 @@ declare module "@stencil/core" {
             /**
              * Campo de fecha con calendario desplegable. Una fecha (`2025-03-14`) o un
              * rango con `range` (`2025-03-01/2025-03-31`); el valor siempre va en ISO.
+             * Con `type="month"` se elige un mes (`2025-03`, o `2025-01/2025-06` con `range`)
+             * en una rejilla de 12 meses: sustituye al input nativo type="month".
              * Teclado en el calendario: flechas día/semana, Re Pág/Av Pág mes,
              * Mayús + Re Pág/Av Pág año, Inicio/Fin semana, Enter elige, Esc cierra.
+             * En meses: flechas mes/fila, Re Pág/Av Pág año, Inicio/Fin fila.
              * Para la hora usa un sami-text-field type="time": el selector nativo ya es accesible.
              */
             "sami-date-picker": LocalJSX.SamiDatePicker & JSXBase.HTMLAttributes<HTMLSamiDatePickerElement>;
@@ -8985,8 +9030,11 @@ declare module "@stencil/core" {
              */
             "sami-segmented": LocalJSX.SamiSegmented & JSXBase.HTMLAttributes<HTMLSamiSegmentedElement>;
             /**
-             * Select nativo con el estilo del sistema (teclado, móvil y lectores de
-             * pantalla funcionan como el usuario espera).
+             * Selector de una opción con lista propia (mismo estilo en todos los navegadores y temas).
+             * Sigue el patrón «combobox de solo selección» de WAI-ARIA:
+             * ↓ ↑ Enter o Espacio abren; dentro, ↑ ↓ Inicio Fin Re Pág Av Pág recorren,
+             * Enter o Espacio eligen, Esc cierra sin cambiar y escribir salta a la opción que empieza así.
+             * Con `native` usa el <select> del sistema (útil en formularios muy largos en móvil).
              */
             "sami-select": LocalJSX.SamiSelect & JSXBase.HTMLAttributes<HTMLSamiSelectElement>;
             "sami-sidebar": LocalJSX.SamiSidebar & JSXBase.HTMLAttributes<HTMLSamiSidebarElement>;

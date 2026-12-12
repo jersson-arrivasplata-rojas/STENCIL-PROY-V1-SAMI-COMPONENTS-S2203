@@ -4,94 +4,9 @@
   Las listas se pasan como JSON en atributos. Datos ficticios y deterministas.
 */
 
-/* ------------------------------------------------------------ utilidades */
-const esc = s =>
-  String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const j = v => esc(JSON.stringify(v));
-const H = 3600 * 1000;
-const NOW = Date.now();
-const ago = h => new Date(NOW - h * H).toISOString();
-const inH = h => new Date(NOW + h * H).toISOString();
-const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-const wave = (base, step, n, amp = 0, seed = 1) => Array.from({ length: n }, (_, i) => Math.round(base + step * i + amp * Math.sin((i + seed) * 1.3)));
-const pick = (arr, i) => arr[i % arr.length];
-const money = v =>
-  new Intl.NumberFormat('es', {
-    style: 'currency',
-    currency: 'USD',
-    notation: Math.abs(v) >= 100000 ? 'compact' : 'standard',
-    maximumFractionDigits: Math.abs(v) >= 100000 ? 1 : 0,
-  }).format(v);
-const num = v => new Intl.NumberFormat('es').format(v);
-const dateLong = iso => new Date(iso).toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' });
-const ok = (msg, description) => window.samiToast && window.samiToast.success(msg, description ? { description } : undefined);
-const info = (msg, description) => window.samiToast && window.samiToast(msg, description ? { description } : undefined);
-const fail = (msg, description) => window.samiToast && window.samiToast.error(msg, description ? { description } : undefined);
-
-const COMPANIES = [
-  'Rumbo Logística',
-  'Altiplano Foods',
-  'Clínica Austral',
-  'Kuntur Energía',
-  'Pacífico Retail',
-  'Andes Software',
-  'Mercado Sur',
-  'Vértice Legal',
-  'Nazca Studio',
-  'Brisa Hoteles',
-  'Selva Viva',
-  'Puerto Claro',
-];
-const PEOPLE = ['Lucía Paredes', 'Mateo Quispe', 'Valeria Soto', 'Diego Ramos', 'Camila Rojas', 'Andrés Villca', 'Sofía Medina', 'Tomás Huamán'];
-const mail = name =>
-  name
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/\s+/g, '.') + '@nortelabs.example';
-
-/* ------------------------------------------------------- piezas de layout */
-const header = (title, desc, actions = '', extra = '') =>
-  `<sami-page-header heading="${esc(title)}"${desc ? ` description="${esc(desc)}"` : ''}>${extra}${
-    actions ? `<div slot="actions" style="display: contents">${actions}</div>` : ''
-  }</sami-page-header>`;
-
-const stat = s =>
-  `<sami-stat label="${esc(s.label)}" value="${esc(s.value)}"${s.delta !== undefined ? ` delta="${s.delta}"` : ''}${
-    s.suffix !== undefined ? ` delta-suffix="${esc(s.suffix)}"` : ''
-  }${s.invert ? ' invert' : ''}${s.trend ? ` trend="${j(s.trend)}"` : ''}${s.hint ? ` hint="${esc(s.hint)}"` : ''} period="${esc(
-    s.period || 'vs. mes anterior',
-  )}"></sami-stat>`;
-const stats = list => `<div class="demo-stats">${list.map(stat).join('')}</div>`;
-
-const panel = (title, sub, body, span = 12, extra = '') =>
-  `<article class="sami-panel demo-span-${span}"><header class="sami-panel__head"><div><h3 class="sami-panel__title">${esc(title)}</h3>${
-    sub ? `<p class="sami-panel__sub">${esc(sub)}</p>` : ''
-  }</div>${extra}</header>${body}</article>`;
-const grid = (...panels) => `<div class="demo-charts">${panels.join('')}</div>`;
-
-const chart = o =>
-  `<sami-chart type="${o.type}" label="${esc(o.label)}" data="${j(o.data)}" height="${o.height || 260}"${o.format ? ` value-format="${o.format}"` : ''}${
-    o.stacked ? ' stacked' : ''
-  }${o.target ? ` target="${o.target}" target-label="Objetivo"` : ''}></sami-chart>`;
-
-const table = o =>
-  `<sami-data-table${o.id ? ` id="${o.id}"` : ''} caption="${esc(o.caption)}" columns="${j(o.columns)}" rows="${j(o.rows)}" page-size="${
-    o.pageSize || 8
-  }"${o.clickable ? ' row-clickable' : ''}${o.searchable === false ? ' searchable="false"' : ''}${
-    o.placeholder ? ` search-placeholder="${esc(o.placeholder)}"` : ''
-  }${o.empty ? ` empty-heading="${esc(o.empty)}"` : ''}>${o.toolbar || ''}</sami-data-table>`;
-
-const drawer = (id, heading, body, footer = '', size = 'md') =>
-  `<sami-drawer id="${id}" heading="${esc(heading)}" size="${size}"><div class="js-body">${body}</div>${footer}</sami-drawer>`;
-
-const dl = pairs => `<dl class="demo-dl">${pairs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>`;
-/** sami-segmented no pinta etiqueta visible: se añade encima (el control ya tiene su aria-label). */
-const labeled = (label, control) => `<div class="demo-labeled"><span class="sami-field__label" aria-hidden="true">${esc(label)}</span>${control}</div>`;
-const badge = (text, tone) => `<sami-badge tone="${tone}" dot>${esc(text)}</sami-badge>`;
-
-const $in = (root, sel) => root.querySelector(sel);
-const valueOf = el => (el ? el.value : '');
+import { esc, j, H, NOW, ago, inH, MONTHS, wave, pick, money, num, dateLong, ok, info, fail, COMPANIES, PEOPLE, mail, header, stat, stats, panel, grid, chart, table, drawer, dl, labeled, badge, $in, valueOf } from './kit.js';
+import { STORE_PAGES } from './store.js';
+import { DEV_PAGES } from './dev.js';
 
 /* =============================================================== GENERAL */
 
@@ -230,7 +145,7 @@ function panelVentas() {
           <sami-select id="pv-n-account" label="Cuenta" placeholder="Elige una cuenta" options="${j(COMPANIES)}"></sami-select>
           <sami-text-field id="pv-n-value" label="Valor estimado" type="number" hint="En US$, sin impuestos"></sami-text-field>
           <sami-select id="pv-n-stage" label="Etapa" value="Calificación" options="${j(stages.slice(0, 4))}"></sami-select>
-          <sami-text-field id="pv-n-close" label="Cierre previsto" type="date"></sami-text-field>
+          <sami-date-picker id="pv-n-close" label="Cierre previsto"></sami-date-picker>
         </div>`,
         `<sami-button slot="footer" id="pv-n-cancel" label="Cancelar"></sami-button><sami-button slot="footer" variant="primary" id="pv-n-save" label="Crear oportunidad"></sami-button>`,
       ),
@@ -713,7 +628,7 @@ function uso() {
   const days = Array.from({ length: 14 }, (_, i) => `${i + 1}`);
   return {
     html:
-      header('Uso del producto', 'Quién usa SAMI Analytics, cuánto y qué funciones.') +
+      header('Uso del producto', 'Quién usa SAMI Suite, cuánto y qué funciones.') +
       stats([
         { label: 'Usuarios activos (día)', value: '3.912', delta: 3.6 },
         { label: 'Usuarios activos (semana)', value: '7.480', delta: 2.2 },
@@ -899,7 +814,7 @@ function facturas() {
         `<div class="demo-stack">
           <sami-select id="fa-n-customer" label="Cliente" placeholder="Elige un cliente" options="${j(COMPANIES)}"></sami-select>
           <sami-text-field id="fa-n-amount" label="Importe" type="number" hint="En US$, impuestos incluidos"></sami-text-field>
-          <sami-text-field id="fa-n-due" label="Vencimiento" type="date"></sami-text-field>
+          <sami-date-picker id="fa-n-due" label="Vencimiento"></sami-date-picker>
           <sami-textarea id="fa-n-notes" label="Notas para el cliente" rows="3" maxlength="300"></sami-textarea>
           <sami-file-upload label="Adjuntos" hint="Orden de compra u otros documentos. PDF, hasta 10 MB." accept=".pdf" multiple max-size-mb="10"></sami-file-upload>
         </div>`,
@@ -1405,7 +1320,7 @@ function equipo() {
   all.push({ id: 99, member: { name: 'Rocío Llanos', sub: 'rocio.llanos@nortelabs.example' }, role: 'Invitado', team: 'Marketing', twofa: '—', last: null });
   return {
     html:
-      header('Equipo y accesos', 'Quién tiene acceso a SAMI Analytics y con qué permisos.', `<sami-button variant="primary" icon="plus" id="eq-invite">Invitar</sami-button>`) +
+      header('Equipo y accesos', 'Quién tiene acceso a SAMI Suite y con qué permisos.', `<sami-button variant="primary" icon="plus" id="eq-invite">Invitar</sami-button>`) +
       stats([
         { label: 'Miembros', value: String(PEOPLE.length), hint: 'De 25 incluidos en tu plan' },
         { label: 'Invitaciones pendientes', value: '1' },
@@ -1593,7 +1508,7 @@ function ajustes(param) {
 function perfil() {
   return {
     html:
-      header('Mi perfil', 'Cómo te ve tu equipo en SAMI Analytics.', `<sami-button variant="primary" id="pr-save" label="Guardar cambios"></sami-button>`) +
+      header('Mi perfil', 'Cómo te ve tu equipo en SAMI Suite.', `<sami-button variant="primary" id="pr-save" label="Guardar cambios"></sami-button>`) +
       grid(
         panel(
           'Ana Torres',
@@ -1873,7 +1788,7 @@ function legal(kind) {
         ['Tus derechos', 'Puedes acceder a tus datos, corregirlos, exportarlos o pedir que los borremos desde Ajustes o escribiendo a privacidad@sami.example.'],
       ]
     : [
-        ['El servicio', 'SAMI Analytics es una herramienta para analizar datos de negocio. Te damos acceso según el plan que contrates.'],
+        ['El servicio', 'SAMI Suite es una plataforma para llevar tu negocio: tienda online, ventas, operación, soporte y análisis. Te damos acceso según el plan que contrates.'],
         ['Tu cuenta', 'Eres responsable de lo que ocurre en tu cuenta y de mantener seguras tus credenciales. Avísanos si detectas un acceso no autorizado.'],
         ['Pagos', 'Los planes se pagan por adelantado cada mes o cada año. Los cambios de plan se prorratean en la siguiente factura.'],
         ['Tus datos', 'Los datos que conectas son tuyos. Solo los usamos para prestarte el servicio, como explica la política de privacidad.'],
@@ -1900,7 +1815,7 @@ function acceso() {
         <div class="demo-auth__brand">
           <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2f6bea" /><rect x="8" y="16" width="4" height="8" rx="2" fill="#fff" opacity=".55" /><rect x="14" y="11" width="4" height="13" rx="2" fill="#fff" opacity=".8" /><rect x="20" y="7" width="4" height="17" rx="2" fill="#fff" /></svg>
           <h1 class="demo-auth__title">Cerraste sesión</h1>
-          <p class="sami-panel__sub">Vuelve a entrar para seguir en SAMI Analytics.</p>
+          <p class="sami-panel__sub">Vuelve a entrar para seguir en SAMI Suite.</p>
         </div>
         <form id="ac-form" class="demo-stack" novalidate>
           <sami-text-field id="ac-mail" label="Correo" type="email" autocomplete="email" value="ana.torres@nortelabs.example" required></sami-text-field>
@@ -2847,6 +2762,8 @@ export const PAGES = {
   '#/privacidad': () => legal('privacidad'),
   '#/terminos': () => legal('terminos'),
   '#/acceso': acceso,
+  ...STORE_PAGES,
+  ...DEV_PAGES,
 };
 
 /** Páginas que no están en el menú lateral (se llega desde la barra superior, el pie o enlaces). */

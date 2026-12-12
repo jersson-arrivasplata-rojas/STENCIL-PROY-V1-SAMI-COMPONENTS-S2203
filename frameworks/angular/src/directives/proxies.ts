@@ -778,14 +778,15 @@ export declare interface SamiDataTable extends Components.SamiDataTable {
 
 
 @ProxyCmp({
-  inputs: ['disabled', 'error', 'firstDayOfWeek', 'hideLabel', 'hint', 'label', 'max', 'min', 'name', 'placeholder', 'range', 'required', 'size', 'value']
+  inputs: ['disabled', 'error', 'firstDayOfWeek', 'hideLabel', 'hint', 'label', 'max', 'min', 'name', 'placeholder', 'range', 'required', 'size', 'type', 'value'],
+  methods: ['setFocus']
 })
 @Component({
   selector: 'sami-date-picker',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['disabled', 'error', 'firstDayOfWeek', 'hideLabel', 'hint', 'label', 'max', 'min', 'name', 'placeholder', 'range', 'required', 'size', 'value'],
+  inputs: ['disabled', 'error', 'firstDayOfWeek', 'hideLabel', 'hint', 'label', 'max', 'min', 'name', 'placeholder', 'range', 'required', 'size', 'type', 'value'],
 })
 export class SamiDatePicker {
   protected el: HTMLElement;
@@ -1951,14 +1952,15 @@ export declare interface SamiSegmented extends Components.SamiSegmented {
 
 
 @ProxyCmp({
-  inputs: ['disabled', 'error', 'hideLabel', 'hint', 'label', 'labelPosition', 'name', 'options', 'placeholder', 'size', 'value']
+  inputs: ['disabled', 'error', 'hideLabel', 'hint', 'label', 'labelPosition', 'name', 'native', 'options', 'placeholder', 'size', 'value'],
+  methods: ['setFocus']
 })
 @Component({
   selector: 'sami-select',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['disabled', 'error', 'hideLabel', 'hint', 'label', 'labelPosition', 'name', 'options', 'placeholder', 'size', 'value'],
+  inputs: ['disabled', 'error', 'hideLabel', 'hint', 'label', 'labelPosition', 'name', 'native', 'options', 'placeholder', 'size', 'value'],
 })
 export class SamiSelect {
   protected el: HTMLElement;

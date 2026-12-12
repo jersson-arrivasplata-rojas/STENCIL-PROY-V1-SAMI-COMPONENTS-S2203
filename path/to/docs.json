@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T05:26:35",
+  "timestamp": "2026-12-12T05:52:36",
   "compiler": {
     "name": "@stencil/core",
     "version": "2.22.3",
@@ -5617,7 +5617,7 @@
       "filePath": "./src/components/atoms/fields/date-picker/date-picker.tsx",
       "encapsulation": "none",
       "tag": "sami-date-picker",
-      "docs": "Campo de fecha con calendario desplegable. Una fecha (`2025-03-14`) o un\nrango con `range` (`2025-03-01/2025-03-31`); el valor siempre va en ISO.\n\nTeclado en el calendario: flechas día/semana, Re Pág/Av Pág mes,\nMayús + Re Pág/Av Pág año, Inicio/Fin semana, Enter elige, Esc cierra.\nPara la hora usa un sami-text-field type=\"time\": el selector nativo ya es accesible.",
+      "docs": "Campo de fecha con calendario desplegable. Una fecha (`2025-03-14`) o un\nrango con `range` (`2025-03-01/2025-03-31`); el valor siempre va en ISO.\nCon `type=\"month\"` se elige un mes (`2025-03`, o `2025-01/2025-06` con `range`)\nen una rejilla de 12 meses: sustituye al input nativo type=\"month\".\n\nTeclado en el calendario: flechas día/semana, Re Pág/Av Pág mes,\nMayús + Re Pág/Av Pág año, Inicio/Fin semana, Enter elige, Esc cierra.\nEn meses: flechas mes/fila, Re Pág/Av Pág año, Inicio/Fin fila.\nPara la hora usa un sami-text-field type=\"time\": el selector nativo ya es accesible.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -5726,7 +5726,7 @@
           "mutable": false,
           "attr": "max",
           "reflectToAttr": false,
-          "docs": "Fecha máxima elegible (ISO).",
+          "docs": "Fecha (o mes) máxima elegible (ISO).",
           "docsTags": [],
           "values": [
             {
@@ -5742,7 +5742,7 @@
           "mutable": false,
           "attr": "min",
           "reflectToAttr": false,
-          "docs": "Fecha mínima elegible (ISO).",
+          "docs": "Fecha (o mes) mínima elegible (ISO).",
           "docsTags": [],
           "values": [
             {
@@ -5841,12 +5841,34 @@
           "required": false
         },
         {
+          "name": "type",
+          "type": "\"date\" | \"month\"",
+          "mutable": false,
+          "attr": "type",
+          "reflectToAttr": false,
+          "docs": "Qué se elige: un día o un mes.",
+          "docsTags": [],
+          "default": "'date'",
+          "values": [
+            {
+              "value": "date",
+              "type": "string"
+            },
+            {
+              "value": "month",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
           "name": "value",
           "type": "string",
           "mutable": true,
           "attr": "value",
           "reflectToAttr": true,
-          "docs": "Fecha ISO (`YYYY-MM-DD`) o rango `inicio/fin` con `range`.",
+          "docs": "Fecha ISO (`YYYY-MM-DD`, o `YYYY-MM` con `type=\"month\"`) o rango `inicio/fin` con `range`.",
           "docsTags": [],
           "default": "''",
           "values": [
@@ -5858,7 +5880,19 @@
           "required": false
         }
       ],
-      "methods": [],
+      "methods": [
+        {
+          "name": "setFocus",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "setFocus() => Promise<void>",
+          "parameters": [],
+          "docs": "Lleva el foco al campo.",
+          "docsTags": []
+        }
+      ],
       "events": [
         {
           "event": "samiChange",
@@ -13360,7 +13394,7 @@
       "filePath": "./src/components/atoms/fields/select/select.tsx",
       "encapsulation": "none",
       "tag": "sami-select",
-      "docs": "Select nativo con el estilo del sistema (teclado, móvil y lectores de\r\npantalla funcionan como el usuario espera).",
+      "docs": "Selector de una opción con lista propia (mismo estilo en todos los navegadores y temas).\nSigue el patrón «combobox de solo selección» de WAI-ARIA:\n↓ ↑ Enter o Espacio abren; dentro, ↑ ↓ Inicio Fin Re Pág Av Pág recorren,\nEnter o Espacio eligen, Esc cierra sin cambiar y escribir salta a la opción que empieza así.\nCon `native` usa el <select> del sistema (útil en formularios muy largos en móvil).",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -13474,7 +13508,7 @@
           "mutable": false,
           "attr": "name",
           "reflectToAttr": false,
-          "docs": "name del select.",
+          "docs": "name para formularios.",
           "docsTags": [],
           "values": [
             {
@@ -13485,12 +13519,29 @@
           "required": false
         },
         {
+          "name": "native",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "native",
+          "reflectToAttr": false,
+          "docs": "Usa el <select> nativo del sistema en lugar de la lista propia.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
           "name": "options",
           "type": "(string | SelectOption)[] | string",
           "mutable": false,
           "attr": "options",
           "reflectToAttr": false,
-          "docs": "Opciones: array o JSON. Acepta strings o {value,label,disabled}.",
+          "docs": "Opciones: array o JSON. Acepta strings o {value,label,disabled,description,icon}.",
           "docsTags": [],
           "default": "[]",
           "values": [
@@ -13563,7 +13614,19 @@
           "required": false
         }
       ],
-      "methods": [],
+      "methods": [
+        {
+          "name": "setFocus",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "setFocus() => Promise<void>",
+          "parameters": [],
+          "docs": "Lleva el foco al control.",
+          "docsTags": []
+        }
+      ],
       "events": [
         {
           "event": "samiChange",
@@ -13575,7 +13638,14 @@
           "docsTags": []
         }
       ],
-      "listeners": [],
+      "listeners": [
+        {
+          "event": "resize",
+          "target": "window",
+          "capture": false,
+          "passive": true
+        }
+      ],
       "styles": [],
       "slots": [],
       "parts": [],

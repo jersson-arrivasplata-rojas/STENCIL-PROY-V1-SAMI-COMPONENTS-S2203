@@ -1,12 +1,19 @@
 import { toast } from '../utils/toast';
-import { registerIcons } from '../utils/icons';
+import { iconNames, registerIcons } from '../utils/icons';
 import { alertDialog, confirmDialog } from '../utils/dialogs';
+import { formatDelta, formatValue, initials, plural, relativeTime } from '../utils/format';
+import { passwordStrength } from '../utils/password';
+import { sanitizeHtml } from '../utils/sanitize';
+import { parseTime } from '../utils/time';
+import { contrastRatio, readableInk } from '../utils/color';
+import { getLocale } from '../utils/i18n';
 
 /**
  * Script global de SAMI: se ejecuta una vez al cargar la librería.
  * - Aplica el tema guardado antes de que se pinten los componentes.
  * - Marca <html> con clases de compatibilidad para navegadores antiguos.
- * - Expone helpers para HTML plano: window.samiToast, window.samiConfirm, window.samiAlert y window.samiRegisterIcons.
+ * - Expone helpers para HTML plano: window.samiToast, window.samiConfirm, window.samiAlert y window.samiRegisterIcons,
+ *   y todas las funciones juntas en window.sami (toast, confirm, alert, formatValue, relativeTime, passwordStrength…).
  */
 export default async () => {
   if (typeof window === 'undefined') return;
@@ -27,6 +34,25 @@ export default async () => {
   w.samiRegisterIcons = registerIcons;
   w.samiConfirm = confirmDialog;
   w.samiAlert = alertDialog;
+  w.sami = Object.assign(w.sami || {}, {
+    toast,
+    confirm: confirmDialog,
+    alert: alertDialog,
+    registerIcons,
+    iconNames,
+    formatValue,
+    formatDelta,
+    initials,
+    plural,
+    relativeTime,
+    passwordStrength,
+    sanitizeHtml,
+    parseTime,
+    contrastRatio,
+    readableInk,
+    getLocale,
+
+  });
 };
 
 /**

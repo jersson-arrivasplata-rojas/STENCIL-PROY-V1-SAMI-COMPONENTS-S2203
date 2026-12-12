@@ -159,7 +159,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-toggle-button` | Botón de alternancia (`aria-pressed`): etiqueta e icono para cada estado y, con `target`, alterna una clase o `hidden` en otro elemento. |
 | `sami-close-button` | Botón de cerrar con nombre accesible, tres tamaños y versión `inverse`. |
 | `sami-copy-button` | Copia un texto (`text`) o el contenido de otro elemento (`target`) al portapapeles y lo confirma en pantalla y para lectores de pantalla. |
-| `sami-text-field`, `sami-select`, `sami-chips-input` | Campos con etiqueta, ayuda, error y estados. `sami-text-field` admite `prefix-text`/`suffix-text` (S/, PEN, %, .com) y `floating` (etiqueta flotante). `sami-select` admite etiqueta en línea para barras de filtros. `sami-chips-input` con `type="person"` sugiere personas (`options`) y acepta correos. |
+| `sami-text-field`, `sami-select`, `sami-chips-input` | Campos con etiqueta, ayuda, error y estados. `sami-text-field` admite `prefix-text`/`suffix-text` (S/, PEN, %, .com) y `floating` (etiqueta flotante). `sami-select` abre una lista propia con teclado completo y escritura para saltar (opciones con `description` e `icon`), admite etiqueta en línea para barras de filtros y `native` para usar el del sistema. `sami-chips-input` con `type="person"` sugiere personas (`options`) y acepta correos. |
 | `sami-segmented` | Selector segmentado (rangos de fecha, vistas). |
 | `sami-popover` + `sami-menu-item` | Menús y paneles desplegables (`kind="menu"` o `kind="dialog"`), con slot `trigger`. `anchor` alinea el panel con un ancestro (p. ej. `anchor="sami-button-group"` en un botón dividido) y le da al menos su ancho. `placement`: `bottom-start`, `bottom-end`, `top-start`, `top-end` (menú de usuario al pie de una barra lateral) o `right-start` (al lado); si no cabe, se voltea. Los ítems admiten `type="checkbox"` (no cierran el menú) y `type="radio"` (exclusivos por `group`), `hint` para atajos, `description`, `disabled`, `tone="danger"` y `current`. |
 | `sami-modal` | Diálogo con título, descripción, slot `footer` y cierre con Esc. Tamaños `sm` a `2xl` y `fullscreen`; `fullscreen-below="md"` lo pone a pantalla completa en móvil. `tone="danger"` o `"warning"` añade icono (y `role="alertdialog"` en `danger`); `hide-close`, `persistent`. `samiRequestClose` (cancelable, con el motivo: `escape`, `backdrop`, `close-button`) permite pedir confirmación ante cambios sin guardar. Usa `<dialog>` nativo y, si el navegador no lo tiene, una alternativa con fondo, foco atrapado y Esc. |
@@ -177,7 +177,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-file-upload` | Arrastrar y soltar o elegir desde el equipo; valida tipo (`accept`), tamaño (`max-size-mb`) y número (`max-files`) con mensajes claros. Toda la zona abre el selector de archivos. No sube nada: entrega los `File` en `samiChange` y `getFiles()`. |
 | `sami-stepper` | Pasos de un formulario largo (horizontal o vertical); en móvil se resume como "Paso 2 de 4". |
 | `sami-combobox` | Lista con búsqueda (sin acentos), grupos y opciones deshabilitadas. `multiple` muestra las elegidas como chips; `clearable` y `max`. Patrón combobox de ARIA 1.2. |
-| `sami-date-picker` | Calendario desplegable con teclado completo (flechas, Re Pág/Av Pág para meses, Mayús para años). `range` elige un periodo (`"2026-12-01/2026-12-15"`), `min`/`max` y primer día de la semana. El valor es ISO. |
+| `sami-date-picker` | Calendario desplegable con teclado completo (flechas, Re Pág/Av Pág para meses, Mayús para años). `range` elige un periodo (`"2026-12-01/2026-12-15"`), `min`/`max` y primer día de la semana. `type="month"` elige meses en una rejilla de 12 (`"2026-03"`). El valor es ISO. |
 | `sami-time-picker` | Hora con lista propia (en lugar del desplegable del navegador): se escribe en formato libre (`9`, `930`, `9:30`, `21h`, `9 pm`) o se elige con flechas. `step` en minutos, `min`/`max`, `hour-cycle` (`auto`, `12`, `24`). El valor es `HH:MM`. |
 | `sami-password-field` | Contraseña con botón mostrar/ocultar, medidor de fuerza (4 niveles, premia la longitud) y lista de requisitos (`rules`, `min-length`). Con `autocomplete="current-password"` (inicio de sesión) no muestra medidor. `isValid()`. |
 | `sami-rating` | Valoración con estrellas (radios nativos, flechas). `precision="0.5"` admite medias; `labels` nombra cada nivel ("Malo" … "Excelente"); `icon="heart"`. `clearable` permite volver a 0; `readonly` muestra medias con fracción ("4,5 de 5"). `max`, `size`, `show-value`. |
@@ -331,9 +331,20 @@ await alertDialog({ title: 'Mantenimiento el domingo', message: 'De 02:00 a 03:0
 
 Crean un `sami-modal` pequeño y devuelven `true`/`false`. Sin bundler: `window.samiConfirm(...)` y `window.samiAlert(...)`.
 
+### Funciones en HTML plano
+
+Al cargar SAMI, `window.sami` reúne todas las utilidades: `toast`, `confirm`, `alert`, `formatValue`, `formatDelta`, `relativeTime`, `plural`, `initials`, `passwordStrength`, `sanitizeHtml`, `parseTime`, `contrastRatio`, `readableInk`, `registerIcons`, `iconNames` y `getLocale`.
+
+```js
+sami.formatValue(1284567.5, 'compact'); // "1,3 M"
+sami.relativeTime(pedido.fecha);        // "hace 2 días"
+```
+
+La demo tiene una página para probar cada una (`#/funciones`).
+
 ### Iconos
 
-`<sami-icon name="bar-chart">` incluye unos 120 iconos de trazo (derivados de Lucide, licencia ISC). Para añadir más:
+`<sami-icon name="bar-chart">` incluye 134 iconos de trazo (derivados de Lucide, licencia ISC); el catálogo con buscador está en la demo (`#/iconos`) y `iconNames()` devuelve la lista. Para añadir más:
 
 ```js
 import { registerIcons } from '@jersson-arrivasplata-rojas/sami';
@@ -503,4 +514,4 @@ Se tomó como referencia el menú de una plantilla de administración comercial 
 - **Stencil 2.22:** es la última versión 2. Stencil 3 y 4 ya no generan la versión ES5, así que actualizar quitaría el soporte de navegadores antiguos de la tabla de arriba.
 - **Teselas del mapa:** `sami-map` usa por defecto los servidores de OpenStreetMap, pensados para uso moderado. Para producción con tráfico, apunta `tile-url` a un proveedor propio o de pago y respeta su atribución (`attribution`).
 - **Calendario:** desde esta versión `start-hour` y `end-hour` valen 0 y 24 por defecto (antes 7 y 21) y la vista abre en el horario laboral. Si dependías de la rejilla corta, pásalos de forma explícita.
-- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 80 suites, 258 pruebas.
+- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 81 suites, 266 pruebas.

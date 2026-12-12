@@ -166,6 +166,24 @@ sami-date-picker {
   }
 }
 
+/* Rejilla de meses (type="month"): 4 columnas × 3 filas */
+.sami-datepicker__panel--months {
+  width: 288px;
+}
+.sami-datepicker__grid--months td {
+  padding: 3px 0;
+}
+.sami-datepicker__day.sami-datepicker__mon {
+  width: calc(100% - 6px);
+  height: 40px;
+  border-radius: var(--sami-radius-md);
+  font-variant-numeric: normal;
+  &.is-today:not(.is-selected) {
+    font-weight: 600;
+    color: var(--sami-accent-text);
+  }
+}
+
 .is-outside .sami-datepicker__day:not(.is-selected) {
   color: var(--sami-muted);
 }

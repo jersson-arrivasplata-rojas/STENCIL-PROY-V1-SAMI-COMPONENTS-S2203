@@ -54,4 +54,45 @@ describe('sami-date-picker', () => {
     await page.waitForChanges();
     expect(spy).toHaveBeenCalledWith('2025-03-08/2025-03-20');
   });
+
+  it('type="month": rejilla de 12 meses, respeta min/max y emite YYYY-MM', async () => {
+    const page = await newSpecPage({ components: [DatePicker], html: `<sami-date-picker label="Desde" type="month" min="2025-10" max="2026-11" value="2026-01"></sami-date-picker>` });
+    const spy = jest.fn();
+    page.root.addEventListener('samiChange', (e: CustomEvent) => spy(e.detail));
+    const trigger = page.root.querySelector('.sami-datepicker__trigger') as HTMLElement;
+    expect(trigger.textContent).toBe('Enero de 2026');
+    trigger.click();
+    await page.waitForChanges();
+    expect(page.root.querySelector('.sami-datepicker__month').textContent).toBe('2026');
+    const months = page.root.querySelectorAll('.sami-datepicker__mon');
+    expect(months.length).toBe(12);
+    expect(page.root.querySelector('td[aria-selected="true"] button').getAttribute('data-month')).toBe('2026-01');
+    // Diciembre de 2026 queda fuera de max
+    expect(page.root.querySelector('[data-month="2026-12"]').hasAttribute('disabled')).toBe(true);
+    // Las flechas mueven de mes; ↑ sube una fila (4 meses)
+    const grid = page.root.querySelector('[role="grid"]');
+    grid.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+    grid.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+    await page.waitForChanges();
+    expect(page.root.querySelector('.sami-datepicker__mon[tabindex="0"]').getAttribute('data-month')).toBe('2026-06');
+    (page.root.querySelector('[data-month="2026-03"]') as HTMLElement).click();
+    await page.waitForChanges();
+    expect(spy).toHaveBeenCalledWith('2026-03');
+    expect(page.root.getAttribute('value')).toBe('2026-03');
+  });
+
+  it('type="month" con range elige dos meses', async () => {
+    const page = await newSpecPage({ components: [DatePicker], html: `<sami-date-picker label="Periodo" type="month" range value="2026-01/2026-03"></sami-date-picker>` });
+    const spy = jest.fn();
+    page.root.addEventListener('samiChange', (e: CustomEvent) => spy(e.detail));
+    expect(page.root.querySelector('.sami-datepicker__trigger').textContent).toBe('Ene 2026 – Mar 2026');
+    (page.root.querySelector('.sami-datepicker__trigger') as HTMLElement).click();
+    await page.waitForChanges();
+    expect(page.root.querySelectorAll('td.is-in-range').length).toBe(1);
+    (page.root.querySelector('[data-month="2026-08"]') as HTMLElement).click();
+    await page.waitForChanges();
+    (page.root.querySelector('[data-month="2026-05"]') as HTMLElement).click();
+    await page.waitForChanges();
+    expect(spy).toHaveBeenCalledWith('2026-05/2026-08');
+  });
 });

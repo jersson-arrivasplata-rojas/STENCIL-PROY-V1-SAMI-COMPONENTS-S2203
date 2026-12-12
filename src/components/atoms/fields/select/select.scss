@@ -20,6 +20,145 @@ sami-select .sami-field__input.sami-select__native {
   right: 10px;
   color: var(--sami-muted);
   pointer-events: none;
+  transition: transform var(--sami-duration-1) var(--sami-ease-out);
+}
+.sami-select--open .sami-select__chevron {
+  transform: rotate(180deg);
+}
+
+/* ---------------------------------------------------------- lista propia */
+sami-select .sami-field__input.sami-select__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  width: 100%;
+  padding-right: 34px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  &.is-placeholder {
+    color: var(--sami-muted);
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.sami-select__value {
+  @include sami-truncate;
+  min-width: 0;
+}
+
+.sami-select__icon {
+  flex-shrink: 0;
+  color: var(--sami-muted);
+}
+
+.sami-select__list {
+  @include sami-type;
+  position: fixed;
+  z-index: var(--sami-z-popover);
+  box-sizing: border-box;
+  max-width: calc(100vw - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: var(--sami-space-1);
+  list-style: none;
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  box-shadow: var(--sami-shadow-pop);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-2px);
+  pointer-events: none;
+  transition:
+    opacity 100ms ease-out,
+    transform 100ms ease-out,
+    visibility 0s linear 100ms;
+
+  &[data-open="true"] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition:
+      opacity var(--sami-duration-2) var(--sami-ease-out),
+      transform var(--sami-duration-2) var(--sami-ease-out),
+      visibility 0s;
+  }
+
+  @include sami-reduced-motion {
+    transform: none !important;
+  }
+}
+
+.sami-select__option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sami-space-2);
+  min-height: 34px;
+  box-sizing: border-box;
+  padding: 7px var(--sami-space-3) 7px var(--sami-space-2);
+  border-radius: var(--sami-radius-sm);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+
+  &.is-active {
+    background: var(--sami-surface-2);
+  }
+  &.is-selected {
+    color: var(--sami-accent-text);
+    font-weight: 500;
+  }
+  &[aria-disabled="true"] {
+    color: var(--sami-muted);
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.sami-select__check {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 14px;
+  margin-top: 3px;
+  color: var(--sami-accent);
+}
+
+.sami-select__opt-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--sami-muted);
+}
+
+.sami-select__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sami-select__desc {
+  font-size: var(--sami-text-xs);
+  font-weight: 400;
+  color: var(--sami-muted);
+  white-space: normal;
+}
+
+@media (forced-colors: active) {
+  .sami-select__option.is-active {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .sami-select__option.is-selected {
+    color: Highlight;
+  }
 }
 
 /* Etiqueta en línea para barras de filtros: "Plan  Todos ▾".
@@ -75,6 +214,12 @@ sami-select {
       border-radius: inherit;
       background: none;
       box-shadow: none;
+    }
+
+    .sami-select__trigger {
+      width: auto;
+      padding-left: 6px;
+      font-weight: 500;
     }
 
     .sami-select__native {

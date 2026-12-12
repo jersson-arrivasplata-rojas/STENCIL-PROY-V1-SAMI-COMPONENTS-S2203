@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Informes · SAMI</title>
-  <meta name="description" content="Demostración de SAMI Components: dashboard de informes construido con Stencil." />
+  <meta name="description" content="Demostración de SAMI Components: SAMI Suite, un panel de negocio (tienda online, ventas, operación, soporte y análisis) construido con Stencil." />
   <meta name="color-scheme" content="light dark" />
 
   <!-- Aplica el tema guardado antes del primer pintado (sin destello) -->
@@ -53,13 +53,14 @@
     .demo-usage a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     .demo-trigger-count { position: relative; display: inline-flex; }
+    /* Contador en la esquina superior derecha del icono (no encima de él) */
     .demo-count {
-      position: absolute; top: 3px; right: 3px;
-      min-width: 16px; height: 16px; padding: 0 4px;
+      position: absolute; top: 1px; left: 21px;
+      min-width: 18px; height: 18px; padding: 0 4px;
       border-radius: 999px; border: 2px solid var(--sami-bg);
       background: var(--sami-danger-solid); color: #fff;
-      font-size: 10px; font-weight: 700; line-height: 12px; text-align: center;
-      pointer-events: none; box-sizing: content-box;
+      font-size: 10px; font-weight: 700; line-height: 14px; text-align: center;
+      pointer-events: none; box-sizing: border-box;
     }
     .demo-user-btn {
       display: inline-flex; align-items: center; gap: 10px;
@@ -98,6 +99,8 @@
 
     .demo-section { margin-top: var(--sami-space-10); }
     [data-view][hidden] { display: none !important; }
+    /* hidden manda sobre display: grid/flex de las clases de la demo */
+    #page-root [hidden], .sami-modal [hidden] { display: none !important; }
     /* Páginas de demo/pages.js */
     .demo-page > * + * { margin-top: var(--sami-space-6); }
     .demo-page > .demo-charts { margin-top: var(--sami-space-4); }
@@ -167,7 +170,7 @@
       padding-top: var(--sami-space-3); border-top: 1px solid var(--sami-line);
     }
     .demo-custom.is-open { display: flex; }
-    .demo-custom sami-text-field { width: 190px; }
+    .demo-custom sami-date-picker { width: 200px; }
     .demo-custom__hint { margin: 0 0 8px; color: var(--sami-muted); font-size: var(--sami-text-sm); }
     @media (max-width: 899.98px) { .demo-filters__divider { display: none; } .demo-filters__end { margin-left: 0; } }
 
@@ -260,6 +263,123 @@
     .demo-form--one .demo-row { margin-top: var(--sami-space-2); }
     /* Tareas */
     .demo-quick { max-width: 640px; }
+    .demo-mt { margin-top: var(--sami-space-4); }
+    .demo-ink { color: var(--sami-ink); }
+    .demo-good { color: var(--sami-success); }
+    .demo-row--center { justify-content: center; }
+
+    /* Tienda: catálogo */
+    .demo-catalog-filters { display: grid; gap: var(--sami-space-4); }
+    .demo-catalog-filters .demo-toolbar sami-text-field { flex: 0 1 320px; min-width: 220px; }
+    .demo-catalog-filters__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sami-space-4); }
+    .demo-catalog-filters__row sami-range { flex: 0 1 320px; min-width: 240px; }
+    .demo-products { display: grid; gap: var(--sami-space-4); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+    .demo-product { display: flex; flex-direction: column; }
+    .demo-product .sami-panel__body { flex: 1; }
+    .demo-product__media { position: relative; }
+    .demo-product__off { position: absolute; top: 10px; left: 10px; }
+    .demo-product__name { font-size: var(--sami-text-base); }
+    .demo-product__rating { display: flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--sami-muted); font-size: var(--sami-text-xs); font-variant-numeric: tabular-nums; }
+    .demo-product__price { margin: var(--sami-space-2) 0 0; }
+    .demo-price { font-size: var(--sami-text-md); font-weight: 650; font-variant-numeric: tabular-nums; }
+    .demo-price-old { color: var(--sami-muted); font-size: var(--sami-text-sm); }
+    .demo-product .sami-panel__foot { gap: var(--sami-space-2); }
+
+    /* Tienda: editor de producto */
+    .demo-editor { display: grid; gap: var(--sami-space-4); grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
+    @media (max-width: 1099.98px) { .demo-editor { grid-template-columns: minmax(0, 1fr); } }
+    .demo-editor .sami-panel > .demo-form + sami-data-table { display: block; margin-top: var(--sami-space-2); }
+    .demo-gallery-edit { display: grid; gap: var(--sami-space-4); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+    @media (max-width: 799.98px) { .demo-gallery-edit { grid-template-columns: minmax(0, 1fr); } }
+    .demo-collapse-panel { display: block; }
+    .demo-margin { margin: 0; padding: 10px 12px; border-radius: var(--sami-radius-md); background: var(--sami-surface-2); color: var(--sami-ink-2); font-size: var(--sami-text-sm); }
+
+    /* Tienda: flujo de compra */
+    .demo-checkout { display: grid; gap: var(--sami-space-4); grid-template-columns: minmax(0, 1fr) 320px; align-items: start; margin-top: var(--sami-space-5); }
+    @media (max-width: 999.98px) { .demo-checkout { grid-template-columns: minmax(0, 1fr); } }
+    .demo-checkout .sami-panel__title { margin-bottom: var(--sami-space-4); }
+    .demo-checkout .sami-panel__title:focus { outline: none; }
+    .demo-checkout__nav { justify-content: space-between; }
+    .demo-cart { margin: 0; padding: 0; list-style: none; }
+    .demo-cart__item { display: grid; grid-template-columns: 64px minmax(0, 1fr) 76px 90px auto; align-items: center; gap: var(--sami-space-3); padding: var(--sami-space-3) 0; border-bottom: 1px solid var(--sami-line); }
+    .demo-cart__item img { border-radius: var(--sami-radius-md); }
+    .demo-cart__text { display: flex; flex-direction: column; min-width: 0; }
+    .demo-cart__text span { color: var(--sami-muted); font-size: var(--sami-text-sm); }
+    .demo-cart__total { text-align: right; font-variant-numeric: tabular-nums; }
+    @media (max-width: 559.98px) {
+      .demo-cart__item { grid-template-columns: 48px minmax(0, 1fr) auto; }
+      .demo-cart__item img { width: 48px; height: 48px; }
+      .demo-cart__qty { grid-column: 2; width: 80px; }
+      .demo-cart__total { grid-column: 3; grid-row: 2; }
+    }
+    .demo-coupon { margin-top: var(--sami-space-4); max-width: 420px; }
+    .demo-summary { position: sticky; top: calc(var(--sami-topbar-height, 60px) + var(--sami-space-4)); }
+    .demo-summary__dl { grid-template-columns: minmax(0, 1fr) auto; column-gap: 0; margin-bottom: var(--sami-space-3); }
+    .demo-summary__dl dt { padding-right: var(--sami-space-3); }
+    .demo-summary__dl dd { text-align: right; font-variant-numeric: tabular-nums; }
+    .demo-summary__total { padding-top: 10px; border-top: 1px solid var(--sami-line); color: var(--sami-ink) !important; font-weight: 650; font-size: var(--sami-text-md); }
+    .demo-summary__note { display: flex; align-items: center; gap: 6px; margin: 0; font-size: var(--sami-text-xs); }
+    .demo-done sami-timeline { display: block; max-width: 420px; margin: var(--sami-space-4) auto 0; }
+    .demo-otp { display: flex; justify-content: center; }
+    .demo-paying { position: fixed; inset: 0; z-index: var(--sami-z-modal, 1000); display: grid; place-items: center; background: color-mix(in oklab, var(--sami-bg) 70%, transparent); }
+    .demo-paying[hidden] { display: none; }
+
+    /* Tienda: promociones */
+    .demo-coupons { display: grid; gap: var(--sami-space-4); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin-top: var(--sami-space-4); }
+    .demo-coupon-card { display: flex; flex-direction: column; gap: var(--sami-space-2); }
+    .demo-coupon-card.is-off { opacity: 0.72; }
+    .demo-coupon-card p { margin: 0; }
+    .demo-coupon-card__head { display: flex; align-items: center; gap: var(--sami-space-2); }
+    .demo-coupon-card__icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--sami-radius-md); background: var(--sami-accent-soft); color: var(--sami-accent-text); }
+    .demo-coupon-card__code { display: inline-flex; align-items: center; gap: 2px; }
+    .demo-coupon-card__code code { padding: 3px 8px; border: 1px dashed var(--sami-line-strong); border-radius: var(--sami-radius-sm); font-weight: 600; letter-spacing: 0.04em; }
+
+    /* Tienda: reseñas */
+    .demo-reviews { display: grid; gap: var(--sami-space-4); grid-template-columns: 280px minmax(0, 1fr); align-items: start; }
+    @media (max-width: 899.98px) { .demo-reviews { grid-template-columns: minmax(0, 1fr); } }
+    .demo-reviews__sum { text-align: center; }
+    .demo-reviews__sum .demo-stack { margin-top: var(--sami-space-4); text-align: left; }
+    .demo-reviews__avg { margin: 0; font-size: 44px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .demo-review-list { display: grid; gap: var(--sami-space-3); margin: 0; padding: 0; list-style: none; }
+    .demo-review__head { display: flex; align-items: flex-start; gap: var(--sami-space-3); }
+    .demo-review__text { margin: var(--sami-space-3) 0 var(--sami-space-2); color: var(--sami-ink-2); line-height: 1.6; }
+    .demo-review__product { display: flex; align-items: center; gap: 8px; margin: 0 0 var(--sami-space-3); color: var(--sami-muted); font-size: var(--sami-text-sm); }
+    .demo-review__product img { border-radius: 6px; }
+    .demo-review__reply { margin: 0 0 var(--sami-space-3); padding: 10px 12px; border-left: 3px solid var(--sami-accent); border-radius: 0 var(--sami-radius-md) var(--sami-radius-md) 0; background: var(--sami-surface-2); color: var(--sami-ink-2); font-size: var(--sami-text-sm); }
+    .demo-review__form { display: grid; gap: var(--sami-space-2); margin-top: var(--sami-space-3); }
+    .demo-review__form[hidden] { display: none; }
+
+    /* Tienda: vitrina */
+    .demo-device { margin-inline: auto; border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); overflow: hidden; background: var(--sami-bg); box-shadow: var(--sami-shadow-1, 0 1px 2px rgb(0 0 0 / 0.06)); transition: max-width 300ms ease; max-width: 100%; container-type: inline-size; }
+    .demo-device--mobile { max-width: 390px; border-radius: 28px; border-width: 8px; border-color: var(--sami-ink); }
+    .demo-device__body { padding: var(--sami-space-5); }
+    .demo-device--mobile .demo-device__body { padding: var(--sami-space-3); }
+    .demo-device--mobile .demo-products--shop { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sami-space-2); }
+    .demo-device--mobile .demo-product .sami-panel__foot sami-badge { display: none; }
+    .demo-device sami-bottom-nav { display: none; }
+    .demo-device--mobile sami-bottom-nav { display: block; }
+    .demo-products--shop { margin-top: var(--sami-space-4); }
+    .demo-hero { display: flex; align-items: center; min-height: 220px; padding: var(--sami-space-6) 64px; border-radius: var(--sami-radius-lg); background: var(--bg); color: #0f1729; }
+    .demo-hero h2 { margin: 4px 0; font-size: clamp(22px, 4cqi, 34px); color: var(--c); }
+    .demo-hero p { margin: 0 0 var(--sami-space-4); }
+    .demo-hero .sami-eyebrow { margin: 0; color: var(--c); }
+
+    /* Desarrolladores */
+    .demo-code { margin: var(--sami-space-3) 0 0; font-size: var(--sami-text-xs); white-space: pre-wrap; word-break: break-word; }
+    .demo-icon-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sami-space-3); }
+    .demo-icon-tools sami-text-field { flex: 0 1 340px; min-width: 220px; }
+    .demo-icon-tools sami-range { width: 200px; }
+    .demo-label--inline { margin: 0; color: var(--sami-muted); }
+    .demo-icons { display: grid; gap: var(--sami-space-2); grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); margin: 0; padding: 0; list-style: none; }
+    .demo-icon { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 104px; padding: var(--sami-space-3) var(--sami-space-2); border: 1px solid var(--sami-line); border-radius: var(--sami-radius-md); background: var(--sami-surface); color: var(--sami-ink); font: inherit; cursor: pointer; transition: border-color 120ms ease, background-color 120ms ease; }
+    .demo-icon span { max-width: 100%; overflow: hidden; color: var(--sami-muted); font-size: var(--sami-text-xs); text-overflow: ellipsis; white-space: nowrap; }
+    .demo-icon:hover { border-color: var(--sami-accent); background: var(--sami-accent-soft); }
+    .demo-icon:hover span { color: var(--sami-accent-text); }
+    .demo-icon:focus-visible { outline: 2px solid var(--sami-focus); outline-offset: 2px; }
+    .demo-dl--mono { margin-top: var(--sami-space-4); }
+    .demo-dl--mono dd { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+    .demo-result { margin: var(--sami-space-3) 0 0; }
+    .demo-swatch-big { display: flex; flex-direction: column; gap: 2px; margin-top: var(--sami-space-4); padding: var(--sami-space-4); border-radius: var(--sami-radius-md); font-size: var(--sami-text-sm); }
   </style>
 </head>
 
@@ -268,14 +388,15 @@
 
     <!-- ============================ RAIL ============================ -->
     <div slot="sidebar" style="display: contents">
-      <a class="demo-brand" href="#/informes" aria-label="SAMI, inicio">
+      <a class="demo-brand" href="#/panel/general" aria-label="SAMI Suite, inicio">
         <svg class="demo-brand__mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
           <rect width="32" height="32" rx="9" fill="#2f6bea" />
-          <rect x="8" y="16" width="4" height="8" rx="2" fill="#fff" opacity=".55" />
-          <rect x="14" y="11" width="4" height="13" rx="2" fill="#fff" opacity=".8" />
-          <rect x="20" y="7" width="4" height="17" rx="2" fill="#fff" />
+          <rect x="8" y="8" width="7" height="7" rx="2" fill="#fff" />
+          <rect x="17" y="8" width="7" height="7" rx="3.5" fill="#fff" opacity=".7" />
+          <rect x="8" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".7" />
+          <rect x="17" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".45" />
         </svg>
-        <span class="demo-brand__name">SAMI Analytics <span class="demo-brand__ws">Norte Labs · Plan Growth</span></span>
+        <span class="demo-brand__name">SAMI Suite <span class="demo-brand__ws">Norte Labs · Plan Growth</span></span>
       </a>
 
       <sami-nav id="nav" filterable></sami-nav>
@@ -291,7 +412,7 @@
     </div>
 
     <!-- ============================ TOPBAR ============================ -->
-    <sami-topbar slot="topbar" search-label="Buscar páginas, informes…">
+    <sami-topbar slot="topbar" search-label="Buscar páginas, productos, informes…">
       <div slot="actions" style="display: contents">
 
         <sami-popover kind="dialog" width="360px" label="Mensajes">
@@ -391,8 +512,8 @@
       <sami-button class="demo-filters__end" variant="ghost" icon="refresh" id="reset" disabled>Restablecer</sami-button>
 
       <div class="demo-custom" id="custom-range">
-        <sami-text-field id="from" type="month" label="Desde" min="2025-10" max="2026-11" value="2026-01"></sami-text-field>
-        <sami-text-field id="to" type="month" label="Hasta" min="2025-10" max="2026-11" value="2026-11"></sami-text-field>
+        <sami-date-picker id="from" type="month" label="Desde" min="2025-10" max="2026-11" value="2026-01"></sami-date-picker>
+        <sami-date-picker id="to" type="month" label="Hasta" min="2025-10" max="2026-11" value="2026-11"></sami-date-picker>
         <sami-button variant="secondary" id="apply-range">Aplicar rango</sami-button>
         <p class="demo-custom__hint" id="custom-hint">Hasta 12 meses completos, desde octubre de 2025.</p>
       </div>

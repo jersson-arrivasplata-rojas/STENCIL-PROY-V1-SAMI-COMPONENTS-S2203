@@ -88,3 +88,25 @@ export function outOfRange(d: Date, min?: Date | null, max?: Date | null): boole
   const iso = toISODate(d);
   return (!!min && iso < toISODate(min)) || (!!max && iso > toISODate(max));
 }
+
+/** Mes ISO (`YYYY-MM`, también acepta `YYYY-MM-DD`) como Date del día 1 a mediodía. */
+export function parseISOMonth(value?: string | null): Date | null {
+  if (!value) return null;
+  const m = /^(\d{4})-(\d{2})/.exec(String(value).trim());
+  if (!m || Number(m[2]) < 1 || Number(m[2]) > 12) return null;
+  return new Date(Number(m[1]), Number(m[2]) - 1, 1, 12);
+}
+
+export function toISOMonth(d: Date): string {
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+}
+
+/** Nombres de los 12 meses en el idioma activo, con mayúscula inicial y sin punto final. */
+export function monthNames(style: 'short' | 'long' = 'short', locale = getLocale()): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < 12; i++) {
+    const s = fmt(new Date(2023, i, 1, 12), { month: style }, locale).replace(/\.$/, '');
+    out.push(s.charAt(0).toUpperCase() + s.slice(1));
+  }
+  return out;
+}

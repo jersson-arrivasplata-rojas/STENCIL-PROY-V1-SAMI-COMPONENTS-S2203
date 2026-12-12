@@ -770,10 +770,29 @@ const NAV = [
     ],
   },
   {
+    heading: 'Tienda online',
+    items: [
+      { label: 'Resumen de la tienda', icon: 'store', href: '#/tienda' },
+      {
+        label: 'Catálogo',
+        icon: 'tag',
+        children: [
+          { label: 'Productos', href: '#/tienda/productos' },
+          { label: 'Editar producto', href: '#/tienda/producto' },
+          { label: 'Inventario', href: '#/tienda/inventario' },
+        ],
+      },
+      { label: 'Pedidos', icon: 'shopping-cart', href: '#/pedidos', badge: 12 },
+      { label: 'Promociones', icon: 'percent', href: '#/tienda/promociones' },
+      { label: 'Reseñas', icon: 'star', href: '#/tienda/resenas', badge: 2, badgeTone: 'warning' },
+      { label: 'Flujo de compra', icon: 'credit-card', href: '#/tienda/checkout' },
+      { label: 'Vitrina online', icon: 'globe', href: '#/tienda/vitrina' },
+    ],
+  },
+  {
     heading: 'Operación',
     items: [
       { label: 'Pipeline', icon: 'columns', href: '#/pipeline' },
-      { label: 'Pedidos', icon: 'shopping-cart', href: '#/pedidos', badge: 12 },
       { label: 'Facturas', icon: 'file-text', href: '#/facturas' },
       { label: 'Suscripciones', icon: 'repeat', href: '#/suscripciones' },
       { label: 'Clientes', icon: 'users', href: '#/clientes' },
@@ -795,6 +814,13 @@ const NAV = [
       { label: 'Equipo y accesos', icon: 'shield', href: '#/equipo' },
       { label: 'Seguridad', icon: 'lock', href: '#/seguridad' },
       { label: 'Ajustes', icon: 'settings', href: '#/ajustes' },
+    ],
+  },
+  {
+    heading: 'Desarrolladores',
+    items: [
+      { label: 'Iconos', icon: 'sparkles', href: '#/iconos' },
+      { label: 'Funciones', icon: 'square-code', href: '#/funciones' },
       { label: 'Galería de componentes', icon: 'layers', href: 'demo/components.html' },
     ],
   },
@@ -899,7 +925,7 @@ function setupCommand() {
 
 /* ------------------------------------------------------------------ init */
 async function init() {
-  const tags = ['sami-app-shell', 'sami-page-header', 'sami-empty-state', 'sami-segmented', 'sami-select', 'sami-chart', 'sami-stat', 'sami-report-card', 'sami-nav', 'sami-data-table', 'sami-modal', 'sami-command-palette', 'sami-toaster', 'sami-chips-input', 'sami-text-field'];
+  const tags = ['sami-app-shell', 'sami-page-header', 'sami-empty-state', 'sami-segmented', 'sami-select', 'sami-chart', 'sami-stat', 'sami-report-card', 'sami-nav', 'sami-data-table', 'sami-modal', 'sami-command-palette', 'sami-toaster', 'sami-chips-input', 'sami-text-field', 'sami-date-picker'];
   await Promise.all(tags.map(t => customElements.whenDefined(t)));
 
   route(false);

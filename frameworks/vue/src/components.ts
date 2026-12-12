@@ -375,6 +375,7 @@ export const SamiDataTable = /*@__PURE__*/ defineContainer<JSX.SamiDataTable>('s
 export const SamiDatePicker = /*@__PURE__*/ defineContainer<JSX.SamiDatePicker, JSX.SamiDatePicker["value"]>('sami-date-picker', undefined, [
   'label',
   'hideLabel',
+  'type',
   'value',
   'range',
   'min',
@@ -907,6 +908,7 @@ export const SamiSelect = /*@__PURE__*/ defineContainer<JSX.SamiSelect, JSX.Sami
   'name',
   'size',
   'disabled',
+  'native',
   'samiChange'
 ],
 'value', 'samiChange');
