@@ -1,0 +1,115 @@
+sami-cookie-consent {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: calc(var(--sami-z-sticky, 20) + 10);
+  display: block;
+  padding: 0 var(--sami-space-3) calc(var(--sami-space-3) + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+
+  &:not([open]) {
+    display: none;
+  }
+}
+
+/* Dentro del app-shell de escritorio el rail es fijo: el aviso empieza a su derecha */
+@media (min-width: 1024px) {
+  .sami-shell sami-cookie-consent {
+    left: var(--sami-rail-width, 0px);
+  }
+}
+
+sami-cookie-consent[variant='card'] {
+  right: auto;
+  max-width: 420px;
+}
+
+.sami-cookie {
+  max-width: 1120px;
+  margin: 0 auto;
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  box-shadow: var(--sami-shadow-modal, var(--sami-shadow-pop));
+  pointer-events: auto;
+}
+
+.sami-cookie__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sami-space-4);
+  max-height: 80vh;
+  overflow: auto;
+  padding: var(--sami-space-4) var(--sami-space-5);
+}
+
+.sami-cookie__text {
+  flex: 1 1 360px;
+  min-width: 0;
+
+  p {
+    margin: 4px 0 0;
+    color: var(--sami-ink-2);
+    font-size: var(--sami-text-sm);
+  }
+  a {
+    color: var(--sami-accent-text);
+  }
+}
+
+.sami-cookie__title {
+  margin: 0;
+  font-size: var(--sami-text-base);
+  font-weight: 700;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.sami-cookie__cats {
+  display: grid;
+  flex: 1 1 100%;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sami-space-3) var(--sami-space-5);
+  margin: 0;
+  padding: var(--sami-space-3) 0 0;
+  border-top: 1px solid var(--sami-line);
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--sami-space-2);
+  }
+}
+
+.sami-cookie__always {
+  flex: none;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+  font-weight: 600;
+}
+
+.sami-cookie__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sami-space-2);
+  margin-left: auto;
+}
+
+sami-cookie-consent[variant='card'] .sami-cookie__actions {
+  width: 100%;
+  margin-left: 0;
+}
+
+@media print {
+  sami-cookie-consent {
+    display: none;
+  }
+}

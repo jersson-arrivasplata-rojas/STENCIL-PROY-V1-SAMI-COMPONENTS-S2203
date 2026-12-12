@@ -14,6 +14,9 @@ import { COMPROBANTE_PAGES } from './comprobantes.js';
 import { MEDIA_PAGES } from './multimedia.js';
 import { EXPORT_PAGES } from './exportar.js';
 import { TRAVEL_PAGES } from './viajes.js';
+import { COMMERCE_PAGES } from './comercio.js';
+import { LEARN_PAGES } from './aprendizaje.js';
+import { TOOL_PAGES } from './herramientas.js';
 import { DESIGN_PAGES } from './diseno.js';
 
 /** Enlace del menú a la lista de una entidad. */
@@ -127,6 +130,46 @@ export const NAV = [
         { label: 'Ficha y reserva', href: '#/viajes/detalle' },
         { label: 'Mi viaje y pagos', href: '#/viajes/itinerario' },
       ]),
+    ],
+  },
+  {
+    heading: 'Comercio y servicios',
+    items: [
+      G('Comida a domicilio', 'utensils', [
+        { label: 'Restaurantes', href: '#/comida' },
+        { label: 'Carta y carrito', href: '#/comida/local' },
+        { label: 'Seguimiento del pedido', href: '#/comida/pedido' },
+      ]),
+      I('Cupones y ofertas', '#/cupones', 'percent'),
+      G('Inmuebles', 'home', [
+        { label: 'Búsqueda', href: '#/inmuebles' },
+        { label: 'Ficha y simulador', href: '#/inmuebles/detalle' },
+      ]),
+      I('Cambio de moneda', '#/cambio', 'hand-coins'),
+    ],
+  },
+  {
+    heading: 'Aprendizaje y entretenimiento',
+    items: [
+      G('Cursos', 'presentation', [
+        { label: 'Catálogo y planes', href: '#/cursos' },
+        { label: 'Ficha del curso', href: '#/cursos/detalle' },
+        { label: 'Clase y cuestionario', href: '#/cursos/clase' },
+      ]),
+      G('Entradas', 'ticket', [
+        { label: 'Eventos', href: '#/entradas' },
+        { label: 'Compra y asientos', href: '#/entradas/evento' },
+        { label: 'Mis entradas', href: '#/entradas/mis-entradas' },
+      ]),
+      I('Video', '#/video', 'film'),
+    ],
+  },
+  {
+    heading: 'Herramientas',
+    items: [
+      I('Pizarra', '#/pizarra', 'pencil'),
+      I('Convertidor de archivos', '#/convertidor', 'refresh'),
+      I('Sitio de marca', '#/marca', 'globe'),
     ],
   },
   {
@@ -289,6 +332,9 @@ export const SUITE_PAGES = {
   ...MEDIA_PAGES,
   ...EXPORT_PAGES,
   ...TRAVEL_PAGES,
+  ...COMMERCE_PAGES,
+  ...LEARN_PAGES,
+  ...TOOL_PAGES,
   ...DESIGN_PAGES,
 };
 

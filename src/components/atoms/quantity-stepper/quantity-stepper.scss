@@ -1,0 +1,105 @@
+sami-quantity-stepper {
+  --sami-qty-h: 36px;
+  display: inline-flex;
+  vertical-align: middle;
+  flex: none;
+}
+
+sami-quantity-stepper[size='sm'] {
+  --sami-qty-h: 30px;
+}
+
+.sami-qty__add,
+.sami-qty {
+  height: var(--sami-qty-h);
+  border-radius: 999px;
+  font-family: var(--sami-font);
+}
+
+.sami-qty__add {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sami-space-1);
+  padding: 0 var(--sami-space-4) 0 var(--sami-space-3);
+  border: 1px solid var(--sami-accent);
+  background: var(--sami-accent);
+  color: var(--sami-accent-ink, #fff);
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--sami-duration-1) var(--sami-ease-out), border-color var(--sami-duration-1) var(--sami-ease-out);
+
+  &:hover:not(:disabled) {
+    background: var(--sami-accent-hover);
+  }
+}
+
+sami-quantity-stepper[variant='outline'] .sami-qty__add {
+  background: var(--sami-surface);
+  color: var(--sami-accent-text);
+  border-color: var(--sami-line-strong);
+
+  &:hover:not(:disabled) {
+    border-color: var(--sami-accent);
+    background: var(--sami-accent-soft);
+  }
+}
+
+.sami-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--sami-line-strong);
+  background: var(--sami-surface);
+}
+
+.sami-qty__btn {
+  display: inline-grid;
+  place-items: center;
+  width: calc(var(--sami-qty-h) - 6px);
+  height: calc(var(--sami-qty-h) - 6px);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sami-ink-2);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--sami-surface-2);
+    color: var(--sami-ink);
+  }
+}
+
+.sami-qty__btn--plus {
+  background: var(--sami-accent-soft);
+  color: var(--sami-accent-text);
+
+  &:hover:not(:disabled) {
+    background: var(--sami-accent);
+    color: var(--sami-accent-ink, #fff);
+  }
+}
+
+.sami-qty__add,
+.sami-qty__btn {
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: 2px;
+  }
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.sami-qty__n {
+  min-width: 24px;
+  color: var(--sami-ink);
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}

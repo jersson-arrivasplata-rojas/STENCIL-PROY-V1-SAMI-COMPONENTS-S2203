@@ -1,0 +1,182 @@
+sami-fab {
+  --sami-fab-bg: var(--sami-accent);
+  --sami-fab-ink: var(--sami-accent-ink);
+  --sami-fab-offset: var(--sami-space-5);
+  position: fixed;
+  right: calc(var(--sami-fab-offset) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--sami-fab-offset) + env(safe-area-inset-bottom, 0px) + var(--sami-bottom-nav-h, 0px));
+  z-index: calc(var(--sami-z-sticky, 20) + 5);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--sami-space-3);
+  transition: opacity var(--sami-duration-2) var(--sami-ease-out), transform var(--sami-duration-2) var(--sami-ease-out);
+
+  &.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+  }
+}
+
+sami-fab[position='bottom-left'] {
+  right: auto;
+  left: calc(var(--sami-fab-offset) + env(safe-area-inset-left, 0px));
+  align-items: flex-start;
+}
+
+@media (min-width: 1024px) {
+  .sami-shell sami-fab[position='bottom-left'] {
+    left: calc(var(--sami-rail-width, 0px) + var(--sami-fab-offset));
+  }
+}
+
+sami-fab[tone='success'] {
+  --sami-fab-bg: var(--sami-success-solid);
+  --sami-fab-ink: #fff;
+}
+
+sami-fab[tone='neutral'] {
+  --sami-fab-bg: var(--sami-surface);
+  --sami-fab-ink: var(--sami-ink);
+}
+
+sami-fab[kind='top'] {
+  --sami-fab-bg: var(--sami-surface);
+  --sami-fab-ink: var(--sami-ink);
+}
+
+/* si hay barra inferior de móvil, el botón queda encima */
+@media (max-width: 767px) {
+  body:has(sami-bottom-nav) sami-fab {
+    --sami-bottom-nav-h: 64px;
+  }
+}
+
+.sami-fab__main {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sami-space-2);
+  box-sizing: border-box;
+  min-width: 56px;
+  height: 56px;
+  padding: 0 var(--sami-space-4);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--sami-fab-bg);
+  color: var(--sami-fab-ink);
+  font: inherit;
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--sami-shadow-pop, var(--sami-shadow-2));
+  cursor: pointer;
+  transition: transform var(--sami-duration-1) var(--sami-ease-out);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: 3px;
+  }
+}
+
+sami-fab[tone='neutral'] .sami-fab__main,
+sami-fab[kind='top'] .sami-fab__main {
+  border-color: var(--sami-line-strong);
+}
+
+sami-fab[kind='top'] .sami-fab__main {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 var(--sami-space-3);
+}
+
+sami-fab:not([extended]) .sami-fab__main {
+  padding: 0;
+  width: 56px;
+}
+
+sami-fab[kind='top']:not([extended]) .sami-fab__main {
+  width: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  sami-fab,
+  .sami-fab__main {
+    transition: none;
+  }
+  .sami-fab__main:hover {
+    transform: none;
+  }
+}
+
+.sami-fab__menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--sami-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+sami-fab[position='bottom-left'] .sami-fab__menu {
+  align-items: flex-start;
+}
+
+.sami-fab__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  color: var(--sami-ink);
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: none;
+
+    .sami-fab__ibtn {
+      outline: 2px solid var(--sami-focus, var(--sami-accent));
+      outline-offset: 2px;
+    }
+  }
+}
+
+.sami-fab__itext {
+  padding: 4px 10px;
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+  box-shadow: var(--sami-shadow-2);
+}
+
+.sami-fab__ibtn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--sami-line-strong);
+  border-radius: 999px;
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-2);
+
+  .is-success & {
+    border-color: transparent;
+    background: var(--sami-success-solid);
+    color: #fff;
+  }
+  .is-accent & {
+    border-color: transparent;
+    background: var(--sami-accent);
+    color: var(--sami-accent-ink);
+  }
+}
+
+@media print {
+  sami-fab {
+    display: none;
+  }
+}

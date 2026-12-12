@@ -1,0 +1,159 @@
+sami-loan-calculator {
+  display: block;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.sami-loan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-4);
+}
+
+.sami-loan__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sami-space-3);
+}
+
+.sami-loan__title {
+  margin: 0;
+  font-size: var(--sami-text-md);
+  font-weight: 700;
+}
+
+.sami-loan__fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sami-space-4);
+
+  @container (min-width: 520px) {
+    grid-template-columns: 1fr 1fr;
+
+    .sami-loan__ins {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.sami-loan__result {
+  padding: var(--sami-space-4);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface-2);
+
+  p {
+    margin: 0;
+  }
+}
+
+.sami-loan__label {
+  color: var(--sami-ink-2);
+  font-size: var(--sami-text-sm);
+}
+
+.sami-loan__monthly {
+  color: var(--sami-ink);
+  font-size: var(--sami-text-3xl);
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.sami-loan__note {
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+}
+
+.sami-loan__split {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  margin: var(--sami-space-4) 0 var(--sami-space-3);
+  overflow: hidden;
+  border-radius: 999px;
+
+  span {
+    min-width: 4px;
+    height: 100%;
+  }
+}
+
+.sami-loan .is-principal {
+  background: var(--sami-series-1, var(--sami-accent));
+}
+
+.sami-loan .is-interest {
+  background: var(--sami-series-2, var(--sami-warning-solid));
+}
+
+.sami-loan__sum {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sami-space-3) var(--sami-space-4);
+  margin: 0;
+
+  dt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--sami-ink-2);
+    font-size: var(--sami-text-xs);
+
+    i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+  }
+  dd {
+    margin: 2px 0 0;
+    color: var(--sami-ink);
+    font-size: var(--sami-text-base);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.sami-loan__toggle {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--sami-space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sami-accent-text);
+  font: inherit;
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: 2px;
+    border-radius: var(--sami-radius-xs);
+  }
+}
+
+.sami-loan__tbl {
+  max-height: 320px;
+  overflow: auto;
+
+  .is-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+.sami-loan__disclaimer {
+  margin: 0;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+}

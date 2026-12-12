@@ -1,0 +1,229 @@
+sami-store-card {
+  display: block;
+  min-width: 0;
+}
+
+.sami-scard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  transition: box-shadow var(--sami-duration-2) var(--sami-ease-out), border-color var(--sami-duration-2) var(--sami-ease-out);
+
+  &.has-link:hover {
+    border-color: var(--sami-line-strong);
+    box-shadow: var(--sami-shadow-2);
+  }
+  &.is-unavailable .sami-scard__media img {
+    filter: grayscale(1);
+    opacity: 0.6;
+  }
+}
+
+.sami-scard__media {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  background: var(--sami-surface-2);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.sami-scard__status,
+.sami-scard__promo {
+  position: absolute;
+  left: var(--sami-space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: var(--sami-text-xs);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.sami-scard__status {
+  top: var(--sami-space-2);
+  background: var(--sami-ink);
+  color: var(--sami-surface);
+}
+
+.sami-scard__status--busy {
+  background: var(--sami-warning-solid);
+  color: #1a1300;
+}
+
+.sami-scard__promo {
+  bottom: var(--sami-space-2);
+  background: var(--sami-danger-solid);
+  color: #fff;
+}
+
+.sami-scard__fav {
+  position: absolute;
+  top: var(--sami-space-2);
+  right: var(--sami-space-2);
+  z-index: 2;
+}
+
+.sami-scard__body {
+  display: flex;
+  gap: var(--sami-space-3);
+  padding: var(--sami-space-3) var(--sami-space-4) var(--sami-space-4);
+}
+
+.sami-scard__logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: -28px;
+  overflow: hidden;
+  border: 2px solid var(--sami-surface);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-accent-soft);
+  color: var(--sami-accent-text);
+  font-size: var(--sami-text-sm);
+  font-weight: 700;
+  box-shadow: var(--sami-shadow-1);
+  position: relative;
+  z-index: 1;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.sami-scard__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sami-scard__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sami-space-2);
+}
+
+.sami-scard__title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--sami-text-base);
+  font-weight: 600;
+  line-height: var(--sami-leading-tight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sami-scard__link {
+  color: inherit;
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+  &:focus-visible {
+    outline: none;
+  }
+  &:focus-visible::after {
+    box-shadow: inset 0 0 0 2px var(--sami-focus, var(--sami-accent));
+  }
+}
+
+.sami-scard__rating {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+
+  sami-icon {
+    color: var(--sami-warning-solid);
+  }
+}
+
+.sami-scard__cuisine,
+.sami-scard__muted {
+  margin: 0;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+  font-weight: 400;
+}
+
+.sami-scard__cuisine {
+  font-size: var(--sami-text-sm);
+}
+
+.sami-scard__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--sami-space-3);
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--sami-ink-2);
+  font-size: var(--sami-text-xs);
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .is-free {
+    color: var(--sami-success);
+    font-weight: 600;
+  }
+}
+
+/* ------------------------------------------------------------ horizontal */
+
+sami-store-card[layout='horizontal'] {
+  .sami-scard {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--sami-space-2);
+    gap: var(--sami-space-3);
+  }
+  .sami-scard__media {
+    flex: none;
+    width: 112px;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--sami-radius-md);
+  }
+  .sami-scard__promo,
+  .sami-scard__fav {
+    display: none;
+  }
+  .sami-scard__body {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+  }
+  .sami-scard__logo {
+    display: none;
+  }
+}

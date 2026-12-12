@@ -1,0 +1,200 @@
+sami-currency-converter {
+  display: block;
+  min-width: 0;
+}
+
+.sami-fx {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-4);
+}
+
+.sami-fx__rates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sami-space-2);
+  margin: 0;
+
+  > div {
+    padding: var(--sami-space-2) var(--sami-space-3);
+    border: 1px solid var(--sami-line);
+    border-radius: var(--sami-radius-md);
+    text-align: center;
+  }
+  .is-active {
+    border-color: var(--sami-accent);
+    background: var(--sami-accent-soft);
+  }
+  dt {
+    color: var(--sami-ink-2);
+    font-size: var(--sami-text-xs);
+  }
+  dd {
+    margin: 0;
+    color: var(--sami-ink);
+    font-size: var(--sami-text-md);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .is-active dt,
+  .is-active dd {
+    color: var(--sami-accent-text);
+  }
+}
+
+.sami-fx__pair {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-2);
+}
+
+.sami-fx__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sami-fx__label {
+  color: var(--sami-ink-2);
+  font-size: var(--sami-text-sm);
+  font-weight: 500;
+}
+
+.sami-fx__control {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  transition: border-color var(--sami-duration-1) var(--sami-ease-out), box-shadow var(--sami-duration-1) var(--sami-ease-out);
+
+  &:focus-within {
+    border-color: var(--sami-accent);
+    box-shadow: 0 0 0 3px var(--sami-accent-soft);
+  }
+}
+
+.sami-fx__input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0 var(--sami-space-3);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--sami-ink);
+  font: inherit;
+  font-size: var(--sami-text-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sami-fx__cur {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--sami-space-4);
+  border-left: 1px solid var(--sami-line);
+  background: var(--sami-surface-2);
+  color: var(--sami-ink);
+  font-size: var(--sami-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.sami-fx__swap {
+  position: absolute;
+  top: 50%;
+  right: 88px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-top: 1px;
+  padding: 0;
+  border: 1px solid var(--sami-line-strong);
+  border-radius: 999px;
+  background: var(--sami-surface);
+  color: var(--sami-accent-text);
+  box-shadow: var(--sami-shadow-1);
+  cursor: pointer;
+  transform: translateY(-2px);
+  transition: transform var(--sami-duration-2) var(--sami-ease-out);
+
+  &:hover {
+    border-color: var(--sami-accent);
+    transform: translateY(-2px) rotate(180deg);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sami-fx__swap:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.sami-fx__line,
+.sami-fx__updated {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sami-space-2);
+  margin: 0;
+  color: var(--sami-ink-2);
+  font-size: var(--sami-text-sm);
+}
+
+.sami-fx__bonus {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--sami-success-soft);
+  color: var(--sami-success);
+  font-size: var(--sami-text-xs);
+  font-weight: 600;
+}
+
+.sami-fx__savings {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  margin: 0;
+  padding: var(--sami-space-2) var(--sami-space-3);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-success-soft);
+  color: var(--sami-success);
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+}
+
+.sami-fx__updated {
+  justify-content: center;
+  gap: 2px var(--sami-space-3);
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+  text-align: center;
+}
+
+.sami-fx__upd {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+}
+
+.sami-fx__live {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--sami-success-solid);
+  box-shadow: 0 0 0 3px var(--sami-success-soft);
+}
+
+.sami-fx__timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
