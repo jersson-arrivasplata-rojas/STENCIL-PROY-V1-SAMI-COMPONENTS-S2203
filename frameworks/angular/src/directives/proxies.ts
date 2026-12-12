@@ -3084,6 +3084,39 @@ export declare interface SamiPaymentCard extends Components.SamiPaymentCard {}
 
 
 @ProxyCmp({
+  inputs: ['autoSubmit', 'description', 'disabled', 'error', 'heading', 'keyboard', 'label', 'length', 'revealable', 'shuffle', 'size', 'submitLabel'],
+  methods: ['clear', 'getValue', 'reshuffle']
+})
+@Component({
+  selector: 'sami-pin-pad',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['autoSubmit', 'description', 'disabled', 'error', 'heading', 'keyboard', 'label', 'length', 'revealable', 'shuffle', 'size', 'submitLabel'],
+})
+export class SamiPinPad {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiInput', 'samiComplete']);
+  }
+}
+
+
+export declare interface SamiPinPad extends Components.SamiPinPad {
+  /**
+   * Al escribir o borrar: solo la cantidad de dígitos, nunca la clave.
+   */
+  samiInput: EventEmitter<CustomEvent<{ length: number; complete: boolean }>>;
+  /**
+   * Clave completa (con `auto-submit`) o al pulsar «Confirmar».
+   */
+  samiComplete: EventEmitter<CustomEvent<{ value: string }>>;
+}
+
+
+@ProxyCmp({
   inputs: ['anchor', 'closeOnSelect', 'kind', 'label', 'open', 'placement', 'width'],
   methods: ['show', 'hide']
 })
@@ -4811,6 +4844,43 @@ export class SamiVideoCard {
 
 
 export declare interface SamiVideoCard extends Components.SamiVideoCard {}
+
+
+@ProxyCmp({
+  inputs: ['decimal', 'disabled', 'enterKey', 'heading', 'label', 'layout', 'masked', 'maxlength', 'shuffle', 'size', 'target', 'value'],
+  methods: ['clear', 'getValue', 'reshuffle']
+})
+@Component({
+  selector: 'sami-virtual-keyboard',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['decimal', 'disabled', 'enterKey', 'heading', 'label', 'layout', 'masked', 'maxlength', 'shuffle', 'size', 'target', 'value'],
+})
+export class SamiVirtualKeyboard {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiKey', 'samiInput', 'samiEnter']);
+  }
+}
+
+
+export declare interface SamiVirtualKeyboard extends Components.SamiVirtualKeyboard {
+  /**
+   * Cada tecla pulsada: el carácter o `Backspace`, `Enter`.
+   */
+  samiKey: EventEmitter<CustomEvent<{ key: string }>>;
+  /**
+   * El texto cambió.
+   */
+  samiInput: EventEmitter<CustomEvent<{ value: string }>>;
+  /**
+   * Se pulsó Intro (en un `textarea` además escribe un salto de línea).
+   */
+  samiEnter: EventEmitter<CustomEvent<{ value: string }>>;
+}
 
 
 @ProxyCmp({

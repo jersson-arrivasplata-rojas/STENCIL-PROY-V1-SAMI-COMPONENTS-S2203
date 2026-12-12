@@ -67,6 +67,7 @@ Estados: hover, active (scale .97), focus-visible, disabled y loading.
  - [sami-itinerary](../../organims/itinerary)
  - [sami-modal](../../molecules/modal)
  - [sami-order-tracker](../../organims/order-tracker)
+ - [sami-pin-pad](../../organims/pin-pad)
  - [sami-pricing](../../organims/pricing)
  - [sami-product-card](../../organims/product-card)
  - [sami-product-options](../../organims/product-options)
@@ -119,6 +120,7 @@ graph TD;
   sami-itinerary --> sami-button
   sami-modal --> sami-button
   sami-order-tracker --> sami-button
+  sami-pin-pad --> sami-button
   sami-pricing --> sami-button
   sami-product-card --> sami-button
   sami-product-options --> sami-button

@@ -1476,6 +1476,24 @@ export const SamiPaymentCard = /*@__PURE__*/ defineContainer<JSX.SamiPaymentCard
 ]);
 
 
+export const SamiPinPad = /*@__PURE__*/ defineContainer<JSX.SamiPinPad>('sami-pin-pad', undefined, [
+  'heading',
+  'description',
+  'label',
+  'length',
+  'shuffle',
+  'autoSubmit',
+  'submitLabel',
+  'revealable',
+  'keyboard',
+  'error',
+  'disabled',
+  'size',
+  'samiInput',
+  'samiComplete'
+]);
+
+
 export const SamiPopover = /*@__PURE__*/ defineContainer<JSX.SamiPopover>('sami-popover', undefined, [
   'placement',
   'kind',
@@ -2334,6 +2352,25 @@ export const SamiVideoCard = /*@__PURE__*/ defineContainer<JSX.SamiVideoCard>('s
   'live',
   'badge',
   'layout'
+]);
+
+
+export const SamiVirtualKeyboard = /*@__PURE__*/ defineContainer<JSX.SamiVirtualKeyboard>('sami-virtual-keyboard', undefined, [
+  'layout',
+  'target',
+  'value',
+  'shuffle',
+  'decimal',
+  'enterKey',
+  'maxlength',
+  'masked',
+  'heading',
+  'label',
+  'disabled',
+  'size',
+  'samiKey',
+  'samiInput',
+  'samiEnter'
 ]);
 
 

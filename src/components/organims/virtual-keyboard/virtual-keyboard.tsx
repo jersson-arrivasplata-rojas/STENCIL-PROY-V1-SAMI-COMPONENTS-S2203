@@ -347,7 +347,7 @@ export class VirtualKeyboard {
           <p class="sami-visually-hidden" aria-live="polite" aria-atomic="true">
             {this.announce}
           </p>
-          <div class="sami-vk__keys">{this.layout === 'numeric' ? this.renderNumeric() : this.renderText()}</div>
+          <div class="sami-vk__keys" ref={noTranslate}>{this.layout === 'numeric' ? this.renderNumeric() : this.renderText()}</div>
         </div>
       </Host>
     );
@@ -357,4 +357,9 @@ export class VirtualKeyboard {
 /** ¿Tiene mayúscula y minúscula? (letras con tilde y ñ incluidas, sin regex Unicode). */
 function isLetter(ch: string): boolean {
   return ch.length === 1 && ch.toLowerCase() !== ch.toUpperCase();
+}
+
+/** Las teclas no se traducen (traductores del navegador o de la página): `translate="no"`. */
+function noTranslate(el?: HTMLElement) {
+  if (el) el.setAttribute('translate', 'no');
 }

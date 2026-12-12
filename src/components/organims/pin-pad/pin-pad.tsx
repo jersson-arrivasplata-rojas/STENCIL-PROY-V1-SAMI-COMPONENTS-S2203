@@ -249,7 +249,7 @@ export class PinPad {
             {this.error ? '' : this.announce}
           </p>
           {hint ? <p class="sami-pin__hint">{hint}</p> : null}
-          <div class="sami-pin__keys" role="group" aria-label={t('pinKeypad')}>
+          <div class="sami-pin__keys" role="group" aria-label={t('pinKeypad')} ref={noTranslate}>
             {o.slice(0, 9).map(d => this.key(d, d, d))}
             {this.key('clear', '', t('pinClear'), 'fn', 'x')}
             {this.key(o[9], o[9], o[9])}
@@ -264,4 +264,9 @@ export class PinPad {
       </Host>
     );
   }
+}
+
+/** Los números no se traducen (traductores del navegador o de la página): `translate="no"`. */
+function noTranslate(el?: HTMLElement) {
+  if (el) el.setAttribute('translate', 'no');
 }

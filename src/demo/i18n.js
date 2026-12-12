@@ -644,7 +644,8 @@ export function translateDom(root = document.body) {
   // el texto después (un contador, otro estado), ese valor nuevo pasa a ser el original.
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
-      for (let el = node.parentElement; el && el !== root.parentElement; el = el.parentElement) if (SKIP.test(el.tagName)) return NodeFilter.FILTER_REJECT;
+      // translate="no" (estándar HTML): teclas de teclados, códigos… se dejan tal cual
+      for (let el = node.parentElement; el && el !== root.parentElement; el = el.parentElement) if (SKIP.test(el.tagName) || el.getAttribute('translate') === 'no') return NodeFilter.FILTER_REJECT;
       return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
     },
   });
@@ -662,6 +663,7 @@ export function translateDom(root = document.body) {
   els.forEach(el => {
     // sami-code-snippet: se traduce su título, nunca el código que contiene
     if (!el.getAttribute || (SKIP.test(el.tagName) && el.tagName !== 'SAMI-CODE-SNIPPET')) return;
+    if (el.closest && el.closest('[translate="no"]')) return;
     let saved = attrSrc.get(el);
     const names = ATTRS.concat(JSON_ATTRS);
     // Cualquier otro atributo con JSON (tabs, rows, events, columns…) también se traduce

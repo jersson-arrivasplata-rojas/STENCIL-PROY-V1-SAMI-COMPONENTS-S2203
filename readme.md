@@ -336,6 +336,8 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-currency-converter` | Cambio de moneda con compra y venta, ahorro frente al banco y cupón. |
 | `sami-loan-calculator` | Simulador de crédito hipotecario con cuota, intereses y cronograma. |
 | `sami-calculator` | Calculadora con precedencia, porcentaje, signo y teclado físico, sin `eval`; `shuffle="press"` o `"load"` cambia de lugar los dígitos (teclado aleatorio). |
+| `sami-pin-pad` | Clave numérica (PIN) como la de los bancos: números en orden o al azar (`shuffle="load"`/`"press"`), puntos de progreso, error y «Confirmar»; la clave no queda en el DOM. |
+| `sami-virtual-keyboard` | Teclado en pantalla de texto (QWERTY con ñ, mayúsculas, símbolos) o numérico, ordenado o al azar; escribe en un campo (`target`) sin quitarle el foco. |
 | `sami-facts` | Datos clave en línea, mosaicos o lista. |
 | `sami-contact-card`, `sami-share` | Contacto de un anunciante y botones para compartir. |
 | `sami-pricing` | Planes y precios con facturación mensual o anual. |
@@ -497,7 +499,7 @@ La demo tiene una página para probar cada una (`#/funciones`).
 
 ### Iconos
 
-`<sami-icon name="bar-chart">` incluye 262 iconos de trazo (derivados de Lucide, licencia ISC; ver [créditos](docs/credits.md)); el catálogo con buscador está en la demo (`#/iconos`) y `iconNames()` devuelve la lista. Para añadir más:
+`<sami-icon name="bar-chart">` incluye 265 iconos de trazo (derivados de Lucide, licencia ISC; ver [créditos](docs/credits.md)); el catálogo con buscador está en la demo (`#/iconos`) y `iconNames()` devuelve la lista. Para añadir más:
 
 ```js
 import { registerIcons } from '@jersson-arrivasplata-rojas/sami';
@@ -669,7 +671,7 @@ Se tomó como referencia el menú de una plantilla de administración comercial 
 - **Stencil 2.22:** es la última versión 2. Stencil 3 y 4 ya no generan la versión ES5, así que actualizar quitaría el soporte de navegadores antiguos de la tabla de arriba.
 - **Teselas del mapa:** `sami-map` usa por defecto los servidores de OpenStreetMap, pensados para uso moderado. Para producción con tráfico, apunta `tile-url` a un proveedor propio o de pago y respeta su atribución (`attribution`).
 - **Calendario:** desde esta versión `start-hour` y `end-hour` valen 0 y 24 por defecto (antes 7 y 21) y la vista abre en el horario laboral. Si dependías de la rejilla corta, pásalos de forma explícita.
-- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 172 suites, 561 pruebas.
+- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 174 suites, 571 pruebas.
 
 ## Creador
 

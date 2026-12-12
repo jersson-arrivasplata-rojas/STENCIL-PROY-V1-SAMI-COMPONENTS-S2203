@@ -109,6 +109,7 @@ export const DIRECTIVES = [
   d.SamiParagraph,
   d.SamiPasswordField,
   d.SamiPaymentCard,
+  d.SamiPinPad,
   d.SamiPopover,
   d.SamiPostCard,
   d.SamiPreviewFrame,
@@ -171,6 +172,7 @@ export const DIRECTIVES = [
   d.SamiTree,
   d.SamiUsageCard,
   d.SamiVideoCard,
+  d.SamiVirtualKeyboard,
   d.SamiWeeklyHours,
   d.SamiWhiteboard,
   d.SamiWizard

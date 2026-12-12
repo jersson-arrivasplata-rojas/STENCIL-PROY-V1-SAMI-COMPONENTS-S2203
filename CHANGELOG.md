@@ -2,6 +2,17 @@
 
 ## Sin publicar
 
+### Teclado de clave y teclado en pantalla
+- `sami-pin-pad`: teclado para una clave numérica (PIN), como el de la banca en línea:
+  - números en orden (1-2-3 arriba y 0 abajo) o al azar al abrir (`shuffle="load"`) o tras cada dígito (`shuffle="press"`);
+  - puntos de progreso y error con `error`;
+  - «Confirmar» opcional y botón para ver la clave;
+  - la clave nunca queda en el DOM: llega en `samiComplete`.
+- `sami-virtual-keyboard`: teclado en pantalla de texto (QWERTY con ñ, mayúsculas, números y símbolos) o numérico (con decimal), también ordenado o al azar. Escribe en un campo (`target`) donde está el cursor sin quitarle el foco, o guarda su propio valor (`masked` para claves).
+- 3 iconos nuevos derivados de Lucide: `arrow-big-up`, `corner-down-left` y `space` (265 en total).
+- Galería («Herramientas») y demo (`#/calculadora`, ahora «Calculadoras y teclados»): claves ordenadas y aleatorias, y teclados numérico y de texto.
+- El traductor de la demo respeta `translate="no"`. 21 claves de idioma nuevas (1160 por idioma).
+
 ### Barra lateral: colores, sitios y menú móvil
 - `sami-app-sidebar`: cuatro colores nuevos con `variant`: `muted` (gris), `tinted` (tinte del acento), `accent` (color de marca, con los rellenos de acento invertidos) e `inverse` (negro), además de `dark` y `light`. Para un color propio están los tokens `--sami-sidebar-bg`, `-ink`, `-muted`, `-line`, `-hover`, `-active`, `-accent`, `-input`, `-badge` y `-link`; los fondos de cada variante son tokens con su versión oscura. Como panel móvil se desplaza entera. Se exportan `SidebarVariant` y los demás tipos de la barra.
 - `sami-nav`:

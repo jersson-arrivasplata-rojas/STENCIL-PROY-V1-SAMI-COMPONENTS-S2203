@@ -11,6 +11,8 @@ export { formatValue, formatDelta, initials, plural, relativeTime } from './util
 export type { ValueFormat } from './utils/format';
 export type { ChartData, ChartSeries } from './utils/chart';
 export type { NavGroup, NavItem } from './components/organims/nav/nav';
+export type { PinPadShuffle } from './components/organims/pin-pad/pin-pad';
+export type { VirtualKeyboardLayout, VirtualKeyboardShuffle } from './components/organims/virtual-keyboard/virtual-keyboard';
 export type { SidebarVariant, SidebarWidth, SidebarMenuItem, SidebarWorkspace, SidebarState } from './components/organims/app-sidebar/app-sidebar';
 export type { DataTableColumn, DataTableRow } from './components/organims/data-table/data-table';
 export type { CommandItem } from './components/organims/command-palette/command-palette';

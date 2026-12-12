@@ -106,6 +106,7 @@ Icono de interfaz.
  - [sami-pagination](../../molecules/pagination)
  - [sami-password-field](../fields/password-field)
  - [sami-payment-card](../../molecules/payment-card)
+ - [sami-pin-pad](../../organims/pin-pad)
  - [sami-price-breakdown](../../molecules/price-breakdown)
  - [sami-pricing](../../organims/pricing)
  - [sami-process](../../organims/process)
@@ -142,6 +143,7 @@ Icono de interfaz.
  - [sami-transfer](../../molecules/transfer)
  - [sami-tree](../../molecules/tree)
  - [sami-video-card](../../organims/video-card)
+ - [sami-virtual-keyboard](../../organims/virtual-keyboard)
  - [sami-weekly-hours](../fields/weekly-hours)
  - [sami-whiteboard](../../organims/whiteboard)
 
@@ -217,6 +219,7 @@ graph TD;
   sami-pagination --> sami-icon
   sami-password-field --> sami-icon
   sami-payment-card --> sami-icon
+  sami-pin-pad --> sami-icon
   sami-price-breakdown --> sami-icon
   sami-pricing --> sami-icon
   sami-process --> sami-icon
@@ -253,6 +256,7 @@ graph TD;
   sami-transfer --> sami-icon
   sami-tree --> sami-icon
   sami-video-card --> sami-icon
+  sami-virtual-keyboard --> sami-icon
   sami-weekly-hours --> sami-icon
   sami-whiteboard --> sami-icon
   style sami-icon fill:#f9f,stroke:#333,stroke-width:4px
