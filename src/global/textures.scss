@@ -41,6 +41,7 @@
   left: 0;
   z-index: -1;
   pointer-events: none;
+  background-image: radial-gradient(transparent 1px, transparent 1.2px);
   background-image: radial-gradient(color-mix(in oklab, currentColor 14%, transparent) 1px, transparent 1.2px);
   background-size: 16px 16px;
   mask-image: linear-gradient(180deg, #000 0%, transparent 85%);

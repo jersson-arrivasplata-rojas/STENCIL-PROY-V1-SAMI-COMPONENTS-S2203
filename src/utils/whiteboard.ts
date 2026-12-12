@@ -560,3 +560,110 @@ export function templateElements(kind: WbTemplate, cx: number, cy: number, newId
 function round(n: number): number {
   return Math.round(n * 10) / 10;
 }
+
+/* ---------- Importación segura ---------- */
+
+const WB_TYPES: WbType[] = [...WB_SHAPES, 'line', 'arrow', 'path', 'text', 'note', 'frame', 'image'];
+const WB_HEADS = ['none', 'arrow', 'triangle', 'dot', 'bar'];
+const WB_ROUTES = ['straight', 'elbow', 'curve'];
+const WB_DASHES = ['solid', 'dashed', 'dotted'];
+const WB_FONTS = ['sans', 'hand', 'mono'];
+const WB_ALIGNS = ['left', 'center', 'right'];
+/** Límites para que un archivo malicioso no congele la página. */
+export const WB_MAX_ELEMENTS = 5000;
+const WB_MAX_POINTS = 20000;
+const WB_MAX_TEXT = 5000;
+const WB_MAX_COORD = 1e6;
+
+function num(v: unknown, fallback: number, min = -WB_MAX_COORD, max = WB_MAX_COORD): number {
+  const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN;
+  if (!isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+function pick<T extends string>(v: unknown, list: string[]): T | undefined {
+  return typeof v === 'string' && list.indexOf(v) >= 0 ? (v as T) : undefined;
+}
+function str(v: unknown, max: number): string | undefined {
+  if (typeof v !== 'string') return undefined;
+  return v.length > max ? v.slice(0, max) : v;
+}
+
+/**
+ * Color seguro para atributos SVG: clave de la paleta, `none`, hex, rgb/hsl/oklch
+ * o un nombre CSS. Rechaza `url(…)`, `var(…)` ajenos y cualquier otra cosa.
+ */
+export function safeColor(v: unknown, fallback: string): string {
+  if (typeof v !== 'string') return fallback;
+  const s = v.trim();
+  if (/^[a-z][a-z0-9-]{0,30}$/i.test(s)) return s;
+  if (/^#[0-9a-f]{3,8}$/i.test(s)) return s;
+  if (/^(rgba?|hsla?|oklch|oklab|lab|lch)\(\s*[-0-9.,%\s/a-z]{1,60}\)$/i.test(s) && !/url|var|expression/i.test(s)) return s;
+  return fallback;
+}
+
+/**
+ * Valida elementos que llegan de fuera (archivo JSON, portapapeles, almacenamiento
+ * local o la propiedad `value`): descarta tipos desconocidos, fuerza números finitos,
+ * acota textos y puntos, limpia colores y solo admite imágenes con `data:image`,
+ * `blob:`, http(s) o rutas relativas.
+ */
+export function sanitizeElements(input: unknown, safeImage: (src: string) => string | undefined): WbElement[] {
+  if (!Array.isArray(input)) return [];
+  const out: WbElement[] = [];
+  const seen: Record<string, boolean> = {};
+  for (let i = 0; i < input.length && out.length < WB_MAX_ELEMENTS; i++) {
+    const r = input[i];
+    if (!r || typeof r !== 'object') continue;
+    const type = pick<WbType>(r.type, WB_TYPES as string[]);
+    if (!type) continue;
+    let id = str(r.id, 64) || '';
+    if (!id || seen[id]) id = `wb-imp-${i}-${out.length}`;
+    seen[id] = true;
+    const el: WbElement = {
+      id,
+      type,
+      x: num(r.x, 0),
+      y: num(r.y, 0),
+      w: num(r.w, 0),
+      h: num(r.h, 0),
+      stroke: safeColor(r.stroke, 'ink'),
+      fill: safeColor(r.fill, 'none'),
+      width: num(r.width, 2, 0, 64),
+    };
+    if (Array.isArray(r.points)) {
+      el.points = r.points.slice(0, WB_MAX_POINTS).map((p: unknown) => num(p, 0));
+      if (el.points.length % 2) el.points.pop();
+    }
+    const text = str(r.text, WB_MAX_TEXT);
+    if (text !== undefined) el.text = text;
+    if (r.fontSize !== undefined) el.fontSize = num(r.fontSize, 16, 4, 400);
+    const font = pick<any>(r.font, WB_FONTS);
+    if (font) el.font = font;
+    const align = pick<any>(r.align, WB_ALIGNS);
+    if (align) el.align = align;
+    const dash = pick<any>(r.dash, WB_DASHES);
+    if (dash) el.dash = dash;
+    if (r.opacity !== undefined) el.opacity = num(r.opacity, 1, 0, 1);
+    if (r.corners === 'round' || r.corners === 'sharp') el.corners = r.corners;
+    const start = str(r.start, 64);
+    if (start) el.start = start;
+    const end = str(r.end, 64);
+    if (end) el.end = end;
+    const route = pick<WbRoute>(r.route, WB_ROUTES);
+    if (route) el.route = route;
+    const hs = pick<WbHead>(r.headStart, WB_HEADS);
+    if (hs) el.headStart = hs;
+    const he = pick<WbHead>(r.headEnd, WB_HEADS);
+    if (he) el.headEnd = he;
+    const group = str(r.groupId, 64);
+    if (group) el.groupId = group;
+    if (r.locked === true) el.locked = true;
+    if (type === 'image') {
+      const src = typeof r.src === 'string' ? safeImage(r.src) : undefined;
+      if (!src) continue;
+      el.src = src;
+    }
+    out.push(el);
+  }
+  return out;
+}

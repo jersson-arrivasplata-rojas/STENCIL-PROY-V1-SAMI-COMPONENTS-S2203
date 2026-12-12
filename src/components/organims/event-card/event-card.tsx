@@ -1,6 +1,7 @@
 import { Component, h, Host, Prop } from '@stencil/core';
 import { moneyFormat } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
+import { safeUrl } from '../../../utils/sanitize';
 
 /**
  * Tarjeta de evento (concierto, teatro, deporte, taller): foto con el bloque
@@ -76,7 +77,7 @@ export class EventCard {
             {this.category ? <p class="sami-ev__cat">{this.category}</p> : null}
             <h3 class="sami-ev__title">
               {this.href ? (
-                <a class="sami-ev__link" href={this.href}>
+                <a class="sami-ev__link" href={safeUrl(this.href)}>
                   {this.heading}
                 </a>
               ) : (

@@ -1,5 +1,6 @@
 import { Component, Event, EventEmitter, h, Host, Prop } from '@stencil/core';
 import { parseJson, uniqueId } from '../../../utils/format';
+import { safeUrl } from '../../../utils/sanitize';
 
 export interface ListGroupItem {
   id: string;
@@ -168,7 +169,7 @@ export class ListGroup {
             return (
               <li class={liCls}>
                 {it.href && !it.disabled ? (
-                  <a class="sami-lg__row" href={it.href} aria-current={current ? 'page' : undefined} onClick={onClick}>
+                  <a class="sami-lg__row" href={safeUrl(it.href)} aria-current={current ? 'page' : undefined} onClick={onClick}>
                     {this.body(it)}
                   </a>
                 ) : (

@@ -1,6 +1,7 @@
 import { Component, Event, EventEmitter, h, Host, Prop, State } from '@stencil/core';
 import { moneyFormat, parseJson } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { safeUrl } from '../../../utils/sanitize';
 
 export interface PlanFeature {
   text: string;
@@ -162,7 +163,7 @@ export class Pricing {
                       {p.cta || t('pricingCurrent')}
                     </sami-button>
                   ) : p.href ? (
-                    <sami-button block variant={p.highlighted ? 'primary' : 'secondary'} href={p.href}>
+                    <sami-button block variant={p.highlighted ? 'primary' : 'secondary'} href={safeUrl(p.href)}>
                       {p.cta || t('pricingChoose')}
                     </sami-button>
                   ) : (

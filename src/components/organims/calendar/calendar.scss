@@ -924,7 +924,15 @@ sami-calendar {
 .is-oof.sami-cal__wk-ghost,
 .is-oof.sami-cal__agenda-item {
   --cal-tone: var(--sami-series-7);
-  --cal-soft: color-mix(in oklab, var(--sami-series-7) 16%, var(--sami-surface));
+  --cal-soft: var(--sami-surface-2);
+}
+@supports (color: color-mix(in oklab, red, red)) {
+  .is-oof.sami-cal__event,
+  .is-oof.sami-cal__wk-event,
+  .is-oof.sami-cal__wk-ghost,
+  .is-oof.sami-cal__agenda-item {
+    --cal-soft: color-mix(in oklab, var(--sami-series-7) 16%, var(--sami-surface));
+  }
 }
 /* En otro lugar: borde punteado */
 .is-elsewhere.sami-cal__event,

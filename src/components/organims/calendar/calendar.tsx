@@ -4,6 +4,7 @@ import { getLocale, t } from '../../../utils/i18n';
 import { addDays, addMonths, formatDate, monthGrid, monthLabel, parseISODate, sameDay, sameMonth, toISODate, today, weekdayNames } from '../../../utils/date';
 import { onOutsidePointer } from '../../../utils/position';
 import { expandRecurring, Recurrence, recurrenceLabel } from '../../../utils/recurrence';
+import { safeUrl } from '../../../utils/sanitize';
 
 export interface CalendarEvent {
   id: string;
@@ -824,7 +825,7 @@ export class Calendar {
         {e.description ? <p class="sami-cal__peek-desc">{e.description}</p> : null}
         <div class="sami-cal__peek-actions">
           {e.joinUrl && !e.cancelled && !this.isOver(e) ? (
-            <sami-button variant="primary" size="sm" icon="video" href={e.joinUrl} target="_blank" label={t('join')}></sami-button>
+            <sami-button variant="primary" size="sm" icon="video" href={safeUrl(e.joinUrl)} target="_blank" label={t('join')}></sami-button>
           ) : null}
           <sami-button
             variant="secondary"
@@ -1250,7 +1251,7 @@ export class Calendar {
                             {canEdit ? <span class="sami-cal__wk-resize" aria-hidden="true"></span> : null}
                           </button>
                           {showJoin ? (
-                            <a class="sami-cal__join" href={p.e.joinUrl} target="_blank" rel="noopener noreferrer" aria-label={`${t('join')}: ${p.e.title}`}>
+                            <a class="sami-cal__join" href={safeUrl(p.e.joinUrl)} target="_blank" rel="noopener noreferrer" aria-label={`${t('join')}: ${p.e.title}`}>
                               {t('join')}
                             </a>
                           ) : null}
@@ -1322,7 +1323,7 @@ export class Calendar {
                     </span>
                   </button>
                   {this.joinable(e) ? (
-                    <a class="sami-cal__join sami-cal__join--inline" href={e.joinUrl} target="_blank" rel="noopener noreferrer" aria-label={`${t('join')}: ${e.title}`}>
+                    <a class="sami-cal__join sami-cal__join--inline" href={safeUrl(e.joinUrl)} target="_blank" rel="noopener noreferrer" aria-label={`${t('join')}: ${e.title}`}>
                       {t('join')}
                     </a>
                   ) : null}

@@ -1,6 +1,7 @@
 import { Component, Element, Event, EventEmitter, h, Host, Prop, State, Watch } from '@stencil/core';
 import { parseJson } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { safeUrl } from '../../../utils/sanitize';
 
 export interface NavOverflowItem {
   id: string;
@@ -131,7 +132,7 @@ export class NavOverflow {
       typeof it.count === 'number' && it.count > 0 ? <span class="sami-navo__count">{it.count}</span> : null,
     ];
     return it.href ? (
-      <a class={{ 'sami-navo__link': true, 'is-current': current }} href={it.href} aria-current={current ? 'page' : undefined} onClick={ev => this.select(ev, it)}>
+      <a class={{ 'sami-navo__link': true, 'is-current': current }} href={safeUrl(it.href)} aria-current={current ? 'page' : undefined} onClick={ev => this.select(ev, it)}>
         {inner}
       </a>
     ) : (
@@ -165,7 +166,7 @@ export class NavOverflow {
                     <sami-icon name="chevron-down" size={14}></sami-icon>
                   </button>
                   {hidden.map(it => (
-                    <sami-menu-item key={`m-${it.id}`} icon={it.icon} href={it.href} value={it.id} meta={typeof it.count === 'number' && it.count > 0 ? String(it.count) : undefined} onSamiSelect={() => this.select(null, it)}>
+                    <sami-menu-item key={`m-${it.id}`} icon={it.icon} href={safeUrl(it.href)} value={it.id} meta={typeof it.count === 'number' && it.count > 0 ? String(it.count) : undefined} onSamiSelect={() => this.select(null, it)}>
                       {it.label}
                     </sami-menu-item>
                   ))}

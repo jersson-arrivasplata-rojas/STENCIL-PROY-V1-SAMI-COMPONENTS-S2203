@@ -5,15 +5,71 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Informes · SAMI</title>
-  <meta name="description" content="Demostración de SAMI Components: SAMI Suite, un panel de negocio (tienda online, ventas, operación, soporte y análisis) construido con Stencil." />
+  <meta name="description" content="SAMI Components: librería de Web Components accesible y en tres idiomas (español, inglés y portugués) para paneles, tiendas, reservas y formularios. Demo de SAMI Suite." />
   <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="generator" content="Stencil" />
+  <!-- Seguridad: solo recursos propios (scripts, estilos, fuentes); imágenes también https y data:. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
 
-  <!-- Aplica el tema guardado antes del primer pintado (sin destello) -->
+  <!-- Buscadores y redes sociales -->
+  <link rel="canonical" href="./" />
+  <link rel="alternate" hreflang="es" href="./?lang=es" />
+  <link rel="alternate" hreflang="en" href="./?lang=en" />
+  <link rel="alternate" hreflang="pt" href="./?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="./" />
+  <link rel="icon" href="demo/img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="demo/img/sami-mark.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="SAMI Suite · Demo de SAMI Components" />
+  <meta property="og:description" content="Librería de Web Components accesible, segura y en tres idiomas para paneles, tiendas, reservas y formularios." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="demo/img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="demo/img/sami-og.png" />
+  <meta name="twitter:title" content="SAMI Suite · Demo de SAMI Components" />
+  <meta name="twitter:description" content="Librería de Web Components accesible, segura y en tres idiomas para paneles, tiendas, reservas y formularios." />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "SAMI Components",
+      "description": "Librería de Web Components accesible, segura y en tres idiomas (español, inglés y portugués) construida con Stencil.",
+      "programmingLanguage": ["TypeScript", "HTML", "CSS"],
+      "runtimePlatform": "Navegador web (Web Components)",
+      "codeRepository": "https://www.npmjs.com/package/@jersson-arrivasplata-rojas/sami",
+      "inLanguage": ["es", "en", "pt"],
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true
+    }
+  </script>
+
+  <!-- Tema e idioma guardados antes del primer pintado (sin destello). ?lang=en|pt|es manda sobre lo guardado. -->
   <script>
     try {
       var t = localStorage.getItem('sami-theme');
       if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
     } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
   </script>
 
   <link rel="stylesheet" href="build/sami.css" />
@@ -31,6 +87,20 @@
 </head>
 
 <body class="sami-body">
+  <!-- Sin JavaScript (navegadores de texto, buscadores que no lo ejecutan): qué es y adónde ir -->
+  <noscript>
+    <div class="sami-noscript">
+      <h1>SAMI Suite · Demo de SAMI Components</h1>
+      <p>SAMI Components es una librería de Web Components accesible, segura y en tres idiomas (español, inglés y portugués) para paneles de negocio, tiendas online, reservas, formularios y documentos.</p>
+      <p>Esta demo interactiva necesita JavaScript. Sin él puedes consultar:</p>
+      <ul>
+        <li><a href="demo/components.html">Galería de componentes</a>, con el código de cada uno para copiar y pegar.</li>
+        <li><a href="https://www.npmjs.com/package/@jersson-arrivasplata-rojas/sami">Paquete en npm</a>: <code>npm install @jersson-arrivasplata-rojas/sami</code>.</li>
+      </ul>
+      <p lang="en">SAMI Components is an accessible Web Components library in Spanish, English and Portuguese. This demo needs JavaScript; see the <a href="demo/components.html">component gallery</a>.</p>
+      <p lang="pt">SAMI Components é uma biblioteca de Web Components acessível em espanhol, inglês e português. Esta demo precisa de JavaScript; veja a <a href="demo/components.html">galeria de componentes</a>.</p>
+    </div>
+  </noscript>
   <sami-app-shell>
 
     <!-- ============================ RAIL ============================ -->
@@ -111,6 +181,7 @@
           <div class="sami-border-top sami-px-3 sami-py-2 sami-fs-sm sami-fw-medium"><a href="#/notificaciones">Abrir el centro de notificaciones</a></div>
         </sami-popover>
 
+        <sami-language-switcher id="lang" storage-key="sami-lang"></sami-language-switcher>
         <sami-theme-toggle></sami-theme-toggle>
 
         <sami-popover width="240px" label="Menú de la cuenta">

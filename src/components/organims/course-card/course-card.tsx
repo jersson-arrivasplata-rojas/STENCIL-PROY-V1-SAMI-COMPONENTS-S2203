@@ -1,6 +1,7 @@
 import { Component, h, Host, Prop } from '@stencil/core';
 import { initials, moneyFormat, parseJson } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
+import { safeUrl } from '../../../utils/sanitize';
 
 /**
  * Tarjeta de curso, ruta o programa: portada (con duración y botón de
@@ -122,7 +123,7 @@ export class CourseCard {
             ) : null}
             <h3 class="sami-course__title">
               {this.href ? (
-                <a class="sami-course__link" href={this.href}>
+                <a class="sami-course__link" href={safeUrl(this.href)}>
                   {this.heading}
                 </a>
               ) : (

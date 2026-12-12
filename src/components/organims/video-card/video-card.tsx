@@ -2,6 +2,7 @@ import { Component, h, Host, Prop } from '@stencil/core';
 import { initials, relativeTime } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { clock, compactNumber } from '../../../utils/numbers';
+import { safeUrl } from '../../../utils/sanitize';
 
 
 
@@ -90,7 +91,7 @@ export class VideoCard {
             <div class="sami-vcard__text">
               <h3 class="sami-vcard__title">
                 {this.href ? (
-                  <a class="sami-vcard__link" href={this.href}>
+                  <a class="sami-vcard__link" href={safeUrl(this.href)}>
                     {this.heading}
                   </a>
                 ) : (

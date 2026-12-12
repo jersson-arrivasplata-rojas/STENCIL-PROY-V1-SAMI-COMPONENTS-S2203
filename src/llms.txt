@@ -1,0 +1,17 @@
+# SAMI Components
+
+> Librería de Web Components (Stencil) accesible, segura y en tres idiomas —español, inglés y portugués— para paneles de negocio, tiendas online, reservas, cursos, formularios y documentos. Funciona en HTML puro, React, Angular y Vue.
+
+- Instalación: `npm install @jersson-arrivasplata-rojas/sami`
+- Uso: carga `dist/sami/sami.css` y `dist/sami/sami.esm.js` (más `sami.js` con `nomodule` para navegadores antiguos) y escribe etiquetas `<sami-…>`.
+- Idioma: los textos internos siguen `<html lang="es|en|pt">`; `<sami-language-switcher>` lo cambia en vivo.
+
+## Documentación
+
+- [Galería de componentes con código para copiar y pegar](demo/components.html)
+- [Demo SAMI Suite](index.html)
+- [Guía de inicio](docs/getting-started.md)
+- [Seguridad](docs/security.md)
+- [SEO](docs/seo.md)
+- [Compatibilidad con navegadores](docs/browser-support.md)
+- [Idiomas](docs/i18n.md)

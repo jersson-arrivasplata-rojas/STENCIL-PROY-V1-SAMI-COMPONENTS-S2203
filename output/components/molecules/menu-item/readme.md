@@ -36,7 +36,7 @@ las casillas no cierran el menú; las opciones radio se excluyen entre hermanas 
 
 | Event        | Description                                                                    | Type                                                                                          |
 | ------------ | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| `samiSelect` | Se emite al activar el ítem. En opciones marcables incluye el nuevo `checked`. | `CustomEvent<{ value?: string; checked?: boolean; type?: "item" \| "radio" \| "checkbox"; }>` |
+| `samiSelect` | Se emite al activar el ítem. En opciones marcables incluye el nuevo `checked`. | `CustomEvent<{ value?: string; checked?: boolean; type?: "item" \| "checkbox" \| "radio"; }>` |
 
 
 ## Slots
@@ -51,8 +51,10 @@ las casillas no cierran el menú; las opciones radio se excluyen entre hermanas 
 
 ### Used by
 
+ - [sami-app-sidebar](../../organims/app-sidebar)
  - [sami-export-button](../export-button)
  - [sami-itinerary](../../organims/itinerary)
+ - [sami-language-switcher](../language-switcher)
  - [sami-nav](../../organims/nav)
  - [sami-nav-overflow](../nav-overflow)
  - [sami-navbar](../../organims/navbar)
@@ -67,8 +69,10 @@ las casillas no cierran el menú; las opciones radio se excluyen entre hermanas 
 ```mermaid
 graph TD;
   sami-menu-item --> sami-icon
+  sami-app-sidebar --> sami-menu-item
   sami-export-button --> sami-menu-item
   sami-itinerary --> sami-menu-item
+  sami-language-switcher --> sami-menu-item
   sami-nav --> sami-menu-item
   sami-nav-overflow --> sami-menu-item
   sami-navbar --> sami-menu-item

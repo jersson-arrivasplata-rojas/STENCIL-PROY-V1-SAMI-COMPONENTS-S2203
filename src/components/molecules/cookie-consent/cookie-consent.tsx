@@ -1,6 +1,7 @@
 import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State } from '@stencil/core';
 import { parseJson, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { safeUrl } from '../../../utils/sanitize';
 
 export interface CookieCategory {
   id: string;
@@ -137,7 +138,7 @@ export class CookieConsent {
               </h2>
               <p>
                 {this.message || t('cookieMessage')}{' '}
-                {this.policyHref ? <a href={this.policyHref}>{t('cookiePolicy')}</a> : null}
+                {this.policyHref ? <a href={safeUrl(this.policyHref)}>{t('cookiePolicy')}</a> : null}
               </p>
             </div>
             {this.configuring ? (

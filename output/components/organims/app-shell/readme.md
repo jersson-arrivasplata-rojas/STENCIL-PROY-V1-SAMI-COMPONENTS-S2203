@@ -17,6 +17,9 @@ Estructura del dashboard: rail lateral + barra superior + contenido + pie.
   <sami-nav>. Un botón con `data-shell-collapse` dentro del rail lo alterna
   (el shell actualiza su `aria-expanded`, su nombre y el icono panel-left-*).
   Con `storage-key` recuerda la elección.
+- Con <sami-app-sidebar slot="sidebar"> el shell sigue su ancho (sm/md/lg/xl,
+  redimensionable), su variante clara u oscura y su estado contraído; en móvil
+  le activa `drawer` (panel siempre expandido).
 
 ## Properties
 

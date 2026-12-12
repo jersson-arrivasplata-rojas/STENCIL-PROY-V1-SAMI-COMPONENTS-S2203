@@ -12,7 +12,8 @@
   "unpkg": "dist/sami/sami.esm.js",
   "files": [
     "dist/",
-    "loader/"
+    "loader/",
+    "docs/"
   ],
   "scripts": {
     "build": "stencil build --docs",
@@ -24,7 +25,9 @@
     "test": "stencil test --spec --e2e",
     "test.spec": "stencil test --spec",
     "test.watch": "stencil test --spec --e2e --watchAll",
-    "generate": "stencil generate"
+    "generate": "stencil generate",
+    "gallery:snippets": "node scripts/gallery-snippets.js",
+    "seo": "node scripts/seo-files.js"
   },
   "devDependencies": {
     "@stencil/angular-output-target": "^0.8.4",

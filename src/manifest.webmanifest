@@ -1,0 +1,13 @@
+{
+  "name": "SAMI Suite · SAMI Components",
+  "short_name": "SAMI",
+  "description": "Librería de Web Components accesible, segura y en tres idiomas (español, inglés y portugués).",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#2f6bea",
+  "icons": [{ "src": "demo/img/sami-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

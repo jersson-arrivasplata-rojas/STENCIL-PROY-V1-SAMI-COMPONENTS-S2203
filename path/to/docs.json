@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T18:14:59",
+  "timestamp": "2026-12-12T19:32:44",
   "compiler": {
     "name": "@stencil/core",
     "version": "2.22.3",
@@ -943,7 +943,7 @@
       "filePath": "./src/components/organims/app-shell/app-shell.tsx",
       "encapsulation": "none",
       "tag": "sami-app-shell",
-      "docs": "Estructura del dashboard: rail lateral + barra superior + contenido + pie.\n- ≥ 1024px: rail fijo a la izquierda, con su propio scroll.\n- < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;\n  se cierra al elegir un enlace. Lo abre el botón de <sami-topbar>.\n- Incluye \"Saltar al contenido\" como primer elemento enfocable.\n- `collapsed` (solo ≥ 1024px) reduce el rail a iconos (64px). Si el rail lleva una\n  barra `.sami-sidebar`, el shell le pone `.is-collapsed` y `collapsed` a sus\n  <sami-nav>. Un botón con `data-shell-collapse` dentro del rail lo alterna\n  (el shell actualiza su `aria-expanded`, su nombre y el icono panel-left-*).\n  Con `storage-key` recuerda la elección.",
+      "docs": "Estructura del dashboard: rail lateral + barra superior + contenido + pie.\r\n- ≥ 1024px: rail fijo a la izquierda, con su propio scroll.\r\n- < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;\r\n  se cierra al elegir un enlace. Lo abre el botón de <sami-topbar>.\r\n- Incluye \"Saltar al contenido\" como primer elemento enfocable.\r\n- `collapsed` (solo ≥ 1024px) reduce el rail a iconos (64px). Si el rail lleva una\r\n  barra `.sami-sidebar`, el shell le pone `.is-collapsed` y `collapsed` a sus\r\n  <sami-nav>. Un botón con `data-shell-collapse` dentro del rail lo alterna\r\n  (el shell actualiza su `aria-expanded`, su nombre y el icono panel-left-*).\r\n  Con `storage-key` recuerda la elección.\r\n- Con <sami-app-sidebar slot=\"sidebar\"> el shell sigue su ancho (sm/md/lg/xl,\r\n  redimensionable), su variante clara u oscura y su estado contraído; en móvil\r\n  le activa `drawer` (panel siempre expandido).",
       "docsTags": [
         {
           "name": "slot",
@@ -1052,6 +1052,11 @@
       ],
       "listeners": [
         {
+          "event": "samiSidebarState",
+          "capture": false,
+          "passive": false
+        },
+        {
           "event": "samiToggleSidebar",
           "capture": false,
           "passive": false
@@ -1092,6 +1097,510 @@
       "dependents": [],
       "dependencies": [],
       "dependencyGraph": {}
+    },
+    {
+      "filePath": "./src/components/organims/app-sidebar/app-sidebar.tsx",
+      "encapsulation": "none",
+      "tag": "sami-app-sidebar",
+      "docs": "Barra lateral de aplicación: cabecera con la marca o un selector de espacio de\ntrabajo, cuerpo con desplazamiento propio (normalmente un `sami-nav`), zona extra\n(uso del plan) y pie con un menú (cuenta, ayuda).\n\n- Anchos: `width=\"sm|md|lg|xl\"` (232, 272, 312 o 352 px) o un número en px.\n  Con `resizable` se ajusta arrastrando el borde o con las flechas del teclado;\n  doble clic vuelve al ancho elegido.\n- `collapsible` añade el botón para contraerla a 64 px (solo iconos): el `sami-nav`\n  pasa a `collapsed` y la `sami-usage-card` a `compact` sin tocar nada más.\n- `variant=\"light\"` sobre la superficie; `dark` (por defecto) con los tonos del rail.\n- `storage-key` recuerda ancho y estado.\n- Dentro de `sami-app-shell` (con `slot=\"sidebar\"`) el shell sigue su ancho y su\n  estado; en móvil se abre como panel, siempre expandida.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Cuerpo: navegación (`sami-nav`) u otro contenido."
+        },
+        {
+          "name": "slot",
+          "text": "extra - Entre el cuerpo y el pie (p. ej. `sami-usage-card`)."
+        },
+        {
+          "name": "slot",
+          "text": "footer - Pie propio (si no se usan `footer-heading` / `footer-menu`)."
+        }
+      ],
+      "usage": {
+        "html": "```html\n<sami-app-shell>\n  <sami-app-sidebar\n    slot=\"sidebar\"\n    heading=\"Norte Labs\"\n    subheading=\"Plan Growth\"\n    logo=\"img/logo.svg\"\n    width=\"md\"\n    resizable\n    storage-key=\"mi-app-sidebar\"\n    workspace=\"norte-labs\"\n    workspaces='[{\"value\":\"norte-labs\",\"label\":\"Norte Labs\",\"description\":\"Plan Growth\"},{\"value\":\"norte-retail\",\"label\":\"Norte Retail\",\"description\":\"Plan Pro\"}]'\n    footer-heading=\"Ayuda y recursos\"\n    footer-icon=\"help-circle\"\n    footer-menu='[{\"label\":\"Centro de ayuda\",\"icon\":\"book-open\",\"href\":\"/ayuda\"},{\"label\":\"Atajos de teclado\",\"icon\":\"keyboard\",\"value\":\"atajos\"}]'\n  >\n    <sami-nav id=\"nav\"></sami-nav>\n    <sami-usage-card slot=\"extra\" heading=\"Créditos\" value=\"320\" max=\"500\" value-text=\"320 de 500\"></sami-usage-card>\n  </sami-app-sidebar>\n  <main>…</main>\n</sami-app-shell>\n\n<script>\n  const side = document.querySelector('sami-app-sidebar');\n  side.addEventListener('samiMenuSelect', e => console.log('menú', e.detail.value));\n  side.addEventListener('samiWorkspaceChange', e => console.log('espacio', e.detail.value));\n  // side.toggle();       contrae o expande\n  // side.setWidth(320);  ancho en px (200–440)\n</script>\n```\n\nAnchos: `sm` 232 px, `md` 272 px, `lg` 312 px, `xl` 352 px o un número. `variant=\"light\"` la pone sobre la superficie clara.\n"
+      },
+      "props": [
+        {
+          "name": "collapsed",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "collapsed",
+          "reflectToAttr": true,
+          "docs": "Contraída a 64 px (solo iconos).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "collapsible",
+          "reflectToAttr": false,
+          "docs": "Muestra el botón para contraer.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "drawer",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "drawer",
+          "reflectToAttr": true,
+          "docs": "La pone `sami-app-shell` en móvil: panel deslizante, siempre expandida.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "footerAvatar",
+          "type": "string",
+          "mutable": false,
+          "attr": "footer-avatar",
+          "reflectToAttr": false,
+          "docs": "Nombre para el avatar del pie (en lugar del icono).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "footerDescription",
+          "type": "string",
+          "mutable": false,
+          "attr": "footer-description",
+          "reflectToAttr": false,
+          "docs": "Segunda línea del pie.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "footerHeading",
+          "type": "string",
+          "mutable": false,
+          "attr": "footer-heading",
+          "reflectToAttr": false,
+          "docs": "Título del pie («Ana Torres», «Ayuda y recursos»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "footerIcon",
+          "type": "string",
+          "mutable": false,
+          "attr": "footer-icon",
+          "reflectToAttr": false,
+          "docs": "Icono del pie.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "footerMenu",
+          "type": "SidebarMenuItem[] | string",
+          "mutable": false,
+          "attr": "footer-menu",
+          "reflectToAttr": false,
+          "docs": "Opciones del menú del pie.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "SidebarMenuItem[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Nombre de la marca o del espacio actual.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "mutable": false,
+          "attr": "href",
+          "reflectToAttr": false,
+          "docs": "Enlace de la marca (cuando no hay selector de espacios).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible. Por defecto «Barra lateral».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "logo",
+          "type": "string",
+          "mutable": false,
+          "attr": "logo",
+          "reflectToAttr": false,
+          "docs": "Logotipo (URL de imagen).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "logoText",
+          "type": "string",
+          "mutable": false,
+          "attr": "logo-text",
+          "reflectToAttr": false,
+          "docs": "Iniciales en el logotipo si no hay imagen («SA»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "resizable",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "resizable",
+          "reflectToAttr": false,
+          "docs": "Permite cambiar el ancho arrastrando el borde o con el teclado.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "storageKey",
+          "type": "string",
+          "mutable": false,
+          "attr": "storage-key",
+          "reflectToAttr": false,
+          "docs": "Guarda en `localStorage` el ancho y si está contraída.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "subheading",
+          "type": "string",
+          "mutable": false,
+          "attr": "subheading",
+          "reflectToAttr": false,
+          "docs": "Segunda línea (plan, organización).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "\"dark\" | \"light\"",
+          "mutable": false,
+          "attr": "variant",
+          "reflectToAttr": true,
+          "docs": "Colores: rail oscuro o superficie clara.",
+          "docsTags": [],
+          "default": "'dark'",
+          "values": [
+            {
+              "value": "dark",
+              "type": "string"
+            },
+            {
+              "value": "light",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "width",
+          "type": "number | string",
+          "mutable": false,
+          "attr": "width",
+          "reflectToAttr": true,
+          "docs": "Ancho: tamaño o número de píxeles.",
+          "docsTags": [],
+          "default": "'md'",
+          "values": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "workspace",
+          "type": "string",
+          "mutable": true,
+          "attr": "workspace",
+          "reflectToAttr": true,
+          "docs": "Espacio actual (valor).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "workspaceActions",
+          "type": "SidebarMenuItem[] | string",
+          "mutable": false,
+          "attr": "workspace-actions",
+          "reflectToAttr": false,
+          "docs": "Opciones bajo los espacios («Ajustes del espacio», «Crear espacio»).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "SidebarMenuItem[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "workspaces",
+          "type": "SidebarWorkspace[] | string",
+          "mutable": false,
+          "attr": "workspaces",
+          "reflectToAttr": false,
+          "docs": "Espacios de trabajo: con más de uno, la cabecera abre un selector.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "SidebarWorkspace[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "getWidth",
+          "returns": {
+            "type": "Promise<number>",
+            "docs": ""
+          },
+          "signature": "getWidth() => Promise<number>",
+          "parameters": [],
+          "docs": "Ancho actual en píxeles (expandida).",
+          "docsTags": []
+        },
+        {
+          "name": "setWidth",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "setWidth(px: number) => Promise<void>",
+          "parameters": [],
+          "docs": "Fija el ancho en píxeles (entre 200 y 440).",
+          "docsTags": []
+        },
+        {
+          "name": "toggle",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "toggle(force?: boolean) => Promise<void>",
+          "parameters": [],
+          "docs": "Contrae o expande (sin argumento, alterna).",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiCollapse",
+          "detail": "{ collapsed: boolean; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al contraer o expandir.",
+          "docsTags": []
+        },
+        {
+          "event": "samiMenuSelect",
+          "detail": "{ menu: \"footer\" | \"workspace\"; value?: string; href?: string; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al elegir una opción de un menú de la barra (también las que llevan `href`).",
+          "docsTags": []
+        },
+        {
+          "event": "samiResize",
+          "detail": "{ width: number; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al cambiar el ancho.",
+          "docsTags": []
+        },
+        {
+          "event": "samiSidebarState",
+          "detail": "SidebarState",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Estado completo (lo escucha `sami-app-shell`).",
+          "docsTags": []
+        },
+        {
+          "event": "samiWorkspaceChange",
+          "detail": "{ value: string; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al elegir otro espacio de trabajo.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Cuerpo: navegación (`sami-nav`) u otro contenido."
+        },
+        {
+          "name": "extra",
+          "docs": "Entre el cuerpo y el pie (p. ej. `sami-usage-card`)."
+        },
+        {
+          "name": "footer",
+          "docs": "Pie propio (si no se usan `footer-heading` / `footer-menu`)."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-menu-item",
+        "sami-popover",
+        "sami-icon",
+        "sami-avatar"
+      ],
+      "dependencyGraph": {
+        "sami-app-sidebar": [
+          "sami-menu-item",
+          "sami-popover",
+          "sami-icon",
+          "sami-avatar"
+        ],
+        "sami-menu-item": [
+          "sami-icon"
+        ]
+      }
     },
     {
       "filePath": "./src/components/organims/arrange/arrange.tsx",
@@ -1652,6 +2161,7 @@
       "parts": [],
       "dependents": [
         "sami-account-button",
+        "sami-app-sidebar",
         "sami-avatar-group",
         "sami-chat",
         "sami-chips-input",
@@ -1662,6 +2172,9 @@
       "dependencies": [],
       "dependencyGraph": {
         "sami-account-button": [
+          "sami-avatar"
+        ],
+        "sami-app-sidebar": [
           "sami-avatar"
         ],
         "sami-avatar-group": [
@@ -4774,7 +5287,7 @@
       "filePath": "./src/components/organims/chart/chart.tsx",
       "encapsulation": "none",
       "tag": "sami-chart",
-      "docs": "Gráfico SVG sin dependencias, con las reglas de dataviz:\r\n- Colores categóricos en orden fijo (--sami-series-1…8), validados para daltonismo.\r\n- Marcas finas: líneas de 2px, barras ≤ 24px con extremo de dato redondeado (4px)\r\n  y esquina recta en la base, 2px de hueco entre barras/segmentos, anillo de superficie en los puntos.\r\n- Leyenda con ≥ 2 series; tooltip con crosshair (línea/área) o por banda (barras); mismo detalle con teclado.\r\n- Vista de tabla siempre disponible; textura 45°/135° opcional (CVD, impresión).\r\n- Al recargar (`loading`) conserva el render anterior con opacidad reducida: sin saltos.\r\n\r\nTipos: line, area, bar (vertical u `horizontal`, agrupadas o `stacked`), donut, pie,\r\nscatter (series con `points: [[x, y], …]`) y gauge (un valor sobre `max`).",
+      "docs": "Gráfico SVG sin dependencias, con las reglas de dataviz:\n- Colores categóricos en orden fijo (--sami-series-1…8), validados para daltonismo.\n- Marcas finas: líneas de 2px, barras ≤ 24px con extremo de dato redondeado (4px)\n  y esquina recta en la base, 2px de hueco entre barras/segmentos, anillo de superficie en los puntos.\n- Leyenda con ≥ 2 series; tooltip con crosshair (línea/área) o por banda (barras); mismo detalle con teclado.\n- Vista de tabla siempre disponible; textura 45°/135° opcional (CVD, impresión).\n- Al recargar (`loading`) conserva el render anterior con opacidad reducida: sin saltos.\n\nTipos: line, area, bar (vertical u `horizontal`, agrupadas o `stacked`), donut, pie,\nscatter (series con `points: [[x, y], …]`) y gauge (un valor sobre `max`).",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -6198,6 +6711,208 @@
       }
     },
     {
+      "filePath": "./src/components/molecules/code-snippet/code-snippet.tsx",
+      "encapsulation": "none",
+      "tag": "sami-code-snippet",
+      "docs": "Cuadro de código para copiar y pegar: «Cómo usarlo» en la documentación,\nla galería y las demos. Resalta HTML, JS/TS, CSS, JSON y comandos sin usar\n`innerHTML` (el código se pinta siempre como texto).\n\nEl código sale de `code` o de hijos `<script type=\"text/plain\">` (uno por\npestaña, con `data-label` y `data-language`): así el HTML de ejemplo se escribe\ntal cual, sin escapar, y no se ejecuta ni se pinta.\n\n```html\n<sami-code-snippet>\n  <script type=\"text/plain\" data-language=\"html\">\n    <sami-button label=\"Guardar\"></sami-button>\n  </script>\n</sami-code-snippet>\n```\n\nDentro de esos `<script>`, escribe `<\\/script>` para mostrar un cierre de script.\n\nCon `collapsible` va plegado en un `<details>` (por defecto en la galería).",
+      "docsTags": [],
+      "usage": {
+        "html": "Un solo bloque:\n\n```html\n<sami-code-snippet language=\"js\" heading=\"Cambiar de idioma\">\n  <script type=\"text/plain\">import { setLocale } from '@jersson-arrivasplata-rojas/sami';\nsetLocale('pt');</script>\n</sami-code-snippet>\n```\n\nVarias pestañas, plegable:\n\n```html\n<sami-code-snippet heading=\"Instalación\" collapsible>\n  <script type=\"text/plain\" data-label=\"npm\" data-language=\"shell\">npm install @jersson-arrivasplata-rojas/sami</script>\n  <script type=\"text/plain\" data-label=\"HTML\" data-language=\"html\"><sami-button variant=\"primary\">Hola</sami-button></script>\n</sami-code-snippet>\n```\n\nPor JavaScript: `snippet.code = '<sami-badge>Nuevo</sami-badge>'`. Con `format`, el HTML se ordena una etiqueta por línea. Dentro de `<script type=\"text/plain\">` escribe `<\\/script>` para cerrar un script de ejemplo.\n"
+      },
+      "props": [
+        {
+          "name": "code",
+          "type": "string",
+          "mutable": false,
+          "attr": "code",
+          "reflectToAttr": false,
+          "docs": "Código (si no se usan hijos `<script type=\"text/plain\">`).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "collapsible",
+          "reflectToAttr": false,
+          "docs": "Plegable (`<details>`).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "format",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "format",
+          "reflectToAttr": false,
+          "docs": "Ordena el HTML (una etiqueta por línea): útil con HTML generado por código.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título. Por defecto «Cómo usarlo».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "mutable": false,
+          "attr": "language",
+          "reflectToAttr": false,
+          "docs": "Lenguaje de `code`.",
+          "docsTags": [],
+          "default": "'html'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "lineNumbers",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "line-numbers",
+          "reflectToAttr": false,
+          "docs": "Números de línea.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "maxHeight",
+          "type": "string",
+          "mutable": false,
+          "attr": "max-height",
+          "reflectToAttr": false,
+          "docs": "Alto máximo del código antes de desplazarse (CSS).",
+          "docsTags": [],
+          "default": "'360px'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "open",
+          "reflectToAttr": true,
+          "docs": "Abierto, si es plegable.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "getCode",
+          "returns": {
+            "type": "Promise<string>",
+            "docs": ""
+          },
+          "signature": "getCode() => Promise<string>",
+          "parameters": [],
+          "docs": "Código de la pestaña visible.",
+          "docsTags": []
+        },
+        {
+          "name": "refresh",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "refresh() => Promise<void>",
+          "parameters": [],
+          "docs": "Vuelve a leer los `<script type=\"text/plain\">` hijos (si cambian).",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiCopy",
+          "detail": "string",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al copiar; detalle: el código copiado.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-copy-button",
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-code-snippet": [
+          "sami-copy-button",
+          "sami-icon"
+        ],
+        "sami-copy-button": [
+          "sami-button"
+        ],
+        "sami-button": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/molecules/collapse/collapse.tsx",
       "encapsulation": "none",
       "tag": "sami-collapse",
@@ -6853,7 +7568,7 @@
       "filePath": "./src/components/organims/command-palette/command-palette.tsx",
       "encapsulation": "none",
       "tag": "sami-command-palette",
-      "docs": "Paleta de comandos / buscador global (⌘K o Ctrl K, o el buscador de <sami-topbar>).\r\nPatrón combobox + listbox: ↑↓ mueven, Enter abre, Esc limpia y luego cierra.",
+      "docs": "Paleta de comandos / buscador global (⌘K o Ctrl K, o el buscador de <sami-topbar>).\nPatrón combobox + listbox: ↑↓ mueven, Enter abre, Esc limpia y luego cierra.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -8094,6 +8809,7 @@
       "slots": [],
       "parts": [],
       "dependents": [
+        "sami-code-snippet",
         "sami-coupon"
       ],
       "dependencies": [
@@ -8105,6 +8821,9 @@
         ],
         "sami-button": [
           "sami-icon"
+        ],
+        "sami-code-snippet": [
+          "sami-copy-button"
         ],
         "sami-coupon": [
           "sami-copy-button"
@@ -11019,7 +11738,7 @@
         },
         {
           "name": "value",
-          "type": "string | { id?: string; title?: string; start?: string; end?: string; tone?: \"info\" | \"success\" | \"warning\" | \"neutral\" | \"accent\" | \"danger\"; description?: string; location?: string; joinUrl?: string; organizer?: string; attendees?: string[]; showAs?: \"free\" | \"busy\" | \"tentative\" | \"oof\" | \"elsewhere\"; recurring?: boolean; cancelled?: boolean; private?: boolean; category?: string; locked?: boolean; recurrence?: Recurrence; recurrenceEnd?: string; seriesId?: string; online?: boolean; timeZone?: string; reminder?: number; body?: string; }",
+          "type": "string | { id?: string; title?: string; start?: string; end?: string; tone?: \"info\" | \"success\" | \"warning\" | \"danger\" | \"neutral\" | \"accent\"; description?: string; location?: string; joinUrl?: string; organizer?: string; attendees?: string[]; showAs?: \"free\" | \"busy\" | \"tentative\" | \"oof\" | \"elsewhere\"; recurring?: boolean; cancelled?: boolean; private?: boolean; category?: string; locked?: boolean; recurrence?: Recurrence; recurrenceEnd?: string; seriesId?: string; online?: boolean; timeZone?: string; reminder?: number; body?: string; }",
           "mutable": false,
           "attr": "value",
           "reflectToAttr": false,
@@ -11041,15 +11760,15 @@
               "type": "string"
             },
             {
+              "value": "danger",
+              "type": "string"
+            },
+            {
               "value": "neutral",
               "type": "string"
             },
             {
-              "value": "accent",
-              "type": "string"
-            },
-            {
-              "value": "danger\"; description?: string; location?: string; joinUrl?: string; organizer?: string; attendees?: string[]; showAs?: \"free",
+              "value": "accent\"; description?: string; location?: string; joinUrl?: string; organizer?: string; attendees?: string[]; showAs?: \"free",
               "type": "string"
             },
             {
@@ -11533,7 +12252,7 @@
       "filePath": "./src/components/molecules/fab/fab.tsx",
       "encapsulation": "none",
       "tag": "sami-fab",
-      "docs": "Botón flotante en una esquina: contacto directo (WhatsApp, llamada), menú\r\nde acciones que se despliega hacia arriba, o «Volver arriba»\r\n(`kind=\"top\"`, aparece tras desplazar la página). Esc cierra el menú y\r\ndevuelve el foco. Respeta la barra inferior de móvil y las zonas seguras.",
+      "docs": "Botón flotante en una esquina: contacto directo (WhatsApp, llamada), menú\nde acciones que se despliega hacia arriba, o «Volver arriba»\n(`kind=\"top\"`, aparece tras desplazar la página). Esc cierra el menú y\ndevuelve el foco. Respeta la barra inferior de móvil y las zonas seguras.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -13703,6 +14422,7 @@
         "sami-alert",
         "sami-alert-dialog",
         "sami-amenities",
+        "sami-app-sidebar",
         "sami-auth-layout",
         "sami-badge",
         "sami-banner",
@@ -13718,6 +14438,7 @@
         "sami-chip-group",
         "sami-chips-input",
         "sami-close-button",
+        "sami-code-snippet",
         "sami-collapse",
         "sami-color-picker",
         "sami-combobox",
@@ -13744,6 +14465,7 @@
         "sami-image-zoom",
         "sami-itinerary",
         "sami-kanban",
+        "sami-language-switcher",
         "sami-lightbox",
         "sami-list-group",
         "sami-listing-card",
@@ -13816,6 +14538,9 @@
         "sami-amenities": [
           "sami-icon"
         ],
+        "sami-app-sidebar": [
+          "sami-icon"
+        ],
         "sami-auth-layout": [
           "sami-icon"
         ],
@@ -13859,6 +14584,9 @@
           "sami-icon"
         ],
         "sami-close-button": [
+          "sami-icon"
+        ],
+        "sami-code-snippet": [
           "sami-icon"
         ],
         "sami-collapse": [
@@ -13937,6 +14665,9 @@
           "sami-icon"
         ],
         "sami-kanban": [
+          "sami-icon"
+        ],
+        "sami-language-switcher": [
           "sami-icon"
         ],
         "sami-lightbox": [
@@ -15788,6 +16519,153 @@
         ],
         "sami-topbar": [
           "sami-kbd"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/molecules/language-switcher/language-switcher.tsx",
+      "encapsulation": "none",
+      "tag": "sami-language-switcher",
+      "docs": "Selector de idioma (español, inglés, portugués). Cambia `<html lang>` y vuelve\na pintar los componentes de SAMI al momento; con `storage-key` recuerda la\nelección. Si la página tiene sus propios textos, escucha `samiChange` (o usa\n`reload`) para traducirlos.\n\n```html\n<sami-language-switcher storage-key=\"sami-lang\"></sami-language-switcher>\n```",
+      "docsTags": [],
+      "usage": {
+        "html": "```html\n<sami-language-switcher storage-key=\"mi-app-lang\"></sami-language-switcher>\n\n<script>\n  document.querySelector('sami-language-switcher').addEventListener('samiChange', e => {\n    console.log('idioma', e.detail.value); // es | en | pt\n  });\n</script>\n```\n\nSolo dos idiomas: `languages=\"es,en\"`. Con `apply=\"false\"` solo emite el evento (útil si tu framework gestiona el idioma).\n"
+      },
+      "props": [
+        {
+          "name": "apply",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "apply",
+          "reflectToAttr": false,
+          "docs": "Aplica el idioma a la página (`<html lang>` + repintado). Desactívalo para solo emitir el evento.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "languages",
+          "type": "string | string[]",
+          "mutable": false,
+          "attr": "languages",
+          "reflectToAttr": false,
+          "docs": "Idiomas ofrecidos (códigos separados por comas o array).",
+          "docsTags": [],
+          "default": "LOCALES",
+          "values": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string[]"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "reload",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "reload",
+          "reflectToAttr": false,
+          "docs": "Recarga la página tras cambiar (para páginas con textos propios).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "showName",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "show-name",
+          "reflectToAttr": false,
+          "docs": "Muestra el nombre del idioma además del código.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "storageKey",
+          "type": "string",
+          "mutable": false,
+          "attr": "storage-key",
+          "reflectToAttr": false,
+          "docs": "Guarda la elección en `localStorage` y la aplica al cargar.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "mutable": true,
+          "attr": "value",
+          "reflectToAttr": true,
+          "docs": "Idioma actual. Por defecto, el de `<html lang>`.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "samiChange",
+          "detail": "{ value: string; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al elegir un idioma.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-popover",
+        "sami-icon",
+        "sami-menu-item"
+      ],
+      "dependencyGraph": {
+        "sami-language-switcher": [
+          "sami-popover",
+          "sami-icon",
+          "sami-menu-item"
+        ],
+        "sami-menu-item": [
+          "sami-icon"
         ]
       }
     },
@@ -18335,7 +19213,7 @@
       "filePath": "./src/components/molecules/menu-item/menu-item.tsx",
       "encapsulation": "none",
       "tag": "sami-menu-item",
-      "docs": "Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.\r\nVariante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y slot \"start\".\r\nCon `type=\"checkbox\"` o `type=\"radio\"` es una opción marcable (menuitemcheckbox / menuitemradio):\r\nlas casillas no cierran el menú; las opciones radio se excluyen entre hermanas del mismo `group`.",
+      "docs": "Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.\nVariante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y slot \"start\".\nCon `type=\"checkbox\"` o `type=\"radio\"` es una opción marcable (menuitemcheckbox / menuitemradio):\nlas casillas no cierran el menú; las opciones radio se excluyen entre hermanas del mismo `group`.",
       "docsTags": [
         {
           "name": "slot",
@@ -18597,7 +19475,7 @@
       "events": [
         {
           "event": "samiSelect",
-          "detail": "{ value?: string; checked?: boolean; type?: \"item\" | \"radio\" | \"checkbox\"; }",
+          "detail": "{ value?: string; checked?: boolean; type?: \"item\" | \"checkbox\" | \"radio\"; }",
           "bubbles": true,
           "cancelable": true,
           "composed": true,
@@ -18619,8 +19497,10 @@
       ],
       "parts": [],
       "dependents": [
+        "sami-app-sidebar",
         "sami-export-button",
         "sami-itinerary",
+        "sami-language-switcher",
         "sami-nav",
         "sami-nav-overflow",
         "sami-navbar",
@@ -18634,10 +19514,16 @@
         "sami-menu-item": [
           "sami-icon"
         ],
+        "sami-app-sidebar": [
+          "sami-menu-item"
+        ],
         "sami-export-button": [
           "sami-menu-item"
         ],
         "sami-itinerary": [
+          "sami-menu-item"
+        ],
+        "sami-language-switcher": [
           "sami-menu-item"
         ],
         "sami-nav": [
@@ -18962,7 +19848,7 @@
       "filePath": "./src/components/organims/nav/nav.tsx",
       "encapsulation": "none",
       "tag": "sami-nav",
-      "docs": "Navegación lateral agrupada: secciones, ítems con icono y contador,\r\nsubgrupos plegables (aria-expanded) y filtro \"Ir a una página\".\r\nEl grupo que contiene el ítem activo se abre solo; aria-current=\"page\" en el activo.\r\nPensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*);\r\n`variant=\"light\"` la adapta a una barra lateral clara sobre la superficie.\r\n`collapsed` la reduce a iconos: cada ítem muestra su nombre en un tooltip y los\r\nsubgrupos se abren en un menú lateral (sami-popover placement=\"right-start\").",
+      "docs": "Navegación lateral agrupada: secciones, ítems con icono y contador,\nsubgrupos plegables (aria-expanded) y filtro \"Ir a una página\".\nEl grupo que contiene el ítem activo se abre solo; aria-current=\"page\" en el activo.\nPensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*);\n`variant=\"light\"` la adapta a una barra lateral clara sobre la superficie.\n`collapsed` la reduce a iconos: cada ítem muestra su nombre en un tooltip y los\nsubgrupos se abren en un menú lateral (sami-popover placement=\"right-start\").",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -19098,7 +19984,7 @@
       "filePath": "./src/components/molecules/nav-overflow/nav-overflow.tsx",
       "encapsulation": "none",
       "tag": "sami-nav-overflow",
-      "docs": "Navegación horizontal «Prioridad+»: muestra los enlaces que caben y mueve\r\nel resto a un menú «Más». Recalcula al cambiar el ancho. El elemento actual\r\n(`value`) y los marcados con `keep` siempre quedan a la vista.",
+      "docs": "Navegación horizontal «Prioridad+»: muestra los enlaces que caben y mueve\nel resto a un menú «Más». Recalcula al cambiar el ancho. El elemento actual\n(`value`) y los marcados con `keep` siempre quedan a la vista.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -20544,7 +21430,7 @@
       "filePath": "./src/components/atoms/fields/password-field/password-field.tsx",
       "encapsulation": "none",
       "tag": "sami-password-field",
-      "docs": "Contraseña con botón mostrar/ocultar, medidor de fuerza y lista de\r\nrequisitos que se van marcando al escribir. El medidor es orientativo:\r\nvalida siempre en el servidor.",
+      "docs": "Contraseña con botón mostrar/ocultar, medidor de fuerza y lista de\nrequisitos que se van marcando al escribir. El medidor es orientativo:\nvalida siempre en el servidor.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -20654,6 +21540,23 @@
           "required": false
         },
         {
+          "name": "maxLength",
+          "type": "number",
+          "mutable": false,
+          "attr": "max-length",
+          "reflectToAttr": false,
+          "docs": "Longitud máxima admitida (evita cargas enormes hacia el servidor).",
+          "docsTags": [],
+          "default": "128",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
           "name": "minLength",
           "type": "number",
           "mutable": false,
@@ -20725,7 +21628,7 @@
           "mutable": false,
           "attr": "rules",
           "reflectToAttr": false,
-          "docs": "Requisitos propios: `[{ id, label, pattern?, min? }]` (array o JSON). Por defecto:\r\nlongitud mínima, mayúsculas y minúsculas, un número. `[]` los oculta.",
+          "docs": "Requisitos propios: `[{ id, label, pattern?, min? }]` (array o JSON). Por defecto:\nlongitud mínima, mayúsculas y minúsculas, un número. `[]` los oculta.",
           "docsTags": [],
           "values": [
             {
@@ -21321,9 +22224,11 @@
       ],
       "parts": [],
       "dependents": [
+        "sami-app-sidebar",
         "sami-data-table",
         "sami-export-button",
         "sami-itinerary",
+        "sami-language-switcher",
         "sami-nav",
         "sami-nav-overflow",
         "sami-navbar",
@@ -21333,6 +22238,9 @@
       ],
       "dependencies": [],
       "dependencyGraph": {
+        "sami-app-sidebar": [
+          "sami-popover"
+        ],
         "sami-data-table": [
           "sami-popover"
         ],
@@ -21340,6 +22248,9 @@
           "sami-popover"
         ],
         "sami-itinerary": [
+          "sami-popover"
+        ],
+        "sami-language-switcher": [
           "sami-popover"
         ],
         "sami-nav": [
@@ -28114,7 +29025,7 @@
       "filePath": "./src/components/organims/store-card/store-card.tsx",
       "encapsulation": "none",
       "tag": "sami-store-card",
-      "docs": "Tarjeta de restaurante o tienda para apps de pedidos: portada, logo,\r\nnombre, tipo de cocina, valoración, tiempo de entrega, costo de envío\r\n(o «Envío gratis»), pedido mínimo, distancia y promoción. `status`\r\nmarca el local cerrado («Abre a las 18:00»), en pausa u ocupado.",
+      "docs": "Tarjeta de restaurante o tienda para apps de pedidos: portada, logo,\nnombre, tipo de cocina, valoración, tiempo de entrega, costo de envío\n(o «Envío gratis»), pedido mínimo, distancia y promoción. `status`\nmarca el local cerrado («Abre a las 18:00»), en pausa u ocupado.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -29126,7 +30037,7 @@
       "filePath": "./src/components/atoms/fields/text-field/text-field.tsx",
       "encapsulation": "none",
       "tag": "sami-text-field",
-      "docs": "Campo de texto con etiqueta, ayuda y error asociados (aria-describedby).\r\nEl error nombra el problema y cómo resolverlo; aparece junto al campo.",
+      "docs": "Campo de texto con etiqueta, ayuda y error asociados (aria-describedby).\nEl error nombra el problema y cómo resolverlo; aparece junto al campo.",
       "docsTags": [
         {
           "name": "slot",
@@ -29163,6 +30074,22 @@
           "values": [
             {
               "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "checkSpelling",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "check-spelling",
+          "reflectToAttr": false,
+          "docs": "Corrector ortográfico. Si se omite, se apaga en email, url, tel y password.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "boolean"
             }
           ],
           "optional": true,
@@ -29268,6 +30195,22 @@
           "required": false
         },
         {
+          "name": "inputmode",
+          "type": "string",
+          "mutable": false,
+          "attr": "inputmode",
+          "reflectToAttr": false,
+          "docs": "Teclado virtual. Si se omite, se deduce del `type`: email → email, tel → tel,\nurl → url, number → decimal, search → search.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
           "name": "label",
           "type": "string",
           "mutable": false,
@@ -29300,6 +30243,22 @@
           "required": false
         },
         {
+          "name": "maxlength",
+          "type": "number",
+          "mutable": false,
+          "attr": "maxlength",
+          "reflectToAttr": false,
+          "docs": "Longitud máxima (el navegador no deja escribir más). Por defecto 524 288, el límite nativo.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
           "name": "min",
           "type": "string",
           "mutable": false,
@@ -29316,12 +30275,44 @@
           "required": false
         },
         {
+          "name": "minlength",
+          "type": "number",
+          "mutable": false,
+          "attr": "minlength",
+          "reflectToAttr": false,
+          "docs": "Longitud mínima (validación nativa del formulario).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
           "name": "name",
           "type": "string",
           "mutable": false,
           "attr": "name",
           "reflectToAttr": false,
           "docs": "name del input (formularios).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "mutable": false,
+          "attr": "pattern",
+          "reflectToAttr": false,
+          "docs": "Patrón de validación nativo (expresión regular, sin `/`).",
           "docsTags": [],
           "values": [
             {
@@ -32386,7 +33377,7 @@
       "filePath": "./src/components/molecules/usage-card/usage-card.tsx",
       "encapsulation": "none",
       "tag": "sami-usage-card",
-      "docs": "Bloque de consumo de un plan o una cuota: créditos, almacenamiento, usuarios.\nTítulo, segunda línea, barra de progreso y un enlace para ampliar. Pensado\npara el pie de la barra lateral (toma sus colores) y también para paneles.",
+      "docs": "Bloque de consumo de un plan o una cuota: créditos, almacenamiento, usuarios.\nTítulo, segunda línea, barra de progreso y un enlace para ampliar. Pensado\npara el pie de la barra lateral (toma sus colores) y también para paneles.\n`compact` lo reduce a un anillo con el porcentaje (barra lateral contraída):\nel nombre y la cifra quedan en el texto accesible y en el tooltip.",
       "docsTags": [
         {
           "name": "slot",
@@ -32395,6 +33386,23 @@
       ],
       "usage": {},
       "props": [
+        {
+          "name": "compact",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "compact",
+          "reflectToAttr": true,
+          "docs": "Versión mínima: anillo con el porcentaje (p. ej. en la barra lateral contraída).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
         {
           "name": "description",
           "type": "string",

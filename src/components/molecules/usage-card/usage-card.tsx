@@ -1,6 +1,7 @@
 import { Component, h, Host, Prop } from '@stencil/core';
 import { uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { safeUrl } from '../../../utils/sanitize';
 
 /**
  * Bloque de consumo de un plan o una cuota: créditos, almacenamiento, usuarios.
@@ -74,7 +75,7 @@ export class UsageCard {
     return (
       <Host>
         {this.href ? (
-          <a class="sami-usage sami-usage--compact" href={this.href} title={name} aria-label={`${name}. ${this.linkLabel || t('usageUpgrade')}`}>
+          <a class="sami-usage sami-usage--compact" href={safeUrl(this.href)} title={name} aria-label={`${name}. ${this.linkLabel || t('usageUpgrade')}`}>
             {ring}
           </a>
         ) : (
@@ -100,7 +101,7 @@ export class UsageCard {
           <sami-progress class="sami-usage__bar" value={this.value} max={this.max} tone={this.tone} label={this.label || t('usageUsed')} valueText={this.valueText}></sami-progress>
           <slot></slot>
           {this.href ? (
-            <a class="sami-usage__link" href={this.href}>
+            <a class="sami-usage__link" href={safeUrl(this.href)}>
               {this.linkLabel || t('usageUpgrade')}
             </a>
           ) : null}

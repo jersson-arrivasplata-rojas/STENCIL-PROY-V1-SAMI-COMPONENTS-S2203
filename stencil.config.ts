@@ -101,7 +101,15 @@ export const config: Config = {
     {
       type: 'www',
       // Demo del dashboard (src/demo) servida en /demo
-      copy: [{ src: 'demo', dest: 'demo' }],
+      copy: [
+        { src: 'demo', dest: 'demo' },
+        // SEO y PWA en la raíz del sitio (sitemap.xml: `npm run seo -- --site https://…` tras el build)
+        { src: 'robots.txt', dest: 'robots.txt' },
+        { src: 'manifest.webmanifest', dest: 'manifest.webmanifest' },
+        { src: 'llms.txt', dest: 'llms.txt' },
+        // Guías (enlazadas desde llms.txt y el readme)
+        { src: '../docs', dest: 'docs' },
+      ],
       baseUrl: 'http://localhost:8016/',
       prerenderConfig: './prerender.config.ts',
       serviceWorker: null, // disable service workers

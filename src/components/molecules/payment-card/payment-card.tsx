@@ -1,4 +1,5 @@
 import { Component, h, Host, Prop } from '@stencil/core';
+import { t } from '../../../utils/i18n';
 
 export type PaymentCardBrand = 'visa' | 'mastercard' | 'amex' | 'other';
 const BRANDS: Record<PaymentCardBrand, string> = { visa: 'Visa', mastercard: 'Mastercard', amex: 'American Express', other: '' };
@@ -53,10 +54,10 @@ export class PaymentCard {
 
   private name() {
     if (this.label) return this.label;
-    const parts = [`${BRANDS[this.brand] || 'Tarjeta'} terminada en ${this.last4 || '····'}`];
-    if (this.holder) parts.push(`titular ${this.holder}`);
-    if (this.expiry) parts.push(`vence ${this.expiry}`);
-    if (this.frozen) parts.push('congelada');
+    const parts = [t('payCardEnding', { brand: BRANDS[this.brand] || t('payCardGeneric'), last4: this.last4 || '····' })];
+    if (this.holder) parts.push(t('payCardHolderOf', { name: this.holder }));
+    if (this.expiry) parts.push(t('payCardExpiresOn', { date: this.expiry }));
+    if (this.frozen) parts.push(t('payCardFrozen'));
     return parts.join(', ');
   }
 
@@ -86,11 +87,11 @@ export class PaymentCard {
               <p class="sami-pcard__num">{this.digits()}</p>
               <div class="sami-pcard__bottom">
                 <span class="sami-pcard__field sami-pcard__field--grow">
-                  <small>Titular</small>
+                  <small>{t('payCardHolder')}</small>
                   {this.holder}
                 </span>
                 <span class="sami-pcard__field">
-                  <small>Vence</small>
+                  <small>{t('payCardExpires')}</small>
                   {this.expiry}
                 </span>
                 <span class="sami-pcard__brand">{SHORT[this.brand]}</span>

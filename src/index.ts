@@ -36,8 +36,11 @@ export type { NavOverflowItem } from './components/molecules/nav-overflow/nav-ov
 export type { ScrollspyItem } from './components/molecules/scrollspy/scrollspy';
 export type { NavbarLink } from './components/organims/navbar/navbar';
 export type { MapMarker } from './components/organims/map/map';
-export { sanitizeHtml } from './utils/sanitize';
+export { sanitizeHtml, safeUrl, relFor } from './utils/sanitize';
+/* Idiomas: es, en y pt de serie; registerDictionary() añade otros */
+export { t, getLocale, setLocale, registerDictionary, availableLocales, LOCALES, LOCALE_NAMES } from './utils/i18n';
 export { parseTime } from './utils/time';
+export { amountInWords, numberToWords } from './utils/words';
 
 /* Conversión de archivos (la usa sami-file-converter; también sirve sin el componente) */
 export { convertFile, detectKind, targetsFor, registerConverter, registerPdfEngine, hasPdfEngine, imagesToPdf, mergeImagesToPdf, ConvertError } from './utils/convert';

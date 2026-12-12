@@ -1,5 +1,6 @@
 import { Component, Event, EventEmitter, h, Host, Method, Prop, State } from '@stencil/core';
 import { t } from '../../../utils/i18n';
+import { safeUrl } from '../../../utils/sanitize';
 
 type BannerTone = 'info' | 'success' | 'warning' | 'danger' | 'neutral' | 'accent';
 
@@ -124,7 +125,7 @@ export class Banner {
               <slot name="actions"></slot>
               {this.actionLabel ? (
                 this.actionHref ? (
-                  <a class="sami-banner__action" href={this.actionHref}>
+                  <a class="sami-banner__action" href={safeUrl(this.actionHref)}>
                     {this.actionLabel}
                     <sami-icon name="arrow-right" size={14}></sami-icon>
                   </a>

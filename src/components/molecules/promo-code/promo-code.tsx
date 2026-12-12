@@ -161,6 +161,8 @@ export class PromoCode {
                 class="sami-field__input sami-field__input--icon sami-promo__input"
                 type="text"
                 autocomplete="off"
+                autoCapitalize="characters"
+                maxLength={64}
                 spellcheck={false}
                 placeholder={this.placeholder || t('promoPlaceholder')}
                 value={this.draft}

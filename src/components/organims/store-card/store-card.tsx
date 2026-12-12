@@ -1,6 +1,7 @@
 import { Component, Event, EventEmitter, h, Host, Prop } from '@stencil/core';
 import { initials, moneyFormat } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
+import { safeUrl } from '../../../utils/sanitize';
 
 /**
  * Tarjeta de restaurante o tienda para apps de pedidos: portada, logo,
@@ -140,7 +141,7 @@ export class StoreCard {
               <div class="sami-scard__row">
                 <h3 class="sami-scard__title">
                   {this.href ? (
-                    <a class="sami-scard__link" href={this.href}>
+                    <a class="sami-scard__link" href={safeUrl(this.href)}>
                       {this.heading}
                     </a>
                   ) : (

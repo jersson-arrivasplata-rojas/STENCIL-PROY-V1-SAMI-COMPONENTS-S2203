@@ -361,3 +361,21 @@ html.sami-dragging * {
 [data-drop="after"]::after {
   bottom: -5px;
 }
+
+/* Contenido para navegadores sin JavaScript (Lynx, w3m, buscadores que no lo ejecutan) */
+.sami-noscript {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  font-family: var(--sami-font, system-ui, sans-serif);
+  line-height: 1.6;
+  color: var(--sami-ink, #111);
+
+  h1 {
+    font-size: 1.6rem;
+    line-height: 1.25;
+  }
+  a {
+    color: var(--sami-accent-text, #1d4ed8);
+  }
+}

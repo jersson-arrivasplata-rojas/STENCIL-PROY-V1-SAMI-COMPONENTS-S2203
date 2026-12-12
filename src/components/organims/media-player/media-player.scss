@@ -126,6 +126,7 @@ sami-media-player {
   height: 64px;
   overflow: hidden;
   border-radius: var(--sami-radius-md);
+  background: linear-gradient(135deg, var(--sami-accent), #7c3aed);
   background: linear-gradient(135deg, var(--sami-accent), color-mix(in oklab, var(--sami-accent) 45%, #7c3aed));
   color: #fff;
   img {
@@ -244,6 +245,7 @@ sami-media-player {
     border: 0;
     border-radius: 50%;
     background: var(--sami-player-fill);
+    box-shadow: 0 0 0 3px var(--sami-player-fill);
     box-shadow: 0 0 0 3px color-mix(in oklab, var(--sami-player-fill) 25%, transparent);
   }
   &::-moz-range-thumb {
@@ -348,6 +350,7 @@ sami-media-player {
   background: var(--sami-player-fill);
   color: var(--sami-accent-ink, #fff);
   &:hover {
+    background: var(--sami-player-fill);
     background: color-mix(in oklab, var(--sami-player-fill) 85%, #000);
   }
 }

@@ -4,6 +4,8 @@
 */
 import { renderPage, EXTRA_TITLES } from './pages.js';
 import { NAV, ACTIVE_ALIAS } from './suite/registry.js';
+import { autoTranslate, tr, translateDom } from './i18n.js';
+import { applySeo } from './seo.js';
 
 const $ = sel => document.querySelector(sel);
 const LOCALE = document.documentElement.lang || 'es';
@@ -146,12 +148,12 @@ function summary(d) {
   const last = d.ms[d.ms.length - 1];
   const parts = [
     `${monthLong(first)} – ${monthLong(last)}`,
-    state.plan ? `plan ${label(PLAN_OPTS, state.plan)}` : 'todos los planes',
-    state.region ? label(REGION_OPTS, state.region) : 'todas las regiones',
-    state.segment ? label(SEGMENT_OPTS, state.segment) : 'todos los segmentos',
-    state.compare === 'none' ? 'sin comparación' : `comparado con ${state.compare === 'year' ? 'el mismo periodo del año pasado' : 'el periodo anterior'}`,
+    state.plan ? `${tr('plan')} ${label(PLAN_OPTS, state.plan)}` : tr('todos los planes'),
+    state.region ? tr(label(REGION_OPTS, state.region)) : tr('todas las regiones'),
+    state.segment ? tr(label(SEGMENT_OPTS, state.segment)) : tr('todos los segmentos'),
+    tr(state.compare === 'none' ? 'sin comparación' : state.compare === 'year' ? 'comparado con el mismo periodo del año pasado' : 'comparado con el periodo anterior'),
   ];
-  return `Mostrando ${parts.join(' · ')}.`;
+  return `${tr('Mostrando')} ${parts.join(' · ')}.`;
 }
 
 /* --------------------------------------------------------------- render */
@@ -220,12 +222,12 @@ function renderStats(d) {
 }
 
 function periodLabel() {
-  return state.compare === 'year' ? 'vs. año anterior' : 'vs. periodo anterior';
+  return tr(state.compare === 'year' ? 'vs. año anterior' : 'vs. periodo anterior');
 }
 
 function renderCharts(d) {
   const mrrSeries = [{ name: 'MRR', values: d.mrr, slot: 1 }];
-  if (d.prev) mrrSeries.push({ name: state.compare === 'year' ? 'Año anterior' : 'Periodo anterior', values: d.prev, comparison: true });
+  if (d.prev) mrrSeries.push({ name: tr(state.compare === 'year' ? 'Año anterior' : 'Periodo anterior'), values: d.prev, comparison: true });
   Object.assign($('#chart-mrr'), {
     data: { labels: d.labels, series: mrrSeries },
     target: Math.round(sumLast(d.mrr) * 1.06 / 1000) * 1000,
@@ -761,10 +763,12 @@ function resolve(hash) {
 function navWithActive(href) {
   return NAV.map(g => ({
     ...g,
+    heading: tr(g.heading),
     items: g.items.map(it => ({
       ...it,
+      label: tr(it.label),
       active: it.href === href,
-      children: it.children && it.children.map(c => ({ ...c, active: c.href === href })),
+      children: it.children && it.children.map(c => ({ ...c, label: tr(c.label), active: c.href === href })),
     })),
   }));
 }
@@ -774,14 +778,18 @@ function route(moveFocus) {
   const { found, param } = resolve(hash);
   const href = found.item.href;
   const isReports = href === DEFAULT_ROUTE;
-  const title = found.parent && found.parent.label !== 'Análisis' ? `${found.parent.label} · ${found.item.label}` : found.item.label;
+  const title = found.parent && found.parent.label !== 'Análisis' ? `${tr(found.parent.label)} · ${tr(found.item.label)}` : tr(found.item.label);
 
   $('#nav').data = navWithActive(ACTIVE_ALIAS[href] || href);
   document.querySelectorAll('[data-view]').forEach(el => {
     el.hidden = (el.getAttribute('data-view') === 'informes') !== isReports;
   });
-  if (!isReports) renderPage(href, $('#page-root'), param);
+  if (!isReports) {
+    renderPage(href, $('#page-root'), param);
+    translateDom($('#page-root'));
+  }
   document.title = `${title} · SAMI`;
+  applySeo({ title, href: hash, description: isReports ? null : pageDescription() });
   const shell = document.querySelector('sami-app-shell');
   if (shell && shell.toggleSidebar) shell.toggleSidebar(false);
   window.scrollTo(0, 0);
@@ -801,22 +809,32 @@ function route(moveFocus) {
   }
 }
 
-function setupCommand() {
+/** Descripción de la página para buscadores: la de su cabecera. */
+function pageDescription() {
+  const header = $('#page-root sami-page-header');
+  return header ? header.getAttribute('description') : null;
+}
+
+function commandItems() {
   const pages = [];
   NAV.forEach(g =>
     g.items.forEach(it => {
-      if (it.children) it.children.forEach(c => pages.push({ label: `${it.label} › ${c.label}`, group: 'Páginas', icon: it.icon, href: c.href }));
-      else pages.push({ label: it.label, group: 'Páginas', icon: it.icon, href: it.href });
+      if (it.children) it.children.forEach(c => pages.push({ label: `${tr(it.label)} › ${tr(c.label)}`, group: tr('Páginas'), icon: it.icon, href: c.href }));
+      else pages.push({ label: tr(it.label), group: tr('Páginas'), icon: it.icon, href: it.href });
     }),
   );
-  Object.keys(EXTRA_TITLES).forEach(href => pages.push({ label: EXTRA_TITLES[href], group: 'Páginas', icon: 'file-text', href }));
-  $('#cmd').items = [
-    { id: 'new', label: 'Crear un informe', group: 'Acciones', icon: 'plus', keywords: 'nuevo informe report' },
-    { id: 'theme', label: 'Cambiar tema claro / oscuro', group: 'Acciones', icon: 'moon', keywords: 'dark light modo' },
-    { id: 'export', label: 'Exportar cifras fijadas', group: 'Acciones', icon: 'download' },
-    ...reports.map(r => ({ id: 'rep:' + r.id, label: r.heading, group: 'Informes', icon: 'file-text', keywords: r.description })),
+  Object.keys(EXTRA_TITLES).forEach(href => pages.push({ label: tr(EXTRA_TITLES[href]), group: tr('Páginas'), icon: 'file-text', href }));
+  return [
+    { id: 'new', label: tr('Crear un informe'), group: tr('Acciones'), icon: 'plus', keywords: 'nuevo informe report' },
+    { id: 'theme', label: tr('Cambiar tema claro / oscuro'), group: tr('Acciones'), icon: 'moon', keywords: 'dark light modo' },
+    { id: 'export', label: tr('Exportar cifras fijadas'), group: tr('Acciones'), icon: 'download' },
+    ...reports.map(r => ({ id: 'rep:' + r.id, label: r.heading, group: tr('Informes'), icon: 'file-text', keywords: r.description })),
     ...pages,
   ];
+}
+
+function setupCommand() {
+  $('#cmd').items = commandItems();
   $('#cmd').addEventListener('samiSelect', ev => {
     const it = ev.detail;
     if (it.id === 'new') openNewReport();
@@ -834,48 +852,64 @@ async function init() {
   const tags = ['sami-app-shell', 'sami-page-header', 'sami-empty-state', 'sami-segmented', 'sami-select', 'sami-chart', 'sami-stat', 'sami-report-card', 'sami-nav', 'sami-data-table', 'sami-modal', 'sami-command-palette', 'sami-toaster', 'sami-chips-input', 'sami-text-field', 'sami-date-picker'];
   await Promise.all(tags.map(t => customElements.whenDefined(t)));
 
+  autoTranslate(document.body);
   route(false);
+  // Idioma (es / en / pt): los componentes se traducen solos; aquí, el armazón de la demo
+  $('#lang').addEventListener('samiChange', () => {
+    translateDom(document.body);
+    route(false);
+    $('#cmd').items = commandItems();
+  });
   window.addEventListener('hashchange', () => {
     if (location.hash === '' || location.hash.indexOf('#/') === 0) route(true);
   });
-  $('#range').options = RANGE_OPTS;
-  $('#compare').options = COMPARE_OPTS;
-  $('#f-plan').options = PLAN_OPTS;
-  $('#f-region').options = REGION_OPTS;
-  $('#f-segment').options = SEGMENT_OPTS;
-  $('#report-filter').options = [
-    { value: 'all', label: 'Todos' },
-    { value: 'starred', label: 'Destacados' },
-    { value: 'scheduled', label: 'Programados' },
-  ];
-  $('#report-sort').options = [
-    { value: 'recent', label: 'Más recientes' },
-    { value: 'opened', label: 'Más abiertos' },
-    { value: 'name', label: 'Nombre, A–Z' },
-  ];
-  $('#report-view').options = [
-    { value: 'card', label: 'Tarjetas', title: 'Vista de tarjetas', icon: 'layout-grid' },
-    { value: 'list', label: 'Lista', title: 'Vista de lista', icon: 'list' },
-  ];
-  $('#nr-metric').options = METRIC_OPTS;
-  $('#nr-split').options = SPLIT_OPTS;
-  $('#nr-chart').options = CHART_OPTS;
-  $('#nr-range').options = RANGE_REPORT_OPTS;
-  $('#sc-freq').options = [
-    { value: 'daily', label: 'Diario' },
-    { value: 'weekly', label: 'Semanal' },
-    { value: 'monthly', label: 'Mensual' },
-  ];
-  $('#sc-time').options = TIME_OPTS;
-  $('#sc-format').options = [
-    { value: 'pdf', label: 'PDF' },
-    { value: 'csv', label: 'CSV' },
-    { value: 'link', label: 'Solo enlace' },
-  ];
-  $('#sh-perm').options = [
-    { value: 'view', label: 'Pueden ver y exportar' },
-    { value: 'edit', label: 'Pueden editar y programar' },
-  ];
+  // Opciones de filtros y formularios: se asignan por JavaScript, así que se traducen
+  // aquí (al iniciar y al cambiar de idioma)
+  const opt = (sel, list) => {
+    $(sel).options = list.map(o => Object.assign({}, o, { label: tr(o.label), title: o.title ? tr(o.title) : o.title }));
+  };
+  const applyOptions = () => {
+    opt('#range', RANGE_OPTS);
+    opt('#compare', COMPARE_OPTS);
+    opt('#f-plan', PLAN_OPTS);
+    opt('#f-region', REGION_OPTS);
+    opt('#f-segment', SEGMENT_OPTS);
+    opt('#report-filter', [
+      { value: 'all', label: 'Todos' },
+      { value: 'starred', label: 'Destacados' },
+      { value: 'scheduled', label: 'Programados' },
+    ]);
+    opt('#report-sort', [
+      { value: 'recent', label: 'Más recientes' },
+      { value: 'opened', label: 'Más abiertos' },
+      { value: 'name', label: 'Nombre, A–Z' },
+    ]);
+    opt('#report-view', [
+      { value: 'card', label: 'Tarjetas', title: 'Vista de tarjetas', icon: 'layout-grid' },
+      { value: 'list', label: 'Lista', title: 'Vista de lista', icon: 'list' },
+    ]);
+    opt('#nr-metric', METRIC_OPTS);
+    opt('#nr-split', SPLIT_OPTS);
+    opt('#nr-chart', CHART_OPTS);
+    opt('#nr-range', RANGE_REPORT_OPTS);
+    opt('#sc-freq', [
+      { value: 'daily', label: 'Diario' },
+      { value: 'weekly', label: 'Semanal' },
+      { value: 'monthly', label: 'Mensual' },
+    ]);
+    opt('#sc-time', TIME_OPTS);
+    opt('#sc-format', [
+      { value: 'pdf', label: 'PDF' },
+      { value: 'csv', label: 'CSV' },
+      { value: 'link', label: 'Solo enlace' },
+    ]);
+    opt('#sh-perm', [
+      { value: 'view', label: 'Pueden ver y exportar' },
+      { value: 'edit', label: 'Pueden editar y programar' },
+    ]);
+  };
+  applyOptions();
+  $('#lang').addEventListener('samiChange', applyOptions);
 
   // filtros
   $('#range').addEventListener('samiChange', ev => {

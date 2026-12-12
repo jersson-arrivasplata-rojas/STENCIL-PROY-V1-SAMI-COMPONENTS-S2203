@@ -69,9 +69,11 @@ Type: `Promise<void>`
 
 ### Used by
 
+ - [sami-app-sidebar](../../organims/app-sidebar)
  - [sami-data-table](../../organims/data-table)
  - [sami-export-button](../export-button)
  - [sami-itinerary](../../organims/itinerary)
+ - [sami-language-switcher](../language-switcher)
  - [sami-nav](../../organims/nav)
  - [sami-nav-overflow](../nav-overflow)
  - [sami-navbar](../../organims/navbar)
@@ -82,9 +84,11 @@ Type: `Promise<void>`
 ### Graph
 ```mermaid
 graph TD;
+  sami-app-sidebar --> sami-popover
   sami-data-table --> sami-popover
   sami-export-button --> sami-popover
   sami-itinerary --> sami-popover
+  sami-language-switcher --> sami-popover
   sami-nav --> sami-popover
   sami-nav-overflow --> sami-popover
   sami-navbar --> sami-popover

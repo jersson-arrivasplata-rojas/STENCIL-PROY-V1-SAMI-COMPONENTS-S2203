@@ -1,4 +1,5 @@
 import { Component, h, Host, Prop } from '@stencil/core';
+import { safeUrl } from '../../../utils/sanitize';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'danger-ghost';
 export type ButtonSize = 'sm' | 'md' | 'lg';
@@ -91,7 +92,7 @@ export class Button {
         <Host>
           <a
             class={classes}
-            href={inactive ? undefined : this.href}
+            href={safeUrl(inactive ? undefined : this.href)}
             target={this.target}
             rel={this.target === '_blank' ? 'noopener noreferrer' : undefined}
             aria-disabled={inactive ? 'true' : undefined}

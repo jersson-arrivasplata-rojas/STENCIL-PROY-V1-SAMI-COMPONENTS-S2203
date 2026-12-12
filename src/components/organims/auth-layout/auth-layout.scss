@@ -19,6 +19,7 @@ sami-auth-layout {
   gap: var(--sami-space-4);
   min-width: 0;
   padding: var(--sami-space-8) var(--sami-space-4);
+  background: var(--sami-bg);
   background: color-mix(in oklab, var(--sami-accent) 6%, var(--sami-bg));
 }
 
@@ -143,10 +144,12 @@ sami-auth-layout {
     gap: var(--sami-space-8);
     padding: var(--sami-space-8);
     background: var(--sami-accent);
+    background-image: linear-gradient(160deg, var(--sami-accent), var(--sami-accent) 60%, var(--sami-accent));
     background-image: linear-gradient(160deg, color-mix(in oklab, var(--sami-accent) 70%, #000), var(--sami-accent) 60%, color-mix(in oklab, var(--sami-accent) 75%, #fff));
     color: var(--sami-accent-ink);
   }
   .sami-auth--split .sami-auth__aside .sami-auth__mark {
+    background: transparent;
     background: color-mix(in oklab, var(--sami-accent-ink) 18%, transparent);
   }
 }

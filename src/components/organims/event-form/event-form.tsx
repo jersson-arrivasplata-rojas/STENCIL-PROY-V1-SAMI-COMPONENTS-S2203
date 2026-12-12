@@ -1,6 +1,7 @@
 import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 import { parseJson, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { htmlText } from '../../../utils/sanitize';
 import { parseISODate, toISODate, today } from '../../../utils/date';
 import { Recurrence, RECURRENCES, recurrenceLabel } from '../../../utils/recurrence';
 import type { CalendarEvent } from '../calendar/calendar';
@@ -46,10 +47,9 @@ function zoneLabel(zone: string): string {
   }
 }
 
+/** Texto de un HTML, analizado en un documento inerte (sin cargar imágenes ni ejecutar onerror). */
 function plainText(html: string): string {
-  const div = document.createElement('div');
-  div.innerHTML = html || '';
-  return (div.textContent || '').replace(/\s+/g, ' ').trim();
+  return htmlText(html || '');
 }
 
 function durationText(min: number): string {

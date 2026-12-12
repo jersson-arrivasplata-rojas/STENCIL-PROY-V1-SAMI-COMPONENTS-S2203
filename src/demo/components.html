@@ -5,13 +5,59 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Componentes · SAMI</title>
-  <meta name="description" content="Galería de componentes de SAMI: formularios, navegación, avisos y paneles." />
+  <meta name="description" content="Galería de SAMI Components: más de 150 Web Components accesibles y en español, inglés y portugués (formularios, navegación, tablas, gráficos, comercio, reservas), cada uno con su código para copiar y pegar." />
   <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="components.html" />
+  <link rel="alternate" hreflang="es" href="components.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="components.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="components.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="components.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Galería de componentes · SAMI" />
+  <meta property="og:description" content="Web Components accesibles, seguros y en tres idiomas, con el código de cada uno para copiar y pegar." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Galería de SAMI Components",
+      "description": "Catálogo de Web Components accesibles con ejemplos y código para copiar y pegar.",
+      "inLanguage": ["es", "en", "pt"],
+      "about": { "@type": "SoftwareSourceCode", "name": "SAMI Components", "programmingLanguage": ["TypeScript", "HTML", "CSS"] },
+      "isAccessibleForFree": true
+    }
+  </script>
   <script>
     try {
       var t = localStorage.getItem('sami-theme');
       if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
     } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
   </script>
   <link rel="stylesheet" href="../build/sami.css" />
   <script type="module" src="../build/sami.esm.js"></script>
@@ -98,6 +144,7 @@
       </div>
       <div class="sami-gallery-row">
         <sami-button variant="secondary" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
         <sami-theme-toggle></sami-theme-toggle>
       </div>
     </header>
@@ -3834,6 +3881,20 @@
       });
     })();
   </script>
+  <!-- Idioma de la galería (es / en / pt): los componentes se traducen solos; esto traduce títulos y textos de la galería -->
+  <script type="module">
+    import { autoTranslate, translateDom, tr } from './i18n.js';
+    import { applySeo } from './seo.js';
+    const DESC = 'Galería de SAMI Components: más de 150 Web Components accesibles y en español, inglés y portugués (formularios, navegación, tablas, gráficos, comercio, reservas), cada uno con su código para copiar y pegar.';
+    const seo = () => applySeo({ title: tr('Componentes'), description: tr(DESC) });
+    autoTranslate(document.body);
+    seo();
+    document.getElementById('sami-gallery-lang').addEventListener('samiChange', function () {
+      translateDom(document.body);
+      seo();
+    });
+  </script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
 </body>
 
 </html>

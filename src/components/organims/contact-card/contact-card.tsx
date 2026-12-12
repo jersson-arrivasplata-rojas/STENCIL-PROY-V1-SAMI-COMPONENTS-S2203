@@ -93,7 +93,7 @@ export class ContactCard {
         <section class="sami-contact" aria-label={t('contactOf', { name: this.name })}>
           <div class="sami-contact__who">
             <span class={{ 'sami-contact__avatar': true, 'is-logo': !!this.logo }} aria-hidden="true">
-              {avatar ? <img src={avatar} alt="" /> : initials(this.name)}
+              {avatar ? <img src={avatar} alt="" loading="lazy" decoding="async" /> : initials(this.name)}
             </span>
             <div class="sami-contact__id">
               <p class="sami-contact__name">

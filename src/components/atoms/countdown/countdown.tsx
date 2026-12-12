@@ -1,12 +1,12 @@
 import { Component, Event, EventEmitter, h, Host, Prop, State, Watch } from '@stencil/core';
 
+import { t } from '../../../utils/i18n';
 import { CountdownUnit as Unit, SECS, splitTime } from './split-time';
 
-const NAMES: Record<Unit, [string, string]> = {
-  days: ['día', 'días'],
-  hours: ['hora', 'horas'],
-  minutes: ['minuto', 'minutos'],
-  seconds: ['segundo', 'segundos'],
+/** Nombre de la unidad en singular (0) o plural (1), en el idioma de la página. */
+const unitName = (u: Unit, i: 0 | 1): string => {
+  const pair = t(`cdUnit_${u}`).split('|');
+  return pair[i] || pair[0];
 };
 
 /**
@@ -80,14 +80,14 @@ export class Countdown {
       .filter((u): u is Unit => u in SECS);
     const left = (this.end() - this.now) / 1000;
     const parts = splitTime(left, units);
-    const spoken = units.map(u => `${parts[u]} ${NAMES[u][parts[u] === 1 ? 0 : 1]}`).join(', ');
+    const spoken = units.map(u => `${parts[u]} ${unitName(u, parts[u] === 1 ? 0 : 1)}`).join(', ');
     return (
       <Host>
         <div class={`sami-countdown sami-countdown--${this.size}`} role="timer" aria-label={`${this.label}: ${spoken}`}>
           {units.map(u => (
             <div class="sami-countdown__unit" aria-hidden="true">
               <span class="sami-countdown__value">{String(parts[u]).padStart(2, '0')}</span>
-              <span class="sami-countdown__name">{NAMES[u][1]}</span>
+              <span class="sami-countdown__name">{unitName(u, 1)}</span>
             </div>
           ))}
         </div>

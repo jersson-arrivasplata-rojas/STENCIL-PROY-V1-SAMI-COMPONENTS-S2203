@@ -2,6 +2,7 @@ import { Component, Element, Event, EventEmitter, h, Host, Listen, Method, Prop,
 import { confirmDialog } from '../../../utils/dialogs';
 import { parseJson, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { safeUrl } from '../../../utils/sanitize';
 import {
   alignElements,
   bounds,
@@ -18,6 +19,7 @@ import {
   labelArea,
   moveEl,
   relink,
+  sanitizeElements,
   reorder,
   resizeBox,
   scaleInto,
@@ -181,6 +183,9 @@ function color(key: string | undefined, map: Record<string, string>): string {
   return v.indexOf('--') === 0 ? `var(${v})` : v;
 }
 
+/** Valida elementos externos; las imágenes solo con data:image, blob:, http(s) o rutas relativas. */
+const clean = (els: unknown): WbElement[] => sanitizeElements(els, src => safeUrl(src, { images: true }));
+
 function dashArray(dash: WbDash | undefined, sw: number): string | undefined {
   if (dash === 'dashed') return `${sw * 3} ${sw * 2.5}`;
   if (dash === 'dotted') return `0 ${sw * 2.2}`;
@@ -287,15 +292,15 @@ export class Whiteboard {
 
   @Watch('value')
   onValue() {
-    this.elements = relink(parseJson<WbElement[]>(this.value, []));
+    this.elements = relink(clean(parseJson<WbElement[]>(this.value, [])));
   }
 
   componentWillLoad() {
-    let els = parseJson<WbElement[]>(this.value, []);
+    let els = clean(parseJson<WbElement[]>(this.value, []));
     if (this.storageKey) {
       try {
         const raw = window.localStorage.getItem(this.storageKey);
-        if (raw) els = JSON.parse(raw);
+        if (raw) els = clean(JSON.parse(raw));
       } catch (e) {
         /* sin almacenamiento */
       }
@@ -342,7 +347,7 @@ export class Whiteboard {
   /** Sustituye el dibujo (se puede deshacer). */
   @Method()
   async setElements(elements: WbElement[]) {
-    this.commit(relink(elements.map(e => ({ ...e }))));
+    this.commit(relink(clean(elements)));
   }
 
   /** Borra todo (se puede deshacer). */
@@ -1029,7 +1034,7 @@ export class Whiteboard {
     try {
       const data = JSON.parse(text);
       if (data && data.type === 'sami-whiteboard' && Array.isArray(data.elements)) {
-        this.pasteElements(data.elements);
+        this.pasteElements(clean(data.elements));
         return;
       }
     } catch (e) {
@@ -1415,12 +1420,19 @@ export class Whiteboard {
   }
 
   private importJson(file: File) {
+    // Más de 20 MB no es una pizarra razonable: se rechaza antes de leerlo.
+    if (file.size > 20 * 1024 * 1024) {
+      this.announce(t('wbImportError'));
+      return;
+    }
     const r = new FileReader();
     r.onload = () => {
       try {
         const data = JSON.parse(String(r.result));
-        const els = Array.isArray(data) ? data : data.elements;
-        if (!Array.isArray(els)) throw new Error('formato');
+        const raw = Array.isArray(data) ? data : data && data.elements;
+        if (!Array.isArray(raw)) throw new Error('formato');
+        const els = clean(raw);
+        if (raw.length && !els.length) throw new Error('formato');
         this.commit(relink(els));
         this.selected = [];
         requestAnimationFrame(() => this.zoomToFit());
@@ -1604,7 +1616,7 @@ export class Whiteboard {
       case 'image': {
         const b = bounds(e);
         return [
-          <image href={e.src} x={b.x} y={b.y} width={b.w} height={b.h} preserveAspectRatio="none" />,
+          <image href={safeUrl(e.src, { images: true })} x={b.x} y={b.y} width={b.w} height={b.h} preserveAspectRatio="none" />,
           <rect data-ui="hit" x={b.x} y={b.y} width={b.w} height={b.h} fill="transparent" pointer-events="all" />,
         ];
       }
@@ -2042,10 +2054,10 @@ export class Whiteboard {
           <div class="sami-wb__group">
             <span class="sami-wb__glabel">{t('wbArrange')}</span>
             <div class="sami-wb__row">
-              {this.actionBtn('bring-to-front', t('wbOrder_front'), () => this.order('front'), { keys: 'Ctrl+Mayús+]' })}
+              {this.actionBtn('bring-to-front', t('wbOrder_front'), () => this.order('front'), { keys: `Ctrl+${t('keyShift')}+]` })}
               {this.actionBtn('chevron-up', t('wbOrder_forward'), () => this.order('forward'), { keys: 'Ctrl+]' })}
               {this.actionBtn('chevron-down', t('wbOrder_backward'), () => this.order('backward'), { keys: 'Ctrl+[' })}
-              {this.actionBtn('send-to-back', t('wbOrder_back'), () => this.order('back'), { keys: 'Ctrl+Mayús+[' })}
+              {this.actionBtn('send-to-back', t('wbOrder_back'), () => this.order('back'), { keys: `Ctrl+${t('keyShift')}+[` })}
             </div>
           </div>
         ) : null}
@@ -2068,8 +2080,8 @@ export class Whiteboard {
           <div class="sami-wb__group is-actions">
             <div class="sami-wb__row">
               {sel.length > 1 && !grouped ? this.actionBtn('group', t('wbGroup'), () => this.group(), { keys: 'Ctrl+G' }) : null}
-              {grouped ? this.actionBtn('ungroup', t('wbUngroup'), () => this.ungroup(), { keys: 'Ctrl+Mayús+G' }) : null}
-              {this.actionBtn(locked ? 'lock-open' : 'lock', locked ? t('wbUnlock') : t('wbLock'), () => this.toggleLock(), { keys: 'Ctrl+Mayús+L', pressed: locked })}
+              {grouped ? this.actionBtn('ungroup', t('wbUngroup'), () => this.ungroup(), { keys: `Ctrl+${t('keyShift')}+G` }) : null}
+              {this.actionBtn(locked ? 'lock-open' : 'lock', locked ? t('wbUnlock') : t('wbLock'), () => this.toggleLock(), { keys: `Ctrl+${t('keyShift')}+L`, pressed: locked })}
               {this.actionBtn('copy', t('wbDuplicate'), () => this.duplicate(), { keys: 'Ctrl+D' })}
               {this.actionBtn('trash', t('delete'), () => this.removeSelected(), { keys: 'Supr', disabled: locked })}
             </div>
@@ -2134,20 +2146,20 @@ export class Whiteboard {
         {has && !ro
           ? [
               sep(),
-              item('bring-to-front', t('wbOrder_front'), () => this.order('front'), { keys: 'Ctrl+Mayús+]' }),
+              item('bring-to-front', t('wbOrder_front'), () => this.order('front'), { keys: `Ctrl+${t('keyShift')}+]` }),
               item('chevron-up', t('wbOrder_forward'), () => this.order('forward'), { keys: 'Ctrl+]' }),
               item('chevron-down', t('wbOrder_backward'), () => this.order('backward'), { keys: 'Ctrl+[' }),
-              item('send-to-back', t('wbOrder_back'), () => this.order('back'), { keys: 'Ctrl+Mayús+[' }),
+              item('send-to-back', t('wbOrder_back'), () => this.order('back'), { keys: `Ctrl+${t('keyShift')}+[` }),
               sep(),
-              sel.some(e => e.groupId) ? item('ungroup', t('wbUngroup'), () => this.ungroup(), { keys: 'Ctrl+Mayús+G' }) : item('group', t('wbGroup'), () => this.group(), { keys: 'Ctrl+G', disabled: sel.length < 2 }),
-              item(locked ? 'lock-open' : 'lock', locked ? t('wbUnlock') : t('wbLock'), () => this.toggleLock(), { keys: 'Ctrl+Mayús+L' }),
-              item('target', t('wbZoomSelection'), () => this.zoomToFit(true, true), { keys: 'Mayús+2' }),
+              sel.some(e => e.groupId) ? item('ungroup', t('wbUngroup'), () => this.ungroup(), { keys: `Ctrl+${t('keyShift')}+G` }) : item('group', t('wbGroup'), () => this.group(), { keys: 'Ctrl+G', disabled: sel.length < 2 }),
+              item(locked ? 'lock-open' : 'lock', locked ? t('wbUnlock') : t('wbLock'), () => this.toggleLock(), { keys: `Ctrl+${t('keyShift')}+L` }),
+              item('target', t('wbZoomSelection'), () => this.zoomToFit(true, true), { keys: `${t('keyShift')}+2` }),
               sep(),
               item('trash', t('delete'), () => this.removeSelected(), { keys: 'Supr', danger: true, disabled: locked }),
             ]
           : [
               !ro ? item('mouse-pointer', t('wbSelectAll'), () => (this.selected = this.elements.map(e => e.id)), { keys: 'Ctrl+A', disabled: !this.elements.length }) : null,
-              item('maximize', t('wbFit'), () => this.zoomToFit(), { keys: 'Mayús+1' }),
+              item('maximize', t('wbFit'), () => this.zoomToFit(), { keys: `${t('keyShift')}+1` }),
               item('grid-3x3', this.grid ? t('wbHideGrid') : t('wbShowGrid'), () => (this.grid = !this.grid)),
               !ro && this.elements.some(e => e.locked) ? item('lock-open', t('wbUnlockAll'), () => this.unlockAll()) : null,
             ]}
@@ -2184,16 +2196,16 @@ export class Whiteboard {
       ['T / N / F', `${t('wbTool_text')} / ${t('wbTool_note')} / ${t('wbTool_frame')}`],
       ['I', t('wbInsertImage')],
       ['Enter', t('wbKeyInsert')],
-      ['Tab / Mayús+Tab', t('wbKeyCycle')],
+      [`Tab / ${t('keyShift')}+Tab`, t('wbKeyCycle')],
       ['← ↑ → ↓', t('wbKeyNudge')],
       ['Ctrl+Z / Ctrl+Y', `${t('wbUndo')} / ${t('wbRedo')}`],
       ['Ctrl+C / X / V', `${t('wbCopy')} / ${t('wbCut')} / ${t('wbPaste')}`],
       ['Ctrl+D', t('wbDuplicate')],
-      ['Ctrl+G / Ctrl+Mayús+G', `${t('wbGroup')} / ${t('wbUngroup')}`],
-      ['Ctrl+Mayús+L', `${t('wbLock')} / ${t('wbUnlock')}`],
+      [`Ctrl+G / Ctrl+${t('keyShift')}+G`, `${t('wbGroup')} / ${t('wbUngroup')}`],
+      [`Ctrl+${t('keyShift')}+L`, `${t('wbLock')} / ${t('wbUnlock')}`],
       ['Ctrl+] / Ctrl+[', `${t('wbOrder_forward')} / ${t('wbOrder_backward')}`],
       ['Ctrl + ' + t('wbKeyWheel'), t('wbZoom')],
-      ['Mayús+1 / Mayús+2', `${t('wbFit')} / ${t('wbZoomSelection')}`],
+      [`${t('keyShift')}+1 / ${t('keyShift')}+2`, `${t('wbFit')} / ${t('wbZoomSelection')}`],
       ['Alt', t('wbKeyNoSnap')],
       ['?', t('wbShortcuts')],
     ];
@@ -2473,7 +2485,7 @@ export class Whiteboard {
               <button type="button" class="sami-wb__btn" aria-label={t('wbZoomIn')} title={`${t('wbZoomIn')} (Ctrl +)`} onClick={() => this.zoomAt(1.2)}>
                 <sami-icon name="zoom-in" size={16}></sami-icon>
               </button>
-              <button type="button" class="sami-wb__btn" aria-label={t('wbFit')} title={`${t('wbFit')} (Mayús+1)`} onClick={() => this.zoomToFit()}>
+              <button type="button" class="sami-wb__btn" aria-label={t('wbFit')} title={`${t('wbFit')} (${t('keyShift')}+1)`} onClick={() => this.zoomToFit()}>
                 <sami-icon name="maximize" size={16}></sami-icon>
               </button>
               <button type="button" class="sami-wb__btn" aria-label={t('wbShortcuts')} title={`${t('wbShortcuts')} (?)`} onClick={() => this.openShortcuts()}>

@@ -79,6 +79,36 @@ export const SamiAppShell = /*@__PURE__*/ defineContainer<JSX.SamiAppShell>('sam
 ]);
 
 
+export const SamiAppSidebar = /*@__PURE__*/ defineContainer<JSX.SamiAppSidebar>('sami-app-sidebar', undefined, [
+  'heading',
+  'subheading',
+  'href',
+  'logo',
+  'logoText',
+  'workspaces',
+  'workspace',
+  'workspaceActions',
+  'footerHeading',
+  'footerDescription',
+  'footerIcon',
+  'footerAvatar',
+  'footerMenu',
+  'width',
+  'resizable',
+  'collapsible',
+  'collapsed',
+  'variant',
+  'storageKey',
+  'label',
+  'drawer',
+  'samiCollapse',
+  'samiResize',
+  'samiWorkspaceChange',
+  'samiMenuSelect',
+  'samiSidebarState'
+]);
+
+
 export const SamiArrange = /*@__PURE__*/ defineContainer<JSX.SamiArrange>('sami-arrange', undefined, [
   'editing',
   'layout',
@@ -397,6 +427,19 @@ export const SamiCloseButton = /*@__PURE__*/ defineContainer<JSX.SamiCloseButton
   'size',
   'inverse',
   'disabled'
+]);
+
+
+export const SamiCodeSnippet = /*@__PURE__*/ defineContainer<JSX.SamiCodeSnippet>('sami-code-snippet', undefined, [
+  'code',
+  'language',
+  'heading',
+  'collapsible',
+  'open',
+  'maxHeight',
+  'format',
+  'lineNumbers',
+  'samiCopy'
 ]);
 
 
@@ -1015,6 +1058,17 @@ export const SamiKbd = /*@__PURE__*/ defineContainer<JSX.SamiKbd>('sami-kbd', un
 ]);
 
 
+export const SamiLanguageSwitcher = /*@__PURE__*/ defineContainer<JSX.SamiLanguageSwitcher>('sami-language-switcher', undefined, [
+  'languages',
+  'value',
+  'storageKey',
+  'apply',
+  'reload',
+  'showName',
+  'samiChange'
+]);
+
+
 export const SamiLightbox = /*@__PURE__*/ defineContainer<JSX.SamiLightbox>('sami-lightbox', undefined, [
   'images',
   'columns',
@@ -1347,6 +1401,7 @@ export const SamiPasswordField = /*@__PURE__*/ defineContainer<JSX.SamiPasswordF
   'autocomplete',
   'showStrength',
   'minLength',
+  'maxLength',
   'rules',
   'samiInput',
   'samiChange'
@@ -1934,6 +1989,11 @@ export const SamiTextField = /*@__PURE__*/ defineContainer<JSX.SamiTextField, JS
   'min',
   'max',
   'autoFocus',
+  'maxlength',
+  'minlength',
+  'pattern',
+  'inputmode',
+  'checkSpelling',
   'samiInput',
   'samiChange'
 ],
@@ -2150,7 +2210,8 @@ export const SamiUsageCard = /*@__PURE__*/ defineContainer<JSX.SamiUsageCard>('s
   'label',
   'tone',
   'href',
-  'linkLabel'
+  'linkLabel',
+  'compact'
 ]);
 
 

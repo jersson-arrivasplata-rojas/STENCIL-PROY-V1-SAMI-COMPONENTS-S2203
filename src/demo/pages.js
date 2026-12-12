@@ -9,6 +9,7 @@ import { STORE_PAGES } from './store.js';
 import { DEV_PAGES } from './dev.js';
 import { PAYMENT_PAGES } from './payments.js';
 import { SUITE_PAGES, SUITE_TITLES } from './suite/registry.js';
+import { tr } from './i18n.js';
 
 /* =============================================================== GENERAL */
 
@@ -2783,7 +2784,7 @@ export function renderPage(route, root, param) {
   code.className = 'sami-demo-code';
   code.collapsible = true;
   code.format = true;
-  code.heading = 'Cómo implementar esta página';
+  code.heading = tr("Cómo implementar esta página");
   code.maxHeight = '480px';
   code.code = page.html;
   host.appendChild(code);

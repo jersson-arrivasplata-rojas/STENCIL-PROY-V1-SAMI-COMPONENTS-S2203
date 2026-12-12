@@ -1,6 +1,7 @@
 import { Component, Element, h, Host, Prop, State } from '@stencil/core';
 import { parseJson } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { safeUrl } from '../../../utils/sanitize';
 
 export interface NavbarLink {
   label: string;
@@ -68,7 +69,7 @@ export class Navbar {
   private renderBrand() {
     if (this.hasBrandSlot) return <slot name="brand"></slot>;
     return (
-      <a class="sami-navbar__brand" href={this.brandHref}>
+      <a class="sami-navbar__brand" href={safeUrl(this.brandHref)}>
         {this.logo ? <img class="sami-navbar__logo" src={this.logo} alt="" /> : null}
         <span>{this.brand}</span>
       </a>
@@ -101,7 +102,7 @@ export class Navbar {
                           <sami-icon name="chevron-down" size={14}></sami-icon>
                         </button>
                         {it.children.map(c => (
-                          <sami-menu-item href={c.href} icon={c.icon} description={c.description}>
+                          <sami-menu-item href={safeUrl(c.href)} icon={c.icon} description={c.description}>
                             {c.label}
                           </sami-menu-item>
                         ))}
@@ -109,7 +110,7 @@ export class Navbar {
                     </li>
                   ) : (
                     <li>
-                      <a class={{ 'sami-navbar__link': true, 'is-current': !!it.current }} href={it.href} aria-current={it.current ? 'page' : undefined}>
+                      <a class={{ 'sami-navbar__link': true, 'is-current': !!it.current }} href={safeUrl(it.href)} aria-current={it.current ? 'page' : undefined}>
                         {it.label}
                       </a>
                     </li>
@@ -134,7 +135,7 @@ export class Navbar {
                 {items.map(it => (
                   <li>
                     {it.href ? (
-                      <a class={{ 'sami-navbar__plink': true, 'is-current': !!it.current }} href={it.href} aria-current={it.current ? 'page' : undefined} onClick={() => (this.menuOpen = false)}>
+                      <a class={{ 'sami-navbar__plink': true, 'is-current': !!it.current }} href={safeUrl(it.href)} aria-current={it.current ? 'page' : undefined} onClick={() => (this.menuOpen = false)}>
                         {it.label}
                       </a>
                     ) : (
@@ -144,7 +145,7 @@ export class Navbar {
                       <ul class="sami-navbar__psub">
                         {it.children.map(c => (
                           <li>
-                            <a class="sami-navbar__plink" href={c.href} onClick={() => (this.menuOpen = false)}>
+                            <a class="sami-navbar__plink" href={safeUrl(c.href)} onClick={() => (this.menuOpen = false)}>
                               {c.label}
                             </a>
                           </li>

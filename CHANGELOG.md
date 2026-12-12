@@ -2,13 +2,59 @@
 
 ## Sin publicar
 
+### Seguridad
+- `safeUrl()` y `relFor()` (en `utils/sanitize`, exportados en el paquete). Todos los componentes pasan sus `href`, `src` y `logo` por `safeUrl()`, que bloquea `javascript:`, `vbscript:` y `data:` (salvo imágenes), también disimulados con espacios o caracteres de control. `target="_blank"` añade `rel="noopener noreferrer"`.
+- `sami-whiteboard` valida todo lo que importa (archivo JSON, portapapeles, `localStorage`, `value` y `setElements()`) con `sanitizeElements()`:
+  - descarta tipos y propiedades desconocidos;
+  - fuerza números finitos y acota textos y elementos;
+  - limpia colores (sin `url()`) y solo admite imágenes seguras;
+  - rechaza archivos de más de 20 MB.
+- `sami-event-form` cuenta los caracteres de la descripción en un documento inerte.
+- Exportación CSV: también se neutralizan las celdas que empiezan con tabulación o retorno de carro.
+- Campos:
+  - `sami-text-field`: `maxlength`, `minlength`, `pattern`, `inputmode` y `check-spelling`. Con `type` email, url, tel o password apaga el corrector y las mayúsculas automáticas, y elige el teclado móvil.
+  - `sami-password-field`: `max-length` (128 por defecto) y `autocorrect="off"`.
+  - `sami-promo-code`, `sami-search-field`, `sami-command-palette` y `sami-chips-input` tienen longitud acotada.
+- Las demos llevan una CSP en `<meta>`, `referrer` estricto y `noscript`.
+
+### Idiomas
+- Portugués (`pt`) completo: 1103 claves, las mismas en los tres idiomas. `amountInWords()` escribe importes en portugués.
+- `setLocale()` cambia `<html lang>` y vuelve a pintar todos los componentes. `registerDictionary()` añade idiomas o cambia textos, y `availableLocales()` los lista. Se exportan `t`, `getLocale`, `setLocale`, `LOCALES`, `LOCALE_NAMES`, `amountInWords` y `numberToWords`.
+- Textos que estaban fijos en español ahora se traducen:
+  - las descripciones accesibles de `sami-chart`;
+  - el estado de `sami-avatar`;
+  - las unidades de `sami-countdown`;
+  - las etiquetas de `sami-payment-card`;
+  - la tecla Mayús/Shift en los atajos de `sami-whiteboard`.
+- Las demos (panel y galería) están en español, inglés y portugués. `?lang=en|pt` enlaza a cada versión.
+
+### SEO y compatibilidad
+- Las demos llevan:
+  - descripción, `canonical`, `hreflang` es/en/pt/x-default, Open Graph y Twitter con imagen de 1200×630 (`demo/img/sami-og.png`), y JSON-LD;
+  - `robots.txt`, `manifest.webmanifest` y `llms.txt`;
+  - título y descripción por vista e idioma.
+- `npm run seo -- --site https://…` genera `sitemap.xml` con alternativas por idioma, añade `Sitemap:` a `robots.txt` y convierte en absolutas las URL de `canonical`, `hreflang` y `og:*`.
+- CSS con respaldo para navegadores antiguos:
+  - 27 `color-mix()` con color sólido previo;
+  - 40 `inset` con `top/right/bottom/left`;
+  - 2 `dvh` con `vh`;
+  - `@supports` en las variables con `color-mix()`.
+- `loading="lazy"` y `decoding="async"` en avatares e imágenes de comentarios, contactos, entradas y repartidores.
+- Documentación nueva en `docs/`: guía de inicio, idiomas, seguridad, SEO y compatibilidad por motor de renderizado. Se copia a `www/docs` y se incluye en el paquete npm.
+
 ### Cambio de comportamiento
+- `sami-app-shell` ya no necesita `storage-key` cuando su barra es `sami-app-sidebar`: el estado lo guarda la barra.
+- Galería: las clases `g-*`, `cat-*` y los ids `h-*` pasan a `sami-gallery-*`; en las demos, `js-*` pasa a `sami-demo-*`.
 - `sami-segmented` puede encoger dentro de filas flexibles (`min-width: 0`): los botones se desplazan dentro en vez de ensanchar la página.
 - `sami-tbl-wrap` es `position: relative`, así lo posicionado de la tabla (etiquetas ocultas de casillas…) no desborda la página.
 - `sami-select` ya no usa el `<select>` nativo: abre una lista propia con el estilo de SAMI (igual en todos los navegadores y en tema oscuro), con teclado completo (flechas, Inicio/Fin, Re Pág/Av Pág, escribir para saltar, Esc) y el patrón «combobox de solo selección» de WAI-ARIA. Las opciones admiten `description` e `icon`. Para volver al nativo, `native`. Nuevo método `setFocus()`.
 - `sami-calendar`: `start-hour` y `end-hour` pasan de 7/21 a 0/24 por defecto (la rejilla abre desplazada al horario laboral). Pásalos explícitamente para conservar la rejilla corta.
 
 ### Nuevo
+- `sami-app-sidebar`: la barra lateral completa como componente (ver el readme), con 4 anchos (`sm` 232, `md` 272, `lg` 312, `xl` 352 px) o px, `resizable`, `collapsible`, `variant` `dark`/`light` y `storage-key`. Contraída, pasa `collapsed` a `sami-nav` y `compact` a `sami-usage-card`, así nada queda recortado.
+- `sami-usage-card`: `compact` (anillo de 48 px con el porcentaje).
+- `sami-code-snippet`: código con resaltado, pestañas, copiar, `collapsible` y `format`. La galería trae 80 bloques «Cómo usarlo» (generados con `npm run gallery:snippets`), un bloque «Empieza en un minuto», y cada página del panel muestra su código.
+- `sami-language-switcher`: selector de idioma es/en/pt.
 - Pizarra renovada (`sami-whiteboard`):
   - 10 figuras desde un selector (rectángulo, píldora, elipse, rombo, triángulo, hexágono, paralelogramo, cilindro, estrella y globo), marcos que mueven su contenido, imágenes (botón, pegar o soltar; se reducen a 1600 px), resaltador y puntero láser.
   - Conectores enganchados a las figuras: las siguen al moverlas o redimensionarlas; recorrido recto, en ángulo o curvo; puntas en cada extremo (flecha, triángulo, punto, barra) y etiqueta. Los «+» alrededor de una figura crean otra conectada con un clic o conectan al arrastrar.

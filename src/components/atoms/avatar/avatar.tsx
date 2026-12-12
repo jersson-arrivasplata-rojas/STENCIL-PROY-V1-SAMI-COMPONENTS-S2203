@@ -1,5 +1,6 @@
 import { Component, h, Host, Prop, State } from '@stencil/core';
 import { initials } from '../../../utils/format';
+import { t } from '../../../utils/i18n';
 
 /**
  * Avatar con imagen o iniciales. Si la imagen falla, cae a las iniciales.
@@ -30,8 +31,7 @@ export class Avatar {
   @State() failed = false;
 
   private statusLabel() {
-    const map = { online: 'En línea', away: 'Ausente', busy: 'Ocupado', offline: 'Desconectado' };
-    return this.status ? map[this.status] : '';
+    return this.status ? t(`status_${this.status}`) : '';
   }
 
   render() {
@@ -46,7 +46,7 @@ export class Avatar {
           aria-hidden={this.decorative ? 'true' : undefined}
         >
           {showImg ? (
-            <img class="sami-avatar__img" src={this.src} alt="" onError={() => (this.failed = true)} />
+            <img class="sami-avatar__img" src={this.src} alt="" loading="lazy" decoding="async" onError={() => (this.failed = true)} />
           ) : (
             <span class="sami-avatar__initials" aria-hidden="true">
               {initials(this.name)}

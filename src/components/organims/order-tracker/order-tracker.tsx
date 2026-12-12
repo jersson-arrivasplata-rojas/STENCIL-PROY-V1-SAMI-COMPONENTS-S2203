@@ -131,7 +131,7 @@ export class OrderTracker {
           {courier && !cancelled ? (
             <div class="sami-track__courier">
               <span class="sami-track__avatar" aria-hidden="true">
-                {courier.avatar ? <img src={courier.avatar} alt="" /> : initials(courier.name)}
+                {courier.avatar ? <img src={courier.avatar} alt="" loading="lazy" decoding="async" /> : initials(courier.name)}
               </span>
               <div class="sami-track__who">
                 <p class="sami-track__name">{courier.name}</p>

@@ -50,7 +50,10 @@ sami-lightbox {
 .sami-lightbox__thumb.has-caption::after {
   content: "";
   position: absolute;
-  inset: 45% 0 0;
+  top: 45%;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.62));
   pointer-events: none;
 }
@@ -72,13 +75,19 @@ sami-lightbox {
 .sami-lightbox__thumb.is-more::after {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background: rgba(15, 23, 40, 0.58);
 }
 .sami-lightbox__more {
   position: absolute;
   z-index: 1;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -99,7 +108,10 @@ sami-lightbox {
 .sami-lightbox {
   @include sami-type;
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   top: 0;
   left: 0;
   width: 100%;

@@ -74,6 +74,24 @@ export class TextField {
   /** Enfoca el campo al montarse. */
   @Prop() autoFocus: boolean = false;
 
+  /** Longitud máxima (el navegador no deja escribir más). Por defecto 524 288, el límite nativo. */
+  @Prop() maxlength?: number;
+
+  /** Longitud mínima (validación nativa del formulario). */
+  @Prop() minlength?: number;
+
+  /** Patrón de validación nativo (expresión regular, sin `/`). */
+  @Prop() pattern?: string;
+
+  /**
+   * Teclado virtual. Si se omite, se deduce del `type`: email → email, tel → tel,
+   * url → url, number → decimal, search → search.
+   */
+  @Prop() inputmode?: string;
+
+  /** Corrector ortográfico. Si se omite, se apaga en email, url, tel y password. */
+  @Prop() checkSpelling?: boolean;
+
   /** Se emite en cada pulsación. */
   @Event() samiInput: EventEmitter<string>;
 
@@ -97,6 +115,19 @@ export class TextField {
 
   componentDidLoad() {
     if (this.autoFocus) requestAnimationFrame(() => this.inputEl?.focus());
+  }
+
+  /** Pistas de teclado: correos y direcciones sin mayúscula inicial ni autocorrección. */
+  private keyboardAttrs() {
+    const type = (this.type || 'text').toLowerCase();
+    const modes: Record<string, string> = { email: 'email', tel: 'tel', url: 'url', number: 'decimal', search: 'search' };
+    const literal = ['email', 'url', 'tel', 'password'].indexOf(type) >= 0;
+    return {
+      inputmode: this.inputmode || modes[type],
+      autocapitalize: literal ? 'off' : undefined,
+      autocorrect: literal ? 'off' : undefined,
+      spellcheck: this.checkSpelling !== undefined ? String(this.checkSpelling) : literal ? 'false' : undefined,
+    };
   }
 
   render() {
@@ -133,6 +164,10 @@ export class TextField {
               disabled={this.disabled}
               readOnly={this.readonly}
               autoComplete={this.autocomplete}
+              maxLength={this.maxlength}
+              minLength={this.minlength}
+              pattern={this.pattern}
+              {...(this.keyboardAttrs() as any)}
               aria-invalid={this.error ? 'true' : undefined}
               aria-describedby={describedBy}
               aria-label={this.prefixText || this.suffixText ? [this.label, this.prefixText && `(${this.prefixText}…)`, this.suffixText && `(…${this.suffixText})`].filter(Boolean).join(' ') : undefined}

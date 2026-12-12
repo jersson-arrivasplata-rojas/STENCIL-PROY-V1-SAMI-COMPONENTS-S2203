@@ -1,5 +1,6 @@
 import { Component, Element, h, Host, Prop } from '@stencil/core';
 import { initials } from '../../../utils/format';
+import { safeUrl } from '../../../utils/sanitize';
 
 /**
  * Marca de la aplicación: logotipo, nombre y una segunda línea (espacio de
@@ -36,7 +37,7 @@ export class Brand {
   render() {
     return (
       <Host>
-        <a class={{ 'sami-brand': true, 'is-link': !!this.href }} href={this.href} aria-label={this.label}>
+        <a class={{ 'sami-brand': true, 'is-link': !!this.href }} href={safeUrl(this.href)} aria-label={this.label}>
           <span class="sami-brand__logo">
             {this.hasLogo ? (
               <slot name="logo"></slot>

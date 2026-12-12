@@ -169,9 +169,11 @@ sami-file-converter {
   background: var(--sami-surface);
 
   &.is-done {
+    border-color: var(--sami-line);
     border-color: color-mix(in srgb, var(--sami-success) 40%, var(--sami-line));
   }
   &.is-error {
+    border-color: var(--sami-line);
     border-color: color-mix(in srgb, var(--sami-danger) 40%, var(--sami-line));
   }
 }

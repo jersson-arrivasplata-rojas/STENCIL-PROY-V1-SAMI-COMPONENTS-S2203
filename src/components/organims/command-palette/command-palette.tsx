@@ -176,6 +176,7 @@ export class CommandPalette {
                 aria-activedescendant={activeId}
                 aria-autocomplete="list"
                 autoComplete="off"
+                maxLength={256}
                 spellcheck={false}
                 placeholder={this.placeholder}
                 value={this.query}

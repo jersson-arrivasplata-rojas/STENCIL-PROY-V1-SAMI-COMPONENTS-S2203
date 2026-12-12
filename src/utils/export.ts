@@ -199,7 +199,7 @@ export function toCsv(columns: ExportColumn[], rows: Array<Record<string, unknow
   const dec = opts.decimal || '.';
   const cell = (v: unknown) => {
     let s = v === null || v === undefined ? '' : typeof v === 'number' && dec !== '.' ? String(v).replace('.', dec) : String(v);
-    if (/^[=+\-@]/.test(s) && typeof v !== 'number') s = `'${s}`; // evita la inyección de fórmulas al abrir en Excel
+    if (/^[=+\-@\t\r]/.test(s) && typeof v !== 'number') s = `'${s}`; // evita la inyección de fórmulas al abrir en Excel
     return /[",\n\r;]/.test(s) || s.indexOf(sep) >= 0 ? `"${s.replace(/"/g, '""')}"` : s;
   };
   const lines = [columns.map(c => cell(c.label)).join(sep), ...rows.map(r => columns.map(c => cell(r[c.key])).join(sep))];

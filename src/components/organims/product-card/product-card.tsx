@@ -1,6 +1,7 @@
 import { Component, Event, EventEmitter, h, Host, Prop, State, Watch } from '@stencil/core';
 import { moneyFormat, parseJson } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
+import { safeUrl } from '../../../utils/sanitize';
 
 export type Fulfilment = 'delivery' | 'pickup' | 'local';
 
@@ -150,7 +151,7 @@ export class ProductCard {
     const off = this.oldPrice && this.price != null && this.oldPrice > this.price ? Math.round((1 - this.price / this.oldPrice) * 100) : 0;
     const nf = new Intl.NumberFormat(getLocale());
     const titleInner = this.href ? (
-      <a class="sami-pcard__link" href={this.href}>
+      <a class="sami-pcard__link" href={safeUrl(this.href)}>
         {this.heading}
       </a>
     ) : this.openable ? (

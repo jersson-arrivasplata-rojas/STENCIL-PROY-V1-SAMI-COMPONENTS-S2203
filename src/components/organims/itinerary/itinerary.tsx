@@ -1,6 +1,7 @@
 import { Component, Event, EventEmitter, h, Host, Prop } from '@stencil/core';
 import { parseJson } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
+import { safeUrl } from '../../../utils/sanitize';
 
 export interface ItineraryItem {
   id: string;
@@ -133,7 +134,7 @@ export class Itinerary {
                           {it.image ? <img class="sami-itin__thumb" src={it.image} alt="" loading="lazy" /> : <span class="sami-itin__thumb sami-itin__thumb--empty" aria-hidden="true"><sami-icon name={it.kind === 'booking' ? 'ticket' : it.kind === 'service' ? 'calendar' : 'map-pin'} size={16}></sami-icon></span>}
                           <span class="sami-itin__text">
                             {it.href ? (
-                              <a class="sami-itin__name" href={it.href}>
+                              <a class="sami-itin__name" href={safeUrl(it.href)}>
                                 {it.title}
                               </a>
                             ) : (

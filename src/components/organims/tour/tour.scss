@@ -29,7 +29,7 @@ sami-tour {
 .sami-tour--accent {
   --sami-tour-bg: var(--sami-accent);
   --sami-tour-ink: var(--sami-accent-ink);
-  --sami-tour-muted: color-mix(in oklab, var(--sami-accent-ink) 82%, transparent);
+  --sami-tour-muted: var(--sami-accent-ink);
   --sami-tour-line: transparent;
 
   .sami-tour__ghost .sami-btn {
@@ -186,13 +186,19 @@ sami-tour {
 /* Sombra con «agujero» sobre el elemento señalado */
 .sami-tour__shade {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: calc(var(--sami-z-modal) + 1);
   background: rgb(10 14 24 / 0.5);
   pointer-events: none;
 
   &.has-hole {
-    inset: auto;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
     border-radius: var(--sami-radius-md);
     background: transparent;
     box-shadow: 0 0 0 9999px rgb(10 14 24 / 0.5), 0 0 0 3px var(--sami-accent);
@@ -225,5 +231,12 @@ sami-tour {
   .sami-tour,
   .sami-tour__arrow {
     border: 1px solid CanvasText;
+  }
+}
+
+/* Texto secundario algo más tenue donde hay color-mix() (Safari 16.2+, Chrome 111+, Firefox 113+) */
+@supports (color: color-mix(in oklab, red, red)) {
+  .sami-tour--accent {
+    --sami-tour-muted: color-mix(in oklab, var(--sami-accent-ink) 82%, transparent);
   }
 }

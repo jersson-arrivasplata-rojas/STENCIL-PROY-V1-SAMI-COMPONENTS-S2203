@@ -243,6 +243,8 @@ export class ChipsInput {
               type={this.type === 'email' ? 'email' : 'text'}
               inputMode={this.type === 'email' ? 'email' : undefined}
               autoComplete="off"
+              maxLength={256}
+              {...((this.type === 'email' ? { autocapitalize: 'off', spellcheck: 'false', inputmode: 'email' } : {}) as any)}
               role={this.opts().length ? 'combobox' : undefined}
               aria-autocomplete={this.opts().length ? 'list' : undefined}
               aria-expanded={this.opts().length ? (sugg.length ? 'true' : 'false') : undefined}

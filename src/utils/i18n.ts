@@ -1,9 +1,18 @@
 /**
  * i18n mínimo para los textos que los componentes dibujan por sí mismos.
  * El idioma se toma de <html lang>, con español como valor por defecto.
+ * Idiomas incluidos: español (es), inglés (en) y portugués (pt).
  * Todos los textos también pueden sobrescribirse por props en cada componente.
  */
+import { forceUpdate } from '@stencil/core';
+
 type Dict = Record<string, string>;
+
+/** Idiomas con diccionario completo. */
+export const LOCALES = ['es', 'en', 'pt'];
+
+/** Nombre de cada idioma en su propio idioma (para selectores). */
+export const LOCALE_NAMES: Record<string, string> = { es: 'Español', en: 'English', pt: 'Português' };
 
 const es: Dict = {
   close: 'Cerrar',
@@ -1080,6 +1089,35 @@ const es: Dict = {
   codeHowTo: 'Cómo usarlo',
   codeCopy: 'Copiar código',
   codeCopied: 'Código copiado',
+  chartKind_line: 'líneas',
+  chartKind_area: 'área',
+  chartKind_bar: 'barras',
+  chartKind_barH: 'barras horizontales',
+  chartKind_donut: 'anillo',
+  chartKind_pie: 'circular',
+  chartKind_polar: 'área polar',
+  chartKind_scatter: 'dispersión',
+  chartKind_gauge: 'indicador',
+  chartKind_radar: 'radar',
+  chartKind_heatmap: 'mapa de calor',
+  chartDefaultLabel: 'Gráfico',
+  chartKeysHint: 'Usa las flechas para recorrer los valores.',
+  status_online: 'En línea',
+  status_away: 'Ausente',
+  status_busy: 'Ocupado',
+  status_offline: 'Desconectado',
+  cdUnit_days: 'día|días',
+  cdUnit_hours: 'hora|horas',
+  cdUnit_minutes: 'minuto|minutos',
+  cdUnit_seconds: 'segundo|segundos',
+  payCardGeneric: 'Tarjeta',
+  payCardEnding: '{brand} terminada en {last4}',
+  payCardHolder: 'Titular',
+  payCardHolderOf: 'titular {name}',
+  payCardExpires: 'Vence',
+  payCardExpiresOn: 'vence {date}',
+  payCardFrozen: 'congelada',
+  keyShift: 'Mayús',
 };
 
 const en: Dict = {
@@ -2157,6 +2195,35 @@ const en: Dict = {
   codeHowTo: 'How to use it',
   codeCopy: 'Copy code',
   codeCopied: 'Code copied',
+  chartKind_line: 'line',
+  chartKind_area: 'area',
+  chartKind_bar: 'bars',
+  chartKind_barH: 'horizontal bars',
+  chartKind_donut: 'donut',
+  chartKind_pie: 'pie',
+  chartKind_polar: 'polar area',
+  chartKind_scatter: 'scatter',
+  chartKind_gauge: 'gauge',
+  chartKind_radar: 'radar',
+  chartKind_heatmap: 'heat map',
+  chartDefaultLabel: 'Chart',
+  chartKeysHint: 'Use the arrow keys to move through the values.',
+  status_online: 'Online',
+  status_away: 'Away',
+  status_busy: 'Busy',
+  status_offline: 'Offline',
+  cdUnit_days: 'day|days',
+  cdUnit_hours: 'hour|hours',
+  cdUnit_minutes: 'minute|minutes',
+  cdUnit_seconds: 'second|seconds',
+  payCardGeneric: 'Card',
+  payCardEnding: '{brand} ending in {last4}',
+  payCardHolder: 'Cardholder',
+  payCardHolderOf: 'cardholder {name}',
+  payCardExpires: 'Expires',
+  payCardExpiresOn: 'expires {date}',
+  payCardFrozen: 'frozen',
+  keyShift: 'Shift',
 };
 
 const pt: Dict = {
@@ -3234,9 +3301,59 @@ const pt: Dict = {
   codeHowTo: 'Como usar',
   codeCopy: 'Copiar código',
   codeCopied: 'Código copiado',
+  chartKind_line: 'linhas',
+  chartKind_area: 'área',
+  chartKind_bar: 'barras',
+  chartKind_barH: 'barras horizontais',
+  chartKind_donut: 'rosca',
+  chartKind_pie: 'pizza',
+  chartKind_polar: 'área polar',
+  chartKind_scatter: 'dispersão',
+  chartKind_gauge: 'indicador',
+  chartKind_radar: 'radar',
+  chartKind_heatmap: 'mapa de calor',
+  chartDefaultLabel: 'Gráfico',
+  chartKeysHint: 'Use as setas para percorrer os valores.',
+  status_online: 'On-line',
+  status_away: 'Ausente',
+  status_busy: 'Ocupado',
+  status_offline: 'Desconectado',
+  cdUnit_days: 'dia|dias',
+  cdUnit_hours: 'hora|horas',
+  cdUnit_minutes: 'minuto|minutos',
+  cdUnit_seconds: 'segundo|segundos',
+  payCardGeneric: 'Cartão',
+  payCardEnding: '{brand} final {last4}',
+  payCardHolder: 'Titular',
+  payCardHolderOf: 'titular {name}',
+  payCardExpires: 'Validade',
+  payCardExpiresOn: 'validade {date}',
+  payCardFrozen: 'bloqueado',
+  keyShift: 'Shift',
 };
 
 const dictionaries: Record<string, Dict> = { es, en, pt };
+
+/**
+ * Añade un idioma o reemplaza textos de uno existente. Las claves que falten
+ * caen al español. Ejemplo: `registerDictionary('fr', { searchPlaceholder: 'Rechercher…' })`.
+ * Llama luego a `setLocale()` para volver a pintar los componentes.
+ */
+export function registerDictionary(lang: string, entries: Record<string, string>): void {
+  const code = String(lang || '').slice(0, 2).toLowerCase();
+  if (!code || !entries) return;
+  const base = dictionaries[code] || {};
+  const next: Dict = { ...base };
+  Object.keys(entries).forEach(k => {
+    if (typeof entries[k] === 'string') next[k] = entries[k];
+  });
+  dictionaries[code] = next;
+}
+
+/** Idiomas con diccionario cargado (los tres de serie más los registrados). */
+export function availableLocales(): string[] {
+  return Object.keys(dictionaries);
+}
 
 export function getLocale(): string {
   if (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang) {
@@ -3255,4 +3372,24 @@ export function t(key: string, vars?: Record<string, string | number>): string {
     });
   }
   return text;
+}
+
+/**
+ * Cambia el idioma de la página (`<html lang>`) y vuelve a pintar todos los
+ * componentes de SAMI para que sus textos internos usen el nuevo idioma.
+ */
+export function setLocale(lang: string): void {
+  if (typeof document === 'undefined') return;
+  const code = String(lang || 'es').toLowerCase();
+  document.documentElement.setAttribute('lang', code);
+  const all = document.querySelectorAll('*');
+  for (let i = 0; i < all.length; i++) {
+    const el = all[i];
+    if (el.tagName.indexOf('SAMI-') !== 0) continue;
+    try {
+      forceUpdate(el);
+    } catch (e) {
+      /* aún no está definido */
+    }
+  }
 }

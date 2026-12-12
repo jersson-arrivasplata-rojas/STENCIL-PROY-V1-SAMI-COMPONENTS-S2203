@@ -190,7 +190,7 @@ export class Comments {
       <div class={{ 'sami-cmt__composer': true, [`is-${kind}`]: true }}>
         {kind === 'edit' ? null : (
           <span class="sami-cmt__avatar is-sm" aria-hidden="true">
-            {u?.avatar ? <img src={u.avatar} alt="" /> : initials(u?.name || '')}
+            {u?.avatar ? <img src={u.avatar} alt="" loading="lazy" decoding="async" /> : initials(u?.name || '')}
           </span>
         )}
         <div class="sami-cmt__field">
@@ -239,7 +239,7 @@ export class Comments {
     return (
       <li class={{ 'sami-cmt__item': true, 'is-pinned': !!c.pinned }} data-cmt={c.id}>
         <span class="sami-cmt__avatar" aria-hidden="true">
-          {c.avatar ? <img src={c.avatar} alt="" /> : initials(c.author)}
+          {c.avatar ? <img src={c.avatar} alt="" loading="lazy" decoding="async" /> : initials(c.author)}
         </span>
         <div class="sami-cmt__main">
           {c.pinned ? (

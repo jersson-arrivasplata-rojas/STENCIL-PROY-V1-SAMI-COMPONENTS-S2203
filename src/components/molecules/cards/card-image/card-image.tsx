@@ -1,4 +1,5 @@
 import { Component, Element, h, Prop } from '@stencil/core';
+import { safeUrl } from '../../../../utils/sanitize';
 
 @Component({
   tag: 'sami-card-image',
@@ -54,7 +55,7 @@ export class CardImage {
 
   render() {
     return (
-      <a class={`sami-card-image ${this.getClass()}`} href={this.url}>
+      <a class={`sami-card-image ${this.getClass()}`} href={safeUrl(this.url)}>
         <slot name="tag"></slot>
         <slot name="background"></slot>
         <div class="sami-card-image___content">

@@ -1,6 +1,7 @@
 import { Component, Event, EventEmitter, h, Host, Prop } from '@stencil/core';
 import { parseJson } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { safeUrl } from '../../../utils/sanitize';
 
 export interface BottomNavItem {
   label: string;
@@ -47,7 +48,7 @@ export class BottomNav {
                 <li>
                   <a
                     class={{ 'sami-bottom-nav__item': true, 'is-active': current }}
-                    href={it.href}
+                    href={safeUrl(it.href)}
                     aria-current={current ? 'page' : undefined}
                     onClick={(ev: MouseEvent) => {
                       const e = this.samiNavigate.emit(it);

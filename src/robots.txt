@@ -1,0 +1,5 @@
+# SAMI Components: todo el sitio es público e indexable, también para buscadores
+# con IA (respuestas con fuentes). El sitemap con URLs absolutas lo genera
+# `npm run seo -- --site https://tu-dominio` tras el build (añade la línea Sitemap).
+User-agent: *
+Allow: /

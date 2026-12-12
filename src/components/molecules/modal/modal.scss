@@ -146,6 +146,7 @@ html.sami-modal-open {
     max-width: 100vw;
     margin: auto 0 0;
     border-radius: var(--sami-radius-lg) var(--sami-radius-lg) 0 0;
+    max-height: 92vh;
     max-height: 92dvh;
   }
   @keyframes sami-modal-in {

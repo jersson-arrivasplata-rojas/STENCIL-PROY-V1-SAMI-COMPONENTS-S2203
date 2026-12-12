@@ -1,6 +1,7 @@
 import { Component, Element, Event, EventEmitter, h, Host, Prop, State } from '@stencil/core';
 import { parseJson } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
+import { safeUrl } from '../../../utils/sanitize';
 
 export interface CategoryItem {
   value: string;
@@ -115,7 +116,7 @@ export class CategoryNav {
               return (
                 <li>
                   {it.href ? (
-                    <a class={{ 'sami-catnav__item': true, 'is-on': on }} href={it.href} aria-current={on ? 'page' : undefined} title={it.description}>
+                    <a class={{ 'sami-catnav__item': true, 'is-on': on }} href={safeUrl(it.href)} aria-current={on ? 'page' : undefined} title={it.description}>
                       {inner}
                     </a>
                   ) : (

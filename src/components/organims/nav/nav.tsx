@@ -2,6 +2,7 @@ import { Component, Event, EventEmitter, h, Host, Prop, State, Watch } from '@st
 import { parseJson } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import type { Tone } from '../../atoms/badge/badge';
+import { safeUrl } from '../../../utils/sanitize';
 
 export interface NavItem {
   label: string;
@@ -108,7 +109,7 @@ export class Nav {
       it,
       <a
         class={{ 'sami-nav__link': true, 'sami-nav__link--nested': nested, 'is-active': !!it.active }}
-        href={it.href || '#'}
+        href={safeUrl(it.href || '#')}
         aria-current={it.active ? 'page' : undefined}
         target={it.external ? '_blank' : undefined}
         rel={it.external ? 'noopener noreferrer' : undefined}
@@ -142,7 +143,7 @@ export class Nav {
           </div>
           {it.children.map(c => (
             <sami-menu-item
-              href={c.href || '#'}
+              href={safeUrl(c.href || '#')}
               target={c.external ? '_blank' : undefined}
               current={!!c.active}
               hint={this.hasBadge(c) ? String(c.badge) : undefined}

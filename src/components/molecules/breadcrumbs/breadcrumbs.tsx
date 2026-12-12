@@ -1,6 +1,7 @@
 import { Component, Event, EventEmitter, h, Host, Prop, State } from '@stencil/core';
 import { parseJson } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { safeUrl } from '../../../utils/sanitize';
 
 export interface BreadcrumbItem {
   label: string;
@@ -75,7 +76,7 @@ export class Breadcrumbs {
                       {item.label}
                     </span>
                   ) : (
-                    <a class="sami-crumbs__link" href={item.href} onClick={(ev: MouseEvent) => this.onClick(item, ev)}>
+                    <a class="sami-crumbs__link" href={safeUrl(item.href)} onClick={(ev: MouseEvent) => this.onClick(item, ev)}>
                       {item.icon ? <sami-icon name={item.icon} size={14}></sami-icon> : null}
                       {item.label}
                     </a>

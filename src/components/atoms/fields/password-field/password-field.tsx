@@ -58,6 +58,9 @@ export class PasswordField {
   /** Longitud mínima (regla por defecto). */
   @Prop() minLength: number = 8;
 
+  /** Longitud máxima admitida (evita cargas enormes hacia el servidor). */
+  @Prop() maxLength: number = 128;
+
   /**
    * Requisitos propios: `[{ id, label, pattern?, min? }]` (array o JSON). Por defecto:
    * longitud mínima, mayúsculas y minúsculas, un número. `[]` los oculta.
@@ -140,6 +143,8 @@ export class PasswordField {
               disabled={this.disabled}
               autoComplete={this.autocomplete}
               autoCapitalize="off"
+              {...({ autocorrect: 'off' } as any)}
+              maxLength={this.maxLength}
               spellcheck={false}
               aria-invalid={this.error ? 'true' : undefined}
               aria-describedby={describedBy}

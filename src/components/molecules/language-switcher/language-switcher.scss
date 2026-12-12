@@ -1,0 +1,41 @@
+sami-language-switcher {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.sami-language-switcher__btn {
+  @include sami-type(var(--sami-text-sm), 500);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--sami-control-h-md, 36px);
+  padding: 0 10px;
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  cursor: pointer;
+  transition: background-color var(--sami-duration-1) var(--sami-ease-out);
+
+  &:hover {
+    background: var(--sami-surface-2);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: 2px;
+  }
+  &[aria-expanded='true'] .sami-language-switcher__chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.sami-language-switcher__chevron {
+  color: var(--sami-muted);
+  transition: transform var(--sami-duration-2) var(--sami-ease-out);
+}
+
+@media (forced-colors: active) {
+  .sami-language-switcher__btn {
+    border-color: ButtonText;
+  }
+}

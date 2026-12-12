@@ -38,6 +38,7 @@ Funciona sin la Clipboard API (http, navegadores antiguos) con execCommand.
 
 ### Used by
 
+ - [sami-code-snippet](../../molecules/code-snippet)
  - [sami-coupon](../../molecules/coupon)
 
 ### Depends on
@@ -49,6 +50,7 @@ Funciona sin la Clipboard API (http, navegadores antiguos) con execCommand.
 graph TD;
   sami-copy-button --> sami-button
   sami-button --> sami-icon
+  sami-code-snippet --> sami-copy-button
   sami-coupon --> sami-copy-button
   style sami-copy-button fill:#f9f,stroke:#333,stroke-width:4px
 ```

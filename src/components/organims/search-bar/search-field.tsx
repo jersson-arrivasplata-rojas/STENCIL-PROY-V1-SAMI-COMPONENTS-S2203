@@ -276,6 +276,7 @@ export class SearchField {
                 type="text"
                 role="combobox"
                 autocomplete="off"
+                maxLength={256}
                 name={this.name}
                 placeholder={this.placeholder}
                 value={this.value}

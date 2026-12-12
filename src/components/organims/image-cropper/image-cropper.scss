@@ -55,7 +55,10 @@ sami-image-cropper {
 /* Regla de tercios */
 .sami-crop__grid {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   pointer-events: none;
   background-image: linear-gradient(to right, transparent calc(33.333% - 0.5px), rgb(255 255 255 / 0.45) calc(33.333% - 0.5px), rgb(255 255 255 / 0.45) calc(33.333% + 0.5px), transparent calc(33.333% + 0.5px), transparent calc(66.666% - 0.5px), rgb(255 255 255 / 0.45) calc(66.666% - 0.5px), rgb(255 255 255 / 0.45) calc(66.666% + 0.5px), transparent calc(66.666% + 0.5px)),
     linear-gradient(to bottom, transparent calc(33.333% - 0.5px), rgb(255 255 255 / 0.45) calc(33.333% - 0.5px), rgb(255 255 255 / 0.45) calc(33.333% + 0.5px), transparent calc(33.333% + 0.5px), transparent calc(66.666% - 0.5px), rgb(255 255 255 / 0.45) calc(66.666% - 0.5px), rgb(255 255 255 / 0.45) calc(66.666% + 0.5px), transparent calc(66.666% + 0.5px));
@@ -92,7 +95,10 @@ sami-image-cropper {
   &::after {
     content: "";
     position: absolute;
-    inset: 6px;
+    top: 6px;
+    right: 6px;
+    bottom: 6px;
+    left: 6px;
     border: 2px solid var(--sami-accent);
     border-radius: 3px;
     background: #fff;
@@ -109,7 +115,10 @@ sami-image-cropper {
 
 .sami-crop__empty {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: grid;
   place-items: center;
   color: rgb(255 255 255 / 0.78);

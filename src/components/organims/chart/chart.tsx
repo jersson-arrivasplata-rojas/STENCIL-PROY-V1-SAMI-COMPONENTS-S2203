@@ -488,15 +488,15 @@ export class Chart {
 
   /* ----------------------------------------------------------- helpers */
   private summary(data: ChartData): string {
-    const kind = { line: 'líneas', area: 'área', bar: this.horizontal ? 'barras horizontales' : 'barras', donut: 'anillo', pie: 'circular', scatter: 'dispersión', gauge: 'indicador', radar: 'radar', heatmap: 'mapa de calor' }[this.type];
-    if (this.type === 'gauge') return `${this.label || 'Gráfico'} (${kind}): ${this.fmt(Number(data.series[0].values[0]))} / ${this.fmt(this.max)}.`;
+    const kind = t(this.type === 'bar' && this.horizontal ? 'chartKind_barH' : `chartKind_${this.type}`);
+    if (this.type === 'gauge') return `${this.label || t('chartDefaultLabel')} (${kind}): ${this.fmt(Number(data.series[0].values[0]))} / ${this.fmt(this.max)}.`;
     const range = data.labels.length > 1 && !this.isRing() && this.type !== 'scatter' ? `, ${data.labels[0]} – ${data.labels[data.labels.length - 1]}` : '';
     const names = data.series.map(s => s.name).join(', ');
     if (this.type === 'heatmap') {
       const vals = this.heatValues(data);
-      return `${this.label || 'Gráfico'} (${kind}${range}). ${names}.${vals.length ? ` ${this.fmt(Math.min(...vals))} – ${this.fmt(Math.max(...vals))}.` : ''}`;
+      return `${this.label || t('chartDefaultLabel')} (${kind}${range}). ${names}.${vals.length ? ` ${this.fmt(Math.min(...vals))} – ${this.fmt(Math.max(...vals))}.` : ''}`;
     }
-    return `${this.label || 'Gráfico'} (${kind}${range}). ${names}.`;
+    return `${this.label || t('chartDefaultLabel')} (${kind}${range}). ${names}.`;
   }
 
   private onKeyDown = (ev: KeyboardEvent, n: number) => {
@@ -832,7 +832,7 @@ export class Chart {
               ref={el => (this.frameEl = el)}
               style={{ height: (this.isRing() && !this.compact && this.width < 380) || this.type === 'gauge' || this.type === 'heatmap' || (this.type === 'bar' && this.horizontal) ? 'auto' : `${this.height}px`, minHeight: this.type === 'bar' && this.horizontal ? `${this.height}px` : undefined }}
               tabIndex={this.compact || this.type === 'gauge' ? undefined : 0}
-              aria-label={this.compact || this.type === 'gauge' ? undefined : `${this.label}. Usa las flechas para recorrer los valores.`}
+              aria-label={this.compact || this.type === 'gauge' ? undefined : `${this.label}. ${t('chartKeysHint')}`}
               role={this.compact || this.type === 'gauge' ? undefined : 'group'}
               onKeyDown={(ev: KeyboardEvent) => this.onKeyDown(ev, n)}
               onBlur={() => {

@@ -19,6 +19,7 @@ sami-banner[sticky] {
   gap: var(--sami-space-3);
   min-height: 44px;
   padding: var(--sami-space-2) var(--sami-space-4);
+  border-bottom: 1px solid var(--sami-banner-icon);
   border-bottom: 1px solid color-mix(in oklab, var(--sami-banner-icon) 22%, transparent);
   background: var(--sami-banner-bg);
   color: var(--sami-banner-ink);

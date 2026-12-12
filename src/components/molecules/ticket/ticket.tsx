@@ -69,7 +69,7 @@ export class Ticket {
       <Host>
         <article class="sami-ticket" aria-label={t('ticketFor', { name: this.heading })}>
           <div class="sami-ticket__main">
-            {this.image ? <img class="sami-ticket__img" src={this.image} alt="" /> : null}
+            {this.image ? <img class="sami-ticket__img" src={this.image} alt="" decoding="async" /> : null}
             <div class="sami-ticket__info">
               {this.kind ? <p class="sami-ticket__kind">{this.kind}</p> : null}
               <h3 class="sami-ticket__title">{this.heading}</h3>

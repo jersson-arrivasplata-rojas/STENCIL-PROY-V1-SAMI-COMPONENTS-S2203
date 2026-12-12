@@ -12,7 +12,10 @@ sami-range-calendar {
 
 .sami-rcal__nav {
   position: absolute;
-  inset: -4px 0 auto;
+  top: -4px;
+  right: 0;
+  bottom: auto;
+  left: 0;
   display: flex;
   justify-content: space-between;
   pointer-events: none;
@@ -119,7 +122,10 @@ sami-range-calendar {
 .sami-rcal__cell:has(.is-end)::before {
   content: "";
   position: absolute;
-  inset: 1px 0;
+  top: 1px;
+  right: 0;
+  bottom: 1px;
+  left: 0;
   background: var(--sami-accent-soft);
 }
 .sami-rcal__cell:has(.is-start.has-range)::before {
@@ -132,6 +138,7 @@ sami-range-calendar {
   display: none;
 }
 .sami-rcal__cell:has(.is-preview)::before {
+  background: var(--sami-accent-soft);
   background: color-mix(in oklab, var(--sami-accent-soft) 60%, transparent);
 }
 

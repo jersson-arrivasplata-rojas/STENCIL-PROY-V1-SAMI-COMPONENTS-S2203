@@ -3,6 +3,7 @@ import type { ChartData } from '../../../utils/chart';
 import type { ValueFormat } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import type { ChartType } from '../../organims/chart/chart';
+import { safeUrl } from '../../../utils/sanitize';
 
 export type ReportAction = 'open' | 'star' | 'edit' | 'duplicate' | 'schedule' | 'share' | 'export';
 
@@ -98,7 +99,7 @@ export class ReportCard {
             <div class="sami-report__titles">
               <h3 class="sami-report__title">
                 {this.href ? (
-                  <a class="sami-report__link" href={this.href} onClick={() => this.emit('open')}>
+                  <a class="sami-report__link" href={safeUrl(this.href)} onClick={() => this.emit('open')}>
                     {this.heading}
                   </a>
                 ) : (
@@ -121,7 +122,7 @@ export class ReportCard {
               <sami-popover placement="bottom-end" width="210px" label={t('moreActions', { name: this.heading })}>
                 <sami-button slot="trigger" variant="ghost" size="sm" iconOnly icon="more-horizontal" label={t('moreActions', { name: this.heading })}></sami-button>
                 {this.href ? (
-                  <sami-menu-item icon="external-link" href={this.href} value="open">
+                  <sami-menu-item icon="external-link" href={safeUrl(this.href)} value="open">
                     {t('open')}
                   </sami-menu-item>
                 ) : null}

@@ -3490,6 +3490,41 @@ export namespace Components {
         "shortcut"?: string;
     }
     /**
+     * Selector de idioma (español, inglés, portugués). Cambia `<html lang>` y vuelve
+     * a pintar los componentes de SAMI al momento; con `storage-key` recuerda la
+     * elección. Si la página tiene sus propios textos, escucha `samiChange` (o usa
+     * `reload`) para traducirlos.
+     * ```html
+     * <sami-language-switcher storage-key="sami-lang"></sami-language-switcher>
+     * ```
+     */
+    interface SamiLanguageSwitcher {
+        /**
+          * Aplica el idioma a la página (`<html lang>` + repintado). Desactívalo para solo emitir el evento.
+         */
+        "apply": boolean;
+        /**
+          * Idiomas ofrecidos (códigos separados por comas o array).
+         */
+        "languages": string | string[];
+        /**
+          * Recarga la página tras cambiar (para páginas con textos propios).
+         */
+        "reload": boolean;
+        /**
+          * Muestra el nombre del idioma además del código.
+         */
+        "showName": boolean;
+        /**
+          * Guarda la elección en `localStorage` y la aplica al cargar.
+         */
+        "storageKey"?: string;
+        /**
+          * Idioma actual. Por defecto, el de `<html lang>`.
+         */
+        "value"?: string;
+    }
+    /**
      * Galería de miniaturas que abre un visor a pantalla completa: flechas ←/→
      * (o deslizar en táctil) para pasar, Esc para cerrar. El foco queda atrapado
      * dentro y vuelve a la miniatura al cerrar.
@@ -4525,6 +4560,10 @@ export namespace Components {
           * Etiqueta visible (y nombre accesible).
          */
         "label": string;
+        /**
+          * Longitud máxima admitida (evita cargas enormes hacia el servidor).
+         */
+        "maxLength": number;
         /**
           * Longitud mínima (regla por defecto).
          */
@@ -6347,6 +6386,10 @@ export namespace Components {
          */
         "autocomplete"?: string;
         /**
+          * Corrector ortográfico. Si se omite, se apaga en email, url, tel y password.
+         */
+        "checkSpelling"?: boolean;
+        /**
           * Deshabilitado.
          */
         "disabled": boolean;
@@ -6371,6 +6414,10 @@ export namespace Components {
          */
         "icon"?: string;
         /**
+          * Teclado virtual. Si se omite, se deduce del `type`: email → email, tel → tel, url → url, number → decimal, search → search.
+         */
+        "inputmode"?: string;
+        /**
           * Etiqueta visible.
          */
         "label"?: string;
@@ -6379,13 +6426,25 @@ export namespace Components {
          */
         "max"?: string;
         /**
+          * Longitud máxima (el navegador no deja escribir más). Por defecto 524 288, el límite nativo.
+         */
+        "maxlength"?: number;
+        /**
           * Valor mínimo (number, month, date).
          */
         "min"?: string;
         /**
+          * Longitud mínima (validación nativa del formulario).
+         */
+        "minlength"?: number;
+        /**
           * name del input (formularios).
          */
         "name"?: string;
+        /**
+          * Patrón de validación nativo (expresión regular, sin `/`).
+         */
+        "pattern"?: string;
         /**
           * Placeholder (con contraste ≥ 4.5:1).
          */
@@ -7479,6 +7538,10 @@ export interface SamiItineraryCustomEvent<T> extends CustomEvent<T> {
 export interface SamiKanbanCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiKanbanElement;
+}
+export interface SamiLanguageSwitcherCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiLanguageSwitcherElement;
 }
 export interface SamiLightboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -8620,6 +8683,21 @@ declare global {
         new (): HTMLSamiKbdElement;
     };
     /**
+     * Selector de idioma (español, inglés, portugués). Cambia `<html lang>` y vuelve
+     * a pintar los componentes de SAMI al momento; con `storage-key` recuerda la
+     * elección. Si la página tiene sus propios textos, escucha `samiChange` (o usa
+     * `reload`) para traducirlos.
+     * ```html
+     * <sami-language-switcher storage-key="sami-lang"></sami-language-switcher>
+     * ```
+     */
+    interface HTMLSamiLanguageSwitcherElement extends Components.SamiLanguageSwitcher, HTMLStencilElement {
+    }
+    var HTMLSamiLanguageSwitcherElement: {
+        prototype: HTMLSamiLanguageSwitcherElement;
+        new (): HTMLSamiLanguageSwitcherElement;
+    };
+    /**
      * Galería de miniaturas que abre un visor a pantalla completa: flechas ←/→
      * (o deslizar en táctil) para pasar, Esc para cerrar. El foco queda atrapado
      * dentro y vuelve a la miniatura al cerrar.
@@ -9668,6 +9746,7 @@ declare global {
         "sami-itinerary": HTMLSamiItineraryElement;
         "sami-kanban": HTMLSamiKanbanElement;
         "sami-kbd": HTMLSamiKbdElement;
+        "sami-language-switcher": HTMLSamiLanguageSwitcherElement;
         "sami-lightbox": HTMLSamiLightboxElement;
         "sami-list": HTMLSamiListElement;
         "sami-list-group": HTMLSamiListGroupElement;
@@ -13267,6 +13346,45 @@ declare namespace LocalJSX {
         "shortcut"?: string;
     }
     /**
+     * Selector de idioma (español, inglés, portugués). Cambia `<html lang>` y vuelve
+     * a pintar los componentes de SAMI al momento; con `storage-key` recuerda la
+     * elección. Si la página tiene sus propios textos, escucha `samiChange` (o usa
+     * `reload`) para traducirlos.
+     * ```html
+     * <sami-language-switcher storage-key="sami-lang"></sami-language-switcher>
+     * ```
+     */
+    interface SamiLanguageSwitcher {
+        /**
+          * Aplica el idioma a la página (`<html lang>` + repintado). Desactívalo para solo emitir el evento.
+         */
+        "apply"?: boolean;
+        /**
+          * Idiomas ofrecidos (códigos separados por comas o array).
+         */
+        "languages"?: string | string[];
+        /**
+          * Al elegir un idioma.
+         */
+        "onSamiChange"?: (event: SamiLanguageSwitcherCustomEvent<{ value: string }>) => void;
+        /**
+          * Recarga la página tras cambiar (para páginas con textos propios).
+         */
+        "reload"?: boolean;
+        /**
+          * Muestra el nombre del idioma además del código.
+         */
+        "showName"?: boolean;
+        /**
+          * Guarda la elección en `localStorage` y la aplica al cargar.
+         */
+        "storageKey"?: string;
+        /**
+          * Idioma actual. Por defecto, el de `<html lang>`.
+         */
+        "value"?: string;
+    }
+    /**
      * Galería de miniaturas que abre un visor a pantalla completa: flechas ←/→
      * (o deslizar en táctil) para pasar, Esc para cerrar. El foco queda atrapado
      * dentro y vuelve a la miniatura al cerrar.
@@ -14339,6 +14457,10 @@ declare namespace LocalJSX {
           * Etiqueta visible (y nombre accesible).
          */
         "label"?: string;
+        /**
+          * Longitud máxima admitida (evita cargas enormes hacia el servidor).
+         */
+        "maxLength"?: number;
         /**
           * Longitud mínima (regla por defecto).
          */
@@ -16237,6 +16359,10 @@ declare namespace LocalJSX {
          */
         "autocomplete"?: string;
         /**
+          * Corrector ortográfico. Si se omite, se apaga en email, url, tel y password.
+         */
+        "checkSpelling"?: boolean;
+        /**
           * Deshabilitado.
          */
         "disabled"?: boolean;
@@ -16261,6 +16387,10 @@ declare namespace LocalJSX {
          */
         "icon"?: string;
         /**
+          * Teclado virtual. Si se omite, se deduce del `type`: email → email, tel → tel, url → url, number → decimal, search → search.
+         */
+        "inputmode"?: string;
+        /**
           * Etiqueta visible.
          */
         "label"?: string;
@@ -16269,9 +16399,17 @@ declare namespace LocalJSX {
          */
         "max"?: string;
         /**
+          * Longitud máxima (el navegador no deja escribir más). Por defecto 524 288, el límite nativo.
+         */
+        "maxlength"?: number;
+        /**
           * Valor mínimo (number, month, date).
          */
         "min"?: string;
+        /**
+          * Longitud mínima (validación nativa del formulario).
+         */
+        "minlength"?: number;
         /**
           * name del input (formularios).
          */
@@ -16284,6 +16422,10 @@ declare namespace LocalJSX {
           * Se emite en cada pulsación.
          */
         "onSamiInput"?: (event: SamiTextFieldCustomEvent<string>) => void;
+        /**
+          * Patrón de validación nativo (expresión regular, sin `/`).
+         */
+        "pattern"?: string;
         /**
           * Placeholder (con contraste ≥ 4.5:1).
          */
@@ -17298,6 +17440,7 @@ declare namespace LocalJSX {
         "sami-itinerary": SamiItinerary;
         "sami-kanban": SamiKanban;
         "sami-kbd": SamiKbd;
+        "sami-language-switcher": SamiLanguageSwitcher;
         "sami-lightbox": SamiLightbox;
         "sami-list": SamiList;
         "sami-list-group": SamiListGroup;
@@ -17915,6 +18058,16 @@ declare module "@stencil/core" {
              * Atajo de teclado. Con `shortcut="mod+k"` muestra ⌘K en Mac y Ctrl K en el resto.
              */
             "sami-kbd": LocalJSX.SamiKbd & JSXBase.HTMLAttributes<HTMLSamiKbdElement>;
+            /**
+             * Selector de idioma (español, inglés, portugués). Cambia `<html lang>` y vuelve
+             * a pintar los componentes de SAMI al momento; con `storage-key` recuerda la
+             * elección. Si la página tiene sus propios textos, escucha `samiChange` (o usa
+             * `reload`) para traducirlos.
+             * ```html
+             * <sami-language-switcher storage-key="sami-lang"></sami-language-switcher>
+             * ```
+             */
+            "sami-language-switcher": LocalJSX.SamiLanguageSwitcher & JSXBase.HTMLAttributes<HTMLSamiLanguageSwitcherElement>;
             /**
              * Galería de miniaturas que abre un visor a pantalla completa: flechas ←/→
              * (o deslizar en táctil) para pasar, Esc para cerrar. El foco queda atrapado

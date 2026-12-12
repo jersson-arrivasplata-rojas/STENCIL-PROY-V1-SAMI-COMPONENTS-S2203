@@ -1,6 +1,7 @@
 import { Component, Element, h, Host, Listen, Prop, State } from '@stencil/core';
 import { parseJson, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { safeUrl } from '../../../utils/sanitize';
 
 export interface FabAction {
   label: string;
@@ -92,7 +93,7 @@ export class Fab {
           <ul id={`${this.id}-menu`} class={{ 'sami-fab__menu': true, 'is-open': this.open }} hidden={!this.open}>
             {actions.map(a => (
               <li>
-                <a class={`sami-fab__item is-${a.tone || 'neutral'}`} href={a.href} target={a.external ? '_blank' : undefined} rel={a.external ? 'noopener noreferrer' : undefined} onClick={() => (this.open = false)}>
+                <a class={`sami-fab__item is-${a.tone || 'neutral'}`} href={safeUrl(a.href)} target={a.external ? '_blank' : undefined} rel={a.external ? 'noopener noreferrer' : undefined} onClick={() => (this.open = false)}>
                   <span class="sami-fab__itext">{a.label}</span>
                   <span class="sami-fab__ibtn" aria-hidden="true">
                     <sami-icon name={a.icon} size={18}></sami-icon>
@@ -104,7 +105,7 @@ export class Fab {
           </ul>
         ) : null}
         {this.kind === 'link' && this.href ? (
-          <a class="sami-fab__main" href={this.href} target={this.external ? '_blank' : undefined} rel={this.external ? 'noopener noreferrer' : undefined} aria-label={this.extended ? undefined : label} title={this.extended ? undefined : label}>
+          <a class="sami-fab__main" href={safeUrl(this.href)} target={this.external ? '_blank' : undefined} rel={this.external ? 'noopener noreferrer' : undefined} aria-label={this.extended ? undefined : label} title={this.extended ? undefined : label}>
             {inner}
           </a>
         ) : (

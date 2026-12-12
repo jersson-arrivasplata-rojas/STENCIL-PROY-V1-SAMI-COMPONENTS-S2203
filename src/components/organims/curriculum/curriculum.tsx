@@ -1,6 +1,7 @@
 import { Component, Event, EventEmitter, h, Host, Prop, State, Watch } from '@stencil/core';
 import { parseJson, uniqueId } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
+import { safeUrl } from '../../../utils/sanitize';
 
 export type LessonType = 'video' | 'reading' | 'quiz' | 'project' | 'live' | 'file';
 export type LessonStatus = 'done' | 'current' | 'locked' | 'available';
@@ -202,7 +203,7 @@ export class Curriculum {
                         return (
                           <li class={{ 'sami-curr__lesson': true, 'is-current': isCur, 'is-locked': locked }}>
                             {l.href && !locked ? (
-                              <a class="sami-curr__btn" href={l.href} aria-current={isCur ? 'step' : undefined} onClick={() => this.choose(l, m)}>
+                              <a class="sami-curr__btn" href={safeUrl(l.href)} aria-current={isCur ? 'step' : undefined} onClick={() => this.choose(l, m)}>
                                 {inner}
                               </a>
                             ) : (

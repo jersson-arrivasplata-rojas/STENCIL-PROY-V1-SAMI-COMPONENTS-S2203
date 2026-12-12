@@ -2,6 +2,7 @@ import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State, 
 import { parseJson, uniqueId } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
 import { areaKm2, distance, fitBounds, parseLatLng, project, TILE, unproject } from '../../../utils/geo';
+import { safeUrl } from '../../../utils/sanitize';
 
 export interface MapMarker {
   id: string;
@@ -729,7 +730,7 @@ export class SamiMap {
                         <p class="sami-map__popup-title">{sel.label}</p>
                         {sel.description ? <p class="sami-map__popup-desc">{sel.description}</p> : null}
                         {sel.href ? (
-                          <a class="sami-icon-link sami-map__popup-link" href={sel.href}>
+                          <a class="sami-icon-link sami-map__popup-link" href={safeUrl(sel.href)}>
                             {t('viewDetails')}
                             <sami-icon name="arrow-right" size={14}></sami-icon>
                           </a>
@@ -786,7 +787,7 @@ export class SamiMap {
 
           {this.renderScale()}
           <div class="sami-map__attr">
-            <a href={this.attributionHref} target="_blank" rel="noopener noreferrer">
+            <a href={safeUrl(this.attributionHref)} target="_blank" rel="noopener noreferrer">
               {this.attribution}
             </a>
           </div>

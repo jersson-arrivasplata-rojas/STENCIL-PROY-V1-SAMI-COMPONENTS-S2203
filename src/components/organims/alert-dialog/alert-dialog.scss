@@ -6,6 +6,7 @@ sami-alert-dialog {
   --sami-adlg-tone: var(--sami-info);
   --sami-adlg-soft: var(--sami-info-soft);
   width: min(calc(100vw - 32px), 420px);
+  max-height: calc(100vh - 48px);
   max-height: calc(100dvh - 48px);
   margin: auto;
   padding: 0;
@@ -69,7 +70,10 @@ sami-alert-dialog {
   &::after {
     content: "";
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     border-radius: inherit;
     box-shadow: 0 0 0 0 var(--sami-adlg-tone);
     opacity: 0.35;

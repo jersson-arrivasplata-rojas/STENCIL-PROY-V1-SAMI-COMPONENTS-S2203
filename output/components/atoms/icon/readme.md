@@ -42,6 +42,7 @@ Icono de interfaz.
  - [sami-alert](../../molecules/alert)
  - [sami-alert-dialog](../../organims/alert-dialog)
  - [sami-amenities](../../molecules/amenities)
+ - [sami-app-sidebar](../../organims/app-sidebar)
  - [sami-auth-layout](../../organims/auth-layout)
  - [sami-badge](../badge)
  - [sami-banner](../../molecules/banner)
@@ -57,6 +58,7 @@ Icono de interfaz.
  - [sami-chip-group](../../molecules/chip-group)
  - [sami-chips-input](../../molecules/chips-input)
  - [sami-close-button](../close-button)
+ - [sami-code-snippet](../../molecules/code-snippet)
  - [sami-collapse](../../molecules/collapse)
  - [sami-color-picker](../fields/color-picker)
  - [sami-combobox](../fields/combobox)
@@ -83,6 +85,7 @@ Icono de interfaz.
  - [sami-image-zoom](../../organims/image-zoom)
  - [sami-itinerary](../../organims/itinerary)
  - [sami-kanban](../../organims/kanban)
+ - [sami-language-switcher](../../molecules/language-switcher)
  - [sami-lightbox](../../organims/lightbox)
  - [sami-list-group](../../molecules/list-group)
  - [sami-listing-card](../../organims/listing-card)
@@ -146,6 +149,7 @@ graph TD;
   sami-alert --> sami-icon
   sami-alert-dialog --> sami-icon
   sami-amenities --> sami-icon
+  sami-app-sidebar --> sami-icon
   sami-auth-layout --> sami-icon
   sami-badge --> sami-icon
   sami-banner --> sami-icon
@@ -161,6 +165,7 @@ graph TD;
   sami-chip-group --> sami-icon
   sami-chips-input --> sami-icon
   sami-close-button --> sami-icon
+  sami-code-snippet --> sami-icon
   sami-collapse --> sami-icon
   sami-color-picker --> sami-icon
   sami-combobox --> sami-icon
@@ -187,6 +192,7 @@ graph TD;
   sami-image-zoom --> sami-icon
   sami-itinerary --> sami-icon
   sami-kanban --> sami-icon
+  sami-language-switcher --> sami-icon
   sami-lightbox --> sami-icon
   sami-list-group --> sami-icon
   sami-listing-card --> sami-icon

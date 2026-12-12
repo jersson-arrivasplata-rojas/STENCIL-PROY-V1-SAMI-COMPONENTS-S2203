@@ -1,6 +1,7 @@
 import { Component, Event, EventEmitter, h, Host, Prop, State } from '@stencil/core';
 import { moneyFormat, parseJson, uniqueId } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
+import { safeUrl } from '../../../utils/sanitize';
 
 export interface ListingImage {
   src: string;
@@ -250,7 +251,7 @@ export class ListingCard {
             ) : null}
             <h3 class="sami-lcard__title" id={titleId}>
               {this.href ? (
-                <a class="sami-lcard__link" href={this.href}>
+                <a class="sami-lcard__link" href={safeUrl(this.href)}>
                   {this.heading}
                 </a>
               ) : (

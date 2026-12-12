@@ -1,6 +1,36 @@
 # SAMI Components
 
-Librería de Web Components (Stencil 2) para construir paneles de operación y analítica: shell con rail y barra superior, navegación, filtros, cifras, gráficos, tablas, formularios, informes guardados, diálogos y notificaciones. Funciona con o sin framework, en navegadores actuales y antiguos.
+Librería de Web Components (Stencil 2) para construir paneles de operación y analítica, tiendas, reservas, cursos, formularios y documentos. Trae:
+
+- shell con barra lateral y barra superior;
+- navegación, filtros, cifras, gráficos y tablas;
+- formularios, informes guardados, diálogos y notificaciones.
+
+Funciona con o sin framework, en navegadores actuales y antiguos.
+
+**Por qué SAMI**
+
+- **Más de 160 componentes** listos para producción. En la galería, cada uno trae su bloque «Cómo usarlo» con el código para copiar y pegar.
+- **Tres idiomas de serie**, español, inglés y portugués, con cambio en vivo (`sami-language-switcher`). Números, fechas y monedas salen en el formato de cada país.
+- **Accesible**: teclado completo, patrones WAI-ARIA, alto contraste de Windows, movimiento reducido y lectores de pantalla.
+- **Seguro por defecto**:
+  - URLs saneadas (`safeUrl`) y HTML saneado en un documento inerte;
+  - importaciones validadas;
+  - campos con `autocomplete`, `maxlength` y teclado móvil correctos;
+  - exportación CSV sin inyección de fórmulas.
+- **Pensado para buscadores**: HTML semántico en *light DOM*, plantillas de `<head>` con `hreflang`, Open Graph y JSON-LD, `robots.txt`, `sitemap.xml` y `llms.txt`.
+- **Funciona en todas partes**: HTML puro, React, Angular y Vue, con build ES5 y fallbacks CSS para navegadores antiguos.
+
+## Documentación
+
+| Guía | Contenido |
+|---|---|
+| [Guía de inicio](docs/getting-started.md) | Instalar, primer uso, frameworks, aplicación completa con `sami-app-sidebar` y mostrar código con `sami-code-snippet`. |
+| [Idiomas](docs/i18n.md) | es / en / pt, `setLocale()`, `sami-language-switcher` y `registerDictionary()` para añadir idiomas. |
+| [Seguridad](docs/security.md) | Qué protege SAMI por su cuenta, CSP recomendada y lista de lo que te toca a ti. |
+| [SEO y buscadores](docs/seo.md) | `<head>` modelo, `hreflang`, Open Graph, prerenderizado, sitemap y lista de comprobación. |
+| [Compatibilidad con navegadores](docs/browser-support.md) | Soporte por motor (Blink, Gecko, WebKit, Goanna, EdgeHTML, Presto, Trident…) y qué se simplifica en cada caso. |
+| Galería (`demo/components.html`) | Todos los componentes en vivo, cada uno con su bloque «Cómo usarlo». |
 
 Hay dos demos:
 
@@ -14,6 +44,8 @@ npm install
 npm start          # desarrollo con recarga: http://localhost:8017
 npm run build      # dist/ (paquete) + www/ (demo estática)
 npx stencil test --spec
+npm run seo -- --site https://tu-dominio.com   # tras el build: sitemap.xml, robots.txt y URLs absolutas
+npm run gallery:snippets                         # regenera los bloques «Cómo usarlo» de la galería
 ```
 
 ## Uso
@@ -30,7 +62,7 @@ Carga **una vez** la hoja global y el loader. Desde la 0.1.0 los componentes ya 
 ```
 
 - `class="sami-body"` en `<body>` aplica el fondo, la tipografía, el anillo de foco, la selección y las barras de scroll. Es opcional: los componentes funcionan sin ella.
-- Idioma: los textos internos (paginación, búsqueda, estados vacíos…) siguen `<html lang>`. Se incluyen `es` (por defecto) y `en`.
+- Idioma: los textos internos (paginación, búsqueda, estados vacíos…) siguen `<html lang>`. Se incluyen `es` (por defecto), `en` y `pt`; `setLocale('en')` o `<sami-language-switcher>` cambian el idioma en vivo. Ver [Idiomas](docs/i18n.md).
 - Las props que reciben listas (`data`, `columns`, `rows`, `items`, `options`) aceptan un array por JavaScript o JSON en el atributo HTML.
 
 ## Temas y tokens
@@ -105,7 +137,33 @@ Las utilidades usan `!important` (como cualquier capa de utilidades) y los color
 
 ### Barras laterales
 
-`global/sidebar.scss` da el contenedor `.sami-sidebar` para montar una barra lateral fuera de `sami-app-shell`: `__header` (marca o selector de espacio de trabajo), `__body` (desplazamiento propio) y `__footer` (menú de usuario). `sami-sidebar--light` la pone sobre la superficie; `is-collapsed` la deja en 64 px. Dentro va `sami-nav` con `variant="light"` o `collapsed` a juego. Los textos que se ocultan al contraer llevan `sami-sidebar__text`; lo que sobra contraído (tarjeta de uso…) va en `sami-sidebar__extra`. Dentro de `sami-app-shell` (con `slot="sidebar"`) el shell la contrae: basta un botón con `data-shell-collapse`.
+**Recomendado: `sami-app-sidebar`.** Es la barra lateral completa como componente:
+
+- cabecera con selector de espacio de trabajo o marca;
+- cuerpo con `sami-nav`;
+- slot `extra` para la tarjeta de uso;
+- pie con menú de ayuda o de cuenta;
+- variantes `dark` y `light`.
+
+Anchos y estado:
+
+- **Ancho:** `width` acepta `sm` (232 px), `md` (272), `lg` (312), `xl` (352) o un número en px. Con `resizable` se ensancha arrastrando el borde (o con flechas; doble clic restaura).
+- **Contraer:** `collapsible` la reduce a 64 px. Los hijos se adaptan solos: `sami-nav` pasa a iconos y `sami-usage-card`, a un anillo compacto.
+- **Recordar:** `storage-key` guarda el ancho y si está contraída.
+
+Dentro de `sami-app-shell`, el contenido se desplaza a la vez que la barra.
+
+```html
+<sami-app-shell>
+  <sami-app-sidebar slot="sidebar" heading="Norte Labs" subheading="Plan Growth" width="md" resizable storage-key="mi-app-sidebar">
+    <sami-nav id="nav"></sami-nav>
+    <sami-usage-card slot="extra" heading="Créditos" value="320" max="500"></sami-usage-card>
+  </sami-app-sidebar>
+  …
+</sami-app-shell>
+```
+
+Para maquetar una barra propia sin el componente, `global/sidebar.scss` da el contenedor `.sami-sidebar` para montar una barra lateral fuera de `sami-app-shell`: `__header` (marca o selector de espacio de trabajo), `__body` (desplazamiento propio) y `__footer` (menú de usuario). `sami-sidebar--light` la pone sobre la superficie; `is-collapsed` la deja en 64 px. Dentro va `sami-nav` con `variant="light"` o `collapsed` a juego. Los textos que se ocultan al contraer llevan `sami-sidebar__text`; lo que sobra contraído (tarjeta de uso…) va en `sami-sidebar__extra`. Dentro de `sami-app-shell` (con `slot="sidebar"`) el shell la contrae: basta un botón con `data-shell-collapse`.
 
 ```html
 <aside class="sami-sidebar sami-sidebar--light" aria-label="Barra lateral">
@@ -131,6 +189,9 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | Componente | Para qué |
 |---|---|
 | `sami-app-shell` | Layout: rail lateral (slot `sidebar`), `topbar`, contenido y `footer`. Enlace "saltar al contenido", rail en panel deslizante por debajo de 1024 px y `collapsed` (64 px, recordado con `storage-key`). |
+| `sami-app-sidebar` | Barra lateral completa: espacio de trabajo, `sami-nav`, slot `extra`, menú del pie, `width` `sm`/`md`/`lg`/`xl` o px, `resizable`, `collapsible`, `variant` `dark`/`light` y `storage-key`. Métodos `toggle()`, `setWidth()`, `getWidth()`; eventos `samiCollapse`, `samiResize`, `samiWorkspaceChange`, `samiMenuSelect`. |
+| `sami-language-switcher` | Selector de idioma (Español, English, Português): cambia `<html lang>`, vuelve a pintar los componentes y lo recuerda con `storage-key`. |
+| `sami-code-snippet` | Bloque de código con resaltado (HTML, JS/TS, CSS, JSON, shell), pestañas, botón de copiar, `collapsible` y `format`. Nunca ejecuta el código. |
 | `sami-nav` | Navegación por grupos, con submenús, contadores y filtro "Ir a una página". `variant="light"` para barras claras; `collapsed` la deja en iconos con su nombre en un tooltip, y los submenús se abren en un menú lateral (también con →). |
 | `sami-topbar` | Barra superior: botón de menú en móvil, disparador de búsqueda (⌘K / Ctrl K) y slot `actions`. |
 | `sami-page-header` | Título, descripción y acciones de la página. |
@@ -423,6 +484,8 @@ registerIcons({ rocket: '<path d="…" />' });
 ```
 
 ## Navegadores y dispositivos
+
+Resumen; la tabla por motor de renderizado está en [Compatibilidad con navegadores](docs/browser-support.md).
 
 El build genera dos versiones y el navegador elige la suya sola: `sami.esm.js` (módulos ES2017, `type="module"`) para los actuales y `sami.js` (ES5 con polyfills, `nomodule`) para los antiguos. Carga siempre las dos etiquetas `<script>`, como en [Uso](#uso).
 

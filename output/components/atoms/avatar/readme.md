@@ -26,6 +26,7 @@ Avatar con imagen o iniciales. Si la imagen falla, cae a las iniciales.
 ### Used by
 
  - [sami-account-button](../account-button)
+ - [sami-app-sidebar](../../organims/app-sidebar)
  - [sami-avatar-group](../../molecules/avatar-group)
  - [sami-chat](../../organims/chat)
  - [sami-chips-input](../../molecules/chips-input)
@@ -37,6 +38,7 @@ Avatar con imagen o iniciales. Si la imagen falla, cae a las iniciales.
 ```mermaid
 graph TD;
   sami-account-button --> sami-avatar
+  sami-app-sidebar --> sami-avatar
   sami-avatar-group --> sami-avatar
   sami-chat --> sami-avatar
   sami-chips-input --> sami-avatar
