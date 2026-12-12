@@ -3,6 +3,8 @@
 ## Sin publicar
 
 ### Cambio de comportamiento
+- `sami-segmented` puede encoger dentro de filas flexibles (`min-width: 0`): los botones se desplazan dentro en vez de ensanchar la página.
+- `sami-tbl-wrap` es `position: relative`, así lo posicionado de la tabla (etiquetas ocultas de casillas…) no desborda la página.
 - `sami-select` ya no usa el `<select>` nativo: abre una lista propia con el estilo de SAMI (igual en todos los navegadores y en tema oscuro), con teclado completo (flechas, Inicio/Fin, Re Pág/Av Pág, escribir para saltar, Esc) y el patrón «combobox de solo selección» de WAI-ARIA. Las opciones admiten `description` e `icon`. Para volver al nativo, `native`. Nuevo método `setFocus()`.
 - `sami-calendar`: `start-hour` y `end-hour` pasan de 7/21 a 0/24 por defecto (la rejilla abre desplazada al horario laboral). Pásalos explícitamente para conservar la rejilla corta.
 
@@ -11,6 +13,12 @@
   - `sami-number-field`: número con botones −/+, flechas, `min`/`max`/`step`, `prefix-text`/`suffix-text` y `value-format`.
   - `sami-time-slots`: elegir día y hora libre para reservas (`from`, `to`, `interval`, `taken`, `closed-days`, `days`); valor `AAAA-MM-DDTHH:MM`.
   - `sami-weekly-hours`: horario semanal por días con varios tramos (`max-ranges`, `default-range`, `step`); valor en JSON.
+- Componentes de pantalla y comercio:
+  - `sami-auth-layout`: pantalla de acceso en tarjeta o dividida, con slots `logo`, `aside` y `footer`, e icono de estado;
+  - `sami-preview-frame`: marco de vista previa de escritorio o móvil;
+  - `sami-divider`: separador horizontal o vertical, con texto opcional;
+  - `sami-countdown`: cuenta atrás accesible (`role="timer"`, evento `samiEnd`);
+  - `sami-payment-card`: tarjeta bancaria ilustrada con reverso, temas y estado congelada.
 - `sami-data-table`:
   - celdas editables (columna `editable: true | 'text' | 'number' | 'select'` con `options`; evento `samiCellEdit`);
   - carga continua (`infinite`, `has-more`, evento `samiLoadMore`).
@@ -38,6 +46,7 @@
     - precios, búsqueda, historial, próximamente, lanzamiento, mantenimiento, 404 y 500.
   - 49 páginas de componentes en uso: interfaz, formularios (fechas y horas incluidas), tablas y gráficos.
   - Sección de pagos (`#/pagos`, pago y tarjetas).
+  - Todas las páginas de la demo se montan con componentes y clases de SAMI (`sami-panel`, `sami-grid`, `sami-hstack`/`sami-vstack`, `sami-tbl`, `sami-auth-layout`…): desaparecen unas 630 reglas `demo-*` propias de `index.html`; solo queda el cromo de la app (marca, uso del plan y botón de la cuenta).
 - `sami-date-picker`: `type="month"` elige un mes (`2026-03`, o un rango `2026-01/2026-06` con `range`) en una rejilla de 12 meses; sustituye al `input type="month"` nativo. Nuevo método `setFocus()`.
 - `window.sami`: todas las funciones de la librería para HTML plano (`toast`, `confirm`, `alert`, `formatValue`, `formatDelta`, `relativeTime`, `plural`, `initials`, `passwordStrength`, `sanitizeHtml`, `parseTime`, `contrastRatio`, `readableInk`, `registerIcons`, `iconNames`, `getLocale`). Los globales anteriores (`samiToast`, `samiConfirm`…) siguen funcionando.
 - Iconos `tag`, `truck`, `store`, `receipt`, `percent`, `gift`, `message-square`, `thumbs-up`, `printer`, `zap` y `barcode` (134 en total).

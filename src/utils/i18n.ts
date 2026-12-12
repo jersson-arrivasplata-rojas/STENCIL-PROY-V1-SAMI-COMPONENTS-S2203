@@ -323,6 +323,19 @@ const es: Dict = {
   efDescriptionPlaceholder: 'Escribe el orden del día, enlaces o notas para los asistentes',
   efDuration: 'Duración: {d}',
   nResults: '{n} resultados',
+  trSource: 'Disponibles',
+  trTarget: 'Elegidos',
+  trSelectAll: 'Seleccionar todo en {list}',
+  trCount: '{n} de {total} seleccionados',
+  trFilter: 'Filtrar…',
+  trFilterList: 'Filtrar {list}',
+  trMoveTo: 'Pasar {n} a {list}',
+  trMoved: 'Movidos a {list}: {n}',
+  trEmptySource: 'No queda nada por elegir',
+  trEmptyTarget: 'Aún no has elegido nada',
+  usageUsed: 'Usado',
+  usageUpgrade: 'Ampliar el plan',
+  accountOf: 'Cuenta de {name}',
 };
 
 const en: Dict = {
@@ -643,6 +656,19 @@ const en: Dict = {
   efDescriptionPlaceholder: 'Write the agenda, links or notes for attendees',
   efDuration: 'Duration: {d}',
   nResults: '{n} results',
+  trSource: 'Available',
+  trTarget: 'Chosen',
+  trSelectAll: 'Select all in {list}',
+  trCount: '{n} of {total} selected',
+  trFilter: 'Filter…',
+  trFilterList: 'Filter {list}',
+  trMoveTo: 'Move {n} to {list}',
+  trMoved: 'Moved to {list}: {n}',
+  trEmptySource: 'Nothing left to choose',
+  trEmptyTarget: 'Nothing chosen yet',
+  usageUsed: 'Used',
+  usageUpgrade: 'Upgrade plan',
+  accountOf: '{name}’s account',
 };
 
 const dictionaries: Record<string, Dict> = { es, en };

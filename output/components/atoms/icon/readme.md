@@ -39,6 +39,7 @@ Icono de interfaz.
 
  - [sami-accordion-item](../../molecules/accordion-item)
  - [sami-alert](../../molecules/alert)
+ - [sami-auth-layout](../../organims/auth-layout)
  - [sami-badge](../badge)
  - [sami-bottom-nav](../../organims/bottom-nav)
  - [sami-breadcrumbs](../../molecules/breadcrumbs)
@@ -72,6 +73,7 @@ Icono de interfaz.
  - [sami-otp-input](../fields/otp-input)
  - [sami-pagination](../../molecules/pagination)
  - [sami-password-field](../fields/password-field)
+ - [sami-payment-card](../../molecules/payment-card)
  - [sami-radio-group](../fields/radio-group)
  - [sami-rich-text](../../organims/rich-text)
  - [sami-segmented](../../molecules/segmented)
@@ -96,6 +98,7 @@ Icono de interfaz.
 graph TD;
   sami-accordion-item --> sami-icon
   sami-alert --> sami-icon
+  sami-auth-layout --> sami-icon
   sami-badge --> sami-icon
   sami-bottom-nav --> sami-icon
   sami-breadcrumbs --> sami-icon
@@ -129,6 +132,7 @@ graph TD;
   sami-otp-input --> sami-icon
   sami-pagination --> sami-icon
   sami-password-field --> sami-icon
+  sami-payment-card --> sami-icon
   sami-radio-group --> sami-icon
   sami-rich-text --> sami-icon
   sami-segmented --> sami-icon

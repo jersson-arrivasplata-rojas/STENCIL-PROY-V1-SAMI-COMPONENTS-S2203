@@ -2607,7 +2607,7 @@ function seguridad() {
               <sami-otp-input id="se-otp" label="Código de verificación" length="6" hint="Prueba con 123456"></sami-otp-input>
             </div>
           </div>
-          <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-mt-4"><sami-badge id="se-2fa-state" tone="warning" dot>Desactivada</sami-badge></div>`,
+          <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-mt-4"><sami-badge id="se-2fa-state" tone="warning" dot><span id="se-2fa-text">Desactivada</span></sami-badge></div>`,
           6,
         ),
         panel(
@@ -2646,9 +2646,8 @@ function seguridad() {
       otp.addEventListener('samiComplete', ev => {
         if (ev.detail === '123456') {
           otp.error = undefined;
-          const st = $in(root, '#se-2fa-state');
-          st.tone = 'success';
-          st.textContent = 'Activada';
+          $in(root, '#se-2fa-state').tone = 'success';
+          $in(root, '#se-2fa-text').textContent = 'Activada';
           ok('Verificación en dos pasos activada');
         } else {
           otp.error = 'El código no es correcto. Revisa la hora de tu teléfono y vuelve a intentarlo.';
@@ -2692,8 +2691,8 @@ function tareas() {
         <sami-button type="submit" variant="primary" label="Añadir"></sami-button>
       </form>` +
       grid(
-        panel('Hoy', '', `<sami-sortable id="tk-today" group="tareas" label="Tareas de hoy" handle empty-text="Nada pendiente para hoy"></sami-sortable>`, 6, `<sami-badge id="tk-today-n" tone="accent">${today.length}</sami-badge>`),
-        panel('Esta semana', '', `<sami-sortable id="tk-week" group="tareas" label="Tareas de esta semana" handle empty-text="Arrastra aquí lo que puede esperar"></sami-sortable>`, 6, `<sami-badge id="tk-week-n" tone="neutral">${week.length}</sami-badge>`),
+        panel('Hoy', '', `<sami-sortable id="tk-today" group="tareas" label="Tareas de hoy" handle empty-text="Nada pendiente para hoy"></sami-sortable>`, 6, `<sami-badge tone="accent"><span id="tk-today-n">${today.length}</span></sami-badge>`),
+        panel('Esta semana', '', `<sami-sortable id="tk-week" group="tareas" label="Tareas de esta semana" handle empty-text="Arrastra aquí lo que puede esperar"></sami-sortable>`, 6, `<sami-badge tone="neutral"><span id="tk-week-n">${week.length}</span></sami-badge>`),
       ),
     init(root) {
       const a = $in(root, '#tk-today');

@@ -1,0 +1,73 @@
+sami-brand {
+  --sami-brand-ink: var(--sami-ink);
+  --sami-brand-muted: var(--sami-muted);
+  display: block;
+}
+
+/* Dentro de la barra lateral toma sus colores */
+:where(.sami-shell__rail, .sami-sidebar) sami-brand {
+  --sami-brand-ink: var(--sami-rail-ink);
+  --sami-brand-muted: var(--sami-rail-muted);
+}
+
+.sami-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 2px 6px;
+  border-radius: var(--sami-radius-md);
+  color: var(--sami-brand-ink);
+  text-decoration: none;
+  &.is-link:focus-visible {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: 2px;
+  }
+}
+
+.sami-brand__logo {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.sami-brand__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--sami-accent);
+  color: var(--sami-accent-ink, #fff);
+  font-size: var(--sami-text-sm);
+  font-weight: 700;
+}
+
+.sami-brand__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sami-brand__name {
+  overflow: hidden;
+  font-size: var(--sami-text-md);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sami-brand__desc {
+  overflow: hidden;
+  color: var(--sami-brand-muted);
+  font-size: var(--sami-text-xs);
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Barra lateral contraída: solo el logotipo */
+.sami-sidebar.is-collapsed .sami-brand__text {
+  display: none;
+}

@@ -734,12 +734,16 @@ function tiendaCheckout() {
         $in(root, '#co-cart').innerHTML = cart.length
           ? cart
               .map(
-                (p, i) => `<li class="sami-hstack sami-flex-wrap sami-gap-3 sami-py-3">
+                (p, i) => `<li class="sami-hstack sami-items-start sami-gap-3 sami-py-3">
                 <img class="sami-rounded-md" src="${p.img}" alt="" width="64" height="64" />
-                <div class="sami-vstack sami-gap-0 sami-flex-grow-1 sami-min-w-0"><strong>${esc(p.name)}</strong><span class="sami-text-muted sami-fs-sm">${esc(p.cat)} · ${money(p.price)}</span></div>
-                <sami-text-field style="inline-size: 84px" size="sm" type="number" min="1" max="9" label="Cantidad de ${esc(p.name)}" hide-label value="${p.qty}" data-i="${i}"></sami-text-field>
-                <strong class="sami-text-end sami-tabular-nums" style="min-inline-size: 84px" data-line-total>${fmt(p.price * p.qty)}</strong>
-                <sami-tooltip text="Quitar del carrito"><sami-close-button size="sm" label="Quitar ${esc(p.name)}" data-rm="${i}"></sami-close-button></sami-tooltip>
+                <div class="sami-hstack sami-flex-wrap sami-justify-between sami-gap-3 sami-flex-grow-1 sami-min-w-0">
+                  <div class="sami-vstack sami-gap-0 sami-min-w-0"><strong>${esc(p.name)}</strong><span class="sami-text-muted sami-fs-sm">${esc(p.cat)} · ${money(p.price)}</span></div>
+                  <div class="sami-hstack sami-gap-3 sami-ms-auto">
+                    <sami-text-field style="inline-size: 76px" size="sm" type="number" min="1" max="9" label="Cantidad de ${esc(p.name)}" hide-label value="${p.qty}" data-i="${i}"></sami-text-field>
+                    <strong class="sami-text-end sami-tabular-nums" style="min-inline-size: 80px" data-line-total>${fmt(p.price * p.qty)}</strong>
+                    <sami-tooltip text="Quitar del carrito"><sami-close-button size="sm" label="Quitar ${esc(p.name)}" data-rm="${i}"></sami-close-button></sami-tooltip>
+                  </div>
+                </div>
               </li>`,
               )
               .join('')
@@ -1174,7 +1178,7 @@ function tiendaVitrina() {
         <sami-navbar id="vt-nav" brand="Casa Norte" brand-href="#/tienda/vitrina" label="Tienda" expand="md" translucent>
           <div slot="actions" style="display: contents">
             <sami-button variant="ghost" icon-only icon="search" label="Buscar en la tienda"></sami-button>
-            <span class="sami-pos-relative sami-d-inline-flex"><sami-button variant="ghost" icon-only icon="shopping-cart" id="vt-cart-btn" href="#/tienda/checkout" label="Carrito, 0 productos"></sami-button><sami-badge class="sami-pos-absolute sami-top-0 sami-start-100 sami-translate-middle sami-pe-none" tone="danger" size="sm" shape="pill" id="vt-cart-n" hidden aria-hidden="true">0</sami-badge></span>
+            <span class="sami-pos-relative sami-d-inline-flex"><sami-button variant="ghost" icon-only icon="shopping-cart" id="vt-cart-btn" href="#/tienda/checkout" label="Carrito, 0 productos"></sami-button><sami-badge class="sami-pos-absolute sami-top-0 sami-start-100 sami-translate-middle sami-pe-none" tone="danger" variant="solid" size="sm" id="vt-cart-badge" hidden aria-hidden="true"><span id="vt-cart-n">0</span></sami-badge></span>
           </div>
         </sami-navbar>
         <div class="sami-p-5" id="vt-body">
@@ -1206,9 +1210,8 @@ function tiendaVitrina() {
         ]);
       const setCount = () => {
         const count = cartCount();
-        const badgeEl = $in(root, '#vt-cart-n');
-        badgeEl.hidden = !count;
-        badgeEl.textContent = String(count);
+        $in(root, '#vt-cart-badge').hidden = !count;
+        $in(root, '#vt-cart-n').textContent = String(count);
         $in(root, '#vt-cart-btn').label = `Ir al carrito, ${count} producto${count === 1 ? '' : 's'}`;
         setBottom();
       };

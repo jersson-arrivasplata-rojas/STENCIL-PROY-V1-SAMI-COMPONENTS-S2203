@@ -151,6 +151,14 @@ sami-auth-layout {
   }
 }
 
+.sami-auth__logo {
+  display: inline-flex;
+}
+.sami-auth__logo[hidden],
+.sami-auth__brand[hidden] {
+  display: none;
+}
+
 .sami-auth__brand {
   display: flex;
   align-items: center;

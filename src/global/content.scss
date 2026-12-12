@@ -194,6 +194,8 @@ $sami-displays-type: (
 
 /* ---------- Tablas simples (HTML propio; para datos interactivos usa sami-data-table) ---------- */
 .sami-tbl-wrap {
+  /* Contiene también lo posicionado de dentro (etiquetas ocultas de casillas…) */
+  position: relative;
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;

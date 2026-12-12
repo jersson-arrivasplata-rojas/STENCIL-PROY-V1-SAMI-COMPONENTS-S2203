@@ -1,6 +1,8 @@
 sami-segmented {
   display: inline-flex;
   max-width: 100%;
+  /* Como ítem flexible puede encoger: los botones se desplazan dentro en vez de ensanchar la fila */
+  min-width: 0;
 }
 
 .sami-seg {

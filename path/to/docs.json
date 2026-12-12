@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T12:15:16",
+  "timestamp": "2026-12-12T13:07:37",
   "compiler": {
     "name": "@stencil/core",
     "version": "2.22.3",
@@ -506,6 +506,207 @@
       "dependents": [],
       "dependencies": [],
       "dependencyGraph": {}
+    },
+    {
+      "filePath": "./src/components/organims/auth-layout/auth-layout.tsx",
+      "encapsulation": "none",
+      "tag": "sami-auth-layout",
+      "docs": "Pantalla de acceso: inicio de sesión, registro, recuperación, verificación,\nbloqueo o estados de cuenta. Centra el formulario en una tarjeta (`card`) o\nlo pone junto a un panel de marca (`split`), que se oculta en anchos estrechos.\nSe adapta al ancho de su contenedor, no solo al de la ventana.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Formulario y acciones."
+        },
+        {
+          "name": "slot",
+          "text": "logo - Logotipo propio (si no, se dibuja uno con las iniciales de `brand`)."
+        },
+        {
+          "name": "slot",
+          "text": "aside - Contenido del panel de marca (`variant=\"split\"`): cita, ventajas…"
+        },
+        {
+          "name": "slot",
+          "text": "footer - Bajo la tarjeta: enlaces legales, idioma, ayuda."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "brand",
+          "type": "string",
+          "mutable": false,
+          "attr": "brand",
+          "reflectToAttr": false,
+          "docs": "Nombre del producto (panel de marca y logotipo por defecto).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "mutable": false,
+          "attr": "description",
+          "reflectToAttr": false,
+          "docs": "Texto bajo el titular.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Titular de la pantalla («Te damos la bienvenida»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true
+        },
+        {
+          "name": "headingLevel",
+          "type": "1 | 2 | 3",
+          "mutable": false,
+          "attr": "heading-level",
+          "reflectToAttr": false,
+          "docs": "Nivel del titular (1 en una página propia; 2 si va dentro de otra).",
+          "docsTags": [],
+          "default": "1",
+          "values": [
+            {
+              "value": "1",
+              "type": "number"
+            },
+            {
+              "value": "2",
+              "type": "number"
+            },
+            {
+              "value": "3",
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "mutable": false,
+          "attr": "icon",
+          "reflectToAttr": false,
+          "docs": "Icono de estado en lugar del logotipo (p. ej. `mail`, `lock`, `alert-triangle`).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "\"accent\" | \"danger\" | \"success\" | \"warning\"",
+          "mutable": false,
+          "attr": "tone",
+          "reflectToAttr": false,
+          "docs": "Tono del icono de estado.",
+          "docsTags": [],
+          "default": "'accent'",
+          "values": [
+            {
+              "value": "accent",
+              "type": "string"
+            },
+            {
+              "value": "danger",
+              "type": "string"
+            },
+            {
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "value": "warning",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "\"card\" | \"split\"",
+          "mutable": false,
+          "attr": "variant",
+          "reflectToAttr": true,
+          "docs": "card: tarjeta centrada. split: panel de marca a la izquierda y formulario a la derecha.",
+          "docsTags": [],
+          "default": "'card'",
+          "values": [
+            {
+              "value": "card",
+              "type": "string"
+            },
+            {
+              "value": "split",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Formulario y acciones."
+        },
+        {
+          "name": "aside",
+          "docs": "Contenido del panel de marca (`variant=\"split\"`): cita, ventajas…"
+        },
+        {
+          "name": "footer",
+          "docs": "Bajo la tarjeta: enlaces legales, idioma, ayuda."
+        },
+        {
+          "name": "logo",
+          "docs": "Logotipo propio (si no, se dibuja uno con las iniciales de `brand`)."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-auth-layout": [
+          "sami-icon"
+        ]
+      }
     },
     {
       "filePath": "./src/components/atoms/avatar/avatar.tsx",
@@ -5164,6 +5365,114 @@
       }
     },
     {
+      "filePath": "./src/components/atoms/countdown/countdown.tsx",
+      "encapsulation": "none",
+      "tag": "sami-countdown",
+      "docs": "Cuenta atrás hasta una fecha: lanzamientos, ofertas, vuelta de un mantenimiento.\nSe actualiza cada segundo y se detiene al llegar a cero (`samiEnd`). Los lectores\nde pantalla leen el tiempo que falta al llegar al elemento, sin anuncios cada segundo.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible («Faltan para el lanzamiento»).",
+          "docsTags": [],
+          "default": "'Tiempo restante'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"lg\" | \"md\" | \"sm\"",
+          "mutable": false,
+          "attr": "size",
+          "reflectToAttr": false,
+          "docs": "Tamaño.",
+          "docsTags": [],
+          "default": "'md'",
+          "values": [
+            {
+              "value": "lg",
+              "type": "string"
+            },
+            {
+              "value": "md",
+              "type": "string"
+            },
+            {
+              "value": "sm",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "target",
+          "type": "number | string",
+          "mutable": false,
+          "attr": "target",
+          "reflectToAttr": false,
+          "docs": "Fecha de destino: ISO («2026-12-24T00:00») o milisegundos.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true
+        },
+        {
+          "name": "units",
+          "type": "string",
+          "mutable": false,
+          "attr": "units",
+          "reflectToAttr": false,
+          "docs": "Unidades visibles, separadas por coma.",
+          "docsTags": [],
+          "default": "'days,hours,minutes,seconds'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "samiEnd",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al llegar a cero.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "./src/components/organims/data-table/data-table.tsx",
       "encapsulation": "none",
       "tag": "sami-data-table",
@@ -6003,6 +6312,119 @@
           "sami-date-picker"
         ]
       }
+    },
+    {
+      "filePath": "./src/components/atoms/divider/divider.tsx",
+      "encapsulation": "none",
+      "tag": "sami-divider",
+      "docs": "Separador entre bloques: una línea, o una línea con texto en medio\n(«o», «Hoy», «Mensajes nuevos»). En vertical separa elementos de una fila.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "align",
+          "type": "\"center\" | \"end\" | \"start\"",
+          "mutable": false,
+          "attr": "align",
+          "reflectToAttr": false,
+          "docs": "Posición del texto.",
+          "docsTags": [],
+          "default": "'center'",
+          "values": [
+            {
+              "value": "center",
+              "type": "string"
+            },
+            {
+              "value": "end",
+              "type": "string"
+            },
+            {
+              "value": "start",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Texto en medio de la línea (solo en horizontal).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "mutable": false,
+          "attr": "orientation",
+          "reflectToAttr": true,
+          "docs": "Orientación.",
+          "docsTags": [],
+          "default": "'horizontal'",
+          "values": [
+            {
+              "value": "horizontal",
+              "type": "string"
+            },
+            {
+              "value": "vertical",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "spacing",
+          "type": "\"lg\" | \"md\" | \"none\" | \"sm\"",
+          "mutable": false,
+          "attr": "spacing",
+          "reflectToAttr": false,
+          "docs": "Espacio antes y después: none, sm (8 px), md (16 px) o lg (24 px).",
+          "docsTags": [],
+          "default": "'md'",
+          "values": [
+            {
+              "value": "lg",
+              "type": "string"
+            },
+            {
+              "value": "md",
+              "type": "string"
+            },
+            {
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "value": "sm",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
     },
     {
       "filePath": "./src/components/organims/drawer/drawer.tsx",
@@ -7424,6 +7846,7 @@
       "dependents": [
         "sami-accordion-item",
         "sami-alert",
+        "sami-auth-layout",
         "sami-badge",
         "sami-bottom-nav",
         "sami-breadcrumbs",
@@ -7457,6 +7880,7 @@
         "sami-otp-input",
         "sami-pagination",
         "sami-password-field",
+        "sami-payment-card",
         "sami-radio-group",
         "sami-rich-text",
         "sami-segmented",
@@ -7482,6 +7906,9 @@
           "sami-icon"
         ],
         "sami-alert": [
+          "sami-icon"
+        ],
+        "sami-auth-layout": [
           "sami-icon"
         ],
         "sami-badge": [
@@ -7581,6 +8008,9 @@
           "sami-icon"
         ],
         "sami-password-field": [
+          "sami-icon"
+        ],
+        "sami-payment-card": [
           "sami-icon"
         ],
         "sami-radio-group": [
@@ -11560,6 +11990,257 @@
       }
     },
     {
+      "filePath": "./src/components/molecules/payment-card/payment-card.tsx",
+      "encapsulation": "none",
+      "tag": "sami-payment-card",
+      "docs": "Tarjeta de pago dibujada: vista previa en el formulario de pago, tarjetas\nguardadas o virtuales. Es una imagen (role=\"img\") con un nombre que dice\nmarca, últimas cifras, titular y vencimiento; no muestra el número completo\nsalvo con `reveal`. `flipped` gira la tarjeta para enseñar el CVC.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "bank",
+          "type": "string",
+          "mutable": false,
+          "attr": "bank",
+          "reflectToAttr": false,
+          "docs": "Banco o emisor (arriba a la izquierda).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "brand",
+          "type": "\"amex\" | \"mastercard\" | \"other\" | \"visa\"",
+          "mutable": false,
+          "attr": "brand",
+          "reflectToAttr": false,
+          "docs": "Marca.",
+          "docsTags": [],
+          "default": "'visa'",
+          "values": [
+            {
+              "value": "amex",
+              "type": "string"
+            },
+            {
+              "value": "mastercard",
+              "type": "string"
+            },
+            {
+              "value": "other",
+              "type": "string"
+            },
+            {
+              "value": "visa",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "cvc",
+          "type": "string",
+          "mutable": false,
+          "attr": "cvc",
+          "reflectToAttr": false,
+          "docs": "CVC que se dibuja en el reverso (se enmascara con puntos).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "expiry",
+          "type": "string",
+          "mutable": false,
+          "attr": "expiry",
+          "reflectToAttr": false,
+          "docs": "Vencimiento («MM/AA»).",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "flipped",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "flipped",
+          "reflectToAttr": true,
+          "docs": "Muestra el reverso (banda y CVC).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "frozen",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "frozen",
+          "reflectToAttr": true,
+          "docs": "Congelada: se ve apagada y lo dice en el nombre accesible.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "holder",
+          "type": "string",
+          "mutable": false,
+          "attr": "holder",
+          "reflectToAttr": false,
+          "docs": "Titular.",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible propio (si no, se compone con los datos).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "last4",
+          "type": "string",
+          "mutable": false,
+          "attr": "last4",
+          "reflectToAttr": false,
+          "docs": "Últimas 4 cifras.",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "number",
+          "type": "string",
+          "mutable": false,
+          "attr": "number",
+          "reflectToAttr": false,
+          "docs": "Número completo (solo se muestra con `reveal`).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "reveal",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "reveal",
+          "reflectToAttr": false,
+          "docs": "Muestra el número completo en lugar de •••• 1234.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "theme",
+          "type": "\"blue\" | \"dark\" | \"green\" | \"violet\"",
+          "mutable": false,
+          "attr": "theme",
+          "reflectToAttr": true,
+          "docs": "Color.",
+          "docsTags": [],
+          "default": "'blue'",
+          "values": [
+            {
+              "value": "blue",
+              "type": "string"
+            },
+            {
+              "value": "dark",
+              "type": "string"
+            },
+            {
+              "value": "green",
+              "type": "string"
+            },
+            {
+              "value": "violet",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-payment-card": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/molecules/popover/popover.tsx",
       "encapsulation": "none",
       "tag": "sami-popover",
@@ -11822,6 +12503,107 @@
           "sami-popover"
         ]
       }
+    },
+    {
+      "filePath": "./src/components/molecules/preview-frame/preview-frame.tsx",
+      "encapsulation": "none",
+      "tag": "sami-preview-frame",
+      "docs": "Marco de vista previa: muestra una pantalla como se vería en un navegador\r\nde escritorio o en un móvil. Lo de dentro se adapta al ancho del marco\r\n(container queries), así que sirve para enseñar diseños responsive.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- La pantalla que se previsualiza."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "device",
+          "type": "\"desktop\" | \"mobile\"",
+          "mutable": false,
+          "attr": "device",
+          "reflectToAttr": true,
+          "docs": "Dispositivo.",
+          "docsTags": [],
+          "default": "'desktop'",
+          "values": [
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible de la región («Vista previa: inicio de sesión»).",
+          "docsTags": [],
+          "default": "'Vista previa'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "minHeight",
+          "type": "number",
+          "mutable": false,
+          "attr": "min-height",
+          "reflectToAttr": false,
+          "docs": "Alto mínimo del área de la pantalla, en px.",
+          "docsTags": [],
+          "default": "560",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "mutable": false,
+          "attr": "url",
+          "reflectToAttr": false,
+          "docs": "Dirección que se muestra en la barra (solo decorativa).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "La pantalla que se previsualiza."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
     },
     {
       "filePath": "./src/components/atoms/progress/progress.tsx",

@@ -107,6 +107,7 @@
         <li><a href="#cat-datos">Datos y listas <span class="g-toc__n">7</span></a></li>
         <li><a href="#cat-contenido">Contenido y medios <span class="g-toc__n">4</span></a></li>
         <li><a href="#cat-trabajo">Trabajo en equipo <span class="g-toc__n">3</span></a></li>
+        <li><a href="#cat-pantallas">Pantallas y comercio <span class="g-toc__n">4</span></a></li>
       </ul>
     </nav>
 
@@ -963,6 +964,71 @@
 
         </div>
       </section>
+
+      <section class="g-cat" id="cat-pantallas" aria-labelledby="cat-pantallas-h">
+        <header class="g-cat__head">
+          <h2 class="g-cat__title" id="cat-pantallas-h">Pantallas y comercio</h2>
+          <p class="g-cat__desc">Pantalla de acceso, marco de vista previa, divisor, cuenta atrás y tarjeta de pago.</p>
+        </header>
+        <div class="g-grid">
+      <section class="g-card g-card--wide" aria-labelledby="h-auth">
+          <h3 class="g-card__title" id="h-auth">Acceso dentro de un marco de vista previa</h3>
+          <div class="sami-hstack sami-flex-wrap sami-gap-3 sami-mb-4">
+            <sami-segmented id="g-auth-variant" label="Estilo" value="card" options='[{"value":"card","label":"Tarjeta"},{"value":"split","label":"Dividida"}]'></sami-segmented>
+            <sami-segmented id="g-auth-device" label="Vista" value="desktop" options='[{"value":"desktop","label":"Escritorio","icon":"layout-dashboard"},{"value":"mobile","label":"Móvil","icon":"phone"}]'></sami-segmented>
+          </div>
+          <sami-preview-frame id="g-frame" url="app.samisuite.example/acceso" min-height="520">
+            <sami-auth-layout id="g-auth" brand="SAMI Suite" heading="Te damos la bienvenida" description="Entra para seguir con tu trabajo.">
+              <svg slot="logo" width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--sami-accent)" /><rect x="8" y="16" width="4" height="8" rx="2" fill="#fff" opacity=".55" /><rect x="14" y="11" width="4" height="13" rx="2" fill="#fff" opacity=".8" /><rect x="20" y="7" width="4" height="17" rx="2" fill="#fff" /></svg>
+              <div slot="aside" class="sami-vstack sami-gap-4">
+                <blockquote class="sami-m-0 sami-fs-lg">«Cerramos el mes en dos días en vez de cinco.»</blockquote>
+                <p class="sami-m-0 sami-fs-sm">Ana Torres · Norte Labs</p>
+              </div>
+              <form class="sami-vstack sami-gap-4" novalidate onsubmit="event.preventDefault()">
+                <sami-text-field label="Correo" type="email" autocomplete="email" placeholder="tu@empresa.com"></sami-text-field>
+                <sami-password-field label="Contraseña" show-strength="false" rules="[]"></sami-password-field>
+                <sami-button block type="submit" variant="primary" label="Entrar"></sami-button>
+                <sami-divider label="o" spacing="none"></sami-divider>
+                <sami-button block variant="secondary" icon="key" label="Entrar con SSO de tu empresa"></sami-button>
+              </form>
+              <p slot="footer" class="sami-m-0 sami-fs-xs sami-text-muted sami-text-center">Términos · Privacidad</p>
+            </sami-auth-layout>
+          </sami-preview-frame>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-divider">
+          <h3 class="g-card__title" id="h-divider">Divisor</h3>
+          <div class="g-stack">
+            <sami-divider></sami-divider>
+            <sami-divider label="o continúa con"></sami-divider>
+            <sami-divider label="Hoy" align="start"></sami-divider>
+            <div class="sami-hstack sami-gap-3" style="block-size: 32px">
+              <span>Editar</span><sami-divider orientation="vertical" spacing="none"></sami-divider><span>Duplicar</span><sami-divider orientation="vertical" spacing="none"></sami-divider><span>Archivar</span>
+            </div>
+          </div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-countdown">
+          <h3 class="g-card__title" id="h-countdown">Cuenta atrás</h3>
+          <div class="g-stack">
+            <sami-countdown id="g-countdown" label="Lanzamiento" size="lg"></sami-countdown>
+            <sami-countdown id="g-countdown-sm" label="Oferta" units="hours,minutes,seconds" size="sm"></sami-countdown>
+          </div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-pcard">
+          <h3 class="g-card__title" id="h-pcard">Tarjeta de pago</h3>
+          <div class="g-stack">
+            <sami-payment-card id="g-pcard" brand="visa" last4="4242" holder="ANA TORRES" expiry="08/28" bank="Banco Andino" cvc="123"></sami-payment-card>
+            <div class="sami-hstack sami-flex-wrap sami-gap-2">
+              <sami-button size="sm" id="g-pcard-flip" icon="refresh" label="Girar"></sami-button>
+              <sami-toggle-button size="sm" id="g-pcard-freeze" icon="lock" label="Congelar" label-pressed="Congelada"></sami-toggle-button>
+              <sami-select size="sm" id="g-pcard-theme" label="Tema" label-position="inline" value="blue" options='[{"value":"blue","label":"Azul"},{"value":"dark","label":"Oscuro"},{"value":"green","label":"Verde"},{"value":"violet","label":"Violeta"}]'></sami-select>
+            </div>
+          </div>
+        </section>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -1569,6 +1635,20 @@
         }, { rootMargin: '-20% 0px -70% 0px' });
         document.querySelectorAll('.g-cat').forEach(function (c) { catObs.observe(c); });
       }
+    })();
+  
+    /* Pantallas y comercio */
+    (function () {
+      var auth = document.getElementById('g-auth');
+      var frame = document.getElementById('g-frame');
+      document.getElementById('g-auth-variant').addEventListener('samiChange', function (e) { auth.variant = e.detail; });
+      document.getElementById('g-auth-device').addEventListener('samiChange', function (e) { frame.device = e.detail; });
+      document.getElementById('g-countdown').target = new Date(Date.now() + ((3 * 24 + 5) * 3600 + 42 * 60) * 1000).toISOString();
+      document.getElementById('g-countdown-sm').target = new Date(Date.now() + (5 * 3600 + 12 * 60) * 1000).toISOString();
+      var pc = document.getElementById('g-pcard');
+      document.getElementById('g-pcard-flip').addEventListener('click', function () { pc.flipped = !pc.flipped; });
+      document.getElementById('g-pcard-freeze').addEventListener('samiChange', function (e) { pc.frozen = !!e.detail; });
+      document.getElementById('g-pcard-theme').addEventListener('samiChange', function (e) { pc.theme = e.detail || 'blue'; });
     })();
   </script>
 </body>

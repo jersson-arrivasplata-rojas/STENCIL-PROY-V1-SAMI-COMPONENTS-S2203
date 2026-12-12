@@ -1,0 +1,75 @@
+sami-account-button {
+  display: inline-flex;
+}
+
+.sami-account {
+  @include sami-type(var(--sami-text-sm));
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 260px;
+  height: 40px;
+  padding: 0 8px 0 4px;
+  border: 0;
+  border-radius: var(--sami-radius-md);
+  background: transparent;
+  color: var(--sami-ink);
+  cursor: pointer;
+  transition: background-color var(--sami-duration-1) ease-out;
+  &:hover {
+    background: var(--sami-surface-2);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: 2px;
+  }
+  @include sami-reduced-motion {
+    transition: none;
+  }
+}
+
+.sami-account__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+  text-align: start;
+}
+
+.sami-account__name,
+.sami-account__desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sami-account__name {
+  font-weight: 500;
+}
+
+.sami-account__desc {
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+}
+
+.sami-account__chevron {
+  flex-shrink: 0;
+  color: var(--sami-muted);
+}
+
+sami-account-button[compact] .sami-account {
+  padding: 0 4px;
+}
+sami-account-button[compact] :is(.sami-account__text, .sami-account__chevron) {
+  display: none;
+}
+
+@media (max-width: 899.98px) {
+  .sami-account {
+    padding: 0 4px;
+  }
+  .sami-account__text,
+  .sami-account__chevron {
+    display: none;
+  }
+}

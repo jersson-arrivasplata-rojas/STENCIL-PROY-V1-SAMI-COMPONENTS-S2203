@@ -24,8 +24,25 @@ describe('sami-auth-layout', () => {
     expect(aside.hasAttribute('hidden')).toBe(false);
     expect(aside.querySelector('.sami-auth__brand').textContent).toContain('SAMI Suite');
     expect(aside.querySelector('#q')).not.toBeNull();
-    // el logotipo va en el panel, no se repite sobre el titular
+    // las iniciales van en el panel, no se repiten sobre el titular
     expect(page.root.querySelector('.sami-auth__head .sami-auth__mark')).toBeNull();
+    expect(aside.querySelector('.sami-auth__mark').textContent).toBe('SS');
+  });
+
+  it('el logotipo se queda sobre el titular al cambiar de variante', async () => {
+    const page = await newSpecPage({
+      components: [AuthLayout],
+      html: `<sami-auth-layout brand="SAMI Suite" heading="Entra"><svg slot="logo" id="lg"></svg><p slot="aside" id="q">Cita</p></sami-auth-layout>`,
+    });
+    page.root.variant = 'split';
+    await page.waitForChanges();
+    expect(page.root.querySelector('.sami-auth__head .sami-auth__logo #lg')).not.toBeNull();
+    expect(page.root.querySelector('.sami-auth__aside-body #q')).not.toBeNull();
+    expect(page.root.querySelector('.sami-auth__brand').hasAttribute('hidden')).toBe(false);
+    page.root.variant = 'card';
+    await page.waitForChanges();
+    expect(page.root.querySelector('.sami-auth__brand').hasAttribute('hidden')).toBe(true);
+    expect(page.root.querySelector('.sami-auth__aside-body #q')).not.toBeNull();
   });
 
   it('icono de estado con tono y nivel de titular', async () => {

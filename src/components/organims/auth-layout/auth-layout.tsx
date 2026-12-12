@@ -59,14 +59,12 @@ export class AuthLayout {
       .join('');
   }
 
-  private mark() {
-    return this.hasLogo ? (
-      <slot name="logo"></slot>
-    ) : this.brand ? (
+  private initialsMark() {
+    return (
       <span class="sami-auth__mark" aria-hidden="true">
         {this.initials()}
       </span>
-    ) : null;
+    );
   }
 
   render() {
@@ -76,12 +74,11 @@ export class AuthLayout {
       <Host>
         <div class={{ 'sami-auth': true, [`sami-auth--${this.variant}`]: true, 'sami-auth--has-aside': split && this.hasAside }}>
           <div class="sami-auth__aside" hidden={!split}>
-            {split && this.brand ? (
-              <div class="sami-auth__brand">
-                {this.mark()}
-                <span>{this.brand}</span>
-              </div>
-            ) : null}
+            {/* Estructura fija: los <slot> nunca cambian de sitio al alternar la variante */}
+            <div class="sami-auth__brand" hidden={!(split && this.brand)}>
+              {this.hasLogo ? null : this.initialsMark()}
+              <span>{this.brand}</span>
+            </div>
             <div class="sami-auth__aside-body">
               <slot name="aside"></slot>
             </div>
@@ -93,9 +90,11 @@ export class AuthLayout {
                   <span class={`sami-auth__icon sami-auth__icon--${this.tone}`} aria-hidden="true">
                     <sami-icon name={this.icon} size={26}></sami-icon>
                   </span>
-                ) : split && this.brand ? null : (
-                  this.mark()
-                )}
+                ) : null}
+                <span class="sami-auth__logo" hidden={!this.hasLogo || !!this.icon}>
+                  <slot name="logo"></slot>
+                </span>
+                {!this.icon && !this.hasLogo && !split && this.brand ? this.initialsMark() : null}
                 <Heading class="sami-auth__title">{this.heading}</Heading>
                 {this.description ? <p class="sami-auth__desc">{this.description}</p> : null}
               </div>

@@ -136,7 +136,7 @@ export function listPage(id) {
       (e.charts ? grid(...e.charts(rows).map(c => panel(c.title, c.sub, chart(c), c.span || 6))) : '') +
       `<section class="sami-mt-10" aria-labelledby="cx-h">
         <div class="sami-hstack sami-flex-wrap sami-items-end sami-justify-between sami-gap-3 sami-mb-4"><div><h2 class="sami-section-title" id="cx-h">${esc(e.listHeading || `Todos los ${e.title.toLowerCase()}`)}</h2><p class="sami-section-sub">${esc(e.listSub || 'Pulsa una fila para abrir el detalle. Marca varias para archivarlas a la vez.')}</p></div>
-          <div class="sami-hstack sami-flex-wrap sami-row-gap-2">${statuses.length && statuses.length <= 5 ? `<sami-segmented id="cx-filter" label="${esc(statusCol.l)}" value="all"></sami-segmented>` : statuses.length ? `<sami-select id="cx-filter" label="${esc(statusCol.l)}" hide-label value="all" size="sm"></sami-select>` : ''}${
+          <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-min-w-0 sami-mw-100">${statuses.length && statuses.length <= 5 ? `<sami-segmented id="cx-filter" label="${esc(statusCol.l)}" value="all"></sami-segmented>` : statuses.length ? `<sami-select id="cx-filter" label="${esc(statusCol.l)}" hide-label value="all" size="sm"></sami-select>` : ''}${
             e.card ? `<sami-segmented id="cx-view" label="Vista" value="table" icon-only></sami-segmented>` : ''
           }</div></div>
         <div id="cx-table-wrap"><sami-data-table id="cx-table" caption="${esc(e.title)}" page-size="10" row-clickable selectable search-placeholder="${esc(e.search || 'Buscar…')}">

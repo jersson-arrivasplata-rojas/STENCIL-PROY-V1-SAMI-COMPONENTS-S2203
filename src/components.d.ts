@@ -45,6 +45,7 @@ import { StepItem } from "./components/molecules/stepper/stepper";
 import { TabItem } from "./components/molecules/tabs-nav/tabs-nav";
 import { TimelineItem } from "./components/molecules/timeline/timeline";
 import { ToastOptions } from "./utils/toast";
+import { TransferOption } from "./components/molecules/transfer/transfer";
 import { TreeItem } from "./components/molecules/tree/tree";
 import { WeeklyHoursValue } from "./components/atoms/fields/weekly-hours/weekly-hours";
 export namespace Components {
@@ -97,6 +98,37 @@ export namespace Components {
           * Alterna la sección (o la fija si se pasa `force`).
          */
         "toggle": (force?: boolean) => Promise<void>;
+    }
+    /**
+     * Botón de la cuenta para la barra superior: avatar, nombre, cargo y flecha.
+     * Se usa como disparador de un menú: `<sami-popover><sami-account-button slot="trigger" …>`.
+     * En pantallas estrechas (o con `compact`) solo se ve el avatar.
+     */
+    interface SamiAccountButton {
+        /**
+          * Solo el avatar, a cualquier ancho.
+         */
+        "compact": boolean;
+        /**
+          * Segunda línea: cargo, correo o espacio de trabajo.
+         */
+        "description"?: string;
+        /**
+          * Nombre accesible. Por defecto «Cuenta de {nombre}».
+         */
+        "label"?: string;
+        /**
+          * Nombre de la persona.
+         */
+        "name": string;
+        /**
+          * Foto (si no, iniciales).
+         */
+        "src"?: string;
+        /**
+          * Estado de presencia del avatar.
+         */
+        "status"?: 'online' | 'away' | 'busy' | 'offline';
     }
     /**
      * Aviso en línea sobre el estado de la página o de una sección.
@@ -287,6 +319,29 @@ export namespace Components {
           * Nombre accesible.
          */
         "label"?: string;
+    }
+    /**
+     * Marca de la aplicación: logotipo, nombre y una segunda línea (espacio de
+     * trabajo, plan). Va en la barra lateral de `sami-app-shell`, en `.sami-sidebar`
+     * o en cualquier cabecera; dentro de la barra lateral toma sus colores.
+     */
+    interface SamiBrand {
+        /**
+          * Segunda línea: espacio de trabajo, plan, entorno…
+         */
+        "description"?: string;
+        /**
+          * Enlace (normalmente a la página de inicio).
+         */
+        "href"?: string;
+        /**
+          * Nombre accesible del enlace, si debe decir algo más que el nombre (p. ej. «SAMI Suite, inicio»).
+         */
+        "label"?: string;
+        /**
+          * Nombre de la aplicación o la empresa.
+         */
+        "name": string;
     }
     /**
      * Ruta de navegación. El último elemento es la página actual (aria-current="page").
@@ -3845,6 +3900,59 @@ export namespace Components {
         "searchLabel"?: string;
     }
     /**
+     * Lista de transferencia: dos listas y flechas para pasar elementos de una a otra
+     * (permisos de un rol, miembros de un equipo, columnas visibles de un informe).
+     * Se marcan casillas y se pulsa la flecha; doble clic pasa un elemento suelto.
+     * Cada lista tiene «seleccionar todo», contador y filtro sin acentos. El valor
+     * es la lista de la derecha, en el orden en que se añadió.
+     */
+    interface SamiTransfer {
+        /**
+          * Desactiva todo el campo.
+         */
+        "disabled": boolean;
+        /**
+          * Mensaje de error (también marca el campo como inválido).
+         */
+        "error"?: string;
+        /**
+          * Muestra un filtro encima de cada lista.
+         */
+        "filterable": boolean;
+        /**
+          * Altura de cada lista (CSS).
+         */
+        "height": string;
+        /**
+          * Texto de ayuda bajo las listas.
+         */
+        "hint"?: string;
+        /**
+          * Nombre del campo (título visible encima de las dos listas).
+         */
+        "label"?: string;
+        /**
+          * Nombre para formularios nativos: añade un campo oculto por valor elegido.
+         */
+        "name"?: string;
+        /**
+          * Opciones: array o JSON `[{ "value": "a", "label": "A", "description": "…" }]`, o textos sueltos.
+         */
+        "options": string | Array<TransferOption | string>;
+        /**
+          * Título de la lista de la izquierda. Por defecto «Disponibles».
+         */
+        "sourceLabel"?: string;
+        /**
+          * Título de la lista de la derecha. Por defecto «Elegidos».
+         */
+        "targetLabel"?: string;
+        /**
+          * Valores de la lista de la derecha: array o JSON.
+         */
+        "value": string | string[];
+    }
+    /**
      * Árbol navegable (carpetas, categorías, organigrama). Patrón treeview de ARIA:
      * ↑↓ recorren, → abre o entra, ← cierra o sube al padre, Inicio/Fin,
      * Intro/Espacio eligen, * abre los hermanos, y teclear salta por la inicial.
@@ -3894,6 +4002,49 @@ export namespace Components {
           * `files`: iconos de carpeta y archivo cuando el nodo no trae icono.
          */
         "variant": 'default' | 'files';
+    }
+    /**
+     * Bloque de consumo de un plan o una cuota: créditos, almacenamiento, usuarios.
+     * Título, segunda línea, barra de progreso y un enlace para ampliar. Pensado
+     * para el pie de la barra lateral (toma sus colores) y también para paneles.
+     */
+    interface SamiUsageCard {
+        /**
+          * Segunda línea («Se renuevan el 1 de enero»).
+         */
+        "description"?: string;
+        /**
+          * Qué se consume («Créditos de análisis», «Almacenamiento»).
+         */
+        "heading": string;
+        /**
+          * Enlace para ampliar o gestionar el plan.
+         */
+        "href"?: string;
+        /**
+          * Etiqueta de la barra. Por defecto «Usado».
+         */
+        "label"?: string;
+        /**
+          * Texto del enlace. Por defecto «Ampliar el plan».
+         */
+        "linkLabel"?: string;
+        /**
+          * Límite.
+         */
+        "max": number;
+        /**
+          * Color de la barra; `auto` pasa a ámbar y rojo al acercarse al límite.
+         */
+        "tone": 'accent' | 'success' | 'warning' | 'danger' | 'auto';
+        /**
+          * Consumo actual.
+         */
+        "value": number;
+        /**
+          * Texto de la cifra («6.800 de 10.000»). Por defecto, el porcentaje.
+         */
+        "valueText"?: string;
     }
     /**
      * Horario semanal: abierto/cerrado por día y uno o varios tramos de horas
@@ -4155,6 +4306,10 @@ export interface SamiTopbarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiTopbarElement;
 }
+export interface SamiTransferCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiTransferElement;
+}
 export interface SamiTreeCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiTreeElement;
@@ -4185,6 +4340,17 @@ declare global {
     var HTMLSamiAccordionItemElement: {
         prototype: HTMLSamiAccordionItemElement;
         new (): HTMLSamiAccordionItemElement;
+    };
+    /**
+     * Botón de la cuenta para la barra superior: avatar, nombre, cargo y flecha.
+     * Se usa como disparador de un menú: `<sami-popover><sami-account-button slot="trigger" …>`.
+     * En pantallas estrechas (o con `compact`) solo se ve el avatar.
+     */
+    interface HTMLSamiAccountButtonElement extends Components.SamiAccountButton, HTMLStencilElement {
+    }
+    var HTMLSamiAccountButtonElement: {
+        prototype: HTMLSamiAccountButtonElement;
+        new (): HTMLSamiAccountButtonElement;
     };
     /**
      * Aviso en línea sobre el estado de la página o de una sección.
@@ -4263,6 +4429,17 @@ declare global {
     var HTMLSamiBottomNavElement: {
         prototype: HTMLSamiBottomNavElement;
         new (): HTMLSamiBottomNavElement;
+    };
+    /**
+     * Marca de la aplicación: logotipo, nombre y una segunda línea (espacio de
+     * trabajo, plan). Va en la barra lateral de `sami-app-shell`, en `.sami-sidebar`
+     * o en cualquier cabecera; dentro de la barra lateral toma sus colores.
+     */
+    interface HTMLSamiBrandElement extends Components.SamiBrand, HTMLStencilElement {
+    }
+    var HTMLSamiBrandElement: {
+        prototype: HTMLSamiBrandElement;
+        new (): HTMLSamiBrandElement;
     };
     /**
      * Ruta de navegación. El último elemento es la página actual (aria-current="page").
@@ -5233,6 +5410,19 @@ declare global {
         new (): HTMLSamiTopbarElement;
     };
     /**
+     * Lista de transferencia: dos listas y flechas para pasar elementos de una a otra
+     * (permisos de un rol, miembros de un equipo, columnas visibles de un informe).
+     * Se marcan casillas y se pulsa la flecha; doble clic pasa un elemento suelto.
+     * Cada lista tiene «seleccionar todo», contador y filtro sin acentos. El valor
+     * es la lista de la derecha, en el orden en que se añadió.
+     */
+    interface HTMLSamiTransferElement extends Components.SamiTransfer, HTMLStencilElement {
+    }
+    var HTMLSamiTransferElement: {
+        prototype: HTMLSamiTransferElement;
+        new (): HTMLSamiTransferElement;
+    };
+    /**
      * Árbol navegable (carpetas, categorías, organigrama). Patrón treeview de ARIA:
      * ↑↓ recorren, → abre o entra, ← cierra o sube al padre, Inicio/Fin,
      * Intro/Espacio eligen, * abre los hermanos, y teclear salta por la inicial.
@@ -5246,6 +5436,17 @@ declare global {
     var HTMLSamiTreeElement: {
         prototype: HTMLSamiTreeElement;
         new (): HTMLSamiTreeElement;
+    };
+    /**
+     * Bloque de consumo de un plan o una cuota: créditos, almacenamiento, usuarios.
+     * Título, segunda línea, barra de progreso y un enlace para ampliar. Pensado
+     * para el pie de la barra lateral (toma sus colores) y también para paneles.
+     */
+    interface HTMLSamiUsageCardElement extends Components.SamiUsageCard, HTMLStencilElement {
+    }
+    var HTMLSamiUsageCardElement: {
+        prototype: HTMLSamiUsageCardElement;
+        new (): HTMLSamiUsageCardElement;
     };
     /**
      * Horario semanal: abierto/cerrado por día y uno o varios tramos de horas
@@ -5265,6 +5466,7 @@ declare global {
     interface HTMLElementTagNameMap {
         "sami-accordion": HTMLSamiAccordionElement;
         "sami-accordion-item": HTMLSamiAccordionItemElement;
+        "sami-account-button": HTMLSamiAccountButtonElement;
         "sami-alert": HTMLSamiAlertElement;
         "sami-app-shell": HTMLSamiAppShellElement;
         "sami-auth-layout": HTMLSamiAuthLayoutElement;
@@ -5272,6 +5474,7 @@ declare global {
         "sami-avatar-group": HTMLSamiAvatarGroupElement;
         "sami-badge": HTMLSamiBadgeElement;
         "sami-bottom-nav": HTMLSamiBottomNavElement;
+        "sami-brand": HTMLSamiBrandElement;
         "sami-breadcrumbs": HTMLSamiBreadcrumbsElement;
         "sami-button": HTMLSamiButtonElement;
         "sami-button-group": HTMLSamiButtonGroupElement;
@@ -5365,7 +5568,9 @@ declare global {
         "sami-toggle-button": HTMLSamiToggleButtonElement;
         "sami-tooltip": HTMLSamiTooltipElement;
         "sami-topbar": HTMLSamiTopbarElement;
+        "sami-transfer": HTMLSamiTransferElement;
         "sami-tree": HTMLSamiTreeElement;
+        "sami-usage-card": HTMLSamiUsageCardElement;
         "sami-weekly-hours": HTMLSamiWeeklyHoursElement;
     }
 }
@@ -5419,6 +5624,37 @@ declare namespace LocalJSX {
           * Abierta.
          */
         "open"?: boolean;
+    }
+    /**
+     * Botón de la cuenta para la barra superior: avatar, nombre, cargo y flecha.
+     * Se usa como disparador de un menú: `<sami-popover><sami-account-button slot="trigger" …>`.
+     * En pantallas estrechas (o con `compact`) solo se ve el avatar.
+     */
+    interface SamiAccountButton {
+        /**
+          * Solo el avatar, a cualquier ancho.
+         */
+        "compact"?: boolean;
+        /**
+          * Segunda línea: cargo, correo o espacio de trabajo.
+         */
+        "description"?: string;
+        /**
+          * Nombre accesible. Por defecto «Cuenta de {nombre}».
+         */
+        "label"?: string;
+        /**
+          * Nombre de la persona.
+         */
+        "name": string;
+        /**
+          * Foto (si no, iniciales).
+         */
+        "src"?: string;
+        /**
+          * Estado de presencia del avatar.
+         */
+        "status"?: 'online' | 'away' | 'busy' | 'offline';
     }
     /**
      * Aviso en línea sobre el estado de la página o de una sección.
@@ -5613,6 +5849,29 @@ declare namespace LocalJSX {
           * Al pulsar un destino; detalle: el destino. Cancelable para routers propios.
          */
         "onSamiNavigate"?: (event: SamiBottomNavCustomEvent<BottomNavItem>) => void;
+    }
+    /**
+     * Marca de la aplicación: logotipo, nombre y una segunda línea (espacio de
+     * trabajo, plan). Va en la barra lateral de `sami-app-shell`, en `.sami-sidebar`
+     * o en cualquier cabecera; dentro de la barra lateral toma sus colores.
+     */
+    interface SamiBrand {
+        /**
+          * Segunda línea: espacio de trabajo, plan, entorno…
+         */
+        "description"?: string;
+        /**
+          * Enlace (normalmente a la página de inicio).
+         */
+        "href"?: string;
+        /**
+          * Nombre accesible del enlace, si debe decir algo más que el nombre (p. ej. «SAMI Suite, inicio»).
+         */
+        "label"?: string;
+        /**
+          * Nombre de la aplicación o la empresa.
+         */
+        "name": string;
     }
     /**
      * Ruta de navegación. El último elemento es la página actual (aria-current="page").
@@ -9315,6 +9574,63 @@ declare namespace LocalJSX {
         "searchLabel"?: string;
     }
     /**
+     * Lista de transferencia: dos listas y flechas para pasar elementos de una a otra
+     * (permisos de un rol, miembros de un equipo, columnas visibles de un informe).
+     * Se marcan casillas y se pulsa la flecha; doble clic pasa un elemento suelto.
+     * Cada lista tiene «seleccionar todo», contador y filtro sin acentos. El valor
+     * es la lista de la derecha, en el orden en que se añadió.
+     */
+    interface SamiTransfer {
+        /**
+          * Desactiva todo el campo.
+         */
+        "disabled"?: boolean;
+        /**
+          * Mensaje de error (también marca el campo como inválido).
+         */
+        "error"?: string;
+        /**
+          * Muestra un filtro encima de cada lista.
+         */
+        "filterable"?: boolean;
+        /**
+          * Altura de cada lista (CSS).
+         */
+        "height"?: string;
+        /**
+          * Texto de ayuda bajo las listas.
+         */
+        "hint"?: string;
+        /**
+          * Nombre del campo (título visible encima de las dos listas).
+         */
+        "label"?: string;
+        /**
+          * Nombre para formularios nativos: añade un campo oculto por valor elegido.
+         */
+        "name"?: string;
+        /**
+          * Se emite al pasar elementos: la lista de la derecha completa.
+         */
+        "onSamiChange"?: (event: SamiTransferCustomEvent<string[]>) => void;
+        /**
+          * Opciones: array o JSON `[{ "value": "a", "label": "A", "description": "…" }]`, o textos sueltos.
+         */
+        "options"?: string | Array<TransferOption | string>;
+        /**
+          * Título de la lista de la izquierda. Por defecto «Disponibles».
+         */
+        "sourceLabel"?: string;
+        /**
+          * Título de la lista de la derecha. Por defecto «Elegidos».
+         */
+        "targetLabel"?: string;
+        /**
+          * Valores de la lista de la derecha: array o JSON.
+         */
+        "value"?: string | string[];
+    }
+    /**
      * Árbol navegable (carpetas, categorías, organigrama). Patrón treeview de ARIA:
      * ↑↓ recorren, → abre o entra, ← cierra o sube al padre, Inicio/Fin,
      * Intro/Espacio eligen, * abre los hermanos, y teclear salta por la inicial.
@@ -9382,6 +9698,49 @@ declare namespace LocalJSX {
         "variant"?: 'default' | 'files';
     }
     /**
+     * Bloque de consumo de un plan o una cuota: créditos, almacenamiento, usuarios.
+     * Título, segunda línea, barra de progreso y un enlace para ampliar. Pensado
+     * para el pie de la barra lateral (toma sus colores) y también para paneles.
+     */
+    interface SamiUsageCard {
+        /**
+          * Segunda línea («Se renuevan el 1 de enero»).
+         */
+        "description"?: string;
+        /**
+          * Qué se consume («Créditos de análisis», «Almacenamiento»).
+         */
+        "heading": string;
+        /**
+          * Enlace para ampliar o gestionar el plan.
+         */
+        "href"?: string;
+        /**
+          * Etiqueta de la barra. Por defecto «Usado».
+         */
+        "label"?: string;
+        /**
+          * Texto del enlace. Por defecto «Ampliar el plan».
+         */
+        "linkLabel"?: string;
+        /**
+          * Límite.
+         */
+        "max"?: number;
+        /**
+          * Color de la barra; `auto` pasa a ámbar y rojo al acercarse al límite.
+         */
+        "tone"?: 'accent' | 'success' | 'warning' | 'danger' | 'auto';
+        /**
+          * Consumo actual.
+         */
+        "value"?: number;
+        /**
+          * Texto de la cifra («6.800 de 10.000»). Por defecto, el porcentaje.
+         */
+        "valueText"?: string;
+    }
+    /**
      * Horario semanal: abierto/cerrado por día y uno o varios tramos de horas
      * (tienda, sede, atención al cliente, agenda de una persona).
      * - Cada día es un grupo con su interruptor y sus selectores de hora.
@@ -9435,6 +9794,7 @@ declare namespace LocalJSX {
     interface IntrinsicElements {
         "sami-accordion": SamiAccordion;
         "sami-accordion-item": SamiAccordionItem;
+        "sami-account-button": SamiAccountButton;
         "sami-alert": SamiAlert;
         "sami-app-shell": SamiAppShell;
         "sami-auth-layout": SamiAuthLayout;
@@ -9442,6 +9802,7 @@ declare namespace LocalJSX {
         "sami-avatar-group": SamiAvatarGroup;
         "sami-badge": SamiBadge;
         "sami-bottom-nav": SamiBottomNav;
+        "sami-brand": SamiBrand;
         "sami-breadcrumbs": SamiBreadcrumbs;
         "sami-button": SamiButton;
         "sami-button-group": SamiButtonGroup;
@@ -9535,7 +9896,9 @@ declare namespace LocalJSX {
         "sami-toggle-button": SamiToggleButton;
         "sami-tooltip": SamiTooltip;
         "sami-topbar": SamiTopbar;
+        "sami-transfer": SamiTransfer;
         "sami-tree": SamiTree;
+        "sami-usage-card": SamiUsageCard;
         "sami-weekly-hours": SamiWeeklyHours;
     }
 }
@@ -9555,6 +9918,12 @@ declare module "@stencil/core" {
              * así se puede navegar por encabezados con un lector de pantalla.
              */
             "sami-accordion-item": LocalJSX.SamiAccordionItem & JSXBase.HTMLAttributes<HTMLSamiAccordionItemElement>;
+            /**
+             * Botón de la cuenta para la barra superior: avatar, nombre, cargo y flecha.
+             * Se usa como disparador de un menú: `<sami-popover><sami-account-button slot="trigger" …>`.
+             * En pantallas estrechas (o con `compact`) solo se ve el avatar.
+             */
+            "sami-account-button": LocalJSX.SamiAccountButton & JSXBase.HTMLAttributes<HTMLSamiAccountButtonElement>;
             /**
              * Aviso en línea sobre el estado de la página o de una sección.
              * El color nunca va solo: lleva icono y, para lectores de pantalla, el nombre del tono.
@@ -9598,6 +9967,12 @@ declare module "@stencil/core" {
              * aria-current. Por defecto solo se ve por debajo de `breakpoint`.
              */
             "sami-bottom-nav": LocalJSX.SamiBottomNav & JSXBase.HTMLAttributes<HTMLSamiBottomNavElement>;
+            /**
+             * Marca de la aplicación: logotipo, nombre y una segunda línea (espacio de
+             * trabajo, plan). Va en la barra lateral de `sami-app-shell`, en `.sami-sidebar`
+             * o en cualquier cabecera; dentro de la barra lateral toma sus colores.
+             */
+            "sami-brand": LocalJSX.SamiBrand & JSXBase.HTMLAttributes<HTMLSamiBrandElement>;
             /**
              * Ruta de navegación. El último elemento es la página actual (aria-current="page").
              * Con más de `maxItems` elementos, los intermedios se pliegan en "…" (se despliegan al pulsar).
@@ -10102,6 +10477,14 @@ declare module "@stencil/core" {
              */
             "sami-topbar": LocalJSX.SamiTopbar & JSXBase.HTMLAttributes<HTMLSamiTopbarElement>;
             /**
+             * Lista de transferencia: dos listas y flechas para pasar elementos de una a otra
+             * (permisos de un rol, miembros de un equipo, columnas visibles de un informe).
+             * Se marcan casillas y se pulsa la flecha; doble clic pasa un elemento suelto.
+             * Cada lista tiene «seleccionar todo», contador y filtro sin acentos. El valor
+             * es la lista de la derecha, en el orden en que se añadió.
+             */
+            "sami-transfer": LocalJSX.SamiTransfer & JSXBase.HTMLAttributes<HTMLSamiTransferElement>;
+            /**
              * Árbol navegable (carpetas, categorías, organigrama). Patrón treeview de ARIA:
              * ↑↓ recorren, → abre o entra, ← cierra o sube al padre, Inicio/Fin,
              * Intro/Espacio eligen, * abre los hermanos, y teclear salta por la inicial.
@@ -10111,6 +10494,12 @@ declare module "@stencil/core" {
              * - Nodos `lazy`: al abrirlos se emite `samiLoad`; la app asigna sus hijos.
              */
             "sami-tree": LocalJSX.SamiTree & JSXBase.HTMLAttributes<HTMLSamiTreeElement>;
+            /**
+             * Bloque de consumo de un plan o una cuota: créditos, almacenamiento, usuarios.
+             * Título, segunda línea, barra de progreso y un enlace para ampliar. Pensado
+             * para el pie de la barra lateral (toma sus colores) y también para paneles.
+             */
+            "sami-usage-card": LocalJSX.SamiUsageCard & JSXBase.HTMLAttributes<HTMLSamiUsageCardElement>;
             /**
              * Horario semanal: abierto/cerrado por día y uno o varios tramos de horas
              * (tienda, sede, atención al cliente, agenda de una persona).

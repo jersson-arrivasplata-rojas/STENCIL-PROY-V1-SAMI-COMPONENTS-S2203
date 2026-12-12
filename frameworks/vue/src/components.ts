@@ -40,6 +40,17 @@ export const SamiAppShell = /*@__PURE__*/ defineContainer<JSX.SamiAppShell>('sam
 ]);
 
 
+export const SamiAuthLayout = /*@__PURE__*/ defineContainer<JSX.SamiAuthLayout>('sami-auth-layout', undefined, [
+  'variant',
+  'brand',
+  'heading',
+  'description',
+  'icon',
+  'tone',
+  'headingLevel'
+]);
+
+
 export const SamiAvatar = /*@__PURE__*/ defineContainer<JSX.SamiAvatar>('sami-avatar', undefined, [
   'name',
   'src',
@@ -343,6 +354,15 @@ export const SamiCopyButton = /*@__PURE__*/ defineContainer<JSX.SamiCopyButton>(
 ]);
 
 
+export const SamiCountdown = /*@__PURE__*/ defineContainer<JSX.SamiCountdown>('sami-countdown', undefined, [
+  'target',
+  'units',
+  'label',
+  'size',
+  'samiEnd'
+]);
+
+
 export const SamiDataTable = /*@__PURE__*/ defineContainer<JSX.SamiDataTable>('sami-data-table', undefined, [
   'columns',
   'rows',
@@ -395,6 +415,14 @@ export const SamiDatePicker = /*@__PURE__*/ defineContainer<JSX.SamiDatePicker, 
   'samiChange'
 ],
 'value', 'samiChange');
+
+
+export const SamiDivider = /*@__PURE__*/ defineContainer<JSX.SamiDivider>('sami-divider', undefined, [
+  'label',
+  'orientation',
+  'spacing',
+  'align'
+]);
 
 
 export const SamiDrawer = /*@__PURE__*/ defineContainer<JSX.SamiDrawer>('sami-drawer', undefined, [
@@ -771,6 +799,22 @@ export const SamiPasswordField = /*@__PURE__*/ defineContainer<JSX.SamiPasswordF
 'value', 'samiInput');
 
 
+export const SamiPaymentCard = /*@__PURE__*/ defineContainer<JSX.SamiPaymentCard>('sami-payment-card', undefined, [
+  'brand',
+  'last4',
+  'number',
+  'reveal',
+  'holder',
+  'expiry',
+  'bank',
+  'theme',
+  'flipped',
+  'cvc',
+  'frozen',
+  'label'
+]);
+
+
 export const SamiPopover = /*@__PURE__*/ defineContainer<JSX.SamiPopover>('sami-popover', undefined, [
   'placement',
   'kind',
@@ -781,6 +825,14 @@ export const SamiPopover = /*@__PURE__*/ defineContainer<JSX.SamiPopover>('sami-
   'closeOnSelect',
   'samiOpen',
   'samiClose'
+]);
+
+
+export const SamiPreviewFrame = /*@__PURE__*/ defineContainer<JSX.SamiPreviewFrame>('sami-preview-frame', undefined, [
+  'device',
+  'url',
+  'label',
+  'minHeight'
 ]);
 
 

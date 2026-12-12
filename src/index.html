@@ -110,7 +110,7 @@
         <sami-popover kind="dialog" width="360px" label="Mensajes">
           <span slot="trigger" class="sami-pos-relative sami-d-inline-flex" data-count-wrap>
             <sami-button variant="ghost" icon-only icon="mail" label="Mensajes, 2 sin leer"></sami-button>
-            <sami-badge class="sami-pos-absolute sami-top-0 sami-start-100 sami-translate-middle sami-pe-none" tone="danger" size="sm" shape="pill" data-count aria-hidden="true">2</sami-badge>
+            <sami-badge class="sami-pos-absolute sami-top-0 sami-start-100 sami-translate-middle sami-pe-none" tone="danger" variant="solid" size="sm" data-count aria-hidden="true">2</sami-badge>
           </span>
           <div class="sami-menu-header">
             <span>Mensajes</span>
@@ -133,7 +133,7 @@
         <sami-popover kind="dialog" width="380px" label="Notificaciones">
           <span slot="trigger" class="sami-pos-relative sami-d-inline-flex" data-count-wrap>
             <sami-button variant="ghost" icon-only icon="bell" label="Notificaciones, 3 nuevas"></sami-button>
-            <sami-badge class="sami-pos-absolute sami-top-0 sami-start-100 sami-translate-middle sami-pe-none" tone="danger" size="sm" shape="pill" data-count aria-hidden="true">3</sami-badge>
+            <sami-badge class="sami-pos-absolute sami-top-0 sami-start-100 sami-translate-middle sami-pe-none" tone="danger" variant="solid" size="sm" data-count aria-hidden="true">3</sami-badge>
           </span>
           <div class="sami-menu-header">
             <span>Notificaciones</span>
@@ -306,9 +306,9 @@
     <!-- ============================ FOOTER ============================ -->
     <div slot="footer" class="sami-hstack sami-flex-wrap sami-col-gap-5 sami-row-gap-3 sami-fs-sm">
       <span>© 2026 SAMI</span>
-      <a href="#/privacidad">Privacidad</a>
-      <a href="#/terminos">Términos</a>
-      <a href="#/ayuda">Ayuda</a>
+      <a class="sami-text-muted sami-text-decoration-none" href="#/privacidad">Privacidad</a>
+      <a class="sami-text-muted sami-text-decoration-none" href="#/terminos">Términos</a>
+      <a class="sami-text-muted sami-text-decoration-none" href="#/ayuda">Ayuda</a>
       <span class="sami-ms-auto"><sami-badge tone="success" dot>Todos los sistemas operativos</sami-badge></span>
     </div>
   </sami-app-shell>
