@@ -1,7 +1,7 @@
 import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 import { parseJson, uniqueId } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
-import { fitBounds, parseLatLng, project, TILE, unproject } from '../../../utils/geo';
+import { areaKm2, distance, fitBounds, parseLatLng, project, TILE, unproject } from '../../../utils/geo';
 
 export interface MapMarker {
   id: string;
@@ -15,9 +15,34 @@ export interface MapMarker {
   href?: string;
   /** Texto corto dentro del marcador (número, inicial). */
   text?: string;
+  /** Se puede arrastrar (o mover con Alt + flechas); emite `samiMarkerMove`. */
+  draggable?: boolean;
+}
+
+/** Ruta (línea), zona (polígono) o radio (círculo) dibujados sobre el mapa. */
+export interface MapShape {
+  id: string;
+  type: 'line' | 'polygon' | 'circle';
+  /** Puntos `[lat, lng]` de la línea o del polígono. */
+  points?: Array<[number, number]>;
+  /** Centro `[lat, lng]` del círculo. */
+  center?: [number, number];
+  /** Radio del círculo, en metros. */
+  radius?: number;
+  /** Nombre (ficha y lista accesible). */
+  label?: string;
+  description?: string;
+  tone?: 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
+  /** Trazo discontinuo (tramo previsto, límite aproximado). */
+  dashed?: boolean;
 }
 
 type LatLng = { lat: number; lng: number };
+
+function fmtMeters(m: number): string {
+  const nf = (n: number, d: number) => new Intl.NumberFormat(getLocale(), { maximumFractionDigits: d }).format(n);
+  return m >= 1000 ? `${nf(m / 1000, m >= 10000 ? 0 : 1)} km` : `${nf(Math.round(m / 10) * 10, 0)} m`;
+}
 
 /**
  * Mapa de teselas (OpenStreetMap por defecto) con marcadores, ficha al
@@ -51,7 +76,19 @@ export class SamiMap {
   @Prop() maxZoom: number = 18;
 
   /** Marcadores: array o JSON. */
-  @Prop() markers: string | MapMarker[] = [];
+  @Prop({ mutable: true }) markers: string | MapMarker[] = [];
+
+  /** Rutas, zonas y radios: array o JSON (ver `MapShape`). */
+  @Prop() shapes: string | MapShape[] = [];
+
+  /** Estilo de las teselas: `standard` (color), `gray` (gris, deja destacar los datos) o `muted` (suave). */
+  @Prop({ reflect: true }) mapStyle: 'standard' | 'gray' | 'muted' = 'standard';
+
+  /** Con `false`, mapa fijo (para tarjetas): sin controles, sin arrastre y sin foco. */
+  @Prop() interactive: boolean = true;
+
+  /** Modo «poner pin»: cursor de mira; cada clic en el mapa emite `samiMapClick`. */
+  @Prop() pinMode: boolean = false;
 
   /** Encaja la vista para que se vean todos los marcadores al cargar. */
   @Prop() fitMarkers: boolean = false;
@@ -89,18 +126,31 @@ export class SamiMap {
   /** Fin de un movimiento o zoom; detalle: centro y zoom. */
   @Event() samiMove: EventEmitter<{ lat: number; lng: number; zoom: number }>;
 
+  /** Clic en un hueco del mapa (sin arrastrar); detalle: coordenadas. Úsalo para poner un pin. */
+  @Event() samiMapClick: EventEmitter<{ lat: number; lng: number }>;
+
+  /** Un marcador `draggable` se soltó en otro sitio; detalle: el marcador con sus nuevas coordenadas. */
+  @Event() samiMarkerMove: EventEmitter<MapMarker>;
+
+  /** Clic en una ruta, zona o radio; detalle: la forma. */
+  @Event() samiShapeClick: EventEmitter<MapShape>;
+
   @State() w = 0;
   @State() h = 0;
   @State() hint: string = '';
   @State() me: LatLng | null = null;
   @State() status: string = '';
+  @State() shapeSel: { id: string; lat: number; lng: number } | null = null;
+  @State() dragPos: { id: string; lat: number; lng: number } | null = null;
 
   private c: LatLng = { lat: -12.0464, lng: -77.0428 };
   private initial = { lat: -12.0464, lng: -77.0428, zoom: 12 };
   private ro?: ResizeObserver;
   private viewEl?: HTMLElement;
   private pointers = new Map<number, { x: number; y: number }>();
-  private dragStart?: { x: number; y: number; cx: number; cy: number; moved: boolean };
+  private dragStart?: { x: number; y: number; cx: number; cy: number; moved: boolean; target: HTMLElement };
+  private mDrag?: { id: string; x0: number; y0: number; dx: number; dy: number; moved: boolean; pointerId: number };
+  private suppressClick = false;
   private pinch?: { d: number; z: number; mx: number; my: number };
   private hintTimer?: any;
   private wheelTimer?: any;
@@ -151,6 +201,34 @@ export class SamiMap {
 
   private list(): MapMarker[] {
     return parseJson<MapMarker[]>(this.markers, []).filter(m => isFinite(Number(m.lat)) && isFinite(Number(m.lng)));
+  }
+
+  private shapeList(): MapShape[] {
+    return parseJson<MapShape[]>(this.shapes, []).filter(sh => sh && sh.id && (sh.type === 'circle' ? sh.center && sh.radius > 0 : (sh.points || []).length > 1));
+  }
+
+  /** Medida legible de la forma: longitud de la ruta, radio o superficie. */
+  private shapeMetric(sh: MapShape): string {
+    if (sh.type === 'circle') return t('mapRadius', { d: fmtMeters(sh.radius) });
+    const pts = (sh.points || []).map(([lat, lng]) => ({ lat, lng }));
+    if (sh.type === 'polygon') {
+      const a = areaKm2(pts);
+      return t('mapArea', { a: `${new Intl.NumberFormat(getLocale(), { maximumFractionDigits: a < 10 ? 1 : 0 }).format(a)} km²` });
+    }
+    let m = 0;
+    for (let i = 1; i < pts.length; i++) m += distance(pts[i - 1], pts[i]);
+    return t('mapRouteLength', { d: fmtMeters(m) });
+  }
+
+  /** Punto de pantalla (relativo al mapa) → coordenadas. */
+  private toLatLng(x: number, y: number): LatLng {
+    const p = project(this.c.lat, this.c.lng, this.zoom);
+    return unproject(p.x + (x - this.w / 2), p.y + (y - this.h / 2), this.zoom);
+  }
+
+  /** Metros por píxel en una latitud, al zoom actual. */
+  private mpp(lat: number): number {
+    return (156543.03392 * Math.cos((lat * Math.PI) / 180)) / Math.pow(2, this.zoom);
   }
 
   private clampZoom(z: number) {
@@ -207,6 +285,12 @@ export class SamiMap {
 
   private fit(emit: boolean) {
     const pts = this.list().map(m => ({ lat: Number(m.lat), lng: Number(m.lng) }));
+    this.shapeList().forEach(sh => {
+      if (sh.type === 'circle') {
+        const d = sh.radius / 111320;
+        pts.push({ lat: sh.center[0] + d, lng: sh.center[1] }, { lat: sh.center[0] - d, lng: sh.center[1] });
+      } else (sh.points || []).forEach(([lat, lng]) => pts.push({ lat, lng }));
+    });
     const f = fitBounds(pts, this.w, this.h, 56, Math.min(this.maxZoom, 16));
     if (f) this.setView({ lat: f.lat, lng: f.lng }, f.zoom, emit);
   }
@@ -225,13 +309,15 @@ export class SamiMap {
   }
 
   private onPointerDown = (ev: PointerEvent) => {
+    if (!this.interactive) return;
     if ((ev.target as HTMLElement).closest('.sami-map__marker, .sami-map__popup, .sami-map__controls, .sami-map__attr')) return;
     if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+    const target = ev.target as HTMLElement;
     this.viewEl!.setPointerCapture?.(ev.pointerId);
     const pt = this.local(ev);
     this.pointers.set(ev.pointerId, pt);
     if (this.pointers.size === 1) {
-      this.dragStart = { x: pt.x, y: pt.y, cx: pt.x, cy: pt.y, moved: false };
+      this.dragStart = { x: pt.x, y: pt.y, cx: pt.x, cy: pt.y, moved: false, target };
     } else if (this.pointers.size === 2) {
       const [a, b] = Array.from(this.pointers.values());
       this.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, z: this.zoom, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
@@ -274,9 +360,31 @@ export class SamiMap {
       this.dragStart = undefined;
       return;
     }
-    if (this.dragStart && this.dragStart.moved) this.samiMove.emit({ ...this.c, zoom: this.zoom });
-    else if (this.dragStart && this.selected) this.selected = undefined; // clic en el mapa cierra la ficha
+    const s = this.dragStart;
     this.dragStart = undefined;
+    if (!s) return;
+    if (s.moved) {
+      this.samiMove.emit({ ...this.c, zoom: this.zoom });
+      return;
+    }
+    const at = this.toLatLng(s.x, s.y);
+    const shapeEl = s.target && s.target.closest ? (s.target.closest('[data-shape]') as HTMLElement | null) : null;
+    const shape = shapeEl ? this.shapeList().find(x => x.id === shapeEl.getAttribute('data-shape')) : undefined;
+    if (shape && !this.pinMode) {
+      this.selected = undefined;
+      this.shapeSel = { id: shape.id, ...at };
+      this.samiShapeClick.emit(shape);
+      return;
+    }
+    // Un clic en el mapa cierra la ficha abierta; si no había ninguna, se avisa del punto
+    if ((this.selected || this.shapeSel) && !this.pinMode) {
+      this.selected = undefined;
+      this.shapeSel = null;
+      return;
+    }
+    this.selected = undefined;
+    this.shapeSel = null;
+    this.samiMapClick.emit(at);
   };
 
   private onWheel = (ev: WheelEvent) => {
@@ -339,6 +447,7 @@ export class SamiMap {
         break;
       case 'Escape':
         this.selected = undefined;
+        this.shapeSel = null;
         break;
       default:
         handled = false;
@@ -364,8 +473,64 @@ export class SamiMap {
   };
 
   private openMarker(m: MapMarker) {
+    if (this.suppressClick) return;
+    this.shapeSel = null;
     this.selected = this.selected === m.id ? undefined : m.id;
     this.samiMarkerClick.emit(m);
+  }
+
+  /* ---------- Marcadores que se arrastran ---------- */
+
+  private commitMarker(m: MapMarker, at: LatLng) {
+    const lat = Number(at.lat.toFixed(6));
+    const lng = Number(at.lng.toFixed(6));
+    this.markers = this.list().map(x => (x.id === m.id ? { ...x, lat, lng } : x));
+    this.status = t('mapPinMoved', { label: m.label, lat: lat.toFixed(5), lng: lng.toFixed(5) });
+    this.samiMarkerMove.emit({ ...m, lat, lng });
+  }
+
+  private onMarkerDown(ev: PointerEvent, m: MapMarker) {
+    if (!m.draggable || !this.interactive) return;
+    if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+    ev.stopPropagation();
+    (ev.currentTarget as HTMLElement).setPointerCapture?.(ev.pointerId);
+    const tip = this.screen(Number(m.lat), Number(m.lng));
+    const pt = this.local(ev);
+    this.mDrag = { id: m.id, x0: pt.x, y0: pt.y, dx: pt.x - tip.x, dy: pt.y - tip.y, moved: false, pointerId: ev.pointerId };
+  }
+
+  private onMarkerMove(ev: PointerEvent) {
+    const d = this.mDrag;
+    if (!d || d.pointerId !== ev.pointerId) return;
+    const pt = this.local(ev);
+    if (!d.moved && Math.hypot(pt.x - d.x0, pt.y - d.y0) < 4) return;
+    d.moved = true;
+    this.dragPos = { id: d.id, ...this.toLatLng(pt.x - d.dx, pt.y - d.dy) };
+  }
+
+  private onMarkerUp(ev: PointerEvent, m: MapMarker) {
+    const d = this.mDrag;
+    if (!d || d.pointerId !== ev.pointerId) return;
+    this.mDrag = undefined;
+    const pos = this.dragPos;
+    this.dragPos = null;
+    if (!d.moved || !pos) return;
+    this.suppressClick = true;
+    setTimeout(() => (this.suppressClick = false), 0);
+    this.commitMarker(m, pos);
+  }
+
+  /** Alt + flechas mueve un marcador arrastrable (Mayús: más lejos). */
+  private onMarkerKey(ev: KeyboardEvent, m: MapMarker) {
+    if (!m.draggable || !ev.altKey) return;
+    const step = ev.shiftKey ? 48 : 12;
+    const dir: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+    const v = dir[ev.key];
+    if (!v) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    const p = this.screen(Number(m.lat), Number(m.lng));
+    this.commitMarker(m, this.toLatLng(p.x + v[0], p.y + v[1]));
   }
 
   /* ---------- Render ---------- */
@@ -419,6 +584,40 @@ export class SamiMap {
     return { x, y: p.y - cp.y + this.h / 2 };
   }
 
+  private renderShapes(shapes: MapShape[]) {
+    if (!this.w || !shapes.length) return null;
+    const sel = this.shapeSel ? this.shapeSel.id : null;
+    return (
+      <svg class="sami-map__shapes" width={this.w} height={this.h} aria-hidden="true">
+        {shapes.map(sh => {
+          const cls = {
+            'sami-map__shape': true,
+            [`sami-map__shape--${sh.tone || 'accent'}`]: true,
+            'is-dashed': !!sh.dashed,
+            'is-selected': sh.id === sel,
+          };
+          if (sh.type === 'circle') {
+            const c = this.screen(sh.center[0], sh.center[1]);
+            const r = sh.radius / this.mpp(sh.center[0]);
+            return <circle key={sh.id} data-shape={sh.id} class={{ ...cls, 'sami-map__area': true }} cx={c.x.toFixed(1)} cy={c.y.toFixed(1)} r={r.toFixed(1)}></circle>;
+          }
+          const pts = (sh.points || [])
+            .map(([lat, lng]) => this.screen(lat, lng))
+            .map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+            .join(' ');
+          if (sh.type === 'polygon') return <polygon key={sh.id} data-shape={sh.id} class={{ ...cls, 'sami-map__area': true }} points={pts}></polygon>;
+          return (
+            <g key={sh.id} data-shape={sh.id} class={cls}>
+              <polyline class="sami-map__line-hit" points={pts}></polyline>
+              <polyline class="sami-map__line-casing" points={pts}></polyline>
+              <polyline class="sami-map__line" points={pts}></polyline>
+            </g>
+          );
+        })}
+      </svg>
+    );
+  }
+
   private renderScale() {
     if (!this.showScale || !this.w) return null;
     const mpp = (156543.03392 * Math.cos((this.c.lat * Math.PI) / 180)) / Math.pow(2, this.zoom);
@@ -436,20 +635,32 @@ export class SamiMap {
   }
 
   render() {
-    const markers = this.list();
+    const markers = this.list().map(m => (this.dragPos && this.dragPos.id === m.id ? { ...m, lat: this.dragPos.lat, lng: this.dragPos.lng } : m));
+    const shapes = this.shapeList();
     const sel = markers.find(m => m.id === this.selected);
+    const shapeSel = this.shapeSel ? shapes.find(x => x.id === this.shapeSel.id) : undefined;
     const label = this.label || t('map');
+    const live = this.interactive;
     return (
       <Host>
-        <div class={{ 'sami-map': true, 'sami-map--dark-tiles': this.darkTiles }} style={{ height: this.height }}>
+        <div
+          class={{
+            'sami-map': true,
+            'sami-map--dark-tiles': this.darkTiles,
+            [`sami-map--${this.mapStyle}`]: this.mapStyle !== 'standard',
+            'sami-map--static': !live,
+            'sami-map--picking': this.pinMode,
+          }}
+          style={{ height: this.height }}
+        >
           <div
             class="sami-map__view"
             ref={el => (this.viewEl = el)}
-            tabIndex={0}
-            role="region"
-            aria-roledescription={t('map')}
-            aria-label={label}
-            aria-describedby={`${this.id}-help`}
+            tabIndex={live ? 0 : undefined}
+            role={live ? 'region' : 'img'}
+            aria-roledescription={live ? t('map') : undefined}
+            aria-label={live ? label : [label, ...markers.map(m => m.label)].join(', ')}
+            aria-describedby={live ? `${this.id}-help` : undefined}
             onPointerDown={this.onPointerDown}
             onPointerMove={this.onPointerMove}
             onPointerUp={this.onPointerUp}
@@ -461,6 +672,7 @@ export class SamiMap {
             <div class="sami-map__tiles" aria-hidden="true">
               {this.renderTiles()}
             </div>
+            {this.renderShapes(shapes)}
             {this.w
               ? markers.map(m => {
                   const p = this.screen(Number(m.lat), Number(m.lng));
@@ -469,12 +681,24 @@ export class SamiMap {
                     <button
                       key={`mk-${m.id}`}
                       type="button"
-                      class={{ 'sami-map__marker': true, [`sami-map__marker--${m.tone || 'accent'}`]: true, 'is-selected': m.id === this.selected }}
+                      class={{
+                        'sami-map__marker': true,
+                        [`sami-map__marker--${m.tone || 'accent'}`]: true,
+                        'is-selected': m.id === this.selected,
+                        'is-draggable': !!m.draggable && live,
+                        'is-dragging': !!this.dragPos && this.dragPos.id === m.id,
+                      }}
                       data-marker={m.id}
+                      tabIndex={live ? undefined : -1}
                       style={{ transform: `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px)` }}
-                      aria-label={m.description ? `${m.label}, ${m.description}` : m.label}
+                      aria-label={[m.label, m.description, m.draggable && live ? t('mapDragHint') : null].filter(Boolean).join(', ')}
                       aria-expanded={m.id === this.selected ? 'true' : 'false'}
                       onClick={() => this.openMarker(m)}
+                      onPointerDown={(ev: PointerEvent) => this.onMarkerDown(ev, m)}
+                      onPointerMove={(ev: PointerEvent) => this.onMarkerMove(ev)}
+                      onPointerUp={(ev: PointerEvent) => this.onMarkerUp(ev, m)}
+                      onPointerCancel={(ev: PointerEvent) => this.onMarkerUp(ev, m)}
+                      onKeyDown={(ev: KeyboardEvent) => this.onMarkerKey(ev, m)}
                     >
                       <span class="sami-map__pin" aria-hidden="true">
                         {m.text ? <b>{m.text}</b> : <i></i>}
@@ -507,11 +731,28 @@ export class SamiMap {
                   );
                 })()
               : null}
+            {shapeSel && this.w
+              ? (() => {
+                  const p = this.screen(this.shapeSel.lat, this.shapeSel.lng);
+                  const below = p.y < 150;
+                  return (
+                    <div class={{ 'sami-map__popup': true, 'sami-map__popup--shape': true, 'is-below': below }} role="dialog" aria-label={shapeSel.label || this.shapeMetric(shapeSel)} style={{ transform: `translate(${Math.round(Math.max(130, Math.min(this.w - 130, p.x)))}px, ${Math.round(p.y)}px)` }}>
+                      <div class="sami-map__popup-card">
+                        {shapeSel.label ? <p class="sami-map__popup-title">{shapeSel.label}</p> : null}
+                        {shapeSel.description ? <p class="sami-map__popup-desc">{shapeSel.description}</p> : null}
+                        <p class="sami-map__popup-desc sami-map__popup-metric">{this.shapeMetric(shapeSel)}</p>
+                        <sami-close-button class="sami-map__popup-close" size="sm" onClick={() => (this.shapeSel = null)}></sami-close-button>
+                      </div>
+                    </div>
+                  );
+                })()
+              : null}
             <div class={{ 'sami-map__hint': true, 'is-visible': !!this.hint }} aria-hidden="true">
               {this.hint}
             </div>
           </div>
 
+          {live ? (
           <div class="sami-map__controls">
             <div class="sami-map__zoom" role="group" aria-label={t('mapZoom')}>
               <button type="button" class="sami-map__ctl" aria-label={t('zoomIn')} disabled={this.zoom >= this.maxZoom} onClick={() => this.zoomAround(Math.round(this.zoom) + 1)}>
@@ -521,7 +762,7 @@ export class SamiMap {
                 <sami-icon name="minus" size={16}></sami-icon>
               </button>
             </div>
-            {markers.length > 1 ? (
+            {markers.length + shapes.length > 1 ? (
               <button type="button" class="sami-map__ctl sami-map__ctl--solo" aria-label={t('mapFit')} title={t('mapFit')} onClick={() => this.fit(true)}>
                 <sami-icon name="maximize" size={16}></sami-icon>
               </button>
@@ -532,6 +773,7 @@ export class SamiMap {
               </button>
             ) : null}
           </div>
+          ) : null}
 
           {this.renderScale()}
           <div class="sami-map__attr">
@@ -542,6 +784,13 @@ export class SamiMap {
           <p class="sami-visually-hidden" id={`${this.id}-help`}>
             {t('mapHelp')}
           </p>
+          {shapes.length ? (
+            <ul class="sami-visually-hidden" aria-label={t('mapShapes')}>
+              {shapes.map(sh => (
+                <li key={`sr-${sh.id}`}>{[sh.label, sh.description, this.shapeMetric(sh)].filter(Boolean).join('. ')}</li>
+              ))}
+            </ul>
+          ) : null}
           <p class="sami-visually-hidden" role="status">
             {this.status}
           </p>

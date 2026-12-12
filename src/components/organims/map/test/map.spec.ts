@@ -16,6 +16,42 @@ describe('sami-map', () => {
   });
 });
 
+describe('sami-map: rutas, zonas, pines y modo fijo', () => {
+  it('describe cada ruta, zona y radio con su medida para lectores de pantalla', async () => {
+    const page = await newSpecPage({ components: [SamiMap], html: `<sami-map></sami-map>` });
+    page.root.shapes = [
+      { id: 'r', type: 'line', label: 'Ruta', points: [[-12.0566, -77.0337], [-12.1132, -77.0268]] },
+      { id: 'c', type: 'circle', label: 'Tienda', center: [-12.12, -77.03], radius: 2500 },
+      { id: 'z', type: 'polygon', label: 'Zona', points: [[0, 0], [0, 0.1], [0.1, 0.1], [0.1, 0]] },
+      { id: 'mal', type: 'line', points: [[0, 0]] },
+    ];
+    await page.waitForChanges();
+    const items = Array.from(page.root.querySelectorAll('ul.sami-visually-hidden li')).map(li => li.textContent);
+    expect(items.length).toBe(3);
+    expect(items[0]).toMatch(/^Ruta\. Distancia: 6,3 km$/);
+    expect(items[1]).toBe('Tienda. Radio: 2,5 km');
+    expect(items[2]).toMatch(/^Zona\. Superficie: 12\d km²$/);
+  });
+
+  it('interactive=false: imagen con nombre, sin controles ni foco', async () => {
+    const page = await newSpecPage({ components: [SamiMap], html: `<sami-map label="Oficina" interactive="false"></sami-map>` });
+    page.root.markers = [{ id: 'a', lat: -12.1, lng: -77, label: 'Barranco' }];
+    await page.waitForChanges();
+    const view = page.root.querySelector('.sami-map__view');
+    expect(view.getAttribute('role')).toBe('img');
+    expect(view.getAttribute('aria-label')).toBe('Oficina, Barranco');
+    expect(view.hasAttribute('tabindex')).toBe(false);
+    expect(page.root.querySelector('.sami-map__controls')).toBeNull();
+  });
+
+  it('map-style y pin-mode se reflejan como clases', async () => {
+    const page = await newSpecPage({ components: [SamiMap], html: `<sami-map map-style="gray" pin-mode></sami-map>` });
+    const box = page.root.querySelector('.sami-map');
+    expect(box.classList.contains('sami-map--gray')).toBe(true);
+    expect(box.classList.contains('sami-map--picking')).toBe(true);
+  });
+});
+
 describe('utils/geo', () => {
   it('project y unproject son inversas', () => {
     const p = project(-12.0464, -77.0428, 12);

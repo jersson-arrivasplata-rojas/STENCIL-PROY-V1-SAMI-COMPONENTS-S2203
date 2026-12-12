@@ -218,7 +218,7 @@ export class ChipsInput {
             <ul class="sami-chips__list" aria-label={this.label}>
               {items.map(item => (
                 <li class={{ 'sami-chips__chip': true, 'sami-chips__chip--person': person }}>
-                  {person ? <sami-avatar name={this.labelOf(item)} src={(this.opts().find(o => o.value === item) || ({} as ChipsOption)).avatar} size={18} decorative></sami-avatar> : null}
+                  {person ? <sami-avatar name={this.labelOf(item)} src={(this.opts().find(o => o.value === item) || ({} as ChipsOption)).avatar} size={20} decorative></sami-avatar> : null}
                   <span class="sami-chips__text" title={person && this.labelOf(item) !== item ? item : undefined}>
                     {this.labelOf(item)}
                   </span>

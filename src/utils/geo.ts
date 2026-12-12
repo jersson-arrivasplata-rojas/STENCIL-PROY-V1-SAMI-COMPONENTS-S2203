@@ -87,3 +87,16 @@ export function distance(a: { lat: number; lng: number }, b: { lat: number; lng:
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(toR(a.lat)) * Math.cos(toR(b.lat)) * Math.sin(dLng / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(h));
 }
+
+/** Superficie aproximada de un polígono pequeño (ciudad, distrito), en km². */
+export function areaKm2(points: Array<{ lat: number; lng: number }>): number {
+  if (points.length < 3) return 0;
+  const lat0 = (points.reduce((s, p) => s + p.lat, 0) / points.length) * (Math.PI / 180);
+  const xy = points.map(p => ({ x: p.lng * 111.32 * Math.cos(lat0), y: p.lat * 110.574 }));
+  let a = 0;
+  for (let i = 0; i < xy.length; i++) {
+    const j = (i + 1) % xy.length;
+    a += xy[i].x * xy[j].y - xy[j].x * xy[i].y;
+  }
+  return Math.abs(a) / 2;
+}

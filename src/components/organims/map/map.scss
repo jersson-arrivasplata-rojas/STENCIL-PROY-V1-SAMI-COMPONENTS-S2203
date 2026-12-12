@@ -52,10 +52,24 @@ sami-map {
   user-select: none;
 }
 
+/* Estilos de teselas: gris (los datos destacan) y suave (menos saturado) */
+.sami-map--gray .sami-map__tiles {
+  filter: grayscale(1) contrast(0.95) brightness(1.04);
+}
+.sami-map--muted .sami-map__tiles {
+  filter: saturate(0.4) contrast(0.9) brightness(1.06);
+}
+
 /* Tema oscuro: teselas claras invertidas y atenuadas para no deslumbrar */
 @mixin sami-map-dark-tiles {
   .sami-map--dark-tiles .sami-map__tiles {
     filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.88) saturate(0.6);
+  }
+  .sami-map--dark-tiles.sami-map--gray .sami-map__tiles {
+    filter: invert(1) grayscale(1) brightness(0.9) contrast(0.85);
+  }
+  .sami-map--dark-tiles.sami-map--muted .sami-map__tiles {
+    filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.82) saturate(0.3);
   }
 }
 :root[data-theme="dark"] {
@@ -65,6 +79,106 @@ sami-map {
   :root:not([data-theme="light"]) {
     @include sami-map-dark-tiles;
   }
+}
+
+/* ---------- Mapa fijo y modo «poner pin» ---------- */
+.sami-map--static .sami-map__view {
+  cursor: default;
+  pointer-events: none;
+}
+.sami-map--picking .sami-map__view {
+  cursor: crosshair;
+}
+
+/* ---------- Rutas, zonas y radios ---------- */
+.sami-map__shapes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.sami-map__shape {
+  --sami-shape: var(--sami-accent);
+  cursor: pointer;
+}
+.sami-map__shape--success {
+  --sami-shape: var(--sami-success-solid);
+}
+.sami-map__shape--warning {
+  --sami-shape: var(--sami-warning-solid);
+}
+.sami-map__shape--danger {
+  --sami-shape: var(--sami-danger-solid);
+}
+.sami-map__shape--info {
+  --sami-shape: var(--sami-info-solid);
+}
+.sami-map__shape--neutral {
+  --sami-shape: var(--sami-ink-2);
+}
+
+/* Zona o radio: relleno translúcido y borde del mismo color */
+.sami-map__area {
+  fill: var(--sami-shape);
+  fill-opacity: 0.14;
+  stroke: var(--sami-shape);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  pointer-events: visiblePainted;
+  transition: fill-opacity var(--sami-duration-1) ease;
+  &:hover,
+  &.is-selected {
+    fill-opacity: 0.24;
+  }
+  &.is-selected {
+    stroke-width: 3;
+  }
+  &.is-dashed {
+    stroke-dasharray: 6 5;
+  }
+}
+
+/* Ruta: trazo con un borde claro para que se lea sobre cualquier tesela */
+.sami-map__line,
+.sami-map__line-casing,
+.sami-map__line-hit {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sami-map__line-hit {
+  stroke: transparent;
+  stroke-width: 18;
+  pointer-events: stroke;
+}
+.sami-map__line-casing {
+  stroke: var(--sami-surface);
+  stroke-width: 8;
+  pointer-events: none;
+}
+.sami-map__line {
+  stroke: var(--sami-shape);
+  stroke-width: 4;
+  pointer-events: none;
+}
+.sami-map__shape.is-dashed .sami-map__line {
+  stroke-dasharray: 1 9;
+  stroke-width: 5;
+}
+.sami-map__shape:hover .sami-map__line,
+.sami-map__shape.is-selected .sami-map__line {
+  stroke-width: 6;
+}
+.sami-map__shape.is-selected .sami-map__line-casing {
+  stroke-width: 10;
+}
+
+.sami-map__popup-metric {
+  font-variant-numeric: tabular-nums;
+  color: var(--sami-ink-2);
 }
 
 /* ---------- Marcadores ---------- */
@@ -144,6 +258,28 @@ sami-map {
 }
 .sami-map__marker.is-selected .sami-map__pin {
   transform: rotate(-45deg) scale(1.18);
+}
+.sami-map__marker.is-draggable {
+  cursor: grab;
+  touch-action: none;
+}
+.sami-map__marker.is-dragging {
+  z-index: 4;
+  cursor: grabbing;
+  .sami-map__pin {
+    transform: rotate(-45deg) translate(3px, -3px) scale(1.12);
+    box-shadow: 0 8px 16px rgb(0 0 0 / 0.3);
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-map__area,
+  .sami-map__line {
+    stroke: CanvasText;
+  }
+  .sami-map__area {
+    fill: Highlight;
+  }
 }
 
 /* Mi ubicación */

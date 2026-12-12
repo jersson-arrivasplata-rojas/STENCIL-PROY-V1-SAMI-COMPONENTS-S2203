@@ -29,7 +29,7 @@ import { TimeZoneOption } from "./components/organims/event-form/event-form";
 import { KanbanCard, KanbanColumn, KanbanMove } from "./components/organims/kanban/kanban";
 import { LightboxImage } from "./components/organims/lightbox/lightbox";
 import { ListGroupItem } from "./components/molecules/list-group/list-group";
-import { MapMarker } from "./components/organims/map/map";
+import { MapMarker, MapShape } from "./components/organims/map/map";
 import { NavGroup, NavItem } from "./components/organims/nav/nav";
 import { NavOverflowItem } from "./components/molecules/nav-overflow/nav-overflow";
 import { NavbarLink } from "./components/organims/navbar/navbar";
@@ -1818,6 +1818,10 @@ export namespace Components {
          */
         "height": string;
         /**
+          * Con `false`, mapa fijo (para tarjetas): sin controles, sin arrastre y sin foco.
+         */
+        "interactive": boolean;
+        /**
           * Nombre accesible del mapa.
          */
         "label"?: string;
@@ -1825,6 +1829,10 @@ export namespace Components {
           * Muestra el botón «Mi ubicación» (pide permiso de geolocalización).
          */
         "locate": boolean;
+        /**
+          * Estilo de las teselas: `standard` (color), `gray` (gris, deja destacar los datos) o `muted` (suave).
+         */
+        "mapStyle": 'standard' | 'gray' | 'muted';
         /**
           * Marcadores: array o JSON.
          */
@@ -1838,9 +1846,17 @@ export namespace Components {
          */
         "minZoom": number;
         /**
+          * Modo «poner pin»: cursor de mira; cada clic en el mapa emite `samiMapClick`.
+         */
+        "pinMode": boolean;
+        /**
           * Id del marcador con la ficha abierta.
          */
         "selected"?: string;
+        /**
+          * Rutas, zonas y radios: array o JSON (ver `MapShape`).
+         */
+        "shapes": string | MapShape[];
         /**
           * Escala gráfica (m/km).
          */
@@ -6648,6 +6664,10 @@ declare namespace LocalJSX {
          */
         "height"?: string;
         /**
+          * Con `false`, mapa fijo (para tarjetas): sin controles, sin arrastre y sin foco.
+         */
+        "interactive"?: boolean;
+        /**
           * Nombre accesible del mapa.
          */
         "label"?: string;
@@ -6655,6 +6675,10 @@ declare namespace LocalJSX {
           * Muestra el botón «Mi ubicación» (pide permiso de geolocalización).
          */
         "locate"?: boolean;
+        /**
+          * Estilo de las teselas: `standard` (color), `gray` (gris, deja destacar los datos) o `muted` (suave).
+         */
+        "mapStyle"?: 'standard' | 'gray' | 'muted';
         /**
           * Marcadores: array o JSON.
          */
@@ -6668,17 +6692,37 @@ declare namespace LocalJSX {
          */
         "minZoom"?: number;
         /**
+          * Clic en un hueco del mapa (sin arrastrar); detalle: coordenadas. Úsalo para poner un pin.
+         */
+        "onSamiMapClick"?: (event: SamiMapCustomEvent<{ lat: number; lng: number }>) => void;
+        /**
           * Clic o Intro en un marcador; detalle: el marcador.
          */
         "onSamiMarkerClick"?: (event: SamiMapCustomEvent<MapMarker>) => void;
+        /**
+          * Un marcador `draggable` se soltó en otro sitio; detalle: el marcador con sus nuevas coordenadas.
+         */
+        "onSamiMarkerMove"?: (event: SamiMapCustomEvent<MapMarker>) => void;
         /**
           * Fin de un movimiento o zoom; detalle: centro y zoom.
          */
         "onSamiMove"?: (event: SamiMapCustomEvent<{ lat: number; lng: number; zoom: number }>) => void;
         /**
+          * Clic en una ruta, zona o radio; detalle: la forma.
+         */
+        "onSamiShapeClick"?: (event: SamiMapCustomEvent<MapShape>) => void;
+        /**
+          * Modo «poner pin»: cursor de mira; cada clic en el mapa emite `samiMapClick`.
+         */
+        "pinMode"?: boolean;
+        /**
           * Id del marcador con la ficha abierta.
          */
         "selected"?: string;
+        /**
+          * Rutas, zonas y radios: array o JSON (ver `MapShape`).
+         */
+        "shapes"?: string | MapShape[];
         /**
           * Escala gráfica (m/km).
          */

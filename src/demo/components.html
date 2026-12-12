@@ -46,6 +46,29 @@
     .g-side-content--muted { align-content: center; justify-items: start; }
     .g-sub { margin: var(--sami-space-6) 0 var(--sami-space-3); font-size: var(--sami-text-sm); font-weight: 600; color: var(--sami-ink-2); }
     .g-menu-out { margin: var(--sami-space-3) 0 0; font-size: var(--sami-text-sm); }
+    .g-map-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--sami-space-6) var(--sami-space-5); }
+    .g-map-item { min-width: 0; }
+    .g-map-item--wide { grid-column: 1 / -1; }
+    .g-map-item .g-sub { margin-top: 0; }
+    .g-map-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sami-space-3); margin-bottom: var(--sami-space-3); }
+    .g-map-head .g-sub { margin: 0; }
+    .g-route { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--sami-space-3); margin: var(--sami-space-3) 0 0; padding: 0; list-style: none; font-size: var(--sami-text-sm); }
+    .g-route li { display: flex; align-items: flex-start; gap: var(--sami-space-2); }
+    .g-route li > span:last-child { display: flex; flex-direction: column; }
+    .g-route__num { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--sami-accent); color: var(--sami-accent-ink); font-size: 11px; font-weight: 700; }
+    .g-route__num--neutral { background: var(--sami-ink-2); color: var(--sami-surface); }
+    .g-route__num--success { background: var(--sami-success-solid); color: #fff; }
+    .g-route__meta { color: var(--sami-muted); font-size: var(--sami-text-xs); }
+    .g-legend { display: flex; flex-wrap: wrap; gap: var(--sami-space-2) var(--sami-space-4); margin: var(--sami-space-3) 0 0; padding: 0; list-style: none; font-size: var(--sami-text-sm); color: var(--sami-ink-2); }
+    .g-legend li { display: inline-flex; align-items: center; gap: 6px; }
+    .g-legend__sw { width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--sw); background: color-mix(in oklab, var(--sw) 22%, transparent); }
+    .g-legend__sw--success { --sw: var(--sami-success-solid); }
+    .g-legend__sw--warning { --sw: var(--sami-warning-solid); }
+    .g-legend__sw--accent { --sw: var(--sami-accent); }
+    .g-legend__sw--ring { border-radius: 50%; }
+    .g-map-pick { display: grid; gap: var(--sami-space-3); margin-top: var(--sami-space-3); }
+    .g-map-pick p { margin: 0; }
+    .g-map-pick .g-row > * { flex: 1 1 140px; }
     .g-demo-box { padding: var(--sami-space-3); border: 1px dashed var(--sami-line-strong); border-radius: var(--sami-radius-md); background: var(--sami-surface-2); font: 12px/1.4 var(--sami-font-mono, monospace); color: var(--sami-ink-2); }
   </style>
 </head>
@@ -701,9 +724,66 @@
       </section>
 
       <section class="g-card g-card--wide" aria-labelledby="h-map">
-        <h2 id="h-map">Mapa</h2>
-        <p class="sami-small sami-text-muted sami-mb-3">Arrastra para mover, Ctrl + rueda o pellizca para acercar. Con el foco en el mapa: flechas, + y −. Teselas © OpenStreetMap.</p>
-        <sami-map id="map" label="Sedes y almacenes" height="380px" fit-markers locate></sami-map>
+        <h2 id="h-map">Mapas</h2>
+        <p class="sami-small sami-text-muted sami-mb-3">Arrastra para mover, Ctrl + rueda o pellizca para acercar. Con el foco en el mapa: flechas, + y −. Pulsa una ruta o una zona para ver su medida. Teselas © OpenStreetMap; trazados aproximados.</p>
+        <div class="g-map-grid">
+          <div class="g-map-item g-map-item--wide">
+            <div class="g-map-head">
+              <h3 class="g-sub">Sedes y almacenes</h3>
+              <sami-segmented id="map-style" size="sm" label="Estilo del mapa"></sami-segmented>
+            </div>
+            <sami-map id="map" label="Sedes y almacenes" height="380px" fit-markers locate></sami-map>
+          </div>
+
+          <div class="g-map-item">
+            <h3 class="g-sub">Ruta de reparto</h3>
+            <sami-map id="map-route" label="Ruta de reparto de hoy" height="420px" fit-markers map-style="muted"></sami-map>
+            <ol class="g-route">
+              <li><span class="g-route__num g-route__num--neutral">1</span><span><strong>Almacén Centro</strong><span class="g-route__meta">Salida 8:00</span></span></li>
+              <li><span class="g-route__num">2</span><span><strong>Delta SAC</strong><span class="g-route__meta">8:25 · 2 cajas</span></span></li>
+              <li><span class="g-route__num">3</span><span><strong>Norte Labs</strong><span class="g-route__meta">8:50 · firma</span></span></li>
+              <li><span class="g-route__num g-route__num--success">4</span><span><strong>Río Café</strong><span class="g-route__meta">9:15 · tramo previsto</span></span></li>
+            </ol>
+          </div>
+
+          <div class="g-map-item">
+            <h3 class="g-sub">Zonas de cobertura</h3>
+            <sami-map id="map-zones" label="Zonas de cobertura de reparto" height="420px" fit-markers map-style="gray"></sami-map>
+            <ul class="g-legend" aria-label="Leyenda">
+              <li><span class="g-legend__sw g-legend__sw--success"></span>Entrega el mismo día</li>
+              <li><span class="g-legend__sw g-legend__sw--warning"></span>Entrega en 24 h</li>
+              <li><span class="g-legend__sw g-legend__sw--accent g-legend__sw--ring"></span>Radio de 2,5 km de la tienda</li>
+            </ul>
+          </div>
+
+          <div class="g-map-item">
+            <h3 class="g-sub">Elegir una ubicación</h3>
+            <sami-map id="map-pick" label="Elige el punto de entrega" height="300px" center="-12.1211,-77.0297" zoom="14" pin-mode></sami-map>
+            <div class="g-map-pick">
+              <p class="sami-small sami-text-muted" id="map-pick-help">Pulsa en el mapa para poner el pin; después arrástralo o, con el pin enfocado, usa Alt + flechas.</p>
+              <div class="g-row">
+                <sami-text-field id="map-pick-lat" size="sm" label="Latitud" readonly placeholder="—"></sami-text-field>
+                <sami-text-field id="map-pick-lng" size="sm" label="Longitud" readonly placeholder="—"></sami-text-field>
+              </div>
+              <sami-button id="map-pick-clear" size="sm" variant="secondary" icon="trash" label="Quitar pin" disabled></sami-button>
+            </div>
+          </div>
+
+          <div class="g-map-item">
+            <h3 class="g-sub">En una tarjeta</h3>
+            <article class="sami-panel sami-panel--flush">
+              <sami-map id="map-card" label="Ubicación de la oficina de Barranco" height="180px" center="-12.1467,-77.0213" zoom="15" interactive="false" show-scale="false"></sami-map>
+              <div class="sami-panel__body">
+                <h4 class="sami-panel__title">Oficina Barranco</h4>
+                <p class="sami-small sami-text-muted">Av. Grau 320, Barranco · Lun a vie, 9:00 – 18:00</p>
+                <div class="g-row">
+                  <sami-button size="sm" variant="secondary" icon="map-pin" label="Cómo llegar" href="https://www.openstreetmap.org/?mlat=-12.1467&amp;mlon=-77.0213#map=16/-12.1467/-77.0213" target="_blank"></sami-button>
+                  <sami-copy-button value="Av. Grau 320, Barranco" label="Copiar dirección"></sami-copy-button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
       </section>
 
       <section class="g-card g-card--wide" aria-labelledby="h-layout">
@@ -1189,6 +1269,47 @@
         { id: 'este', lat: -12.0717, lng: -76.9520, label: 'Centro Ate', description: 'Capacidad al 92 %', tone: 'warning' }
       ];
       $('#map').addEventListener('samiMarkerClick', function (e) { if (window.samiToast) window.samiToast.info(e.detail.label); });
+      $('#map-style').options = [{ value: 'standard', label: 'Estándar' }, { value: 'gray', label: 'Gris' }, { value: 'muted', label: 'Suave' }];
+      $('#map-style').value = 'standard';
+      $('#map-style').addEventListener('samiChange', function (e) { $('#map').mapStyle = e.detail; });
+
+      // Ruta: Vía Expresa de norte a sur (trazado aproximado); el último tramo, previsto
+      var via = [[-12.0566, -77.0337], [-12.0655, -77.0333], [-12.0760, -77.0322], [-12.0858, -77.0310], [-12.0951, -77.0296], [-12.1046, -77.0281], [-12.1132, -77.0268]];
+      var tail = [[-12.1132, -77.0268], [-12.1226, -77.0252], [-12.1330, -77.0236], [-12.1440, -77.0214]];
+      $('#map-route').shapes = [
+        { id: 'r1', type: 'line', points: via, label: 'Ruta de hoy', description: 'Almacén Centro → Norte Labs', tone: 'accent' },
+        { id: 'r2', type: 'line', points: tail, label: 'Tramo previsto', description: 'Norte Labs → Río Café', tone: 'accent', dashed: true }
+      ];
+      $('#map-route').markers = [
+        { id: 's1', lat: -12.0566, lng: -77.0337, label: 'Almacén Centro', description: 'Salida 8:00', text: '1', tone: 'neutral' },
+        { id: 's2', lat: -12.0858, lng: -77.0310, label: 'Delta SAC', description: 'Llegada 8:25 · 2 cajas', text: '2' },
+        { id: 's3', lat: -12.1132, lng: -77.0268, label: 'Norte Labs', description: 'Llegada 8:50 · firma', text: '3' },
+        { id: 's4', lat: -12.1440, lng: -77.0214, label: 'Río Café', description: 'Llegada prevista 9:15', text: '4', tone: 'success' }
+      ];
+
+      // Zonas: polígonos aproximados y un radio alrededor de la tienda
+      $('#map-zones').shapes = [
+        { id: 'z1', type: 'polygon', label: 'Mismo día', description: 'San Isidro y Miraflores', tone: 'success', points: [[-12.0850, -77.0560], [-12.0870, -77.0180], [-12.1300, -77.0150], [-12.1330, -77.0420], [-12.1100, -77.0600]] },
+        { id: 'z2', type: 'polygon', label: '24 h', description: 'Surco y San Borja', tone: 'warning', dashed: true, points: [[-12.0870, -77.0180], [-12.0820, -76.9800], [-12.1350, -76.9750], [-12.1300, -77.0150]] },
+        { id: 'z3', type: 'circle', center: [-12.1211, -77.0297], radius: 2500, label: 'Tienda Miraflores', description: 'Recojo y devoluciones', tone: 'accent' }
+      ];
+      $('#map-zones').markers = [{ id: 'tienda', lat: -12.1211, lng: -77.0297, label: 'Tienda Miraflores', description: 'Av. Larco 450', tone: 'accent' }];
+
+      // Elegir ubicación: un clic pone el pin (arrastrable); los campos muestran las coordenadas
+      var pick = $('#map-pick');
+      function showPick(m) {
+        $('#map-pick-lat').value = m ? m.lat.toFixed(5) : '';
+        $('#map-pick-lng').value = m ? m.lng.toFixed(5) : '';
+        $('#map-pick-clear').disabled = !m;
+      }
+      pick.addEventListener('samiMapClick', function (e) {
+        var m = { id: 'pin', lat: e.detail.lat, lng: e.detail.lng, label: 'Punto de entrega', draggable: true, tone: 'danger' };
+        pick.markers = [m];
+        showPick(m);
+      });
+      pick.addEventListener('samiMarkerMove', function (e) { showPick(e.detail); });
+      $('#map-pick-clear').addEventListener('click', function () { pick.markers = []; showPick(null); });
+      $('#map-card').markers = [{ id: 'bar', lat: -12.1467, lng: -77.0213, label: 'Oficina Barranco', tone: 'accent' }];
 
       var sheet = $('#sheet');
       $('#sheet-chips').options = [{ value: '7d', label: '7 días' }, { value: '30d', label: '30 días' }, { value: '12m', label: '12 meses' }];

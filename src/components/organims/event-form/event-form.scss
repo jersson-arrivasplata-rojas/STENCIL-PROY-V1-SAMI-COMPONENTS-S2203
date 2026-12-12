@@ -279,11 +279,12 @@ sami-event-form {
     flex: 1 1 100%;
   }
   .sami-ef__times {
-    flex: 1 1 auto;
+    flex: 1 1 100%;
+    min-width: 0;
   }
   .sami-ef__time {
+    flex: 1 1 0;
     width: auto;
-    flex: 1;
     min-width: 0;
   }
   .sami-ef__when-extra {
