@@ -12,15 +12,28 @@ sami-topbar {
   gap: var(--sami-space-3);
   height: var(--sami-topbar-height);
   padding: 0 var(--sami-space-6);
-  background: var(--sami-bg); /* respaldo sin color-mix() */
-  background: color-mix(in oklab, var(--sami-bg) 88%, transparent);
+  position: relative;
+  isolation: isolate;
   border-bottom: 1px solid var(--sami-line);
-  backdrop-filter: saturate(1.4) blur(10px);
-  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+
+  /* El fondo translúcido va en una capa aparte: un backdrop-filter en la barra
+     la convertiría en el bloque contenedor de los paneles position: fixed
+     (menús y popovers) y estos se desplazarían fuera de la pantalla. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--sami-bg); /* respaldo sin color-mix() */
+    background: color-mix(in oklab, var(--sami-bg) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    pointer-events: none;
+  }
 }
 
 @supports not (backdrop-filter: blur(1px)) {
-  .sami-topbar {
+  .sami-topbar::before {
     background: var(--sami-bg);
   }
 }

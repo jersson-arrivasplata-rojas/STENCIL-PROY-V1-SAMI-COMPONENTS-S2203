@@ -14,10 +14,21 @@ sami-navbar[sticky] {
   color: var(--sami-ink);
 }
 .sami-navbar--translucent {
-  background: var(--sami-surface); /* respaldo */
-  background: color-mix(in oklab, var(--sami-surface) 78%, transparent);
-  -webkit-backdrop-filter: saturate(1.6) blur(12px);
-  backdrop-filter: saturate(1.6) blur(12px);
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  /* Capa aparte: un backdrop-filter en la barra desplazaría sus menús (position: fixed) */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--sami-surface); /* respaldo */
+    background: color-mix(in oklab, var(--sami-surface) 78%, transparent);
+    -webkit-backdrop-filter: saturate(1.6) blur(12px);
+    backdrop-filter: saturate(1.6) blur(12px);
+    pointer-events: none;
+  }
 }
 .sami-navbar--inverse {
   --sami-navbar-ink: #f4f5f8;
