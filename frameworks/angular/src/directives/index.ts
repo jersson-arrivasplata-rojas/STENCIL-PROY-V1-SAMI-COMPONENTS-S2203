@@ -34,6 +34,7 @@ export const DIRECTIVES = [
   d.SamiDrawer,
   d.SamiDropdown,
   d.SamiEmptyState,
+  d.SamiEventForm,
   d.SamiFileUpload,
   d.SamiFooter,
   d.SamiForm,

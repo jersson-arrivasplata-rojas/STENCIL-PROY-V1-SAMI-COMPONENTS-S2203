@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T04:41:01",
+  "timestamp": "2026-12-12T05:26:35",
   "compiler": {
     "name": "@stencil/core",
     "version": "2.22.3",
@@ -643,6 +643,7 @@
       "dependents": [
         "sami-avatar-group",
         "sami-chat",
+        "sami-chips-input",
         "sami-data-table",
         "sami-list-group",
         "sami-timeline"
@@ -653,6 +654,9 @@
           "sami-avatar"
         ],
         "sami-chat": [
+          "sami-avatar"
+        ],
+        "sami-chips-input": [
           "sami-avatar"
         ],
         "sami-data-table": [
@@ -1671,7 +1675,7 @@
       "filePath": "./src/components/organims/calendar/calendar.tsx",
       "encapsulation": "none",
       "tag": "sami-calendar",
-      "docs": "Calendario con vistas de día, semana laboral, semana, mes y agenda.\r\nRejilla por horas con horario laboral sombreado, zona horaria, línea de\r\n«ahora», eventos que se solapan en carriles y fila «Todo el día».\r\n\r\nInteracción (opcional): `selectable` permite arrastrar sobre huecos para\r\nelegir un intervalo (`samiRangeSelect`); `editable` permite mover y\r\nredimensionar eventos con el ratón, el dedo o el teclado (Alt + flechas;\r\nAlt + Mayús + ↑/↓ cambia la duración), emitiendo `samiEventChange`\r\n(cancelable). `peek` abre una ficha con detalles y «Unirse».\r\n\r\nNo guarda datos: la app recibe los eventos y decide (p. ej. con un sami-drawer).",
+      "docs": "Calendario con vistas de día, semana laboral, semana, mes y agenda.\nRejilla por horas con horario laboral sombreado, zona horaria, línea de\n«ahora», eventos que se solapan en carriles y fila «Todo el día».\n\nInteracción (opcional): `selectable` permite arrastrar sobre huecos para\nelegir un intervalo (`samiRangeSelect`); `editable` permite mover y\nredimensionar eventos con el ratón, el dedo o el teclado (Alt + flechas;\nAlt + Mayús + ↑/↓ cambia la duración), emitiendo `samiEventChange`\n(cancelable). `peek` abre una ficha con detalles y «Unirse».\n\nNo guarda datos: la app recibe los eventos y decide (p. ej. con un sami-drawer).",
       "docsTags": [
         {
           "name": "slot",
@@ -3669,7 +3673,8 @@
       "slots": [],
       "parts": [],
       "dependents": [
-        "sami-data-table"
+        "sami-data-table",
+        "sami-event-form"
       ],
       "dependencies": [
         "sami-icon"
@@ -3679,6 +3684,9 @@
           "sami-icon"
         ],
         "sami-data-table": [
+          "sami-checkbox"
+        ],
+        "sami-event-form": [
           "sami-checkbox"
         ]
       }
@@ -3858,6 +3866,23 @@
           "required": false
         },
         {
+          "name": "hideLabel",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "hide-label",
+          "reflectToAttr": false,
+          "docs": "Oculta la etiqueta (sigue disponible para lectores de pantalla).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
           "name": "hint",
           "type": "string",
           "mutable": false,
@@ -3906,6 +3931,26 @@
           "required": false
         },
         {
+          "name": "options",
+          "type": "ChipsOption[] | string",
+          "mutable": false,
+          "attr": "options",
+          "reflectToAttr": false,
+          "docs": "Sugerencias mientras se escribe (array o JSON). Con `type=\"person\"`, el chip muestra el nombre y guarda el `value`.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "ChipsOption[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
           "name": "placeholder",
           "type": "string",
           "mutable": false,
@@ -3923,16 +3968,20 @@
         },
         {
           "name": "type",
-          "type": "\"email\" | \"text\"",
+          "type": "\"email\" | \"person\" | \"text\"",
           "mutable": false,
           "attr": "type",
           "reflectToAttr": false,
-          "docs": "Valida cada entrada como correo.",
+          "docs": "Valida cada entrada como correo (`email`), la acepta tal cual (`text`) o\nacepta una persona de `options` o un correo (`person`).",
           "docsTags": [],
           "default": "'email'",
           "values": [
             {
               "value": "email",
+              "type": "string"
+            },
+            {
+              "value": "person",
               "type": "string"
             },
             {
@@ -3992,13 +4041,20 @@
       "styles": [],
       "slots": [],
       "parts": [],
-      "dependents": [],
+      "dependents": [
+        "sami-event-form"
+      ],
       "dependencies": [
+        "sami-avatar",
         "sami-icon"
       ],
       "dependencyGraph": {
         "sami-chips-input": [
+          "sami-avatar",
           "sami-icon"
+        ],
+        "sami-event-form": [
+          "sami-chips-input"
         ]
       }
     },
@@ -5825,13 +5881,18 @@
       "styles": [],
       "slots": [],
       "parts": [],
-      "dependents": [],
+      "dependents": [
+        "sami-event-form"
+      ],
       "dependencies": [
         "sami-icon"
       ],
       "dependencyGraph": {
         "sami-date-picker": [
           "sami-icon"
+        ],
+        "sami-event-form": [
+          "sami-date-picker"
         ]
       }
     },
@@ -6286,6 +6347,265 @@
         ],
         "sami-data-table": [
           "sami-empty-state"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/organims/event-form/event-form.tsx",
+      "encapsulation": "none",
+      "tag": "sami-event-form",
+      "docs": "Formulario para crear o editar un evento de `sami-calendar`: título\nobligatorio, asistentes (personas sugeridas o correos), fecha y horas,\ntodo el día, zona horaria, repetición, ubicación, reunión en línea,\nopciones (disponibilidad, aviso, privacidad, color) y descripción con\nformato. No trae botones: llama a `submit()` desde los del modal o la\npágina y escucha `samiSubmit`.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "notice - Aviso sobre el formulario (p. ej. límites del plan)."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "defaultDuration",
+          "type": "number",
+          "mutable": false,
+          "attr": "default-duration",
+          "reflectToAttr": false,
+          "docs": "Duración de una reunión nueva sin hora de fin, en minutos.",
+          "docsTags": [],
+          "default": "30",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "people",
+          "type": "ChipsOption[] | string",
+          "mutable": false,
+          "attr": "people",
+          "reflectToAttr": false,
+          "docs": "Personas que se sugieren al escribir en «Asistentes» (array o JSON).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "ChipsOption[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "mutable": false,
+          "attr": "step",
+          "reflectToAttr": false,
+          "docs": "Minutos entre las horas que ofrece la lista.",
+          "docsTags": [],
+          "default": "30",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "timeZones",
+          "type": "TimeZoneOption[] | string",
+          "mutable": false,
+          "attr": "time-zones",
+          "reflectToAttr": false,
+          "docs": "Zonas horarias para elegir (array o JSON). Por defecto, una lista corta de América y Europa.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "TimeZoneOption[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string | { id?: string; title?: string; start?: string; end?: string; tone?: \"info\" | \"success\" | \"warning\" | \"neutral\" | \"accent\" | \"danger\"; description?: string; location?: string; joinUrl?: string; organizer?: string; attendees?: string[]; showAs?: \"busy\" | \"tentative\" | \"free\" | \"oof\" | \"elsewhere\"; recurring?: boolean; cancelled?: boolean; private?: boolean; category?: string; locked?: boolean; recurrence?: Recurrence; recurrenceEnd?: string; seriesId?: string; online?: boolean; timeZone?: string; reminder?: number; body?: string; }",
+          "mutable": false,
+          "attr": "value",
+          "reflectToAttr": false,
+          "docs": "Evento a editar (objeto o JSON). Sin `id`, el formulario crea uno nuevo.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "{ id?: string; title?: string; start?: string; end?: string; tone?: \"info\""
+            },
+            {
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "value": "warning",
+              "type": "string"
+            },
+            {
+              "value": "neutral",
+              "type": "string"
+            },
+            {
+              "value": "accent",
+              "type": "string"
+            },
+            {
+              "value": "danger\"; description?: string; location?: string; joinUrl?: string; organizer?: string; attendees?: string[]; showAs?: \"busy",
+              "type": "string"
+            },
+            {
+              "value": "tentative",
+              "type": "string"
+            },
+            {
+              "value": "free",
+              "type": "string"
+            },
+            {
+              "value": "oof",
+              "type": "string"
+            },
+            {
+              "type": "\"elsewhere\"; recurring?: boolean; cancelled?: boolean; private?: boolean; category?: string; locked?: boolean; recurrence?: Recurrence; recurrenceEnd?: string; seriesId?: string; online?: boolean; timeZone?: string; reminder?: number; body?: string; }"
+            }
+          ],
+          "optional": true,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "getValue",
+          "returns": {
+            "type": "Promise<CalendarEvent>",
+            "docs": ""
+          },
+          "signature": "getValue() => Promise<CalendarEvent>",
+          "parameters": [],
+          "docs": "Devuelve el evento con los valores actuales (sin validar).",
+          "docsTags": []
+        },
+        {
+          "name": "reset",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "reset() => Promise<void>",
+          "parameters": [],
+          "docs": "Vuelve a los valores de `value`.",
+          "docsTags": []
+        },
+        {
+          "name": "submit",
+          "returns": {
+            "type": "Promise<CalendarEvent>",
+            "docs": ""
+          },
+          "signature": "submit() => Promise<CalendarEvent | null>",
+          "parameters": [],
+          "docs": "Valida y, si todo está bien, emite `samiSubmit` y devuelve el evento; si no, `null`.",
+          "docsTags": []
+        },
+        {
+          "name": "validate",
+          "returns": {
+            "type": "Promise<boolean>",
+            "docs": ""
+          },
+          "signature": "validate() => Promise<boolean>",
+          "parameters": [],
+          "docs": "Comprueba los campos y muestra los errores.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiSubmit",
+          "detail": "CalendarEvent",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al enviar un formulario válido, con el evento listo para `sami-calendar`.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "notice",
+          "docs": "Aviso sobre el formulario (p. ej. límites del plan)."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon",
+        "sami-text-field",
+        "sami-chips-input",
+        "sami-date-picker",
+        "sami-time-picker",
+        "sami-checkbox",
+        "sami-select",
+        "sami-switch",
+        "sami-rich-text"
+      ],
+      "dependencyGraph": {
+        "sami-event-form": [
+          "sami-icon",
+          "sami-text-field",
+          "sami-chips-input",
+          "sami-date-picker",
+          "sami-time-picker",
+          "sami-checkbox",
+          "sami-select",
+          "sami-switch",
+          "sami-rich-text"
+        ],
+        "sami-text-field": [
+          "sami-icon"
+        ],
+        "sami-chips-input": [
+          "sami-avatar",
+          "sami-icon"
+        ],
+        "sami-date-picker": [
+          "sami-icon"
+        ],
+        "sami-time-picker": [
+          "sami-icon"
+        ],
+        "sami-checkbox": [
+          "sami-icon"
+        ],
+        "sami-select": [
+          "sami-icon"
+        ],
+        "sami-rich-text": [
+          "sami-icon",
+          "sami-button"
+        ],
+        "sami-button": [
+          "sami-icon"
         ]
       }
     },
@@ -7014,6 +7334,7 @@
         "sami-data-table",
         "sami-date-picker",
         "sami-empty-state",
+        "sami-event-form",
         "sami-file-upload",
         "sami-kanban",
         "sami-lightbox",
@@ -7104,6 +7425,9 @@
           "sami-icon"
         ],
         "sami-empty-state": [
+          "sami-icon"
+        ],
+        "sami-event-form": [
           "sami-icon"
         ],
         "sami-file-upload": [
@@ -8363,7 +8687,7 @@
       "filePath": "./src/components/organims/map/map.tsx",
       "encapsulation": "none",
       "tag": "sami-map",
-      "docs": "Mapa de teselas (OpenStreetMap por defecto) con marcadores, ficha al\r\npulsar, zoom con botones, teclado, doble clic, pellizco y Ctrl/⌘ + rueda\r\n(la rueda sola desplaza la página, no el mapa). Sin dependencias.\r\n\r\nAccesible: el mapa es una región enfocable (flechas mueven, + y − acercan,\r\nInicio vuelve a la vista inicial) y cada marcador es un botón con nombre.\r\nPara listas largas de ubicaciones ofrece también una tabla o lista.\r\n\r\nLas teselas de OpenStreetMap exigen atribución y un uso moderado; para\r\nproducción con mucho tráfico usa tu propio servidor (`tile-url`).",
+      "docs": "Mapa de teselas (OpenStreetMap por defecto) con marcadores, ficha al\npulsar, zoom con botones, teclado, doble clic, pellizco y Ctrl/⌘ + rueda\n(la rueda sola desplaza la página, no el mapa). Sin dependencias.\n\nAccesible: el mapa es una región enfocable (flechas mueven, + y − acercan,\nInicio vuelve a la vista inicial) y cada marcador es un botón con nombre.\nPara listas largas de ubicaciones ofrece también una tabla o lista.\n\nLas teselas de OpenStreetMap exigen atribución y un uso moderado; para\nproducción con mucho tráfico usa tu propio servidor (`tile-url`).",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -8473,6 +8797,23 @@
           "required": false
         },
         {
+          "name": "interactive",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "interactive",
+          "reflectToAttr": false,
+          "docs": "Con `false`, mapa fijo (para tarjetas): sin controles, sin arrastre y sin foco.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
           "name": "label",
           "type": "string",
           "mutable": false,
@@ -8506,9 +8847,35 @@
           "required": false
         },
         {
+          "name": "mapStyle",
+          "type": "\"gray\" | \"muted\" | \"standard\"",
+          "mutable": false,
+          "attr": "map-style",
+          "reflectToAttr": true,
+          "docs": "Estilo de las teselas: `standard` (color), `gray` (gris, deja destacar los datos) o `muted` (suave).",
+          "docsTags": [],
+          "default": "'standard'",
+          "values": [
+            {
+              "value": "gray",
+              "type": "string"
+            },
+            {
+              "value": "muted",
+              "type": "string"
+            },
+            {
+              "value": "standard",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
           "name": "markers",
           "type": "MapMarker[] | string",
-          "mutable": false,
+          "mutable": true,
           "attr": "markers",
           "reflectToAttr": false,
           "docs": "Marcadores: array o JSON.",
@@ -8560,6 +8927,23 @@
           "required": false
         },
         {
+          "name": "pinMode",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "pin-mode",
+          "reflectToAttr": false,
+          "docs": "Modo «poner pin»: cursor de mira; cada clic en el mapa emite `samiMapClick`.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
           "name": "selected",
           "type": "string",
           "mutable": true,
@@ -8573,6 +8957,26 @@
             }
           ],
           "optional": true,
+          "required": false
+        },
+        {
+          "name": "shapes",
+          "type": "MapShape[] | string",
+          "mutable": false,
+          "attr": "shapes",
+          "reflectToAttr": false,
+          "docs": "Rutas, zonas y radios: array o JSON (ver `MapShape`).",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "MapShape[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
           "required": false
         },
         {
@@ -8675,6 +9079,15 @@
       ],
       "events": [
         {
+          "event": "samiMapClick",
+          "detail": "{ lat: number; lng: number; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Clic en un hueco del mapa (sin arrastrar); detalle: coordenadas. Úsalo para poner un pin.",
+          "docsTags": []
+        },
+        {
           "event": "samiMarkerClick",
           "detail": "MapMarker",
           "bubbles": true,
@@ -8684,12 +9097,30 @@
           "docsTags": []
         },
         {
+          "event": "samiMarkerMove",
+          "detail": "MapMarker",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Un marcador `draggable` se soltó en otro sitio; detalle: el marcador con sus nuevas coordenadas.",
+          "docsTags": []
+        },
+        {
           "event": "samiMove",
           "detail": "{ lat: number; lng: number; zoom: number; }",
           "bubbles": true,
           "cancelable": true,
           "composed": true,
           "docs": "Fin de un movimiento o zoom; detalle: centro y zoom.",
+          "docsTags": []
+        },
+        {
+          "event": "samiShapeClick",
+          "detail": "MapShape",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Clic en una ruta, zona o radio; detalle: la forma.",
           "docsTags": []
         }
       ],
@@ -8978,7 +9409,7 @@
       "events": [
         {
           "event": "samiSelect",
-          "detail": "{ value?: string; checked?: boolean; type?: \"radio\" | \"item\" | \"checkbox\"; }",
+          "detail": "{ value?: string; checked?: boolean; type?: \"item\" | \"radio\" | \"checkbox\"; }",
           "bubbles": true,
           "cancelable": true,
           "composed": true,
@@ -12626,7 +13057,9 @@
       "styles": [],
       "slots": [],
       "parts": [],
-      "dependents": [],
+      "dependents": [
+        "sami-event-form"
+      ],
       "dependencies": [
         "sami-icon",
         "sami-button"
@@ -12638,6 +13071,9 @@
         ],
         "sami-button": [
           "sami-icon"
+        ],
+        "sami-event-form": [
+          "sami-rich-text"
         ]
       }
     },
@@ -13143,13 +13579,18 @@
       "styles": [],
       "slots": [],
       "parts": [],
-      "dependents": [],
+      "dependents": [
+        "sami-event-form"
+      ],
       "dependencies": [
         "sami-icon"
       ],
       "dependencyGraph": {
         "sami-select": [
           "sami-icon"
+        ],
+        "sami-event-form": [
+          "sami-select"
         ]
       }
     },
@@ -14200,9 +14641,15 @@
       "styles": [],
       "slots": [],
       "parts": [],
-      "dependents": [],
+      "dependents": [
+        "sami-event-form"
+      ],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {
+        "sami-event-form": [
+          "sami-switch"
+        ]
+      }
     },
     {
       "filePath": "./src/components/molecules/tabs/tab/tab.tsx",
@@ -15043,7 +15490,8 @@
       ],
       "parts": [],
       "dependents": [
-        "sami-data-table"
+        "sami-data-table",
+        "sami-event-form"
       ],
       "dependencies": [
         "sami-icon"
@@ -15053,6 +15501,9 @@
           "sami-icon"
         ],
         "sami-data-table": [
+          "sami-text-field"
+        ],
+        "sami-event-form": [
           "sami-text-field"
         ]
       }
@@ -15682,13 +16133,18 @@
       "styles": [],
       "slots": [],
       "parts": [],
-      "dependents": [],
+      "dependents": [
+        "sami-event-form"
+      ],
       "dependencies": [
         "sami-icon"
       ],
       "dependencyGraph": {
         "sami-time-picker": [
           "sami-icon"
+        ],
+        "sami-event-form": [
+          "sami-time-picker"
         ]
       }
     },

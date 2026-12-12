@@ -36,6 +36,10 @@ pantalla funcionan como el usuario espera).
 
 ## Dependencies
 
+### Used by
+
+ - [sami-event-form](../../../organims/event-form)
+
 ### Depends on
 
 - [sami-icon](../../icon)
@@ -44,6 +48,7 @@ pantalla funcionan como el usuario espera).
 ```mermaid
 graph TD;
   sami-select --> sami-icon
+  sami-event-form --> sami-select
   style sami-select fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

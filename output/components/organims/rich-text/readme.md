@@ -47,6 +47,10 @@ línea: `# ` título, `- ` o `* ` lista, `1. ` lista numerada, `> ` cita,
 
 ## Dependencies
 
+### Used by
+
+ - [sami-event-form](../event-form)
+
 ### Depends on
 
 - [sami-icon](../../atoms/icon)
@@ -58,6 +62,7 @@ graph TD;
   sami-rich-text --> sami-icon
   sami-rich-text --> sami-button
   sami-button --> sami-icon
+  sami-event-form --> sami-rich-text
   style sami-rich-text fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

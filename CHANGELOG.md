@@ -6,6 +6,14 @@
 - `sami-calendar`: `start-hour` y `end-hour` pasan de 7/21 a 0/24 por defecto (la rejilla abre desplazada al horario laboral). Pásalos explícitamente para conservar la rejilla corta.
 
 ### Nuevo
+- `sami-event-form`: formulario de reunión al estilo de Teams (título obligatorio, asistentes, fecha, inicio y fin con duración, «Todo el día», zona horaria, repetición con fecha de fin, ubicación y reunión en línea, opciones —mostrar como, aviso, color, privado— y descripción con `sami-rich-text`). Métodos `validate`, `getValue`, `submit` y `reset`; evento `samiSubmit`; slot `notice`.
+- Repeticiones (`utils/recurrence`): diaria, días laborables, semanal, mensual, mensual relativa («el segundo sábado»), anual y anual relativa, con `recurrenceEnd`. `sami-calendar` expande las series en el rango visible (`recurrence`, `recurrenceEnd`, `seriesId`); las repeticiones no se arrastran.
+- `sami-chips-input`: `type="person"` con sugerencias (`options`, combobox con teclado), avatar en cada chip y error si no es una persona ni un correo; `hide-label`.
+- `sami-map`: formas (`shapes`: rutas, polígonos y círculos con distancia, área o radio en su ficha y lista para lectores de pantalla), estilos `map-style` (`standard`, `gray`, `muted`), marcadores arrastrables (`draggable`, también con Alt + flechas), `pin-mode` para colocar un pin al pulsar, mapa estático (`interactive="false"`) y eventos `samiMapClick`, `samiMarkerMove` y `samiShapeClick`.
+- Demo:
+  - La galería se ordena en siete categorías con índice fijo; la sección «Mapas» muestra estilos, ruta, zonas, pin y tarjeta con mapa estático.
+  - Páginas nuevas `#/tareas`, `#/medios`, `#/sedes`, `#/conocimiento` y `#/seguridad`.
+  - El calendario de la galería y el de `#/calendario` crean y editan reuniones con `sami-event-form`.
 - Maquetación con prefijo `sami-`: contenedores, filas y 12 columnas responsive (`sami-row`, `sami-col-md-6`, separaciones `sami-g-N`), CSS Grid (`sami-grid-cols-N`), pilas, proporciones (`sami-ratio-16x9`) y utilidades de visualización, flex, espaciado, tamaño, posición, texto, color, bordes, sombras y opacidad (`global/layout.scss`).
 - Tipografía y contenido (`global/content.scss`): `sami-display-*`, `sami-heading-*`, `sami-lead`, `sami-eyebrow`, `sami-blockquote`, `sami-code`/`sami-pre`, listas, imágenes, `sami-prose` y tablas simples `sami-tbl`.
 - Campos: `sami-input-group`, afijos (`prefix-text`, `suffix-text`) y etiqueta flotante (`floating`) en `sami-text-field`; `sami-password-field` con mostrar/ocultar, medidor de fuerza y requisitos (`passwordStrength` exportada).
@@ -29,7 +37,7 @@
 - `sami-lightbox`: `captions` y `max` («+N» en la última miniatura).
 - Iconos `panel-left`, `panel-left-close`, `panel-left-open` y `archive`.
 - Demo: secciones «Tarjetas» y «Barras laterales y menús»; las imágenes de ejemplo ya no llevan texto incrustado.
-- Specs: 79 suites, 246 pruebas.
+- Specs: 80 suites, 258 pruebas.
 - Campos: `sami-time-picker` (hora con lista propia y escritura libre: `930`, `21h`, `9 pm`), `sami-rating` (estrellas, `clearable`, media en solo lectura), `sami-color-picker` (muestras, color propio y hexadecimal) y `sami-rich-text` (editor con barra configurable, enlaces con Ctrl/⌘ K y HTML siempre saneado).
 - Navegación y contenido: `sami-tree` (treeview de ARIA, variante `files`) y `sami-carousel` (scroll-snap, varias por vista, autoplay con pausa).
 - Campos: `sami-combobox` (búsqueda, grupos, selección múltiple con chips), `sami-date-picker` (fecha o rango, teclado completo), `sami-range` (simple o doble), `sami-otp-input` y `sami-chip-group`.
@@ -54,6 +62,7 @@
 - Demo: páginas `#/pipeline` (kanban con alta y detalle de oportunidades) y `#/calendario`; el chat de `#/mensajes` usa `sami-chat`. La galería de componentes muestra todo lo nuevo.
 
 ### Arreglado
+- Campos de texto: medían 2 px más que los botones y el grupo campo + botón no quedaba alineado. Ahora miden 36 px (30 px en `size="sm"`).
 - `sami-dropdown` (heredado) usaba un `sami-list-group` que no existía; ahora usa el nuevo componente.
 - `sami-avatar-group`: los avatares se veían pequeños y el aro se cortaba. Ahora miden 36 px por defecto, el aro rodea cada avatar, el "+N" es redondo y el grupo ocupa una sola fila.
 - Botón dividido en `sami-button-group`: el menú se abre alineado bajo el grupo entero y con su ancho.

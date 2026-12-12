@@ -52,6 +52,7 @@ Type: `Promise<void>`
 ### Used by
 
  - [sami-data-table](../../../organims/data-table)
+ - [sami-event-form](../../../organims/event-form)
 
 ### Depends on
 
@@ -62,6 +63,7 @@ Type: `Promise<void>`
 graph TD;
   sami-checkbox --> sami-icon
   sami-data-table --> sami-checkbox
+  sami-event-form --> sami-checkbox
   style sami-checkbox fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

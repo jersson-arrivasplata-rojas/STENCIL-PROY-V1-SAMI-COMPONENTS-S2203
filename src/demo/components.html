@@ -25,7 +25,19 @@
     .g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--sami-space-5); }
     .g-card { padding: var(--sami-space-5); border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); background: var(--sami-surface); }
     .g-card--wide { grid-column: 1 / -1; }
-    .g-card h2 { margin: 0 0 var(--sami-space-4); font-size: var(--sami-text-sm); font-weight: 600; color: var(--sami-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .g-card__title { margin: 0 0 var(--sami-space-4); font-size: var(--sami-text-sm); font-weight: 600; color: var(--sami-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .g-cats { display: grid; gap: var(--sami-space-8, 48px); }
+    .g-cat { scroll-margin-top: 72px; }
+    .g-cat__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--sami-space-3); margin-bottom: var(--sami-space-4); padding-bottom: var(--sami-space-3); border-bottom: 1px solid var(--sami-line); }
+    .g-cat__title { margin: 0; font-size: var(--sami-text-xl); letter-spacing: -0.01em; }
+    .g-cat__desc { margin: 0; color: var(--sami-muted); font-size: var(--sami-text-sm); }
+    .g-toc { position: sticky; top: 0; z-index: 20; margin: 0 calc(-1 * var(--sami-space-5)) var(--sami-space-6); padding: var(--sami-space-2) var(--sami-space-5); background: color-mix(in oklab, var(--sami-bg, var(--sami-surface)) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--sami-line); }
+    .g-toc ul { display: flex; gap: var(--sami-space-2); margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+    .g-toc a { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; color: var(--sami-ink-2); font-size: var(--sami-text-sm); font-weight: 500; white-space: nowrap; text-decoration: none; }
+    .g-toc a:hover { background: var(--sami-surface-2); color: var(--sami-ink); }
+    .g-toc a:focus-visible { outline: 2px solid var(--sami-focus, var(--sami-accent)); outline-offset: 2px; }
+    .g-toc a[aria-current="true"] { background: var(--sami-accent-soft); color: var(--sami-accent-text); }
+    .g-toc__n { min-width: 18px; padding: 0 5px; border-radius: 999px; background: var(--sami-surface-2); color: var(--sami-muted); font-size: var(--sami-text-xs); text-align: center; }
     .g-stack > * + * { margin-top: var(--sami-space-4); }
     .g-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sami-space-3); }
     .g-panel { color: var(--sami-ink-2); }
@@ -86,768 +98,842 @@
       </div>
     </header>
 
-    <div class="g-grid">
-      <section class="g-card g-card--wide" aria-labelledby="h-nav">
-        <h2 id="h-nav">Navegación</h2>
-        <div class="g-stack">
-          <sami-breadcrumbs id="crumbs" max-items="4"></sami-breadcrumbs>
-          <sami-tabs id="tabs" label="Secciones del cliente">
-            <div data-tab="resumen" class="g-panel">Resumen del cliente: plan Pro, 12 usuarios, renovación en marzo.</div>
-            <div data-tab="facturas" class="g-panel">Tres facturas emitidas este trimestre; ninguna vencida.</div>
-            <div data-tab="actividad" class="g-panel">La actividad reciente aparece en la línea de tiempo.</div>
-          </sami-tabs>
-          <sami-tabs id="tabs-pill" variant="pill" label="Periodo">
-          </sami-tabs>
-          <sami-stepper id="stepper" clickable current="1"></sami-stepper>
-        </div>
-      </section>
+        <nav class="g-toc" aria-label="Categorías de componentes">
+      <ul>
+        <li><a href="#cat-fundamentos">Fundamentos <span class="g-toc__n">5</span></a></li>
+        <li><a href="#cat-formularios">Formularios <span class="g-toc__n">5</span></a></li>
+        <li><a href="#cat-navegacion">Navegación <span class="g-toc__n">6</span></a></li>
+        <li><a href="#cat-avisos">Avisos y capas <span class="g-toc__n">3</span></a></li>
+        <li><a href="#cat-datos">Datos y listas <span class="g-toc__n">7</span></a></li>
+        <li><a href="#cat-contenido">Contenido y medios <span class="g-toc__n">4</span></a></li>
+        <li><a href="#cat-trabajo">Trabajo en equipo <span class="g-toc__n">3</span></a></li>
+      </ul>
+    </nav>
 
-      <section class="g-card" aria-labelledby="h-alerts">
-        <h2 id="h-alerts">Avisos</h2>
-        <div class="g-stack">
-          <sami-alert tone="info" heading="Nueva versión del informe">Los datos de febrero se recalcularon con la tarifa corregida.</sami-alert>
-          <sami-alert tone="success" dismissible>Exportación lista. Revisa tu correo.</sami-alert>
-          <sami-alert tone="warning" heading="Cuota casi agotada">Has usado el 92 % de las llamadas a la API este mes.
-            <sami-button slot="actions" size="sm" variant="secondary" label="Ampliar plan"></sami-button>
-          </sami-alert>
-          <sami-alert tone="danger" heading="No se pudo sincronizar">Norte Labs rechazó la conexión. Reintenta en unos minutos.</sami-alert>
-        </div>
-      </section>
-
-      <section class="g-card" aria-labelledby="h-form">
-        <h2 id="h-form">Formulario</h2>
-        <div class="g-stack">
-          <sami-text-field label="Nombre del informe" value="Ingresos Q1"></sami-text-field>
-          <sami-textarea label="Notas" hint="Visible para todo el equipo" maxlength="200" auto-resize value="Comparar con el trimestre anterior."></sami-textarea>
-          <sami-radio-group id="radios" label="Frecuencia" value="semanal" orientation="horizontal"></sami-radio-group>
-          <sami-checkbox label="Incluir gráficos" checked></sami-checkbox>
-          <sami-checkbox label="Seleccionar todo" indeterminate hint="3 de 5 secciones"></sami-checkbox>
-          <sami-checkbox id="terms" label="Acepto las condiciones" error="Debes aceptar para continuar" required></sami-checkbox>
-          <sami-switch label="Enviar por correo cada lunes" hint="A las 8:00, hora local" checked></sami-switch>
-          <sami-switch label="Modo compacto"></sami-switch>
-        </div>
-      </section>
-
-      <section class="g-card" aria-labelledby="h-upload">
-        <h2 id="h-upload">Archivos</h2>
-        <sami-file-upload label="Adjuntos" hint="PDF o CSV, hasta 10 MB cada uno" accept=".pdf,.csv" multiple max-size-mb="10" max-files="5"></sami-file-upload>
-      </section>
-
-      <section class="g-card" aria-labelledby="h-faq">
-        <h2 id="h-faq">Acordeón</h2>
-        <sami-accordion bordered>
-          <sami-accordion-item heading="¿Cómo se calcula el MRR?" description="Ingresos recurrentes mensuales" open>
-            Suma de las suscripciones activas normalizadas a un mes. Los pagos anuales se dividen entre doce.
-          </sami-accordion-item>
-          <sami-accordion-item heading="¿Puedo programar informes?" icon="calendar">
-            Sí: activa el envío semanal en el formulario y elige el día.
-          </sami-accordion-item>
-          <sami-accordion-item heading="Exportación a Excel" disabled>
-            Disponible en el plan Empresa.
-          </sami-accordion-item>
-        </sami-accordion>
-      </section>
-
-      <section class="g-card" aria-labelledby="h-time">
-        <h2 id="h-time">Actividad</h2>
-        <sami-timeline id="timeline"></sami-timeline>
-      </section>
-
-      <section class="g-card" aria-labelledby="h-over">
-        <h2 id="h-over">Capas</h2>
-        <div class="g-row">
-          <sami-tooltip text="Descarga los datos visibles en CSV">
-            <sami-button variant="secondary" icon="download" label="Exportar"></sami-button>
-          </sami-tooltip>
-          <sami-button id="open-drawer" variant="primary" label="Abrir filtros" icon="filter"></sami-button>
-          <sami-button id="open-sheet" variant="secondary" label="Hoja inferior" icon="sliders"></sami-button>
-          <sami-button id="open-full" variant="secondary" label="Modal completo" icon="maximize"></sami-button>
-        </div>
-      </section>
-
-      <section class="g-card g-card--wide" aria-labelledby="h-pick">
-        <h2 id="h-pick">Selección y entrada avanzada</h2>
-        <div class="g-cols">
-          <div class="g-stack">
-            <sami-combobox id="cbx-country" label="País" placeholder="Busca un país…" clearable hint="Escribe para filtrar"></sami-combobox>
-            <sami-combobox id="cbx-tags" label="Etiquetas" multiple placeholder="Añadir etiquetas"></sami-combobox>
-            <sami-date-picker label="Fecha de entrega" id="dp-single"></sami-date-picker>
-            <sami-date-picker label="Periodo del informe" range id="dp-range"></sami-date-picker>
-            <sami-time-picker label="Hora de envío" value="08:30" step="15" hint="Escribe la hora o elígela de la lista"></sami-time-picker>
-          </div>
-          <div class="g-stack">
-            <sami-range label="Presupuesto mensual" min="0" max="5000" step="100" value="1800" value-format="currency"></sami-range>
-            <sami-range label="Rango de precio" dual min="0" max="500" step="10" value="[80, 320]" value-format="currency"></sami-range>
-            <sami-otp-input id="otp" label="Código de verificación" length="6" hint="Lo enviamos al ****-321"></sami-otp-input>
-            <sami-chip-group id="chips" label="Estado" show-label multiple></sami-chip-group>
-            <div class="g-row g-copy">
-              <sami-text-field id="api-key" label="Clave de API" value="sk_demo_7Q2f9X4m" hide-label readonly></sami-text-field>
-              <sami-copy-button target="#api-key" label="Copiar"></sami-copy-button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="g-card g-card--wide" aria-labelledby="h-rte">
-        <h2 id="h-rte">Editor, valoración y color</h2>
-        <div class="g-cols">
-          <sami-rich-text id="rte" label="Notas de la reunión" placeholder="Escribe los acuerdos… (prueba «## », «- » o «```»)" maxlength="600" word-count hint="Pega desde Word o la web: se conserva el formato básico, sin estilos ajenos."></sami-rich-text>
-          <div class="g-stack">
-            <sami-rating id="rating" label="¿Cómo fue la atención?" value="4" show-value hint="Pulsa la estrella elegida otra vez para quitarla."></sami-rating>
-            <sami-rating id="rating-half" label="Calidad del producto" precision="0.5" value="3.5" labels="Muy malo,Malo,Correcto,Bueno,Excelente"></sami-rating>
-            <sami-rating label="¿Lo recomendarías?" icon="heart" value="4"></sami-rating>
-            <div class="g-row">
-              <sami-rating readonly value="4.5" size="sm" show-value caption="(128 reseñas)" label="Valoración media"></sami-rating>
-            </div>
-            <sami-color-picker id="color" label="Color de la etiqueta" value="#16a34a" show-contrast hint="Elige una muestra o un color propio."></sami-color-picker>
-          </div>
-        </div>
-      </section>
-
-      <section class="g-card" aria-labelledby="h-tree">
-        <h2 id="h-tree">Árbol</h2>
-        <sami-tree id="tree" label="Documentos" variant="files" filterable filter-placeholder="Buscar archivos…" checkable></sami-tree>
-      </section>
-
-      <section class="g-card g-card--wide" aria-labelledby="h-carousel">
-        <h2 id="h-carousel">Carrusel</h2>
-        <sami-carousel label="Novedades" per-view="3" per-view-mobile="1" peek="56" autoplay="6000">
-          <figure class="g-slide"><img src="img/oficina.svg" alt="" /><figcaption><strong>Nueva oficina en Lima</strong><span>Abrimos un centro de soporte local.</span></figcaption></figure>
-          <figure class="g-slide"><img src="img/equipo.svg" alt="" /><figcaption><strong>Equipo de éxito</strong><span>Ahora con atención 24/7.</span></figcaption></figure>
-          <figure class="g-slide"><img src="img/evento.svg" alt="" /><figcaption><strong>Encuentro anual</strong><span>Inscripciones abiertas hasta el 20.</span></figcaption></figure>
-          <figure class="g-slide"><img src="img/producto.svg" alt="" /><figcaption><strong>Informes programados</strong><span>Envía PDF cada lunes a tu equipo.</span></figcaption></figure>
-          <figure class="g-slide"><img src="img/almacen.svg" alt="" /><figcaption><strong>Inventario en vivo</strong><span>Stock sincronizado cada 5 minutos.</span></figcaption></figure>
-        </sami-carousel>
-      </section>
-
-      <section class="g-card" aria-labelledby="h-btn">
-        <h2 id="h-btn">Grupos de botones</h2>
-        <div class="g-stack">
-          <sami-button-group label="Vista">
-            <sami-button label="Día"></sami-button>
-            <sami-button label="Semana"></sami-button>
-            <sami-button label="Mes"></sami-button>
-          </sami-button-group>
-          <sami-button-group label="Alineación">
-            <sami-button icon-only icon="list" label="Lista"></sami-button>
-            <sami-button icon-only icon="layout-grid" label="Cuadrícula"></sami-button>
-            <sami-button icon-only icon="columns" label="Columnas"></sami-button>
-          </sami-button-group>
-          <sami-button-group label="Bandeja">
-            <sami-button icon="inbox">Recibidos <sami-badge size="sm" tone="accent">12</sami-badge></sami-button>
-            <sami-button icon="star">Destacados <sami-badge size="sm">3</sami-badge></sami-button>
-          </sami-button-group>
-          <sami-button-group label="Exportar">
-            <sami-button variant="primary" icon="download" label="Exportar"></sami-button>
-            <sami-popover anchor="sami-button-group" placement="bottom-start" width="auto">
-              <sami-button slot="trigger" variant="primary" icon-only icon="chevron-down" label="Más formatos"></sami-button>
-              <sami-menu-item value="csv">CSV</sami-menu-item>
-              <sami-menu-item value="xlsx">Excel</sami-menu-item>
-              <sami-menu-item value="pdf">PDF</sami-menu-item>
-            </sami-popover>
-          </sami-button-group>
-          <div class="g-row">
-            <sami-button shape="pill" variant="primary" label="Píldora"></sami-button>
-            <sami-button shape="circle" icon-only icon="plus" label="Añadir"></sami-button>
-            <sami-button shape="circle" variant="primary" icon-only icon="send" label="Enviar"></sami-button>
-            <sami-badge shape="square" tone="info">Beta</sami-badge>
-            <sami-badge tone="success" variant="solid">Activo</sami-badge>
-          </div>
-        </div>
-      </section>
-
-      <section class="g-card" aria-labelledby="h-people">
-        <h2 id="h-people">Avatares</h2>
-        <div class="g-stack">
-          <sami-avatar-group id="ag1" label="Equipo del proyecto" max="4" size="44"></sami-avatar-group>
-          <sami-avatar-group id="ag2" label="Revisores" max="3" size="48" shape="square"></sami-avatar-group>
-          <div class="g-row">
-            <sami-avatar name="Ana Torres" status="online" size="56"></sami-avatar>
-            <sami-avatar name="Luis Pérez" status="away" size="56"></sami-avatar>
-            <sami-avatar name="Marta Gil" status="busy" size="56" shape="square"></sami-avatar>
-          </div>
-        </div>
-      </section>
-
-      <section class="g-card" aria-labelledby="h-var">
-        <h2 id="h-var">Variantes</h2>
-        <div class="g-stack">
-          <sami-alert tone="info" variant="outline" heading="Contorno">Aviso con borde y barra lateral.</sami-alert>
-          <sami-alert tone="danger" variant="solid" heading="Sólido">Para errores críticos de toda la página.</sami-alert>
-          <sami-alert tone="warning" variant="solid">Mantenimiento programado el domingo.</sami-alert>
-          <sami-progress label="Importación" value="64" striped animated></sami-progress>
-          <sami-progress label="Sincronizando" indeterminate size="sm"></sami-progress>
-          <sami-progress id="storage" label="Almacenamiento (GB)" max="100"></sami-progress>
-          <sami-breadcrumbs id="crumbs-slash" separator="slash"></sami-breadcrumbs>
-          <sami-breadcrumbs id="crumbs-dot" separator="dot"></sami-breadcrumbs>
-          <div class="g-row">
-            <sami-tooltip text="Arriba" placement="top"><sami-button size="sm" label="Arriba"></sami-button></sami-tooltip>
-            <sami-tooltip text="Abajo" placement="bottom"><sami-button size="sm" label="Abajo"></sami-button></sami-tooltip>
-            <sami-tooltip text="Izquierda" placement="left"><sami-button size="sm" label="Izquierda"></sami-button></sami-tooltip>
-            <sami-tooltip text="Derecha" placement="right"><sami-button size="sm" label="Derecha"></sami-button></sami-tooltip>
-          </div>
-        </div>
-      </section>
-
-      <section class="g-card g-card--wide" aria-labelledby="h-vtabs">
-        <h2 id="h-vtabs">Pestañas verticales</h2>
-        <sami-tabs id="tabs-v" orientation="vertical" label="Ajustes de la cuenta">
-          <div data-tab="perfil" class="g-panel">Nombre, foto y zona horaria de la cuenta.</div>
-          <div data-tab="seguridad" class="g-panel">Contraseña, verificación en dos pasos y sesiones abiertas.</div>
-          <div data-tab="avisos" class="g-panel">Qué notificaciones recibes por correo y en la app.</div>
-          <div data-tab="facturacion" class="g-panel">Plan actual, método de pago y facturas.</div>
-        </sami-tabs>
-      </section>
-
-      <section class="g-card g-card--wide" aria-labelledby="h-sort">
-        <h2 id="h-sort">Listas ordenables</h2>
-        <div class="g-cols">
-          <sami-sortable id="sort-a" group="tareas" label="Pendientes" empty-text="Suelta tareas aquí"></sami-sortable>
-          <sami-sortable id="sort-b" group="tareas" label="Hechas" empty-text="Suelta tareas aquí"></sami-sortable>
-        </div>
-      </section>
-
-      <section class="g-card g-card--wide" aria-labelledby="h-kanban">
-        <h2 id="h-kanban">Kanban</h2>
-        <sami-kanban id="kanban" label="Embudo de ventas" addable></sami-kanban>
-      </section>
-
-      <section class="g-card g-card--wide" aria-labelledby="h-cal">
-        <h2 id="h-cal">Calendario</h2>
-        <p class="sami-small sami-text-muted sami-mb-3">Como en Teams: día, semana laboral, semana, mes y agenda. Pulsa «Nueva reunión» o arrastra en la rejilla para abrir el formulario completo (asistentes, repetición, ubicación, opciones y descripción). Mueve o estira eventos (o Alt + flechas); pulsa uno para ver su ficha y «Abrir» para editarlo.</p>
-        <sami-calendar id="calendar" label="Agenda del equipo" view="workweek" peek editable start-hour="7" end-hour="21" show-timezone>
-          <sami-button slot="actions" size="sm" variant="primary" icon="calendar-plus" label="Nueva reunión" id="cal-new"></sami-button>
-        </sami-calendar>
-      </section>
-
-      <section class="g-card g-card--wide" aria-labelledby="h-charts">
-        <h2 id="h-charts">Gráficos adicionales</h2>
-        <div class="g-cols">
-          <sami-chart id="ch-pie" type="pie" label="Visitas por canal" height="220"></sami-chart>
-          <sami-chart id="ch-hbar" type="bar" horizontal label="Ingresos por región" value-format="currency" height="220"></sami-chart>
-          <sami-chart id="ch-scatter" type="scatter" label="Usuarios frente a tickets" x-label="Usuarios activos" y-label="Tickets al mes" height="240"></sami-chart>
-          <sami-chart id="ch-gauge" type="gauge" label="Cuota trimestral" value-format="percent" max="100" target="85" target-label="Meta"></sami-chart>
-          <sami-chart id="ch-radar" type="radar" label="Evaluación de proveedores" height="280"></sami-chart>
-          <sami-chart id="ch-heat" type="heatmap" label="Tickets por día y hora" height="220" show-values></sami-chart>
-        </div>
-      </section>
-
-      <section class="g-card g-card--wide" aria-labelledby="h-table">
-        <h2 id="h-table">Tabla rayada, con bordes, selección y columnas redimensionables</h2>
-        <p class="sami-small sami-text-muted sami-mb-3">Arrastra el borde de una cabecera; doble clic la ajusta al contenido. «Columnas» oculta o muestra columnas y todo se recuerda al volver.</p>
-        <sami-data-table id="table" striped bordered selectable resizable column-toggle persist-key="demo-clientes" caption="Clientes" page-size="5" density="compact"></sami-data-table>
-      </section>
-
-      <section class="g-card g-card--wide" aria-labelledby="h-lb">
-        <h2 id="h-lb">Galería de imágenes</h2>
-        <div class="sami-row sami-g-5">
-          <div class="sami-col-12 sami-col-lg-8">
-            <p class="sami-eyebrow sami-mb-3">Con pie de foto</p>
-            <sami-lightbox id="lightbox" label="Fotos de la sede" ratio="landscape" columns="3" captions></sami-lightbox>
-          </div>
-          <div class="sami-col-12 sami-col-lg-4">
-            <p class="sami-eyebrow sami-mb-3">Álbum compacto (máx. 4)</p>
-            <sami-lightbox id="lightbox-album" label="Álbum del evento" ratio="square" columns="2" max="4"></sami-lightbox>
-          </div>
-        </div>
-      </section>
-
-      <section class="g-card g-card--wide" aria-labelledby="h-cards">
-        <h2 id="h-cards">Tarjetas</h2>
-        <div class="sami-grid sami-grid-fit sami-gap-5" style="--sami-min: 260px">
-
-          <article class="sami-panel">
-            <div class="sami-panel__head">
-              <div>
-                <h3 class="sami-panel__title">Tarjeta básica</h3>
-                <p class="sami-panel__sub">Título, subtítulo, texto y acciones</p>
+    <div class="g-cats">
+      <section class="g-cat" id="cat-fundamentos" aria-labelledby="cat-fundamentos-h">
+        <header class="g-cat__head">
+          <h2 class="g-cat__title" id="cat-fundamentos-h">Fundamentos</h2>
+          <p class="g-cat__desc">Rejilla, tipografía, variantes y piezas pequeñas.</p>
+        </header>
+        <div class="g-grid">
+      <section class="g-card g-card--wide" aria-labelledby="h-layout">
+          <h3 class="g-card__title" id="h-layout">Rejilla, tipografía y utilidades</h3>
+          <div class="sami-vstack sami-gap-6">
+            <div>
+              <p class="sami-eyebrow">Filas y columnas (12)</p>
+              <div class="sami-row sami-g-3">
+                <div class="sami-col-12 sami-col-md-8"><div class="g-demo-box">.sami-col-12 .sami-col-md-8</div></div>
+                <div class="sami-col-6 sami-col-md-4"><div class="g-demo-box">.sami-col-6 .sami-col-md-4</div></div>
+                <div class="sami-col-6 sami-col-md-4"><div class="g-demo-box">.sami-col-6 .sami-col-md-4</div></div>
+                <div class="sami-col sami-d-none sami-d-md-block"><div class="g-demo-box">.sami-col (oculta en móvil)</div></div>
+                <div class="sami-col-auto"><div class="g-demo-box">.sami-col-auto</div></div>
               </div>
-              <sami-badge tone="accent">Nuevo</sami-badge>
             </div>
-            <p class="sami-panel__text">Usa <code class="sami-code">.sami-panel</code> como superficie: borde fino, radio grande y relleno cómodo.</p>
-            <div class="sami-panel__actions sami-mt-4">
-              <sami-button size="sm" variant="primary" label="Abrir"></sami-button>
-              <sami-button size="sm" variant="ghost" label="Más tarde"></sami-button>
-            </div>
-          </article>
-
-          <article class="sami-panel sami-panel--flush">
-            <img class="sami-panel__media" src="img/evento.svg" alt="" />
-            <div class="sami-panel__body">
-              <p class="sami-panel__eyebrow">Evento · 20 dic</p>
-              <h3 class="sami-panel__title">Encuentro anual de clientes</h3>
-              <p class="sami-panel__text">Novedades de producto, casos reales y sesión de preguntas.</p>
-              <ul class="sami-panel__meta">
-                <li><sami-icon name="map-pin" size="14"></sami-icon>Lima</li>
-                <li><sami-icon name="users" size="14"></sami-icon>120 inscritos</li>
-              </ul>
-            </div>
-            <div class="sami-panel__foot">
-              <sami-avatar-group id="card-people" label="Asistentes" max="3" size="28"></sami-avatar-group>
-              <sami-button class="sami-ms-auto" size="sm" variant="secondary" label="Inscribirme"></sami-button>
-            </div>
-          </article>
-
-          <article class="sami-panel sami-panel--interactive">
-            <sami-icon name="file-text" size="22" class="sami-text-accent"></sami-icon>
-            <h3 class="sami-panel__title sami-mt-3"><a class="sami-stretched-link" href="#cards">Informe de ingresos Q3</a></h3>
-            <p class="sami-panel__text sami-mt-2">Toda la tarjeta es un enlace: pasa el ratón o tabula hasta ella.</p>
-            <p class="sami-small sami-text-muted sami-mt-4 sami-mb-0">Actualizado hace 2 h · PDF</p>
-          </article>
-
-          <article class="sami-panel sami-panel--warning">
-            <div class="sami-panel__head">
-              <h3 class="sami-panel__title">Cuota mensual</h3>
-              <sami-badge tone="warning" dot>Atención</sami-badge>
-            </div>
-            <sami-progress id="card-quota" label="Uso de la cuota" value="92" max="100"></sami-progress>
-            <p class="sami-panel__text sami-mt-3">Quedan 8 000 consultas este mes. Amplía el plan para no cortar las integraciones.</p>
-            <div class="sami-panel__foot sami-panel__foot--end">
-              <sami-button size="sm" variant="primary" label="Ampliar plan"></sami-button>
-            </div>
-          </article>
-
-          <article class="sami-panel sami-text-center">
-            <sami-avatar name="Lucía Ramos" size="64" status="online"></sami-avatar>
-            <h3 class="sami-panel__title sami-mt-3">Lucía Ramos</h3>
-            <p class="sami-panel__sub">Ejecutiva de cuentas · Norte</p>
-            <div class="sami-hstack sami-justify-center sami-gap-2 sami-mt-3">
-              <sami-badge>Enterprise</sami-badge>
-              <sami-badge tone="success">12 cuentas</sami-badge>
-            </div>
-            <div class="sami-panel__actions sami-justify-center sami-mt-4">
-              <sami-button size="sm" variant="secondary" icon="mail" label="Mensaje"></sami-button>
-              <sami-button size="sm" variant="ghost" icon="calendar" label="Agendar"></sami-button>
-            </div>
-          </article>
-
-          <article class="sami-panel sami-panel--selected">
-            <p class="sami-panel__eyebrow">Plan recomendado</p>
-            <h3 class="sami-panel__title sami-mt-1">Pro</h3>
-            <p class="sami-panel__figure sami-mt-3">S/ 89<small>/ mes</small></p>
-            <ul class="sami-panel__checks sami-mt-4">
-              <li><sami-icon name="check" size="14"></sami-icon>Hasta 20 usuarios</li>
-              <li><sami-icon name="check" size="14"></sami-icon>Informes programados</li>
-              <li><sami-icon name="check" size="14"></sami-icon>Soporte por chat</li>
-            </ul>
-            <sami-button class="sami-mt-5" variant="primary" label="Elegir Pro"></sami-button>
-          </article>
-
-          <article class="sami-panel sami-panel--flush">
-            <div class="sami-panel__header">
-              <h3 class="sami-panel__title">Últimas facturas</h3>
-              <sami-button size="sm" variant="ghost" label="Ver todas" icon-end="arrow-right"></sami-button>
-            </div>
-            <sami-list-group id="card-invoices" flush dense label="Últimas facturas"></sami-list-group>
-          </article>
-
-          <article class="sami-panel sami-panel--overlay">
-            <img class="sami-panel__media" src="img/oficina.svg" alt="" />
-            <div class="sami-panel__body">
-              <p class="sami-panel__eyebrow">Sedes</p>
-              <h3 class="sami-panel__title">Nueva oficina en San Isidro</h3>
-              <p class="sami-panel__text">Texto sobre la imagen con velo para el contraste.</p>
-            </div>
-          </article>
-
-          <article class="sami-panel">
-            <sami-stat label="Ingresos del mes" value="S/ 61 000" delta="9.1" period="vs. mes anterior" trend="[42,46,45,51,56,61]" variant="plain"></sami-stat>
-          </article>
-
-          <article class="sami-panel sami-panel--muted">
-            <sami-skeleton width="40%" height="14px"></sami-skeleton>
-            <sami-skeleton class="sami-mt-3" lines="3"></sami-skeleton>
-            <sami-skeleton class="sami-mt-4" width="96px" height="32px" radius="8px"></sami-skeleton>
-            <p class="sami-small sami-text-muted sami-mt-3 sami-mb-0">Tarjeta cargando</p>
-          </article>
-
-          <button type="button" class="sami-panel sami-panel--dashed sami-cursor-pointer" style="min-height: 180px; font: inherit">
-            <sami-icon name="plus" size="22"></sami-icon>
-            <span class="sami-fw-semibold">Añadir panel</span>
-            <span class="sami-small">Elige una métrica o un gráfico</span>
-          </button>
-        </div>
-
-        <article class="sami-panel sami-panel--flush sami-panel--horizontal sami-mt-5">
-          <img class="sami-panel__media" src="img/producto.svg" alt="" />
-          <div class="sami-panel__body">
-            <p class="sami-panel__eyebrow">Horizontal</p>
-            <h3 class="sami-panel__title">Informes programados</h3>
-            <p class="sami-panel__text">Imagen a la izquierda desde 640 px; en móvil se apila. Ideal para novedades, productos o resultados de búsqueda.</p>
-            <div class="sami-panel__actions">
-              <sami-button size="sm" variant="primary" label="Activar"></sami-button>
-              <sami-button size="sm" variant="ghost" label="Ver ejemplo"></sami-button>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <section class="g-card g-card--wide" aria-labelledby="h-side">
-        <h2 id="h-side">Barras laterales y menús</h2>
-        <div class="g-side-grid">
-          <div class="g-side-frame">
-            <aside class="sami-sidebar" id="side-dark" aria-label="Barra lateral oscura">
-              <div class="sami-sidebar__header">
-                <sami-popover class="sami-sidebar__menu" placement="bottom-start" width="248px" label="Espacios de trabajo">
-                  <button slot="trigger" type="button" class="sami-sidebar__switch">
-                    <span class="sami-sidebar__logo" aria-hidden="true">SA</span>
-                    <span class="sami-sidebar__text"><strong>SAMI Analytics</strong><span class="sami-sidebar__sub">Plan Pro · 12 usuarios</span></span>
-                    <sami-icon name="chevrons-up-down" size="16"></sami-icon>
-                  </button>
-                  <div class="sami-menu-label">Espacios de trabajo</div>
-                  <sami-menu-item type="radio" value="sami" checked>SAMI Analytics</sami-menu-item>
-                  <sami-menu-item type="radio" value="norte">Norte Labs</sami-menu-item>
-                  <sami-menu-item type="radio" value="delta">Delta SAC</sami-menu-item>
-                  <div class="sami-menu-separator" role="separator"></div>
-                  <sami-menu-item icon="plus" value="new">Crear espacio</sami-menu-item>
-                </sami-popover>
-                <button type="button" class="sami-sidebar__icon-btn" data-collapse="#side-dark" aria-expanded="true" aria-label="Contraer barra lateral">
-                  <sami-icon name="panel-left-close" size="18"></sami-icon>
-                </button>
+            <div>
+              <p class="sami-eyebrow">CSS Grid</p>
+              <div class="sami-grid sami-grid-cols-4 sami-gap-3">
+                <div class="sami-g-col-2 g-demo-box">.sami-g-col-2</div>
+                <div class="g-demo-box">1</div>
+                <div class="g-demo-box">1</div>
+                <div class="sami-g-col-full g-demo-box">.sami-g-col-full</div>
               </div>
-              <div class="sami-sidebar__body">
-                <sami-nav id="nav-dark" filterable label="Navegación del espacio"></sami-nav>
-              </div>
-              <div class="sami-sidebar__footer">
-                <sami-popover class="sami-sidebar__menu" placement="top-start" width="248px" label="Cuenta">
-                  <button slot="trigger" type="button" class="sami-sidebar__switch">
-                    <sami-avatar name="Ana Torres" size="32" status="online" decorative></sami-avatar>
-                    <span class="sami-sidebar__text"><strong>Ana Torres</strong><span class="sami-sidebar__sub">ana@sami-analytics.example</span></span>
-                    <sami-icon name="chevrons-up-down" size="16"></sami-icon>
-                  </button>
-                  <sami-menu-item icon="user" value="perfil">Mi perfil</sami-menu-item>
-                  <sami-menu-item icon="settings" value="prefs" hint="Ctrl+,">Preferencias</sami-menu-item>
-                  <sami-menu-item icon="credit-card" value="billing">Facturación</sami-menu-item>
-                  <div class="sami-menu-separator" role="separator"></div>
-                  <div class="sami-menu-label">Tema</div>
-                  <sami-menu-item type="radio" group="tema" value="light">Claro</sami-menu-item>
-                  <sami-menu-item type="radio" group="tema" value="dark">Oscuro</sami-menu-item>
-                  <sami-menu-item type="radio" group="tema" value="system" checked>Según el sistema</sami-menu-item>
-                  <div class="sami-menu-separator" role="separator"></div>
-                  <sami-menu-item icon="log-out" tone="danger" value="logout">Cerrar sesión</sami-menu-item>
-                </sami-popover>
-              </div>
-            </aside>
-            <div class="g-side-content" aria-hidden="true">
-              <sami-skeleton width="40%" height="20px"></sami-skeleton>
-              <sami-skeleton lines="3"></sami-skeleton>
-              <div class="g-side-tiles"><span></span><span></span><span></span></div>
-              <sami-skeleton lines="4"></sami-skeleton>
             </div>
-          </div>
-
-          <div class="g-side-frame">
-            <aside class="sami-sidebar sami-sidebar--light is-collapsed" id="side-light" aria-label="Barra lateral clara">
-              <div class="sami-sidebar__header">
-                <a class="sami-sidebar__brand" href="#" aria-label="SAMI Analytics, inicio">
-                  <span class="sami-sidebar__logo" aria-hidden="true">SA</span>
-                  <span class="sami-sidebar__text">SAMI Analytics</span>
-                </a>
-                <button type="button" class="sami-sidebar__icon-btn" data-collapse="#side-light" aria-expanded="false" aria-label="Expandir barra lateral">
-                  <sami-icon name="panel-left-open" size="18"></sami-icon>
-                </button>
+            <div class="sami-row sami-g-5">
+              <div class="sami-col-12 sami-col-lg-6">
+                <p class="sami-eyebrow">Tipografía</p>
+                <p class="sami-display-4 sami-mb-2">Ingresos al alza</p>
+                <p class="sami-heading-4 sami-mb-2">Resumen trimestral</p>
+                <p class="sami-lead">Los ingresos recurrentes crecieron un <mark class="sami-mark">18 %</mark> frente al trimestre anterior.</p>
+                <blockquote class="sami-blockquote">«Pasamos de hojas de cálculo a un panel en una tarde.»<footer>Ana Torres, Norte Labs</footer></blockquote>
+                <p class="sami-small sami-text-muted">Pulsa <kbd class="sami-code">Ctrl</kbd> + <kbd class="sami-code">K</kbd> para buscar.</p>
               </div>
-              <div class="sami-sidebar__body">
-                <sami-nav id="nav-light" variant="light" collapsed label="Navegación principal"></sami-nav>
-              </div>
-              <div class="sami-sidebar__footer">
-                <sami-popover class="sami-sidebar__menu" placement="top-start" width="248px" label="Cuenta">
-                  <button slot="trigger" type="button" class="sami-sidebar__switch" aria-label="Cuenta de Lucía Ramos">
-                    <sami-avatar name="Lucía Ramos" size="32" decorative></sami-avatar>
-                    <span class="sami-sidebar__text"><strong>Lucía Ramos</strong><span class="sami-sidebar__sub">Ejecutiva de cuentas</span></span>
-                    <sami-icon name="chevrons-up-down" size="16"></sami-icon>
-                  </button>
-                  <sami-menu-item icon="user" value="perfil">Mi perfil</sami-menu-item>
-                  <sami-menu-item icon="help-circle" value="ayuda">Centro de ayuda</sami-menu-item>
-                  <div class="sami-menu-separator" role="separator"></div>
-                  <sami-menu-item icon="log-out" tone="danger" value="logout">Cerrar sesión</sami-menu-item>
-                </sami-popover>
-              </div>
-            </aside>
-            <div class="g-side-content g-side-content--muted">
-              <p class="g-panel">Barra clara que empieza contraída: solo iconos, con el nombre en un tooltip. Así, <strong>Clientes</strong> e <strong>Informes</strong> abren sus páginas en un menú lateral (también con <kbd class="sami-kbd">→</kbd>). El botón de la cabecera la expande o la contrae.</p>
-              <sami-button id="open-side-drawer" variant="secondary" icon="menu" label="Menú lateral móvil"></sami-button>
-            </div>
-          </div>
-        </div>
-
-        <h3 class="g-sub">Menús</h3>
-        <div class="g-row">
-          <sami-popover placement="bottom-start" label="Acciones del informe" width="240px">
-            <sami-button slot="trigger" variant="secondary" icon="more-horizontal" label="Acciones"></sami-button>
-            <sami-menu-item icon="pencil" value="editar" hint="E">Editar</sami-menu-item>
-            <sami-menu-item icon="copy" value="duplicar" hint="Ctrl+D">Duplicar</sami-menu-item>
-            <sami-menu-item icon="share" value="compartir">Compartir…</sami-menu-item>
-            <sami-menu-item icon="folder" value="mover" disabled>Mover a carpeta</sami-menu-item>
-            <div class="sami-menu-separator" role="separator"></div>
-            <sami-menu-item icon="archive" value="archivar">Archivar</sami-menu-item>
-            <sami-menu-item icon="trash" value="eliminar" tone="danger" hint="Supr">Eliminar</sami-menu-item>
-          </sami-popover>
-
-          <sami-popover placement="bottom-start" label="Opciones de vista" width="232px">
-            <sami-button slot="trigger" variant="secondary" icon="sliders" label="Vista"></sami-button>
-            <div class="sami-menu-label">Columnas visibles</div>
-            <sami-menu-item type="checkbox" value="cliente" checked>Cliente</sami-menu-item>
-            <sami-menu-item type="checkbox" value="importe" checked>Importe</sami-menu-item>
-            <sami-menu-item type="checkbox" value="estado" checked>Estado</sami-menu-item>
-            <sami-menu-item type="checkbox" value="responsable">Responsable</sami-menu-item>
-            <div class="sami-menu-separator" role="separator"></div>
-            <div class="sami-menu-label">Ordenar por</div>
-            <sami-menu-item type="radio" group="orden" value="fecha" checked>Fecha</sami-menu-item>
-            <sami-menu-item type="radio" group="orden" value="importe">Importe</sami-menu-item>
-            <sami-menu-item type="radio" group="orden" value="cliente">Cliente</sami-menu-item>
-            <div class="sami-menu-separator" role="separator"></div>
-            <div class="sami-menu-label">Densidad</div>
-            <sami-menu-item type="radio" group="densidad" value="comoda" checked>Cómoda</sami-menu-item>
-            <sami-menu-item type="radio" group="densidad" value="compacta">Compacta</sami-menu-item>
-          </sami-popover>
-
-          <sami-popover placement="bottom-start" label="Crear" width="280px">
-            <sami-button slot="trigger" variant="primary" icon="plus" label="Nuevo"></sami-button>
-            <sami-menu-item icon="file-text" value="informe" description="Datos, gráficos y filtros guardados">Informe</sami-menu-item>
-            <sami-menu-item icon="layout-dashboard" value="tablero" description="Varios informes en una sola vista">Tablero</sami-menu-item>
-            <sami-menu-item icon="calendar" value="envio" description="Envía un informe por correo cada semana">Envío programado</sami-menu-item>
-          </sami-popover>
-
-          <sami-popover kind="dialog" placement="bottom-start" label="Notificaciones" width="340px">
-            <sami-button slot="trigger" variant="secondary" icon-only icon="bell" label="Notificaciones"></sami-button>
-            <div class="sami-menu-header">Notificaciones <sami-badge size="sm" tone="accent">2 nuevas</sami-badge></div>
-            <sami-menu-item unread description="Norte Labs aceptó la propuesta de renovación." meta="hace 12 min">
-              <sami-avatar slot="start" name="Lucía Ramos" size="32" decorative></sami-avatar>Lucía Ramos
-            </sami-menu-item>
-            <sami-menu-item unread description="El informe «Ventas Q3» está listo para descargar." meta="hace 1 h" icon="file-text">Exportación lista</sami-menu-item>
-            <sami-menu-item description="Delta SAC tiene una factura vencida." meta="ayer" icon="alert-triangle">Factura F-0191</sami-menu-item>
-          </sami-popover>
-
-          <sami-popover placement="bottom-end" label="Más opciones" width="200px">
-            <sami-button slot="trigger" variant="ghost" icon-only icon="more-vertical" label="Más opciones"></sami-button>
-            <sami-menu-item icon="eye" value="ver">Ver detalle</sami-menu-item>
-            <sami-menu-item icon="download" value="pdf">Descargar PDF</sami-menu-item>
-            <sami-menu-item icon="link" value="enlace">Copiar enlace</sami-menu-item>
-          </sami-popover>
-        </div>
-        <p class="g-panel g-menu-out" id="menu-out" aria-live="polite">Elige una opción de cualquier menú.</p>
-      </section>
-
-      <section class="g-card g-chat-card" aria-labelledby="h-chat">
-        <h2 id="h-chat">Chat</h2>
-        <sami-chat id="chat" heading="Lucía Ramos" subheading="En línea" status="online" me="Ana Torres" height="300px"></sami-chat>
-      </section>
-
-
-      <section class="g-card g-card--wide" aria-labelledby="h-navbar">
-        <h2 id="h-navbar">Barra de navegación y navegación adaptable</h2>
-        <div class="g-stack">
-          <sami-navbar id="navbar" brand="SAMI Analytics" brand-href="#" expand="md" label="Sitio">
-            <sami-button slot="actions" size="sm" variant="ghost" label="Entrar"></sami-button>
-            <sami-button slot="actions" size="sm" variant="primary" label="Probar gratis"></sami-button>
-          </sami-navbar>
-          <p class="sami-small sami-text-muted">«Más» agrupa las pestañas que no caben (cambia el ancho de la ventana):</p>
-          <sami-nav-overflow id="navo" label="Secciones del proyecto" value="resumen"></sami-nav-overflow>
-          <sami-nav-overflow id="navo-pill" variant="pill" label="Filtros rápidos" value="todos"></sami-nav-overflow>
-        </div>
-      </section>
-
-      <section class="g-card" aria-labelledby="h-modals">
-        <h2 id="h-modals">Modales y diálogos</h2>
-        <div class="g-row">
-          <sami-button id="m-sm" variant="secondary" label="Pequeño"></sami-button>
-          <sami-button id="m-lg" variant="secondary" label="Grande"></sami-button>
-          <sami-button id="m-2xl" variant="secondary" label="Extra grande"></sami-button>
-          <sami-button id="m-persist" variant="secondary" label="Con cambios sin guardar"></sami-button>
-          <sami-button id="m-confirm" variant="danger" icon="trash" label="Eliminar proyecto"></sami-button>
-          <sami-button id="m-alert" variant="ghost" icon="info" label="Aviso"></sami-button>
-        </div>
-      </section>
-
-      <section class="g-card" aria-labelledby="h-access">
-        <h2 id="h-access">Acceso y campos con adornos</h2>
-        <div class="g-stack">
-          <sami-password-field id="pw" label="Nueva contraseña" hint="Usa una frase larga: es más segura y fácil de recordar."></sami-password-field>
-          <sami-text-field label="Precio" prefix-text="S/" suffix-text="PEN" type="number" value="1250"></sami-text-field>
-          <sami-text-field label="Correo electrónico" floating type="email" autocomplete="email"></sami-text-field>
-          <div class="sami-input-group">
-            <sami-text-field class="sami-input-group__grow" label="Buscar cliente" hide-label placeholder="Buscar cliente…" icon="search"></sami-text-field>
-            <sami-button variant="primary" label="Buscar"></sami-button>
-          </div>
-        </div>
-      </section>
-
-      <section class="g-card" aria-labelledby="h-small">
-        <h2 id="h-small">Pequeños bloques</h2>
-        <div class="g-stack">
-          <div class="g-row">
-            <sami-spinner label="Cargando"></sami-spinner>
-            <sami-spinner variant="dots" label="Sincronizando" show-label></sami-spinner>
-            <sami-spinner size="lg" tone="muted" label="Procesando"></sami-spinner>
-            <sami-close-button label="Cerrar aviso"></sami-close-button>
-          </div>
-          <div class="g-row">
-            <sami-toggle-button label="Negrita" icon="bold" icon-only></sami-toggle-button>
-            <sami-toggle-button label="Seguir" label-pressed="Siguiendo" icon="bell" icon-pressed="check"></sami-toggle-button>
-            <sami-toggle-button label="Mostrar detalles" target="#tg-detail" attribute="hidden" size="sm"></sami-toggle-button>
-          </div>
-          <p id="tg-detail" class="sami-small sami-text-muted" hidden>Detalle mostrado con un botón de alternancia (aria-pressed).</p>
-          <sami-collapse label="Más filtros" label-open="Menos filtros">
-            <div class="g-stack sami-pt-3">
-              <sami-checkbox label="Solo con facturas pendientes"></sami-checkbox>
-              <sami-checkbox label="Incluir archivados"></sami-checkbox>
-            </div>
-          </sami-collapse>
-        </div>
-      </section>
-
-      <section class="g-card" aria-labelledby="h-lists">
-        <h2 id="h-lists">Grupos de lista</h2>
-        <div class="g-stack">
-          <sami-list-group id="lg-action" mode="action" label="Bandeja" value="l1"></sami-list-group>
-          <sami-list-group id="lg-single" mode="single" label="Plan" show-label value="pro"></sami-list-group>
-        </div>
-      </section>
-
-      <section class="g-card" aria-labelledby="h-spy">
-        <h2 id="h-spy">Índice que sigue la lectura</h2>
-        <div class="sami-grid sami-grid-cols-3 sami-gap-4">
-          <sami-scrollspy class="sami-g-col-1" target="#spy-doc" headings="h3[id]" offset="16" label="En esta guía"></sami-scrollspy>
-          <div id="spy-doc" class="sami-g-col-2 sami-prose sami-prose--sm sami-overflow-auto" style="max-height: 240px" tabindex="0" role="region" aria-label="Guía de inicio">
-            <h3 id="spy-1">Conecta tus datos</h3>
-            <p>Importa un CSV o conecta tu base de datos. SAMI detecta columnas de fecha e importe automáticamente.</p>
-            <p>Puedes programar la sincronización cada hora o cada día.</p>
-            <h3 id="spy-2">Elige las métricas</h3>
-            <p>Empieza por ingresos, clientes activos y tasa de abandono. Añade metas para ver el progreso.</p>
-            <p>Las métricas se pueden agrupar por región o por plan.</p>
-            <h3 id="spy-3">Comparte el informe</h3>
-            <p>Invita a tu equipo o envía un PDF cada lunes. Los permisos se gestionan por espacio de trabajo.</p>
-            <p>Los enlaces públicos caducan a los 30 días.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="g-card g-card--wide" aria-labelledby="h-map">
-        <h2 id="h-map">Mapas</h2>
-        <p class="sami-small sami-text-muted sami-mb-3">Arrastra para mover, Ctrl + rueda o pellizca para acercar. Con el foco en el mapa: flechas, + y −. Pulsa una ruta o una zona para ver su medida. Teselas © OpenStreetMap; trazados aproximados.</p>
-        <div class="g-map-grid">
-          <div class="g-map-item g-map-item--wide">
-            <div class="g-map-head">
-              <h3 class="g-sub">Sedes y almacenes</h3>
-              <sami-segmented id="map-style" size="sm" label="Estilo del mapa"></sami-segmented>
-            </div>
-            <sami-map id="map" label="Sedes y almacenes" height="380px" fit-markers locate></sami-map>
-          </div>
-
-          <div class="g-map-item">
-            <h3 class="g-sub">Ruta de reparto</h3>
-            <sami-map id="map-route" label="Ruta de reparto de hoy" height="420px" fit-markers map-style="muted"></sami-map>
-            <ol class="g-route">
-              <li><span class="g-route__num g-route__num--neutral">1</span><span><strong>Almacén Centro</strong><span class="g-route__meta">Salida 8:00</span></span></li>
-              <li><span class="g-route__num">2</span><span><strong>Delta SAC</strong><span class="g-route__meta">8:25 · 2 cajas</span></span></li>
-              <li><span class="g-route__num">3</span><span><strong>Norte Labs</strong><span class="g-route__meta">8:50 · firma</span></span></li>
-              <li><span class="g-route__num g-route__num--success">4</span><span><strong>Río Café</strong><span class="g-route__meta">9:15 · tramo previsto</span></span></li>
-            </ol>
-          </div>
-
-          <div class="g-map-item">
-            <h3 class="g-sub">Zonas de cobertura</h3>
-            <sami-map id="map-zones" label="Zonas de cobertura de reparto" height="420px" fit-markers map-style="gray"></sami-map>
-            <ul class="g-legend" aria-label="Leyenda">
-              <li><span class="g-legend__sw g-legend__sw--success"></span>Entrega el mismo día</li>
-              <li><span class="g-legend__sw g-legend__sw--warning"></span>Entrega en 24 h</li>
-              <li><span class="g-legend__sw g-legend__sw--accent g-legend__sw--ring"></span>Radio de 2,5 km de la tienda</li>
-            </ul>
-          </div>
-
-          <div class="g-map-item">
-            <h3 class="g-sub">Elegir una ubicación</h3>
-            <sami-map id="map-pick" label="Elige el punto de entrega" height="300px" center="-12.1211,-77.0297" zoom="14" pin-mode></sami-map>
-            <div class="g-map-pick">
-              <p class="sami-small sami-text-muted" id="map-pick-help">Pulsa en el mapa para poner el pin; después arrástralo o, con el pin enfocado, usa Alt + flechas.</p>
-              <div class="g-row">
-                <sami-text-field id="map-pick-lat" size="sm" label="Latitud" readonly placeholder="—"></sami-text-field>
-                <sami-text-field id="map-pick-lng" size="sm" label="Longitud" readonly placeholder="—"></sami-text-field>
-              </div>
-              <sami-button id="map-pick-clear" size="sm" variant="secondary" icon="trash" label="Quitar pin" disabled></sami-button>
-            </div>
-          </div>
-
-          <div class="g-map-item">
-            <h3 class="g-sub">En una tarjeta</h3>
-            <article class="sami-panel sami-panel--flush">
-              <sami-map id="map-card" label="Ubicación de la oficina de Barranco" height="180px" center="-12.1467,-77.0213" zoom="15" interactive="false" show-scale="false"></sami-map>
-              <div class="sami-panel__body">
-                <h4 class="sami-panel__title">Oficina Barranco</h4>
-                <p class="sami-small sami-text-muted">Av. Grau 320, Barranco · Lun a vie, 9:00 – 18:00</p>
-                <div class="g-row">
-                  <sami-button size="sm" variant="secondary" icon="map-pin" label="Cómo llegar" href="https://www.openstreetmap.org/?mlat=-12.1467&amp;mlon=-77.0213#map=16/-12.1467/-77.0213" target="_blank"></sami-button>
-                  <sami-copy-button value="Av. Grau 320, Barranco" label="Copiar dirección"></sami-copy-button>
+              <div class="sami-col-12 sami-col-lg-6">
+                <p class="sami-eyebrow">Tabla simple</p>
+                <div class="sami-tbl-wrap">
+                  <table class="sami-tbl sami-tbl--striped sami-tbl--hover">
+                    <caption>Facturas recientes</caption>
+                    <thead><tr><th scope="col">Factura</th><th scope="col">Cliente</th><th scope="col" class="sami-text-end">Importe</th></tr></thead>
+                    <tbody>
+                      <tr><td>F-0193</td><td>Norte Labs</td><td class="sami-text-end sami-tabular-nums">S/ 1.240,00</td></tr>
+                      <tr><td>F-0192</td><td>Delta SAC</td><td class="sami-text-end sami-tabular-nums">S/ 960,00</td></tr>
+                      <tr><td>F-0191</td><td>Río Café</td><td class="sami-text-end sami-tabular-nums">S/ 240,00</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="sami-eyebrow sami-mt-5">Utilidades</p>
+                <div class="sami-hstack sami-gap-2 sami-flex-wrap">
+                  <span class="sami-p-2 sami-rounded sami-bg-accent-soft sami-text-accent sami-fw-semibold">.sami-bg-accent-soft</span>
+                  <span class="sami-p-2 sami-rounded sami-border sami-shadow-sm">.sami-shadow-sm</span>
+                  <span class="sami-p-2 sami-rounded-pill sami-bg-success-soft">.sami-rounded-pill</span>
+                  <span class="sami-p-2 sami-truncate" style="max-width: 140px">.sami-truncate con un texto largo</span>
+                </div>
+                <div class="sami-ratio sami-ratio-21x9 sami-mt-4 sami-rounded-lg sami-overflow-hidden sami-bg-surface-2">
+                  <div class="sami-hstack sami-justify-center sami-items-center sami-text-muted">.sami-ratio-21x9</div>
                 </div>
               </div>
-            </article>
+            </div>
           </div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-var">
+          <h3 class="g-card__title" id="h-var">Variantes</h3>
+          <div class="g-stack">
+            <sami-alert tone="info" variant="outline" heading="Contorno">Aviso con borde y barra lateral.</sami-alert>
+            <sami-alert tone="danger" variant="solid" heading="Sólido">Para errores críticos de toda la página.</sami-alert>
+            <sami-alert tone="warning" variant="solid">Mantenimiento programado el domingo.</sami-alert>
+            <sami-progress label="Importación" value="64" striped animated></sami-progress>
+            <sami-progress label="Sincronizando" indeterminate size="sm"></sami-progress>
+            <sami-progress id="storage" label="Almacenamiento (GB)" max="100"></sami-progress>
+            <sami-breadcrumbs id="crumbs-slash" separator="slash"></sami-breadcrumbs>
+            <sami-breadcrumbs id="crumbs-dot" separator="dot"></sami-breadcrumbs>
+            <div class="g-row">
+              <sami-tooltip text="Arriba" placement="top"><sami-button size="sm" label="Arriba"></sami-button></sami-tooltip>
+              <sami-tooltip text="Abajo" placement="bottom"><sami-button size="sm" label="Abajo"></sami-button></sami-tooltip>
+              <sami-tooltip text="Izquierda" placement="left"><sami-button size="sm" label="Izquierda"></sami-button></sami-tooltip>
+              <sami-tooltip text="Derecha" placement="right"><sami-button size="sm" label="Derecha"></sami-button></sami-tooltip>
+            </div>
+          </div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-small">
+          <h3 class="g-card__title" id="h-small">Pequeños bloques</h3>
+          <div class="g-stack">
+            <div class="g-row">
+              <sami-spinner label="Cargando"></sami-spinner>
+              <sami-spinner variant="dots" label="Sincronizando" show-label></sami-spinner>
+              <sami-spinner size="lg" tone="muted" label="Procesando"></sami-spinner>
+              <sami-close-button label="Cerrar aviso"></sami-close-button>
+            </div>
+            <div class="g-row">
+              <sami-toggle-button label="Negrita" icon="bold" icon-only></sami-toggle-button>
+              <sami-toggle-button label="Seguir" label-pressed="Siguiendo" icon="bell" icon-pressed="check"></sami-toggle-button>
+              <sami-toggle-button label="Mostrar detalles" target="#tg-detail" attribute="hidden" size="sm"></sami-toggle-button>
+            </div>
+            <p id="tg-detail" class="sami-small sami-text-muted" hidden>Detalle mostrado con un botón de alternancia (aria-pressed).</p>
+            <sami-collapse label="Más filtros" label-open="Menos filtros">
+              <div class="g-stack sami-pt-3">
+                <sami-checkbox label="Solo con facturas pendientes"></sami-checkbox>
+                <sami-checkbox label="Incluir archivados"></sami-checkbox>
+              </div>
+            </sami-collapse>
+          </div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-btn">
+          <h3 class="g-card__title" id="h-btn">Grupos de botones</h3>
+          <div class="g-stack">
+            <sami-button-group label="Vista">
+              <sami-button label="Día"></sami-button>
+              <sami-button label="Semana"></sami-button>
+              <sami-button label="Mes"></sami-button>
+            </sami-button-group>
+            <sami-button-group label="Alineación">
+              <sami-button icon-only icon="list" label="Lista"></sami-button>
+              <sami-button icon-only icon="layout-grid" label="Cuadrícula"></sami-button>
+              <sami-button icon-only icon="columns" label="Columnas"></sami-button>
+            </sami-button-group>
+            <sami-button-group label="Bandeja">
+              <sami-button icon="inbox">Recibidos <sami-badge size="sm" tone="accent">12</sami-badge></sami-button>
+              <sami-button icon="star">Destacados <sami-badge size="sm">3</sami-badge></sami-button>
+            </sami-button-group>
+            <sami-button-group label="Exportar">
+              <sami-button variant="primary" icon="download" label="Exportar"></sami-button>
+              <sami-popover anchor="sami-button-group" placement="bottom-start" width="auto">
+                <sami-button slot="trigger" variant="primary" icon-only icon="chevron-down" label="Más formatos"></sami-button>
+                <sami-menu-item value="csv">CSV</sami-menu-item>
+                <sami-menu-item value="xlsx">Excel</sami-menu-item>
+                <sami-menu-item value="pdf">PDF</sami-menu-item>
+              </sami-popover>
+            </sami-button-group>
+            <div class="g-row">
+              <sami-button shape="pill" variant="primary" label="Píldora"></sami-button>
+              <sami-button shape="circle" icon-only icon="plus" label="Añadir"></sami-button>
+              <sami-button shape="circle" variant="primary" icon-only icon="send" label="Enviar"></sami-button>
+              <sami-badge shape="square" tone="info">Beta</sami-badge>
+              <sami-badge tone="success" variant="solid">Activo</sami-badge>
+            </div>
+          </div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-people">
+          <h3 class="g-card__title" id="h-people">Avatares</h3>
+          <div class="g-stack">
+            <sami-avatar-group id="ag1" label="Equipo del proyecto" max="4" size="44"></sami-avatar-group>
+            <sami-avatar-group id="ag2" label="Revisores" max="3" size="48" shape="square"></sami-avatar-group>
+            <div class="g-row">
+              <sami-avatar name="Ana Torres" status="online" size="56"></sami-avatar>
+              <sami-avatar name="Luis Pérez" status="away" size="56"></sami-avatar>
+              <sami-avatar name="Marta Gil" status="busy" size="56" shape="square"></sami-avatar>
+            </div>
+          </div>
+        </section>
+
         </div>
       </section>
 
-      <section class="g-card g-card--wide" aria-labelledby="h-layout">
-        <h2 id="h-layout">Rejilla, tipografía y utilidades</h2>
-        <div class="sami-vstack sami-gap-6">
-          <div>
-            <p class="sami-eyebrow">Filas y columnas (12)</p>
-            <div class="sami-row sami-g-3">
-              <div class="sami-col-12 sami-col-md-8"><div class="g-demo-box">.sami-col-12 .sami-col-md-8</div></div>
-              <div class="sami-col-6 sami-col-md-4"><div class="g-demo-box">.sami-col-6 .sami-col-md-4</div></div>
-              <div class="sami-col-6 sami-col-md-4"><div class="g-demo-box">.sami-col-6 .sami-col-md-4</div></div>
-              <div class="sami-col sami-d-none sami-d-md-block"><div class="g-demo-box">.sami-col (oculta en móvil)</div></div>
-              <div class="sami-col-auto"><div class="g-demo-box">.sami-col-auto</div></div>
+      <section class="g-cat" id="cat-formularios" aria-labelledby="cat-formularios-h">
+        <header class="g-cat__head">
+          <h2 class="g-cat__title" id="cat-formularios-h">Formularios</h2>
+          <p class="g-cat__desc">Campos, selección, editor y archivos.</p>
+        </header>
+        <div class="g-grid">
+      <section class="g-card" aria-labelledby="h-form">
+          <h3 class="g-card__title" id="h-form">Formulario</h3>
+          <div class="g-stack">
+            <sami-text-field label="Nombre del informe" value="Ingresos Q1"></sami-text-field>
+            <sami-textarea label="Notas" hint="Visible para todo el equipo" maxlength="200" auto-resize value="Comparar con el trimestre anterior."></sami-textarea>
+            <sami-radio-group id="radios" label="Frecuencia" value="semanal" orientation="horizontal"></sami-radio-group>
+            <sami-checkbox label="Incluir gráficos" checked></sami-checkbox>
+            <sami-checkbox label="Seleccionar todo" indeterminate hint="3 de 5 secciones"></sami-checkbox>
+            <sami-checkbox id="terms" label="Acepto las condiciones" error="Debes aceptar para continuar" required></sami-checkbox>
+            <sami-switch label="Enviar por correo cada lunes" hint="A las 8:00, hora local" checked></sami-switch>
+            <sami-switch label="Modo compacto"></sami-switch>
+          </div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-access">
+          <h3 class="g-card__title" id="h-access">Acceso y campos con adornos</h3>
+          <div class="g-stack">
+            <sami-password-field id="pw" label="Nueva contraseña" hint="Usa una frase larga: es más segura y fácil de recordar."></sami-password-field>
+            <sami-text-field label="Precio" prefix-text="S/" suffix-text="PEN" type="number" value="1250"></sami-text-field>
+            <sami-text-field label="Correo electrónico" floating type="email" autocomplete="email"></sami-text-field>
+            <div class="sami-input-group">
+              <sami-text-field class="sami-input-group__grow" label="Buscar cliente" hide-label placeholder="Buscar cliente…" icon="search"></sami-text-field>
+              <sami-button variant="primary" label="Buscar"></sami-button>
             </div>
           </div>
-          <div>
-            <p class="sami-eyebrow">CSS Grid</p>
-            <div class="sami-grid sami-grid-cols-4 sami-gap-3">
-              <div class="sami-g-col-2 g-demo-box">.sami-g-col-2</div>
-              <div class="g-demo-box">1</div>
-              <div class="g-demo-box">1</div>
-              <div class="sami-g-col-full g-demo-box">.sami-g-col-full</div>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-pick">
+          <h3 class="g-card__title" id="h-pick">Selección y entrada avanzada</h3>
+          <div class="g-cols">
+            <div class="g-stack">
+              <sami-combobox id="cbx-country" label="País" placeholder="Busca un país…" clearable hint="Escribe para filtrar"></sami-combobox>
+              <sami-combobox id="cbx-tags" label="Etiquetas" multiple placeholder="Añadir etiquetas"></sami-combobox>
+              <sami-date-picker label="Fecha de entrega" id="dp-single"></sami-date-picker>
+              <sami-date-picker label="Periodo del informe" range id="dp-range"></sami-date-picker>
+              <sami-time-picker label="Hora de envío" value="08:30" step="15" hint="Escribe la hora o elígela de la lista"></sami-time-picker>
             </div>
-          </div>
-          <div class="sami-row sami-g-5">
-            <div class="sami-col-12 sami-col-lg-6">
-              <p class="sami-eyebrow">Tipografía</p>
-              <p class="sami-display-4 sami-mb-2">Ingresos al alza</p>
-              <p class="sami-heading-4 sami-mb-2">Resumen trimestral</p>
-              <p class="sami-lead">Los ingresos recurrentes crecieron un <mark class="sami-mark">18 %</mark> frente al trimestre anterior.</p>
-              <blockquote class="sami-blockquote">«Pasamos de hojas de cálculo a un panel en una tarde.»<footer>Ana Torres, Norte Labs</footer></blockquote>
-              <p class="sami-small sami-text-muted">Pulsa <kbd class="sami-code">Ctrl</kbd> + <kbd class="sami-code">K</kbd> para buscar.</p>
-            </div>
-            <div class="sami-col-12 sami-col-lg-6">
-              <p class="sami-eyebrow">Tabla simple</p>
-              <div class="sami-tbl-wrap">
-                <table class="sami-tbl sami-tbl--striped sami-tbl--hover">
-                  <caption>Facturas recientes</caption>
-                  <thead><tr><th scope="col">Factura</th><th scope="col">Cliente</th><th scope="col" class="sami-text-end">Importe</th></tr></thead>
-                  <tbody>
-                    <tr><td>F-0193</td><td>Norte Labs</td><td class="sami-text-end sami-tabular-nums">S/ 1.240,00</td></tr>
-                    <tr><td>F-0192</td><td>Delta SAC</td><td class="sami-text-end sami-tabular-nums">S/ 960,00</td></tr>
-                    <tr><td>F-0191</td><td>Río Café</td><td class="sami-text-end sami-tabular-nums">S/ 240,00</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <p class="sami-eyebrow sami-mt-5">Utilidades</p>
-              <div class="sami-hstack sami-gap-2 sami-flex-wrap">
-                <span class="sami-p-2 sami-rounded sami-bg-accent-soft sami-text-accent sami-fw-semibold">.sami-bg-accent-soft</span>
-                <span class="sami-p-2 sami-rounded sami-border sami-shadow-sm">.sami-shadow-sm</span>
-                <span class="sami-p-2 sami-rounded-pill sami-bg-success-soft">.sami-rounded-pill</span>
-                <span class="sami-p-2 sami-truncate" style="max-width: 140px">.sami-truncate con un texto largo</span>
-              </div>
-              <div class="sami-ratio sami-ratio-21x9 sami-mt-4 sami-rounded-lg sami-overflow-hidden sami-bg-surface-2">
-                <div class="sami-hstack sami-justify-center sami-items-center sami-text-muted">.sami-ratio-21x9</div>
+            <div class="g-stack">
+              <sami-range label="Presupuesto mensual" min="0" max="5000" step="100" value="1800" value-format="currency"></sami-range>
+              <sami-range label="Rango de precio" dual min="0" max="500" step="10" value="[80, 320]" value-format="currency"></sami-range>
+              <sami-otp-input id="otp" label="Código de verificación" length="6" hint="Lo enviamos al ****-321"></sami-otp-input>
+              <sami-chip-group id="chips" label="Estado" show-label multiple></sami-chip-group>
+              <div class="g-row g-copy">
+                <sami-text-field id="api-key" label="Clave de API" value="sk_demo_7Q2f9X4m" hide-label readonly></sami-text-field>
+                <sami-copy-button target="#api-key" label="Copiar"></sami-copy-button>
               </div>
             </div>
           </div>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-rte">
+          <h3 class="g-card__title" id="h-rte">Editor, valoración y color</h3>
+          <div class="g-cols">
+            <sami-rich-text id="rte" label="Notas de la reunión" placeholder="Escribe los acuerdos… (prueba «## », «- » o «```»)" maxlength="600" word-count hint="Pega desde Word o la web: se conserva el formato básico, sin estilos ajenos."></sami-rich-text>
+            <div class="g-stack">
+              <sami-rating id="rating" label="¿Cómo fue la atención?" value="4" show-value hint="Pulsa la estrella elegida otra vez para quitarla."></sami-rating>
+              <sami-rating id="rating-half" label="Calidad del producto" precision="0.5" value="3.5" labels="Muy malo,Malo,Correcto,Bueno,Excelente"></sami-rating>
+              <sami-rating label="¿Lo recomendarías?" icon="heart" value="4"></sami-rating>
+              <div class="g-row">
+                <sami-rating readonly value="4.5" size="sm" show-value caption="(128 reseñas)" label="Valoración media"></sami-rating>
+              </div>
+              <sami-color-picker id="color" label="Color de la etiqueta" value="#16a34a" show-contrast hint="Elige una muestra o un color propio."></sami-color-picker>
+            </div>
+          </div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-upload">
+          <h3 class="g-card__title" id="h-upload">Archivos</h3>
+          <sami-file-upload label="Adjuntos" hint="PDF o CSV, hasta 10 MB cada uno" accept=".pdf,.csv" multiple max-size-mb="10" max-files="5"></sami-file-upload>
+        </section>
+
         </div>
       </section>
+
+      <section class="g-cat" id="cat-navegacion" aria-labelledby="cat-navegacion-h">
+        <header class="g-cat__head">
+          <h2 class="g-cat__title" id="cat-navegacion-h">Navegación</h2>
+          <p class="g-cat__desc">Barras, menús, pestañas e índices.</p>
+        </header>
+        <div class="g-grid">
+      <section class="g-card g-card--wide" aria-labelledby="h-nav">
+          <h3 class="g-card__title" id="h-nav">Navegación</h3>
+          <div class="g-stack">
+            <sami-breadcrumbs id="crumbs" max-items="4"></sami-breadcrumbs>
+            <sami-tabs id="tabs" label="Secciones del cliente">
+              <div data-tab="resumen" class="g-panel">Resumen del cliente: plan Pro, 12 usuarios, renovación en marzo.</div>
+              <div data-tab="facturas" class="g-panel">Tres facturas emitidas este trimestre; ninguna vencida.</div>
+              <div data-tab="actividad" class="g-panel">La actividad reciente aparece en la línea de tiempo.</div>
+            </sami-tabs>
+            <sami-tabs id="tabs-pill" variant="pill" label="Periodo">
+            </sami-tabs>
+            <sami-stepper id="stepper" clickable current="1"></sami-stepper>
+          </div>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-navbar">
+          <h3 class="g-card__title" id="h-navbar">Barra de navegación y navegación adaptable</h3>
+          <div class="g-stack">
+            <sami-navbar id="navbar" brand="SAMI Analytics" brand-href="#" expand="md" label="Sitio">
+              <sami-button slot="actions" size="sm" variant="ghost" label="Entrar"></sami-button>
+              <sami-button slot="actions" size="sm" variant="primary" label="Probar gratis"></sami-button>
+            </sami-navbar>
+            <p class="sami-small sami-text-muted">«Más» agrupa las pestañas que no caben (cambia el ancho de la ventana):</p>
+            <sami-nav-overflow id="navo" label="Secciones del proyecto" value="resumen"></sami-nav-overflow>
+            <sami-nav-overflow id="navo-pill" variant="pill" label="Filtros rápidos" value="todos"></sami-nav-overflow>
+          </div>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-side">
+          <h3 class="g-card__title" id="h-side">Barras laterales y menús</h3>
+          <div class="g-side-grid">
+            <div class="g-side-frame">
+              <aside class="sami-sidebar" id="side-dark" aria-label="Barra lateral oscura">
+                <div class="sami-sidebar__header">
+                  <sami-popover class="sami-sidebar__menu" placement="bottom-start" width="248px" label="Espacios de trabajo">
+                    <button slot="trigger" type="button" class="sami-sidebar__switch">
+                      <span class="sami-sidebar__logo" aria-hidden="true">SA</span>
+                      <span class="sami-sidebar__text"><strong>SAMI Analytics</strong><span class="sami-sidebar__sub">Plan Pro · 12 usuarios</span></span>
+                      <sami-icon name="chevrons-up-down" size="16"></sami-icon>
+                    </button>
+                    <div class="sami-menu-label">Espacios de trabajo</div>
+                    <sami-menu-item type="radio" value="sami" checked>SAMI Analytics</sami-menu-item>
+                    <sami-menu-item type="radio" value="norte">Norte Labs</sami-menu-item>
+                    <sami-menu-item type="radio" value="delta">Delta SAC</sami-menu-item>
+                    <div class="sami-menu-separator" role="separator"></div>
+                    <sami-menu-item icon="plus" value="new">Crear espacio</sami-menu-item>
+                  </sami-popover>
+                  <button type="button" class="sami-sidebar__icon-btn" data-collapse="#side-dark" aria-expanded="true" aria-label="Contraer barra lateral">
+                    <sami-icon name="panel-left-close" size="18"></sami-icon>
+                  </button>
+                </div>
+                <div class="sami-sidebar__body">
+                  <sami-nav id="nav-dark" filterable label="Navegación del espacio"></sami-nav>
+                </div>
+                <div class="sami-sidebar__footer">
+                  <sami-popover class="sami-sidebar__menu" placement="top-start" width="248px" label="Cuenta">
+                    <button slot="trigger" type="button" class="sami-sidebar__switch">
+                      <sami-avatar name="Ana Torres" size="32" status="online" decorative></sami-avatar>
+                      <span class="sami-sidebar__text"><strong>Ana Torres</strong><span class="sami-sidebar__sub">ana@sami-analytics.example</span></span>
+                      <sami-icon name="chevrons-up-down" size="16"></sami-icon>
+                    </button>
+                    <sami-menu-item icon="user" value="perfil">Mi perfil</sami-menu-item>
+                    <sami-menu-item icon="settings" value="prefs" hint="Ctrl+,">Preferencias</sami-menu-item>
+                    <sami-menu-item icon="credit-card" value="billing">Facturación</sami-menu-item>
+                    <div class="sami-menu-separator" role="separator"></div>
+                    <div class="sami-menu-label">Tema</div>
+                    <sami-menu-item type="radio" group="tema" value="light">Claro</sami-menu-item>
+                    <sami-menu-item type="radio" group="tema" value="dark">Oscuro</sami-menu-item>
+                    <sami-menu-item type="radio" group="tema" value="system" checked>Según el sistema</sami-menu-item>
+                    <div class="sami-menu-separator" role="separator"></div>
+                    <sami-menu-item icon="log-out" tone="danger" value="logout">Cerrar sesión</sami-menu-item>
+                  </sami-popover>
+                </div>
+              </aside>
+              <div class="g-side-content" aria-hidden="true">
+                <sami-skeleton width="40%" height="20px"></sami-skeleton>
+                <sami-skeleton lines="3"></sami-skeleton>
+                <div class="g-side-tiles"><span></span><span></span><span></span></div>
+                <sami-skeleton lines="4"></sami-skeleton>
+              </div>
+            </div>
+  
+            <div class="g-side-frame">
+              <aside class="sami-sidebar sami-sidebar--light is-collapsed" id="side-light" aria-label="Barra lateral clara">
+                <div class="sami-sidebar__header">
+                  <a class="sami-sidebar__brand" href="#" aria-label="SAMI Analytics, inicio">
+                    <span class="sami-sidebar__logo" aria-hidden="true">SA</span>
+                    <span class="sami-sidebar__text">SAMI Analytics</span>
+                  </a>
+                  <button type="button" class="sami-sidebar__icon-btn" data-collapse="#side-light" aria-expanded="false" aria-label="Expandir barra lateral">
+                    <sami-icon name="panel-left-open" size="18"></sami-icon>
+                  </button>
+                </div>
+                <div class="sami-sidebar__body">
+                  <sami-nav id="nav-light" variant="light" collapsed label="Navegación principal"></sami-nav>
+                </div>
+                <div class="sami-sidebar__footer">
+                  <sami-popover class="sami-sidebar__menu" placement="top-start" width="248px" label="Cuenta">
+                    <button slot="trigger" type="button" class="sami-sidebar__switch" aria-label="Cuenta de Lucía Ramos">
+                      <sami-avatar name="Lucía Ramos" size="32" decorative></sami-avatar>
+                      <span class="sami-sidebar__text"><strong>Lucía Ramos</strong><span class="sami-sidebar__sub">Ejecutiva de cuentas</span></span>
+                      <sami-icon name="chevrons-up-down" size="16"></sami-icon>
+                    </button>
+                    <sami-menu-item icon="user" value="perfil">Mi perfil</sami-menu-item>
+                    <sami-menu-item icon="help-circle" value="ayuda">Centro de ayuda</sami-menu-item>
+                    <div class="sami-menu-separator" role="separator"></div>
+                    <sami-menu-item icon="log-out" tone="danger" value="logout">Cerrar sesión</sami-menu-item>
+                  </sami-popover>
+                </div>
+              </aside>
+              <div class="g-side-content g-side-content--muted">
+                <p class="g-panel">Barra clara que empieza contraída: solo iconos, con el nombre en un tooltip. Así, <strong>Clientes</strong> e <strong>Informes</strong> abren sus páginas en un menú lateral (también con <kbd class="sami-kbd">→</kbd>). El botón de la cabecera la expande o la contrae.</p>
+                <sami-button id="open-side-drawer" variant="secondary" icon="menu" label="Menú lateral móvil"></sami-button>
+              </div>
+            </div>
+          </div>
+  
+          <h4 class="g-sub">Menús</h4>
+          <div class="g-row">
+            <sami-popover placement="bottom-start" label="Acciones del informe" width="240px">
+              <sami-button slot="trigger" variant="secondary" icon="more-horizontal" label="Acciones"></sami-button>
+              <sami-menu-item icon="pencil" value="editar" hint="E">Editar</sami-menu-item>
+              <sami-menu-item icon="copy" value="duplicar" hint="Ctrl+D">Duplicar</sami-menu-item>
+              <sami-menu-item icon="share" value="compartir">Compartir…</sami-menu-item>
+              <sami-menu-item icon="folder" value="mover" disabled>Mover a carpeta</sami-menu-item>
+              <div class="sami-menu-separator" role="separator"></div>
+              <sami-menu-item icon="archive" value="archivar">Archivar</sami-menu-item>
+              <sami-menu-item icon="trash" value="eliminar" tone="danger" hint="Supr">Eliminar</sami-menu-item>
+            </sami-popover>
+  
+            <sami-popover placement="bottom-start" label="Opciones de vista" width="232px">
+              <sami-button slot="trigger" variant="secondary" icon="sliders" label="Vista"></sami-button>
+              <div class="sami-menu-label">Columnas visibles</div>
+              <sami-menu-item type="checkbox" value="cliente" checked>Cliente</sami-menu-item>
+              <sami-menu-item type="checkbox" value="importe" checked>Importe</sami-menu-item>
+              <sami-menu-item type="checkbox" value="estado" checked>Estado</sami-menu-item>
+              <sami-menu-item type="checkbox" value="responsable">Responsable</sami-menu-item>
+              <div class="sami-menu-separator" role="separator"></div>
+              <div class="sami-menu-label">Ordenar por</div>
+              <sami-menu-item type="radio" group="orden" value="fecha" checked>Fecha</sami-menu-item>
+              <sami-menu-item type="radio" group="orden" value="importe">Importe</sami-menu-item>
+              <sami-menu-item type="radio" group="orden" value="cliente">Cliente</sami-menu-item>
+              <div class="sami-menu-separator" role="separator"></div>
+              <div class="sami-menu-label">Densidad</div>
+              <sami-menu-item type="radio" group="densidad" value="comoda" checked>Cómoda</sami-menu-item>
+              <sami-menu-item type="radio" group="densidad" value="compacta">Compacta</sami-menu-item>
+            </sami-popover>
+  
+            <sami-popover placement="bottom-start" label="Crear" width="280px">
+              <sami-button slot="trigger" variant="primary" icon="plus" label="Nuevo"></sami-button>
+              <sami-menu-item icon="file-text" value="informe" description="Datos, gráficos y filtros guardados">Informe</sami-menu-item>
+              <sami-menu-item icon="layout-dashboard" value="tablero" description="Varios informes en una sola vista">Tablero</sami-menu-item>
+              <sami-menu-item icon="calendar" value="envio" description="Envía un informe por correo cada semana">Envío programado</sami-menu-item>
+            </sami-popover>
+  
+            <sami-popover kind="dialog" placement="bottom-start" label="Notificaciones" width="340px">
+              <sami-button slot="trigger" variant="secondary" icon-only icon="bell" label="Notificaciones"></sami-button>
+              <div class="sami-menu-header">Notificaciones <sami-badge size="sm" tone="accent">2 nuevas</sami-badge></div>
+              <sami-menu-item unread description="Norte Labs aceptó la propuesta de renovación." meta="hace 12 min">
+                <sami-avatar slot="start" name="Lucía Ramos" size="32" decorative></sami-avatar>Lucía Ramos
+              </sami-menu-item>
+              <sami-menu-item unread description="El informe «Ventas Q3» está listo para descargar." meta="hace 1 h" icon="file-text">Exportación lista</sami-menu-item>
+              <sami-menu-item description="Delta SAC tiene una factura vencida." meta="ayer" icon="alert-triangle">Factura F-0191</sami-menu-item>
+            </sami-popover>
+  
+            <sami-popover placement="bottom-end" label="Más opciones" width="200px">
+              <sami-button slot="trigger" variant="ghost" icon-only icon="more-vertical" label="Más opciones"></sami-button>
+              <sami-menu-item icon="eye" value="ver">Ver detalle</sami-menu-item>
+              <sami-menu-item icon="download" value="pdf">Descargar PDF</sami-menu-item>
+              <sami-menu-item icon="link" value="enlace">Copiar enlace</sami-menu-item>
+            </sami-popover>
+          </div>
+          <p class="g-panel g-menu-out" id="menu-out" aria-live="polite">Elige una opción de cualquier menú.</p>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-vtabs">
+          <h3 class="g-card__title" id="h-vtabs">Pestañas verticales</h3>
+          <sami-tabs id="tabs-v" orientation="vertical" label="Ajustes de la cuenta">
+            <div data-tab="perfil" class="g-panel">Nombre, foto y zona horaria de la cuenta.</div>
+            <div data-tab="seguridad" class="g-panel">Contraseña, verificación en dos pasos y sesiones abiertas.</div>
+            <div data-tab="avisos" class="g-panel">Qué notificaciones recibes por correo y en la app.</div>
+            <div data-tab="facturacion" class="g-panel">Plan actual, método de pago y facturas.</div>
+          </sami-tabs>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-spy">
+          <h3 class="g-card__title" id="h-spy">Índice que sigue la lectura</h3>
+          <div class="sami-grid sami-grid-cols-3 sami-gap-4">
+            <sami-scrollspy class="sami-g-col-1" target="#spy-doc" headings="h4[id]" offset="16" label="En esta guía"></sami-scrollspy>
+            <div id="spy-doc" class="sami-g-col-2 sami-prose sami-prose--sm sami-overflow-auto" style="max-height: 240px" tabindex="0" role="region" aria-label="Guía de inicio">
+              <h4 id="spy-1">Conecta tus datos</h4>
+              <p>Importa un CSV o conecta tu base de datos. SAMI detecta columnas de fecha e importe automáticamente.</p>
+              <p>Puedes programar la sincronización cada hora o cada día.</p>
+              <h4 id="spy-2">Elige las métricas</h4>
+              <p>Empieza por ingresos, clientes activos y tasa de abandono. Añade metas para ver el progreso.</p>
+              <p>Las métricas se pueden agrupar por región o por plan.</p>
+              <h4 id="spy-3">Comparte el informe</h4>
+              <p>Invita a tu equipo o envía un PDF cada lunes. Los permisos se gestionan por espacio de trabajo.</p>
+              <p>Los enlaces públicos caducan a los 30 días.</p>
+            </div>
+          </div>
+        </section>
 
       <section class="g-card" aria-labelledby="h-bn">
-        <h2 id="h-bn">Navegación inferior (móvil)</h2>
-        <sami-bottom-nav id="bnav" always active="#/inicio" label="Navegación de la app"></sami-bottom-nav>
+          <h3 class="g-card__title" id="h-bn">Navegación inferior (móvil)</h3>
+          <sami-bottom-nav id="bnav" always active="#/inicio" label="Navegación de la app"></sami-bottom-nav>
+        </section>
+
+        </div>
+      </section>
+
+      <section class="g-cat" id="cat-avisos" aria-labelledby="cat-avisos-h">
+        <header class="g-cat__head">
+          <h2 class="g-cat__title" id="cat-avisos-h">Avisos y capas</h2>
+          <p class="g-cat__desc">Mensajes, modales, paneles y tooltips.</p>
+        </header>
+        <div class="g-grid">
+      <section class="g-card" aria-labelledby="h-alerts">
+          <h3 class="g-card__title" id="h-alerts">Avisos</h3>
+          <div class="g-stack">
+            <sami-alert tone="info" heading="Nueva versión del informe">Los datos de febrero se recalcularon con la tarifa corregida.</sami-alert>
+            <sami-alert tone="success" dismissible>Exportación lista. Revisa tu correo.</sami-alert>
+            <sami-alert tone="warning" heading="Cuota casi agotada">Has usado el 92 % de las llamadas a la API este mes.
+              <sami-button slot="actions" size="sm" variant="secondary" label="Ampliar plan"></sami-button>
+            </sami-alert>
+            <sami-alert tone="danger" heading="No se pudo sincronizar">Norte Labs rechazó la conexión. Reintenta en unos minutos.</sami-alert>
+          </div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-modals">
+          <h3 class="g-card__title" id="h-modals">Modales y diálogos</h3>
+          <div class="g-row">
+            <sami-button id="m-sm" variant="secondary" label="Pequeño"></sami-button>
+            <sami-button id="m-lg" variant="secondary" label="Grande"></sami-button>
+            <sami-button id="m-2xl" variant="secondary" label="Extra grande"></sami-button>
+            <sami-button id="m-persist" variant="secondary" label="Con cambios sin guardar"></sami-button>
+            <sami-button id="m-confirm" variant="danger" icon="trash" label="Eliminar proyecto"></sami-button>
+            <sami-button id="m-alert" variant="ghost" icon="info" label="Aviso"></sami-button>
+          </div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-over">
+          <h3 class="g-card__title" id="h-over">Capas</h3>
+          <div class="g-row">
+            <sami-tooltip text="Descarga los datos visibles en CSV">
+              <sami-button variant="secondary" icon="download" label="Exportar"></sami-button>
+            </sami-tooltip>
+            <sami-button id="open-drawer" variant="primary" label="Abrir filtros" icon="filter"></sami-button>
+            <sami-button id="open-sheet" variant="secondary" label="Hoja inferior" icon="sliders"></sami-button>
+            <sami-button id="open-full" variant="secondary" label="Modal completo" icon="maximize"></sami-button>
+          </div>
+        </section>
+
+        </div>
+      </section>
+
+      <section class="g-cat" id="cat-datos" aria-labelledby="cat-datos-h">
+        <header class="g-cat__head">
+          <h2 class="g-cat__title" id="cat-datos-h">Datos y listas</h2>
+          <p class="g-cat__desc">Tablas, listas, árboles y gráficos.</p>
+        </header>
+        <div class="g-grid">
+      <section class="g-card g-card--wide" aria-labelledby="h-table">
+          <h3 class="g-card__title" id="h-table">Tabla rayada, con bordes, selección y columnas redimensionables</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Arrastra el borde de una cabecera; doble clic la ajusta al contenido. «Columnas» oculta o muestra columnas y todo se recuerda al volver.</p>
+          <sami-data-table id="table" striped bordered selectable resizable column-toggle persist-key="demo-clientes" caption="Clientes" page-size="5" density="compact"></sami-data-table>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-lists">
+          <h3 class="g-card__title" id="h-lists">Grupos de lista</h3>
+          <div class="g-stack">
+            <sami-list-group id="lg-action" mode="action" label="Bandeja" value="l1"></sami-list-group>
+            <sami-list-group id="lg-single" mode="single" label="Plan" show-label value="pro"></sami-list-group>
+          </div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-tree">
+          <h3 class="g-card__title" id="h-tree">Árbol</h3>
+          <sami-tree id="tree" label="Documentos" variant="files" filterable filter-placeholder="Buscar archivos…" checkable></sami-tree>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-sort">
+          <h3 class="g-card__title" id="h-sort">Listas ordenables</h3>
+          <div class="g-cols">
+            <sami-sortable id="sort-a" group="tareas" label="Pendientes" empty-text="Suelta tareas aquí"></sami-sortable>
+            <sami-sortable id="sort-b" group="tareas" label="Hechas" empty-text="Suelta tareas aquí"></sami-sortable>
+          </div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-faq">
+          <h3 class="g-card__title" id="h-faq">Acordeón</h3>
+          <sami-accordion bordered>
+            <sami-accordion-item heading="¿Cómo se calcula el MRR?" description="Ingresos recurrentes mensuales" open>
+              Suma de las suscripciones activas normalizadas a un mes. Los pagos anuales se dividen entre doce.
+            </sami-accordion-item>
+            <sami-accordion-item heading="¿Puedo programar informes?" icon="calendar">
+              Sí: activa el envío semanal en el formulario y elige el día.
+            </sami-accordion-item>
+            <sami-accordion-item heading="Exportación a Excel" disabled>
+              Disponible en el plan Empresa.
+            </sami-accordion-item>
+          </sami-accordion>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-time">
+          <h3 class="g-card__title" id="h-time">Actividad</h3>
+          <sami-timeline id="timeline"></sami-timeline>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-charts">
+          <h3 class="g-card__title" id="h-charts">Gráficos adicionales</h3>
+          <div class="g-cols">
+            <sami-chart id="ch-pie" type="pie" label="Visitas por canal" height="220"></sami-chart>
+            <sami-chart id="ch-hbar" type="bar" horizontal label="Ingresos por región" value-format="currency" height="220"></sami-chart>
+            <sami-chart id="ch-scatter" type="scatter" label="Usuarios frente a tickets" x-label="Usuarios activos" y-label="Tickets al mes" height="240"></sami-chart>
+            <sami-chart id="ch-gauge" type="gauge" label="Cuota trimestral" value-format="percent" max="100" target="85" target-label="Meta"></sami-chart>
+            <sami-chart id="ch-radar" type="radar" label="Evaluación de proveedores" height="280"></sami-chart>
+            <sami-chart id="ch-heat" type="heatmap" label="Tickets por día y hora" height="220" show-values></sami-chart>
+          </div>
+        </section>
+
+        </div>
+      </section>
+
+      <section class="g-cat" id="cat-contenido" aria-labelledby="cat-contenido-h">
+        <header class="g-cat__head">
+          <h2 class="g-cat__title" id="cat-contenido-h">Contenido y medios</h2>
+          <p class="g-cat__desc">Tarjetas, carrusel, galería y mapas.</p>
+        </header>
+        <div class="g-grid">
+      <section class="g-card g-card--wide" aria-labelledby="h-cards">
+          <h3 class="g-card__title" id="h-cards">Tarjetas</h3>
+          <div class="sami-grid sami-grid-fit sami-gap-5" style="--sami-min: 260px">
+  
+            <article class="sami-panel">
+              <div class="sami-panel__head">
+                <div>
+                  <h4 class="sami-panel__title">Tarjeta básica</h4>
+                  <p class="sami-panel__sub">Título, subtítulo, texto y acciones</p>
+                </div>
+                <sami-badge tone="accent">Nuevo</sami-badge>
+              </div>
+              <p class="sami-panel__text">Usa <code class="sami-code">.sami-panel</code> como superficie: borde fino, radio grande y relleno cómodo.</p>
+              <div class="sami-panel__actions sami-mt-4">
+                <sami-button size="sm" variant="primary" label="Abrir"></sami-button>
+                <sami-button size="sm" variant="ghost" label="Más tarde"></sami-button>
+              </div>
+            </article>
+  
+            <article class="sami-panel sami-panel--flush">
+              <img class="sami-panel__media" src="img/evento.svg" alt="" />
+              <div class="sami-panel__body">
+                <p class="sami-panel__eyebrow">Evento · 20 dic</p>
+                <h4 class="sami-panel__title">Encuentro anual de clientes</h4>
+                <p class="sami-panel__text">Novedades de producto, casos reales y sesión de preguntas.</p>
+                <ul class="sami-panel__meta">
+                  <li><sami-icon name="map-pin" size="14"></sami-icon>Lima</li>
+                  <li><sami-icon name="users" size="14"></sami-icon>120 inscritos</li>
+                </ul>
+              </div>
+              <div class="sami-panel__foot">
+                <sami-avatar-group id="card-people" label="Asistentes" max="3" size="28"></sami-avatar-group>
+                <sami-button class="sami-ms-auto" size="sm" variant="secondary" label="Inscribirme"></sami-button>
+              </div>
+            </article>
+  
+            <article class="sami-panel sami-panel--interactive">
+              <sami-icon name="file-text" size="22" class="sami-text-accent"></sami-icon>
+              <h4 class="sami-panel__title sami-mt-3"><a class="sami-stretched-link" href="#cards">Informe de ingresos Q3</a></h4>
+              <p class="sami-panel__text sami-mt-2">Toda la tarjeta es un enlace: pasa el ratón o tabula hasta ella.</p>
+              <p class="sami-small sami-text-muted sami-mt-4 sami-mb-0">Actualizado hace 2 h · PDF</p>
+            </article>
+  
+            <article class="sami-panel sami-panel--warning">
+              <div class="sami-panel__head">
+                <h4 class="sami-panel__title">Cuota mensual</h4>
+                <sami-badge tone="warning" dot>Atención</sami-badge>
+              </div>
+              <sami-progress id="card-quota" label="Uso de la cuota" value="92" max="100"></sami-progress>
+              <p class="sami-panel__text sami-mt-3">Quedan 8 000 consultas este mes. Amplía el plan para no cortar las integraciones.</p>
+              <div class="sami-panel__foot sami-panel__foot--end">
+                <sami-button size="sm" variant="primary" label="Ampliar plan"></sami-button>
+              </div>
+            </article>
+  
+            <article class="sami-panel sami-text-center">
+              <sami-avatar name="Lucía Ramos" size="64" status="online"></sami-avatar>
+              <h4 class="sami-panel__title sami-mt-3">Lucía Ramos</h4>
+              <p class="sami-panel__sub">Ejecutiva de cuentas · Norte</p>
+              <div class="sami-hstack sami-justify-center sami-gap-2 sami-mt-3">
+                <sami-badge>Enterprise</sami-badge>
+                <sami-badge tone="success">12 cuentas</sami-badge>
+              </div>
+              <div class="sami-panel__actions sami-justify-center sami-mt-4">
+                <sami-button size="sm" variant="secondary" icon="mail" label="Mensaje"></sami-button>
+                <sami-button size="sm" variant="ghost" icon="calendar" label="Agendar"></sami-button>
+              </div>
+            </article>
+  
+            <article class="sami-panel sami-panel--selected">
+              <p class="sami-panel__eyebrow">Plan recomendado</p>
+              <h4 class="sami-panel__title sami-mt-1">Pro</h4>
+              <p class="sami-panel__figure sami-mt-3">S/ 89<small>/ mes</small></p>
+              <ul class="sami-panel__checks sami-mt-4">
+                <li><sami-icon name="check" size="14"></sami-icon>Hasta 20 usuarios</li>
+                <li><sami-icon name="check" size="14"></sami-icon>Informes programados</li>
+                <li><sami-icon name="check" size="14"></sami-icon>Soporte por chat</li>
+              </ul>
+              <sami-button class="sami-mt-5" variant="primary" label="Elegir Pro"></sami-button>
+            </article>
+  
+            <article class="sami-panel sami-panel--flush">
+              <div class="sami-panel__header">
+                <h4 class="sami-panel__title">Últimas facturas</h4>
+                <sami-button size="sm" variant="ghost" label="Ver todas" icon-end="arrow-right"></sami-button>
+              </div>
+              <sami-list-group id="card-invoices" flush dense label="Últimas facturas"></sami-list-group>
+            </article>
+  
+            <article class="sami-panel sami-panel--overlay">
+              <img class="sami-panel__media" src="img/oficina.svg" alt="" />
+              <div class="sami-panel__body">
+                <p class="sami-panel__eyebrow">Sedes</p>
+                <h4 class="sami-panel__title">Nueva oficina en San Isidro</h4>
+                <p class="sami-panel__text">Texto sobre la imagen con velo para el contraste.</p>
+              </div>
+            </article>
+  
+            <article class="sami-panel">
+              <sami-stat label="Ingresos del mes" value="S/ 61 000" delta="9.1" period="vs. mes anterior" trend="[42,46,45,51,56,61]" variant="plain"></sami-stat>
+            </article>
+  
+            <article class="sami-panel sami-panel--muted">
+              <sami-skeleton width="40%" height="14px"></sami-skeleton>
+              <sami-skeleton class="sami-mt-3" lines="3"></sami-skeleton>
+              <sami-skeleton class="sami-mt-4" width="96px" height="32px" radius="8px"></sami-skeleton>
+              <p class="sami-small sami-text-muted sami-mt-3 sami-mb-0">Tarjeta cargando</p>
+            </article>
+  
+            <button type="button" class="sami-panel sami-panel--dashed sami-cursor-pointer" style="min-height: 180px; font: inherit">
+              <sami-icon name="plus" size="22"></sami-icon>
+              <span class="sami-fw-semibold">Añadir panel</span>
+              <span class="sami-small">Elige una métrica o un gráfico</span>
+            </button>
+          </div>
+  
+          <article class="sami-panel sami-panel--flush sami-panel--horizontal sami-mt-5">
+            <img class="sami-panel__media" src="img/producto.svg" alt="" />
+            <div class="sami-panel__body">
+              <p class="sami-panel__eyebrow">Horizontal</p>
+              <h4 class="sami-panel__title">Informes programados</h4>
+              <p class="sami-panel__text">Imagen a la izquierda desde 640 px; en móvil se apila. Ideal para novedades, productos o resultados de búsqueda.</p>
+              <div class="sami-panel__actions">
+                <sami-button size="sm" variant="primary" label="Activar"></sami-button>
+                <sami-button size="sm" variant="ghost" label="Ver ejemplo"></sami-button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-carousel">
+          <h3 class="g-card__title" id="h-carousel">Carrusel</h3>
+          <sami-carousel label="Novedades" per-view="3" per-view-mobile="1" peek="56" autoplay="6000">
+            <figure class="g-slide"><img src="img/oficina.svg" alt="" /><figcaption><strong>Nueva oficina en Lima</strong><span>Abrimos un centro de soporte local.</span></figcaption></figure>
+            <figure class="g-slide"><img src="img/equipo.svg" alt="" /><figcaption><strong>Equipo de éxito</strong><span>Ahora con atención 24/7.</span></figcaption></figure>
+            <figure class="g-slide"><img src="img/evento.svg" alt="" /><figcaption><strong>Encuentro anual</strong><span>Inscripciones abiertas hasta el 20.</span></figcaption></figure>
+            <figure class="g-slide"><img src="img/producto.svg" alt="" /><figcaption><strong>Informes programados</strong><span>Envía PDF cada lunes a tu equipo.</span></figcaption></figure>
+            <figure class="g-slide"><img src="img/almacen.svg" alt="" /><figcaption><strong>Inventario en vivo</strong><span>Stock sincronizado cada 5 minutos.</span></figcaption></figure>
+          </sami-carousel>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-lb">
+          <h3 class="g-card__title" id="h-lb">Galería de imágenes</h3>
+          <div class="sami-row sami-g-5">
+            <div class="sami-col-12 sami-col-lg-8">
+              <p class="sami-eyebrow sami-mb-3">Con pie de foto</p>
+              <sami-lightbox id="lightbox" label="Fotos de la sede" ratio="landscape" columns="3" captions></sami-lightbox>
+            </div>
+            <div class="sami-col-12 sami-col-lg-4">
+              <p class="sami-eyebrow sami-mb-3">Álbum compacto (máx. 4)</p>
+              <sami-lightbox id="lightbox-album" label="Álbum del evento" ratio="square" columns="2" max="4"></sami-lightbox>
+            </div>
+          </div>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-map">
+          <h3 class="g-card__title" id="h-map">Mapas</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Arrastra para mover, Ctrl + rueda o pellizca para acercar. Con el foco en el mapa: flechas, + y −. Pulsa una ruta o una zona para ver su medida. Teselas © OpenStreetMap; trazados aproximados.</p>
+          <div class="g-map-grid">
+            <div class="g-map-item g-map-item--wide">
+              <div class="g-map-head">
+                <h4 class="g-sub">Sedes y almacenes</h4>
+                <sami-segmented id="map-style" size="sm" label="Estilo del mapa"></sami-segmented>
+              </div>
+              <sami-map id="map" label="Sedes y almacenes" height="380px" fit-markers locate></sami-map>
+            </div>
+  
+            <div class="g-map-item">
+              <h4 class="g-sub">Ruta de reparto</h4>
+              <sami-map id="map-route" label="Ruta de reparto de hoy" height="420px" fit-markers map-style="muted"></sami-map>
+              <ol class="g-route">
+                <li><span class="g-route__num g-route__num--neutral">1</span><span><strong>Almacén Centro</strong><span class="g-route__meta">Salida 8:00</span></span></li>
+                <li><span class="g-route__num">2</span><span><strong>Delta SAC</strong><span class="g-route__meta">8:25 · 2 cajas</span></span></li>
+                <li><span class="g-route__num">3</span><span><strong>Norte Labs</strong><span class="g-route__meta">8:50 · firma</span></span></li>
+                <li><span class="g-route__num g-route__num--success">4</span><span><strong>Río Café</strong><span class="g-route__meta">9:15 · tramo previsto</span></span></li>
+              </ol>
+            </div>
+  
+            <div class="g-map-item">
+              <h4 class="g-sub">Zonas de cobertura</h4>
+              <sami-map id="map-zones" label="Zonas de cobertura de reparto" height="420px" fit-markers map-style="gray"></sami-map>
+              <ul class="g-legend" aria-label="Leyenda">
+                <li><span class="g-legend__sw g-legend__sw--success"></span>Entrega el mismo día</li>
+                <li><span class="g-legend__sw g-legend__sw--warning"></span>Entrega en 24 h</li>
+                <li><span class="g-legend__sw g-legend__sw--accent g-legend__sw--ring"></span>Radio de 2,5 km de la tienda</li>
+              </ul>
+            </div>
+  
+            <div class="g-map-item">
+              <h4 class="g-sub">Elegir una ubicación</h4>
+              <sami-map id="map-pick" label="Elige el punto de entrega" height="300px" center="-12.1211,-77.0297" zoom="14" pin-mode></sami-map>
+              <div class="g-map-pick">
+                <p class="sami-small sami-text-muted" id="map-pick-help">Pulsa en el mapa para poner el pin; después arrástralo o, con el pin enfocado, usa Alt + flechas.</p>
+                <div class="g-row">
+                  <sami-text-field id="map-pick-lat" size="sm" label="Latitud" readonly placeholder="—"></sami-text-field>
+                  <sami-text-field id="map-pick-lng" size="sm" label="Longitud" readonly placeholder="—"></sami-text-field>
+                </div>
+                <sami-button id="map-pick-clear" size="sm" variant="secondary" icon="trash" label="Quitar pin" disabled></sami-button>
+              </div>
+            </div>
+  
+            <div class="g-map-item">
+              <h4 class="g-sub">En una tarjeta</h4>
+              <article class="sami-panel sami-panel--flush">
+                <sami-map id="map-card" label="Ubicación de la oficina de Barranco" height="180px" center="-12.1467,-77.0213" zoom="15" interactive="false" show-scale="false"></sami-map>
+                <div class="sami-panel__body">
+                  <h5 class="sami-panel__title">Oficina Barranco</h5>
+                  <p class="sami-small sami-text-muted">Av. Grau 320, Barranco · Lun a vie, 9:00 – 18:00</p>
+                  <div class="g-row">
+                    <sami-button size="sm" variant="secondary" icon="map-pin" label="Cómo llegar" href="https://www.openstreetmap.org/?mlat=-12.1467&amp;mlon=-77.0213#map=16/-12.1467/-77.0213" target="_blank"></sami-button>
+                    <sami-copy-button value="Av. Grau 320, Barranco" label="Copiar dirección"></sami-copy-button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        </div>
+      </section>
+
+      <section class="g-cat" id="cat-trabajo" aria-labelledby="cat-trabajo-h">
+        <header class="g-cat__head">
+          <h2 class="g-cat__title" id="cat-trabajo-h">Trabajo en equipo</h2>
+          <p class="g-cat__desc">Calendario, tablero y chat.</p>
+        </header>
+        <div class="g-grid">
+      <section class="g-card g-card--wide" aria-labelledby="h-cal">
+          <h3 class="g-card__title" id="h-cal">Calendario</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Como en Teams: día, semana laboral, semana, mes y agenda. Pulsa «Nueva reunión» o arrastra en la rejilla para abrir el formulario completo (asistentes, repetición, ubicación, opciones y descripción). Mueve o estira eventos (o Alt + flechas); pulsa uno para ver su ficha y «Abrir» para editarlo.</p>
+          <sami-calendar id="calendar" label="Agenda del equipo" view="workweek" peek editable start-hour="7" end-hour="21" show-timezone>
+            <sami-button slot="actions" size="sm" variant="primary" icon="calendar-plus" label="Nueva reunión" id="cal-new"></sami-button>
+          </sami-calendar>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-kanban">
+          <h3 class="g-card__title" id="h-kanban">Kanban</h3>
+          <sami-kanban id="kanban" label="Embudo de ventas" addable></sami-kanban>
+        </section>
+
+      <section class="g-card g-chat-card" aria-labelledby="h-chat">
+          <h3 class="g-card__title" id="h-chat">Chat</h3>
+          <sami-chat id="chat" heading="Lucía Ramos" subheading="En línea" status="online" me="Ana Torres" height="300px"></sami-chat>
+        </section>
+
+        </div>
       </section>
     </div>
   </main>
@@ -1398,6 +1484,17 @@
         drawer.close();
         if (window.samiToast) window.samiToast.success('Filtros aplicados');
       });
+      // Índice de categorías: marca la que se está leyendo
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.g-toc a'));
+      if ('IntersectionObserver' in window) {
+        var catObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            tocLinks.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id ? 'true' : 'false'); });
+          });
+        }, { rootMargin: '-20% 0px -70% 0px' });
+        document.querySelectorAll('.g-cat').forEach(function (c) { catObs.observe(c); });
+      }
     })();
   </script>
 </body>

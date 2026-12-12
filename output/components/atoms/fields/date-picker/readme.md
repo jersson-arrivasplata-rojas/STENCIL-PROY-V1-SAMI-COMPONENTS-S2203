@@ -43,6 +43,10 @@ Para la hora usa un sami-text-field type="time": el selector nativo ya es accesi
 
 ## Dependencies
 
+### Used by
+
+ - [sami-event-form](../../../organims/event-form)
+
 ### Depends on
 
 - [sami-icon](../../icon)
@@ -51,6 +55,7 @@ Para la hora usa un sami-text-field type="time": el selector nativo ya es accesi
 ```mermaid
 graph TD;
   sami-date-picker --> sami-icon
+  sami-event-form --> sami-date-picker
   style sami-date-picker fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

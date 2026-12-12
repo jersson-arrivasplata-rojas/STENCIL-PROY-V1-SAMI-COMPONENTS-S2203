@@ -43,6 +43,10 @@ El valor siempre es "HH:MM" en 24 h; lo que se muestra sigue el idioma
 
 ## Dependencies
 
+### Used by
+
+ - [sami-event-form](../../../organims/event-form)
+
 ### Depends on
 
 - [sami-icon](../../icon)
@@ -51,6 +55,7 @@ El valor siempre es "HH:MM" en 24 h; lo que se muestra sigue el idioma
 ```mermaid
 graph TD;
   sami-time-picker --> sami-icon
+  sami-event-form --> sami-time-picker
   style sami-time-picker fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

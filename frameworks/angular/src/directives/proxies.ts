@@ -537,7 +537,7 @@ export declare interface SamiChipGroup extends Components.SamiChipGroup {
 
 
 @ProxyCmp({
-  inputs: ['error', 'hint', 'label', 'max', 'placeholder', 'type', 'value'],
+  inputs: ['error', 'hideLabel', 'hint', 'label', 'max', 'options', 'placeholder', 'type', 'value'],
   methods: ['getValues']
 })
 @Component({
@@ -545,7 +545,7 @@ export declare interface SamiChipGroup extends Components.SamiChipGroup {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['error', 'hint', 'label', 'max', 'placeholder', 'type', 'value'],
+  inputs: ['error', 'hideLabel', 'hint', 'label', 'max', 'options', 'placeholder', 'type', 'value'],
 })
 export class SamiChipsInput {
   protected el: HTMLElement;
@@ -880,6 +880,37 @@ export class SamiEmptyState {
 
 
 export declare interface SamiEmptyState extends Components.SamiEmptyState {}
+
+
+@ProxyCmp({
+  inputs: ['defaultDuration', 'people', 'step', 'timeZones', 'value'],
+  methods: ['validate', 'getValue', 'submit', 'reset']
+})
+@Component({
+  selector: 'sami-event-form',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['defaultDuration', 'people', 'step', 'timeZones', 'value'],
+})
+export class SamiEventForm {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiSubmit']);
+  }
+}
+
+
+import type { CalendarEvent as ISamiEventFormCalendarEvent } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiEventForm extends Components.SamiEventForm {
+  /**
+   * Se emite al enviar un formulario válido, con el evento listo para `sami-calendar`.
+   */
+  samiSubmit: EventEmitter<CustomEvent<ISamiEventFormCalendarEvent>>;
+}
 
 
 @ProxyCmp({
@@ -1325,7 +1356,7 @@ export declare interface SamiMain extends Components.SamiMain {}
 
 
 @ProxyCmp({
-  inputs: ['attribution', 'attributionHref', 'center', 'darkTiles', 'fitMarkers', 'height', 'label', 'locate', 'markers', 'maxZoom', 'minZoom', 'selected', 'showScale', 'tileUrl', 'zoom'],
+  inputs: ['attribution', 'attributionHref', 'center', 'darkTiles', 'fitMarkers', 'height', 'interactive', 'label', 'locate', 'mapStyle', 'markers', 'maxZoom', 'minZoom', 'pinMode', 'selected', 'shapes', 'showScale', 'tileUrl', 'zoom'],
   methods: ['zoomIn', 'zoomOut', 'flyTo', 'fitToMarkers']
 })
 @Component({
@@ -1333,19 +1364,20 @@ export declare interface SamiMain extends Components.SamiMain {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['attribution', 'attributionHref', 'center', 'darkTiles', 'fitMarkers', 'height', 'label', 'locate', 'markers', 'maxZoom', 'minZoom', 'selected', 'showScale', 'tileUrl', 'zoom'],
+  inputs: ['attribution', 'attributionHref', 'center', 'darkTiles', 'fitMarkers', 'height', 'interactive', 'label', 'locate', 'mapStyle', 'markers', 'maxZoom', 'minZoom', 'pinMode', 'selected', 'shapes', 'showScale', 'tileUrl', 'zoom'],
 })
 export class SamiMap {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
-    proxyOutputs(this, this.el, ['samiMarkerClick', 'samiMove']);
+    proxyOutputs(this, this.el, ['samiMarkerClick', 'samiMove', 'samiMapClick', 'samiMarkerMove', 'samiShapeClick']);
   }
 }
 
 
 import type { MapMarker as ISamiMapMapMarker } from '@jersson-arrivasplata-rojas/sami';
+import type { MapShape as ISamiMapMapShape } from '@jersson-arrivasplata-rojas/sami';
 
 export declare interface SamiMap extends Components.SamiMap {
   /**
@@ -1356,6 +1388,18 @@ export declare interface SamiMap extends Components.SamiMap {
    * Fin de un movimiento o zoom; detalle: centro y zoom.
    */
   samiMove: EventEmitter<CustomEvent<{ lat: number; lng: number; zoom: number }>>;
+  /**
+   * Clic en un hueco del mapa (sin arrastrar); detalle: coordenadas. Úsalo para poner un pin.
+   */
+  samiMapClick: EventEmitter<CustomEvent<{ lat: number; lng: number }>>;
+  /**
+   * Un marcador `draggable` se soltó en otro sitio; detalle: el marcador con sus nuevas coordenadas.
+   */
+  samiMarkerMove: EventEmitter<CustomEvent<ISamiMapMapMarker>>;
+  /**
+   * Clic en una ruta, zona o radio; detalle: la forma.
+   */
+  samiShapeClick: EventEmitter<CustomEvent<ISamiMapMapShape>>;
 }
 
 

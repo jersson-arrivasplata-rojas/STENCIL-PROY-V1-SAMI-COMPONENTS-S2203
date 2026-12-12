@@ -36,7 +36,7 @@ las casillas no cierran el menú; las opciones radio se excluyen entre hermanas 
 
 | Event        | Description                                                                    | Type                                                                                          |
 | ------------ | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| `samiSelect` | Se emite al activar el ítem. En opciones marcables incluye el nuevo `checked`. | `CustomEvent<{ value?: string; checked?: boolean; type?: "radio" \| "item" \| "checkbox"; }>` |
+| `samiSelect` | Se emite al activar el ítem. En opciones marcables incluye el nuevo `checked`. | `CustomEvent<{ value?: string; checked?: boolean; type?: "item" \| "radio" \| "checkbox"; }>` |
 
 
 ## Slots

@@ -79,6 +79,7 @@ Type: `Promise<void>`
 ### Used by
 
  - [sami-data-table](../../../organims/data-table)
+ - [sami-event-form](../../../organims/event-form)
 
 ### Depends on
 
@@ -89,6 +90,7 @@ Type: `Promise<void>`
 graph TD;
   sami-text-field --> sami-icon
   sami-data-table --> sami-text-field
+  sami-event-form --> sami-text-field
   style sami-text-field fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

@@ -747,6 +747,8 @@ const NAV = [
       },
       { label: 'Mi día', icon: 'sun', href: '#/mi-dia' },
       { label: 'Calendario', icon: 'calendar', href: '#/calendario' },
+      { label: 'Tareas', icon: 'check-check', href: '#/tareas' },
+      { label: 'Biblioteca de medios', icon: 'image', href: '#/medios' },
     ],
   },
   {
@@ -775,6 +777,7 @@ const NAV = [
       { label: 'Facturas', icon: 'file-text', href: '#/facturas' },
       { label: 'Suscripciones', icon: 'repeat', href: '#/suscripciones' },
       { label: 'Clientes', icon: 'users', href: '#/clientes' },
+      { label: 'Sedes y reparto', icon: 'map-pin', href: '#/sedes' },
     ],
   },
   {
@@ -782,6 +785,7 @@ const NAV = [
     items: [
       { label: 'Tickets', icon: 'life-buoy', href: '#/tickets', badge: 16, badgeTone: 'accent' },
       { label: 'Aprobaciones', icon: 'check-circle', href: '#/aprobaciones', badge: 8, badgeTone: 'warning' },
+      { label: 'Base de conocimiento', icon: 'folder-open', href: '#/conocimiento' },
       { label: 'Centro de ayuda', icon: 'help-circle', href: '#/ayuda' },
     ],
   },
@@ -789,6 +793,7 @@ const NAV = [
     heading: 'Sistema',
     items: [
       { label: 'Equipo y accesos', icon: 'shield', href: '#/equipo' },
+      { label: 'Seguridad', icon: 'lock', href: '#/seguridad' },
       { label: 'Ajustes', icon: 'settings', href: '#/ajustes' },
       { label: 'Galería de componentes', icon: 'layers', href: 'demo/components.html' },
     ],

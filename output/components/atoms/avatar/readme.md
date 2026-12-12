@@ -27,6 +27,7 @@ Avatar con imagen o iniciales. Si la imagen falla, cae a las iniciales.
 
  - [sami-avatar-group](../../molecules/avatar-group)
  - [sami-chat](../../organims/chat)
+ - [sami-chips-input](../../molecules/chips-input)
  - [sami-data-table](../../organims/data-table)
  - [sami-list-group](../../molecules/list-group)
  - [sami-timeline](../../molecules/timeline)
@@ -36,6 +37,7 @@ Avatar con imagen o iniciales. Si la imagen falla, cae a las iniciales.
 graph TD;
   sami-avatar-group --> sami-avatar
   sami-chat --> sami-avatar
+  sami-chips-input --> sami-avatar
   sami-data-table --> sami-avatar
   sami-list-group --> sami-avatar
   sami-timeline --> sami-avatar

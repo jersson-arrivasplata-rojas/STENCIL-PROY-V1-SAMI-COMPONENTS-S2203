@@ -40,6 +40,7 @@ export const SamiDatePicker = /*@__PURE__*/createReactComponent<JSX.SamiDatePick
 export const SamiDrawer = /*@__PURE__*/createReactComponent<JSX.SamiDrawer, HTMLSamiDrawerElement>('sami-drawer');
 export const SamiDropdown = /*@__PURE__*/createReactComponent<JSX.SamiDropdown, HTMLSamiDropdownElement>('sami-dropdown');
 export const SamiEmptyState = /*@__PURE__*/createReactComponent<JSX.SamiEmptyState, HTMLSamiEmptyStateElement>('sami-empty-state');
+export const SamiEventForm = /*@__PURE__*/createReactComponent<JSX.SamiEventForm, HTMLSamiEventFormElement>('sami-event-form');
 export const SamiFileUpload = /*@__PURE__*/createReactComponent<JSX.SamiFileUpload, HTMLSamiFileUploadElement>('sami-file-upload');
 export const SamiFooter = /*@__PURE__*/createReactComponent<JSX.SamiFooter, HTMLSamiFooterElement>('sami-footer');
 export const SamiForm = /*@__PURE__*/createReactComponent<JSX.SamiForm, HTMLSamiFormElement>('sami-form');

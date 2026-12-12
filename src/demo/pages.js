@@ -2093,10 +2093,10 @@ function calendario() {
   const dd = n => Math.max(1, Math.min(28, td + n));
   const crew = ['Mateo Vargas', 'Ana Torres', 'Lucía Ramos', 'Diego Salas'];
   let events = [
-    { id: 'c0', title: 'Daily de soporte', start: day(td, '09:00'), end: day(td, '09:15'), tone: 'neutral', recurring: true, joinUrl: 'https://example.com/reunion/daily', organizer: 'Mateo Vargas', attendees: crew },
+    { id: 'c0', title: 'Daily de soporte', start: day(Math.max(1, td - 7), '09:00'), end: day(Math.max(1, td - 7), '09:15'), tone: 'neutral', recurrence: 'weekdays', joinUrl: 'https://example.com/reunion/daily', organizer: 'Mateo Vargas', attendees: crew },
     { id: 'c1', title: 'Revisión trimestral', start: day(td, '11:00'), end: day(td, '12:30'), tone: 'accent', location: 'Sala Pacífico', organizer: 'Ana Torres', attendees: crew.slice(0, 3), description: 'Resultados de Q3 y plan de Q4.' },
     { id: 'c2', title: 'Demo Banco Horizonte', start: day(td, '15:00'), end: day(td, '16:00'), tone: 'success', joinUrl: 'https://example.com/reunion/horizonte', showAs: 'tentative', organizer: 'Lucía Ramos', attendees: ['Lucía Ramos', 'Ana Torres'] },
-    { id: 'c5', title: '1:1 con Mateo', start: day(dd(1), '09:00'), end: day(dd(1), '09:30'), tone: 'neutral', recurring: true, private: true },
+    { id: 'c5', title: '1:1 con Mateo', start: day(dd(-6), '16:00'), end: day(dd(-6), '16:30'), tone: 'neutral', recurrence: 'weekly', private: true },
     { id: 'c7', title: 'Formación de soporte', start: day(dd(1), '11:00'), end: day(dd(1), '13:00'), tone: 'info', category: 'Formación', location: 'Aula 2' },
     { id: 'c6', title: 'Webinar de producto', start: day(dd(2), '17:00'), end: day(dd(2), '18:00'), tone: 'warning', joinUrl: 'https://example.com/webinar' },
     { id: 'c9', title: 'Comité de precios', start: day(dd(-1), '10:00'), end: day(dd(-1), '11:00'), tone: 'warning', cancelled: true },
@@ -2110,20 +2110,14 @@ function calendario() {
       `<article class="sami-panel"><sami-calendar id="cl-cal" label="Calendario del equipo" view="workweek" peek editable start-hour="7" end-hour="21" show-timezone>
         <sami-button slot="actions" size="sm" variant="ghost" icon="video" id="cl-meet" label="Reunirse ahora"></sami-button>
       </sami-calendar></article>` +
-      drawer('cl-detail', 'Evento', '', `<sami-button slot="footer" variant="danger-ghost" id="cl-del" label="Eliminar" data-align="start"></sami-button><sami-button slot="footer" variant="secondary" id="cl-close" label="Cerrar"></sami-button>`, 'sm') +
-      drawer(
-        'cl-create',
-        'Nuevo evento',
-        `<div class="demo-form">
-          <sami-text-field id="cl-title" label="Título" required></sami-text-field>
-          <sami-date-picker id="cl-date" label="Fecha" required></sami-date-picker>
-          <sami-time-picker id="cl-time" label="Hora" step="15" min="07:00" max="21:00" hint="Déjalo vacío para un evento de todo el día"></sami-time-picker>
-          <sami-chip-group id="cl-tone" label="Tipo" show-label></sami-chip-group>
-          <sami-combobox id="cl-guests" label="Invitados" multiple options="${j(PEOPLE)}"></sami-combobox>
-        </div>`,
-        `<sami-button slot="footer" variant="secondary" id="cl-cancel" label="Cancelar"></sami-button><sami-button slot="footer" variant="primary" id="cl-save" label="Guardar"></sami-button>`,
-        'sm',
-      ),
+      drawer('cl-detail', 'Evento', '', `<sami-button slot="footer" variant="danger-ghost" id="cl-del" label="Eliminar" data-align="start"></sami-button><sami-button slot="footer" variant="secondary" id="cl-close" label="Cerrar"></sami-button><sami-button slot="footer" variant="primary" icon="pencil" id="cl-edit" label="Editar"></sami-button>`, 'sm') +
+      `<sami-modal id="cl-create" size="lg" fullscreen-below="sm" heading="Nuevo evento" icon="calendar-plus">
+        <sami-event-form id="cl-form">
+          <sami-alert slot="notice" tone="info">Con el plan Equipo, cada reunión dura hasta 60 minutos y admite hasta 100 participantes. <a href="#/suscripcion">Ver planes</a></sami-alert>
+        </sami-event-form>
+        <sami-button slot="footer" variant="secondary" id="cl-cancel" label="Cancelar"></sami-button>
+        <sami-button slot="footer" variant="primary" icon="send" id="cl-save" label="Enviar invitación"></sami-button>
+      </sami-modal>`,
     init(root) {
       const cal = $in(root, '#cl-cal');
       cal.month = ym;
@@ -2141,6 +2135,7 @@ function calendario() {
           ['Lugar', esc(current.location || (current.joinUrl ? 'Reunión en línea' : '—'))],
           ['Organiza', esc(current.organizer || '—')],
           ['Asistentes', esc((current.attendees || []).join(', ') || '—')],
+          ['Repetición', esc(current.recurrence ? 'Sí, es parte de una serie' : 'No se repite')],
           ['Notas', esc(current.description || '—')],
         ]);
         det.show();
@@ -2158,48 +2153,661 @@ function calendario() {
       });
       $in(root, '#cl-meet').addEventListener('click', () => ok('Sala lista', 'Comparte el enlace con tu equipo'));
       $in(root, '#cl-del').addEventListener('click', () => {
-        events = events.filter(e => e.id !== current.id);
+        events = events.filter(e => e.id !== (current.seriesId || current.id));
         cal.events = events;
         det.close();
         info('Evento eliminado', current.title);
       });
+      // Crear o editar con sami-event-form (asistentes, repetición, ubicación, opciones y descripción)
       const create = $in(root, '#cl-create');
-      const tone = $in(root, '#cl-tone');
-      tone.options = [
-        { value: 'accent', label: 'Reunión' },
-        { value: 'success', label: 'Cliente' },
-        { value: 'info', label: 'Viaje' },
-        { value: 'danger', label: 'Vencimiento' },
-      ];
-      let pendingEnd = '';
-      const openCreate = (date, time, end) => {
-        $in(root, '#cl-date').value = date || '';
-        $in(root, '#cl-time').value = time || '';
-        pendingEnd = end || '';
-        tone.value = 'accent';
-        create.show();
+      const form = $in(root, '#cl-form');
+      form.people = [...new Set([...PEOPLE, ...crew])].map(n => ({ value: mail(n), label: n, sub: mail(n) }));
+      let editing = null;
+      const openForm = ev => {
+        editing = ev.id || null;
+        create.heading = editing ? 'Editar evento' : 'Nuevo evento';
+        create.icon = editing ? 'pencil' : 'calendar-plus';
+        $in(root, '#cl-save').label = editing ? 'Guardar cambios' : 'Enviar invitación';
+        form.value = { ...ev };
+        create.open = true;
       };
+      const openCreate = (start, end) => openForm({ start, end, organizer: 'Ana Torres', attendees: ['Ana Torres'] });
       $in(root, '#cl-new').addEventListener('click', () => openCreate(''));
       cal.addEventListener('samiDateClick', ev => openCreate(ev.detail));
       // Arrastrar en la rejilla horaria (como en Teams) propone fecha, hora y fin
-      cal.addEventListener('samiRangeSelect', ev => openCreate(ev.detail.start.slice(0, 10), ev.detail.start.slice(11, 16), ev.detail.end));
-      $in(root, '#cl-cancel').addEventListener('click', () => create.close());
-      $in(root, '#cl-save').addEventListener('click', () => {
-        const title = $in(root, '#cl-title');
-        const date = $in(root, '#cl-date');
-        title.error = title.value.trim() ? undefined : 'Escribe un título';
-        date.error = date.value ? undefined : 'Elige una fecha';
-        if (title.error || date.error) return;
-        const time = $in(root, '#cl-time').value;
-        const start = time ? `${date.value}T${time}` : date.value;
-        const end = time && pendingEnd && pendingEnd.slice(0, 10) === date.value ? pendingEnd : undefined;
-        const guests = $in(root, '#cl-guests').value || [];
-        events = events.concat({ id: `c${Date.now()}`, title: title.value.trim(), start, end, tone: tone.value || 'accent', organizer: 'Ana Torres', attendees: guests.length ? ['Ana Torres', ...guests] : undefined });
-        cal.month = date.value;
+      cal.addEventListener('samiRangeSelect', ev => openCreate(ev.detail.start, ev.detail.end));
+      $in(root, '#cl-edit').addEventListener('click', () => {
+        det.close();
+        openForm(events.find(e => e.id === (current.seriesId || current.id)) || current);
+      });
+      $in(root, '#cl-cancel').addEventListener('click', () => (create.open = false));
+      $in(root, '#cl-save').addEventListener('click', () => form.submit());
+      form.addEventListener('samiSubmit', ev => {
+        const e = ev.detail;
+        if (e.online && !e.joinUrl) e.joinUrl = `https://example.com/reunion/${e.id}`;
+        events = editing ? events.map(x => (x.id === editing ? e : x)) : events.concat(e);
+        cal.month = e.start.slice(0, 10);
         cal.events = events;
-        create.close();
-        ok('Evento creado', title.value.trim());
-        title.value = '';
+        create.open = false;
+        ok(editing ? 'Cambios guardados' : 'Invitación enviada', e.title);
+      });
+    },
+  };
+}
+
+/* ======================================================= SEDES Y REPARTO */
+
+const SEDES = [
+  { id: 'hq', lat: -12.0931, lng: -77.0465, label: 'Sede central', description: 'San Isidro · 120 personas', tone: 'accent', text: 'HQ', addr: 'Av. Rivera Navarrete 501, San Isidro', staff: 120 },
+  { id: 'callao', lat: -12.0566, lng: -77.1181, label: 'Almacén Callao', description: 'Stock sincronizado cada 5 minutos', tone: 'info', addr: 'Av. Argentina 3250, Callao', staff: 38 },
+  { id: 'barranco', lat: -12.1467, lng: -77.0213, label: 'Oficina Barranco', description: 'Soporte y éxito de clientes', tone: 'success', addr: 'Av. Grau 320, Barranco', staff: 24 },
+  { id: 'ate', lat: -12.0717, lng: -76.952, label: 'Centro Ate', description: 'Capacidad al 92 %', tone: 'warning', addr: 'Av. Nicolás Ayllón 4770, Ate', staff: 56, full: true },
+];
+
+function sedes() {
+  const sedeItems = list =>
+    list.map(s => ({ id: s.id, label: s.label, description: s.addr, meta: `${s.staff} pers.`, icon: 'map-pin', badge: s.full ? 'Casi llena' : undefined, badgeTone: s.full ? 'warning' : undefined }));
+  const via = [[-12.0566, -77.0337], [-12.0655, -77.0333], [-12.076, -77.0322], [-12.0858, -77.031], [-12.0951, -77.0296], [-12.1046, -77.0281], [-12.1132, -77.0268]];
+  const tail = [[-12.1132, -77.0268], [-12.1226, -77.0252], [-12.133, -77.0236], [-12.144, -77.0214]];
+  const stops = [
+    { title: 'Almacén Centro', description: 'Salida · 46 paquetes', time: '8:00', icon: 'package', tone: 'neutral' },
+    { title: 'Rumbo Logística', description: 'Entregado · firma de Lucía Paredes', time: '8:25', icon: 'check', tone: 'success' },
+    { title: 'Clínica Austral', description: 'Entregado · 2 cajas', time: '8:50', icon: 'check', tone: 'success' },
+    { title: 'Brisa Hoteles', description: 'En camino · llegada prevista', time: '9:15', icon: 'clock', tone: 'accent' },
+  ];
+  return {
+    html:
+      header(
+        'Sedes y reparto',
+        'Dónde trabajamos, por dónde pasa el reparto de hoy y qué zonas cubrimos.',
+        `<sami-button variant="primary" icon="map-pin" id="sd-add" label="Nueva sede"></sami-button>`,
+      ) +
+      stats([
+        { label: 'Sedes', value: String(SEDES.length), hint: 'Lima y Callao', period: 'activas' },
+        { label: 'Entregas hoy', value: '46', delta: 8.2, trend: [31, 35, 38, 36, 42, 46] },
+        { label: 'A tiempo', value: '92 %', delta: 1.4, suffix: ' pts', trend: [88, 90, 89, 91, 90, 92] },
+        { label: 'Kilómetros hoy', value: '184 km', delta: -3.1, invert: true, trend: [201, 196, 190, 192, 188, 184] },
+      ]) +
+      grid(
+        panel(
+          'Mapa de sedes',
+          'Elige una sede en la lista para centrarla en el mapa.',
+          `<sami-map id="sd-map" label="Mapa de sedes" height="420px" fit-markers locate></sami-map>`,
+          8,
+          `<sami-segmented id="sd-style" size="sm" label="Estilo del mapa"></sami-segmented>`,
+        ),
+        panel('Sedes', `${SEDES.length} ubicaciones`, `<sami-list-group id="sd-list" mode="action" label="Sedes" flush></sami-list-group>`, 4),
+        panel(
+          'Ruta de hoy',
+          'Reparto 07 · trazado aproximado; el último tramo es el previsto.',
+          `<sami-map id="sd-route" label="Ruta de reparto de hoy" height="380px" fit-markers map-style="muted"></sami-map><div class="demo-subtitle">Paradas</div><sami-timeline id="sd-stops" compact></sami-timeline>`,
+          6,
+        ),
+        panel(
+          'Zonas de cobertura',
+          'Pulsa una zona para ver su superficie.',
+          `<sami-map id="sd-zones" label="Zonas de cobertura" height="380px" fit-markers map-style="gray"></sami-map>
+          <ul class="demo-legend" aria-label="Leyenda">
+            <li><span class="demo-legend__sw demo-legend__sw--success"></span>Entrega el mismo día</li>
+            <li><span class="demo-legend__sw demo-legend__sw--warning"></span>Entrega en 24 h</li>
+            <li><span class="demo-legend__sw demo-legend__sw--accent demo-legend__sw--ring"></span>Radio de 2,5 km de la tienda</li>
+          </ul>`,
+          6,
+        ),
+      ) +
+      drawer(
+        'sd-new',
+        'Nueva sede',
+        `<div class="demo-form demo-form--one">
+          <sami-text-field id="sd-name" label="Nombre" required placeholder="Por ejemplo: Oficina Miraflores"></sami-text-field>
+          <sami-text-field id="sd-addr" label="Dirección" placeholder="Calle, número y distrito"></sami-text-field>
+          <div>
+            <span class="demo-label" id="sd-pick-label">Ubicación</span>
+            <sami-map id="sd-pick" label="Elige la ubicación de la sede" height="260px" center="-12.1211,-77.0297" zoom="13" pin-mode map-style="muted"></sami-map>
+            <p class="demo-muted sami-small" id="sd-pick-help" style="margin: 6px 0 0">Pulsa en el mapa para poner el pin; arrástralo para ajustarlo.</p>
+          </div>
+          <div class="demo-form-row">
+            <sami-text-field id="sd-lat" label="Latitud" readonly placeholder="—"></sami-text-field>
+            <sami-text-field id="sd-lng" label="Longitud" readonly placeholder="—"></sami-text-field>
+          </div>
+        </div>`,
+        `<sami-button slot="footer" variant="secondary" id="sd-cancel" label="Cancelar"></sami-button><sami-button slot="footer" variant="primary" id="sd-save" label="Guardar sede"></sami-button>`,
+      ),
+    init(root) {
+      const map = $in(root, '#sd-map');
+      const list = $in(root, '#sd-list');
+      const refresh = () => {
+        map.markers = SEDES.map(({ id, lat, lng, label, description, tone, text }) => ({ id, lat, lng, label, description, tone, text }));
+        list.items = sedeItems(SEDES);
+      };
+      refresh();
+      const style = $in(root, '#sd-style');
+      style.options = [
+        { value: 'standard', label: 'Estándar' },
+        { value: 'gray', label: 'Gris' },
+        { value: 'muted', label: 'Suave' },
+      ];
+      style.value = 'standard';
+      style.addEventListener('samiChange', ev => (map.mapStyle = ev.detail));
+      list.addEventListener('samiSelect', ev => {
+        const s = SEDES.find(x => x.id === ev.detail.id);
+        if (!s) return;
+        list.value = s.id;
+        map.flyTo(s.lat, s.lng, 15);
+        map.selected = s.id;
+      });
+      map.addEventListener('samiMarkerClick', ev => (list.value = ev.detail.id));
+
+      const route = $in(root, '#sd-route');
+      route.shapes = [
+        { id: 'r1', type: 'line', points: via, label: 'Recorrido hecho', description: 'Almacén Centro → Clínica Austral', tone: 'accent' },
+        { id: 'r2', type: 'line', points: tail, label: 'Tramo previsto', description: 'Clínica Austral → Brisa Hoteles', tone: 'accent', dashed: true },
+      ];
+      route.markers = [
+        { id: 'p1', lat: -12.0566, lng: -77.0337, label: 'Almacén Centro', description: 'Salida 8:00', text: '1', tone: 'neutral' },
+        { id: 'p2', lat: -12.0858, lng: -77.031, label: 'Rumbo Logística', description: 'Entregado 8:25', text: '2', tone: 'success' },
+        { id: 'p3', lat: -12.1132, lng: -77.0268, label: 'Clínica Austral', description: 'Entregado 8:50', text: '3', tone: 'success' },
+        { id: 'p4', lat: -12.144, lng: -77.0214, label: 'Brisa Hoteles', description: 'Llegada prevista 9:15', text: '4' },
+      ];
+      $in(root, '#sd-stops').items = stops;
+
+      const zones = $in(root, '#sd-zones');
+      zones.shapes = [
+        { id: 'z1', type: 'polygon', label: 'Mismo día', description: 'San Isidro y Miraflores', tone: 'success', points: [[-12.085, -77.056], [-12.087, -77.018], [-12.13, -77.015], [-12.133, -77.042], [-12.11, -77.06]] },
+        { id: 'z2', type: 'polygon', label: 'En 24 h', description: 'Surco y San Borja', tone: 'warning', dashed: true, points: [[-12.087, -77.018], [-12.082, -76.98], [-12.135, -76.975], [-12.13, -77.015]] },
+        { id: 'z3', type: 'circle', center: [-12.1211, -77.0297], radius: 2500, label: 'Tienda Miraflores', description: 'Recojo y devoluciones', tone: 'accent' },
+      ];
+      zones.markers = [{ id: 'tienda', lat: -12.1211, lng: -77.0297, label: 'Tienda Miraflores', description: 'Av. Larco 450', tone: 'accent' }];
+
+      // Nueva sede: nombre, dirección y un pin en el mapa
+      const dlg = $in(root, '#sd-new');
+      const pick = $in(root, '#sd-pick');
+      const name = $in(root, '#sd-name');
+      let pin = null;
+      const showPin = m => {
+        pin = m;
+        $in(root, '#sd-lat').value = m ? m.lat.toFixed(5) : '';
+        $in(root, '#sd-lng').value = m ? m.lng.toFixed(5) : '';
+      };
+      pick.addEventListener('samiMapClick', ev => {
+        const m = { id: 'nueva', lat: ev.detail.lat, lng: ev.detail.lng, label: 'Nueva sede', draggable: true, tone: 'danger' };
+        pick.markers = [m];
+        showPin(m);
+      });
+      pick.addEventListener('samiMarkerMove', ev => showPin(ev.detail));
+      $in(root, '#sd-add').addEventListener('click', () => {
+        name.value = '';
+        name.error = undefined;
+        $in(root, '#sd-addr').value = '';
+        pick.markers = [];
+        showPin(null);
+        dlg.show();
+      });
+      $in(root, '#sd-cancel').addEventListener('click', () => dlg.close());
+      $in(root, '#sd-save').addEventListener('click', () => {
+        name.error = name.value.trim() ? undefined : 'Escribe un nombre';
+        if (name.error) return;
+        if (!pin) {
+          fail('Falta la ubicación', 'Pulsa en el mapa para poner el pin de la sede');
+          return;
+        }
+        const id = `s${Date.now()}`;
+        SEDES.push({ id, lat: pin.lat, lng: pin.lng, label: name.value.trim(), description: 'Nueva sede', tone: 'accent', addr: $in(root, '#sd-addr').value.trim() || 'Sin dirección', staff: 0 });
+        refresh();
+        dlg.close();
+        map.fitToMarkers();
+        ok('Sede creada', name.value.trim());
+      });
+    },
+  };
+}
+
+/* ================================================== BASE DE CONOCIMIENTO */
+
+const ARTICLES = {
+  conectar: {
+    title: 'Conectar tu fuente de facturación',
+    cat: 'Primeros pasos',
+    updated: ago(30),
+    author: 'Valeria Soto',
+    tags: ['Integraciones', 'Facturación'],
+    html: `<h2 id="kb-a1">Antes de empezar</h2><p>Necesitas permiso de administrador en tu sistema de facturación y en SAMI. La primera sincronización trae los últimos 24 meses.</p>
+<h2 id="kb-a2">Pasos</h2><ol><li>Ve a <strong>Ajustes › Integraciones</strong>.</li><li>Elige tu proveedor y pulsa <strong>Conectar</strong>.</li><li>Autoriza el acceso de solo lectura.</li></ol><p>Atajo: pulsa <sami-kbd shortcut="Ctrl+K"></sami-kbd> y escribe «integraciones».</p>
+<h2 id="kb-a3">Qué se importa</h2><p>Clientes, suscripciones, facturas y pagos. No se importan datos de tarjetas.</p>
+<h2 id="kb-a4">Si algo falla</h2><p>Revisa que la clave no haya caducado y vuelve a conectar. Si el error sigue, abre un ticket con la hora del intento.</p>`,
+  },
+  invitar: {
+    title: 'Invitar a tu equipo',
+    cat: 'Primeros pasos',
+    updated: ago(72),
+    author: 'Mateo Quispe',
+    tags: ['Equipo'],
+    html: `<h2 id="kb-b1">Roles</h2><p><strong>Administrador</strong> gestiona todo; <strong>Editor</strong> crea informes; <strong>Lector</strong> solo consulta.</p>
+<h2 id="kb-b2">Enviar la invitación</h2><p>En <strong>Equipo y accesos</strong> pulsa <strong>Invitar</strong>, escribe el correo y elige el rol. El enlace dura 7 días.</p>
+<h2 id="kb-b3">Quitar el acceso</h2><p>Desde la misma pantalla, abre el menú de la persona y elige <strong>Quitar acceso</strong>. Sus informes pasan a tu nombre.</p>`,
+  },
+  programar: {
+    title: 'Programar el envío de un informe',
+    cat: 'Informes',
+    updated: ago(6),
+    author: 'Ana Torres',
+    tags: ['Informes', 'Correo'],
+    html: `<h2 id="kb-c1">Elegir la frecuencia</h2><p>Abre el informe y pulsa <strong>Programar</strong>. Puedes enviarlo cada día, cada semana o cada mes.</p>
+<h2 id="kb-c2">Destinatarios</h2><p>Añade correos de tu equipo o de fuera. Quien no tenga cuenta recibe un PDF.</p>
+<h2 id="kb-c3">Formato</h2><p>PDF para leer, CSV para seguir trabajando en una hoja de cálculo.</p>`,
+  },
+  exportar: {
+    title: 'Exportar datos a CSV',
+    cat: 'Informes',
+    updated: ago(200),
+    author: 'Diego Ramos',
+    tags: ['Exportar'],
+    html: `<h2 id="kb-d1">Desde una tabla</h2><p>Pulsa <strong>Exportar</strong> encima de la tabla; se descarga lo que ves con los filtros aplicados.</p>
+<h2 id="kb-d2">Desde un gráfico</h2><p>Cambia el gráfico a vista de tabla y exporta desde ahí.</p>`,
+  },
+  dospasos: {
+    title: 'Activar la verificación en dos pasos',
+    cat: 'Seguridad',
+    updated: ago(12),
+    author: 'Camila Rojas',
+    tags: ['Seguridad', 'Cuenta'],
+    html: `<h2 id="kb-e1">Por qué activarla</h2><p>Aunque alguien conozca tu contraseña, no podrá entrar sin el código de tu teléfono.</p>
+<h2 id="kb-e2">Cómo activarla</h2><p>Ve a <a href="#/seguridad">Seguridad</a>, escanea el código con tu app de autenticación y escribe los 6 dígitos.</p>
+<h2 id="kb-e3">Si cambias de teléfono</h2><p>Usa uno de tus códigos de respaldo para entrar y vuelve a activarla en el teléfono nuevo.</p>`,
+  },
+};
+
+function conocimiento(param) {
+  const cats = Array.from(new Set(Object.values(ARTICLES).map(a => a.cat)));
+  const tree = cats.map(c => ({
+    id: `cat-${c}`,
+    label: c,
+    icon: 'folder',
+    children: Object.keys(ARTICLES)
+      .filter(k => ARTICLES[k].cat === c)
+      .map(k => ({ id: k, label: ARTICLES[k].title, icon: 'file-text' })),
+  }));
+  return {
+    html:
+      header(
+        'Base de conocimiento',
+        'Guías para clientes y para el equipo de soporte. Edítalas sin salir de la página.',
+        `<sami-button icon="plus" id="kb-new" label="Nuevo artículo"></sami-button>`,
+      ) +
+      `<div class="demo-split">
+        <article class="sami-panel">
+          <sami-tree id="kb-tree" label="Artículos" filterable filter-placeholder="Filtrar artículos" guides></sami-tree>
+        </article>
+        <article class="sami-panel" id="kb-article">
+          <header class="demo-kb__head">
+            <div>
+              <p class="sami-eyebrow" id="kb-cat"></p>
+              <h2 class="demo-kb__title" id="kb-title" tabindex="-1"></h2>
+              <p class="demo-muted sami-small" id="kb-meta"></p>
+              <div class="demo-row" id="kb-tags"></div>
+            </div>
+            <div class="demo-row">
+              <sami-copy-button id="kb-link" size="sm" label="Copiar enlace" copied-label="Enlace copiado"></sami-copy-button>
+              <sami-toggle-button id="kb-edit" size="sm" icon="pencil" label="Editar" label-pressed="Editando"></sami-toggle-button>
+            </div>
+          </header>
+          <div class="demo-kb">
+            <div>
+              <div class="demo-prose" id="kb-body"></div>
+              <div id="kb-editor-wrap" hidden>
+                <sami-rich-text id="kb-editor" label="Contenido del artículo" hide-label rows="14" word-count></sami-rich-text>
+                <div class="demo-row demo-row--end">
+                  <sami-button variant="secondary" id="kb-discard" label="Descartar"></sami-button>
+                  <sami-button variant="primary" id="kb-publish" icon="check" label="Publicar cambios"></sami-button>
+                </div>
+              </div>
+            </div>
+            <aside class="demo-kb__toc">
+              <sami-scrollspy id="kb-toc" target="#kb-body" headings="h2[id]" label="En este artículo"></sami-scrollspy>
+            </aside>
+          </div>
+          <footer class="demo-kb__foot">
+            <sami-rating id="kb-rate" label="¿Te resultó útil este artículo?" clearable labels='["No me sirvió","Poco útil","Útil","Muy útil","Me resolvió todo"]'></sami-rating>
+            <sami-collapse label="Historial de cambios" label-open="Ocultar historial">
+              <sami-timeline id="kb-history" compact></sami-timeline>
+            </sami-collapse>
+          </footer>
+        </article>
+      </div>`,
+    init(root) {
+      const treeEl = $in(root, '#kb-tree');
+      treeEl.items = tree;
+      treeEl.expanded = tree.map(t => t.id);
+      const body = $in(root, '#kb-body');
+      const editor = $in(root, '#kb-editor');
+      const edit = $in(root, '#kb-edit');
+      let current = 'conectar';
+      const setEditing = on => {
+        edit.pressed = on;
+        $in(root, '#kb-editor-wrap').hidden = !on;
+        body.hidden = on;
+        $in(root, '.demo-kb__toc').hidden = on;
+        if (on) editor.value = ARTICLES[current].html;
+      };
+      const load = (id, focus) => {
+        const a = ARTICLES[id];
+        if (!a) return;
+        current = id;
+        setEditing(false);
+        treeEl.selected = id;
+        $in(root, '#kb-cat').textContent = a.cat;
+        $in(root, '#kb-title').textContent = a.title;
+        $in(root, '#kb-meta').textContent = `Actualizado el ${dateLong(a.updated)} por ${a.author}`;
+        $in(root, '#kb-tags').innerHTML = a.tags.map(tg => `<sami-badge tone="neutral">${esc(tg)}</sami-badge>`).join('');
+        body.innerHTML = a.html;
+        $in(root, '#kb-link').text = `${location.origin}${location.pathname}#/conocimiento/${id}`;
+        $in(root, '#kb-rate').value = 0;
+        $in(root, '#kb-history').items = [
+          { title: 'Revisado por soporte', user: a.author, time: a.updated },
+          { title: 'Añadida la sección de errores', user: 'Lucía Paredes', time: ago(400) },
+          { title: 'Artículo creado', user: 'Ana Torres', time: ago(900) },
+        ];
+        const toc = $in(root, '#kb-toc');
+        toc.headings = 'h2[id]';
+        toc.target = '#kb-body';
+        if (focus) $in(root, '#kb-title').focus();
+      };
+      load(ARTICLES[param] ? param : 'conectar');
+      treeEl.addEventListener('samiSelect', ev => {
+        if (ARTICLES[ev.detail.id]) load(ev.detail.id, true);
+      });
+      edit.addEventListener('samiChange', ev => setEditing(ev.detail));
+      $in(root, '#kb-discard').addEventListener('click', () => setEditing(false));
+      $in(root, '#kb-publish').addEventListener('click', () => {
+        ARTICLES[current].html = editor.value;
+        ARTICLES[current].updated = new Date().toISOString();
+        ARTICLES[current].author = 'Ana Torres';
+        load(current);
+        ok('Cambios publicados', ARTICLES[current].title);
+      });
+      $in(root, '#kb-rate').addEventListener('samiChange', ev => {
+        if (ev.detail) ok('Gracias por tu opinión', ev.detail >= 4 ? 'Nos alegra que te haya servido.' : 'Lo revisaremos para mejorarlo.');
+      });
+      $in(root, '#kb-new').addEventListener('click', () => {
+        const id = `nuevo${Date.now()}`;
+        ARTICLES[id] = { title: 'Artículo sin título', cat: 'Primeros pasos', updated: new Date().toISOString(), author: 'Ana Torres', tags: ['Borrador'], html: '<h2 id="kb-n1">Introducción</h2><p>Escribe aquí el contenido.</p>' };
+        tree[0].children.push({ id, label: ARTICLES[id].title, icon: 'file-text' });
+        treeEl.items = tree.slice();
+        load(id);
+        setEditing(true);
+      });
+    },
+  };
+}
+
+/* ================================================== BIBLIOTECA DE MEDIOS */
+
+function medios() {
+  const IMGS = [
+    ['oficina', 'Oficinas', 'Sede central, piso 4'],
+    ['equipo', 'Equipo', 'Equipo de producto'],
+    ['evento', 'Eventos', 'Encuentro anual de clientes'],
+    ['producto', 'Producto', 'Informes programados'],
+    ['almacen', 'Oficinas', 'Almacén Callao'],
+    ['tienda', 'Eventos', 'Feria de emprendedores'],
+  ];
+  const all = Array.from({ length: 24 }, (_, i) => {
+    const [file, cat, cap] = IMGS[i % IMGS.length];
+    return { src: `demo/img/${file}.svg`, alt: `${cap} (${Math.floor(i / IMGS.length) + 1})`, caption: `${cap} · ${2026 - Math.floor(i / 6)}`, cat };
+  });
+  const brand = [
+    { value: '#2563eb', label: 'Azul SAMI' },
+    { value: '#0f766e', label: 'Verde petróleo' },
+    { value: '#b45309', label: 'Ámbar' },
+    { value: '#be123c', label: 'Carmesí' },
+    { value: '#1f2937', label: 'Grafito' },
+  ];
+  return {
+    html:
+      header(
+        'Biblioteca de medios',
+        'Imágenes y colores de marca para informes, presentaciones y correos.',
+        `<sami-button-group label="Descargar todo"><sami-button icon="download" id="md-zip" label="ZIP"></sami-button><sami-button id="md-pdf" label="PDF"></sami-button></sami-button-group><sami-button variant="primary" icon="upload" id="md-up" label="Subir imágenes"></sami-button>`,
+      ) +
+      `<sami-carousel label="Campañas destacadas" per-view="3" per-view-mobile="1" peek="48" show-dots>${IMGS.slice(0, 5)
+        .map(([f, , cap]) => `<figure class="demo-slide"><img src="demo/img/${f}.svg" alt="" /><figcaption><strong>${esc(cap)}</strong><span>Campaña de diciembre</span></figcaption></figure>`)
+        .join('')}</sami-carousel>` +
+      `<div class="demo-toolbar">
+        <div class="demo-row">
+          <sami-text-field id="md-q" label="Buscar imágenes" hide-label icon="search" placeholder="Buscar por nombre" size="sm"></sami-text-field>
+          <sami-segmented id="md-cat" size="sm" label="Categoría"></sami-segmented>
+        </div>
+        <sami-toggle-button id="md-captions" size="sm" icon="eye" icon-pressed="eye-off" label="Mostrar pies de foto" label-pressed="Ocultar pies de foto" pressed></sami-toggle-button>
+      </div>` +
+      `<article class="sami-panel"><div id="md-loading" hidden><div class="demo-skel">${'<sami-skeleton height="120px" radius="12px"></sami-skeleton>'.repeat(4)}</div></div>
+        <div id="md-lb-wrap"><sami-lightbox id="md-lb" label="Imágenes de la biblioteca" columns="4" ratio="landscape" captions></sami-lightbox></div>
+        <div id="md-empty" hidden><sami-empty-state icon="image" heading="No hay imágenes" description="Prueba con otra búsqueda o categoría."></sami-empty-state></div>
+        <div class="demo-row demo-row--end" id="md-pages-wrap"><sami-pagination id="md-pages" page-size="8" show-range></sami-pagination></div>
+      </article>` +
+      grid(
+        panel(
+          'Colores de marca',
+          'Elige un color para ver su contraste; copia el código para usarlo.',
+          `<sami-color-picker id="md-color" label="Color de marca" show-input show-contrast></sami-color-picker>
+          <ul class="demo-swatches" id="md-swatches"></ul>`,
+          6,
+        ),
+        panel('Subir imágenes', 'PNG, JPG o SVG de hasta 5 MB.', `<sami-file-upload id="md-file" label="Imágenes" hide-label accept="image/*" multiple max-size-mb="5"></sami-file-upload>`, 6),
+      ),
+    init(root) {
+      const lb = $in(root, '#md-lb');
+      const pages = $in(root, '#md-pages');
+      const seg = $in(root, '#md-cat');
+      const cats = ['Todas', ...Array.from(new Set(IMGS.map(i => i[1])))];
+      seg.options = cats.map(c => ({ value: c, label: c }));
+      seg.value = 'Todas';
+      let page = 1;
+      let timer;
+      const filtered = () => {
+        const q = ($in(root, '#md-q').value || '').toLowerCase().trim();
+        return all.filter(i => (seg.value === 'Todas' || i.cat === seg.value) && (!q || i.caption.toLowerCase().indexOf(q) >= 0));
+      };
+      // Simula la carga desde el servidor: esqueleto y luego la página de imágenes
+      const render = () => {
+        const list = filtered();
+        $in(root, '#md-loading').hidden = false;
+        $in(root, '#md-lb-wrap').hidden = true;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          $in(root, '#md-loading').hidden = true;
+          const pageCount = Math.max(1, Math.ceil(list.length / 8));
+          if (page > pageCount) page = pageCount;
+          lb.images = list.slice((page - 1) * 8, page * 8);
+          $in(root, '#md-lb-wrap').hidden = !list.length;
+          $in(root, '#md-empty').hidden = !!list.length;
+          pages.total = list.length;
+          pages.page = page;
+          $in(root, '#md-pages-wrap').hidden = list.length <= 8;
+        }, 350);
+      };
+      render();
+      seg.addEventListener('samiChange', () => ((page = 1), render()));
+      $in(root, '#md-q').addEventListener('samiInput', () => ((page = 1), render()));
+      pages.addEventListener('samiPageChange', ev => ((page = ev.detail), render()));
+      $in(root, '#md-captions').addEventListener('samiChange', ev => (lb.captions = ev.detail));
+
+      const color = $in(root, '#md-color');
+      color.swatches = brand;
+      color.value = brand[0].value;
+      $in(root, '#md-swatches').innerHTML = brand
+        .map(
+          b => `<li><span class="demo-swatch" style="background:${b.value}"></span><span><strong>${esc(b.label)}</strong><code>${b.value}</code></span>
+            <sami-copy-button size="sm" variant="ghost" icon-only text="${b.value}" label="Copiar ${esc(b.label)}"></sami-copy-button></li>`,
+        )
+        .join('');
+      color.addEventListener('samiChange', ev => info('Color elegido', ev.detail));
+      $in(root, '#md-up').addEventListener('click', () => $in(root, '#md-file').scrollIntoView({ behavior: 'smooth', block: 'center' }));
+      $in(root, '#md-file').addEventListener('samiChange', ev => ev.detail.length && ok(`${ev.detail.length} imagen${ev.detail.length === 1 ? '' : 'es'} lista${ev.detail.length === 1 ? '' : 's'} para subir`));
+      $in(root, '#md-zip').addEventListener('click', () => info('Preparando el ZIP', 'Te avisaremos cuando esté listo'));
+      $in(root, '#md-pdf').addEventListener('click', () => info('Preparando el PDF', 'Te avisaremos cuando esté listo'));
+    },
+  };
+}
+
+/* ============================================================ SEGURIDAD */
+
+function seguridad() {
+  const sessions = [
+    { id: 's1', label: 'Chrome en Windows', description: 'Lima, Perú · esta sesión', meta: 'Ahora', icon: 'layout-dashboard', current: true },
+    { id: 's2', label: 'Safari en iPhone', description: 'Lima, Perú', meta: 'Hace 2 h', icon: 'phone' },
+    { id: 's3', label: 'Firefox en macOS', description: 'Arequipa, Perú', meta: 'Hace 3 días', icon: 'layout-dashboard' },
+    { id: 's4', label: 'App de escritorio', description: 'Cusco, Perú', meta: 'Hace 2 semanas', icon: 'package' },
+  ];
+  const row = s => `<li class="demo-session" data-id="${s.id}">
+      <span class="demo-session__icon"><sami-icon name="${s.icon}" size="18"></sami-icon></span>
+      <span class="demo-session__text"><strong>${esc(s.label)}</strong><span>${esc(s.description)} · ${esc(s.meta)}</span></span>
+      ${s.current ? '<sami-badge tone="success" dot>Esta sesión</sami-badge>' : `<sami-tooltip text="Cerrar esta sesión" placement="left"><sami-close-button size="sm" label="Cerrar la sesión de ${esc(s.label)}" data-close="${s.id}"></sami-close-button></sami-tooltip>`}
+    </li>`;
+  return {
+    html:
+      header('Seguridad', 'Tu contraseña, la verificación en dos pasos y los dispositivos con la sesión abierta.') +
+      grid(
+        panel(
+          'Cambiar la contraseña',
+          'Usa una frase larga que no uses en otros sitios.',
+          `<form class="demo-form demo-form--one" id="se-pass" novalidate>
+            <sami-password-field id="se-old" label="Contraseña actual" autocomplete="current-password" required></sami-password-field>
+            <sami-password-field id="se-new" label="Contraseña nueva" show-strength min-length="10" required></sami-password-field>
+            <sami-password-field id="se-rep" label="Repite la contraseña nueva" show-strength="false" rules="[]" required></sami-password-field>
+            <div class="demo-row"><sami-button type="submit" variant="primary" label="Guardar contraseña"></sami-button></div>
+          </form>`,
+          6,
+        ),
+        panel(
+          'Verificación en dos pasos',
+          'Pide un código de tu teléfono además de la contraseña.',
+          `<div class="demo-2fa">
+            <div class="demo-qr" role="img" aria-label="Código QR para tu app de autenticación"></div>
+            <div class="demo-form demo-form--one">
+              <ol class="demo-steps">
+                <li>Escanea el código con tu app de autenticación.</li>
+                <li>¿No puedes escanearlo? Escribe esta clave: <code id="se-key">K7QF 2M4X PL9D 3RTA</code> <sami-copy-button size="sm" variant="ghost" icon-only target="#se-key" label="Copiar la clave"></sami-copy-button></li>
+                <li>Escribe el código de 6 dígitos que muestra la app.</li>
+              </ol>
+              <sami-otp-input id="se-otp" label="Código de verificación" length="6" hint="Prueba con 123456"></sami-otp-input>
+            </div>
+          </div>
+          <div class="demo-row" style="margin-top: var(--sami-space-4)"><sami-badge id="se-2fa-state" tone="warning" dot>Desactivada</sami-badge></div>`,
+          6,
+        ),
+        panel(
+          'Sesiones abiertas',
+          'Si no reconoces un dispositivo, cierra su sesión y cambia la contraseña.',
+          `<ul class="demo-sessions" id="se-sessions">${sessions.map(row).join('')}</ul>
+          <div class="demo-row demo-row--end"><sami-button variant="danger-ghost" icon="log-out" id="se-all" label="Cerrar las demás sesiones"></sami-button></div>`,
+          8,
+        ),
+        panel(
+          'Avisos',
+          'Te escribimos cuando pasa algo importante en tu cuenta.',
+          `<div class="demo-form demo-form--one">
+            <sami-switch label="Inicio de sesión desde un dispositivo nuevo" checked></sami-switch>
+            <sami-switch label="Cambio de contraseña" checked></sami-switch>
+            <sami-switch label="Exportación de datos" hint="Útil para detectar fugas de información"></sami-switch>
+          </div>`,
+          4,
+        ),
+      ),
+    init(root) {
+      const form = $in(root, '#se-pass');
+      form.addEventListener('submit', ev => {
+        ev.preventDefault();
+        const old = $in(root, '#se-old');
+        const nw = $in(root, '#se-new');
+        const rep = $in(root, '#se-rep');
+        old.error = old.value ? undefined : 'Escribe tu contraseña actual';
+        nw.error = (nw.value || '').length >= 10 ? undefined : 'Usa al menos 10 caracteres';
+        rep.error = rep.value && rep.value === nw.value ? undefined : 'Las contraseñas no coinciden';
+        if (old.error || nw.error || rep.error) return;
+        ok('Contraseña actualizada', 'Cerramos la sesión en los demás dispositivos');
+        [old, nw, rep].forEach(f => (f.value = ''));
+      });
+      const otp = $in(root, '#se-otp');
+      otp.addEventListener('samiComplete', ev => {
+        if (ev.detail === '123456') {
+          otp.error = undefined;
+          const st = $in(root, '#se-2fa-state');
+          st.tone = 'success';
+          st.textContent = 'Activada';
+          ok('Verificación en dos pasos activada');
+        } else {
+          otp.error = 'El código no es correcto. Revisa la hora de tu teléfono y vuelve a intentarlo.';
+        }
+      });
+      const list = $in(root, '#se-sessions');
+      list.addEventListener('click', ev => {
+        const btn = ev.target.closest('[data-close]');
+        if (!btn) return;
+        const li = btn.closest('li');
+        const label = li.querySelector('strong').textContent;
+        li.remove();
+        info('Sesión cerrada', label);
+      });
+      $in(root, '#se-all').addEventListener('click', () => {
+        list.querySelectorAll('[data-close]').forEach(b => b.closest('li').remove());
+        ok('Sesiones cerradas', 'Solo queda abierta esta sesión');
+      });
+    },
+  };
+}
+
+/* ================================================================ TAREAS */
+
+function tareas() {
+  const today = [
+    { id: 't1', label: 'Revisar la propuesta de Banco Horizonte', description: 'Pipeline · negociación', icon: 'briefcase', meta: '10:00' },
+    { id: 't2', label: 'Responder el ticket de Kuntur Energía', description: 'Urgente · exportación a PDF', icon: 'life-buoy', meta: '11:30' },
+    { id: 't3', label: 'Aprobar el descuento de Andes Software', description: 'Aprobaciones · 20 %', icon: 'check-circle', meta: '13:00' },
+  ];
+  const week = [
+    { id: 't4', label: 'Preparar la revisión trimestral', description: 'Comité de dirección', icon: 'bar-chart', meta: 'Jue' },
+    { id: 't5', label: 'Actualizar los objetivos de 2027', description: 'Con Valeria Soto', icon: 'target', meta: 'Vie' },
+    { id: 't6', label: 'Llamar a Clínica Austral', description: 'Renovación anual', icon: 'phone', meta: 'Vie' },
+  ];
+  return {
+    html:
+      header('Tareas', 'Arrastra para ordenar por prioridad o para moverlas entre listas. Con el teclado: Espacio para tomar, flechas para mover.') +
+      `<form class="sami-input-group demo-quick" id="tk-form" novalidate>
+        <sami-text-field id="tk-new" class="sami-input-group__grow" label="Nueva tarea" hide-label icon="plus" placeholder="Añade una tarea para hoy y pulsa Enter"></sami-text-field>
+        <sami-button type="submit" variant="primary" label="Añadir"></sami-button>
+      </form>` +
+      grid(
+        panel('Hoy', '', `<sami-sortable id="tk-today" group="tareas" label="Tareas de hoy" handle empty-text="Nada pendiente para hoy"></sami-sortable>`, 6, `<sami-badge id="tk-today-n" tone="accent">${today.length}</sami-badge>`),
+        panel('Esta semana', '', `<sami-sortable id="tk-week" group="tareas" label="Tareas de esta semana" handle empty-text="Arrastra aquí lo que puede esperar"></sami-sortable>`, 6, `<sami-badge id="tk-week-n" tone="neutral">${week.length}</sami-badge>`),
+      ),
+    init(root) {
+      const a = $in(root, '#tk-today');
+      const b = $in(root, '#tk-week');
+      a.items = today;
+      b.items = week;
+      const counts = () => {
+        $in(root, '#tk-today-n').textContent = String((a.items || []).length);
+        $in(root, '#tk-week-n').textContent = String((b.items || []).length);
+      };
+      [a, b].forEach(l =>
+        l.addEventListener('samiChange', ev => {
+          counts();
+          if (ev.detail.fromList) info('Tarea movida', ev.detail.item.label);
+        }),
+      );
+      $in(root, '#tk-form').addEventListener('submit', ev => {
+        ev.preventDefault();
+        const f = $in(root, '#tk-new');
+        const v = (f.value || '').trim();
+        if (!v) {
+          f.error = 'Escribe la tarea';
+          return;
+        }
+        f.error = undefined;
+        a.items = [{ id: `t${Date.now()}`, label: v, icon: 'check', meta: 'Hoy' }, ...(a.items || [])];
+        f.value = '';
+        counts();
+        ok('Tarea añadida', v);
       });
     },
   };
@@ -2230,6 +2838,11 @@ export const PAGES = {
   '#/mensajes': mensajes,
   '#/pipeline': pipeline,
   '#/calendario': calendario,
+  '#/tareas': tareas,
+  '#/medios': medios,
+  '#/sedes': sedes,
+  '#/conocimiento': conocimiento,
+  '#/seguridad': seguridad,
   '#/notificaciones': notificaciones,
   '#/privacidad': () => legal('privacidad'),
   '#/terminos': () => legal('terminos'),

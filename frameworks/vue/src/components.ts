@@ -262,6 +262,8 @@ export const SamiChipsInput = /*@__PURE__*/ defineContainer<JSX.SamiChipsInput>(
   'value',
   'placeholder',
   'type',
+  'options',
+  'hideLabel',
   'max',
   'samiChange'
 ]);
@@ -416,6 +418,16 @@ export const SamiEmptyState = /*@__PURE__*/ defineContainer<JSX.SamiEmptyState>(
   'heading',
   'description',
   'size'
+]);
+
+
+export const SamiEventForm = /*@__PURE__*/ defineContainer<JSX.SamiEventForm>('sami-event-form', undefined, [
+  'value',
+  'people',
+  'timeZones',
+  'step',
+  'defaultDuration',
+  'samiSubmit'
 ]);
 
 
@@ -578,6 +590,10 @@ export const SamiMap = /*@__PURE__*/ defineContainer<JSX.SamiMap>('sami-map', un
   'minZoom',
   'maxZoom',
   'markers',
+  'shapes',
+  'mapStyle',
+  'interactive',
+  'pinMode',
   'fitMarkers',
   'tileUrl',
   'attribution',
@@ -589,7 +605,10 @@ export const SamiMap = /*@__PURE__*/ defineContainer<JSX.SamiMap>('sami-map', un
   'darkTiles',
   'selected',
   'samiMarkerClick',
-  'samiMove'
+  'samiMove',
+  'samiMapClick',
+  'samiMarkerMove',
+  'samiShapeClick'
 ]);
 
 

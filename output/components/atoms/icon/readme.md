@@ -57,6 +57,7 @@ Icono de interfaz.
  - [sami-data-table](../../organims/data-table)
  - [sami-date-picker](../fields/date-picker)
  - [sami-empty-state](../../molecules/empty-state)
+ - [sami-event-form](../../organims/event-form)
  - [sami-file-upload](../../molecules/file-upload)
  - [sami-kanban](../../organims/kanban)
  - [sami-lightbox](../../organims/lightbox)
@@ -110,6 +111,7 @@ graph TD;
   sami-data-table --> sami-icon
   sami-date-picker --> sami-icon
   sami-empty-state --> sami-icon
+  sami-event-form --> sami-icon
   sami-file-upload --> sami-icon
   sami-kanban --> sami-icon
   sami-lightbox --> sami-icon
