@@ -10,6 +10,7 @@ import { SCREEN_PAGES, AUTH_KINDS } from './screens.js';
 import { SHOWCASE, SHOWCASE_PAGES } from './showcase.js';
 import { OPS_PAGES } from './apps-ops.js';
 import { AI_PAGES } from './apps-ai.js';
+import { COMPROBANTE_PAGES } from './comprobantes.js';
 
 /** Enlace del menú a la lista de una entidad. */
 const L = (id, label) => ({ label: label || ENTITIES[id].title, href: ENTITIES[id].list });
@@ -86,6 +87,12 @@ export const NAV = [
     heading: 'Facturación y pagos',
     items: [
       G('Facturación', 'file-text', [{ label: 'Resumen de facturas', href: '#/facturas' }, L('invoices'), { label: 'Nueva factura', href: '#/facturacion/nueva-factura' }, L('receipts'), L('refunds'), L('subscriptions'), { label: 'Resumen de suscripciones', href: '#/suscripciones' }]),
+      G('Boletas y facturas', 'receipt', [
+        { label: 'Comprobantes', href: '#/comprobantes' },
+        { label: 'Emitir boleta o factura', href: '#/comprobantes/emitir' },
+        { label: 'Boleta de venta', href: '#/comprobantes/B001-00012345' },
+        { label: 'Factura electrónica', href: '#/comprobantes/F001-00004821' },
+      ]),
       G('Pagos', 'wallet', [
         { label: 'Pasarela de pagos', href: '#/pagos' },
         { label: 'Formulario de pago', href: '#/pagos/checkout' },
@@ -244,6 +251,7 @@ export const SUITE_PAGES = {
   ...SHOWCASE_PAGES,
   ...OPS_PAGES,
   ...AI_PAGES,
+  ...COMPROBANTE_PAGES,
 };
 
 /** Rutas de detalle: no están en el menú, pero el router y el buscador las conocen. */

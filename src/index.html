@@ -22,51 +22,6 @@
   <script nomodule src="build/sami.js"></script>
 
   <style>
-    /* Cromo propio de la demo (marca, uso y cuenta); las páginas usan solo componentes y clases de SAMI */
-    .demo-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 2px 6px 0;
-      margin-bottom: var(--sami-space-5);
-      color: var(--sami-rail-ink);
-      text-decoration: none;
-    }
-    .demo-brand__mark { flex-shrink: 0; }
-    .demo-brand__name { font-weight: 650; font-size: var(--sami-text-md); letter-spacing: -0.01em; line-height: 1.2; }
-    .demo-brand__ws { display: block; font-size: var(--sami-text-xs); color: var(--sami-rail-muted); font-weight: 400; letter-spacing: 0; }
-
-    .demo-rail-spacer { flex: 1; min-height: var(--sami-space-6); }
-    .demo-usage {
-      padding: var(--sami-space-4);
-      border: 1px solid var(--sami-rail-line);
-      border-radius: var(--sami-radius-md);
-      background: rgb(255 255 255 / 0.03);
-      color: var(--sami-rail-ink);
-      --sami-accent: var(--sami-rail-accent);
-    }
-    .demo-usage p { margin: 0; }
-    .demo-usage__title { font-weight: 500; font-size: var(--sami-text-sm); }
-    .demo-usage__sub { margin-top: 2px !important; color: var(--sami-rail-muted); font-size: var(--sami-text-xs); }
-    .demo-usage sami-progress { margin-top: var(--sami-space-3); color: var(--sami-rail-ink); font-size: var(--sami-text-xs); }
-    .demo-usage a { display: inline-block; margin-top: var(--sami-space-3); color: var(--sami-rail-accent); font-size: var(--sami-text-sm); font-weight: 500; text-decoration: none; }
-    .demo-usage a:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-    /* Botón de la cuenta en la barra superior */
-    .demo-user-btn {
-      display: inline-flex; align-items: center; gap: 10px;
-      height: 40px; padding: 0 8px 0 4px; margin-left: 4px;
-      border: 0; border-radius: var(--sami-radius-md);
-      background: transparent; color: var(--sami-ink); font: inherit; cursor: pointer;
-      transition: background-color var(--sami-duration-1) ease-out;
-    }
-    .demo-user-btn:hover { background: var(--sami-surface-2); }
-    .demo-user-btn:focus-visible { outline: 2px solid var(--sami-focus); outline-offset: 2px; }
-    .demo-user-btn__text { display: flex; flex-direction: column; text-align: left; line-height: 1.25; }
-    .demo-user-btn__name { font-weight: 500; font-size: var(--sami-text-sm); }
-    .demo-user-btn__role { color: var(--sami-muted); font-size: var(--sami-text-xs); }
-    @media (max-width: 899.98px) { .demo-user-btn__text, .demo-user-btn > sami-icon { display: none; } }
-
     [data-view][hidden] { display: none !important; }
     /* hidden manda sobre el display de las utilidades de SAMI (sami-hstack, sami-grid…) */
     sami-app-shell [hidden], .sami-modal [hidden] { display: none !important; }
@@ -80,27 +35,21 @@
 
     <!-- ============================ RAIL ============================ -->
     <div slot="sidebar" style="display: contents">
-      <a class="demo-brand" href="#/panel/general" aria-label="SAMI Suite, inicio">
-        <svg class="demo-brand__mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <sami-brand class="sami-mb-5" name="SAMI Suite" description="Norte Labs · Plan Growth" href="#/panel/general" label="SAMI Suite, inicio">
+        <svg slot="logo" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
           <rect width="32" height="32" rx="9" fill="#2f6bea" />
           <rect x="8" y="8" width="7" height="7" rx="2" fill="#fff" />
           <rect x="17" y="8" width="7" height="7" rx="3.5" fill="#fff" opacity=".7" />
           <rect x="8" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".7" />
           <rect x="17" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".45" />
         </svg>
-        <span class="demo-brand__name">SAMI Suite <span class="demo-brand__ws">Norte Labs · Plan Growth</span></span>
-      </a>
+      </sami-brand>
 
       <sami-nav id="nav" filterable></sami-nav>
 
-      <div class="demo-rail-spacer"></div>
+      <div class="sami-flex-grow-1 sami-pt-6" aria-hidden="true"></div>
 
-      <div class="demo-usage">
-        <p class="demo-usage__title">Créditos de análisis</p>
-        <p class="demo-usage__sub">Se renuevan el 1 de enero</p>
-        <sami-progress value="6800" max="10000" tone="auto" label="Usados" value-text="6.800 de 10.000"></sami-progress>
-        <a href="#/suscripcion">Ampliar el plan</a>
-      </div>
+      <sami-usage-card heading="Créditos de análisis" description="Se renuevan el 1 de enero" value="6800" max="10000" label="Usados" value-text="6.800 de 10.000" href="#/suscripcion" link-label="Ampliar el plan"></sami-usage-card>
     </div>
 
     <!-- ============================ TOPBAR ============================ -->
@@ -159,14 +108,7 @@
         <sami-theme-toggle></sami-theme-toggle>
 
         <sami-popover width="240px" label="Menú de la cuenta">
-          <button slot="trigger" class="demo-user-btn" type="button" aria-label="Cuenta de Ana Torres">
-            <sami-avatar name="Ana Torres" size="32" status="online" decorative></sami-avatar>
-            <span class="demo-user-btn__text">
-              <span class="demo-user-btn__name">Ana Torres</span>
-              <span class="demo-user-btn__role">Directora de Finanzas</span>
-            </span>
-            <sami-icon name="chevron-down" size="14"></sami-icon>
-          </button>
+          <sami-account-button slot="trigger" name="Ana Torres" description="Directora de Finanzas" status="online"></sami-account-button>
           <div class="sami-hstack sami-gap-2 sami-px-2 sami-pt-2 sami-pb-2" role="presentation">
             <sami-avatar name="Ana Torres" size="36" decorative></sami-avatar>
             <div class="sami-min-w-0"><p class="sami-m-0 sami-fw-semibold">Ana Torres</p><p class="sami-m-0 sami-fs-sm sami-text-muted sami-truncate">ana.torres@nortelabs.example</p></div>

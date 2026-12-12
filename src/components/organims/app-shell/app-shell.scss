@@ -175,3 +175,20 @@ html.sami-shell-locked {
     transition: visibility 0s, opacity 120ms linear;
   }
 }
+
+/* Impresión: solo el contenido de la página (sin barra lateral, barra superior ni pie) */
+@media print {
+  .sami-shell {
+    display: block;
+  }
+  .sami-shell__rail,
+  .sami-shell__scrim,
+  .sami-shell__skip,
+  .sami-shell__footer,
+  .sami-shell__body > :not(.sami-shell__main) {
+    display: none !important;
+  }
+  .sami-shell__main {
+    padding: 0;
+  }
+}

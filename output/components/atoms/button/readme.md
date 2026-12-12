@@ -57,6 +57,7 @@ Estados: hover, active (scale .97), focus-visible, disabled y loading.
  - [sami-theme-toggle](../theme-toggle)
  - [sami-toaster](../../molecules/toaster)
  - [sami-topbar](../../organims/topbar)
+ - [sami-transfer](../../molecules/transfer)
 
 ### Depends on
 
@@ -81,6 +82,7 @@ graph TD;
   sami-theme-toggle --> sami-button
   sami-toaster --> sami-button
   sami-topbar --> sami-button
+  sami-transfer --> sami-button
   style sami-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

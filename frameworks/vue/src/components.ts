@@ -25,6 +25,16 @@ export const SamiAccordionItem = /*@__PURE__*/ defineContainer<JSX.SamiAccordion
 ]);
 
 
+export const SamiAccountButton = /*@__PURE__*/ defineContainer<JSX.SamiAccountButton>('sami-account-button', undefined, [
+  'name',
+  'description',
+  'src',
+  'status',
+  'compact',
+  'label'
+]);
+
+
 export const SamiAlert = /*@__PURE__*/ defineContainer<JSX.SamiAlert>('sami-alert', undefined, [
   'tone',
   'variant',
@@ -86,6 +96,14 @@ export const SamiBottomNav = /*@__PURE__*/ defineContainer<JSX.SamiBottomNav>('s
   'label',
   'always',
   'samiNavigate'
+]);
+
+
+export const SamiBrand = /*@__PURE__*/ defineContainer<JSX.SamiBrand>('sami-brand', undefined, [
+  'name',
+  'description',
+  'href',
+  'label'
 ]);
 
 
@@ -1250,6 +1268,23 @@ export const SamiTopbar = /*@__PURE__*/ defineContainer<JSX.SamiTopbar>('sami-to
 ]);
 
 
+export const SamiTransfer = /*@__PURE__*/ defineContainer<JSX.SamiTransfer, JSX.SamiTransfer["value"]>('sami-transfer', undefined, [
+  'label',
+  'options',
+  'value',
+  'sourceLabel',
+  'targetLabel',
+  'filterable',
+  'height',
+  'hint',
+  'error',
+  'disabled',
+  'name',
+  'samiChange'
+],
+'value', 'samiChange');
+
+
 export const SamiTree = /*@__PURE__*/ defineContainer<JSX.SamiTree>('sami-tree', undefined, [
   'items',
   'expanded',
@@ -1265,6 +1300,19 @@ export const SamiTree = /*@__PURE__*/ defineContainer<JSX.SamiTree>('sami-tree',
   'samiToggle',
   'samiCheck',
   'samiLoad'
+]);
+
+
+export const SamiUsageCard = /*@__PURE__*/ defineContainer<JSX.SamiUsageCard>('sami-usage-card', undefined, [
+  'heading',
+  'description',
+  'value',
+  'max',
+  'valueText',
+  'label',
+  'tone',
+  'href',
+  'linkLabel'
 ]);
 
 

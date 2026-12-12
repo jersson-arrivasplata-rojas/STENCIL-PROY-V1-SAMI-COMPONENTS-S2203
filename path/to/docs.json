@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T13:07:37",
+  "timestamp": "2026-12-12T13:47:25",
   "compiler": {
     "name": "@stencil/core",
     "version": "2.22.3",
@@ -236,6 +236,143 @@
       ],
       "dependencyGraph": {
         "sami-accordion-item": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/atoms/account-button/account-button.tsx",
+      "encapsulation": "none",
+      "tag": "sami-account-button",
+      "docs": "Botón de la cuenta para la barra superior: avatar, nombre, cargo y flecha.\nSe usa como disparador de un menú: `<sami-popover><sami-account-button slot=\"trigger\" …>`.\nEn pantallas estrechas (o con `compact`) solo se ve el avatar.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "compact",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "compact",
+          "reflectToAttr": true,
+          "docs": "Solo el avatar, a cualquier ancho.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "mutable": false,
+          "attr": "description",
+          "reflectToAttr": false,
+          "docs": "Segunda línea: cargo, correo o espacio de trabajo.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible. Por defecto «Cuenta de {nombre}».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "mutable": false,
+          "attr": "name",
+          "reflectToAttr": false,
+          "docs": "Nombre de la persona.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "mutable": false,
+          "attr": "src",
+          "reflectToAttr": false,
+          "docs": "Foto (si no, iniciales).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "\"away\" | \"busy\" | \"offline\" | \"online\"",
+          "mutable": false,
+          "attr": "status",
+          "reflectToAttr": false,
+          "docs": "Estado de presencia del avatar.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "away",
+              "type": "string"
+            },
+            {
+              "value": "busy",
+              "type": "string"
+            },
+            {
+              "value": "offline",
+              "type": "string"
+            },
+            {
+              "value": "online",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-avatar",
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-account-button": [
+          "sami-avatar",
           "sami-icon"
         ]
       }
@@ -842,6 +979,7 @@
       "slots": [],
       "parts": [],
       "dependents": [
+        "sami-account-button",
         "sami-avatar-group",
         "sami-chat",
         "sami-chips-input",
@@ -851,6 +989,9 @@
       ],
       "dependencies": [],
       "dependencyGraph": {
+        "sami-account-button": [
+          "sami-avatar"
+        ],
         "sami-avatar-group": [
           "sami-avatar"
         ],
@@ -1295,6 +1436,99 @@
       }
     },
     {
+      "filePath": "./src/components/atoms/brand/brand.tsx",
+      "encapsulation": "none",
+      "tag": "sami-brand",
+      "docs": "Marca de la aplicación: logotipo, nombre y una segunda línea (espacio de\ntrabajo, plan). Va en la barra lateral de `sami-app-shell`, en `.sami-sidebar`\no en cualquier cabecera; dentro de la barra lateral toma sus colores.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "logo - Logotipo (SVG o imagen de unos 32 px). Sin él se dibujan las iniciales."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "description",
+          "type": "string",
+          "mutable": false,
+          "attr": "description",
+          "reflectToAttr": false,
+          "docs": "Segunda línea: espacio de trabajo, plan, entorno…",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "mutable": false,
+          "attr": "href",
+          "reflectToAttr": false,
+          "docs": "Enlace (normalmente a la página de inicio).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible del enlace, si debe decir algo más que el nombre (p. ej. «SAMI Suite, inicio»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "mutable": false,
+          "attr": "name",
+          "reflectToAttr": false,
+          "docs": "Nombre de la aplicación o la empresa.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "logo",
+          "docs": "Logotipo (SVG o imagen de unos 32 px). Sin él se dibujan las iniciales."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "./src/components/molecules/breadcrumbs/breadcrumbs.tsx",
       "encapsulation": "none",
       "tag": "sami-breadcrumbs",
@@ -1732,7 +1966,8 @@
         "sami-rich-text",
         "sami-theme-toggle",
         "sami-toaster",
-        "sami-topbar"
+        "sami-topbar",
+        "sami-transfer"
       ],
       "dependencies": [
         "sami-icon"
@@ -1784,6 +2019,9 @@
           "sami-button"
         ],
         "sami-topbar": [
+          "sami-button"
+        ],
+        "sami-transfer": [
           "sami-button"
         ]
       }
@@ -7845,6 +8083,7 @@
       "parts": [],
       "dependents": [
         "sami-accordion-item",
+        "sami-account-button",
         "sami-alert",
         "sami-auth-layout",
         "sami-badge",
@@ -7897,12 +8136,16 @@
         "sami-toaster",
         "sami-toggle-button",
         "sami-topbar",
+        "sami-transfer",
         "sami-tree",
         "sami-weekly-hours"
       ],
       "dependencies": [],
       "dependencyGraph": {
         "sami-accordion-item": [
+          "sami-icon"
+        ],
+        "sami-account-button": [
           "sami-icon"
         ],
         "sami-alert": [
@@ -8059,6 +8302,9 @@
           "sami-icon"
         ],
         "sami-topbar": [
+          "sami-icon"
+        ],
+        "sami-transfer": [
           "sami-icon"
         ],
         "sami-tree": [
@@ -12833,9 +13079,15 @@
       "styles": [],
       "slots": [],
       "parts": [],
-      "dependents": [],
+      "dependents": [
+        "sami-usage-card"
+      ],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {
+        "sami-usage-card": [
+          "sami-progress"
+        ]
+      }
     },
     {
       "filePath": "./src/components/atoms/fields/radio-group/radio-group.tsx",
@@ -18419,6 +18671,236 @@
       }
     },
     {
+      "filePath": "./src/components/molecules/transfer/transfer.tsx",
+      "encapsulation": "none",
+      "tag": "sami-transfer",
+      "docs": "Lista de transferencia: dos listas y flechas para pasar elementos de una a otra\n(permisos de un rol, miembros de un equipo, columnas visibles de un informe).\n\nSe marcan casillas y se pulsa la flecha; doble clic pasa un elemento suelto.\nCada lista tiene «seleccionar todo», contador y filtro sin acentos. El valor\nes la lista de la derecha, en el orden en que se añadió.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "Desactiva todo el campo.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "mutable": false,
+          "attr": "error",
+          "reflectToAttr": false,
+          "docs": "Mensaje de error (también marca el campo como inválido).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "filterable",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "filterable",
+          "reflectToAttr": false,
+          "docs": "Muestra un filtro encima de cada lista.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "string",
+          "mutable": false,
+          "attr": "height",
+          "reflectToAttr": false,
+          "docs": "Altura de cada lista (CSS).",
+          "docsTags": [],
+          "default": "'280px'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "mutable": false,
+          "attr": "hint",
+          "reflectToAttr": false,
+          "docs": "Texto de ayuda bajo las listas.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre del campo (título visible encima de las dos listas).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "mutable": false,
+          "attr": "name",
+          "reflectToAttr": false,
+          "docs": "Nombre para formularios nativos: añade un campo oculto por valor elegido.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "options",
+          "type": "(string | TransferOption)[] | string",
+          "mutable": false,
+          "attr": "options",
+          "reflectToAttr": false,
+          "docs": "Opciones: array o JSON `[{ \"value\": \"a\", \"label\": \"A\", \"description\": \"…\" }]`, o textos sueltos.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "(string"
+            },
+            {
+              "type": "TransferOption)[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "sourceLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "source-label",
+          "reflectToAttr": false,
+          "docs": "Título de la lista de la izquierda. Por defecto «Disponibles».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "targetLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "target-label",
+          "reflectToAttr": false,
+          "docs": "Título de la lista de la derecha. Por defecto «Elegidos».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string | string[]",
+          "mutable": true,
+          "attr": "value",
+          "reflectToAttr": false,
+          "docs": "Valores de la lista de la derecha: array o JSON.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string[]"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "samiChange",
+          "detail": "string[]",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al pasar elementos: la lista de la derecha completa.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon",
+        "sami-button"
+      ],
+      "dependencyGraph": {
+        "sami-transfer": [
+          "sami-icon",
+          "sami-button"
+        ],
+        "sami-button": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/molecules/tree/tree.tsx",
       "encapsulation": "none",
       "tag": "sami-tree",
@@ -18661,6 +19143,205 @@
         "sami-tree": [
           "sami-icon",
           "sami-spinner"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/molecules/usage-card/usage-card.tsx",
+      "encapsulation": "none",
+      "tag": "sami-usage-card",
+      "docs": "Bloque de consumo de un plan o una cuota: créditos, almacenamiento, usuarios.\nTítulo, segunda línea, barra de progreso y un enlace para ampliar. Pensado\npara el pie de la barra lateral (toma sus colores) y también para paneles.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Contenido extra bajo la barra (un botón, una nota)."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "description",
+          "type": "string",
+          "mutable": false,
+          "attr": "description",
+          "reflectToAttr": false,
+          "docs": "Segunda línea («Se renuevan el 1 de enero»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Qué se consume («Créditos de análisis», «Almacenamiento»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "mutable": false,
+          "attr": "href",
+          "reflectToAttr": false,
+          "docs": "Enlace para ampliar o gestionar el plan.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Etiqueta de la barra. Por defecto «Usado».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "linkLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "link-label",
+          "reflectToAttr": false,
+          "docs": "Texto del enlace. Por defecto «Ampliar el plan».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "mutable": false,
+          "attr": "max",
+          "reflectToAttr": false,
+          "docs": "Límite.",
+          "docsTags": [],
+          "default": "100",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "\"accent\" | \"auto\" | \"danger\" | \"success\" | \"warning\"",
+          "mutable": false,
+          "attr": "tone",
+          "reflectToAttr": false,
+          "docs": "Color de la barra; `auto` pasa a ámbar y rojo al acercarse al límite.",
+          "docsTags": [],
+          "default": "'auto'",
+          "values": [
+            {
+              "value": "accent",
+              "type": "string"
+            },
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "danger",
+              "type": "string"
+            },
+            {
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "value": "warning",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "mutable": false,
+          "attr": "value",
+          "reflectToAttr": false,
+          "docs": "Consumo actual.",
+          "docsTags": [],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "valueText",
+          "type": "string",
+          "mutable": false,
+          "attr": "value-text",
+          "reflectToAttr": false,
+          "docs": "Texto de la cifra («6.800 de 10.000»). Por defecto, el porcentaje.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Contenido extra bajo la barra (un botón, una nota)."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-progress"
+      ],
+      "dependencyGraph": {
+        "sami-usage-card": [
+          "sami-progress"
         ]
       }
     },

@@ -205,6 +205,60 @@ const FORMS = {
       panel('Documentos', null, '<sami-file-upload id="fu" label="Contratos" hint="PDF de hasta 10 MB" accept=".pdf" multiple max-size-mb="10"></sami-file-upload>', 6),
       panel('Imagen de perfil', null, '<sami-file-upload label="Foto" hint="JPG o PNG, cuadrada" accept="image/*"></sami-file-upload>', 6),
     ), root => $in(root, '#fu').addEventListener('samiChange', ev => ev.detail && ev.detail.length && ok(`${ev.detail.length} archivo(s) listos`))],
+  transferencia: ['Lista de transferencia', 'Dos listas y flechas para pasar elementos de un lado a otro: columnas de un informe, miembros de un equipo o permisos de un rol.', () =>
+    `<div class="sami-grid sami-items-start">
+      ${panel('Columnas del informe', 'Marca columnas y pásalas con la flecha; doble clic pasa una sola. La tabla de abajo usa las de la derecha, en ese orden.', `<sami-transfer id="tr-cols" label="Columnas visibles" source-label="Disponibles" target-label="En el informe" height="240px" hint="El orden de la derecha es el orden de las columnas."></sami-transfer><div class="sami-mt-5"><sami-data-table id="tr-table" caption="Vista previa del informe" page-size="4" searchable="false"></sami-data-table></div>`, 7)}
+      ${panel('Miembros del equipo', 'Con correo como segunda línea y filtro sin acentos (prueba «lucia»).', `<sami-transfer id="tr-team" label="Equipo de Finanzas" target-label="En el equipo" height="220px" name="miembros"></sami-transfer><p class="sami-small sami-text-muted sami-mt-4 sami-mb-1">Valor (evento <code>samiChange</code>):</p><pre class="sami-m-0 sami-p-3 sami-rounded-md sami-bg-surface-2 sami-small sami-text-break" style="white-space: pre-wrap" id="tr-out"></pre>`, 5)}
+      ${panel('Permisos del rol «Analista»', 'Las opciones bloqueadas no se pueden mover. Al guardar se valida que haya al menos un permiso de lectura.', `<sami-transfer id="tr-perm" label="Permisos" source-label="Sin conceder" target-label="Concedidos" height="200px" filterable="false"></sami-transfer><div class="sami-hstack sami-justify-end sami-gap-2 sami-mt-4"><sami-button id="tr-perm-reset" label="Restablecer"></sami-button><sami-button id="tr-perm-save" variant="primary" label="Guardar permisos"></sami-button></div>`)}
+    </div>`,
+    root => {
+      const COLS = [['client', 'Cliente'], ['country', 'País'], ['plan', 'Plan'], ['mrr', 'MRR'], ['users', 'Usuarios'], ['since', 'Cliente desde'], ['last', 'Último acceso'], ['owner', 'Responsable'], ['state', 'Estado'], ['nps', 'NPS']];
+      const ROWS = [
+        { client: 'Casa Norte', country: 'Perú', plan: 'Business', mrr: 'US$ 1.240', users: 42, since: 'mar 2024', last: 'hoy', owner: 'Lucía Paredes', state: 'Activo', nps: 62 },
+        { client: 'Altiplano Foods', country: 'Bolivia', plan: 'Growth', mrr: 'US$ 680', users: 18, since: 'ago 2025', last: 'ayer', owner: 'Mateo Quispe', state: 'Activo', nps: 48 },
+        { client: 'Rumbo Logística', country: 'Chile', plan: 'Business', mrr: 'US$ 2.100', users: 55, since: 'ene 2023', last: 'hoy', owner: 'Valeria Soto', state: 'En riesgo', nps: 21 },
+        { client: 'Andes Studio', country: 'Perú', plan: 'Starter', mrr: 'US$ 120', users: 4, since: 'oct 2026', last: 'hace 3 días', owner: 'Diego Ramos', state: 'Prueba', nps: 70 },
+      ];
+      const cols = $in(root, '#tr-cols');
+      const tbl = $in(root, '#tr-table');
+      cols.options = COLS.map(([value, label]) => ({ value, label }));
+      cols.value = ['client', 'plan', 'mrr', 'state'];
+      const draw = v => {
+        tbl.columns = v.map(k => ({ key: k, label: COLS.find(c => c[0] === k)[1], ...(k === 'state' ? { type: 'badge', tones: { Activo: 'success', 'En riesgo': 'warning', Prueba: 'info' } } : {}) }));
+        tbl.rows = ROWS.map((r, i) => ({ id: i, ...r }));
+      };
+      draw(cols.value);
+      cols.addEventListener('samiChange', ev => draw(ev.detail));
+
+      const team = $in(root, '#tr-team');
+      const out = $in(root, '#tr-out');
+      team.options = PEOPLE.map(n => ({ value: n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '.'), label: n, description: `${n.split(' ')[0].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')}@nortelabs.example` }));
+      team.value = ['valeria.soto'];
+      const show = v => (out.textContent = JSON.stringify(v));
+      show(team.value);
+      team.addEventListener('samiChange', ev => show(ev.detail));
+
+      const perm = $in(root, '#tr-perm');
+      const PERMS = [
+        { value: 'dash.read', label: 'Ver paneles', description: 'Obligatorio para todos los roles', disabled: true },
+        { value: 'rep.read', label: 'Ver informes' },
+        { value: 'rep.write', label: 'Crear y editar informes' },
+        { value: 'rep.share', label: 'Compartir informes' },
+        { value: 'data.export', label: 'Exportar datos' },
+        { value: 'bill.read', label: 'Ver facturación' },
+        { value: 'users.admin', label: 'Gestionar personas', disabled: true, description: 'Solo administradores' },
+      ];
+      const DEFAULT = ['dash.read', 'rep.read'];
+      perm.options = PERMS;
+      perm.value = DEFAULT.slice();
+      perm.addEventListener('samiChange', () => (perm.error = undefined));
+      $in(root, '#tr-perm-reset').addEventListener('click', () => ((perm.value = DEFAULT.slice()), (perm.error = undefined)));
+      $in(root, '#tr-perm-save').addEventListener('click', () => {
+        const v = Array.isArray(perm.value) ? perm.value : [];
+        perm.error = v.some(x => /\.read$/.test(x) && x !== 'dash.read') ? undefined : 'Concede al menos un permiso de lectura además de «Ver paneles»';
+        if (!perm.error) ok('Permisos guardados', `${v.length} permisos para «Analista»`);
+      });
+    }],
   validacion: ['Validación', 'Errores claros al enviar, con foco en el primer campo con problema.', () =>
     panel('Crear cuenta de empresa', 'Pulsa «Crear» con campos vacíos para ver los errores.', `<form class="sami-grid-fit sami-mb-4" id="fv" novalidate>
       <sami-text-field id="fv-name" label="Razón social" required></sami-text-field><sami-text-field id="fv-ruc" label="RUC" hint="11 cifras" required></sami-text-field>

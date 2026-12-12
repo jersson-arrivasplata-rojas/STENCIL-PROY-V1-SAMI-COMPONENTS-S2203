@@ -10,6 +10,7 @@ import { defineCustomElements } from '@jersson-arrivasplata-rojas/sami/loader';
 defineCustomElements();
 export const SamiAccordion = /*@__PURE__*/createReactComponent<JSX.SamiAccordion, HTMLSamiAccordionElement>('sami-accordion');
 export const SamiAccordionItem = /*@__PURE__*/createReactComponent<JSX.SamiAccordionItem, HTMLSamiAccordionItemElement>('sami-accordion-item');
+export const SamiAccountButton = /*@__PURE__*/createReactComponent<JSX.SamiAccountButton, HTMLSamiAccountButtonElement>('sami-account-button');
 export const SamiAlert = /*@__PURE__*/createReactComponent<JSX.SamiAlert, HTMLSamiAlertElement>('sami-alert');
 export const SamiAppShell = /*@__PURE__*/createReactComponent<JSX.SamiAppShell, HTMLSamiAppShellElement>('sami-app-shell');
 export const SamiAuthLayout = /*@__PURE__*/createReactComponent<JSX.SamiAuthLayout, HTMLSamiAuthLayoutElement>('sami-auth-layout');
@@ -17,6 +18,7 @@ export const SamiAvatar = /*@__PURE__*/createReactComponent<JSX.SamiAvatar, HTML
 export const SamiAvatarGroup = /*@__PURE__*/createReactComponent<JSX.SamiAvatarGroup, HTMLSamiAvatarGroupElement>('sami-avatar-group');
 export const SamiBadge = /*@__PURE__*/createReactComponent<JSX.SamiBadge, HTMLSamiBadgeElement>('sami-badge');
 export const SamiBottomNav = /*@__PURE__*/createReactComponent<JSX.SamiBottomNav, HTMLSamiBottomNavElement>('sami-bottom-nav');
+export const SamiBrand = /*@__PURE__*/createReactComponent<JSX.SamiBrand, HTMLSamiBrandElement>('sami-brand');
 export const SamiBreadcrumbs = /*@__PURE__*/createReactComponent<JSX.SamiBreadcrumbs, HTMLSamiBreadcrumbsElement>('sami-breadcrumbs');
 export const SamiButton = /*@__PURE__*/createReactComponent<JSX.SamiButton, HTMLSamiButtonElement>('sami-button');
 export const SamiButtonGroup = /*@__PURE__*/createReactComponent<JSX.SamiButtonGroup, HTMLSamiButtonGroupElement>('sami-button-group');
@@ -110,5 +112,7 @@ export const SamiToaster = /*@__PURE__*/createReactComponent<JSX.SamiToaster, HT
 export const SamiToggleButton = /*@__PURE__*/createReactComponent<JSX.SamiToggleButton, HTMLSamiToggleButtonElement>('sami-toggle-button');
 export const SamiTooltip = /*@__PURE__*/createReactComponent<JSX.SamiTooltip, HTMLSamiTooltipElement>('sami-tooltip');
 export const SamiTopbar = /*@__PURE__*/createReactComponent<JSX.SamiTopbar, HTMLSamiTopbarElement>('sami-topbar');
+export const SamiTransfer = /*@__PURE__*/createReactComponent<JSX.SamiTransfer, HTMLSamiTransferElement>('sami-transfer');
 export const SamiTree = /*@__PURE__*/createReactComponent<JSX.SamiTree, HTMLSamiTreeElement>('sami-tree');
+export const SamiUsageCard = /*@__PURE__*/createReactComponent<JSX.SamiUsageCard, HTMLSamiUsageCardElement>('sami-usage-card');
 export const SamiWeeklyHours = /*@__PURE__*/createReactComponent<JSX.SamiWeeklyHours, HTMLSamiWeeklyHoursElement>('sami-weekly-hours');

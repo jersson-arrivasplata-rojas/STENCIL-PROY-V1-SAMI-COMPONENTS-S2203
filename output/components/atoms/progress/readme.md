@@ -27,6 +27,19 @@ de la misma rampa, así el estado se lee en toda la barra.
 | `valueText`     | `value-text`    | Texto alternativo del valor (p. ej. "6.800 de 10.000 créditos").                                                                                                  | `string`                                                   | `undefined` |
 
 
+## Dependencies
+
+### Used by
+
+ - [sami-usage-card](../../molecules/usage-card)
+
+### Graph
+```mermaid
+graph TD;
+  sami-usage-card --> sami-progress
+  style sami-progress fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

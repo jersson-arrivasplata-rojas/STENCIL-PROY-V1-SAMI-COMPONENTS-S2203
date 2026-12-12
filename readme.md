@@ -138,6 +138,9 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-auth-layout` | Pantalla de acceso (inicio de sesión, registro, recuperación…): `variant="card"` (tarjeta centrada) o `"split"` (panel de marca a la izquierda, se muestra desde 860 px de ancho del contenedor). `brand`, `heading`, `description`, `icon` + `tone` para pantallas de estado y `heading-level`. Slots: el formulario (por defecto), `logo`, `aside` y `footer`. |
 | `sami-preview-frame` | Marco de vista previa de escritorio (barra con dirección, `url`) o móvil (`device="mobile"`, 390 px). Su contenido se adapta al ancho del marco (`container-type`). |
 | `sami-divider` | Separador horizontal o vertical (`orientation`), con texto opcional (`label`, `align`) y `spacing`. `role="separator"`. |
+| `sami-brand` | Marca de la app: logotipo (slot `logo`, o iniciales), `name`, `description` (espacio de trabajo, plan) y `href`. En la barra lateral toma sus colores; contraída, solo el logotipo. |
+| `sami-usage-card` | Consumo de un plan o una cuota (`heading`, `value`, `max`, `value-text`) con barra, enlace para ampliar (`href`, `link-label`) y slot extra. Pensado para el pie de la barra lateral. |
+| `sami-account-button` | Botón de la cuenta para la barra superior: avatar con `status`, nombre, `description` y flecha. Se usa como `slot="trigger"` de `sami-popover`; `compact` (o menos de 900 px) deja solo el avatar. |
 
 **Datos**
 
@@ -181,6 +184,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-textarea` | Texto largo con contador (`maxlength`) y altura automática (`auto-resize`, `max-rows`). |
 | `sami-file-upload` | Arrastrar y soltar o elegir desde el equipo; valida tipo (`accept`), tamaño (`max-size-mb`) y número (`max-files`) con mensajes claros. Toda la zona abre el selector de archivos. No sube nada: entrega los `File` en `samiChange` y `getFiles()`. |
 | `sami-stepper` | Pasos de un formulario largo (horizontal o vertical); en móvil se resume como "Paso 2 de 4". |
+| `sami-transfer` | Lista de transferencia: dos listas con casillas, «seleccionar todo», filtro y flechas para pasar elementos (doble clic pasa uno). `value` es la lista de la derecha; `samiChange`, `name` para formularios y `ngModel`/`v-model`. |
 | `sami-combobox` | Lista con búsqueda (sin acentos), grupos y opciones deshabilitadas. `multiple` muestra las elegidas como chips; `clearable` y `max`. Patrón combobox de ARIA 1.2. |
 | `sami-date-picker` | Calendario desplegable con teclado completo (flechas, Re Pág/Av Pág para meses, Mayús para años). `range` elige un periodo (`"2026-12-01/2026-12-15"`), `min`/`max` y primer día de la semana. `type="month"` elige meses en una rejilla de 12 (`"2026-03"`). El valor es ISO. |
 | `sami-time-picker` | Hora con lista propia (en lugar del desplegable del navegador): se escribe en formato libre (`9`, `930`, `9:30`, `21h`, `9 pm`) o se elige con flechas. `step` en minutos, `min`/`max`, `hour-cycle` (`auto`, `12`, `24`). El valor es `HH:MM`. |

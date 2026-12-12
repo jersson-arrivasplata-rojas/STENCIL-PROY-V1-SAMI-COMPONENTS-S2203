@@ -38,6 +38,7 @@ Icono de interfaz.
 ### Used by
 
  - [sami-accordion-item](../../molecules/accordion-item)
+ - [sami-account-button](../account-button)
  - [sami-alert](../../molecules/alert)
  - [sami-auth-layout](../../organims/auth-layout)
  - [sami-badge](../badge)
@@ -90,6 +91,7 @@ Icono de interfaz.
  - [sami-toaster](../../molecules/toaster)
  - [sami-toggle-button](../toggle-button)
  - [sami-topbar](../../organims/topbar)
+ - [sami-transfer](../../molecules/transfer)
  - [sami-tree](../../molecules/tree)
  - [sami-weekly-hours](../fields/weekly-hours)
 
@@ -97,6 +99,7 @@ Icono de interfaz.
 ```mermaid
 graph TD;
   sami-accordion-item --> sami-icon
+  sami-account-button --> sami-icon
   sami-alert --> sami-icon
   sami-auth-layout --> sami-icon
   sami-badge --> sami-icon
@@ -149,6 +152,7 @@ graph TD;
   sami-toaster --> sami-icon
   sami-toggle-button --> sami-icon
   sami-topbar --> sami-icon
+  sami-transfer --> sami-icon
   sami-tree --> sami-icon
   sami-weekly-hours --> sami-icon
   style sami-icon fill:#f9f,stroke:#333,stroke-width:4px

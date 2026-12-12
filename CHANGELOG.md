@@ -19,6 +19,12 @@
   - `sami-divider`: separador horizontal o vertical, con texto opcional;
   - `sami-countdown`: cuenta atrás accesible (`role="timer"`, evento `samiEnd`);
   - `sami-payment-card`: tarjeta bancaria ilustrada con reverso, temas y estado congelada.
+- `sami-transfer`: lista de transferencia. Dos listas con casillas, «seleccionar todo», contador y filtro sin acentos, y flechas para pasar elementos de una a otra (doble clic pasa uno suelto). Opciones con `description` y `disabled`, `source-label`/`target-label`, `height`, `hint`/`error`, `name` para formularios nativos y evento `samiChange` con la lista de la derecha. Enlazado con `ngModel` y `v-model`. Por debajo de 520 px de contenedor, las listas se apilan.
+- Piezas del armazón, que toman los colores de la barra lateral (`sami-app-shell` o `.sami-sidebar`) y también sirven sobre superficies claras:
+  - `sami-brand`: logotipo (slot `logo`, o iniciales), nombre, segunda línea y enlace;
+  - `sami-usage-card`: consumo de un plan o una cuota, con barra (`tone="auto"` pasa a ámbar y rojo cerca del límite), enlace para ampliar y slot para contenido extra;
+  - `sami-account-button`: botón de la cuenta (avatar con estado, nombre, cargo y flecha) para usar como `slot="trigger"` de `sami-popover`; por debajo de 900 px, o con `compact`, solo el avatar.
+- `sami-app-shell` al imprimir: oculta la barra lateral, la barra superior y el pie, y quita el relleno del contenido.
 - `sami-data-table`:
   - celdas editables (columna `editable: true | 'text' | 'number' | 'select'` con `options`; evento `samiCellEdit`);
   - carga continua (`infinite`, `has-more`, evento `samiLoadMore`).
@@ -46,7 +52,13 @@
     - precios, búsqueda, historial, próximamente, lanzamiento, mantenimiento, 404 y 500.
   - 49 páginas de componentes en uso: interfaz, formularios (fechas y horas incluidas), tablas y gráficos.
   - Sección de pagos (`#/pagos`, pago y tarjetas).
-  - Todas las páginas de la demo se montan con componentes y clases de SAMI (`sami-panel`, `sami-grid`, `sami-hstack`/`sami-vstack`, `sami-tbl`, `sami-auth-layout`…): desaparecen unas 630 reglas `demo-*` propias de `index.html`; solo queda el cromo de la app (marca, uso del plan y botón de la cuenta).
+  - Todas las páginas de la demo se montan con componentes y clases de SAMI (`sami-panel`, `sami-grid`, `sami-hstack`/`sami-vstack`, `sami-tbl`, `sami-auth-layout`…): desaparecen unas 630 reglas `demo-*` propias de `index.html`; la marca, el uso del plan y el botón de la cuenta pasan a `sami-brand`, `sami-usage-card` y `sami-account-button`, así que `index.html` ya no tiene ninguna clase `demo-*`.
+  - Boletas y facturas (`#/comprobantes`):
+    - lista con pestañas y estados;
+    - vista del comprobante en A4 (y ticket de 80 mm para boletas), con importe en letras, QR, impresión, envío por correo y anulación;
+    - emisión con validación de RUC y DNI, IGV del 18 % y vista previa en vivo.
+    - Empresa, RUC, DNI y clientes son ficticios.
+  - Página «Lista de transferencia» (`#/formularios/transferencia`): columnas de un informe, miembros de un equipo y permisos de un rol.
 - `sami-date-picker`: `type="month"` elige un mes (`2026-03`, o un rango `2026-01/2026-06` con `range`) en una rejilla de 12 meses; sustituye al `input type="month"` nativo. Nuevo método `setFocus()`.
 - `window.sami`: todas las funciones de la librería para HTML plano (`toast`, `confirm`, `alert`, `formatValue`, `formatDelta`, `relativeTime`, `plural`, `initials`, `passwordStrength`, `sanitizeHtml`, `parseTime`, `contrastRatio`, `readableInk`, `registerIcons`, `iconNames`, `getLocale`). Los globales anteriores (`samiToast`, `samiConfirm`…) siguen funcionando.
 - Iconos `tag`, `truck`, `store`, `receipt`, `percent`, `gift`, `message-square`, `thumbs-up`, `printer`, `zap` y `barcode` (134 en total).

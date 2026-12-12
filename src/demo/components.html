@@ -101,13 +101,13 @@
         <nav class="g-toc" aria-label="Categorías de componentes">
       <ul>
         <li><a href="#cat-fundamentos">Fundamentos <span class="g-toc__n">5</span></a></li>
-        <li><a href="#cat-formularios">Formularios <span class="g-toc__n">5</span></a></li>
+        <li><a href="#cat-formularios">Formularios <span class="g-toc__n">6</span></a></li>
         <li><a href="#cat-navegacion">Navegación <span class="g-toc__n">6</span></a></li>
         <li><a href="#cat-avisos">Avisos y capas <span class="g-toc__n">3</span></a></li>
         <li><a href="#cat-datos">Datos y listas <span class="g-toc__n">7</span></a></li>
         <li><a href="#cat-contenido">Contenido y medios <span class="g-toc__n">4</span></a></li>
         <li><a href="#cat-trabajo">Trabajo en equipo <span class="g-toc__n">3</span></a></li>
-        <li><a href="#cat-pantallas">Pantallas y comercio <span class="g-toc__n">4</span></a></li>
+        <li><a href="#cat-pantallas">Pantallas y comercio <span class="g-toc__n">5</span></a></li>
       </ul>
     </nav>
 
@@ -276,7 +276,7 @@
       <section class="g-cat" id="cat-formularios" aria-labelledby="cat-formularios-h">
         <header class="g-cat__head">
           <h2 class="g-cat__title" id="cat-formularios-h">Formularios</h2>
-          <p class="g-cat__desc">Campos, selección, editor y archivos.</p>
+          <p class="g-cat__desc">Campos, selección, editor, archivos y listas de transferencia.</p>
         </header>
         <div class="g-grid">
       <section class="g-card" aria-labelledby="h-form">
@@ -365,6 +365,19 @@
             </div>
           </div>
           <sami-weekly-hours id="g-hours" label="Horario de atención" hint="Puedes partir el día en tramos (p. ej. cierre a mediodía)." value='{"mon":[["09:00","13:00"],["14:00","18:00"]],"tue":[["09:00","18:00"]],"wed":[["09:00","18:00"]],"thu":[["09:00","18:00"]],"fri":[["09:00","17:00"]],"sat":[["10:00","14:00"]],"sun":[]}'></sami-weekly-hours>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-transfer">
+          <h3 class="g-card__title" id="h-transfer">Lista de transferencia</h3>
+          <div class="g-cols">
+            <div class="g-stack">
+              <sami-transfer id="g-transfer" label="Miembros del proyecto" target-label="En el proyecto" height="220px" hint="Marca y pulsa la flecha, o haz doble clic en un nombre."></sami-transfer>
+              <p class="sami-small sami-text-muted sami-m-0">Valor: <code id="g-transfer-out"></code></p>
+            </div>
+            <div class="g-stack">
+              <sami-transfer id="g-transfer-err" label="Columnas del informe" source-label="Ocultas" target-label="Visibles" height="220px" filterable="false" error="Elige al menos tres columnas"></sami-transfer>
+            </div>
+          </div>
         </section>
 
         </div>
@@ -968,7 +981,7 @@
       <section class="g-cat" id="cat-pantallas" aria-labelledby="cat-pantallas-h">
         <header class="g-cat__head">
           <h2 class="g-cat__title" id="cat-pantallas-h">Pantallas y comercio</h2>
-          <p class="g-cat__desc">Pantalla de acceso, marco de vista previa, divisor, cuenta atrás y tarjeta de pago.</p>
+          <p class="g-cat__desc">Pantalla de acceso, marco de vista previa, divisor, cuenta atrás, tarjeta de pago y piezas del armazón (marca, uso y cuenta).</p>
         </header>
         <div class="g-grid">
       <section class="g-card g-card--wide" aria-labelledby="h-auth">
@@ -1024,6 +1037,34 @@
               <sami-button size="sm" id="g-pcard-flip" icon="refresh" label="Girar"></sami-button>
               <sami-toggle-button size="sm" id="g-pcard-freeze" icon="lock" label="Congelar" label-pressed="Congelada"></sami-toggle-button>
               <sami-select size="sm" id="g-pcard-theme" label="Tema" label-position="inline" value="blue" options='[{"value":"blue","label":"Azul"},{"value":"dark","label":"Oscuro"},{"value":"green","label":"Verde"},{"value":"violet","label":"Violeta"}]'></sami-select>
+            </div>
+          </div>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-shell-parts">
+          <h3 class="g-card__title" id="h-shell-parts">Marca, uso del plan y cuenta</h3>
+          <p class="sami-small sami-text-muted sami-mt-0">Las mismas piezas toman los colores de la barra lateral oscura o de una superficie clara.</p>
+          <div class="g-cols">
+            <div class="sami-sidebar sami-rounded-lg sami-p-4 sami-vstack sami-gap-5" style="width: auto">
+              <sami-brand name="SAMI Suite" description="Norte Labs · Plan Growth" href="#h-shell-parts" label="SAMI Suite, inicio">
+                <svg slot="logo" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2f6bea" /><rect x="8" y="8" width="7" height="7" rx="2" fill="#fff" /><rect x="17" y="8" width="7" height="7" rx="3.5" fill="#fff" opacity=".7" /><rect x="8" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".7" /><rect x="17" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".45" /></svg>
+              </sami-brand>
+              <sami-usage-card id="g-usage" heading="Créditos de análisis" description="Se renuevan el 1 de enero" value="6800" max="10000" label="Usados" value-text="6.800 de 10.000" href="#h-shell-parts" link-label="Ampliar el plan"></sami-usage-card>
+            </div>
+            <div class="g-stack">
+              <sami-brand name="Casa Norte" description="Tienda online · Producción"></sami-brand>
+              <sami-usage-card heading="Almacenamiento" description="Archivos y adjuntos" value="92" max="100" value-text="92 GB de 100 GB" href="#h-shell-parts" link-label="Liberar espacio"></sami-usage-card>
+              <div class="sami-hstack sami-flex-wrap sami-items-center sami-gap-3">
+                <sami-popover width="220px" label="Menú de la cuenta">
+                  <sami-account-button slot="trigger" name="Ana Torres" description="Directora de Finanzas" status="online"></sami-account-button>
+                  <sami-menu-item icon="user" value="perfil">Mi perfil</sami-menu-item>
+                  <sami-menu-item icon="settings" value="ajustes">Ajustes</sami-menu-item>
+                  <div class="sami-menu-separator" role="separator"></div>
+                  <sami-menu-item icon="log-out" value="salir">Cerrar sesión</sami-menu-item>
+                </sami-popover>
+                <sami-account-button compact name="Mateo Quispe" status="away"></sami-account-button>
+              </div>
+              <sami-range id="g-usage-range" label="Consumo (prueba el tono automático)" min="0" max="10000" step="100" value="6800"></sami-range>
             </div>
           </div>
         </section>
@@ -1637,6 +1678,20 @@
       }
     })();
   
+    /* Lista de transferencia */
+    (function () {
+      var people = ['Lucía Paredes', 'Mateo Quispe', 'Valeria Soto', 'Diego Ramos', 'Camila Rojas', 'Andrés Villca', 'Sofía Medina', 'Tomás Huamán'];
+      var tr = document.getElementById('g-transfer');
+      var out = document.getElementById('g-transfer-out');
+      tr.options = people.map(function (n, i) { return { value: 'u' + (i + 1), label: n, description: n.split(' ')[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') + '@nortelabs.example', disabled: i === 7 }; });
+      tr.value = ['u2'];
+      out.textContent = JSON.stringify(tr.value);
+      tr.addEventListener('samiChange', function (e) { out.textContent = JSON.stringify(e.detail); });
+      var cols = document.getElementById('g-transfer-err');
+      cols.options = ['Cliente', 'País', 'Plan', 'MRR', 'Usuarios', 'Estado', 'Responsable'];
+      cols.value = ['Cliente', 'MRR'];
+      cols.addEventListener('samiChange', function (e) { cols.error = e.detail.length < 3 ? 'Elige al menos tres columnas' : undefined; });
+    })();
     /* Pantallas y comercio */
     (function () {
       var auth = document.getElementById('g-auth');
@@ -1649,6 +1704,11 @@
       document.getElementById('g-pcard-flip').addEventListener('click', function () { pc.flipped = !pc.flipped; });
       document.getElementById('g-pcard-freeze').addEventListener('samiChange', function (e) { pc.frozen = !!e.detail; });
       document.getElementById('g-pcard-theme').addEventListener('samiChange', function (e) { pc.theme = e.detail || 'blue'; });
+      var usage = document.getElementById('g-usage');
+      document.getElementById('g-usage-range').addEventListener('samiChange', function (e) {
+        usage.value = e.detail;
+        usage.valueText = new Intl.NumberFormat('es').format(e.detail) + ' de 10.000';
+      });
     })();
   </script>
 </body>

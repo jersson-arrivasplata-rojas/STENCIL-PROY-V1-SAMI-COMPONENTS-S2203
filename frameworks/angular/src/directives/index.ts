@@ -4,6 +4,7 @@ import * as d from './proxies';
 export const DIRECTIVES = [
   d.SamiAccordion,
   d.SamiAccordionItem,
+  d.SamiAccountButton,
   d.SamiAlert,
   d.SamiAppShell,
   d.SamiAuthLayout,
@@ -11,6 +12,7 @@ export const DIRECTIVES = [
   d.SamiAvatarGroup,
   d.SamiBadge,
   d.SamiBottomNav,
+  d.SamiBrand,
   d.SamiBreadcrumbs,
   d.SamiButton,
   d.SamiButtonGroup,
@@ -104,6 +106,8 @@ export const DIRECTIVES = [
   d.SamiToggleButton,
   d.SamiTooltip,
   d.SamiTopbar,
+  d.SamiTransfer,
   d.SamiTree,
+  d.SamiUsageCard,
   d.SamiWeeklyHours
 ];
