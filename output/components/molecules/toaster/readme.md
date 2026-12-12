@@ -45,6 +45,10 @@ Type: `Promise<number>`
 
 ## Dependencies
 
+### Used by
+
+ - [sami-share](../share)
+
 ### Depends on
 
 - [sami-icon](../../atoms/icon)
@@ -56,6 +60,7 @@ graph TD;
   sami-toaster --> sami-icon
   sami-toaster --> sami-button
   sami-button --> sami-icon
+  sami-share --> sami-toaster
   style sami-toaster fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

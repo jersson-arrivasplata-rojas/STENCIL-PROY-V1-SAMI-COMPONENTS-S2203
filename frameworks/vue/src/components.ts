@@ -273,6 +273,28 @@ export const SamiCarousel = /*@__PURE__*/ defineContainer<JSX.SamiCarousel>('sam
 ]);
 
 
+export const SamiCart = /*@__PURE__*/ defineContainer<JSX.SamiCart>('sami-cart', undefined, [
+  'items',
+  'currency',
+  'heading',
+  'merchant',
+  'deliveryFee',
+  'freeDeliveryFrom',
+  'serviceFee',
+  'discount',
+  'discountLabel',
+  'minOrder',
+  'promo',
+  'promoValidate',
+  'checkoutLabel',
+  'hideCheckout',
+  'editable',
+  'samiChange',
+  'samiRemove',
+  'samiCheckout'
+]);
+
+
 export const SamiCategoryNav = /*@__PURE__*/ defineContainer<JSX.SamiCategoryNav, JSX.SamiCategoryNav["value"]>('sami-category-nav', undefined, [
   'items',
   'value',
@@ -427,6 +449,21 @@ export const SamiCommandPalette = /*@__PURE__*/ defineContainer<JSX.SamiCommandP
 ]);
 
 
+export const SamiComments = /*@__PURE__*/ defineContainer<JSX.SamiComments>('sami-comments', undefined, [
+  'comments',
+  'count',
+  'currentUser',
+  'sort',
+  'heading',
+  'maxLength',
+  'readonly',
+  'samiComment',
+  'samiLike',
+  'samiEdit',
+  'samiDelete'
+]);
+
+
 export const SamiCompareSlider = /*@__PURE__*/ defineContainer<JSX.SamiCompareSlider>('sami-compare-slider', undefined, [
   'beforeSrc',
   'afterSrc',
@@ -439,6 +476,41 @@ export const SamiCompareSlider = /*@__PURE__*/ defineContainer<JSX.SamiCompareSl
   'hideLabels',
   'label',
   'samiChange'
+]);
+
+
+export const SamiContactCard = /*@__PURE__*/ defineContainer<JSX.SamiContactCard>('sami-contact-card', undefined, [
+  'name',
+  'avatar',
+  'logo',
+  'role',
+  'company',
+  'verified',
+  'responseTime',
+  'hours',
+  'address',
+  'phone',
+  'maskPhone',
+  'whatsapp',
+  'whatsappMessage',
+  'email',
+  'actionLabel',
+  'actionIcon',
+  'layout',
+  'samiReveal',
+  'samiContact'
+]);
+
+
+export const SamiCookieConsent = /*@__PURE__*/ defineContainer<JSX.SamiCookieConsent>('sami-cookie-consent', undefined, [
+  'storageKey',
+  'heading',
+  'message',
+  'policyHref',
+  'categories',
+  'variant',
+  'open',
+  'samiConsent'
 ]);
 
 
@@ -461,6 +533,77 @@ export const SamiCountdown = /*@__PURE__*/ defineContainer<JSX.SamiCountdown>('s
   'label',
   'size',
   'samiEnd'
+]);
+
+
+export const SamiCoupon = /*@__PURE__*/ defineContainer<JSX.SamiCoupon>('sami-coupon', undefined, [
+  'value',
+  'valueLabel',
+  'heading',
+  'description',
+  'code',
+  'expires',
+  'status',
+  'tone',
+  'actionLabel',
+  'samiApply'
+]);
+
+
+export const SamiCourseCard = /*@__PURE__*/ defineContainer<JSX.SamiCourseCard>('sami-course-card', undefined, [
+  'heading',
+  'image',
+  'href',
+  'kind',
+  'provider',
+  'providerLogo',
+  'instructor',
+  'rating',
+  'reviews',
+  'level',
+  'duration',
+  'lessons',
+  'skills',
+  'certificate',
+  'badge',
+  'price',
+  'oldPrice',
+  'currency',
+  'progress',
+  'videoDuration',
+  'layout'
+]);
+
+
+export const SamiCurrencyConverter = /*@__PURE__*/ defineContainer<JSX.SamiCurrencyConverter>('sami-currency-converter', undefined, [
+  'base',
+  'quote',
+  'buy',
+  'sell',
+  'bankBuy',
+  'bankSell',
+  'bonus',
+  'direction',
+  'amount',
+  'updatedAt',
+  'refresh',
+  'coupon',
+  'couponValidate',
+  'actionLabel',
+  'samiChange',
+  'samiSubmit',
+  'samiRefresh'
+]);
+
+
+export const SamiCurriculum = /*@__PURE__*/ defineContainer<JSX.SamiCurriculum>('sami-curriculum', undefined, [
+  'modules',
+  'current',
+  'heading',
+  'expanded',
+  'showSummary',
+  'samiSelect',
+  'samiLocked'
 ]);
 
 
@@ -555,6 +698,22 @@ export const SamiEmptyState = /*@__PURE__*/ defineContainer<JSX.SamiEmptyState>(
 ]);
 
 
+export const SamiEventCard = /*@__PURE__*/ defineContainer<JSX.SamiEventCard>('sami-event-card', undefined, [
+  'heading',
+  'image',
+  'date',
+  'moreDates',
+  'venue',
+  'city',
+  'category',
+  'priceFrom',
+  'currency',
+  'status',
+  'href',
+  'layout'
+]);
+
+
 export const SamiEventForm = /*@__PURE__*/ defineContainer<JSX.SamiEventForm>('sami-event-form', undefined, [
   'value',
   'people',
@@ -586,6 +745,20 @@ export const SamiExportButton = /*@__PURE__*/ defineContainer<JSX.SamiExportButt
 ]);
 
 
+export const SamiFab = /*@__PURE__*/ defineContainer<JSX.SamiFab>('sami-fab', undefined, [
+  'kind',
+  'label',
+  'icon',
+  'href',
+  'external',
+  'actions',
+  'extended',
+  'position',
+  'tone',
+  'threshold'
+]);
+
+
 export const SamiFacet = /*@__PURE__*/ defineContainer<JSX.SamiFacet, JSX.SamiFacet["value"]>('sami-facet', undefined, [
   'heading',
   'icon',
@@ -601,6 +774,14 @@ export const SamiFacet = /*@__PURE__*/ defineContainer<JSX.SamiFacet, JSX.SamiFa
 'value', 'samiChange');
 
 
+export const SamiFacts = /*@__PURE__*/ defineContainer<JSX.SamiFacts>('sami-facts', undefined, [
+  'items',
+  'variant',
+  'columns',
+  'label'
+]);
+
+
 export const SamiFavoriteButton = /*@__PURE__*/ defineContainer<JSX.SamiFavoriteButton>('sami-favorite-button', undefined, [
   'pressed',
   'label',
@@ -609,6 +790,22 @@ export const SamiFavoriteButton = /*@__PURE__*/ defineContainer<JSX.SamiFavorite
   'showLabel',
   'disabled',
   'samiChange'
+]);
+
+
+export const SamiFileConverter = /*@__PURE__*/ defineContainer<JSX.SamiFileConverter>('sami-file-converter', undefined, [
+  'heading',
+  'description',
+  'accept',
+  'target',
+  'maxSizeMb',
+  'maxFiles',
+  'merge',
+  'quality',
+  'pageSize',
+  'autoConvert',
+  'samiConvert',
+  'samiError'
 ]);
 
 
@@ -894,6 +1091,25 @@ export const SamiLoader = /*@__PURE__*/ defineContainer<JSX.SamiLoader>('sami-lo
 ]);
 
 
+export const SamiLoanCalculator = /*@__PURE__*/ defineContainer<JSX.SamiLoanCalculator>('sami-loan-calculator', undefined, [
+  'price',
+  'currency',
+  'currencies',
+  'downPayment',
+  'downMin',
+  'downMax',
+  'rate',
+  'years',
+  'yearsMin',
+  'yearsMax',
+  'insurance',
+  'insuranceRate',
+  'heading',
+  'disclaimer',
+  'samiChange'
+]);
+
+
 export const SamiLocalePicker = /*@__PURE__*/ defineContainer<JSX.SamiLocalePicker, JSX.SamiLocalePicker["value"]>('sami-locale-picker', undefined, [
   'countries',
   'languages',
@@ -1059,6 +1275,19 @@ export const SamiNumberField = /*@__PURE__*/ defineContainer<JSX.SamiNumberField
 'value', 'samiChange');
 
 
+export const SamiOrderTracker = /*@__PURE__*/ defineContainer<JSX.SamiOrderTracker>('sami-order-tracker', undefined, [
+  'steps',
+  'current',
+  'status',
+  'eta',
+  'etaLabel',
+  'orderId',
+  'heading',
+  'courier',
+  'samiContact'
+]);
+
+
 export const SamiOtpInput = /*@__PURE__*/ defineContainer<JSX.SamiOtpInput, JSX.SamiOtpInput["value"]>('sami-otp-input', undefined, [
   'label',
   'length',
@@ -1170,6 +1399,65 @@ export const SamiPriceBreakdown = /*@__PURE__*/ defineContainer<JSX.SamiPriceBre
 ]);
 
 
+export const SamiPricing = /*@__PURE__*/ defineContainer<JSX.SamiPricing>('sami-pricing', undefined, [
+  'plans',
+  'billing',
+  'showToggle',
+  'annualNote',
+  'currency',
+  'samiSelect',
+  'samiChange'
+]);
+
+
+export const SamiProductCard = /*@__PURE__*/ defineContainer<JSX.SamiProductCard>('sami-product-card', undefined, [
+  'heading',
+  'description',
+  'image',
+  'imageAlt',
+  'price',
+  'oldPrice',
+  'currency',
+  'priceFrom',
+  'badge',
+  'tags',
+  'merchant',
+  'soldCount',
+  'endsAt',
+  'fulfilment',
+  'rating',
+  'ratingCount',
+  'layout',
+  'action',
+  'actionLabel',
+  'quantity',
+  'maxQuantity',
+  'soldOut',
+  'href',
+  'openable',
+  'samiQuantityChange',
+  'samiAdd',
+  'samiOpen'
+]);
+
+
+export const SamiProductOptions = /*@__PURE__*/ defineContainer<JSX.SamiProductOptions>('sami-product-options', undefined, [
+  'groups',
+  'basePrice',
+  'currency',
+  'value',
+  'quantity',
+  'maxQuantity',
+  'showQuantity',
+  'showNotes',
+  'notes',
+  'showSubmit',
+  'submitLabel',
+  'samiChange',
+  'samiSubmit'
+]);
+
+
 export const SamiProgress = /*@__PURE__*/ defineContainer<JSX.SamiProgress>('sami-progress', undefined, [
   'value',
   'max',
@@ -1185,6 +1473,21 @@ export const SamiProgress = /*@__PURE__*/ defineContainer<JSX.SamiProgress>('sam
 ]);
 
 
+export const SamiPromoCode = /*@__PURE__*/ defineContainer<JSX.SamiPromoCode>('sami-promo-code', undefined, [
+  'value',
+  'status',
+  'message',
+  'label',
+  'placeholder',
+  'applyLabel',
+  'collapsed',
+  'uppercase',
+  'validate',
+  'samiApply',
+  'samiRemove'
+]);
+
+
 export const SamiQrCode = /*@__PURE__*/ defineContainer<JSX.SamiQrCode>('sami-qr-code', undefined, [
   'value',
   'level',
@@ -1194,6 +1497,33 @@ export const SamiQrCode = /*@__PURE__*/ defineContainer<JSX.SamiQrCode>('sami-qr
   'background',
   'label',
   'showValue'
+]);
+
+
+export const SamiQuantityStepper = /*@__PURE__*/ defineContainer<JSX.SamiQuantityStepper, JSX.SamiQuantityStepper["value"]>('sami-quantity-stepper', undefined, [
+  'value',
+  'min',
+  'max',
+  'step',
+  'collapsible',
+  'addLabel',
+  'name',
+  'size',
+  'variant',
+  'disabled',
+  'samiChange'
+],
+'value', 'samiChange');
+
+
+export const SamiQuiz = /*@__PURE__*/ defineContainer<JSX.SamiQuiz>('sami-quiz', undefined, [
+  'questions',
+  'heading',
+  'passScore',
+  'feedback',
+  'allowRetry',
+  'samiAnswer',
+  'samiFinish'
 ]);
 
 
@@ -1382,6 +1712,21 @@ export const SamiSearchField = /*@__PURE__*/ defineContainer<JSX.SamiSearchField
 ]);
 
 
+export const SamiSeatMap = /*@__PURE__*/ defineContainer<JSX.SamiSeatMap>('sami-seat-map', undefined, [
+  'zones',
+  'rows',
+  'taken',
+  'accessible',
+  'value',
+  'max',
+  'currency',
+  'stage',
+  'label',
+  'hideSummary',
+  'samiChange'
+]);
+
+
 export const SamiSegmented = /*@__PURE__*/ defineContainer<JSX.SamiSegmented, JSX.SamiSegmented["value"]>('sami-segmented', undefined, [
   'options',
   'value',
@@ -1410,6 +1755,18 @@ export const SamiSelect = /*@__PURE__*/ defineContainer<JSX.SamiSelect, JSX.Sami
   'samiChange'
 ],
 'value', 'samiChange');
+
+
+export const SamiShare = /*@__PURE__*/ defineContainer<JSX.SamiShare>('sami-share', undefined, [
+  'url',
+  'text',
+  'networks',
+  'variant',
+  'native',
+  'label',
+  'iconOnly',
+  'samiShare'
+]);
 
 
 export const SamiSidebar = /*@__PURE__*/ defineContainer<JSX.SamiSidebar>('sami-sidebar', undefined);
@@ -1474,6 +1831,29 @@ export const SamiStepper = /*@__PURE__*/ defineContainer<JSX.SamiStepper>('sami-
   'orientation',
   'clickable',
   'samiStepClick'
+]);
+
+
+export const SamiStoreCard = /*@__PURE__*/ defineContainer<JSX.SamiStoreCard>('sami-store-card', undefined, [
+  'heading',
+  'image',
+  'logo',
+  'cuisine',
+  'rating',
+  'ratingCount',
+  'deliveryTime',
+  'deliveryFee',
+  'minOrder',
+  'currency',
+  'distance',
+  'promo',
+  'status',
+  'opensAt',
+  'href',
+  'favorite',
+  'hideFavorite',
+  'layout',
+  'samiFavorite'
 ]);
 
 
@@ -1578,6 +1958,37 @@ export const SamiTextarea = /*@__PURE__*/ defineContainer<JSX.SamiTextarea, JSX.
 export const SamiThemeToggle = /*@__PURE__*/ defineContainer<JSX.SamiThemeToggle>('sami-theme-toggle', undefined, [
   'size',
   'samiThemeChange'
+]);
+
+
+export const SamiTicket = /*@__PURE__*/ defineContainer<JSX.SamiTicket>('sami-ticket', undefined, [
+  'heading',
+  'date',
+  'venue',
+  'zone',
+  'row',
+  'seat',
+  'gate',
+  'holder',
+  'kind',
+  'code',
+  'qrValue',
+  'image',
+  'status',
+  'layout'
+]);
+
+
+export const SamiTicketSelector = /*@__PURE__*/ defineContainer<JSX.SamiTicketSelector>('sami-ticket-selector', undefined, [
+  'tickets',
+  'value',
+  'maxTotal',
+  'currency',
+  'fewThreshold',
+  'heading',
+  'checkoutLabel',
+  'samiChange',
+  'samiCheckout'
 ]);
 
 
@@ -1737,6 +2148,23 @@ export const SamiUsageCard = /*@__PURE__*/ defineContainer<JSX.SamiUsageCard>('s
 ]);
 
 
+export const SamiVideoCard = /*@__PURE__*/ defineContainer<JSX.SamiVideoCard>('sami-video-card', undefined, [
+  'heading',
+  'thumbnail',
+  'href',
+  'duration',
+  'progress',
+  'channel',
+  'channelAvatar',
+  'verified',
+  'views',
+  'published',
+  'live',
+  'badge',
+  'layout'
+]);
+
+
 export const SamiWeeklyHours = /*@__PURE__*/ defineContainer<JSX.SamiWeeklyHours, JSX.SamiWeeklyHours["value"]>('sami-weekly-hours', undefined, [
   'label',
   'hideLabel',
@@ -1750,4 +2178,16 @@ export const SamiWeeklyHours = /*@__PURE__*/ defineContainer<JSX.SamiWeeklyHours
   'samiChange'
 ],
 'value', 'samiChange');
+
+
+export const SamiWhiteboard = /*@__PURE__*/ defineContainer<JSX.SamiWhiteboard>('sami-whiteboard', undefined, [
+  'value',
+  'storageKey',
+  'height',
+  'readonly',
+  'grid',
+  'filename',
+  'label',
+  'samiChange'
+]);
 

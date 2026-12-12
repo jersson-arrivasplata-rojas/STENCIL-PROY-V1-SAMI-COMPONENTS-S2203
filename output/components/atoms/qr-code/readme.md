@@ -30,11 +30,13 @@ Texto UTF-8, corrección de errores L/M/Q/H y zona de silencio configurable.
 ### Used by
 
  - [sami-invoice](../../organims/invoice)
+ - [sami-ticket](../../molecules/ticket)
 
 ### Graph
 ```mermaid
 graph TD;
   sami-invoice --> sami-qr-code
+  sami-ticket --> sami-qr-code
   style sami-qr-code fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

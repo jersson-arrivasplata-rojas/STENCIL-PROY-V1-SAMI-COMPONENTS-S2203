@@ -42,6 +42,19 @@ importa, acompáñalo de un campo numérico.
 | `samiInput`  | Mientras se arrastra; detalle: número o [desde, hasta]. | `CustomEvent<number \| number[]>` |
 
 
+## Dependencies
+
+### Used by
+
+ - [sami-loan-calculator](../../../organims/loan-calculator)
+
+### Graph
+```mermaid
+graph TD;
+  sami-loan-calculator --> sami-range
+  style sami-range fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

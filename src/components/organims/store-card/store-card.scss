@@ -129,8 +129,11 @@ sami-store-card {
   font-size: var(--sami-text-base);
   font-weight: 600;
   line-height: var(--sami-leading-tight);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* Hasta dos líneas: en tarjetas angostas el nombre del local no queda en «Sabores d…» */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
 }
 
 .sami-scard__link {

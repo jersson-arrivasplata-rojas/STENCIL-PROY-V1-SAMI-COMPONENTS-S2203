@@ -71,6 +71,8 @@ Type: `Promise<void>`
 ### Used by
 
  - [sami-amenities](../amenities)
+ - [sami-comments](../../organims/comments)
+ - [sami-whiteboard](../../organims/whiteboard)
 
 ### Depends on
 
@@ -84,6 +86,8 @@ graph TD;
   sami-modal --> sami-button
   sami-button --> sami-icon
   sami-amenities --> sami-modal
+  sami-comments --> sami-modal
+  sami-whiteboard --> sami-modal
   style sami-modal fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

@@ -76,6 +76,8 @@ Type: `Promise<void>`
  - [sami-nav-overflow](../nav-overflow)
  - [sami-navbar](../../organims/navbar)
  - [sami-report-card](../report-card)
+ - [sami-share](../share)
+ - [sami-whiteboard](../../organims/whiteboard)
 
 ### Graph
 ```mermaid
@@ -87,6 +89,8 @@ graph TD;
   sami-nav-overflow --> sami-popover
   sami-navbar --> sami-popover
   sami-report-card --> sami-popover
+  sami-share --> sami-popover
+  sami-whiteboard --> sami-popover
   style sami-popover fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

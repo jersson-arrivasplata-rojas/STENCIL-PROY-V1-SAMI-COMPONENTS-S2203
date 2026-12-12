@@ -38,3 +38,23 @@ export type { NavbarLink } from './components/organims/navbar/navbar';
 export type { MapMarker } from './components/organims/map/map';
 export { sanitizeHtml } from './utils/sanitize';
 export { parseTime } from './utils/time';
+
+/* Conversión de archivos (la usa sami-file-converter; también sirve sin el componente) */
+export { convertFile, detectKind, targetsFor, registerConverter, registerPdfEngine, hasPdfEngine, imagesToPdf, mergeImagesToPdf, ConvertError } from './utils/convert';
+export type { FileKind, TargetFormat, ConvertOptions, ConvertResult } from './utils/convert';
+export type { CartItem, CartTotals } from './components/organims/cart/cart';
+export type { ProductOptionGroup, ProductOption, ProductOptionsDetail } from './components/organims/product-options/product-options';
+export type { PromoResult } from './components/molecules/promo-code/promo-code';
+export type { TrackerStep, Courier } from './components/organims/order-tracker/order-tracker';
+export type { PricingPlan, PlanFeature } from './components/organims/pricing/pricing';
+export type { FactItem } from './components/molecules/facts/facts';
+export type { FabAction } from './components/molecules/fab/fab';
+export type { CookieCategory, CookieConsentValue } from './components/molecules/cookie-consent/cookie-consent';
+export type { LoanResult } from './components/organims/loan-calculator/loan-calculator';
+export type { ConversionDetail } from './components/organims/currency-converter/currency-converter';
+export type { CurriculumModule, Lesson } from './components/organims/curriculum/curriculum';
+export type { QuizQuestion, QuizResult } from './components/organims/quiz/quiz';
+export type { CommentItem, CommentUser } from './components/organims/comments/comments';
+export type { SeatZone, SeatRow } from './components/organims/seat-map/seat-map';
+export type { TicketType } from './components/organims/ticket-selector/ticket-selector';
+export type { WbElement } from './components/organims/whiteboard/whiteboard';

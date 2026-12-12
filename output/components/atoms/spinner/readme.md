@@ -26,6 +26,7 @@ con forma conocida usa sami-skeleton). Anuncia `label` a lectores de pantalla.
 ### Used by
 
  - [sami-data-table](../../organims/data-table)
+ - [sami-file-converter](../../organims/file-converter)
  - [sami-image-cropper](../../organims/image-cropper)
  - [sami-media-player](../../organims/media-player)
  - [sami-tree](../../molecules/tree)
@@ -34,6 +35,7 @@ con forma conocida usa sami-skeleton). Anuncia `label` a lectores de pantalla.
 ```mermaid
 graph TD;
   sami-data-table --> sami-spinner
+  sami-file-converter --> sami-spinner
   sami-image-cropper --> sami-spinner
   sami-media-player --> sami-spinner
   sami-tree --> sami-spinner

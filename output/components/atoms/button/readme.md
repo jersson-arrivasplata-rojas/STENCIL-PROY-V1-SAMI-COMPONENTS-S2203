@@ -46,28 +46,44 @@ Estados: hover, active (scale .97), focus-visible, disabled y loading.
  - [sami-alert-dialog](../../organims/alert-dialog)
  - [sami-amenities](../../molecules/amenities)
  - [sami-calendar](../../organims/calendar)
+ - [sami-cart](../../organims/cart)
  - [sami-chart](../../organims/chart)
  - [sami-chat](../../organims/chat)
  - [sami-color-picker](../fields/color-picker)
+ - [sami-comments](../../organims/comments)
+ - [sami-contact-card](../../organims/contact-card)
+ - [sami-cookie-consent](../../molecules/cookie-consent)
  - [sami-copy-button](../copy-button)
+ - [sami-coupon](../../molecules/coupon)
+ - [sami-currency-converter](../../organims/currency-converter)
  - [sami-data-table](../../organims/data-table)
  - [sami-drawer](../../organims/drawer)
  - [sami-export-button](../../molecules/export-button)
+ - [sami-file-converter](../../organims/file-converter)
  - [sami-file-upload](../../molecules/file-upload)
  - [sami-filter-pill](../../molecules/filter-pill)
  - [sami-image-cropper](../../organims/image-cropper)
  - [sami-image-zoom](../../organims/image-zoom)
  - [sami-itinerary](../../organims/itinerary)
  - [sami-modal](../../molecules/modal)
+ - [sami-order-tracker](../../organims/order-tracker)
+ - [sami-pricing](../../organims/pricing)
+ - [sami-product-card](../../organims/product-card)
+ - [sami-product-options](../../organims/product-options)
+ - [sami-promo-code](../../molecules/promo-code)
+ - [sami-quiz](../../organims/quiz)
  - [sami-range-calendar](../../organims/range-calendar)
  - [sami-report-card](../../molecules/report-card)
  - [sami-rich-text](../../organims/rich-text)
  - [sami-search-bar](../../organims/search-bar)
+ - [sami-share](../../molecules/share)
  - [sami-theme-toggle](../theme-toggle)
+ - [sami-ticket-selector](../../organims/ticket-selector)
  - [sami-toaster](../../molecules/toaster)
  - [sami-topbar](../../organims/topbar)
  - [sami-tour](../../organims/tour)
  - [sami-transfer](../../molecules/transfer)
+ - [sami-whiteboard](../../organims/whiteboard)
 
 ### Depends on
 
@@ -81,28 +97,44 @@ graph TD;
   sami-alert-dialog --> sami-button
   sami-amenities --> sami-button
   sami-calendar --> sami-button
+  sami-cart --> sami-button
   sami-chart --> sami-button
   sami-chat --> sami-button
   sami-color-picker --> sami-button
+  sami-comments --> sami-button
+  sami-contact-card --> sami-button
+  sami-cookie-consent --> sami-button
   sami-copy-button --> sami-button
+  sami-coupon --> sami-button
+  sami-currency-converter --> sami-button
   sami-data-table --> sami-button
   sami-drawer --> sami-button
   sami-export-button --> sami-button
+  sami-file-converter --> sami-button
   sami-file-upload --> sami-button
   sami-filter-pill --> sami-button
   sami-image-cropper --> sami-button
   sami-image-zoom --> sami-button
   sami-itinerary --> sami-button
   sami-modal --> sami-button
+  sami-order-tracker --> sami-button
+  sami-pricing --> sami-button
+  sami-product-card --> sami-button
+  sami-product-options --> sami-button
+  sami-promo-code --> sami-button
+  sami-quiz --> sami-button
   sami-range-calendar --> sami-button
   sami-report-card --> sami-button
   sami-rich-text --> sami-button
   sami-search-bar --> sami-button
+  sami-share --> sami-button
   sami-theme-toggle --> sami-button
+  sami-ticket-selector --> sami-button
   sami-toaster --> sami-button
   sami-topbar --> sami-button
   sami-tour --> sami-button
   sami-transfer --> sami-button
+  sami-whiteboard --> sami-button
   style sami-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

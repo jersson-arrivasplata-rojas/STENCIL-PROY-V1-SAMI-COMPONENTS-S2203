@@ -35,11 +35,13 @@ Botón «Guardar en favoritos» (corazón). Es un botón de alternar
 ### Used by
 
  - [sami-listing-card](../../organims/listing-card)
+ - [sami-store-card](../../organims/store-card)
 
 ### Graph
 ```mermaid
 graph TD;
   sami-listing-card --> sami-favorite-button
+  sami-store-card --> sami-favorite-button
   style sami-favorite-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

@@ -30,6 +30,7 @@ Estado vacío que enseña la interfaz: dice qué pasó y cuál es el siguiente p
 
 ### Used by
 
+ - [sami-cart](../../organims/cart)
  - [sami-chart](../../organims/chart)
  - [sami-data-table](../../organims/data-table)
 
@@ -41,6 +42,7 @@ Estado vacío que enseña la interfaz: dice qué pasó y cuál es el siguiente p
 ```mermaid
 graph TD;
   sami-empty-state --> sami-icon
+  sami-cart --> sami-empty-state
   sami-chart --> sami-empty-state
   sami-data-table --> sami-empty-state
   style sami-empty-state fill:#f9f,stroke:#333,stroke-width:4px

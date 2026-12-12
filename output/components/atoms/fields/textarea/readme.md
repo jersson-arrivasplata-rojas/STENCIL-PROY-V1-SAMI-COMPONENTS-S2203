@@ -53,6 +53,10 @@ Type: `Promise<void>`
 
 ## Dependencies
 
+### Used by
+
+ - [sami-product-options](../../../organims/product-options)
+
 ### Depends on
 
 - [sami-icon](../../icon)
@@ -61,6 +65,7 @@ Type: `Promise<void>`
 ```mermaid
 graph TD;
   sami-textarea --> sami-icon
+  sami-product-options --> sami-textarea
   style sami-textarea fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

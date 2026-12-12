@@ -34,7 +34,11 @@ Teclado: flechas mueven y seleccionan, Home/End van a los extremos.
 ### Used by
 
  - [sami-calendar](../../organims/calendar)
+ - [sami-comments](../../organims/comments)
+ - [sami-currency-converter](../../organims/currency-converter)
  - [sami-image-cropper](../../organims/image-cropper)
+ - [sami-loan-calculator](../../organims/loan-calculator)
+ - [sami-pricing](../../organims/pricing)
 
 ### Depends on
 
@@ -45,7 +49,11 @@ Teclado: flechas mueven y seleccionan, Home/End van a los extremos.
 graph TD;
   sami-segmented --> sami-icon
   sami-calendar --> sami-segmented
+  sami-comments --> sami-segmented
+  sami-currency-converter --> sami-segmented
   sami-image-cropper --> sami-segmented
+  sami-loan-calculator --> sami-segmented
+  sami-pricing --> sami-segmented
   style sami-segmented fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

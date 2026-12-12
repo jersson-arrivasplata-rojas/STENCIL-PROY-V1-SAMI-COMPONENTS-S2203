@@ -57,6 +57,7 @@ las casillas no cierran el menú; las opciones radio se excluyen entre hermanas 
  - [sami-nav-overflow](../nav-overflow)
  - [sami-navbar](../../organims/navbar)
  - [sami-report-card](../report-card)
+ - [sami-whiteboard](../../organims/whiteboard)
 
 ### Depends on
 
@@ -72,6 +73,7 @@ graph TD;
   sami-nav-overflow --> sami-menu-item
   sami-navbar --> sami-menu-item
   sami-report-card --> sami-menu-item
+  sami-whiteboard --> sami-menu-item
   style sami-menu-item fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

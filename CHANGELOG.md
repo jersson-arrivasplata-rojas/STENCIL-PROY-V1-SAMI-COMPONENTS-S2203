@@ -9,6 +9,27 @@
 - `sami-calendar`: `start-hour` y `end-hour` pasan de 7/21 a 0/24 por defecto (la rejilla abre desplazada al horario laboral). Pásalos explícitamente para conservar la rejilla corta.
 
 ### Nuevo
+- Pedidos, ofertas y finanzas (vistos en sitios de delivery, cupones, inmuebles y casas de cambio):
+  - `sami-store-card`: local con logo, cocina, valoración, tiempo y costo de envío, pedido mínimo, promoción y estado (cerrado con `opens-at`).
+  - `sami-product-card`: producto vertical u horizontal con descuento, etiquetas, vendidos, cuenta atrás (`ends-at`), agotado y acción `stepper` o `button` (`samiAdd`, `samiOpen`).
+  - `sami-product-options`: grupos de opciones `single`, `multi` y `quantity` con mínimos y máximos, precios extra, notas y cantidad; valida y emite `samiSubmit` con resumen y total.
+  - `sami-cart`: carrito con cantidades, envío, meta de envío gratis, tarifa de servicio, pedido mínimo, cupón (`promo` + `promo-validate`) y `hide-checkout` para un pedido ya hecho.
+  - `sami-coupon`, `sami-promo-code` (validador síncrono o asíncrono, `collapsed`) y `sami-quantity-stepper` (−/+, `collapsible` empieza como «Agregar»).
+  - `sami-order-tracker`: pasos del pedido, hora estimada y repartidor con llamar y escribir.
+  - `sami-currency-converter`: compra y venta, ahorro frente al banco, intercambio de monedas, cupón y cuenta atrás de la tasa.
+  - `sami-loan-calculator`: cuota con sistema francés, cuota inicial, plazo, seguro, cronograma por año y varias monedas (`currencies` como lista o JSON).
+  - `sami-facts` (`inline`, `tiles`, `list`), `sami-contact-card` (teléfono oculto hasta pedirlo, WhatsApp, correo) y `sami-share` (botones, popover o el menú nativo del sistema).
+  - `sami-pricing`: planes con facturación mensual o anual, plan destacado y usuarios por plan.
+- Aprendizaje, eventos y herramientas (vistos en plataformas de cursos, venta de entradas, video, pizarras y conversores):
+  - `sami-course-card`, `sami-curriculum` (módulos, lecciones con estado y avance) y `sami-quiz` (una o varias respuestas y verdadero/falso, con explicación, nota mínima y reintento).
+  - `sami-comments`: comentarios con respuestas, me gusta, fijados, orden y caja para escribir.
+  - `sami-video-card`: miniatura con duración, avance y «en vivo».
+  - `sami-event-card`, `sami-ticket` (entrada con QR), `sami-seat-map` (zonas, ocupados, accesibles, teclado con flechas) y `sami-ticket-selector` (tipos de entrada, cargos, disponibilidad y límites).
+  - `sami-whiteboard`: pizarra con selección, mano, lápiz, rectángulo, elipse, rombo, flecha, línea, texto, notas y borrador; zoom, deshacer y rehacer, guardado en `storage-key` y exportación a PNG, SVG o JSON. Diseño propio con los tokens de SAMI.
+  - `sami-file-converter`: convierte en el navegador PDF, imágenes, Word, Excel, CSV, JSON, Markdown, HTML y TXT entre sí; une imágenes en un PDF y descarga todo en ZIP. Detrás está `convertFile()` (exportado), con `registerConverter()` y `registerPdfEngine()` para sumar formatos. PDF a imagen página por página necesita pdf.js; sin él se extraen las fotos JPEG del PDF.
+  - `sami-fab` (botón flotante con menú de acciones o «Volver arriba») y `sami-cookie-consent` (aviso con categorías que se recuerda).
+- 7 iconos para la pizarra: `mouse-pointer`, `hand`, `square`, `circle`, `diamond`, `type`, `eraser` (229 en total).
+- Demo: `#/comida` (locales, menú, carrito y seguimiento), `#/cupones`, `#/inmuebles`, `#/cambio`, `#/cursos`, `#/entradas`, `#/video`, `#/pizarra`, `#/convertidor` y `#/marca`. La galería de componentes suma «Pedidos, ofertas y finanzas» y «Aprendizaje, eventos y herramientas».
 - Viajes y reservas (vistos en sitios de reservas de alojamiento, vuelos e inmuebles y en las maquetas de catálogo turístico):
   - `sami-search-bar` + `sami-search-field`: buscador en píldora con segmentos (destino, fechas, huéspedes…) que abren su panel y pasan al siguiente al elegir; en móvil se apila. `panel-width` fija el ancho del panel (los calendarios lo necesitan).
   - `sami-range-calendar`: dos meses para elegir llegada y salida, con noches, precio por día (`prices`, en la moneda de `currency`), días no disponibles (`disabled-dates`), `min-nights`/`max-nights` y fechas flexibles (`flexible`).

@@ -49,13 +49,19 @@ Type: `Promise<void>`
 
 ### Used by
 
+ - [sami-cookie-consent](../../../molecules/cookie-consent)
  - [sami-event-form](../../../organims/event-form)
+ - [sami-file-converter](../../../organims/file-converter)
+ - [sami-loan-calculator](../../../organims/loan-calculator)
  - [sami-weekly-hours](../weekly-hours)
 
 ### Graph
 ```mermaid
 graph TD;
+  sami-cookie-consent --> sami-switch
   sami-event-form --> sami-switch
+  sami-file-converter --> sami-switch
+  sami-loan-calculator --> sami-switch
   sami-weekly-hours --> sami-switch
   style sami-switch fill:#f9f,stroke:#333,stroke-width:4px
 ```

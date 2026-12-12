@@ -253,6 +253,35 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-itinerary` | Itinerario por días con horas, tipo, precio y totales. |
 | `sami-locale-picker` | País, idioma y moneda. |
 
+**Pedidos, ofertas y finanzas**
+
+| Componente | Para qué |
+|---|---|
+| `sami-store-card` | Local o tienda: logo, cocina, valoración, tiempo y costo de envío, pedido mínimo, promoción y estado. |
+| `sami-product-card` | Producto vertical u horizontal con descuento, etiquetas, vendidos, cuenta atrás, agotado y botón o −/+. |
+| `sami-product-options` | Opciones del producto (una, varias o por cantidad) con precios extra, notas y validación. |
+| `sami-cart` | Carrito con envío, meta de envío gratis, tarifa de servicio, pedido mínimo y cupón. |
+| `sami-coupon`, `sami-promo-code`, `sami-quantity-stepper` | Cupón con código, campo de código con validador y selector −/+. |
+| `sami-order-tracker` | Estado del pedido paso a paso, hora estimada y repartidor. |
+| `sami-currency-converter` | Cambio de moneda con compra y venta, ahorro frente al banco y cupón. |
+| `sami-loan-calculator` | Simulador de crédito hipotecario con cuota, intereses y cronograma. |
+| `sami-facts` | Datos clave en línea, mosaicos o lista. |
+| `sami-contact-card`, `sami-share` | Contacto de un anunciante y botones para compartir. |
+| `sami-pricing` | Planes y precios con facturación mensual o anual. |
+
+**Aprendizaje, eventos y herramientas**
+
+| Componente | Para qué |
+|---|---|
+| `sami-course-card`, `sami-curriculum`, `sami-quiz` | Ficha de curso, temario con avance y cuestionario con explicación. |
+| `sami-comments` | Comentarios con respuestas, me gusta y fijados. |
+| `sami-video-card` | Miniatura de video con duración, avance y «en vivo». |
+| `sami-event-card`, `sami-ticket` | Evento con fecha, lugar y estado; entrada con QR. |
+| `sami-seat-map`, `sami-ticket-selector` | Elegir asientos en un mapa o cantidades por tipo de entrada. |
+| `sami-whiteboard` | Pizarra con formas, flechas, texto, notas y lápiz; exporta a PNG, SVG o JSON. |
+| `sami-file-converter` | Convierte PDF, imágenes, Word, Excel, CSV, JSON, Markdown, HTML y TXT en el navegador. También está la función `convertFile()`. |
+| `sami-fab`, `sami-cookie-consent` | Botón flotante con acciones y aviso de cookies. |
+
 **Avisos y capas**
 
 | Componente | Para qué |
@@ -386,7 +415,7 @@ La demo tiene una página para probar cada una (`#/funciones`).
 
 ### Iconos
 
-`<sami-icon name="bar-chart">` incluye 222 iconos de trazo (derivados de Lucide, licencia ISC); el catálogo con buscador está en la demo (`#/iconos`) y `iconNames()` devuelve la lista. Para añadir más:
+`<sami-icon name="bar-chart">` incluye 229 iconos de trazo (derivados de Lucide, licencia ISC); el catálogo con buscador está en la demo (`#/iconos`) y `iconNames()` devuelve la lista. Para añadir más:
 
 ```js
 import { registerIcons } from '@jersson-arrivasplata-rojas/sami';

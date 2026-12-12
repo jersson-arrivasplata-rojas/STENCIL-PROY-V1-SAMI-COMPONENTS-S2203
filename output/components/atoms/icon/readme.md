@@ -50,6 +50,7 @@ Icono de interfaz.
  - [sami-button](../button)
  - [sami-calendar](../../organims/calendar)
  - [sami-carousel](../../organims/carousel)
+ - [sami-cart](../../organims/cart)
  - [sami-category-nav](../../molecules/category-nav)
  - [sami-chat](../../organims/chat)
  - [sami-checkbox](../fields/checkbox)
@@ -60,12 +61,22 @@ Icono de interfaz.
  - [sami-color-picker](../fields/color-picker)
  - [sami-combobox](../fields/combobox)
  - [sami-command-palette](../../organims/command-palette)
+ - [sami-comments](../../organims/comments)
  - [sami-compare-slider](../../molecules/compare-slider)
+ - [sami-contact-card](../../organims/contact-card)
+ - [sami-coupon](../../molecules/coupon)
+ - [sami-course-card](../../organims/course-card)
+ - [sami-currency-converter](../../organims/currency-converter)
+ - [sami-curriculum](../../organims/curriculum)
  - [sami-data-table](../../organims/data-table)
  - [sami-date-picker](../fields/date-picker)
  - [sami-empty-state](../../molecules/empty-state)
+ - [sami-event-card](../../organims/event-card)
  - [sami-event-form](../../organims/event-form)
+ - [sami-fab](../../molecules/fab)
  - [sami-facet](../../molecules/facet)
+ - [sami-facts](../../molecules/facts)
+ - [sami-file-converter](../../organims/file-converter)
  - [sami-file-upload](../../molecules/file-upload)
  - [sami-filter-pill](../../molecules/filter-pill)
  - [sami-guest-picker](../../molecules/guest-picker)
@@ -75,6 +86,7 @@ Icono de interfaz.
  - [sami-lightbox](../../organims/lightbox)
  - [sami-list-group](../../molecules/list-group)
  - [sami-listing-card](../../organims/listing-card)
+ - [sami-loan-calculator](../../organims/loan-calculator)
  - [sami-locale-picker](../../molecules/locale-picker)
  - [sami-map](../../organims/map)
  - [sami-media-player](../../organims/media-player)
@@ -84,24 +96,36 @@ Icono de interfaz.
  - [sami-nav-overflow](../../molecules/nav-overflow)
  - [sami-navbar](../../organims/navbar)
  - [sami-number-field](../fields/number-field)
+ - [sami-order-tracker](../../organims/order-tracker)
  - [sami-otp-input](../fields/otp-input)
  - [sami-pagination](../../molecules/pagination)
  - [sami-password-field](../fields/password-field)
  - [sami-payment-card](../../molecules/payment-card)
  - [sami-price-breakdown](../../molecules/price-breakdown)
+ - [sami-pricing](../../organims/pricing)
+ - [sami-product-card](../../organims/product-card)
+ - [sami-product-options](../../organims/product-options)
+ - [sami-promo-code](../../molecules/promo-code)
+ - [sami-quantity-stepper](../quantity-stepper)
+ - [sami-quiz](../../organims/quiz)
  - [sami-radio-group](../fields/radio-group)
  - [sami-rating-breakdown](../../molecules/rating-breakdown)
  - [sami-review-score](../review-score)
  - [sami-rich-text](../../organims/rich-text)
  - [sami-search-field](../../organims/search-bar)
+ - [sami-seat-map](../../organims/seat-map)
  - [sami-segmented](../../molecules/segmented)
  - [sami-select](../fields/select)
+ - [sami-share](../../molecules/share)
  - [sami-sortable](../../molecules/sortable)
  - [sami-stat](../../molecules/stat)
  - [sami-stepper](../../molecules/stepper)
+ - [sami-store-card](../../organims/store-card)
  - [sami-tabs](../../molecules/tabs-nav)
  - [sami-text-field](../fields/text-field)
  - [sami-textarea](../fields/textarea)
+ - [sami-ticket](../../molecules/ticket)
+ - [sami-ticket-selector](../../organims/ticket-selector)
  - [sami-time-picker](../fields/time-picker)
  - [sami-time-slots](../fields/time-slots)
  - [sami-timeline](../../molecules/timeline)
@@ -110,7 +134,9 @@ Icono de interfaz.
  - [sami-topbar](../../organims/topbar)
  - [sami-transfer](../../molecules/transfer)
  - [sami-tree](../../molecules/tree)
+ - [sami-video-card](../../organims/video-card)
  - [sami-weekly-hours](../fields/weekly-hours)
+ - [sami-whiteboard](../../organims/whiteboard)
 
 ### Graph
 ```mermaid
@@ -128,6 +154,7 @@ graph TD;
   sami-button --> sami-icon
   sami-calendar --> sami-icon
   sami-carousel --> sami-icon
+  sami-cart --> sami-icon
   sami-category-nav --> sami-icon
   sami-chat --> sami-icon
   sami-checkbox --> sami-icon
@@ -138,12 +165,22 @@ graph TD;
   sami-color-picker --> sami-icon
   sami-combobox --> sami-icon
   sami-command-palette --> sami-icon
+  sami-comments --> sami-icon
   sami-compare-slider --> sami-icon
+  sami-contact-card --> sami-icon
+  sami-coupon --> sami-icon
+  sami-course-card --> sami-icon
+  sami-currency-converter --> sami-icon
+  sami-curriculum --> sami-icon
   sami-data-table --> sami-icon
   sami-date-picker --> sami-icon
   sami-empty-state --> sami-icon
+  sami-event-card --> sami-icon
   sami-event-form --> sami-icon
+  sami-fab --> sami-icon
   sami-facet --> sami-icon
+  sami-facts --> sami-icon
+  sami-file-converter --> sami-icon
   sami-file-upload --> sami-icon
   sami-filter-pill --> sami-icon
   sami-guest-picker --> sami-icon
@@ -153,6 +190,7 @@ graph TD;
   sami-lightbox --> sami-icon
   sami-list-group --> sami-icon
   sami-listing-card --> sami-icon
+  sami-loan-calculator --> sami-icon
   sami-locale-picker --> sami-icon
   sami-map --> sami-icon
   sami-media-player --> sami-icon
@@ -162,24 +200,36 @@ graph TD;
   sami-nav-overflow --> sami-icon
   sami-navbar --> sami-icon
   sami-number-field --> sami-icon
+  sami-order-tracker --> sami-icon
   sami-otp-input --> sami-icon
   sami-pagination --> sami-icon
   sami-password-field --> sami-icon
   sami-payment-card --> sami-icon
   sami-price-breakdown --> sami-icon
+  sami-pricing --> sami-icon
+  sami-product-card --> sami-icon
+  sami-product-options --> sami-icon
+  sami-promo-code --> sami-icon
+  sami-quantity-stepper --> sami-icon
+  sami-quiz --> sami-icon
   sami-radio-group --> sami-icon
   sami-rating-breakdown --> sami-icon
   sami-review-score --> sami-icon
   sami-rich-text --> sami-icon
   sami-search-field --> sami-icon
+  sami-seat-map --> sami-icon
   sami-segmented --> sami-icon
   sami-select --> sami-icon
+  sami-share --> sami-icon
   sami-sortable --> sami-icon
   sami-stat --> sami-icon
   sami-stepper --> sami-icon
+  sami-store-card --> sami-icon
   sami-tabs --> sami-icon
   sami-text-field --> sami-icon
   sami-textarea --> sami-icon
+  sami-ticket --> sami-icon
+  sami-ticket-selector --> sami-icon
   sami-time-picker --> sami-icon
   sami-time-slots --> sami-icon
   sami-timeline --> sami-icon
@@ -188,7 +238,9 @@ graph TD;
   sami-topbar --> sami-icon
   sami-transfer --> sami-icon
   sami-tree --> sami-icon
+  sami-video-card --> sami-icon
   sami-weekly-hours --> sami-icon
+  sami-whiteboard --> sami-icon
   style sami-icon fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

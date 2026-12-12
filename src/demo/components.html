@@ -110,6 +110,8 @@
         <li><a href="#cat-trabajo">Trabajo en equipo <span class="g-toc__n">3</span></a></li>
         <li><a href="#cat-pantallas">Pantallas y comercio <span class="g-toc__n">5</span></a></li>
         <li><a href="#cat-viajes">Viajes y reservas <span class="g-toc__n">9</span></a></li>
+        <li><a href="#cat-pedidos">Pedidos, ofertas y finanzas <span class="g-toc__n">9</span></a></li>
+        <li><a href="#cat-aprender">Aprendizaje, eventos y herramientas <span class="g-toc__n">11</span></a></li>
       </ul>
     </nav>
 
@@ -1283,6 +1285,167 @@
         </div>
       </section>
 
+      <section class="g-cat" id="cat-pedidos" aria-labelledby="cat-pedidos-h">
+        <header class="g-cat__head">
+          <h2 class="g-cat__title" id="cat-pedidos-h">Pedidos, ofertas y finanzas</h2>
+          <p class="g-cat__desc">Fichas de local y producto, opciones, carrito, cupones, seguimiento del pedido, cambio de moneda, simulador de crédito, datos clave, contacto y planes.</p>
+        </header>
+        <div class="g-grid">
+      <section class="g-card g-card--wide" aria-labelledby="h-store">
+          <h3 class="g-card__title" id="h-store">Fichas de local y de producto</h3>
+          <div class="g-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr))">
+            <sami-store-card heading="Sabores del Norte" href="#h-store" image="img/comida/lomo.svg" cuisine="Criolla · Parrillas" rating="4.8" rating-count="2140" delivery-time="25-35" delivery-fee="0" min-order="20" distance="1.2" promo="20 % en tu primer pedido" currency="PEN"></sami-store-card>
+            <sami-store-card heading="Wok de la Esquina" href="#h-store" image="img/comida/chaufa.svg" cuisine="Chifa" rating="4.6" rating-count="980" delivery-time="30-45" delivery-fee="4.9" min-order="25" distance="2.8" status="closed" opens-at="18:00" currency="PEN"></sami-store-card>
+            <sami-product-card id="g-prod-deal" heading="Pizza familiar + gaseosa" description="Masa delgada, 8 porciones." image="img/comida/pizza.svg" price="39.9" old-price="62" currency="PEN" merchant="Horno Norte" sold-count="1240" action="button" action-label="Comprar"></sami-product-card>
+            <sami-product-card heading="Suspiro de la casa" description="Manjar y merengue al oporto." image="img/comida/postre.svg" price="12" currency="PEN" sold-out action="button" action-label="Agregar"></sami-product-card>
+          </div>
+          <div class="sami-mt-4"><sami-product-card layout="horizontal" heading="Ceviche clásico" description="Pescado del día con leche de tigre, camote y choclo." image="img/comida/ceviche.svg" price="36" currency="PEN" rating="4.9" rating-count="640" tags='["Picante opcional"]' action="stepper" quantity="1"></sami-product-card></div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-popt">
+          <h3 class="g-card__title" id="h-popt">Opciones de producto</h3>
+          <sami-product-options id="g-popt" base-price="59.9" currency="PEN" show-notes submit-label="Agregar"></sami-product-options>
+          <p id="g-popt-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-cart">
+          <h3 class="g-card__title" id="h-cart">Carrito</h3>
+          <sami-cart id="g-cart" merchant="Sabores del Norte" currency="PEN" delivery-fee="4.9" free-delivery-from="80" service-fee="1.5" min-order="20" promo></sami-cart>
+          <p class="sami-small sami-text-muted sami-mt-2">Prueba el cupón <code>NORTE20</code>.</p>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-coupon">
+          <h3 class="g-card__title" id="h-coupon">Cupones, código y cantidad</h3>
+          <div class="g-stack">
+            <sami-coupon id="g-coupon" value="20 %" heading="En tu primer pedido" description="Tope de S/ 25 de descuento." code="NORTE20" action-label="Usar"></sami-coupon>
+            <sami-coupon value="Envío gratis" heading="Pedidos desde S/ 40" code="ENVIOGRATIS" tone="success" status="applied"></sami-coupon>
+            <sami-promo-code id="g-promo" placeholder="Código de descuento"></sami-promo-code>
+            <sami-promo-code collapsed></sami-promo-code>
+            <div class="g-row" style="align-items: center"><sami-quantity-stepper value="2" max="10"></sami-quantity-stepper><sami-quantity-stepper value="0" collapsible add-label="Agregar" size="sm"></sami-quantity-stepper></div>
+          </div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-track">
+          <h3 class="g-card__title" id="h-track">Seguimiento del pedido</h3>
+          <sami-order-tracker id="g-track" heading="Pedido N-48210" current="onTheWay" eta="20:45" courier='{"name":"Carlos Mendoza","vehicle":"Moto","plate":"NX-1234","rating":4.9,"phone":"+51900000456"}'></sami-order-tracker>
+          <div class="g-row sami-mt-3"><sami-button id="g-track-next" size="sm" icon="arrow-right" label="Siguiente estado"></sami-button></div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-fx">
+          <h3 class="g-card__title" id="h-fx">Cambio de moneda</h3>
+          <sami-currency-converter id="g-fx" base="USD" quote="PEN" buy="3.712" sell="3.738" bank-buy="3.66" bank-sell="3.81" amount="1000" refresh="300" coupon action-label="Iniciar operación"></sami-currency-converter>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-loan">
+          <h3 class="g-card__title" id="h-loan">Simulador de crédito y datos clave</h3>
+          <div class="g-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr))">
+            <sami-loan-calculator price="520000" currency="PEN" currencies='["PEN","USD"]' down-payment="20" rate="9.5" years="20" insurance></sami-loan-calculator>
+            <div class="g-stack">
+              <sami-facts variant="tiles" label="Datos del inmueble" items='[{"value":"120 m²","label":"Área techada","icon":"ruler"},{"value":"3","label":"Dormitorios","icon":"bed"},{"value":"2","label":"Baños","icon":"bath"},{"value":"1","label":"Estacionamientos","icon":"square-parking"}]'></sami-facts>
+              <sami-facts variant="inline" label="Datos del curso" items='[{"value":"6 h 20 min","label":"Duración","icon":"clock"},{"value":"32","label":"Clases","icon":"play"},{"value":"Intermedio","label":"Nivel","icon":"bar-chart"},{"value":"Sí","label":"Certificado","icon":"shield-check"}]'></sami-facts>
+              <sami-facts variant="list" columns="2" label="Características" items='[{"value":"Piso 8","label":"Ubicación"},{"value":"2019","label":"Año"},{"value":"S/ 450","label":"Mantenimiento"},{"value":"Sí","label":"Ascensor"}]'></sami-facts>
+            </div>
+          </div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-contact">
+          <h3 class="g-card__title" id="h-contact">Contacto y compartir</h3>
+          <sami-contact-card name="Inmobiliaria Norte Casa" role="Agente: Rosa Villanueva" verified response-time="Responde en menos de 1 hora" hours="Lun a sáb, 9:00 a 19:00" phone="+51 900 000 315" mask-phone whatsapp="+51900000315" email="ventas@norte.example" action-label="Solicitar visita" action-icon="calendar"></sami-contact-card>
+          <div class="g-stack sami-mt-4">
+            <sami-share variant="buttons" url="https://norte.example/r/demo" text="Mira esta ficha en Norte Casa"></sami-share>
+            <div class="g-row"><sami-share variant="popover" url="https://norte.example/r/demo"></sami-share><sami-share variant="popover" icon-only url="https://norte.example/r/demo"></sami-share></div>
+          </div>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-pricing">
+          <h3 class="g-card__title" id="h-pricing">Planes y precios</h3>
+          <sami-pricing id="g-pricing" currency="USD" annual-note="Ahorra 37 %"></sami-pricing>
+        </section>
+
+        </div>
+      </section>
+
+      <section class="g-cat" id="cat-aprender" aria-labelledby="cat-aprender-h">
+        <header class="g-cat__head">
+          <h2 class="g-cat__title" id="cat-aprender-h">Aprendizaje, eventos y herramientas</h2>
+          <p class="g-cat__desc">Cursos, temario, cuestionarios, comentarios, videos, eventos, asientos y entradas, pizarra, convertidor de archivos, botón flotante y aviso de cookies.</p>
+        </header>
+        <div class="g-grid">
+      <section class="g-card g-card--wide" aria-labelledby="h-course">
+          <h3 class="g-card__title" id="h-course">Fichas de curso</h3>
+          <div class="g-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr))">
+            <sami-course-card heading="Diseño de interfaces accesibles" href="#h-course" image="img/cursos/diseno.svg" provider="Norte Academia" instructor="Lucía Paredes" rating="4.8" reviews="2310" level="intermediate" duration="6 h 20 min" lessons="32" skills='["Figma","Accesibilidad"]' certificate price="49" old-price="89" currency="USD" badge="Más vendido"></sami-course-card>
+            <sami-course-card heading="Análisis de datos con hojas de cálculo" href="#h-course" image="img/cursos/datos.svg" provider="Norte Academia" instructor="Mateo Quispe" rating="4.7" reviews="1840" level="beginner" duration="4 h 45 min" lessons="26" certificate price="0" currency="USD"></sami-course-card>
+          </div>
+          <div class="sami-mt-4"><sami-course-card layout="horizontal" heading="Programación web desde cero" href="#h-course" image="img/cursos/programacion.svg" provider="Norte Academia" instructor="Valeria Soto" rating="4.9" reviews="5120" level="beginner" duration="12 h" lessons="64" certificate progress="40"></sami-course-card></div>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-curr">
+          <h3 class="g-card__title" id="h-curr">Temario</h3>
+          <sami-curriculum id="g-curr" heading="Contenido del curso" current="l3" show-summary></sami-curriculum>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-quiz">
+          <h3 class="g-card__title" id="h-quiz">Cuestionario</h3>
+          <sami-quiz id="g-quiz" heading="Repaso de la clase" pass-score="70" allow-retry></sami-quiz>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-cmt">
+          <h3 class="g-card__title" id="h-cmt">Comentarios</h3>
+          <sami-comments id="g-cmt" heading="Comentarios" count="318"></sami-comments>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-vcard">
+          <h3 class="g-card__title" id="h-vcard">Fichas de video</h3>
+          <div class="g-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr))">
+            <sami-video-card id="g-vc-1" heading="Ceviche en 10 minutos" href="#h-vcard" thumbnail="img/comida/ceviche.svg" channel="Cocina Norte" verified views="184000" duration="642"></sami-video-card>
+            <sami-video-card heading="Cómo leer un tablero de datos" href="#h-vcard" thumbnail="img/cursos/datos.svg" channel="Norte Academia" views="52100" duration="1310" progress="35"></sami-video-card>
+            <sami-video-card heading="En vivo: feria gastronómica" href="#h-vcard" thumbnail="img/eventos/feria.svg" channel="Norte TV" views="3200" live></sami-video-card>
+          </div>
+          <div class="sami-mt-4" style="max-width: 420px"><sami-video-card layout="horizontal" heading="Concierto completo: Orquesta Juvenil" href="#h-vcard" thumbnail="img/eventos/concierto.svg" channel="Norte Tickets" verified views="1300000" duration="5420"></sami-video-card></div>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-event">
+          <h3 class="g-card__title" id="h-event">Eventos y entrada</h3>
+          <div class="g-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr))">
+            <sami-event-card id="g-ev-1" heading="Festival Norte de Verano" href="#h-event" image="img/eventos/festival.svg" more-dates="1" venue="Explanada Sur" city="Lima" category="Música" price-from="120" currency="PEN" status="few"></sami-event-card>
+            <sami-event-card id="g-ev-2" heading="Final del torneo de clubes" href="#h-event" image="img/eventos/futbol.svg" venue="Estadio Norte" city="Trujillo" category="Deportes" price-from="35" currency="PEN" status="soldout"></sami-event-card>
+          </div>
+          <div class="sami-mt-4"><sami-ticket id="g-ticket" heading="Orquesta Sinfónica Juvenil" venue="Gran Teatro Norte, Lima" zone="Platea" row="C" seat="7" gate="Puerta 3" holder="Ana Pérez" kind="Adulto" code="NT-9QX2-0710" image="img/eventos/concierto.svg"></sami-ticket></div>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-seats">
+          <h3 class="g-card__title" id="h-seats">Mapa de asientos</h3>
+          <sami-seat-map id="g-seats" currency="PEN" max="4" label="Mapa de asientos de la sala"></sami-seat-map>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-tsel">
+          <h3 class="g-card__title" id="h-tsel">Selector de entradas</h3>
+          <sami-ticket-selector id="g-tsel" currency="PEN" max-total="10" heading="Entradas"></sami-ticket-selector>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-wb">
+          <h3 class="g-card__title" id="h-wb">Pizarra</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Formas, flechas, texto, notas y lápiz; mover, zoom, deshacer y exportar a PNG, SVG o JSON.</p>
+          <sami-whiteboard id="g-wb" height="420px" label="Pizarra de ejemplo"></sami-whiteboard>
+        </section>
+
+      <section class="g-card g-card--wide" aria-labelledby="h-fconv">
+          <h3 class="g-card__title" id="h-fconv">Convertidor de archivos</h3>
+          <sami-file-converter heading="Convierte tus archivos" description="PDF, imágenes, Word, Excel, CSV, JSON, Markdown y más. Los archivos no salen del navegador."></sami-file-converter>
+        </section>
+
+      <section class="g-card" aria-labelledby="h-fab">
+          <h3 class="g-card__title" id="h-fab">Botón flotante y aviso de cookies</h3>
+          <p class="sami-small sami-text-muted">Al bajar por esta página aparece el botón «Volver arriba» (<code>sami-fab kind="top"</code>). El aviso de cookies se muestra solo hasta que la persona decide.</p>
+          <div class="g-row"><sami-button id="g-cookies" icon="settings" label="Mostrar aviso de cookies"></sami-button></div>
+          <p id="g-cookies-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
+        </section>
+
+        </div>
+      </section>
+
+      <sami-fab kind="top" label="Volver arriba"></sami-fab>
     </div>
   </main>
 
@@ -2108,6 +2271,124 @@
       document.getElementById('g-usage-range').addEventListener('samiChange', function (e) {
         usage.value = e.detail;
         usage.valueText = new Intl.NumberFormat('es').format(e.detail) + ' de 10.000';
+      });
+    })();
+    /* Pedidos, aprendizaje, eventos y herramientas */
+    (function () {
+      function $(x) { return document.getElementById(x); }
+      var now = Date.now();
+      var iso = function (ms) { return new Date(now + ms).toISOString(); };
+      var day = function (d, hour) { var x = new Date(now + d * 24 * 3600e3); x.setHours(hour, 0, 0, 0); return x.toISOString(); };
+      var promoCheck = function (code) {
+        code = String(code || '').toUpperCase();
+        if (code === 'NORTE20') return { ok: true, message: '20 % de descuento aplicado' };
+        return { ok: false, message: 'El código no existe o ya venció.' };
+      };
+      $('g-prod-deal').endsAt = iso(5 * 3600e3 + 12 * 60e3);
+      $('g-coupon').expires = iso(6 * 24 * 3600e3);
+      $('g-promo').validate = promoCheck;
+
+      var popt = $('g-popt');
+      popt.groups = [
+        { id: 'drink', label: 'Bebida', type: 'single', min: 1, max: 1, options: [{ id: 'chicha', label: 'Chicha morada 500 ml' }, { id: 'limonada', label: 'Limonada 500 ml' }, { id: 'agua', label: 'Agua sin gas' }] },
+        { id: 'sides', label: 'Acompañamientos', description: 'Elige hasta 2', type: 'multi', min: 0, max: 2, options: [{ id: 'arroz', label: 'Arroz blanco' }, { id: 'papas', label: 'Papas fritas', price: 4 }, { id: 'yuca', label: 'Yucas fritas', price: 5, disabled: true, description: 'Agotado por hoy' }] },
+        { id: 'sauces', label: 'Cremas', description: 'Hasta 3 en total', type: 'quantity', min: 0, max: 3, options: [{ id: 'aji', label: 'Ají de la casa' }, { id: 'rocoto', label: 'Rocoto', price: 1 }] }
+      ];
+      popt.addEventListener('samiSubmit', function (e) {
+        $('g-popt-out').textContent = e.detail.valid ? (e.detail.summary || 'Sin extras') + ' · S/ ' + e.detail.total.toFixed(2) : 'Falta elegir una opción obligatoria.';
+      });
+
+      var cart = $('g-cart');
+      cart.items = [
+        { id: 'a', name: 'Lomo saltado', options: 'Personal · Arroz blanco', price: 34, quantity: 1, image: 'img/comida/lomo.svg', max: 10 },
+        { id: 'b', name: 'Chicha morada 1 L', price: 12, quantity: 2, image: 'img/comida/bebida.svg', max: 10 }
+      ];
+      cart.promoValidate = promoCheck;
+
+      var STEPS = ['received', 'confirmed', 'preparing', 'onTheWay', 'delivered'];
+      $('g-track-next').addEventListener('click', function () {
+        var t = $('g-track');
+        t.current = STEPS[(STEPS.indexOf(t.current) + 1) % STEPS.length];
+      });
+      $('g-fx').updatedAt = iso(-4 * 60e3);
+
+      $('g-pricing').plans = [
+        { id: 'free', name: 'Gratis', description: 'Para empezar.', price: 0, features: ['Cursos gratuitos', 'Comunidad', { text: 'Certificados', included: false }], cta: 'Empezar gratis' },
+        { id: 'plus', name: 'Plus', description: 'Todo el catálogo, a tu ritmo.', price: { monthly: 19, annual: 144 }, highlighted: true, badge: 'Más elegido', features: ['Todo el catálogo', 'Certificados digitales', { text: 'Clases en vivo', included: true, hint: '2 por mes' }], cta: 'Suscribirme' },
+        { id: 'teams', name: 'Equipos', description: 'Para empresas y áreas.', price: { monthly: 15, annual: 120 }, unit: 'por usuario', features: ['Todo lo de Plus', 'Panel de avance', 'Facturación a la empresa'], cta: 'Cotizar', seats: { min: 3, max: 200, label: 'Usuarios' } }
+      ];
+
+      $('g-curr').modules = [
+        { id: 'm1', title: 'Bienvenida y fundamentos', lessons: [
+          { id: 'l1', title: 'Presentación del curso', type: 'video', duration: 4, status: 'done', preview: true },
+          { id: 'l2', title: 'Principios de accesibilidad', type: 'video', duration: 12, status: 'done' },
+          { id: 'l3', title: 'Lectura: pautas esenciales', type: 'reading', duration: 8 }
+        ] },
+        { id: 'm2', title: 'Color, contraste y tipografía', lessons: [
+          { id: 'l4', title: 'Contraste que se lee', type: 'video', duration: 15 },
+          { id: 'l5', title: 'Cuestionario del módulo', type: 'quiz', duration: 5 }
+        ] },
+        { id: 'm3', title: 'Proyecto final', lessons: [{ id: 'l6', title: 'Entrega y revisión', type: 'project', duration: 30, status: 'locked' }] }
+      ];
+      $('g-quiz').questions = [
+        { id: 'q1', text: '¿Cuál es el contraste mínimo recomendado para texto normal?', type: 'single', options: [{ id: 'a', text: '3:1' }, { id: 'b', text: '4,5:1' }, { id: 'c', text: '7:1' }], answer: 'b', explanation: 'Para texto normal se recomienda al menos 4,5:1.' },
+        { id: 'q2', text: '¿Qué elementos deben mostrar un foco visible?', type: 'multiple', options: [{ id: 'a', text: 'Botones' }, { id: 'b', text: 'Enlaces' }, { id: 'c', text: 'Imágenes decorativas' }], answer: ['a', 'b'], explanation: 'Todo lo que se opera con teclado necesita foco visible.' },
+        { id: 'q3', text: 'El color puede ser la única forma de transmitir un estado.', type: 'boolean', answer: 'false', explanation: 'Acompaña el color con texto, icono o forma.' }
+      ];
+      var cmt = $('g-cmt');
+      cmt.currentUser = { name: 'Ana Pérez' };
+      cmt.comments = [
+        { id: 'c1', author: 'Valeria Soto', text: '¿El contraste se mide igual en modo oscuro?', likes: 8, date: iso(-5 * 3600e3), replies: [{ id: 'c1a', author: 'Lucía Paredes', isAuthor: true, text: 'Sí, con los mismos umbrales.', likes: 6, date: iso(-4 * 3600e3) }] },
+        { id: 'c2', author: 'Mateo Quispe', text: 'Excelente explicación de los estados de los paneles.', likes: 3, date: iso(-26 * 3600e3), pinned: true }
+      ];
+      $('g-vc-1').published = iso(-2 * 24 * 3600e3);
+      $('g-ev-1').date = day(12, 15);
+      $('g-ev-2').date = day(9, 18);
+      $('g-ticket').date = day(20, 20);
+
+      var seats = $('g-seats');
+      seats.zones = [{ id: 'vip', label: 'Platea VIP', price: 180 }, { id: 'platea', label: 'Platea', price: 120 }, { id: 'balcon', label: 'Balcón', price: 60 }];
+      seats.rows = [
+        { label: 'A', zone: 'vip', seats: 'oooo__oooo' },
+        { label: 'B', zone: 'vip', seats: 'ooooo__ooooo' },
+        { label: 'C', zone: 'platea', seats: 'oooooo__oooooo' },
+        { label: 'D', zone: 'platea', seats: 'oooooo__oooooo' },
+        { label: 'E', zone: 'balcon', seats: 'oooooooo__oooooooo' }
+      ];
+      seats.taken = ['A3', 'B6', 'C1', 'C2', 'D7', 'E4', 'E5'];
+      seats.accessible = ['D1', 'D14'];
+      $('g-tsel').tickets = [
+        { id: 'early', name: 'Preventa', price: 90, status: 'ended', note: 'Terminó el 1 de diciembre' },
+        { id: 'general', name: 'General', description: 'Acceso a la explanada.', price: 120, fee: 12, available: 18, max: 8 },
+        { id: 'vip', name: 'VIP', description: 'Zona frente al escenario.', price: 260, fee: 26, available: 140, max: 4 }
+      ];
+
+      customElements.whenDefined('sami-whiteboard').then(function () {
+        var wb = $('g-wb');
+        (wb.componentOnReady ? wb.componentOnReady() : Promise.resolve()).then(function () {
+          wb.setElements([
+            { id: 't1', type: 'text', x: 40, y: 20, w: 380, h: 40, stroke: 'ink', fill: 'none', width: 2, text: 'Ideas para el lanzamiento', fontSize: 28 },
+            { id: 'n1', type: 'note', x: 40, y: 90, w: 170, h: 120, stroke: 'ink', fill: 'warning-soft', width: 1, text: 'Pedidos con un toque', fontSize: 16 },
+            { id: 'n2', type: 'note', x: 240, y: 90, w: 170, h: 120, stroke: 'ink', fill: 'success-soft', width: 1, text: 'Cupones por cumpleaños', fontSize: 16 },
+            { id: 'r1', type: 'rect', x: 40, y: 260, w: 170, h: 70, stroke: 'accent', fill: 'accent-soft', width: 2, text: 'Investigar', fontSize: 18 },
+            { id: 'r2', type: 'rect', x: 320, y: 260, w: 170, h: 70, stroke: 'accent', fill: 'accent-soft', width: 2, text: 'Diseñar', fontSize: 18 },
+            { id: 'a1', type: 'arrow', x: 210, y: 295, w: 110, h: 0, stroke: 'ink', fill: 'none', width: 2 }
+          ]);
+        });
+      });
+
+      $('g-cookies').addEventListener('click', function () {
+        var c = document.getElementById('g-consent');
+        if (!c) {
+          c = document.createElement('sami-cookie-consent');
+          c.id = 'g-consent';
+          c.storageKey = 'sami-gallery-cookies';
+          c.policyHref = '#h-fab';
+          c.addEventListener('samiConsent', function (e) { $('g-cookies-out').textContent = 'Elección guardada: ' + JSON.stringify(e.detail.categories || e.detail); });
+          document.body.appendChild(c);
+        }
+        if (c.reset) c.reset(false);
+        else c.open = true;
       });
     })();
   </script>

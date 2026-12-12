@@ -622,6 +622,45 @@ export declare interface SamiCarousel extends Components.SamiCarousel {
 
 
 @ProxyCmp({
+  inputs: ['checkoutLabel', 'currency', 'deliveryFee', 'discount', 'discountLabel', 'editable', 'freeDeliveryFrom', 'heading', 'hideCheckout', 'items', 'merchant', 'minOrder', 'promo', 'promoValidate', 'serviceFee']
+})
+@Component({
+  selector: 'sami-cart',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['checkoutLabel', 'currency', 'deliveryFee', 'discount', 'discountLabel', 'editable', 'freeDeliveryFrom', 'heading', 'hideCheckout', 'items', 'merchant', 'minOrder', 'promo', 'promoValidate', 'serviceFee'],
+})
+export class SamiCart {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiChange', 'samiRemove', 'samiCheckout']);
+  }
+}
+
+
+import type { CartItem as ISamiCartCartItem } from '@jersson-arrivasplata-rojas/sami';
+import type { CartTotals as ISamiCartCartTotals } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiCart extends Components.SamiCart {
+  /**
+   * Al cambiar productos o cantidades.
+   */
+  samiChange: EventEmitter<CustomEvent<{ items: [object Object][]; totals: [object Object] }>>;
+  /**
+   * Al quitar un producto.
+   */
+  samiRemove: EventEmitter<CustomEvent<{ item: [object Object] }>>;
+  /**
+   * Al pulsar el botón de pago.
+   */
+  samiCheckout: EventEmitter<CustomEvent<{ items: [object Object][]; totals: [object Object] }>>;
+}
+
+
+@ProxyCmp({
   inputs: ['deselectable', 'items', 'label', 'minTile', 'value', 'variant']
 })
 @Component({
@@ -925,6 +964,49 @@ export declare interface SamiCommandPalette extends Components.SamiCommandPalett
 
 
 @ProxyCmp({
+  inputs: ['comments', 'count', 'currentUser', 'heading', 'maxLength', 'readonly', 'sort'],
+  methods: ['addComment']
+})
+@Component({
+  selector: 'sami-comments',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['comments', 'count', 'currentUser', 'heading', 'maxLength', 'readonly', 'sort'],
+})
+export class SamiComments {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiComment', 'samiLike', 'samiEdit', 'samiDelete']);
+  }
+}
+
+
+import type { CommentItem as ISamiCommentsCommentItem } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiComments extends Components.SamiComments {
+  /**
+   * Al publicar un comentario o respuesta.
+   */
+  samiComment: EventEmitter<CustomEvent<{ comment: [object Object]; parentId?: string }>>;
+  /**
+   * Al marcar o quitar «me gusta».
+   */
+  samiLike: EventEmitter<CustomEvent<{ id: string; liked: boolean; likes: number }>>;
+  /**
+   * Al editar un comentario propio.
+   */
+  samiEdit: EventEmitter<CustomEvent<{ id: string; text: string }>>;
+  /**
+   * Al eliminar un comentario propio.
+   */
+  samiDelete: EventEmitter<CustomEvent<{ id: string }>>;
+}
+
+
+@ProxyCmp({
   inputs: ['afterAlt', 'afterLabel', 'afterSrc', 'beforeAlt', 'beforeLabel', 'beforeSrc', 'hideLabels', 'label', 'ratio', 'value']
 })
 @Component({
@@ -949,6 +1031,69 @@ export declare interface SamiCompareSlider extends Components.SamiCompareSlider 
    * Al mover el divisor; detalle: posición 0–100.
    */
   samiChange: EventEmitter<CustomEvent<number>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['actionIcon', 'actionLabel', 'address', 'avatar', 'company', 'email', 'hours', 'layout', 'logo', 'maskPhone', 'name', 'phone', 'responseTime', 'role', 'verified', 'whatsapp', 'whatsappMessage']
+})
+@Component({
+  selector: 'sami-contact-card',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['actionIcon', 'actionLabel', 'address', 'avatar', 'company', 'email', 'hours', 'layout', 'logo', 'maskPhone', 'name', 'phone', 'responseTime', 'role', 'verified', 'whatsapp', 'whatsappMessage'],
+})
+export class SamiContactCard {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiReveal', 'samiContact']);
+  }
+}
+
+
+export declare interface SamiContactCard extends Components.SamiContactCard {
+  /**
+   * Al mostrar el teléfono.
+   */
+  samiReveal: EventEmitter<CustomEvent<{ phone: string }>>;
+  /**
+   * Al pulsar cualquier canal o la acción principal.
+   */
+  samiContact: EventEmitter<CustomEvent<{ channel: 'phone' | 'whatsapp' | 'email' | 'action' }>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['categories', 'heading', 'message', 'open', 'policyHref', 'storageKey', 'variant'],
+  methods: ['getConsent', 'reset']
+})
+@Component({
+  selector: 'sami-cookie-consent',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['categories', 'heading', 'message', 'open', 'policyHref', 'storageKey', 'variant'],
+})
+export class SamiCookieConsent {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiConsent']);
+  }
+}
+
+
+import type { CookieConsentValue as ISamiCookieConsentCookieConsentValue } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiCookieConsent extends Components.SamiCookieConsent {
+  /**
+   * Al guardar la decisión.
+   */
+  samiConsent: EventEmitter<CustomEvent<ISamiCookieConsentCookieConsentValue>>;
 }
 
 
@@ -1005,6 +1150,130 @@ export declare interface SamiCountdown extends Components.SamiCountdown {
    * Al llegar a cero.
    */
   samiEnd: EventEmitter<CustomEvent<void>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['actionLabel', 'code', 'description', 'expires', 'heading', 'status', 'tone', 'value', 'valueLabel']
+})
+@Component({
+  selector: 'sami-coupon',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['actionLabel', 'code', 'description', 'expires', 'heading', 'status', 'tone', 'value', 'valueLabel'],
+})
+export class SamiCoupon {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiApply']);
+  }
+}
+
+
+export declare interface SamiCoupon extends Components.SamiCoupon {
+  /**
+   * Al pulsar el botón.
+   */
+  samiApply: EventEmitter<CustomEvent<{ code?: string }>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['badge', 'certificate', 'currency', 'duration', 'heading', 'href', 'image', 'instructor', 'kind', 'layout', 'lessons', 'level', 'oldPrice', 'price', 'progress', 'provider', 'providerLogo', 'rating', 'reviews', 'skills', 'videoDuration']
+})
+@Component({
+  selector: 'sami-course-card',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['badge', 'certificate', 'currency', 'duration', 'heading', 'href', 'image', 'instructor', 'kind', 'layout', 'lessons', 'level', 'oldPrice', 'price', 'progress', 'provider', 'providerLogo', 'rating', 'reviews', 'skills', 'videoDuration'],
+})
+export class SamiCourseCard {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SamiCourseCard extends Components.SamiCourseCard {}
+
+
+@ProxyCmp({
+  inputs: ['actionLabel', 'amount', 'bankBuy', 'bankSell', 'base', 'bonus', 'buy', 'coupon', 'couponValidate', 'direction', 'quote', 'refresh', 'sell', 'updatedAt'],
+  methods: ['getDetail']
+})
+@Component({
+  selector: 'sami-currency-converter',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['actionLabel', 'amount', 'bankBuy', 'bankSell', 'base', 'bonus', 'buy', 'coupon', 'couponValidate', 'direction', 'quote', 'refresh', 'sell', 'updatedAt'],
+})
+export class SamiCurrencyConverter {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiChange', 'samiSubmit', 'samiRefresh']);
+  }
+}
+
+
+import type { ConversionDetail as ISamiCurrencyConverterConversionDetail } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiCurrencyConverter extends Components.SamiCurrencyConverter {
+  /**
+   * Al cambiar montos u operación.
+   */
+  samiChange: EventEmitter<CustomEvent<ISamiCurrencyConverterConversionDetail>>;
+  /**
+   * Al pulsar el botón.
+   */
+  samiSubmit: EventEmitter<CustomEvent<ISamiCurrencyConverterConversionDetail>>;
+  /**
+   * Cuando termina la cuenta atrás de `refresh`.
+   */
+  samiRefresh: EventEmitter<CustomEvent<void>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['current', 'expanded', 'heading', 'modules', 'showSummary']
+})
+@Component({
+  selector: 'sami-curriculum',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['current', 'expanded', 'heading', 'modules', 'showSummary'],
+})
+export class SamiCurriculum {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiSelect', 'samiLocked']);
+  }
+}
+
+
+import type { Lesson as ISamiCurriculumLesson } from '@jersson-arrivasplata-rojas/sami';
+import type { CurriculumModule as ISamiCurriculumCurriculumModule } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiCurriculum extends Components.SamiCurriculum {
+  /**
+   * Al elegir una clase disponible.
+   */
+  samiSelect: EventEmitter<CustomEvent<{ lesson: [object Object]; module: [object Object] }>>;
+  /**
+   * Al pulsar una clase bloqueada.
+   */
+  samiLocked: EventEmitter<CustomEvent<{ lesson: [object Object]; module: [object Object] }>>;
 }
 
 
@@ -1193,6 +1462,28 @@ export declare interface SamiEmptyState extends Components.SamiEmptyState {}
 
 
 @ProxyCmp({
+  inputs: ['category', 'city', 'currency', 'date', 'heading', 'href', 'image', 'layout', 'moreDates', 'priceFrom', 'status', 'venue']
+})
+@Component({
+  selector: 'sami-event-card',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['category', 'city', 'currency', 'date', 'heading', 'href', 'image', 'layout', 'moreDates', 'priceFrom', 'status', 'venue'],
+})
+export class SamiEventCard {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SamiEventCard extends Components.SamiEventCard {}
+
+
+@ProxyCmp({
   inputs: ['defaultDuration', 'people', 'step', 'timeZones', 'value'],
   methods: ['validate', 'getValue', 'submit', 'reset']
 })
@@ -1260,6 +1551,28 @@ export declare interface SamiExportButton extends Components.SamiExportButton {
 
 
 @ProxyCmp({
+  inputs: ['actions', 'extended', 'external', 'href', 'icon', 'kind', 'label', 'position', 'threshold', 'tone']
+})
+@Component({
+  selector: 'sami-fab',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['actions', 'extended', 'external', 'href', 'icon', 'kind', 'label', 'position', 'threshold', 'tone'],
+})
+export class SamiFab {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SamiFab extends Components.SamiFab {}
+
+
+@ProxyCmp({
   inputs: ['collapsed', 'collapsible', 'heading', 'hideCounts', 'icon', 'limit', 'multiple', 'options', 'value'],
   methods: ['clear']
 })
@@ -1289,6 +1602,28 @@ export declare interface SamiFacet extends Components.SamiFacet {
 
 
 @ProxyCmp({
+  inputs: ['columns', 'items', 'label', 'variant']
+})
+@Component({
+  selector: 'sami-facts',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['columns', 'items', 'label', 'variant'],
+})
+export class SamiFacts {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SamiFacts extends Components.SamiFacts {}
+
+
+@ProxyCmp({
   inputs: ['disabled', 'label', 'overlay', 'pressed', 'showLabel', 'size']
 })
 @Component({
@@ -1313,6 +1648,41 @@ export declare interface SamiFavoriteButton extends Components.SamiFavoriteButto
    * Al cambiar; detalle: marcado.
    */
   samiChange: EventEmitter<CustomEvent<boolean>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['accept', 'autoConvert', 'description', 'heading', 'maxFiles', 'maxSizeMb', 'merge', 'pageSize', 'quality', 'target'],
+  methods: ['addFiles', 'convertAll', 'getResults', 'clear']
+})
+@Component({
+  selector: 'sami-file-converter',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['accept', 'autoConvert', 'description', 'heading', 'maxFiles', 'maxSizeMb', 'merge', 'pageSize', 'quality', 'target'],
+})
+export class SamiFileConverter {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiConvert', 'samiError']);
+  }
+}
+
+
+import type { ConvertResult as ISamiFileConverterConvertResult } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiFileConverter extends Components.SamiFileConverter {
+  /**
+   * Al terminar una tanda; el detalle tiene cada archivo y sus resultados.
+   */
+  samiConvert: EventEmitter<CustomEvent<{ items: Array<{ name: string; to: string; results: ISamiFileConverterConvertResult[] }> }>>;
+  /**
+   * Cuando un archivo no se puede convertir.
+   */
+  samiError: EventEmitter<CustomEvent<{ name: string; code: string; message: string }>>;
 }
 
 
@@ -1976,6 +2346,37 @@ export declare interface SamiLoader extends Components.SamiLoader {}
 
 
 @ProxyCmp({
+  inputs: ['currencies', 'currency', 'disclaimer', 'downMax', 'downMin', 'downPayment', 'heading', 'insurance', 'insuranceRate', 'price', 'rate', 'years', 'yearsMax', 'yearsMin'],
+  methods: ['getResult']
+})
+@Component({
+  selector: 'sami-loan-calculator',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['currencies', 'currency', 'disclaimer', 'downMax', 'downMin', 'downPayment', 'heading', 'insurance', 'insuranceRate', 'price', 'rate', 'years', 'yearsMax', 'yearsMin'],
+})
+export class SamiLoanCalculator {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiChange']);
+  }
+}
+
+
+import type { LoanResult as ISamiLoanCalculatorLoanResult } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiLoanCalculator extends Components.SamiLoanCalculator {
+  /**
+   * Al cambiar cualquier dato; detalle: el resultado.
+   */
+  samiChange: EventEmitter<CustomEvent<ISamiLoanCalculatorLoanResult>>;
+}
+
+
+@ProxyCmp({
   inputs: ['align', 'compact', 'countries', 'currencies', 'languages', 'open', 'value']
 })
 @Component({
@@ -2296,6 +2697,36 @@ export declare interface SamiNumberField extends Components.SamiNumberField {
 
 
 @ProxyCmp({
+  inputs: ['courier', 'current', 'eta', 'etaLabel', 'heading', 'orderId', 'status', 'steps']
+})
+@Component({
+  selector: 'sami-order-tracker',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['courier', 'current', 'eta', 'etaLabel', 'heading', 'orderId', 'status', 'steps'],
+})
+export class SamiOrderTracker {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiContact']);
+  }
+}
+
+
+import type { Courier as ISamiOrderTrackerCourier } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiOrderTracker extends Components.SamiOrderTracker {
+  /**
+   * Al pulsar llamar o escribir al repartidor.
+   */
+  samiContact: EventEmitter<CustomEvent<{ channel: 'call' | 'chat'; courier: [object Object] }>>;
+}
+
+
+@ProxyCmp({
   inputs: ['disabled', 'error', 'hint', 'label', 'length', 'mask', 'name', 'type', 'value'],
   methods: ['setFocus']
 })
@@ -2533,6 +2964,111 @@ export declare interface SamiPriceBreakdown extends Components.SamiPriceBreakdow
 
 
 @ProxyCmp({
+  inputs: ['annualNote', 'billing', 'currency', 'plans', 'showToggle']
+})
+@Component({
+  selector: 'sami-pricing',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['annualNote', 'billing', 'currency', 'plans', 'showToggle'],
+})
+export class SamiPricing {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiSelect', 'samiChange']);
+  }
+}
+
+
+import type { PricingPlan as ISamiPricingPricingPlan } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiPricing extends Components.SamiPricing {
+  /**
+   * Al elegir un plan.
+   */
+  samiSelect: EventEmitter<CustomEvent<{ plan: [object Object]; billing: 'monthly' | 'annual'; seats?: number; price: number }>>;
+  /**
+   * Al cambiar la facturación.
+   */
+  samiChange: EventEmitter<CustomEvent<'monthly' | 'annual'>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['action', 'actionLabel', 'badge', 'currency', 'description', 'endsAt', 'fulfilment', 'heading', 'href', 'image', 'imageAlt', 'layout', 'maxQuantity', 'merchant', 'oldPrice', 'openable', 'price', 'priceFrom', 'quantity', 'rating', 'ratingCount', 'soldCount', 'soldOut', 'tags']
+})
+@Component({
+  selector: 'sami-product-card',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['action', 'actionLabel', 'badge', 'currency', 'description', 'endsAt', 'fulfilment', 'heading', 'href', 'image', 'imageAlt', 'layout', 'maxQuantity', 'merchant', 'oldPrice', 'openable', 'price', 'priceFrom', 'quantity', 'rating', 'ratingCount', 'soldCount', 'soldOut', 'tags'],
+})
+export class SamiProductCard {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiQuantityChange', 'samiAdd', 'samiOpen']);
+  }
+}
+
+
+export declare interface SamiProductCard extends Components.SamiProductCard {
+  /**
+   * Al cambiar la cantidad con el selector.
+   */
+  samiQuantityChange: EventEmitter<CustomEvent<{ quantity: number }>>;
+  /**
+   * Al pulsar el botón (`action="button"`).
+   */
+  samiAdd: EventEmitter<CustomEvent<void>>;
+  /**
+   * Al pulsar la tarjeta (con `openable`).
+   */
+  samiOpen: EventEmitter<CustomEvent<void>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['basePrice', 'currency', 'groups', 'maxQuantity', 'notes', 'quantity', 'showNotes', 'showQuantity', 'showSubmit', 'submitLabel', 'value'],
+  methods: ['validate', 'getDetail']
+})
+@Component({
+  selector: 'sami-product-options',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['basePrice', 'currency', 'groups', 'maxQuantity', 'notes', 'quantity', 'showNotes', 'showQuantity', 'showSubmit', 'submitLabel', 'value'],
+})
+export class SamiProductOptions {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiChange', 'samiSubmit']);
+  }
+}
+
+
+import type { ProductOptionsDetail as ISamiProductOptionsProductOptionsDetail } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiProductOptions extends Components.SamiProductOptions {
+  /**
+   * Al cambiar cualquier elección.
+   */
+  samiChange: EventEmitter<CustomEvent<ISamiProductOptionsProductOptionsDetail>>;
+  /**
+   * Al enviar con todo lo obligatorio elegido.
+   */
+  samiSubmit: EventEmitter<CustomEvent<ISamiProductOptionsProductOptionsDetail>>;
+}
+
+
+@ProxyCmp({
   inputs: ['animated', 'indeterminate', 'label', 'max', 'segments', 'showValue', 'size', 'striped', 'tone', 'value', 'valueText']
 })
 @Component({
@@ -2555,6 +3091,39 @@ export declare interface SamiProgress extends Components.SamiProgress {}
 
 
 @ProxyCmp({
+  inputs: ['applyLabel', 'collapsed', 'label', 'message', 'placeholder', 'status', 'uppercase', 'validate', 'value'],
+  methods: ['clear']
+})
+@Component({
+  selector: 'sami-promo-code',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['applyLabel', 'collapsed', 'label', 'message', 'placeholder', 'status', 'uppercase', 'validate', 'value'],
+})
+export class SamiPromoCode {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiApply', 'samiRemove']);
+  }
+}
+
+
+export declare interface SamiPromoCode extends Components.SamiPromoCode {
+  /**
+   * Al aplicar un código válido (o al pulsar «Aplicar» si no hay `validate`).
+   */
+  samiApply: EventEmitter<CustomEvent<{ code: string }>>;
+  /**
+   * Al quitar el código aplicado.
+   */
+  samiRemove: EventEmitter<CustomEvent<{ code: string }>>;
+}
+
+
+@ProxyCmp({
   inputs: ['background', 'color', 'label', 'level', 'margin', 'showValue', 'size', 'value']
 })
 @Component({
@@ -2574,6 +3143,71 @@ export class SamiQrCode {
 
 
 export declare interface SamiQrCode extends Components.SamiQrCode {}
+
+
+@ProxyCmp({
+  inputs: ['addLabel', 'collapsible', 'disabled', 'max', 'min', 'name', 'size', 'step', 'value', 'variant'],
+  methods: ['setFocus']
+})
+@Component({
+  selector: 'sami-quantity-stepper',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['addLabel', 'collapsible', 'disabled', 'max', 'min', 'name', 'size', 'step', 'value', 'variant'],
+})
+export class SamiQuantityStepper {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiChange']);
+  }
+}
+
+
+export declare interface SamiQuantityStepper extends Components.SamiQuantityStepper {
+  /**
+   * Al cambiar la cantidad.
+   */
+  samiChange: EventEmitter<CustomEvent<number>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['allowRetry', 'feedback', 'heading', 'passScore', 'questions'],
+  methods: ['reset', 'getResult']
+})
+@Component({
+  selector: 'sami-quiz',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['allowRetry', 'feedback', 'heading', 'passScore', 'questions'],
+})
+export class SamiQuiz {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiAnswer', 'samiFinish']);
+  }
+}
+
+
+import type { QuizQuestion as ISamiQuizQuizQuestion } from '@jersson-arrivasplata-rojas/sami';
+import type { QuizResult as ISamiQuizQuizResult } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiQuiz extends Components.SamiQuiz {
+  /**
+   * Al responder una pregunta (con `feedback="instant"`, al comprobar).
+   */
+  samiAnswer: EventEmitter<CustomEvent<{ question: [object Object]; answer: string[]; correct: boolean }>>;
+  /**
+   * Al terminar.
+   */
+  samiFinish: EventEmitter<CustomEvent<ISamiQuizQuizResult>>;
+}
 
 
 @ProxyCmp({
@@ -2910,6 +3544,37 @@ export declare interface SamiSearchField extends Components.SamiSearchField {
 
 
 @ProxyCmp({
+  inputs: ['accessible', 'currency', 'hideSummary', 'label', 'max', 'rows', 'stage', 'taken', 'value', 'zones'],
+  methods: ['getSelection']
+})
+@Component({
+  selector: 'sami-seat-map',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['accessible', 'currency', 'hideSummary', 'label', 'max', 'rows', 'stage', 'taken', 'value', 'zones'],
+})
+export class SamiSeatMap {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiChange']);
+  }
+}
+
+
+import type { SeatInfo as ISamiSeatMapSeatInfo } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiSeatMap extends Components.SamiSeatMap {
+  /**
+   * Al cambiar la selección.
+   */
+  samiChange: EventEmitter<CustomEvent<{ value: string[]; seats: [object Object][]; total: number }>>;
+}
+
+
+@ProxyCmp({
   inputs: ['block', 'iconOnly', 'label', 'options', 'size', 'value']
 })
 @Component({
@@ -2963,6 +3628,36 @@ export declare interface SamiSelect extends Components.SamiSelect {
    * Se emite al cambiar la selección.
    */
   samiChange: EventEmitter<CustomEvent<string>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['iconOnly', 'label', 'native', 'networks', 'text', 'url', 'variant']
+})
+@Component({
+  selector: 'sami-share',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['iconOnly', 'label', 'native', 'networks', 'text', 'url', 'variant'],
+})
+export class SamiShare {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiShare']);
+  }
+}
+
+
+import type { ShareNetwork as ISamiShareShareNetwork } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiShare extends Components.SamiShare {
+  /**
+   * Al compartir o copiar.
+   */
+  samiShare: EventEmitter<CustomEvent<{ network: ISamiShareShareNetwork | 'native'; url: string }>>;
 }
 
 
@@ -3175,6 +3870,34 @@ export declare interface SamiStepper extends Components.SamiStepper {
    * Se emite al pulsar un paso completado (con `clickable`); el detalle es su índice.
    */
   samiStepClick: EventEmitter<CustomEvent<number>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['cuisine', 'currency', 'deliveryFee', 'deliveryTime', 'distance', 'favorite', 'heading', 'hideFavorite', 'href', 'image', 'layout', 'logo', 'minOrder', 'opensAt', 'promo', 'rating', 'ratingCount', 'status']
+})
+@Component({
+  selector: 'sami-store-card',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['cuisine', 'currency', 'deliveryFee', 'deliveryTime', 'distance', 'favorite', 'heading', 'hideFavorite', 'href', 'image', 'layout', 'logo', 'minOrder', 'opensAt', 'promo', 'rating', 'ratingCount', 'status'],
+})
+export class SamiStoreCard {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiFavorite']);
+  }
+}
+
+
+export declare interface SamiStoreCard extends Components.SamiStoreCard {
+  /**
+   * Al marcar o desmarcar favorito.
+   */
+  samiFavorite: EventEmitter<CustomEvent<{ favorite: boolean }>>;
 }
 
 
@@ -3392,6 +4115,62 @@ export declare interface SamiThemeToggle extends Components.SamiThemeToggle {
    * Se emite al cambiar el tema.
    */
   samiThemeChange: EventEmitter<CustomEvent<'light' | 'dark'>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['code', 'date', 'gate', 'heading', 'holder', 'image', 'kind', 'layout', 'qrValue', 'row', 'seat', 'status', 'venue', 'zone']
+})
+@Component({
+  selector: 'sami-ticket',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['code', 'date', 'gate', 'heading', 'holder', 'image', 'kind', 'layout', 'qrValue', 'row', 'seat', 'status', 'venue', 'zone'],
+})
+export class SamiTicket {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SamiTicket extends Components.SamiTicket {}
+
+
+@ProxyCmp({
+  inputs: ['checkoutLabel', 'currency', 'fewThreshold', 'heading', 'maxTotal', 'tickets', 'value']
+})
+@Component({
+  selector: 'sami-ticket-selector',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['checkoutLabel', 'currency', 'fewThreshold', 'heading', 'maxTotal', 'tickets', 'value'],
+})
+export class SamiTicketSelector {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiChange', 'samiCheckout']);
+  }
+}
+
+
+import type { TicketLine as ISamiTicketSelectorTicketLine } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiTicketSelector extends Components.SamiTicketSelector {
+  /**
+   * Al cambiar cantidades.
+   */
+  samiChange: EventEmitter<CustomEvent<{ value: Record<string, number>; lines: [object Object][]; total: number; count: number }>>;
+  /**
+   * Al pulsar el botón.
+   */
+  samiCheckout: EventEmitter<CustomEvent<{ value: Record<string, number>; lines: [object Object][]; total: number; count: number }>>;
 }
 
 
@@ -3724,6 +4503,28 @@ export declare interface SamiUsageCard extends Components.SamiUsageCard {}
 
 
 @ProxyCmp({
+  inputs: ['badge', 'channel', 'channelAvatar', 'duration', 'heading', 'href', 'layout', 'live', 'progress', 'published', 'thumbnail', 'verified', 'views']
+})
+@Component({
+  selector: 'sami-video-card',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['badge', 'channel', 'channelAvatar', 'duration', 'heading', 'href', 'layout', 'live', 'progress', 'published', 'thumbnail', 'verified', 'views'],
+})
+export class SamiVideoCard {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SamiVideoCard extends Components.SamiVideoCard {}
+
+
+@ProxyCmp({
   inputs: ['defaultRange', 'disabled', 'hideLabel', 'hint', 'label', 'maxRanges', 'name', 'step', 'value']
 })
 @Component({
@@ -3750,6 +4551,37 @@ export declare interface SamiWeeklyHours extends Components.SamiWeeklyHours {
    * Al cambiar cualquier día; detalle: el horario completo.
    */
   samiChange: EventEmitter<CustomEvent<ISamiWeeklyHoursWeeklyHoursValue>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['filename', 'grid', 'height', 'label', 'readonly', 'storageKey', 'value'],
+  methods: ['getElements', 'setElements', 'clear', 'zoomToFit', 'exportSvg', 'exportPng']
+})
+@Component({
+  selector: 'sami-whiteboard',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['filename', 'grid', 'height', 'label', 'readonly', 'storageKey', 'value'],
+})
+export class SamiWhiteboard {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiChange']);
+  }
+}
+
+
+import type { WbElement as ISamiWhiteboardWbElement } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiWhiteboard extends Components.SamiWhiteboard {
+  /**
+   * Al cambiar el dibujo.
+   */
+  samiChange: EventEmitter<CustomEvent<{ elements: [object Object][] }>>;
 }
 
 

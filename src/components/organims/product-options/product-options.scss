@@ -160,6 +160,8 @@ li:has(sami-quantity-stepper) .sami-popt__label::after {
   gap: var(--sami-space-3);
   padding: var(--sami-space-3) 0 0;
   background: var(--sami-surface);
+  /* Dentro de un modal con padding, cubre la franja de abajo para que las opciones no asomen bajo el pie */
+  box-shadow: 0 -1px 0 var(--sami-line), 0 var(--sami-space-6) 0 0 var(--sami-surface);
 
   .sami-popt__submit {
     flex: 1;

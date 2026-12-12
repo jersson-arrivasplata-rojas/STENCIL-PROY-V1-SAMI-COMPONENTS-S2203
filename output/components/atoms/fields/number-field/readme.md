@@ -61,6 +61,10 @@ Type: `Promise<void>`
 
 ## Dependencies
 
+### Used by
+
+ - [sami-loan-calculator](../../../organims/loan-calculator)
+
 ### Depends on
 
 - [sami-icon](../../icon)
@@ -69,6 +73,7 @@ Type: `Promise<void>`
 ```mermaid
 graph TD;
   sami-number-field --> sami-icon
+  sami-loan-calculator --> sami-number-field
   style sami-number-field fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
