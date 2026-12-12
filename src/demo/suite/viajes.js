@@ -96,7 +96,7 @@ function card(l, o = {}) {
     ${svc ? `price="${l.price}" price-from price-unit="${esc(l.unit)}" price-note="Importe ilustrativo"${l.old ? ` old-price="${l.old}"` : ''}` : 'price-text="Visita libre"'}
     ${l.free ? `tags="${j(['Cancelación gratis'])}"` : ''}>
     ${o.actions === false ? '' : `<div slot="actions" class="sami-hstack sami-flex-wrap sami-gap-2">
-      <sami-button size="sm" variant="ghost" icon="plus" class="js-trip" data-id="${l.id}" label="Mi viaje"></sami-button>
+      <sami-button size="sm" variant="ghost" icon="plus" class="sami-demo-trip-add" data-id="${l.id}" label="Mi viaje"></sami-button>
       ${svc ? `<sami-button size="sm" variant="primary" href="${href}" label="Reservar"></sami-button>` : `<sami-button size="sm" href="${href}" label="Ver lugar"></sami-button>`}
     </div>`}
   </sami-listing-card>`;
@@ -104,7 +104,7 @@ function card(l, o = {}) {
 /** Botones «+ Mi viaje» y corazones de las tarjetas (delegado en el contenedor). */
 function wireCards(box, onTrip) {
   box.addEventListener('click', ev => {
-    const b = ev.target.closest('.js-trip');
+    const b = ev.target.closest('.sami-demo-trip-add');
     if (!b) return;
     ev.preventDefault();
     if (addToTrip(BY_ID[b.dataset.id]) && onTrip) onTrip();

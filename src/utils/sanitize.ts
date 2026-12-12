@@ -42,6 +42,35 @@ export function safeHref(href?: string | null): string | null {
   return null;
 }
 
+/**
+ * URL segura para `href` o `src` de componentes: admite rutas relativas, anclas
+ * (`#…`), http(s), mailto y tel; con `images`, también `data:image/…` y `blob:`.
+ * Bloquea `javascript:`, `vbscript:`, `data:` (salvo imágenes) y esquemas
+ * desconocidos, incluso escondidos con espacios o caracteres de control.
+ */
+export function safeUrl(url?: string | null, opts: { images?: boolean } = {}): string | undefined {
+  if (url === null || url === undefined) return undefined;
+  const raw = String(url).trim();
+  if (!raw) return undefined;
+  // Los navegadores ignoran tabuladores y saltos dentro del esquema («java\tscript:»)
+  const probe = raw.replace(/[\u0000-\u001f\u007f\s]+/g, '').toLowerCase();
+  const scheme = /^([a-z][a-z0-9+.\-]*):/.exec(probe);
+  if (!scheme) return raw;
+  const s = scheme[1];
+  if (s === 'http' || s === 'https' || s === 'mailto' || s === 'tel') return raw;
+  if (opts.images && s === 'blob') return raw;
+  if (opts.images && /^data:image\/(png|jpe?g|gif|webp|avif|bmp|svg\+xml)[;,]/.test(probe)) return raw;
+  return undefined;
+}
+
+/** `rel` para un enlace que abre otra pestaña o va a otro sitio. */
+export function relFor(target?: string | null, rel?: string | null): string | undefined {
+  if (target !== '_blank') return rel || undefined;
+  const parts = (rel || '').split(/\s+/).filter(Boolean);
+  ['noopener', 'noreferrer'].forEach(p => parts.indexOf(p) < 0 && parts.push(p));
+  return parts.join(' ');
+}
+
 function clean(node: Node, doc: Document): Node[] {
   // El espacio de ancho cero que el editor usa para salir de <code> no se guarda
   if (node.nodeType === 3) return [doc.createTextNode((node.textContent || '').replace(/\u200b/g, ''))];

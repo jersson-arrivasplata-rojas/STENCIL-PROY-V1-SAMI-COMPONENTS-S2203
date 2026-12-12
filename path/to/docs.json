@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T17:24:52",
+  "timestamp": "2026-12-12T18:14:59",
   "compiler": {
     "name": "@stencil/core",
     "version": "2.22.3",
@@ -943,7 +943,7 @@
       "filePath": "./src/components/organims/app-shell/app-shell.tsx",
       "encapsulation": "none",
       "tag": "sami-app-shell",
-      "docs": "Estructura del dashboard: rail lateral + barra superior + contenido + pie.\r\n- ≥ 1024px: rail fijo a la izquierda, con su propio scroll.\r\n- < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;\r\n  se cierra al elegir un enlace. Lo abre el botón de <sami-topbar>.\r\n- Incluye \"Saltar al contenido\" como primer elemento enfocable.",
+      "docs": "Estructura del dashboard: rail lateral + barra superior + contenido + pie.\n- ≥ 1024px: rail fijo a la izquierda, con su propio scroll.\n- < 1024px: el rail se abre como panel (off-canvas) con fondo, Esc y bloqueo de scroll;\n  se cierra al elegir un enlace. Lo abre el botón de <sami-topbar>.\n- Incluye \"Saltar al contenido\" como primer elemento enfocable.\n- `collapsed` (solo ≥ 1024px) reduce el rail a iconos (64px). Si el rail lleva una\n  barra `.sami-sidebar`, el shell le pone `.is-collapsed` y `collapsed` a sus\n  <sami-nav>. Un botón con `data-shell-collapse` dentro del rail lo alterna\n  (el shell actualiza su `aria-expanded`, su nombre y el icono panel-left-*).\n  Con `storage-key` recuerda la elección.",
       "docsTags": [
         {
           "name": "slot",
@@ -965,6 +965,23 @@
       "usage": {},
       "props": [
         {
+          "name": "collapsed",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "collapsed",
+          "reflectToAttr": true,
+          "docs": "Rail contraído a iconos en escritorio.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
           "name": "railTexture",
           "type": "boolean",
           "mutable": false,
@@ -980,9 +997,36 @@
           ],
           "optional": false,
           "required": false
+        },
+        {
+          "name": "storageKey",
+          "type": "string",
+          "mutable": false,
+          "attr": "storage-key",
+          "reflectToAttr": false,
+          "docs": "Guarda en `localStorage` si el rail está contraído.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
         }
       ],
       "methods": [
+        {
+          "name": "toggleCollapsed",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "toggleCollapsed(force?: boolean) => Promise<void>",
+          "parameters": [],
+          "docs": "Contrae o expande el rail (escritorio).",
+          "docsTags": []
+        },
         {
           "name": "toggleSidebar",
           "returns": {
@@ -995,7 +1039,17 @@
           "docsTags": []
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "event": "samiCollapse",
+          "detail": "{ collapsed: boolean; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al contraer o expandir el rail.",
+          "docsTags": []
+        }
+      ],
       "listeners": [
         {
           "event": "samiToggleSidebar",
@@ -4377,6 +4431,23 @@
           "attr": "hide-checkout",
           "reflectToAttr": false,
           "docs": "Oculta el botón de pago (resumen de un pedido ya hecho).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "hideSummary",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "hide-summary",
+          "reflectToAttr": false,
+          "docs": "Oculta el resumen de importes (cuando la página lo muestra aparte, p. ej. en el pago).",
           "docsTags": [],
           "default": "false",
           "values": [
@@ -21967,6 +22038,22 @@
           "required": false
         },
         {
+          "name": "notifyLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "notify-label",
+          "reflectToAttr": false,
+          "docs": "Agotado: muestra este botón («Avísame») en lugar de la acción y emite `samiNotify`.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
           "name": "oldPrice",
           "type": "number",
           "mutable": false,
@@ -22147,6 +22234,15 @@
           "docsTags": []
         },
         {
+          "event": "samiNotify",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al pedir aviso de un producto agotado (`notify-label`).",
+          "docsTags": []
+        },
+        {
           "event": "samiOpen",
           "detail": "void",
           "bubbles": true,
@@ -22172,19 +22268,19 @@
       "dependents": [],
       "dependencies": [
         "sami-icon",
-        "sami-quantity-stepper",
-        "sami-button"
+        "sami-button",
+        "sami-quantity-stepper"
       ],
       "dependencyGraph": {
         "sami-product-card": [
           "sami-icon",
-          "sami-quantity-stepper",
-          "sami-button"
-        ],
-        "sami-quantity-stepper": [
-          "sami-icon"
+          "sami-button",
+          "sami-quantity-stepper"
         ],
         "sami-button": [
+          "sami-icon"
+        ],
+        "sami-quantity-stepper": [
           "sami-icon"
         ]
       }
@@ -32928,7 +33024,7 @@
       "filePath": "./src/components/organims/whiteboard/whiteboard.tsx",
       "encapsulation": "none",
       "tag": "sami-whiteboard",
-      "docs": "Pizarra para dibujar y organizar ideas: selección, mano, lápiz,\nrectángulo, elipse, rombo, flecha, línea, texto, notas adhesivas y borrador;\ncolores y grosores de SAMI (siguen el tema), mover y redimensionar, zoom\ncon la rueda (Ctrl) o los botones, deshacer y rehacer, duplicar, atajos de\nteclado, guardado automático (`storage-key`) y exportación a PNG, SVG y\nJSON. Con teclado: la letra de cada herramienta e Intro crea la forma en el\ncentro; flechas mueven lo elegido.",
+      "docs": "Pizarra para pensar y diagramar en equipo.\n\n- Herramientas: seleccionar, mano, lápiz, resaltador, puntero láser, borrador,\n  10 figuras (rectángulo, píldora, elipse, rombo, triángulo, hexágono,\n  paralelogramo, cilindro, estrella y globo), flecha, línea, texto, notas\n  adhesivas, marcos e imágenes (botón, pegar o soltar).\n- Conectores enganchados a las figuras: siguen a la figura al moverla; recorrido\n  recto, en ángulo o curvo; puntas en cada extremo; etiqueta con doble clic.\n  Los «+» alrededor de una figura crean otra conectada con un clic.\n- Estilo: 11 colores de trazo y de relleno (o uno propio), grosor, tipo de línea,\n  opacidad, esquinas, fuente, tamaño y alineación del texto.\n- Organizar: traer al frente o al fondo, alinear, repartir, agrupar y bloquear;\n  guías inteligentes y ajuste a la cuadrícula al mover; menú contextual.\n- Plantillas: diagrama de flujo, mapa mental, kanban, retrospectiva y FODA.\n- Navegación: zoom, ajustar a la vista o a la selección, minimapa y pantalla completa.\n- Deshacer y rehacer, copiar y pegar (también entre pizarras), guardado automático\n  (`storage-key`) y exportación a PNG, SVG o JSON (o copiar como imagen).\n- Teclado: la letra de cada herramienta; Intro inserta en el centro; Tab recorre\n  los elementos; flechas mueven; «?» muestra todos los atajos.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -33000,14 +33096,48 @@
           "required": false
         },
         {
+          "name": "minimap",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "minimap",
+          "reflectToAttr": false,
+          "docs": "Muestra el minimapa.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
           "name": "readonly",
           "type": "boolean",
           "mutable": false,
           "attr": "readonly",
           "reflectToAttr": true,
-          "docs": "Solo ver (desplazar y acercar).",
+          "docs": "Solo ver (desplazar, acercar y puntero láser).",
           "docsTags": [],
           "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "snap",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "snap",
+          "reflectToAttr": false,
+          "docs": "Ajusta a la cuadrícula y a las guías al mover.",
+          "docsTags": [],
+          "default": "true",
           "values": [
             {
               "type": "boolean"
@@ -33099,6 +33229,17 @@
           "docsTags": []
         },
         {
+          "name": "insertTemplate",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "insertTemplate(kind: WbTemplate) => Promise<void>",
+          "parameters": [],
+          "docs": "Inserta una plantilla en el centro de la vista.",
+          "docsTags": []
+        },
+        {
           "name": "setElements",
           "returns": {
             "type": "Promise<void>",
@@ -33115,9 +33256,9 @@
             "type": "Promise<void>",
             "docs": ""
           },
-          "signature": "zoomToFit(animate?: boolean) => Promise<void>",
+          "signature": "zoomToFit(animate?: boolean, onlySelection?: boolean) => Promise<void>",
           "parameters": [],
-          "docs": "Encaja todo el dibujo en la vista.",
+          "docs": "Encaja todo el dibujo (o la selección) en la vista.",
           "docsTags": []
         }
       ],
@@ -33132,35 +33273,48 @@
           "docsTags": []
         }
       ],
-      "listeners": [],
+      "listeners": [
+        {
+          "event": "fullscreenchange",
+          "target": "document",
+          "capture": false,
+          "passive": false
+        },
+        {
+          "event": "pointerdown",
+          "target": "document",
+          "capture": false,
+          "passive": true
+        }
+      ],
       "styles": [],
       "slots": [],
       "parts": [],
       "dependents": [],
       "dependencies": [
         "sami-icon",
+        "sami-modal",
         "sami-popover",
-        "sami-button",
         "sami-menu-item",
-        "sami-modal"
+        "sami-button"
       ],
       "dependencyGraph": {
         "sami-whiteboard": [
           "sami-icon",
+          "sami-modal",
           "sami-popover",
-          "sami-button",
           "sami-menu-item",
-          "sami-modal"
+          "sami-button"
+        ],
+        "sami-modal": [
+          "sami-icon",
+          "sami-button"
         ],
         "sami-button": [
           "sami-icon"
         ],
         "sami-menu-item": [
           "sami-icon"
-        ],
-        "sami-modal": [
-          "sami-icon",
-          "sami-button"
         ]
       }
     }

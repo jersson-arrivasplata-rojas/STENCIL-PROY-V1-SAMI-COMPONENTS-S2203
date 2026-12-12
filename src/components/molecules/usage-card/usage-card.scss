@@ -8,7 +8,7 @@ sami-usage-card {
 }
 
 /* Dentro de la barra lateral toma sus colores */
-:where(.sami-shell__rail, .sami-sidebar) sami-usage-card {
+:where(.sami-shell__rail, .sami-sidebar, .sami-app-sidebar--dark) sami-usage-card {
   --sami-usage-ink: var(--sami-rail-ink);
   --sami-usage-muted: var(--sami-rail-muted);
   --sami-usage-line: var(--sami-rail-line);
@@ -59,5 +59,58 @@ sami-usage-card {
     outline: 2px solid var(--sami-focus, var(--sami-accent));
     outline-offset: 2px;
     border-radius: 2px;
+  }
+}
+
+/* Compacta: anillo con el porcentaje */
+.sami-usage--compact {
+  align-items: center;
+  justify-content: center;
+  padding: var(--sami-space-1);
+  border: 0;
+  background: transparent;
+  color: var(--sami-usage-ink);
+  text-decoration: none;
+
+  &:is(a):hover .sami-usage__track {
+    stroke: var(--sami-usage-muted);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: 2px;
+  }
+}
+
+.sami-usage__ring {
+  display: block;
+
+  circle {
+    fill: none;
+    stroke-width: 4;
+  }
+  text {
+    fill: currentColor;
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.sami-usage__track {
+  stroke: var(--sami-usage-line);
+}
+
+.sami-usage__arc {
+  stroke: var(--sami-accent);
+  stroke-linecap: round;
+
+  &.is-success {
+    stroke: var(--sami-success-solid, var(--sami-success));
+  }
+  &.is-warning {
+    stroke: var(--sami-warning-solid, var(--sami-warning));
+  }
+  &.is-danger {
+    stroke: var(--sami-danger-solid, var(--sami-danger));
   }
 }

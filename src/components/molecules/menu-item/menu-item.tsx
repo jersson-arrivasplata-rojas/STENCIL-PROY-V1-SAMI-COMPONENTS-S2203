@@ -1,5 +1,6 @@
 import { Component, Element, Event, EventEmitter, h, Host, Prop } from '@stencil/core';
 import { t } from '../../../utils/i18n';
+import { relFor, safeUrl } from '../../../utils/sanitize';
 
 /**
  * Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.
@@ -123,7 +124,7 @@ export class MenuItem {
     return (
       <Host role={inMenu ? 'none' : undefined}>
         {this.href && !this.disabled ? (
-          <a class={cls} role={role} tabIndex={tabIndex} href={this.href} target={this.target} aria-current={this.current ? 'page' : undefined} onClick={this.onClick}>
+          <a class={cls} role={role} tabIndex={tabIndex} href={safeUrl(this.href)} target={this.target} rel={relFor(this.target)} aria-current={this.current ? 'page' : undefined} onClick={this.onClick}>
             {content}
           </a>
         ) : (

@@ -6,6 +6,7 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { Amenity } from "./components/molecules/amenities/amenities";
+import { SidebarMenuItem, SidebarState, SidebarWidth, SidebarWorkspace } from "./components/organims/app-sidebar/app-sidebar";
 import { ArrangeChange } from "./components/organims/arrange/arrange";
 import { AvatarGroupItem } from "./components/molecules/avatar-group/avatar-group";
 import { Tone } from "./components/atoms/badge/badge";
@@ -297,6 +298,9 @@ export namespace Components {
      *   <sami-nav>. Un botón con `data-shell-collapse` dentro del rail lo alterna
      *   (el shell actualiza su `aria-expanded`, su nombre y el icono panel-left-*).
      *   Con `storage-key` recuerda la elección.
+     * - Con <sami-app-sidebar slot="sidebar"> el shell sigue su ancho (sm/md/lg/xl,
+     *   redimensionable), su variante clara u oscura y su estado contraído; en móvil
+     *   le activa `drawer` (panel siempre expandido).
      */
     interface SamiAppShell {
         /**
@@ -319,6 +323,118 @@ export namespace Components {
           * Abre o cierra el rail en pantallas pequeñas.
          */
         "toggleSidebar": (force?: boolean) => Promise<void>;
+    }
+    /**
+     * Barra lateral de aplicación: cabecera con la marca o un selector de espacio de
+     * trabajo, cuerpo con desplazamiento propio (normalmente un `sami-nav`), zona extra
+     * (uso del plan) y pie con un menú (cuenta, ayuda).
+     * - Anchos: `width="sm|md|lg|xl"` (232, 272, 312 o 352 px) o un número en px.
+     *   Con `resizable` se ajusta arrastrando el borde o con las flechas del teclado;
+     *   doble clic vuelve al ancho elegido.
+     * - `collapsible` añade el botón para contraerla a 64 px (solo iconos): el `sami-nav`
+     *   pasa a `collapsed` y la `sami-usage-card` a `compact` sin tocar nada más.
+     * - `variant="light"` sobre la superficie; `dark` (por defecto) con los tonos del rail.
+     * - `storage-key` recuerda ancho y estado.
+     * - Dentro de `sami-app-shell` (con `slot="sidebar"`) el shell sigue su ancho y su
+     *   estado; en móvil se abre como panel, siempre expandida.
+     */
+    interface SamiAppSidebar {
+        /**
+          * Contraída a 64 px (solo iconos).
+         */
+        "collapsed": boolean;
+        /**
+          * Muestra el botón para contraer.
+         */
+        "collapsible": boolean;
+        /**
+          * La pone `sami-app-shell` en móvil: panel deslizante, siempre expandida.
+         */
+        "drawer": boolean;
+        /**
+          * Nombre para el avatar del pie (en lugar del icono).
+         */
+        "footerAvatar"?: string;
+        /**
+          * Segunda línea del pie.
+         */
+        "footerDescription"?: string;
+        /**
+          * Título del pie («Ana Torres», «Ayuda y recursos»).
+         */
+        "footerHeading"?: string;
+        /**
+          * Icono del pie.
+         */
+        "footerIcon"?: string;
+        /**
+          * Opciones del menú del pie.
+         */
+        "footerMenu": string | SidebarMenuItem[];
+        /**
+          * Ancho actual en píxeles (expandida).
+         */
+        "getWidth": () => Promise<number>;
+        /**
+          * Nombre de la marca o del espacio actual.
+         */
+        "heading"?: string;
+        /**
+          * Enlace de la marca (cuando no hay selector de espacios).
+         */
+        "href"?: string;
+        /**
+          * Nombre accesible. Por defecto «Barra lateral».
+         */
+        "label"?: string;
+        /**
+          * Logotipo (URL de imagen).
+         */
+        "logo"?: string;
+        /**
+          * Iniciales en el logotipo si no hay imagen («SA»).
+         */
+        "logoText"?: string;
+        /**
+          * Permite cambiar el ancho arrastrando el borde o con el teclado.
+         */
+        "resizable": boolean;
+        /**
+          * Fija el ancho en píxeles (entre 200 y 440).
+         */
+        "setWidth": (px: number) => Promise<void>;
+        /**
+          * Guarda en `localStorage` el ancho y si está contraída.
+         */
+        "storageKey"?: string;
+        /**
+          * Segunda línea (plan, organización).
+         */
+        "subheading"?: string;
+        /**
+          * Contrae o expande (sin argumento, alterna).
+         */
+        "toggle": (force?: boolean) => Promise<void>;
+        /**
+          * Colores: rail oscuro o superficie clara.
+         */
+        "variant": 'dark' | 'light';
+        /**
+          * Ancho: tamaño o número de píxeles.
+         */
+        "width": SidebarWidth | string | number;
+        /**
+          * Espacio actual (valor).
+         */
+        "workspace"?: string;
+        /**
+          * Opciones bajo los espacios («Ajustes del espacio», «Crear espacio»).
+         */
+        "workspaceActions": string | SidebarMenuItem[];
+        /**
+          * Espacios de trabajo: con más de uno, la cabecera abre un selector.
+         */
+        "workspaces": string | SidebarWorkspace[];
     }
     /**
      * Área ordenable: cualquier componente o bloque que pongas dentro (tarjetas,
@@ -1351,6 +1467,65 @@ export namespace Components {
           * Tamaño.
          */
         "size": 'sm' | 'md' | 'lg';
+    }
+    /**
+     * Cuadro de código para copiar y pegar: «Cómo usarlo» en la documentación,
+     * la galería y las demos. Resalta HTML, JS/TS, CSS, JSON y comandos sin usar
+     * `innerHTML` (el código se pinta siempre como texto).
+     * El código sale de `code` o de hijos `<script type="text/plain">` (uno por
+     * pestaña, con `data-label` y `data-language`): así el HTML de ejemplo se escribe
+     * tal cual, sin escapar, y no se ejecuta ni se pinta.
+     * ```html
+     * <sami-code-snippet>
+     *   <script type="text/plain" data-language="html">
+     *     <sami-button label="Guardar"></sami-button>
+     *   </script>
+     * </sami-code-snippet>
+     * ```
+     * Dentro de esos `<script>`, escribe `<\/script>` para mostrar un cierre de script.
+     * Con `collapsible` va plegado en un `<details>` (por defecto en la galería).
+     */
+    interface SamiCodeSnippet {
+        /**
+          * Código (si no se usan hijos `<script type="text/plain">`).
+         */
+        "code"?: string;
+        /**
+          * Plegable (`<details>`).
+         */
+        "collapsible": boolean;
+        /**
+          * Ordena el HTML (una etiqueta por línea): útil con HTML generado por código.
+         */
+        "format": boolean;
+        /**
+          * Código de la pestaña visible.
+         */
+        "getCode": () => Promise<string>;
+        /**
+          * Título. Por defecto «Cómo usarlo».
+         */
+        "heading"?: string;
+        /**
+          * Lenguaje de `code`.
+         */
+        "language": string;
+        /**
+          * Números de línea.
+         */
+        "lineNumbers": boolean;
+        /**
+          * Alto máximo del código antes de desplazarse (CSS).
+         */
+        "maxHeight": string;
+        /**
+          * Abierto, si es plegable.
+         */
+        "open": boolean;
+        /**
+          * Vuelve a leer los `<script type="text/plain">` hijos (si cambian).
+         */
+        "refresh": () => Promise<void>;
     }
     /**
      * Región que se muestra u oculta con animación de altura.
@@ -6882,8 +7057,14 @@ export namespace Components {
      * Bloque de consumo de un plan o una cuota: créditos, almacenamiento, usuarios.
      * Título, segunda línea, barra de progreso y un enlace para ampliar. Pensado
      * para el pie de la barra lateral (toma sus colores) y también para paneles.
+     * `compact` lo reduce a un anillo con el porcentaje (barra lateral contraída):
+     * el nombre y la cifra quedan en el texto accesible y en el tooltip.
      */
     interface SamiUsageCard {
+        /**
+          * Versión mínima: anillo con el porcentaje (p. ej. en la barra lateral contraída).
+         */
+        "compact": boolean;
         /**
           * Segunda línea («Se renuevan el 1 de enero»).
          */
@@ -7131,6 +7312,10 @@ export interface SamiAppShellCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiAppShellElement;
 }
+export interface SamiAppSidebarCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiAppSidebarElement;
+}
 export interface SamiArrangeCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiArrangeElement;
@@ -7178,6 +7363,10 @@ export interface SamiChipGroupCustomEvent<T> extends CustomEvent<T> {
 export interface SamiChipsInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiChipsInputElement;
+}
+export interface SamiCodeSnippetCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiCodeSnippetElement;
 }
 export interface SamiCollapseCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -7591,12 +7780,35 @@ declare global {
      *   <sami-nav>. Un botón con `data-shell-collapse` dentro del rail lo alterna
      *   (el shell actualiza su `aria-expanded`, su nombre y el icono panel-left-*).
      *   Con `storage-key` recuerda la elección.
+     * - Con <sami-app-sidebar slot="sidebar"> el shell sigue su ancho (sm/md/lg/xl,
+     *   redimensionable), su variante clara u oscura y su estado contraído; en móvil
+     *   le activa `drawer` (panel siempre expandido).
      */
     interface HTMLSamiAppShellElement extends Components.SamiAppShell, HTMLStencilElement {
     }
     var HTMLSamiAppShellElement: {
         prototype: HTMLSamiAppShellElement;
         new (): HTMLSamiAppShellElement;
+    };
+    /**
+     * Barra lateral de aplicación: cabecera con la marca o un selector de espacio de
+     * trabajo, cuerpo con desplazamiento propio (normalmente un `sami-nav`), zona extra
+     * (uso del plan) y pie con un menú (cuenta, ayuda).
+     * - Anchos: `width="sm|md|lg|xl"` (232, 272, 312 o 352 px) o un número en px.
+     *   Con `resizable` se ajusta arrastrando el borde o con las flechas del teclado;
+     *   doble clic vuelve al ancho elegido.
+     * - `collapsible` añade el botón para contraerla a 64 px (solo iconos): el `sami-nav`
+     *   pasa a `collapsed` y la `sami-usage-card` a `compact` sin tocar nada más.
+     * - `variant="light"` sobre la superficie; `dark` (por defecto) con los tonos del rail.
+     * - `storage-key` recuerda ancho y estado.
+     * - Dentro de `sami-app-shell` (con `slot="sidebar"`) el shell sigue su ancho y su
+     *   estado; en móvil se abre como panel, siempre expandida.
+     */
+    interface HTMLSamiAppSidebarElement extends Components.SamiAppSidebar, HTMLStencilElement {
+    }
+    var HTMLSamiAppSidebarElement: {
+        prototype: HTMLSamiAppSidebarElement;
+        new (): HTMLSamiAppSidebarElement;
     };
     /**
      * Área ordenable: cualquier componente o bloque que pongas dentro (tarjetas,
@@ -7877,6 +8089,29 @@ declare global {
     var HTMLSamiCloseButtonElement: {
         prototype: HTMLSamiCloseButtonElement;
         new (): HTMLSamiCloseButtonElement;
+    };
+    /**
+     * Cuadro de código para copiar y pegar: «Cómo usarlo» en la documentación,
+     * la galería y las demos. Resalta HTML, JS/TS, CSS, JSON y comandos sin usar
+     * `innerHTML` (el código se pinta siempre como texto).
+     * El código sale de `code` o de hijos `<script type="text/plain">` (uno por
+     * pestaña, con `data-label` y `data-language`): así el HTML de ejemplo se escribe
+     * tal cual, sin escapar, y no se ejecuta ni se pinta.
+     * ```html
+     * <sami-code-snippet>
+     *   <script type="text/plain" data-language="html">
+     *     <sami-button label="Guardar"></sami-button>
+     *   </script>
+     * </sami-code-snippet>
+     * ```
+     * Dentro de esos `<script>`, escribe `<\/script>` para mostrar un cierre de script.
+     * Con `collapsible` va plegado en un `<details>` (por defecto en la galería).
+     */
+    interface HTMLSamiCodeSnippetElement extends Components.SamiCodeSnippet, HTMLStencilElement {
+    }
+    var HTMLSamiCodeSnippetElement: {
+        prototype: HTMLSamiCodeSnippetElement;
+        new (): HTMLSamiCodeSnippetElement;
     };
     /**
      * Región que se muestra u oculta con animación de altura.
@@ -9291,6 +9526,8 @@ declare global {
      * Bloque de consumo de un plan o una cuota: créditos, almacenamiento, usuarios.
      * Título, segunda línea, barra de progreso y un enlace para ampliar. Pensado
      * para el pie de la barra lateral (toma sus colores) y también para paneles.
+     * `compact` lo reduce a un anillo con el porcentaje (barra lateral contraída):
+     * el nombre y la cifra quedan en el texto accesible y en el tooltip.
      */
     interface HTMLSamiUsageCardElement extends Components.SamiUsageCard, HTMLStencilElement {
     }
@@ -9359,6 +9596,7 @@ declare global {
         "sami-alert-dialog": HTMLSamiAlertDialogElement;
         "sami-amenities": HTMLSamiAmenitiesElement;
         "sami-app-shell": HTMLSamiAppShellElement;
+        "sami-app-sidebar": HTMLSamiAppSidebarElement;
         "sami-arrange": HTMLSamiArrangeElement;
         "sami-auth-layout": HTMLSamiAuthLayoutElement;
         "sami-avatar": HTMLSamiAvatarElement;
@@ -9383,6 +9621,7 @@ declare global {
         "sami-chip-group": HTMLSamiChipGroupElement;
         "sami-chips-input": HTMLSamiChipsInputElement;
         "sami-close-button": HTMLSamiCloseButtonElement;
+        "sami-code-snippet": HTMLSamiCodeSnippetElement;
         "sami-collapse": HTMLSamiCollapseElement;
         "sami-color-picker": HTMLSamiColorPickerElement;
         "sami-combobox": HTMLSamiComboboxElement;
@@ -9731,6 +9970,9 @@ declare namespace LocalJSX {
      *   <sami-nav>. Un botón con `data-shell-collapse` dentro del rail lo alterna
      *   (el shell actualiza su `aria-expanded`, su nombre y el icono panel-left-*).
      *   Con `storage-key` recuerda la elección.
+     * - Con <sami-app-sidebar slot="sidebar"> el shell sigue su ancho (sm/md/lg/xl,
+     *   redimensionable), su variante clara u oscura y su estado contraído; en móvil
+     *   le activa `drawer` (panel siempre expandido).
      */
     interface SamiAppShell {
         /**
@@ -9749,6 +9991,126 @@ declare namespace LocalJSX {
           * Guarda en `localStorage` si el rail está contraído.
          */
         "storageKey"?: string;
+    }
+    /**
+     * Barra lateral de aplicación: cabecera con la marca o un selector de espacio de
+     * trabajo, cuerpo con desplazamiento propio (normalmente un `sami-nav`), zona extra
+     * (uso del plan) y pie con un menú (cuenta, ayuda).
+     * - Anchos: `width="sm|md|lg|xl"` (232, 272, 312 o 352 px) o un número en px.
+     *   Con `resizable` se ajusta arrastrando el borde o con las flechas del teclado;
+     *   doble clic vuelve al ancho elegido.
+     * - `collapsible` añade el botón para contraerla a 64 px (solo iconos): el `sami-nav`
+     *   pasa a `collapsed` y la `sami-usage-card` a `compact` sin tocar nada más.
+     * - `variant="light"` sobre la superficie; `dark` (por defecto) con los tonos del rail.
+     * - `storage-key` recuerda ancho y estado.
+     * - Dentro de `sami-app-shell` (con `slot="sidebar"`) el shell sigue su ancho y su
+     *   estado; en móvil se abre como panel, siempre expandida.
+     */
+    interface SamiAppSidebar {
+        /**
+          * Contraída a 64 px (solo iconos).
+         */
+        "collapsed"?: boolean;
+        /**
+          * Muestra el botón para contraer.
+         */
+        "collapsible"?: boolean;
+        /**
+          * La pone `sami-app-shell` en móvil: panel deslizante, siempre expandida.
+         */
+        "drawer"?: boolean;
+        /**
+          * Nombre para el avatar del pie (en lugar del icono).
+         */
+        "footerAvatar"?: string;
+        /**
+          * Segunda línea del pie.
+         */
+        "footerDescription"?: string;
+        /**
+          * Título del pie («Ana Torres», «Ayuda y recursos»).
+         */
+        "footerHeading"?: string;
+        /**
+          * Icono del pie.
+         */
+        "footerIcon"?: string;
+        /**
+          * Opciones del menú del pie.
+         */
+        "footerMenu"?: string | SidebarMenuItem[];
+        /**
+          * Nombre de la marca o del espacio actual.
+         */
+        "heading"?: string;
+        /**
+          * Enlace de la marca (cuando no hay selector de espacios).
+         */
+        "href"?: string;
+        /**
+          * Nombre accesible. Por defecto «Barra lateral».
+         */
+        "label"?: string;
+        /**
+          * Logotipo (URL de imagen).
+         */
+        "logo"?: string;
+        /**
+          * Iniciales en el logotipo si no hay imagen («SA»).
+         */
+        "logoText"?: string;
+        /**
+          * Al contraer o expandir.
+         */
+        "onSamiCollapse"?: (event: SamiAppSidebarCustomEvent<{ collapsed: boolean }>) => void;
+        /**
+          * Al elegir una opción de un menú de la barra (también las que llevan `href`).
+         */
+        "onSamiMenuSelect"?: (event: SamiAppSidebarCustomEvent<{ menu: 'workspace' | 'footer'; value?: string; href?: string }>) => void;
+        /**
+          * Al cambiar el ancho.
+         */
+        "onSamiResize"?: (event: SamiAppSidebarCustomEvent<{ width: number }>) => void;
+        /**
+          * Estado completo (lo escucha `sami-app-shell`).
+         */
+        "onSamiSidebarState"?: (event: SamiAppSidebarCustomEvent<SidebarState>) => void;
+        /**
+          * Al elegir otro espacio de trabajo.
+         */
+        "onSamiWorkspaceChange"?: (event: SamiAppSidebarCustomEvent<{ value: string }>) => void;
+        /**
+          * Permite cambiar el ancho arrastrando el borde o con el teclado.
+         */
+        "resizable"?: boolean;
+        /**
+          * Guarda en `localStorage` el ancho y si está contraída.
+         */
+        "storageKey"?: string;
+        /**
+          * Segunda línea (plan, organización).
+         */
+        "subheading"?: string;
+        /**
+          * Colores: rail oscuro o superficie clara.
+         */
+        "variant"?: 'dark' | 'light';
+        /**
+          * Ancho: tamaño o número de píxeles.
+         */
+        "width"?: SidebarWidth | string | number;
+        /**
+          * Espacio actual (valor).
+         */
+        "workspace"?: string;
+        /**
+          * Opciones bajo los espacios («Ajustes del espacio», «Crear espacio»).
+         */
+        "workspaceActions"?: string | SidebarMenuItem[];
+        /**
+          * Espacios de trabajo: con más de uno, la cabecera abre un selector.
+         */
+        "workspaces"?: string | SidebarWorkspace[];
     }
     /**
      * Área ordenable: cualquier componente o bloque que pongas dentro (tarjetas,
@@ -10825,6 +11187,61 @@ declare namespace LocalJSX {
           * Tamaño.
          */
         "size"?: 'sm' | 'md' | 'lg';
+    }
+    /**
+     * Cuadro de código para copiar y pegar: «Cómo usarlo» en la documentación,
+     * la galería y las demos. Resalta HTML, JS/TS, CSS, JSON y comandos sin usar
+     * `innerHTML` (el código se pinta siempre como texto).
+     * El código sale de `code` o de hijos `<script type="text/plain">` (uno por
+     * pestaña, con `data-label` y `data-language`): así el HTML de ejemplo se escribe
+     * tal cual, sin escapar, y no se ejecuta ni se pinta.
+     * ```html
+     * <sami-code-snippet>
+     *   <script type="text/plain" data-language="html">
+     *     <sami-button label="Guardar"></sami-button>
+     *   </script>
+     * </sami-code-snippet>
+     * ```
+     * Dentro de esos `<script>`, escribe `<\/script>` para mostrar un cierre de script.
+     * Con `collapsible` va plegado en un `<details>` (por defecto en la galería).
+     */
+    interface SamiCodeSnippet {
+        /**
+          * Código (si no se usan hijos `<script type="text/plain">`).
+         */
+        "code"?: string;
+        /**
+          * Plegable (`<details>`).
+         */
+        "collapsible"?: boolean;
+        /**
+          * Ordena el HTML (una etiqueta por línea): útil con HTML generado por código.
+         */
+        "format"?: boolean;
+        /**
+          * Título. Por defecto «Cómo usarlo».
+         */
+        "heading"?: string;
+        /**
+          * Lenguaje de `code`.
+         */
+        "language"?: string;
+        /**
+          * Números de línea.
+         */
+        "lineNumbers"?: boolean;
+        /**
+          * Alto máximo del código antes de desplazarse (CSS).
+         */
+        "maxHeight"?: string;
+        /**
+          * Al copiar; detalle: el código copiado.
+         */
+        "onSamiCopy"?: (event: SamiCodeSnippetCustomEvent<string>) => void;
+        /**
+          * Abierto, si es plegable.
+         */
+        "open"?: boolean;
     }
     /**
      * Región que se muestra u oculta con animación de altura.
@@ -16583,8 +17000,14 @@ declare namespace LocalJSX {
      * Bloque de consumo de un plan o una cuota: créditos, almacenamiento, usuarios.
      * Título, segunda línea, barra de progreso y un enlace para ampliar. Pensado
      * para el pie de la barra lateral (toma sus colores) y también para paneles.
+     * `compact` lo reduce a un anillo con el porcentaje (barra lateral contraída):
+     * el nombre y la cifra quedan en el texto accesible y en el tooltip.
      */
     interface SamiUsageCard {
+        /**
+          * Versión mínima: anillo con el porcentaje (p. ej. en la barra lateral contraída).
+         */
+        "compact"?: boolean;
         /**
           * Segunda línea («Se renuevan el 1 de enero»).
          */
@@ -16803,6 +17226,7 @@ declare namespace LocalJSX {
         "sami-alert-dialog": SamiAlertDialog;
         "sami-amenities": SamiAmenities;
         "sami-app-shell": SamiAppShell;
+        "sami-app-sidebar": SamiAppSidebar;
         "sami-arrange": SamiArrange;
         "sami-auth-layout": SamiAuthLayout;
         "sami-avatar": SamiAvatar;
@@ -16827,6 +17251,7 @@ declare namespace LocalJSX {
         "sami-chip-group": SamiChipGroup;
         "sami-chips-input": SamiChipsInput;
         "sami-close-button": SamiCloseButton;
+        "sami-code-snippet": SamiCodeSnippet;
         "sami-collapse": SamiCollapse;
         "sami-color-picker": SamiColorPicker;
         "sami-combobox": SamiCombobox;
@@ -17016,8 +17441,26 @@ declare module "@stencil/core" {
              *   <sami-nav>. Un botón con `data-shell-collapse` dentro del rail lo alterna
              *   (el shell actualiza su `aria-expanded`, su nombre y el icono panel-left-*).
              *   Con `storage-key` recuerda la elección.
+             * - Con <sami-app-sidebar slot="sidebar"> el shell sigue su ancho (sm/md/lg/xl,
+             *   redimensionable), su variante clara u oscura y su estado contraído; en móvil
+             *   le activa `drawer` (panel siempre expandido).
              */
             "sami-app-shell": LocalJSX.SamiAppShell & JSXBase.HTMLAttributes<HTMLSamiAppShellElement>;
+            /**
+             * Barra lateral de aplicación: cabecera con la marca o un selector de espacio de
+             * trabajo, cuerpo con desplazamiento propio (normalmente un `sami-nav`), zona extra
+             * (uso del plan) y pie con un menú (cuenta, ayuda).
+             * - Anchos: `width="sm|md|lg|xl"` (232, 272, 312 o 352 px) o un número en px.
+             *   Con `resizable` se ajusta arrastrando el borde o con las flechas del teclado;
+             *   doble clic vuelve al ancho elegido.
+             * - `collapsible` añade el botón para contraerla a 64 px (solo iconos): el `sami-nav`
+             *   pasa a `collapsed` y la `sami-usage-card` a `compact` sin tocar nada más.
+             * - `variant="light"` sobre la superficie; `dark` (por defecto) con los tonos del rail.
+             * - `storage-key` recuerda ancho y estado.
+             * - Dentro de `sami-app-shell` (con `slot="sidebar"`) el shell sigue su ancho y su
+             *   estado; en móvil se abre como panel, siempre expandida.
+             */
+            "sami-app-sidebar": LocalJSX.SamiAppSidebar & JSXBase.HTMLAttributes<HTMLSamiAppSidebarElement>;
             /**
              * Área ordenable: cualquier componente o bloque que pongas dentro (tarjetas,
              * paneles, gráficos, menús, secciones) se puede mover arrastrándolo cuando el
@@ -17178,6 +17621,24 @@ declare module "@stencil/core" {
              * nombre accesible y área táctil de 32px como mínimo. El clic es el nativo.
              */
             "sami-close-button": LocalJSX.SamiCloseButton & JSXBase.HTMLAttributes<HTMLSamiCloseButtonElement>;
+            /**
+             * Cuadro de código para copiar y pegar: «Cómo usarlo» en la documentación,
+             * la galería y las demos. Resalta HTML, JS/TS, CSS, JSON y comandos sin usar
+             * `innerHTML` (el código se pinta siempre como texto).
+             * El código sale de `code` o de hijos `<script type="text/plain">` (uno por
+             * pestaña, con `data-label` y `data-language`): así el HTML de ejemplo se escribe
+             * tal cual, sin escapar, y no se ejecuta ni se pinta.
+             * ```html
+             * <sami-code-snippet>
+             *   <script type="text/plain" data-language="html">
+             *     <sami-button label="Guardar"></sami-button>
+             *   </script>
+             * </sami-code-snippet>
+             * ```
+             * Dentro de esos `<script>`, escribe `<\/script>` para mostrar un cierre de script.
+             * Con `collapsible` va plegado en un `<details>` (por defecto en la galería).
+             */
+            "sami-code-snippet": LocalJSX.SamiCodeSnippet & JSXBase.HTMLAttributes<HTMLSamiCodeSnippetElement>;
             /**
              * Región que se muestra u oculta con animación de altura.
              * - Con `label` dibuja su propio botón de mostrar/ocultar (patrón disclosure).
@@ -17961,6 +18422,8 @@ declare module "@stencil/core" {
              * Bloque de consumo de un plan o una cuota: créditos, almacenamiento, usuarios.
              * Título, segunda línea, barra de progreso y un enlace para ampliar. Pensado
              * para el pie de la barra lateral (toma sus colores) y también para paneles.
+             * `compact` lo reduce a un anillo con el porcentaje (barra lateral contraída):
+             * el nombre y la cifra quedan en el texto accesible y en el tooltip.
              */
             "sami-usage-card": LocalJSX.SamiUsageCard & JSXBase.HTMLAttributes<HTMLSamiUsageCardElement>;
             /**

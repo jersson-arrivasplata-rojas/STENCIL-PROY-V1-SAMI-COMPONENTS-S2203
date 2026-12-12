@@ -7,13 +7,25 @@
 
 ## Overview
 
-Pizarra para dibujar y organizar ideas: selección, mano, lápiz,
-rectángulo, elipse, rombo, flecha, línea, texto, notas adhesivas y borrador;
-colores y grosores de SAMI (siguen el tema), mover y redimensionar, zoom
-con la rueda (Ctrl) o los botones, deshacer y rehacer, duplicar, atajos de
-teclado, guardado automático (`storage-key`) y exportación a PNG, SVG y
-JSON. Con teclado: la letra de cada herramienta e Intro crea la forma en el
-centro; flechas mueven lo elegido.
+Pizarra para pensar y diagramar en equipo.
+
+- Herramientas: seleccionar, mano, lápiz, resaltador, puntero láser, borrador,
+  10 figuras (rectángulo, píldora, elipse, rombo, triángulo, hexágono,
+  paralelogramo, cilindro, estrella y globo), flecha, línea, texto, notas
+  adhesivas, marcos e imágenes (botón, pegar o soltar).
+- Conectores enganchados a las figuras: siguen a la figura al moverla; recorrido
+  recto, en ángulo o curvo; puntas en cada extremo; etiqueta con doble clic.
+  Los «+» alrededor de una figura crean otra conectada con un clic.
+- Estilo: 11 colores de trazo y de relleno (o uno propio), grosor, tipo de línea,
+  opacidad, esquinas, fuente, tamaño y alineación del texto.
+- Organizar: traer al frente o al fondo, alinear, repartir, agrupar y bloquear;
+  guías inteligentes y ajuste a la cuadrícula al mover; menú contextual.
+- Plantillas: diagrama de flujo, mapa mental, kanban, retrospectiva y FODA.
+- Navegación: zoom, ajustar a la vista o a la selección, minimapa y pantalla completa.
+- Deshacer y rehacer, copiar y pegar (también entre pizarras), guardado automático
+  (`storage-key`) y exportación a PNG, SVG o JSON (o copiar como imagen).
+- Teclado: la letra de cada herramienta; Intro inserta en el centro; Tab recorre
+  los elementos; flechas mueven; «?» muestra todos los atajos.
 
 ## Properties
 
@@ -23,7 +35,9 @@ centro; flechas mueven lo elegido.
 | `grid`       | `grid`        | Muestra la cuadrícula de puntos.               | `boolean`               | `true`      |
 | `height`     | `height`      | Alto del área de dibujo.                       | `string`                | `'560px'`   |
 | `label`      | `label`       | Nombre accesible.                              | `string`                | `undefined` |
-| `readonly`   | `readonly`    | Solo ver (desplazar y acercar).                | `boolean`               | `false`     |
+| `minimap`    | `minimap`     | Muestra el minimapa.                           | `boolean`               | `true`      |
+| `readonly`   | `readonly`    | Solo ver (desplazar, acercar y puntero láser). | `boolean`               | `false`     |
+| `snap`       | `snap`        | Ajusta a la cuadrícula y a las guías al mover. | `boolean`               | `true`      |
 | `storageKey` | `storage-key` | Guarda y recupera el dibujo en `localStorage`. | `string`                | `undefined` |
 | `value`      | `value`       | Elementos iniciales (array o JSON).            | `WbElement[] \| string` | `[]`        |
 
@@ -77,6 +91,16 @@ Type: `Promise<WbElement[]>`
 
 
 
+### `insertTemplate(kind: WbTemplate) => Promise<void>`
+
+Inserta una plantilla en el centro de la vista.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
 ### `setElements(elements: WbElement[]) => Promise<void>`
 
 Sustituye el dibujo (se puede deshacer).
@@ -87,9 +111,9 @@ Type: `Promise<void>`
 
 
 
-### `zoomToFit(animate?: boolean) => Promise<void>`
+### `zoomToFit(animate?: boolean, onlySelection?: boolean) => Promise<void>`
 
-Encaja todo el dibujo en la vista.
+Encaja todo el dibujo (o la selección) en la vista.
 
 #### Returns
 
@@ -103,23 +127,23 @@ Type: `Promise<void>`
 ### Depends on
 
 - [sami-icon](../../atoms/icon)
-- [sami-popover](../../molecules/popover)
-- [sami-button](../../atoms/button)
-- [sami-menu-item](../../molecules/menu-item)
 - [sami-modal](../../molecules/modal)
+- [sami-popover](../../molecules/popover)
+- [sami-menu-item](../../molecules/menu-item)
+- [sami-button](../../atoms/button)
 
 ### Graph
 ```mermaid
 graph TD;
   sami-whiteboard --> sami-icon
-  sami-whiteboard --> sami-popover
-  sami-whiteboard --> sami-button
-  sami-whiteboard --> sami-menu-item
   sami-whiteboard --> sami-modal
-  sami-button --> sami-icon
-  sami-menu-item --> sami-icon
+  sami-whiteboard --> sami-popover
+  sami-whiteboard --> sami-menu-item
+  sami-whiteboard --> sami-button
   sami-modal --> sami-icon
   sami-modal --> sami-button
+  sami-button --> sami-icon
+  sami-menu-item --> sami-icon
   style sami-whiteboard fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

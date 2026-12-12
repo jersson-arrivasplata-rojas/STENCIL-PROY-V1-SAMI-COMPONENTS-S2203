@@ -1,6 +1,6 @@
 /**
  * Números en letras para comprobantes y cheques («SON: MIL DOSCIENTOS CON 50/100 SOLES»).
- * Español (con apócope: «VEINTIÚN MIL», «UN MILLÓN») e inglés.
+ * Español (con apócope: «VEINTIÚN MIL», «UN MILLÓN»), inglés y portugués.
  */
 
 const ES_UNITS = ['CERO', 'UNO', 'DOS', 'TRES', 'CUATRO', 'CINCO', 'SEIS', 'SIETE', 'OCHO', 'NUEVE', 'DIEZ', 'ONCE', 'DOCE', 'TRECE', 'CATORCE', 'QUINCE', 'DIECISÉIS', 'DIECISIETE', 'DIECIOCHO', 'DIECINUEVE', 'VEINTE', 'VEINTIUNO', 'VEINTIDÓS', 'VEINTITRÉS', 'VEINTICUATRO', 'VEINTICINCO', 'VEINTISÉIS', 'VEINTISIETE', 'VEINTIOCHO', 'VEINTINUEVE'];
@@ -56,15 +56,55 @@ function enWords(n: number): string {
   return parts.join(' ').toUpperCase();
 }
 
+const PT_UNITS = ['ZERO', 'UM', 'DOIS', 'TRÊS', 'QUATRO', 'CINCO', 'SEIS', 'SETE', 'OITO', 'NOVE', 'DEZ', 'ONZE', 'DOZE', 'TREZE', 'CATORZE', 'QUINZE', 'DEZESSEIS', 'DEZESSETE', 'DEZOITO', 'DEZENOVE'];
+const PT_TENS = ['', '', 'VINTE', 'TRINTA', 'QUARENTA', 'CINQUENTA', 'SESSENTA', 'SETENTA', 'OITENTA', 'NOVENTA'];
+const PT_HUNDREDS = ['', 'CENTO', 'DUZENTOS', 'TREZENTOS', 'QUATROCENTOS', 'QUINHENTOS', 'SEISCENTOS', 'SETECENTOS', 'OITOCENTOS', 'NOVECENTOS'];
+const ptUnder100 = (n: number) => (n < 20 ? PT_UNITS[n] : PT_TENS[Math.floor(n / 10)] + (n % 10 ? ` E ${PT_UNITS[n % 10]}` : ''));
+const ptUnder1000 = (n: number) => {
+  if (n === 100) return 'CEM';
+  const h = Math.floor(n / 100);
+  const r = n % 100;
+  return [h ? PT_HUNDREDS[h] : '', r ? ptUnder100(r) : ''].filter(Boolean).join(' E ');
+};
+function ptWords(n: number): string {
+  if (n === 0) return 'ZERO';
+  const groups: Array<[number, string, string]> = [
+    [1e9, 'BILHÃO', 'BILHÕES'],
+    [1e6, 'MILHÃO', 'MILHÕES'],
+    [1e3, 'MIL', 'MIL'],
+    [1, '', ''],
+  ];
+  const parts: Array<{ text: string; value: number }> = [];
+  let rest = n;
+  groups.forEach(([v, one, many]) => {
+    const k = Math.floor(rest / v);
+    rest %= v;
+    if (!k) return;
+    const words = v === 1e3 && k === 1 ? 'MIL' : `${ptUnder1000(k)}${one ? ` ${k === 1 ? one : many}` : ''}`;
+    parts.push({ text: words, value: k * v });
+  });
+  // «E» antes del último grupo si es menor que 100 o centena exacta («MIL E DUZENTOS», «MIL E CINCO»)
+  return parts
+    .map((p, i) => {
+      const last = i === parts.length - 1 && i > 0;
+      const r = p.value;
+      return last && (r < 100 || r % 100 === 0) && r < 1000 ? `E ${p.text}` : p.text;
+    })
+    .join(' ');
+}
+
+const langOf = (lang: string) => String(lang).slice(0, 2).toLowerCase();
+
 /** Entero no negativo en letras (mayúsculas). */
 export function numberToWords(n: number, lang: string = 'es'): string {
   const v = Math.floor(Math.abs(Number(n) || 0));
-  return String(lang).slice(0, 2).toLowerCase() === 'en' ? enWords(v) : esWords(v);
+  const l = langOf(lang);
+  return l === 'en' ? enWords(v) : l === 'pt' ? ptWords(v) : esWords(v);
 }
 
 /**
  * Importe en letras con céntimos en fracción: amountInWords(3068, 'SOLES') → «TRES MIL SESENTA Y OCHO CON 00/100 SOLES».
- * En inglés: «… AND 00/100 DOLLARS».
+ * En inglés: «… AND 00/100 DOLLARS»; en portugués: «… E 00/100 REAIS».
  */
 export function amountInWords(amount: number, currency: string = 'SOLES', lang: string = 'es'): string {
   const v = Math.abs(Number(amount) || 0);
@@ -74,6 +114,7 @@ export function amountInWords(amount: number, currency: string = 'SOLES', lang: 
     whole += 1;
     cents = 0;
   }
-  const join = String(lang).slice(0, 2).toLowerCase() === 'en' ? 'AND' : 'CON';
+  const l = langOf(lang);
+  const join = l === 'en' ? 'AND' : l === 'pt' ? 'E' : 'CON';
   return `${numberToWords(whole, lang)} ${join} ${String(cents).padStart(2, '0')}/100 ${currency}`.trim();
 }

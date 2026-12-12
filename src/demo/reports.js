@@ -973,21 +973,23 @@ async function init() {
     toast('Todo marcado como leído');
   });
   $('#menu-shortcuts').addEventListener('samiSelect', () => $('#cmd').show());
-  $('#side-shortcuts').addEventListener('samiSelect', () => $('#cmd').show());
-
-  // Selector de espacio de trabajo (barra lateral): datos ilustrativos
+  // Barra lateral (<sami-app-sidebar>): menú del pie y selector de espacio de trabajo
   const SPACES = {
     'norte-labs': ['Norte Labs', 'Plan Growth'],
     'norte-retail': ['Norte Retail', 'Plan Pro'],
     'norte-educacion': ['Norte Educación', 'Plan Starter'],
   };
-  $('#workspace-menu').addEventListener('samiSelect', ev => {
+  const side = $('#app-sidebar');
+  side.addEventListener('samiMenuSelect', ev => {
     const v = ev.detail && ev.detail.value;
-    if (v === 'nuevo') return toast('Crear espacios está desactivado en la demo');
-    if (!SPACES[v]) return;
-    const [name, plan] = SPACES[v];
-    $('#workspace-menu .sami-sidebar__sub').textContent = `${name} · ${plan}`;
-    toast.success(`Ahora trabajas en ${name}`);
+    if (v === 'atajos') $('#cmd').show();
+    if (v === 'nuevo') toast('Crear espacios está desactivado en la demo');
+  });
+  side.addEventListener('samiWorkspaceChange', ev => {
+    const s = SPACES[ev.detail.value];
+    if (!s) return;
+    side.subheading = `${s[0]} · ${s[1]}`;
+    toast.success(`Ahora trabajas en ${s[0]}`);
   });
 
   setupTable();

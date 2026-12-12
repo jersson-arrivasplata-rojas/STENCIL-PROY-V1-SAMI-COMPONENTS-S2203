@@ -168,26 +168,32 @@ export declare interface SamiAmenities extends Components.SamiAmenities {}
 
 
 @ProxyCmp({
-  inputs: ['railTexture'],
-  methods: ['toggleSidebar']
+  inputs: ['collapsed', 'railTexture', 'storageKey'],
+  methods: ['toggleCollapsed', 'toggleSidebar']
 })
 @Component({
   selector: 'sami-app-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['railTexture'],
+  inputs: ['collapsed', 'railTexture', 'storageKey'],
 })
 export class SamiAppShell {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiCollapse']);
   }
 }
 
 
-export declare interface SamiAppShell extends Components.SamiAppShell {}
+export declare interface SamiAppShell extends Components.SamiAppShell {
+  /**
+   * Al contraer o expandir el rail.
+   */
+  samiCollapse: EventEmitter<CustomEvent<{ collapsed: boolean }>>;
+}
 
 
 @ProxyCmp({
@@ -622,14 +628,14 @@ export declare interface SamiCarousel extends Components.SamiCarousel {
 
 
 @ProxyCmp({
-  inputs: ['checkoutLabel', 'currency', 'deliveryFee', 'discount', 'discountLabel', 'editable', 'freeDeliveryFrom', 'heading', 'hideCheckout', 'items', 'merchant', 'minOrder', 'promo', 'promoValidate', 'serviceFee']
+  inputs: ['checkoutLabel', 'currency', 'deliveryFee', 'discount', 'discountLabel', 'editable', 'freeDeliveryFrom', 'heading', 'hideCheckout', 'hideSummary', 'items', 'merchant', 'minOrder', 'promo', 'promoValidate', 'serviceFee']
 })
 @Component({
   selector: 'sami-cart',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['checkoutLabel', 'currency', 'deliveryFee', 'discount', 'discountLabel', 'editable', 'freeDeliveryFrom', 'heading', 'hideCheckout', 'items', 'merchant', 'minOrder', 'promo', 'promoValidate', 'serviceFee'],
+  inputs: ['checkoutLabel', 'currency', 'deliveryFee', 'discount', 'discountLabel', 'editable', 'freeDeliveryFrom', 'heading', 'hideCheckout', 'hideSummary', 'items', 'merchant', 'minOrder', 'promo', 'promoValidate', 'serviceFee'],
 })
 export class SamiCart {
   protected el: HTMLElement;
@@ -2998,21 +3004,21 @@ export declare interface SamiPricing extends Components.SamiPricing {
 
 
 @ProxyCmp({
-  inputs: ['action', 'actionLabel', 'badge', 'currency', 'description', 'endsAt', 'fulfilment', 'heading', 'href', 'image', 'imageAlt', 'layout', 'maxQuantity', 'merchant', 'oldPrice', 'openable', 'price', 'priceFrom', 'quantity', 'rating', 'ratingCount', 'soldCount', 'soldOut', 'tags']
+  inputs: ['action', 'actionLabel', 'badge', 'currency', 'description', 'endsAt', 'fulfilment', 'heading', 'href', 'image', 'imageAlt', 'layout', 'maxQuantity', 'merchant', 'notifyLabel', 'oldPrice', 'openable', 'price', 'priceFrom', 'quantity', 'rating', 'ratingCount', 'soldCount', 'soldOut', 'tags']
 })
 @Component({
   selector: 'sami-product-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['action', 'actionLabel', 'badge', 'currency', 'description', 'endsAt', 'fulfilment', 'heading', 'href', 'image', 'imageAlt', 'layout', 'maxQuantity', 'merchant', 'oldPrice', 'openable', 'price', 'priceFrom', 'quantity', 'rating', 'ratingCount', 'soldCount', 'soldOut', 'tags'],
+  inputs: ['action', 'actionLabel', 'badge', 'currency', 'description', 'endsAt', 'fulfilment', 'heading', 'href', 'image', 'imageAlt', 'layout', 'maxQuantity', 'merchant', 'notifyLabel', 'oldPrice', 'openable', 'price', 'priceFrom', 'quantity', 'rating', 'ratingCount', 'soldCount', 'soldOut', 'tags'],
 })
 export class SamiProductCard {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
-    proxyOutputs(this, this.el, ['samiQuantityChange', 'samiAdd', 'samiOpen']);
+    proxyOutputs(this, this.el, ['samiQuantityChange', 'samiAdd', 'samiOpen', 'samiNotify']);
   }
 }
 
@@ -3030,6 +3036,10 @@ export declare interface SamiProductCard extends Components.SamiProductCard {
    * Al pulsar la tarjeta (con `openable`).
    */
   samiOpen: EventEmitter<CustomEvent<void>>;
+  /**
+   * Al pedir aviso de un producto agotado (`notify-label`).
+   */
+  samiNotify: EventEmitter<CustomEvent<void>>;
 }
 
 
@@ -4555,15 +4565,15 @@ export declare interface SamiWeeklyHours extends Components.SamiWeeklyHours {
 
 
 @ProxyCmp({
-  inputs: ['filename', 'grid', 'height', 'label', 'readonly', 'storageKey', 'value'],
-  methods: ['getElements', 'setElements', 'clear', 'zoomToFit', 'exportSvg', 'exportPng']
+  inputs: ['filename', 'grid', 'height', 'label', 'minimap', 'readonly', 'snap', 'storageKey', 'value'],
+  methods: ['getElements', 'setElements', 'clear', 'zoomToFit', 'insertTemplate', 'exportSvg', 'exportPng']
 })
 @Component({
   selector: 'sami-whiteboard',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['filename', 'grid', 'height', 'label', 'readonly', 'storageKey', 'value'],
+  inputs: ['filename', 'grid', 'height', 'label', 'minimap', 'readonly', 'snap', 'storageKey', 'value'],
 })
 export class SamiWhiteboard {
   protected el: HTMLElement;

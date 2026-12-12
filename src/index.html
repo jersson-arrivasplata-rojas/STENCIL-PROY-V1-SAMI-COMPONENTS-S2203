@@ -31,64 +31,32 @@
 </head>
 
 <body class="sami-body">
-  <sami-app-shell storage-key="sami-rail-collapsed">
+  <sami-app-shell>
 
     <!-- ============================ RAIL ============================ -->
-    <!-- Patrón «Barras laterales y menús»: cabecera con selector de espacio y botón para contraer,
-         cuerpo con <sami-nav> y pie con el uso del plan y el menú de ayuda. -->
-    <aside slot="sidebar" class="sami-sidebar" aria-label="Barra lateral">
-      <div class="sami-sidebar__header">
-        <sami-popover class="sami-sidebar__menu" id="workspace-menu" placement="bottom-start" width="264px" label="Espacios de trabajo">
-          <button slot="trigger" type="button" class="sami-sidebar__switch" title="Cambiar de espacio de trabajo">
-            <span class="sami-sidebar__logo" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-                <rect width="32" height="32" rx="9" fill="#2f6bea" />
-                <rect x="8" y="8" width="7" height="7" rx="2" fill="#fff" />
-                <rect x="17" y="8" width="7" height="7" rx="3.5" fill="#fff" opacity=".7" />
-                <rect x="8" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".7" />
-                <rect x="17" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".45" />
-              </svg>
-            </span>
-            <span class="sami-sidebar__text"><strong>SAMI Suite</strong><span class="sami-sidebar__sub">Norte Labs · Plan Growth</span></span>
-            <sami-icon name="chevrons-up-down" size="16"></sami-icon>
-          </button>
-          <div class="sami-menu-label">Espacios de trabajo</div>
-          <sami-menu-item type="radio" group="espacio" value="norte-labs" description="Plan Growth · 24 personas" checked>Norte Labs</sami-menu-item>
-          <sami-menu-item type="radio" group="espacio" value="norte-retail" description="Plan Pro · 9 personas">Norte Retail</sami-menu-item>
-          <sami-menu-item type="radio" group="espacio" value="norte-educacion" description="Plan Starter · 3 personas">Norte Educación</sami-menu-item>
-          <div class="sami-menu-separator" role="separator"></div>
-          <sami-menu-item icon="settings" href="#/ajustes">Ajustes del espacio</sami-menu-item>
-          <sami-menu-item icon="users" href="#/equipo">Equipo y accesos</sami-menu-item>
-          <sami-menu-item icon="plus" value="nuevo">Crear espacio de trabajo</sami-menu-item>
-        </sami-popover>
-        <button type="button" class="sami-sidebar__icon-btn" data-shell-collapse aria-expanded="true" aria-label="Contraer barra lateral" title="Contraer barra lateral">
-          <sami-icon name="panel-left-close" size="18"></sami-icon>
-        </button>
-      </div>
-
-      <div class="sami-sidebar__body">
-        <sami-nav id="nav" filterable label="Navegación principal"></sami-nav>
-      </div>
-
-      <div class="sami-sidebar__extra">
-        <sami-usage-card heading="Créditos de análisis" description="Se renuevan el 1 de enero" value="6800" max="10000" label="Usados" value-text="6.800 de 10.000" href="#/suscripcion" link-label="Ampliar el plan"></sami-usage-card>
-      </div>
-
-      <div class="sami-sidebar__footer">
-        <sami-popover class="sami-sidebar__menu" placement="top-start" width="264px" label="Ayuda y recursos">
-          <button slot="trigger" type="button" class="sami-sidebar__switch" title="Ayuda y recursos">
-            <span class="sami-sidebar__logo sami-sidebar__logo--soft" aria-hidden="true"><sami-icon name="help-circle" size="18"></sami-icon></span>
-            <span class="sami-sidebar__text"><strong>Ayuda y recursos</strong><span class="sami-sidebar__sub">Guías, atajos y estado</span></span>
-            <sami-icon name="chevrons-up-down" size="16"></sami-icon>
-          </button>
-          <sami-menu-item icon="help-circle" href="#/ayuda">Centro de ayuda</sami-menu-item>
-          <sami-menu-item icon="command" id="side-shortcuts" hint="Ctrl K">Buscar y atajos</sami-menu-item>
-          <sami-menu-item icon="layout-grid" href="demo/components.html">Galería de componentes</sami-menu-item>
-          <div class="sami-menu-separator" role="separator"></div>
-          <sami-menu-item icon="activity" href="#/ayuda" description="Todos los sistemas operativos" meta="hace 2 min">Estado del servicio</sami-menu-item>
-        </sami-popover>
-      </div>
-    </aside>
+    <!-- <sami-app-sidebar>: selector de espacio, botón para contraer, navegación, uso del plan
+         y menú de ayuda. Ancho «md» redimensionable; recuerda ancho y estado. -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="app-sidebar"
+      label="Barra lateral"
+      heading="SAMI Suite"
+      subheading="Norte Labs · Plan Growth"
+      logo="demo/img/sami-mark.svg"
+      workspace="norte-labs"
+      workspaces='[{"value":"norte-labs","label":"Norte Labs","description":"Plan Growth · 24 personas"},{"value":"norte-retail","label":"Norte Retail","description":"Plan Pro · 9 personas"},{"value":"norte-educacion","label":"Norte Educación","description":"Plan Starter · 3 personas"}]'
+      workspace-actions='[{"separator":true},{"label":"Ajustes del espacio","icon":"settings","href":"#/ajustes"},{"label":"Equipo y accesos","icon":"users","href":"#/equipo"},{"label":"Crear espacio de trabajo","icon":"plus","value":"nuevo"}]'
+      footer-heading="Ayuda y recursos"
+      footer-description="Guías, atajos y estado"
+      footer-icon="help-circle"
+      footer-menu='[{"label":"Centro de ayuda","icon":"help-circle","href":"#/ayuda"},{"label":"Buscar y atajos","icon":"command","value":"atajos","hint":"Ctrl K"},{"label":"Galería de componentes","icon":"layout-grid","href":"demo/components.html"},{"separator":true},{"label":"Estado del servicio","icon":"activity","href":"#/ayuda","description":"Todos los sistemas operativos","meta":"hace 2 min"}]'
+      width="md"
+      resizable
+      storage-key="sami-app-sidebar"
+    >
+      <sami-nav id="nav" filterable label="Navegación principal"></sami-nav>
+      <sami-usage-card slot="extra" heading="Créditos de análisis" description="Se renuevan el 1 de enero" value="6800" max="10000" label="Usados" value-text="6.800 de 10.000" href="#/suscripcion" link-label="Ampliar el plan"></sami-usage-card>
+    </sami-app-sidebar>
 
     <!-- ============================ TOPBAR ============================ -->
     <sami-topbar slot="topbar" search-label="Buscar páginas, productos, informes…">

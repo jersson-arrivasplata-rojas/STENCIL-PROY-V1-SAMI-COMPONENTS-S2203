@@ -1,0 +1,321 @@
+/* Barra lateral de aplicación: anchos sm/md/lg/xl o px, contraída a 64 px,
+   redimensionable y en variante oscura (rail) o clara (superficie). */
+
+sami-app-sidebar {
+  display: block;
+  position: relative;
+  flex-shrink: 0;
+  width: var(--sami-app-sidebar-width, 272px);
+  max-width: 100%;
+  height: 100%;
+  min-height: 0;
+  transition: width var(--sami-duration-2) var(--sami-ease-out);
+
+  &.is-dragging {
+    transition: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  &.is-drawer {
+    width: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* Dentro de sami-app-shell el rail marca el ancho (columna de la rejilla) */
+.sami-shell__rail sami-app-sidebar {
+  width: 100%;
+}
+
+.sami-app-sidebar {
+  @include sami-type;
+  --sami-avatar-ring: var(--sami-rail-bg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--sami-rail-bg);
+  color: var(--sami-rail-ink);
+}
+
+/* Clara: reasigna los tonos del rail a la superficie */
+.sami-app-sidebar--light {
+  --sami-rail-bg: var(--sami-surface);
+  --sami-rail-ink: var(--sami-ink);
+  --sami-rail-muted: var(--sami-muted);
+  --sami-rail-line: var(--sami-line);
+  --sami-rail-hover: var(--sami-surface-2);
+  --sami-rail-active: var(--sami-accent-soft);
+  --sami-rail-accent: var(--sami-accent-text);
+  border-inline-end: 1px solid var(--sami-line);
+}
+
+/* En el shell el fondo lo pone el rail (con su textura) */
+.sami-shell__rail .sami-app-sidebar--dark {
+  background: transparent;
+}
+
+.sami-app-sidebar__header,
+.sami-app-sidebar__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  flex-shrink: 0;
+  min-height: 60px;
+  padding: var(--sami-space-3);
+  min-width: 0;
+
+  &.is-empty {
+    display: none;
+  }
+}
+
+.sami-app-sidebar__header {
+  border-bottom: 1px solid var(--sami-rail-line);
+}
+
+.sami-app-sidebar__footer {
+  border-top: 1px solid var(--sami-rail-line);
+}
+
+/* Dos pies seguidos (menú y slot): solo una línea */
+.sami-app-sidebar__footer + .sami-app-sidebar__footer {
+  border-top: 0;
+  padding-top: 0;
+  min-height: 0;
+}
+
+.sami-app-sidebar__body {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--sami-space-4) var(--sami-space-3);
+  scrollbar-width: thin;
+  scrollbar-color: var(--sami-rail-line) transparent;
+}
+
+.sami-app-sidebar__extra {
+  flex-shrink: 0;
+  padding: 0 var(--sami-space-3) var(--sami-space-3);
+
+  &.is-empty {
+    display: none;
+  }
+}
+
+/* Botón (o enlace) que ocupa la fila: marca, selector de espacio, menú del pie */
+.sami-app-sidebar__button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--sami-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--sami-duration-1) var(--sami-ease-out);
+
+  &:hover {
+    background: var(--sami-rail-hover);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-rail-accent);
+    outline-offset: -2px;
+  }
+  &[aria-expanded='true'] {
+    background: var(--sami-rail-active);
+  }
+  &.is-static {
+    cursor: default;
+    &:hover {
+      background: transparent;
+    }
+  }
+}
+
+.sami-app-sidebar__chevron {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  color: var(--sami-rail-muted);
+}
+
+.sami-app-sidebar__menu,
+.sami-app-sidebar__menu > .sami-popover__trigger {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.sami-app-sidebar__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-accent);
+  color: var(--sami-accent-ink, #fff);
+  font-size: var(--sami-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+
+  > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &.is-soft {
+    background: var(--sami-rail-hover);
+    color: var(--sami-rail-ink);
+  }
+}
+
+.sami-app-sidebar__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+
+  > * {
+    @include sami-truncate;
+  }
+  > strong {
+    font-weight: 600;
+  }
+}
+
+.sami-app-sidebar__sub {
+  font-size: var(--sami-text-xs);
+  font-weight: 400;
+  color: var(--sami-rail-muted);
+}
+
+.sami-app-sidebar__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--sami-radius-md);
+  background: transparent;
+  color: var(--sami-rail-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--sami-duration-1) var(--sami-ease-out),
+    color var(--sami-duration-1) var(--sami-ease-out);
+
+  &:hover {
+    background: var(--sami-rail-hover);
+    color: var(--sami-rail-ink);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-rail-accent);
+    outline-offset: -2px;
+  }
+}
+
+/* Asa para cambiar el ancho (borde derecho) */
+.sami-app-sidebar__resizer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -3px;
+  z-index: 2;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 3px;
+    width: 2px;
+    background: transparent;
+    transition: background-color var(--sami-duration-1) var(--sami-ease-out);
+  }
+  &:hover::after,
+  &:focus-visible::after,
+  sami-app-sidebar.is-dragging &::after {
+    background: var(--sami-rail-accent);
+  }
+}
+
+/* Contraída: solo iconos, centrados. El texto sigue disponible para lectores. */
+.sami-app-sidebar.is-collapsed {
+  .sami-app-sidebar__header,
+  .sami-app-sidebar__footer {
+    flex-direction: column;
+    justify-content: center;
+    padding-inline: var(--sami-space-2);
+  }
+  .sami-app-sidebar__body {
+    padding-inline: var(--sami-space-2);
+  }
+  .sami-app-sidebar__extra {
+    display: flex;
+    justify-content: center;
+    padding-inline: var(--sami-space-2);
+  }
+  .sami-app-sidebar__menu {
+    flex: 0 0 auto;
+  }
+  .sami-app-sidebar__button {
+    flex: 0 0 auto;
+    justify-content: center;
+    width: auto;
+    padding: 4px;
+  }
+  .sami-app-sidebar__chevron {
+    display: none;
+  }
+  .sami-app-sidebar__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-app-sidebar {
+    border-inline-end: 1px solid CanvasText;
+  }
+  .sami-app-sidebar__resizer::after {
+    background: CanvasText;
+  }
+}
+
+@media print {
+  sami-app-sidebar {
+    display: none !important;
+  }
+}

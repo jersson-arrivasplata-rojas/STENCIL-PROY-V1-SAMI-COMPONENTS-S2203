@@ -72,7 +72,10 @@ export const SamiAmenities = /*@__PURE__*/ defineContainer<JSX.SamiAmenities>('s
 
 
 export const SamiAppShell = /*@__PURE__*/ defineContainer<JSX.SamiAppShell>('sami-app-shell', undefined, [
-  'railTexture'
+  'railTexture',
+  'collapsed',
+  'storageKey',
+  'samiCollapse'
 ]);
 
 
@@ -288,6 +291,7 @@ export const SamiCart = /*@__PURE__*/ defineContainer<JSX.SamiCart>('sami-cart',
   'promoValidate',
   'checkoutLabel',
   'hideCheckout',
+  'hideSummary',
   'editable',
   'samiChange',
   'samiRemove',
@@ -1433,11 +1437,13 @@ export const SamiProductCard = /*@__PURE__*/ defineContainer<JSX.SamiProductCard
   'quantity',
   'maxQuantity',
   'soldOut',
+  'notifyLabel',
   'href',
   'openable',
   'samiQuantityChange',
   'samiAdd',
-  'samiOpen'
+  'samiOpen',
+  'samiNotify'
 ]);
 
 
@@ -2186,6 +2192,8 @@ export const SamiWhiteboard = /*@__PURE__*/ defineContainer<JSX.SamiWhiteboard>(
   'height',
   'readonly',
   'grid',
+  'snap',
+  'minimap',
   'filename',
   'label',
   'samiChange'

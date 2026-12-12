@@ -105,7 +105,7 @@ Las utilidades usan `!important` (como cualquier capa de utilidades) y los color
 
 ### Barras laterales
 
-`global/sidebar.scss` da el contenedor `.sami-sidebar` para montar una barra lateral fuera de `sami-app-shell`: `__header` (marca o selector de espacio de trabajo), `__body` (desplazamiento propio) y `__footer` (menú de usuario). `sami-sidebar--light` la pone sobre la superficie; `is-collapsed` la deja en 64 px. Dentro va `sami-nav` con `variant="light"` o `collapsed` a juego. Los textos que se ocultan al contraer llevan `sami-sidebar__text`.
+`global/sidebar.scss` da el contenedor `.sami-sidebar` para montar una barra lateral fuera de `sami-app-shell`: `__header` (marca o selector de espacio de trabajo), `__body` (desplazamiento propio) y `__footer` (menú de usuario). `sami-sidebar--light` la pone sobre la superficie; `is-collapsed` la deja en 64 px. Dentro va `sami-nav` con `variant="light"` o `collapsed` a juego. Los textos que se ocultan al contraer llevan `sami-sidebar__text`; lo que sobra contraído (tarjeta de uso…) va en `sami-sidebar__extra`. Dentro de `sami-app-shell` (con `slot="sidebar"`) el shell la contrae: basta un botón con `data-shell-collapse`.
 
 ```html
 <aside class="sami-sidebar sami-sidebar--light" aria-label="Barra lateral">
@@ -130,7 +130,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 
 | Componente | Para qué |
 |---|---|
-| `sami-app-shell` | Layout: rail lateral (slot `sidebar`), `topbar`, contenido y `footer`. Enlace "saltar al contenido" y rail en panel deslizante por debajo de 1024 px. |
+| `sami-app-shell` | Layout: rail lateral (slot `sidebar`), `topbar`, contenido y `footer`. Enlace "saltar al contenido", rail en panel deslizante por debajo de 1024 px y `collapsed` (64 px, recordado con `storage-key`). |
 | `sami-nav` | Navegación por grupos, con submenús, contadores y filtro "Ir a una página". `variant="light"` para barras claras; `collapsed` la deja en iconos con su nombre en un tooltip, y los submenús se abren en un menú lateral (también con →). |
 | `sami-topbar` | Barra superior: botón de menú en móvil, disparador de búsqueda (⌘K / Ctrl K) y slot `actions`. |
 | `sami-page-header` | Título, descripción y acciones de la página. |
@@ -278,7 +278,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-video-card` | Miniatura de video con duración, avance y «en vivo». |
 | `sami-event-card`, `sami-ticket` | Evento con fecha, lugar y estado; entrada con QR. |
 | `sami-seat-map`, `sami-ticket-selector` | Elegir asientos en un mapa o cantidades por tipo de entrada. |
-| `sami-whiteboard` | Pizarra con formas, flechas, texto, notas y lápiz; exporta a PNG, SVG o JSON. |
+| `sami-whiteboard` | Pizarra: 10 figuras, conectores que siguen a las figuras, marcos, notas, imágenes, resaltador y láser; plantillas, guías, agrupar, bloquear, minimapa; exporta a PNG, SVG o JSON. |
 | `sami-file-converter` | Convierte PDF, imágenes, Word, Excel, CSV, JSON, Markdown, HTML y TXT en el navegador. También está la función `convertFile()`. |
 | `sami-fab`, `sami-cookie-consent` | Botón flotante con acciones y aviso de cookies. |
 
@@ -415,7 +415,7 @@ La demo tiene una página para probar cada una (`#/funciones`).
 
 ### Iconos
 
-`<sami-icon name="bar-chart">` incluye 229 iconos de trazo (derivados de Lucide, licencia ISC); el catálogo con buscador está en la demo (`#/iconos`) y `iconNames()` devuelve la lista. Para añadir más:
+`<sami-icon name="bar-chart">` incluye 253 iconos de trazo (derivados de Lucide, licencia ISC); el catálogo con buscador está en la demo (`#/iconos`) y `iconNames()` devuelve la lista. Para añadir más:
 
 ```js
 import { registerIcons } from '@jersson-arrivasplata-rojas/sami';

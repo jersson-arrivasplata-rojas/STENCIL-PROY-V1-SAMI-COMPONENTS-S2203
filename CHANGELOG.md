@@ -9,6 +9,19 @@
 - `sami-calendar`: `start-hour` y `end-hour` pasan de 7/21 a 0/24 por defecto (la rejilla abre desplazada al horario laboral). Pásalos explícitamente para conservar la rejilla corta.
 
 ### Nuevo
+- Pizarra renovada (`sami-whiteboard`):
+  - 10 figuras desde un selector (rectángulo, píldora, elipse, rombo, triángulo, hexágono, paralelogramo, cilindro, estrella y globo), marcos que mueven su contenido, imágenes (botón, pegar o soltar; se reducen a 1600 px), resaltador y puntero láser.
+  - Conectores enganchados a las figuras: las siguen al moverlas o redimensionarlas; recorrido recto, en ángulo o curvo; puntas en cada extremo (flecha, triángulo, punto, barra) y etiqueta. Los «+» alrededor de una figura crean otra conectada con un clic o conectan al arrastrar.
+  - Estilo: 11 colores de trazo y de relleno más uno propio, grosor, tipo de línea, opacidad, esquinas, fuente (normal, a mano, código), tamaño y alineación del texto.
+  - Organizar: 8 asas y escalado de varios elementos, guías inteligentes y ajuste a la cuadrícula (Alt lo desactiva), traer al frente o al fondo, alinear, repartir, agrupar (Ctrl+G) y bloquear (Ctrl+Mayús+L); menú contextual.
+  - Copiar, cortar y pegar (también entre pizarras y texto o imágenes del sistema), plantillas (flujo, mapa mental, kanban, retrospectiva, FODA; método `insertTemplate()`), minimapa, pantalla completa, ajustar a la selección (Mayús+2), Tab recorre los elementos y «?» abre los atajos.
+  - La exportación SVG/PNG resuelve los colores del tema; nuevo «Copiar como imagen». La lógica geométrica vive en `utils/whiteboard.ts` (con pruebas).
+- `sami-app-shell`: `collapsed` reduce el rail a 64 px en escritorio, `storage-key` lo recuerda y `toggleCollapsed()` / `samiCollapse` lo controlan. Si el rail lleva una barra `.sami-sidebar`, el shell le pasa el estado (y `collapsed` a su `sami-nav`); un botón con `data-shell-collapse` lo alterna. Token `--sami-rail-collapsed`; `sami-fab` y `sami-cookie-consent` siguen al rail contraído.
+- `.sami-sidebar__extra` (contenido entre cuerpo y pie que se oculta al contraer) y `.sami-sidebar__logo--soft`.
+- `sami-pricing`: `current` (plan actual con el botón desactivado e insignia «Tu plan») y `priceLabel` («A medida»).
+- `sami-cart`: `hide-summary` para mostrar el resumen aparte. `sami-price-breakdown`: `value` en una línea muestra texto en lugar del importe («Se calcula después»). `sami-product-card`: `notify-label` + `samiNotify` para «Avísame» en productos agotados.
+- 24 iconos nuevos (pizarra y organización): `shapes`, `frame`, `highlighter`, `laser-pointer`, `layout-template`, `keyboard`, `kanban`, `group`, `ungroup`, `lock-open`, `bring-to-front`, `send-to-back`, `align-*-vertical`/`-horizontal` (6), `distribute-horizontal`, `distribute-vertical`, `route-straight`, `route-elbow`, `spline`, `grid-3x3` (253 en total).
+- Demo: la barra lateral usa el patrón «Barras laterales y menús» (`.sami-sidebar` con selector de espacio, botón para contraer, `sami-nav`, uso del plan y menú de ayuda). El menú se reordena (áreas del negocio primero; «Herramientas y documentos» une pizarra, convertidor, multimedia y exportación; luego plantillas por sector). Suscripción y Precios usan `sami-pricing`; el flujo de compra, `sami-cart` + `sami-promo-code` + `sami-price-breakdown`; la vitrina, `sami-product-card`; los contadores de cabecera, `sami-facts`.
 - Pedidos, ofertas y finanzas (vistos en sitios de delivery, cupones, inmuebles y casas de cambio):
   - `sami-store-card`: local con logo, cocina, valoración, tiempo y costo de envío, pedido mínimo, promoción y estado (cerrado con `opens-at`).
   - `sami-product-card`: producto vertical u horizontal con descuento, etiquetas, vendidos, cuenta atrás (`ends-at`), agotado y acción `stepper` o `button` (`samiAdd`, `samiOpen`).
@@ -28,7 +41,7 @@
   - `sami-whiteboard`: pizarra con selección, mano, lápiz, rectángulo, elipse, rombo, flecha, línea, texto, notas y borrador; zoom, deshacer y rehacer, guardado en `storage-key` y exportación a PNG, SVG o JSON. Diseño propio con los tokens de SAMI.
   - `sami-file-converter`: convierte en el navegador PDF, imágenes, Word, Excel, CSV, JSON, Markdown, HTML y TXT entre sí; une imágenes en un PDF y descarga todo en ZIP. Detrás está `convertFile()` (exportado), con `registerConverter()` y `registerPdfEngine()` para sumar formatos. PDF a imagen página por página necesita pdf.js; sin él se extraen las fotos JPEG del PDF.
   - `sami-fab` (botón flotante con menú de acciones o «Volver arriba») y `sami-cookie-consent` (aviso con categorías que se recuerda).
-- 7 iconos para la pizarra: `mouse-pointer`, `hand`, `square`, `circle`, `diamond`, `type`, `eraser` (229 en total).
+- 7 iconos para la pizarra: `mouse-pointer`, `hand`, `square`, `circle`, `diamond`, `type`, `eraser` (229 en total entonces).
 - Demo: `#/comida` (locales, menú, carrito y seguimiento), `#/cupones`, `#/inmuebles`, `#/cambio`, `#/cursos`, `#/entradas`, `#/video`, `#/pizarra`, `#/convertidor` y `#/marca`. La galería de componentes suma «Pedidos, ofertas y finanzas» y «Aprendizaje, eventos y herramientas».
 - Viajes y reservas (vistos en sitios de reservas de alojamiento, vuelos e inmuebles y en las maquetas de catálogo turístico):
   - `sami-search-bar` + `sami-search-field`: buscador en píldora con segmentos (destino, fechas, huéspedes…) que abren su panel y pasan al siguiente al elegir; en móvil se apila. `panel-width` fija el ancho del panel (los calendarios lo necesitan).

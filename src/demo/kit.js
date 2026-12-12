@@ -83,7 +83,7 @@ export const table = o =>
   }${o.empty ? ` empty-heading="${esc(o.empty)}"` : ''}>${o.toolbar || ''}</sami-data-table>`;
 
 export const drawer = (id, heading, body, footer = '', size = 'md') =>
-  `<sami-drawer id="${id}" heading="${esc(heading)}" size="${size}"><div class="js-body">${body}</div>${footer}</sami-drawer>`;
+  `<sami-drawer id="${id}" heading="${esc(heading)}" size="${size}"><div class="sami-demo-drawer-body">${body}</div>${footer}</sami-drawer>`;
 
 export const dl = pairs => `<dl class="sami-dl sami-mb-5">${pairs.map(([k, v]) => `<dt>${esc(k)}</dt><dd class="sami-text-break sami-min-w-0">${v}</dd>`).join('')}</dl>`;
 /** sami-segmented no pinta etiqueta visible: se añade encima (el control ya tiene su aria-label). */

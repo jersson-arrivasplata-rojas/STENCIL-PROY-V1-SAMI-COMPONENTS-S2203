@@ -158,7 +158,7 @@ function panelVentas() {
       t.addEventListener('samiRowClick', ev => {
         current = ev.detail;
         d.setAttribute('heading', current.account);
-        $in(d, '.js-body').innerHTML = dl([
+        $in(d, '.sami-demo-drawer-body').innerHTML = dl([
           ['Etapa', badge(current.stage, tones[current.stage])],
           ['Valor', money(current.value)],
           ['Responsable', esc(current.owner.name)],
@@ -732,7 +732,7 @@ function pedidos() {
         const reached = o.state === 'Cancelado' ? -1 : steps.indexOf(o.state);
         steps.slice(0, reached + 1).forEach((s, i) => history.unshift({ title: s, time: ago(2 + (reached - i) * 20), icon: 'check', tone: 'success' }));
         if (o.state === 'Cancelado') history.unshift({ title: 'Cancelado por el cliente', tone: 'danger', icon: 'x-circle', time: ago(1) });
-        $in(d, '.js-body').innerHTML =
+        $in(d, '.sami-demo-drawer-body').innerHTML =
           dl([
             ['Cliente', esc(o.customer)],
             ['Estado', badge(o.state, ORDER_TONES[o.state])],
@@ -846,7 +846,7 @@ function facturas() {
       t.addEventListener('samiRowClick', ev => {
         current = all.find(f => f.id === ev.detail.id);
         d.setAttribute('heading', `Factura ${current.id}`);
-        $in(d, '.js-body').innerHTML = dl([
+        $in(d, '.sami-demo-drawer-body').innerHTML = dl([
           ['Cliente', esc(current.customer)],
           ['Estado', badge(current.state, INVOICE_TONES[current.state])],
           ['Importe', money(current.amount)],
@@ -989,7 +989,7 @@ function clientes() {
       t.addEventListener('samiRowClick', ev => {
         current = all.find(c => c.id === ev.detail.id);
         d.setAttribute('heading', current.name);
-        $in(d, '.js-body').innerHTML =
+        $in(d, '.sami-demo-drawer-body').innerHTML =
           `<sami-tabs label="Ficha del cliente" items="${j([
             { value: 'resumen', label: 'Resumen' },
             { value: 'actividad', label: 'Actividad' },
@@ -1127,7 +1127,7 @@ function tickets() {
       const render = () => {
         const msgs = conv[current.id];
         d.setAttribute('heading', `${current.id} · ${current.subject}`);
-        $in(d, '.js-body').innerHTML =
+        $in(d, '.sami-demo-drawer-body').innerHTML =
           dl([
             ['Cliente', esc(current.customer)],
             ['Prioridad', badge(current.priority, TICKET_TONES[current.priority])],
@@ -1228,7 +1228,7 @@ function aprobaciones() {
       t.addEventListener('samiRowClick', ev => {
         current = rows.find(r => r.id === ev.detail.id);
         d.setAttribute('heading', current.title);
-        $in(d, '.js-body').innerHTML =
+        $in(d, '.sami-demo-drawer-body').innerHTML =
           dl([
             ['Tipo', esc(current.type)],
             ['Solicita', esc(current.requester.name)],
@@ -1384,7 +1384,7 @@ function equipo() {
       t.addEventListener('samiRowClick', ev => {
         current = all.find(x => x.id === ev.detail.id);
         md.setAttribute('heading', current.member.name);
-        $in(md, '.js-body').innerHTML =
+        $in(md, '.sami-demo-drawer-body').innerHTML =
           dl([
             ['Correo', esc(current.member.sub)],
             ['Equipo', esc(current.team)],
@@ -1923,7 +1923,7 @@ function pipeline() {
         current = deals.find(x => x.id === ev.detail.id);
         const stage = STAGES.find(st => st.id === current.column);
         det.heading = current.title;
-        det.querySelector('.js-body').innerHTML =
+        det.querySelector('.sami-demo-drawer-body').innerHTML =
           dl([
             ['Etapa', badge(stage.title, stage.tone === 'neutral' ? 'neutral' : stage.tone)],
             ['Importe', money(current.value)],
@@ -2024,7 +2024,7 @@ function calendario() {
         det.heading = current.title;
         const when = current.start.length > 10 ? new Date(current.start).toLocaleString('es', { dateStyle: 'full', timeStyle: 'short' }) : dateLong(current.start + 'T12:00:00');
         const endTxt = current.end ? (current.end.length > 10 ? current.end.slice(11) : dateLong(current.end + 'T12:00:00')) : '';
-        det.querySelector('.js-body').innerHTML = dl([
+        det.querySelector('.sami-demo-drawer-body').innerHTML = dl([
           ['Cuándo', esc(when) + (endTxt ? ` → ${esc(endTxt)}` : '')],
           ['Lugar', esc(current.location || (current.joinUrl ? 'Reunión en línea' : '—'))],
           ['Organiza', esc(current.organizer || '—')],
@@ -2778,4 +2778,13 @@ export function renderPage(route, root, param) {
   host.innerHTML = page.html;
   root.replaceChildren(host);
   page.init(host, () => renderPage(route, root, param));
+  // «Cómo implementar esta página»: el HTML de la página, ordenado, para copiar y pegar
+  const code = document.createElement('sami-code-snippet');
+  code.className = 'sami-demo-code';
+  code.collapsible = true;
+  code.format = true;
+  code.heading = 'Cómo implementar esta página';
+  code.maxHeight = '480px';
+  code.code = page.html;
+  host.appendChild(code);
 }

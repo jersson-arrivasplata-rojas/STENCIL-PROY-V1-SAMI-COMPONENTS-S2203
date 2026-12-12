@@ -116,7 +116,7 @@ function alertas() {
       <section id="al-dialogs" class="sami-panel sami-mt-6" aria-labelledby="al-d-t">
         <h2 id="al-d-t" class="sami-panel__title">Alertas modales</h2><p class="sami-panel__sub sami-mb-4">Interrumpen para confirmar o avisar. Devuelven la respuesta con una promesa.</p>
         <div class="sami-hstack sami-flex-wrap sami-gap-2">
-          ${DIALOGS.map(d => `<sami-button class="js-dlg" data-id="${d.id}" icon="${d.icon}" label="${esc(d.label)}"></sami-button>`).join('')}
+          ${DIALOGS.map(d => `<sami-button class="sami-demo-dialog-trigger" data-id="${d.id}" icon="${d.icon}" label="${esc(d.label)}"></sami-button>`).join('')}
           <sami-button id="al-process" icon="refresh" label="Proceso con espera"></sami-button>
         </div>
         <p id="al-answer" class="sami-text-muted sami-fs-sm sami-mt-3 sami-mb-0" role="status"></p>
@@ -159,7 +159,7 @@ function alertas() {
     init(root) {
       const $ = s => $in(root, s);
       const answer = (label, v) => ($('#al-answer').textContent = `${label}: ${v ? 'confirmó' : 'canceló o cerró'}.`);
-      root.querySelectorAll('.js-dlg').forEach(b =>
+      root.querySelectorAll('.sami-demo-dialog-trigger').forEach(b =>
         b.addEventListener('click', async () => {
           const d = DIALOGS.find(x => x.id === b.dataset.id);
           const res = await $(`#dlg-${d.id}`).show();

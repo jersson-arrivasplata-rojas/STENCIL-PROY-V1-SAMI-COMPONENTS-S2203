@@ -31,6 +31,7 @@ o ninguna. Con `openable` (o `href`) toda la tarjeta abre el detalle.
 | `layout`               | `layout`       | `vertical` (foto arriba) u `horizontal` (texto a la izquierda y foto a la derecha, para menús). | `"horizontal" \| "vertical"`      | `'vertical'` |
 | `maxQuantity`          | `max-quantity` | Máximo por pedido.                                                                              | `number`                          | `20`         |
 | `merchant`             | `merchant`     | Negocio o marca, encima del nombre.                                                             | `string`                          | `undefined`  |
+| `notifyLabel`          | `notify-label` | Agotado: muestra este botón («Avísame») en lugar de la acción y emite `samiNotify`.             | `string`                          | `undefined`  |
 | `oldPrice`             | `old-price`    | Precio anterior (tachado). Calcula el % de descuento.                                           | `number`                          | `undefined`  |
 | `openable`             | `openable`     | Toda la tarjeta emite `samiOpen` (p. ej. para abrir las opciones en un modal).                  | `boolean`                         | `false`      |
 | `price`                | `price`        | Precio actual.                                                                                  | `number`                          | `undefined`  |
@@ -45,11 +46,12 @@ o ninguna. Con `openable` (o `href`) toda la tarjeta abre el detalle.
 
 ## Events
 
-| Event                | Description                             | Type                                 |
-| -------------------- | --------------------------------------- | ------------------------------------ |
-| `samiAdd`            | Al pulsar el botón (`action="button"`). | `CustomEvent<void>`                  |
-| `samiOpen`           | Al pulsar la tarjeta (con `openable`).  | `CustomEvent<void>`                  |
-| `samiQuantityChange` | Al cambiar la cantidad con el selector. | `CustomEvent<{ quantity: number; }>` |
+| Event                | Description                                             | Type                                 |
+| -------------------- | ------------------------------------------------------- | ------------------------------------ |
+| `samiAdd`            | Al pulsar el botón (`action="button"`).                 | `CustomEvent<void>`                  |
+| `samiNotify`         | Al pedir aviso de un producto agotado (`notify-label`). | `CustomEvent<void>`                  |
+| `samiOpen`           | Al pulsar la tarjeta (con `openable`).                  | `CustomEvent<void>`                  |
+| `samiQuantityChange` | Al cambiar la cantidad con el selector.                 | `CustomEvent<{ quantity: number; }>` |
 
 
 ## Dependencies
@@ -57,17 +59,17 @@ o ninguna. Con `openable` (o `href`) toda la tarjeta abre el detalle.
 ### Depends on
 
 - [sami-icon](../../atoms/icon)
-- [sami-quantity-stepper](../../atoms/quantity-stepper)
 - [sami-button](../../atoms/button)
+- [sami-quantity-stepper](../../atoms/quantity-stepper)
 
 ### Graph
 ```mermaid
 graph TD;
   sami-product-card --> sami-icon
-  sami-product-card --> sami-quantity-stepper
   sami-product-card --> sami-button
-  sami-quantity-stepper --> sami-icon
+  sami-product-card --> sami-quantity-stepper
   sami-button --> sami-icon
+  sami-quantity-stepper --> sami-icon
   style sami-product-card fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
