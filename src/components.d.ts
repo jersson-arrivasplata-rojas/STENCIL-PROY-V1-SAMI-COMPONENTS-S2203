@@ -13,6 +13,7 @@ import { Tone } from "./components/atoms/badge/badge";
 import { BottomNavItem } from "./components/organims/bottom-nav/bottom-nav";
 import { BreadcrumbItem } from "./components/molecules/breadcrumbs/breadcrumbs";
 import { ButtonSize, ButtonVariant } from "./components/atoms/button/button";
+import { CalculatorDetail, CalculatorShuffle } from "./components/organims/calculator/calculator";
 import { CalendarChange, CalendarEvent } from "./components/organims/calendar/calendar";
 import { CartItem, CartTotals } from "./components/organims/cart/cart";
 import { PromoResult } from "./components/molecules/promo-code/promo-code";
@@ -828,6 +829,59 @@ export namespace Components {
           * Disposición.
          */
         "orientation": 'horizontal' | 'vertical';
+    }
+    /**
+     * Calculadora: suma, resta, multiplicación, división, porcentaje y cambio de signo,
+     * con precedencia (× ÷ antes que + −), sin `eval` y sin ruido de coma flotante.
+     * Funciona con ratón, táctil y teclado (dígitos, + − * / x, %, Enter o =,
+     * Retroceso y Esc), anuncia el resultado a los lectores de pantalla y usa el
+     * separador decimal del idioma de la página.
+     * `shuffle` activa el **teclado aleatorio**: los dígitos cambian de posición al
+     * cargar (`load`) o tras cada pulsación (`press`), como en los teclados de banca
+     * segura. Así, quien mire la pantalla o registre dónde se hace clic no puede
+     * deducir los números.
+     */
+    interface SamiCalculator {
+        /**
+          * Borra todo.
+         */
+        "clear": () => Promise<void>;
+        /**
+          * Resultado actual (o la vista previa de la expresión).
+         */
+        "getValue": () => Promise<number | null>;
+        /**
+          * Título visible (opcional).
+         */
+        "heading"?: string;
+        /**
+          * Acepta el teclado físico cuando el foco está dentro.
+         */
+        "keyboard": boolean;
+        /**
+          * Nombre accesible del grupo. Por defecto, «Calculadora».
+         */
+        "label"?: string;
+        /**
+          * Decimales máximos del resultado.
+         */
+        "precision": number;
+        /**
+          * Vuelve a mezclar las teclas numéricas (solo con `shuffle`).
+         */
+        "reshuffle": () => Promise<void>;
+        /**
+          * Teclado aleatorio: `off`, `load` (al cargar) o `press` (tras cada pulsación).
+         */
+        "shuffle": CalculatorShuffle;
+        /**
+          * Tamaño de las teclas.
+         */
+        "size": 'sm' | 'md' | 'lg';
+        /**
+          * Valor inicial.
+         */
+        "value"?: number;
     }
     /**
      * Calendario con vistas de día, semana laboral, semana, mes y agenda.
@@ -7391,6 +7445,10 @@ export interface SamiBreadcrumbsCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiBreadcrumbsElement;
 }
+export interface SamiCalculatorCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiCalculatorElement;
+}
 export interface SamiCalendarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiCalendarElement;
@@ -8001,6 +8059,23 @@ declare global {
     var HTMLSamiButtonGroupElement: {
         prototype: HTMLSamiButtonGroupElement;
         new (): HTMLSamiButtonGroupElement;
+    };
+    /**
+     * Calculadora: suma, resta, multiplicación, división, porcentaje y cambio de signo,
+     * con precedencia (× ÷ antes que + −), sin `eval` y sin ruido de coma flotante.
+     * Funciona con ratón, táctil y teclado (dígitos, + − * / x, %, Enter o =,
+     * Retroceso y Esc), anuncia el resultado a los lectores de pantalla y usa el
+     * separador decimal del idioma de la página.
+     * `shuffle` activa el **teclado aleatorio**: los dígitos cambian de posición al
+     * cargar (`load`) o tras cada pulsación (`press`), como en los teclados de banca
+     * segura. Así, quien mire la pantalla o registre dónde se hace clic no puede
+     * deducir los números.
+     */
+    interface HTMLSamiCalculatorElement extends Components.SamiCalculator, HTMLStencilElement {
+    }
+    var HTMLSamiCalculatorElement: {
+        prototype: HTMLSamiCalculatorElement;
+        new (): HTMLSamiCalculatorElement;
     };
     /**
      * Calendario con vistas de día, semana laboral, semana, mes y agenda.
@@ -9686,6 +9761,7 @@ declare global {
         "sami-breadcrumbs": HTMLSamiBreadcrumbsElement;
         "sami-button": HTMLSamiButtonElement;
         "sami-button-group": HTMLSamiButtonGroupElement;
+        "sami-calculator": HTMLSamiCalculatorElement;
         "sami-calendar": HTMLSamiCalendarElement;
         "sami-card": HTMLSamiCardElement;
         "sami-card-code": HTMLSamiCardCodeElement;
@@ -10583,6 +10659,55 @@ declare namespace LocalJSX {
           * Disposición.
          */
         "orientation"?: 'horizontal' | 'vertical';
+    }
+    /**
+     * Calculadora: suma, resta, multiplicación, división, porcentaje y cambio de signo,
+     * con precedencia (× ÷ antes que + −), sin `eval` y sin ruido de coma flotante.
+     * Funciona con ratón, táctil y teclado (dígitos, + − * / x, %, Enter o =,
+     * Retroceso y Esc), anuncia el resultado a los lectores de pantalla y usa el
+     * separador decimal del idioma de la página.
+     * `shuffle` activa el **teclado aleatorio**: los dígitos cambian de posición al
+     * cargar (`load`) o tras cada pulsación (`press`), como en los teclados de banca
+     * segura. Así, quien mire la pantalla o registre dónde se hace clic no puede
+     * deducir los números.
+     */
+    interface SamiCalculator {
+        /**
+          * Título visible (opcional).
+         */
+        "heading"?: string;
+        /**
+          * Acepta el teclado físico cuando el foco está dentro.
+         */
+        "keyboard"?: boolean;
+        /**
+          * Nombre accesible del grupo. Por defecto, «Calculadora».
+         */
+        "label"?: string;
+        /**
+          * Al pulsar «=».
+         */
+        "onSamiCalculate"?: (event: SamiCalculatorCustomEvent<CalculatorDetail>) => void;
+        /**
+          * En cada cambio de la expresión (con la vista previa del resultado).
+         */
+        "onSamiInput"?: (event: SamiCalculatorCustomEvent<CalculatorDetail>) => void;
+        /**
+          * Decimales máximos del resultado.
+         */
+        "precision"?: number;
+        /**
+          * Teclado aleatorio: `off`, `load` (al cargar) o `press` (tras cada pulsación).
+         */
+        "shuffle"?: CalculatorShuffle;
+        /**
+          * Tamaño de las teclas.
+         */
+        "size"?: 'sm' | 'md' | 'lg';
+        /**
+          * Valor inicial.
+         */
+        "value"?: number;
     }
     /**
      * Calendario con vistas de día, semana laboral, semana, mes y agenda.
@@ -17380,6 +17505,7 @@ declare namespace LocalJSX {
         "sami-breadcrumbs": SamiBreadcrumbs;
         "sami-button": SamiButton;
         "sami-button-group": SamiButtonGroup;
+        "sami-calculator": SamiCalculator;
         "sami-calendar": SamiCalendar;
         "sami-card": SamiCard;
         "sami-card-code": SamiCardCode;
@@ -17678,6 +17804,18 @@ declare module "@stencil/core" {
              * Para elegir una opción entre varias usa sami-segmented: este grupo es para acciones.
              */
             "sami-button-group": LocalJSX.SamiButtonGroup & JSXBase.HTMLAttributes<HTMLSamiButtonGroupElement>;
+            /**
+             * Calculadora: suma, resta, multiplicación, división, porcentaje y cambio de signo,
+             * con precedencia (× ÷ antes que + −), sin `eval` y sin ruido de coma flotante.
+             * Funciona con ratón, táctil y teclado (dígitos, + − * / x, %, Enter o =,
+             * Retroceso y Esc), anuncia el resultado a los lectores de pantalla y usa el
+             * separador decimal del idioma de la página.
+             * `shuffle` activa el **teclado aleatorio**: los dígitos cambian de posición al
+             * cargar (`load`) o tras cada pulsación (`press`), como en los teclados de banca
+             * segura. Así, quien mire la pantalla o registre dónde se hace clic no puede
+             * deducir los números.
+             */
+            "sami-calculator": LocalJSX.SamiCalculator & JSXBase.HTMLAttributes<HTMLSamiCalculatorElement>;
             /**
              * Calendario con vistas de día, semana laboral, semana, mes y agenda.
              * Rejilla por horas con horario laboral sombreado, zona horaria, línea de

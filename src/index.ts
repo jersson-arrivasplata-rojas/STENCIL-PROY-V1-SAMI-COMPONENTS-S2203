@@ -42,6 +42,15 @@ export { t, getLocale, setLocale, registerDictionary, availableLocales, LOCALES,
 export { parseTime } from './utils/time';
 export { amountInWords, numberToWords } from './utils/words';
 
+/* Marca: un color → todos los tokens de acento (claro y oscuro), global o por bloque */
+export { applyBrand, resetBrand, brandCss, brandTokens } from './utils/brand';
+export type { BrandTokens, BrandTokenMap, BrandCssOptions, ApplyBrandOptions } from './utils/brand';
+export { normalizeHex, contrastRatio, readableInk } from './utils/color';
+/* Calculadora (motor puro, también sin el componente) */
+export { evaluate as calcEvaluate, press as calcPress } from './utils/calc';
+export type { CalcToken } from './utils/calc';
+export type { CalculatorDetail, CalculatorShuffle } from './components/organims/calculator/calculator';
+
 /* Conversión de archivos (la usa sami-file-converter; también sirve sin el componente) */
 export { convertFile, detectKind, targetsFor, registerConverter, registerPdfEngine, hasPdfEngine, imagesToPdf, mergeImagesToPdf, ConvertError } from './utils/convert';
 export type { FileKind, TargetFormat, ConvertOptions, ConvertResult } from './utils/convert';

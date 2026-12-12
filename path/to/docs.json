@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T19:32:44",
+  "timestamp": "2026-12-12T21:03:16",
   "compiler": {
     "name": "@stencil/core",
     "version": "2.22.3",
@@ -3699,6 +3699,228 @@
       "dependents": [],
       "dependencies": [],
       "dependencyGraph": {}
+    },
+    {
+      "filePath": "./src/components/organims/calculator/calculator.tsx",
+      "encapsulation": "none",
+      "tag": "sami-calculator",
+      "docs": "Calculadora: suma, resta, multiplicación, división, porcentaje y cambio de signo,\ncon precedencia (× ÷ antes que + −), sin `eval` y sin ruido de coma flotante.\nFunciona con ratón, táctil y teclado (dígitos, + − * / x, %, Enter o =,\nRetroceso y Esc), anuncia el resultado a los lectores de pantalla y usa el\nseparador decimal del idioma de la página.\n\n`shuffle` activa el **teclado aleatorio**: los dígitos cambian de posición al\ncargar (`load`) o tras cada pulsación (`press`), como en los teclados de banca\nsegura. Así, quien mire la pantalla o registre dónde se hace clic no puede\ndeducir los números.",
+      "docsTags": [],
+      "usage": {
+        "html": "```html\n<!-- Normal -->\n<sami-calculator heading=\"Calculadora\"></sami-calculator>\n\n<!-- Teclado aleatorio: los dígitos cambian de lugar tras cada pulsación -->\n<sami-calculator heading=\"Teclado aleatorio\" shuffle=\"press\"></sami-calculator>\n\n<script>\n  document.querySelector('sami-calculator').addEventListener('samiCalculate', e => {\n    console.log(e.detail.expression, '=', e.detail.value); // «12 × 3 + 4» = 40\n  });\n</script>\n```\n\n- `shuffle=\"load\"` mezcla los dígitos solo al abrir; `reshuffle()` los vuelve a mezclar.\n- Teclado físico con el foco dentro: dígitos, `+ - * /` (o `x`), `%`, `Enter` o `=`, `Retroceso` y `Esc`.\n- Sin `eval`: el motor (`calcEvaluate`, `calcPress`) también se exporta para usarlo sin el componente.\n"
+      },
+      "props": [
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título visible (opcional).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "keyboard",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "keyboard",
+          "reflectToAttr": false,
+          "docs": "Acepta el teclado físico cuando el foco está dentro.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible del grupo. Por defecto, «Calculadora».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "precision",
+          "type": "number",
+          "mutable": false,
+          "attr": "precision",
+          "reflectToAttr": false,
+          "docs": "Decimales máximos del resultado.",
+          "docsTags": [],
+          "default": "10",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "shuffle",
+          "type": "\"load\" | \"off\" | \"press\"",
+          "mutable": false,
+          "attr": "shuffle",
+          "reflectToAttr": true,
+          "docs": "Teclado aleatorio: `off`, `load` (al cargar) o `press` (tras cada pulsación).",
+          "docsTags": [],
+          "default": "'off'",
+          "values": [
+            {
+              "value": "load",
+              "type": "string"
+            },
+            {
+              "value": "off",
+              "type": "string"
+            },
+            {
+              "value": "press",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"lg\" | \"md\" | \"sm\"",
+          "mutable": false,
+          "attr": "size",
+          "reflectToAttr": true,
+          "docs": "Tamaño de las teclas.",
+          "docsTags": [],
+          "default": "'md'",
+          "values": [
+            {
+              "value": "lg",
+              "type": "string"
+            },
+            {
+              "value": "md",
+              "type": "string"
+            },
+            {
+              "value": "sm",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "mutable": false,
+          "attr": "value",
+          "reflectToAttr": false,
+          "docs": "Valor inicial.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": true,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "clear",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "clear() => Promise<void>",
+          "parameters": [],
+          "docs": "Borra todo.",
+          "docsTags": []
+        },
+        {
+          "name": "getValue",
+          "returns": {
+            "type": "Promise<number>",
+            "docs": ""
+          },
+          "signature": "getValue() => Promise<number | null>",
+          "parameters": [],
+          "docs": "Resultado actual (o la vista previa de la expresión).",
+          "docsTags": []
+        },
+        {
+          "name": "reshuffle",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "reshuffle() => Promise<void>",
+          "parameters": [],
+          "docs": "Vuelve a mezclar las teclas numéricas (solo con `shuffle`).",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiCalculate",
+          "detail": "CalculatorDetail",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al pulsar «=».",
+          "docsTags": []
+        },
+        {
+          "event": "samiInput",
+          "detail": "CalculatorDetail",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "En cada cambio de la expresión (con la vista previa del resultado).",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon",
+        "sami-copy-button"
+      ],
+      "dependencyGraph": {
+        "sami-calculator": [
+          "sami-icon",
+          "sami-copy-button"
+        ],
+        "sami-copy-button": [
+          "sami-button"
+        ],
+        "sami-button": [
+          "sami-icon"
+        ]
+      }
     },
     {
       "filePath": "./src/components/organims/calendar/calendar.tsx",
@@ -8809,6 +9031,7 @@
       "slots": [],
       "parts": [],
       "dependents": [
+        "sami-calculator",
         "sami-code-snippet",
         "sami-coupon"
       ],
@@ -8821,6 +9044,9 @@
         ],
         "sami-button": [
           "sami-icon"
+        ],
+        "sami-calculator": [
+          "sami-copy-button"
         ],
         "sami-code-snippet": [
           "sami-copy-button"
@@ -14429,6 +14655,7 @@
         "sami-bottom-nav",
         "sami-breadcrumbs",
         "sami-button",
+        "sami-calculator",
         "sami-calendar",
         "sami-carousel",
         "sami-cart",
@@ -14557,6 +14784,9 @@
           "sami-icon"
         ],
         "sami-button": [
+          "sami-icon"
+        ],
+        "sami-calculator": [
           "sami-icon"
         ],
         "sami-calendar": [

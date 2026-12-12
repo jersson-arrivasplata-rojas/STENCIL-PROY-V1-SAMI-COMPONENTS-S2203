@@ -230,6 +230,19 @@ export const SamiButtonGroup = /*@__PURE__*/ defineContainer<JSX.SamiButtonGroup
 ]);
 
 
+export const SamiCalculator = /*@__PURE__*/ defineContainer<JSX.SamiCalculator>('sami-calculator', undefined, [
+  'heading',
+  'label',
+  'value',
+  'shuffle',
+  'precision',
+  'keyboard',
+  'size',
+  'samiInput',
+  'samiCalculate'
+]);
+
+
 export const SamiCalendar = /*@__PURE__*/ defineContainer<JSX.SamiCalendar>('sami-calendar', undefined, [
   'events',
   'month',

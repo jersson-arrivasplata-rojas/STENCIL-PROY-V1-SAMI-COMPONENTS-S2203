@@ -25,9 +25,9 @@ sami-media-player {
 /* Vídeo: la barra va sobre fondo oscuro */
 .sami-player.is-video {
   --sami-player-ink: #fff;
-  --sami-player-muted: rgb(255 255 255 / 0.72);
-  --sami-player-track: rgb(255 255 255 / 0.25);
-  --sami-player-btn-hover: rgb(255 255 255 / 0.14);
+  --sami-player-muted: rgba(255, 255, 255, 0.72);
+  --sami-player-track: rgba(255, 255, 255, 0.25);
+  --sami-player-btn-hover: rgba(255, 255, 255, 0.14);
   border-color: transparent;
   background: #0b0e14;
 }
@@ -57,9 +57,9 @@ sami-media-player {
   padding: 0 0 0 4px;
   border: 0;
   border-radius: 50%;
-  background: rgb(255 255 255 / 0.92);
+  background: rgba(255, 255, 255, 0.92);
   color: #0b0e14;
-  box-shadow: 0 8px 30px rgb(0 0 0 / 0.35);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
   cursor: pointer;
   transition: transform var(--sami-duration-1) ease-out;
   &:hover {
@@ -83,7 +83,7 @@ sami-media-player {
   margin: 0;
   padding: var(--sami-space-2) var(--sami-space-3);
   border-radius: var(--sami-radius-md);
-  background: rgb(0 0 0 / 0.7);
+  background: rgba(0, 0, 0, 0.7);
   color: #fff;
 }
 
@@ -96,12 +96,12 @@ sami-media-player {
   flex-direction: column;
   gap: 2px;
   padding: var(--sami-space-3) var(--sami-space-4) var(--sami-space-6);
-  background: linear-gradient(rgb(0 0 0 / 0.6), transparent);
+  background: linear-gradient(rgba(0, 0, 0, 0.6), transparent);
   color: #fff;
   pointer-events: none;
   transition: opacity var(--sami-duration-2) ease-out;
   span {
-    color: rgb(255 255 255 / 0.8);
+    color: rgba(255, 255, 255, 0.8);
     font-size: var(--sami-text-xs);
   }
 }

@@ -132,25 +132,126 @@
     .sami-gallery-start h2 { margin: 0; font-size: var(--sami-text-lg); }
     .sami-gallery-start p { margin: 0; color: var(--sami-muted); }
     .sami-gallery-demo-box { padding: var(--sami-space-3); border: 1px dashed var(--sami-line-strong); border-radius: var(--sami-radius-md); background: var(--sami-surface-2); font: 12px/1.4 var(--sami-font-mono, monospace); color: var(--sami-ink-2); }
+    /* ---------- Documentación (shell + secciones) ---------- */
+    sami-app-shell .sami-gallery-wrap { max-width: 1120px; margin: 0 auto; padding: 0; }
+    .sami-docs-crumb { margin: 0; font-weight: 600; color: var(--sami-ink); }
+    .sami-docs-actions { display: flex; align-items: center; gap: var(--sami-space-2); }
+    .sami-docs-section { scroll-margin-top: 128px; margin-bottom: var(--sami-space-8, 32px); padding: var(--sami-space-6) var(--sami-space-5); border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); background: var(--sami-surface); }
+    .sami-docs-section > * + * { margin-top: var(--sami-space-4); }
+    .sami-docs-section h2 { margin: 0; font-size: var(--sami-text-xl); letter-spacing: -0.01em; }
+    .sami-docs-section > p { margin-bottom: 0; color: var(--sami-ink-2); max-width: 72ch; }
+    .sami-docs-hero { background: var(--sami-surface); }
+    .sami-docs-hero h1 { margin: 0; font-size: var(--sami-text-3xl); letter-spacing: -0.02em; line-height: 1.15; }
+    .sami-docs-hero .sami-eyebrow { margin: 0; }
+    .sami-docs-h3 { margin: 0 0 var(--sami-space-2); font-size: var(--sami-text-md); }
+    .sami-docs-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--sami-space-4); align-items: start; }
+    .sami-docs-cols .sami-panel p { margin: 0; color: var(--sami-ink-2); }
+    .sami-docs-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--sami-space-2) var(--sami-space-4); margin: 0; padding: 0; list-style: none; }
+    .sami-docs-facts li { display: flex; align-items: center; gap: var(--sami-space-2); color: var(--sami-ink-2); }
+    .sami-docs-facts sami-icon { color: var(--sami-accent-text); flex: none; }
+    .sami-docs-brand { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: var(--sami-space-5); align-items: start; }
+    .sami-docs-logo { display: flex; flex-direction: column; align-items: center; gap: var(--sami-space-3); margin: 0; padding: var(--sami-space-6) var(--sami-space-4); border: 1px dashed var(--sami-line-strong); border-radius: var(--sami-radius-lg); background: var(--sami-surface-2); text-align: center; }
+    .sami-docs-logo figcaption { display: flex; flex-direction: column; font-size: var(--sami-text-sm); color: var(--sami-muted); }
+    .sami-docs-logo figcaption strong { color: var(--sami-ink); font-size: var(--sami-text-md); }
+    .sami-docs-rules, .sami-docs-principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--sami-space-3); margin: 0; padding: 0; list-style: none; }
+    .sami-docs-rules li, .sami-docs-principles li { display: flex; flex-direction: column; gap: 2px; padding: var(--sami-space-3); border-left: 3px solid var(--sami-accent); background: var(--sami-surface-2); border-radius: 0 var(--sami-radius-sm) var(--sami-radius-sm) 0; font-size: var(--sami-text-sm); color: var(--sami-ink-2); }
+    .sami-docs-rules strong, .sami-docs-principles strong { color: var(--sami-ink); }
+    .sami-docs-swatches { display: grid; gap: var(--sami-space-5); }
+    .sami-docs-swatch-group h3 { margin: 0 0 var(--sami-space-2); font-size: var(--sami-text-sm); color: var(--sami-ink-2); }
+    .sami-docs-swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: var(--sami-space-3); margin: 0; padding: 0; list-style: none; }
+    .sami-docs-swatch { overflow: hidden; border: 1px solid var(--sami-line); border-radius: var(--sami-radius-md); background: var(--sami-surface); font-size: var(--sami-text-xs); }
+    .sami-docs-swatch__chips { display: flex; height: 48px; }
+    .sami-docs-swatch__chips span { flex: 1; }
+    .sami-docs-swatch__body { display: flex; flex-direction: column; gap: 2px; padding: var(--sami-space-2); }
+    .sami-docs-swatch__body code { font-family: var(--sami-font-mono); color: var(--sami-ink); font-size: 11px; word-break: break-all; }
+    .sami-docs-swatch__body span { color: var(--sami-muted); font-variant-numeric: tabular-nums; }
+    .sami-docs-theme { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--sami-space-5); align-items: start; }
+    .sami-docs-theme__pick { display: grid; gap: var(--sami-space-3); }
+    .sami-docs-theme__preview { display: grid; gap: var(--sami-space-3); padding: var(--sami-space-4); border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); background: var(--sami-bg, var(--sami-surface-2)); }
+    .sami-docs-preview-label { margin: 0; font-size: var(--sami-text-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sami-muted); }
+    .sami-docs-theme__preview a { color: var(--sami-accent-text); }
+    .sami-docs-steps, .sami-docs-list { margin: 0; padding-left: 1.25em; color: var(--sami-ink-2); }
+    .sami-docs-steps li + li, .sami-docs-list li + li { margin-top: var(--sami-space-1); }
+    .sami-docs-scale { display: grid; gap: var(--sami-space-2); margin: var(--sami-space-3) 0 0; padding: 0; list-style: none; }
+    .sami-docs-scale li { display: flex; align-items: center; gap: var(--sami-space-3); min-width: 0; }
+    .sami-docs-scale code { flex: none; width: 128px; font-family: var(--sami-font-mono); font-size: 11px; color: var(--sami-muted); }
+    .sami-docs-scale__bar { height: 10px; border-radius: 3px; background: var(--sami-accent); }
+    .sami-docs-scale__sample { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--sami-ink); }
+    .sami-docs-radius { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: var(--sami-space-3); margin-top: var(--sami-space-3); }
+    .sami-docs-radius div { display: flex; align-items: flex-end; height: 72px; padding: 6px; border: 1px solid var(--sami-line); background: var(--sami-surface); font: 11px var(--sami-font-mono); color: var(--sami-muted); }
+    .sami-docs-icons { display: flex; flex-wrap: wrap; gap: var(--sami-space-3); margin-top: var(--sami-space-3); color: var(--sami-ink-2); }
+    .sami-docs-credits td:first-child { white-space: nowrap; font-weight: 500; }
+    .sami-docs-author { display: flex; flex-wrap: wrap; gap: var(--sami-space-5); align-items: flex-start; }
+    .sami-docs-author__body { flex: 1 1 320px; display: grid; gap: var(--sami-space-3); }
+    .sami-docs-author__name { margin: 0; font-size: var(--sami-text-xl); font-weight: 600; letter-spacing: -0.01em; }
+    .sami-docs-divider { margin: var(--sami-space-8, 32px) 0 var(--sami-space-4); font-size: var(--sami-text-2xl); letter-spacing: -0.02em; scroll-margin-top: 80px; }
+    sami-app-shell .sami-gallery-toc { top: var(--sami-topbar-height, 60px); margin-left: 0; margin-right: 0; border-radius: var(--sami-radius-md); }
+    sami-app-shell .sami-gallery-cat { scroll-margin-top: 128px; }
+    .sami-gallery-calc { display: flex; flex-wrap: wrap; gap: var(--sami-space-5); align-items: flex-start; }
+    .sami-gallery-calc sami-calculator { flex: 1 1 260px; }
+    @media (max-width: 640px) {
+      .sami-docs-brand { grid-template-columns: 1fr; }
+      .sami-docs-section { padding: var(--sami-space-5) var(--sami-space-4); }
+      .sami-docs-hero h1 { font-size: var(--sami-text-2xl); }
+      .sami-docs-actions > sami-button { display: none; }
+    }
   </style>
 </head>
 
 <body class="sami-body">
-  <main class="sami-gallery-wrap">
-    <header class="sami-gallery-head">
-      <div>
-        <h1>Componentes</h1>
-        <p>Formularios, navegación, avisos, tableros y paneles de SAMI.</p>
-      </div>
-      <div class="sami-gallery-row">
-        <sami-button variant="secondary" href="../index.html" label="Ver dashboard"></sami-button>
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar">
+      <p class="sami-docs-crumb">Documentación</p>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
         <sami-theme-toggle></sami-theme-toggle>
       </div>
-    </header>
+    </sami-topbar>
 
-    <section class="sami-gallery-start" aria-labelledby="sami-gallery-start-h">
-      <h2 id="sami-gallery-start-h">Empieza en un minuto</h2>
+  <div class="sami-gallery-wrap">
+    <!-- ===================== DOCUMENTACIÓN (antes de las categorías) ===================== -->
+    <section class="sami-docs-section sami-docs-hero" id="sami-docs-intro" aria-labelledby="sami-docs-intro-h">
+      <p class="sami-eyebrow">SAMI Components · v0.1.0</p>
+      <h1 id="sami-docs-intro-h">Documentación y componentes</h1>
+      <p class="sami-lead">SAMI es un sistema de diseño con más de 150 Web Components accesibles, en español, inglés y portugués. Funciona con HTML, React, Angular y Vue, y todo su aspecto sale de tokens CSS: cambias un valor y cambia todo el sistema.</p>
+      <ul class="sami-docs-facts">
+        <li><sami-icon name="shield-check" size="18"></sami-icon><span>Accesible: teclado, lector de pantalla y contraste AA</span></li>
+        <li><sami-icon name="globe" size="18"></sami-icon><span>Español, inglés y portugués</span></li>
+        <li><sami-icon name="layers" size="18"></sami-icon><span>Navegadores antiguos y actuales</span></li>
+        <li><sami-icon name="package" size="18"></sami-icon><span>Carga solo lo que usas</span></li>
+        <li><sami-icon name="palette" size="18"></sami-icon><span>Un color de marca cambia todo</span></li>
+        <li><sami-icon name="scale" size="18"></sami-icon><span>Licencia MIT, libre y gratis</span></li>
+      </ul>
+      <div class="sami-gallery-row">
+        <sami-button variant="primary" icon="rocket" href="#sami-docs-install" label="Empezar"></sami-button>
+        <sami-button variant="secondary" icon="layout-grid" href="#sami-gallery-cats" label="Ver componentes"></sami-button>
+        <sami-button variant="ghost" icon="git-pull-request" href="#sami-docs-contribute" label="Contribuir"></sami-button>
+      </div>
+    </section>
+
+    <section class="sami-gallery-start sami-docs-section" id="sami-docs-install" aria-labelledby="sami-gallery-start-h">
+      <h2 id="sami-gallery-start-h">Instalación</h2>
       <p>Instala SAMI, carga sus estilos y usa cualquier etiqueta <code>&lt;sami-…&gt;</code>. Cada tarjeta tiene su cuadro <strong>Cómo usarlo</strong> con el código para copiar y pegar.</p>
       <sami-code-snippet heading="Instalación y uso">
         <script type="text/plain" data-language="shell" data-label="npm">
@@ -177,6 +278,23 @@
 
           export const Guardar = () => <sami-button variant="primary" label="Guardar"></sami-button>;
         </script>
+        <script type="text/plain" data-language="ts" data-label="Angular">
+          // main.ts
+          import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+          import { defineCustomElements } from '@jersson-arrivasplata-rojas/sami/loader';
+          defineCustomElements();
+
+          // app.module.ts: schemas: [CUSTOM_ELEMENTS_SCHEMA]
+          // o las directivas con ngModel de frameworks/angular
+        </script>
+        <script type="text/plain" data-language="js" data-label="Vue 3">
+          // main.js
+          import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+          import { defineCustomElements } from '@jersson-arrivasplata-rojas/sami/loader';
+          defineCustomElements();
+
+          // vite.config.js: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } })
+        </script>
         <script type="text/plain" data-language="html" data-label="Idioma">
           <!-- es (por defecto), en o pt: SAMI toma el idioma de <html lang> -->
           <html lang="pt">
@@ -184,6 +302,398 @@
       </sami-code-snippet>
     </section>
 
+    <section class="sami-docs-section" id="sami-docs-partial" aria-labelledby="sami-docs-partial-h">
+      <h2 id="sami-docs-partial-h">Cargar solo algunos componentes</h2>
+      <p>No hace falta cargar los 150 componentes. Hay dos caminos y los dos descargan solo lo que la página usa.</p>
+      <div class="sami-docs-cols">
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Cargador perezoso (CDN o defineCustomElements)</h3>
+          <p>El navegador baja el código de cada etiqueta la primera vez que aparece en la página. Si usas tres componentes, se descargan tres. Es la opción más simple.</p>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Componentes sueltos (tree-shaking)</h3>
+          <p>Importas cada componente que necesitas y tu empaquetador (Vite, webpack, esbuild) deja fuera el resto. Cada componente registra también los que usa por dentro.</p>
+        </div>
+      </div>
+      <sami-code-snippet heading="Solo algunos componentes">
+        <script type="text/plain" data-language="js" data-label="Sueltos (bundler)">
+          // 1. Estilos globales: tokens, temas y utilidades (siempre)
+          import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+
+          // 2. Solo los componentes que usas
+          import { defineCustomElement as defineButton } from '@jersson-arrivasplata-rojas/sami/dist/components/sami-button';
+          import { defineCustomElement as defineCalculator } from '@jersson-arrivasplata-rojas/sami/dist/components/sami-calculator';
+
+          defineButton();
+          defineCalculator(); // registra también sami-icon y sami-copy-button
+        </script>
+        <script type="text/plain" data-language="html" data-label="Cargador (CDN)">
+          <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
+          <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
+
+          <!-- Solo se descarga el código de sami-calculator (y lo que usa) -->
+          <sami-calculator></sami-calculator>
+        </script>
+        <script type="text/plain" data-language="js" data-label="Utilidades sin componentes">
+          // Funciones sueltas: no registran ningún componente
+          import { applyBrand, toast, t, setLocale } from '@jersson-arrivasplata-rojas/sami';
+
+          applyBrand('#7c3aed');
+          setLocale('en');
+        </script>
+      </sami-code-snippet>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-css" aria-labelledby="sami-docs-css-h">
+      <h2 id="sami-docs-css-h">Usar solo el CSS</h2>
+      <p>sami.css funciona sin JavaScript: tokens, tema claro y oscuro, rejilla, utilidades, tipografía, tablas, paneles, campos, casillas y barra lateral. Sirve para páginas estáticas, plantillas del servidor o cuando otro framework ya pinta el HTML.</p>
+      <div class="sami-docs-cols">
+        <div class="sami-panel">
+          <p class="sami-panel__eyebrow sami-eyebrow">Solo CSS</p>
+          <h3 class="sami-docs-h3">Datos de facturación</h3>
+          <div class="sami-field sami-mb-3">
+            <label class="sami-field__label" for="sami-docs-css-ruc">RUC</label>
+            <div class="sami-field__control"><input class="sami-field__input" id="sami-docs-css-ruc" value="20999000123" inputmode="numeric" maxlength="11" /></div>
+          </div>
+          <label class="sami-check"><input type="checkbox" checked /><span class="sami-check__box" aria-hidden="true"></span><span class="sami-check__label">Enviar copia por correo</span></label>
+        </div>
+        <div class="sami-tbl-wrap">
+          <table class="sami-tbl sami-tbl--striped">
+            <caption class="sami-visually-hidden">Ejemplo de tabla solo con CSS</caption>
+            <thead><tr><th scope="col">Cliente</th><th scope="col">RUC</th></tr></thead>
+            <tbody>
+              <tr><td>Norte Retail</td><td>20999000456</td></tr>
+              <tr><td>Norte Educación</td><td>20999000781</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <sami-code-snippet heading="Solo CSS">
+        <script type="text/plain" data-language="html" data-label="HTML">
+          <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
+
+          <div class="sami-panel">
+            <div class="sami-field">
+              <label class="sami-field__label" for="ruc">RUC</label>
+              <div class="sami-field__control"><input class="sami-field__input" id="ruc" inputmode="numeric" /></div>
+            </div>
+            <label class="sami-check">
+              <input type="checkbox" /><span class="sami-check__box" aria-hidden="true"></span>
+              <span class="sami-check__label">Enviar copia por correo</span>
+            </label>
+          </div>
+          <table class="sami-tbl sami-tbl--striped">…</table>
+        </script>
+        <script type="text/plain" data-language="css" data-label="Tus estilos con tokens">
+          /* Usa los tokens en tu propio CSS: respetan el tema claro/oscuro y la marca */
+          .mi-aviso {
+            padding: var(--sami-space-4);
+            border: 1px solid var(--sami-line);
+            border-radius: var(--sami-radius-md);
+            background: var(--sami-surface);
+            color: var(--sami-ink);
+          }
+        </script>
+      </sami-code-snippet>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-brand" aria-labelledby="sami-docs-brand-h">
+      <h2 id="sami-docs-brand-h">Marca SAMI</h2>
+      <p>La identidad de SAMI es sobria: un solo acento azul, superficies neutras, una familia tipográfica y movimiento breve. Así los datos y las acciones importantes destacan sin ruido.</p>
+      <div class="sami-docs-brand">
+        <figure class="sami-docs-logo">
+          <img src="img/sami-mark.svg" width="72" height="72" alt="Isotipo de SAMI" />
+          <figcaption><strong>SAMI Components</strong><span>Isotipo y nombre</span></figcaption>
+        </figure>
+        <ul class="sami-docs-rules">
+          <li><strong>Espacio libre</strong><span>Deja alrededor del isotipo al menos la mitad de su ancho.</span></li>
+          <li><strong>Tamaño mínimo</strong><span>24 px en pantalla; por debajo, usa solo el nombre.</span></li>
+          <li><strong>No lo modifiques</strong><span>Sin deformar, rotar, añadir sombras ni cambiar sus colores.</span></li>
+          <li><strong>Tu marca primero</strong><span>En tus productos usa tu logo: SAMI es la base, no tiene que verse.</span></li>
+        </ul>
+      </div>
+      <h3 class="sami-docs-h3">Principios</h3>
+      <ul class="sami-docs-principles">
+        <li><strong>Claro antes que llamativo</strong><span>Un acento, el resto en grises con buen contraste.</span></li>
+        <li><strong>Accesible por defecto</strong><span>Foco visible, textos 4.5:1, objetivos táctiles amplios.</span></li>
+        <li><strong>Mismo sistema, dos temas</strong><span>El tema oscuro tiene sus propios pasos, no es una inversión.</span></li>
+        <li><strong>Datos ficticios en las demos</strong><span>Empresas «Norte …» y documentos de prueba, nunca datos reales.</span></li>
+      </ul>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-colors" aria-labelledby="sami-docs-colors-h">
+      <h2 id="sami-docs-colors-h">Colores</h2>
+      <p>Cada color es un token (variable CSS) con un valor para el tema claro y otro para el oscuro. Los componentes nunca usan colores sueltos: por eso un cambio en un token se ve en todo el sistema.</p>
+      <div id="sami-docs-swatches" class="sami-docs-swatches" aria-live="off"></div>
+      <!-- Muestras para leer los valores de cada tema -->
+      <div data-theme="light" id="sami-docs-probe-light" hidden></div>
+      <div data-theme="dark" id="sami-docs-probe-dark" hidden></div>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-theme" aria-labelledby="sami-docs-theme-h">
+      <h2 id="sami-docs-theme-h">Cambiar el color de marca</h2>
+      <p>Todo el sistema toma el acento de ocho variables: --sami-accent y sus pasos (hover, pulsado, tinta, texto, fondo suave, foco y acento de la barra lateral). applyBrand() las calcula desde un solo color, para el tema claro y el oscuro, y comprueba el contraste.</p>
+      <div class="sami-docs-theme">
+        <div class="sami-docs-theme__pick">
+          <sami-color-picker id="sami-docs-brand-pick" label="Color de marca" value="#0652dd" swatches='["#0652dd","#7c3aed","#e11d48","#0f766e","#ea580c","#111827"]'></sami-color-picker>
+          <div class="sami-gallery-row">
+            <sami-button id="sami-docs-brand-apply" variant="primary" icon="wand" label="Aplicar a toda la página"></sami-button>
+            <sami-button id="sami-docs-brand-reset" variant="ghost" icon="rotate-ccw" label="Volver al azul SAMI"></sami-button>
+          </div>
+          <p id="sami-docs-brand-out" class="sami-small sami-text-muted sami-m-0" aria-live="polite"></p>
+        </div>
+        <div class="sami-docs-theme__preview" id="sami-docs-brand-preview">
+          <p class="sami-docs-preview-label">Vista previa (solo este recuadro)</p>
+          <div class="sami-gallery-row">
+            <sami-button variant="primary" label="Guardar"></sami-button>
+            <sami-button variant="secondary" label="Cancelar"></sami-button>
+            <sami-badge tone="accent">Nuevo</sami-badge>
+          </div>
+          <div class="sami-gallery-row">
+            <sami-switch label="Notificaciones" checked></sami-switch>
+            <sami-checkbox label="Recordarme" checked></sami-checkbox>
+          </div>
+          <sami-progress value="64" label="Avance del proyecto"></sami-progress>
+          <p class="sami-m-0"><a href="#sami-docs-theme">Un enlace con el color de marca</a></p>
+        </div>
+      </div>
+      <sami-code-snippet id="sami-docs-brand-code" heading="CSS generado" language="css"></sami-code-snippet>
+      <sami-code-snippet heading="Cambiar la marca en tu proyecto">
+        <script type="text/plain" data-language="js" data-label="JavaScript">
+          import { applyBrand, brandCss } from '@jersson-arrivasplata-rojas/sami';
+
+          applyBrand('#7c3aed');          // toda la página, tema claro y oscuro
+          const css = brandCss('#7c3aed'); // o el CSS, para tu hoja de estilos
+        </script>
+        <script type="text/plain" data-language="css" data-label="Solo CSS">
+          /* Después de sami.css. Valores claros en :root y oscuros en [data-theme="dark"] */
+          :root {
+            --sami-accent: #7c3aed;
+            --sami-accent-hover: #6d33d1;
+            --sami-accent-press: #5e2cb4;
+            --sami-accent-ink: #ffffff;
+            --sami-accent-text: #7c3aed;
+            --sami-accent-soft: #f2ebfd;
+            --sami-focus: #7c3aed;
+            --sami-rail-accent: #be9df6;
+          }
+        </script>
+      </sami-code-snippet>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-variants" aria-labelledby="sami-docs-variants-h">
+      <h2 id="sami-docs-variants-h">Botones y colores propios sin romper el diseño</h2>
+      <p>No edites los estilos de SAMI. Crea una clase tuya y redefine en ella los tokens: solo cambia lo que está dentro de esa clase, el resto del sistema sigue igual y las actualizaciones de SAMI no pisan tus cambios.</p>
+      <div class="sami-docs-cols">
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Del sistema</h3>
+          <div class="sami-gallery-row">
+            <sami-button variant="primary" icon="plus" label="Nuevo pedido"></sami-button>
+            <sami-button variant="secondary" label="Exportar"></sami-button>
+          </div>
+        </div>
+        <div class="sami-panel mi-promo">
+          <h3 class="sami-docs-h3">Con la clase .mi-promo</h3>
+          <div class="sami-gallery-row">
+            <sami-button variant="primary" icon="sparkles" label="Comprar ahora"></sami-button>
+            <sami-button variant="secondary" label="Ver oferta"></sami-button>
+            <sami-badge tone="accent">-30 %</sami-badge>
+          </div>
+        </div>
+        <div class="sami-panel mi-verde">
+          <h3 class="sami-docs-h3">Con la clase .mi-verde</h3>
+          <div class="sami-gallery-row">
+            <sami-button variant="primary" icon="check" label="Confirmar"></sami-button>
+            <sami-switch label="Envío ecológico" checked></sami-switch>
+          </div>
+        </div>
+      </div>
+      <h3 class="sami-docs-h3">Reglas para nuevos colores</h3>
+      <ol class="sami-docs-steps">
+        <li>Usa tu propio prefijo (--mi-…) para no chocar con --sami-….</li>
+        <li>Define siempre el valor del tema claro y el del oscuro.</li>
+        <li>Comprueba el contraste: 4.5:1 para texto y 3:1 para bordes, iconos y foco.</li>
+        <li>No cambies el significado de los estados: verde es éxito y rojo es error.</li>
+        <li>Para un acento nuevo, genera todos sus pasos con brandCss() en vez de cambiar solo uno.</li>
+      </ol>
+      <sami-code-snippet heading="Variantes y colores propios">
+        <script type="text/plain" data-language="css" data-label="Clase con tokens">
+          /* Solo afecta a lo que está dentro de .mi-promo */
+          .mi-promo {
+            --sami-accent: #e11d48;
+            --sami-accent-hover: #c61a3f;
+            --sami-accent-press: #ab1637;
+            --sami-accent-ink: #ffffff;
+            --sami-accent-text: #cf1b42;
+            --sami-accent-soft: #fce8ed;
+            --sami-focus: #e11d48;
+          }
+          /* Pasos propios del tema oscuro (brandCss los calcula con contraste AA) */
+          [data-theme="dark"] .mi-promo {
+            --sami-accent: #e63f63;
+            --sami-accent-hover: #e84e6f;
+            --sami-accent-press: #cf3959;
+            --sami-accent-ink: #111827;
+            --sami-accent-text: #ef839a;
+            --sami-accent-soft: rgba(239, 131, 154, 0.14);
+            --sami-focus: #ef839a;
+          }
+        </script>
+        <script type="text/plain" data-language="js" data-label="Generarla con JavaScript">
+          import { applyBrand, brandCss } from '@jersson-arrivasplata-rojas/sami';
+
+          // Crea (o reemplaza) <style id="mi-promo"> con los pasos claros y oscuros
+          applyBrand('#e11d48', { selector: '.mi-promo', id: 'mi-promo' });
+
+          // O copia el CSS a tu hoja
+          console.log(brandCss('#0f766e', { selector: '.mi-verde' }));
+        </script>
+        <script type="text/plain" data-language="css" data-label="Un color nuevo">
+          :root {
+            --mi-teal: #0f766e;
+            --mi-teal-soft: #e6f4f1;
+          }
+          [data-theme="dark"] {
+            --mi-teal: #2dd4bf;
+            --mi-teal-soft: rgba(45, 212, 191, 0.14);
+          }
+          .mi-etiqueta {
+            padding: 2px var(--sami-space-2);
+            border-radius: var(--sami-radius-full);
+            background: var(--mi-teal-soft);
+            color: var(--mi-teal);
+          }
+        </script>
+        <script type="text/plain" data-language="html" data-label="HTML">
+          <div class="mi-promo">
+            <sami-button variant="primary" label="Comprar ahora"></sami-button>
+          </div>
+          <span class="mi-etiqueta">Ecológico</span>
+        </script>
+      </sami-code-snippet>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-foundations" aria-labelledby="sami-docs-foundations-h">
+      <h2 id="sami-docs-foundations-h">Tipografía, espacios, radios e iconos</h2>
+      <p>Las mismas escalas en todos los componentes. Úsalas también en tu código para que lo tuyo se vea parte del sistema.</p>
+      <div class="sami-docs-cols">
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Tipografía</h3>
+          <p class="sami-small sami-text-muted">Inter si está instalada; si no, la fuente del sistema. No se descarga ninguna fuente.</p>
+          <ul id="sami-docs-type" class="sami-docs-scale"></ul>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Espacios (escala de 4 px)</h3>
+          <ul id="sami-docs-space" class="sami-docs-scale"></ul>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Radios y sombras</h3>
+          <div id="sami-docs-radius" class="sami-docs-radius"></div>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Iconos</h3>
+          <p class="sami-small sami-text-muted">Trazo de 2 px sobre 24 × 24, derivados de Lucide (licencia ISC). Añade los tuyos con registerIcons().</p>
+          <div class="sami-docs-icons">
+            <sami-icon name="calculator" size="22" label="calculator"></sami-icon>
+            <sami-icon name="palette" size="22" label="palette"></sami-icon>
+            <sami-icon name="rocket" size="22" label="rocket"></sami-icon>
+            <sami-icon name="book-open" size="22" label="book-open"></sami-icon>
+            <sami-icon name="git-pull-request" size="22" label="git-pull-request"></sami-icon>
+            <sami-icon name="scale" size="22" label="scale"></sami-icon>
+            <sami-icon name="award" size="22" label="award"></sami-icon>
+            <sami-icon name="puzzle" size="22" label="puzzle"></sami-icon>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-credits" aria-labelledby="sami-docs-credits-h">
+      <h2 id="sami-docs-credits-h">Créditos y licencias</h2>
+      <p>SAMI se apoya en trabajo de otras personas. Esto es lo que usamos o nos sirvió de referencia, con su licencia. Si distribuyes SAMI, mantén estos avisos.</p>
+      <div class="sami-tbl-wrap">
+        <table class="sami-tbl sami-docs-credits">
+          <caption class="sami-visually-hidden">Recursos de terceros y sus licencias</caption>
+          <thead><tr><th scope="col">Recurso</th><th scope="col">Uso en SAMI</th><th scope="col">Licencia</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://lucide.dev" target="_blank" rel="noopener noreferrer">Lucide</a></td><td>Trazos de los iconos (adaptados)</td><td><a href="https://lucide.dev/license" target="_blank" rel="noopener noreferrer">ISC</a></td></tr>
+            <tr><td><a href="https://stenciljs.com" target="_blank" rel="noopener noreferrer">Stencil</a></td><td>Compilador de los Web Components</td><td>MIT</td></tr>
+            <tr><td><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></td><td>Mapas y datos del componente de mapa</td><td>ODbL · © colaboradores de OpenStreetMap</td></tr>
+            <tr><td><a href="https://rsms.me/inter/" target="_blank" rel="noopener noreferrer">Inter</a></td><td>Tipografía recomendada (no incluida)</td><td>SIL OFL 1.1</td></tr>
+            <tr><td><a href="https://sonner.emilkowal.ski" target="_blank" rel="noopener noreferrer">Sonner</a></td><td>Inspiración de los avisos (código propio)</td><td>MIT</td></tr>
+            <tr><td><a href="https://vaul.emilkowal.ski" target="_blank" rel="noopener noreferrer">Vaul</a></td><td>Referencia para cajones y hojas inferiores</td><td>MIT</td></tr>
+            <tr><td><a href="https://animations.dev" target="_blank" rel="noopener noreferrer">animations.dev</a></td><td>Principios de movimiento y tiempos</td><td>Referencia</td></tr>
+            <tr><td><a href="https://github.com/emilkowalski/skills" target="_blank" rel="noopener noreferrer">emilkowalski/skills</a></td><td>Guías de diseño de interfaces</td><td>MIT</td></tr>
+            <tr><td><a href="https://www.w3.org/WAI/ARIA/apg/" target="_blank" rel="noopener noreferrer">WAI-ARIA APG (W3C)</a></td><td>Patrones de teclado y accesibilidad</td><td>W3C Document License</td></tr>
+            <tr><td>ISO/IEC 18004</td><td>Especificación del código QR (implementación propia)</td><td>Norma</td></tr>
+            <tr><td><a href="https://schema.org" target="_blank" rel="noopener noreferrer">schema.org</a></td><td>Datos estructurados para SEO</td><td>CC BY-SA 3.0</td></tr>
+            <tr><td><a href="https://llmstxt.org" target="_blank" rel="noopener noreferrer">llms.txt</a></td><td>Formato del índice para asistentes de IA</td><td>Propuesta abierta</td></tr>
+            <tr><td>Ilustraciones y datos de la demo</td><td>Dibujos propios; empresas, personas y documentos ficticios</td><td>MIT (SAMI)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <sami-alert tone="info" heading="¿Falta un crédito?">Si reconoces código, diseño o recursos de terceros sin su referencia, abre un issue y lo corregimos.</sami-alert>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-author" aria-labelledby="sami-docs-author-h">
+      <h2 id="sami-docs-author-h">Creador</h2>
+      <div class="sami-docs-author">
+        <sami-avatar name="Jersson G. Arrivasplata Rojas" size="72" decorative></sami-avatar>
+        <div class="sami-docs-author__body">
+          <p class="sami-docs-author__name">Jersson G. Arrivasplata Rojas</p>
+          <p class="sami-text-muted sami-m-0">Creador y mantenedor de SAMI Components.</p>
+          <p class="sami-m-0">SAMI nació para tener componentes accesibles, en español y listos para producción. Se comparte con licencia MIT: puedes usarlo en proyectos personales y comerciales, modificarlo y distribuirlo, manteniendo el aviso de copyright.</p>
+          <div class="sami-gallery-row">
+            <sami-button variant="primary" icon="globe" href="https://jerssonarrivasplata.com" target="_blank" label="Sitio personal"></sami-button>
+            <sami-button variant="secondary" icon="code" href="https://github.com/jersson-arrivasplata-rojas" target="_blank" label="GitHub"></sami-button>
+            <sami-button variant="ghost" icon="external-link" href="https://sami.jerssonarrivasplata.com/" target="_blank" label="Sitio de SAMI"></sami-button>
+          </div>
+        </div>
+      </div>
+      <sami-code-snippet heading="Atribución">
+        <script type="text/plain" data-language="text" data-label="Aviso de licencia">
+          SAMI Components — Copyright (c) 2018-2026 Jersson G. Arrivasplata Rojas
+          Licencia MIT · https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203
+        </script>
+        <script type="text/plain" data-language="html" data-label="Mención (opcional)">
+          <a href="https://sami.jerssonarrivasplata.com/">Hecho con SAMI Components</a>
+        </script>
+      </sami-code-snippet>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-contribute" aria-labelledby="sami-docs-contribute-h">
+      <h2 id="sami-docs-contribute-h">Cómo aportar</h2>
+      <p>SAMI crece con la comunidad. Puedes sumar componentes, traducciones, iconos, ejemplos, pruebas o documentación: envía un pull request y lo revisamos.</p>
+      <div class="sami-docs-cols">
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Pasos</h3>
+          <ol class="sami-docs-steps">
+            <li>Haz un fork del repositorio y crea una rama.</li>
+            <li>Instala con npm install y abre la demo con npm start.</li>
+            <li>Haz tu cambio con sus pruebas y sus textos en es, en y pt.</li>
+            <li>Comprueba con npm test y npm run build.</li>
+            <li>Abre un pull request contando qué cambia y por qué.</li>
+          </ol>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Ideas para empezar</h3>
+          <ul class="sami-docs-list">
+            <li>Un idioma nuevo con registerDictionary().</li>
+            <li>Iconos nuevos, siempre con su licencia y su crédito.</li>
+            <li>Ejemplos de uso y mejoras de esta documentación.</li>
+            <li>Errores de accesibilidad o de navegadores antiguos.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sami-gallery-row">
+        <sami-button variant="primary" icon="git-pull-request" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls" target="_blank" label="Enviar un pull request"></sami-button>
+        <sami-button variant="secondary" icon="alert-triangle" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/issues" target="_blank" label="Reportar un problema"></sami-button>
+        <sami-button variant="ghost" icon="book-open" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/CONTRIBUTING.md" target="_blank" label="Guía para contribuir"></sami-button>
+      </div>
+    </section>
+
+    <h2 class="sami-docs-divider" id="sami-gallery-cats">Componentes</h2>
+
+    
         <nav class="sami-gallery-toc" aria-label="Categorías de componentes">
       <ul>
         <li><a href="#sami-gallery-cat-fundamentos">Fundamentos <span class="sami-gallery-toc__n">6</span></a></li>
@@ -197,7 +707,7 @@
         <li><a href="#sami-gallery-cat-pantallas">Pantallas y comercio <span class="sami-gallery-toc__n">5</span></a></li>
         <li><a href="#sami-gallery-cat-viajes">Viajes y reservas <span class="sami-gallery-toc__n">9</span></a></li>
         <li><a href="#sami-gallery-cat-pedidos">Pedidos, ofertas y finanzas <span class="sami-gallery-toc__n">9</span></a></li>
-        <li><a href="#sami-gallery-cat-aprender">Aprendizaje, eventos y herramientas <span class="sami-gallery-toc__n">11</span></a></li>
+        <li><a href="#sami-gallery-cat-aprender">Aprendizaje, eventos y herramientas <span class="sami-gallery-toc__n">12</span></a></li>
       </ul>
     </nav>
 
@@ -2761,7 +3271,7 @@
       <section class="sami-gallery-cat" id="sami-gallery-cat-aprender" aria-labelledby="sami-gallery-cat-aprender-h">
         <header class="sami-gallery-cat__head">
           <h2 class="sami-gallery-cat__title" id="sami-gallery-cat-aprender-h">Aprendizaje, eventos y herramientas</h2>
-          <p class="sami-gallery-cat__desc">Cursos, temario, cuestionarios, comentarios, videos, eventos, asientos y entradas, pizarra, convertidor de archivos, botón flotante y aviso de cookies.</p>
+          <p class="sami-gallery-cat__desc">Cursos, temario, cuestionarios, comentarios, videos, eventos, asientos y entradas, calculadoras, pizarra, convertidor de archivos, botón flotante y aviso de cookies.</p>
         </header>
         <div class="sami-gallery-grid">
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-course">
@@ -2900,6 +3410,27 @@
           </sami-code-snippet>
         </section>
 
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-calc">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-calc">Calculadora</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Normal y con teclado aleatorio. En la segunda, los números cambian de lugar tras cada pulsación: quien mira la pantalla no puede deducir qué se escribió. Funciona con ratón, táctil y teclado.</p>
+          <div class="sami-gallery-calc">
+            <sami-calculator id="sami-gallery-calc" heading="Calculadora"></sami-calculator>
+            <sami-calculator id="sami-gallery-calc-rnd" heading="Teclado aleatorio" shuffle="press"></sami-calculator>
+          </div>
+          <p class="sami-gallery-menu-out sami-text-muted" aria-live="polite"><span>Último cálculo</span>: <span id="sami-gallery-calc-out">—</span></p>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <p class="sami-small sami-text-muted sami-mb-3">Normal y con teclado aleatorio. En la segunda, los números cambian de lugar tras cada pulsación: quien mira la pantalla no puede deducir qué se escribió. Funciona con ratón, táctil y teclado.</p>
+            <sami-calculator id="sami-gallery-calc" heading="Calculadora"></sami-calculator>
+            <sami-calculator id="sami-gallery-calc-rnd" heading="Teclado aleatorio" shuffle="press"></sami-calculator>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('#sami-gallery-calc').addEventListener('samiCalculate', e => console.log(e.detail));
+            document.querySelector('#sami-gallery-calc-rnd').addEventListener('samiCalculate', e => console.log(e.detail));
+          </script>
+        </sami-code-snippet>
+      </section>
+
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-wb">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-wb">Pizarra</h3>
           <p class="sami-small sami-text-muted sami-mb-3">10 figuras, conectores que siguen a las figuras, marcos, notas, imágenes, resaltador y puntero láser; plantillas, guías al mover, agrupar, bloquear, minimapa y exportar a PNG, SVG o JSON. Pulsa <kbd>?</kbd> para ver los atajos.</p>
@@ -2943,7 +3474,8 @@
 
       <sami-fab kind="top" label="Volver arriba"></sami-fab>
     </div>
-  </main>
+  </div>
+  </sami-app-shell>
 
   <sami-drawer id="drawer" heading="Filtros" description="Acota los datos del informe">
     <div class="sami-gallery-stack">
@@ -3849,6 +4381,12 @@
         { id: 'vip', name: 'VIP', description: 'Zona frente al escenario.', price: 260, fee: 26, available: 140, max: 4 }
       ];
 
+      function calcOut(e) {
+        $('sami-gallery-calc-out').textContent = e.detail.expression + ' = ' + e.detail.value;
+      }
+      $('sami-gallery-calc').addEventListener('samiCalculate', calcOut);
+      $('sami-gallery-calc-rnd').addEventListener('samiCalculate', calcOut);
+
       customElements.whenDefined('sami-whiteboard').then(function () {
         var wb = $('sami-gallery-wb');
         (wb.componentOnReady ? wb.componentOnReady() : Promise.resolve()).then(function () {
@@ -3885,10 +4423,12 @@
   <script type="module">
     import { autoTranslate, translateDom, tr } from './i18n.js';
     import { applySeo } from './seo.js';
+    import { initDocs } from './docs.js';
     const DESC = 'Galería de SAMI Components: más de 150 Web Components accesibles y en español, inglés y portugués (formularios, navegación, tablas, gráficos, comercio, reservas), cada uno con su código para copiar y pegar.';
     const seo = () => applySeo({ title: tr('Componentes'), description: tr(DESC) });
     autoTranslate(document.body);
     seo();
+    initDocs();
     document.getElementById('sami-gallery-lang').addEventListener('samiChange', function () {
       translateDom(document.body);
       seo();

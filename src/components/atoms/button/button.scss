@@ -73,7 +73,7 @@ sami-button[block] {
 .sami-btn--primary {
   background: var(--sami-accent);
   color: var(--sami-accent-ink);
-  box-shadow: var(--sami-shadow-1), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  box-shadow: var(--sami-shadow-1), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   &:hover:not(:disabled):not([aria-disabled="true"]) {
     background: var(--sami-accent-hover);
   }

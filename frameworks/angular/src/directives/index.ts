@@ -21,6 +21,7 @@ export const DIRECTIVES = [
   d.SamiBreadcrumbs,
   d.SamiButton,
   d.SamiButtonGroup,
+  d.SamiCalculator,
   d.SamiCalendar,
   d.SamiCard,
   d.SamiCardCode,

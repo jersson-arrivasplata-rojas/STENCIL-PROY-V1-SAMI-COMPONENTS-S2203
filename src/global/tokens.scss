@@ -21,7 +21,7 @@
   --sami-surface: #ffffff;
   --sami-surface-2: #f1f4f8;
   --sami-surface-3: #e6ebf2;
-  --sami-overlay: rgb(9 14 25 / 0.45);
+  --sami-overlay: rgba(9, 14, 25, 0.45);
 
   /* Tinta */
   --sami-ink: #0f1728;
@@ -60,17 +60,17 @@
   --sami-rail-bg: #0b1631;
   --sami-rail-ink: #e6ebf5;
   --sami-rail-muted: #93a1bd;
-  --sami-rail-line: rgb(255 255 255 / 0.08);
-  --sami-rail-hover: rgb(255 255 255 / 0.06);
-  --sami-rail-active: rgb(255 255 255 / 0.11);
+  --sami-rail-line: rgba(255, 255, 255, 0.08);
+  --sami-rail-hover: rgba(255, 255, 255, 0.06);
+  --sami-rail-active: rgba(255, 255, 255, 0.11);
   --sami-rail-accent: #8fb3ff;
-  --sami-rail-input: rgb(255 255 255 / 0.06);
+  --sami-rail-input: rgba(255, 255, 255, 0.06);
 
   /* Sombras: siempre con desplazamiento y desenfoque suave */
-  --sami-shadow-1: 0 1px 2px rgb(15 23 40 / 0.06);
-  --sami-shadow-2: 0 1px 2px rgb(15 23 40 / 0.05), 0 4px 12px -2px rgb(15 23 40 / 0.08);
-  --sami-shadow-pop: 0 2px 4px rgb(15 23 40 / 0.06), 0 12px 32px -6px rgb(15 23 40 / 0.18);
-  --sami-shadow-modal: 0 8px 16px rgb(15 23 40 / 0.08), 0 32px 64px -12px rgb(15 23 40 / 0.32);
+  --sami-shadow-1: 0 1px 2px rgba(15, 23, 40, 0.06);
+  --sami-shadow-2: 0 1px 2px rgba(15, 23, 40, 0.05), 0 4px 12px -2px rgba(15, 23, 40, 0.08);
+  --sami-shadow-pop: 0 2px 4px rgba(15, 23, 40, 0.06), 0 12px 32px -6px rgba(15, 23, 40, 0.18);
+  --sami-shadow-modal: 0 8px 16px rgba(15, 23, 40, 0.08), 0 32px 64px -12px rgba(15, 23, 40, 0.32);
 
   /* Gráficos — paleta categórica validada (dataviz), modo claro */
   --sami-series-1: #257de0;
@@ -97,7 +97,7 @@
   --sami-surface: #111723;
   --sami-surface-2: #182030;
   --sami-surface-3: #202a3c;
-  --sami-overlay: rgb(0 0 0 / 0.6);
+  --sami-overlay: rgba(0, 0, 0, 0.6);
 
   --sami-ink: #e8ecf3;
   --sami-ink-2: #c3cad6;
@@ -112,35 +112,35 @@
   --sami-accent-press: #285fd4;
   --sami-accent-ink: #ffffff;
   --sami-accent-text: #82adff;
-  --sami-accent-soft: rgb(91 147 255 / 0.14);
+  --sami-accent-soft: rgba(91, 147, 255, 0.14);
   --sami-focus: #82adff;
 
   --sami-success: #4cc57a;
-  --sami-success-soft: rgb(76 197 122 / 0.14);
+  --sami-success-soft: rgba(76, 197, 122, 0.14);
   --sami-success-solid: #2fa860;
   --sami-warning: #f0b54a;
-  --sami-warning-soft: rgb(240 181 74 / 0.14);
+  --sami-warning-soft: rgba(240, 181, 74, 0.14);
   --sami-warning-solid: #d28e05;
   --sami-danger: #ff7d75;
-  --sami-danger-soft: rgb(255 125 117 / 0.14);
+  --sami-danger-soft: rgba(255, 125, 117, 0.14);
   --sami-danger-solid: #e5484d;
   --sami-info: #5cb8f0;
-  --sami-info-soft: rgb(92 184 240 / 0.14);
+  --sami-info-soft: rgba(92, 184, 240, 0.14);
   --sami-info-solid: #1d8fd6;
 
   --sami-rail-bg: #070b13;
   --sami-rail-ink: #e6ebf5;
   --sami-rail-muted: #8e9bb3;
-  --sami-rail-line: rgb(255 255 255 / 0.07);
-  --sami-rail-hover: rgb(255 255 255 / 0.05);
-  --sami-rail-active: rgb(255 255 255 / 0.09);
+  --sami-rail-line: rgba(255, 255, 255, 0.07);
+  --sami-rail-hover: rgba(255, 255, 255, 0.05);
+  --sami-rail-active: rgba(255, 255, 255, 0.09);
   --sami-rail-accent: #8fb3ff;
-  --sami-rail-input: rgb(255 255 255 / 0.05);
+  --sami-rail-input: rgba(255, 255, 255, 0.05);
 
-  --sami-shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
-  --sami-shadow-2: 0 1px 2px rgb(0 0 0 / 0.35), 0 4px 12px -2px rgb(0 0 0 / 0.4);
-  --sami-shadow-pop: 0 2px 4px rgb(0 0 0 / 0.35), 0 16px 40px -8px rgb(0 0 0 / 0.65);
-  --sami-shadow-modal: 0 8px 16px rgb(0 0 0 / 0.4), 0 32px 64px -12px rgb(0 0 0 / 0.7);
+  --sami-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --sami-shadow-2: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px -2px rgba(0, 0, 0, 0.4);
+  --sami-shadow-pop: 0 2px 4px rgba(0, 0, 0, 0.35), 0 16px 40px -8px rgba(0, 0, 0, 0.65);
+  --sami-shadow-modal: 0 8px 16px rgba(0, 0, 0, 0.4), 0 32px 64px -12px rgba(0, 0, 0, 0.7);
 
   --sami-series-1: #338ced;
   --sami-series-2: #e76624;

@@ -9,9 +9,11 @@ Hay cientos de navegadores, pero casi todos usan uno de unos pocos **motores de 
    - `color-mix()` → color sólido del token;
    - `inset` → `top/right/bottom/left`;
    - `dvh` → `vh`;
+   - `rgb(r g b / a)` → `rgba(r, g, b, a)` (la sintaxis con espacios no existe antes de Chrome 65 y Safari 12.1);
    - `:has()`, `@container` y `backdrop-filter` → dentro de `@supports`.
 3. **Light DOM y HTML real.** Sin Shadow DOM, los enlaces son `<a href>` y los formularios son `<form>`, `<input>` y `<button>` nativos. Un navegador que no ejecuta JavaScript ve el contenido estático y el `<noscript>`.
-4. **Preferencias del sistema.** SAMI respeta `prefers-color-scheme`, `prefers-reduced-motion`, `forced-colors` (alto contraste de Windows) y `print`.
+4. **Marca sin CSS moderno.** `applyBrand()` y `brandCss()` generan los tokens del acento en hexadecimal y `rgba()` con comas, sin `color-mix()`: el cambio de marca se ve igual en navegadores antiguos.
+5. **Preferencias del sistema.** SAMI respeta `prefers-color-scheme`, `prefers-reduced-motion`, `forced-colors` (alto contraste de Windows) y `print`.
 
 ## Por motor
 
@@ -42,6 +44,10 @@ Hay cientos de navegadores, pero casi todos usan uno de unos pocos **motores de 
 | `ResizeObserver` (Safari < 13.1) | Gráficos y barra lateral se recalculan al cambiar el tamaño de la ventana. |
 | Pointer Events (Safari < 13) | Arrastrar no funciona en `sami-sortable`, `sami-kanban` ni en el borde de `sami-app-sidebar`; el teclado sí. |
 
+### Las demos
+
+Los componentes funcionan en las dos builds. El código propio de las demos (menú del panel, traducción de la galería, laboratorio de marca) son módulos ES2018 sin `?.` ni `??`, así que corre en todo navegador que carga `type="module"` (Chrome 61+, Firefox 60+, Safari 11.1+, Edge 79+). En los que solo cargan la build ES5, la galería muestra los componentes en español pero sin el menú lateral ni el cambio de idioma.
+
 ## Cómo se probó
 
 Esta versión se verificó sobre la demo (`www/`) con:
@@ -54,7 +60,7 @@ Esta versión se verificó sobre la demo (`www/`) con:
   - las exportaciones.
 - **Microsoft Edge** (Blink): panel en español, panel en portugués a 390 px y galería en inglés. Sin errores de consola y sin desplazamiento horizontal.
 - **Firefox** (Gecko): capturas del panel y de la galería con los componentes cargados.
-- **497 pruebas unitarias** (`npx stencil test --spec`).
+- **519 pruebas unitarias** (`npx stencil test --spec`).
 
 Los motores minoritarios de la tabla (Goanna, Presto, KHTML, Servo, LibWeb, NetSurf) y los navegadores de texto se cubren por diseño: HTML semántico, `<noscript>` y build ES5. **No se probaron uno por uno.** Antes de comprometer soporte con un cliente concreto, haz una pasada en BrowserStack, LambdaTest o el dispositivo real.
 

@@ -22,7 +22,7 @@ sami-bottom-nav[always] {
   padding-bottom: env(safe-area-inset-bottom, 0px);
   border-top: 1px solid var(--sami-line);
   background: var(--sami-surface);
-  box-shadow: 0 -4px 16px rgb(0 0 0 / 0.04);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
 }
 
 /* Dentro de una demo o maqueta: sin fijar */

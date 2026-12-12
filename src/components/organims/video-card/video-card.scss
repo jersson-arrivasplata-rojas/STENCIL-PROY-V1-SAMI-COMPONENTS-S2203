@@ -55,7 +55,7 @@ sami-video-card {
 
 .sami-vcard__dur {
   right: var(--sami-space-2);
-  background: rgb(0 0 0 / 0.78);
+  background: rgba(0, 0, 0, 0.78);
   color: #fff;
 }
 
@@ -69,7 +69,7 @@ sami-video-card {
 
 .sami-vcard__badge {
   left: var(--sami-space-2);
-  background: rgb(0 0 0 / 0.78);
+  background: rgba(0, 0, 0, 0.78);
   color: #fff;
 }
 
@@ -79,7 +79,7 @@ sami-video-card {
   bottom: 0;
   left: 0;
   height: 4px;
-  background: rgb(255 255 255 / 0.45);
+  background: rgba(255, 255, 255, 0.45);
 
   span {
     display: block;

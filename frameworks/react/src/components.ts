@@ -27,6 +27,7 @@ export const SamiBrand = /*@__PURE__*/createReactComponent<JSX.SamiBrand, HTMLSa
 export const SamiBreadcrumbs = /*@__PURE__*/createReactComponent<JSX.SamiBreadcrumbs, HTMLSamiBreadcrumbsElement>('sami-breadcrumbs');
 export const SamiButton = /*@__PURE__*/createReactComponent<JSX.SamiButton, HTMLSamiButtonElement>('sami-button');
 export const SamiButtonGroup = /*@__PURE__*/createReactComponent<JSX.SamiButtonGroup, HTMLSamiButtonGroupElement>('sami-button-group');
+export const SamiCalculator = /*@__PURE__*/createReactComponent<JSX.SamiCalculator, HTMLSamiCalculatorElement>('sami-calculator');
 export const SamiCalendar = /*@__PURE__*/createReactComponent<JSX.SamiCalendar, HTMLSamiCalendarElement>('sami-calendar');
 export const SamiCard = /*@__PURE__*/createReactComponent<JSX.SamiCard, HTMLSamiCardElement>('sami-card');
 export const SamiCardCode = /*@__PURE__*/createReactComponent<JSX.SamiCardCode, HTMLSamiCardCodeElement>('sami-card-code');

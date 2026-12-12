@@ -38,8 +38,8 @@ sami-navbar[sticky] {
 }
 .sami-navbar--inverse {
   --sami-navbar-ink: #f4f5f8;
-  --sami-navbar-muted: rgb(244 245 248 / 0.72);
-  border-bottom-color: rgb(255 255 255 / 0.08);
+  --sami-navbar-muted: rgba(244, 245, 248, 0.72);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
   background: #12141b;
   color: var(--sami-navbar-ink);
 }
@@ -126,7 +126,7 @@ sami-navbar[sticky] {
   }
 }
 .sami-navbar--inverse .sami-navbar__link:hover {
-  background: rgb(255 255 255 / 0.08);
+  background: rgba(255, 255, 255, 0.08);
   color: #fff;
 }
 

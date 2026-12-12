@@ -38,7 +38,7 @@ sami-nav {
   }
   &:focus {
     border-color: var(--sami-rail-accent);
-    background: var(--sami-rail-input-focus, rgb(255 255 255 / 0.08));
+    background: var(--sami-rail-input-focus, rgba(255, 255, 255, 0.08));
   }
 }
 
@@ -136,7 +136,7 @@ sami-nav {
   height: 20px;
   padding: 0 6px;
   border-radius: var(--sami-radius-full);
-  background: var(--sami-rail-badge, rgb(255 255 255 / 0.1));
+  background: var(--sami-rail-badge, rgba(255, 255, 255, 0.1));
   color: var(--sami-rail-ink);
   font-size: 11px;
   font-weight: 600;

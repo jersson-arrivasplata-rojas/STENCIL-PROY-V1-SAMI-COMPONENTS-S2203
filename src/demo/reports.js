@@ -838,8 +838,10 @@ function setupCommand() {
   $('#cmd').addEventListener('samiSelect', ev => {
     const it = ev.detail;
     if (it.id === 'new') openNewReport();
-    else if (it.id === 'theme') document.querySelector('sami-theme-toggle sami-button button')?.click();
-    else if (it.id === 'export') $('#export-figures').click();
+    else if (it.id === 'theme') {
+      const tb = document.querySelector('sami-theme-toggle sami-button button');
+      if (tb) tb.click();
+    } else if (it.id === 'export') $('#export-figures').click();
     else if (it.id && it.id.startsWith('rep:')) {
       ev.preventDefault();
       toast(`Abrir «${it.label}»`, { description: 'En una app real, esto abre la página del informe.' });

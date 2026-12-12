@@ -30,7 +30,10 @@ Funciona con o sin framework, en navegadores actuales y antiguos.
 | [Seguridad](docs/security.md) | Qué protege SAMI por su cuenta, CSP recomendada y lista de lo que te toca a ti. |
 | [SEO y buscadores](docs/seo.md) | `<head>` modelo, `hreflang`, Open Graph, prerenderizado, sitemap y lista de comprobación. |
 | [Compatibilidad con navegadores](docs/browser-support.md) | Soporte por motor (Blink, Gecko, WebKit, Goanna, EdgeHTML, Presto, Trident…) y qué se simplifica en cada caso. |
-| Galería (`demo/components.html`) | Todos los componentes en vivo, cada uno con su bloque «Cómo usarlo». |
+| [Marca y tokens](docs/branding.md) | Logo, colores claro/oscuro, `applyBrand()` para cambiar la marca con un color, variantes y colores propios sin romper el sistema. |
+| [Créditos y licencias](docs/credits.md) | Lucide, Stencil, OpenStreetMap, Inter y las referencias de diseño, con su licencia. |
+| [Cómo aportar](CONTRIBUTING.md) | Pasos para enviar un *pull request* y reglas del proyecto. |
+| Galería (`demo/components.html`) | Documentación con barra lateral (instalación, carga parcial, solo CSS, marca, colores, créditos) y todos los componentes en vivo, cada uno con su bloque «Cómo usarlo». |
 
 Hay dos demos:
 
@@ -70,7 +73,7 @@ Carga **una vez** la hoja global y el loader. Desde la 0.1.0 los componentes ya 
 Todo el estilo sale de variables CSS `--sami-*` (`src/global/tokens.scss`): color, superficies, texto, espaciado (`--sami-space-1…16`), radios, alturas de control, duraciones, sombras, capas z y la paleta de series de gráficos (`--sami-series-1…8`).
 
 - **Claro / oscuro:** sigue `prefers-color-scheme`; se fuerza con `data-theme="light|dark"` en `<html>`. `<sami-theme-toggle>` lo alterna y lo recuerda en `localStorage`.
-- **Marca:** redefine los tokens en tu CSS, por ejemplo `:root { --sami-accent: #6d28d9; }`.
+- **Marca:** `applyBrand('#6d28d9')` calcula los ocho tokens del acento (claro y oscuro, con contraste comprobado); `brandCss()` te da el CSS. Con `{ selector: '.mi-promo' }` solo cambia ese bloque. Ver [Marca y tokens](docs/branding.md).
 - **Estado reservado:** `success`, `warning`, `danger` e `info` solo comunican estado. No los uses como colores de serie.
 
 ## Texturas
@@ -326,6 +329,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-order-tracker` | Estado del pedido paso a paso, hora estimada y repartidor. |
 | `sami-currency-converter` | Cambio de moneda con compra y venta, ahorro frente al banco y cupón. |
 | `sami-loan-calculator` | Simulador de crédito hipotecario con cuota, intereses y cronograma. |
+| `sami-calculator` | Calculadora con precedencia, porcentaje, signo y teclado físico, sin `eval`; `shuffle="press"` o `"load"` cambia de lugar los dígitos (teclado aleatorio). |
 | `sami-facts` | Datos clave en línea, mosaicos o lista. |
 | `sami-contact-card`, `sami-share` | Contacto de un anunciante y botones para compartir. |
 | `sami-pricing` | Planes y precios con facturación mensual o anual. |
@@ -476,7 +480,7 @@ La demo tiene una página para probar cada una (`#/funciones`).
 
 ### Iconos
 
-`<sami-icon name="bar-chart">` incluye 253 iconos de trazo (derivados de Lucide, licencia ISC); el catálogo con buscador está en la demo (`#/iconos`) y `iconNames()` devuelve la lista. Para añadir más:
+`<sami-icon name="bar-chart">` incluye 262 iconos de trazo (derivados de Lucide, licencia ISC; ver [créditos](docs/credits.md)); el catálogo con buscador está en la demo (`#/iconos`) y `iconNames()` devuelve la lista. Para añadir más:
 
 ```js
 import { registerIcons } from '@jersson-arrivasplata-rojas/sami';
@@ -648,4 +652,14 @@ Se tomó como referencia el menú de una plantilla de administración comercial 
 - **Stencil 2.22:** es la última versión 2. Stencil 3 y 4 ya no generan la versión ES5, así que actualizar quitaría el soporte de navegadores antiguos de la tabla de arriba.
 - **Teselas del mapa:** `sami-map` usa por defecto los servidores de OpenStreetMap, pensados para uso moderado. Para producción con tráfico, apunta `tile-url` a un proveedor propio o de pago y respeta su atribución (`attribution`).
 - **Calendario:** desde esta versión `start-hour` y `end-hour` valen 0 y 24 por defecto (antes 7 y 21) y la vista abre en el horario laboral. Si dependías de la rejilla corta, pásalos de forma explícita.
-- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 81 suites, 266 pruebas.
+- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 161 suites, 519 pruebas.
+
+## Creador
+
+SAMI Components es un proyecto de **Jersson G. Arrivasplata Rojas** ([sitio personal](https://jerssonarrivasplata.com) · [GitHub](https://github.com/jersson-arrivasplata-rojas) · [sitio de SAMI](https://sami.jerssonarrivasplata.com/)).
+
+Licencia [MIT](LICENSE): puedes usarlo en proyectos personales y comerciales, modificarlo y distribuirlo manteniendo el aviso de copyright. Una mención o enlace al proyecto se agradece.
+
+## Contribuir
+
+SAMI crece con la comunidad: nuevos componentes, idiomas (`registerDictionary()`), iconos con su licencia, ejemplos, pruebas y documentación. Lee [CONTRIBUTING.md](CONTRIBUTING.md), haz un *fork* y envía un [pull request](https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls), o [reporta un problema](https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/issues).

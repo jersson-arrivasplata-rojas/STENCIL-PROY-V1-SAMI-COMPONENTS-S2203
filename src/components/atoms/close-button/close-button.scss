@@ -48,10 +48,10 @@ sami-close-button {
   height: 40px;
 }
 .sami-close--inverse {
-  color: rgb(255 255 255 / 0.8);
+  color: rgba(255, 255, 255, 0.8);
   @media (hover: hover) {
     &:hover:not(:disabled) {
-      background: rgb(255 255 255 / 0.14);
+      background: rgba(255, 255, 255, 0.14);
       color: #fff;
     }
   }

@@ -42,7 +42,10 @@
     "puppeteer": "^10.0.0",
     "typescript": "~4.9.5"
   },
-  "author": "Jersson G. Arrivasplata Rojas",
+  "author": "Jersson G. Arrivasplata Rojas (https://jerssonarrivasplata.com)",
+  "bugs": {
+    "url": "https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/issues"
+  },
   "license": "MIT",
   "publishConfig": {
     "registry": "https://registry.npmjs.com"

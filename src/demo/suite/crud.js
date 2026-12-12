@@ -9,6 +9,9 @@
 import { esc, j, ok, info, fail, header, stats, panel, grid, chart, drawer, dl, badge, $in, cols, summary } from '../kit.js';
 import { rng, seedOf, dateShort, usd, nf, pct, person, PEOPLE } from './data.js';
 
+/** `v ?? d` sin el operador (navegadores anteriores a 2020). */
+const nz = (v, d) => (v === null || v === undefined ? d : v);
+
 /** Nota del equipo: avatar, autor, cuándo y texto. */
 const note = (who, when, txt) =>
   `<li class="sami-hstack sami-items-start sami-gap-3"><sami-avatar name="${esc(who)}" size="28" decorative></sami-avatar><div class="sami-vstack sami-gap-1 sami-min-w-0"><span><strong>${esc(who)}</strong> <span class="sami-text-muted sami-small">${when}</span></span><p class="sami-m-0">${esc(txt)}</p></div></li>`;
@@ -205,7 +208,7 @@ export function listPage(id) {
         });
         $in(root, '#cx-export').addEventListener('click', () => {
           const cols = e.cols.filter(c => c.list !== false);
-          const csv = [cols.map(c => c.l).join(';')].concat(visible().map(r => cols.map(c => String(plain(c, r[c.k]) ?? '').replace(/;/g, ',')).join(';'))).join('\n');
+          const csv = [cols.map(c => c.l).join(';')].concat(visible().map(r => cols.map(c => String(nz(plain(c, r[c.k]), '')).replace(/;/g, ',')).join(';'))).join('\n');
           ok('CSV listo', `${visible().length} filas · ${csv.length} caracteres`);
         });
         if (!e.noCreate) {

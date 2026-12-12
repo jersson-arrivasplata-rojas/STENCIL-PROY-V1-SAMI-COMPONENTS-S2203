@@ -1,0 +1,117 @@
+# Marca y tokens
+
+La identidad de SAMI es sobria: **un solo acento azul**, superficies neutras,
+una familia tipográfica y movimiento breve. Así los datos y las acciones
+importantes destacan sin ruido. La galería (`demo/components.html`, sección
+*Marca y diseño*) muestra todo esto en vivo, con los valores reales.
+
+## Logo
+
+- Isotipo: `src/demo/img/sami-mark.svg`. Nombre: **SAMI Components**.
+- Espacio libre alrededor: al menos la mitad del ancho del isotipo.
+- Tamaño mínimo: 24 px en pantalla; por debajo, usa solo el nombre.
+- No lo deformes, rotes, sombrees ni cambies sus colores.
+- En tus productos usa **tu** logo: SAMI es la base, no tiene que verse.
+
+## Colores
+
+Cada color es un token (variable CSS) con un valor para el tema claro y otro
+para el oscuro (`src/global/tokens.scss`). El oscuro tiene sus propios pasos:
+no es una inversión. Los componentes **nunca** usan colores sueltos.
+
+| Grupo | Tokens |
+|---|---|
+| Acento (marca) | `--sami-accent`, `-hover`, `-press`, `-ink`, `-text`, `-soft`, `--sami-focus`, `--sami-rail-accent` |
+| Superficies | `--sami-bg`, `--sami-surface`, `--sami-surface-2`, `--sami-surface-3`, `--sami-overlay` |
+| Tinta y líneas | `--sami-ink`, `--sami-ink-2`, `--sami-muted`, `--sami-subtle`, `--sami-line`, `--sami-line-strong` |
+| Estados | `--sami-{success,warning,danger,info}`, `-soft`, `-solid` |
+| Barra lateral | `--sami-rail-bg`, `--sami-rail-ink`, `--sami-rail-muted`, `--sami-rail-accent` |
+| Gráficos | `--sami-series-1` … `--sami-series-8` (orden fijo, validado para daltonismo) |
+
+Acento SAMI: `#0652dd` (claro) y `#2f6bea` (oscuro).
+
+## Cambiar el color de marca en todo el sistema
+
+Todo el sistema toma el acento de ocho variables. `applyBrand()` las calcula
+desde un solo color, para el tema claro y el oscuro, y comprueba el contraste
+(texto ≥ 4.5:1, foco y acento oscuro ≥ 3:1). Devuelve hexadecimales y `rgba()`
+con comas, sin `color-mix()`: funciona igual en navegadores antiguos.
+
+```js
+import { applyBrand, brandCss, brandTokens, resetBrand } from '@jersson-arrivasplata-rojas/sami';
+
+applyBrand('#7c3aed');            // <style id="sami-brand"> al final de <head>
+const css = brandCss('#7c3aed');  // o el CSS, para pegarlo en tu hoja
+const { light, dark } = brandTokens('#7c3aed');
+resetBrand();                     // vuelve al azul SAMI
+```
+
+Con CSP estricta (sin `'unsafe-inline'` en `style-src`) usa `brandCss()` en tu
+hoja de estilos, o `applyBrand(color, { nonce })`.
+
+Solo CSS, después de `sami.css`:
+
+```css
+:root {
+  --sami-accent: #7c3aed;
+  --sami-accent-hover: #6d33d1;
+  --sami-accent-press: #5e2cb4;
+  --sami-accent-ink: #ffffff;
+  --sami-accent-text: #7c3aed;
+  --sami-accent-soft: #f2ebfd;
+  --sami-focus: #7c3aed;
+  --sami-rail-accent: #be9df6;
+}
+/* y los pasos oscuros en [data-theme="dark"] y @media (prefers-color-scheme: dark) */
+```
+
+## Botones y colores propios sin romper el diseño
+
+No edites los estilos de SAMI. Crea una clase tuya y redefine en ella los
+tokens: solo cambia lo que está dentro de esa clase, y las actualizaciones de
+SAMI no pisan tus cambios.
+
+```js
+applyBrand('#e11d48', { selector: '.mi-promo', id: 'mi-promo' });
+```
+
+```html
+<div class="mi-promo">
+  <sami-button variant="primary" label="Comprar ahora"></sami-button>
+</div>
+```
+
+Para un color nuevo que no es el acento:
+
+```css
+:root { --mi-teal: #0f766e; --mi-teal-soft: #e6f4f1; }
+[data-theme="dark"] { --mi-teal: #2dd4bf; --mi-teal-soft: rgba(45, 212, 191, 0.14); }
+.mi-etiqueta { background: var(--mi-teal-soft); color: var(--mi-teal); border-radius: var(--sami-radius-full); }
+```
+
+Reglas:
+
+1. Usa tu propio prefijo (`--mi-…`) para no chocar con `--sami-…`.
+2. Define siempre el valor claro y el oscuro.
+3. Contraste: 4.5:1 para texto; 3:1 para bordes, iconos y foco.
+4. No cambies el significado de los estados (verde = éxito, rojo = error).
+5. Para un acento nuevo, genera todos sus pasos con `brandCss()`.
+
+## Tipografía, espacios, radios, sombras y movimiento
+
+| Escala | Tokens |
+|---|---|
+| Texto | `--sami-text-xs` 12 · `sm` 13 · `base` 14 · `md` 16 · `lg` 18 · `xl` 22 · `2xl` 26 · `3xl` 32 px |
+| Espacios (base 4) | `--sami-space-1` 4 … `--sami-space-16` 64 px |
+| Radios | `--sami-radius-xs` 4 · `sm` 6 · `md` 10 · `lg` 14 · `full` |
+| Sombras | `--sami-shadow-1`, `-2`, `-pop`, `-modal` |
+| Movimiento | `--sami-duration-1/2/3` (120/180/240 ms), `--sami-ease-out` |
+
+Fuente: `"Inter var", "Inter", system-ui, …` — Inter no se descarga; si no está
+instalada se usa la del sistema.
+
+## Iconos
+
+Trazo de 2 px sobre 24 × 24, derivados de [Lucide](https://lucide.dev) (ISC).
+Añade los tuyos con `registerIcons({ nombre: '<path d="…"/>' })` e indica su
+licencia en [credits.md](credits.md).

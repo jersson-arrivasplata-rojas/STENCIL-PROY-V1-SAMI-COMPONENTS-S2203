@@ -32,8 +32,8 @@ function rng(seed) {
   return () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296);
 }
 function tone(out, t0, len, midi, amp, wave, o = {}) {
-  const a = o.attack ?? 0.01;
-  const r = o.release ?? 0.15;
+  const a = o.attack != null ? o.attack : 0.01;
+  const r = o.release != null ? o.release : 0.15;
   const decay = o.decay || 0;
   const f = mtof(midi);
   const w = WAVE[wave];
@@ -94,8 +94,8 @@ function synth(tr) {
     const ch = tr.prog[b % tr.prog.length].map(x => tr.root + x);
     // Colchón (pad)
     ch.forEach(m => {
-      tone(out, t, bar, m, tr.padAmp ?? 0.045, 'sine', { attack: 0.4, release: 0.7 });
-      tone(out, t, bar, m + 12, (tr.padAmp ?? 0.045) * 0.35, 'tri', { attack: 0.6, release: 0.7 });
+      tone(out, t, bar, m, tr.padAmp != null ? tr.padAmp : 0.045, 'sine', { attack: 0.4, release: 0.7 });
+      tone(out, t, bar, m + 12, (tr.padAmp != null ? tr.padAmp : 0.045) * 0.35, 'tri', { attack: 0.6, release: 0.7 });
     });
     // Arpegio
     const steps = tr.arp === 16 ? 16 : 8;

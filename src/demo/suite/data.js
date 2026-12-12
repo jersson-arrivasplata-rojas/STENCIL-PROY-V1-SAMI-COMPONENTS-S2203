@@ -57,7 +57,7 @@ export const isoDay = d => new Date(NOW - d * 24 * H).toISOString().slice(0, 10)
 export const dateShort = iso => new Date(iso).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' });
 export const dateTime = iso => new Date(iso).toLocaleString('es', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 export const usd = (v, dec) =>
-  new Intl.NumberFormat('es', { style: 'currency', currency: 'USD', minimumFractionDigits: dec ?? (Math.abs(v) < 1000 ? 2 : 0), maximumFractionDigits: dec ?? (Math.abs(v) < 1000 ? 2 : 0) }).format(v);
+  new Intl.NumberFormat('es', { style: 'currency', currency: 'USD', minimumFractionDigits: dec != null ? dec : Math.abs(v) < 1000 ? 2 : 0, maximumFractionDigits: dec != null ? dec : Math.abs(v) < 1000 ? 2 : 0 }).format(v);
 export const nf = v => new Intl.NumberFormat('es').format(v);
 export const pct = v => new Intl.NumberFormat('es', { style: 'percent', maximumFractionDigits: 1 }).format(v / 100);
 export { COMPANIES, PEOPLE };

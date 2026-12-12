@@ -49,6 +49,7 @@ Icono de interfaz.
  - [sami-bottom-nav](../../organims/bottom-nav)
  - [sami-breadcrumbs](../../molecules/breadcrumbs)
  - [sami-button](../button)
+ - [sami-calculator](../../organims/calculator)
  - [sami-calendar](../../organims/calendar)
  - [sami-carousel](../../organims/carousel)
  - [sami-cart](../../organims/cart)
@@ -156,6 +157,7 @@ graph TD;
   sami-bottom-nav --> sami-icon
   sami-breadcrumbs --> sami-icon
   sami-button --> sami-icon
+  sami-calculator --> sami-icon
   sami-calendar --> sami-icon
   sami-carousel --> sami-icon
   sami-cart --> sami-icon

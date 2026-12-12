@@ -232,7 +232,7 @@ sami-map {
   border: 2px solid var(--sami-surface);
   border-radius: 50% 50% 50% 0;
   background: var(--sami-pin);
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
   transform: rotate(-45deg);
   transform-origin: center;
   transition: transform var(--sami-duration-2) var(--sami-ease-out);
@@ -268,7 +268,7 @@ sami-map {
   cursor: grabbing;
   .sami-map__pin {
     transform: rotate(-45deg) translate(3px, -3px) scale(1.12);
-    box-shadow: 0 8px 16px rgb(0 0 0 / 0.3);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
   }
 }
 
@@ -292,7 +292,7 @@ sami-map {
   border-radius: 999px;
   background: var(--sami-surface);
   color: var(--sami-ink);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.22);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
   font-size: var(--sami-text-sm);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -334,7 +334,7 @@ sami-map {
   border: 3px solid #fff;
   border-radius: 50%;
   background: #2f6bff;
-  box-shadow: 0 0 0 6px rgb(47 107 255 / 0.22), 0 1px 4px rgb(0 0 0 / 0.3);
+  box-shadow: 0 0 0 6px rgba(47, 107, 255, 0.22), 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 
 /* ---------- Ficha del marcador ---------- */
@@ -460,7 +460,7 @@ sami-map {
   gap: 6px;
   padding: 2px 6px;
   border-radius: var(--sami-radius-xs);
-  background: rgb(255 255 255 / 0.8);
+  background: rgba(255, 255, 255, 0.8);
   color: #1d2230;
   font-size: 11px;
   pointer-events: none;
@@ -478,7 +478,7 @@ sami-map {
   z-index: 5;
   padding: 2px 6px;
   border-top-left-radius: var(--sami-radius-xs);
-  background: rgb(255 255 255 / 0.8);
+  background: rgba(255, 255, 255, 0.8);
   font-size: 11px;
   a {
     color: #1d2230;
@@ -501,7 +501,7 @@ sami-map {
   align-items: center;
   justify-content: center;
   padding: var(--sami-space-6);
-  background: rgb(10 12 18 / 0.5);
+  background: rgba(10, 12, 18, 0.5);
   color: #fff;
   font-size: var(--sami-text-md);
   font-weight: 500;

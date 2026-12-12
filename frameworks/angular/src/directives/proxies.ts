@@ -526,6 +526,41 @@ export declare interface SamiButtonGroup extends Components.SamiButtonGroup {}
 
 
 @ProxyCmp({
+  inputs: ['heading', 'keyboard', 'label', 'precision', 'shuffle', 'size', 'value'],
+  methods: ['clear', 'getValue', 'reshuffle']
+})
+@Component({
+  selector: 'sami-calculator',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['heading', 'keyboard', 'label', 'precision', 'shuffle', 'size', 'value'],
+})
+export class SamiCalculator {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiInput', 'samiCalculate']);
+  }
+}
+
+
+import type { CalculatorDetail as ISamiCalculatorCalculatorDetail } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiCalculator extends Components.SamiCalculator {
+  /**
+   * En cada cambio de la expresión (con la vista previa del resultado).
+   */
+  samiInput: EventEmitter<CustomEvent<ISamiCalculatorCalculatorDetail>>;
+  /**
+   * Al pulsar «=».
+   */
+  samiCalculate: EventEmitter<CustomEvent<ISamiCalculatorCalculatorDetail>>;
+}
+
+
+@ProxyCmp({
   inputs: ['editable', 'endHour', 'events', 'firstDayOfWeek', 'label', 'maxPerDay', 'month', 'peek', 'selectable', 'showTimezone', 'showViewToggle', 'slotMinutes', 'startHour', 'view', 'views', 'workDays', 'workHours']
 })
 @Component({

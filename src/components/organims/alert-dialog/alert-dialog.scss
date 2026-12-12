@@ -19,7 +19,7 @@ sami-alert-dialog {
   font-family: var(--sami-font);
 
   &::backdrop {
-    background: var(--sami-overlay, rgb(10 14 24 / 0.5));
+    background: var(--sami-overlay, rgba(10, 14, 24, 0.5));
   }
   &[open] {
     animation: sami-adlg-in var(--sami-duration-3) var(--sami-ease-out);

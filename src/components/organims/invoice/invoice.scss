@@ -274,7 +274,7 @@ sami-invoice {
   transform: translate(-50%, -50%) rotate(-24deg);
   border: 0.08em solid currentColor;
   border-radius: 0.15em;
-  color: rgb(214 52 52 / 0.24);
+  color: rgba(214, 52, 52, 0.24);
   font-family: var(--sami-font-sans, inherit);
   font-size: clamp(2.5rem, 9vw, 5.5rem);
   font-weight: 800;
@@ -288,7 +288,7 @@ sami-invoice {
   font-size: 2.25rem;
 }
 sami-invoice[status='draft'] .sami-invoice__watermark {
-  color: rgb(110 118 135 / 0.22);
+  color: rgba(110, 118, 135, 0.22);
 }
 
 @media print {

@@ -1,0 +1,262 @@
+sami-calculator {
+  --sami-calc-key: 52px;
+  --sami-calc-gap: 8px;
+  display: block;
+  min-width: 0;
+  max-width: 360px;
+}
+
+sami-calculator[size="sm"] {
+  --sami-calc-key: 42px;
+  --sami-calc-gap: 6px;
+  max-width: 300px;
+}
+
+sami-calculator[size="lg"] {
+  --sami-calc-key: 62px;
+  --sami-calc-gap: 10px;
+  max-width: 420px;
+}
+
+.sami-calc {
+  @include sami-type(var(--sami-text-base));
+  position: relative;
+  padding: var(--sami-space-3);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  box-shadow: var(--sami-shadow-1);
+}
+
+.sami-calc__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sami-space-2);
+}
+
+.sami-calc__head > * + * {
+  margin-left: var(--sami-space-2);
+}
+
+.sami-calc__title {
+  margin: 0;
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+  color: var(--sami-ink);
+}
+
+.sami-calc__reshuffle {
+  @include sami-focus-ring;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 var(--sami-space-2);
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-full);
+  background: transparent;
+  color: var(--sami-muted);
+  font: inherit;
+  font-size: var(--sami-text-xs);
+  cursor: pointer;
+
+  span {
+    margin-left: 4px;
+  }
+
+  &:hover {
+    color: var(--sami-ink);
+    border-color: var(--sami-line-strong);
+  }
+}
+
+/* --------------------------------------------------------------- pantalla */
+
+.sami-calc__display {
+  position: relative;
+  padding: var(--sami-space-2) var(--sami-space-3);
+  padding-right: 44px;
+  margin-bottom: var(--sami-space-2);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface-2);
+  text-align: right;
+  min-height: 92px;
+}
+
+.sami-calc__prev,
+.sami-calc__live {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: var(--sami-text-sm);
+  color: var(--sami-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sami-calc__main {
+  display: block;
+  font-size: var(--sami-text-2xl);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--sami-ink);
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+.sami-calc__display.is-error .sami-calc__main {
+  color: var(--sami-danger);
+  font-size: var(--sami-text-lg);
+}
+
+.sami-calc__copy {
+  position: absolute;
+  top: var(--sami-space-2);
+  right: var(--sami-space-2);
+}
+
+.sami-calc__hint {
+  margin: 0 0 var(--sami-space-2);
+  font-size: var(--sami-text-xs);
+  color: var(--sami-muted);
+}
+
+/* ----------------------------------------------------------------- teclas */
+
+/* Respaldo para navegadores sin grid: filas de 4 con flex y márgenes */
+.sami-calc__keys {
+  display: flex;
+  flex-wrap: wrap;
+  margin: calc(var(--sami-calc-gap) / -2);
+}
+
+.sami-calc__key {
+  @include sami-focus-ring;
+  @include sami-press;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(25% - var(--sami-calc-gap));
+  min-height: var(--sami-calc-key);
+  margin: calc(var(--sami-calc-gap) / 2);
+  padding: 0;
+  border: 1px solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  font: inherit;
+  font-size: var(--sami-text-lg);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms var(--sami-ease-out), border-color 120ms var(--sami-ease-out), transform 140ms var(--sami-ease-out);
+
+  &:hover {
+    background: var(--sami-surface-2);
+    border-color: var(--sami-line-strong);
+  }
+}
+
+@supports (display: grid) {
+  .sami-calc__keys {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--sami-calc-gap);
+    margin: 0;
+  }
+
+  .sami-calc__key {
+    width: auto;
+    margin: 0;
+  }
+}
+
+.sami-calc__key--fn {
+  background: var(--sami-surface-2);
+  color: var(--sami-ink-2);
+  font-size: var(--sami-text-base);
+}
+
+.sami-calc__key--op {
+  background: var(--sami-accent-soft);
+  border-color: transparent;
+  color: var(--sami-accent-text);
+  font-size: var(--sami-text-xl);
+
+  &:hover {
+    background: var(--sami-accent-soft);
+    border-color: var(--sami-accent);
+  }
+}
+
+.sami-calc__key--eq {
+  background: var(--sami-accent);
+  border-color: var(--sami-accent);
+  color: var(--sami-accent-ink);
+  font-size: var(--sami-text-xl);
+
+  &:hover {
+    background: var(--sami-accent-hover);
+    border-color: var(--sami-accent-hover);
+  }
+
+  &:active {
+    background: var(--sami-accent-press);
+  }
+}
+
+.sami-calc__key.is-pressed {
+  transform: scale(0.96);
+  border-color: var(--sami-accent);
+}
+
+/* El teclado aleatorio anima el cambio de posición con un fundido breve */
+sami-calculator[shuffle="press"] .sami-calc__key--digit span,
+sami-calculator[shuffle="load"] .sami-calc__key--digit span {
+  animation: sami-calc-in 160ms var(--sami-ease-out);
+}
+
+@keyframes sami-calc-in {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@include sami-reduced-motion {
+  .sami-calc__key {
+    transition: none;
+  }
+  .sami-calc__key.is-pressed {
+    transform: none;
+  }
+  sami-calculator .sami-calc__key--digit span {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-calc,
+  .sami-calc__key {
+    border: 1px solid CanvasText;
+  }
+  .sami-calc__key--eq,
+  .sami-calc__key--op {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .sami-calc__key:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

@@ -490,6 +490,37 @@ function cambio() {
   };
 }
 
+/* =========================================================== calculadora */
+function calculadora() {
+  return {
+    html:
+      header('Calculadoras', 'Normal para la caja y con teclado aleatorio para montos o códigos en pantallas compartidas') +
+      cols(
+        [6, 6],
+        `${panel('Caja de Norte Market', 'Suma, resta, multiplica, divide y porcentajes; también con el teclado', `<sami-calculator id="calc-caja" label="Calculadora de caja"></sami-calculator>`)}`,
+        `${panel('Teclado aleatorio', 'Los números cambian de lugar tras cada pulsación', `<sami-calculator id="calc-rnd" shuffle="press" label="Calculadora con teclado aleatorio"></sami-calculator>`)}
+         <sami-banner tone="info" icon="shield-check" heading="¿Para qué sirve?">Si alguien mira la pantalla o graba dónde haces clic, no puede deducir los números: cada vez están en otro lugar. Con shuffle="load" se mezclan solo al abrir.</sami-banner>`,
+      ) +
+      panel('Historial', 'Los últimos cálculos de las dos calculadoras', `<ol id="calc-hist" class="sami-m-0"></ol><p id="calc-empty" class="sami-text-muted sami-m-0">Aún no hay cálculos.</p>`) +
+      NOTE,
+    init(root) {
+      const $ = s => $in(root, s);
+      const hist = $('#calc-hist');
+      const empty = $('#calc-empty');
+      const add = ev => {
+        if (isNaN(ev.detail.value)) return fail('No se puede dividir entre cero');
+        const li = document.createElement('li');
+        li.textContent = `${ev.detail.expression} = ${ev.detail.value}`;
+        hist.insertBefore(li, hist.firstChild);
+        while (hist.children.length > 8) hist.removeChild(hist.lastChild);
+        empty.hidden = true;
+      };
+      $('#calc-caja').addEventListener('samiCalculate', add);
+      $('#calc-rnd').addEventListener('samiCalculate', add);
+    },
+  };
+}
+
 export const COMMERCE_PAGES = {
   '#/comida': comida,
   '#/comida/local': local,
@@ -498,4 +529,5 @@ export const COMMERCE_PAGES = {
   '#/inmuebles': inmuebles,
   '#/inmuebles/detalle': inmueble,
   '#/cambio': cambio,
+  '#/calculadora': calculadora,
 };

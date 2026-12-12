@@ -165,7 +165,7 @@ $wrap: "sami-sidebar";
         }
         @media (min-width: 770px) {
             & div.#{$wrap}___hyperlink-menu {
-                box-shadow: 4px 9px 8px 0 rgb(0 0 0 / 20%);
+                box-shadow: 4px 9px 8px 0 rgba(0, 0, 0, 0.2);
                 display: none;
             }
         }

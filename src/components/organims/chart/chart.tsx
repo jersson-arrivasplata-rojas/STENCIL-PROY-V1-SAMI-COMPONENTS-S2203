@@ -207,7 +207,7 @@ export class Chart {
         {series.map((s, i) => (
           <pattern id={`${this.uid}-tex-${i}`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform={`rotate(${i % 2 === 0 ? 45 : 135})`}>
             <rect width="6" height="6" fill={this.color(s, i)}></rect>
-            <line x1="0" y1="0" x2="0" y2="6" stroke="rgb(0 0 0 / 0.35)" stroke-width="2"></line>
+            <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(0, 0, 0, 0.35)" stroke-width="2"></line>
           </pattern>
         ))}
       </defs>

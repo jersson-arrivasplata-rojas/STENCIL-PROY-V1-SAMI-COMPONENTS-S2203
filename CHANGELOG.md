@@ -2,6 +2,18 @@
 
 ## Sin publicar
 
+### Marca, documentación y calculadora
+- `sami-calculator`: calculadora con precedencia (× ÷ antes que + −), porcentaje, cambio de signo, retroceso y teclado físico, sin `eval` y sin ruido de coma flotante. Anuncia el resultado a lectores de pantalla y usa el separador decimal del idioma. Con `shuffle="press"` o `"load"`, los dígitos cambian de lugar (teclado aleatorio, mezclado con `crypto.getRandomValues`). Eventos `samiInput` y `samiCalculate`; métodos `clear()`, `getValue()` y `reshuffle()`. El motor se exporta como `calcEvaluate` y `calcPress`.
+- `applyBrand()`, `brandCss()`, `brandTokens()` y `resetBrand()` (`utils/brand`): a partir de un color calculan los ocho tokens del acento para el tema claro y el oscuro, con contraste AA comprobado, en hexadecimal y `rgba()` con comas (sin `color-mix()`). Con `{ selector: '.mi-clase' }` cambian solo ese bloque. También se exportan `normalizeHex`, `contrastRatio` y `readableInk`.
+- 9 iconos nuevos derivados de Lucide: `calculator`, `delete`, `book-open`, `rocket`, `git-pull-request`, `scale`, `award`, `paintbrush`, `puzzle` (262 en total).
+- La galería es ahora una documentación con `sami-app-shell` y `sami-app-sidebar`: introducción, instalación (HTML, bundler, React, Angular, Vue), cargar solo algunos componentes, usar solo el CSS, marca SAMI, colores claro/oscuro leídos de los tokens reales, laboratorio para cambiar la marca en vivo, variantes y colores propios, escalas, créditos y licencias, creador y cómo aportar. La sección activa se marca en el menú al desplazarse.
+- Demo: página «Calculadoras» (`#/calculadora`) con historial.
+- Nuevos documentos: `docs/branding.md`, `docs/credits.md` y `CONTRIBUTING.md`. `LICENSE` indica el titular del copyright y `package.json` el enlace para reportar problemas.
+
+### Compatibilidad
+- La CSP de las demos admite `blob:` en `script-src` y `ws:`/`wss:` en `connect-src`: el servidor de desarrollo de Stencil carga los módulos como `blob:` y la CSP anterior impedía que los componentes se cargaran (la página dejaba de responder en todos los navegadores).
+- Los 141 colores con sintaxis `rgb(r g b / a)` pasan a `rgba(r, g, b, a)`, que entienden también Chrome < 65, Safari < 12.1 y los navegadores antiguos.
+
 ### Seguridad
 - `safeUrl()` y `relFor()` (en `utils/sanitize`, exportados en el paquete). Todos los componentes pasan sus `href`, `src` y `logo` por `safeUrl()`, que bloquea `javascript:`, `vbscript:` y `data:` (salvo imágenes), también disimulados con espacios o caracteres de control. `target="_blank"` añade `rel="noopener noreferrer"`.
 - `sami-whiteboard` valida todo lo que importa (archivo JSON, portapapeles, `localStorage`, `value` y `setElements()`) con `sanitizeElements()`:
@@ -18,7 +30,7 @@
 - Las demos llevan una CSP en `<meta>`, `referrer` estricto y `noscript`.
 
 ### Idiomas
-- Portugués (`pt`) completo: 1103 claves, las mismas en los tres idiomas. `amountInWords()` escribe importes en portugués.
+- Portugués (`pt`) completo: 1123 claves, las mismas en los tres idiomas. `amountInWords()` escribe importes en portugués.
 - `setLocale()` cambia `<html lang>` y vuelve a pintar todos los componentes. `registerDictionary()` añade idiomas o cambia textos, y `availableLocales()` los lista. Se exportan `t`, `getLocale`, `setLocale`, `LOCALES`, `LOCALE_NAMES`, `amountInWords` y `numberToWords`.
 - Textos que estaban fijos en español ahora se traducen:
   - las descripciones accesibles de `sami-chart`;

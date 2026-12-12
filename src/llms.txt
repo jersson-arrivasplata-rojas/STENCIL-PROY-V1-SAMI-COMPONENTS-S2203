@@ -15,3 +15,10 @@
 - [SEO](docs/seo.md)
 - [Compatibilidad con navegadores](docs/browser-support.md)
 - [Idiomas](docs/i18n.md)
+- [Marca y tokens: applyBrand, variantes y colores propios](docs/branding.md)
+- [Créditos y licencias](docs/credits.md)
+- [Cómo aportar](CONTRIBUTING.md)
+
+## Autor
+
+- Jersson G. Arrivasplata Rojas — https://jerssonarrivasplata.com · https://github.com/jersson-arrivasplata-rojas · Licencia MIT
