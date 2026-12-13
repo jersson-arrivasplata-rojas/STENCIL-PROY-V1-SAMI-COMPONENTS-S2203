@@ -4,7 +4,7 @@ SAMI trae funciones para tareas que se repiten en casi todas las apps: copiar al
 
 - **Con bundler:** `import { copyText, isMobile, filterElements } from '@jersson-arrivasplata-rojas/sami';`
 - **En HTML plano:** tras cargar SAMI, `window.sami.copyText(…)`, `window.sami.isMobile()`…
-- **Para probarlas:** página `#/funciones` de la demo.
+- **Para probarlas:** sección «Funciones JavaScript» de la galería (`demo/components.html#sami-docs-functions`).
 
 Ninguna añade dependencias. Todas comprueban que existan `window` y `document`, así que se pueden importar en el servidor (SSR) sin romper nada.
 

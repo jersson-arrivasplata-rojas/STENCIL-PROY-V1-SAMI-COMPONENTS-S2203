@@ -68,6 +68,7 @@ Type: `Promise<void>`
 ### Used by
 
  - [sami-product-options](../../../organims/product-options)
+ - [sami-theme-editor](../../../organims/theme-editor)
 
 ### Depends on
 
@@ -78,6 +79,7 @@ Type: `Promise<void>`
 graph TD;
   sami-textarea --> sami-icon
   sami-product-options --> sami-textarea
+  sami-theme-editor --> sami-textarea
   style sami-textarea fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

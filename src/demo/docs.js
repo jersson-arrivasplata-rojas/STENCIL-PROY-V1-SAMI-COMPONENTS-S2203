@@ -42,7 +42,7 @@ const GUIDE = [
     items: [
       { label: 'Estilos desde un solo lugar', href: '#sami-docs-tokens', icon: 'settings' },
       { label: 'Validación con pattern', href: '#sami-docs-pattern', icon: 'check' },
-      { label: 'Funciones', href: '#sami-docs-functions', icon: 'square-code' },
+      { label: 'Funciones JavaScript', href: '#sami-docs-functions', icon: 'square-code' },
       { label: 'Añadir un idioma', href: '#sami-docs-i18n', icon: 'globe' },
       { label: 'Extender componentes', href: '#sami-docs-extend', icon: 'puzzle' },
       { label: 'Microfrontends y eventos', href: '#sami-docs-mfe', icon: 'share' },

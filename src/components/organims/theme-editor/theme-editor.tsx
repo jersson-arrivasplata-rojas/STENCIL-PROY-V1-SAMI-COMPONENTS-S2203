@@ -13,6 +13,7 @@ import {
   themeJs,
   THEME_DEFAULTS,
   THEME_FONTS,
+  THEME_INKS,
   THEME_PRESETS,
   ThemeConfig,
 } from '../../../utils/theme';
@@ -33,6 +34,7 @@ export interface ThemeChangeDetail {
 const SETTINGS: Array<[keyof ThemeConfig, string]> = [
   ['brand', 'teBrand'],
   ['neutral', 'teNeutral'],
+  ['ink', 'teInk'],
   ['rail', 'teRail'],
   ['success', 'teSuccess'],
   ['warning', 'teWarning'],
@@ -236,6 +238,24 @@ export class ThemeEditor {
         swatches={JSON.stringify(swatches)}
         onSamiChange={(e: CustomEvent<string>) => this.set(key, e.detail)}
       ></sami-color-picker>
+    );
+  }
+
+  /** Color del texto: por defecto el del tono de fondos; «Automático» lo devuelve a ese. */
+  private inkColor() {
+    const auto = THEME_INKS[this.cfg.neutral || THEME_DEFAULTS.neutral];
+    return (
+      <div class="sami-theme-editor__ink">
+        <sami-color-picker
+          class="sami-theme-editor__color"
+          label={t('teInk')}
+          hint={this.cfg.ink ? t('teInkHint') : t('teInkAuto')}
+          value={this.cfg.ink || auto}
+          swatches={JSON.stringify([auto, '#1e293b', '#3f3f46', '#1e3a8a', '#134e4a', '#3b0764', '#4a1d1d'])}
+          onSamiChange={(e: CustomEvent<string>) => this.set('ink', e.detail && e.detail.toLowerCase() !== auto ? e.detail : undefined)}
+        ></sami-color-picker>
+        {this.cfg.ink ? <sami-button size="sm" variant="ghost" icon="rotate-ccw" label={t('teInkReset')} onClick={() => this.set('ink', undefined)}></sami-button> : null}
+      </div>
     );
   }
 
@@ -485,6 +505,7 @@ export class ThemeEditor {
                     ['neutral', 'teNeutralNeutral'],
                     ['warm', 'teNeutralWarm'],
                   ])}
+                  {this.inkColor()}
                   {this.color('rail', t('teRail'), ['#0b1631', '#111111', '#0b2b27', '#2e1065', '#3b0a14', '#f1f4f8'])}
                 </fieldset>
 

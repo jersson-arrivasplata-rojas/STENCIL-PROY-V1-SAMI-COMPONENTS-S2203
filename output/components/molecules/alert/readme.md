@@ -43,6 +43,10 @@ Para confirmaciones pasajeras de una acción, usa toast().
 
 ## Dependencies
 
+### Used by
+
+ - [sami-theme-editor](../../organims/theme-editor)
+
 ### Depends on
 
 - [sami-icon](../../atoms/icon)
@@ -54,6 +58,7 @@ graph TD;
   sami-alert --> sami-icon
   sami-alert --> sami-button
   sami-button --> sami-icon
+  sami-theme-editor --> sami-alert
   style sami-alert fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

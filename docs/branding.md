@@ -70,13 +70,17 @@ Solo CSS, después de `sami.css`:
 El color de marca es solo una parte del tema. `<sami-theme-editor>` (y las
 funciones de `utils/theme`) cambian a la vez los tokens de colores, grises,
 estados, barra lateral, tipografía, tamaño de letra, interlineado, radios,
-grosor de bordes, sombras y densidad. Cada cambio se aplica en vivo a toda la
+grosor de bordes, sombras, densidad y velocidad de las animaciones. En
+«Avanzado» acepta cualquier otro token de SAMI, uno por línea
+(`--sami-topbar-height: 64px;`). Cada cambio se aplica en vivo a toda la
 página.
 
 ```html
-<sami-theme-editor persist="mi-tema"></sami-theme-editor>
+<sami-theme-editor persist="mi-tema" preview></sami-theme-editor>
 ```
 
+- `preview`: muestra al lado una pantalla de ejemplo (barra lateral, campos,
+  botones, estados, aviso y tarjeta) que se puede ver en claro u oscuro.
 - `persist`: clave de `localStorage` donde se guarda el tema; al recargar,
   `restoreTheme('mi-tema')` lo vuelve a aplicar.
 - `target`: selector al que se aplica (por defecto `:root`; `.mi-zona` para
@@ -99,7 +103,7 @@ un `<style>` al final de `<head>`). Desde JavaScript:
 ```js
 import { applyTheme, themeCss, resetTheme, THEME_PRESETS } from '@jersson-arrivasplata-rojas/sami';
 
-const tema = { brand: '#0f766e', neutral: 'warm', font: 'humanist', radius: 12, density: 0.9 };
+const tema = { brand: '#0f766e', neutral: 'warm', font: 'humanist', radius: 12, density: 0.9, motion: 'fast' };
 applyTheme(tema);                               // <style id="sami-theme"> al final de <head>
 applyTheme(tema, { selector: '.mi-zona' });     // solo dentro de .mi-zona
 const css = themeCss(tema);                     // solo los cambios
@@ -110,8 +114,9 @@ resetTheme();                                   // vuelve a SAMI
 
 Los colores de estado (éxito, aviso, error, información, crítico y experimental) y de marca pasan por el mismo cálculo que `applyBrand()`
 (pasos claros y oscuros con contraste comprobado). Con CSP estricta usa
-`themeCss()` en tu hoja o `applyTheme(tema, { nonce })`. La demo lo muestra en
-`#/tema` y en la galería, en «Tema completo de la interfaz».
+`themeCss()` en tu hoja o `applyTheme(tema, { nonce })`. `motion` acepta `none`, `fast`, `default` o `slow` y cambia
+`--sami-duration-1..3`. La galería lo muestra en «Tema completo de la
+interfaz» (`demo/components.html#sami-docs-uitheme`).
 
 ## Botones y colores propios sin romper el diseño
 

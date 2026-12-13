@@ -3,7 +3,7 @@
  * conectores enlazados, alineación, orden de capas, guías y plantillas.
  * Funciones puras (sin DOM) para poder probarlas por separado.
  */
-import type { WbElement, WbHead, WbRoute, WbType } from '../components/organims/whiteboard/whiteboard';
+import type { WbElement, WbHead, WbRoute, WbSide, WbType } from '../components/organims/whiteboard/whiteboard';
 
 export interface WbBox {
   x: number;
@@ -284,6 +284,18 @@ export function relAnchor(s: WbElement, p: WbPoint, floatZone = 0.34): [number, 
   return [Math.round(rx * 1000) / 1000, Math.round(ry * 1000) / 1000];
 }
 
+/** Hacia dónde mira cada lado. */
+export const SIDE_DIRS: Record<WbSide, WbPoint> = { n: { x: 0, y: -1 }, e: { x: 1, y: 0 }, s: { x: 0, y: 1 }, w: { x: -1, y: 0 } };
+
+/** Lado de `s` en el que está `p` (por su posición relativa: vale para elipses y rombos). */
+export function sideOf(s: WbElement, p: WbPoint): WbSide {
+  const b = bounds(s);
+  const rx = (p.x - (b.x + b.w / 2)) / (b.w / 2 || 1);
+  const ry = (p.y - (b.y + b.h / 2)) / (b.h / 2 || 1);
+  if (Math.abs(rx) >= Math.abs(ry)) return rx >= 0 ? 'e' : 'w';
+  return ry >= 0 ? 's' : 'n';
+}
+
 /** Lado (punto medio) de una figura en coordenadas relativas: para los «+» de conectar. */
 export const SIDE_ANCHORS: Record<string, [number, number]> = { n: [0.5, 0], e: [1, 0.5], s: [0.5, 1], w: [0, 0.5] };
 
@@ -294,10 +306,12 @@ export function relink(els: WbElement[]): WbElement[] {
   return els.map(e => {
     if (!isConnector(e)) return e;
     if (!e.start && !e.end) {
-      if (!e.startAt && !e.endAt) return e;
+      if (!e.startAt && !e.endAt && !e.startSide && !e.endSide) return e;
       const n = { ...e };
       delete n.startAt;
       delete n.endAt;
+      delete n.startSide;
+      delete n.endSide;
       return n;
     }
     const s = e.start ? byId[e.start] : undefined;
@@ -311,13 +325,17 @@ export function relink(els: WbElement[]): WbElement[] {
     if (s) p1 = e.startAt ? anchorAt(s, e.startAt) : anchor(s, c2, route);
     if (t) p2 = e.endAt ? anchorAt(t, e.endAt) : anchor(t, c1, route);
     const n: WbElement = { ...e, x: p1.x, y: p1.y, w: round(p2.x - p1.x), h: round(p2.y - p1.y) };
-    if (!s) {
+    if (s) n.startSide = sideOf(s, p1);
+    else {
       delete n.start;
       delete n.startAt;
+      delete n.startSide;
     }
-    if (!t) {
+    if (t) n.endSide = sideOf(t, p2);
+    else {
       delete n.end;
       delete n.endAt;
+      delete n.endSide;
     }
     return n;
   });
@@ -356,6 +374,125 @@ export interface ConnectorGeometry {
   endAngle: number;
   /** Punto medio (para la etiqueta). */
   mid: WbPoint;
+  /** En ángulo: eje en el que se arrastra el tramo central y su posición sin desplazar. */
+  elbowAxis?: 'x' | 'y';
+  elbowBase?: number;
+  /** En ángulo: vértices del recorrido. */
+  points?: WbPoint[];
+}
+
+/** Hacia dónde sale un extremo suelto: por el eje en el que más se separa del otro. */
+function freeDir(from: WbPoint, to: WbPoint): WbPoint {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  if (Math.abs(dx) >= Math.abs(dy)) return { x: dx >= 0 ? 1 : -1, y: 0 };
+  return { x: 0, y: dy >= 0 ? 1 : -1 };
+}
+
+/** Quita vértices repetidos o en línea recta. */
+function simplify(pts: WbPoint[]): WbPoint[] {
+  const out: WbPoint[] = [];
+  pts.forEach(p => {
+    const q = { x: round(p.x), y: round(p.y) };
+    const last = out[out.length - 1];
+    if (last && last.x === q.x && last.y === q.y) return;
+    const prev = out[out.length - 2];
+    if (prev && last && ((prev.x === last.x && last.x === q.x) || (prev.y === last.y && last.y === q.y))) out[out.length - 1] = q;
+    else out.push(q);
+  });
+  return out;
+}
+
+/** Tramo recto que sale de cada figura antes del primer codo. */
+const ELBOW_STUB = 18;
+/** Radio de los codos. */
+const ELBOW_RADIUS = 10;
+
+/**
+ * Recorrido en ángulo entre `p1` (sale hacia `d1`) y `p2` (entra desde `d2`, que mira
+ * hacia fuera de su figura): con un codo si se puede; si no, rodeando por fuera.
+ * `bend` desplaza el tramo central.
+ */
+export function elbowRoute(p1: WbPoint, d1: WbPoint, p2: WbPoint, d2: WbPoint, bend = 0): { points: WbPoint[]; axis?: 'x' | 'y'; base?: number } {
+  const S = ELBOW_STUB;
+  const a = { x: p1.x + d1.x * S, y: p1.y + d1.y * S };
+  const b = { x: p2.x + d2.x * S, y: p2.y + d2.y * S };
+  const h1 = d1.x !== 0;
+  const h2 = d2.x !== 0;
+  // Los dos en horizontal o los dos en vertical: se resuelve igual cambiando de eje
+  if (h1 === h2) {
+    const k: 'x' | 'y' = h1 ? 'x' : 'y';
+    const o: 'x' | 'y' = h1 ? 'y' : 'x';
+    const pt = (main: number, other: number) => (k === 'x' ? { x: main, y: other } : { x: other, y: main });
+    if (d1[k] === -d2[k] && (b[k] - a[k]) * d1[k] >= 0) {
+      // De frente y con sitio: un tramo central entre los dos
+      const base = (p1[k] + p2[k]) / 2;
+      const m = base + bend;
+      return { points: simplify([p1, pt(m, p1[o]), pt(m, p2[o]), p2]), axis: k, base };
+    }
+    if (d1[k] === d2[k]) {
+      // Salen por el mismo lado: rodean por fuera de la que sobresale más
+      const base = d1[k] > 0 ? Math.max(a[k], b[k]) : Math.min(a[k], b[k]);
+      const m = base + bend;
+      return { points: simplify([p1, pt(m, p1[o]), pt(m, p2[o]), p2]), axis: k, base };
+    }
+    // De espaldas: salen, cruzan por en medio y entran
+    const base = (p1[o] + p2[o]) / 2;
+    const m = base + bend;
+    return { points: simplify([p1, a, pt(a[k], m), pt(b[k], m), b, p2]), axis: o, base };
+  }
+  if (h1) {
+    // Sale en horizontal y entra en vertical: un codo si queda delante de las dos
+    const c = { x: p2.x, y: p1.y };
+    if (!bend && (c.x - p1.x) * d1.x > 0 && (c.y - p2.y) * d2.y > 0) return { points: simplify([p1, c, p2]) };
+    const base = (c.x - p1.x) * d1.x > 0 && (c.y - p2.y) * d2.y > 0 ? p2.x : a.x;
+    const m = base + bend;
+    return { points: simplify([p1, { x: m, y: p1.y }, { x: m, y: b.y }, b, p2]), axis: 'x', base };
+  }
+  const c = { x: p1.x, y: p2.y };
+  if (!bend && (c.y - p1.y) * d1.y > 0 && (c.x - p2.x) * d2.x > 0) return { points: simplify([p1, c, p2]) };
+  const base = (c.y - p1.y) * d1.y > 0 && (c.x - p2.x) * d2.x > 0 ? p2.y : a.y;
+  const m = base + bend;
+  return { points: simplify([p1, { x: p1.x, y: m }, { x: b.x, y: m }, b, p2]), axis: 'y', base };
+}
+
+/** Trazado de una polilínea con los codos redondeados. */
+export function roundedPath(pts: WbPoint[], radius = ELBOW_RADIUS): string {
+  if (pts.length < 2) return '';
+  let d = `M${pts[0].x} ${pts[0].y}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const p = pts[i];
+    const a = pts[i - 1];
+    const c = pts[i + 1];
+    const la = Math.hypot(p.x - a.x, p.y - a.y);
+    const lc = Math.hypot(c.x - p.x, c.y - p.y);
+    const r = Math.min(radius, la / 2, lc / 2);
+    if (r < 0.5) {
+      d += `L${p.x} ${p.y}`;
+      continue;
+    }
+    const b1 = { x: round(p.x + ((a.x - p.x) / la) * r), y: round(p.y + ((a.y - p.y) / la) * r) };
+    const b2 = { x: round(p.x + ((c.x - p.x) / lc) * r), y: round(p.y + ((c.y - p.y) / lc) * r) };
+    d += `L${b1.x} ${b1.y}Q${p.x} ${p.y} ${b2.x} ${b2.y}`;
+  }
+  const z = pts[pts.length - 1];
+  return d + `L${z.x} ${z.y}`;
+}
+
+/** Recorrido en ángulo de un conector (usa los lados a los que está enganchado). */
+export function elbowOf(e: WbElement, bend = e.bend || 0): { points: WbPoint[]; axis?: 'x' | 'y'; base?: number } {
+  const p1 = { x: e.x, y: e.y };
+  const p2 = { x: e.x + e.w, y: e.y + e.h };
+  const d1 = e.startSide ? SIDE_DIRS[e.startSide] : freeDir(p1, p2);
+  const d2 = e.endSide ? SIDE_DIRS[e.endSide] : freeDir(p2, p1);
+  return elbowRoute(p1, d1, p2, d2, bend);
+}
+
+/** Desplazamiento del tramo central que lo hace pasar por `p` (conector en ángulo). */
+export function elbowBendThrough(e: WbElement, p: WbPoint): number {
+  const r = elbowOf(e, 0);
+  if (!r.axis) return 0;
+  return round(p[r.axis] - (r.base as number));
 }
 
 export function connectorGeometry(e: WbElement): ConnectorGeometry {
@@ -381,18 +518,42 @@ export function connectorGeometry(e: WbElement): ConnectorGeometry {
       mid: { x: round(mx + nx * e.bend), y: round(my + ny * e.bend) },
     };
   }
-  if (route === 'elbow' && e.w && e.h) {
-    if (horiz) {
-      const mx = round((x1 + x2) / 2);
-      return { d: `M${x1} ${y1}H${mx}V${y2}H${x2}`, startAngle: x1 <= mx ? Math.PI : 0, endAngle: x2 >= mx ? 0 : Math.PI, mid: { x: mx, y: (y1 + y2) / 2 } };
+  if (route === 'elbow' && (e.w || e.h)) {
+    const r = elbowOf(e);
+    const pts = r.points;
+    const n = pts.length;
+    // La etiqueta y el asa van en el centro del tramo que se arrastra (o del más largo)
+    let seg = 0;
+    let best = -1;
+    for (let i = 0; i < n - 1; i++) {
+      const len = Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y);
+      const movable = r.axis && (r.axis === 'x' ? pts[i].x === pts[i + 1].x : pts[i].y === pts[i + 1].y) && i > 0 && i < n - 2;
+      const score = (movable ? 1e6 : 0) + len;
+      if (score > best) {
+        best = score;
+        seg = i;
+      }
     }
-    const my = round((y1 + y2) / 2);
-    return { d: `M${x1} ${y1}V${my}H${x2}V${y2}`, startAngle: y1 <= my ? -Math.PI / 2 : Math.PI / 2, endAngle: y2 >= my ? Math.PI / 2 : -Math.PI / 2, mid: { x: (x1 + x2) / 2, y: my } };
+    const last = pts[n - 1];
+    const prev = pts[n - 2] || pts[0];
+    return {
+      d: roundedPath(pts),
+      startAngle: Math.atan2(pts[0].y - pts[1].y, pts[0].x - pts[1].x),
+      endAngle: Math.atan2(last.y - prev.y, last.x - prev.x),
+      mid: { x: round((pts[seg].x + pts[seg + 1].x) / 2), y: round((pts[seg].y + pts[seg + 1].y) / 2) },
+      elbowAxis: r.axis,
+      elbowBase: r.base,
+      points: pts,
+    };
   }
   if (route === 'curve' && (e.w || e.h)) {
     const k = Math.max(30, (horiz ? Math.abs(e.w) : Math.abs(e.h)) * 0.5);
-    const c1 = horiz ? { x: x1 + Math.sign(e.w || 1) * k, y: y1 } : { x: x1, y: y1 + Math.sign(e.h || 1) * k };
-    const c2 = horiz ? { x: x2 - Math.sign(e.w || 1) * k, y: y2 } : { x: x2, y: y2 - Math.sign(e.h || 1) * k };
+    // Enganchada a figuras, la curva sale y entra de frente al lado de cada una
+    const kk = Math.max(30, Math.hypot(e.w, e.h) * 0.4);
+    const d1 = e.startSide ? SIDE_DIRS[e.startSide] : undefined;
+    const d2 = e.endSide ? SIDE_DIRS[e.endSide] : undefined;
+    const c1 = d1 ? { x: x1 + d1.x * kk, y: y1 + d1.y * kk } : horiz ? { x: x1 + Math.sign(e.w || 1) * k, y: y1 } : { x: x1, y: y1 + Math.sign(e.h || 1) * k };
+    const c2 = d2 ? { x: x2 + d2.x * kk, y: y2 + d2.y * kk } : horiz ? { x: x2 - Math.sign(e.w || 1) * k, y: y2 } : { x: x2, y: y2 - Math.sign(e.h || 1) * k };
     return {
       d: `M${x1} ${y1}C${round(c1.x)} ${round(c1.y)} ${round(c2.x)} ${round(c2.y)} ${x2} ${y2}`,
       startAngle: Math.atan2(y1 - c1.y, x1 - c1.x),
@@ -742,6 +903,11 @@ export function sanitizeElements(input: unknown, safeImage: (src: string) => str
     if (startAt) el.startAt = startAt;
     const endAt = el.end ? rel(r.endAt) : undefined;
     if (endAt) el.endAt = endAt;
+    const SIDES = ['n', 'e', 's', 'w'];
+    const ss = el.start ? pick<WbSide>(r.startSide, SIDES) : undefined;
+    if (ss) el.startSide = ss;
+    const es = el.end ? pick<WbSide>(r.endSide, SIDES) : undefined;
+    if (es) el.endSide = es;
     if (r.bend !== undefined && isConnector(el)) {
       const bend = num(r.bend, 0);
       if (bend) el.bend = bend;

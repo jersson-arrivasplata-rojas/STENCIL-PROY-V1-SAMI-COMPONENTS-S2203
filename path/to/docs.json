@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T00:35:04",
+  "timestamp": "2026-12-13T02:06:41",
   "compiler": {
     "name": "@stencil/core",
     "version": "2.22.3",
@@ -628,7 +628,9 @@
         }
       ],
       "parts": [],
-      "dependents": [],
+      "dependents": [
+        "sami-theme-editor"
+      ],
       "dependencies": [
         "sami-icon",
         "sami-button"
@@ -640,6 +642,9 @@
         ],
         "sami-button": [
           "sami-icon"
+        ],
+        "sami-theme-editor": [
+          "sami-alert"
         ]
       }
     },
@@ -2904,7 +2909,8 @@
         "sami-itinerary",
         "sami-kanban",
         "sami-list-group",
-        "sami-report-card"
+        "sami-report-card",
+        "sami-theme-editor"
       ],
       "dependencies": [
         "sami-icon"
@@ -2926,6 +2932,9 @@
           "sami-badge"
         ],
         "sami-report-card": [
+          "sami-badge"
+        ],
+        "sami-theme-editor": [
           "sami-badge"
         ]
       }
@@ -6947,7 +6956,8 @@
       "parts": [],
       "dependents": [
         "sami-data-table",
-        "sami-event-form"
+        "sami-event-form",
+        "sami-theme-editor"
       ],
       "dependencies": [
         "sami-icon"
@@ -6960,6 +6970,9 @@
           "sami-checkbox"
         ],
         "sami-event-form": [
+          "sami-checkbox"
+        ],
+        "sami-theme-editor": [
           "sami-checkbox"
         ]
       }
@@ -15715,6 +15728,7 @@
         "sami-tabs",
         "sami-text-field",
         "sami-textarea",
+        "sami-theme-editor",
         "sami-ticket",
         "sami-ticket-selector",
         "sami-time-picker",
@@ -16015,6 +16029,9 @@
           "sami-icon"
         ],
         "sami-textarea": [
+          "sami-icon"
+        ],
+        "sami-theme-editor": [
           "sami-icon"
         ],
         "sami-ticket": [
@@ -25844,10 +25861,14 @@
       "slots": [],
       "parts": [],
       "dependents": [
+        "sami-theme-editor",
         "sami-usage-card"
       ],
       "dependencies": [],
       "dependencyGraph": {
+        "sami-theme-editor": [
+          "sami-progress"
+        ],
         "sami-usage-card": [
           "sami-progress"
         ]
@@ -30317,7 +30338,8 @@
       "dependents": [
         "sami-event-form",
         "sami-file-converter",
-        "sami-theme-editor"
+        "sami-theme-editor",
+        "sami-whiteboard"
       ],
       "dependencies": [
         "sami-icon"
@@ -30333,6 +30355,9 @@
           "sami-select"
         ],
         "sami-theme-editor": [
+          "sami-select"
+        ],
+        "sami-whiteboard": [
           "sami-select"
         ]
       }
@@ -32136,6 +32161,7 @@
         "sami-event-form",
         "sami-file-converter",
         "sami-loan-calculator",
+        "sami-theme-editor",
         "sami-weekly-hours"
       ],
       "dependencies": [],
@@ -32150,6 +32176,9 @@
           "sami-switch"
         ],
         "sami-loan-calculator": [
+          "sami-switch"
+        ],
+        "sami-theme-editor": [
           "sami-switch"
         ],
         "sami-weekly-hours": [
@@ -33105,7 +33134,8 @@
       "dependents": [
         "sami-data-table",
         "sami-event-form",
-        "sami-theme-editor"
+        "sami-theme-editor",
+        "sami-whiteboard"
       ],
       "dependencies": [
         "sami-icon"
@@ -33121,6 +33151,9 @@
           "sami-text-field"
         ],
         "sami-theme-editor": [
+          "sami-text-field"
+        ],
+        "sami-whiteboard": [
           "sami-text-field"
         ]
       }
@@ -33447,7 +33480,8 @@
       "slots": [],
       "parts": [],
       "dependents": [
-        "sami-product-options"
+        "sami-product-options",
+        "sami-theme-editor"
       ],
       "dependencies": [
         "sami-icon"
@@ -33458,6 +33492,9 @@
         ],
         "sami-product-options": [
           "sami-textarea"
+        ],
+        "sami-theme-editor": [
+          "sami-textarea"
         ]
       }
     },
@@ -33465,7 +33502,7 @@
       "filePath": "./src/components/organims/theme-editor/theme-editor.tsx",
       "encapsulation": "none",
       "tag": "sami-theme-editor",
-      "docs": "Editor de tema completo (UI theme): marca, fondos, estados, barra lateral,\ntipografía, tamaño de letra, radios, bordes, sombras y densidad. Cada cambio\nreescribe los tokens de SAMI y se ve al momento en toda la página (o solo en\n`target`). Exporta solo lo cambiado o el tema completo, en CSS, JavaScript o JSON,\ncon las instrucciones para aplicarlo.\n\nCon `persist` guarda el tema en localStorage y lo recupera al volver.",
+      "docs": "Editor de tema completo (UI theme): marca, fondos, estados, barra lateral,\ntipografía, tamaño de letra, radios, bordes, sombras, densidad, animaciones y\ntokens sueltos. Con `preview`, una pantalla de ejemplo en claro u oscuro. Cada cambio\nreescribe los tokens de SAMI y se ve al momento en toda la página (o solo en\n`target`). Exporta solo lo cambiado o el tema completo, en CSS, JavaScript o JSON,\ncon las instrucciones para aplicarlo.\n\nCon `persist` guarda el tema en localStorage y lo recupera al volver.",
       "docsTags": [],
       "usage": {
         "html": "```html\n<!-- Toda la página; guarda el tema en localStorage y lo recupera al volver -->\n<sami-theme-editor heading=\"Tema de la interfaz\" persist=\"mi-app-tema\"></sami-theme-editor>\n\n<!-- Solo un bloque, partiendo de un tema -->\n<sami-theme-editor target=\".vista-previa\" value='{\"brand\":\"#0f766e\",\"radius\":14}'></sami-theme-editor>\n\n<script>\n  document.querySelector('sami-theme-editor').addEventListener('samiThemeChange', e => {\n    console.log(e.detail.changes, e.detail.css);\n  });\n</script>\n```\n\nSin el editor, con JavaScript:\n\n```js\nimport { applyTheme, themeCss, restoreTheme } from '@jersson-arrivasplata-rojas/sami';\n\napplyTheme({ brand: '#7c3aed', neutral: 'warm', radius: 14, font: 'Georgia, serif', density: 0.9 });\nconst css = themeCss({ brand: '#7c3aed' }, { full: true }); // todos los tokens\nrestoreTheme('mi-app-tema');                                 // el que guardó el editor\n```\n"
@@ -33546,6 +33583,23 @@
           "docs": "Muestra los temas de partida.",
           "docsTags": [],
           "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "preview",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "preview",
+          "reflectToAttr": false,
+          "docs": "Muestra al lado una pantalla de ejemplo (en claro u oscuro) que cambia con el tema.",
+          "docsTags": [],
+          "default": "false",
           "values": [
             {
               "type": "boolean"
@@ -33646,21 +33700,35 @@
       "dependencies": [
         "sami-color-picker",
         "sami-range",
-        "sami-button",
         "sami-segmented",
-        "sami-code-snippet",
+        "sami-textarea",
+        "sami-icon",
+        "sami-text-field",
         "sami-select",
-        "sami-text-field"
+        "sami-switch",
+        "sami-checkbox",
+        "sami-progress",
+        "sami-badge",
+        "sami-alert",
+        "sami-button",
+        "sami-code-snippet"
       ],
       "dependencyGraph": {
         "sami-theme-editor": [
           "sami-color-picker",
           "sami-range",
-          "sami-button",
           "sami-segmented",
-          "sami-code-snippet",
+          "sami-textarea",
+          "sami-icon",
+          "sami-text-field",
           "sami-select",
-          "sami-text-field"
+          "sami-switch",
+          "sami-checkbox",
+          "sami-progress",
+          "sami-badge",
+          "sami-alert",
+          "sami-button",
+          "sami-code-snippet"
         ],
         "sami-color-picker": [
           "sami-icon",
@@ -33672,18 +33740,31 @@
         "sami-segmented": [
           "sami-icon"
         ],
+        "sami-textarea": [
+          "sami-icon"
+        ],
+        "sami-text-field": [
+          "sami-icon"
+        ],
+        "sami-select": [
+          "sami-icon"
+        ],
+        "sami-checkbox": [
+          "sami-icon"
+        ],
+        "sami-badge": [
+          "sami-icon"
+        ],
+        "sami-alert": [
+          "sami-icon",
+          "sami-button"
+        ],
         "sami-code-snippet": [
           "sami-copy-button",
           "sami-icon"
         ],
         "sami-copy-button": [
           "sami-button"
-        ],
-        "sami-select": [
-          "sami-icon"
-        ],
-        "sami-text-field": [
-          "sami-icon"
         ]
       }
     },
@@ -37204,7 +37285,7 @@
         },
         {
           "name": "value",
-          "type": "string | { mon?: [string, string][]; tue?: [string, string][]; wed?: [string, string][]; thu?: [string, string][]; fri?: [string, string][]; sat?: [string, string][]; sun?: [string, string][]; }",
+          "type": "string | { sun?: [string, string][]; mon?: [string, string][]; tue?: [string, string][]; wed?: [string, string][]; thu?: [string, string][]; fri?: [string, string][]; sat?: [string, string][]; }",
           "mutable": true,
           "attr": "value",
           "reflectToAttr": false,
@@ -37216,7 +37297,7 @@
               "type": "string"
             },
             {
-              "type": "{ mon?: [string, string][]; tue?: [string, string][]; wed?: [string, string][]; thu?: [string, string][]; fri?: [string, string][]; sat?: [string, string][]; sun?: [string, string][]; }"
+              "type": "{ sun?: [string, string][]; mon?: [string, string][]; tue?: [string, string][]; wed?: [string, string][]; thu?: [string, string][]; fri?: [string, string][]; sat?: [string, string][]; }"
             }
           ],
           "optional": false,
@@ -37227,7 +37308,7 @@
       "events": [
         {
           "event": "samiChange",
-          "detail": "{ mon?: [string, string][]; tue?: [string, string][]; wed?: [string, string][]; thu?: [string, string][]; fri?: [string, string][]; sat?: [string, string][]; sun?: [string, string][]; }",
+          "detail": "{ sun?: [string, string][]; mon?: [string, string][]; tue?: [string, string][]; wed?: [string, string][]; thu?: [string, string][]; fri?: [string, string][]; sat?: [string, string][]; }",
           "bubbles": true,
           "cancelable": true,
           "composed": true,
@@ -37260,7 +37341,7 @@
       "filePath": "./src/components/organims/whiteboard/whiteboard.tsx",
       "encapsulation": "none",
       "tag": "sami-whiteboard",
-      "docs": "Pizarra para pensar y diagramar en equipo.\n\n- Herramientas: seleccionar, mano, lápiz, resaltador, puntero láser, borrador,\n  10 figuras (rectángulo, píldora, elipse, rombo, triángulo, hexágono,\n  paralelogramo, cilindro, estrella y globo), flecha, línea, texto, notas\n  adhesivas, marcos e imágenes (botón, pegar o soltar).\n- Conectores enganchados a las figuras: siguen a la figura al moverla; recorrido\n  recto, en ángulo o curvo; puntas en cada extremo; etiqueta con doble clic.\n  Los «+» alrededor de una figura crean otra conectada con un clic.\n- Estilo: 11 colores de trazo y de relleno (o uno propio), grosor, tipo de línea,\n  opacidad, esquinas, fuente, tamaño y alineación del texto.\n- Organizar: traer al frente o al fondo, alinear, repartir, agrupar y bloquear;\n  guías inteligentes y ajuste a la cuadrícula al mover; menú contextual.\n- Plantillas: diagrama de flujo, mapa mental, kanban, retrospectiva y FODA.\n- Navegación: zoom, ajustar a la vista o a la selección, minimapa y pantalla completa.\n- Deshacer y rehacer, copiar y pegar (también entre pizarras), guardado automático\n  (`storage-key`) y exportación a PNG, SVG o JSON (o copiar como imagen).\n- Teclado: la letra de cada herramienta; Intro inserta en el centro; Tab recorre\n  los elementos; flechas mueven; «?» muestra todos los atajos.",
+      "docs": "Pizarra para pensar y diagramar en equipo.\r\n\r\n- Herramientas: seleccionar, mano, lápiz, resaltador, puntero láser, borrador,\r\n  10 figuras (rectángulo, píldora, elipse, rombo, triángulo, hexágono,\r\n  paralelogramo, cilindro, estrella y globo), flecha, línea, texto, notas\r\n  adhesivas, marcos e imágenes (botón, pegar o soltar).\r\n- Conectores enganchados a las figuras: siguen a la figura al moverla; recorrido\r\n  recto, en ángulo o curvo; puntas en cada extremo; etiqueta con doble clic.\r\n  Los «+» alrededor de una figura crean otra conectada con un clic.\r\n- Estilo: 11 colores de trazo y de relleno (o uno propio), grosor, tipo de línea,\r\n  opacidad, esquinas, fuente, tamaño y alineación del texto.\r\n- Organizar: traer al frente o al fondo, alinear, repartir, agrupar y bloquear;\r\n  guías inteligentes y ajuste a la cuadrícula al mover; menú contextual.\r\n- Plantillas: diagrama de flujo, mapa mental, kanban, retrospectiva y FODA.\r\n- Navegación: zoom, ajustar a la vista o a la selección, minimapa y pantalla completa.\r\n- Deshacer y rehacer, copiar y pegar (también entre pizarras), guardado automático\r\n  (`storage-key`) y exportación a PNG, SVG o JSON (o copiar como imagen).\r\n- Teclado: la letra de cada herramienta; Intro inserta en el centro; Tab recorre\r\n  los elementos; flechas mueven; «?» muestra todos los atajos.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -37432,14 +37513,36 @@
           "docsTags": []
         },
         {
+          "name": "exportHtml",
+          "returns": {
+            "type": "Promise<string>",
+            "docs": ""
+          },
+          "signature": "exportHtml(ids?: string[]) => Promise<string>",
+          "parameters": [],
+          "docs": "Página HTML autónoma con el dibujo (SVG en línea): se abre en cualquier navegador.",
+          "docsTags": []
+        },
+        {
+          "name": "exportPdf",
+          "returns": {
+            "type": "Promise<Blob>",
+            "docs": ""
+          },
+          "signature": "exportPdf(ids?: string[]) => Promise<Blob>",
+          "parameters": [],
+          "docs": "Dibujo en PDF (A4, en vertical u horizontal según su forma), listo para imprimir.",
+          "docsTags": []
+        },
+        {
           "name": "exportPng",
           "returns": {
             "type": "Promise<Blob>",
             "docs": ""
           },
-          "signature": "exportPng(scale?: number) => Promise<Blob>",
+          "signature": "exportPng(scale?: number, ids?: string[]) => Promise<Blob>",
           "parameters": [],
-          "docs": "Dibujo en PNG.",
+          "docs": "Dibujo en PNG (o solo `ids`, como en `exportSvg`).",
           "docsTags": []
         },
         {
@@ -37448,9 +37551,9 @@
             "type": "Promise<string>",
             "docs": ""
           },
-          "signature": "exportSvg() => Promise<string>",
+          "signature": "exportSvg(ids?: string[]) => Promise<string>",
           "parameters": [],
-          "docs": "Dibujo en SVG (colores ya resueltos).",
+          "docs": "Dibujo en SVG (con los colores del tema ya resueltos). Con `ids`, solo esos\r\nelementos, lo que hay dentro de los marcos elegidos y los conectores entre ellos.",
           "docsTags": []
         },
         {
@@ -37532,7 +37635,9 @@
         "sami-modal",
         "sami-popover",
         "sami-menu-item",
-        "sami-button"
+        "sami-text-field",
+        "sami-button",
+        "sami-select"
       ],
       "dependencyGraph": {
         "sami-whiteboard": [
@@ -37540,7 +37645,9 @@
           "sami-modal",
           "sami-popover",
           "sami-menu-item",
-          "sami-button"
+          "sami-text-field",
+          "sami-button",
+          "sami-select"
         ],
         "sami-modal": [
           "sami-icon",
@@ -37550,6 +37657,12 @@
           "sami-icon"
         ],
         "sami-menu-item": [
+          "sami-icon"
+        ],
+        "sami-text-field": [
+          "sami-icon"
+        ],
+        "sami-select": [
           "sami-icon"
         ]
       }

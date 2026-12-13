@@ -31,11 +31,13 @@ de la misma rampa, así el estado se lee en toda la barra.
 
 ### Used by
 
+ - [sami-theme-editor](../../organims/theme-editor)
  - [sami-usage-card](../../molecules/usage-card)
 
 ### Graph
 ```mermaid
 graph TD;
+  sami-theme-editor --> sami-progress
   sami-usage-card --> sami-progress
   style sami-progress fill:#f9f,stroke:#333,stroke-width:4px
 ```

@@ -61,9 +61,19 @@ Type: `Promise<void>`
 
 
 
-### `exportPng(scale?: number) => Promise<Blob>`
+### `exportHtml(ids?: string[]) => Promise<string>`
 
-Dibujo en PNG.
+Página HTML autónoma con el dibujo (SVG en línea): se abre en cualquier navegador.
+
+#### Returns
+
+Type: `Promise<string>`
+
+
+
+### `exportPdf(ids?: string[]) => Promise<Blob>`
+
+Dibujo en PDF (A4, en vertical u horizontal según su forma), listo para imprimir.
 
 #### Returns
 
@@ -71,9 +81,20 @@ Type: `Promise<Blob>`
 
 
 
-### `exportSvg() => Promise<string>`
+### `exportPng(scale?: number, ids?: string[]) => Promise<Blob>`
 
-Dibujo en SVG (colores ya resueltos).
+Dibujo en PNG (o solo `ids`, como en `exportSvg`).
+
+#### Returns
+
+Type: `Promise<Blob>`
+
+
+
+### `exportSvg(ids?: string[]) => Promise<string>`
+
+Dibujo en SVG (con los colores del tema ya resueltos). Con `ids`, solo esos
+elementos, lo que hay dentro de los marcos elegidos y los conectores entre ellos.
 
 #### Returns
 
@@ -130,7 +151,9 @@ Type: `Promise<void>`
 - [sami-modal](../../molecules/modal)
 - [sami-popover](../../molecules/popover)
 - [sami-menu-item](../../molecules/menu-item)
+- [sami-text-field](../../atoms/fields/text-field)
 - [sami-button](../../atoms/button)
+- [sami-select](../../atoms/fields/select)
 
 ### Graph
 ```mermaid
@@ -139,11 +162,15 @@ graph TD;
   sami-whiteboard --> sami-modal
   sami-whiteboard --> sami-popover
   sami-whiteboard --> sami-menu-item
+  sami-whiteboard --> sami-text-field
   sami-whiteboard --> sami-button
+  sami-whiteboard --> sami-select
   sami-modal --> sami-icon
   sami-modal --> sami-button
   sami-button --> sami-icon
   sami-menu-item --> sami-icon
+  sami-text-field --> sami-icon
+  sami-select --> sami-icon
   style sami-whiteboard fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

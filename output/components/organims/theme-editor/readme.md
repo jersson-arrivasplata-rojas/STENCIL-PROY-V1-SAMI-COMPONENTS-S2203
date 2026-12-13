@@ -8,7 +8,8 @@
 ## Overview
 
 Editor de tema completo (UI theme): marca, fondos, estados, barra lateral,
-tipografía, tamaño de letra, radios, bordes, sombras y densidad. Cada cambio
+tipografía, tamaño de letra, radios, bordes, sombras, densidad, animaciones y
+tokens sueltos. Con `preview`, una pantalla de ejemplo en claro u oscuro. Cada cambio
 reescribe los tokens de SAMI y se ve al momento en toda la página (o solo en
 `target`). Exporta solo lo cambiado o el tema completo, en CSS, JavaScript o JSON,
 con las instrucciones para aplicarlo.
@@ -54,6 +55,7 @@ restoreTheme('mi-app-tema');                                 // el que guardó e
 | `live`     | `live`      | Aplica cada cambio al momento. Con `false`, solo emite `samiThemeChange` y exporta. | `boolean`               | `true`         |
 | `persist`  | `persist`   | Clave de localStorage para guardar y recuperar el tema.                             | `string`                | `undefined`    |
 | `presets`  | `presets`   | Muestra los temas de partida.                                                       | `boolean`               | `true`         |
+| `preview`  | `preview`   | Muestra al lado una pantalla de ejemplo (en claro u oscuro) que cambia con el tema. | `boolean`               | `false`        |
 | `target`   | `target`    | Dónde se aplica: `:root` (toda la página, por defecto) o un selector CSS.           | `string`                | `':root'`      |
 | `value`    | `value`     | Tema inicial: objeto `ThemeConfig` o JSON.                                          | `ThemeConfig \| string` | `{}`           |
 
@@ -104,31 +106,50 @@ Type: `Promise<void>`
 
 - [sami-color-picker](../../atoms/fields/color-picker)
 - [sami-range](../../atoms/fields/range)
-- [sami-button](../../atoms/button)
 - [sami-segmented](../../molecules/segmented)
-- [sami-code-snippet](../../molecules/code-snippet)
-- [sami-select](../../atoms/fields/select)
+- [sami-textarea](../../atoms/fields/textarea)
+- [sami-icon](../../atoms/icon)
 - [sami-text-field](../../atoms/fields/text-field)
+- [sami-select](../../atoms/fields/select)
+- [sami-switch](../../atoms/fields/switch)
+- [sami-checkbox](../../atoms/fields/checkbox)
+- [sami-progress](../../atoms/progress)
+- [sami-badge](../../atoms/badge)
+- [sami-alert](../../molecules/alert)
+- [sami-button](../../atoms/button)
+- [sami-code-snippet](../../molecules/code-snippet)
 
 ### Graph
 ```mermaid
 graph TD;
   sami-theme-editor --> sami-color-picker
   sami-theme-editor --> sami-range
-  sami-theme-editor --> sami-button
   sami-theme-editor --> sami-segmented
-  sami-theme-editor --> sami-code-snippet
-  sami-theme-editor --> sami-select
+  sami-theme-editor --> sami-textarea
+  sami-theme-editor --> sami-icon
   sami-theme-editor --> sami-text-field
+  sami-theme-editor --> sami-select
+  sami-theme-editor --> sami-switch
+  sami-theme-editor --> sami-checkbox
+  sami-theme-editor --> sami-progress
+  sami-theme-editor --> sami-badge
+  sami-theme-editor --> sami-alert
+  sami-theme-editor --> sami-button
+  sami-theme-editor --> sami-code-snippet
   sami-color-picker --> sami-icon
   sami-color-picker --> sami-button
   sami-button --> sami-icon
   sami-segmented --> sami-icon
+  sami-textarea --> sami-icon
+  sami-text-field --> sami-icon
+  sami-select --> sami-icon
+  sami-checkbox --> sami-icon
+  sami-badge --> sami-icon
+  sami-alert --> sami-icon
+  sami-alert --> sami-button
   sami-code-snippet --> sami-copy-button
   sami-code-snippet --> sami-icon
   sami-copy-button --> sami-button
-  sami-select --> sami-icon
-  sami-text-field --> sami-icon
   style sami-theme-editor fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

@@ -418,6 +418,15 @@ sami-whiteboard {
   cursor: grab;
 }
 
+/* Tramo central de una flecha en ángulo: se arrastra en un solo eje */
+.sami-wb__handle.is-seg {
+  cursor: ns-resize;
+
+  &.is-x {
+    cursor: ew-resize;
+  }
+}
+
 .sami-wb__hint {
   fill: var(--sami-accent-soft);
   fill-opacity: 0.35;

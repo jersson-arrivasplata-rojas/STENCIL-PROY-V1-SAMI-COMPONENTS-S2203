@@ -43,6 +43,7 @@ su nombre traducido.
  - [sami-kanban](../../organims/kanban)
  - [sami-list-group](../../molecules/list-group)
  - [sami-report-card](../../molecules/report-card)
+ - [sami-theme-editor](../../organims/theme-editor)
 
 ### Depends on
 
@@ -57,6 +58,7 @@ graph TD;
   sami-kanban --> sami-badge
   sami-list-group --> sami-badge
   sami-report-card --> sami-badge
+  sami-theme-editor --> sami-badge
   style sami-badge fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

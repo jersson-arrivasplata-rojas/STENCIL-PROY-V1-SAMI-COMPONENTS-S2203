@@ -53,6 +53,7 @@ Type: `Promise<void>`
  - [sami-event-form](../../../organims/event-form)
  - [sami-file-converter](../../../organims/file-converter)
  - [sami-loan-calculator](../../../organims/loan-calculator)
+ - [sami-theme-editor](../../../organims/theme-editor)
  - [sami-weekly-hours](../weekly-hours)
 
 ### Graph
@@ -62,6 +63,7 @@ graph TD;
   sami-event-form --> sami-switch
   sami-file-converter --> sami-switch
   sami-loan-calculator --> sami-switch
+  sami-theme-editor --> sami-switch
   sami-weekly-hours --> sami-switch
   style sami-switch fill:#f9f,stroke:#333,stroke-width:4px
 ```

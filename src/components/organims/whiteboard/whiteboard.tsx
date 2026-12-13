@@ -9,6 +9,7 @@ import {
   alignElements,
   anchorAt,
   bendThrough,
+  elbowBendThrough,
   exportSet,
   relAnchor,
   SIDE_ANCHORS,
@@ -68,6 +69,8 @@ export type WbType =
   | 'icon';
 export type WbHead = 'none' | 'arrow' | 'triangle' | 'dot' | 'bar';
 export type WbRoute = 'straight' | 'elbow' | 'curve';
+/** Lado de una figura: norte, este, sur u oeste. */
+export type WbSide = 'n' | 'e' | 's' | 'w';
 export type WbDash = 'solid' | 'dashed' | 'dotted';
 export type WbFont = 'sans' | 'hand' | 'mono';
 export type WbTextAlign = 'left' | 'center' | 'right';
@@ -110,7 +113,13 @@ export interface WbElement {
    */
   startAt?: [number, number];
   endAt?: [number, number];
-  /** Conectores: curvatura (desplazamiento del centro en px; se arrastra desde el centro). */
+  /**
+   * Conectores: lado de la figura por el que sale y por el que entra cada extremo
+   * enganchado (se calcula solo). En ángulo, la línea sale y entra en perpendicular a él.
+   */
+  startSide?: WbSide;
+  endSide?: WbSide;
+  /** Conectores: curvatura (desplazamiento del centro en px; se arrastra desde el centro). En ángulo, desplaza el tramo central. */
   bend?: number;
   route?: WbRoute;
   headStart?: WbHead;
@@ -874,8 +883,9 @@ export class Whiteboard {
       this.elements = this.elements.map(e => {
         if (e.id !== d.id) return e;
         const n = { ...e };
-        const bend = bendThrough(e, p);
-        // Cerca de la recta vuelve a ser recta
+        // En ángulo se mueve el tramo central; en las demás, la curva pasa por el puntero
+        const bend = e.route === 'elbow' ? elbowBendThrough(e, p) : bendThrough(e, p);
+        // Cerca de la posición de partida vuelve a ella
         if (Math.abs(bend) < 6 / this.view.z) delete n.bend;
         else n.bend = bend;
         return n;
@@ -1970,13 +1980,30 @@ export class Whiteboard {
     const single = sel.length === 1 ? sel[0] : undefined;
     if (single && isConnector(single)) {
       if (!single.locked) {
-        // Centro: arrastrar curva la flecha (no en recorridos en ángulo)
-        if (single.route !== 'elbow' && Math.hypot(single.w, single.h) * z > 40) {
-          const g = connectorGeometry(single);
+        // Centro: arrastrar curva la flecha; en ángulo, mueve el tramo central
+        const g = connectorGeometry(single);
+        const elbow = single.route === 'elbow';
+        if ((elbow ? !!g.elbowAxis : true) && Math.hypot(single.w, single.h) * z > 40) {
           out.push(
-            <circle data-ui="h" data-handle="bend" class="sami-wb__handle is-bend" cx={g.mid.x} cy={g.mid.y} r={r} stroke-width={1.5 / z}>
-              <title>{t('wbBend')}</title>
-            </circle>,
+            elbow ? (
+              <rect
+                data-ui="h"
+                data-handle="bend"
+                class={{ 'sami-wb__handle': true, 'is-bend': true, 'is-seg': true, 'is-x': g.elbowAxis === 'x' }}
+                x={g.mid.x - (g.elbowAxis === 'x' ? r * 0.8 : r * 1.8)}
+                y={g.mid.y - (g.elbowAxis === 'x' ? r * 1.8 : r * 0.8)}
+                width={g.elbowAxis === 'x' ? r * 1.6 : r * 3.6}
+                height={g.elbowAxis === 'x' ? r * 3.6 : r * 1.6}
+                rx={r * 0.8}
+                stroke-width={1.5 / z}
+              >
+                <title>{t('wbBendElbow')}</title>
+              </rect>
+            ) : (
+              <circle data-ui="h" data-handle="bend" class="sami-wb__handle is-bend" cx={g.mid.x} cy={g.mid.y} r={r} stroke-width={1.5 / z}>
+                <title>{t('wbBend')}</title>
+              </circle>
+            ),
           );
         }
         out.push(<circle data-ui="h" data-handle="start" class={{ 'sami-wb__handle': true, 'is-bound': !!single.start }} cx={single.x} cy={single.y} r={r * 1.2} stroke-width={1.5 / z} />);

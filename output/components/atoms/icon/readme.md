@@ -132,6 +132,7 @@ Icono de interfaz.
  - [sami-tabs](../../molecules/tabs-nav)
  - [sami-text-field](../fields/text-field)
  - [sami-textarea](../fields/textarea)
+ - [sami-theme-editor](../../organims/theme-editor)
  - [sami-ticket](../../molecules/ticket)
  - [sami-ticket-selector](../../organims/ticket-selector)
  - [sami-time-picker](../fields/time-picker)
@@ -245,6 +246,7 @@ graph TD;
   sami-tabs --> sami-icon
   sami-text-field --> sami-icon
   sami-textarea --> sami-icon
+  sami-theme-editor --> sami-icon
   sami-ticket --> sami-icon
   sami-ticket-selector --> sami-icon
   sami-time-picker --> sami-icon

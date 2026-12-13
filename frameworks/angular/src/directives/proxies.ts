@@ -4422,7 +4422,7 @@ export declare interface SamiTextarea extends Components.SamiTextarea {
 
 
 @ProxyCmp({
-  inputs: ['fileName', 'heading', 'live', 'persist', 'presets', 'target', 'value'],
+  inputs: ['fileName', 'heading', 'live', 'persist', 'presets', 'preview', 'target', 'value'],
   methods: ['getConfig', 'getCss', 'reset']
 })
 @Component({
@@ -4430,7 +4430,7 @@ export declare interface SamiTextarea extends Components.SamiTextarea {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['fileName', 'heading', 'live', 'persist', 'presets', 'target', 'value'],
+  inputs: ['fileName', 'heading', 'live', 'persist', 'presets', 'preview', 'target', 'value'],
 })
 export class SamiThemeEditor {
   protected el: HTMLElement;
@@ -4955,7 +4955,7 @@ export declare interface SamiWeeklyHours extends Components.SamiWeeklyHours {
 
 @ProxyCmp({
   inputs: ['filename', 'grid', 'height', 'label', 'minimap', 'readonly', 'snap', 'storageKey', 'value'],
-  methods: ['getElements', 'setElements', 'clear', 'zoomToFit', 'insertTemplate', 'exportSvg', 'exportPng']
+  methods: ['getElements', 'setElements', 'clear', 'zoomToFit', 'insertTemplate', 'exportSvg', 'exportPng', 'exportPdf', 'exportHtml']
 })
 @Component({
   selector: 'sami-whiteboard',

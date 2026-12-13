@@ -59,11 +59,11 @@ window.sami.registerIcons({
         const all = window.sami.iconNames();
         const q = st.q.trim().toLowerCase();
         const list = all.filter(n => !q || n.includes(q));
-        $in(root, '#ic-count').textContent = q ? `${list.length} de ${all.length} iconos` : `${all.length} iconos`;
+        $in(root, '#ic-count').textContent = (q ? tr('{n} de {t} iconos') : tr('{t} iconos')).replace('{n}', list.length).replace('{t}', all.length);
         $in(root, '#ic-empty').hidden = list.length > 0;
         $in(root, '#ic-grid').innerHTML = list
           .map(
-            n => `<li><button type="button" class="sami-panel sami-panel--interactive sami-vstack sami-items-center sami-justify-center sami-gap-2 sami-w-100 sami-px-2 sami-py-3 sami-text-ink sami-cursor-pointer" style="min-height: 104px; font: inherit" data-name="${esc(n)}" title="Copiar ${esc(n)}">
+            n => `<li><button type="button" class="sami-panel sami-panel--interactive sami-vstack sami-items-center sami-justify-center sami-gap-2 sami-w-100 sami-px-2 sami-py-3 sami-text-ink sami-cursor-pointer" style="min-height: 104px; font: inherit" data-name="${esc(n)}" title="${esc(tr('Copiar'))} ${esc(n)}">
             <sami-icon name="${esc(n)}" size="${st.size}" stroke-width="${st.stroke}"></sami-icon><span class="sami-truncate sami-mw-100 sami-text-muted sami-fs-xs">${esc(n)}</span></button></li>`,
           )
           .join('');
@@ -84,9 +84,9 @@ window.sami.registerIcons({
       const copy = async (text, msg) => {
         try {
           await navigator.clipboard.writeText(text);
-          ok(msg, text.length > 60 ? undefined : text);
+          ok(tr(msg), text.length > 60 ? undefined : text);
         } catch (e) {
-          info('No se pudo copiar', 'El navegador no dio permiso para usar el portapapeles.');
+          info(tr('No se pudo copiar'), tr('El navegador no dio permiso para usar el portapapeles.'));
         }
       };
       $in(root, '#ic-grid').addEventListener('click', ev => {
@@ -275,26 +275,26 @@ sami.registerLanguage('sql', code => [...]);`),
       ),
     init(root) {
       const s = window.sami;
-      $in(root, '#fn-t1').addEventListener('click', () => s.toast('Informe guardado'));
-      $in(root, '#fn-t2').addEventListener('click', () => s.toast.success('Pago recibido', { description: 'Factura F-0193 · 18.400 US$' }));
-      $in(root, '#fn-t3').addEventListener('click', () => s.toast.warning('Quedan 5 unidades', { description: 'Mochila urbana 22 L' }));
-      $in(root, '#fn-t4').addEventListener('click', () => s.toast.error('No se pudo exportar', { description: 'Vuelve a intentarlo en unos minutos.' }));
-      $in(root, '#fn-t5').addEventListener('click', () => s.toast('Producto archivado', { description: 'Lámpara de pie Arco', action: { label: 'Deshacer', onClick: () => s.toast.success('Producto restaurado') } }));
+      $in(root, '#fn-t1').addEventListener('click', () => s.toast(tr('Informe guardado')));
+      $in(root, '#fn-t2').addEventListener('click', () => s.toast.success(tr('Pago recibido'), { description: tr('Factura F-0193 · 18.400 US$') }));
+      $in(root, '#fn-t3').addEventListener('click', () => s.toast.warning(tr('Quedan 5 unidades'), { description: tr('Mochila urbana 22 L') }));
+      $in(root, '#fn-t4').addEventListener('click', () => s.toast.error(tr('No se pudo exportar'), { description: tr('Vuelve a intentarlo en unos minutos.') }));
+      $in(root, '#fn-t5').addEventListener('click', () => s.toast(tr('Producto archivado'), { description: tr('Lámpara de pie Arco'), action: { label: tr('Deshacer'), onClick: () => s.toast.success(tr('Producto restaurado')) } }));
       $in(root, '#fn-c1').addEventListener('click', async () => {
-        const yes = await s.confirm({ title: '¿Eliminar a Rumbo Logística?', message: 'Se borrarán sus 12 facturas y su historial. No se puede deshacer.', confirmLabel: 'Eliminar', tone: 'danger' });
-        $in(root, '#fn-c-out').textContent = `Devolvió ${yes}`;
+        const yes = await s.confirm({ title: tr('¿Eliminar a Rumbo Logística?'), message: tr('Se borrarán sus 12 facturas y su historial. No se puede deshacer.'), confirmLabel: tr('Eliminar'), tone: 'danger' });
+        $in(root, '#fn-c-out').textContent = `${tr('Devolvió')} ${yes}`;
       });
       $in(root, '#fn-c2').addEventListener('click', async () => {
-        await s.alert({ title: 'Mantenimiento programado', message: 'El domingo de 02:00 a 04:00 la exportación estará en pausa.', confirmLabel: 'Entendido' });
-        $in(root, '#fn-c-out').textContent = 'Aviso cerrado';
+        await s.alert({ title: tr('Mantenimiento programado'), message: tr('El domingo de 02:00 a 04:00 la exportación estará en pausa.'), confirmLabel: tr('Entendido') });
+        $in(root, '#fn-c-out').textContent = tr('Aviso cerrado');
       });
 
       const cur = $in(root, '#fn-cur');
       cur.options = [
-        { value: 'USD', label: 'Dólar (USD)' },
-        { value: 'PEN', label: 'Sol (PEN)' },
-        { value: 'EUR', label: 'Euro (EUR)' },
-        { value: 'MXN', label: 'Peso mexicano (MXN)' },
+        { value: 'USD', label: tr('Dólar (USD)') },
+        { value: 'PEN', label: tr('Sol (PEN)') },
+        { value: 'EUR', label: tr('Euro (EUR)') },
+        { value: 'MXN', label: tr('Peso mexicano (MXN)') },
       ];
       const nums = () => {
         const v = Number($in(root, '#fn-n').value);
@@ -319,7 +319,7 @@ sami.registerLanguage('sql', code => [...]);`),
         const n = Math.round(h / 24);
         $in(root, '#fn-t-out').innerHTML = [
           ['relativeTime', s.relativeTime(new Date(Date.now() - h * 3600 * 1000))],
-          ['plural', s.plural(n, 'día', 'días').replace(/^/, `${n} → `)],
+          ['plural', s.plural(n, tr('día'), tr('días')).replace(/^/, `${n} → `)],
           ['initials', `<sami-avatar name="${esc(name)}" size="24" decorative></sami-avatar> ${esc(s.initials(name))}`],
           ['formatDelta', `${esc(s.formatDelta(4.2))} · ${esc(s.formatDelta(-1.5, ' pp'))}`],
         ]
@@ -330,14 +330,14 @@ sami.registerLanguage('sql', code => [...]);`),
       $in(root, '#fn-name').addEventListener('samiInput', texts);
       texts();
 
-      const words = ['Muy débil', 'Muy débil', 'Débil', 'Aceptable', 'Fuerte'];
+      const words = ['Muy débil', 'Muy débil', 'Débil', 'Aceptable', 'Fuerte'].map(w => tr(w));
       const pw = () => {
         const v = $in(root, '#fn-pw').value || '';
         const score = s.passwordStrength(v);
         const bar = $in(root, '#fn-pw-bar');
         bar.value = v ? Math.max(1, score) : 0;
         bar.tone = score >= 4 ? 'success' : score >= 3 ? 'accent' : score >= 2 ? 'warning' : 'danger';
-        bar.valueText = v ? `${score} de 4 · ${words[score]}` : 'Sin contraseña';
+        bar.valueText = v ? `${tr('{n} de 4').replace('{n}', score)} · ${words[score]}` : tr('Sin contraseña');
       };
       $in(root, '#fn-pw').addEventListener('samiInput', pw);
       pw();
@@ -347,7 +347,7 @@ sami.registerLanguage('sql', code => [...]);`),
         const raw = $in(root, '#fn-time').value || '';
         const m = s.parseTime(raw);
         $in(root, '#fn-time-out').innerHTML =
-          m === null ? `<sami-badge tone="danger" dot>No es una hora</sami-badge>` : `<code>${m}</code> minutos → <strong>${pad(Math.floor(m / 60))}:${pad(m % 60)}</strong>`;
+          m === null ? `<sami-badge tone="danger" dot>${tr('No es una hora')}</sami-badge>` : `<code>${m}</code> ${tr('minutos')} → <strong>${pad(Math.floor(m / 60))}:${pad(m % 60)}</strong>`;
       };
       $in(root, '#fn-time').addEventListener('samiInput', tm);
       tm();
@@ -363,7 +363,8 @@ sami.registerLanguage('sql', code => [...]);`),
         const out = $in(root, '#fn-color-out');
         out.style.background = bg;
         out.style.color = ink;
-        out.innerHTML = `<strong>Texto de ejemplo</strong><span>Tinta ${esc(ink)} · contraste ${ratio.toFixed(1).replace('.', ',')} : 1 ${ratio >= 4.5 ? '✓ AA' : '✗ menos de 4,5'}</span>`;
+        const dec = s.formatValue(ratio, 'decimal', { maximumFractionDigits: 1 });
+        out.innerHTML = `<strong>${tr('Texto de ejemplo')}</strong><span>${tr('Tinta')} ${esc(ink)} · ${tr('contraste')} ${esc(dec)} : 1 ${ratio >= 4.5 ? '✓ AA' : tr('✗ menos de 4,5')}</span>`;
       };
       $in(root, '#fn-color').addEventListener('samiChange', color);
       color();

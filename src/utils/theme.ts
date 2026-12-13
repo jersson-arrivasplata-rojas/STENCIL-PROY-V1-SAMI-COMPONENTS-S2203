@@ -25,6 +25,11 @@ export interface ThemeConfig {
   brand?: string;
   /** Tono de fondos, textos y líneas: `cool` (SAMI, azulado), `neutral` (gris) o `warm` (cálido). */
   neutral?: ThemeNeutral;
+  /**
+   * Color del texto. Sin él, sale de `neutral`. Con él, se calculan el texto
+   * principal, el secundario y el apagado, en claro y en oscuro, con contraste comprobado.
+   */
+  ink?: string;
   /** Colores de estado (el tono sólido; texto y fondo suave se calculan). */
   success?: string;
   warning?: string;
@@ -97,6 +102,7 @@ export const THEME_FONTS: Record<string, string> = {
 export const THEME_DEFAULTS = {
   brand: '#0652dd',
   neutral: 'cool' as ThemeNeutral,
+  ink: '',
   success: '#12a150',
   warning: '#f2a600',
   danger: '#dc3c3d',
@@ -142,6 +148,9 @@ const NEUTRALS: Record<ThemeNeutral, { light: TokenMap; dark: TokenMap }> = {
     dark: { bg: '#110f0c', surface: '#1a1713', 'surface-2': '#221e19', 'surface-3': '#2c2721', ink: '#f0ebe4', 'ink-2': '#d0c8bd', muted: '#a89e91', subtle: '#6f665b', line: '#2e2923', 'line-strong': '#3d362e' },
   },
 };
+
+/** Color de texto de cada tono de fondos (el que se usa si no eliges uno). */
+export const THEME_INKS: Record<ThemeNeutral, string> = { cool: NEUTRALS.cool.light.ink, neutral: NEUTRALS.neutral.light.ink, warm: NEUTRALS.warm.light.ink };
 
 const STATUS_DEFAULTS: Record<string, { light: [string, string, string]; dark: [string, string, string] }> = {
   // [texto, fondo suave, sólido]
@@ -250,7 +259,7 @@ export function normalizeTheme(config: ThemeConfig = {}): ThemeConfig {
     const v = normalizeHex((config as any)[k]);
     if (v) (c as any)[k] = v;
   };
-  ['brand', 'success', 'warning', 'danger', 'info', 'critical', 'discovery', 'rail'].forEach(k => color(k as keyof ThemeConfig));
+  ['brand', 'ink', 'success', 'warning', 'danger', 'info', 'critical', 'discovery', 'rail'].forEach(k => color(k as keyof ThemeConfig));
   if (config.neutral && NEUTRALS[config.neutral]) c.neutral = config.neutral;
   // Acepta la pila completa o la clave de THEME_FONTS ('humanist', 'serif'…).
   const font = (v: string) => safeValue(THEME_FONTS[v] || v);
@@ -303,6 +312,32 @@ function statusTokens(name: string, base: string): { light: TokenMap; dark: Toke
   };
 }
 
+/**
+ * Textos a partir de un color: principal (7:1), secundario y apagado (4,5:1) y sutil (3:1)
+ * sobre los fondos del tono elegido. En oscuro se usa una versión clara del mismo color.
+ */
+export function inkTokens(ink: string, neutral: ThemeNeutral = 'cool'): { light: TokenMap; dark: TokenMap } {
+  const n = NEUTRALS[neutral] || NEUTRALS.cool;
+  const make = (base: string, mode: 'light' | 'dark') => {
+    const m = mode === 'light' ? n.light : n.dark;
+    const bgs = [m.bg, m.surface, m['surface-2']];
+    const toward = mode === 'light' ? 'dark' : 'light';
+    const main = ensureContrast(base, bgs, 7, toward);
+    return {
+      '--sami-ink': main,
+      '--sami-ink-2': ensureContrast(mixHex(main, m.surface, 0.22), bgs, 4.5, toward),
+      '--sami-muted': ensureContrast(mixHex(main, m.surface, 0.4), bgs, 4.5, toward),
+      '--sami-subtle': ensureContrast(mixHex(main, m.surface, 0.58), bgs, 3, toward),
+    };
+  };
+  // Un texto oscuro pasa a su versión clara en el modo oscuro (y al revés), sin perder el tono
+  const dark = readableInk(ink) === '#ffffff';
+  return {
+    light: make(dark ? ink : mixHex(ink, '#000000', 0.7), 'light'),
+    dark: make(dark ? mixHex(ink, '#ffffff', 0.82) : ink, 'dark'),
+  };
+}
+
 function railTokens(bg: string, mode: 'light' | 'dark'): TokenMap {
   const base = mode === 'dark' ? mixHex(bg, '#000000', 0.35) : bg;
   const lightInk = readableInk(base) === '#ffffff';
@@ -337,6 +372,12 @@ export function themeTokens(config: ThemeConfig = {}, opts: { full?: boolean } =
     const n = NEUTRALS[v.neutral];
     Object.keys(n.light).forEach(k => (light[`--sami-${k}`] = n.light[k]));
     Object.keys(n.dark).forEach(k => (dark[`--sami-${k}`] = n.dark[k]));
+  }
+  // Color de texto propio: después de los neutros, que pondrían el suyo
+  if (v.ink && (diff.ink || diff.neutral || opts.full)) {
+    const tk = inkTokens(v.ink, v.neutral);
+    Object.assign(light, tk.light);
+    Object.assign(dark, tk.dark);
   }
   if (has('brand')) {
     const tk = brandTokens(v.brand);

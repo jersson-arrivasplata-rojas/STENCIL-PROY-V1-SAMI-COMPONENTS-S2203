@@ -78,7 +78,7 @@ Todo el estilo sale de variables CSS `--sami-*` (`src/global/tokens.scss`): colo
 
 - **Claro / oscuro:** sigue `prefers-color-scheme`; se fuerza con `data-theme="light|dark"` en `<html>`. `<sami-theme-toggle>` lo alterna y lo recuerda en `localStorage`.
 - **Marca:** `applyBrand('#6d28d9')` calcula los ocho tokens del acento (claro y oscuro, con contraste comprobado); `brandCss()` te da el CSS. Con `{ selector: '.mi-promo' }` solo cambia ese bloque. Ver [Marca y tokens](docs/branding.md).
-- **Tema completo:** `<sami-theme-editor>` o `applyTheme({ brand, neutral, font, radius, density, … })` cambian tipografía, colores, bordes, sombras y densidad a la vez; `themeCss(tema)` exporta solo lo cambiado y `themeCss(tema, { full: true })` el tema entero. Ver [Tema completo](docs/branding.md#tema-completo-de-la-interfaz).
+- **Tema completo:** `<sami-theme-editor>` o `applyTheme({ brand, neutral, font, radius, density, … })` cambian tipografía, colores, bordes, sombras, densidad y animaciones a la vez (y cualquier token suelto); con `preview`, el editor enseña una pantalla de ejemplo en claro u oscuro; `themeCss(tema)` exporta solo lo cambiado y `themeCss(tema, { full: true })` el tema entero. Ver [Tema completo](docs/branding.md#tema-completo-de-la-interfaz).
 - **Desde un solo lugar:** bordes (`--sami-border-width`, `--sami-radius-*`), tipografía (`--sami-font`, `--sami-font-heading`, `--sami-text-*`) y los colores propios de algunos componentes (tarjeta de pago, código, pie de sitio, portada…) en `src/global/component-tokens.scss`. Ningún componente lleva colores fijos. Ver [Personalizar y extender](docs/customization.md).
 - **Estado reservado:** `success`, `warning`, `danger`, `info`, `critical`, `neutral` y `discovery` solo comunican estado. No los uses como colores de serie.
 - **Estados semánticos:** las props `tone` aceptan también `pending`, `processing`, `completed`, `failed`, `cancelled`, `confirmation`, `loading`, `disabled`, `online`, `offline`, `maintenance`, `degraded`, `new`, `updated`, `deprecated`, `experimental`, `secure`, `unauthorized`, `forbidden` y `expired`, con su icono y su nombre traducido. `registerStatus()` añade los tuyos. Ver [Estados y severidad](docs/status.md).
@@ -249,7 +249,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-modal` | Diálogo con título, descripción, slot `footer` y cierre con Esc. Tamaños `sm` a `2xl` y `fullscreen`; `fullscreen-below="md"` lo pone a pantalla completa en móvil. `tone="danger"` o `"warning"` añade icono (y `role="alertdialog"` en `danger`); `hide-close`, `persistent`. `samiRequestClose` (cancelable, con el motivo: `escape`, `backdrop`, `close-button`) permite pedir confirmación ante cambios sin guardar. Usa `<dialog>` nativo y, si el navegador no lo tiene, una alternativa con fondo, foco atrapado y Esc. |
 | `sami-toaster` | Notificaciones; se usa con la API `toast`. |
 | `sami-theme-toggle`, `sami-kbd`, `sami-icon` | Tema, atajos de teclado e iconos. |
-| `sami-theme-editor` | Editor del tema completo: colores, grises, estados, tipografía, interlineado, radios, bordes, sombras y densidad, con temas de partida. Aplica los cambios en vivo, los guarda (`persist`) y los exporta en CSS, JS o JSON, solo lo cambiado o el tema entero. |
+| `sami-theme-editor` | Editor del tema completo: colores, grises, estados, tipografía, interlineado, radios, bordes, sombras, densidad, velocidad de las animaciones y tokens sueltos («Avanzado»), con temas de partida. Con `preview`, vista previa en claro u oscuro que cambia con el tema. Aplica los cambios en vivo, los guarda (`persist`) y los exporta en CSS, JS o JSON, solo lo cambiado o el tema entero. |
 
 **Formularios**
 
@@ -367,7 +367,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-video-card` | Miniatura de video con duración, avance y «en vivo». |
 | `sami-event-card`, `sami-ticket` | Evento con fecha, lugar y estado; entrada con QR. |
 | `sami-seat-map`, `sami-ticket-selector` | Elegir asientos en un mapa o cantidades por tipo de entrada. |
-| `sami-whiteboard` | Pizarra: 10 figuras, conectores que siguen a las figuras, marcos, notas, imágenes, resaltador y láser; plantillas, guías, agrupar, bloquear, minimapa; exporta a PNG, SVG o JSON. Se escribe dentro de cualquier figura, nota o conector con doble clic, con un clic más sobre la figura elegida o tecleando directamente; la figura crece si el texto no cabe. Barra contextual sobre la selección (editar texto, estilo, alinear, agrupar, duplicar, bloquear, borrar) y panel de estilo a demanda que no tapa lo elegido. |
+| `sami-whiteboard` | Pizarra al estilo de Miro: barra de herramientas vertical, 10 figuras, iconos del catálogo, marcos, notas, imágenes, resaltador y láser; plantillas, guías, agrupar, bloquear, minimapa. Las flechas salen de cualquier lado de una figura (puntos de conexión al pasar el ratón) y se unen en cualquier punto de otra: el extremo queda fijo en ese punto o flotante si se suelta en el centro, y se curvan arrastrando su punto medio. Exporta todo, la selección o un marco a PNG, JPG, SVG, PDF, HTML o JSON. Se escribe dentro de cualquier figura, nota o conector con doble clic, con un clic más sobre la figura elegida o tecleando directamente; la figura crece si el texto no cabe. Barra contextual sobre la selección (editar texto, estilo, alinear, agrupar, duplicar, bloquear, borrar) y panel de estilo a demanda que no tapa lo elegido. |
 | `sami-file-converter` | Convierte PDF, imágenes, Word, Excel, CSV, JSON, Markdown, HTML y TXT en el navegador. También está la función `convertFile()`. |
 | `sami-fab`, `sami-cookie-consent` | Botón flotante con acciones y aviso de cookies. |
 
@@ -516,7 +516,7 @@ sami.formatValue(1284567.5, 'compact'); // "1,3 M"
 sami.relativeTime(pedido.fecha);        // "hace 2 días"
 ```
 
-La demo tiene una página para probar cada una (`#/funciones`).
+La galería tiene una sección para probar cada una («Funciones JavaScript», `demo/components.html#sami-docs-functions`).
 
 ### Utilidades del navegador
 
@@ -544,7 +544,7 @@ Referencia completa: [Utilidades del navegador](docs/utilities.md).
 
 ### Iconos
 
-`<sami-icon name="bar-chart">` incluye 265 iconos de trazo (derivados de Lucide, licencia ISC; ver [créditos](docs/credits.md)); el catálogo con buscador está en la demo (`#/iconos`) y `iconNames()` devuelve la lista. Para añadir más:
+`<sami-icon name="bar-chart">` incluye 273 iconos de trazo (derivados de Lucide, licencia ISC; ver [créditos](docs/credits.md)); el catálogo con buscador está en la galería (`demo/components.html#sami-docs-icons`) y `iconNames()` devuelve la lista. Para añadir más:
 
 ```js
 import { registerIcons } from '@jersson-arrivasplata-rojas/sami';
@@ -716,7 +716,7 @@ Se tomó como referencia el menú de una plantilla de administración comercial 
 - **Stencil 2.22:** es la última versión 2. Stencil 3 y 4 ya no generan la versión ES5, así que actualizar quitaría el soporte de navegadores antiguos de la tabla de arriba.
 - **Teselas del mapa:** `sami-map` usa por defecto los servidores de OpenStreetMap, pensados para uso moderado. Para producción con tráfico, apunta `tile-url` a un proveedor propio o de pago y respeta su atribución (`attribution`).
 - **Calendario:** desde esta versión `start-hour` y `end-hour` valen 0 y 24 por defecto (antes 7 y 21) y la vista abre en el horario laboral. Si dependías de la rejilla corta, pásalos de forma explícita.
-- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 178 suites, 610 pruebas.
+- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 178 suites, 620 pruebas.
 
 ## Creador
 

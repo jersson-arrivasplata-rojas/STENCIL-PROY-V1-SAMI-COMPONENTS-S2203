@@ -2,6 +2,31 @@
 
 ## Sin publicar
 
+### Pizarra estilo Miro
+- Barra de herramientas vertical a la izquierda, con menús para formas (y una sección de líneas y flechas), dibujo (bolígrafo, resaltador, láser y borrador), plantillas e iconos; deshacer y rehacer abajo, y exportar, importar y más opciones arriba.
+- Flechas libres:
+  - al pasar el ratón por una figura aparecen 4 puntos de conexión; se arrastra desde cualquiera, también con la herramienta de selección;
+  - el extremo se suelta en cualquier punto de otra figura y queda fijo ahí; soltado en el centro queda flotante y busca el lado más corto;
+  - un punto en la figura destino marca dónde se va a unir;
+  - las flechas se curvan arrastrando su punto medio.
+- Iconos del catálogo (273) como elementos de la pizarra, con buscador; se pueden unir con flechas.
+- Exportar todo, la selección o un marco (con lo que tiene dentro) a PNG, JPG, SVG, PDF, HTML o JSON; botón «Exportar» en la barra contextual de la selección y «Copiar como imagen».
+- Métodos `exportPdf(ids?)` y `exportHtml(ids?)`; `exportSvg` y `exportPng` aceptan los ids a exportar.
+- Corregido: al pasar a pantalla estrecha y volver, la pizarra dejaba de medirse (el panel de estilo tapaba la figura y la rueda podía dejar de hacer zoom).
+- `utils/whiteboard`: `relAnchor`, `anchorAt`, `bendThrough`, `exportSet` y `SIDE_ANCHORS`; el saneado valida `startAt`, `endAt`, `bend` e `icon`.
+
+### Tema completo: vista previa, animaciones y tokens
+- `sami-theme-editor` con `preview`: pantalla de ejemplo (barra lateral, campos, botones, estados, aviso y tarjeta) que se ve en claro u oscuro y cambia con el tema.
+- Velocidad de las animaciones (`motion`: `none`, `fast`, `default`, `slow`), que cambia `--sami-duration-1..3`.
+- «Avanzado»: cualquier token de SAMI, uno por línea, se aplica y se exporta con el resto.
+- Los grupos se reparten en columnas y la vista previa queda fija al desplazarse.
+
+### Galería: iconos, funciones y componentes que faltaban; demo reorganizada
+- Las páginas de referencia para desarrollo pasan de la demo a la galería: «Iconos» (catálogo con buscador), «Funciones JavaScript» y «Tema completo de la interfaz». Los enlaces antiguos (`#/iconos`, `#/funciones`, `#/tema`) llevan a la galería.
+- Tarjetas nuevas: encabezado de página, paleta de comandos y atajos de teclado, estados vacíos y tarjeta de informe.
+- La demo conserva las páginas que muestran la librería dentro de una aplicación (interfaz, formularios, tablas, gráficos, organizar página y alertas y recorridos).
+- Textos de las secciones nuevas en inglés y portugués.
+
 ### Estados y severidad
 - Tres tonos nuevos con sus tokens para claro y oscuro (texto, fondo suave y sólido, contraste comprobado):
   - `critical`, más grave que un error;

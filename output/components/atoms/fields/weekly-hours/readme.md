@@ -27,14 +27,14 @@ Horario semanal: abierto/cerrado por día y uno o varios tramos de horas
 | `maxRanges`          | `max-ranges`    | Tramos máximos por día.                                          | `number`                                                                                                                                                                                              | `3`             |
 | `name`               | `name`          | Nombre para formularios (envía el JSON).                         | `string`                                                                                                                                                                                              | `undefined`     |
 | `step`               | `step`          | Minutos entre opciones de hora.                                  | `number`                                                                                                                                                                                              | `30`            |
-| `value`              | `value`         | Horario: `{"mon":[["09:00","18:00"]],"sat":[]}` (JSON u objeto). | `string \| { mon?: [string, string][]; tue?: [string, string][]; wed?: [string, string][]; thu?: [string, string][]; fri?: [string, string][]; sat?: [string, string][]; sun?: [string, string][]; }` | `{}`            |
+| `value`              | `value`         | Horario: `{"mon":[["09:00","18:00"]],"sat":[]}` (JSON u objeto). | `string \| { sun?: [string, string][]; mon?: [string, string][]; tue?: [string, string][]; wed?: [string, string][]; thu?: [string, string][]; fri?: [string, string][]; sat?: [string, string][]; }` | `{}`            |
 
 
 ## Events
 
 | Event        | Description                                             | Type                                                                                                                                                                                                     |
 | ------------ | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `samiChange` | Al cambiar cualquier día; detalle: el horario completo. | `CustomEvent<{ mon?: [string, string][]; tue?: [string, string][]; wed?: [string, string][]; thu?: [string, string][]; fri?: [string, string][]; sat?: [string, string][]; sun?: [string, string][]; }>` |
+| `samiChange` | Al cambiar cualquier día; detalle: el horario completo. | `CustomEvent<{ sun?: [string, string][]; mon?: [string, string][]; tue?: [string, string][]; wed?: [string, string][]; thu?: [string, string][]; fri?: [string, string][]; sat?: [string, string][]; }>` |
 
 
 ## Dependencies

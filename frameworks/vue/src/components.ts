@@ -2157,6 +2157,7 @@ export const SamiThemeEditor = /*@__PURE__*/ defineContainer<JSX.SamiThemeEditor
   'live',
   'presets',
   'fileName',
+  'preview',
   'samiThemeChange'
 ]);
 

@@ -58,6 +58,7 @@ Type: `Promise<void>`
  - [sami-event-form](../../../organims/event-form)
  - [sami-file-converter](../../../organims/file-converter)
  - [sami-theme-editor](../../../organims/theme-editor)
+ - [sami-whiteboard](../../../organims/whiteboard)
 
 ### Depends on
 
@@ -70,6 +71,7 @@ graph TD;
   sami-event-form --> sami-select
   sami-file-converter --> sami-select
   sami-theme-editor --> sami-select
+  sami-whiteboard --> sami-select
   style sami-select fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
