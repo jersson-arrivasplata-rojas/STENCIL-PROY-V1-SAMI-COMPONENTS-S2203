@@ -67,6 +67,9 @@ export function actionsHtml() {
       </div>`;
 }
 
+/** Ancho inicial de la barra lateral de la documentación (sm 232 · md 272 · lg 312 · xl 352 px o un número). */
+export const SIDEBAR_WIDTH = 'lg';
+
 /** Carga de la página (sami-page-loader): se ve hasta que la página y su estructura están listas. */
 export const PAGE_LOADER = '<sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>';
 
@@ -80,8 +83,8 @@ export function stampVersion(html, version) {
 }
 
 /**
- * Aplica a una página la barra común: secciones (`current` marcada), el buscador a la derecha
- * (search-placement="end"), la carga de la página (PAGE_LOADER) y, en la guía, las acciones de
+ * Aplica a una página la barra común: secciones (`current` marcada), el ancho de la barra lateral
+ * (SIDEBAR_WIDTH), el buscador a la derecha (search-placement="end"), la carga de la página (PAGE_LOADER) y, en la guía, las acciones de
  * actionsHtml() y la versión del paquete (stampVersion). La usan los
  * generadores (gallery-snippets.js y docs-site.js) para que ninguna página la copie a mano.
  */
@@ -89,6 +92,8 @@ export function siteChrome(html, current = '', version = '') {
   return stampVersion(html, version)
     .replace(/<(nav|sami-nav-overflow) class="sami-docs-topnav"[\s\S]*?<\/\1>/, topnavHtml(current))
     .replace(/<sami-topbar slot="topbar"(?![^>]*search-placement)/, '<sami-topbar slot="topbar" search-placement="end"')
+    // Ancho inicial de la barra lateral (#sami-docs-sidebar): uno solo para todo el sitio
+    .replace(/(<sami-app-sidebar\b[^>]*id="sami-docs-sidebar"[^>]*?\swidth=")[^"]*"/, `$1${SIDEBAR_WIDTH}"`)
     .replace(/<div slot="actions" class="sami-docs-actions">[\s\S]*?<\/div>/, () => actionsHtml())
     // La carga de la página, primer hijo de <body> (una sola vez)
     .replace(/<sami-page-loader\b[^>]*><\/sami-page-loader>\s*/, '')

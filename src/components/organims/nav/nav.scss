@@ -123,6 +123,9 @@ sami-nav {
 .sami-nav__list,
 .sami-nav__sub {
   display: grid;
+  /* minmax(0, …): una etiqueta larga se corta con «…» en vez de ensanchar la fila
+     (con la pista `auto`, el contador y la flecha se salían por la derecha) */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1px;
   margin: 0;
   padding: 0;
@@ -236,6 +239,7 @@ sami-nav {
 /* Plegado animable sin medir alturas: grid 0fr -> 1fr */
 .sami-nav__collapse {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 0fr;
   visibility: hidden;
   transition:
