@@ -1,3 +1,5 @@
+<p><img src="https://raw.githubusercontent.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/master/src/demo/img/sami-mark-512.png" width="88" height="88" alt="SAMI" /></p>
+
 # SAMI Components
 
 Librería de Web Components (Stencil 4) para construir paneles de operación y analítica, tiendas, reservas, cursos, formularios y documentos. Trae:
@@ -73,6 +75,7 @@ npm run seo -- --site https://tu-dominio.com   # tras el build: sitemap.xml, rob
 npm run gallery:snippets                         # regenera los bloques «Cómo usarlo» de la galería
 npm run docs:site                                # regenera las páginas de componentes, el índice, ejemplos e iconos
 npm run skills:build                             # regenera las SAMI Skills (catálogo, API, tokens, adaptadores y ZIP)
+npm run brand                                    # regenera el isotipo: SVG, PNG de app, favicon.ico y tarjeta para redes
 ```
 
 ## Uso

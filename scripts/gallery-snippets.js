@@ -379,7 +379,9 @@ function staticPage(name, pages) {
   html = ensureHead(html, /name="renderer"/, /<meta http-equiv="X-UA-Compatible"[^>]*>/, '<meta name="renderer" content="webkit" />');
   html = ensureHead(html, /name="author"/, /<meta name="description"[^>]*>/, `<meta name="author" content="${AUTHOR}" />`);
   html = ensureHead(html, /rel="author"/, /<meta name="author"[^>]*>/, '<link rel="author" href="https://jerssonarrivasplata.com" />');
-  html = ensureHead(html, /rel="apple-touch-icon"/, /<link rel="icon"[^>]*>/, '<link rel="apple-touch-icon" href="img/sami-mark-180.png" />');
+  // Iconos (npm run brand): favicon.ico para navegadores sin favicon SVG, delante del SVG; el de iPhone después
+  html = ensureHead(html, /favicon\.ico/, /<link rel="alternate" hreflang="x-default"[^>]*>/, '<link rel="icon" href="../favicon.ico" sizes="32x32" />');
+  html = ensureHead(html, /rel="apple-touch-icon"/, /<link rel="icon" href="img\/sami-mark\.svg"[^>]*>/, '<link rel="apple-touch-icon" href="img/sami-mark-180.png" />');
   // Redes sociales y buscadores con IA: el título y la descripción de esta página
   html = html.replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${escAttr(desc)}$2`);
   html = ensureHead(html, /name="twitter:title"/, /<meta name="twitter:card"[^>]*>/, '<meta name="twitter:title" content="" />');

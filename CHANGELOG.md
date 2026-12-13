@@ -1,5 +1,13 @@
 # Cambios
 
+## Próxima versión (sin publicar)
+
+### Nuevo icono de SAMI
+- Una S de un solo trazo y un punto con su anillo sobre el bloque azul, en los colores del sistema (`--sami-accent`, `--sami-rail-accent`). Un solo icono para todo: sustituye al bloque de cuatro cuadrados en todas las páginas.
+- `npm run brand` (`scripts/brand-assets.js`) genera desde la geometría del icono todas las versiones en `src/demo/img`: el icono (`sami-mark.svg`), el símbolo solo en color, negativo y una tinta, los PNG de iPhone (180), Android/PWA (192, 512 y uno *maskable*) y la tarjeta para redes (1200 × 630), además de `src/favicon.ico` (16, 32 y 48 px).
+- Todos los navegadores y plataformas: favicon SVG con `favicon.ico` de respaldo en las 247 páginas, `apple-touch-icon`, manifiesto con iconos `any` y `maskable` por separado y `theme-color` con el acento de marca (`#0652dd`).
+- Diseño › Marca SAMI muestra las versiones del isotipo para descargar y la regla «Un solo icono». La guía incluye además «Cambiar el CSS de cualquier componente» (Personalizar y extender).
+
 ## 1.0.0 (2026-12-13)
 
 Primera versión estable. La 0.1.0 queda **deprecada**: no llegó a publicarse en npm (la última publicada es la 0.0.9) y sus cambios, incluido el cambio incompatible de `sami.css`, llegan con esta versión.

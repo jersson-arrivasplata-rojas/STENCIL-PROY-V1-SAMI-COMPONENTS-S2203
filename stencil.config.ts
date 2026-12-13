@@ -106,6 +106,8 @@ export const config: Config = {
         { src: 'dashboard.html', dest: 'dashboard.html' },
         // SEO y PWA en la raíz del sitio (sitemap.xml: `npm run seo -- --site https://…` tras el build)
         { src: 'robots.txt', dest: 'robots.txt' },
+        // Favicon clásico (16, 32 y 48 px) para navegadores sin favicon SVG: npm run brand
+        { src: 'favicon.ico', dest: 'favicon.ico' },
         { src: 'manifest.webmanifest', dest: 'manifest.webmanifest' },
         { src: 'llms.txt', dest: 'llms.txt' },
         // Guías (enlazadas desde llms.txt y el readme)

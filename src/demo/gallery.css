@@ -399,3 +399,13 @@ sami-app-shell .sami-gallery-cat { scroll-margin-top: 80px; }
 .mi-campo .sami-field__control { border-width: 0 0 2px; border-radius: 0; background: transparent; }
 .mi-etiqueta .sami-badge { border-radius: 0; font-family: var(--sami-font-mono); }
 #sami-docs-override .sami-panel { display: grid; gap: var(--sami-space-3); align-content: start; }
+
+/* Diseño › Marca SAMI: versiones del isotipo (npm run brand). Fondos fijos: cada versión va sobre el suyo */
+.sami-docs-marks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: var(--sami-space-3); margin: 0 0 var(--sami-space-5); }
+.sami-docs-mark { margin: 0; display: grid; gap: var(--sami-space-2); }
+.sami-docs-mark__box { display: grid; place-items: center; height: 128px; border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); background: #fff; }
+.sami-docs-mark__box--dark { background: var(--sami-rail-bg); border-color: transparent; }
+.sami-docs-mark__box--soft { background: var(--sami-surface-2); }
+.sami-docs-mark figcaption { display: grid; gap: 2px; font-size: var(--sami-text-sm); }
+.sami-docs-mark figcaption a { font-weight: 600; }
+.sami-docs-mark figcaption span { color: var(--sami-muted); font-size: var(--sami-text-xs); }

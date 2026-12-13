@@ -65,6 +65,7 @@
     "docs:site": "node scripts/docs-site.js",
     "seo": "node scripts/seo-files.js",
     "skills:build": "node scripts/sami-skills.js",
+    "brand": "node scripts/brand-assets.js",
     "skills:test": "node sami-skills/evals/run.js",
     "prepublishOnly": "npm run build && npm run skills:build"
   },
