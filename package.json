@@ -47,7 +47,8 @@
     "loader/",
     "docs/",
     "sami-skills/",
-    "!sami-skills/evals/"
+    "!sami-skills/evals/",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "stencil build --docs",
@@ -94,7 +95,8 @@
   },
   "license": "MIT",
   "publishConfig": {
-    "registry": "https://registry.npmjs.com"
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   },
   "repository": {
     "type": "git",
