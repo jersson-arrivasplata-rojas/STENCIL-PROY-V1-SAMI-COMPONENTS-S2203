@@ -1,0 +1,74 @@
+sami-world-clock {
+  display: block;
+}
+
+.sami-world-clock {
+  @include sami-widget;
+}
+
+.sami-world-clock__head {
+  @include sami-widget-head;
+}
+
+.sami-world-clock__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sami-world-clock__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sami-space-3);
+  padding: var(--sami-space-2) 0;
+
+  & + & {
+    border-top: var(--sami-border-width, 1px) solid var(--sami-line);
+  }
+}
+
+.sami-world-clock__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sami-warning-soft);
+  color: var(--sami-warning);
+
+  .is-night & {
+    background: var(--sami-surface-3);
+    color: var(--sami-ink-2);
+  }
+}
+
+.sami-world-clock__place {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sami-world-clock__city {
+  @include sami-truncate;
+  font-weight: 600;
+
+  .is-here & {
+    color: var(--sami-accent-text);
+  }
+}
+
+.sami-world-clock__meta {
+  @include sami-truncate;
+  font-size: var(--sami-text-xs);
+  color: var(--sami-muted);
+}
+
+.sami-world-clock__time {
+  font-size: var(--sami-text-xl);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

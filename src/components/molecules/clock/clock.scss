@@ -1,0 +1,189 @@
+sami-clock {
+  display: block;
+}
+
+.sami-clock {
+  @include sami-widget;
+  align-items: center;
+  text-align: center;
+
+  &.is-plain {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
+.sami-clock__head {
+  @include sami-widget-head;
+  align-self: stretch;
+  justify-content: center;
+}
+
+.sami-clock__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sami-space-1);
+}
+
+.sami-clock__time {
+  font-size: var(--sami-text-3xl);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  &.is-small {
+    font-size: var(--sami-text-lg);
+    font-weight: 600;
+    color: var(--sami-ink-2);
+  }
+}
+
+.sami-clock__date {
+  font-size: var(--sami-text-md);
+  color: var(--sami-ink-2);
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.sami-clock__time + .sami-clock__date {
+  font-size: var(--sami-text-sm);
+  color: var(--sami-muted);
+}
+
+.sami-clock__zone {
+  font-size: var(--sami-text-xs);
+  color: var(--sami-muted);
+}
+
+/* Esfera */
+.sami-clock__face {
+  width: 148px;
+  height: 148px;
+}
+
+.sami-clock__dial {
+  fill: var(--sami-surface-2);
+  stroke: var(--sami-line-strong);
+  stroke-width: 1.5;
+}
+
+.sami-clock__tick {
+  stroke: var(--sami-subtle);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+
+  &.is-hour {
+    stroke: var(--sami-ink-2);
+    stroke-width: 1.6;
+  }
+}
+
+.sami-clock__num {
+  fill: var(--sami-ink-2);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.sami-clock__hand {
+  stroke: var(--sami-ink);
+  stroke-linecap: round;
+
+  &.is-hour {
+    stroke-width: 3.6;
+  }
+  &.is-minute {
+    stroke-width: 2.4;
+  }
+  &.is-second {
+    stroke: var(--sami-accent);
+    stroke-width: 1.2;
+  }
+}
+
+.sami-clock__pin {
+  fill: var(--sami-accent);
+}
+
+/* Hoja de calendario */
+.sami-clock__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 140px;
+  overflow: hidden;
+  border: var(--sami-border-width, 1px) solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+}
+
+.sami-clock__tile-month {
+  align-self: stretch;
+  padding: var(--sami-space-1) var(--sami-space-3);
+  background: var(--sami-accent);
+  color: var(--sami-accent-ink);
+  font-size: var(--sami-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sami-clock__tile-day {
+  padding-top: var(--sami-space-2);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sami-clock__tile-weekday {
+  font-size: var(--sami-text-sm);
+  color: var(--sami-ink-2);
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.sami-clock__tile-meta {
+  padding: var(--sami-space-1) var(--sami-space-3) var(--sami-space-2);
+  font-size: var(--sami-text-xs);
+  color: var(--sami-muted);
+}
+
+/* Tamaños */
+.sami-clock--sm {
+  .sami-clock__time {
+    font-size: var(--sami-text-xl);
+  }
+  .sami-clock__face {
+    width: 104px;
+    height: 104px;
+  }
+}
+
+.sami-clock--lg {
+  .sami-clock__time {
+    font-size: 44px;
+  }
+  .sami-clock__face {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-clock__hand,
+  .sami-clock__tick {
+    stroke: CanvasText;
+  }
+  .sami-clock__pin {
+    fill: CanvasText;
+  }
+}

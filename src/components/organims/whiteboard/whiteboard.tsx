@@ -3,6 +3,8 @@ import { confirmDialog } from '../../../utils/dialogs';
 import { parseJson, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { imagesToPdf } from '../../../utils/convert';
+import { embedInPng, embedInSvg, fromDrawio, fromExcalidraw, looksLikeDrawio, looksLikeExcalidraw, readPngState, readSvgState, toDrawio, toMermaid } from '../../../utils/diagram-io';
+import { looksLikeMermaid, MermaidError, mermaidToElements } from '../../../utils/mermaid';
 import { getIcon, iconNames } from '../../../utils/icons';
 import { safeUrl } from '../../../utils/sanitize';
 import {
@@ -74,7 +76,7 @@ export type WbSide = 'n' | 'e' | 's' | 'w';
 export type WbDash = 'solid' | 'dashed' | 'dotted';
 export type WbFont = 'sans' | 'hand' | 'mono';
 export type WbTextAlign = 'left' | 'center' | 'right';
-export type WbExportFormat = 'png' | 'jpg' | 'svg' | 'pdf' | 'html' | 'json';
+export type WbExportFormat = 'png' | 'jpg' | 'svg' | 'pdf' | 'html' | 'json' | 'drawio' | 'mmd';
 
 export interface WbElement {
   id: string;
@@ -206,7 +208,15 @@ const EXPORT_FORMATS: Array<[WbExportFormat, string]> = [
   ['pdf', 'file-text'],
   ['html', 'globe'],
   ['json', 'file-json'],
+  ['drawio', 'workflow'],
+  ['mmd', 'spline'],
 ];
+/** Nombre de cada formato en el menú de exportar. */
+const FORMAT_LABELS: Partial<Record<WbExportFormat, string>> = { drawio: 'draw.io', mmd: 'Mermaid' };
+/** Archivos que acepta «Abrir o importar». */
+const IMPORT_ACCEPT = '.json,.sami,.drawio,.dio,.xml,.excalidraw,.mmd,.mermaid,.md,.txt,.svg,.png,image/*,application/json,text/plain';
+/** Ejemplo para el diálogo «Pegar código». */
+const MERMAID_SAMPLE = 'flowchart LR\n  A([Pedido recibido]) --> B{¿Pagado?}\n  B -->|Sí| C[Preparar envío]\n  B -->|No| D[Recordar el pago]\n  D -.-> B\n  C --> E((Entregado))';
 const OPPOSITE: Record<string, string> = { n: 's', s: 'n', e: 'w', w: 'e' };
 /** Vista inicial: el origen queda a la derecha de la barra de herramientas. */
 const HOME = { x: 72, y: 0, z: 1 };
@@ -328,6 +338,10 @@ export class Whiteboard {
   @State() iconQuery = '';
   @State() exportScope = 'all';
   @State() exportFormat: WbExportFormat = 'png';
+  /** Diálogo «Pegar código» (Mermaid, draw.io, Excalidraw o SAMI). */
+  @State() codeOpen = false;
+  @State() codeText = '';
+  @State() codeError = '';
 
   private id = uniqueId('sami-wb');
   private svg?: SVGSVGElement;
@@ -530,6 +544,131 @@ export class Whiteboard {
     return `<!DOCTYPE html>\n<html lang="${lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${esc(
       this.label || this.filename,
     )}</title>\n<style>html,body{margin:0;background:${bg}}main{display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}svg{max-width:100%;height:auto}</style>\n</head>\n<body>\n<main>${svg}</main>\n</body>\n</html>\n`;
+  }
+
+  /**
+   * Archivo de draw.io / diagrams.net (`.drawio`, XML sin comprimir) con la pizarra o
+   * solo `ids`: figuras, textos, notas, marcos, imágenes, iconos y flechas enganchadas.
+   */
+  @Method()
+  async exportDrawio(ids?: string[]): Promise<string> {
+    const els = ids && ids.length ? exportSet(this.elements, ids) : this.elements;
+    return toDrawio(els, {
+      resolve: k => this.resolveColor(color(k, STROKES)),
+      iconSvg: (n, c) => this.iconSvg(n, c),
+      name: this.label || this.filename,
+    });
+  }
+
+  /** Diagrama de flujo Mermaid con las figuras y las flechas que las unen. */
+  @Method()
+  async exportMermaid(ids?: string[]): Promise<string> {
+    return toMermaid(ids && ids.length ? exportSet(this.elements, ids) : this.elements);
+  }
+
+  /**
+   * Abre o importa un archivo. Una pizarra de SAMI (JSON, o un PNG o SVG exportado
+   * desde aquí) sustituye a la actual; draw.io, Excalidraw y Mermaid se añaden en el
+   * centro de la vista; otras imágenes se insertan. Devuelve cuántos elementos entraron.
+   */
+  @Method()
+  async importFile(file: File, at?: { x: number; y: number }): Promise<number> {
+    if (this.readonly) return 0;
+    try {
+      // Más de 20 MB no es una pizarra razonable: se rechaza antes de leerlo
+      if (file.size > 20 * 1024 * 1024) throw new Error('tamaño');
+      const name = (file.name || '').toLowerCase();
+      const isPng = file.type === 'image/png' || /\.png$/.test(name);
+      const isSvg = file.type === 'image/svg+xml' || /\.svg$/.test(name);
+      if (isPng) {
+        const state = readPngState(new Uint8Array(await file.arrayBuffer()));
+        if (state) return this.openState(state);
+      }
+      if (isSvg) {
+        const state = readSvgState(await file.text());
+        if (state) return this.openState(state);
+      }
+      if (isPng || isSvg || file.type.indexOf('image/') === 0) {
+        this.insertImage(file, at);
+        return 1;
+      }
+      return await this.importText(await file.text(), true);
+    } catch (e) {
+      this.importFailed(e);
+      return 0;
+    }
+  }
+
+  /**
+   * Importa texto: Mermaid (diagramas de flujo y de estados, también dentro de un
+   * bloque \`\`\`mermaid), XML de draw.io, JSON de Excalidraw o una pizarra de SAMI.
+   */
+  @Method()
+  async importText(text: string, rethrow = false): Promise<number> {
+    if (this.readonly) return 0;
+    try {
+      const src = String(text || '').trim();
+      if (looksLikeDrawio(src)) return this.addImported(await fromDrawio(src, () => this.newId()), 'draw.io');
+      if (src[0] === '{' || src[0] === '[') {
+        const data = JSON.parse(src);
+        if (looksLikeExcalidraw(data)) return this.addImported(fromExcalidraw(data, () => this.newId()), 'Excalidraw');
+        const raw = Array.isArray(data) ? data : data && data.elements;
+        if (Array.isArray(raw)) return this.openState(raw);
+        throw new Error('formato');
+      }
+      if (/^<svg[\s>]/i.test(src) || /^<\?xml/i.test(src)) {
+        const state = readSvgState(src);
+        if (state) return this.openState(state);
+      }
+      if (looksLikeMermaid(src)) return this.addImported(mermaidToElements(src, { newId: () => this.newId() }), 'Mermaid');
+      throw new Error('formato');
+    } catch (e) {
+      if (rethrow) throw e;
+      this.importFailed(e);
+      return 0;
+    }
+  }
+
+  /** Sustituye la pizarra por otra (se puede deshacer). */
+  private openState(raw: unknown[]): number {
+    const els = clean(raw);
+    if (raw.length && !els.length) throw new Error('formato');
+    this.commit(relink(els));
+    this.selected = [];
+    requestAnimationFrame(() => this.zoomToFit());
+    this.announce(t('wbImported', { n: els.length }));
+    return els.length;
+  }
+
+  /** Añade lo importado en el centro de la vista, elegido y encuadrado. */
+  private addImported(raw: WbElement[], format: string): number {
+    const els = clean(raw);
+    if (!els.length) throw new Error('vacío');
+    const b = unionBounds(els);
+    const c = this.svg ? this.viewCenter() : { x: 0, y: 0 };
+    const dx = Math.round(c.x - (b.x + b.w / 2));
+    const dy = Math.round(c.y - (b.y + b.h / 2));
+    const moved = els.map(e => moveEl(e, dx, dy)).map(e => {
+      if (!e.points) delete e.points;
+      return e;
+    });
+    this.commit(relink([...this.elements, ...moved]));
+    this.tool = 'select';
+    this.selected = moved.map(e => e.id);
+    requestAnimationFrame(() => this.zoomToFit(true, true));
+    this.announce(t('wbImportedFrom', { n: moved.length, format }));
+    return moved.length;
+  }
+
+  private importFailed(e: unknown) {
+    const msg = e instanceof MermaidError ? (e.code === 'unsupported' ? t('wbMermaidUnsupported', { kind: e.kind || '' }) : t('wbMermaidEmpty')) : t('wbImportError');
+    this.codeError = msg;
+    this.announce(msg);
+  }
+
+  /** SVG de un icono de SAMI con su color (para exportarlo a otros programas). */
+  private iconSvg(name: string, c: string): string {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${getIcon(name) || ''}</svg>`;
   }
 
   /** El SVG pasado a un lienzo: PNG o JPG (el JPG con fondo opaco). */
@@ -1300,6 +1439,11 @@ export class Whiteboard {
     } catch (e) {
       /* texto normal */
     }
+    // Código de un diagrama (Mermaid, draw.io o Excalidraw): se dibuja
+    if (looksLikeMermaid(text) || looksLikeDrawio(text) || /^\s*\{\s*"type"\s*:\s*"excalidraw/.test(text)) {
+      this.importText(text);
+      return;
+    }
     const c = this.viewCenter();
     const long = text.length > 60 || text.indexOf('\n') >= 0;
     const fs = 16;
@@ -1355,10 +1499,7 @@ export class Whiteboard {
     if (this.readonly) return;
     const files = Array.from(ev.dataTransfer?.files || []);
     const p = this.world(ev);
-    files.forEach((f, i) => {
-      if (f.type.indexOf('image/') === 0) this.insertImage(f, { x: p.x + i * 24, y: p.y + i * 24 });
-      else if (/json$/i.test(f.type) || /\.json$/i.test(f.name)) this.importJson(f);
-    });
+    files.forEach((f, i) => this.importFile(f, { x: p.x + i * 24, y: p.y + i * 24 }));
   };
 
   // --------------------------------------------------------------- teclado
@@ -1695,15 +1836,16 @@ export class Whiteboard {
 
   private async download(kind: WbExportFormat, ids?: string[]) {
     let blob: Blob;
-    if (kind === 'png') blob = await this.exportPng(2, ids);
+    const els = ids && ids.length ? exportSet(this.elements, ids) : this.elements;
+    // El PNG y el SVG llevan dentro la pizarra: al abrirlos aquí se siguen editando
+    if (kind === 'png') blob = new Blob([embedInPng(new Uint8Array(await (await this.exportPng(2, ids)).arrayBuffer()), els) as BlobPart], { type: 'image/png' });
     else if (kind === 'jpg') blob = (await this.raster(2, ids, 'image/jpeg')).blob;
-    else if (kind === 'svg') blob = new Blob([await this.exportSvg(ids)], { type: 'image/svg+xml' });
+    else if (kind === 'svg') blob = new Blob([embedInSvg(await this.exportSvg(ids), els)], { type: 'image/svg+xml' });
     else if (kind === 'pdf') blob = await this.exportPdf(ids);
     else if (kind === 'html') blob = new Blob([await this.exportHtml(ids)], { type: 'text/html;charset=utf-8' });
-    else {
-      const els = ids && ids.length ? exportSet(this.elements, ids) : this.elements;
-      blob = new Blob([JSON.stringify({ type: 'sami-whiteboard', version: 2, elements: els }, null, 2)], { type: 'application/json' });
-    }
+    else if (kind === 'drawio') blob = new Blob([await this.exportDrawio(ids)], { type: 'application/xml' });
+    else if (kind === 'mmd') blob = new Blob([await this.exportMermaid(ids)], { type: 'text/plain;charset=utf-8' });
+    else blob = new Blob([JSON.stringify({ type: 'sami-whiteboard', version: 2, elements: els }, null, 2)], { type: 'application/json' });
     const file = `${ids ? this.exportName() : this.filename}.${kind}`;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -1735,29 +1877,58 @@ export class Whiteboard {
     }
   }
 
-  private importJson(file: File) {
-    // Más de 20 MB no es una pizarra razonable: se rechaza antes de leerlo.
-    if (file.size > 20 * 1024 * 1024) {
-      this.announce(t('wbImportError'));
+  /** Abre el diálogo «Pegar código». */
+  private openCode() {
+    this.codeError = '';
+    this.codeOpen = true;
+  }
+
+  private async submitCode() {
+    const text = this.codeText.trim();
+    if (!text) {
+      this.codeError = t('wbMermaidEmpty');
       return;
     }
-    const r = new FileReader();
-    r.onload = () => {
-      try {
-        const data = JSON.parse(String(r.result));
-        const raw = Array.isArray(data) ? data : data && data.elements;
-        if (!Array.isArray(raw)) throw new Error('formato');
-        const els = clean(raw);
-        if (raw.length && !els.length) throw new Error('formato');
-        this.commit(relink(els));
-        this.selected = [];
-        requestAnimationFrame(() => this.zoomToFit());
-        this.announce(t('wbImported', { n: els.length }));
-      } catch (e) {
-        this.announce(t('wbImportError'));
-      }
-    };
-    r.readAsText(file);
+    this.codeError = '';
+    const n = await this.importText(text);
+    if (n) {
+      this.codeOpen = false;
+      this.codeText = '';
+    }
+  }
+
+  private renderCodeDialog() {
+    if (this.readonly) return null;
+    return (
+      <sami-modal
+        class="sami-wb__code"
+        heading={t('wbPasteCode')}
+        description={t('wbPasteCodeHint')}
+        size="lg"
+        open={this.codeOpen}
+        onSamiClose={() => (this.codeOpen = false)}
+        onKeyDown={(ev: KeyboardEvent) => ev.stopPropagation()}
+      >
+        <sami-textarea
+          class="sami-wb__code-text"
+          label={t('wbCode')}
+          rows={10}
+          value={this.codeText}
+          placeholder={MERMAID_SAMPLE}
+          error={this.codeError || undefined}
+          onSamiInput={(ev: CustomEvent<string>) => {
+            this.codeText = ev.detail || '';
+            if (this.codeError) this.codeError = '';
+          }}
+        ></sami-textarea>
+        <p class="sami-wb__code-formats">{t('wbCodeFormats')}</p>
+        <div slot="footer" class="sami-wb__code-actions">
+          <sami-button variant="ghost" size="sm" icon="sparkles" label={t('wbCodeSample')} onClick={() => (this.codeText = MERMAID_SAMPLE)}></sami-button>
+          <sami-button variant="secondary" size="sm" label={t('cancel')} onClick={() => (this.codeOpen = false)}></sami-button>
+          <sami-button variant="primary" size="sm" icon="shapes" label={t('wbCodeInsert')} onClick={() => this.submitCode()}></sami-button>
+        </div>
+      </sami-modal>
+    );
   }
 
   private async toggleFullscreen() {
@@ -2911,7 +3082,7 @@ export class Whiteboard {
                   {EXPORT_FORMATS.map(([f, icon]) => (
                     <button type="button" role="radio" class="sami-wb__fmt" aria-checked={this.exportFormat === f ? 'true' : 'false'} onClick={() => (this.exportFormat = f)}>
                       <sami-icon name={icon} size={16}></sami-icon>
-                      <span>{f.toUpperCase()}</span>
+                      <span>{FORMAT_LABELS[f] || f.toUpperCase()}</span>
                     </button>
                   ))}
                 </div>
@@ -2947,8 +3118,13 @@ export class Whiteboard {
                 <sami-icon name="more-horizontal" size={20}></sami-icon>
               </button>
               {this.readonly ? null : (
-                <sami-menu-item icon="upload" onSamiSelect={() => (this.el.querySelector('.sami-wb__file') as HTMLInputElement)?.click()}>
+                <sami-menu-item icon="upload" hint={t('wbImportHint')} onSamiSelect={() => (this.el.querySelector('.sami-wb__file') as HTMLInputElement)?.click()}>
                   {t('wbImport')}
+                </sami-menu-item>
+              )}
+              {this.readonly ? null : (
+                <sami-menu-item icon="square-code" onSamiSelect={() => this.openCode()}>
+                  {t('wbPasteCode')}
                 </sami-menu-item>
               )}
               <sami-menu-item type="checkbox" checked={this.grid} onSamiSelect={() => (this.grid = !this.grid)}>
@@ -2984,11 +3160,12 @@ export class Whiteboard {
             <input
               type="file"
               class="sami-wb__file"
-              accept="application/json,.json"
+              accept={IMPORT_ACCEPT}
               hidden
+              multiple
               onChange={(ev: any) => {
-                const f = ev.target.files && ev.target.files[0];
-                if (f) this.importJson(f);
+                const c = this.viewCenter();
+                Array.from((ev.target.files || []) as FileList).forEach((f, i) => this.importFile(f, { x: c.x + i * 24, y: c.y + i * 24 }));
                 ev.target.value = '';
               }}
             />
@@ -3127,6 +3304,7 @@ export class Whiteboard {
             {this.notice}
           </p>
           {this.renderShortcuts()}
+          {this.renderCodeDialog()}
         </div>
       </Host>
     );

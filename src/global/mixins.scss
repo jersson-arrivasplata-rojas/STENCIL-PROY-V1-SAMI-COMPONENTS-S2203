@@ -107,3 +107,31 @@ $sami-tones: (
     }
   }
 }
+
+/* Tarjeta de widget (reloj, cronómetro, progreso del tiempo…): misma superficie y cabecera */
+@mixin sami-widget {
+  @include sami-type;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-3);
+  padding: var(--sami-space-4);
+  border: var(--sami-border-width, 1px) solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-1);
+  color: var(--sami-ink);
+}
+
+@mixin sami-widget-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  margin: 0;
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+  color: var(--sami-ink-2);
+
+  sami-icon {
+    color: var(--sami-accent-text);
+  }
+}

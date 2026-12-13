@@ -1,0 +1,32 @@
+sami-time-progress {
+  display: block;
+}
+
+.sami-time-progress {
+  @include sami-widget;
+}
+
+.sami-time-progress__head {
+  @include sami-widget-head;
+}
+
+.sami-time-progress__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sami-time-progress__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sami-space-1);
+}
+
+.sami-time-progress__detail {
+  font-size: var(--sami-text-xs);
+  color: var(--sami-muted);
+  font-variant-numeric: tabular-nums;
+}

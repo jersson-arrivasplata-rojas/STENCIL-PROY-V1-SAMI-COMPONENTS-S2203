@@ -1,0 +1,140 @@
+sami-stopwatch {
+  display: block;
+}
+
+.sami-stopwatch {
+  @include sami-widget;
+  align-items: center;
+}
+
+.sami-stopwatch__head {
+  @include sami-widget-head;
+  align-self: stretch;
+}
+
+.sami-stopwatch__dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 72px;
+}
+
+.sami-stopwatch--timer .sami-stopwatch__dial {
+  width: 180px;
+  height: 180px;
+}
+
+.sami-stopwatch__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sami-stopwatch__track {
+  fill: none;
+  stroke: var(--sami-surface-3);
+  stroke-width: 8;
+}
+
+.sami-stopwatch__bar {
+  fill: none;
+  stroke: var(--sami-accent);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--sami-duration-2, 180ms) linear;
+
+  .is-done & {
+    stroke: var(--sami-success-solid);
+  }
+
+  @include sami-reduced-motion {
+    transition: none;
+  }
+}
+
+.sami-stopwatch__time {
+  position: relative;
+  font-size: var(--sami-text-3xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.sami-stopwatch__done {
+  position: absolute;
+  bottom: 44px;
+  font-size: var(--sami-text-xs);
+  font-weight: 600;
+  color: var(--sami-success);
+}
+
+.sami-stopwatch__presets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sami-space-1);
+}
+
+.sami-stopwatch__preset {
+  @include sami-press;
+  min-height: 30px;
+  padding: 0 var(--sami-space-3);
+  border: var(--sami-border-width, 1px) solid var(--sami-line-strong);
+  border-radius: 999px;
+  background: var(--sami-surface);
+  color: var(--sami-ink-2);
+  font: inherit;
+  font-size: var(--sami-text-sm);
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    border-color: var(--sami-accent);
+    background: var(--sami-accent-soft);
+    color: var(--sami-accent-text);
+    font-weight: 600;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    @include sami-focus-ring;
+  }
+}
+
+.sami-stopwatch__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sami-space-2);
+}
+
+.sami-stopwatch__laps {
+  align-self: stretch;
+  max-height: 180px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: var(--sami-space-3);
+    padding: var(--sami-space-1) 0;
+    border-top: var(--sami-border-width, 1px) solid var(--sami-line);
+    font-size: var(--sami-text-sm);
+  }
+}
+
+.sami-stopwatch__lap {
+  font-weight: 600;
+}
+
+.sami-stopwatch__lap-total {
+  color: var(--sami-muted);
+}

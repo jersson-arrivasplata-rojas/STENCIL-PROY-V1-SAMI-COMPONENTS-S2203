@@ -86,6 +86,7 @@ import { ShareNetwork } from "./utils/links";
 import { FooterColumn, FooterLink } from "./components/organims/site-footer/site-footer";
 import { SortableChange, SortableItem } from "./components/molecules/sortable/sortable";
 import { StepItem } from "./components/molecules/stepper/stepper";
+import { StopwatchLap } from "./components/molecules/stopwatch/stopwatch";
 import { TabItem } from "./components/molecules/tabs-nav/tabs-nav";
 import { ThemeConfig } from "./utils/theme";
 import { ThemeChangeDetail } from "./components/organims/theme-editor/theme-editor";
@@ -100,6 +101,7 @@ import { WeeklyHoursValue } from "./components/atoms/fields/weekly-hours/weekly-
 import { WbElement } from "./components/organims/whiteboard/whiteboard";
 import { WbTemplate } from "./utils/whiteboard";
 import { WizardStepChange, WizardSubmit } from "./components/organims/wizard/wizard";
+import { WorldClockZone } from "./components/molecules/world-clock/world-clock";
 export namespace Components {
     /**
      * Agrupa varias <sami-accordion-item>. Sin `multiple`, abrir una sección
@@ -1516,6 +1518,60 @@ export namespace Components {
           * Valores (array o JSON).
          */
         "value": string | string[];
+    }
+    /**
+     * Reloj con la hora del sistema, la fecha actual o las dos: digital, analógico o en
+     * hoja de calendario (`tile`, para la fecha). Sigue el idioma de la página (formato
+     * de 12 o 24 horas incluido) y, con `timezone`, la hora de otra ciudad.
+     * Un solo temporizador para todos los relojes de la página, alineado al segundo y en
+     * pausa con la pestaña oculta. Los lectores de pantalla leen la hora al llegar al
+     * reloj, sin anuncios cada segundo.
+     */
+    interface SamiClock {
+        /**
+          * Hora fija (ISO o milisegundos), para capturas y pruebas. Sin ella, la hora actual.
+         */
+        "at"?: string | number;
+        /**
+          * Formato de la fecha.
+         */
+        "dateStyle": 'full' | 'long' | 'medium' | 'short';
+        /**
+          * Reloj de 12 horas (`true`) o de 24 (`false`). Sin valor, el del idioma.
+         */
+        "hour12"?: boolean;
+        /**
+          * Título («Hora del sistema»). Con `timezone` y sin título, el nombre de la ciudad.
+         */
+        "label"?: string;
+        /**
+          * Sin la tarjeta: solo el reloj, para ponerlo dentro de otra cosa.
+         */
+        "plain": boolean;
+        /**
+          * Muestra los segundos.
+         */
+        "seconds": boolean;
+        /**
+          * Qué enseña: la hora, la fecha o las dos.
+         */
+        "show": 'time' | 'date' | 'datetime';
+        /**
+          * Muestra la zona horaria («GMT−5»).
+         */
+        "showZone": boolean;
+        /**
+          * Tamaño.
+         */
+        "size": 'sm' | 'md' | 'lg';
+        /**
+          * Zona horaria IANA («Europe/Madrid»). Sin ella, la del sistema.
+         */
+        "timezone"?: string;
+        /**
+          * Aspecto: números, esfera con agujas o hoja de calendario (para la fecha).
+         */
+        "variant": 'digital' | 'analog' | 'tile';
     }
     /**
      * Botón de cerrar (×) para paneles, avisos o chips propios. Solo icono, con
@@ -6620,6 +6676,55 @@ export namespace Components {
         "steps": string | StepItem[];
     }
     /**
+     * Cronómetro (cuenta hacia arriba, con vueltas) o temporizador (cuenta atrás desde
+     * `duration`, con tiempos rápidos). Sigue contando bien aunque la pestaña quede en
+     * segundo plano: mide con la hora del sistema, no sumando intervalos.
+     * Anuncia a los lectores de pantalla cuando empieza, se pausa, marca una vuelta o
+     * termina (no cada segundo).
+     */
+    interface SamiStopwatch {
+        /**
+          * Temporizador: duración en segundos.
+         */
+        "duration": number;
+        /**
+          * Título.
+         */
+        "label"?: string;
+        /**
+          * Cronómetro: marca una vuelta.
+         */
+        "lap": () => Promise<void>;
+        /**
+          * Cronómetro: permite marcar vueltas.
+         */
+        "laps": boolean;
+        /**
+          * Cronómetro o temporizador.
+         */
+        "mode": 'stopwatch' | 'timer';
+        /**
+          * Pausa.
+         */
+        "pause": () => Promise<void>;
+        /**
+          * Temporizador: tiempos rápidos, en segundos y separados por coma. Vacío para ocultarlos.
+         */
+        "presets": string;
+        /**
+          * Vuelve a cero (y borra las vueltas).
+         */
+        "reset": () => Promise<void>;
+        /**
+          * Empieza o sigue.
+         */
+        "start": () => Promise<void>;
+        /**
+          * Muestra las décimas de segundo.
+         */
+        "tenths": boolean;
+    }
+    /**
      * Tarjeta de restaurante o tienda para apps de pedidos: portada, logo,
      * nombre, tipo de cocina, valoración, tiempo de entrega, costo de envío
      * (o «Envío gratis»), pedido mínimo, distancia y promoción. `status`
@@ -7269,6 +7374,28 @@ export namespace Components {
           * Valor "HH:MM" (24 h).
          */
         "value": string;
+    }
+    /**
+     * Cuánto ha pasado del día, la semana, el mes, el trimestre y el año, con lo que
+     * queda: «Día 346 de 365 · semana 50». Se actualiza cada minuto.
+     */
+    interface SamiTimeProgress {
+        /**
+          * Fecha fija (ISO o milisegundos), para capturas y pruebas.
+         */
+        "at"?: string | number;
+        /**
+          * Decimales del porcentaje.
+         */
+        "decimals": number;
+        /**
+          * Título.
+         */
+        "label"?: string;
+        /**
+          * Periodos, separados por coma: `day`, `week`, `month`, `quarter`, `year`.
+         */
+        "periods": string;
     }
     /**
      * Elección de día y hora entre huecos libres (citas, reservas, demos, recogidas).
@@ -7936,9 +8063,17 @@ export namespace Components {
          */
         "clear": () => Promise<void>;
         /**
+          * Archivo de draw.io / diagrams.net (`.drawio`, XML sin comprimir) con la pizarra o solo `ids`: figuras, textos, notas, marcos, imágenes, iconos y flechas enganchadas.
+         */
+        "exportDrawio": (ids?: string[]) => Promise<string>;
+        /**
           * Página HTML autónoma con el dibujo (SVG en línea): se abre en cualquier navegador.
          */
         "exportHtml": (ids?: string[]) => Promise<string>;
+        /**
+          * Diagrama de flujo Mermaid con las figuras y las flechas que las unen.
+         */
+        "exportMermaid": (ids?: string[]) => Promise<string>;
         /**
           * Dibujo en PDF (A4, en vertical u horizontal según su forma), listo para imprimir.
          */
@@ -7967,6 +8102,14 @@ export namespace Components {
           * Alto del área de dibujo.
          */
         "height": string;
+        /**
+          * Abre o importa un archivo. Una pizarra de SAMI (JSON, o un PNG o SVG exportado desde aquí) sustituye a la actual; draw.io, Excalidraw y Mermaid se añaden en el centro de la vista; otras imágenes se insertan. Devuelve cuántos elementos entraron.
+         */
+        "importFile": (file: File, at?: { x: number; y: number; }) => Promise<number>;
+        /**
+          * Importa texto: Mermaid (diagramas de flujo y de estados, también dentro de un bloque \`\`\`mermaid), XML de draw.io, JSON de Excalidraw o una pizarra de SAMI.
+         */
+        "importText": (text: string, rethrow?: boolean) => Promise<number>;
         /**
           * Inserta una plantilla en el centro de la vista.
          */
@@ -8061,6 +8204,37 @@ export namespace Components {
           * Valida el paso indicado (por defecto el actual). Enfoca el primer campo inválido.
          */
         "validateStep": (index?: number) => Promise<boolean>;
+    }
+    /**
+     * La hora en varias ciudades a la vez: hora, si es de día o de noche, si allí ya es
+     * mañana (o aún ayer) y la diferencia con la hora local. Útil para equipos repartidos,
+     * soporte en varios países o viajes.
+     */
+    interface SamiWorldClock {
+        /**
+          * Hora fija (ISO o milisegundos), para capturas y pruebas.
+         */
+        "at"?: string | number;
+        /**
+          * Reloj de 12 horas (`true`) o de 24 (`false`). Sin valor, el del idioma.
+         */
+        "hour12"?: boolean;
+        /**
+          * Título.
+         */
+        "label"?: string;
+        /**
+          * Muestra los segundos.
+         */
+        "seconds": boolean;
+        /**
+          * Incluye primero la zona del sistema («Aquí»).
+         */
+        "showLocal": boolean;
+        /**
+          * Zonas: «America/Lima|Lima, Europe/Madrid|Madrid» (zona y nombre opcional) o JSON (`["Asia/Tokyo"]`, `[{ "zone": "Asia/Tokyo", "label": "Oficina de Tokio" }]`).
+         */
+        "zones": string | Array<string | WorldClockZone>;
     }
 }
 export interface SamiAccordionItemCustomEvent<T> extends CustomEvent<T> {
@@ -8410,6 +8584,10 @@ export interface SamiSortableCustomEvent<T> extends CustomEvent<T> {
 export interface SamiStepperCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiStepperElement;
+}
+export interface SamiStopwatchCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiStopwatchElement;
 }
 export interface SamiStoreCardCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -8883,6 +9061,20 @@ declare global {
     var HTMLSamiChipsInputElement: {
         prototype: HTMLSamiChipsInputElement;
         new (): HTMLSamiChipsInputElement;
+    };
+    /**
+     * Reloj con la hora del sistema, la fecha actual o las dos: digital, analógico o en
+     * hoja de calendario (`tile`, para la fecha). Sigue el idioma de la página (formato
+     * de 12 o 24 horas incluido) y, con `timezone`, la hora de otra ciudad.
+     * Un solo temporizador para todos los relojes de la página, alineado al segundo y en
+     * pausa con la pestaña oculta. Los lectores de pantalla leen la hora al llegar al
+     * reloj, sin anuncios cada segundo.
+     */
+    interface HTMLSamiClockElement extends Components.SamiClock, HTMLStencilElement {
+    }
+    var HTMLSamiClockElement: {
+        prototype: HTMLSamiClockElement;
+        new (): HTMLSamiClockElement;
     };
     /**
      * Botón de cerrar (×) para paneles, avisos o chips propios. Solo icono, con
@@ -10202,6 +10394,19 @@ declare global {
         new (): HTMLSamiStepperElement;
     };
     /**
+     * Cronómetro (cuenta hacia arriba, con vueltas) o temporizador (cuenta atrás desde
+     * `duration`, con tiempos rápidos). Sigue contando bien aunque la pestaña quede en
+     * segundo plano: mide con la hora del sistema, no sumando intervalos.
+     * Anuncia a los lectores de pantalla cuando empieza, se pausa, marca una vuelta o
+     * termina (no cada segundo).
+     */
+    interface HTMLSamiStopwatchElement extends Components.SamiStopwatch, HTMLStencilElement {
+    }
+    var HTMLSamiStopwatchElement: {
+        prototype: HTMLSamiStopwatchElement;
+        new (): HTMLSamiStopwatchElement;
+    };
+    /**
      * Tarjeta de restaurante o tienda para apps de pedidos: portada, logo,
      * nombre, tipo de cocina, valoración, tiempo de entrega, costo de envío
      * (o «Envío gratis»), pedido mínimo, distancia y promoción. `status`
@@ -10335,6 +10540,16 @@ declare global {
     var HTMLSamiTimePickerElement: {
         prototype: HTMLSamiTimePickerElement;
         new (): HTMLSamiTimePickerElement;
+    };
+    /**
+     * Cuánto ha pasado del día, la semana, el mes, el trimestre y el año, con lo que
+     * queda: «Día 346 de 365 · semana 50». Se actualiza cada minuto.
+     */
+    interface HTMLSamiTimeProgressElement extends Components.SamiTimeProgress, HTMLStencilElement {
+    }
+    var HTMLSamiTimeProgressElement: {
+        prototype: HTMLSamiTimeProgressElement;
+        new (): HTMLSamiTimeProgressElement;
     };
     /**
      * Elección de día y hora entre huecos libres (citas, reservas, demos, recogidas).
@@ -10560,6 +10775,17 @@ declare global {
         prototype: HTMLSamiWizardElement;
         new (): HTMLSamiWizardElement;
     };
+    /**
+     * La hora en varias ciudades a la vez: hora, si es de día o de noche, si allí ya es
+     * mañana (o aún ayer) y la diferencia con la hora local. Útil para equipos repartidos,
+     * soporte en varios países o viajes.
+     */
+    interface HTMLSamiWorldClockElement extends Components.SamiWorldClock, HTMLStencilElement {
+    }
+    var HTMLSamiWorldClockElement: {
+        prototype: HTMLSamiWorldClockElement;
+        new (): HTMLSamiWorldClockElement;
+    };
     interface HTMLElementTagNameMap {
         "sami-accordion": HTMLSamiAccordionElement;
         "sami-accordion-item": HTMLSamiAccordionItemElement;
@@ -10593,6 +10819,7 @@ declare global {
         "sami-checkbox": HTMLSamiCheckboxElement;
         "sami-chip-group": HTMLSamiChipGroupElement;
         "sami-chips-input": HTMLSamiChipsInputElement;
+        "sami-clock": HTMLSamiClockElement;
         "sami-close-button": HTMLSamiCloseButtonElement;
         "sami-code-snippet": HTMLSamiCodeSnippetElement;
         "sami-collapse": HTMLSamiCollapseElement;
@@ -10708,6 +10935,7 @@ declare global {
         "sami-spinner": HTMLSamiSpinnerElement;
         "sami-stat": HTMLSamiStatElement;
         "sami-stepper": HTMLSamiStepperElement;
+        "sami-stopwatch": HTMLSamiStopwatchElement;
         "sami-store-card": HTMLSamiStoreCardElement;
         "sami-subscriber": HTMLSamiSubscriberElement;
         "sami-switch": HTMLSamiSwitchElement;
@@ -10721,6 +10949,7 @@ declare global {
         "sami-ticket": HTMLSamiTicketElement;
         "sami-ticket-selector": HTMLSamiTicketSelectorElement;
         "sami-time-picker": HTMLSamiTimePickerElement;
+        "sami-time-progress": HTMLSamiTimeProgressElement;
         "sami-time-slots": HTMLSamiTimeSlotsElement;
         "sami-timeline": HTMLSamiTimelineElement;
         "sami-toaster": HTMLSamiToasterElement;
@@ -10736,6 +10965,7 @@ declare global {
         "sami-weekly-hours": HTMLSamiWeeklyHoursElement;
         "sami-whiteboard": HTMLSamiWhiteboardElement;
         "sami-wizard": HTMLSamiWizardElement;
+        "sami-world-clock": HTMLSamiWorldClockElement;
     }
 }
 declare namespace LocalJSX {
@@ -12210,6 +12440,60 @@ declare namespace LocalJSX {
           * Valores (array o JSON).
          */
         "value"?: string | string[];
+    }
+    /**
+     * Reloj con la hora del sistema, la fecha actual o las dos: digital, analógico o en
+     * hoja de calendario (`tile`, para la fecha). Sigue el idioma de la página (formato
+     * de 12 o 24 horas incluido) y, con `timezone`, la hora de otra ciudad.
+     * Un solo temporizador para todos los relojes de la página, alineado al segundo y en
+     * pausa con la pestaña oculta. Los lectores de pantalla leen la hora al llegar al
+     * reloj, sin anuncios cada segundo.
+     */
+    interface SamiClock {
+        /**
+          * Hora fija (ISO o milisegundos), para capturas y pruebas. Sin ella, la hora actual.
+         */
+        "at"?: string | number;
+        /**
+          * Formato de la fecha.
+         */
+        "dateStyle"?: 'full' | 'long' | 'medium' | 'short';
+        /**
+          * Reloj de 12 horas (`true`) o de 24 (`false`). Sin valor, el del idioma.
+         */
+        "hour12"?: boolean;
+        /**
+          * Título («Hora del sistema»). Con `timezone` y sin título, el nombre de la ciudad.
+         */
+        "label"?: string;
+        /**
+          * Sin la tarjeta: solo el reloj, para ponerlo dentro de otra cosa.
+         */
+        "plain"?: boolean;
+        /**
+          * Muestra los segundos.
+         */
+        "seconds"?: boolean;
+        /**
+          * Qué enseña: la hora, la fecha o las dos.
+         */
+        "show"?: 'time' | 'date' | 'datetime';
+        /**
+          * Muestra la zona horaria («GMT−5»).
+         */
+        "showZone"?: boolean;
+        /**
+          * Tamaño.
+         */
+        "size"?: 'sm' | 'md' | 'lg';
+        /**
+          * Zona horaria IANA («Europe/Madrid»). Sin ella, la del sistema.
+         */
+        "timezone"?: string;
+        /**
+          * Aspecto: números, esfera con agujas o hoja de calendario (para la fecha).
+         */
+        "variant"?: 'digital' | 'analog' | 'tile';
     }
     /**
      * Botón de cerrar (×) para paneles, avisos o chips propios. Solo icono, con
@@ -17476,6 +17760,59 @@ declare namespace LocalJSX {
         "steps"?: string | StepItem[];
     }
     /**
+     * Cronómetro (cuenta hacia arriba, con vueltas) o temporizador (cuenta atrás desde
+     * `duration`, con tiempos rápidos). Sigue contando bien aunque la pestaña quede en
+     * segundo plano: mide con la hora del sistema, no sumando intervalos.
+     * Anuncia a los lectores de pantalla cuando empieza, se pausa, marca una vuelta o
+     * termina (no cada segundo).
+     */
+    interface SamiStopwatch {
+        /**
+          * Temporizador: duración en segundos.
+         */
+        "duration"?: number;
+        /**
+          * Título.
+         */
+        "label"?: string;
+        /**
+          * Cronómetro: permite marcar vueltas.
+         */
+        "laps"?: boolean;
+        /**
+          * Cronómetro o temporizador.
+         */
+        "mode"?: 'stopwatch' | 'timer';
+        /**
+          * Temporizador: al llegar a cero.
+         */
+        "onSamiEnd"?: (event: SamiStopwatchCustomEvent<void>) => void;
+        /**
+          * Al marcar una vuelta.
+         */
+        "onSamiLap"?: (event: SamiStopwatchCustomEvent<StopwatchLap>) => void;
+        /**
+          * Al pausar.
+         */
+        "onSamiPause"?: (event: SamiStopwatchCustomEvent<{ elapsed: number }>) => void;
+        /**
+          * Al volver a cero.
+         */
+        "onSamiReset"?: (event: SamiStopwatchCustomEvent<void>) => void;
+        /**
+          * Al empezar o seguir.
+         */
+        "onSamiStart"?: (event: SamiStopwatchCustomEvent<{ elapsed: number }>) => void;
+        /**
+          * Temporizador: tiempos rápidos, en segundos y separados por coma. Vacío para ocultarlos.
+         */
+        "presets"?: string;
+        /**
+          * Muestra las décimas de segundo.
+         */
+        "tenths"?: boolean;
+    }
+    /**
      * Tarjeta de restaurante o tienda para apps de pedidos: portada, logo,
      * nombre, tipo de cocina, valoración, tiempo de entrega, costo de envío
      * (o «Envío gratis»), pedido mínimo, distancia y promoción. `status`
@@ -18133,6 +18470,28 @@ declare namespace LocalJSX {
           * Valor "HH:MM" (24 h).
          */
         "value"?: string;
+    }
+    /**
+     * Cuánto ha pasado del día, la semana, el mes, el trimestre y el año, con lo que
+     * queda: «Día 346 de 365 · semana 50». Se actualiza cada minuto.
+     */
+    interface SamiTimeProgress {
+        /**
+          * Fecha fija (ISO o milisegundos), para capturas y pruebas.
+         */
+        "at"?: string | number;
+        /**
+          * Decimales del porcentaje.
+         */
+        "decimals"?: number;
+        /**
+          * Título.
+         */
+        "label"?: string;
+        /**
+          * Periodos, separados por coma: `day`, `week`, `month`, `quarter`, `year`.
+         */
+        "periods"?: string;
     }
     /**
      * Elección de día y hora entre huecos libres (citas, reservas, demos, recogidas).
@@ -18911,6 +19270,37 @@ declare namespace LocalJSX {
          */
         "submitLabel"?: string;
     }
+    /**
+     * La hora en varias ciudades a la vez: hora, si es de día o de noche, si allí ya es
+     * mañana (o aún ayer) y la diferencia con la hora local. Útil para equipos repartidos,
+     * soporte en varios países o viajes.
+     */
+    interface SamiWorldClock {
+        /**
+          * Hora fija (ISO o milisegundos), para capturas y pruebas.
+         */
+        "at"?: string | number;
+        /**
+          * Reloj de 12 horas (`true`) o de 24 (`false`). Sin valor, el del idioma.
+         */
+        "hour12"?: boolean;
+        /**
+          * Título.
+         */
+        "label"?: string;
+        /**
+          * Muestra los segundos.
+         */
+        "seconds"?: boolean;
+        /**
+          * Incluye primero la zona del sistema («Aquí»).
+         */
+        "showLocal"?: boolean;
+        /**
+          * Zonas: «America/Lima|Lima, Europe/Madrid|Madrid» (zona y nombre opcional) o JSON (`["Asia/Tokyo"]`, `[{ "zone": "Asia/Tokyo", "label": "Oficina de Tokio" }]`).
+         */
+        "zones"?: string | Array<string | WorldClockZone>;
+    }
     interface IntrinsicElements {
         "sami-accordion": SamiAccordion;
         "sami-accordion-item": SamiAccordionItem;
@@ -18944,6 +19334,7 @@ declare namespace LocalJSX {
         "sami-checkbox": SamiCheckbox;
         "sami-chip-group": SamiChipGroup;
         "sami-chips-input": SamiChipsInput;
+        "sami-clock": SamiClock;
         "sami-close-button": SamiCloseButton;
         "sami-code-snippet": SamiCodeSnippet;
         "sami-collapse": SamiCollapse;
@@ -19059,6 +19450,7 @@ declare namespace LocalJSX {
         "sami-spinner": SamiSpinner;
         "sami-stat": SamiStat;
         "sami-stepper": SamiStepper;
+        "sami-stopwatch": SamiStopwatch;
         "sami-store-card": SamiStoreCard;
         "sami-subscriber": SamiSubscriber;
         "sami-switch": SamiSwitch;
@@ -19072,6 +19464,7 @@ declare namespace LocalJSX {
         "sami-ticket": SamiTicket;
         "sami-ticket-selector": SamiTicketSelector;
         "sami-time-picker": SamiTimePicker;
+        "sami-time-progress": SamiTimeProgress;
         "sami-time-slots": SamiTimeSlots;
         "sami-timeline": SamiTimeline;
         "sami-toaster": SamiToaster;
@@ -19087,6 +19480,7 @@ declare namespace LocalJSX {
         "sami-weekly-hours": SamiWeeklyHours;
         "sami-whiteboard": SamiWhiteboard;
         "sami-wizard": SamiWizard;
+        "sami-world-clock": SamiWorldClock;
     }
 }
 export { LocalJSX as JSX };
@@ -19329,6 +19723,15 @@ declare module "@stencil/core" {
              * y explica el error junto al campo.
              */
             "sami-chips-input": LocalJSX.SamiChipsInput & JSXBase.HTMLAttributes<HTMLSamiChipsInputElement>;
+            /**
+             * Reloj con la hora del sistema, la fecha actual o las dos: digital, analógico o en
+             * hoja de calendario (`tile`, para la fecha). Sigue el idioma de la página (formato
+             * de 12 o 24 horas incluido) y, con `timezone`, la hora de otra ciudad.
+             * Un solo temporizador para todos los relojes de la página, alineado al segundo y en
+             * pausa con la pestaña oculta. Los lectores de pantalla leen la hora al llegar al
+             * reloj, sin anuncios cada segundo.
+             */
+            "sami-clock": LocalJSX.SamiClock & JSXBase.HTMLAttributes<HTMLSamiClockElement>;
             /**
              * Botón de cerrar (×) para paneles, avisos o chips propios. Solo icono, con
              * nombre accesible y área táctil de 32px como mínimo. El clic es el nativo.
@@ -20072,6 +20475,14 @@ declare module "@stencil/core" {
              */
             "sami-stepper": LocalJSX.SamiStepper & JSXBase.HTMLAttributes<HTMLSamiStepperElement>;
             /**
+             * Cronómetro (cuenta hacia arriba, con vueltas) o temporizador (cuenta atrás desde
+             * `duration`, con tiempos rápidos). Sigue contando bien aunque la pestaña quede en
+             * segundo plano: mide con la hora del sistema, no sumando intervalos.
+             * Anuncia a los lectores de pantalla cuando empieza, se pausa, marca una vuelta o
+             * termina (no cada segundo).
+             */
+            "sami-stopwatch": LocalJSX.SamiStopwatch & JSXBase.HTMLAttributes<HTMLSamiStopwatchElement>;
+            /**
              * Tarjeta de restaurante o tienda para apps de pedidos: portada, logo,
              * nombre, tipo de cocina, valoración, tiempo de entrega, costo de envío
              * (o «Envío gratis»), pedido mínimo, distancia y promoción. `status`
@@ -20141,6 +20552,11 @@ declare module "@stencil/core" {
              * (24 h en español, 12 h en inglés de EE. UU.) o `hour-cycle`.
              */
             "sami-time-picker": LocalJSX.SamiTimePicker & JSXBase.HTMLAttributes<HTMLSamiTimePickerElement>;
+            /**
+             * Cuánto ha pasado del día, la semana, el mes, el trimestre y el año, con lo que
+             * queda: «Día 346 de 365 · semana 50». Se actualiza cada minuto.
+             */
+            "sami-time-progress": LocalJSX.SamiTimeProgress & JSXBase.HTMLAttributes<HTMLSamiTimeProgressElement>;
             /**
              * Elección de día y hora entre huecos libres (citas, reservas, demos, recogidas).
              * - Dos grupos de radios nativos: días (con cuántas horas quedan) y horas.
@@ -20290,6 +20706,12 @@ declare module "@stencil/core" {
              * recibe el foco. «Enviar» emite `samiSubmit` con los datos de todos los pasos.
              */
             "sami-wizard": LocalJSX.SamiWizard & JSXBase.HTMLAttributes<HTMLSamiWizardElement>;
+            /**
+             * La hora en varias ciudades a la vez: hora, si es de día o de noche, si allí ya es
+             * mañana (o aún ayer) y la diferencia con la hora local. Útil para equipos repartidos,
+             * soporte en varios países o viajes.
+             */
+            "sami-world-clock": LocalJSX.SamiWorldClock & JSXBase.HTMLAttributes<HTMLSamiWorldClockElement>;
         }
     }
 }
