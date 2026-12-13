@@ -105,6 +105,7 @@ Type: `Promise<void>`
 ### Depends on
 
 - [sami-color-picker](../../atoms/fields/color-picker)
+- [sami-button](../../atoms/button)
 - [sami-range](../../atoms/fields/range)
 - [sami-segmented](../../molecules/segmented)
 - [sami-textarea](../../atoms/fields/textarea)
@@ -116,13 +117,13 @@ Type: `Promise<void>`
 - [sami-progress](../../atoms/progress)
 - [sami-badge](../../atoms/badge)
 - [sami-alert](../../molecules/alert)
-- [sami-button](../../atoms/button)
 - [sami-code-snippet](../../molecules/code-snippet)
 
 ### Graph
 ```mermaid
 graph TD;
   sami-theme-editor --> sami-color-picker
+  sami-theme-editor --> sami-button
   sami-theme-editor --> sami-range
   sami-theme-editor --> sami-segmented
   sami-theme-editor --> sami-textarea
@@ -134,7 +135,6 @@ graph TD;
   sami-theme-editor --> sami-progress
   sami-theme-editor --> sami-badge
   sami-theme-editor --> sami-alert
-  sami-theme-editor --> sami-button
   sami-theme-editor --> sami-code-snippet
   sami-color-picker --> sami-icon
   sami-color-picker --> sami-button

@@ -37,6 +37,7 @@ await copyFrom('#api-key', { toast: true, errorToast: true });
 | `matches(query)` | `matchMedia` seguro. |
 | `onMedia(query, cb)` | Avisa cada vez que cambia una media query (y una vez al empezar). Devuelve la función para dejar de escuchar. |
 | `deviceInfo()` | Todo lo anterior en un objeto, más `width`, `height`, `pixelRatio` y `online`. |
+| `browserName(ua)` · `osName(ua)` | Navegador con su versión («Edge 131») y sistema operativo a partir del user agent (`''` si no lo reconoce). Para mostrarlo, no para decidir qué funciona: para eso, detecta la función. |
 
 Para decidir el diseño usa CSS (media queries). Estas funciones son para lo que el CSS no hace: abrir otra app, cambiar un atajo, decir «Toca» en vez de «Haz clic»…
 
@@ -46,6 +47,41 @@ Para decidir el diseño usa CSS (media queries). Estas funciones son para lo que
 registerMobilePattern(/NorteKiosk/);                                         // otro user agent que cuenta como móvil
 registerDeviceCheck('kiosk', () => new URLSearchParams(location.search).has('kiosk'));
 deviceInfo().kiosk;                                                          // true / false
+```
+
+## Hora y fechas
+
+Las usan los widgets de hora (`sami-clock`, `sami-world-clock`, `sami-stopwatch`, `sami-time-progress`, `sami-system-status`).
+
+| Función | Qué hace |
+|---|---|
+| `onTick(cb, 'second' \| 'minute')` | Llama a `cb(fecha)` cada segundo o cada minuto, alineado con el reloj y en pausa mientras la pestaña está oculta. Un solo temporizador para toda la página. Devuelve la función para dejar de escuchar. |
+| `zoneTime(fecha, { zone, hour12, seconds, locale })` · `zoneDate(fecha, estilo, { zone })` | Hora o fecha en una zona IANA, en el idioma de la página. |
+| `localTimeZone()` · `isTimeZone(zona)` · `zoneCity(zona)` · `zoneName(fecha, zona)` | Zona del sistema, validar una zona, su ciudad («Sao Paulo») y su nombre corto («GMT-5»). |
+| `zoneParts(fecha, zona)` · `zoneOffset(fecha, zona)` · `zoneDiff(fecha, zona)` · `formatZoneDiff(min)` | Año, mes, día y hora en esa zona; desfase con UTC y con la hora local en minutos; «+6 h», «−3 h 30 min». |
+| `isNight(fecha, zona)` | De 19:00 a 6:59 en esa zona. |
+| `isoWeek(fecha)` · `dayOfYear(fecha)` · `isLeapYear(año)` · `daysInMonth(año, mes0)` | Semana ISO, día del año, año bisiesto y días del mes. |
+| `periodProgress(fecha, 'day' \| 'week' \| 'month' \| 'quarter' \| 'year')` | Cuánto ha pasado del periodo (0 a 1), con su inicio y su fin. |
+| `formatDuration(ms, décimas?)` | «01:05», «1:02:03» o «01:05.4». |
+
+## Diagramas
+
+Para llevar la pizarra a otras herramientas y traer diagramas de ellas (las usa `sami-whiteboard`):
+
+| Función | Qué hace |
+|---|---|
+| `mermaidToElements(texto)` | Diagrama Mermaid (`flowchart`/`graph` con formas, etiquetas, líneas punteadas o gruesas, `subgraph`, `classDef`/`style`; y `stateDiagram`) → elementos de la pizarra, ya colocados y con las flechas enganchadas. Lanza `MermaidError` (`code`: `empty`, `unsupported`, `nothing`). |
+| `toDrawio(elementos)` · `fromDrawio(xml)` | Pizarra ↔ draw.io / diagrams.net (`.drawio`; al importar también acepta archivos comprimidos). |
+| `fromExcalidraw(datos)` | Archivo de Excalidraw → pizarra. |
+| `toMermaid(elementos)` | Pizarra → diagrama de flujo Mermaid. |
+| `embedInPng(png, elementos)` · `readPngState(png)` · `embedInSvg(svg, elementos)` · `readSvgState(svg)` | Guardan la pizarra dentro de la imagen exportada y la recuperan al abrirla. |
+
+```js
+const wb = document.querySelector('sami-whiteboard');
+await wb.importText('graph LR\n  A[Pedido] --> B{¿Pagado?}\n  B -- Sí --> C[Enviar]');
+const xml = await wb.exportDrawio();          // se abre en draw.io
+const png = await wb.exportPng();             // imagen con la pizarra dentro
+await wb.importFile(new File([png], 'pizarra.png', { type: 'image/png' })); // vuelve tal cual
 ```
 
 ## DOM y filtros

@@ -1969,7 +1969,7 @@
       <section class="sami-gallery-cat" id="sami-gallery-cat-fechas" data-icon="calendar" aria-labelledby="sami-gallery-cat-fechas-h">
         <header class="sami-gallery-cat__head">
           <h2 class="sami-gallery-cat__title" id="sami-gallery-cat-fechas-h">Fechas y horas</h2>
-          <p class="sami-gallery-cat__desc">Calendarios, rangos con tarifas, horarios y cuenta atrás.</p>
+          <p class="sami-gallery-cat__desc">Calendarios, rangos con tarifas, horas y horarios.</p>
         </header>
         <div class="sami-gallery-grid">
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-cal">
@@ -2053,6 +2053,82 @@
 
         </section>
 
+
+        </div>
+      </section>
+
+      <section class="sami-gallery-cat" id="sami-gallery-cat-widgets" data-icon="clock" aria-labelledby="sami-gallery-cat-widgets-h">
+        <header class="sami-gallery-cat__head">
+          <h2 class="sami-gallery-cat__title" id="sami-gallery-cat-widgets-h">Widgets</h2>
+          <p class="sami-gallery-cat__desc">Hora del sistema, fecha actual, fecha y hora, relojes analógicos y del mundo, cuenta atrás, cronómetro, temporizador, avance del tiempo y estado del sistema. Se actualizan solos.</p>
+        </header>
+        <div class="sami-gallery-grid">
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-wg-time">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-wg-time">Hora del sistema</h3>
+          <div class="sami-gallery-stack">
+            <sami-clock show="time" size="lg" label="Hora del sistema"></sami-clock>
+            <sami-clock show="time" hour12 seconds="false" show-zone label="Formato de 12 horas"></sami-clock>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-clock show="time" size="lg" label="Hora del sistema"></sami-clock>
+              <sami-clock show="time" hour12 seconds="false" show-zone label="Formato de 12 horas"></sami-clock>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-wg-date">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-wg-date">Fecha actual</h3>
+          <div class="sami-gallery-row">
+            <sami-clock show="date" variant="tile" label="Hoy"></sami-clock>
+            <sami-clock show="date" date-style="long" label="Fecha"></sami-clock>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-clock show="date" variant="tile" label="Hoy"></sami-clock>
+              <sami-clock show="date" date-style="long" label="Fecha"></sami-clock>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-wg-datetime">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-wg-datetime">Fecha y hora</h3>
+          <div class="sami-gallery-stack">
+            <sami-clock show="datetime" show-zone label="Fecha y hora"></sami-clock>
+            <sami-clock show="datetime" date-style="medium" seconds="false" size="sm" plain></sami-clock>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-clock show="datetime" show-zone label="Fecha y hora"></sami-clock>
+              <sami-clock show="datetime" date-style="medium" seconds="false" size="sm" plain></sami-clock>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-wg-analog">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-wg-analog">Reloj analógico</h3>
+          <div class="sami-gallery-row">
+            <sami-clock variant="analog" label="Aquí"></sami-clock>
+            <sami-clock variant="analog" timezone="Asia/Tokyo" label="Tokio" show-zone size="sm"></sami-clock>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-clock variant="analog" label="Aquí"></sami-clock>
+              <sami-clock variant="analog" timezone="Asia/Tokyo" label="Tokio" show-zone size="sm"></sami-clock>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-wg-world">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-wg-world">Relojes del mundo</h3>
+          <sami-world-clock label="Equipo de Norte Labs" zones="America/Mexico_City|Ciudad de México, America/Sao_Paulo|São Paulo, Europe/Madrid|Madrid, Asia/Tokyo|Tokio"></sami-world-clock>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-world-clock label="Equipo de Norte Labs" zones="America/Mexico_City|Ciudad de México, America/Sao_Paulo|São Paulo, Europe/Madrid|Madrid, Asia/Tokyo|Tokio"></sami-world-clock>
+            </script>
+          </sami-code-snippet>
+        </section>
+
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-countdown">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-countdown">Cuenta atrás</h3>
           <div class="sami-gallery-stack">
@@ -2070,6 +2146,46 @@
             </script>
           </sami-code-snippet>
 
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-wg-stopwatch">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-wg-stopwatch">Cronómetro</h3>
+          <sami-stopwatch id="sami-gallery-stopwatch" label="Cronómetro"></sami-stopwatch>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-stopwatch id="sami-gallery-stopwatch" label="Cronómetro"></sami-stopwatch>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-wg-timer">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-wg-timer">Temporizador</h3>
+          <sami-stopwatch mode="timer" duration="300" presets="60,300,900,1500" label="Pausa activa"></sami-stopwatch>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-stopwatch mode="timer" duration="300" presets="60,300,900,1500" label="Pausa activa"></sami-stopwatch>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-wg-progress">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-wg-progress">Avance del tiempo</h3>
+          <sami-time-progress periods="day,week,month,quarter,year"></sami-time-progress>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-time-progress periods="day,week,month,quarter,year"></sami-time-progress>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-wg-system">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-wg-system">Estado del sistema</h3>
+          <sami-system-status items="time,date,zone,language,connection,screen,scheme,battery,device,browser"></sami-system-status>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-system-status items="time,date,zone,language,connection,screen,scheme,battery,device,browser"></sami-system-status>
+            </script>
+          </sami-code-snippet>
         </section>
 
         </div>
@@ -4286,11 +4402,11 @@
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-wb">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-wb">Pizarra</h3>
-          <p class="sami-small sami-text-muted sami-mb-3">10 figuras, conectores que siguen a las figuras, marcos, notas, imágenes, resaltador y puntero láser; plantillas, guías al mover, agrupar, bloquear, minimapa y exportar a PNG, SVG o JSON. Pulsa <kbd>?</kbd> para ver los atajos.</p>
+          <p class="sami-small sami-text-muted sami-mb-3">10 figuras, conectores que siguen a las figuras (rectos, curvos o en ángulo), marcos, notas, imágenes, resaltador y puntero láser; plantillas, guías al mover, agrupar, bloquear y minimapa. Exporta a PNG o SVG (con la pizarra dentro, para volver a abrirla), PDF, HTML, JSON, draw.io o Mermaid, e importa draw.io, Excalidraw y Mermaid. Pulsa <kbd>?</kbd> para ver los atajos.</p>
           <sami-whiteboard id="sami-gallery-wb" height="420px" label="Pizarra de ejemplo"></sami-whiteboard>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
-              <p class="sami-small sami-text-muted sami-mb-3">10 figuras, conectores que siguen a las figuras, marcos, notas, imágenes, resaltador y puntero láser; plantillas, guías al mover, agrupar, bloquear, minimapa y exportar a PNG, SVG o JSON. Pulsa <kbd>?</kbd> para ver los atajos.</p>
+              <p class="sami-small sami-text-muted sami-mb-3">10 figuras, conectores que siguen a las figuras (rectos, curvos o en ángulo), marcos, notas, imágenes, resaltador y puntero láser; plantillas, guías al mover, agrupar, bloquear y minimapa. Exporta a PNG o SVG (con la pizarra dentro, para volver a abrirla), PDF, HTML, JSON, draw.io o Mermaid, e importa draw.io, Excalidraw y Mermaid. Pulsa <kbd>?</kbd> para ver los atajos.</p>
               <sami-whiteboard id="sami-gallery-wb" height="420px" label="Pizarra de ejemplo"></sami-whiteboard>
             </script>
           </sami-code-snippet>

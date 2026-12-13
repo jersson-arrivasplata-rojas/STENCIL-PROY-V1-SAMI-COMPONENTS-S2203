@@ -57,6 +57,7 @@ const CATEGORIES = [
   ['identidad', 'Avatares, insignias y marca', 'user'],
   ['formularios', 'Formularios y campos', 'type'],
   ['fechas', 'Fechas y horas', 'calendar'],
+  ['widgets', 'Widgets', 'clock'],
   ['navegacion', 'Navegación', 'compass'],
   ['busqueda', 'Búsqueda y filtros', 'search'],
   ['alertas', 'Alertas y avisos', 'bell'],

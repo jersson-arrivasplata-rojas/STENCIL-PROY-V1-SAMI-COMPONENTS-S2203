@@ -69,8 +69,11 @@ export function looksLikeMermaid(text: string): boolean {
     .replace(/^\s*%%.*$/gm, '')
     .replace(/^\s*---[\s\S]*?---\s*/, '')
     .trim();
-  return /^(graph|flowchart|stateDiagram(-v2)?)\b/i.test(src);
+  return MERMAID_KINDS.test(src);
 }
+
+/** Cabeceras de todos los tipos de diagrama Mermaid (los no admitidos dan un error claro). */
+const MERMAID_KINDS = /^(graph|flowchart|stateDiagram(-v2)?|sequenceDiagram|classDiagram(-v2)?|erDiagram|gantt|pie|journey|gitGraph|mindmap|timeline|quadrantChart|requirementDiagram|C4(Context|Container|Component|Dynamic|Deployment)|sankey(-beta)?|xychart(-beta)?|block(-beta)?|packet(-beta)?|kanban|architecture(-beta)?|zenuml|radar(-beta)?|treemap(-beta)?)\b/i;
 
 /** Texto de un nodo: sin comillas, `<br>` como salto de línea y sin otras etiquetas. */
 function cleanText(t: string): string {
@@ -640,6 +643,15 @@ export function mermaidToElements(text: string, opts: MermaidOptions = {}): WbEl
       headEnd: e.headEnd,
     };
     if (e.dash) c.dash = e.dash;
+    // Flecha de vuelta (contra el sentido del diagrama): rodea por fuera en vez de
+    // pisar la de ida (por debajo en LR/RL, por la derecha en TB/BT)
+    const ra = rank.get(e.from);
+    const rb = rank.get(e.to);
+    if (c.route === 'elbow' && a !== b && ra !== undefined && rb !== undefined && ra > rb) {
+      const side: [number, number] = vertical ? [1, 0.5] : [0.5, 1];
+      c.startAt = side;
+      c.endAt = [side[0], side[1]];
+    }
     if (e.text) {
       c.text = e.text;
       c.fontSize = 14;

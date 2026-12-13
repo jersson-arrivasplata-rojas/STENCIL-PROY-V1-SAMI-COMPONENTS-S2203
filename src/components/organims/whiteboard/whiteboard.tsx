@@ -488,13 +488,13 @@ export class Whiteboard {
     this.announce(t('wbTplInserted', { name: t('wbTpl_' + kind) }));
   }
 
-  /** Dibujo en SVG (colores ya resueltos). */
   /**
    * Dibujo en SVG (con los colores del tema ya resueltos). Con `ids`, solo esos
    * elementos, lo que hay dentro de los marcos elegidos y los conectores entre ellos.
+   * Con `state` (por defecto) lleva dentro la pizarra: al abrirlo aquí se sigue editando.
    */
   @Method()
-  async exportSvg(ids?: string[]): Promise<string> {
+  async exportSvg(ids?: string[], state = true): Promise<string> {
     const world = this.el.querySelector('.sami-wb__world') as SVGGElement;
     const list = ids && ids.length ? exportSet(this.elements, ids) : this.elements;
     const keep = new Set(list.map(e => e.id));
@@ -516,13 +516,20 @@ export class Whiteboard {
     });
     const bg = this.resolveColor('var(--sami-surface)') || '#ffffff';
     const font = (css.getPropertyValue('--sami-font').trim() || 'system-ui, sans-serif').replace(/"/g, "'");
-    return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${b.x - pad} ${b.y - pad} ${b.w + pad * 2} ${b.h + pad * 2}" width="${Math.ceil(b.w + pad * 2)}" height="${Math.ceil(b.h + pad * 2)}" font-family="${font}"><rect x="${b.x - pad}" y="${b.y - pad}" width="${b.w + pad * 2}" height="${b.h + pad * 2}" fill="${bg}"/>${clone.innerHTML}</svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${b.x - pad} ${b.y - pad} ${b.w + pad * 2} ${b.h + pad * 2}" width="${Math.ceil(b.w + pad * 2)}" height="${Math.ceil(b.h + pad * 2)}" font-family="${font}"><rect x="${b.x - pad}" y="${b.y - pad}" width="${b.w + pad * 2}" height="${b.h + pad * 2}" fill="${bg}"/>${clone.innerHTML}</svg>`;
+    return state ? embedInSvg(svg, list) : svg;
   }
 
-  /** Dibujo en PNG (o solo `ids`, como en `exportSvg`). */
+  /**
+   * Dibujo en PNG (o solo `ids`, como en `exportSvg`). Con `state` (por defecto) lleva
+   * la pizarra dentro del archivo: al abrirlo aquí se recupera tal cual.
+   */
   @Method()
-  async exportPng(scale = 2, ids?: string[]): Promise<Blob> {
-    return (await this.raster(scale, ids, 'image/png')).blob;
+  async exportPng(scale = 2, ids?: string[], state = true): Promise<Blob> {
+    const blob = (await this.raster(scale, ids, 'image/png')).blob;
+    if (!state) return blob;
+    const els = ids && ids.length ? exportSet(this.elements, ids) : this.elements;
+    return new Blob([embedInPng(new Uint8Array(await blob.arrayBuffer()), els) as BlobPart], { type: 'image/png' });
   }
 
   /** Dibujo en PDF (A4, en vertical u horizontal según su forma), listo para imprimir. */
@@ -537,7 +544,7 @@ export class Whiteboard {
   /** Página HTML autónoma con el dibujo (SVG en línea): se abre en cualquier navegador. */
   @Method()
   async exportHtml(ids?: string[]): Promise<string> {
-    const svg = await this.exportSvg(ids);
+    const svg = await this.exportSvg(ids, false);
     const bg = this.resolveColor('var(--sami-surface)') || '#ffffff';
     const esc = (v: string) => v.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const lang = esc((document.documentElement.lang || 'es').slice(0, 12));
@@ -673,7 +680,7 @@ export class Whiteboard {
 
   /** El SVG pasado a un lienzo: PNG o JPG (el JPG con fondo opaco). */
   private async raster(scale: number, ids: string[] | undefined, type: 'image/png' | 'image/jpeg'): Promise<{ blob: Blob; w: number; h: number }> {
-    const svg = await this.exportSvg(ids);
+    const svg = await this.exportSvg(ids, false);
     const img = new Image();
     const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
     await new Promise<void>((res, rej) => {
@@ -1838,9 +1845,9 @@ export class Whiteboard {
     let blob: Blob;
     const els = ids && ids.length ? exportSet(this.elements, ids) : this.elements;
     // El PNG y el SVG llevan dentro la pizarra: al abrirlos aquí se siguen editando
-    if (kind === 'png') blob = new Blob([embedInPng(new Uint8Array(await (await this.exportPng(2, ids)).arrayBuffer()), els) as BlobPart], { type: 'image/png' });
+    if (kind === 'png') blob = await this.exportPng(2, ids);
     else if (kind === 'jpg') blob = (await this.raster(2, ids, 'image/jpeg')).blob;
-    else if (kind === 'svg') blob = new Blob([embedInSvg(await this.exportSvg(ids), els)], { type: 'image/svg+xml' });
+    else if (kind === 'svg') blob = new Blob([await this.exportSvg(ids)], { type: 'image/svg+xml' });
     else if (kind === 'pdf') blob = await this.exportPdf(ids);
     else if (kind === 'html') blob = new Blob([await this.exportHtml(ids)], { type: 'text/html;charset=utf-8' });
     else if (kind === 'drawio') blob = new Blob([await this.exportDrawio(ids)], { type: 'application/xml' });

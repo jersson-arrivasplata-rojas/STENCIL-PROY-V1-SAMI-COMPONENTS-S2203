@@ -236,8 +236,9 @@ export function periodProgress(d: Date, period: TimePeriod): { value: number; st
 
 /** Milisegundos → «01:02:03.4» (horas solo si hacen falta; décimas con `tenths`). */
 export function formatDuration(ms: number, tenths = false): string {
-  const neg = ms < 0;
   const a = Math.abs(ms);
+  // Sin signo si lo que se ve es cero («−00:00» no tiene sentido)
+  const neg = ms < 0 && Math.floor(a / (tenths ? 100 : 1000)) > 0;
   const h = Math.floor(a / 3600000);
   const m = Math.floor((a % 3600000) / 60000);
   const s = Math.floor((a % 60000) / 1000);

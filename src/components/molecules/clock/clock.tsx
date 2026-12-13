@@ -27,7 +27,7 @@ export class Clock {
   @Prop() timezone?: string;
 
   /** Reloj de 12 horas (`true`) o de 24 (`false`). Sin valor, el del idioma. */
-  @Prop() hour12?: boolean;
+  @Prop({ attribute: 'hour12' }) hour12?: boolean;
 
   /** Muestra los segundos. */
   @Prop() seconds: boolean = true;

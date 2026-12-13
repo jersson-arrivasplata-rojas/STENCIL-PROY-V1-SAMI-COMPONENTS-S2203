@@ -296,6 +296,47 @@ export function sideOf(s: WbElement, p: WbPoint): WbSide {
   return ry >= 0 ? 's' : 'n';
 }
 
+/** Punto medio de un lado de la figura, separado `gap` del borde. */
+export function sidePoint(s: WbElement, side: WbSide, gap = 4): WbPoint {
+  const b = bounds(s);
+  if (side === 'n') return { x: b.x + b.w / 2, y: b.y - gap };
+  if (side === 's') return { x: b.x + b.w / 2, y: b.y + b.h + gap };
+  if (side === 'e') return { x: b.x + b.w + gap, y: b.y + b.h / 2 };
+  return { x: b.x - gap, y: b.y + b.h / 2 };
+}
+
+/**
+ * Lados para una flecha en ángulo con los dos extremos flotantes: si las figuras
+ * quedan en diagonal, la que dibuja un solo codo («L»: sale por arriba y entra por el
+ * lado, como se haría a mano). `null` si no cabe un codo limpio.
+ */
+export function elbowSides(s: WbElement, t: WbElement): { start: WbSide; end: WbSide; p1: WbPoint; p2: WbPoint } | null {
+  const a = bounds(s);
+  const z = bounds(t);
+  const ca = { x: a.x + a.w / 2, y: a.y + a.h / 2 };
+  const cz = { x: z.x + z.w / 2, y: z.y + z.h / 2 };
+  const dx = cz.x - ca.x;
+  const dy = cz.y - ca.y;
+  const S = ELBOW_STUB;
+  // Sale en vertical y entra por un lado, o al revés: primero el eje dominante
+  const vertical: { start: WbSide; end: WbSide } = { start: dy > 0 ? 's' : 'n', end: dx > 0 ? 'w' : 'e' };
+  const horizontal: { start: WbSide; end: WbSide } = { start: dx > 0 ? 'e' : 'w', end: dy > 0 ? 'n' : 's' };
+  const order = Math.abs(dy) / (a.h + z.h || 1) >= Math.abs(dx) / (a.w + z.w || 1) ? [vertical, horizontal] : [horizontal, vertical];
+  for (let i = 0; i < order.length; i++) {
+    const o = order[i];
+    const p1 = sidePoint(s, o.start);
+    const p2 = sidePoint(t, o.end);
+    const d1 = SIDE_DIRS[o.start];
+    const d2 = SIDE_DIRS[o.end];
+    const c = d1.x ? { x: p2.x, y: p1.y } : { x: p1.x, y: p2.y };
+    // El codo tiene que quedar delante de las dos salidas, con sitio para la punta
+    const run1 = (c.x - p1.x) * d1.x + (c.y - p1.y) * d1.y;
+    const run2 = (c.x - p2.x) * d2.x + (c.y - p2.y) * d2.y;
+    if (run1 >= S && run2 >= S) return { start: o.start, end: o.end, p1, p2 };
+  }
+  return null;
+}
+
 /** Lado (punto medio) de una figura en coordenadas relativas: para los «+» de conectar. */
 export const SIDE_ANCHORS: Record<string, [number, number]> = { n: [0.5, 0], e: [1, 0.5], s: [0.5, 1], w: [0, 0.5] };
 
@@ -324,6 +365,12 @@ export function relink(els: WbElement[]): WbElement[] {
     const c2 = t ? (e.endAt ? relPoint(t, e.endAt) : center(t)) : p2;
     if (s) p1 = e.startAt ? anchorAt(s, e.startAt) : anchor(s, c2, route);
     if (t) p2 = e.endAt ? anchorAt(t, e.endAt) : anchor(t, c1, route);
+    // En ángulo, con las dos puntas flotantes y las figuras en diagonal: un solo codo
+    const l = route === 'elbow' && s && t && !e.startAt && !e.endAt && s !== t ? elbowSides(s, t) : null;
+    if (l) {
+      p1 = l.p1;
+      p2 = l.p2;
+    }
     const n: WbElement = { ...e, x: p1.x, y: p1.y, w: round(p2.x - p1.x), h: round(p2.y - p1.y) };
     if (s) n.startSide = sideOf(s, p1);
     else {

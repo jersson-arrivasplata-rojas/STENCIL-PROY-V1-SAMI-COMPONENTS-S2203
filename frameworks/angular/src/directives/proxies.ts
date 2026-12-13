@@ -918,6 +918,28 @@ export declare interface SamiChipsInput extends Components.SamiChipsInput {
 
 
 @ProxyCmp({
+  inputs: ['at', 'dateStyle', 'hour12', 'label', 'plain', 'seconds', 'show', 'showZone', 'size', 'timezone', 'variant']
+})
+@Component({
+  selector: 'sami-clock',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['at', 'dateStyle', 'hour12', 'label', 'plain', 'seconds', 'show', 'showZone', 'size', 'timezone', 'variant'],
+})
+export class SamiClock {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SamiClock extends Components.SamiClock {}
+
+
+@ProxyCmp({
   inputs: ['disabled', 'inverse', 'label', 'size']
 })
 @Component({
@@ -4205,6 +4227,53 @@ export declare interface SamiStepper extends Components.SamiStepper {
 
 
 @ProxyCmp({
+  inputs: ['duration', 'label', 'laps', 'mode', 'presets', 'tenths'],
+  methods: ['start', 'pause', 'reset', 'lap']
+})
+@Component({
+  selector: 'sami-stopwatch',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['duration', 'label', 'laps', 'mode', 'presets', 'tenths'],
+})
+export class SamiStopwatch {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiStart', 'samiPause', 'samiReset', 'samiLap', 'samiEnd']);
+  }
+}
+
+
+import type { StopwatchLap as ISamiStopwatchStopwatchLap } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiStopwatch extends Components.SamiStopwatch {
+  /**
+   * Al empezar o seguir.
+   */
+  samiStart: EventEmitter<CustomEvent<{ elapsed: number }>>;
+  /**
+   * Al pausar.
+   */
+  samiPause: EventEmitter<CustomEvent<{ elapsed: number }>>;
+  /**
+   * Al volver a cero.
+   */
+  samiReset: EventEmitter<CustomEvent<void>>;
+  /**
+   * Al marcar una vuelta.
+   */
+  samiLap: EventEmitter<CustomEvent<ISamiStopwatchStopwatchLap>>;
+  /**
+   * Temporizador: al llegar a cero.
+   */
+  samiEnd: EventEmitter<CustomEvent<void>>;
+}
+
+
+@ProxyCmp({
   inputs: ['cuisine', 'currency', 'deliveryFee', 'deliveryTime', 'distance', 'favorite', 'heading', 'hideFavorite', 'href', 'image', 'layout', 'logo', 'minOrder', 'opensAt', 'promo', 'rating', 'ratingCount', 'status']
 })
 @Component({
@@ -4282,6 +4351,28 @@ export declare interface SamiSwitch extends Components.SamiSwitch {
    */
   samiChange: EventEmitter<CustomEvent<boolean>>;
 }
+
+
+@ProxyCmp({
+  inputs: ['hour12', 'items', 'label']
+})
+@Component({
+  selector: 'sami-system-status',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['hour12', 'items', 'label'],
+})
+export class SamiSystemStatus {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SamiSystemStatus extends Components.SamiSystemStatus {}
 
 
 @ProxyCmp({
@@ -4562,6 +4653,28 @@ export declare interface SamiTimePicker extends Components.SamiTimePicker {
    */
   samiChange: EventEmitter<CustomEvent<string>>;
 }
+
+
+@ProxyCmp({
+  inputs: ['at', 'decimals', 'label', 'periods']
+})
+@Component({
+  selector: 'sami-time-progress',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['at', 'decimals', 'label', 'periods'],
+})
+export class SamiTimeProgress {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SamiTimeProgress extends Components.SamiTimeProgress {}
 
 
 @ProxyCmp({
@@ -4955,7 +5068,7 @@ export declare interface SamiWeeklyHours extends Components.SamiWeeklyHours {
 
 @ProxyCmp({
   inputs: ['filename', 'grid', 'height', 'label', 'minimap', 'readonly', 'snap', 'storageKey', 'value'],
-  methods: ['getElements', 'setElements', 'clear', 'zoomToFit', 'insertTemplate', 'exportSvg', 'exportPng', 'exportPdf', 'exportHtml']
+  methods: ['getElements', 'setElements', 'clear', 'zoomToFit', 'insertTemplate', 'exportSvg', 'exportPng', 'exportPdf', 'exportHtml', 'exportDrawio', 'exportMermaid', 'importFile', 'importText']
 })
 @Component({
   selector: 'sami-whiteboard',
@@ -5018,5 +5131,27 @@ export declare interface SamiWizard extends Components.SamiWizard {
    */
   samiSubmit: EventEmitter<CustomEvent<ISamiWizardWizardSubmit>>;
 }
+
+
+@ProxyCmp({
+  inputs: ['at', 'hour12', 'label', 'seconds', 'showLocal', 'zones']
+})
+@Component({
+  selector: 'sami-world-clock',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['at', 'hour12', 'label', 'seconds', 'showLocal', 'zones'],
+})
+export class SamiWorldClock {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SamiWorldClock extends Components.SamiWorldClock {}
 
 

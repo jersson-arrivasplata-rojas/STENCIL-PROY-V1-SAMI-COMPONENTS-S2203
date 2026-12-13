@@ -1,0 +1,84 @@
+sami-system-status {
+  display: block;
+}
+
+.sami-system-status {
+  @include sami-widget;
+}
+
+.sami-system-status__head {
+  @include sami-widget-head;
+}
+
+.sami-system-status__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.sami-system-status__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sami-space-1) var(--sami-space-3);
+  padding: var(--sami-space-2) 0;
+
+  & + & {
+    border-top: var(--sami-border-width, 1px) solid var(--sami-line);
+  }
+}
+
+.sami-system-status__name {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  font-size: var(--sami-text-sm);
+  color: var(--sami-muted);
+}
+
+.sami-system-status__icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface-2);
+  color: var(--sami-ink-2);
+}
+
+.sami-system-status__value {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  margin: 0;
+  min-width: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  overflow-wrap: anywhere;
+
+  .is-time & {
+    font-size: var(--sami-text-lg);
+  }
+}
+
+.sami-system-status__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sami-muted);
+
+  .is-success & {
+    background: var(--sami-success);
+  }
+
+  .is-warning & {
+    background: var(--sami-warning);
+  }
+
+  .is-danger & {
+    background: var(--sami-danger);
+  }
+}

@@ -224,6 +224,11 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-data-table` | Tabla con orden, búsqueda sin acentos, paginación, tipos de celda (moneda, delta, badge, usuario, fecha), filas clicables y estados vacíos. `striped` y `bordered` para el estilo; `selectable` añade casillas por fila y "seleccionar todo" (`selected` + `samiSelectionChange`). `resizable` permite cambiar el ancho de las columnas arrastrando el borde del encabezado o con el teclado (←/→, Mayús para saltos grandes, Inicio o doble clic para restablecer); emite `samiColumnResize`. Doble clic (o Intro) en el borde ajusta la columna al contenido. `column-toggle` añade el menú «Columnas» para ocultarlas (`samiColumnsChange`) y `persist-key` recuerda anchos y columnas ocultas en `localStorage`. |
 | `sami-report-card` | Tarjeta de informe guardado: vista previa, cifra, programación, destacar y menú de acciones. |
 | `sami-countdown` | Cuenta atrás hasta `target` (fecha ISO o milisegundos) en las `units` elegidas; `size` `sm`/`md`/`lg`; `samiEnd` al llegar a cero. Los lectores de pantalla leen el tiempo restante al llegar (`role="timer"`), sin anuncios cada segundo. |
+| `sami-clock` | Widget de hora del sistema, fecha actual o fecha y hora (`show`: `time`, `date`, `datetime`), en digital, analógico o como hoja de calendario (`variant`: `digital`, `analog`, `tile`). `timezone` para otra zona, `hour12`, `seconds`, `date-style`, `show-zone`, `size` y `plain` (sin tarjeta). Se actualiza solo, alineado al segundo y en pausa con la pestaña oculta; `at` fija la hora para capturas y pruebas. |
+| `sami-world-clock` | Relojes del mundo: hora en varias ciudades (`zones`: «Europe/Madrid\|Madrid, Asia/Tokyo» o JSON), con día o noche, «mañana» o «ayer» y la diferencia con la hora local; empieza por la zona del sistema (`show-local`). |
+| `sami-stopwatch` | Cronómetro con vueltas o temporizador (`mode="timer"`, `duration` en segundos, `presets`) con anillo de progreso. Métodos `start()`, `pause()`, `reset()`, `lap()`; eventos `samiStart`, `samiPause`, `samiReset`, `samiLap`, `samiEnd`. Avisa a los lectores de pantalla al empezar, pausar, marcar vuelta y terminar. |
+| `sami-time-progress` | Avance del tiempo: cuánto ha pasado del día, la semana, el mes, el trimestre y el año (`periods`), con lo que queda («Quedan 6 h 0 min», «Día 346 de 365 · semana 50»). |
+| `sami-system-status` | Estado del sistema: hora, fecha, zona horaria, idioma, conexión (y su tipo), tamaño de la ventana, tema claro u oscuro, batería (si el navegador la da a conocer), dispositivo y navegador (`items`). Se actualiza cuando cambia cada dato. |
 | `sami-payment-card` | Tarjeta bancaria ilustrada: `brand` (`visa`, `mastercard`, `amex`), `last4` o `number` + `reveal`, `holder`, `expiry`, `bank`, `theme`, reverso con CVC (`flipped`) y estado `frozen`. Se anuncia como imagen con un nombre legible («Visa terminada en 4242…»). |
 | `sami-invoice` | Comprobante (boleta o factura) en A4 o ticket de 80 mm (`format`): emisor, cliente, líneas, impuesto (`tax-rate`), importe en letras, QR y estado. |
 | `sami-qr-code` | Código QR en SVG, sin librerías externas: `value`, `level`, `size`, `margin` y texto opcional. |
@@ -249,7 +254,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-modal` | Diálogo con título, descripción, slot `footer` y cierre con Esc. Tamaños `sm` a `2xl` y `fullscreen`; `fullscreen-below="md"` lo pone a pantalla completa en móvil. `tone="danger"` o `"warning"` añade icono (y `role="alertdialog"` en `danger`); `hide-close`, `persistent`. `samiRequestClose` (cancelable, con el motivo: `escape`, `backdrop`, `close-button`) permite pedir confirmación ante cambios sin guardar. Usa `<dialog>` nativo y, si el navegador no lo tiene, una alternativa con fondo, foco atrapado y Esc. |
 | `sami-toaster` | Notificaciones; se usa con la API `toast`. |
 | `sami-theme-toggle`, `sami-kbd`, `sami-icon` | Tema, atajos de teclado e iconos. |
-| `sami-theme-editor` | Editor del tema completo: colores, grises, estados, tipografía, interlineado, radios, bordes, sombras, densidad, velocidad de las animaciones y tokens sueltos («Avanzado»), con temas de partida. Con `preview`, vista previa en claro u oscuro que cambia con el tema. Aplica los cambios en vivo, los guarda (`persist`) y los exporta en CSS, JS o JSON, solo lo cambiado o el tema entero. |
+| `sami-theme-editor` | Editor del tema completo: colores, grises, color del texto, estados, tipografía, interlineado, radios, bordes, sombras, densidad, velocidad de las animaciones y tokens sueltos («Avanzado»), con temas de partida. Con `preview`, vista previa en claro u oscuro que cambia con el tema. Aplica los cambios en vivo, los guarda (`persist`) y los exporta en CSS, JS o JSON, solo lo cambiado o el tema entero. |
 
 **Formularios**
 
@@ -367,7 +372,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-video-card` | Miniatura de video con duración, avance y «en vivo». |
 | `sami-event-card`, `sami-ticket` | Evento con fecha, lugar y estado; entrada con QR. |
 | `sami-seat-map`, `sami-ticket-selector` | Elegir asientos en un mapa o cantidades por tipo de entrada. |
-| `sami-whiteboard` | Pizarra al estilo de Miro: barra de herramientas vertical, 10 figuras, iconos del catálogo, marcos, notas, imágenes, resaltador y láser; plantillas, guías, agrupar, bloquear, minimapa. Las flechas salen de cualquier lado de una figura (puntos de conexión al pasar el ratón) y se unen en cualquier punto de otra: el extremo queda fijo en ese punto o flotante si se suelta en el centro, y se curvan arrastrando su punto medio. Exporta todo, la selección o un marco a PNG, JPG, SVG, PDF, HTML o JSON. Se escribe dentro de cualquier figura, nota o conector con doble clic, con un clic más sobre la figura elegida o tecleando directamente; la figura crece si el texto no cabe. Barra contextual sobre la selección (editar texto, estilo, alinear, agrupar, duplicar, bloquear, borrar) y panel de estilo a demanda que no tapa lo elegido. |
+| `sami-whiteboard` | Pizarra al estilo de Miro: barra de herramientas vertical, 10 figuras, iconos del catálogo, marcos, notas, imágenes, resaltador y láser; plantillas, guías, agrupar, bloquear, minimapa. Las flechas salen de cualquier lado de una figura (puntos de conexión al pasar el ratón) y se unen en cualquier punto de otra: el extremo queda fijo en ese punto o flotante si se suelta en el centro, y se curvan arrastrando su punto medio. Las flechas en ángulo salen siempre perpendiculares al lado de la figura, hacen un solo codo («L») cuando las figuras quedan en diagonal y su tramo central se mueve arrastrándolo. Exporta todo, la selección o un marco a PNG, JPG, SVG, PDF, HTML, JSON, draw.io (`.drawio`) o Mermaid; el PNG y el SVG llevan la pizarra dentro y, al abrirlos de nuevo aquí, se siguen editando. Abre o importa (también arrastrando o pegando) pizarras de SAMI, draw.io / diagrams.net, Excalidraw y diagramas Mermaid (`flowchart`/`graph` y `stateDiagram`), que se dibujan con figuras y flechas enganchadas; «Pegar código de diagrama» acepta el texto directamente. Métodos `importText()`, `importFile()`, `exportDrawio()` y `exportMermaid()`. Se escribe dentro de cualquier figura, nota o conector con doble clic, con un clic más sobre la figura elegida o tecleando directamente; la figura crece si el texto no cabe. Barra contextual sobre la selección (editar texto, estilo, alinear, agrupar, duplicar, bloquear, borrar) y panel de estilo a demanda que no tapa lo elegido. |
 | `sami-file-converter` | Convierte PDF, imágenes, Word, Excel, CSV, JSON, Markdown, HTML y TXT en el navegador. También está la función `convertFile()`. |
 | `sami-fab`, `sami-cookie-consent` | Botón flotante con acciones y aviso de cookies. |
 
@@ -544,7 +549,7 @@ Referencia completa: [Utilidades del navegador](docs/utilities.md).
 
 ### Iconos
 
-`<sami-icon name="bar-chart">` incluye 273 iconos de trazo (derivados de Lucide, licencia ISC; ver [créditos](docs/credits.md)); el catálogo con buscador está en la galería (`demo/components.html#sami-docs-icons`) y `iconNames()` devuelve la lista. Para añadir más:
+`<sami-icon name="bar-chart">` incluye 277 iconos de trazo (derivados de Lucide, licencia ISC; ver [créditos](docs/credits.md)); el catálogo con buscador está en la galería (`demo/components.html#sami-docs-icons`) y `iconNames()` devuelve la lista. Para añadir más:
 
 ```js
 import { registerIcons } from '@jersson-arrivasplata-rojas/sami';
@@ -716,7 +721,7 @@ Se tomó como referencia el menú de una plantilla de administración comercial 
 - **Stencil 2.22:** es la última versión 2. Stencil 3 y 4 ya no generan la versión ES5, así que actualizar quitaría el soporte de navegadores antiguos de la tabla de arriba.
 - **Teselas del mapa:** `sami-map` usa por defecto los servidores de OpenStreetMap, pensados para uso moderado. Para producción con tráfico, apunta `tile-url` a un proveedor propio o de pago y respeta su atribución (`attribution`).
 - **Calendario:** desde esta versión `start-hour` y `end-hour` valen 0 y 24 por defecto (antes 7 y 21) y la vista abre en el horario laboral. Si dependías de la rejilla corta, pásalos de forma explícita.
-- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 178 suites, 620 pruebas.
+- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 186 suites, 659 pruebas.
 
 ## Creador
 

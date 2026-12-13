@@ -60,7 +60,7 @@ Esta versión se verificó sobre la demo (`www/`) con:
   - las exportaciones.
 - **Microsoft Edge** (Blink): panel en español, panel en portugués a 390 px y galería en inglés. Sin errores de consola y sin desplazamiento horizontal.
 - **Firefox** (Gecko): capturas del panel y de la galería con los componentes cargados.
-- **620 pruebas unitarias** (`npx stencil test --spec`).
+- **659 pruebas unitarias** (`npx stencil test --spec`).
 
 Los motores minoritarios de la tabla (Goanna, Presto, KHTML, Servo, LibWeb, NetSurf) y los navegadores de texto se cubren por diseño: HTML semántico, `<noscript>` y build ES5. **No se probaron uno por uno.** Antes de comprometer soporte con un cliente concreto, haz una pasada en BrowserStack, LambdaTest o el dispositivo real.
 

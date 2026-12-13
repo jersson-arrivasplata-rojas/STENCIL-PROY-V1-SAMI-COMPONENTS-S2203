@@ -10,7 +10,8 @@ import { getLocale } from '../utils/i18n';
 import { amountInWords, numberToWords } from '../utils/words';
 import { encodeQr } from '../utils/qr';
 import { copyFrom, copyText } from '../utils/clipboard';
-import { deviceInfo, isAndroid, isIOS, isMobile, isTouch, onMedia } from '../utils/device';
+import { browserName, deviceInfo, isAndroid, isIOS, isMobile, isTouch, onMedia, osName } from '../utils/device';
+import { formatDuration, isoWeek, localTimeZone, periodProgress, zoneDate, zoneTime } from '../utils/clock';
 import { byId, filterElements, normalizeText, qs, qsa } from '../utils/dom';
 import { canvasToBlob, captureElement, downloadBlob, downloadCanvas, downloadDataUrl, downloadElementImage, downloadText, hasCaptureRenderer, registerCaptureRenderer } from '../utils/download';
 import { nativeShare, openShare, registerShareNetwork, shareUrl } from '../utils/links';
@@ -86,7 +87,16 @@ export default async () => {
     isIOS,
     isAndroid,
     deviceInfo,
+    browserName,
+    osName,
     onMedia,
+    // Hora y fechas (widgets)
+    zoneTime,
+    zoneDate,
+    localTimeZone,
+    isoWeek,
+    periodProgress,
+    formatDuration,
     byId,
     qs,
     qsa,

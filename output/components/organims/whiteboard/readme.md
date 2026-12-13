@@ -61,9 +61,30 @@ Type: `Promise<void>`
 
 
 
+### `exportDrawio(ids?: string[]) => Promise<string>`
+
+Archivo de draw.io / diagrams.net (`.drawio`, XML sin comprimir) con la pizarra o
+solo `ids`: figuras, textos, notas, marcos, imágenes, iconos y flechas enganchadas.
+
+#### Returns
+
+Type: `Promise<string>`
+
+
+
 ### `exportHtml(ids?: string[]) => Promise<string>`
 
 Página HTML autónoma con el dibujo (SVG en línea): se abre en cualquier navegador.
+
+#### Returns
+
+Type: `Promise<string>`
+
+
+
+### `exportMermaid(ids?: string[]) => Promise<string>`
+
+Diagrama de flujo Mermaid con las figuras y las flechas que las unen.
 
 #### Returns
 
@@ -81,9 +102,10 @@ Type: `Promise<Blob>`
 
 
 
-### `exportPng(scale?: number, ids?: string[]) => Promise<Blob>`
+### `exportPng(scale?: number, ids?: string[], state?: boolean) => Promise<Blob>`
 
-Dibujo en PNG (o solo `ids`, como en `exportSvg`).
+Dibujo en PNG (o solo `ids`, como en `exportSvg`). Con `state` (por defecto) lleva
+la pizarra dentro del archivo: al abrirlo aquí se recupera tal cual.
 
 #### Returns
 
@@ -91,10 +113,11 @@ Type: `Promise<Blob>`
 
 
 
-### `exportSvg(ids?: string[]) => Promise<string>`
+### `exportSvg(ids?: string[], state?: boolean) => Promise<string>`
 
 Dibujo en SVG (con los colores del tema ya resueltos). Con `ids`, solo esos
 elementos, lo que hay dentro de los marcos elegidos y los conectores entre ellos.
+Con `state` (por defecto) lleva dentro la pizarra: al abrirlo aquí se sigue editando.
 
 #### Returns
 
@@ -109,6 +132,29 @@ Elementos actuales.
 #### Returns
 
 Type: `Promise<WbElement[]>`
+
+
+
+### `importFile(file: File, at?: { x: number; y: number; }) => Promise<number>`
+
+Abre o importa un archivo. Una pizarra de SAMI (JSON, o un PNG o SVG exportado
+desde aquí) sustituye a la actual; draw.io, Excalidraw y Mermaid se añaden en el
+centro de la vista; otras imágenes se insertan. Devuelve cuántos elementos entraron.
+
+#### Returns
+
+Type: `Promise<number>`
+
+
+
+### `importText(text: string, rethrow?: boolean) => Promise<number>`
+
+Importa texto: Mermaid (diagramas de flujo y de estados, también dentro de un
+bloque \`\`\`mermaid), XML de draw.io, JSON de Excalidraw o una pizarra de SAMI.
+
+#### Returns
+
+Type: `Promise<number>`
 
 
 
@@ -147,27 +193,30 @@ Type: `Promise<void>`
 
 ### Depends on
 
-- [sami-icon](../../atoms/icon)
 - [sami-modal](../../molecules/modal)
+- [sami-textarea](../../atoms/fields/textarea)
+- [sami-button](../../atoms/button)
+- [sami-icon](../../atoms/icon)
 - [sami-popover](../../molecules/popover)
 - [sami-menu-item](../../molecules/menu-item)
 - [sami-text-field](../../atoms/fields/text-field)
-- [sami-button](../../atoms/button)
 - [sami-select](../../atoms/fields/select)
 
 ### Graph
 ```mermaid
 graph TD;
-  sami-whiteboard --> sami-icon
   sami-whiteboard --> sami-modal
+  sami-whiteboard --> sami-textarea
+  sami-whiteboard --> sami-button
+  sami-whiteboard --> sami-icon
   sami-whiteboard --> sami-popover
   sami-whiteboard --> sami-menu-item
   sami-whiteboard --> sami-text-field
-  sami-whiteboard --> sami-button
   sami-whiteboard --> sami-select
   sami-modal --> sami-icon
   sami-modal --> sami-button
   sami-button --> sami-icon
+  sami-textarea --> sami-icon
   sami-menu-item --> sami-icon
   sami-text-field --> sami-icon
   sami-select --> sami-icon

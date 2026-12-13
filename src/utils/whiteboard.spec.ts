@@ -8,11 +8,16 @@ import {
   connectorGeometry,
   distribute,
   exportSet,
+  elbowBendThrough,
+  elbowRoute,
+  elbowSides,
   frameChildren,
   headPath,
   relink,
   relAnchor,
   reorder,
+  roundedPath,
+  sideOf,
   resizeBox,
   scaleInto,
   shapeAt,
@@ -45,10 +50,14 @@ describe('utils/whiteboard', () => {
     expect(c.end).toBeUndefined();
   });
 
-  it('connectorGeometry() en ángulo usa solo tramos rectos', () => {
+  it('connectorGeometry() en ángulo: tramos rectos con los codos redondeados', () => {
     const g = connectorGeometry(el('c', 0, 0, { type: 'arrow', w: 200, h: 100, route: 'elbow' }));
-    expect(g.d).not.toMatch(/[CQ]/);
-    expect(g.d.startsWith('M')).toBe(true);
+    expect(g.d).not.toContain('C');
+    expect(g.d.startsWith('M0 0')).toBe(true);
+    expect(g.d.endsWith('L200 100')).toBe(true);
+    // todos los tramos son horizontales o verticales
+    const pts = g.points!;
+    for (let i = 1; i < pts.length; i++) expect(pts[i].x === pts[i - 1].x || pts[i].y === pts[i - 1].y).toBe(true);
   });
 
   it('headPath() devuelve null sin punta y relleno para el triángulo', () => {
@@ -149,8 +158,11 @@ describe('utils/whiteboard', () => {
     const g = connectorGeometry({ ...c, bend });
     expect(g.d).toBe('M0 0Q100 80 200 0');
     expect(g.mid).toEqual({ x: 100, y: 40 });
-    // En ángulo no se curva
-    expect(connectorGeometry({ ...c, h: 50, bend, route: 'elbow' }).d).not.toContain('Q');
+    // En ángulo no se curva: el arrastre mueve el tramo central
+    const elbow = connectorGeometry({ ...c, h: 50, bend: 30, route: 'elbow' });
+    expect(elbow.d).not.toContain('C');
+    expect(elbow.elbowAxis).toBe('x');
+    expect(elbow.points!.some(p => p.x === 130)).toBe(true);
   });
 
   it('exportSet() incluye lo de dentro del marco y los conectores entre lo exportado', () => {
@@ -163,5 +175,55 @@ describe('utils/whiteboard', () => {
     const els = relink([f, a, b, out, ab, aOut]);
     expect(exportSet(els, ['f']).map(e => e.id)).toEqual(['f', 'a', 'b', 'ab']);
     expect(exportSet(els, ['a', 'out']).map(e => e.id)).toEqual(['a', 'out', 'ao']);
+  });
+
+  it('elbowRoute(): de frente con un tramo central; en diagonal, un solo codo', () => {
+    // de frente: sale por la derecha y entra por la izquierda
+    const face = elbowRoute({ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 200, y: 100 }, { x: -1, y: 0 });
+    expect(face.points).toEqual([{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 100 }, { x: 200, y: 100 }]);
+    expect(face.axis).toBe('x');
+    expect(elbowRoute({ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 200, y: 100 }, { x: -1, y: 0 }, 40).points[1].x).toBe(140);
+    // sale por arriba y entra por la derecha (el caso del rojo al azul): un codo
+    const l = elbowRoute({ x: 500, y: 256 }, { x: 0, y: -1 }, { x: 244, y: 100 }, { x: 1, y: 0 });
+    expect(l.points).toEqual([{ x: 500, y: 256 }, { x: 500, y: 100 }, { x: 244, y: 100 }]);
+    // por el mismo lado: rodea por fuera
+    const same = elbowRoute({ x: 0, y: 50 }, { x: 0, y: 1 }, { x: 300, y: 80 }, { x: 0, y: 1 });
+    expect(Math.max(...same.points.map(p => p.y))).toBeGreaterThanOrEqual(98);
+  });
+
+  it('roundedPath() redondea los codos sin pasarse del tramo', () => {
+    expect(roundedPath([{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 100 }], 10)).toBe('M0 0L90 0Q100 0 100 10L100 100');
+    expect(roundedPath([{ x: 0, y: 0 }, { x: 4, y: 0 }, { x: 4, y: 100 }], 10)).toBe('M0 0L2 0Q4 0 4 2L4 100');
+  });
+
+  it('sideOf() y relink(): lados de cada punta; en diagonal, la flecha en ángulo hace una «L»', () => {
+    const r = el('r', 0, 0);
+    expect(sideOf(r, { x: 50, y: -4 })).toBe('n');
+    expect(sideOf(r, { x: 104, y: 25 })).toBe('e');
+    expect(sideOf(r, { x: 50, y: 54 })).toBe('s');
+    expect(sideOf(r, { x: -4, y: 25 })).toBe('w');
+    const blue = el('blue', 80, 60, { w: 160, h: 80 });
+    const red = el('red', 420, 260, { w: 160, h: 80 });
+    expect(elbowSides(red, blue)!.start).toBe('n');
+    expect(elbowSides(red, blue)!.end).toBe('e');
+    const [, , a] = relink([blue, red, el('a', 0, 0, { type: 'arrow', start: 'red', end: 'blue', route: 'elbow' })]);
+    expect([a.startSide, a.endSide]).toEqual(['n', 'e']);
+    expect([a.x, a.y, a.x + a.w, a.y + a.h]).toEqual([500, 256, 244, 100]);
+    expect(connectorGeometry(a).points!.length).toBe(3);
+    // alineadas en vertical: no hay «L», sale por arriba y entra por abajo
+    const below = el('red', 100, 240, { w: 160, h: 80 });
+    expect(elbowSides(below, blue)).toBeNull();
+    const [, , b] = relink([blue, below, el('a', 0, 0, { type: 'arrow', start: 'red', end: 'blue', route: 'elbow' })]);
+    expect([b.startSide, b.endSide]).toEqual(['n', 's']);
+    // sin figura: sin lados
+    const [c] = relink([{ ...a, start: undefined, end: undefined }]);
+    expect(c.startSide).toBeUndefined();
+  });
+
+  it('elbowBendThrough(): arrastrar el tramo central lo lleva al puntero', () => {
+    const c = el('c', 0, 0, { type: 'arrow', w: 200, h: 100, route: 'elbow', startSide: 'e', endSide: 'w', start: 'a', end: 'b' });
+    const bend = elbowBendThrough(c, { x: 150, y: 50 });
+    expect(bend).toBe(50);
+    expect(connectorGeometry({ ...c, bend }).points![1].x).toBe(150);
   });
 });

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T02:06:41",
+  "timestamp": "2026-12-13T02:58:36",
   "compiler": {
     "name": "@stencil/core",
     "version": "2.22.3",
@@ -3988,6 +3988,7 @@
         "sami-rich-text",
         "sami-search-bar",
         "sami-share",
+        "sami-stopwatch",
         "sami-theme-editor",
         "sami-theme-toggle",
         "sami-ticket-selector",
@@ -4111,6 +4112,9 @@
           "sami-button"
         ],
         "sami-share": [
+          "sami-button"
+        ],
+        "sami-stopwatch": [
           "sami-button"
         ],
         "sami-theme-editor": [
@@ -7373,6 +7377,257 @@
         ],
         "sami-event-form": [
           "sami-chips-input"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/molecules/clock/clock.tsx",
+      "encapsulation": "none",
+      "tag": "sami-clock",
+      "docs": "Reloj con la hora del sistema, la fecha actual o las dos: digital, analógico o en\nhoja de calendario (`tile`, para la fecha). Sigue el idioma de la página (formato\nde 12 o 24 horas incluido) y, con `timezone`, la hora de otra ciudad.\n\nUn solo temporizador para todos los relojes de la página, alineado al segundo y en\npausa con la pestaña oculta. Los lectores de pantalla leen la hora al llegar al\nreloj, sin anuncios cada segundo.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "at",
+          "type": "number | string",
+          "mutable": false,
+          "attr": "at",
+          "reflectToAttr": false,
+          "docs": "Hora fija (ISO o milisegundos), para capturas y pruebas. Sin ella, la hora actual.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "dateStyle",
+          "type": "\"full\" | \"long\" | \"medium\" | \"short\"",
+          "mutable": false,
+          "attr": "date-style",
+          "reflectToAttr": false,
+          "docs": "Formato de la fecha.",
+          "docsTags": [],
+          "default": "'full'",
+          "values": [
+            {
+              "value": "full",
+              "type": "string"
+            },
+            {
+              "value": "long",
+              "type": "string"
+            },
+            {
+              "value": "medium",
+              "type": "string"
+            },
+            {
+              "value": "short",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "hour12",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "hour12",
+          "reflectToAttr": false,
+          "docs": "Reloj de 12 horas (`true`) o de 24 (`false`). Sin valor, el del idioma.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Título («Hora del sistema»). Con `timezone` y sin título, el nombre de la ciudad.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "plain",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "plain",
+          "reflectToAttr": false,
+          "docs": "Sin la tarjeta: solo el reloj, para ponerlo dentro de otra cosa.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "seconds",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "seconds",
+          "reflectToAttr": false,
+          "docs": "Muestra los segundos.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "show",
+          "type": "\"date\" | \"datetime\" | \"time\"",
+          "mutable": false,
+          "attr": "show",
+          "reflectToAttr": false,
+          "docs": "Qué enseña: la hora, la fecha o las dos.",
+          "docsTags": [],
+          "default": "'time'",
+          "values": [
+            {
+              "value": "date",
+              "type": "string"
+            },
+            {
+              "value": "datetime",
+              "type": "string"
+            },
+            {
+              "value": "time",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "showZone",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "show-zone",
+          "reflectToAttr": false,
+          "docs": "Muestra la zona horaria («GMT−5»).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"lg\" | \"md\" | \"sm\"",
+          "mutable": false,
+          "attr": "size",
+          "reflectToAttr": false,
+          "docs": "Tamaño.",
+          "docsTags": [],
+          "default": "'md'",
+          "values": [
+            {
+              "value": "lg",
+              "type": "string"
+            },
+            {
+              "value": "md",
+              "type": "string"
+            },
+            {
+              "value": "sm",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "timezone",
+          "type": "string",
+          "mutable": false,
+          "attr": "timezone",
+          "reflectToAttr": false,
+          "docs": "Zona horaria IANA («Europe/Madrid»). Sin ella, la del sistema.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "\"analog\" | \"digital\" | \"tile\"",
+          "mutable": false,
+          "attr": "variant",
+          "reflectToAttr": false,
+          "docs": "Aspecto: números, esfera con agujas o hoja de calendario (para la fecha).",
+          "docsTags": [],
+          "default": "'digital'",
+          "values": [
+            {
+              "value": "analog",
+              "type": "string"
+            },
+            {
+              "value": "digital",
+              "type": "string"
+            },
+            {
+              "value": "tile",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-clock": [
+          "sami-icon"
         ]
       }
     },
@@ -15654,6 +15909,7 @@
         "sami-checkbox",
         "sami-chip-group",
         "sami-chips-input",
+        "sami-clock",
         "sami-close-button",
         "sami-code-snippet",
         "sami-collapse",
@@ -15724,7 +15980,9 @@
         "sami-sortable",
         "sami-stat",
         "sami-stepper",
+        "sami-stopwatch",
         "sami-store-card",
+        "sami-system-status",
         "sami-tabs",
         "sami-text-field",
         "sami-textarea",
@@ -15732,6 +15990,7 @@
         "sami-ticket",
         "sami-ticket-selector",
         "sami-time-picker",
+        "sami-time-progress",
         "sami-time-slots",
         "sami-timeline",
         "sami-toaster",
@@ -15742,7 +16001,8 @@
         "sami-video-card",
         "sami-virtual-keyboard",
         "sami-weekly-hours",
-        "sami-whiteboard"
+        "sami-whiteboard",
+        "sami-world-clock"
       ],
       "dependencies": [],
       "dependencyGraph": {
@@ -15807,6 +16067,9 @@
           "sami-icon"
         ],
         "sami-chips-input": [
+          "sami-icon"
+        ],
+        "sami-clock": [
           "sami-icon"
         ],
         "sami-close-button": [
@@ -16019,7 +16282,13 @@
         "sami-stepper": [
           "sami-icon"
         ],
+        "sami-stopwatch": [
+          "sami-icon"
+        ],
         "sami-store-card": [
+          "sami-icon"
+        ],
+        "sami-system-status": [
           "sami-icon"
         ],
         "sami-tabs": [
@@ -16041,6 +16310,9 @@
           "sami-icon"
         ],
         "sami-time-picker": [
+          "sami-icon"
+        ],
+        "sami-time-progress": [
           "sami-icon"
         ],
         "sami-time-slots": [
@@ -16074,6 +16346,9 @@
           "sami-icon"
         ],
         "sami-whiteboard": [
+          "sami-icon"
+        ],
+        "sami-world-clock": [
           "sami-icon"
         ]
       }
@@ -25862,11 +26137,15 @@
       "parts": [],
       "dependents": [
         "sami-theme-editor",
+        "sami-time-progress",
         "sami-usage-card"
       ],
       "dependencies": [],
       "dependencyGraph": {
         "sami-theme-editor": [
+          "sami-progress"
+        ],
+        "sami-time-progress": [
           "sami-progress"
         ],
         "sami-usage-card": [
@@ -31608,6 +31887,233 @@
       }
     },
     {
+      "filePath": "./src/components/molecules/stopwatch/stopwatch.tsx",
+      "encapsulation": "none",
+      "tag": "sami-stopwatch",
+      "docs": "Cronómetro (cuenta hacia arriba, con vueltas) o temporizador (cuenta atrás desde\n`duration`, con tiempos rápidos). Sigue contando bien aunque la pestaña quede en\nsegundo plano: mide con la hora del sistema, no sumando intervalos.\n\nAnuncia a los lectores de pantalla cuando empieza, se pausa, marca una vuelta o\ntermina (no cada segundo).",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "duration",
+          "type": "number",
+          "mutable": true,
+          "attr": "duration",
+          "reflectToAttr": false,
+          "docs": "Temporizador: duración en segundos.",
+          "docsTags": [],
+          "default": "300",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Título.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "laps",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "laps",
+          "reflectToAttr": false,
+          "docs": "Cronómetro: permite marcar vueltas.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "mode",
+          "type": "\"stopwatch\" | \"timer\"",
+          "mutable": false,
+          "attr": "mode",
+          "reflectToAttr": false,
+          "docs": "Cronómetro o temporizador.",
+          "docsTags": [],
+          "default": "'stopwatch'",
+          "values": [
+            {
+              "value": "stopwatch",
+              "type": "string"
+            },
+            {
+              "value": "timer",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "presets",
+          "type": "string",
+          "mutable": false,
+          "attr": "presets",
+          "reflectToAttr": false,
+          "docs": "Temporizador: tiempos rápidos, en segundos y separados por coma. Vacío para ocultarlos.",
+          "docsTags": [],
+          "default": "'60,300,600,1500'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "tenths",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "tenths",
+          "reflectToAttr": false,
+          "docs": "Muestra las décimas de segundo.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "lap",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "lap() => Promise<void>",
+          "parameters": [],
+          "docs": "Cronómetro: marca una vuelta.",
+          "docsTags": []
+        },
+        {
+          "name": "pause",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "pause() => Promise<void>",
+          "parameters": [],
+          "docs": "Pausa.",
+          "docsTags": []
+        },
+        {
+          "name": "reset",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "reset() => Promise<void>",
+          "parameters": [],
+          "docs": "Vuelve a cero (y borra las vueltas).",
+          "docsTags": []
+        },
+        {
+          "name": "start",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "start() => Promise<void>",
+          "parameters": [],
+          "docs": "Empieza o sigue.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiEnd",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Temporizador: al llegar a cero.",
+          "docsTags": []
+        },
+        {
+          "event": "samiLap",
+          "detail": "StopwatchLap",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al marcar una vuelta.",
+          "docsTags": []
+        },
+        {
+          "event": "samiPause",
+          "detail": "{ elapsed: number; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al pausar.",
+          "docsTags": []
+        },
+        {
+          "event": "samiReset",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al volver a cero.",
+          "docsTags": []
+        },
+        {
+          "event": "samiStart",
+          "detail": "{ elapsed: number; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al empezar o seguir.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon",
+        "sami-button"
+      ],
+      "dependencyGraph": {
+        "sami-stopwatch": [
+          "sami-icon",
+          "sami-button"
+        ],
+        "sami-button": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/organims/store-card/store-card.tsx",
       "encapsulation": "none",
       "tag": "sami-store-card",
@@ -32183,6 +32689,80 @@
         ],
         "sami-weekly-hours": [
           "sami-switch"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/molecules/system-status/system-status.tsx",
+      "encapsulation": "none",
+      "tag": "sami-system-status",
+      "docs": "Estado del equipo de un vistazo: hora del sistema, zona horaria, idioma,\nconexión, pantalla, tema claro u oscuro, batería, dispositivo y navegador. Se\nactualiza solo (cada segundo la hora; el resto cuando cambia).",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "hour12",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "hour12",
+          "reflectToAttr": false,
+          "docs": "Reloj de 12 horas (`true`) o de 24 (`false`). Sin valor, el del idioma.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "items",
+          "type": "string",
+          "mutable": false,
+          "attr": "items",
+          "reflectToAttr": false,
+          "docs": "Datos que se muestran, en orden y separados por coma: `time`, `date`, `zone`,\n`language`, `connection`, `screen`, `scheme`, `battery`, `device`, `browser`.\nLa batería solo aparece si el navegador la da a conocer.",
+          "docsTags": [],
+          "default": "'time,date,zone,language,connection,screen,scheme,battery,device'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Título.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-system-status": [
+          "sami-icon"
         ]
       }
     },
@@ -33481,7 +34061,8 @@
       "parts": [],
       "dependents": [
         "sami-product-options",
-        "sami-theme-editor"
+        "sami-theme-editor",
+        "sami-whiteboard"
       ],
       "dependencies": [
         "sami-icon"
@@ -33494,6 +34075,9 @@
           "sami-textarea"
         ],
         "sami-theme-editor": [
+          "sami-textarea"
+        ],
+        "sami-whiteboard": [
           "sami-textarea"
         ]
       }
@@ -33699,6 +34283,7 @@
       "dependents": [],
       "dependencies": [
         "sami-color-picker",
+        "sami-button",
         "sami-range",
         "sami-segmented",
         "sami-textarea",
@@ -33710,12 +34295,12 @@
         "sami-progress",
         "sami-badge",
         "sami-alert",
-        "sami-button",
         "sami-code-snippet"
       ],
       "dependencyGraph": {
         "sami-theme-editor": [
           "sami-color-picker",
+          "sami-button",
           "sami-range",
           "sami-segmented",
           "sami-textarea",
@@ -33727,7 +34312,6 @@
           "sami-progress",
           "sami-badge",
           "sami-alert",
-          "sami-button",
           "sami-code-snippet"
         ],
         "sami-color-picker": [
@@ -34565,6 +35149,102 @@
         ],
         "sami-weekly-hours": [
           "sami-time-picker"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/molecules/time-progress/time-progress.tsx",
+      "encapsulation": "none",
+      "tag": "sami-time-progress",
+      "docs": "Cuánto ha pasado del día, la semana, el mes, el trimestre y el año, con lo que\nqueda: «Día 346 de 365 · semana 50». Se actualiza cada minuto.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "at",
+          "type": "number | string",
+          "mutable": false,
+          "attr": "at",
+          "reflectToAttr": false,
+          "docs": "Fecha fija (ISO o milisegundos), para capturas y pruebas.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "decimals",
+          "type": "number",
+          "mutable": false,
+          "attr": "decimals",
+          "reflectToAttr": false,
+          "docs": "Decimales del porcentaje.",
+          "docsTags": [],
+          "default": "1",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Título.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "periods",
+          "type": "string",
+          "mutable": false,
+          "attr": "periods",
+          "reflectToAttr": false,
+          "docs": "Periodos, separados por coma: `day`, `week`, `month`, `quarter`, `year`.",
+          "docsTags": [],
+          "default": "'day,week,month,year'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon",
+        "sami-progress"
+      ],
+      "dependencyGraph": {
+        "sami-time-progress": [
+          "sami-icon",
+          "sami-progress"
         ]
       }
     },
@@ -37341,7 +38021,7 @@
       "filePath": "./src/components/organims/whiteboard/whiteboard.tsx",
       "encapsulation": "none",
       "tag": "sami-whiteboard",
-      "docs": "Pizarra para pensar y diagramar en equipo.\r\n\r\n- Herramientas: seleccionar, mano, lápiz, resaltador, puntero láser, borrador,\r\n  10 figuras (rectángulo, píldora, elipse, rombo, triángulo, hexágono,\r\n  paralelogramo, cilindro, estrella y globo), flecha, línea, texto, notas\r\n  adhesivas, marcos e imágenes (botón, pegar o soltar).\r\n- Conectores enganchados a las figuras: siguen a la figura al moverla; recorrido\r\n  recto, en ángulo o curvo; puntas en cada extremo; etiqueta con doble clic.\r\n  Los «+» alrededor de una figura crean otra conectada con un clic.\r\n- Estilo: 11 colores de trazo y de relleno (o uno propio), grosor, tipo de línea,\r\n  opacidad, esquinas, fuente, tamaño y alineación del texto.\r\n- Organizar: traer al frente o al fondo, alinear, repartir, agrupar y bloquear;\r\n  guías inteligentes y ajuste a la cuadrícula al mover; menú contextual.\r\n- Plantillas: diagrama de flujo, mapa mental, kanban, retrospectiva y FODA.\r\n- Navegación: zoom, ajustar a la vista o a la selección, minimapa y pantalla completa.\r\n- Deshacer y rehacer, copiar y pegar (también entre pizarras), guardado automático\r\n  (`storage-key`) y exportación a PNG, SVG o JSON (o copiar como imagen).\r\n- Teclado: la letra de cada herramienta; Intro inserta en el centro; Tab recorre\r\n  los elementos; flechas mueven; «?» muestra todos los atajos.",
+      "docs": "Pizarra para pensar y diagramar en equipo.\n\n- Herramientas: seleccionar, mano, lápiz, resaltador, puntero láser, borrador,\n  10 figuras (rectángulo, píldora, elipse, rombo, triángulo, hexágono,\n  paralelogramo, cilindro, estrella y globo), flecha, línea, texto, notas\n  adhesivas, marcos e imágenes (botón, pegar o soltar).\n- Conectores enganchados a las figuras: siguen a la figura al moverla; recorrido\n  recto, en ángulo o curvo; puntas en cada extremo; etiqueta con doble clic.\n  Los «+» alrededor de una figura crean otra conectada con un clic.\n- Estilo: 11 colores de trazo y de relleno (o uno propio), grosor, tipo de línea,\n  opacidad, esquinas, fuente, tamaño y alineación del texto.\n- Organizar: traer al frente o al fondo, alinear, repartir, agrupar y bloquear;\n  guías inteligentes y ajuste a la cuadrícula al mover; menú contextual.\n- Plantillas: diagrama de flujo, mapa mental, kanban, retrospectiva y FODA.\n- Navegación: zoom, ajustar a la vista o a la selección, minimapa y pantalla completa.\n- Deshacer y rehacer, copiar y pegar (también entre pizarras), guardado automático\n  (`storage-key`) y exportación a PNG, SVG o JSON (o copiar como imagen).\n- Teclado: la letra de cada herramienta; Intro inserta en el centro; Tab recorre\n  los elementos; flechas mueven; «?» muestra todos los atajos.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -37513,6 +38193,17 @@
           "docsTags": []
         },
         {
+          "name": "exportDrawio",
+          "returns": {
+            "type": "Promise<string>",
+            "docs": ""
+          },
+          "signature": "exportDrawio(ids?: string[]) => Promise<string>",
+          "parameters": [],
+          "docs": "Archivo de draw.io / diagrams.net (`.drawio`, XML sin comprimir) con la pizarra o\nsolo `ids`: figuras, textos, notas, marcos, imágenes, iconos y flechas enganchadas.",
+          "docsTags": []
+        },
+        {
           "name": "exportHtml",
           "returns": {
             "type": "Promise<string>",
@@ -37521,6 +38212,17 @@
           "signature": "exportHtml(ids?: string[]) => Promise<string>",
           "parameters": [],
           "docs": "Página HTML autónoma con el dibujo (SVG en línea): se abre en cualquier navegador.",
+          "docsTags": []
+        },
+        {
+          "name": "exportMermaid",
+          "returns": {
+            "type": "Promise<string>",
+            "docs": ""
+          },
+          "signature": "exportMermaid(ids?: string[]) => Promise<string>",
+          "parameters": [],
+          "docs": "Diagrama de flujo Mermaid con las figuras y las flechas que las unen.",
           "docsTags": []
         },
         {
@@ -37540,9 +38242,9 @@
             "type": "Promise<Blob>",
             "docs": ""
           },
-          "signature": "exportPng(scale?: number, ids?: string[]) => Promise<Blob>",
+          "signature": "exportPng(scale?: number, ids?: string[], state?: boolean) => Promise<Blob>",
           "parameters": [],
-          "docs": "Dibujo en PNG (o solo `ids`, como en `exportSvg`).",
+          "docs": "Dibujo en PNG (o solo `ids`, como en `exportSvg`). Con `state` (por defecto) lleva\nla pizarra dentro del archivo: al abrirlo aquí se recupera tal cual.",
           "docsTags": []
         },
         {
@@ -37551,9 +38253,9 @@
             "type": "Promise<string>",
             "docs": ""
           },
-          "signature": "exportSvg(ids?: string[]) => Promise<string>",
+          "signature": "exportSvg(ids?: string[], state?: boolean) => Promise<string>",
           "parameters": [],
-          "docs": "Dibujo en SVG (con los colores del tema ya resueltos). Con `ids`, solo esos\r\nelementos, lo que hay dentro de los marcos elegidos y los conectores entre ellos.",
+          "docs": "Dibujo en SVG (con los colores del tema ya resueltos). Con `ids`, solo esos\nelementos, lo que hay dentro de los marcos elegidos y los conectores entre ellos.\nCon `state` (por defecto) lleva dentro la pizarra: al abrirlo aquí se sigue editando.",
           "docsTags": []
         },
         {
@@ -37565,6 +38267,28 @@
           "signature": "getElements() => Promise<WbElement[]>",
           "parameters": [],
           "docs": "Elementos actuales.",
+          "docsTags": []
+        },
+        {
+          "name": "importFile",
+          "returns": {
+            "type": "Promise<number>",
+            "docs": ""
+          },
+          "signature": "importFile(file: File, at?: { x: number; y: number; }) => Promise<number>",
+          "parameters": [],
+          "docs": "Abre o importa un archivo. Una pizarra de SAMI (JSON, o un PNG o SVG exportado\ndesde aquí) sustituye a la actual; draw.io, Excalidraw y Mermaid se añaden en el\ncentro de la vista; otras imágenes se insertan. Devuelve cuántos elementos entraron.",
+          "docsTags": []
+        },
+        {
+          "name": "importText",
+          "returns": {
+            "type": "Promise<number>",
+            "docs": ""
+          },
+          "signature": "importText(text: string, rethrow?: boolean) => Promise<number>",
+          "parameters": [],
+          "docs": "Importa texto: Mermaid (diagramas de flujo y de estados, también dentro de un\nbloque \\`\\`\\`mermaid), XML de draw.io, JSON de Excalidraw o una pizarra de SAMI.",
           "docsTags": []
         },
         {
@@ -37631,22 +38355,24 @@
       "parts": [],
       "dependents": [],
       "dependencies": [
-        "sami-icon",
         "sami-modal",
+        "sami-textarea",
+        "sami-button",
+        "sami-icon",
         "sami-popover",
         "sami-menu-item",
         "sami-text-field",
-        "sami-button",
         "sami-select"
       ],
       "dependencyGraph": {
         "sami-whiteboard": [
-          "sami-icon",
           "sami-modal",
+          "sami-textarea",
+          "sami-button",
+          "sami-icon",
           "sami-popover",
           "sami-menu-item",
           "sami-text-field",
-          "sami-button",
           "sami-select"
         ],
         "sami-modal": [
@@ -37654,6 +38380,9 @@
           "sami-button"
         ],
         "sami-button": [
+          "sami-icon"
+        ],
+        "sami-textarea": [
           "sami-icon"
         ],
         "sami-menu-item": [
@@ -37892,6 +38621,139 @@
           "sami-icon"
         ],
         "sami-button": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/molecules/world-clock/world-clock.tsx",
+      "encapsulation": "none",
+      "tag": "sami-world-clock",
+      "docs": "La hora en varias ciudades a la vez: hora, si es de día o de noche, si allí ya es\nmañana (o aún ayer) y la diferencia con la hora local. Útil para equipos repartidos,\nsoporte en varios países o viajes.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "at",
+          "type": "number | string",
+          "mutable": false,
+          "attr": "at",
+          "reflectToAttr": false,
+          "docs": "Hora fija (ISO o milisegundos), para capturas y pruebas.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "hour12",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "hour12",
+          "reflectToAttr": false,
+          "docs": "Reloj de 12 horas (`true`) o de 24 (`false`). Sin valor, el del idioma.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Título.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "seconds",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "seconds",
+          "reflectToAttr": false,
+          "docs": "Muestra los segundos.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "showLocal",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "show-local",
+          "reflectToAttr": false,
+          "docs": "Incluye primero la zona del sistema («Aquí»).",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "zones",
+          "type": "(string | WorldClockZone)[] | string",
+          "mutable": false,
+          "attr": "zones",
+          "reflectToAttr": false,
+          "docs": "Zonas: «America/Lima|Lima, Europe/Madrid|Madrid» (zona y nombre opcional) o JSON\n(`[\"Asia/Tokyo\"]`, `[{ \"zone\": \"Asia/Tokyo\", \"label\": \"Oficina de Tokio\" }]`).",
+          "docsTags": [],
+          "default": "'Europe/Madrid, America/New_York, Asia/Tokyo'",
+          "values": [
+            {
+              "type": "(string"
+            },
+            {
+              "type": "WorldClockZone)[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-world-clock": [
           "sami-icon"
         ]
       }

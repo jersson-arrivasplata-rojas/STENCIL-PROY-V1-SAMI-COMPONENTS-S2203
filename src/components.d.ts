@@ -6854,6 +6854,25 @@ export namespace Components {
          */
         "value": string;
     }
+    /**
+     * Estado del equipo de un vistazo: hora del sistema, zona horaria, idioma,
+     * conexión, pantalla, tema claro u oscuro, batería, dispositivo y navegador. Se
+     * actualiza solo (cada segundo la hora; el resto cuando cambia).
+     */
+    interface SamiSystemStatus {
+        /**
+          * Reloj de 12 horas (`true`) o de 24 (`false`). Sin valor, el del idioma.
+         */
+        "hour12"?: boolean;
+        /**
+          * Datos que se muestran, en orden y separados por coma: `time`, `date`, `zone`, `language`, `connection`, `screen`, `scheme`, `battery`, `device`, `browser`. La batería solo aparece si el navegador la da a conocer.
+         */
+        "items": string;
+        /**
+          * Título.
+         */
+        "label"?: string;
+    }
     interface SamiTab {
     }
     /**
@@ -8079,13 +8098,13 @@ export namespace Components {
          */
         "exportPdf": (ids?: string[]) => Promise<Blob>;
         /**
-          * Dibujo en PNG (o solo `ids`, como en `exportSvg`).
+          * Dibujo en PNG (o solo `ids`, como en `exportSvg`). Con `state` (por defecto) lleva la pizarra dentro del archivo: al abrirlo aquí se recupera tal cual.
          */
-        "exportPng": (scale?: number, ids?: string[]) => Promise<Blob>;
+        "exportPng": (scale?: number, ids?: string[], state?: boolean) => Promise<Blob>;
         /**
-          * Dibujo en SVG (con los colores del tema ya resueltos). Con `ids`, solo esos elementos, lo que hay dentro de los marcos elegidos y los conectores entre ellos.
+          * Dibujo en SVG (con los colores del tema ya resueltos). Con `ids`, solo esos elementos, lo que hay dentro de los marcos elegidos y los conectores entre ellos. Con `state` (por defecto) lleva dentro la pizarra: al abrirlo aquí se sigue editando.
          */
-        "exportSvg": (ids?: string[]) => Promise<string>;
+        "exportSvg": (ids?: string[], state?: boolean) => Promise<string>;
         /**
           * Nombre del archivo al exportar.
          */
@@ -10436,6 +10455,17 @@ declare global {
         prototype: HTMLSamiSwitchElement;
         new (): HTMLSamiSwitchElement;
     };
+    /**
+     * Estado del equipo de un vistazo: hora del sistema, zona horaria, idioma,
+     * conexión, pantalla, tema claro u oscuro, batería, dispositivo y navegador. Se
+     * actualiza solo (cada segundo la hora; el resto cuando cambia).
+     */
+    interface HTMLSamiSystemStatusElement extends Components.SamiSystemStatus, HTMLStencilElement {
+    }
+    var HTMLSamiSystemStatusElement: {
+        prototype: HTMLSamiSystemStatusElement;
+        new (): HTMLSamiSystemStatusElement;
+    };
     interface HTMLSamiTabElement extends Components.SamiTab, HTMLStencilElement {
     }
     var HTMLSamiTabElement: {
@@ -10939,6 +10969,7 @@ declare global {
         "sami-store-card": HTMLSamiStoreCardElement;
         "sami-subscriber": HTMLSamiSubscriberElement;
         "sami-switch": HTMLSamiSwitchElement;
+        "sami-system-status": HTMLSamiSystemStatusElement;
         "sami-tab": HTMLSamiTabElement;
         "sami-tabs": HTMLSamiTabsElement;
         "sami-tag": HTMLSamiTagElement;
@@ -17942,6 +17973,25 @@ declare namespace LocalJSX {
          */
         "value"?: string;
     }
+    /**
+     * Estado del equipo de un vistazo: hora del sistema, zona horaria, idioma,
+     * conexión, pantalla, tema claro u oscuro, batería, dispositivo y navegador. Se
+     * actualiza solo (cada segundo la hora; el resto cuando cambia).
+     */
+    interface SamiSystemStatus {
+        /**
+          * Reloj de 12 horas (`true`) o de 24 (`false`). Sin valor, el del idioma.
+         */
+        "hour12"?: boolean;
+        /**
+          * Datos que se muestran, en orden y separados por coma: `time`, `date`, `zone`, `language`, `connection`, `screen`, `scheme`, `battery`, `device`, `browser`. La batería solo aparece si el navegador la da a conocer.
+         */
+        "items"?: string;
+        /**
+          * Título.
+         */
+        "label"?: string;
+    }
     interface SamiTab {
     }
     /**
@@ -19454,6 +19504,7 @@ declare namespace LocalJSX {
         "sami-store-card": SamiStoreCard;
         "sami-subscriber": SamiSubscriber;
         "sami-switch": SamiSwitch;
+        "sami-system-status": SamiSystemStatus;
         "sami-tab": SamiTab;
         "sami-tabs": SamiTabs;
         "sami-tag": SamiTag;
@@ -20497,6 +20548,12 @@ declare module "@stencil/core" {
              * los lectores de pantalla lo anuncian como "activado/desactivado".
              */
             "sami-switch": LocalJSX.SamiSwitch & JSXBase.HTMLAttributes<HTMLSamiSwitchElement>;
+            /**
+             * Estado del equipo de un vistazo: hora del sistema, zona horaria, idioma,
+             * conexión, pantalla, tema claro u oscuro, batería, dispositivo y navegador. Se
+             * actualiza solo (cada segundo la hora; el resto cuando cambia).
+             */
+            "sami-system-status": LocalJSX.SamiSystemStatus & JSXBase.HTMLAttributes<HTMLSamiSystemStatusElement>;
             "sami-tab": LocalJSX.SamiTab & JSXBase.HTMLAttributes<HTMLSamiTabElement>;
             /**
              * Pestañas accesibles (patrón WAI-ARIA Tabs).

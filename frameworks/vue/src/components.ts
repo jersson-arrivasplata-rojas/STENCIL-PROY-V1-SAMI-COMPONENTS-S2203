@@ -439,6 +439,21 @@ export const SamiChipsInput = /*@__PURE__*/ defineContainer<JSX.SamiChipsInput>(
 ]);
 
 
+export const SamiClock = /*@__PURE__*/ defineContainer<JSX.SamiClock>('sami-clock', undefined, [
+  'show',
+  'variant',
+  'timezone',
+  'hour12',
+  'seconds',
+  'dateStyle',
+  'label',
+  'showZone',
+  'size',
+  'plain',
+  'at'
+]);
+
+
 export const SamiCloseButton = /*@__PURE__*/ defineContainer<JSX.SamiCloseButton>('sami-close-button', undefined, [
   'label',
   'size',
@@ -2020,6 +2035,21 @@ export const SamiStepper = /*@__PURE__*/ defineContainer<JSX.SamiStepper>('sami-
 ]);
 
 
+export const SamiStopwatch = /*@__PURE__*/ defineContainer<JSX.SamiStopwatch>('sami-stopwatch', undefined, [
+  'mode',
+  'duration',
+  'presets',
+  'label',
+  'laps',
+  'tenths',
+  'samiStart',
+  'samiPause',
+  'samiReset',
+  'samiLap',
+  'samiEnd'
+]);
+
+
 export const SamiStoreCard = /*@__PURE__*/ defineContainer<JSX.SamiStoreCard>('sami-store-card', undefined, [
   'heading',
   'image',
@@ -2059,6 +2089,13 @@ export const SamiSwitch = /*@__PURE__*/ defineContainer<JSX.SamiSwitch, JSX.Sami
   'samiChange'
 ],
 'checked', 'samiChange');
+
+
+export const SamiSystemStatus = /*@__PURE__*/ defineContainer<JSX.SamiSystemStatus>('sami-system-status', undefined, [
+  'items',
+  'label',
+  'hour12'
+]);
 
 
 export const SamiTab = /*@__PURE__*/ defineContainer<JSX.SamiTab>('sami-tab', undefined);
@@ -2217,6 +2254,14 @@ export const SamiTimePicker = /*@__PURE__*/ defineContainer<JSX.SamiTimePicker, 
   'samiChange'
 ],
 'value', 'samiChange');
+
+
+export const SamiTimeProgress = /*@__PURE__*/ defineContainer<JSX.SamiTimeProgress>('sami-time-progress', undefined, [
+  'periods',
+  'label',
+  'decimals',
+  'at'
+]);
 
 
 export const SamiTimeSlots = /*@__PURE__*/ defineContainer<JSX.SamiTimeSlots, JSX.SamiTimeSlots["value"]>('sami-time-slots', undefined, [
@@ -2433,5 +2478,15 @@ export const SamiWizard = /*@__PURE__*/ defineContainer<JSX.SamiWizard>('sami-wi
   'label',
   'samiStepChange',
   'samiSubmit'
+]);
+
+
+export const SamiWorldClock = /*@__PURE__*/ defineContainer<JSX.SamiWorldClock>('sami-world-clock', undefined, [
+  'zones',
+  'label',
+  'showLocal',
+  'hour12',
+  'seconds',
+  'at'
 ]);
 

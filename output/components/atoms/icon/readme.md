@@ -58,6 +58,7 @@ Icono de interfaz.
  - [sami-checkbox](../fields/checkbox)
  - [sami-chip-group](../../molecules/chip-group)
  - [sami-chips-input](../../molecules/chips-input)
+ - [sami-clock](../../molecules/clock)
  - [sami-close-button](../close-button)
  - [sami-code-snippet](../../molecules/code-snippet)
  - [sami-collapse](../../molecules/collapse)
@@ -128,7 +129,9 @@ Icono de interfaz.
  - [sami-sortable](../../molecules/sortable)
  - [sami-stat](../../molecules/stat)
  - [sami-stepper](../../molecules/stepper)
+ - [sami-stopwatch](../../molecules/stopwatch)
  - [sami-store-card](../../organims/store-card)
+ - [sami-system-status](../../molecules/system-status)
  - [sami-tabs](../../molecules/tabs-nav)
  - [sami-text-field](../fields/text-field)
  - [sami-textarea](../fields/textarea)
@@ -136,6 +139,7 @@ Icono de interfaz.
  - [sami-ticket](../../molecules/ticket)
  - [sami-ticket-selector](../../organims/ticket-selector)
  - [sami-time-picker](../fields/time-picker)
+ - [sami-time-progress](../../molecules/time-progress)
  - [sami-time-slots](../fields/time-slots)
  - [sami-timeline](../../molecules/timeline)
  - [sami-toaster](../../molecules/toaster)
@@ -147,6 +151,7 @@ Icono de interfaz.
  - [sami-virtual-keyboard](../../organims/virtual-keyboard)
  - [sami-weekly-hours](../fields/weekly-hours)
  - [sami-whiteboard](../../organims/whiteboard)
+ - [sami-world-clock](../../molecules/world-clock)
 
 ### Graph
 ```mermaid
@@ -172,6 +177,7 @@ graph TD;
   sami-checkbox --> sami-icon
   sami-chip-group --> sami-icon
   sami-chips-input --> sami-icon
+  sami-clock --> sami-icon
   sami-close-button --> sami-icon
   sami-code-snippet --> sami-icon
   sami-collapse --> sami-icon
@@ -242,7 +248,9 @@ graph TD;
   sami-sortable --> sami-icon
   sami-stat --> sami-icon
   sami-stepper --> sami-icon
+  sami-stopwatch --> sami-icon
   sami-store-card --> sami-icon
+  sami-system-status --> sami-icon
   sami-tabs --> sami-icon
   sami-text-field --> sami-icon
   sami-textarea --> sami-icon
@@ -250,6 +258,7 @@ graph TD;
   sami-ticket --> sami-icon
   sami-ticket-selector --> sami-icon
   sami-time-picker --> sami-icon
+  sami-time-progress --> sami-icon
   sami-time-slots --> sami-icon
   sami-timeline --> sami-icon
   sami-toaster --> sami-icon
@@ -261,6 +270,7 @@ graph TD;
   sami-virtual-keyboard --> sami-icon
   sami-weekly-hours --> sami-icon
   sami-whiteboard --> sami-icon
+  sami-world-clock --> sami-icon
   style sami-icon fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

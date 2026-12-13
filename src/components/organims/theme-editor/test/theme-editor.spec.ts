@@ -74,4 +74,20 @@ describe('sami-theme-editor', () => {
     expect(css).toContain('--sami-duration-3: 360ms');
     expect(css).toContain('--sami-topbar-height: 64px');
   });
+
+  it('color del texto: automático por defecto, propio al elegirlo y vuelta al automático', async () => {
+    const page = await newSpecPage({ components: [ThemeEditor], html: `<sami-theme-editor live="false"></sami-theme-editor>` });
+    const picker = () => page.root!.querySelector('.sami-theme-editor__ink sami-color-picker')!;
+    expect(picker().getAttribute('label')).toBe('Color del texto');
+    expect(page.root!.querySelector('.sami-theme-editor__ink sami-button')).toBeNull();
+    picker().dispatchEvent(new CustomEvent('samiChange', { detail: '#3b0764' }));
+    await page.waitForChanges();
+    expect(await page.root!.getConfig()).toEqual({ ink: '#3b0764' });
+    expect(await page.root!.getCss()).toContain('--sami-ink: #3b0764');
+    const reset = page.root!.querySelector<HTMLElement>('.sami-theme-editor__ink sami-button')!;
+    expect(reset.getAttribute('label')).toBe('Volver al color automático');
+    reset.click();
+    await page.waitForChanges();
+    expect(await page.root!.getConfig()).toEqual({});
+  });
 });

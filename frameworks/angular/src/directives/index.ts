@@ -34,6 +34,7 @@ export const DIRECTIVES = [
   d.SamiCheckbox,
   d.SamiChipGroup,
   d.SamiChipsInput,
+  d.SamiClock,
   d.SamiCloseButton,
   d.SamiCodeSnippet,
   d.SamiCollapse,
@@ -149,9 +150,11 @@ export const DIRECTIVES = [
   d.SamiSpinner,
   d.SamiStat,
   d.SamiStepper,
+  d.SamiStopwatch,
   d.SamiStoreCard,
   d.SamiSubscriber,
   d.SamiSwitch,
+  d.SamiSystemStatus,
   d.SamiTab,
   d.SamiTabs,
   d.SamiTag,
@@ -162,6 +165,7 @@ export const DIRECTIVES = [
   d.SamiTicket,
   d.SamiTicketSelector,
   d.SamiTimePicker,
+  d.SamiTimeProgress,
   d.SamiTimeSlots,
   d.SamiTimeline,
   d.SamiToaster,
@@ -176,5 +180,6 @@ export const DIRECTIVES = [
   d.SamiVirtualKeyboard,
   d.SamiWeeklyHours,
   d.SamiWhiteboard,
-  d.SamiWizard
+  d.SamiWizard,
+  d.SamiWorldClock
 ];

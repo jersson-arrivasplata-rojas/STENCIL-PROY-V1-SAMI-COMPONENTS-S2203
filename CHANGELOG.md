@@ -2,6 +2,33 @@
 
 ## Sin publicar
 
+### Widgets de hora y fecha
+- `sami-clock`: hora del sistema, fecha actual o fecha y hora, en digital, analógico u hoja de calendario; otra zona horaria, 12 o 24 horas, con o sin segundos.
+- `sami-world-clock`: relojes del mundo con día o noche, «mañana» o «ayer» y la diferencia con la hora local.
+- `sami-stopwatch`: cronómetro con vueltas y temporizador con duraciones rápidas y anillo de progreso.
+- `sami-time-progress`: cuánto ha pasado del día, la semana, el mes, el trimestre y el año.
+- `sami-system-status`: hora, zona, idioma, conexión, ventana, tema, batería, dispositivo y navegador.
+- Sección «Widgets» en la galería (con la cuenta atrás).
+- `utils/clock`: `onTick` (un solo temporizador alineado al segundo y en pausa con la pestaña oculta), `zoneTime`, `zoneDate`, `zoneDiff`, `isoWeek`, `periodProgress`, `formatDuration`…; `browserName` y `osName` en `utils/device`.
+- Iconos `battery`, `battery-charging`, `languages` y `contrast`.
+
+### Pizarra: flechas en ángulo flexibles
+- Las flechas en ángulo salen perpendiculares al lado de la figura y entran igual en la otra, con los codos redondeados.
+- Con las figuras en diagonal hacen un solo codo («L») en lugar de pasarse de largo; al mover las figuras eligen otra vez los lados.
+- El tramo central se arrastra para moverlo (asa alargada).
+- Las curvas también salen en la dirección del lado al que están enganchadas.
+- `utils/whiteboard`: `elbowRoute`, `elbowSides`, `sideOf`, `sidePoint`, `roundedPath`, `elbowBendThrough`; los conectores guardan `startSide` y `endSide`.
+
+### Pizarra: importar y exportar diagramas
+- Exportar a draw.io (`.drawio`) y Mermaid; el PNG y el SVG llevan la pizarra dentro (`exportPng()` y `exportSvg()` también, salvo con `state = false`), así que al abrirlos aquí se siguen editando.
+- Abrir, arrastrar o pegar pizarras de SAMI, draw.io / diagrams.net (también comprimidos), Excalidraw y Mermaid (`flowchart`/`graph` y `stateDiagram`, con `subgraph`, etiquetas y estilos); «Pegar código de diagrama» en el menú «Más».
+- Las flechas de vuelta de un diagrama Mermaid rodean por fuera en lugar de pisar las de ida.
+- Métodos `importText()`, `importFile()`, `exportDrawio()` y `exportMermaid()`; `utils/mermaid` y `utils/diagram-io`.
+
+### Tema completo: color del texto
+- `ink` en el tema y en `sami-theme-editor`: color del texto aparte de los que trae cada fondo; los textos secundarios se derivan de él con contraste comprobado, también en modo oscuro.
+- `inkTokens()` y `THEME_INKS`.
+
 ### Pizarra estilo Miro
 - Barra de herramientas vertical a la izquierda, con menús para formas (y una sección de líneas y flechas), dibujo (bolígrafo, resaltador, láser y borrador), plantillas e iconos; deshacer y rehacer abajo, y exportar, importar y más opciones arriba.
 - Flechas libres:

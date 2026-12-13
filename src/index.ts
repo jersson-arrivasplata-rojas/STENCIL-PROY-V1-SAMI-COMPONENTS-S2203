@@ -52,7 +52,7 @@ export { amountInWords, numberToWords } from './utils/words';
 /* Utilidades del navegador (portapapeles, dispositivo, DOM, descargas, compartir, código): úsalas en vez de reescribirlas */
 export { copyText, copyFrom, readCopySource, readClipboard } from './utils/clipboard';
 export type { CopyOptions } from './utils/clipboard';
-export { isMobile, isTouch, isIOS, isAndroid, isApple, isStandalone, prefersReducedMotion, prefersDark, matches, onMedia, deviceInfo, registerDeviceCheck, registerMobilePattern } from './utils/device';
+export { isMobile, isTouch, isIOS, isAndroid, isApple, isStandalone, prefersReducedMotion, prefersDark, matches, onMedia, deviceInfo, registerDeviceCheck, registerMobilePattern, browserName, osName } from './utils/device';
 export type { DeviceInfo } from './utils/device';
 export { byId, qs, qsa, cssEscape, normalizeText, filterElements } from './utils/dom';
 export type { FilterOptions, FilterResult, FilterSource, FilterTarget, FilterMatch } from './utils/dom';
@@ -68,7 +68,7 @@ export { applyBrand, resetBrand, brandCss, brandTokens } from './utils/brand';
 export type { BrandTokens, BrandTokenMap, BrandCssOptions, ApplyBrandOptions } from './utils/brand';
 export { normalizeHex, contrastRatio, readableInk } from './utils/color';
 /* Tema completo (UI theme): marca, neutros, estados, tipografía, radios, bordes, sombras y densidad; lo edita sami-theme-editor */
-export { applyTheme, resetTheme, themeCss, themeJs, themeTokens, inkTokens, diffTheme, normalizeTheme, saveTheme, loadTheme, restoreTheme, THEME_DEFAULTS, THEME_PRESETS, THEME_FONTS } from './utils/theme';
+export { applyTheme, resetTheme, themeCss, themeJs, themeTokens, inkTokens, THEME_INKS, diffTheme, normalizeTheme, saveTheme, loadTheme, restoreTheme, THEME_DEFAULTS, THEME_PRESETS, THEME_FONTS } from './utils/theme';
 export type { ThemeConfig, ThemeTokens, ThemeCssOptions, ApplyThemeOptions, ThemeNeutral, ThemeShadow, ThemeMotion, TokenMap } from './utils/theme';
 export { BASE_TONES, STATUS_CATEGORIES, statusDef, isStatus, resolveTone, statusIcon, statusLabel, statusUrgent, statusBusy, statusList, registerStatus } from './utils/status';
 export type { BaseTone, SamiStatus, SeverityStatus, OperationStatus, InteractionStatus, AvailabilityStatus, NoveltyStatus, SecurityStatus, StatusCategory, StatusDef, ToneOrStatus } from './utils/status';
@@ -101,4 +101,15 @@ export type { QuizQuestion, QuizResult } from './components/organims/quiz/quiz';
 export type { CommentItem, CommentUser } from './components/organims/comments/comments';
 export type { SeatZone, SeatRow } from './components/organims/seat-map/seat-map';
 export type { TicketType } from './components/organims/ticket-selector/ticket-selector';
-export type { WbElement } from './components/organims/whiteboard/whiteboard';
+export type { WbElement, WbExportFormat, WbRoute, WbSide } from './components/organims/whiteboard/whiteboard';
+export type { WorldClockZone } from './components/molecules/world-clock/world-clock';
+export type { StopwatchLap } from './components/molecules/stopwatch/stopwatch';
+export type { SystemStatusItem } from './components/molecules/system-status/system-status';
+// Hora y fechas para widgets: zonas horarias, semanas ISO, avance del día/año, duraciones
+export { onTick, isTimeZone, localTimeZone, zoneParts, zoneOffset, zoneDiff, formatZoneDiff, zoneName, zoneCity, zoneTime, zoneDate, isNight, isoWeek, dayOfYear, isLeapYear, daysInMonth, periodProgress, formatDuration } from './utils/clock';
+export type { TimeFormatOptions, TimePeriod } from './utils/clock';
+// Diagramas: Mermaid → pizarra, draw.io / Excalidraw ida y vuelta, pizarra guardada dentro de PNG/SVG
+export { MermaidError, extractMermaid, looksLikeMermaid, parseMermaid, mermaidToElements } from './utils/mermaid';
+export type { MermaidDirection, MermaidOptions } from './utils/mermaid';
+export { wbDocument, embedInSvg, readSvgState, embedInPng, readPngState, toDrawio, fromDrawio, parseDrawioStyle, looksLikeDrawio, looksLikeExcalidraw, fromExcalidraw, toMermaid } from './utils/diagram-io';
+export type { WbDocument, DrawioExportOptions } from './utils/diagram-io';

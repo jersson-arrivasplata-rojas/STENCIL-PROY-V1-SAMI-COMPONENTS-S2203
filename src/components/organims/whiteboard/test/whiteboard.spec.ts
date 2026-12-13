@@ -75,9 +75,11 @@ describe('sami-whiteboard', () => {
   it('el menú Más incluye minimapa y atajos; Exportar, formatos y copiar como imagen', async () => {
     const page = await newSpecPage({ components: [Whiteboard], html: `<sami-whiteboard></sami-whiteboard>` });
     const text = Array.from(page.root.querySelectorAll('sami-menu-item')).map(m => m.textContent);
-    expect(Array.from(page.root.querySelectorAll('.sami-wb__fmt')).map(b => b.textContent)).toEqual(['PNG', 'JPG', 'SVG', 'PDF', 'HTML', 'JSON']);
+    expect(Array.from(page.root.querySelectorAll('.sami-wb__fmt')).map(b => b.textContent)).toEqual(['PNG', 'JPG', 'SVG', 'PDF', 'HTML', 'JSON', 'draw.io', 'Mermaid']);
     expect(Array.from(page.root.querySelectorAll('.sami-wb__exp-actions sami-button')).map(b => b.getAttribute('label'))).toContain('Copiar como imagen');
     expect(text).toContain('Minimapa');
+    expect(text.some(x => /Pegar código de diagrama/.test(x))).toBe(true);
+    expect(page.root.querySelector('sami-modal.sami-wb__code')).not.toBeNull();
     expect(text).toContain('Atajos de teclado');
     expect(page.root.querySelector('sami-modal.sami-wb__keys')).not.toBeNull();
   });
@@ -106,5 +108,36 @@ describe('sami-whiteboard', () => {
     const html = await page.root.exportHtml();
     expect(html.indexOf('<!DOCTYPE html>')).toBe(0);
     expect(html).toContain('<svg');
+  });
+
+  it('importText(): Mermaid, draw.io y pizarras de SAMI; avisa si no lo entiende', async () => {
+    const page = await newSpecPage({ components: [Whiteboard], html: `<sami-whiteboard></sami-whiteboard>` });
+    const n = await page.root.importText('```mermaid\ngraph TD\n  A[Inicio] --> B{¿Listo?}\n  B -->|Sí| C[Fin]\n```');
+    expect(n).toBe(5);
+    let els = await page.root.getElements();
+    expect(els.filter(e => e.type === 'arrow').every(e => e.start && e.end)).toBe(true);
+    // draw.io de vuelta: misma cantidad
+    const xml = await page.root.exportDrawio();
+    expect(xml).toContain('<mxfile');
+    await page.root.clear();
+    expect(await page.root.importText(xml)).toBe(5);
+    // Mermaid de salida
+    expect(await page.root.exportMermaid()).toMatch(/^flowchart (TD|LR)/);
+    // Una pizarra de SAMI la sustituye
+    expect(await page.root.importText(JSON.stringify({ type: 'sami-whiteboard', elements: [box('solo', 0, 0)] }))).toBe(1);
+    els = await page.root.getElements();
+    expect(els.map(e => e.id)).toEqual(['solo']);
+    // Lo que no entiende: no cambia nada
+    expect(await page.root.importText('sequenceDiagram\n A->>B: hola')).toBe(0);
+    expect(await page.root.importText('hola')).toBe(0);
+    expect((await page.root.getElements()).length).toBe(1);
+  });
+
+  it('el SVG exportado lleva la pizarra dentro (y se puede quitar)', async () => {
+    const page = await newSpecPage({ components: [Whiteboard], html: `<sami-whiteboard></sami-whiteboard>` });
+    await page.root.setElements([box('a', 0, 0, { text: 'Hola' })]);
+    await page.waitForChanges();
+    expect(await page.root.exportSvg()).toContain('data-sami-whiteboard');
+    expect(await page.root.exportSvg(undefined, false)).not.toContain('data-sami-whiteboard');
   });
 });

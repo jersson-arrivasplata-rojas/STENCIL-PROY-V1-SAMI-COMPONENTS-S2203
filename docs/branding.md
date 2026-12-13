@@ -103,7 +103,7 @@ un `<style>` al final de `<head>`). Desde JavaScript:
 ```js
 import { applyTheme, themeCss, resetTheme, THEME_PRESETS } from '@jersson-arrivasplata-rojas/sami';
 
-const tema = { brand: '#0f766e', neutral: 'warm', font: 'humanist', radius: 12, density: 0.9, motion: 'fast' };
+const tema = { brand: '#0f766e', neutral: 'warm', ink: '#134e4a', font: 'humanist', radius: 12, density: 0.9, motion: 'fast' };
 applyTheme(tema);                               // <style id="sami-theme"> al final de <head>
 applyTheme(tema, { selector: '.mi-zona' });     // solo dentro de .mi-zona
 const css = themeCss(tema);                     // solo los cambios
@@ -115,7 +115,11 @@ resetTheme();                                   // vuelve a SAMI
 Los colores de estado (éxito, aviso, error, información, crítico y experimental) y de marca pasan por el mismo cálculo que `applyBrand()`
 (pasos claros y oscuros con contraste comprobado). Con CSP estricta usa
 `themeCss()` en tu hoja o `applyTheme(tema, { nonce })`. `motion` acepta `none`, `fast`, `default` o `slow` y cambia
-`--sami-duration-1..3`. La galería lo muestra en «Tema completo de la
+`--sami-duration-1..3`. `ink` fija el color del texto además de los que trae cada
+fondo: de él salen el texto principal (contraste 7:1), el secundario y el apagado
+(4,5:1) y el sutil (3:1), y en modo oscuro se usa una versión clara del mismo tono.
+Sin `ink`, el texto es el del fondo elegido (`THEME_INKS[neutral]`); `inkTokens(color, neutral)`
+devuelve esos tokens. La galería lo muestra en «Tema completo de la
 interfaz» (`demo/components.html#sami-docs-uitheme`).
 
 ## Botones y colores propios sin romper el diseño

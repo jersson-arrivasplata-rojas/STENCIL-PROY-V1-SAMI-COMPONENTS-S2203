@@ -1,5 +1,5 @@
 import { contrastRatio } from './color';
-import { applyTheme, diffTheme, loadTheme, normalizeTheme, resetTheme, restoreTheme, themeCss, themeJs, themeTokens, THEME_FONTS, THEME_PRESETS } from './theme';
+import { applyTheme, diffTheme, inkTokens, THEME_INKS, loadTheme, normalizeTheme, resetTheme, restoreTheme, themeCss, themeJs, themeTokens, THEME_FONTS, THEME_PRESETS } from './theme';
 
 describe('theme', () => {
   it('sin cambios no genera CSS; con full genera todos los tokens con los valores de SAMI', () => {
@@ -95,5 +95,33 @@ describe('theme', () => {
     expect(themeCss({ motion: 'fast' })).toContain('--sami-duration-2: 120ms');
     expect(themeCss({ motion: 'default' })).toBe('');
     expect(normalizeTheme({ motion: 'rapidisimo' as any })).toEqual({});
+  });
+
+  it('color de texto propio: legible en claro y en oscuro, con secundarios derivados', () => {
+    expect(themeCss({ ink: '' })).toBe('');
+    const base = themeTokens({}, { full: true });
+    const t = themeTokens({ ink: '#3b0764' });
+    expect(t.light['--sami-ink']).toBeDefined();
+    expect(t.dark['--sami-ink']).toBeDefined();
+    (['light', 'dark'] as const).forEach(mode => {
+      const bg = base[mode]['--sami-bg'];
+      const surface = base[mode]['--sami-surface'];
+      expect(contrastRatio(t[mode]['--sami-ink'], bg)).toBeGreaterThanOrEqual(7);
+      expect(contrastRatio(t[mode]['--sami-ink'], surface)).toBeGreaterThanOrEqual(7);
+      expect(contrastRatio(t[mode]['--sami-ink-2'], surface)).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(t[mode]['--sami-muted'], surface)).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(t[mode]['--sami-subtle'], surface)).toBeGreaterThanOrEqual(3);
+    });
+    // un color oscuro se usa tal cual en claro; en oscuro, su versión clara
+    expect(t.light['--sami-ink']).toBe('#3b0764');
+    expect(t.dark['--sami-ink']).not.toBe('#3b0764');
+    // un color claro se oscurece en claro y se usa en oscuro
+    const light = inkTokens('#fde68a', 'warm');
+    expect(contrastRatio(light.light['--sami-ink'], '#ffffff')).toBeGreaterThanOrEqual(7);
+    // valores no válidos se ignoran
+    expect(normalizeTheme({ ink: 'url(x)' }).ink).toBeUndefined();
+    expect(THEME_INKS.cool).toBe(base.light['--sami-ink']);
+    // cambiar el fondo recalcula el texto propio
+    expect(themeTokens({ ink: '#3b0764', neutral: 'warm' }).light['--sami-muted']).toBeDefined();
   });
 });
