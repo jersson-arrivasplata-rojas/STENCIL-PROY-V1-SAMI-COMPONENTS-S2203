@@ -3,6 +3,7 @@ import { closeDialog, isDialogOpen, openDialog } from '../../../utils/dialog';
 import { parseJson, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { hostChildren } from '../../../utils/slots';
+import { lockScroll, unlockScroll } from '../../../utils/scroll-lock';
 
 export interface LightboxImage {
   src: string;
@@ -68,6 +69,10 @@ export class Lightbox {
   private dialogEl?: HTMLDialogElement;
   private hasCta = false;
 
+  disconnectedCallback() {
+    unlockScroll(this);
+  }
+
   componentWillLoad() {
     this.hasCta = hostChildren(this.host).some(c => c.getAttribute('slot') === 'cta');
   }
@@ -98,7 +103,7 @@ export class Lightbox {
     if (!dlg) return;
     if (i >= 0 && !isDialogOpen(dlg)) {
       openDialog(dlg, () => (this.index = -1));
-      document.documentElement.classList.add('sami-modal-open');
+      lockScroll(this);
     } else if (i < 0 && isDialogOpen(dlg)) {
       closeDialog(dlg);
     }
@@ -112,7 +117,7 @@ export class Lightbox {
   }
 
   private onNativeClose = () => {
-    document.documentElement.classList.remove('sami-modal-open');
+    unlockScroll(this);
     if (this.index >= 0) this.index = -1;
     this.samiClose.emit();
   };

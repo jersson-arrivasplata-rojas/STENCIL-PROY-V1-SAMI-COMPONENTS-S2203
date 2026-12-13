@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Portada (hero) · SAMI</title>
+  <meta name="description" content="Portada de un sitio o de una página de servicio: antetítulo, título (h1), descripción, acciones, cifras y una imagen. Tres disposiciones: split (texto e imagen lado a lado), cover " />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
+  <link rel="author" href="https://jerssonarrivasplata.com" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="componente-hero.html" />
+  <link rel="alternate" hreflang="es" href="componente-hero.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="componente-hero.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="componente-hero.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="componente-hero.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Portada (hero) · SAMI" />
+  <meta property="og:description" content="Portada de un sitio o de una página de servicio: antetítulo, título (h1), descripción, acciones, cifras y una imagen. Tres disposiciones: split (texto e imagen lado a lado), cover " />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Portada (hero) · SAMI" />
+  <meta name="twitter:description" content="Portada de un sitio o de una página de servicio: antetítulo, título (h1), descripción, acciones, cifras y una imagen. Tres disposiciones: split (texto e imagen lado a lado), cover " />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Portada (hero)",
+      "description": "Portada de un sitio o de una página de servicio: antetítulo, título (h1), descripción, acciones, cifras y una imagen. Tres disposiciones: split (texto e imagen lado a lado), cover ",
+      "inLanguage": "es",
+      "url": "componente-hero.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Componentes",
+          "item": "componentes.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Portada (hero)",
+          "item": "componente-hero.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Portada (hero)" data-docs-section="componentes">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+  <div class="sami-docs-layout">
+  <article class="sami-docs-article" id="sami-docs-article">
+    <header class="sami-docs-page-head sami-docs-comp-head">
+      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Secciones de sitio web","href":"components-sitios.html"},{"label":"Portada (hero)"}]'></sami-breadcrumbs>
+      <p class="sami-docs-eyebrow"><sami-icon name="globe" size="14"></sami-icon> Secciones de sitio web</p>
+      <h1 class="sami-docs-page-title">Portada (hero)</h1>
+      <p class="sami-docs-page-lead" lang="es">Portada de un sitio o de una página de servicio: antetítulo, título (h1), descripción, acciones, cifras y una imagen. Tres disposiciones: <code>split</code> (texto e imagen lado a lado), <code>cover</code> (imagen de fondo con velo) y <code>center</code>.</p>
+      <div class="sami-docs-comp-more" lang="es">
+        <p>Colores y medidas en tokens: --sami-hero-overlay, --sami-hero-min-height.</p>
+      </div>
+      <div class="sami-docs-comp-meta">
+        <code class="sami-docs-tag" translate="no">&lt;sami-hero&gt;</code>
+        <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-hero&gt;&lt;/sami-hero&gt;" label="Copiar la etiqueta"></sami-copy-button>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-sitios.html#sami-gallery-title-hero" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/hero/hero.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/hero/readme.md" target="_blank" label="Readme"></sami-button></span>
+      </div>
+    </header>
+    <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
+      <h2 id="sami-docs-c-mobile">En el teléfono</h2>
+      <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
+      <p class="sami-docs-note"><span>Funciona en apps híbridas (Capacitor, Cordova o PWA): es un Web Component dentro de la vista web.</span> <span>Pulsa «Vista móvil» en cualquier ejemplo para verlo a 390 px.</span> <a href="components-movil.html#sami-gallery-support">Qué pasa con cada componente en el teléfono</a></p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-examples">
+      <h2 id="sami-docs-c-examples">Ejemplos</h2>
+      <div class="sami-docs-examples">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-basic-h">
+        <h3 class="sami-gallery-card__title" id="sami-docs-c-basic-h">Básico</h3>
+        <div class="sami-docs-demo">
+          <sami-hero layout="cover" level="2" eyebrow="Ingeniería" heading="Estructuras metálicas a medida" description="Diseño, fabricación y montaje con equipo propio." image="img/almacen.svg">
+            <sami-button slot="actions" variant="primary" label="Solicitar cotización"></sami-button>
+          </sami-hero>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-hero layout="cover" level="2" eyebrow="Ingeniería" heading="Estructuras metálicas a medida" description="Diseño, fabricación y montaje con equipo propio." image="img/almacen.svg">
+              <sami-button slot="actions" variant="primary" label="Solicitar cotización"></sami-button>
+            </sami-hero>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-hero layout="cover" level="2" eyebrow="Ingeniería" heading="Estructuras metálicas a medida" description="Diseño, fabricación y montaje con equipo propio." image="img/almacen.svg">
+              <sami-button slot="actions" variant="primary" label="Solicitar cotización"></sami-button>
+            </sami-hero>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-v-layout-h">
+        <h3 class="sami-gallery-card__title" id="sami-docs-c-v-layout-h">Disposición</h3>
+        <div class="sami-docs-vars is-wide">
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-hero layout="center" level="2" eyebrow="Ingeniería" heading="Estructuras metálicas a medida" description="Diseño, fabricación y montaje con equipo propio." image="img/almacen.svg">
+                <sami-button slot="actions" variant="primary" label="Solicitar cotización"></sami-button>
+              </sami-hero>
+            </div>
+            <figcaption><code translate="no">layout="center"</code></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-hero layout="cover" level="2" eyebrow="Ingeniería" heading="Estructuras metálicas a medida" description="Diseño, fabricación y montaje con equipo propio." image="img/almacen.svg">
+                <sami-button slot="actions" variant="primary" label="Solicitar cotización"></sami-button>
+              </sami-hero>
+            </div>
+            <figcaption><code translate="no">layout="cover"</code></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-hero layout="split" level="2" eyebrow="Ingeniería" heading="Estructuras metálicas a medida" description="Diseño, fabricación y montaje con equipo propio." image="img/almacen.svg">
+                <sami-button slot="actions" variant="primary" label="Solicitar cotización"></sami-button>
+              </sami-hero>
+            </div>
+            <figcaption><code translate="no">layout="split"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
+          </figure>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-vars is-wide">
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-hero layout="center" level="2" eyebrow="Ingeniería" heading="Estructuras metálicas a medida" description="Diseño, fabricación y montaje con equipo propio." image="img/almacen.svg">
+                  <sami-button slot="actions" variant="primary" label="Solicitar cotización"></sami-button>
+                </sami-hero>
+              </div>
+              <figcaption><code translate="no">layout="center"</code></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-hero layout="cover" level="2" eyebrow="Ingeniería" heading="Estructuras metálicas a medida" description="Diseño, fabricación y montaje con equipo propio." image="img/almacen.svg">
+                  <sami-button slot="actions" variant="primary" label="Solicitar cotización"></sami-button>
+                </sami-hero>
+              </div>
+              <figcaption><code translate="no">layout="cover"</code></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-hero layout="split" level="2" eyebrow="Ingeniería" heading="Estructuras metálicas a medida" description="Diseño, fabricación y montaje con equipo propio." image="img/almacen.svg">
+                  <sami-button slot="actions" variant="primary" label="Solicitar cotización"></sami-button>
+                </sami-hero>
+              </div>
+              <figcaption><code translate="no">layout="split"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
+            </figure>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-hero layout="center" level="2" eyebrow="Ingeniería" heading="Estructuras metálicas a medida" description="Diseño, fabricación y montaje con equipo propio." image="img/almacen.svg">
+              <sami-button slot="actions" variant="primary" label="Solicitar cotización"></sami-button>
+            </sami-hero>
+            <!-- Las demás copias: solo cambia layout="cover" · layout="split" -->
+          </script>
+        </sami-code-snippet>
+      </section>
+      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
+      <div class="sami-docs-more-grid">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">image</code>, <code translate="no">image-alt</code> y <code translate="no">stats</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-sitios.html#sami-gallery-title-hero">Hero (portada)</a></p>
+        <div class="sami-docs-demo">
+          <sami-hero level="2" eyebrow="Norte Labs · Consultoría" heading="Productos digitales accesibles y fáciles de mantener" description="Diseñamos y construimos interfaces con componentes web que funcionan en cualquier framework." image="img/equipo.svg" image-alt="Equipo de trabajo revisando un prototipo" stats='[{"value":"+120","label":"Proyectos"},{"value":"12 años","label":"De experiencia"},{"value":"3","label":"Idiomas"}]'>
+            <sami-button slot="actions" variant="primary" icon-end="arrow-right" label="Hablemos"></sami-button>
+            <sami-button slot="actions" label="Ver servicios"></sami-button>
+          </sami-hero>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-hero level="2" eyebrow="Norte Labs · Consultoría" heading="Productos digitales accesibles y fáciles de mantener" description="Diseñamos y construimos interfaces con componentes web que funcionan en cualquier framework." image="img/equipo.svg" image-alt="Equipo de trabajo revisando un prototipo" stats='[{"value":"+120","label":"Proyectos"},{"value":"12 años","label":"De experiencia"},{"value":"3","label":"Idiomas"}]'>
+              <sami-button slot="actions" variant="primary" icon-end="arrow-right" label="Hablemos"></sami-button>
+              <sami-button slot="actions" label="Ver servicios"></sami-button>
+            </sami-hero>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-hero level="2" eyebrow="Norte Labs · Consultoría" heading="Productos digitales accesibles y fáciles de mantener" description="Diseñamos y construimos interfaces con componentes web que funcionan en cualquier framework." image="img/equipo.svg" image-alt="Equipo de trabajo revisando un prototipo" stats='[{"value":"+120","label":"Proyectos"},{"value":"12 años","label":"De experiencia"},{"value":"3","label":"Idiomas"}]'>
+              <sami-button slot="actions" variant="primary" icon-end="arrow-right" label="Hablemos"></sami-button>
+              <sami-button slot="actions" label="Ver servicios"></sami-button>
+            </sami-hero>
+          </script>
+        </sami-code-snippet>
+      </section>
+      </div>
+      <div id="sami-docs-c-context">
+        <h3 class="sami-docs-h3">En contexto</h3>
+        <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-sitios.html#sami-gallery-title-hero"><span>Hero (portada)</span></a></li></ul>
+      </div>
+      </div>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-usage">
+      <h2 id="sami-docs-c-usage">Uso</h2>
+      <p>Con SAMI cargado en la página, la etiqueta funciona en HTML y en cualquier framework. Si tu proyecto usa un empaquetador, importa solo este componente.</p>
+      <sami-code-snippet heading="Instalar y usar">
+        <script type="text/plain" data-language="html" data-label="HTML">
+<link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
+<script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
+
+<sami-hero layout="cover" level="2" eyebrow="Ingeniería" heading="Estructuras metálicas a medida" description="Diseño, fabricación y montaje con equipo propio." image="img/almacen.svg">
+  <sami-button slot="actions" variant="primary" label="Solicitar cotización"></sami-button>
+</sami-hero>
+        </script>
+        <script type="text/plain" data-language="bash" data-label="npm">
+npm install @jersson-arrivasplata-rojas/sami
+        </script>
+        <script type="text/plain" data-language="js" data-label="Solo este componente">
+import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+import { defineCustomElement } from '@jersson-arrivasplata-rojas/sami/dist/components/sami-hero';
+
+defineCustomElement(); // registra <sami-hero> y los componentes que usa
+        </script>
+        <script type="text/plain" data-language="tsx" data-label="React">
+// React 19: la etiqueta tal cual.
+// React 16–18: envoltorios <SamiHero> (ver la guía por framework).
+// Tipos: HTMLSamiHeroElement en @jersson-arrivasplata-rojas/sami
+export function Ejemplo() {
+  return (
+    <sami-hero layout="cover" level="2" eyebrow="Ingeniería" heading="Estructuras metálicas a medida" description="Diseño, fabricación y montaje con equipo propio." image="img/almacen.svg">
+      <sami-button slot="actions" variant="primary" label="Solicitar cotización"></sami-button>
+    </sami-hero>
+  );
+}
+        </script>
+        <script type="text/plain" data-language="vue" data-label="Vue">
+<!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
+<template>
+  <sami-hero layout="cover" level="2" eyebrow="Ingeniería" heading="Estructuras metálicas a medida" description="Diseño, fabricación y montaje con equipo propio." image="img/almacen.svg">
+    <sami-button slot="actions" variant="primary" label="Solicitar cotización"></sami-button>
+  </sami-hero>
+</template>
+        </script>
+        <script type="text/plain" data-language="angular" data-label="Angular">
+<!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
+<sami-hero layout="cover" level="2" eyebrow="Ingeniería" heading="Estructuras metálicas a medida" description="Diseño, fabricación y montaje con equipo propio." image="img/almacen.svg">
+  <sami-button slot="actions" variant="primary" label="Solicitar cotización"></sami-button>
+</sami-hero>
+        </script>
+      </sami-code-snippet>
+      <p class="sami-docs-note">Svelte, Solid y los demás, y los detalles de cada framework: <a href="components.html#sami-docs-install">guía de instalación</a> · <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía por framework</a>.</p>
+      <h3 class="sami-docs-h3" id="sami-docs-c-notes-html">Notas de uso</h3>
+      <div class="sami-docs-md" lang="es">
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="html">
+<!-- split: texto e imagen lado a lado -->
+<sami-hero
+  eyebrow="Norte Labs · Consultoría"
+  heading="Productos digitales accesibles, rápidos y fáciles de mantener"
+  description="Diseñamos y construimos interfaces con componentes web que funcionan en cualquier framework."
+  image="/img/equipo.jpg"
+  image-alt="Equipo de Norte Labs revisando un prototipo"
+  stats='[{"value":"+120","label":"Proyectos"},{"value":"12 años","label":"De experiencia"}]'
+>
+  <sami-button slot="actions" variant="primary" href="#contacto">Hablemos</sami-button>
+  <sami-button slot="actions" href="#servicios">Ver servicios</sami-button>
+</sami-hero>
+
+<!-- cover: imagen de fondo con velo (--sami-hero-overlay) -->
+<sami-hero layout="cover" heading="Estructuras metálicas a medida" image="/img/planta.jpg"></sami-hero>
+
+<!-- center, con contenido propio en el slot media de split -->
+<sami-hero layout="center" heading="Clases particulares de Derecho" description="Elige tu paquete y reserva tu horario."></sami-hero>
+          </script>
+        </sami-code-snippet>
+        <p>Tokens: <code>--sami-hero-overlay</code>, <code>--sami-hero-min-height</code>, <code>--sami-hero-bg</code>, <code>--sami-hero-title-size</code>, <code>--sami-hero-max</code>, <code>--sami-hero-media-ratio</code>.</p>
+      </div>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-api">
+      <h2 id="sami-docs-c-api">API</h2>
+      
+      <h3 class="sami-docs-h3" id="sami-docs-c-props">Propiedades</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Propiedad / atributo</th><th scope="col">Descripción</th><th scope="col">Tipo</th><th scope="col">Por defecto</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">description</code></th><td><span lang="es">Texto de apoyo.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">eyebrow</code></th><td><span lang="es">Antetítulo («Consultoría», «Ingeniería industrial»).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">heading</code></th><td><span lang="es">Título principal.</span></td><td><code translate="no">string</code></td><td><code translate="no">''</code></td></tr>
+            <tr><th scope="row"><code translate="no">image</code></th><td><span lang="es">Imagen (URL): lateral en <code>split</code>, de fondo en <code>cover</code>.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">imageAlt</code><br><code class="sami-docs-attr" translate="no">image-alt</code></th><td><span lang="es">Texto alternativo de la imagen en <code>split</code> (en <code>cover</code> es decorativa).</span></td><td><code translate="no">string</code></td><td><code translate="no">''</code></td></tr>
+            <tr><th scope="row"><code translate="no">layout</code></th><td><span lang="es">Disposición.</span></td><td><code translate="no">"center" | "cover" | "split"</code></td><td><code translate="no">'split'</code></td></tr>
+            <tr><th scope="row"><code translate="no">level</code></th><td><span lang="es">Nivel del título: 1 en la portada, 2 si va dentro de una página.</span></td><td><code translate="no">1 | 2</code></td><td><code translate="no">1</code></td></tr>
+            <tr><th scope="row"><code translate="no">stats</code></th><td><span lang="es">Cifras bajo las acciones: array o JSON <code>[{ "value": "+120", "label": "Proyectos" }]</code>.</span></td><td><code translate="no"><a href="#sami-docs-t-HeroStat">HeroStat</a>[] | string</code></td><td><code translate="no">[]</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-types">Tipos de datos</h3>
+        <p>Forma de las listas y objetos que acepta. Asígnalos por JavaScript o, si el tipo admite texto, como JSON en el atributo.</p>
+        <h4 class="sami-docs-h4" id="sami-docs-t-HeroStat"><code translate="no">HeroStat</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export interface HeroStat {
+  /** Cifra destacada («+120», «15 años»). */
+  value: string;
+  /** Qué mide. */
+  label: string;
+}
+          </script>
+        </sami-code-snippet>
+      <h3 class="sami-docs-h3" id="sami-docs-c-slots">Slots</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Slot</th><th scope="col">Descripción</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Por defecto</th><td><span lang="es">Contenido extra bajo la descripción.</span></td></tr>
+            <tr><th scope="row"><code translate="no">actions</code></th><td><span lang="es">Botones o enlaces (la acción principal primero).</span></td></tr>
+            <tr><th scope="row"><code translate="no">media</code></th><td><span lang="es">Sustituye a la imagen en <code>split</code> (vídeo, carrusel, terminal…).</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <p class="sami-docs-note">Colores, radios, espacios y tipografía salen de los tokens <code translate="no">--sami-*</code>: <a href="components-personalizar.html#sami-docs-tokens">estilos desde un solo lugar</a>.</p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-related">
+      <h2 id="sami-docs-c-related">Relacionados</h2>
+      <h3 class="sami-docs-h3">En Secciones de sitio web</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-section-heading.html"><span>Encabezado de sección</span><code translate="no">sami-section-heading</code></a></li><li><a class="sami-docs-chip" href="componente-site-footer.html"><span>Pie de sitio</span><code translate="no">sami-site-footer</code></a></li><li><a class="sami-docs-chip" href="componente-process.html"><span>Proceso</span><code translate="no">sami-process</code></a></li></ul>
+    </section>
+    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
+      <a class="sami-docs-pager__link is-prev" href="componente-site-footer.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Pie de sitio</span></a>
+      <a class="sami-docs-pager__link is-next" href="componente-process.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Proceso</span></a>
+    </nav>
+  </article>
+  <aside class="sami-docs-toc" aria-label="En esta página">
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-v-layout","label":"Disposición","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-notes-html","label":"Notas de uso","level":3},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+  </aside>
+  </div>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

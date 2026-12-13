@@ -6,6 +6,7 @@ const STORAGE_KEY = 'sami-theme';
 /**
  * Alterna entre tema claro y oscuro escribiendo <html data-theme>.
  * La elección se guarda en localStorage; sin elección se sigue al sistema.
+ * Si otra parte cambia `data-theme` (syncDocument, otra microapp), el botón lo sigue.
  */
 @Component({
   tag: 'sami-theme-toggle',
@@ -19,6 +20,23 @@ export class ThemeToggle {
 
   /** Se emite al cambiar el tema. */
   @Event() samiThemeChange: EventEmitter<'light' | 'dark'>;
+
+  private observer: MutationObserver | null = null;
+
+  connectedCallback() {
+    if (typeof MutationObserver === 'undefined' || this.observer) return;
+    const html = document.documentElement;
+    this.observer = new MutationObserver(() => {
+      const attr = html.getAttribute('data-theme');
+      if ((attr === 'dark' || attr === 'light') && attr !== this.theme) this.theme = attr;
+    });
+    this.observer.observe(html, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
+  disconnectedCallback() {
+    if (this.observer) this.observer.disconnect();
+    this.observer = null;
+  }
 
   componentWillLoad() {
     const stored = this.read();

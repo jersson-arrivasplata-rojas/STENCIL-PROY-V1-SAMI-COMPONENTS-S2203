@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Seguimiento de pedido · SAMI</title>
+  <meta name="description" content="Seguimiento de un pedido o envío: hora estimada de llegada, barra por etapas, lista de pasos con su hora y tarjeta del repartidor con llamar y escribir. status=&quot;cancelled&quot; lo marca" />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
+  <link rel="author" href="https://jerssonarrivasplata.com" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="componente-order-tracker.html" />
+  <link rel="alternate" hreflang="es" href="componente-order-tracker.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="componente-order-tracker.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="componente-order-tracker.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="componente-order-tracker.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Seguimiento de pedido · SAMI" />
+  <meta property="og:description" content="Seguimiento de un pedido o envío: hora estimada de llegada, barra por etapas, lista de pasos con su hora y tarjeta del repartidor con llamar y escribir. status=&quot;cancelled&quot; lo marca" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Seguimiento de pedido · SAMI" />
+  <meta name="twitter:description" content="Seguimiento de un pedido o envío: hora estimada de llegada, barra por etapas, lista de pasos con su hora y tarjeta del repartidor con llamar y escribir. status=&quot;cancelled&quot; lo marca" />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Seguimiento de pedido",
+      "description": "Seguimiento de un pedido o envío: hora estimada de llegada, barra por etapas, lista de pasos con su hora y tarjeta del repartidor con llamar y escribir. status=\"cancelled\" lo marca",
+      "inLanguage": "es",
+      "url": "componente-order-tracker.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Componentes",
+          "item": "componentes.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Seguimiento de pedido",
+          "item": "componente-order-tracker.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Seguimiento de pedido" data-docs-section="componentes">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+  <div class="sami-docs-layout">
+  <article class="sami-docs-article" id="sami-docs-article">
+    <header class="sami-docs-page-head sami-docs-comp-head">
+      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Carrito, precios y pagos","href":"components-comercio.html"},{"label":"Seguimiento de pedido"}]'></sami-breadcrumbs>
+      <p class="sami-docs-eyebrow"><sami-icon name="shopping-cart" size="14"></sami-icon> Carrito, precios y pagos</p>
+      <h1 class="sami-docs-page-title">Seguimiento de pedido</h1>
+      <p class="sami-docs-page-lead" lang="es">Seguimiento de un pedido o envío: hora estimada de llegada, barra por etapas, lista de pasos con su hora y tarjeta del repartidor con llamar y escribir. <code>status="cancelled"</code> lo marca como cancelado. Cada cambio de paso se anuncia a los lectores de pantalla.</p>
+      
+      <div class="sami-docs-comp-meta">
+        <code class="sami-docs-tag" translate="no">&lt;sami-order-tracker&gt;</code>
+        <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-order-tracker&gt;&lt;/sami-order-tracker&gt;" label="Copiar la etiqueta"></sami-copy-button>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-comercio.html#sami-gallery-title-track" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/order-tracker/order-tracker.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/order-tracker/readme.md" target="_blank" label="Readme"></sami-button></span>
+      </div>
+    </header>
+    <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
+      <h2 id="sami-docs-c-mobile">En el teléfono</h2>
+      <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
+      <p class="sami-docs-note"><span>Funciona en apps híbridas (Capacitor, Cordova o PWA): es un Web Component dentro de la vista web.</span> <span>Pulsa «Vista móvil» en cualquier ejemplo para verlo a 390 px.</span> <a href="components-movil.html#sami-gallery-support">Qué pasa con cada componente en el teléfono</a></p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-examples">
+      <h2 id="sami-docs-c-examples">Ejemplos</h2>
+      <div class="sami-docs-examples">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-basic-h">
+        <h3 class="sami-gallery-card__title" id="sami-docs-c-basic-h">Básico</h3>
+        <div class="sami-docs-demo">
+          <sami-order-tracker heading="Pedido N-48210" current="onTheWay" eta="20:45" courier='{"name":"Carlos Mendoza","vehicle":"Moto","plate":"NX-1234","rating":4.9,"phone":"+51900000456"}'></sami-order-tracker>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-order-tracker heading="Pedido N-48210" current="onTheWay" eta="20:45" courier='{"name":"Carlos Mendoza","vehicle":"Moto","plate":"NX-1234","rating":4.9,"phone":"+51900000456"}'></sami-order-tracker>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-order-tracker
+              heading="Pedido N-48210"
+              current="onTheWay"
+              eta="20:45"
+              courier='{
+                "name": "Carlos Mendoza",
+                "vehicle": "Moto",
+                "plate": "NX-1234",
+                "rating": 4.9,
+                "phone": "+51900000456"
+              }'
+            ></sami-order-tracker>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-v-status-h">
+        <h3 class="sami-gallery-card__title" id="sami-docs-c-v-status-h">Estado</h3>
+        <div class="sami-docs-vars">
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-order-tracker heading="Pedido N-48210" current="onTheWay" eta="20:45" courier='{"name":"Carlos Mendoza","vehicle":"Moto","plate":"NX-1234","rating":4.9,"phone":"+51900000456"}' status="active"></sami-order-tracker>
+            </div>
+            <figcaption><code translate="no">status="active"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-order-tracker heading="Pedido N-48210" current="onTheWay" eta="20:45" courier='{"name":"Carlos Mendoza","vehicle":"Moto","plate":"NX-1234","rating":4.9,"phone":"+51900000456"}' status="cancelled"></sami-order-tracker>
+            </div>
+            <figcaption><code translate="no">status="cancelled"</code></figcaption>
+          </figure>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-vars">
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-order-tracker heading="Pedido N-48210" current="onTheWay" eta="20:45" courier='{"name":"Carlos Mendoza","vehicle":"Moto","plate":"NX-1234","rating":4.9,"phone":"+51900000456"}' status="active"></sami-order-tracker>
+              </div>
+              <figcaption><code translate="no">status="active"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-order-tracker heading="Pedido N-48210" current="onTheWay" eta="20:45" courier='{"name":"Carlos Mendoza","vehicle":"Moto","plate":"NX-1234","rating":4.9,"phone":"+51900000456"}' status="cancelled"></sami-order-tracker>
+              </div>
+              <figcaption><code translate="no">status="cancelled"</code></figcaption>
+            </figure>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-order-tracker
+              heading="Pedido N-48210"
+              current="onTheWay"
+              eta="20:45"
+              courier='{
+                "name": "Carlos Mendoza",
+                "vehicle": "Moto",
+                "plate": "NX-1234",
+                "rating": 4.9,
+                "phone": "+51900000456"
+              }'
+              status="active"
+            ></sami-order-tracker>
+            <!-- Las demás copias: solo cambia status="cancelled" -->
+          </script>
+        </sami-code-snippet>
+      </section>
+      <div id="sami-docs-c-context">
+        <h3 class="sami-docs-h3">En contexto</h3>
+        <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-comercio.html#sami-gallery-title-track"><span>Seguimiento del pedido</span></a></li></ul>
+      </div>
+      </div>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-usage">
+      <h2 id="sami-docs-c-usage">Uso</h2>
+      <p>Con SAMI cargado en la página, la etiqueta funciona en HTML y en cualquier framework. Si tu proyecto usa un empaquetador, importa solo este componente.</p>
+      <sami-code-snippet heading="Instalar y usar">
+        <script type="text/plain" data-language="html" data-label="HTML">
+<link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
+<script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
+
+<sami-order-tracker
+  heading="Pedido N-48210"
+  current="onTheWay"
+  eta="20:45"
+  courier='{
+    "name": "Carlos Mendoza",
+    "vehicle": "Moto",
+    "plate": "NX-1234",
+    "rating": 4.9,
+    "phone": "+51900000456"
+  }'
+></sami-order-tracker>
+        </script>
+        <script type="text/plain" data-language="js" data-label="JavaScript">
+const el = document.querySelector('sami-order-tracker');
+
+// Listas y objetos: también como propiedad, sin JSON en el HTML
+el.courier = {
+  "name": "Carlos Mendoza",
+  "vehicle": "Moto",
+  "plate": "NX-1234",
+  "rating": 4.9,
+  "phone": "+51900000456"
+};
+
+// Al pulsar llamar o escribir al repartidor.
+el.addEventListener('samiContact', event => {
+  console.log(event.detail); // { channel: "call" | "chat"; courier: Courier; }
+});
+        </script>
+        <script type="text/plain" data-language="bash" data-label="npm">
+npm install @jersson-arrivasplata-rojas/sami
+        </script>
+        <script type="text/plain" data-language="js" data-label="Solo este componente">
+import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+import { defineCustomElement } from '@jersson-arrivasplata-rojas/sami/dist/components/sami-order-tracker';
+
+defineCustomElement(); // registra <sami-order-tracker> y los componentes que usa
+        </script>
+        <script type="text/plain" data-language="tsx" data-label="React">
+// React 19: la etiqueta tal cual; onsamiContact escucha el evento samiContact.
+// React 16–18: envoltorios <SamiOrderTracker onSamiContact> (ver la guía por framework).
+// Tipos: HTMLSamiOrderTrackerElement en @jersson-arrivasplata-rojas/sami
+export function Ejemplo() {
+  return (
+    <sami-order-tracker
+      onsamiContact={e => console.log(e.detail)}
+      heading="Pedido N-48210"
+      current="onTheWay"
+      eta="20:45"
+      courier='{
+        "name": "Carlos Mendoza",
+        "vehicle": "Moto",
+        "plate": "NX-1234",
+        "rating": 4.9,
+        "phone": "+51900000456"
+      }'
+    />
+  );
+}
+        </script>
+        <script type="text/plain" data-language="vue" data-label="Vue">
+<!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
+<template>
+  <sami-order-tracker
+    @samiContact="onChange"
+    heading="Pedido N-48210"
+    current="onTheWay"
+    eta="20:45"
+    courier='{
+      "name": "Carlos Mendoza",
+      "vehicle": "Moto",
+      "plate": "NX-1234",
+      "rating": 4.9,
+      "phone": "+51900000456"
+    }'
+  ></sami-order-tracker>
+</template>
+
+<script setup>
+const onChange = event => console.log(event.detail);
+<\/script>
+        </script>
+        <script type="text/plain" data-language="angular" data-label="Angular">
+<!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
+<sami-order-tracker
+  (samiContact)="onChange($event.detail)"
+  heading="Pedido N-48210"
+  current="onTheWay"
+  eta="20:45"
+  courier='{
+    "name": "Carlos Mendoza",
+    "vehicle": "Moto",
+    "plate": "NX-1234",
+    "rating": 4.9,
+    "phone": "+51900000456"
+  }'
+></sami-order-tracker>
+        </script>
+      </sami-code-snippet>
+      <p class="sami-docs-note">Svelte, Solid y los demás, y los detalles de cada framework: <a href="components.html#sami-docs-install">guía de instalación</a> · <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía por framework</a>.</p>
+
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-api">
+      <h2 id="sami-docs-c-api">API</h2>
+      
+      <h3 class="sami-docs-h3" id="sami-docs-c-props">Propiedades</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Propiedad / atributo</th><th scope="col">Descripción</th><th scope="col">Tipo</th><th scope="col">Por defecto</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">courier</code></th><td><span lang="es">Repartidor (objeto o JSON).</span></td><td><code translate="no"><a href="#sami-docs-t-Courier">Courier</a> | string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">current</code></th><td><span lang="es">Clave del paso actual.</span></td><td><code translate="no">string</code></td><td><code translate="no">'received'</code></td></tr>
+            <tr><th scope="row"><code translate="no">eta</code></th><td><span lang="es">Llegada estimada («12:40 – 12:50» o «15–25 min»).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">etaLabel</code><br><code class="sami-docs-attr" translate="no">eta-label</code></th><td><span lang="es">Rótulo de la llegada estimada.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">heading</code></th><td><span lang="es">Título (por defecto, el paso actual).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">orderId</code><br><code class="sami-docs-attr" translate="no">order-id</code></th><td><span lang="es">Número de pedido.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">status</code></th><td><span lang="es">Estado general.</span></td><td><code translate="no">"active" | "cancelled"</code></td><td><code translate="no">'active'</code></td></tr>
+            <tr><th scope="row"><code translate="no">steps</code></th><td><span lang="es">Pasos (array o JSON). Por defecto: recibido, confirmado, en preparación, en camino y entregado.</span></td><td><code translate="no"><a href="#sami-docs-t-TrackerStep">TrackerStep</a>[] | string</code></td><td><code translate="no">[]</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-events">Eventos</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Evento</th><th scope="col">Descripción</th><th scope="col">Detalle</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">samiContact</code></th><td><span lang="es">Al pulsar llamar o escribir al repartidor.</span></td><td><code translate="no">CustomEvent&lt;{ channel: "call" | "chat"; courier: <a href="#sami-docs-t-Courier">Courier</a>; }&gt;</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-types">Tipos de datos</h3>
+        <p>Forma de las listas y objetos que acepta. Asígnalos por JavaScript o, si el tipo admite texto, como JSON en el atributo.</p>
+        <h4 class="sami-docs-h4" id="sami-docs-t-Courier"><code translate="no">Courier</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export interface Courier {
+  name: string;
+  avatar?: string;
+  /** Vehículo («Moto»). */
+  vehicle?: string;
+  /** Placa. */
+  plate?: string;
+  rating?: number;
+  phone?: string;
+}
+          </script>
+        </sami-code-snippet>
+        <h4 class="sami-docs-h4" id="sami-docs-t-TrackerStep"><code translate="no">TrackerStep</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export interface TrackerStep {
+  key: string;
+  label: string;
+  description?: string;
+  /** Hora en que ocurrió («12:04»). */
+  time?: string;
+  icon?: string;
+}
+          </script>
+        </sami-code-snippet>
+      <p class="sami-docs-note">Colores, radios, espacios y tipografía salen de los tokens <code translate="no">--sami-*</code>: <a href="components-personalizar.html#sami-docs-tokens">estilos desde un solo lugar</a>.</p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-related">
+      <h2 id="sami-docs-c-related">Relacionados</h2>
+      <h3 class="sami-docs-h3">Usa</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-button.html"><span>Botón</span><code translate="no">sami-button</code></a></li></ul>
+      <h3 class="sami-docs-h3">En Carrito, precios y pagos</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-cart.html"><span>Carrito</span><code translate="no">sami-cart</code></a></li><li><a class="sami-docs-chip" href="componente-promo-code.html"><span>Código de descuento</span><code translate="no">sami-promo-code</code></a></li><li><a class="sami-docs-chip" href="componente-currency-converter.html"><span>Conversor de moneda</span><code translate="no">sami-currency-converter</code></a></li><li><a class="sami-docs-chip" href="componente-coupon.html"><span>Cupón</span><code translate="no">sami-coupon</code></a></li><li><a class="sami-docs-chip" href="componente-price-breakdown.html"><span>Desglose de precio</span><code translate="no">sami-price-breakdown</code></a></li><li><a class="sami-docs-chip" href="componente-product-options.html"><span>Opciones de producto</span><code translate="no">sami-product-options</code></a></li><li><a class="sami-docs-chip" href="componente-pricing.html"><span>Planes y precios</span><code translate="no">sami-pricing</code></a></li><li><a class="sami-docs-chip" href="componente-ticket-selector.html"><span>Selector de entradas</span><code translate="no">sami-ticket-selector</code></a></li><li><a class="sami-docs-chip" href="componente-guest-picker.html"><span>Selector de viajeros</span><code translate="no">sami-guest-picker</code></a></li></ul>
+    </section>
+    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
+      <a class="sami-docs-pager__link is-prev" href="componente-pricing.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Planes y precios</span></a>
+      <a class="sami-docs-pager__link is-next" href="componente-ticket-selector.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Selector de entradas</span></a>
+    </nav>
+  </article>
+  <aside class="sami-docs-toc" aria-label="En esta página">
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-v-status","label":"Estado","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+  </aside>
+  </div>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

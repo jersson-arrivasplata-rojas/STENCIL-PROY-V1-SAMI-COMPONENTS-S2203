@@ -1,5 +1,6 @@
 import { Component, h, Host, Prop } from '@stencil/core';
-import { getLocale, t } from '../../../utils/i18n';
+import { t } from '../../../utils/i18n';
+import { numberFormat } from '../../../utils/format';
 
 /**
  * Nota de reseñas: una cifra destacada (sobre 10 o sobre 5) con su valoración
@@ -45,10 +46,10 @@ export class ReviewScore {
   render() {
     const scale = Number(this.scale) === 5 ? 5 : 10;
     const v = Math.max(0, Math.min(scale, Number(this.score) || 0));
-    const fmt = new Intl.NumberFormat(getLocale(), { minimumFractionDigits: 1, maximumFractionDigits: scale === 5 ? 2 : 1 });
+    const fmt = numberFormat({ minimumFractionDigits: 1, maximumFractionDigits: scale === 5 ? 2 : 1 });
     const num = fmt.format(v);
     const word = this.hideText ? '' : this.text || this.word((v / scale) * 10);
-    const count = this.reviews != null ? t('reviewsCount', { n: new Intl.NumberFormat(getLocale()).format(this.reviews) }) : '';
+    const count = this.reviews != null ? t('reviewsCount', { n: numberFormat().format(this.reviews) }) : '';
     const sr = [t('scoreOf', { score: num, scale }), word, count].filter(Boolean).join(', ');
     return (
       <Host>

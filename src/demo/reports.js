@@ -6,6 +6,10 @@ import { renderPage, EXTRA_TITLES } from './pages.js';
 import { NAV, ACTIVE_ALIAS } from './suite/registry.js';
 import { autoTranslate, tr, translateDom } from './i18n.js';
 import { applySeo } from './seo.js';
+import { DOC_COMPONENTS } from './docs-map.js';
+import { SITE } from './site.js';
+import { paintTopnav } from './site-nav.js';
+import { setupPageView } from './view-toggle.js';
 
 const $ = sel => document.querySelector(sel);
 const LOCALE = document.documentElement.lang || 'es';
@@ -743,8 +747,10 @@ function setupTable() {
 // El menú completo vive en demo/suite/registry.js
 
 /* ---------------------------------------------------------------- rutas */
-// Informes vive en index.html; el resto de páginas las dibuja demo/pages.js.
-const DEFAULT_ROUTE = '#/informes';
+// Informes vive en demo/ejemplos.html; el resto de páginas las dibuja demo/pages.js.
+// Sin ruta, la suite abre su portada (#/inicio): la portada de Ejemplos.
+const REPORTS_ROUTE = '#/informes';
+const DEFAULT_ROUTE = '#/inicio';
 
 function findRoute(href) {
   for (const g of NAV) {
@@ -769,10 +775,27 @@ function resolve(hash) {
   return { found: findRoute(DEFAULT_ROUTE), param: '' };
 }
 
+/** Ruta marcada en el menú (para volver a dibujarlo al cambiar el ancho de la ventana). */
+let navHref = DEFAULT_ROUTE;
+/** Por debajo de 900px la barra superior del sitio se oculta (site.css): sus secciones pasan al menú. */
+const NARROW = typeof matchMedia === 'function' ? matchMedia('(max-width: 899.98px)') : null;
+
+/** Secciones del sitio (site.js) como primer grupo del menú, igual que en la documentación. */
+function siteGroup() {
+  return {
+    heading: tr('Secciones'),
+    collapsible: true,
+    collapsed: true,
+    items: SITE.filter(s => s.id !== 'ejemplos').map(s => ({ label: tr(s.label), href: s.href, icon: s.icon })),
+  };
+}
+
 function navWithActive(href) {
-  return NAV.map(g => ({
+  const groups = NAV.map(g => ({
     ...g,
     heading: tr(g.heading),
+    // Todos los grupos abiertos: cada ejemplo ya se despliega en su ítem (Norte Viajes ▾…);
+    // plegar también el grupo dejaba dos niveles de clic y títulos que parecían vacíos
     items: g.items.map(it => ({
       ...it,
       label: tr(it.label),
@@ -780,13 +803,14 @@ function navWithActive(href) {
       children: it.children && it.children.map(c => ({ ...c, label: tr(c.label), active: c.href === href })),
     })),
   }));
+  return NARROW && NARROW.matches ? [siteGroup()].concat(groups) : groups;
 }
 
 /** Páginas de referencia que pasaron a la galería: los enlaces antiguos siguen llevando a su sitio. */
 const MOVED_TO_GALLERY = {
-  '#/iconos': 'demo/components-marca.html#sami-docs-icons',
-  '#/funciones': 'demo/components-personalizar.html#sami-docs-functions',
-  '#/tema': 'demo/components-marca.html#sami-docs-uitheme',
+  '#/iconos': 'iconos.html',
+  '#/funciones': 'components-personalizar.html#sami-docs-functions',
+  '#/tema': 'components-marca.html#sami-docs-uitheme',
 };
 
 function route(moveFocus) {
@@ -797,10 +821,11 @@ function route(moveFocus) {
   }
   const { found, param } = resolve(hash);
   const href = found.item.href;
-  const isReports = href === DEFAULT_ROUTE;
+  const isReports = href === REPORTS_ROUTE;
   const title = found.parent && found.parent.label !== 'Análisis' ? `${tr(found.parent.label)} · ${tr(found.item.label)}` : tr(found.item.label);
 
-  $('#nav').data = navWithActive(ACTIVE_ALIAS[href] || href);
+  navHref = ACTIVE_ALIAS[href] || href;
+  $('#nav').data = navWithActive(navHref);
   document.querySelectorAll('[data-view]').forEach(el => {
     el.hidden = (el.getAttribute('data-view') === 'informes') !== isReports;
   });
@@ -808,6 +833,7 @@ function route(moveFocus) {
     renderPage(href, $('#page-root'), param);
     translateDom($('#page-root'));
   }
+  listScreenComponents(isReports);
   document.title = `${title} · SAMI`;
   applySeo({ title, href: hash, description: isReports ? null : pageDescription() });
   const shell = document.querySelector('sami-app-shell');
@@ -827,6 +853,41 @@ function route(moveFocus) {
     if (target && target.componentOnReady) target.componentOnReady().then(focusHeading);
     else requestAnimationFrame(focusHeading);
   }
+}
+
+/* ------------------------------------------- componentes de esta pantalla */
+const DOC_BY_TAG = {};
+DOC_COMPONENTS.forEach(c => (DOC_BY_TAG[c.tag] = c));
+
+/**
+ * «Componentes de esta pantalla» (barra superior): las etiquetas sami-* que usa la página
+ * actual, con enlace a su ficha en la documentación. Une el dashboard con la documentación.
+ */
+function listScreenComponents(isReports) {
+  const box = $('#screen-components-list');
+  if (!box) return;
+  const scope = isReports ? Array.prototype.slice.call(document.querySelectorAll('[data-view="informes"]')) : [$('#page-root')];
+  const count = {};
+  scope.forEach(root =>
+    [root].concat(Array.prototype.slice.call(root.querySelectorAll('*'))).forEach(el => {
+      const tag = el.tagName.toLowerCase();
+      // El cuadro «Cómo implementar esta página» es de la demo, no de la pantalla
+      if (tag.indexOf('sami-') !== 0 || !DOC_BY_TAG[tag] || el.closest('.sami-demo-code')) return;
+      count[tag] = (count[tag] || 0) + 1;
+    }),
+  );
+  const tags = Object.keys(count).sort((a, b) => tr(DOC_BY_TAG[a].name).localeCompare(tr(DOC_BY_TAG[b].name)));
+  box.textContent = '';
+  tags.forEach(tag => {
+    const item = document.createElement('sami-menu-item');
+    item.setAttribute('href', DOC_BY_TAG[tag].file);
+    // La etiqueta y cuántas veces aparece, en una sola línea
+    item.setAttribute('description', count[tag] > 1 ? tag + ' · × ' + count[tag] : tag);
+    item.textContent = tr(DOC_BY_TAG[tag].name);
+    box.appendChild(item);
+  });
+  const n = $('#screen-components-count');
+  if (n) n.textContent = tr('{n} componentes').replace('{n}', tags.length);
 }
 
 /** Descripción de la página para buscadores: la de su cabecera. */
@@ -850,6 +911,8 @@ function commandItems() {
     { id: 'export', label: tr('Exportar cifras fijadas'), group: tr('Acciones'), icon: 'download' },
     ...reports.map(r => ({ id: 'rep:' + r.id, label: r.heading, group: tr('Informes'), icon: 'file-text', keywords: r.description })),
     ...pages,
+    // Secciones del sitio (site.js): la documentación también se busca desde aquí
+    ...SITE.filter(s => s.id !== 'ejemplos').map(s => ({ id: 'site-' + s.id, label: tr(s.label), group: tr('Secciones'), icon: s.icon, href: s.href })),
   ];
 }
 
@@ -874,10 +937,15 @@ async function init() {
   const tags = ['sami-app-shell', 'sami-page-header', 'sami-empty-state', 'sami-segmented', 'sami-select', 'sami-chart', 'sami-stat', 'sami-report-card', 'sami-nav', 'sami-data-table', 'sami-modal', 'sami-command-palette', 'sami-toaster', 'sami-chips-input', 'sami-text-field', 'sami-date-picker'];
   await Promise.all(tags.map(t => customElements.whenDefined(t)));
 
+  // Secciones del sitio en la barra: las que caben y el resto en «Más» (sami-nav-overflow)
+  paintTopnav('ejemplos');
+  // «Escritorio | Móvil»: con Móvil, la ruta actual dentro de un teléfono (view-toggle.js)
+  setupPageView(document.querySelector('sami-topbar [slot="actions"]'), { prepend: true });
   autoTranslate(document.body);
   route(false);
   // Idioma (es / en / pt): los componentes se traducen solos; aquí, el armazón de la demo
   $('#lang').addEventListener('samiChange', () => {
+    paintTopnav('ejemplos');
     translateDom(document.body);
     route(false);
     $('#cmd').items = commandItems();
@@ -885,6 +953,12 @@ async function init() {
   window.addEventListener('hashchange', () => {
     if (location.hash === '' || location.hash.indexOf('#/') === 0) route(true);
   });
+  // Al cruzar los 900px, las secciones del sitio entran o salen del menú lateral
+  if (NARROW) {
+    const redraw = () => ($('#nav').data = navWithActive(navHref));
+    if (NARROW.addEventListener) NARROW.addEventListener('change', redraw);
+    else if (NARROW.addListener) NARROW.addListener(redraw);
+  }
   // Opciones de filtros y formularios: se asignan por JavaScript, así que se traducen
   // aquí (al iniciar y al cambiar de idioma)
   const opt = (sel, list) => {

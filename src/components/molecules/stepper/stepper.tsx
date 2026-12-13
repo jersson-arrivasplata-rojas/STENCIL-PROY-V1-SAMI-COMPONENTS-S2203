@@ -30,6 +30,9 @@ export class Stepper {
   /** Permite volver a pasos completados haciendo clic. */
   @Prop() clickable: boolean = false;
 
+  /** Nombre accesible de la lista de pasos («Hitos del proyecto»). */
+  @Prop() label?: string;
+
   /** Se emite al pulsar un paso completado (con `clickable`); el detalle es su índice. */
   @Event() samiStepClick: EventEmitter<number>;
 
@@ -43,7 +46,7 @@ export class Stepper {
             {t('stepOf', { n: cur + 1, total: steps.length })}
             {steps[cur] ? <strong> · {steps[cur].label}</strong> : null}
           </p>
-          <ol class="sami-stepper__list">
+          <ol class="sami-stepper__list" aria-label={this.label}>
             {steps.map((step, i) => {
               const state = i < cur ? 'done' : i === cur ? 'current' : 'upcoming';
               const stateText = state === 'done' ? t('stepDone') : state === 'current' ? t('stepCurrent') : t('stepUpcoming');

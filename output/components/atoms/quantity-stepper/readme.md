@@ -14,18 +14,19 @@ aparece, para no perderse con teclado.
 
 ## Properties
 
-| Property      | Attribute     | Description                                                                  | Type                   | Default     |
-| ------------- | ------------- | ---------------------------------------------------------------------------- | ---------------------- | ----------- |
-| `addLabel`    | `add-label`   | Texto del botón de agregar.                                                  | `string`               | `undefined` |
-| `collapsible` | `collapsible` | Con cantidad 0 muestra un botón «Agregar» en lugar de − 0 +.                 | `boolean`              | `true`      |
-| `disabled`    | `disabled`    | Deshabilitado (p. ej. producto agotado).                                     | `boolean`              | `false`     |
-| `max`         | `max`         | Máximo.                                                                      | `number`               | `99`        |
-| `min`         | `min`         | Mínimo (con `collapsible`, 0 muestra el botón «Agregar»).                    | `number`               | `0`         |
-| `name`        | `name`        | Nombre del producto, para los nombres accesibles («Quitar un Lomo saltado»). | `string`               | `undefined` |
-| `size`        | `size`        | Tamaño.                                                                      | `"md" \| "sm"`         | `'md'`      |
-| `step`        | `step`        | Paso de cada pulsación.                                                      | `number`               | `1`         |
-| `value`       | `value`       | Cantidad actual.                                                             | `number`               | `0`         |
-| `variant`     | `variant`     | `solid`: botón de acento; `outline`: borde.                                  | `"outline" \| "solid"` | `'solid'`   |
+| Property      | Attribute     | Description                                                                        | Type                   | Default     |
+| ------------- | ------------- | ---------------------------------------------------------------------------------- | ---------------------- | ----------- |
+| `addLabel`    | `add-label`   | Texto del botón de agregar.                                                        | `string`               | `undefined` |
+| `collapsible` | `collapsible` | Con cantidad 0 muestra un botón «Agregar» en lugar de − 0 +.                       | `boolean`              | `true`      |
+| `disabled`    | `disabled`    | Deshabilitado (p. ej. producto agotado).                                           | `boolean`              | `false`     |
+| `label`       | `label`       | Nombre accesible del grupo (por defecto «Cantidad de …» con `name`, o «Cantidad»). | `string`               | `undefined` |
+| `max`         | `max`         | Máximo.                                                                            | `number`               | `99`        |
+| `min`         | `min`         | Mínimo (con `collapsible`, 0 muestra el botón «Agregar»).                          | `number`               | `0`         |
+| `name`        | `name`        | Nombre del producto, para los nombres accesibles («Quitar un Lomo saltado»).       | `string`               | `undefined` |
+| `size`        | `size`        | Tamaño.                                                                            | `"md" \| "sm"`         | `'md'`      |
+| `step`        | `step`        | Paso de cada pulsación.                                                            | `number`               | `1`         |
+| `value`       | `value`       | Cantidad actual.                                                                   | `number`               | `0`         |
+| `variant`     | `variant`     | `solid`: botón de acento; `outline`: borde.                                        | `"outline" \| "solid"` | `'solid'`   |
 
 
 ## Events

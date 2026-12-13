@@ -28,13 +28,13 @@ Atajo de teclado. Con `shortcut="mod+k"` muestra ⌘K en Mac y Ctrl K en el rest
 ### Used by
 
  - [sami-command-palette](../../organims/command-palette)
- - [sami-topbar](../../organims/topbar)
+ - [sami-search-button](../search-button)
 
 ### Graph
 ```mermaid
 graph TD;
   sami-command-palette --> sami-kbd
-  sami-topbar --> sami-kbd
+  sami-search-button --> sami-kbd
   style sami-kbd fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

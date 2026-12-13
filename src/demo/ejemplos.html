@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ejemplos · SAMI</title>
+  <meta name="description" content="SAMI Components: librería de Web Components accesible y en tres idiomas (español, inglés y portugués) para paneles, tiendas, reservas y formularios. Demo de SAMI Suite." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
+  <link rel="author" href="https://jerssonarrivasplata.com" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="generator" content="Stencil" />
+  <!-- Seguridad: solo recursos propios (scripts, estilos, fuentes); imágenes también https y data:. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+
+  <!-- Buscadores y redes sociales -->
+  <link rel="canonical" href="ejemplos.html" />
+  <link rel="alternate" hreflang="es" href="ejemplos.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="ejemplos.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="ejemplos.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="ejemplos.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Ejemplos · SAMI Suite, la demo de SAMI Components" />
+  <meta property="og:description" content="Librería de Web Components accesible, segura y en tres idiomas para paneles, tiendas, reservas y formularios." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <meta name="twitter:title" content="Ejemplos · SAMI Suite, la demo de SAMI Components" />
+  <meta name="twitter:description" content="Librería de Web Components accesible, segura y en tres idiomas para paneles, tiendas, reservas y formularios." />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "SAMI Components",
+      "description": "Librería de Web Components accesible, segura y en tres idiomas (español, inglés y portugués) construida con Stencil.",
+      "programmingLanguage": ["TypeScript", "HTML", "CSS"],
+      "runtimePlatform": "Navegador web (Web Components)",
+      "codeRepository": "https://www.npmjs.com/package/@jersson-arrivasplata-rojas/sami",
+      "inLanguage": ["es", "en", "pt"],
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "author": { "@type": "Person", "name": "Jersson G. Arrivasplata Rojas", "url": "https://jerssonarrivasplata.com" }
+    }
+  </script>
+
+  <!-- Tema e idioma guardados antes del primer pintado (sin destello). ?lang=en|pt|es manda sobre lo guardado. -->
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../build/sami.css" />
+  <!-- Barra superior del sitio (secciones de site.js), la misma que en la documentación -->
+  <link rel="stylesheet" href="site.css" />
+  <!-- Rutas relativas (../build/…): funcionan igual en el servidor de desarrollo y en cualquier subcarpeta -->
+  <script type="module" src="../build/sami.esm.js"></script>
+
+  <style>
+    [data-view][hidden] { display: none !important; }
+    /* hidden manda sobre el display de las utilidades de SAMI (sami-hstack, sami-grid…) */
+    sami-app-shell [hidden], .sami-modal [hidden] { display: none !important; }
+    /* El título recibe el foco al cambiar de página (para lectores de pantalla); no es un control, no lleva anillo */
+    .sami-page-header__title[tabindex="-1"]:focus, #page-root h1[tabindex="-1"]:focus { outline: none !important; }
+    </style>
+</head>
+
+<body class="sami-body" data-docs-section="ejemplos">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
+  <!-- Sin JavaScript (navegadores de texto, buscadores que no lo ejecutan): qué es y adónde ir -->
+  <noscript>
+    <div class="sami-noscript">
+      <h1>Ejemplos · SAMI Suite</h1>
+      <p>SAMI Suite es un dashboard de gestión de ejemplo hecho solo con SAMI Components, una librería de Web Components accesible, segura y en tres idiomas (español, inglés y portugués). Además: una app móvil, un sitio web, plantillas por sector y las composiciones de la galería.</p>
+      <p>Esta demo interactiva necesita JavaScript. Sin él puedes consultar la <a href="components.html">documentación</a>, el <a href="componentes.html">índice de componentes</a> (con el código de cada uno para copiar y pegar) o el <a href="https://www.npmjs.com/package/@jersson-arrivasplata-rojas/sami">paquete en npm</a>.</p>
+      <p lang="en">SAMI Suite is a sample management dashboard built only with SAMI Components. This demo needs JavaScript; see the <a href="components.html">documentation</a>.</p>
+      <p lang="pt">SAMI Suite é um dashboard de gestão de exemplo feito só com SAMI Components. Esta demo precisa de JavaScript; veja a <a href="components.html">documentação</a>.</p>
+      <!-- ejemplos:estatico -->
+<h2>Pantallas de SAMI Suite</h2>
+      <div class="sami-docs-kind">
+        <h3 id="sami-docs-kind-suite" data-toc>Áreas del negocio</h3>
+        <p>Lo que usa una empresa en el día a día, con datos de ejemplo de Norte Labs S.A.C.</p>
+        <div class="sami-docs-screens">
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-scr-general">
+          <h4 id="sami-docs-scr-general"><sami-icon name="layout-dashboard" size="16"></sami-icon><span>General</span> <span class="sami-docs-idx-count">18</span></h4>
+          <p class="sami-docs-screens__desc">El punto de partida: paneles por área, tu día, el calendario, las tareas y tus archivos.</p>
+          <ul><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="layout-dashboard" size="16"></sami-icon><span>Paneles</span></span><ul><li><a href="#/panel/general"><span>General</span></a></li><li><a href="#/panel/ventas"><span>Ventas</span></a></li><li><a href="#/panel/finanzas"><span>Finanzas</span></a></li><li><a href="#/panel/crm"><span>CRM</span></a></li><li><a href="#/panel/bi"><span>Inteligencia de negocio</span></a></li><li><a href="#/panel/tiempo-real"><span>Tiempo real</span></a></li><li><a href="#/panel/ia"><span>IA</span></a></li><li><a href="#/panel/personas"><span>Personas</span></a></li><li><a href="#/panel/medico"><span>Médico</span></a></li><li><a href="#/panel/inversiones"><span>Inversiones</span></a></li><li><a href="#/panel/viajes"><span>Viajes</span></a></li></ul></li><li><a href="#/mi-dia"><sami-icon name="sun" size="16"></sami-icon><span>Mi día</span></a></li><li><a href="#/calendario"><sami-icon name="calendar" size="16"></sami-icon><span>Calendario</span></a></li><li><a href="#/tareas"><sami-icon name="check-check" size="16"></sami-icon><span>Tareas</span></a></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="folder" size="16"></sami-icon><span>Productividad</span></span><ul><li><a href="#/archivos"><span>Archivos</span></a></li><li><a href="#/notas"><span>Notas</span></a></li><li><a href="#/marcadores"><span>Marcadores</span></a></li><li><a href="#/medios"><span>Biblioteca de medios</span></a></li></ul></li></ul>
+          <p class="sami-docs-screens__open"><a href="#/panel/general">Abrir en SAMI Suite</a></p>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-scr-comercial">
+          <h4 id="sami-docs-scr-comercial"><sami-icon name="target" size="16"></sami-icon><span>Comercial</span> <span class="sami-docs-idx-count">27</span></h4>
+          <p class="sami-docs-screens__desc">CRM, clientes, marketing y sitio web: de la primera visita a la venta ganada.</p>
+          <ul><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="target" size="16"></sami-icon><span>CRM</span></span><ul><li><a href="#/crm/leads"><span>Leads</span></a></li><li><a href="#/crm/tratos"><span>Tratos</span></a></li><li><a href="#/pipeline"><span>Pipeline</span></a></li><li><a href="#/crm/cotizaciones"><span>Cotizaciones</span></a></li><li><a href="#/crm/actividades"><span>Actividades</span></a></li><li><a href="#/crm/pruebas"><span>Pruebas gratuitas</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="users" size="16"></sami-icon><span>Clientes</span></span><ul><li><a href="#/clientes"><span>Resumen de clientes</span></a></li><li><a href="#/clientes/empresas"><span>Empresas</span></a></li><li><a href="#/clientes/personas"><span>Personas de contacto</span></a></li><li><a href="#/clientes/segmentos"><span>Segmentos</span></a></li><li><a href="#/clientes/compradores"><span>Compradores</span></a></li><li><a href="#/clientes/opiniones"><span>Opiniones</span></a></li><li><a href="#/analitica/cliente"><span>Ficha 360°</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="megaphone" size="16"></sami-icon><span>Marketing</span></span><ul><li><a href="#/marketing/redes"><span>Redes sociales</span></a></li><li><a href="#/marketing/planificador"><span>Planificador</span></a></li><li><a href="#/marketing/publicaciones"><span>Publicaciones</span></a></li><li><a href="#/marketing/editor-publicacion"><span>Editor de publicación</span></a></li><li><a href="#/analitica/campanas"><span>Campañas</span></a></li><li><a href="#/marketing/boletines"><span>Boletines</span></a></li><li><a href="#/marketing/banners"><span>Banners</span></a></li><li><a href="#/marketing/landings"><span>Landing pages</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="globe" size="16"></sami-icon><span>Sitio y blog</span></span><ul><li><a href="#/marketing/paginas"><span>Páginas web</span></a></li><li><a href="#/marketing/editor-pagina"><span>Editor de páginas</span></a></li><li><a href="#/marketing/menus"><span>Menús</span></a></li><li><a href="#/marketing/blog"><span>Artículos del blog</span></a></li><li><a href="#/marketing/categorias-blog"><span>Categorías del blog</span></a></li><li><a href="#/marketing/comentarios"><span>Comentarios</span></a></li></ul></li></ul>
+          <p class="sami-docs-screens__open"><a href="#/crm/leads">Abrir en SAMI Suite</a></p>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-scr-tienda-y-ventas">
+          <h4 id="sami-docs-scr-tienda-y-ventas"><sami-icon name="store" size="16"></sami-icon><span>Tienda y ventas</span> <span class="sami-docs-idx-count">18</span></h4>
+          <p class="sami-docs-screens__desc">Catálogo, pedidos, promociones, reseñas y el flujo de compra de una tienda online.</p>
+          <ul><li><a href="#/tienda"><sami-icon name="store" size="16"></sami-icon><span>Resumen de la tienda</span></a></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="tag" size="16"></sami-icon><span>Catálogo</span></span><ul><li><a href="#/tienda/productos"><span>Productos</span></a></li><li><a href="#/tienda/producto"><span>Editar producto</span></a></li><li><a href="#/catalogo/categorias"><span>Categorías</span></a></li><li><a href="#/catalogo/marcas"><span>Marcas</span></a></li><li><a href="#/catalogo/planes"><span>Planes de suscripción</span></a></li><li><a href="#/catalogo/precios"><span>Lista de precios</span></a></li><li><a href="#/tienda/inventario"><span>Inventario</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="shopping-cart" size="16"></sami-icon><span>Pedidos</span></span><ul><li><a href="#/pedidos"><span>Tablero de pedidos</span></a></li><li><a href="#/facturacion/pedidos"><span>Pedidos</span></a></li><li><a href="#/tienda/carritos"><span>Carritos abandonados</span></a></li><li><a href="#/tienda/envios"><span>Envíos</span></a></li><li><a href="#/facturacion/devoluciones"><span>Devoluciones</span></a></li><li><a href="#/tienda/ajustes-envio"><span>Ajustes de envío</span></a></li></ul></li><li><a href="#/tienda/promociones"><sami-icon name="percent" size="16"></sami-icon><span>Promociones</span></a></li><li><a href="#/tienda/resenas"><sami-icon name="star" size="16"></sami-icon><span>Reseñas</span></a></li><li><a href="#/tienda/checkout"><sami-icon name="credit-card" size="16"></sami-icon><span>Flujo de compra</span></a></li><li><a href="#/tienda/vitrina"><sami-icon name="globe" size="16"></sami-icon><span>Vitrina online</span></a></li></ul>
+          <p class="sami-docs-screens__open"><a href="#/tienda">Abrir en SAMI Suite</a></p>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-scr-facturacion-y-pagos">
+          <h4 id="sami-docs-scr-facturacion-y-pagos"><sami-icon name="file-text" size="16"></sami-icon><span>Facturación y pagos</span> <span class="sami-docs-idx-count">26</span></h4>
+          <p class="sami-docs-screens__desc">Facturas, boletas, suscripciones, pasarela de pagos y finanzas.</p>
+          <ul><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="file-text" size="16"></sami-icon><span>Facturación</span></span><ul><li><a href="#/facturas"><span>Resumen de facturas</span></a></li><li><a href="#/facturacion/facturas"><span>Facturas</span></a></li><li><a href="#/facturacion/nueva-factura"><span>Nueva factura</span></a></li><li><a href="#/facturacion/recibos"><span>Recibos</span></a></li><li><a href="#/facturacion/reembolsos"><span>Reembolsos</span></a></li><li><a href="#/facturacion/suscripciones"><span>Suscripciones</span></a></li><li><a href="#/suscripciones"><span>Resumen de suscripciones</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="receipt" size="16"></sami-icon><span>Boletas y facturas</span></span><ul><li><a href="#/comprobantes"><span>Comprobantes</span></a></li><li><a href="#/comprobantes/emitir"><span>Emitir boleta o factura</span></a></li><li><a href="#/comprobantes/B001-00012345"><span>Boleta de venta</span></a></li><li><a href="#/comprobantes/F001-00004821"><span>Factura electrónica</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="wallet" size="16"></sami-icon><span>Pagos</span></span><ul><li><a href="#/pagos"><span>Pasarela de pagos</span></a></li><li><a href="#/pagos/checkout"><span>Formulario de pago</span></a></li><li><a href="#/pagos/tarjetas"><span>Tarjetas</span></a></li><li><a href="#/tienda/liquidaciones"><span>Liquidaciones</span></a></li><li><a href="#/ajustes/metodos-pago"><span>Métodos de pago</span></a></li><li><a href="#/ajustes/impuestos"><span>Impuestos</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="trending-up" size="16"></sami-icon><span>Finanzas</span></span><ul><li><a href="#/finanzas/resumen"><span>Resumen contable</span></a></li><li><a href="#/finanzas/diario"><span>Libro diario</span></a></li><li><a href="#/finanzas/ingresos"><span>Ingresos</span></a></li><li><a href="#/finanzas/gastos"><span>Gastos</span></a></li><li><a href="#/finanzas/movimientos"><span>Movimientos bancarios</span></a></li><li><a href="#/finanzas/conciliacion"><span>Conciliación</span></a></li><li><a href="#/finanzas/presupuestos"><span>Presupuestos</span></a></li><li><a href="#/finanzas/impuestos"><span>Declaraciones</span></a></li><li><a href="#/finanzas/informes"><span>Informes financieros</span></a></li></ul></li></ul>
+          <p class="sami-docs-screens__open"><a href="#/facturas">Abrir en SAMI Suite</a></p>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-scr-operacion">
+          <h4 id="sami-docs-scr-operacion"><sami-icon name="package" size="16"></sami-icon><span>Operación</span> <span class="sami-docs-idx-count">14</span></h4>
+          <p class="sami-docs-screens__desc">Reservas, inventario y compras, sedes, proyectos y aprobaciones.</p>
+          <ul><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="calendar-check" size="16"></sami-icon><span>Reservas</span></span><ul><li><a href="#/reservas/lista"><span>Reservas</span></a></li><li><a href="#/reservas/servicios"><span>Servicios</span></a></li><li><a href="#/reservas/reservar"><span>Página de reserva</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="package" size="16"></sami-icon><span>Inventario y compras</span></span><ul><li><a href="#/inventario/compras"><span>Órdenes de compra</span></a></li><li><a href="#/inventario/transferencias"><span>Transferencias de stock</span></a></li><li><a href="#/inventario/proveedores"><span>Proveedores</span></a></li></ul></li><li><a href="#/sedes"><sami-icon name="map-pin" size="16"></sami-icon><span>Sedes y reparto</span></a></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="layers" size="16"></sami-icon><span>Proyectos</span></span><ul><li><a href="#/trabajo/proyectos"><span>Proyectos</span></a></li><li><a href="#/trabajo/tablero"><span>Tablero</span></a></li><li><a href="#/trabajo/tareas"><span>Tareas</span></a></li><li><a href="#/trabajo/equipos"><span>Equipos</span></a></li><li><a href="#/trabajo/reuniones"><span>Reuniones</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="check-circle" size="16"></sami-icon><span>Aprobaciones</span></span><ul><li><a href="#/aprobaciones"><span>Bandeja de aprobaciones</span></a></li><li><a href="#/trabajo/solicitudes"><span>Solicitudes de aprobación</span></a></li></ul></li></ul>
+          <p class="sami-docs-screens__open"><a href="#/reservas/lista">Abrir en SAMI Suite</a></p>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-scr-personas">
+          <h4 id="sami-docs-scr-personas"><sami-icon name="users" size="16"></sami-icon><span>Personas</span> <span class="sami-docs-idx-count">10</span></h4>
+          <p class="sami-docs-screens__desc">Equipo, vacaciones, turnos, boletas de pago y selección de personal.</p>
+          <ul><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="users" size="16"></sami-icon><span>Equipo</span></span><ul><li><a href="#/panel/personas"><span>Panel de personas</span></a></li><li><a href="#/personas/empleados"><span>Empleados</span></a></li><li><a href="#/personas/puestos"><span>Puestos</span></a></li><li><a href="#/personas/desempeno"><span>Desempeño</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="clock" size="16"></sami-icon><span>Tiempo y pagos</span></span><ul><li><a href="#/personas/ausencias"><span>Ausencias</span></a></li><li><a href="#/personas/horas"><span>Partes de horas</span></a></li><li><a href="#/personas/turnos"><span>Turnos</span></a></li><li><a href="#/personas/planilla"><span>Planilla</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="user-plus" size="16"></sami-icon><span>Selección</span></span><ul><li><a href="#/personas/candidatos"><span>Candidatos</span></a></li><li><a href="#/personas/seleccion"><span>Proceso de selección</span></a></li></ul></li></ul>
+          <p class="sami-docs-screens__open"><a href="#/panel/personas">Abrir en SAMI Suite</a></p>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-scr-comunicacion">
+          <h4 id="sami-docs-scr-comunicacion"><sami-icon name="message-square" size="16"></sami-icon><span>Comunicación</span> <span class="sami-docs-idx-count">7</span></h4>
+          <p class="sami-docs-screens__desc">Mensajes, chat del equipo, correo, videollamadas, anuncios y notificaciones.</p>
+          <ul><li><a href="#/mensajes"><sami-icon name="message-square" size="16"></sami-icon><span>Mensajes</span></a></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="inbox" size="16"></sami-icon><span>Conversaciones</span></span><ul><li><a href="#/comunicacion/chat"><span>Chat del equipo</span></a></li><li><a href="#/comunicacion/correo"><span>Correo</span></a></li><li><a href="#/comunicacion/videollamada"><span>Videollamada</span></a></li><li><a href="#/comunicacion/llamada"><span>Llamada de voz</span></a></li></ul></li><li><a href="#/comunicacion/anuncios"><sami-icon name="megaphone" size="16"></sami-icon><span>Anuncios</span></a></li><li><a href="#/notificaciones"><sami-icon name="bell" size="16"></sami-icon><span>Notificaciones</span></a></li></ul>
+          <p class="sami-docs-screens__open"><a href="#/mensajes">Abrir en SAMI Suite</a></p>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-scr-soporte">
+          <h4 id="sami-docs-scr-soporte"><sami-icon name="life-buoy" size="16"></sami-icon><span>Soporte</span> <span class="sami-docs-idx-count">6</span></h4>
+          <p class="sami-docs-screens__desc">Mesa de ayuda, tickets, respuestas guardadas y centro de ayuda.</p>
+          <ul><li><a href="#/soporte/mesa"><sami-icon name="inbox" size="16"></sami-icon><span>Mesa de ayuda</span></a></li><li><a href="#/tickets"><sami-icon name="life-buoy" size="16"></sami-icon><span>Tickets</span></a></li><li><a href="#/soporte/tickets"><sami-icon name="list" size="16"></sami-icon><span>Lista de tickets</span></a></li><li><a href="#/soporte/respuestas"><sami-icon name="sticky-note" size="16"></sami-icon><span>Respuestas guardadas</span></a></li><li><a href="#/conocimiento"><sami-icon name="folder-open" size="16"></sami-icon><span>Base de conocimiento</span></a></li><li><a href="#/ayuda"><sami-icon name="help-circle" size="16"></sami-icon><span>Centro de ayuda</span></a></li></ul>
+          <p class="sami-docs-screens__open"><a href="#/soporte/mesa">Abrir en SAMI Suite</a></p>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-scr-analitica">
+          <h4 id="sami-docs-scr-analitica"><sami-icon name="bar-chart" size="16"></sami-icon><span>Analítica</span> <span class="sami-docs-idx-count">9</span></h4>
+          <p class="sami-docs-screens__desc">Informes, constructor de informes, embudos y uso del producto.</p>
+          <ul><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="bar-chart" size="16"></sami-icon><span>Análisis</span></span><ul><li><a href="#/informes"><span>Informes</span></a></li><li><a href="#/analisis/detalle"><span>Detalle de informe</span></a></li><li><a href="#/analisis/constructor"><span>Constructor de informes</span></a></li><li><a href="#/analisis/ingresos"><span>Ingresos</span></a></li><li><a href="#/analisis/clientes"><span>Clientes</span></a></li><li><a href="#/analisis/embudo"><span>Embudo</span></a></li><li><a href="#/analitica/ventas"><span>Ventas</span></a></li><li><a href="#/analitica/marketing"><span>Marketing</span></a></li></ul></li><li><a href="#/uso"><sami-icon name="activity" size="16"></sami-icon><span>Uso del producto</span></a></li></ul>
+          <p class="sami-docs-screens__open"><a href="#/informes">Abrir en SAMI Suite</a></p>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-scr-inteligencia-artificial">
+          <h4 id="sami-docs-scr-inteligencia-artificial"><sami-icon name="bot" size="16"></sami-icon><span>Inteligencia artificial</span> <span class="sami-docs-idx-count">25</span></h4>
+          <p class="sami-docs-screens__desc">Asistentes, agentes, flujos automáticos y creación de imagen, vídeo y voz.</p>
+          <ul><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="bot" size="16"></sami-icon><span>Asistentes</span></span><ul><li><a href="#/panel/ia"><span>Panel de IA</span></a></li><li><a href="#/ia/asistente"><span>Asistente</span></a></li><li><a href="#/ia/agentes"><span>Agentes</span></a></li><li><a href="#/ia/constructor-agente"><span>Constructor de agentes</span></a></li><li><a href="#/ia/llamadas"><span>Llamadas de recepción</span></a></li><li><a href="#/ia/espacio"><span>Espacio del equipo</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="workflow" size="16"></sami-icon><span>Automatización</span></span><ul><li><a href="#/ia/flujos"><span>Flujos</span></a></li><li><a href="#/ia/constructor-flujo"><span>Constructor de flujos</span></a></li><li><a href="#/ia/actividad"><span>Actividad de agentes</span></a></li><li><a href="#/ia/revisiones"><span>Cola de revisión</span></a></li><li><a href="#/ia/modo-revision"><span>Modo revisión</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="wand" size="16"></sami-icon><span>Crear con IA</span></span><ul><li><a href="#/ia/generar-imagen"><span>Generar imagen</span></a></li><li><a href="#/ia/generar-video"><span>Generar vídeo</span></a></li><li><a href="#/ia/voz"><span>Voz</span></a></li><li><a href="#/ia/redactor"><span>Redactor</span></a></li><li><a href="#/ia/cola"><span>Cola de generación</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="folder-open" size="16"></sami-icon><span>Biblioteca</span></span><ul><li><a href="#/ia/imagenes"><span>Imágenes</span></a></li><li><a href="#/ia/videos"><span>Vídeos</span></a></li><li><a href="#/ia/audios"><span>Audios</span></a></li><li><a href="#/ia/prompts"><span>Biblioteca de prompts</span></a></li><li><a href="#/ia/fuentes"><span>Fuentes de conocimiento</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="cpu" size="16"></sami-icon><span>Administración de IA</span></span><ul><li><a href="#/ia/modelos"><span>Modelos</span></a></li><li><a href="#/ia/peticiones"><span>Registro de peticiones</span></a></li><li><a href="#/ia/uso"><span>Uso y créditos</span></a></li><li><a href="#/ia/ajustes"><span>Ajustes de IA</span></a></li></ul></li></ul>
+          <p class="sami-docs-screens__open"><a href="#/panel/ia">Abrir en SAMI Suite</a></p>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-scr-herramientas-y-documentos">
+          <h4 id="sami-docs-scr-herramientas-y-documentos"><sami-icon name="pencil" size="16"></sami-icon><span>Herramientas y documentos</span> <span class="sami-docs-idx-count">10</span></h4>
+          <p class="sami-docs-screens__desc">Pizarra, convertidor de archivos, multimedia y exportación a Excel, Word y PDF.</p>
+          <ul><li><a href="#/pizarra"><sami-icon name="pencil" size="16"></sami-icon><span>Pizarra</span></a></li><li><a href="#/convertidor"><sami-icon name="refresh" size="16"></sami-icon><span>Convertidor de archivos</span></a></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="film" size="16"></sami-icon><span>Multimedia</span></span><ul><li><a href="#/multimedia/sliders"><span>Sliders y carruseles</span></a></li><li><a href="#/multimedia/musica"><span>Música</span></a></li><li><a href="#/multimedia/video"><span>Vídeo</span></a></li><li><a href="#/multimedia/imagenes"><span>Imágenes de producto</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="file-down" size="16"></sami-icon><span>Exportar y documentos</span></span><ul><li><a href="#/exportar"><span>Centro de exportación</span></a></li><li><a href="#/exportar/excel"><span>Hoja de cálculo (Excel)</span></a></li><li><a href="#/exportar/word"><span>Documento (Word)</span></a></li><li><a href="#/exportar/pdf"><span>Informe PDF</span></a></li></ul></li></ul>
+          <p class="sami-docs-screens__open"><a href="#/pizarra">Abrir en SAMI Suite</a></p>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-scr-accesos-y-sistema">
+          <h4 id="sami-docs-scr-accesos-y-sistema"><sami-icon name="shield" size="16"></sami-icon><span>Accesos y sistema</span> <span class="sami-docs-idx-count">18</span></h4>
+          <p class="sami-docs-screens__desc">Usuarios, roles y permisos, estado del sistema, auditoría y ajustes.</p>
+          <ul><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="shield" size="16"></sami-icon><span>Accesos</span></span><ul><li><a href="#/accesos/usuarios"><span>Usuarios</span></a></li><li><a href="#/accesos/roles"><span>Roles</span></a></li><li><a href="#/accesos/permisos"><span>Matriz de permisos</span></a></li><li><a href="#/accesos/invitaciones"><span>Invitaciones</span></a></li><li><a href="#/accesos/solicitudes"><span>Solicitudes de acceso</span></a></li><li><a href="#/accesos/actividad"><span>Actividad de accesos</span></a></li><li><a href="#/accesos/inicios-sesion"><span>Inicios de sesión</span></a></li><li><a href="#/equipo"><span>Equipo y accesos</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="server" size="16"></sami-icon><span>Sistema</span></span><ul><li><a href="#/sistema/estado"><span>Estado del sistema</span></a></li><li><a href="#/sistema/auditoria"><span>Auditoría</span></a></li><li><a href="#/sistema/eventos"><span>Registro de eventos</span></a></li><li><a href="#/sistema/errores"><span>Errores</span></a></li><li><a href="#/sistema/tareas"><span>Tareas en segundo plano</span></a></li><li><a href="#/sistema/copias"><span>Copias de seguridad</span></a></li><li><a href="#/sistema/conexiones"><span>Conexiones</span></a></li><li><a href="#/sistema/mantenimientos"><span>Ventanas de mantenimiento</span></a></li></ul></li><li><a href="#/seguridad"><sami-icon name="lock" size="16"></sami-icon><span>Seguridad</span></a></li><li><a href="#/ajustes"><sami-icon name="settings" size="16"></sami-icon><span>Ajustes</span></a></li></ul>
+          <p class="sami-docs-screens__open"><a href="#/accesos/usuarios">Abrir en SAMI Suite</a></p>
+        </section>
+        </div>
+      </div>
+      <div class="sami-docs-kind">
+        <h3 id="sami-docs-kind-sector" data-toc>Apps por sector</h3>
+        <p>Aplicaciones de otros rubros, cada una con su flujo de principio a fin.</p>
+        <div class="sami-docs-screens">
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-scr-viajes-y-reservas">
+          <h4 id="sami-docs-scr-viajes-y-reservas"><sami-icon name="plane" size="16"></sami-icon><span>Viajes y reservas</span> <span class="sami-docs-idx-count">4</span></h4>
+          <p class="sami-docs-screens__desc">Norte Viajes: buscador, resultados con filtros, ficha, reserva y pagos.</p>
+          <ul><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="plane" size="16"></sami-icon><span>Norte Viajes</span></span><ul><li><a href="#/viajes"><span>Inicio y buscador</span></a></li><li><a href="#/viajes/resultados"><span>Resultados y filtros</span></a></li><li><a href="#/viajes/detalle"><span>Ficha y reserva</span></a></li><li><a href="#/viajes/itinerario"><span>Mi viaje y pagos</span></a></li></ul></li></ul>
+          <p class="sami-docs-screens__open"><a href="#/viajes">Abrir en SAMI Suite</a></p>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-scr-comercio-y-servicios">
+          <h4 id="sami-docs-scr-comercio-y-servicios"><sami-icon name="utensils" size="16"></sami-icon><span>Comercio y servicios</span> <span class="sami-docs-idx-count">8</span></h4>
+          <p class="sami-docs-screens__desc">Comida a domicilio, cupones, inmuebles, cambio de moneda y calculadoras.</p>
+          <ul><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="utensils" size="16"></sami-icon><span>Comida a domicilio</span></span><ul><li><a href="#/comida"><span>Restaurantes</span></a></li><li><a href="#/comida/local"><span>Carta y carrito</span></a></li><li><a href="#/comida/pedido"><span>Seguimiento del pedido</span></a></li></ul></li><li><a href="#/cupones"><sami-icon name="percent" size="16"></sami-icon><span>Cupones y ofertas</span></a></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="home" size="16"></sami-icon><span>Inmuebles</span></span><ul><li><a href="#/inmuebles"><span>Búsqueda</span></a></li><li><a href="#/inmuebles/detalle"><span>Ficha y simulador</span></a></li></ul></li><li><a href="#/cambio"><sami-icon name="hand-coins" size="16"></sami-icon><span>Cambio de moneda</span></a></li><li><a href="#/calculadora"><sami-icon name="calculator" size="16"></sami-icon><span>Calculadoras y teclados</span></a></li></ul>
+          <p class="sami-docs-screens__open"><a href="#/comida">Abrir en SAMI Suite</a></p>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-scr-aprendizaje-y-entretenimiento">
+          <h4 id="sami-docs-scr-aprendizaje-y-entretenimiento"><sami-icon name="presentation" size="16"></sami-icon><span>Aprendizaje y entretenimiento</span> <span class="sami-docs-idx-count">7</span></h4>
+          <p class="sami-docs-screens__desc">Cursos con clases y cuestionarios, entradas con elección de asientos y vídeo.</p>
+          <ul><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="presentation" size="16"></sami-icon><span>Cursos</span></span><ul><li><a href="#/cursos"><span>Catálogo y planes</span></a></li><li><a href="#/cursos/detalle"><span>Ficha del curso</span></a></li><li><a href="#/cursos/clase"><span>Clase y cuestionario</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="ticket" size="16"></sami-icon><span>Entradas</span></span><ul><li><a href="#/entradas"><span>Eventos</span></a></li><li><a href="#/entradas/evento"><span>Compra y asientos</span></a></li><li><a href="#/entradas/mis-entradas"><span>Mis entradas</span></a></li></ul></li><li><a href="#/video"><sami-icon name="film" size="16"></sami-icon><span>Video</span></a></li></ul>
+          <p class="sami-docs-screens__open"><a href="#/cursos">Abrir en SAMI Suite</a></p>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-scr-salud">
+          <h4 id="sami-docs-scr-salud"><sami-icon name="stethoscope" size="16"></sami-icon><span>Salud</span> <span class="sami-docs-idx-count">17</span></h4>
+          <p class="sami-docs-screens__desc">Recepción, flujo de pacientes, urgencias, telemedicina e historia clínica.</p>
+          <ul><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="stethoscope" size="16"></sami-icon><span>Atención</span></span><ul><li><a href="#/panel/medico"><span>Panel médico</span></a></li><li><a href="#/salud/recepcion"><span>Recepción</span></a></li><li><a href="#/salud/flujo"><span>Flujo de pacientes</span></a></li><li><a href="#/salud/urgencias"><span>Urgencias</span></a></li><li><a href="#/salud/telemedicina"><span>Telemedicina</span></a></li><li><a href="#/salud/agenda"><span>Agenda del profesional</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="heart" size="16"></sami-icon><span>Historia clínica</span></span><ul><li><a href="#/salud/pacientes"><span>Pacientes</span></a></li><li><a href="#/salud/citas"><span>Citas</span></a></li><li><a href="#/salud/consultas"><span>Notas de consulta</span></a></li><li><a href="#/salud/recetas"><span>Recetas</span></a></li><li><a href="#/salud/laboratorio"><span>Laboratorio</span></a></li><li><a href="#/salud/imagenes"><span>Imágenes</span></a></li><li><a href="#/salud/derivaciones"><span>Derivaciones</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="building" size="16"></sami-icon><span>Centros</span></span><ul><li><a href="#/salud/centros"><span>Centros</span></a></li><li><a href="#/salud/camas"><span>Salas y camas</span></a></li><li><a href="#/salud/profesionales"><span>Profesionales</span></a></li><li><a href="#/salud/tipos-consulta"><span>Tipos de consulta</span></a></li></ul></li></ul>
+          <p class="sami-docs-screens__open"><a href="#/panel/medico">Abrir en SAMI Suite</a></p>
+        </section>
+        </div>
+      </div>
+      <div class="sami-docs-kind">
+        <h3 id="sami-docs-kind-templates" data-toc>Plantillas de pantallas</h3>
+        <p>Pantallas sueltas que casi todo proyecto necesita: acceso, precios, perfil, páginas legales y de error.</p>
+        <div class="sami-docs-screens">
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-scr-plantillas-de-pantallas">
+          <h4 id="sami-docs-scr-plantillas-de-pantallas"><sami-icon name="file" size="16"></sami-icon><span>Plantillas de pantallas</span> <span class="sami-docs-idx-count">24</span></h4>
+          <p class="sami-docs-screens__desc">Sitio de marca, inicio de sesión y registro, precios, perfil, páginas legales, de error y de mantenimiento.</p>
+          <ul><li><a href="#/marca"><sami-icon name="globe" size="16"></sami-icon><span>Sitio de marca</span></a></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="log-in" size="16"></sami-icon><span>Acceso</span></span><ul><li><a href="#/pantallas/acceso"><span>Inicio de sesión</span></a></li><li><a href="#/pantallas/registro"><span>Registro</span></a></li><li><a href="#/pantallas/olvido"><span>Contraseña olvidada</span></a></li><li><a href="#/pantallas/restablecer"><span>Nueva contraseña</span></a></li><li><a href="#/pantallas/bloqueo"><span>Pantalla bloqueada</span></a></li><li><a href="#/pantallas/dos-pasos"><span>Verificación en dos pasos</span></a></li><li><a href="#/pantallas/verificar-correo"><span>Verificar correo</span></a></li><li><a href="#/pantallas/enlace-magico"><span>Enlace mágico</span></a></li><li><a href="#/pantallas/sso"><span>Inicio de sesión único (SSO)</span></a></li><li><a href="#/pantallas/sesion-caducada"><span>Sesión caducada</span></a></li><li><a href="#/pantallas/cuenta-suspendida"><span>Cuenta suspendida</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="file" size="16"></sami-icon><span>Páginas generales</span></span><ul><li><a href="#/pantallas/precios"><span>Precios</span></a></li><li><a href="#/pantallas/busqueda"><span>Resultados de búsqueda</span></a></li><li><a href="#/pantallas/historial"><span>Historial</span></a></li><li><a href="#/perfil"><span>Mi perfil</span></a></li><li><a href="#/suscripcion"><span>Suscripción</span></a></li><li><a href="#/privacidad"><span>Privacidad</span></a></li><li><a href="#/terminos"><span>Términos</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="alert-triangle" size="16"></sami-icon><span>Estados</span></span><ul><li><a href="#/pantallas/proximamente"><span>Próximamente</span></a></li><li><a href="#/pantallas/lanzamiento"><span>Próximamente (avance)</span></a></li><li><a href="#/pantallas/mantenimiento"><span>Mantenimiento</span></a></li><li><a href="#/pantallas/404"><span>Error 404</span></a></li><li><a href="#/pantallas/500"><span>Error 500</span></a></li></ul></li></ul>
+          <p class="sami-docs-screens__open"><a href="#/marca">Abrir en SAMI Suite</a></p>
+        </section>
+        </div>
+      </div>
+      <div class="sami-docs-kind">
+        <h3 id="sami-docs-kind-components" data-toc>Componentes en contexto</h3>
+        <p>Los componentes dentro de pantallas reales, para comparar variantes antes de elegir.</p>
+        <div class="sami-docs-screens">
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-scr-componentes-en-contexto">
+          <h4 id="sami-docs-scr-componentes-en-contexto"><sami-icon name="layers" size="16"></sami-icon><span>Componentes en contexto</span> <span class="sami-docs-idx-count">53</span></h4>
+          <p class="sami-docs-screens__desc">Interfaz, formularios, tablas y gráficos dentro de la suite, alertas y recorridos, y la versión móvil.</p>
+          <ul><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="layers" size="16"></sami-icon><span>Interfaz</span></span><ul><li><a href="#/ui/botones"><span>Botones</span></a></li><li><a href="#/ui/insignias"><span>Insignias y etiquetas</span></a></li><li><a href="#/ui/alertas"><span>Alertas</span></a></li><li><a href="#/ui/avatares"><span>Avatares</span></a></li><li><a href="#/ui/tarjetas"><span>Tarjetas y paneles</span></a></li><li><a href="#/ui/acordeon"><span>Acordeón y desplegables</span></a></li><li><a href="#/ui/pestanas"><span>Pestañas</span></a></li><li><a href="#/ui/modales"><span>Ventanas modales</span></a></li><li><a href="#/ui/paneles"><span>Paneles laterales</span></a></li><li><a href="#/ui/menus"><span>Menús y popovers</span></a></li><li><a href="#/ui/avisos"><span>Notificaciones emergentes</span></a></li><li><a href="#/ui/progreso"><span>Progreso</span></a></li><li><a href="#/ui/cargando"><span>Estados de carga</span></a></li><li><a href="#/ui/listas"><span>Listas</span></a></li><li><a href="#/ui/linea"><span>Línea de tiempo</span></a></li><li><a href="#/ui/navegacion"><span>Navegación</span></a></li><li><a href="#/ui/carrusel"><span>Carrusel y galería</span></a></li><li><a href="#/ui/arbol"><span>Árbol</span></a></li><li><a href="#/ui/vacios"><span>Estados vacíos</span></a></li><li><a href="#/ui/calendario"><span>Calendario</span></a></li><li><a href="#/ui/mapa"><span>Mapa</span></a></li><li><a href="#/ui/chat"><span>Chat</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="pencil" size="16"></sami-icon><span>Formularios</span></span><ul><li><a href="#/formularios/constructor"><span>Constructor de formularios</span></a></li><li><a href="#/formularios/campos"><span>Tipos de campo</span></a></li><li><a href="#/formularios/fechas"><span>Fechas</span></a></li><li><a href="#/formularios/horas"><span>Horas y horarios</span></a></li><li><a href="#/formularios/editor"><span>Editor de texto</span></a></li><li><a href="#/formularios/deslizadores"><span>Deslizadores y valoración</span></a></li><li><a href="#/formularios/color"><span>Color</span></a></li><li><a href="#/formularios/archivos"><span>Subir archivos</span></a></li><li><a href="#/formularios/transferencia"><span>Lista de transferencia</span></a></li><li><a href="#/formularios/validacion"><span>Validación</span></a></li><li><a href="#/formularios/pasos"><span>Formulario por pasos</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="table" size="16"></sami-icon><span>Tablas</span></span><ul><li><a href="#/tablas/herramientas"><span>Tabla con herramientas</span></a></li><li><a href="#/tablas/basicas"><span>Tablas básicas</span></a></li><li><a href="#/tablas/cuadricula"><span>Cuadrícula de datos</span></a></li><li><a href="#/tablas/edicion"><span>Edición en la tabla</span></a></li><li><a href="#/tablas/infinita"><span>Desplazamiento infinito</span></a></li><li><a href="#/tablas/movil"><span>Tabla en móvil</span></a></li></ul></li><li class="has-children"><span class="sami-docs-screens__sub"><sami-icon name="pie-chart" size="16"></sami-icon><span>Gráficos</span></span><ul><li><a href="#/graficos/areas"><span>Áreas</span></a></li><li><a href="#/graficos/barras"><span>Barras</span></a></li><li><a href="#/graficos/lineas"><span>Líneas</span></a></li><li><a href="#/graficos/anillos"><span>Anillos</span></a></li><li><a href="#/graficos/circulares"><span>Circulares</span></a></li><li><a href="#/graficos/polar"><span>Área polar</span></a></li><li><a href="#/graficos/radar"><span>Radar</span></a></li><li><a href="#/graficos/dispersion"><span>Dispersión</span></a></li><li><a href="#/graficos/combinados"><span>Combinados</span></a></li><li><a href="#/graficos/indicadores"><span>Indicadores</span></a></li><li><a href="#/graficos/avanzados"><span>Mapas de calor</span></a></li></ul></li><li><a href="#/diseno/organizar"><sami-icon name="move" size="16"></sami-icon><span>Organizar página</span></a></li><li><a href="#/alertas"><sami-icon name="bell" size="16"></sami-icon><span>Alertas y recorridos</span></a></li><li><a href="#/movil"><sami-icon name="smartphone" size="16"></sami-icon><span>App móvil (Android · iOS)</span></a></li><li><a href="componentes.html"><sami-icon name="book-open" size="16"></sami-icon><span>Documentación de componentes</span></a></li></ul>
+          <p class="sami-docs-screens__open"><a href="#/ui/botones">Abrir en SAMI Suite</a></p>
+        </section>
+        </div>
+      </div>
+<h2>Aplicaciones completas</h2>
+<ul><li><a href="movil.html">App móvil de ejemplo</a>: Una app híbrida completa: pestañas inferiores, pilas de pantallas, gestos, hojas y avisos sin conexión.</li><li><a href="sitio.html">Sitio web de ejemplo</a>: Un sitio institucional de una sola página: portada, servicios, precios, testimonios, blog y pie.</li></ul>
+<h2>Plantillas por sector</h2>
+<ul><li><a href="components-referencia.html">Sitios de referencia</a>: Piezas para armar portafolios, estudios profesionales y sitios industriales: portada con títulos de diapositiva, sello, hitos, editor con «Ejecutar», arquitectura, plano a escala, datos de pago, videos verticales y galería en mosaico.</li><li><a href="components-turismo.html">Viajes y turismo</a>: Piezas para buscadores de viajes y turismo: portada con buscador, destinos, filtros rápidos y avanzados, resultados con mapa, ficha de un lugar, Mi itinerario, proceso y modalidades de pago, y estados de reserva.</li><li><a href="components-sitios.html">Secciones de sitio web</a>: Portada, encabezados de sección, procesos y pie de página para sitios y landing pages.</li><li><a href="components-movil.html">Móvil e híbridas</a>: Componentes para apps de Android e iOS con Capacitor, Cordova o PWA: hojas, pantallas que se apilan, ruedas de fecha, lector de códigos, firma, bienvenida y avisos de red, con el diseño de SAMI y el área táctil de cada sistema. Al final, qué pasa con el resto de componentes en una app híbrida.</li></ul>
+<h2>Composiciones de la galería</h2>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-diseno">
+          <h3 id="sami-docs-cards-diseno"><a href="components-diseno.html"><sami-icon name="layout-grid" size="16"></sami-icon> Diseño y rejilla</a> <span class="sami-docs-idx-count">7</span></h3>
+          <ul><li><a href="components-diseno.html#sami-gallery-title-phead"><span>Encabezado de página</span></a></li><li><a href="components-diseno.html#sami-gallery-title-layout"><span>Rejilla, tipografía y utilidades</span></a></li><li><a href="components-diseno.html#sami-gallery-title-var"><span>Variantes de color</span></a></li><li><a href="components-diseno.html#sami-gallery-title-tokens"><span>Tokens del tema: colores y escalas</span></a></li><li><a href="components-diseno.html#sami-gallery-title-divider"><span>Divisor</span></a></li><li><a href="components-diseno.html#sami-gallery-title-arrange"><span>Área ordenable</span></a></li><li><a href="components-diseno.html#sami-gallery-title-auth"><span>Plantilla de acceso (auth-layout)</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-botones">
+          <h3 id="sami-docs-cards-botones"><a href="components-botones.html"><sami-icon name="square" size="16"></sami-icon> Botones</a> <span class="sami-docs-idx-count">3</span></h3>
+          <ul><li><a href="components-botones.html#sami-gallery-title-btn"><span>Grupos de botones</span></a></li><li><a href="components-botones.html#sami-gallery-title-small"><span>Botón de alternar, cerrar y plegable</span></a></li><li><a href="components-botones.html#sami-gallery-title-fab"><span>Botón flotante y aviso de cookies</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-identidad">
+          <h3 id="sami-docs-cards-identidad"><a href="components-identidad.html"><sami-icon name="user" size="16"></sami-icon> Avatares, insignias y marca</a> <span class="sami-docs-idx-count">2</span></h3>
+          <ul><li><a href="components-identidad.html#sami-gallery-title-people"><span>Avatares</span></a></li><li><a href="components-identidad.html#sami-gallery-title-shell-parts"><span>Marca, uso del plan y cuenta</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-formularios">
+          <h3 id="sami-docs-cards-formularios"><a href="components-formularios.html"><sami-icon name="type" size="16"></sami-icon> Formularios y campos</a> <span class="sami-docs-idx-count">11</span></h3>
+          <ul><li><a href="components-formularios.html#sami-gallery-title-form"><span>Formulario</span></a></li><li><a href="components-formularios.html#sami-gallery-title-pattern"><span>Validación con pattern</span></a></li><li><a href="components-formularios.html#sami-gallery-title-validation"><span>Validación proactiva y reactiva</span></a></li><li><a href="components-formularios.html#sami-gallery-title-access"><span>Campo de contraseña y campos con adornos</span></a></li><li><a href="components-formularios.html#sami-gallery-title-pick"><span>Combobox, código OTP, fecha y rango</span></a></li><li><a href="components-formularios.html#sami-gallery-title-choice"><span>Opciones en tarjetas</span></a></li><li><a href="components-formularios.html#sami-gallery-title-rte"><span>Editor de texto, valoración y color</span></a></li><li><a href="components-formularios.html#sami-gallery-title-upload"><span>Subida de archivos</span></a></li><li><a href="components-formularios.html#sami-gallery-title-coupon"><span>Cupón, código promocional y cantidad</span></a></li><li><a href="components-formularios.html#sami-gallery-title-transfer"><span>Lista de transferencia</span></a></li><li><a href="components-formularios.html#sami-gallery-title-wizard"><span>Formulario por pasos</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-fechas">
+          <h3 id="sami-docs-cards-fechas"><a href="components-fechas.html"><sami-icon name="calendar" size="16"></sami-icon> Fechas y horas</a> <span class="sami-docs-idx-count">3</span></h3>
+          <ul><li><a href="components-fechas.html#sami-gallery-title-cal"><span>Calendario</span></a></li><li><a href="components-fechas.html#sami-gallery-title-rcal"><span>Calendario de rango con tarifas</span></a></li><li><a href="components-fechas.html#sami-gallery-title-hours"><span>Hora, horarios y cantidades</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-widgets">
+          <h3 id="sami-docs-cards-widgets"><a href="components-widgets.html"><sami-icon name="clock" size="16"></sami-icon> Widgets</a> <span class="sami-docs-idx-count">10</span></h3>
+          <ul><li><a href="components-widgets.html#sami-gallery-title-wg-time"><span>Hora del sistema</span></a></li><li><a href="components-widgets.html#sami-gallery-title-wg-date"><span>Fecha actual</span></a></li><li><a href="components-widgets.html#sami-gallery-title-wg-datetime"><span>Fecha y hora</span></a></li><li><a href="components-widgets.html#sami-gallery-title-wg-analog"><span>Reloj analógico</span></a></li><li><a href="components-widgets.html#sami-gallery-title-wg-world"><span>Relojes del mundo</span></a></li><li><a href="components-widgets.html#sami-gallery-title-countdown"><span>Cuenta atrás</span></a></li><li><a href="components-widgets.html#sami-gallery-title-wg-stopwatch"><span>Cronómetro</span></a></li><li><a href="components-widgets.html#sami-gallery-title-wg-timer"><span>Temporizador</span></a></li><li><a href="components-widgets.html#sami-gallery-title-wg-progress"><span>Avance del tiempo</span></a></li><li><a href="components-widgets.html#sami-gallery-title-wg-system"><span>Estado del sistema</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-navegacion">
+          <h3 id="sami-docs-cards-navegacion"><a href="components-navegacion.html"><sami-icon name="compass" size="16"></sami-icon> Navegación</a> <span class="sami-docs-idx-count">11</span></h3>
+          <ul><li><a href="components-navegacion.html#sami-gallery-title-navbar"><span>Barra de navegación y navegación adaptable</span></a></li><li><a href="components-navegacion.html#sami-gallery-title-mega"><span>Megamenú</span></a></li><li><a href="components-navegacion.html#sami-gallery-title-catmenu"><span>Cabecera de tienda con categorías</span></a></li><li><a href="components-navegacion.html#sami-gallery-title-catmenu-solo"><span>Menú de categorías suelto</span></a></li><li><a href="components-navegacion.html#sami-gallery-title-side"><span>Barras laterales y menús</span></a></li><li><a href="components-navegacion.html#sami-gallery-title-sbcolors"><span>Barra lateral: colores</span></a></li><li><a href="components-navegacion.html#sami-gallery-title-nav"><span>Pestañas, migas de pan y pasos</span></a></li><li><a href="components-navegacion.html#sami-gallery-title-vtabs"><span>Pestañas verticales</span></a></li><li><a href="components-navegacion.html#sami-gallery-title-spy"><span>Índice que sigue la lectura</span></a></li><li><a href="components-navegacion.html#sami-gallery-title-catnav"><span>Navegación por categorías y selector de región</span></a></li><li><a href="components-navegacion.html#sami-gallery-title-bn"><span>Navegación inferior (móvil)</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-busqueda">
+          <h3 id="sami-docs-cards-busqueda"><a href="components-busqueda.html"><sami-icon name="search" size="16"></sami-icon> Búsqueda y filtros</a> <span class="sami-docs-idx-count">3</span></h3>
+          <ul><li><a href="components-busqueda.html#sami-gallery-title-cmdk"><span>Paleta de comandos y atajos</span></a></li><li><a href="components-busqueda.html#sami-gallery-title-sbar"><span>Buscador por segmentos</span></a></li><li><a href="components-busqueda.html#sami-gallery-title-filters"><span>Filtros en pastillas y facetas</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-alertas">
+          <h3 id="sami-docs-cards-alertas"><a href="components-alertas.html"><sami-icon name="bell" size="16"></sami-icon> Alertas y avisos</a> <span class="sami-docs-idx-count">6</span></h3>
+          <ul><li><a href="components-alertas.html#sami-gallery-title-empty"><span>Estados vacíos</span></a></li><li><a href="components-alertas.html#sami-gallery-title-pageloader"><span>Carga de la página</span></a></li><li><a href="components-alertas.html#sami-gallery-title-alerts"><span>Alertas</span></a></li><li><a href="components-alertas.html#sami-gallery-title-banner"><span>Banners</span></a></li><li><a href="components-alertas.html#sami-gallery-title-adlg"><span>Alertas modales</span></a></li><li><a href="components-alertas.html#sami-gallery-title-tour"><span>Anuncios y recorridos guiados</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-capas">
+          <h3 id="sami-docs-cards-capas"><a href="components-capas.html"><sami-icon name="layers" size="16"></sami-icon> Modales y capas</a> <span class="sami-docs-idx-count">2</span></h3>
+          <ul><li><a href="components-capas.html#sami-gallery-title-modals"><span>Modales y paneles</span></a></li><li><a href="components-capas.html#sami-gallery-title-over"><span>Tooltips y popovers</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-tablas">
+          <h3 id="sami-docs-cards-tablas"><a href="components-tablas.html"><sami-icon name="table" size="16"></sami-icon> Tablas</a> <span class="sami-docs-idx-count">2</span></h3>
+          <ul><li><a href="components-tablas.html#sami-gallery-title-table"><span>Tabla de datos</span></a></li><li><a href="components-tablas.html#sami-gallery-title-edit"><span>Tabla editable con carga continua</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-listas">
+          <h3 id="sami-docs-cards-listas"><a href="components-listas.html"><sami-icon name="list" size="16"></sami-icon> Listas y árboles</a> <span class="sami-docs-idx-count">8</span></h3>
+          <ul><li><a href="components-listas.html#sami-gallery-title-lists"><span>Grupos de lista</span></a></li><li><a href="components-listas.html#sami-gallery-title-tree"><span>Árbol</span></a></li><li><a href="components-listas.html#sami-gallery-title-sort"><span>Listas ordenables</span></a></li><li><a href="components-listas.html#sami-gallery-title-faq"><span>Acordeón</span></a></li><li><a href="components-listas.html#sami-gallery-title-time"><span>Línea de actividad</span></a></li><li><a href="components-listas.html#sami-gallery-title-curr"><span>Temario</span></a></li><li><a href="components-listas.html#sami-gallery-title-itin"><span>Itinerario</span></a></li><li><a href="components-listas.html#sami-gallery-title-amen"><span>Lista de servicios</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-graficos">
+          <h3 id="sami-docs-cards-graficos"><a href="components-graficos.html"><sami-icon name="bar-chart" size="16"></sami-icon> Gráficos e indicadores</a> <span class="sami-docs-idx-count">2</span></h3>
+          <ul><li><a href="components-graficos.html#sami-gallery-title-charts"><span>Gráficos</span></a></li><li><a href="components-graficos.html#sami-gallery-title-score"><span>Puntuación y desglose de reseñas</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-tarjetas">
+          <h3 id="sami-docs-cards-tarjetas"><a href="components-tarjetas.html"><sami-icon name="credit-card" size="16"></sami-icon> Tarjetas</a> <span class="sami-docs-idx-count">11</span></h3>
+          <ul><li><a href="components-tarjetas.html#sami-gallery-title-rcard"><span>Tarjeta de informe</span></a></li><li><a href="components-tarjetas.html#sami-gallery-title-cards"><span>Tarjetas y estadísticas</span></a></li><li><a href="components-tarjetas.html#sami-gallery-title-feature"><span>Tarjeta de servicio</span></a></li><li><a href="components-tarjetas.html#sami-gallery-title-post"><span>Tarjeta de artículo</span></a></li><li><a href="components-tarjetas.html#sami-gallery-title-store"><span>Tarjeta de local y de producto</span></a></li><li><a href="components-tarjetas.html#sami-gallery-title-lcard"><span>Tarjeta de alojamiento</span></a></li><li><a href="components-tarjetas.html#sami-gallery-title-course"><span>Tarjeta de curso</span></a></li><li><a href="components-tarjetas.html#sami-gallery-title-vcard"><span>Tarjeta de video</span></a></li><li><a href="components-tarjetas.html#sami-gallery-title-event"><span>Tarjeta de evento y entrada</span></a></li><li><a href="components-tarjetas.html#sami-gallery-title-contact"><span>Tarjeta de contacto y compartir</span></a></li><li><a href="components-tarjetas.html#sami-gallery-title-pcard"><span>Tarjeta de pago</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-medios">
+          <h3 id="sami-docs-cards-medios"><a href="components-medios.html"><sami-icon name="image" size="16"></sami-icon> Medios e imágenes</a> <span class="sami-docs-idx-count">5</span></h3>
+          <ul><li><a href="components-medios.html#sami-gallery-title-carousel"><span>Carrusel</span></a></li><li><a href="components-medios.html#sami-gallery-title-lb"><span>Galería de imágenes</span></a></li><li><a href="components-medios.html#sami-gallery-title-player"><span>Reproductor de vídeo y audio</span></a></li><li><a href="components-medios.html#sami-gallery-title-compare"><span>Comparador antes y después</span></a></li><li><a href="components-medios.html#sami-gallery-title-crop"><span>Recorte y zoom de imágenes</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-mapas">
+          <h3 id="sami-docs-cards-mapas"><a href="components-mapas.html"><sami-icon name="map" size="16"></sami-icon> Mapas</a> <span class="sami-docs-idx-count">2</span></h3>
+          <ul><li><a href="components-mapas.html#sami-gallery-title-map"><span>Mapas</span></a></li><li><a href="components-mapas.html#sami-gallery-title-seats"><span>Mapa de asientos</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-comercio">
+          <h3 id="sami-docs-cards-comercio"><a href="components-comercio.html"><sami-icon name="shopping-cart" size="16"></sami-icon> Carrito, precios y pagos</a> <span class="sami-docs-idx-count">7</span></h3>
+          <ul><li><a href="components-comercio.html#sami-gallery-title-popt"><span>Opciones de producto</span></a></li><li><a href="components-comercio.html#sami-gallery-title-cart"><span>Carrito</span></a></li><li><a href="components-comercio.html#sami-gallery-title-pricing"><span>Planes y precios</span></a></li><li><a href="components-comercio.html#sami-gallery-title-price"><span>Desglose de precio y huéspedes</span></a></li><li><a href="components-comercio.html#sami-gallery-title-tsel"><span>Selector de entradas</span></a></li><li><a href="components-comercio.html#sami-gallery-title-track"><span>Seguimiento del pedido</span></a></li><li><a href="components-comercio.html#sami-gallery-title-fx"><span>Conversor de moneda</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-documentos">
+          <h3 id="sami-docs-cards-documentos"><a href="components-documentos.html"><sami-icon name="file-text" size="16"></sami-icon> Documentos y exportación</a> <span class="sami-docs-idx-count">4</span></h3>
+          <ul><li><a href="components-documentos.html#sami-gallery-title-qr"><span>Código QR</span></a></li><li><a href="components-documentos.html#sami-gallery-title-export"><span>Exportar datos</span></a></li><li><a href="components-documentos.html#sami-gallery-title-invoice"><span>Comprobante</span></a></li><li><a href="components-documentos.html#sami-gallery-title-fconv"><span>Convertidor de archivos</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-colaboracion">
+          <h3 id="sami-docs-cards-colaboracion"><a href="components-colaboracion.html"><sami-icon name="users" size="16"></sami-icon> Colaboración</a> <span class="sami-docs-idx-count">4</span></h3>
+          <ul><li><a href="components-colaboracion.html#sami-gallery-title-kanban"><span>Kanban</span></a></li><li><a href="components-colaboracion.html#sami-gallery-title-chat"><span>Chat</span></a></li><li><a href="components-colaboracion.html#sami-gallery-title-cmt"><span>Comentarios</span></a></li><li><a href="components-colaboracion.html#sami-gallery-title-wb"><span>Pizarra</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-herramientas">
+          <h3 id="sami-docs-cards-herramientas"><a href="components-herramientas.html"><sami-icon name="wrench" size="16"></sami-icon> Herramientas</a> <span class="sami-docs-idx-count">4</span></h3>
+          <ul><li><a href="components-herramientas.html#sami-gallery-title-calc"><span>Calculadora</span></a></li><li><a href="components-herramientas.html#sami-gallery-title-pin"><span>Teclado de clave (PIN) y teclado en pantalla</span></a></li><li><a href="components-herramientas.html#sami-gallery-title-loan"><span>Simulador de crédito y datos clave</span></a></li><li><a href="components-herramientas.html#sami-gallery-title-quiz"><span>Cuestionario</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-sitios">
+          <h3 id="sami-docs-cards-sitios"><a href="components-sitios.html"><sami-icon name="globe" size="16"></sami-icon> Secciones de sitio web</a> <span class="sami-docs-idx-count">4</span></h3>
+          <ul><li><a href="components-sitios.html#sami-gallery-title-hero"><span>Hero (portada)</span></a></li><li><a href="components-sitios.html#sami-gallery-title-shead"><span>Encabezado de sección</span></a></li><li><a href="components-sitios.html#sami-gallery-title-process"><span>Proceso y trayectoria</span></a></li><li><a href="components-sitios.html#sami-gallery-title-sfooter"><span>Pie de sitio</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-referencia">
+          <h3 id="sami-docs-cards-referencia"><a href="components-referencia.html"><sami-icon name="columns" size="16"></sami-icon> Sitios de referencia</a> <span class="sami-docs-idx-count">13</span></h3>
+          <ul><li><a href="components-referencia.html#sami-gallery-title-ref-hero"><span>Portada con títulos de diapositiva y sello</span></a></li><li><a href="components-referencia.html#sami-gallery-title-ref-seal"><span>Sello circular</span></a></li><li><a href="components-referencia.html#sami-gallery-title-ref-pay"><span>Datos de pago</span></a></li><li><a href="components-referencia.html#sami-gallery-title-ref-milestones"><span>Trayectoria por hitos</span></a></li><li><a href="components-referencia.html#sami-gallery-title-ref-xp"><span>Experiencia con «Expandir todo»</span></a></li><li><a href="components-referencia.html#sami-gallery-title-ref-editor"><span>Editor de código con «Ejecutar»</span></a></li><li><a href="components-referencia.html#sami-gallery-title-ref-arch"><span>Diagrama de arquitectura</span></a></li><li><a href="components-referencia.html#sami-gallery-title-ref-anatomy"><span>Anatomía de un nombre</span></a></li><li><a href="components-referencia.html#sami-gallery-title-ref-blueprint"><span>Plano de medidas a escala</span></a></li><li><a href="components-referencia.html#sami-gallery-title-ref-shorts"><span>Videos verticales</span></a></li><li><a href="components-referencia.html#sami-gallery-title-ref-mosaic"><span>Galería en mosaico con llamada a la acción</span></a></li><li><a href="components-referencia.html#sami-gallery-title-ref-index"><span>Índice compacto que sigue la lectura</span></a></li><li><a href="components-referencia.html#sami-gallery-title-ref-fab"><span>Botón flotante con panel de contacto</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-turismo">
+          <h3 id="sami-docs-cards-turismo"><a href="components-turismo.html"><sami-icon name="compass" size="16"></sami-icon> Viajes y turismo</a> <span class="sami-docs-idx-count">14</span></h3>
+          <ul><li><a href="components-turismo.html#sami-gallery-title-tur-home"><span>Portada de un buscador de viajes</span></a></li><li><a href="components-turismo.html#sami-gallery-title-tur-menu"><span>Menú de la cuenta: país, idioma y moneda</span></a></li><li><a href="components-turismo.html#sami-gallery-title-tur-itin"><span>Mi itinerario en la barra lateral</span></a></li><li><a href="components-turismo.html#sami-gallery-title-tur-results"><span>Resultados con filtros rápidos, filtros avanzados y mapa</span></a></li><li><a href="components-turismo.html#sami-gallery-title-tur-grid"><span>Resultados en rejilla: reservables e informativos</span></a></li><li><a href="components-turismo.html#sami-gallery-title-tur-explore"><span>Explora también: categorías informativas con color</span></a></li><li><a href="components-turismo.html#sami-gallery-title-tur-detail"><span>Ficha informativa de un lugar</span></a></li><li><a href="components-turismo.html#sami-gallery-title-tur-add"><span>Agregar un lugar al itinerario</span></a></li><li><a href="components-turismo.html#sami-gallery-title-tur-board"><span>Itinerario completo por días</span></a></li><li><a href="components-turismo.html#sami-gallery-title-tur-steps"><span>Proceso de pago en pasos</span></a></li><li><a href="components-turismo.html#sami-gallery-title-tur-flow"><span>Flujo de pago e intermediación</span></a></li><li><a href="components-turismo.html#sami-gallery-title-tur-states"><span>Estados de reserva</span></a></li><li><a href="components-turismo.html#sami-gallery-title-tur-rules"><span>Reglas clave</span></a></li><li><a href="components-turismo.html#sami-gallery-title-tur-modes"><span>Modalidades de pago</span></a></li></ul>
+        </section>
+        <section class="sami-docs-screens__group" aria-labelledby="sami-docs-cards-movil">
+          <h3 id="sami-docs-cards-movil"><a href="components-movil.html"><sami-icon name="smartphone" size="16"></sami-icon> Móvil e híbridas</a> <span class="sami-docs-idx-count">16</span></h3>
+          <ul><li><a href="components-movil.html#sami-gallery-title-mobile-mode"><span>Android e iOS</span></a></li><li><a href="components-movil.html#sami-gallery-title-action-sheet"><span>Hoja de acciones</span></a></li><li><a href="components-movil.html#sami-gallery-title-sliding"><span>Acciones al deslizar</span></a></li><li><a href="components-movil.html#sami-gallery-title-refresher"><span>Deslizar para actualizar</span></a></li><li><a href="components-movil.html#sami-gallery-title-infinite"><span>Carga al llegar al final</span></a></li><li><a href="components-movil.html#sami-gallery-title-sheet"><span>Hoja inferior con alturas</span></a></li><li><a href="components-movil.html#sami-gallery-title-wheel"><span>Selector de rueda</span></a></li><li><a href="components-movil.html#sami-gallery-title-datetime"><span>Fecha y hora en hoja</span></a></li><li><a href="components-movil.html#sami-gallery-title-nav"><span>Pantallas y barra con botón atrás</span></a></li><li><a href="components-movil.html#sami-gallery-title-loading"><span>Carga a pantalla completa</span></a></li><li><a href="components-movil.html#sami-gallery-title-select-sheet"><span>Select como hoja de acciones</span></a></li><li><a href="components-movil.html#sami-gallery-title-scanner"><span>Lector de códigos</span></a></li><li><a href="components-movil.html#sami-gallery-title-signature"><span>Firma con el dedo</span></a></li><li><a href="components-movil.html#sami-gallery-title-onboarding"><span>Bienvenida</span></a></li><li><a href="components-movil.html#sami-gallery-title-offline"><span>Aviso sin conexión</span></a></li><li><a href="components-movil.html#sami-gallery-title-install"><span>Banner para instalar</span></a></li></ul>
+        </section>
+      <!-- /ejemplos:estatico -->
+    </div>
+  </noscript>
+  <sami-app-shell>
+
+    <!-- ============================ RAIL ============================ -->
+    <!-- <sami-app-sidebar>: selector de espacio, botón para contraer, navegación, uso del plan
+         y menú de ayuda. Ancho «md» redimensionable; recuerda ancho y estado. -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="app-sidebar"
+      label="Barra lateral"
+      heading="SAMI Suite"
+      subheading="Norte Labs · Plan Growth"
+      logo="img/sami-mark.svg"
+      workspace="norte-labs"
+      workspaces='[{"value":"norte-labs","label":"Norte Labs","description":"Plan Growth · 24 personas"},{"value":"norte-retail","label":"Norte Retail","description":"Plan Pro · 9 personas"},{"value":"norte-educacion","label":"Norte Educación","description":"Plan Starter · 3 personas"}]'
+      workspace-actions='[{"separator":true},{"label":"Ajustes del espacio","icon":"settings","href":"#/ajustes"},{"label":"Equipo y accesos","icon":"users","href":"#/equipo"},{"label":"Crear espacio de trabajo","icon":"plus","value":"nuevo"}]'
+      footer-heading="Ayuda y recursos"
+      footer-description="Guías, atajos y estado"
+      footer-icon="help-circle"
+      footer-menu='[{"label":"Centro de ayuda","icon":"help-circle","href":"#/ayuda"},{"label":"Buscar y atajos","icon":"command","value":"atajos","hint":"Ctrl K"},{"label":"Galería de componentes","icon":"layout-grid","href":"components.html"},{"separator":true},{"label":"Estado del servicio","icon":"activity","href":"#/ayuda","description":"Todos los sistemas operativos","meta":"hace 2 min"}]'
+      width="md"
+      resizable
+      storage-key="sami-app-sidebar"
+    >
+      <sami-nav id="nav" filterable label="Navegación principal"></sami-nav>
+      <sami-usage-card slot="extra" heading="Créditos de análisis" description="Se renuevan el 1 de enero" value="6800" max="10000" label="Usados" value-text="6.800 de 10.000" href="#/suscripcion" link-label="Ampliar el plan"></sami-usage-card>
+    </sami-app-sidebar>
+
+    <!-- ============================ TOPBAR ============================ -->
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar páginas, productos, informes…">
+      <!-- Secciones del sitio: las genera scripts/docs-site.js desde demo/site.js -->
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="ejemplos" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <div slot="actions" style="display: contents">
+
+        <sami-popover kind="dialog" width="360px" label="Mensajes">
+          <span slot="trigger" class="sami-count-anchor" data-count-wrap>
+            <sami-button variant="ghost" icon-only icon="mail" label="Mensajes, 2 sin leer"></sami-button>
+            <sami-badge class="sami-count" tone="danger" variant="solid" size="sm" data-count aria-hidden="true">2</sami-badge>
+          </span>
+          <div class="sami-menu-header">
+            <span>Mensajes</span>
+            <sami-button size="sm" variant="ghost" id="mark-read">Marcar todo como leído</sami-button>
+          </div>
+          <div class="sami-p-1">
+            <sami-menu-item href="#/mensajes/lucia" unread description="¿Podemos mover la revisión trimestral al jueves por la tarde?" meta="hace 8 minutos">
+              <sami-avatar slot="start" name="Lucía Paredes" size="32" decorative></sami-avatar>Lucía Paredes
+            </sami-menu-item>
+            <sami-menu-item href="#/mensajes/mateo" unread description="Te dejé comentarios en el informe de churn por región." meta="hace 1 hora">
+              <sami-avatar slot="start" name="Mateo Quispe" size="32" decorative></sami-avatar>Mateo Quispe
+            </sami-menu-item>
+            <sami-menu-item href="#/mensajes/valeria" description="Listo, ya actualicé los objetivos de MRR para 2027." meta="ayer">
+              <sami-avatar slot="start" name="Valeria Soto" size="32" decorative></sami-avatar>Valeria Soto
+            </sami-menu-item>
+          </div>
+          <div class="sami-border-top sami-px-3 sami-py-2 sami-fs-sm sami-fw-medium"><a href="#/mensajes">Ir a la bandeja de mensajes</a></div>
+        </sami-popover>
+
+        <sami-popover kind="dialog" width="380px" label="Notificaciones">
+          <span slot="trigger" class="sami-count-anchor" data-count-wrap>
+            <sami-button variant="ghost" icon-only icon="bell" label="Notificaciones, 3 nuevas"></sami-button>
+            <sami-badge class="sami-count" tone="danger" variant="solid" size="sm" data-count aria-hidden="true">3</sami-badge>
+          </span>
+          <div class="sami-menu-header">
+            <span>Notificaciones</span>
+            <sami-badge tone="accent" size="sm">3 nuevas</sami-badge>
+          </div>
+          <div class="sami-p-1">
+            <sami-menu-item href="#/informes" unread description="El informe «Ingresos recurrentes mensuales» se envió a 6 personas." meta="ahora mismo">
+              <span slot="start" class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-success-soft sami-text-success" style="inline-size: 32px; block-size: 32px; flex: none"><sami-icon name="send" size="15"></sami-icon></span>Envío programado completado
+            </sami-menu-item>
+            <sami-menu-item href="#/facturas" unread description="El pago de Altiplano Foods fue rechazado. Se reintentará mañana a las 9:00." meta="hace 25 minutos">
+              <span slot="start" class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-danger-soft sami-text-danger" style="inline-size: 32px; block-size: 32px; flex: none"><sami-icon name="credit-card" size="15"></sami-icon></span>Pago rechazado
+            </sami-menu-item>
+            <sami-menu-item href="#/clientes" unread description="Rumbo Logística pasó de 40 a 55 licencias." meta="hace 2 horas">
+              <span slot="start" class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-accent-soft sami-text-accent" style="inline-size: 32px; block-size: 32px; flex: none"><sami-icon name="trending-up" size="15"></sami-icon></span>Expansión de cuenta
+            </sami-menu-item>
+            <sami-menu-item href="#/analisis/detalle" description="Mateo Quispe compartió «Churn de clientes» contigo." meta="ayer, 16:10">
+              <span slot="start" class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-surface-2 sami-text-ink-2" style="inline-size: 32px; block-size: 32px; flex: none"><sami-icon name="share" size="15"></sami-icon></span>Informe compartido
+            </sami-menu-item>
+          </div>
+          <div class="sami-border-top sami-px-3 sami-py-2 sami-fs-sm sami-fw-medium"><a href="#/notificaciones">Abrir el centro de notificaciones</a></div>
+        </sami-popover>
+
+        <!-- Componentes de esta pantalla: enlaces a su documentación (los rellena reports.js en cada ruta).
+             En el teléfono no cabe en la barra: se oculta por debajo de 640 px -->
+        <sami-popover class="sami-d-none sami-d-sm-inline-block" kind="dialog" width="340px" label="Componentes de esta pantalla">
+          <sami-button slot="trigger" variant="ghost" icon-only icon="layers" label="Componentes de esta pantalla"></sami-button>
+          <div class="sami-menu-header">
+            <span>Componentes de esta pantalla</span>
+            <span class="sami-badge sami-badge--soft sami-badge--accent sami-badge--sm" id="screen-components-count"></span>
+          </div>
+          <div class="sami-p-1" id="screen-components-list" style="max-block-size: min(50vh, 340px); overflow: auto"></div>
+          <div class="sami-border-top sami-px-3 sami-py-2 sami-fs-sm sami-fw-medium"><a href="componentes.html">Ver todos los componentes</a></div>
+        </sami-popover>
+
+        <sami-language-switcher id="lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+
+        <sami-popover width="240px" label="Menú de la cuenta">
+          <sami-account-button slot="trigger" name="Ana Torres" description="Directora de Finanzas" status="online"></sami-account-button>
+          <div class="sami-hstack sami-gap-2 sami-px-2 sami-pt-2 sami-pb-2" role="presentation">
+            <sami-avatar name="Ana Torres" size="36" decorative></sami-avatar>
+            <div class="sami-min-w-0"><p class="sami-m-0 sami-fw-semibold">Ana Torres</p><p class="sami-m-0 sami-fs-sm sami-text-muted sami-truncate">ana.torres@nortelabs.example</p></div>
+          </div>
+          <div class="sami-menu-separator" role="separator"></div>
+          <sami-menu-item icon="user" href="#/perfil">Mi perfil</sami-menu-item>
+          <sami-menu-item icon="settings" href="#/ajustes/notificaciones">Preferencias</sami-menu-item>
+          <sami-menu-item icon="credit-card" href="#/suscripcion">Suscripción</sami-menu-item>
+          <div class="sami-menu-separator" role="separator"></div>
+          <sami-menu-item icon="command" id="menu-shortcuts" hint="⌘K">Buscar y atajos</sami-menu-item>
+          <sami-menu-item icon="help-circle" href="#/ayuda">Ayuda</sami-menu-item>
+          <div class="sami-menu-separator" role="separator"></div>
+          <sami-menu-item icon="log-out" tone="danger" href="#/acceso">Cerrar sesión</sami-menu-item>
+        </sami-popover>
+      </div>
+    </sami-topbar>
+
+    <!-- ============================ MAIN ============================ -->
+    <sami-page-header data-view="informes" heading="Informes" description="Vistas guardadas del negocio de suscripciones, listas para abrir, compartir o enviar con programación. Cada vista previa sigue el rango y los filtros de abajo.">
+      <sami-facts id="counters" variant="inline" label="Resumen de informes" aria-live="polite"></sami-facts>
+      <div slot="actions" style="display: contents">
+        <sami-button icon="download" id="export-all">Exportar</sami-button>
+        <sami-button variant="primary" icon="plus" id="new-report">Nuevo informe</sami-button>
+      </div>
+    </sami-page-header>
+
+    <!-- Filtros: una fila, encima de todo lo que afectan -->
+    <section class="sami-panel sami-hstack sami-flex-wrap sami-col-gap-3 sami-row-gap-2 sami-p-3 sami-mt-8" data-view="informes" aria-label="Rango de fechas y filtros">
+      <sami-segmented id="range" label="Rango de fechas" value="12M"></sami-segmented>
+      <sami-divider orientation="vertical" spacing="sm" style="align-self: stretch"></sami-divider>
+      <sami-select id="compare" label="Comparar con" label-position="inline" size="md" value="previous"></sami-select>
+      <sami-select id="f-plan" label="Plan" label-position="inline" placeholder="Todos" value=""></sami-select>
+      <sami-select id="f-region" label="Región" label-position="inline" placeholder="Todas" value=""></sami-select>
+      <sami-select id="f-segment" label="Segmento" label-position="inline" placeholder="Todos" value=""></sami-select>
+      <sami-button class="sami-ms-auto" variant="ghost" icon="refresh" id="reset" disabled>Restablecer</sami-button>
+
+      <div class="sami-hstack sami-flex-wrap sami-items-end sami-gap-3 sami-pt-3 sami-border-top sami-w-100" id="custom-range" hidden>
+        <sami-date-picker style="inline-size: 200px" id="from" type="month" label="Desde" min="2025-10" max="2026-11" value="2026-01"></sami-date-picker>
+        <sami-date-picker style="inline-size: 200px" id="to" type="month" label="Hasta" min="2025-10" max="2026-11" value="2026-11"></sami-date-picker>
+        <sami-button variant="secondary" id="apply-range">Aplicar rango</sami-button>
+        <p class="sami-mt-0 sami-mb-2 sami-fs-sm sami-text-muted" id="custom-hint">Hasta 12 meses completos, desde octubre de 2025.</p>
+      </div>
+      <p class="sami-w-100 sami-m-0 sami-fs-sm sami-text-muted" id="filters-summary" aria-live="polite"></p>
+    </section>
+
+    <!-- Cifras fijadas -->
+    <section class="sami-mt-10" data-view="informes" aria-labelledby="pinned-title">
+      <div class="sami-hstack sami-flex-wrap sami-justify-between sami-items-end sami-col-gap-6 sami-row-gap-3 sami-mb-4">
+        <div>
+          <h2 class="sami-section-title" id="pinned-title">Cifras fijadas</h2>
+          <p class="sami-section-sub">Los cuatro números que el equipo directivo lee primero, para el rango y los filtros de arriba.</p>
+        </div>
+        <sami-button icon="download" size="sm" id="export-figures">Exportar cifras</sami-button>
+      </div>
+      <div class="sami-grid sami-grid-cols-1 sami-grid-cols-sm-2 sami-grid-cols-xl-4">
+        <sami-stat id="stat-mrr" label="MRR" loading></sami-stat>
+        <sami-stat id="stat-customers" label="Clientes activos" loading></sami-stat>
+        <sami-stat id="stat-churn" label="Churn mensual" delta-suffix="pp" invert loading></sami-stat>
+        <sami-stat id="stat-arpa" label="Ingreso medio por cuenta" loading></sami-stat>
+      </div>
+
+      <div class="sami-grid sami-mt-4">
+        <article class="sami-panel sami-min-w-0 sami-g-col-12 sami-g-col-xl-8">
+          <header class="sami-panel__head">
+            <div>
+              <h3 class="sami-panel__title">Ingresos recurrentes</h3>
+              <p class="sami-panel__sub">MRR al cierre de cada mes frente al periodo de comparación.</p>
+            </div>
+          </header>
+          <sami-chart id="chart-mrr" type="area" label="Ingresos recurrentes por mes" value-format="currency" height="280" target-label="Objetivo"></sami-chart>
+        </article>
+        <article class="sami-panel sami-min-w-0 sami-g-col-12 sami-g-col-xl-4">
+          <header class="sami-panel__head">
+            <div>
+              <h3 class="sami-panel__title">MRR por plan</h3>
+              <p class="sami-panel__sub">Reparto al cierre del rango.</p>
+            </div>
+          </header>
+          <sami-chart id="chart-plan" type="donut" label="MRR por plan" value-format="currency" height="220"></sami-chart>
+        </article>
+        <article class="sami-panel sami-min-w-0 sami-g-col-12 sami-g-col-lg-6">
+          <header class="sami-panel__head">
+            <div>
+              <h3 class="sami-panel__title">Altas y bajas de clientes</h3>
+              <p class="sami-panel__sub">Cuentas nuevas y cancelaciones por mes.</p>
+            </div>
+          </header>
+          <sami-chart id="chart-flow" type="bar" label="Altas y bajas de clientes por mes" height="240"></sami-chart>
+        </article>
+        <article class="sami-panel sami-min-w-0 sami-g-col-12 sami-g-col-lg-6">
+          <header class="sami-panel__head">
+            <div>
+              <h3 class="sami-panel__title">Nuevo MRR por origen</h3>
+              <p class="sami-panel__sub">Ventas nuevas, expansión y reactivación, apilados.</p>
+            </div>
+          </header>
+          <sami-chart id="chart-sources" type="bar" stacked label="Nuevo MRR por origen" value-format="currency" height="240"></sami-chart>
+        </article>
+      </div>
+    </section>
+
+    <!-- Informes guardados -->
+    <section class="sami-mt-10" data-view="informes" aria-labelledby="reports-title">
+      <div class="sami-hstack sami-flex-wrap sami-justify-between sami-items-end sami-col-gap-6 sami-row-gap-3 sami-mb-4">
+        <div>
+          <h2 class="sami-section-title" id="reports-title">Informes guardados y compartidos</h2>
+          <p class="sami-section-sub">Abre un informe para ver el gráfico completo y sus números, o usa el menú de cada tarjeta para programarlo, compartirlo o exportarlo.</p>
+        </div>
+      </div>
+      <div class="sami-hstack sami-flex-wrap sami-col-gap-3 sami-row-gap-2 sami-mb-4">
+        <sami-text-field id="report-search" type="search" icon="search" label="Buscar un informe" hide-label placeholder="Buscar un informe"></sami-text-field>
+        <sami-segmented id="report-filter" label="Mostrar" size="md" value="all"></sami-segmented>
+        <div class="sami-hstack sami-flex-wrap sami-gap-2 sami-ms-auto">
+          <sami-select id="report-sort" label="Ordenar" label-position="inline" value="recent"></sami-select>
+          <sami-segmented id="report-view" label="Vista" value="card" icon-only></sami-segmented>
+        </div>
+      </div>
+      <div class="sami-grid-fit" style="--sami-min: 300px" id="reports" aria-live="polite"></div>
+    </section>
+
+    <!-- Tabla -->
+    <section class="sami-mt-10" data-view="informes" aria-labelledby="accounts-title">
+      <div class="sami-hstack sami-flex-wrap sami-justify-between sami-items-end sami-col-gap-6 sami-row-gap-3 sami-mb-4">
+        <div>
+          <h2 class="sami-section-title" id="accounts-title">Cuentas con más ingresos</h2>
+          <p class="sami-section-sub">Ordena por cualquier columna o busca una cuenta. Las cuentas en riesgo tienen uso a la baja en los últimos 30 días.</p>
+        </div>
+      </div>
+      <sami-data-table id="accounts" caption="Cuentas con más ingresos" search-placeholder="Buscar cuenta, responsable o plan" page-size="6" row-clickable loading>
+        <sami-button slot="toolbar" size="sm" icon="download" id="export-accounts">Exportar CSV</sami-button>
+      </sami-data-table>
+    </section>
+
+    <!-- Resto de páginas: las dibuja demo/pages.js según la ruta (#/pedidos, #/tickets…) -->
+    <div id="page-root" data-view="page" hidden></div>
+
+    <!-- ============================ FOOTER ============================ -->
+    <div slot="footer" class="sami-hstack sami-flex-wrap sami-col-gap-5 sami-row-gap-3 sami-fs-sm">
+      <span>© 2026 SAMI</span>
+      <a class="sami-text-muted sami-text-decoration-none" href="#/privacidad">Privacidad</a>
+      <a class="sami-text-muted sami-text-decoration-none" href="#/terminos">Términos</a>
+      <a class="sami-text-muted sami-text-decoration-none" href="#/ayuda">Ayuda</a>
+      <span class="sami-ms-auto"><sami-badge tone="success" dot>Todos los sistemas operativos</sami-badge></span>
+    </div>
+  </sami-app-shell>
+
+  <!-- ============================ DIÁLOGOS ============================ -->
+  <sami-modal id="modal-new" heading="Nuevo informe" description="Elige una métrica, cómo dividirla y cómo dibujarla. La vista previa se actualiza mientras editas." size="lg">
+    <div class="sami-grid sami-gap-6">
+      <div class="sami-g-col-12 sami-g-col-md-5 sami-min-w-0">
+      <sami-form class="sami-vstack sami-gap-4" id="new-form" validation="proactive">
+        <sami-text-field id="nr-name" label="Nombre" required minlength="3" required-message="Ponle un nombre al informe para poder encontrarlo después." placeholder="Por ejemplo: MRR de clientes Enterprise" hint="Así aparecerá en tus informes y en los envíos." auto-focus></sami-text-field>
+        <div class="sami-grid sami-grid-cols-2 sami-gap-4">
+          <sami-select id="nr-metric" label="Métrica" value="mrr"></sami-select>
+          <sami-select id="nr-split" label="Dividir por" value="none"></sami-select>
+        </div>
+        <div>
+          <span class="sami-field__label sami-d-block sami-mb-2" id="nr-chart-label">Gráfico</span>
+          <sami-segmented id="nr-chart" label="Tipo de gráfico" value="area" block></sami-segmented>
+        </div>
+        <sami-select id="nr-range" label="Rango de fechas" value="page"></sami-select>
+        <div class="sami-border-top sami-pt-3">
+          <span class="sami-field__label sami-d-block sami-mb-2" id="nr-validation-label">Cuándo se corrigen los errores</span>
+          <sami-segmented id="nr-validation" label="Cuándo se corrigen los errores" value="proactive" size="sm" block options='[{"value":"proactive","label":"Al escribir","icon":"zap"},{"value":"reactive","label":"Al guardar","icon":"mouse-pointer"}]'></sami-segmented>
+          <p class="sami-fs-sm sami-text-muted sami-mt-2 sami-mb-0" id="nr-validation-hint">Proactiva: tras pulsar «Guardar», el rojo desaparece en cuanto el nombre es correcto.</p>
+        </div>
+      </sami-form>
+      </div>
+      <div class="sami-g-col-12 sami-g-col-md-7 sami-border sami-rounded-md sami-p-4 sami-min-w-0" style="background: var(--sami-bg)">
+        <p class="sami-mt-0 sami-mb-3 sami-fs-sm sami-text-muted">Vista previa</p>
+        <sami-chart id="nr-preview" type="area" label="Vista previa del informe" height="220" show-view-toggle="false"></sami-chart>
+      </div>
+    </div>
+    <div slot="footer" style="display: contents">
+      <sami-button id="nr-cancel">Cancelar</sami-button>
+      <sami-button variant="primary" id="nr-save" label="Guardar en mis informes"></sami-button>
+    </div>
+  </sami-modal>
+
+  <sami-modal id="modal-schedule" heading="Programar envío" description="Envía este informe por correo de forma periódica.">
+    <div class="sami-vstack sami-gap-4">
+      <div>
+        <span class="sami-field__label sami-d-block sami-mb-2">Frecuencia</span>
+        <sami-segmented id="sc-freq" label="Frecuencia" value="weekly" block></sami-segmented>
+      </div>
+      <div class="sami-grid sami-grid-cols-2 sami-gap-4">
+        <sami-select id="sc-day" label="Día" value="1"></sami-select>
+        <sami-select id="sc-time" label="Hora" value="08:00"></sami-select>
+      </div>
+      <sami-chips-input id="sc-to" label="Enviar a" placeholder="nombre@empresa.com" hint="Pulsa Enter o escribe una coma para añadir a alguien."></sami-chips-input>
+      <div>
+        <span class="sami-field__label sami-d-block sami-mb-2">Adjuntar como</span>
+        <sami-segmented id="sc-format" label="Adjuntar como" value="pdf"></sami-segmented>
+      </div>
+      <div>
+        <span class="sami-field__label sami-d-block sami-mb-2">Próximos envíos</span>
+        <ul class="sami-list-unstyled sami-vstack sami-gap-1 sami-m-0 sami-text-ink-2 sami-tabular-nums" id="sc-next"></ul>
+      </div>
+    </div>
+    <div slot="footer" style="display: contents">
+      <sami-button variant="danger-ghost" id="sc-stop" data-align="start">Detener envíos</sami-button>
+      <sami-button id="sc-cancel">Cancelar</sami-button>
+      <sami-button variant="primary" id="sc-save">Guardar programación</sami-button>
+    </div>
+  </sami-modal>
+
+  <sami-modal id="modal-share" heading="Compartir informe" size="sm">
+    <div class="sami-vstack sami-gap-4">
+      <sami-select id="sh-perm" label="Las personas con acceso" value="view"></sami-select>
+      <p class="sami-hstack sami-items-start sami-gap-2 sami-m-0 sami-px-3 sami-py-2 sami-rounded-md sami-bg-surface-2 sami-text-ink-2 sami-fs-sm"><sami-icon class="sami-text-muted sami-mt-1" name="users" size="15"></sami-icon><span>Cualquier persona de Norte Labs con el enlace puede ver este informe.</span></p>
+      <sami-text-field id="sh-link" label="Enlace" readonly value="">
+        <sami-button slot="end" size="sm" icon="link" id="sh-copy">Copiar</sami-button>
+      </sami-text-field>
+    </div>
+    <div slot="footer" style="display: contents">
+      <sami-button id="sh-cancel">Cancelar</sami-button>
+      <sami-button variant="primary" id="sh-save">Guardar acceso</sami-button>
+    </div>
+  </sami-modal>
+
+  <sami-command-palette id="cmd"></sami-command-palette>
+  <sami-toaster></sami-toaster>
+
+  <script type="module" src="reports.js"></script>
+</body>
+
+</html>

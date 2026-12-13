@@ -7,7 +7,7 @@
  *   - si tiene ejemplo en teléfono: la categoría «Móvil e híbridas» o la app de ejemplo
  *     (src/demo/movil.html);
  *   - que funciona en una app híbrida (todos: son Web Components dentro de la vista web);
- *   - notas táctiles comprobadas en el código (NOTES, abajo).
+ *   - cómo se comporta en el teléfono y sus notas (scripts/mobile-info.js).
  *
  * Escribe la tabla entre los marcadores <!-- mobile-support:start --> y
  * <!-- mobile-support:end --> de docs/mobile.md y de src/demo/components-movil.html.
@@ -22,24 +22,7 @@ const DEMO = path.join(ROOT, 'src', 'demo');
 const START = '<!-- mobile-support:start -->';
 const END = '<!-- mobile-support:end -->';
 
-/** Componentes hechos para el teléfono (fases 1 a 3 de docs/mobile.md). */
-const MOBILE = new Set([
-  'sami-action-sheet',
-  'sami-refresher',
-  'sami-infinite-scroll',
-  'sami-item-sliding',
-  'sami-sheet',
-  'sami-wheel-picker',
-  'sami-datetime-button',
-  'sami-nav-stack',
-  'sami-toolbar',
-  'sami-loading',
-  'sami-barcode-scanner',
-  'sami-signature-pad',
-  'sami-onboarding',
-  'sami-offline-banner',
-  'sami-install-banner',
-]);
+const { MOBILE, mobileInfo, LABEL } = require('./mobile-info.js');
 
 /** Componentes básicos que se usan en casi todas las páginas: dónde está su demostración. */
 const PREFER = {
@@ -49,42 +32,6 @@ const PREFER = {
   'sami-tooltip': 'components-capas.html',
   'sami-switch': 'components-formularios.html',
   'sami-code-snippet': 'components.html',
-};
-
-/** Notas táctiles: solo lo que hace el código (CSS de mobile.scss, touch-action, press-delay…). */
-const AREA = 'Área táctil ampliada en pantallas táctiles.';
-const DRAG = 'Se arrastra con el dedo dentro de su área.';
-const FAST = 'Toques rápidos, sin zoom por doble toque.';
-const WIDE = 'Si no cabe, se desplaza en horizontal.';
-const NOTES = {
-  'sami-bottom-nav': 'Barra inferior pensada para el teléfono; respeta la barra de gestos.',
-  'sami-select': 'Con interface="action-sheet" abre una hoja de acciones; con native, el selector del sistema.',
-  'sami-drawer': 'Con side="bottom" sube desde abajo, como una hoja.',
-  'sami-tooltip': 'En táctil aparece al tocar o enfocar; no guardes en la pista nada imprescindible.',
-  'sami-chart': 'Toca un punto o una barra para ver su valor.',
-  'sami-sortable': 'Mantén pulsado (press-delay, 300 ms) para arrastrar; la página sigue desplazándose.',
-  'sami-kanban': 'Mantén pulsado (press-delay, 300 ms) para mover tarjetas. ' + AREA,
-  'sami-combobox': AREA,
-  'sami-breadcrumbs': AREA,
-  'sami-weekly-hours': AREA,
-  'sami-media-player': 'Barra de avance más alta en pantallas táctiles.',
-  'sami-map': DRAG + ' ' + AREA,
-  'sami-whiteboard': DRAG,
-  'sami-image-cropper': DRAG,
-  'sami-image-zoom': DRAG,
-  'sami-color-picker': DRAG,
-  'sami-number-field': FAST,
-  'sami-calculator': FAST,
-  'sami-pin-pad': FAST,
-  'sami-virtual-keyboard': FAST,
-  'sami-data-table': WIDE,
-  'sami-invoice': WIDE,
-  'sami-seat-map': WIDE,
-  'sami-time-slots': WIDE,
-  'sami-tabs': WIDE,
-  'sami-segmented': WIDE,
-  'sami-category-nav': WIDE,
-  'sami-wizard': WIDE,
 };
 
 function read(file) {
@@ -216,7 +163,7 @@ function build() {
     // Primero las categorías; las páginas de la guía, si no está en ninguna
     // Componentes básicos que salen en casi todas las páginas: su página propia
     const prefer = PREFER[tag] && pgs.find(p => p.file === PREFER[tag] && (p.used.has(tag) || p.chrome.has(tag)));
-    if (prefer) return { tag, page: prefer, phone: phoneOf(tag), mobile: MOBILE.has(tag), note: NOTES[tag] || '', readme: docs[tag] };
+    if (prefer) return { tag, page: prefer, phone: phoneOf(tag), mobile: MOBILE.has(tag), info: mobileInfo(tag), readme: docs[tag] };
     // La página con más tarjetas que lo usan (la categoría «Móvil» solo para los componentes móviles)
     let own = null;
     for (const p of pgs) {
@@ -224,62 +171,105 @@ function build() {
       if (!own || p.cards[tag] > own.cards[tag]) own = p;
     }
     const page = own || pgs.find(p => !p.guide && p.file !== 'components-movil.html' && p.used.has(tag)) || (movil && movil.used.has(tag) ? movil : null) || pgs.find(p => p.used.has(tag)) || pgs.find(p => p.chrome.has(tag));
-    return { tag, page, phone: phoneOf(tag), mobile: MOBILE.has(tag), note: NOTES[tag] || '', readme: docs[tag] };
+    return { tag, page, phone: phoneOf(tag), mobile: MOBILE.has(tag), info: mobileInfo(tag), readme: docs[tag] };
   });
+}
+
+function counts(rows) {
+  const by = k => rows.filter(r => r.info.kind === k);
+  return { mobile: by('mobile'), adapts: by('adapts'), reflow: by('reflow'), scroll: by('scroll'), desktop: by('desktop') };
+}
+
+/** Texto de la columna «Notas» (sin el tipo, que va en su propia columna). */
+function noteOf(r) {
+  const i = r.info;
+  if (i.kind === 'desktop') return [i.why, 'Alternativa: ' + i.alt, i.note].filter(Boolean).join(' ');
+  return i.note || '';
 }
 
 function markdown(rows) {
   const n = rows.length;
   const withPhone = rows.filter(r => r.phone.length).length;
+  const k = counts(rows);
   const lines = [
     START,
     '',
-    `${n} componentes. **Todos funcionan en una app híbrida.** ${withPhone} tienen ejemplo en teléfono; el resto se ve en su página de la galería, que es responsiva y se revisó a 360 px de ancho.`,
+    `${n} componentes. **Todos funcionan en una app híbrida**: son Web Components y la app es una vista web con la misma página. ${withPhone} tienen ejemplo en teléfono; en la documentación, cada ejemplo tiene además el botón **Vista móvil**, que lo muestra a 390 px.`,
     '',
-    '| Componente | Dónde verlo | Ejemplo en teléfono | ¿En app híbrida? | Notas táctiles |',
-    '|---|---|---|---|---|',
+    'Qué pasa en el teléfono con cada uno (columna «En el teléfono»):',
+    '',
+    `- **${LABEL.mobile}** (${k.mobile.length}): diseñados para la pantalla táctil.`,
+    `- **${LABEL.adapts}** (${k.adapts.length}): no hace falta nada; se revisaron a 390 px sin desbordes.`,
+    `- **${LABEL.reflow}** (${k.reflow.length}): en pantallas estrechas pasan a panel, pantalla completa o una columna (la nota dice cómo).`,
+    `- **${LABEL.scroll}** (${k.scroll.length}): conservan su ancho y se desplazan dentro de su caja; la nota dice qué usar si molesta.`,
+    `- **${LABEL.desktop}** (${k.desktop.length}): funcionan, pero **no los uses en teléfonos**; la nota da la alternativa.`,
+    '',
+    '### No usar en teléfonos',
+    '',
+    '| Componente | Por qué | Alternativa en el teléfono |',
+    '|---|---|---|',
+    ...k.desktop.map(r => `| \`${r.tag}\` | ${r.info.why} | ${r.info.alt} |`),
+    '',
+    '### Todos los componentes',
+    '',
+    '| Componente | Dónde verlo | Ejemplo en teléfono | ¿En app híbrida? | En el teléfono | Notas |',
+    '|---|---|---|---|---|---|',
   ];
   for (const r of rows) {
     const where = r.page ? `[${r.page.title}](../src/demo/${r.page.file})` : r.readme ? `Sin demo: [su readme](${r.readme})` : 'Sin demo';
-    const phone = r.phone.length ? r.phone.map(p => (p === 'app' ? '[App de ejemplo](../src/demo/movil.html)' : '[Móvil e híbridas](../src/demo/components-movil.html)')).join(' · ') : 'No (responsivo)';
+    const phone = r.phone.length ? r.phone.map(p => (p === 'app' ? '[App de ejemplo](../src/demo/movil.html)' : '[Móvil e híbridas](../src/demo/components-movil.html)')).join(' · ') : 'No';
     const name = r.mobile ? `**\`${r.tag}\`**` : `\`${r.tag}\``;
-    const note = (r.mobile ? 'Hecho para el teléfono. ' : '') + r.note;
-    lines.push(`| ${name} | ${where} | ${phone} | Sí | ${note.trim() || '—'} |`);
+    const kind = r.info.kind === 'desktop' ? `**${r.info.label}**` : r.info.label;
+    lines.push(`| ${name} | ${where} | ${phone} | Sí | ${kind} | ${noteOf(r).trim() || '—'} |`);
   }
   lines.push('', END);
   return lines.join('\n');
 }
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/** Texto de una nota con `código` como <code>. */
+const rich = s => esc(s.replace(/`([^`]+)`/g, "$1"));
+const TONE = { mobile: 'success', adapts: 'neutral', reflow: 'info', scroll: 'warning', desktop: 'danger' };
 
 function html(rows, indent) {
   const n = rows.length;
   const withPhone = rows.filter(r => r.phone.length).length;
+  const k = counts(rows);
   const p = indent;
   const out = [
     START,
     `${p}<section class="sami-gallery-support" id="sami-gallery-support" aria-labelledby="sami-gallery-support-h">`,
     `${p}  <h2 id="sami-gallery-support-h">¿Y los demás componentes?</h2>`,
-    `${p}  <p class="sami-text-muted">Todos los componentes de SAMI funcionan en una app híbrida: son Web Components y la app es una vista web con la misma página. Los de esta categoría están hechos para el teléfono; el resto es responsivo y se revisó a 360 px de ancho, aunque su ejemplo esté en su página de la galería.</p>`,
+    `${p}  <p class="sami-text-muted">Todos los componentes de SAMI funcionan en una app híbrida: son Web Components y la app es una vista web con la misma página. Los de esta categoría están hechos para el teléfono; del resto, la columna «En el teléfono» dice qué pasa con cada uno. En la documentación, cada ejemplo tiene el botón «Vista móvil», que lo muestra a 390 px.</p>`,
     `${p}  <ul class="sami-text-muted">`,
-    `${p}    <li><strong>Ejemplo en teléfono.</strong> Aparece en esta página o en la app de ejemplo.</li>`,
-    `${p}    <li><strong>No (responsivo).</strong> Sin ejemplo en teléfono, pero se usa igual en la app.</li>`,
-    `${p}    <li><strong>Notas táctiles.</strong> Lo que cambia con el dedo, cuando cambia algo.</li>`,
+    `${p}    <li><strong>${LABEL.mobile}</strong> <span>(${k.mobile.length}).</span> <span>Diseñados para la pantalla táctil.</span></li>`,
+    `${p}    <li><strong>${LABEL.adapts}</strong> <span>(${k.adapts.length}).</span> <span>No hace falta nada: se revisaron a 390 px sin desbordes.</span></li>`,
+    `${p}    <li><strong>${LABEL.reflow}</strong> <span>(${k.reflow.length}).</span> <span>En pantallas estrechas pasan a panel, pantalla completa o una columna.</span></li>`,
+    `${p}    <li><strong>${LABEL.scroll}</strong> <span>(${k.scroll.length}).</span> <span>Conservan su ancho y se desplazan dentro de su caja.</span></li>`,
+    `${p}    <li><strong>${LABEL.desktop}</strong> <span>(${k.desktop.length}).</span> <span>Funcionan, pero no los uses en teléfonos.</span></li>`,
     `${p}  </ul>`,
+    `${p}  <sami-alert tone="danger" heading="No usar en teléfonos">`,
+    `${p}    <ul class="sami-gallery-support__desk">`,
+    ...k.desktop.map(r => `${p}      <li><code>${r.tag}</code>: <span>${rich(r.info.why)}</span> <strong>Alternativa:</strong> <span>${rich(r.info.alt)}</span></li>`),
+    `${p}    </ul>`,
+    `${p}  </sami-alert>`,
     `${p}  <p class="sami-small sami-text-muted"><strong>${n}</strong> <span>componentes</span> · <strong>${withPhone}</strong> <span>con ejemplo en teléfono</span></p>`,
     `${p}  <div class="sami-tbl-wrap">`,
     `${p}    <table class="sami-tbl sami-tbl--striped">`,
-    `${p}      <caption class="sami-visually-hidden">Componentes de SAMI en apps híbridas</caption>`,
-    `${p}      <thead><tr><th scope="col">Componente</th><th scope="col">Dónde verlo</th><th scope="col">Ejemplo en teléfono</th><th scope="col">¿En app híbrida?</th><th scope="col">Notas táctiles</th></tr></thead>`,
+    `${p}      <caption class="sami-visually-hidden">Componentes de SAMI en el teléfono y en apps híbridas</caption>`,
+    `${p}      <thead><tr><th scope="col">Componente</th><th scope="col">Dónde verlo</th><th scope="col">Ejemplo en teléfono</th><th scope="col">¿En app híbrida?</th><th scope="col">En el teléfono</th><th scope="col">Notas</th></tr></thead>`,
     `${p}      <tbody>`,
   ];
   for (const r of rows) {
     const where = r.page ? `<a href="${r.page.file}">${esc(r.page.title)}</a>` : 'Sin demo: ver su readme';
-    const phone = r.phone.length ? r.phone.map(x => (x === 'app' ? '<a href="movil.html">App de ejemplo</a>' : '<a href="#sami-gallery-cat-movil">Esta página</a>')).join(' · ') : 'No (responsivo)';
-    const notes = [r.mobile ? 'Hecho para el teléfono.' : '', r.note].filter(Boolean);
-    const note = notes.length ? notes.map(t => `<span>${esc(t)}</span>`).join(' ') : '—';
+    const phone = r.phone.length ? r.phone.map(x => (x === 'app' ? '<a href="movil.html">App de ejemplo</a>' : '<a href="#sami-gallery-cat-movil">Esta página</a>')).join(' · ') : 'No';
+    // Cada frase en su <span>, para que la demo la traduzca entera
+    const i = r.info;
+    const spans = i.kind === 'desktop' ? [`<span>${rich(i.why)}</span>`, `<strong>Alternativa:</strong> <span>${rich(i.alt)}</span>`] : i.note ? [`<span>${rich(i.note)}</span>`] : [];
+    const note = spans.length ? spans.join(' ') : '—';
     const name = r.mobile ? `<strong><code>${r.tag}</code></strong>` : `<code>${r.tag}</code>`;
-    out.push(`${p}        <tr><th scope="row">${name}</th><td>${where}</td><td>${phone}</td><td>Sí</td><td>${note}</td></tr>`);
+    const kind = `<sami-badge tone="${TONE[r.info.kind]}">${esc(r.info.label)}</sami-badge>`;
+    out.push(`${p}        <tr><th scope="row">${name}</th><td>${where}</td><td>${phone}</td><td>Sí</td><td>${kind}</td><td>${note}</td></tr>`);
   }
   out.push(`${p}      </tbody>`, `${p}    </table>`, `${p}  </div>`, `${p}</section>`, `${p}${END}`);
   return out.join('\n');

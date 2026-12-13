@@ -12,21 +12,47 @@ import { tr } from './i18n.js';
 import { applyBrand, resetBrand, brandCss, contrastRatio } from '../build/index.esm.js';
 import { DEV_SECTIONS } from './dev.js';
 import { GALLERY_PAGES, GALLERY_IDS } from './gallery-map.js';
+import { DOC_CATEGORIES, DOC_COMPONENTS } from './docs-map.js';
+import { setupPhonePreview } from './docs-phone.js';
+import { SITE, sectionOf } from './site.js';
+import { paintTopnav } from './site-nav.js';
 
 const BRAND_KEY = 'sami-docs-brand';
 const SAMI_BLUE = '#0652dd';
 
+/** Grupos del menú lateral de la guía; `section` es su pestaña en la barra superior (site.js). */
 const GUIDE = [
   {
+    section: 'docs',
     heading: 'Guía',
     items: [
       { label: 'Introducción', href: '#sami-docs-intro', icon: 'book-open' },
+      { label: 'Qué es SAMI y qué incluye', href: '#sami-docs-overview', icon: 'layout-grid' },
       { label: 'Instalación', href: '#sami-docs-install', icon: 'rocket' },
       { label: 'Cargar solo algunos componentes', href: '#sami-docs-partial', icon: 'package' },
-      { label: 'Usar solo el CSS', href: '#sami-docs-css', icon: 'paintbrush' },
+      { label: 'Apps móviles e híbridas', href: '#sami-gallery-cat-movil', icon: 'smartphone' },
     ],
   },
   {
+    // Una página propia (components-css.html): para quien no carga JavaScript
+    section: 'css',
+    heading: 'Usar solo el CSS',
+    items: [
+      { label: 'Usar solo el CSS', href: '#sami-docs-css', icon: 'paintbrush' },
+      { label: 'Tema y marca sin JavaScript', href: '#sami-docs-css-theme', icon: 'palette' },
+      { label: 'Contenedores y rejilla', href: '#sami-docs-css-layout', icon: 'layout-grid' },
+      { label: 'Espacios y utilidades', href: '#sami-docs-css-utils', icon: 'settings' },
+      { label: 'Tipografía y contenido', href: '#sami-docs-css-type', icon: 'type' },
+      { label: 'Botones, insignias y avisos', href: '#sami-docs-css-kit', icon: 'puzzle' },
+      { label: 'Formularios', href: '#sami-docs-css-forms', icon: 'check' },
+      { label: 'Paneles y tarjetas', href: '#sami-docs-css-panels', icon: 'layout-template' },
+      { label: 'Tablas', href: '#sami-docs-css-tables', icon: 'table' },
+      { label: 'Estados y texturas', href: '#sami-docs-css-status', icon: 'activity' },
+      { label: 'Pantalla completa solo con CSS', href: '#sami-docs-css-page', icon: 'monitor' },
+    ],
+  },
+  {
+    section: 'diseno',
     heading: 'Marca y diseño',
     items: [
       { label: 'Marca SAMI', href: '#sami-docs-brand', icon: 'sparkles' },
@@ -36,10 +62,11 @@ const GUIDE = [
       { label: 'Estados y severidad', href: '#sami-docs-status', icon: 'activity' },
       { label: 'Botones y colores propios', href: '#sami-docs-variants', icon: 'puzzle' },
       { label: 'Tipografía y espacios', href: '#sami-docs-foundations', icon: 'type' },
-      { label: 'Iconos', href: '#sami-docs-icons', icon: 'sparkles' },
+      { label: 'Catálogo de iconos', href: 'iconos.html', icon: 'sparkles' },
     ],
   },
   {
+    section: 'docs',
     heading: 'Personalizar y extender',
     items: [
       { label: 'Estilos desde un solo lugar', href: '#sami-docs-tokens', icon: 'settings' },
@@ -47,7 +74,7 @@ const GUIDE = [
       { label: 'Funciones JavaScript', href: '#sami-docs-functions', icon: 'square-code' },
       { label: 'Añadir un idioma', href: '#sami-docs-i18n', icon: 'globe' },
       { label: 'Extender componentes', href: '#sami-docs-extend', icon: 'puzzle' },
-      { label: 'Microfrontends y eventos', href: '#sami-docs-mfe', icon: 'share' },
+      { label: 'Microfrontends y micro-apps', href: '#sami-docs-mfe', icon: 'workflow' },
       { label: 'Sitios web con SAMI', href: '#sami-docs-sites', icon: 'monitor' },
     ],
   },
@@ -56,7 +83,9 @@ const GUIDE = [
 /** Categorías de componentes: una página cada una (de gallery-map.js). */
 const CATEGORIES = GALLERY_PAGES.filter(p => p.cat);
 
+/** Solo del proyecto SAMI: al final de Documentación, fuera de la barra superior. */
 const PROJECT = {
+  section: 'docs',
   heading: 'Proyecto',
   items: [
     { label: 'Créditos y licencias', href: '#sami-docs-credits', icon: 'scale' },
@@ -64,15 +93,6 @@ const PROJECT = {
     { label: 'Cómo aportar', href: '#sami-docs-contribute', icon: 'git-pull-request' },
   ],
 };
-
-const SWATCHES = [
-  ['Acento (marca)', ['--sami-accent', '--sami-accent-hover', '--sami-accent-press', '--sami-accent-ink', '--sami-accent-text', '--sami-accent-soft', '--sami-focus']],
-  ['Superficies', ['--sami-bg', '--sami-surface', '--sami-surface-2', '--sami-surface-3', '--sami-overlay']],
-  ['Tinta y líneas', ['--sami-ink', '--sami-ink-2', '--sami-muted', '--sami-subtle', '--sami-line', '--sami-line-strong']],
-  ['Estados', ['--sami-success', '--sami-success-soft', '--sami-success-solid', '--sami-warning', '--sami-warning-soft', '--sami-warning-solid', '--sami-danger', '--sami-danger-soft', '--sami-danger-solid', '--sami-info', '--sami-info-soft', '--sami-info-solid', '--sami-critical', '--sami-critical-soft', '--sami-critical-solid', '--sami-neutral', '--sami-neutral-soft', '--sami-neutral-solid', '--sami-discovery', '--sami-discovery-soft', '--sami-discovery-solid']],
-  ['Barra lateral', ['--sami-rail-bg', '--sami-rail-ink', '--sami-rail-muted', '--sami-rail-accent']],
-  ['Series de gráficos', ['--sami-series-1', '--sami-series-2', '--sami-series-3', '--sami-series-4', '--sami-series-5', '--sami-series-6', '--sami-series-7', '--sami-series-8']],
-];
 
 const $ = id => document.getElementById(id);
 
@@ -83,23 +103,21 @@ function el(tag, cls, text) {
   return n;
 }
 
-function readToken(node, name) {
-  try {
-    return getComputedStyle(node).getPropertyValue(name).trim();
-  } catch (e) {
-    return '';
-  }
-}
-
 /* ------------------------------------------------------------ navegación */
 
 let active = '';
 
-/** Página actual (components.html si no es una de la galería). */
-const CURRENT = (() => {
-  const name = (location.pathname.split('/').pop() || '').toLowerCase();
-  return GALLERY_PAGES.some(p => p.file === name) ? name : 'components.html';
-})();
+/** Página actual (components.html en la raíz de la carpeta). */
+const CURRENT = (location.pathname.split('/').pop() || '').toLowerCase() || 'components.html';
+
+/**
+ * Sección del sitio de esta página (SITE, en site.js). Las categorías de la galería son ejemplos de
+ * componentes: van con «Componentes». Las páginas generadas la traen en data-docs-section.
+ */
+const SECTION = CATEGORIES.some(c => c.file === CURRENT) ? 'componentes' : document.body.getAttribute('data-docs-section') || sectionOf(CURRENT);
+/** Enlaces antiguos a secciones que ahora son una página de la barra superior. */
+const MOVED = { 'sami-docs-icons': 'iconos.html' };
+const NARROW = typeof matchMedia === 'function' ? matchMedia('(max-width: 899px)') : null;
 
 /** Enlace a una sección: «#id» si está en esta página, «pagina.html#id» si está en otra. */
 function link(href) {
@@ -111,25 +129,128 @@ function link(href) {
 /** Título de cada página de la guía para «anterior / siguiente». */
 function pageTitle(p) {
   if (p.cat) return tr(p.title);
-  const group = GUIDE.concat([PROJECT]).find(g => g.items.some(i => GALLERY_IDS[i.href.slice(1)] === p.file));
+  const group = DOC_GROUPS().find(g => g.items.some(i => GALLERY_IDS[i.href.slice(1)] === p.file));
   return tr(group ? group.heading : p.title);
 }
 
+/** Grupos de la guía, en el orden de las páginas (todas las secciones). */
+const DOC_GROUPS = () => GUIDE.concat([PROJECT]);
+/** Grupos de la guía de la sección actual (Guía SAMI, Solo CSS o Diseño). */
+const SECTION_GROUPS = () => DOC_GROUPS().filter(g => g.section === SECTION);
+
+/**
+ * «En esta página»: los h2 con id de la página (y sus h3 con id, como hijos). Sirve para
+ * Ejemplos e Iconos, que son una sola página larga.
+ */
+function onThisPage() {
+  const main = document.querySelector('main') || document.body;
+  const items = [];
+  Array.prototype.forEach.call(main.querySelectorAll('h2[id]'), h => {
+    const sec = h.closest('section');
+    // Hijos: los h3 marcados con data-toc (p. ej. los tipos de pantalla de Ejemplos)
+    const subs = sec ? Array.prototype.slice.call(sec.querySelectorAll('h3[id][data-toc]')) : [];
+    const item = { label: h.textContent.trim(), href: '#' + h.id, active: active === h.id };
+    if (subs.length > 1) item.children = subs.map(x => ({ label: x.textContent.trim(), href: '#' + x.id, active: active === x.id }));
+    items.push(item);
+  });
+  return items;
+}
+
+/**
+ * Menú lateral según la sección de la barra superior, sin repetirla:
+ *  - Guía SAMI, Solo CSS y Diseño: los grupos de la guía de esa sección (Diseño incluye Iconos).
+ *    (Proyecto va al final de Documentación: es solo de SAMI).
+ *  - Componentes (índice, categorías y fichas): todas las categorías con sus componentes.
+ *  - Iconos: las partes de su página. (Ejemplos es la suite: tiene su propio menú.)
+ */
 function navData() {
   const mark = items =>
-    items.map(i => ({ label: tr(i.label), href: link(i.href), icon: i.icon, badge: i.badge, active: GALLERY_IDS[i.href.slice(1)] === CURRENT && i.href === '#' + active }));
-  const cats = CATEGORIES.map(c => ({
-    label: tr(c.title),
-    href: c.file === CURRENT ? '#sami-gallery-cat-' + c.cat : c.file,
-    icon: c.icon,
-    badge: c.cards,
-    active: c.file === CURRENT,
-  }));
-  // Guía, marca, personalizar y proyecto (en el orden de las páginas) y, al final, las categorías
-  return GUIDE.concat([PROJECT])
-    .map(g => ({ heading: tr(g.heading), items: mark(g.items) }))
-    .concat([{ heading: tr('Componentes'), items: cats }]);
+    items.map(i => ({
+      label: tr(i.label),
+      href: link(i.href),
+      icon: i.icon,
+      badge: i.badge,
+      // Enlace a otra página (Catálogo de iconos): activo en esa página
+      active: i.href.charAt(0) === '#' ? GALLERY_IDS[i.href.slice(1)] === CURRENT && i.href === '#' + active : i.href === CURRENT,
+    }));
+  const groups = [];
+  // En pantallas estrechas la barra superior se oculta: sus secciones van arriba del menú
+  if (NARROW && NARROW.matches)
+    groups.push({ heading: tr('Secciones'), items: SITE.map(s => ({ label: tr(s.label), href: s.href, icon: s.icon, active: s.id === SECTION && s.href === CURRENT })) });
+  if (SECTION === 'componentes') {
+    // Cada categoría se despliega: sus ejemplos (la página de la galería) y una página por componente
+    const cats = DOC_CATEGORIES.map(c => {
+      const comps = DOC_COMPONENTS.filter(x => x.cat === c.cat);
+      const children = [];
+      if (c.file.indexOf('#') < 0)
+        children.push({ label: tr('Ejemplos de la categoría'), href: c.file === CURRENT ? '#sami-gallery-cat-' + c.cat : c.file, icon: 'layout-grid', active: c.file === CURRENT });
+      comps.forEach(x => children.push({ label: tr(x.name), href: x.file, active: x.file === CURRENT }));
+      return { label: tr(c.title), icon: c.icon, badge: comps.length, children };
+    });
+    return groups.concat([
+      {
+        heading: tr('Componentes'),
+        items: [{ label: tr('Todos los componentes'), href: 'componentes.html', icon: 'layout-grid', badge: DOC_COMPONENTS.length, active: CURRENT === 'componentes.html' }].concat(cats),
+      },
+    ]);
+  }
+  if (CURRENT === 'iconos.html') {
+    // Iconos es parte de Diseño: su grupo y, debajo, las partes de esta página
+    const extra = [{ heading: tr('Relacionado'), items: [{ label: 'sami-icon', href: 'componente-icon.html', icon: 'sparkles' }, { label: tr('Funciones JavaScript'), href: link('#sami-docs-functions'), icon: 'square-code' }] }];
+    return groups.concat(SECTION_GROUPS().map(g => ({ heading: tr(g.heading), items: mark(g.items) })), [{ heading: tr('Iconos'), items: onThisPage() }], extra);
+  }
+  return groups.concat(SECTION_GROUPS().map(g => ({ heading: tr(g.heading), items: mark(g.items) })));
 }
+
+/** Barra superior (sami-nav-overflow): secciones traducidas y la actual marcada (site-nav.js). */
+const markTopnav = () => paintTopnav(SECTION);
+
+/** Buscador de la barra superior (Ctrl + K): guías, categorías, componentes, ejemplos e iconos. */
+function renderSearch() {
+  const pal = $('sami-docs-search');
+  if (!pal) return;
+  const items = [];
+  SITE.forEach(s => items.push({ id: 'site-' + s.id, label: tr(s.label), group: tr('Secciones'), icon: s.icon, href: s.href }));
+  GUIDE.concat([PROJECT]).forEach(g =>
+    g.items.forEach(i => items.push({ id: 'guide-' + i.href.slice(1), label: tr(i.label), group: tr(g.heading), icon: i.icon, href: link(i.href) })),
+  );
+  CATEGORIES.forEach(c => items.push({ id: 'cat-' + c.cat, label: tr(c.title), group: tr('Ejemplos'), icon: c.icon, href: c.file, hint: tr('{n} ejemplos').replace('{n}', c.cards) }));
+  const catOf = {};
+  DOC_CATEGORIES.forEach(c => (catOf[c.cat] = c));
+  DOC_COMPONENTS.forEach(x =>
+    items.push({ id: x.tag, label: tr(x.name), group: tr('Componentes'), icon: (catOf[x.cat] || {}).icon || 'box', href: x.file, hint: x.tag, keywords: [x.tag, x.name, x.en, x.pt].join(' ') }),
+  );
+  pal.items = items;
+}
+
+/** Filtro del índice de componentes (componentes.html). */
+function setupIndex() {
+  const q = $('sami-docs-idx-q');
+  if (!q) return;
+  const status = $('sami-docs-idx-status');
+  const empty = $('sami-docs-idx-empty');
+  const lis = Array.prototype.slice.call(document.querySelectorAll('.sami-docs-idx-grid > li'));
+  const groups = Array.prototype.slice.call(document.querySelectorAll('.sami-docs-idx-group'));
+  const fold = v => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const keys = lis.map(li => fold(li.getAttribute('data-q') + ' ' + li.textContent));
+  const apply = () => {
+    const words = fold(q.value).split(/\s+/).filter(Boolean);
+    let n = 0;
+    lis.forEach((li, i) => {
+      const hit = words.every(w => keys[i].indexOf(w) >= 0);
+      li.hidden = !hit;
+      if (hit) n++;
+    });
+    groups.forEach(g => (g.hidden = !g.querySelector('.sami-docs-idx-grid > li:not([hidden])')));
+    if (empty) empty.hidden = n > 0;
+    if (status) status.textContent = (words.length ? tr('{n} de {t} componentes') : tr('{t} componentes')).replace('{n}', n).replace('{t}', lis.length);
+  };
+  q.addEventListener('samiInput', apply);
+  q.addEventListener('input', apply);
+  apply();
+  return apply;
+}
+let refreshIndex = null;
 
 function renderNav() {
   const nav = $('sami-docs-nav');
@@ -142,10 +263,14 @@ function renderNav() {
 /** «Anterior» y «Siguiente» al final de cada página, en el orden de la navegación. */
 function renderPager() {
   const box = $('sami-docs-pager');
-  if (!box) return;
-  const i = GALLERY_PAGES.findIndex(p => p.file === CURRENT);
-  const prev = GALLERY_PAGES[i - 1];
-  const next = GALLERY_PAGES[i + 1];
+  const page = GALLERY_PAGES.find(p => p.file === CURRENT);
+  // Las páginas de componentes traen su propio anterior / siguiente (se traduce como el resto)
+  if (!box || !page) return;
+  // Solo dentro de su grupo: de la guía a la guía, de una categoría a otra
+  const group = GALLERY_PAGES.filter(p => !p.cat === !page.cat);
+  const i = group.indexOf(page);
+  const prev = group[i - 1];
+  const next = group[i + 1];
   box.textContent = '';
   const add = (p, kind) => {
     if (!p) {
@@ -170,7 +295,7 @@ function renderPager() {
 export function redirectLegacyHash() {
   const id = decodeURIComponent(location.hash.slice(1));
   if (!id || document.getElementById(id)) return false;
-  const file = GALLERY_IDS[id];
+  const file = GALLERY_IDS[id] || MOVED[id];
   if (!file || file === CURRENT) return false;
   location.replace(file + location.search + (id === 'sami-gallery-cats' ? '' : '#' + id));
   return true;
@@ -178,7 +303,9 @@ export function redirectLegacyHash() {
 
 function watchSections() {
   const ids = [];
-  GUIDE.concat([PROJECT]).forEach(g => g.items.forEach(i => ids.push(i.href.slice(1))));
+  if (CURRENT === 'iconos.html')
+    onThisPage().forEach(i => [i].concat(i.children || []).forEach(x => ids.push(x.href.slice(1))));
+  else SECTION_GROUPS().forEach(g => g.items.forEach(i => i.href.charAt(0) === '#' && ids.push(i.href.slice(1))));
   const targets = ids.map($).filter(Boolean);
   if (typeof IntersectionObserver === 'undefined' || !targets.length) return;
   const visible = {};
@@ -199,85 +326,6 @@ function watchSections() {
 }
 
 /* -------------------------------------------------------------- colores */
-
-function renderSwatches() {
-  const box = $('sami-docs-swatches');
-  const light = $('sami-docs-probe-light');
-  const dark = $('sami-docs-probe-dark');
-  if (!box || !light || !dark) return;
-  box.textContent = '';
-  SWATCHES.forEach(group => {
-    const g = el('div', 'sami-docs-swatch-group');
-    g.appendChild(el('h3', null, tr(group[0])));
-    const ul = el('ul', 'sami-docs-swatch-grid');
-    group[1].forEach(name => {
-      const lv = readToken(light, name);
-      const dv = readToken(dark, name);
-      const li = el('li', 'sami-docs-swatch');
-      const chips = el('div', 'sami-docs-swatch__chips');
-      chips.setAttribute('aria-hidden', 'true');
-      const a = el('span');
-      a.style.background = lv;
-      const b = el('span');
-      b.style.background = dv;
-      chips.appendChild(a);
-      chips.appendChild(b);
-      const body = el('div', 'sami-docs-swatch__body');
-      body.appendChild(el('code', null, name));
-      body.appendChild(el('span', null, tr('Claro') + ' ' + lv));
-      body.appendChild(el('span', null, tr('Oscuro') + ' ' + dv));
-      li.appendChild(chips);
-      li.appendChild(body);
-      ul.appendChild(li);
-    });
-    g.appendChild(ul);
-    box.appendChild(g);
-  });
-}
-
-/* ------------------------------------------------------------- escalas */
-
-function renderScales() {
-  const type = $('sami-docs-type');
-  const space = $('sami-docs-space');
-  const radius = $('sami-docs-radius');
-  const root = document.documentElement;
-  if (type && !type.children.length) {
-    ['xs', 'sm', 'base', 'md', 'lg', 'xl', '2xl', '3xl'].forEach(k => {
-      const name = '--sami-text-' + k;
-      const li = el('li');
-      li.appendChild(el('code', null, name + ' · ' + readToken(root, name)));
-      const s = el('span', 'sami-docs-scale__sample', 'Norte Labs');
-      s.style.fontSize = 'var(' + name + ')';
-      li.appendChild(s);
-      type.appendChild(li);
-    });
-  }
-  if (space && !space.children.length) {
-    ['1', '2', '3', '4', '5', '6', '8', '10', '12', '16'].forEach(k => {
-      const name = '--sami-space-' + k;
-      const li = el('li');
-      li.appendChild(el('code', null, name + ' · ' + readToken(root, name)));
-      const bar = el('span', 'sami-docs-scale__bar');
-      bar.style.width = 'var(' + name + ')';
-      li.appendChild(bar);
-      space.appendChild(li);
-    });
-  }
-  if (radius && !radius.children.length) {
-    ['xs', 'sm', 'md', 'lg', 'full'].forEach(k => {
-      const d = el('div', null, 'radius-' + k);
-      d.style.borderRadius = 'var(--sami-radius-' + k + ')';
-      radius.appendChild(d);
-    });
-    ['1', '2', 'pop'].forEach(k => {
-      const d = el('div', null, 'shadow-' + k);
-      d.style.borderRadius = 'var(--sami-radius-md)';
-      d.style.boxShadow = 'var(--sami-shadow-' + k + ')';
-      radius.appendChild(d);
-    });
-  }
-}
 
 /* ------------------------------------------------------ laboratorio de marca */
 
@@ -342,7 +390,6 @@ function setupBrandLab() {
       } catch (e) {
         /* sin almacenamiento */
       }
-      renderSwatches();
       const out = $('sami-docs-brand-out');
       if (out) out.textContent = tr('Marca aplicada a toda la página:') + ' ' + current;
     });
@@ -356,7 +403,6 @@ function setupBrandLab() {
       }
       pick.value = SAMI_BLUE;
       preview(SAMI_BLUE);
-      renderSwatches();
     });
 }
 
@@ -400,24 +446,89 @@ function mountDevSections() {
   }, 100);
 }
 
+/* ------------------------------------------------------ probar métodos */
+
+/** Resultado de un método, legible: «Hecho», un Blob, un canvas, un texto largo recortado o JSON. */
+function describeResult(v) {
+  if (v === undefined) return '✓ ' + tr('Hecho');
+  if (typeof Blob !== 'undefined' && v instanceof Blob) return 'Blob · ' + (v.type || '—') + ' · ' + v.size + ' bytes';
+  if (typeof HTMLCanvasElement !== 'undefined' && v instanceof HTMLCanvasElement) return 'canvas · ' + v.width + ' × ' + v.height + ' px';
+  if (typeof v === 'string') return v.length > 600 ? v.slice(0, 600) + '…  (' + v.length + ')' : v || '""';
+  let text;
+  try {
+    text = JSON.stringify(v, null, 2);
+  } catch (e) {
+    text = String(v);
+  }
+  return text && text.length > 1500 ? text.slice(0, 1500) + '\n…' : String(text);
+}
+
+/**
+ * Fichas de componentes: los botones de «Probar sus métodos» (data-sami-method y
+ * data-sami-args) llaman al método sobre el primer ejemplo en vivo de la página.
+ */
+function setupMethods() {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sami-methods]'), box => {
+    const tag = box.getAttribute('data-sami-methods');
+    const out = box.querySelector('.sami-docs-methods__out');
+    const examples = document.querySelector('[aria-labelledby="sami-docs-c-examples"]');
+    box.addEventListener('click', ev => {
+      const btn = ev.target.closest ? ev.target.closest('[data-sami-method]') : null;
+      if (!btn) return;
+      const name = btn.getAttribute('data-sami-method');
+      let args = [];
+      try {
+        args = JSON.parse(btn.getAttribute('data-sami-args') || '[]');
+      } catch (e) {
+        args = [];
+      }
+      let target = (examples && examples.querySelector(tag)) || document.querySelector(tag);
+      // sami-toaster vive al final de <body> y se crea al primer aviso: si aún no está, se crea
+      if (!target && tag === 'sami-toaster' && customElements.get(tag)) target = document.body.appendChild(document.createElement(tag));
+      if (!target || typeof target[name] !== 'function') {
+        out.textContent = tr('No hay un ejemplo en vivo de este componente en la página.');
+        return;
+      }
+      const call = name + '(' + args.map(a => JSON.stringify(a)).join(', ') + ')';
+      out.textContent = call + ' …';
+      Promise.resolve()
+        .then(() => target[name].apply(target, args))
+        .then(
+          v => (out.textContent = call + '\n' + describeResult(v)),
+          e => (out.textContent = call + '\nError: ' + ((e && e.message) || e)),
+        );
+    });
+  });
+}
+
 export function initDocs() {
   renderNav();
   renderPager();
+  // Pestañas que caben y el resto en «Más» (sami-nav-overflow)
+  markTopnav();
+  renderSearch();
+  refreshIndex = setupIndex();
+  // Al cruzar el ancho de la barra superior, las secciones del sitio entran o salen del menú lateral
+  if (NARROW) {
+    const onNarrow = () => renderNav();
+    if (NARROW.addEventListener) NARROW.addEventListener('change', onNarrow);
+    else if (NARROW.addListener) NARROW.addListener(onNarrow);
+  }
   mountDevSections();
   watchSections();
-  renderScales();
   setupBrandLab();
   setupStatusDemo();
-  // Los tokens están listos cuando sami.css cargó; las muestras se pintan al final
-  if (document.readyState === 'complete') renderSwatches();
-  else window.addEventListener('load', renderSwatches);
+  setupPhonePreview();
+  setupMethods();
   // Al cambiar de idioma: menú, muestras y textos del laboratorio
   const lang = $('sami-gallery-lang');
   if (lang)
     lang.addEventListener('samiChange', () => {
+      markTopnav();
       renderNav();
       renderPager();
-      renderSwatches();
+      renderSearch();
+      if (refreshIndex) refreshIndex();
       report(null);
       preview(current);
     });

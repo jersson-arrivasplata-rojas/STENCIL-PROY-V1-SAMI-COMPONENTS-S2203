@@ -1,5 +1,5 @@
 import { Component, Event, EventEmitter, h, Host, Prop } from '@stencil/core';
-import { initials, moneyFormat } from '../../../utils/format';
+import { initials, moneyFormat, numberFormat } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
 import { safeUrl } from '../../../utils/sanitize';
 
@@ -83,7 +83,7 @@ export class StoreCard {
   }
 
   render() {
-    const nf = new Intl.NumberFormat(getLocale());
+    const nf = numberFormat();
     const st = this.statusText();
     const meta: any[] = [];
     if (this.deliveryTime)

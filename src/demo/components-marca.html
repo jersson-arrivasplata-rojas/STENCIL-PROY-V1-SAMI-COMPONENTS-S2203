@@ -128,7 +128,8 @@
 </head>
 
 
-<body class="sami-body" data-page-title="Marca y diseño">
+<body class="sami-body" data-docs-section="diseno" data-page-title="Marca y diseño">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
   <sami-app-shell storage-key="sami-docs-shell">
     <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
     <sami-app-sidebar
@@ -144,7 +145,7 @@
       footer-description="Creador de SAMI"
       footer-avatar="Jersson G. Arrivasplata Rojas"
       footer-avatar-src="img/jersson-arrivasplata.jpg"
-      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
       width="md"
       resizable
       storage-key="sami-docs-sidebar"
@@ -152,10 +153,10 @@
       <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
     </sami-app-sidebar>
 
-    <sami-topbar slot="topbar">
-      <p class="sami-docs-crumb">Documentación</p>
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="diseno" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
-        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
         <sami-theme-toggle></sami-theme-toggle>
       </div>
@@ -170,33 +171,37 @@
       <h2 id="sami-docs-brand-h">Marca SAMI</h2>
       <p>La identidad de SAMI es sobria: un solo acento azul, superficies neutras, una familia tipográfica y movimiento breve. Así los datos y las acciones importantes destacan sin ruido.</p>
       <div class="sami-docs-brand">
-        <figure class="sami-docs-logo">
-          <img src="img/sami-mark.svg" width="72" height="72" alt="Isotipo de SAMI" />
-          <figcaption><strong>SAMI Components</strong><span>Isotipo y nombre</span></figcaption>
-        </figure>
-        <ul class="sami-docs-rules">
-          <li><strong>Espacio libre</strong><span>Deja alrededor del isotipo al menos la mitad de su ancho.</span></li>
-          <li><strong>Tamaño mínimo</strong><span>24 px en pantalla; por debajo, usa solo el nombre.</span></li>
-          <li><strong>No lo modifiques</strong><span>Sin deformar, rotar, añadir sombras ni cambiar sus colores.</span></li>
-          <li><strong>Tu marca primero</strong><span>En tus productos usa tu logo: SAMI es la base, no tiene que verse.</span></li>
-        </ul>
+        <div class="sami-docs-logo">
+          <sami-brand layout="stacked" name="SAMI Components" description="Isotipo y nombre"><img slot="logo" src="img/sami-mark.svg" width="72" height="72" alt="Isotipo de SAMI" /></sami-brand>
+        </div>
+        <div class="sami-docs-rules">
+          <sami-feature-card variant="filled" icon="maximize" heading="Espacio libre" description="Deja alrededor del isotipo al menos la mitad de su ancho."></sami-feature-card>
+          <sami-feature-card variant="filled" icon="search" heading="Tamaño mínimo" description="24 px en pantalla; por debajo, usa solo el nombre."></sami-feature-card>
+          <sami-feature-card variant="filled" icon="lock" heading="No lo modifiques" description="Sin deformar, rotar, añadir sombras ni cambiar sus colores."></sami-feature-card>
+          <sami-feature-card variant="filled" icon="star" heading="Tu marca primero" description="En tus productos usa tu logo: SAMI es la base, no tiene que verse."></sami-feature-card>
+        </div>
       </div>
       <h3 class="sami-docs-h3">Principios</h3>
-      <ul class="sami-docs-principles">
-        <li><strong>Claro antes que llamativo</strong><span>Un acento, el resto en grises con buen contraste.</span></li>
-        <li><strong>Accesible por defecto</strong><span>Foco visible, textos 4.5:1, objetivos táctiles amplios.</span></li>
-        <li><strong>Mismo sistema, dos temas</strong><span>El tema oscuro tiene sus propios pasos, no es una inversión.</span></li>
-        <li><strong>Datos ficticios en las demos</strong><span>Empresas «Norte …» y documentos de prueba, nunca datos reales.</span></li>
-      </ul>
+      <div class="sami-docs-principles">
+        <sami-feature-card number="1" heading="Claro antes que llamativo" description="Un acento, el resto en grises con buen contraste."></sami-feature-card>
+        <sami-feature-card number="2" heading="Accesible por defecto" description="Foco visible, textos 4.5:1, objetivos táctiles amplios."></sami-feature-card>
+        <sami-feature-card number="3" heading="Mismo sistema, dos temas" description="El tema oscuro tiene sus propios pasos, no es una inversión."></sami-feature-card>
+        <sami-feature-card number="4" heading="Datos ficticios en las demos" description="Empresas «Norte …» y documentos de prueba, nunca datos reales."></sami-feature-card>
+      </div>
     </section>
 
     <section class="sami-docs-section" id="sami-docs-colors" aria-labelledby="sami-docs-colors-h">
       <h2 id="sami-docs-colors-h">Colores</h2>
       <p>Cada color es un token (variable CSS) con un valor para el tema claro y otro para el oscuro. Los componentes nunca usan colores sueltos: por eso un cambio en un token se ve en todo el sistema.</p>
-      <div id="sami-docs-swatches" class="sami-docs-swatches" aria-live="off"></div>
-      <!-- Muestras para leer los valores de cada tema -->
-      <div data-theme="light" id="sami-docs-probe-light" hidden></div>
-      <div data-theme="dark" id="sami-docs-probe-dark" hidden></div>
+      <!-- sami-token-swatches lee cada token con el tema claro y el oscuro (y sigue tu marca) -->
+      <div class="sami-docs-swatches">
+        <sami-token-swatches heading="Acento (marca)" tokens="--sami-accent, --sami-accent-hover, --sami-accent-press, --sami-accent-ink, --sami-accent-text, --sami-accent-soft, --sami-focus"></sami-token-swatches>
+        <sami-token-swatches heading="Superficies" tokens="--sami-bg, --sami-surface, --sami-surface-2, --sami-surface-3, --sami-overlay"></sami-token-swatches>
+        <sami-token-swatches heading="Tinta y líneas" tokens="--sami-ink, --sami-ink-2, --sami-muted, --sami-subtle, --sami-line, --sami-line-strong"></sami-token-swatches>
+        <sami-token-swatches heading="Estados" tokens="--sami-success, --sami-success-soft, --sami-success-solid, --sami-warning, --sami-warning-soft, --sami-warning-solid, --sami-danger, --sami-danger-soft, --sami-danger-solid, --sami-info, --sami-info-soft, --sami-info-solid, --sami-critical, --sami-critical-soft, --sami-critical-solid, --sami-neutral, --sami-neutral-soft, --sami-neutral-solid, --sami-discovery, --sami-discovery-soft, --sami-discovery-solid"></sami-token-swatches>
+        <sami-token-swatches heading="Barra lateral" tokens="--sami-rail-bg, --sami-rail-ink, --sami-rail-muted, --sami-rail-accent"></sami-token-swatches>
+        <sami-token-swatches heading="Series de gráficos" tokens="--sami-series-1, --sami-series-2, --sami-series-3, --sami-series-4, --sami-series-5, --sami-series-6, --sami-series-7, --sami-series-8"></sami-token-swatches>
+      </div>
     </section>
 
     <section class="sami-docs-section" id="sami-docs-theme" aria-labelledby="sami-docs-theme-h">
@@ -488,19 +493,20 @@
         <div class="sami-panel">
           <h3 class="sami-docs-h3">Tipografía</h3>
           <p class="sami-small sami-text-muted">Inter si está instalada; si no, la fuente del sistema. No se descarga ninguna fuente.</p>
-          <ul id="sami-docs-type" class="sami-docs-scale"></ul>
+          <sami-token-scale kind="text" sample="Norte Labs" label="Escala de letra"></sami-token-scale>
         </div>
         <div class="sami-panel">
           <h3 class="sami-docs-h3">Espacios (escala de 4 px)</h3>
-          <ul id="sami-docs-space" class="sami-docs-scale"></ul>
+          <sami-token-scale kind="space" label="Escala de espacios"></sami-token-scale>
         </div>
         <div class="sami-panel">
           <h3 class="sami-docs-h3">Radios y sombras</h3>
-          <div id="sami-docs-radius" class="sami-docs-radius"></div>
+          <sami-token-scale kind="radius" label="Radios"></sami-token-scale>
+          <sami-token-scale kind="shadow" label="Sombras"></sami-token-scale>
         </div>
         <div class="sami-panel">
           <h3 class="sami-docs-h3">Iconos</h3>
-          <p class="sami-small sami-text-muted">Trazo de 2 px sobre 24 × 24, derivados de Lucide (licencia ISC). Añade los tuyos con registerIcons(). <a href="#sami-docs-icons">Ver el catálogo completo</a>.</p>
+          <p class="sami-small sami-text-muted">Trazo de 2 px sobre 24 × 24, derivados de Lucide (licencia ISC). Añade los tuyos con registerIcons(). <a href="iconos.html">Ver el catálogo completo</a>.</p>
           <div class="sami-docs-icons">
             <sami-icon name="calculator" size="22" label="calculator"></sami-icon>
             <sami-icon name="palette" size="22" label="palette"></sami-icon>
@@ -515,46 +521,17 @@
       </div>
     </section>
 
-    <section class="sami-docs-section" id="sami-docs-icons" aria-labelledby="sami-docs-icons-h">
-      <h2 id="sami-docs-icons-h">Iconos</h2>
-      <p>El set de iconos de SAMI: línea de 2 px, esquinas redondeadas y el mismo tamaño óptico. Busca, cambia el tamaño o el grosor y pulsa uno para copiar su código.</p>
-      <div id="sami-docs-icons-body" class="sami-docs-dev"></div>
-    </section>
-
     <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
-      <a class="sami-docs-pager__link is-prev" href="components.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Guía</span></a>
+      <a class="sami-docs-pager__link is-prev" href="components-css.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Usar solo el CSS</span></a>
       <a class="sami-docs-pager__link is-next" href="components-personalizar.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Personalizar y extender</span></a>
       <details class="sami-docs-pager__all">
-        <summary>Todas las páginas</summary>
+        <summary>Todas las páginas de la guía</summary>
         <ol>
         <li><a href="components.html">Guía</a></li>
+        <li><a href="components-css.html">Usar solo el CSS</a></li>
         <li><strong aria-current="page">Marca y diseño</strong></li>
         <li><a href="components-personalizar.html">Personalizar y extender</a></li>
         <li><a href="components-proyecto.html">Proyecto</a></li>
-        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
-        <li><a href="components-botones.html">Botones</a></li>
-        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
-        <li><a href="components-formularios.html">Formularios y campos</a></li>
-        <li><a href="components-fechas.html">Fechas y horas</a></li>
-        <li><a href="components-widgets.html">Widgets</a></li>
-        <li><a href="components-navegacion.html">Navegación</a></li>
-        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
-        <li><a href="components-alertas.html">Alertas y avisos</a></li>
-        <li><a href="components-capas.html">Modales y capas</a></li>
-        <li><a href="components-tablas.html">Tablas</a></li>
-        <li><a href="components-listas.html">Listas y árboles</a></li>
-        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
-        <li><a href="components-tarjetas.html">Tarjetas</a></li>
-        <li><a href="components-medios.html">Medios e imágenes</a></li>
-        <li><a href="components-mapas.html">Mapas</a></li>
-        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
-        <li><a href="components-documentos.html">Documentos y exportación</a></li>
-        <li><a href="components-colaboracion.html">Colaboración</a></li>
-        <li><a href="components-herramientas.html">Herramientas</a></li>
-        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
-        <li><a href="components-referencia.html">Sitios de referencia</a></li>
-        <li><a href="components-turismo.html">Viajes y turismo</a></li>
-        <li><a href="components-movil.html">Móvil e híbridas</a></li>
         </ol>
       </details>
     </nav>
@@ -563,6 +540,7 @@
   </sami-app-shell>
 
   <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
 
   <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
   <script src="gallery-demo.js"></script>

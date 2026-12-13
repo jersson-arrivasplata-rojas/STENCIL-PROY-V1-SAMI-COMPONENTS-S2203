@@ -128,7 +128,8 @@
 </head>
 
 
-<body class="sami-body" data-page-title="Listas y árboles">
+<body class="sami-body" data-docs-section="componentes" data-page-title="Listas y árboles">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
   <sami-app-shell storage-key="sami-docs-shell">
     <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
     <sami-app-sidebar
@@ -144,7 +145,7 @@
       footer-description="Creador de SAMI"
       footer-avatar="Jersson G. Arrivasplata Rojas"
       footer-avatar-src="img/jersson-arrivasplata.jpg"
-      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
       width="md"
       resizable
       storage-key="sami-docs-sidebar"
@@ -152,10 +153,10 @@
       <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
     </sami-app-sidebar>
 
-    <sami-topbar slot="topbar">
-      <p class="sami-docs-crumb">Documentación</p>
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
-        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
         <sami-theme-toggle></sami-theme-toggle>
       </div>
@@ -174,7 +175,7 @@
           <div class="sami-gallery-stack">
             <sami-list-group id="lg-action" mode="action" label="Bandeja" value="l1"></sami-list-group>
             <sami-list-group id="lg-single" mode="single" label="Plan" show-label value="pro"></sami-list-group>
-          </div>
+          </div>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -198,7 +199,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-tree">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-tree">Árbol</h3>
-          <sami-tree id="tree" label="Documentos" variant="files" filterable filter-placeholder="Buscar archivos…" checkable></sami-tree>
+          <sami-tree id="tree" label="Documentos" variant="files" filterable filter-placeholder="Buscar archivos…" checkable></sami-tree>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -234,7 +235,7 @@
           <div class="sami-gallery-cols">
             <sami-sortable id="sort-a" group="tareas" label="Pendientes" empty-text="Suelta tareas aquí"></sami-sortable>
             <sami-sortable id="sort-b" group="tareas" label="Hechas" empty-text="Suelta tareas aquí"></sami-sortable>
-          </div>
+          </div>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -264,7 +265,7 @@
             <sami-accordion-item heading="Exportación a Excel" disabled>
               Disponible en el plan Empresa.
             </sami-accordion-item>
-          </sami-accordion>
+          </sami-accordion>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -285,7 +286,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-time">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-time">Línea de actividad</h3>
-          <sami-timeline id="timeline"></sami-timeline>
+          <sami-timeline id="timeline"></sami-timeline>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -304,7 +305,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-curr">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-curr">Temario</h3>
-          <sami-curriculum id="sami-gallery-curr" heading="Contenido del curso" current="l3" show-summary></sami-curriculum>
+          <sami-curriculum id="sami-gallery-curr" heading="Contenido del curso" current="l3" show-summary></sami-curriculum>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -329,7 +330,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-itin">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-itin">Itinerario</h3>
-          <sami-itinerary id="sami-gallery-itin" heading="Mi itinerario" dates="14 – 16 ene 2027"></sami-itinerary>
+          <sami-itinerary id="sami-gallery-itin" heading="Mi itinerario" dates="14 – 16 ene 2027"></sami-itinerary>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -347,7 +348,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-amen">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-amen">Lista de servicios</h3>
-          <sami-amenities id="sami-gallery-amen" limit="6"></sami-amenities>
+          <sami-amenities id="sami-gallery-amen" limit="6"></sami-amenities>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -371,12 +372,8 @@
       <a class="sami-docs-pager__link is-prev" href="components-tablas.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Tablas</span></a>
       <a class="sami-docs-pager__link is-next" href="components-graficos.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Gráficos e indicadores</span></a>
       <details class="sami-docs-pager__all">
-        <summary>Todas las páginas</summary>
+        <summary>Todas las categorías</summary>
         <ol>
-        <li><a href="components.html">Guía</a></li>
-        <li><a href="components-marca.html">Marca y diseño</a></li>
-        <li><a href="components-personalizar.html">Personalizar y extender</a></li>
-        <li><a href="components-proyecto.html">Proyecto</a></li>
         <li><a href="components-diseno.html">Diseño y rejilla</a></li>
         <li><a href="components-botones.html">Botones</a></li>
         <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
@@ -409,6 +406,7 @@
   </sami-app-shell>
 
   <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
 
   <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
   <script src="gallery-demo.js"></script>

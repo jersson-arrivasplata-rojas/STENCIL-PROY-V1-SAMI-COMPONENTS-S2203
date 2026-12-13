@@ -1,6 +1,6 @@
 /*
   Referencia para desarrolladores: catálogo de iconos y funciones de la librería.
-  Viven en la galería (demo/components-marca.html#sami-docs-icons y demo/components-personalizar.html#sami-docs-functions):
+  Viven en la galería (demo/iconos.html y demo/components-personalizar.html#sami-docs-functions):
   son material de consulta, no pantallas de la app. Usan window.sami, que el script
   global de SAMI publica para HTML plano.
 */
@@ -10,6 +10,25 @@ import { tr } from './i18n.js';
 const code = s => `<pre class="sami-pre sami-pre"><code>${esc(s.trim())}</code></pre>`;
 
 /* ============================================================== ICONOS */
+/** Categorías del catálogo: la primera expresión que casa con el nombre gana. */
+const ICON_CATS = [
+  ['Flechas y dirección', 'arrow-right', /^(arrow|chevron|corner|move|redo|undo|repeat|rotate|refresh|shuffle|expand|shrink|maximize|minimize|external-link|log-in|log-out|download|upload)/],
+  ['Texto y edición', 'type', /^(bold|italic|underline|strikethrough|type|heading|align|quote|highlighter|eraser|remove-formatting|list-ordered|space|pipette|paintbrush|palette|crop|scissors|distribute|flip|spline|shapes|wand|laser|captions|pencil|contrast)/],
+  ['Gráficos y estado', 'bar-chart', /^(activity|area-chart|bar-chart|line-chart|pie-chart|trending|gauge|target|alert|octagon|shield|check-circle|x-circle|zap|battery|star|flame|sparkles|info|help-circle|circle-slash|ban)/],
+  ['Comercio y finanzas', 'shopping-cart', /^(shopping|store|credit|wallet|coins|receipt|tag|ticket|gift|percent|package|truck|landmark|scale|diamond|hand-coins|barcode|qr-code)/],
+  ['Tiempo', 'clock', /^(calendar|clock|timer|hourglass|history)/],
+  ['Mapas y viajes', 'map', /^(map|locate|compass|route|plane|car|bus|ship|bed|bath|home|building|mountain|palmtree|tent|tree|leaf|snowflake|waves|sun|moon|square-parking|utensils|coffee|cigarette|dumbbell|paw|washing|life-buoy|globe)/],
+  ['Multimedia', 'play', /^(play|pause|skip|volume|music|list-music|film|video|camera|image|picture|headphones|disc|tv|monitor|smartphone|presentation|mic)/],
+  ['Archivos y datos', 'folder', /^(file|folder|archive|clipboard|database|server|cloud|code|square-code|git|cpu|scan|printer|paperclip|inbox|sticky|newspaper|book|workflow|kanban)/],
+  ['Comunicación', 'message-square', /^(mail|message|phone|send|bell|megaphone|share|languages|wifi|link)/],
+  ['Personas', 'users', /^(user|users|baby|hand|accessibility|smile|thumbs|award|heart|briefcase|key)/],
+  ['Salud y ciencia', 'stethoscope', /^(stethoscope|pill|flask)/],
+];
+const iconCat = n => {
+  for (let i = 0; i < ICON_CATS.length; i++) if (ICON_CATS[i][2].test(n)) return ICON_CATS[i][0];
+  return 'Interfaz';
+};
+
 function iconos() {
   return {
     html:
@@ -18,12 +37,22 @@ function iconos() {
         <div class="sami-hstack sami-flex-wrap sami-row-gap-2">
           ${'<span class="sami-small sami-fw-medium sami-m-0 sami-text-muted">Tamaño</span>'}<sami-segmented id="ic-size" label="Tamaño" value="24"></sami-segmented>
           <sami-range id="ic-stroke" label="Grosor" min="1" max="3" step="0.25" value="2" show-limits="false"></sami-range>
-          <sami-select id="ic-copy" label="Copiar como" label-position="inline" value="html"></sami-select>
           <sami-button icon="download" id="ic-copy-all" label="Copiar la lista"></sami-button>
         </div>
       </section>
+      <nav aria-label="Categorías de iconos"><ul class="sami-docs-pills sami-docs-ic-cats" id="ic-cats"></ul></nav>
       <p class="sami-text-muted" id="ic-count" aria-live="polite"></p>
-      <ul class="sami-list-unstyled sami-m-0" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: var(--sami-space-2)" id="ic-grid" aria-label="Iconos"></ul>
+      <div class="sami-docs-ic">
+        <ul class="sami-docs-ic__grid" id="ic-grid" aria-label="Iconos"></ul>
+        <aside class="sami-docs-ic__detail sami-panel" id="ic-detail" aria-live="polite">
+          <div class="sami-docs-ic__hero"><sami-icon id="ic-d-icon" name="home" size="56"></sami-icon></div>
+          <p class="sami-docs-ic__name"><code id="ic-d-name" translate="no">home</code><sami-copy-button id="ic-d-copy" size="sm" variant="ghost" icon-only text="home" label="Copiar el nombre"></sami-copy-button></p>
+          <p class="sami-docs-ic__cat" id="ic-d-cat"></p>
+          <div class="sami-docs-ic__sizes" aria-hidden="true" id="ic-d-sizes"></div>
+          <sami-segmented id="ic-d-format" label="Formato" value="html" size="sm"></sami-segmented>
+          <sami-code-snippet id="ic-d-code" hide-heading language="html"></sami-code-snippet>
+        </aside>
+      </div>
       <div id="ic-empty" hidden><sami-empty-state icon="search" heading="Ningún icono se llama así" description="Prueba con otra palabra o en inglés: los nombres siguen a Lucide."></sami-empty-state></div>` +
       grid(
         panel(
@@ -47,26 +76,59 @@ window.sami.registerIcons({
         ),
       ),
     init(root) {
-      const st = { q: '', size: 24, stroke: 2, copy: 'html' };
-      $in(root, '#ic-size').options = ['16', '20', '24', '32'].map(v => ({ value: v, label: `${v} px` }));
-      $in(root, '#ic-copy').options = [
-        { value: 'html', label: 'HTML', description: '<sami-icon name="…">' },
-        { value: 'name', label: 'Solo el nombre' },
-        { value: 'jsx', label: 'JSX', description: '<SamiIcon name="…" />' },
+      const st = { q: '', size: 24, stroke: 2, cat: '', sel: '', format: 'html' };
+      $in(root, '#ic-size').options = ['16', '20', '24', '32', '48', '64'].map(v => ({ value: v, label: `${v} px` }));
+      $in(root, '#ic-d-format').options = [
+        { value: 'html', label: 'HTML' },
+        { value: 'jsx', label: 'JSX' },
+        { value: 'button', label: tr('Botón') },
+        { value: 'field', label: tr('Campo') },
       ];
-      const snippet = n => (st.copy === 'name' ? n : st.copy === 'jsx' ? `<SamiIcon name="${n}" />` : `<sami-icon name="${n}"></sami-icon>`);
+      const snippet = n =>
+        st.format === 'jsx'
+          ? `<SamiIcon name="${n}" size={${st.size}} />`
+          : st.format === 'button'
+          ? `<sami-button icon="${n}" label="${tr('Guardar')}"></sami-button>\n<sami-button icon="${n}" icon-only label="${tr('Guardar')}"></sami-button>`
+          : st.format === 'field'
+          ? `<sami-text-field icon="${n}" label="${tr('Buscar')}"></sami-text-field>`
+          : `<sami-icon name="${n}" size="${st.size}"${st.stroke !== 2 ? ` stroke-width="${st.stroke}"` : ''}></sami-icon>\n<!-- ${tr('Con nombre accesible (si no hay texto al lado)')} -->\n<sami-icon name="${n}" label="${n}"></sami-icon>`;
+      const detail = () => {
+        const n = st.sel;
+        if (!n) return;
+        $in(root, '#ic-d-icon').name = n;
+        $in(root, '#ic-d-icon').strokeWidth = st.stroke;
+        $in(root, '#ic-d-name').textContent = n;
+        $in(root, '#ic-d-copy').text = n;
+        $in(root, '#ic-d-cat').textContent = tr(iconCat(n));
+        $in(root, '#ic-d-sizes').innerHTML = [16, 20, 24, 32, 48, 64].map(s => `<span><sami-icon name="${esc(n)}" size="${s}" stroke-width="${st.stroke}"></sami-icon><small>${s}</small></span>`).join('');
+        const c = $in(root, '#ic-d-code');
+        c.language = st.format === 'jsx' ? 'jsx' : 'html';
+        c.code = snippet(n);
+        root.querySelectorAll('#ic-grid [data-name]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.name === n)));
+      };
+      const cats = () => {
+        const all = window.sami.iconNames();
+        const counts = {};
+        all.forEach(n => (counts[iconCat(n)] = (counts[iconCat(n)] || 0) + 1));
+        const names = ICON_CATS.map(c => [c[0], c[1]]).concat([['Interfaz', 'layout-grid']]).filter(c => counts[c[0]]);
+        const pill = (value, label, icon, n) =>
+          `<li><button type="button" class="sami-docs-pill" data-cat="${esc(value)}" aria-pressed="${String(st.cat === value)}">${icon ? `<sami-icon name="${icon}" size="14"></sami-icon> ` : ''}${esc(label)} <span>${n}</span></button></li>`;
+        $in(root, '#ic-cats').innerHTML = pill('', tr('Todos'), 'layout-grid', all.length) + names.map(c => pill(c[0], tr(c[0]), c[1], counts[c[0]])).join('');
+      };
       const render = () => {
         const all = window.sami.iconNames();
         const q = st.q.trim().toLowerCase();
-        const list = all.filter(n => !q || n.includes(q));
-        $in(root, '#ic-count').textContent = (q ? tr('{n} de {t} iconos') : tr('{t} iconos')).replace('{n}', list.length).replace('{t}', all.length);
+        const list = all.filter(n => (!q || n.includes(q)) && (!st.cat || iconCat(n) === st.cat));
+        $in(root, '#ic-count').textContent = (list.length < all.length ? tr('{n} de {t} iconos') : tr('{t} iconos')).replace('{n}', list.length).replace('{t}', all.length);
         $in(root, '#ic-empty').hidden = list.length > 0;
+        if (list.length && list.indexOf(st.sel) < 0) st.sel = list[0];
         $in(root, '#ic-grid').innerHTML = list
           .map(
-            n => `<li><button type="button" class="sami-panel sami-panel--interactive sami-vstack sami-items-center sami-justify-center sami-gap-2 sami-w-100 sami-px-2 sami-py-3 sami-text-ink sami-cursor-pointer" style="min-height: 104px; font: inherit" data-name="${esc(n)}" title="${esc(tr('Copiar'))} ${esc(n)}">
-            <sami-icon name="${esc(n)}" size="${st.size}" stroke-width="${st.stroke}"></sami-icon><span class="sami-truncate sami-mw-100 sami-text-muted sami-fs-xs">${esc(n)}</span></button></li>`,
+            n => `<li><button type="button" class="sami-docs-ic__item" data-name="${esc(n)}" aria-pressed="${String(n === st.sel)}" title="${esc(n)}">
+            <sami-icon name="${esc(n)}" size="${st.size}" stroke-width="${st.stroke}"></sami-icon><span>${esc(n)}</span></button></li>`,
           )
           .join('');
+        detail();
       };
       $in(root, '#ic-q').addEventListener('samiInput', ev => {
         st.q = ev.detail || '';
@@ -78,9 +140,29 @@ window.sami.registerIcons({
       });
       $in(root, '#ic-stroke').addEventListener('samiInput', ev => {
         st.stroke = Number(ev.detail);
-        root.querySelectorAll('#ic-grid sami-icon').forEach(i => (i.strokeWidth = st.stroke));
+        root.querySelectorAll('#ic-grid sami-icon, #ic-d-sizes sami-icon').forEach(i => (i.strokeWidth = st.stroke));
+        detail();
       });
-      $in(root, '#ic-copy').addEventListener('samiChange', ev => (st.copy = ev.detail));
+      $in(root, '#ic-d-format').addEventListener('samiChange', ev => {
+        st.format = ev.detail;
+        detail();
+      });
+      $in(root, '#ic-cats').addEventListener('click', ev => {
+        const b = ev.target.closest('[data-cat]');
+        if (!b) return;
+        st.cat = b.dataset.cat;
+        cats();
+        render();
+      });
+      $in(root, '#ic-grid').addEventListener('click', ev => {
+        const b = ev.target.closest('[data-name]');
+        if (!b) return;
+        st.sel = b.dataset.name;
+        detail();
+        // En pantallas estrechas el detalle queda debajo de la lista: se lleva a la vista
+        const d = $in(root, '#ic-detail');
+        if (d.getBoundingClientRect().top > window.innerHeight) d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
       const copy = async (text, msg) => {
         try {
           await navigator.clipboard.writeText(text);
@@ -89,17 +171,19 @@ window.sami.registerIcons({
           info(tr('No se pudo copiar'), tr('El navegador no dio permiso para usar el portapapeles.'));
         }
       };
-      $in(root, '#ic-grid').addEventListener('click', ev => {
-        const b = ev.target.closest('[data-name]');
-        if (b) copy(snippet(b.dataset.name), 'Copiado');
-      });
       $in(root, '#ic-copy-all').addEventListener('click', () => copy(window.sami.iconNames().join('\n'), 'Lista de iconos copiada'));
       $in(root, '#ic-register').addEventListener('click', () => {
         window.sami.registerIcons({ llama: '<path d="M12 3c-3 4-6 6-6 10a6 6 0 0 0 12 0c0-4-3-6-6-10Z"/><path d="M12 13c-1 1.4-2 2.2-2 3.5a2 2 0 0 0 4 0c0-1.3-1-2.1-2-3.5Z"/>' });
         $in(root, '#ic-registered').hidden = false;
         $in(root, '#ic-register').disabled = true;
+        st.sel = 'llama';
+        cats();
         render();
       });
+      // Al cambiar de idioma: categorías y código del detalle
+      const lang = document.getElementById('sami-gallery-lang');
+      if (lang) lang.addEventListener('samiChange', () => setTimeout(() => (cats(), detail()), 0));
+      cats();
       render();
     },
   };

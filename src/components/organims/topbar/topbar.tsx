@@ -9,6 +9,8 @@ import { t } from '../../../utils/i18n';
  * - `mobile-only` la oculta en escritorio (sitios con barra lateral fija): dentro de
  *   `sami-app-shell` sigue su `breakpoint`; sola, se oculta desde 1024 px.
  * - Dentro de `sami-app-shell` el botón lleva `aria-expanded` y `aria-controls`.
+ * - El buscador es un `sami-search-button`; `search-placement="end"` lo lleva a la
+ *   derecha, junto a las acciones.
  *
  * @slot - Contenido a la izquierda (migas, título contextual).
  * @slot actions - Acciones a la derecha (mensajes, notificaciones, tema, usuario).
@@ -20,6 +22,9 @@ import { t } from '../../../utils/i18n';
 export class Topbar {
   /** Texto del disparador de búsqueda. Si se omite, no se muestra el buscador. */
   @Prop() searchLabel?: string;
+
+  /** Dónde va el buscador: tras el contenido (start) o a la derecha, junto a las acciones (end). */
+  @Prop({ reflect: true }) searchPlacement: 'start' | 'end' = 'start';
 
   /** Texto visible del botón de navegación («Menú»). Sin él, solo el icono. */
   @Prop() menuLabel?: string;
@@ -50,17 +55,13 @@ export class Topbar {
     );
     return (
       <Host>
-        <header class="sami-topbar">
+        <header class={{ 'sami-topbar': true, 'sami-topbar--search-end': this.searchPlacement === 'end' }}>
           {end ? null : menu}
           <div class="sami-topbar__start">
             <slot></slot>
           </div>
           {this.searchLabel ? (
-            <button type="button" class="sami-topbar__search" onClick={() => this.samiOpenCommand.emit()} aria-label={this.searchLabel} aria-keyshortcuts="Meta+K Control+K">
-              <sami-icon name="search" size={16}></sami-icon>
-              <span class="sami-topbar__search-label">{this.searchLabel}</span>
-              <sami-kbd class="sami-topbar__kbd" shortcut="mod+k"></sami-kbd>
-            </button>
+            <sami-search-button class="sami-topbar__search" label={this.searchLabel} onSamiSearchOpen={() => this.samiOpenCommand.emit()}></sami-search-button>
           ) : null}
           <div class="sami-topbar__actions">
             <slot name="actions"></slot>

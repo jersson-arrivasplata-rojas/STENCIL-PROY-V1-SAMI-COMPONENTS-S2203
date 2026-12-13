@@ -24,6 +24,9 @@ export class Breadcrumbs {
   /** A partir de cuántos elementos se pliegan los intermedios. */
   @Prop() maxItems: number = 4;
 
+  /** Nombre accesible de la navegación (por defecto «Ruta de navegación»). */
+  @Prop() label?: string;
+
   /** Separador entre elementos. */
   @Prop() separator: 'chevron' | 'slash' | 'arrow' | 'pipe' | 'dot' = 'chevron';
 
@@ -54,7 +57,7 @@ export class Breadcrumbs {
     const shown: Array<BreadcrumbItem | 'gap'> = collapse ? [items[0], 'gap', ...items.slice(-(Math.max(2, this.maxItems) - 2))] : items;
     return (
       <Host>
-        <nav class="sami-crumbs" aria-label={t('breadcrumb')}>
+        <nav class="sami-crumbs" aria-label={this.label || t('breadcrumb')}>
           <ol class="sami-crumbs__list">
             {shown.map((item, i) => {
               const last = i === shown.length - 1;

@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Campo de texto · SAMI</title>
+  <meta name="description" content="Campo de texto con etiqueta, ayuda y error asociados (aria-describedby). El error nombra el problema y cómo resolverlo; aparece junto al campo." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
+  <link rel="author" href="https://jerssonarrivasplata.com" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="componente-text-field.html" />
+  <link rel="alternate" hreflang="es" href="componente-text-field.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="componente-text-field.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="componente-text-field.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="componente-text-field.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Campo de texto · SAMI" />
+  <meta property="og:description" content="Campo de texto con etiqueta, ayuda y error asociados (aria-describedby). El error nombra el problema y cómo resolverlo; aparece junto al campo." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Campo de texto · SAMI" />
+  <meta name="twitter:description" content="Campo de texto con etiqueta, ayuda y error asociados (aria-describedby). El error nombra el problema y cómo resolverlo; aparece junto al campo." />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Campo de texto",
+      "description": "Campo de texto con etiqueta, ayuda y error asociados (aria-describedby). El error nombra el problema y cómo resolverlo; aparece junto al campo.",
+      "inLanguage": "es",
+      "url": "componente-text-field.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Componentes",
+          "item": "componentes.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Campo de texto",
+          "item": "componente-text-field.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Campo de texto" data-docs-section="componentes">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+  <div class="sami-docs-layout">
+  <article class="sami-docs-article" id="sami-docs-article">
+    <header class="sami-docs-page-head sami-docs-comp-head">
+      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Formularios y campos","href":"components-formularios.html"},{"label":"Campo de texto"}]'></sami-breadcrumbs>
+      <p class="sami-docs-eyebrow"><sami-icon name="type" size="14"></sami-icon> Formularios y campos</p>
+      <h1 class="sami-docs-page-title">Campo de texto</h1>
+      <p class="sami-docs-page-lead" lang="es">Campo de texto con etiqueta, ayuda y error asociados (aria-describedby). El error nombra el problema y cómo resolverlo; aparece junto al campo.</p>
+      
+      <div class="sami-docs-comp-meta">
+        <code class="sami-docs-tag" translate="no">&lt;sami-text-field&gt;</code>
+        <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-text-field&gt;&lt;/sami-text-field&gt;" label="Copiar la etiqueta"></sami-copy-button>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-formularios.html#sami-gallery-title-pattern" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/fields/text-field/text-field.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/fields/text-field/readme.md" target="_blank" label="Readme"></sami-button></span>
+      </div>
+    </header>
+    <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
+      <h2 id="sami-docs-c-mobile">En el teléfono</h2>
+      <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
+      <p class="sami-docs-note"><span>Funciona en apps híbridas (Capacitor, Cordova o PWA): es un Web Component dentro de la vista web.</span> <span>Pulsa «Vista móvil» en cualquier ejemplo para verlo a 390 px.</span> <a href="components-movil.html#sami-gallery-support">Qué pasa con cada componente en el teléfono</a></p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-examples">
+      <h2 id="sami-docs-c-examples">Ejemplos</h2>
+      <div class="sami-docs-examples">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-basic-h">
+        <h3 class="sami-gallery-card__title" id="sami-docs-c-basic-h">Básico</h3>
+        <div class="sami-docs-demo">
+          <sami-text-field label="Nombre del informe" value="Ingresos Q1"></sami-text-field>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-text-field label="Nombre del informe" value="Ingresos Q1"></sami-text-field>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-text-field label="Nombre del informe" value="Ingresos Q1"></sami-text-field>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-v-size-h">
+        <h3 class="sami-gallery-card__title" id="sami-docs-c-v-size-h">Tamaños</h3>
+        <div class="sami-docs-vars">
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-text-field label="Nombre del informe" value="Ingresos Q1" size="sm"></sami-text-field>
+            </div>
+            <figcaption><code translate="no">size="sm"</code></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-text-field label="Nombre del informe" value="Ingresos Q1" size="md"></sami-text-field>
+            </div>
+            <figcaption><code translate="no">size="md"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
+          </figure>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-vars">
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-text-field label="Nombre del informe" value="Ingresos Q1" size="sm"></sami-text-field>
+              </div>
+              <figcaption><code translate="no">size="sm"</code></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-text-field label="Nombre del informe" value="Ingresos Q1" size="md"></sami-text-field>
+              </div>
+              <figcaption><code translate="no">size="md"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
+            </figure>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-text-field label="Nombre del informe" value="Ingresos Q1" size="sm"></sami-text-field>
+            <sami-text-field label="Nombre del informe" value="Ingresos Q1" size="md"></sami-text-field>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-states-h">
+        <h3 class="sami-gallery-card__title" id="sami-docs-c-states-h">Estados</h3>
+        <div class="sami-docs-vars">
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-text-field label="Nombre del informe" value="Ingresos Q1"></sami-text-field>
+            </div>
+            <figcaption>Por defecto</figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-text-field label="Nombre del informe" value="Ingresos Q1" disabled></sami-text-field>
+            </div>
+            <figcaption><code translate="no">disabled</code></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-text-field label="Nombre del informe" value="Ingresos Q1" readonly></sami-text-field>
+            </div>
+            <figcaption><code translate="no">readonly</code></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-text-field label="Nombre del informe" value="Ingresos Q1" required></sami-text-field>
+            </div>
+            <figcaption><code translate="no">required</code></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-text-field label="Nombre del informe" value="Ingresos Q1" error="Revisa este dato."></sami-text-field>
+            </div>
+            <figcaption><code translate="no">error="…"</code></figcaption>
+          </figure>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-vars">
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-text-field label="Nombre del informe" value="Ingresos Q1"></sami-text-field>
+              </div>
+              <figcaption>Por defecto</figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-text-field label="Nombre del informe" value="Ingresos Q1" disabled></sami-text-field>
+              </div>
+              <figcaption><code translate="no">disabled</code></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-text-field label="Nombre del informe" value="Ingresos Q1" readonly></sami-text-field>
+              </div>
+              <figcaption><code translate="no">readonly</code></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-text-field label="Nombre del informe" value="Ingresos Q1" required></sami-text-field>
+              </div>
+              <figcaption><code translate="no">required</code></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-text-field label="Nombre del informe" value="Ingresos Q1" error="Revisa este dato."></sami-text-field>
+              </div>
+              <figcaption><code translate="no">error="…"</code></figcaption>
+            </figure>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-text-field label="Nombre del informe" value="Ingresos Q1"></sami-text-field>
+            <sami-text-field label="Nombre del informe" value="Ingresos Q1" disabled></sami-text-field>
+            <sami-text-field label="Nombre del informe" value="Ingresos Q1" readonly></sami-text-field>
+            <sami-text-field label="Nombre del informe" value="Ingresos Q1" required></sami-text-field>
+            <sami-text-field label="Nombre del informe" value="Ingresos Q1" error="Revisa este dato."></sami-text-field>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
+      <div class="sami-docs-more-grid">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">inputmode</code>, <code translate="no">pattern</code> y <code translate="no">pattern-message</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-formularios.html#sami-gallery-title-pattern">Validación con pattern</a></p>
+        <div class="sami-docs-demo">
+          <sami-text-field label="RUC" name="ruc" inputmode="numeric" pattern="(10|15|16|17|20)[0-9]{9}" pattern-message="11 dígitos y empieza por 10, 15, 16, 17 o 20." hint="Ejemplo: 20999000123"></sami-text-field>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-text-field label="RUC" name="ruc" inputmode="numeric" pattern="(10|15|16|17|20)[0-9]{9}" pattern-message="11 dígitos y empieza por 10, 15, 16, 17 o 20." hint="Ejemplo: 20999000123"></sami-text-field>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-text-field
+              label="RUC"
+              name="ruc"
+              inputmode="numeric"
+              pattern="(10|15|16|17|20)[0-9]{9}"
+              pattern-message="11 dígitos y empieza por 10, 15, 16, 17 o 20."
+              hint="Ejemplo: 20999000123"
+            ></sami-text-field>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">prefix-text</code>, <code translate="no">suffix-text</code> y <code translate="no">type</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-formularios.html#sami-gallery-title-access">Campo de contraseña y campos con adornos</a></p>
+        <div class="sami-docs-demo">
+          <sami-text-field label="Precio" prefix-text="S/" suffix-text="PEN" type="number" value="1250"></sami-text-field>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-text-field label="Precio" prefix-text="S/" suffix-text="PEN" type="number" value="1250"></sami-text-field>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-text-field
+              label="Precio"
+              prefix-text="S/"
+              suffix-text="PEN"
+              type="number"
+              value="1250"
+            ></sami-text-field>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-3-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-3-h">Con <code translate="no">floating</code>, <code translate="no">type</code> y <code translate="no">autocomplete</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-formularios.html#sami-gallery-title-access">Campo de contraseña y campos con adornos</a></p>
+        <div class="sami-docs-demo">
+          <sami-text-field label="Correo electrónico" floating type="email" autocomplete="email"></sami-text-field>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-text-field label="Correo electrónico" floating type="email" autocomplete="email"></sami-text-field>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-text-field label="Correo electrónico" floating type="email" autocomplete="email"></sami-text-field>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-4-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-4-h">Con <code translate="no">hide-label</code> y <code translate="no">icon</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-formularios.html#sami-gallery-title-access">Campo de contraseña y campos con adornos</a></p>
+        <div class="sami-docs-demo">
+          <sami-text-field class="sami-input-group__grow" label="Buscar cliente" hide-label placeholder="Buscar cliente…" icon="search"></sami-text-field>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-text-field class="sami-input-group__grow" label="Buscar cliente" hide-label placeholder="Buscar cliente…" icon="search"></sami-text-field>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-text-field
+              class="sami-input-group__grow"
+              label="Buscar cliente"
+              hide-label
+              placeholder="Buscar cliente…"
+              icon="search"
+            ></sami-text-field>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-5-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-5-h">Con <code translate="no">required</code>, <code translate="no">minlength</code> y <code translate="no">autocomplete</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-formularios.html#sami-gallery-title-validation">Validación proactiva y reactiva</a></p>
+        <div class="sami-docs-demo">
+          <sami-text-field label="Nombre" name="nombre" required minlength="3" autocomplete="name"></sami-text-field>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-text-field label="Nombre" name="nombre" required minlength="3" autocomplete="name"></sami-text-field>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-text-field label="Nombre" name="nombre" required minlength="3" autocomplete="name"></sami-text-field>
+          </script>
+        </sami-code-snippet>
+      </section>
+      </div>
+      <div id="sami-docs-c-context">
+        <h3 class="sami-docs-h3">En contexto</h3>
+        <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-formularios.html#sami-gallery-title-pattern"><span>Validación con pattern</span></a></li><li><a class="sami-docs-chip" href="components-formularios.html#sami-gallery-title-access"><span>Campo de contraseña y campos con adornos</span></a></li><li><a class="sami-docs-chip" href="components-formularios.html#sami-gallery-title-validation"><span>Validación proactiva y reactiva</span></a></li><li><a class="sami-docs-chip" href="components-formularios.html#sami-gallery-title-wizard"><span>Formulario por pasos</span></a></li><li><a class="sami-docs-chip" href="components-formularios.html#sami-gallery-title-form"><span>Formulario</span></a></li><li><a class="sami-docs-chip" href="components-formularios.html#sami-gallery-title-pick"><span>Combobox, código OTP, fecha y rango</span></a></li><li><a class="sami-docs-chip" href="components-herramientas.html#sami-gallery-title-pin"><span>Teclado de clave (PIN) y teclado en pantalla</span></a></li><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-catmenu"><span>Cabecera de tienda con categorías</span></a></li><li><a class="sami-docs-chip" href="components-mapas.html#sami-gallery-title-map"><span>Mapas</span></a></li><li><a class="sami-docs-chip" href="components-diseno.html#sami-gallery-title-auth"><span>Plantilla de acceso (auth-layout)</span></a></li></ul>
+      </div>
+      </div>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-try">
+      <h2 id="sami-docs-c-try">Probar sus métodos</h2>
+      <p>Cada botón llama al método sobre el primer <code translate="no">&lt;sami-text-field&gt;</code> de los ejemplos de arriba; el resultado sale debajo. Todos devuelven una promesa: usa <code translate="no">await</code>.</p>
+      <div class="sami-docs-methods" data-sami-methods="sami-text-field">
+        <div class="sami-gallery-row"><sami-button size="sm" variant="secondary" data-sami-method="checkValidity" data-sami-args="[]" label="checkValidity()" translate="no"></sami-button><sami-button size="sm" variant="secondary" data-sami-method="resetValidation" data-sami-args="[]" label="resetValidation()" translate="no"></sami-button><sami-button size="sm" variant="secondary" data-sami-method="selectAll" data-sami-args="[]" label="selectAll()" translate="no"></sami-button><sami-button size="sm" variant="secondary" data-sami-method="setFocus" data-sami-args="[]" label="setFocus()" translate="no"></sami-button></div>
+        <pre class="sami-docs-methods__out" aria-live="polite" translate="no"></pre>
+      </div>
+      <sami-code-snippet heading="Métodos">
+        <script type="text/plain" data-language="js" data-label="JavaScript">
+const el = document.querySelector('sami-text-field');
+
+// Valida ahora y muestra el error si lo hay
+const r = await el.checkValidity(); // → boolean
+
+// Quita el error calculado y vuelve al estado inicial (p
+await el.resetValidation();
+
+// Selecciona todo el texto (útil para enlaces)
+await el.selectAll();
+
+// Enfoca el campo
+await el.setFocus();
+        </script>
+      </sami-code-snippet>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-usage">
+      <h2 id="sami-docs-c-usage">Uso</h2>
+      <p>Con SAMI cargado en la página, la etiqueta funciona en HTML y en cualquier framework. Si tu proyecto usa un empaquetador, importa solo este componente.</p>
+      <sami-code-snippet heading="Instalar y usar">
+        <script type="text/plain" data-language="html" data-label="HTML">
+<link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
+<script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
+
+<sami-text-field label="Nombre del informe" value="Ingresos Q1"></sami-text-field>
+        </script>
+        <script type="text/plain" data-language="js" data-label="JavaScript">
+const el = document.querySelector('sami-text-field');
+
+// Se emite al confirmar el cambio (blur / Enter).
+el.addEventListener('samiChange', event => {
+  console.log(event.detail); // string
+});
+// Más eventos: samiInput
+
+// Métodos (devuelven una promesa)
+await el.checkValidity(); // Valida ahora y muestra el error si lo hay
+await el.resetValidation(); // Quita el error calculado y vuelve al estado inicial (p
+        </script>
+        <script type="text/plain" data-language="bash" data-label="npm">
+npm install @jersson-arrivasplata-rojas/sami
+        </script>
+        <script type="text/plain" data-language="js" data-label="Solo este componente">
+import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+import { defineCustomElement } from '@jersson-arrivasplata-rojas/sami/dist/components/sami-text-field';
+
+defineCustomElement(); // registra <sami-text-field> y los componentes que usa
+        </script>
+        <script type="text/plain" data-language="tsx" data-label="React">
+// React 19: la etiqueta tal cual; onsamiChange escucha el evento samiChange.
+// React 16–18: envoltorios <SamiTextField onSamiChange> (ver la guía por framework).
+// Tipos: HTMLSamiTextFieldElement en @jersson-arrivasplata-rojas/sami
+export function Ejemplo() {
+  return (
+    <sami-text-field
+      onsamiChange={e => console.log(e.detail)}
+      label="Nombre del informe"
+      value="Ingresos Q1"
+    />
+  );
+}
+        </script>
+        <script type="text/plain" data-language="vue" data-label="Vue">
+<!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
+<template>
+  <sami-text-field
+    @samiChange="onChange"
+    label="Nombre del informe"
+    value="Ingresos Q1"
+  ></sami-text-field>
+</template>
+
+<script setup>
+const onChange = event => console.log(event.detail);
+<\/script>
+        </script>
+        <script type="text/plain" data-language="angular" data-label="Angular">
+<!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
+<sami-text-field
+  (samiChange)="onChange($event.detail)"
+  label="Nombre del informe"
+  value="Ingresos Q1"
+></sami-text-field>
+        </script>
+      </sami-code-snippet>
+      <p class="sami-docs-note">Svelte, Solid y los demás, y los detalles de cada framework: <a href="components.html#sami-docs-install">guía de instalación</a> · <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía por framework</a>.</p>
+
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-api">
+      <h2 id="sami-docs-c-api">API</h2>
+      
+      <h3 class="sami-docs-h3" id="sami-docs-c-props">Propiedades</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Propiedad / atributo</th><th scope="col">Descripción</th><th scope="col">Tipo</th><th scope="col">Por defecto</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">autoFocus</code><br><code class="sami-docs-attr" translate="no">auto-focus</code></th><td><span lang="es">Enfoca el campo al montarse.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">autocomplete</code></th><td><span lang="es">Autocompletado nativo.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">checkSpelling</code><br><code class="sami-docs-attr" translate="no">check-spelling</code></th><td><span lang="es">Corrector ortográfico. Si se omite, se apaga en email, url, tel y password.</span></td><td><code translate="no">boolean</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">disabled</code></th><td><span lang="es">Deshabilitado.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">error</code></th><td><span lang="es">Mensaje de error; activa aria-invalid.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">floating</code></th><td><span lang="es">Etiqueta flotante: dentro del campo y sube al escribir o enfocar.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">hideLabel</code><br><code class="sami-docs-attr" translate="no">hide-label</code></th><td><span lang="es">Oculta la etiqueta visualmente (sigue siendo el nombre accesible).</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">hint</code></th><td><span lang="es">Texto de ayuda bajo el campo.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">icon</code></th><td><span lang="es">Icono a la izquierda.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">inputmode</code></th><td><span lang="es">Teclado virtual. Si se omite, se deduce del <code>type</code>: email → email, tel → tel, url → url, number → decimal, search → search.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">label</code></th><td><span lang="es">Etiqueta visible.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">max</code></th><td><span lang="es">Valor máximo (number, month, date).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">maxlength</code></th><td><span lang="es">Longitud máxima (el navegador no deja escribir más). Por defecto 524 288, el límite nativo.</span></td><td><code translate="no">number</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">min</code></th><td><span lang="es">Valor mínimo (number, month, date).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">minlength</code></th><td><span lang="es">Longitud mínima (validación nativa del formulario).</span></td><td><code translate="no">number</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">name</code></th><td><span lang="es">name del input (formularios).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">pattern</code></th><td><span lang="es">Patrón de validación nativo (expresión regular, sin <code>/</code>).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">patternMessage</code><br><code class="sami-docs-attr" translate="no">pattern-message</code></th><td><span lang="es">Mensaje si el valor no cumple <code>pattern</code>. Por defecto: «El formato no es válido».</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">placeholder</code></th><td><span lang="es">Placeholder (con contraste ≥ 4.5:1).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">prefixText</code><br><code class="sami-docs-attr" translate="no">prefix-text</code></th><td><span lang="es">Texto fijo antes del valor, dentro del campo (<code>https://</code>, <code>$</code>). No forma parte del valor.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">readonly</code></th><td><span lang="es">Solo lectura (p. ej. un enlace para copiar).</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">required</code></th><td><span lang="es">Obligatorio.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">requiredMessage</code><br><code class="sami-docs-attr" translate="no">required-message</code></th><td><span lang="es">Mensaje si el campo es obligatorio y está vacío. Por defecto: «Completa este campo».</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">size</code></th><td><span lang="es">Tamaño del control.</span></td><td><code translate="no">"md" | "sm"</code></td><td><code translate="no">'md'</code></td></tr>
+            <tr><th scope="row"><code translate="no">suffixText</code><br><code class="sami-docs-attr" translate="no">suffix-text</code></th><td><span lang="es">Texto fijo después del valor, dentro del campo (<code>kg</code>, <code>.com</code>, <code>USD</code>). No forma parte del valor.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">type</code></th><td><span lang="es">Tipo nativo (text, email, search, month, number, password, url…).</span></td><td><code translate="no">string</code></td><td><code translate="no">'text'</code></td></tr>
+            <tr><th scope="row"><code translate="no">validation</code></th><td><span lang="es">Cómo se valida. <code>proactive</code> (por defecto): tras el primer intento se valida mientras se escribe y el error desaparece en cuanto el valor es correcto. <code>reactive</code>: solo al pedirlo (<code>checkValidity()</code> o el envío de <code>sami-form</code>); el error se queda hasta entonces. Si se omite, se hereda del <code>sami-form</code> (o del contenedor con <code>validation</code>) más cercano.</span></td><td><code translate="no">"proactive" | "reactive"</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">value</code> <sami-badge size="sm">Cambia sola</sami-badge></th><td><span lang="es">Valor.</span></td><td><code translate="no">string</code></td><td><code translate="no">''</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-events">Eventos</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Evento</th><th scope="col">Descripción</th><th scope="col">Detalle</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">samiChange</code></th><td><span lang="es">Se emite al confirmar el cambio (blur / Enter).</span></td><td><code translate="no">CustomEvent&lt;string&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">samiInput</code></th><td><span lang="es">Se emite en cada pulsación.</span></td><td><code translate="no">CustomEvent&lt;string&gt;</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-methods">Métodos</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Método</th><th scope="col">Descripción</th><th scope="col">Firma</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">checkValidity</code></th><td><span lang="es">Valida ahora y muestra el error si lo hay. Devuelve si es válido.</span></td><td><code translate="no">checkValidity() =&gt; Promise&lt;boolean&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">resetValidation</code></th><td><span lang="es">Quita el error calculado y vuelve al estado inicial (p. ej. al vaciar el formulario).</span></td><td><code translate="no">resetValidation() =&gt; Promise&lt;void&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">selectAll</code></th><td><span lang="es">Selecciona todo el texto (útil para enlaces).</span></td><td><code translate="no">selectAll() =&gt; Promise&lt;void&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">setFocus</code></th><td><span lang="es">Enfoca el campo.</span></td><td><code translate="no">setFocus() =&gt; Promise&lt;void&gt;</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-types">Tipos de datos</h3>
+        <p>Forma de las listas y objetos que acepta. Asígnalos por JavaScript o, si el tipo admite texto, como JSON en el atributo.</p>
+        <h4 class="sami-docs-h4" id="sami-docs-t-ValidationMode"><code translate="no">ValidationMode</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export type ValidationMode = 'proactive' | 'reactive';
+          </script>
+        </sami-code-snippet>
+      <h3 class="sami-docs-h3" id="sami-docs-c-slots">Slots</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Slot</th><th scope="col">Descripción</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">end</code></th><td><span lang="es">Contenido al final del campo (p. ej. un botón "Copiar").</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <p class="sami-docs-note">Colores, radios, espacios y tipografía salen de los tokens <code translate="no">--sami-*</code>: <a href="components-personalizar.html#sami-docs-tokens">estilos desde un solo lugar</a>.</p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-related">
+      <h2 id="sami-docs-c-related">Relacionados</h2>
+      <h3 class="sami-docs-h3">Lo usan</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-data-table.html"><span>Tabla de datos</span><code translate="no">sami-data-table</code></a></li><li><a class="sami-docs-chip" href="componente-event-form.html"><span>Formulario de evento</span><code translate="no">sami-event-form</code></a></li><li><a class="sami-docs-chip" href="componente-theme-editor.html"><span>Editor de tema</span><code translate="no">sami-theme-editor</code></a></li><li><a class="sami-docs-chip" href="componente-whiteboard.html"><span>Pizarra</span><code translate="no">sami-whiteboard</code></a></li></ul>
+      <h3 class="sami-docs-h3">En Formularios y campos</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-textarea.html"><span>Área de texto</span><code translate="no">sami-textarea</code></a></li><li><a class="sami-docs-chip" href="componente-chips-input.html"><span>Campo de chips</span><code translate="no">sami-chips-input</code></a></li><li><a class="sami-docs-chip" href="componente-password-field.html"><span>Campo de contraseña</span><code translate="no">sami-password-field</code></a></li><li><a class="sami-docs-chip" href="componente-number-field.html"><span>Campo numérico</span><code translate="no">sami-number-field</code></a></li><li><a class="sami-docs-chip" href="componente-checkbox.html"><span>Casilla de verificación</span><code translate="no">sami-checkbox</code></a></li><li><a class="sami-docs-chip" href="componente-otp-input.html"><span>Código de verificación</span><code translate="no">sami-otp-input</code></a></li><li><a class="sami-docs-chip" href="componente-combobox.html"><span>Combobox</span><code translate="no">sami-combobox</code></a></li><li><a class="sami-docs-chip" href="componente-segmented.html"><span>Control segmentado</span><code translate="no">sami-segmented</code></a></li><li><a class="sami-docs-chip" href="componente-range.html"><span>Deslizador</span><code translate="no">sami-range</code></a></li><li><a class="sami-docs-chip" href="componente-rich-text.html"><span>Editor de texto enriquecido</span><code translate="no">sami-rich-text</code></a></li><li><a class="sami-docs-chip" href="componente-form.html"><span>Formulario</span><code translate="no">sami-form</code></a></li><li><a class="sami-docs-chip" href="componente-wizard.html"><span>Formulario por pasos</span><code translate="no">sami-wizard</code></a></li><li><a class="sami-docs-chip" href="componente-chip-group.html"><span>Grupo de chips</span><code translate="no">sami-chip-group</code></a></li><li><a class="sami-docs-chip" href="componente-radio-group.html"><span>Grupo de radios</span><code translate="no">sami-radio-group</code></a></li><li><a class="sami-docs-chip" href="componente-switch.html"><span>Interruptor</span><code translate="no">sami-switch</code></a></li><li><a class="sami-docs-chip" href="componente-transfer.html"><span>Lista de transferencia</span><code translate="no">sami-transfer</code></a></li><li><a class="sami-docs-chip" href="componente-select.html"><span>Select</span><code translate="no">sami-select</code></a></li><li><a class="sami-docs-chip" href="componente-quantity-stepper.html"><span>Selector de cantidad</span><code translate="no">sami-quantity-stepper</code></a></li><li><a class="sami-docs-chip" href="componente-color-picker.html"><span>Selector de color</span><code translate="no">sami-color-picker</code></a></li><li><a class="sami-docs-chip" href="componente-file-upload.html"><span>Subida de archivos</span><code translate="no">sami-file-upload</code></a></li><li><a class="sami-docs-chip" href="componente-rating.html"><span>Valoración</span><code translate="no">sami-rating</code></a></li></ul>
+    </section>
+    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
+      <a class="sami-docs-pager__link is-prev" href="componente-password-field.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Campo de contraseña</span></a>
+      <a class="sami-docs-pager__link is-next" href="componente-number-field.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Campo numérico</span></a>
+    </nav>
+  </article>
+  <aside class="sami-docs-toc" aria-label="En esta página">
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-v-size","label":"Tamaños","level":3},{"id":"sami-docs-c-states","label":"Estados","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+  </aside>
+  </div>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

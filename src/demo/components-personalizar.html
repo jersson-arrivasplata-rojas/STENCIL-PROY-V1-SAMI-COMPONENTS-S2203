@@ -128,7 +128,8 @@
 </head>
 
 
-<body class="sami-body" data-page-title="Personalizar y extender">
+<body class="sami-body" data-docs-section="docs" data-page-title="Personalizar y extender">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
   <sami-app-shell storage-key="sami-docs-shell">
     <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
     <sami-app-sidebar
@@ -144,7 +145,7 @@
       footer-description="Creador de SAMI"
       footer-avatar="Jersson G. Arrivasplata Rojas"
       footer-avatar-src="img/jersson-arrivasplata.jpg"
-      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
       width="md"
       resizable
       storage-key="sami-docs-sidebar"
@@ -152,10 +153,10 @@
       <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
     </sami-app-sidebar>
 
-    <sami-topbar slot="topbar">
-      <p class="sami-docs-crumb">Documentación</p>
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="docs" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
-        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
         <sami-theme-toggle></sami-theme-toggle>
       </div>
@@ -346,27 +347,26 @@
     </section>
 
     <section class="sami-docs-section" id="sami-docs-mfe" aria-labelledby="sami-docs-mfe-h">
-      <h2 id="sami-docs-mfe-h">Microfrontends y eventos</h2>
-      <p>Los componentes SAMI son elementos estándar del navegador, así que varias apps (Angular, React, Vue o sin framework) pueden convivir en la misma página. Para que se comuniquen, SAMI trae <code>createBus</code>: un canal de eventos con nombre de tema.</p>
-      <div class="sami-docs-cols">
-        <div class="sami-panel">
-          <h3 class="sami-docs-h3">En la misma página</h3>
-          <p>Eventos <code>sami:bus</code> en <code>window</code>. Con <code>replay</code>, la app que llega tarde recibe el último valor de cada tema (usuario, carrito, idioma).</p>
-        </div>
-        <div class="sami-panel">
-          <h3 class="sami-docs-h3">Entre pestañas e iframes</h3>
-          <p><code>crossTab: true</code> usa BroadcastChannel. <code>connectFrame(iframe.contentWindow, origen)</code> usa postMessage y comprueba el origen (nunca acepta <code>'*'</code>).</p>
-        </div>
-        <div class="sami-panel">
-          <h3 class="sami-docs-h3">Reglas para convivir</h3>
-          <ul class="sami-docs-list">
-            <li>Carga SAMI una sola vez (el shell); las apps no lo vuelven a registrar.</li>
-            <li>Idioma y tema son globales: <code>&lt;html lang&gt;</code> y <code>data-theme</code>.</li>
-            <li>Los eventos de los componentes suben (<code>bubbles</code>): escúchalos en el contenedor de cada app.</li>
-            <li>Usa temas con prefijo: <code>ventas:pedido-creado</code>.</li>
-          </ul>
-        </div>
+      <h2 id="sami-docs-mfe-h">Microfrontends, eventos y estado compartido</h2>
+      <p>Los componentes SAMI son elementos estándar del navegador, así que varias apps (Angular, React, Vue o sin framework) pueden convivir en la misma página, en iframes o en pestañas. SAMI resuelve lo que suele romperse al juntarlas: comunicarse, compartir datos, mantener el mismo idioma y tema, y que cada equipo tenga su marca sin pisar a los demás.</p>
+      <div class="sami-tbl-wrap">
+        <table class="sami-tbl sami-tbl--striped">
+          <caption class="sami-visually-hidden">Qué trae SAMI para microfrontends</caption>
+          <thead><tr><th scope="col">Necesitas</th><th scope="col">Usa</th></tr></thead>
+          <tbody>
+            <tr><td>Avisar a las demás apps que algo pasó</td><td><code>bus.emit(tema, datos)</code> · <code>bus.on(tema, fn)</code></td></tr>
+            <tr><td>Que la app que carga tarde sepa el estado actual</td><td><code>{ replay: true }</code> · <code>bus.last(tema)</code></td></tr>
+            <tr><td>Pedir un dato a otra app y esperar la respuesta</td><td><code>await bus.request(tema, datos)</code> · <code>bus.reply(tema, fn)</code></td></tr>
+            <tr><td>Nombres de temas por equipo, sin choques</td><td><code>bus.scope('pagos')</code></td></tr>
+            <tr><td>Otras pestañas e iframes</td><td><code>crossTab: true</code> · <code>bus.connectFrame(win, origen)</code></td></tr>
+            <tr><td>El mismo idioma y tema en todas las apps</td><td><code>syncDocument(bus)</code></td></tr>
+            <tr><td>Una marca o un tema distinto por app</td><td><code>applyBrand(color, { selector })</code> · <code>data-theme</code></td></tr>
+            <tr><td>Reemitir un evento de un componente como tema</td><td><code>bus.forward(elemento, 'samiChange', tema)</code></td></tr>
+          </tbody>
+        </table>
       </div>
+      <h3>Eventos entre apps</h3>
+      <p>createBus(nombre) crea o se une a un canal: todas las apps que usen el mismo nombre se oyen, aunque cada una tenga su propio bundle o versión. En la misma página viaja como evento sami:bus en window; con crossTab usa BroadcastChannel y con connectFrame, postMessage comprobando el origen (nunca acepta «*»).</p>
       <sami-code-snippet heading="Bus de eventos">
         <script type="text/plain" data-language="js" data-label="App de catálogo">
           import { createBus } from '@jersson-arrivasplata-rojas/sami';
@@ -389,9 +389,130 @@
           const bus = createBus('norte', { source: 'shell' });
           const frame = document.querySelector('iframe#pagos');
           bus.connectFrame(frame.contentWindow, 'https://pagos.norte.example');
-          bus.forward(document, 'samiChange', 'ui:cambio'); // reemite un evento DOM como tema
+
+          // Dentro del iframe, lo mismo hacia la ventana padre:
+          // bus.connectFrame(window.parent, 'https://app.norte.example');
         </script>
       </sami-code-snippet>
+      <h3>Pedir datos a otra app</h3>
+      <p>Cuando una app necesita algo que sabe otra (el usuario, el saldo, un permiso), request() emite la petición y devuelve una promesa con la primera respuesta. Si nadie contesta a tiempo o quien contesta lanza un error, la promesa se rechaza: así la interfaz puede mostrar un aviso en vez de quedarse esperando.</p>
+      <sami-code-snippet heading="Petición y respuesta">
+        <script type="text/plain" data-language="js" data-label="Shell (contesta)">
+          const bus = createBus('norte', { source: 'shell' });
+
+          bus.reply('sesion:usuario', () => ({ id: 'U-0042', nombre: 'Lucía Paredes', rol: 'finanzas' }));
+          bus.reply('pagos:puede-aprobar', async ({ monto }) => {
+            const limite = await api.limiteDeAprobacion();
+            return monto <= limite;
+          });
+        </script>
+        <script type="text/plain" data-language="js" data-label="App de pagos (pregunta)">
+          const bus = createBus('norte', { source: 'pagos' });
+
+          try {
+            const usuario = await bus.request('sesion:usuario');
+            const ok = await bus.request('pagos:puede-aprobar', { monto: 1800 }, { timeout: 3000 });
+            aprobar.disabled = !ok;
+          } catch (e) {
+            toast.warning('Sin respuesta del portal', { description: e.message }); // import { toast } from SAMI
+          }
+        </script>
+      </sami-code-snippet>
+      <h3>Estado compartido y temas por equipo</h3>
+      <p>El bus recuerda el último valor de cada tema, así que sirve como un estado pequeño y compartido: quien escribe emite, quien llega tarde lo recibe con replay. Con scope(), cada equipo publica bajo su prefijo («pagos/…», «ventas/…») y su comodín * solo oye lo suyo.</p>
+      <sami-code-snippet heading="Estado y ámbitos">
+        <script type="text/plain" data-language="js" data-label="Estado compartido">
+          const bus = createBus('norte', { source: 'cabecera', crossTab: true });
+
+          // Pinta el contador del carrito ahora (si ya hay valor) y en cada cambio
+          bus.on('carrito:estado', ({ items }) => (badge.textContent = items), { replay: true });
+
+          // Lectura puntual, sin suscribirse
+          const ultimo = bus.last('carrito:estado'); // { items: 3, total: 120 } o undefined
+        </script>
+        <script type="text/plain" data-language="js" data-label="Ámbitos por equipo">
+          const bus = createBus('norte', { source: 'pagos' });
+          const pagos = bus.scope('pagos');
+
+          pagos.emit('cobrado', { factura: 'F001-000123', monto: 1800 }); // tema «pagos/cobrado»
+          pagos.on('*', (datos, meta) => log(meta.topic, datos));          // solo «pagos/…»
+          pagos.reply('saldo', () => cuenta.saldo);                         // «pagos/saldo»
+
+          // Otra app: await bus.request('pagos/saldo')
+        </script>
+      </sami-code-snippet>
+      <h3>Idioma, tema y marca</h3>
+      <div class="sami-docs-cols">
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Mismo idioma y tema en todas</h3>
+          <p>syncDocument(bus) une &lt;html lang&gt; y data-theme entre apps, iframes y pestañas. El shell usa { announce: true } y contesta a quien llega; las demás lo piden al arrancar y siguen los cambios. sami-theme-toggle se actualiza solo.</p>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Una marca por app</h3>
+          <p>applyBrand(color, { selector, id }) limita los tokens de marca al contenedor de esa app: el portal en azul y la app de pagos en verde, en la misma página. Con un id distinto por app, cada una cambia o quita la suya.</p>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Un tema por zona</h3>
+          <p>data-theme="dark" funciona en cualquier contenedor, no solo en &lt;html&gt;: una app embebida puede ir en oscuro dentro de un portal claro, o al revés.</p>
+        </div>
+      </div>
+      <sami-code-snippet heading="Idioma, tema y marca">
+        <script type="text/plain" data-language="js" data-label="Shell">
+          import { createBus, syncDocument, setLocale } from '@jersson-arrivasplata-rojas/sami';
+
+          const bus = createBus('norte', { source: 'shell', crossTab: true });
+          syncDocument(bus, { announce: true });   // contesta a las apps e iframes que llegan
+
+          idioma.addEventListener('samiChange', e => setLocale(e.detail.value)); // todas cambian
+        </script>
+        <script type="text/plain" data-language="js" data-label="App en un iframe">
+          import { createBus, syncDocument, applyBrand } from '@jersson-arrivasplata-rojas/sami';
+
+          const bus = createBus('norte', { source: 'pagos' });
+          bus.connectFrame(window.parent, 'https://app.norte.example');
+          syncDocument(bus, { onChange: (tipo, valor) => console.log(tipo, valor) });
+
+          applyBrand('#0b7a5a', { selector: '#app-pagos', id: 'marca-pagos' });
+        </script>
+        <script type="text/plain" data-language="html" data-label="Tema por zona">
+          <main id="portal">
+            …
+            <section id="app-pagos" data-theme="dark">
+              <sami-card heading="Pagos pendientes">…</sami-card>
+            </section>
+          </main>
+        </script>
+      </sami-code-snippet>
+      <h3>Navegación con el router de cada app</h3>
+      <p>Los menús de SAMI usan enlaces normales, así que funcionan sin configurar nada. Si tu app tiene router (React Router, Angular Router, Vue Router o el del shell), escucha samiNavigate y cancela la navegación del navegador: sami-breadcrumbs y sami-bottom-nav lo permiten con preventDefault(); en sami-nav, cancela el clic original.</p>
+      <sami-code-snippet heading="Router">
+        <script type="text/plain" data-language="js" data-label="Con tu router">
+          // sami-breadcrumbs y sami-bottom-nav: el evento se puede cancelar
+          migas.addEventListener('samiNavigate', e => {
+            e.preventDefault();
+            router.push(e.detail.item.href);
+          });
+
+          // sami-nav: cancela el clic original
+          menu.addEventListener('samiNavigate', e => {
+            e.detail.originalEvent.preventDefault();
+            router.push(e.detail.item.href);
+          });
+
+          // El shell avisa a las apps cuando cambia la ruta
+          router.afterEach(to => bus.emit('ruta:cambio', { path: to.fullPath }));
+        </script>
+      </sami-code-snippet>
+      <h3>Reglas para convivir</h3>
+      <ul class="sami-docs-list">
+        <li>Carga SAMI una sola vez, en el shell. Las apps lo declaran como dependencia compartida (singleton en Module Federation, import map o un script común en single-spa) y no vuelven a registrar los componentes.</li>
+        <li>Si dos apps necesitan versiones distintas, ponlas en iframes: los elementos personalizados son únicos por documento.</li>
+        <li>Idioma y tema son del documento: cámbialos desde el shell (setLocale, sami-theme-toggle) y deja que syncDocument los lleve al resto.</li>
+        <li>Los eventos de los componentes suben (bubbles): escúchalos en el contenedor de cada app, no en document, para no oír los de las otras.</li>
+        <li>Temas con prefijo y en pasado para hechos (ventas:pedido-creado), en presente para pedidos (sesion:usuario). Datos que se puedan clonar: nada de funciones ni nodos.</li>
+        <li>Las clases de SAMI empiezan por sami- y las de solo CSS viven en la capa sami-kit: el CSS de cada app no choca con el de las demás si también usa su prefijo.</li>
+        <li>Al desmontar una app, llama a off() y a bus.destroy(): quita sus escuchas, su canal entre pestañas y sus iframes.</li>
+      </ul>
     </section>
 
     <section class="sami-docs-section" id="sami-docs-sites" aria-labelledby="sami-docs-sites-h">
@@ -428,36 +549,13 @@
       <a class="sami-docs-pager__link is-prev" href="components-marca.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Marca y diseño</span></a>
       <a class="sami-docs-pager__link is-next" href="components-proyecto.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Proyecto</span></a>
       <details class="sami-docs-pager__all">
-        <summary>Todas las páginas</summary>
+        <summary>Todas las páginas de la guía</summary>
         <ol>
         <li><a href="components.html">Guía</a></li>
+        <li><a href="components-css.html">Usar solo el CSS</a></li>
         <li><a href="components-marca.html">Marca y diseño</a></li>
         <li><strong aria-current="page">Personalizar y extender</strong></li>
         <li><a href="components-proyecto.html">Proyecto</a></li>
-        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
-        <li><a href="components-botones.html">Botones</a></li>
-        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
-        <li><a href="components-formularios.html">Formularios y campos</a></li>
-        <li><a href="components-fechas.html">Fechas y horas</a></li>
-        <li><a href="components-widgets.html">Widgets</a></li>
-        <li><a href="components-navegacion.html">Navegación</a></li>
-        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
-        <li><a href="components-alertas.html">Alertas y avisos</a></li>
-        <li><a href="components-capas.html">Modales y capas</a></li>
-        <li><a href="components-tablas.html">Tablas</a></li>
-        <li><a href="components-listas.html">Listas y árboles</a></li>
-        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
-        <li><a href="components-tarjetas.html">Tarjetas</a></li>
-        <li><a href="components-medios.html">Medios e imágenes</a></li>
-        <li><a href="components-mapas.html">Mapas</a></li>
-        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
-        <li><a href="components-documentos.html">Documentos y exportación</a></li>
-        <li><a href="components-colaboracion.html">Colaboración</a></li>
-        <li><a href="components-herramientas.html">Herramientas</a></li>
-        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
-        <li><a href="components-referencia.html">Sitios de referencia</a></li>
-        <li><a href="components-turismo.html">Viajes y turismo</a></li>
-        <li><a href="components-movil.html">Móvil e híbridas</a></li>
         </ol>
       </details>
     </nav>
@@ -466,6 +564,7 @@
   </sami-app-shell>
 
   <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
 
   <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
   <script src="gallery-demo.js"></script>

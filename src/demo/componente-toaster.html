@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Avisos (toast) · SAMI</title>
+  <meta name="description" content="Contenedor de avisos temporales. Úsalo con la API toast / window.samiToast." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
+  <link rel="author" href="https://jerssonarrivasplata.com" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="componente-toaster.html" />
+  <link rel="alternate" hreflang="es" href="componente-toaster.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="componente-toaster.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="componente-toaster.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="componente-toaster.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Avisos (toast) · SAMI" />
+  <meta property="og:description" content="Contenedor de avisos temporales. Úsalo con la API toast / window.samiToast." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Avisos (toast) · SAMI" />
+  <meta name="twitter:description" content="Contenedor de avisos temporales. Úsalo con la API toast / window.samiToast." />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Avisos (toast)",
+      "description": "Contenedor de avisos temporales. Úsalo con la API toast / window.samiToast.",
+      "inLanguage": "es",
+      "url": "componente-toaster.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Componentes",
+          "item": "componentes.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Avisos (toast)",
+          "item": "componente-toaster.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Avisos (toast)" data-docs-section="componentes">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+  <div class="sami-docs-layout">
+  <article class="sami-docs-article" id="sami-docs-article">
+    <header class="sami-docs-page-head sami-docs-comp-head">
+      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Alertas y avisos","href":"components-alertas.html"},{"label":"Avisos (toast)"}]'></sami-breadcrumbs>
+      <p class="sami-docs-eyebrow"><sami-icon name="bell" size="14"></sami-icon> Alertas y avisos</p>
+      <h1 class="sami-docs-page-title">Avisos (toast)</h1>
+      <p class="sami-docs-page-lead" lang="es">Contenedor de avisos temporales. Úsalo con la API <code>toast</code> / <code>window.samiToast</code>.</p>
+      <div class="sami-docs-comp-more" lang="es">
+        <ul class="sami-docs-list"><li>Avisos breves para resultados de acciones; los errores de campo van junto al campo.</li><li>Pausa al pasar el puntero o enfocar; Esc no los cierra (no roban foco).</li><li>Región aria-live: polite (danger, critical, failed y forbidden usan assertive).</li><li><code>tone</code> acepta cualquier estado de utils/status; los que están en curso (processing, loading) no se cierran solos hasta que se actualizan.</li></ul>
+      </div>
+      <div class="sami-docs-comp-meta">
+        <code class="sami-docs-tag" translate="no">&lt;sami-toaster&gt;</code>
+        <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-toaster&gt;&lt;/sami-toaster&gt;" label="Copiar la etiqueta"></sami-copy-button>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-alertas.html" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/toaster/toaster.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/toaster/readme.md" target="_blank" label="Readme"></sami-button></span>
+      </div>
+    </header>
+    <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
+      <h2 id="sami-docs-c-mobile">En el teléfono</h2>
+      <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
+      <p class="sami-docs-note"><span>Funciona en apps híbridas (Capacitor, Cordova o PWA): es un Web Component dentro de la vista web.</span> <span>Pulsa «Vista móvil» en cualquier ejemplo para verlo a 390 px.</span> <a href="components-movil.html#sami-gallery-support">Qué pasa con cada componente en el teléfono</a></p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-examples">
+      <h2 id="sami-docs-c-examples">Ejemplos</h2>
+      <div class="sami-docs-examples">
+      <p class="sami-docs-note">Esta página ya tiene uno: los avisos de la galería (copiar, guardar…) salen en él.</p>
+      <sami-code-snippet heading="Ejemplo">
+        <script type="text/plain" data-language="html">
+<sami-toaster></sami-toaster>
+<script type="module">
+  // window.samiToast lo publica sami-toaster
+  samiToast.success('Factura guardada', { description: 'Norte Labs S.A.C.' });
+<\/script>
+        </script>
+      </sami-code-snippet>
+      </div>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-try">
+      <h2 id="sami-docs-c-try">Probar sus métodos</h2>
+      <p>Cada botón llama al método sobre el primer <code translate="no">&lt;sami-toaster&gt;</code> de los ejemplos de arriba; el resultado sale debajo. Todos devuelven una promesa: usa <code translate="no">await</code>.</p>
+      <div class="sami-docs-methods" data-sami-methods="sami-toaster">
+        <div class="sami-gallery-row"><sami-button size="sm" variant="secondary" data-sami-method="present" data-sami-args="[{&quot;title&quot;:&quot;Guardado&quot;,&quot;description&quot;:&quot;Aviso de prueba desde present()&quot;,&quot;tone&quot;:&quot;success&quot;}]" label="present({…})" translate="no"></sami-button></div>
+        <pre class="sami-docs-methods__out" aria-live="polite" translate="no"></pre>
+      </div>
+      <sami-code-snippet heading="Métodos">
+        <script type="text/plain" data-language="js" data-label="JavaScript">
+const el = document.querySelector('sami-toaster');
+
+// Cierra un aviso por id
+await el.dismiss(id);
+
+// Muestra un aviso
+const r = await el.present({"title":"Guardado","description":"Aviso de prueba desde present()","tone":"success"}); // → number
+
+// Cambia un aviso abierto y reinicia su cuenta atrás (p
+await el.update(id, opts);
+        </script>
+      </sami-code-snippet>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-usage">
+      <h2 id="sami-docs-c-usage">Uso</h2>
+      <p>Con SAMI cargado en la página, la etiqueta funciona en HTML y en cualquier framework. Si tu proyecto usa un empaquetador, importa solo este componente.</p>
+      <sami-code-snippet heading="Instalar y usar">
+        <script type="text/plain" data-language="html" data-label="HTML">
+<link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
+<script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
+
+<sami-toaster></sami-toaster>
+        </script>
+        <script type="text/plain" data-language="js" data-label="JavaScript">
+const el = document.querySelector('sami-toaster');
+
+// Métodos (devuelven una promesa)
+await el.dismiss(id); // Cierra un aviso por id
+await el.present(opts); // Muestra un aviso
+        </script>
+        <script type="text/plain" data-language="bash" data-label="npm">
+npm install @jersson-arrivasplata-rojas/sami
+        </script>
+        <script type="text/plain" data-language="js" data-label="Solo este componente">
+import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+import { defineCustomElement } from '@jersson-arrivasplata-rojas/sami/dist/components/sami-toaster';
+
+defineCustomElement(); // registra <sami-toaster> y los componentes que usa
+        </script>
+        <script type="text/plain" data-language="tsx" data-label="React">
+// React 19: la etiqueta tal cual.
+// React 16–18: envoltorios <SamiToaster> (ver la guía por framework).
+// Tipos: HTMLSamiToasterElement en @jersson-arrivasplata-rojas/sami
+export function Ejemplo() {
+  return (
+    <sami-toaster />
+  );
+}
+        </script>
+        <script type="text/plain" data-language="vue" data-label="Vue">
+<!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
+<template>
+  <sami-toaster></sami-toaster>
+</template>
+        </script>
+        <script type="text/plain" data-language="angular" data-label="Angular">
+<!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
+<sami-toaster></sami-toaster>
+        </script>
+      </sami-code-snippet>
+      <p class="sami-docs-note">Svelte, Solid y los demás, y los detalles de cada framework: <a href="components.html#sami-docs-install">guía de instalación</a> · <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía por framework</a>.</p>
+
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-api">
+      <h2 id="sami-docs-c-api">API</h2>
+      
+      <h3 class="sami-docs-h3" id="sami-docs-c-props">Propiedades</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Propiedad / atributo</th><th scope="col">Descripción</th><th scope="col">Tipo</th><th scope="col">Por defecto</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">max</code></th><td><span lang="es">Máximo de avisos visibles a la vez.</span></td><td><code translate="no">number</code></td><td><code translate="no">3</code></td></tr>
+            <tr><th scope="row"><code translate="no">position</code></th><td><span lang="es">Posición en pantalla.</span></td><td><code translate="no">"bottom-center" | "bottom-right" | "top-right"</code></td><td><code translate="no">'bottom-right'</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-methods">Métodos</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Método</th><th scope="col">Descripción</th><th scope="col">Firma</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">dismiss</code></th><td><span lang="es">Cierra un aviso por id.</span></td><td><code translate="no">dismiss(id: number) =&gt; Promise&lt;void&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">present</code></th><td><span lang="es">Muestra un aviso. Devuelve su id.</span></td><td><code translate="no">present(opts: <a href="#sami-docs-t-ToastOptions">ToastOptions</a>) =&gt; Promise&lt;number&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">update</code></th><td><span lang="es">Cambia un aviso abierto y reinicia su cuenta atrás (p. ej. de «Importando…» a «Importado»).</span></td><td><code translate="no">update(id: number, opts: Partial&lt;<a href="#sami-docs-t-ToastOptions">ToastOptions</a>&gt;) =&gt; Promise&lt;void&gt;</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-types">Tipos de datos</h3>
+        <p>Forma de las listas y objetos que acepta. Asígnalos por JavaScript o, si el tipo admite texto, como JSON en el atributo.</p>
+        <h4 class="sami-docs-h4" id="sami-docs-t-ToastOptions"><code translate="no">ToastOptions</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export interface ToastOptions {
+  title: string;
+  description?: string;
+  tone?: ToastTone;
+  /** ms; 0 = no se cierra solo. Por defecto 4000 (6000 en errores; 0 en estados en curso). */
+  duration?: number;
+  action?: { label: string; onClick: () => void };
+}
+          </script>
+        </sami-code-snippet>
+      <p class="sami-docs-note">Colores, radios, espacios y tipografía salen de los tokens <code translate="no">--sami-*</code>: <a href="components-personalizar.html#sami-docs-tokens">estilos desde un solo lugar</a>.</p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-related">
+      <h2 id="sami-docs-c-related">Relacionados</h2>
+      <h3 class="sami-docs-h3">Usa</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-button.html"><span>Botón</span><code translate="no">sami-button</code></a></li></ul>
+      <h3 class="sami-docs-h3">Lo usan</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-share.html"><span>Compartir</span><code translate="no">sami-share</code></a></li></ul>
+      <h3 class="sami-docs-h3">En Alertas y avisos</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-alert.html"><span>Alerta</span><code translate="no">sami-alert</code></a></li><li><a class="sami-docs-chip" href="componente-cookie-consent.html"><span>Aviso de cookies</span><code translate="no">sami-cookie-consent</code></a></li><li><a class="sami-docs-chip" href="componente-banner.html"><span>Banner</span><code translate="no">sami-banner</code></a></li><li><a class="sami-docs-chip" href="componente-page-loader.html"><span>Carga de la página</span><code translate="no">sami-page-loader</code></a></li><li><a class="sami-docs-chip" href="componente-alert-dialog.html"><span>Diálogo de alerta</span><code translate="no">sami-alert-dialog</code></a></li><li><a class="sami-docs-chip" href="componente-empty-state.html"><span>Estado vacío</span><code translate="no">sami-empty-state</code></a></li><li><a class="sami-docs-chip" href="componente-tour.html"><span>Recorrido guiado</span><code translate="no">sami-tour</code></a></li></ul>
+    </section>
+    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
+      <a class="sami-docs-pager__link is-prev" href="componente-cookie-consent.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Aviso de cookies</span></a>
+      <a class="sami-docs-pager__link is-next" href="componente-banner.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Banner</span></a>
+    </nav>
+  </article>
+  <aside class="sami-docs-toc" aria-label="En esta página">
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+  </aside>
+  </div>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

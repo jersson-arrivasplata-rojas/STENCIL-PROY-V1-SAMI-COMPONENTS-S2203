@@ -1,4 +1,4 @@
-import { formatDelta, formatValue, initials, moneyFormat, parseJson, plural, relativeTime } from './format';
+import { formatDelta, formatValue, initials, moneyFormat, numberFormat, parseJson, plural, relativeTime } from './format';
 
 const strip = (s: string) => s.replace(/[\u00a0\u202f]/g, ' ');
 
@@ -75,5 +75,21 @@ describe('moneyFormat', () => {
   });
   it('con un locale regional explícito lo respeta', () => {
     expect(moneyFormat('USD', { maximumFractionDigits: 0 }, 'en-US').format(1200)).toBe('$1,200');
+  });
+});
+
+describe('numberFormat', () => {
+  it('reutiliza el mismo formateador para el mismo idioma y opciones', () => {
+    expect(numberFormat({ maximumFractionDigits: 1 }, 'es')).toBe(numberFormat({ maximumFractionDigits: 1 }, 'es'));
+    expect(numberFormat({ maximumFractionDigits: 1 }, 'es')).not.toBe(numberFormat({ maximumFractionDigits: 2 }, 'es'));
+    expect(numberFormat({}, 'es')).not.toBe(numberFormat({}, 'en'));
+  });
+  it('da formato con el idioma pedido', () => {
+    expect(numberFormat({}, 'en').format(1284)).toBe('1,284');
+    expect(numberFormat({ maximumFractionDigits: 1 }, 'en').format(4.25)).toBe('4.3');
+    expect(numberFormat({ style: 'percent' }, 'en').format(0.5)).toBe('50%');
+  });
+  it('sin idioma usa el de la interfaz', () => {
+    expect(numberFormat().resolvedOptions().locale).toBeTruthy();
   });
 });

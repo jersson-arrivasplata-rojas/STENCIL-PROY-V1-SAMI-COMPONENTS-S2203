@@ -1,40 +1,7 @@
+@use "../../../../global/kit/check";
+
 sami-checkbox {
   display: block;
-}
-
-.sami-check__input {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  border: 1.5px solid var(--sami-line-strong);
-  border-radius: var(--sami-radius-xs);
-  background: var(--sami-surface);
-  cursor: pointer;
-  transition:
-    background-color var(--sami-duration-1) var(--sami-ease-out),
-    border-color var(--sami-duration-1) var(--sami-ease-out);
-
-  &:hover {
-    border-color: var(--sami-muted);
-  }
-  &:checked,
-  &:indeterminate {
-    background: var(--sami-accent);
-    border-color: var(--sami-accent);
-  }
-  &:focus {
-    outline: none;
-  }
-  &:focus-visible {
-    outline: 2px solid var(--sami-focus);
-    outline-offset: 2px;
-  }
-  &:disabled {
-    cursor: not-allowed;
-  }
 }
 
 .sami-check__mark {

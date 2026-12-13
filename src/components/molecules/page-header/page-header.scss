@@ -26,6 +26,29 @@ sami-page-header {
   text-wrap: balance;
 }
 
+.sami-page-header__crumbs {
+  margin-bottom: var(--sami-space-3);
+  &:empty {
+    display: none;
+  }
+}
+
+.sami-page-header__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 var(--sami-space-2);
+  color: var(--sami-accent-text);
+  font-size: var(--sami-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+sami-page-header[size='md'] .sami-page-header__title {
+  font-size: var(--sami-text-2xl);
+}
+
 .sami-page-header__desc {
   margin: var(--sami-space-2) 0 0;
   max-width: 65ch;
@@ -39,6 +62,14 @@ sami-page-header {
 }
 .sami-page-header__extra {
   margin-top: var(--sami-space-3);
+  color: var(--sami-ink-2);
+  > p {
+    max-width: 72ch;
+    margin: 0 0 var(--sami-space-2);
+  }
+  > :last-child {
+    margin-bottom: 0;
+  }
 }
 
 .sami-page-header__actions {
@@ -51,7 +82,8 @@ sami-page-header {
 }
 
 @media (max-width: 639.98px) {
-  .sami-page-header__title {
+  .sami-page-header__title,
+  sami-page-header[size='md'] .sami-page-header__title {
     font-size: var(--sami-text-2xl);
   }
   .sami-page-header__actions {

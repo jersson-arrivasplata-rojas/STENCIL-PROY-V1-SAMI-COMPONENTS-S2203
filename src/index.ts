@@ -75,7 +75,9 @@ export type { BaseTone, SamiStatus, SeverityStatus, OperationStatus, Interaction
 export type { ThemeChangeDetail, ThemeExportScope, ThemeExportFormat } from './components/organims/theme-editor/theme-editor';
 /* Microfrontends: bus de eventos entre apps, pestañas e iframes */
 export { createBus } from './utils/bus';
-export type { SamiBus, BusHandler, BusMeta, BusOptions, OnOptions } from './utils/bus';
+export type { SamiBus, SamiBusApi, BusHandler, BusMeta, BusOptions, OnOptions, RequestOptions, ReplyHandler } from './utils/bus';
+export { syncDocument, LANG_TOPIC, THEME_TOPIC, DOCUMENT_TOPIC } from './utils/sync-document';
+export type { SyncDocumentOptions } from './utils/sync-document';
 /* Validación con pattern y patrones listos */
 export { matchesPattern, patternError, PATTERNS } from './utils/pattern';
 export { fieldError, invalidFields, validateFields, validationMode, shouldValidate } from './utils/validation';

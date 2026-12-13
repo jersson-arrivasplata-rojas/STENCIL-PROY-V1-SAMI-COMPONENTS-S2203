@@ -384,8 +384,8 @@ function musica() {
 }
 
 /* =============================================================== vídeo */
-const VIDEO = 'demo/media/curso-paneles.webm';
-const VTT = 'demo/media/curso-paneles.es.vtt';
+const VIDEO = 'media/curso-paneles.webm';
+const VTT = 'media/curso-paneles.es.vtt';
 const CHAPTERS = [
   { time: 0, label: 'Introducción' },
   { time: 8, label: 'Elige el gráfico' },
@@ -426,7 +426,7 @@ function video() {
       header('Curso: Paneles que se entienden', 'Lección 1 de 6 · Norte Labs Academia. Capítulos, subtítulos, velocidad, imagen en imagen y pantalla completa.', `<sami-button icon="share" id="vd-share" label="Compartir"></sami-button>`) +
       cols(
         [8, 4],
-        `<sami-media-player id="vd-player" kind="video" heading="Lección 1 · Paneles que se entienden" poster="demo/media/curso-paneles-poster.jpg" captions="${VTT}" chapters="${j(CHAPTERS)}" has-next></sami-media-player>
+        `<sami-media-player id="vd-player" kind="video" heading="Lección 1 · Paneles que se entienden" poster="media/curso-paneles-poster.jpg" captions="${VTT}" chapters="${j(CHAPTERS)}" has-next></sami-media-player>
         <sami-tabs id="vd-tabs" label="Sobre la lección" value="transcript" items="${j(VIDEO_TABS(0))}">
           <div data-tab="transcript" class="sami-panel">
             <div class="sami-hstack sami-flex-wrap sami-justify-between sami-items-center sami-gap-2 sami-mb-3"><p class="sami-small sami-text-muted sami-m-0">Pulsa una frase para ir a ese momento.</p><sami-export-button id="vd-export" formats="docx,pdf,md,csv" heading="Transcripción · Paneles que se entienden" filename="transcripcion-leccion-1" size="sm" label="Descargar"></sami-export-button></div>

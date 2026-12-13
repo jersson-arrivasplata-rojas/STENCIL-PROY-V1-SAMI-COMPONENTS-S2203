@@ -100,7 +100,7 @@
       // ?mode=ios|md: el estilo se fija antes de pintar (lo usa el marco de teléfono del dashboard)
       var mode = /[?&]mode=(ios|md)\b/.exec(location.search);
       if (mode) document.documentElement.setAttribute('data-mode', mode[1]);
-      if (/[?&]frame=1\b/.test(location.search)) document.documentElement.className += ' in-frame';
+      if (/[?&](frame=1|vista=movil)\b/.test(location.search)) document.documentElement.className += ' in-frame';
     })();
     (function () {
       // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
@@ -119,6 +119,7 @@
     })();
   </script>
   <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="site.css" />
   <script type="module" src="../build/sami.esm.js"></script>
   <style>
     /* Solo el layout de la app de ejemplo: el aspecto sale del design system de SAMI; el modo iOS/Android solo cambia áreas táctiles y el alto de la barra */
@@ -168,6 +169,7 @@
 </head>
 
 <body class="sami-body">
+  <sami-page-loader logo="img/sami-mark.svg" message="Abriendo SAMI Móvil…"></sami-page-loader>
   <div class="app">
     <sami-offline-banner class="app-offline" position="inline"></sami-offline-banner>
     <sami-nav-stack class="app-stack" id="app-stack">
@@ -273,6 +275,9 @@
 
   <script type="module">
     import { autoTranslate, tr } from './i18n.js';
+    import { setupPageView } from './view-toggle.js';
+    // «Escritorio | Móvil»: con Móvil, esta app dentro de un teléfono
+    setupPageView(document.querySelector('.app-tools'));
 
     var SENDERS = ['Norte Café', 'Norte Logística', 'Norte Seguros', 'Norte Market', 'Norte Viajes', 'Soporte Norte Labs', 'Norte Banca', 'Norte Salud'];
     var TEXTS = [
@@ -618,7 +623,7 @@
       <ul>
         <li><a href="components-movil.html">Componentes móviles e híbridos</a></li>
         <li><a href="components.html">Documentación y componentes</a></li>
-        <li><a href="../index.html#/movil">Demo SAMI Suite: vista móvil</a></li>
+        <li><a href="ejemplos.html#/movil">Demo SAMI Suite: vista móvil</a></li>
       </ul>
     </div>
   </noscript>

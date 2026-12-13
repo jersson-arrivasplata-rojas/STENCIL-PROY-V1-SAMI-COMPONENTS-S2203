@@ -395,7 +395,7 @@ function precios() {
       { id: 5, f: 'Soporte', s: 'Correo', g: 'Chat', b: 'Prioritario' },
     ])}"></sami-data-table>
     <h2 class="sami-heading-4 sami-mt-4">Preguntas frecuentes</h2>
-    <sami-accordion label="Preguntas frecuentes"><sami-accordion-item heading="¿Puedo cambiar de plan?"><p>Sí, cuando quieras. Se prorratea lo que ya pagaste.</p></sami-accordion-item><sami-accordion-item heading="¿Necesito tarjeta para probar?"><p>No. Los 14 días de prueba no piden tarjeta.</p></sami-accordion-item><sami-accordion-item heading="¿Hay descuento para ONG?"><p>Sí, un 50 % en cualquier plan.</p></sami-accordion-item></sami-accordion>`);
+    <sami-accordion><sami-accordion-item heading="¿Puedo cambiar de plan?"><p>Sí, cuando quieras. Se prorratea lo que ya pagaste.</p></sami-accordion-item><sami-accordion-item heading="¿Necesito tarjeta para probar?"><p>No. Los 14 días de prueba no piden tarjeta.</p></sami-accordion-item><sami-accordion-item heading="¿Hay descuento para ONG?"><p>Sí, un 50 % en cualquier plan.</p></sami-accordion-item></sami-accordion>`);
   return {
     html: framed('precios', 'Planes y precios', 'Página pública de precios: ciclo mensual o anual, tarjetas de planes, comparación y preguntas.', inner),
     init(root) {

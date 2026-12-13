@@ -1,5 +1,5 @@
 import { Component, Event, EventEmitter, h, Host, Method, Prop, State } from '@stencil/core';
-import { uniqueId } from '../../../utils/format';
+import { numberFormat, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 
 /**
@@ -70,7 +70,7 @@ export class FileUpload {
   private formatSize(bytes: number): string {
     const nf = (v: number, d = 1) => {
       try {
-        return new Intl.NumberFormat(undefined, { maximumFractionDigits: d }).format(v);
+        return numberFormat({ maximumFractionDigits: d }).format(v);
       } catch (e) {
         return v.toFixed(d);
       }

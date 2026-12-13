@@ -10,6 +10,28 @@ export interface FormatOptions {
   maximumFractionDigits?: number;
 }
 
+const numberFormats = new Map<string, Intl.NumberFormat>();
+
+/**
+ * Fábrica de formateadores numéricos: un único punto para crear Intl.NumberFormat.
+ * Por defecto usa el idioma de la interfaz (getLocale) y guarda cada combinación de idioma y
+ * opciones, porque crear un Intl.NumberFormat es caro y los componentes lo piden en cada render.
+ *   numberFormat().format(1284)                          → "1.284"
+ *   numberFormat({ maximumFractionDigits: 1 }).format(4.25) → "4,3"
+ *   numberFormat({ style: 'percent' }, 'en').format(0.5)  → "50%"
+ */
+export function numberFormat(options: Intl.NumberFormatOptions = {}, locale?: string): Intl.NumberFormat {
+  const loc = locale || getLocale();
+  const key = `${loc}|${JSON.stringify(options)}`;
+  let nf = numberFormats.get(key);
+  if (!nf) {
+    nf = new Intl.NumberFormat(loc, options);
+    if (numberFormats.size >= 200) numberFormats.clear();
+    numberFormats.set(key, nf);
+  }
+  return nf;
+}
+
 /**
  * Da formato a un número según el rol del dato.
  * - number: 1.284
@@ -32,24 +54,24 @@ export function formatValue(value: number, format: ValueFormat = 'number', opts:
         const total = Math.max(0, Math.round(value));
         const h = Math.floor(total / 60);
         const m = total % 60;
-        const num = (n: number) => new Intl.NumberFormat(locale).format(n);
+        const num = (n: number) => numberFormat({}, locale).format(n);
         return h ? (m ? `${num(h)} h ${m} min` : `${num(h)} h`) : `${m} min`;
       }
       case 'compact':
-        return new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: opts.maximumFractionDigits ?? 1 }).format(value);
+        return numberFormat({ notation: 'compact', maximumFractionDigits: opts.maximumFractionDigits ?? 1 }, locale).format(value);
       case 'currency':
-        return new Intl.NumberFormat(locale, {
+        return numberFormat({
           style: 'currency',
           currency: opts.currency || 'USD',
           notation: Math.abs(value) >= 100000 ? 'compact' : 'standard',
           maximumFractionDigits: opts.maximumFractionDigits ?? (Math.abs(value) >= 100000 ? 1 : Math.abs(value) < 100 ? 2 : 0),
-        }).format(value);
+        }, locale).format(value);
       case 'percent':
-        return new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: opts.maximumFractionDigits ?? 1 }).format(value / 100);
+        return numberFormat({ style: 'percent', maximumFractionDigits: opts.maximumFractionDigits ?? 1 }, locale).format(value / 100);
       case 'decimal':
-        return new Intl.NumberFormat(locale, { maximumFractionDigits: opts.maximumFractionDigits ?? 2 }).format(value);
+        return numberFormat({ maximumFractionDigits: opts.maximumFractionDigits ?? 2 }, locale).format(value);
       default:
-        return new Intl.NumberFormat(locale, { maximumFractionDigits: opts.maximumFractionDigits ?? 0 }).format(value);
+        return numberFormat({ maximumFractionDigits: opts.maximumFractionDigits ?? 0 }, locale).format(value);
     }
   } catch (e) {
     return String(value);
@@ -63,7 +85,7 @@ export function formatTick(value: number, axisMax: number, format: ValueFormat =
   if (Math.abs(axisMax) >= 10000) {
     if (format === 'currency') {
       const locale = opts.locale || getLocale();
-      return new Intl.NumberFormat(locale, { style: 'currency', currency: opts.currency || 'USD', notation: 'compact', maximumFractionDigits: 1 }).format(value);
+      return numberFormat({ style: 'currency', currency: opts.currency || 'USD', notation: 'compact', maximumFractionDigits: 1 }, locale).format(value);
     }
     return formatValue(value, 'compact', opts);
   }
@@ -73,7 +95,7 @@ export function formatTick(value: number, axisMax: number, format: ValueFormat =
 /** Delta con signo: +12,4 % / −3,1 % (usa el signo menos tipográfico) */
 export function formatDelta(value: number, suffix = '%', locale = getLocale()): string {
   if (value === null || value === undefined || Number.isNaN(value)) return '';
-  const abs = new Intl.NumberFormat(locale, { maximumFractionDigits: 1, minimumFractionDigits: Math.abs(value) < 10 ? 1 : 0 }).format(Math.abs(value));
+  const abs = numberFormat({ maximumFractionDigits: 1, minimumFractionDigits: Math.abs(value) < 10 ? 1 : 0 }, locale).format(Math.abs(value));
   const sign = value > 0 ? '+' : value < 0 ? '−' : '';
   const sep = suffix === '%' ? ' ' : suffix ? ' ' : '';
   return `${sign}${abs}${sep}${suffix}`;
@@ -91,7 +113,7 @@ export function initials(name = ''): string {
 export function plural(n: number, one: string, other: string, locale = getLocale()): string {
   // Intl.PluralRules no existe en Safari < 13: respaldo con la regla de es/en
   const rule = typeof Intl.PluralRules === 'function' ? new Intl.PluralRules(locale).select(n) : n === 1 ? 'one' : 'other';
-  return `${new Intl.NumberFormat(locale).format(n)} ${rule === 'one' ? one : other}`;
+  return `${numberFormat({}, locale).format(n)} ${rule === 'one' ? one : other}`;
 }
 
 /**
@@ -151,10 +173,11 @@ export function moneyFormat(currency = 'USD', opts: Intl.NumberFormatOptions = {
   const candidates = region && !String(locale).includes('-') ? [`${lang}-${region}`, locale] : [locale];
   for (const l of candidates) {
     try {
-      return new Intl.NumberFormat(l, { style: 'currency', currency, ...opts });
+      return numberFormat({ style: 'currency', currency, ...opts }, l);
     } catch (e) {
       /* locale no soportado: se prueba el siguiente */
     }
   }
+  // Último recurso: el idioma del navegador (sin caché: solo llega aquí con un idioma inválido)
   return new Intl.NumberFormat(undefined, { style: 'currency', currency, ...opts });
 }

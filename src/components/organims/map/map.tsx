@@ -1,6 +1,6 @@
 import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State, Watch } from '@stencil/core';
-import { parseJson, uniqueId } from '../../../utils/format';
-import { getLocale, t } from '../../../utils/i18n';
+import { numberFormat, parseJson, uniqueId } from '../../../utils/format';
+import { t } from '../../../utils/i18n';
 import { areaKm2, distance, fitBounds, parseLatLng, project, routeSummary, RouteSummary, TILE, toDms, unproject } from '../../../utils/geo';
 import { safeUrl } from '../../../utils/sanitize';
 
@@ -57,7 +57,7 @@ export type MapRoute = RouteSummary;
 export type MapGeocoder = (lat: number, lng: number) => Promise<string>;
 
 function fmtMeters(m: number): string {
-  const nf = (n: number, d: number) => new Intl.NumberFormat(getLocale(), { maximumFractionDigits: d }).format(n);
+  const nf = (n: number, d: number) => numberFormat({ maximumFractionDigits: d }).format(n);
   return m >= 1000 ? `${nf(m / 1000, m >= 10000 ? 0 : 1)} km` : `${nf(Math.round(m / 10) * 10, 0)} m`;
 }
 
@@ -301,7 +301,7 @@ export class SamiMap {
     const pts = (sh.points || []).map(([lat, lng]) => ({ lat, lng }));
     if (sh.type === 'polygon') {
       const a = areaKm2(pts);
-      return t('mapArea', { a: `${new Intl.NumberFormat(getLocale(), { maximumFractionDigits: a < 10 ? 1 : 0 }).format(a)} km²` });
+      return t('mapArea', { a: `${numberFormat({ maximumFractionDigits: a < 10 ? 1 : 0 }).format(a)} km²` });
     }
     let m = 0;
     for (let i = 1; i < pts.length; i++) m += distance(pts[i - 1], pts[i]);
@@ -1016,7 +1016,7 @@ export class SamiMap {
     const pow = Math.pow(10, Math.floor(Math.log10(maxM)));
     const nice = [5, 2, 1].map(k => k * pow).find(v => v <= maxM) || pow;
     const px = nice / mpp;
-    const label = nice >= 1000 ? `${new Intl.NumberFormat(getLocale()).format(nice / 1000)} km` : `${Math.round(nice)} m`;
+    const label = nice >= 1000 ? `${numberFormat().format(nice / 1000)} km` : `${Math.round(nice)} m`;
     return (
       <div class="sami-map__scale" aria-hidden="true">
         <span class="sami-map__scale-bar" style={{ width: `${Math.round(px)}px` }}></span>

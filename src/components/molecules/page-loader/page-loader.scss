@@ -1,0 +1,16 @@
+/* Partes que pinta el componente ya cargado. El host (capa, indicador y barra) está en
+   src/global/page-loader.scss para verse antes de que llegue JavaScript. */
+.sami-page-loader__logo {
+  order: -1;
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.sami-page-loader__msg {
+  @include sami-type;
+  margin: 0;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-sm);
+}

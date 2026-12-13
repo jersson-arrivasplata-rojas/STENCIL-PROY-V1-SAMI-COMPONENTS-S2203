@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Usar solo el CSS · SAMI</title>
+  <meta name="description" content="Guía de sami.css sin JavaScript: tema y marca, rejilla, utilidades, tipografía, botones, formularios, paneles, tablas y estados." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
+  <link rel="author" href="https://jerssonarrivasplata.com" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="components-css.html" />
+  <link rel="alternate" hreflang="es" href="components-css.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="components-css.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="components-css.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="components-css.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Usar solo el CSS · SAMI" />
+  <meta property="og:description" content="Guía de sami.css sin JavaScript: tema y marca, rejilla, utilidades, tipografía, botones, formularios, paneles, tablas y estados." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Usar solo el CSS · SAMI" />
+  <meta name="twitter:description" content="Guía de sami.css sin JavaScript: tema y marca, rejilla, utilidades, tipografía, botones, formularios, paneles, tablas y estados." />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Usar solo el CSS",
+      "description": "Guía de sami.css sin JavaScript: tema y marca, rejilla, utilidades, tipografía, botones, formularios, paneles, tablas y estados.",
+      "inLanguage": "es",
+      "url": "components-css.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Usar solo el CSS",
+          "item": "components-css.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+</head>
+
+
+<body class="sami-body" data-docs-section="css" data-page-title="Usar solo el CSS">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="css" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+    <header class="sami-docs-page-head">
+      <h1 class="sami-docs-page-title">Usar solo el CSS</h1>
+      <p class="sami-docs-page-lead">Guía de sami.css sin JavaScript: tema y marca, rejilla, utilidades, tipografía, botones, formularios, paneles, tablas y estados.</p>
+    </header>
+
+    <section class="sami-docs-section" id="sami-docs-css" aria-labelledby="sami-docs-css-h">
+      <h2 id="sami-docs-css-h">Usar solo el CSS</h2>
+      <p>sami.css es la misma hoja que usan los componentes y funciona sin JavaScript. Sirve para páginas estáticas, plantillas del servidor (PHP, Django, Rails, .NET), correos de prueba, prototipos o cuando otro framework ya pinta el HTML.</p>
+      <div class="sami-docs-cols">
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Funciona solo con CSS</h3>
+          <ul class="sami-docs-list">
+            <li>Tokens: colores, espacios, radios, sombras y tipografía.</li>
+            <li>Tema claro y oscuro, también por bloques.</li>
+            <li>Contenedores, rejilla de 12 columnas y pilas.</li>
+            <li>Más de mil utilidades: espacio, flex, texto, color, bordes.</li>
+            <li>Botones, insignias, avisos, campos, casillas, paneles y tablas.</li>
+          </ul>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Necesita JavaScript</h3>
+          <ul class="sami-docs-list">
+            <li>Lo que se abre o se mueve: modales, menús, selectores de fecha, pestañas.</li>
+            <li>Lo que calcula: tablas con orden y búsqueda, gráficos, validación al escribir.</li>
+            <li>Los textos traducidos de los componentes: sin JavaScript, el idioma lo escribes tú.</li>
+          </ul>
+          <p class="sami-small sami-text-muted sami-m-0">Para eso usa los componentes, que se pueden mezclar con este HTML en la misma página.</p>
+        </div>
+      </div>
+      <sami-code-snippet heading="Empezar">
+        <script type="text/plain" data-language="html" data-label="HTML">
+          <!DOCTYPE html>
+          <html lang="es" data-theme="light">
+          <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
+          </head>
+          <body class="sami-body">
+            <main class="sami-container sami-py-8">
+              <h1>Hola, SAMI</h1>
+              <p class="sami-lead">Solo CSS: sin JavaScript y sin compilar nada.</p>
+              <a class="sami-btn sami-btn--primary" href="/registro">Crear cuenta</a>
+            </main>
+          </body>
+          </html>
+        </script>
+        <script type="text/plain" data-language="bash" data-label="npm">
+          npm install @jersson-arrivasplata-rojas/sami
+          # y en tu CSS o en tu empaquetador:
+          # @import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+        </script>
+      </sami-code-snippet>
+      <p class="sami-docs-note">Las clases empiezan siempre por sami-, así que conviven con Bootstrap, Tailwind o tu propio CSS sin pisarse.</p>
+    </section>
+    <section class="sami-docs-section" id="sami-docs-css-theme" aria-labelledby="sami-docs-css-theme-h">
+      <h2 id="sami-docs-css-theme-h">Tema y marca sin JavaScript</h2>
+      <p>Sin atributo, SAMI sigue la preferencia del sistema. Con data-theme eliges claro u oscuro para toda la página o solo para un bloque, y el bloque oscuro funciona dentro de una página clara.</p>
+      <div class="sami-docs-css-demo">
+        <div class="sami-grid sami-grid-cols-1 sami-grid-cols-md-2">
+          <div class="sami-panel" data-theme="light">
+            <p class="sami-panel__eyebrow sami-eyebrow">data-theme="light"</p>
+            <p class="sami-panel__title">Resumen del mes</p>
+            <p class="sami-text-muted sami-m-0">Ventas al día y sin pendientes.</p>
+          </div>
+          <div class="sami-panel" data-theme="dark">
+            <p class="sami-panel__eyebrow sami-eyebrow">data-theme="dark"</p>
+            <p class="sami-panel__title">Resumen del mes</p>
+            <p class="sami-text-muted sami-m-0">Ventas al día y sin pendientes.</p>
+          </div>
+        </div>
+      </div>
+      <p>El color de marca también es CSS: pega el bloque que genera el laboratorio de marca o define los tokens de acento tú mismo. Con un selector propio, la marca cambia solo dentro de ese bloque. <a href="components-marca.html#sami-docs-theme">Laboratorio de marca</a></p>
+      <sami-code-snippet heading="Tema y marca">
+        <script type="text/plain" data-language="html" data-label="Tema">
+          <!-- Toda la página -->
+          <html lang="es" data-theme="dark">
+
+          <!-- Solo un bloque -->
+          <section class="sami-panel" data-theme="dark">…</section>
+        </script>
+        <script type="text/plain" data-language="css" data-label="Marca">
+          /* Lo que genera brandCss('#0e7490') o el laboratorio de marca: pégalo después de sami.css */
+          :root {
+            --sami-accent: #0e7490;
+            --sami-accent-hover: #0c6178;
+            --sami-accent-press: #0a5163;
+            --sami-accent-ink: #ffffff;
+            --sami-accent-text: #0e7490;
+            --sami-accent-soft: #e6f4f8;
+            --sami-focus: #0e7490;
+          }
+
+          /* Solo dentro de un bloque */
+          .promo-verano {
+            --sami-accent: #b45309;
+            --sami-accent-soft: #fef3e2;
+          }
+        </script>
+      </sami-code-snippet>
+    </section>
+    <section class="sami-docs-section" id="sami-docs-css-layout" aria-labelledby="sami-docs-css-layout-h">
+      <h2 id="sami-docs-css-layout-h">Contenedores y rejilla</h2>
+      <p>Hay cinco puntos de corte. Cada clase sin infijo vale para todos los anchos; con infijo (md, lg…), desde ese ancho hacia arriba.</p>
+      <div class="sami-tbl-wrap">
+        <table class="sami-tbl sami-tbl--compact">
+          <caption class="sami-visually-hidden">Puntos de corte</caption>
+          <thead><tr><th scope="col">Infijo</th><th scope="col">Desde</th><th scope="col">Ejemplo</th></tr></thead>
+          <tbody><tr><td><code>sm</code></td><td>640 px</td><td><code>sami-col-sm-6</code></td></tr><tr><td><code>md</code></td><td>768 px</td><td><code>sami-d-md-flex</code></td></tr><tr><td><code>lg</code></td><td>1024 px</td><td><code>sami-grid-cols-lg-3</code></td></tr><tr><td><code>xl</code></td><td>1280 px</td><td><code>sami-text-xl-start</code></td></tr><tr><td><code>2xl</code></td><td>1536 px</td><td><code>sami-col-2xl-4</code></td></tr></tbody>
+        </table>
+      </div>
+      <h3 class="sami-docs-h3">Filas y columnas</h3>
+      <p>La rejilla de 12 columnas con flex: una columna a lo ancho en el teléfono, dos en tableta y tres en escritorio.</p>
+      <div class="sami-docs-css-demo">
+        <div class="sami-row sami-g-4">
+          <div class="sami-col-12 sami-col-md-6 sami-col-lg-4"><div class="sami-docs-box">sami-col-12 sami-col-md-6 sami-col-lg-4</div></div>
+          <div class="sami-col-12 sami-col-md-6 sami-col-lg-4"><div class="sami-docs-box">sami-col-12 sami-col-md-6 sami-col-lg-4</div></div>
+          <div class="sami-col-12 sami-col-lg-4"><div class="sami-docs-box">sami-col-12 sami-col-lg-4</div></div>
+        </div>
+      </div>
+      <h3 class="sami-docs-h3">Rejilla CSS y columnas automáticas</h3>
+      <p>sami-grid usa CSS Grid: cada hijo ocupa las columnas que digas. sami-grid-fit reparte tarjetas según un ancho mínimo, sin puntos de corte.</p>
+      <div class="sami-docs-css-demo">
+        <div class="sami-grid">
+          <div class="sami-g-col-12 sami-g-col-md-8"><div class="sami-docs-box">sami-g-col-md-8</div></div>
+          <div class="sami-g-col-12 sami-g-col-md-4"><div class="sami-docs-box">sami-g-col-md-4</div></div>
+        </div>
+        <div class="sami-grid-fit sami-mt-4" style="--sami-min: 160px">
+          <div class="sami-docs-box">1</div><div class="sami-docs-box">2</div><div class="sami-docs-box">3</div><div class="sami-docs-box">4</div><div class="sami-docs-box">5</div>
+        </div>
+      </div>
+      <h3 class="sami-docs-h3">Pilas</h3>
+      <p>Para alinear cosas sin pensar en columnas: sami-hstack (en fila), sami-vstack (en columna) y sami-cluster (en fila que salta de línea). El espacio se cambia con --sami-gap.</p>
+      <div class="sami-docs-css-demo">
+        <div class="sami-cluster">
+          <span class="sami-docs-box">sami-cluster</span><span class="sami-docs-box">Lima</span><span class="sami-docs-box">Cusco</span><span class="sami-docs-box">Arequipa</span><span class="sami-docs-box">Trujillo</span>
+        </div>
+      </div>
+      <sami-code-snippet heading="Rejilla">
+        <script type="text/plain" data-language="html" data-label="Filas y columnas">
+          <div class="sami-container">
+            <div class="sami-row sami-g-4">
+              <div class="sami-col-12 sami-col-md-6 sami-col-lg-4">…</div>
+              <div class="sami-col-12 sami-col-md-6 sami-col-lg-4">…</div>
+              <div class="sami-col-12 sami-col-lg-4">…</div>
+            </div>
+          </div>
+        </script>
+        <script type="text/plain" data-language="html" data-label="sami-grid">
+          <div class="sami-grid">
+            <main class="sami-g-col-12 sami-g-col-md-8">…</main>
+            <aside class="sami-g-col-12 sami-g-col-md-4">…</aside>
+          </div>
+
+          <!-- Tarjetas de al menos 220 px, tantas como quepan -->
+          <ul class="sami-grid-fit sami-list-unstyled" style="--sami-min: 220px">…</ul>
+        </script>
+        <script type="text/plain" data-language="html" data-label="Pilas">
+          <div class="sami-hstack sami-justify-between">
+            <h2 class="sami-m-0">Pedidos</h2>
+            <a class="sami-btn sami-btn--primary" href="/pedidos/nuevo">Nuevo pedido</a>
+          </div>
+
+          <div class="sami-vstack" style="--sami-gap: var(--sami-space-2)">…</div>
+        </script>
+      </sami-code-snippet>
+    </section>
+    <section class="sami-docs-section" id="sami-docs-css-utils" aria-labelledby="sami-docs-css-utils-h">
+      <h2 id="sami-docs-css-utils-h">Espacios y utilidades</h2>
+      <p>Clases de una sola tarea para ajustar sin escribir CSS. Todas usan los tokens, así que respetan la marca y el tema.</p>
+      <div class="sami-tbl-wrap">
+        <table class="sami-tbl sami-tbl--striped">
+          <caption class="sami-visually-hidden">Familias de utilidades</caption>
+          <thead><tr><th scope="col">Familia</th><th scope="col">Clases</th><th scope="col">Notas</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Espacio</th><td><code>sami-p-4 · sami-px-2 · sami-mt-6 · sami-mx-auto · sami-gap-3</code></td><td>Escala 0 a 16, de los tokens --sami-space-*.</td></tr>
+            <tr><th scope="row">Mostrar u ocultar</th><td><code>sami-d-none · sami-d-md-block · sami-d-print-none · sami-visually-hidden</code></td><td>Con infijo por punto de corte y para imprimir.</td></tr>
+            <tr><th scope="row">Flex</th><td><code>sami-d-flex · sami-flex-wrap · sami-justify-between · sami-align-items-center</code></td><td>Para filas y columnas a mano.</td></tr>
+            <tr><th scope="row">Texto</th><td><code>sami-text-center · sami-fw-semibold · sami-fs-lg · sami-truncate · sami-text-balance</code></td><td>Alineación, peso, tamaño y cortes.</td></tr>
+            <tr><th scope="row">Color</th><td><code>sami-text-muted · sami-text-success · sami-bg-surface-2 · sami-bg-accent-soft</code></td><td>Siguen el tema claro u oscuro.</td></tr>
+            <tr><th scope="row">Bordes y sombras</th><td><code>sami-border · sami-rounded-lg · sami-rounded-pill · sami-shadow-sm</code></td><td>—</td></tr>
+            <tr><th scope="row">Medios</th><td><code>sami-ratio sami-ratio-16x9 · sami-img-fluid · sami-object-fit-cover</code></td><td>Vídeos e imágenes que no se deforman.</td></tr>
+            <tr><th scope="row">Movimiento</th><td><code>sami-transition · sami-hover-lift · sami-animate-fade-in</code></td><td>Se apagan con «reducir movimiento».</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sami-docs-css-demo">
+        <div class="sami-d-flex sami-align-items-center sami-gap-3 sami-p-4 sami-border sami-rounded-lg sami-bg-surface-2">
+          <span class="sami-d-inline-flex sami-align-items-center sami-justify-center sami-rounded-circle sami-bg-accent-soft sami-text-accent sami-fw-semibold" style="width: 40px; height: 40px">NL</span>
+          <div class="sami-min-w-0">
+            <p class="sami-m-0 sami-fw-semibold sami-truncate">Norte Labs S.A.C.</p>
+            <p class="sami-m-0 sami-small sami-text-muted">RUC 20999000123 · Cliente desde 2021</p>
+          </div>
+          <span class="sami-badge sami-badge--soft sami-badge--success sami-ms-auto"><span class="sami-badge__dot"></span>Al día</span>
+        </div>
+      </div>
+      <sami-code-snippet heading="Solo utilidades">
+        <script type="text/plain" data-language="html" data-label="HTML">
+          <div class="sami-d-flex sami-align-items-center sami-gap-3 sami-p-4 sami-border sami-rounded-lg sami-bg-surface-2">
+            <span class="sami-rounded-circle sami-bg-accent-soft sami-text-accent sami-fw-semibold">NL</span>
+            <div class="sami-min-w-0">
+              <p class="sami-m-0 sami-fw-semibold sami-truncate">Norte Labs S.A.C.</p>
+              <p class="sami-m-0 sami-small sami-text-muted">RUC 20999000123 · Cliente desde 2021</p>
+            </div>
+            <span class="sami-badge sami-badge--soft sami-badge--success sami-ms-auto">Al día</span>
+          </div>
+        </script>
+      </sami-code-snippet>
+    </section>
+    <section class="sami-docs-section" id="sami-docs-css-type" aria-labelledby="sami-docs-css-type-h">
+      <h2 id="sami-docs-css-type-h">Tipografía y contenido</h2>
+      <p>Los títulos y párrafos ya tienen estilo dentro de sami-body. Para textos largos (artículos, ayuda, políticas) envuélvelos en sami-prose: espaciado de lectura, listas, citas y código.</p>
+      <div class="sami-docs-css-demo">
+        <article class="sami-prose">
+          <p class="sami-eyebrow">Guía rápida</p>
+          <h3>Cómo emitir una factura</h3>
+          <p class="sami-lead">Tres pasos y queda lista para enviar a la administración tributaria.</p>
+          <ol>
+            <li>Elige el cliente o escribe su RUC.</li>
+            <li>Agrega los productos y revisa los impuestos.</li>
+            <li>Pulsa Emitir: se guarda con la serie F001.</li>
+          </ol>
+          <blockquote class="sami-blockquote">Las facturas anuladas no se borran: quedan con su nota de crédito.</blockquote>
+          <p>Atajo para buscar: <kbd>Ctrl</kbd> + <kbd>K</kbd> · <mark class="sami-mark">nuevo</mark> · <span class="sami-small sami-text-muted">actualizado hoy</span></p>
+        </article>
+      </div>
+      <sami-code-snippet heading="Tipografía">
+        <script type="text/plain" data-language="html" data-label="HTML">
+          <article class="sami-prose">
+            <p class="sami-eyebrow">Guía rápida</p>
+            <h2>Cómo emitir una factura</h2>
+            <p class="sami-lead">Tres pasos y queda lista.</p>
+            <ol>…</ol>
+            <blockquote class="sami-blockquote">…</blockquote>
+            <p><kbd>Ctrl</kbd> + <kbd>K</kbd> · <mark class="sami-mark">nuevo</mark></p>
+          </article>
+
+          <dl class="sami-dl">
+            <dt>RUC</dt><dd>20999000123</dd>
+            <dt>Plan</dt><dd>Growth</dd>
+          </dl>
+        </script>
+      </sami-code-snippet>
+    </section>
+    <section class="sami-docs-section" id="sami-docs-css-kit" aria-labelledby="sami-docs-css-kit-h">
+      <h2 id="sami-docs-css-kit-h">Botones, insignias y avisos</h2>
+      <p>Son las mismas clases que dibujan sami-button, sami-badge y sami-alert, así que se ven igual que los componentes. Usa button para acciones y a para ir a otra página.</p>
+      <div class="sami-docs-css-demo">
+        <div class="sami-vstack">
+          <div class="sami-cluster">
+            <button class="sami-btn sami-btn--primary" type="button">Guardar</button>
+            <button class="sami-btn sami-btn--secondary" type="button">Cancelar</button>
+            <button class="sami-btn sami-btn--ghost" type="button">Más tarde</button>
+            <button class="sami-btn sami-btn--danger" type="button">Eliminar</button>
+            <a class="sami-btn sami-btn--secondary sami-btn--sm" href="#sami-docs-css-kit">Enlace pequeño</a>
+            <button class="sami-btn sami-btn--primary" type="button" disabled>Deshabilitado</button>
+          </div>
+          <div class="sami-cluster">
+            <span class="sami-badge sami-badge--soft sami-badge--success"><span class="sami-badge__dot"></span>Pagado</span>
+            <span class="sami-badge sami-badge--soft sami-badge--warning">Por vencer</span>
+            <span class="sami-badge sami-badge--soft sami-badge--danger">Vencido</span>
+            <span class="sami-badge sami-badge--solid sami-badge--accent">Nuevo</span>
+            <span class="sami-badge sami-badge--outline">Borrador</span>
+          </div>
+          <div class="sami-alert sami-alert--soft sami-alert--info" role="status">
+            <div class="sami-alert__body">
+              <p class="sami-alert__title">Nueva versión del informe</p>
+              <div class="sami-alert__text">Los datos de febrero se recalcularon con la tarifa corregida.</div>
+            </div>
+          </div>
+          <div class="sami-alert sami-alert--soft sami-alert--warning" role="status">
+            <div class="sami-alert__body">
+              <div class="sami-alert__text">Has usado el 92 % de tu cuota de este mes.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <sami-code-snippet heading="Botones, insignias y avisos">
+        <script type="text/plain" data-language="html" data-label="Botones">
+          <button class="sami-btn sami-btn--primary" type="submit">Guardar</button>
+          <button class="sami-btn sami-btn--secondary" type="button">Cancelar</button>
+          <button class="sami-btn sami-btn--ghost" type="button">Más tarde</button>
+          <button class="sami-btn sami-btn--danger" type="button">Eliminar</button>
+          <a class="sami-btn sami-btn--secondary sami-btn--sm" href="/ayuda">Ayuda</a>
+
+          <!-- Tamaños: sami-btn--sm · sami-btn--lg · sami-btn--block (a todo el ancho) -->
+        </script>
+        <script type="text/plain" data-language="html" data-label="Insignias">
+          <!-- Tonos: neutral, accent, success, warning, danger, info, critical, discovery -->
+          <span class="sami-badge sami-badge--soft sami-badge--success"><span class="sami-badge__dot"></span>Pagado</span>
+          <span class="sami-badge sami-badge--solid sami-badge--accent">Nuevo</span>
+          <span class="sami-badge sami-badge--outline">Borrador</span>
+        </script>
+        <script type="text/plain" data-language="html" data-label="Avisos">
+          <!-- role="status" para informar; role="alert" solo si es urgente -->
+          <div class="sami-alert sami-alert--soft sami-alert--info" role="status">
+            <div class="sami-alert__body">
+              <p class="sami-alert__title">Nueva versión del informe</p>
+              <div class="sami-alert__text">Los datos de febrero se recalcularon.</div>
+            </div>
+          </div>
+          <!-- Variantes: sami-alert--soft · sami-alert--outline · sami-alert--solid -->
+        </script>
+      </sami-code-snippet>
+      <p class="sami-docs-note">Estas clases van en la capa CSS sami-kit: si después cargas el componente o escribes tus estilos, los tuyos ganan. Los navegadores anteriores a 2022 no conocen las capas y muestran el botón del sistema.</p>
+    </section>
+    <section class="sami-docs-section" id="sami-docs-css-forms" aria-labelledby="sami-docs-css-forms-h">
+      <h2 id="sami-docs-css-forms-h">Formularios</h2>
+      <p>Cada campo es una etiqueta, una caja y, si hace falta, una ayuda o un error. Une el error al campo con aria-describedby para que el lector de pantalla lo lea.</p>
+      <div class="sami-docs-css-demo">
+        <form class="sami-grid sami-grid-cols-1 sami-grid-cols-md-2" action="#sami-docs-css-forms" onsubmit="return false">
+          <div class="sami-field">
+            <label class="sami-field__label" for="css-ruc">RUC <span class="sami-field__req" aria-hidden="true">*</span></label>
+            <div class="sami-field__control"><input class="sami-field__input" id="css-ruc" name="ruc" inputmode="numeric" maxlength="11" required value="20999000123" aria-describedby="css-ruc-hint" /></div>
+            <p class="sami-field__hint" id="css-ruc-hint">11 dígitos.</p>
+          </div>
+          <div class="sami-field sami-field--invalid">
+            <label class="sami-field__label" for="css-mail">Correo</label>
+            <div class="sami-field__control"><input class="sami-field__input" id="css-mail" type="email" value="ventas@norte" aria-invalid="true" aria-describedby="css-mail-err" /></div>
+            <p class="sami-field__error" id="css-mail-err">Escribe un correo válido, por ejemplo ventas@norte.example.</p>
+          </div>
+          <div class="sami-field">
+            <label class="sami-field__label" for="css-plan">Plan</label>
+            <div class="sami-field__control"><select class="sami-field__input" id="css-plan"><option>Starter</option><option selected>Growth</option><option>Scale</option></select></div>
+          </div>
+          <div class="sami-field">
+            <label class="sami-field__label" for="css-note">Nota para el equipo</label>
+            <div class="sami-field__control"><textarea class="sami-field__input" id="css-note" rows="2"></textarea></div>
+          </div>
+          <fieldset class="sami-vstack sami-m-0 sami-p-0 sami-border-0" style="--sami-gap: var(--sami-space-2)">
+            <legend class="sami-field__label sami-mb-2">Envío del comprobante</legend>
+            <label class="sami-check"><span class="sami-check__box"><input class="sami-check__input" type="radio" name="css-envio" checked /></span><span class="sami-check__label">Por correo</span></label>
+            <label class="sami-check"><span class="sami-check__box"><input class="sami-check__input" type="radio" name="css-envio" /></span><span class="sami-check__label">Por WhatsApp</span></label>
+          </fieldset>
+          <div class="sami-vstack" style="--sami-gap: var(--sami-space-2)">
+            <label class="sami-check"><span class="sami-check__box"><input class="sami-check__input" type="checkbox" checked /><span class="sami-check__tick" aria-hidden="true"></span></span><span class="sami-check__text"><span class="sami-check__label">Enviar copia al contador</span><span class="sami-check__hint">Recibe el PDF y el XML.</span></span></label>
+            <label class="sami-check"><span class="sami-check__box"><input class="sami-check__input" type="checkbox" /><span class="sami-check__tick" aria-hidden="true"></span></span><span class="sami-check__label">Recordar estos datos</span></label>
+          </div>
+          <div class="sami-g-col-full sami-cluster">
+            <button class="sami-btn sami-btn--primary" type="submit">Guardar cliente</button>
+            <button class="sami-btn sami-btn--ghost" type="reset">Limpiar</button>
+          </div>
+        </form>
+      </div>
+      <sami-code-snippet heading="Formularios">
+        <script type="text/plain" data-language="html" data-label="Campo">
+          <div class="sami-field">
+            <label class="sami-field__label" for="ruc">RUC <span class="sami-field__req" aria-hidden="true">*</span></label>
+            <div class="sami-field__control">
+              <input class="sami-field__input" id="ruc" name="ruc" inputmode="numeric" required aria-describedby="ruc-hint" />
+            </div>
+            <p class="sami-field__hint" id="ruc-hint">11 dígitos.</p>
+          </div>
+
+          <!-- Con error (el servidor lo marca): sami-field--invalid + aria-invalid -->
+          <div class="sami-field sami-field--invalid">
+            <label class="sami-field__label" for="correo">Correo</label>
+            <div class="sami-field__control">
+              <input class="sami-field__input" id="correo" type="email" aria-invalid="true" aria-describedby="correo-error" />
+            </div>
+            <p class="sami-field__error" id="correo-error">Escribe un correo válido.</p>
+          </div>
+
+          <!-- select y textarea usan la misma clase: sami-field__input -->
+        </script>
+        <script type="text/plain" data-language="html" data-label="Casillas y opciones">
+          <label class="sami-check">
+            <span class="sami-check__box">
+              <input class="sami-check__input" type="checkbox" name="copia" />
+              <span class="sami-check__tick" aria-hidden="true"></span>
+            </span>
+            <span class="sami-check__label">Enviar copia al contador</span>
+          </label>
+
+          <label class="sami-check">
+            <span class="sami-check__box"><input class="sami-check__input" type="radio" name="envio" value="correo" checked /></span>
+            <span class="sami-check__label">Por correo</span>
+          </label>
+        </script>
+      </sami-code-snippet>
+    </section>
+    <section class="sami-docs-section" id="sami-docs-css-panels" aria-labelledby="sami-docs-css-panels-h">
+      <h2 id="sami-docs-css-panels-h">Paneles y tarjetas</h2>
+      <p>sami-panel es la superficie base: borde fino y relleno. Con sus partes armas tarjetas de contenido, métrica o enlace; con sami-stretched-link toda la tarjeta se puede pulsar.</p>
+      <div class="sami-docs-css-demo">
+        <div class="sami-grid-fit" style="--sami-min: 220px">
+          <div class="sami-panel">
+            <div class="sami-panel__head"><div><p class="sami-panel__title">Ventas de hoy</p><p class="sami-panel__sub">Hasta las 18:00</p></div><span class="sami-badge sami-badge--soft sami-badge--success">+12 %</span></div>
+            <p class="sami-fs-2xl sami-fw-semibold sami-tabular-nums sami-mt-3 sami-mb-0">S/ 18 420</p>
+          </div>
+          <article class="sami-panel sami-panel--flush sami-panel--interactive">
+            <div class="sami-panel__body">
+              <p class="sami-panel__eyebrow sami-eyebrow">Guía</p>
+              <h3 class="sami-panel__title"><a class="sami-stretched-link" href="#sami-docs-css-panels">Cierre de mes en 5 pasos</a></h3>
+              <p class="sami-panel__text">Concilia bancos, revisa pendientes y exporta el reporte.</p>
+            </div>
+            <div class="sami-panel__foot"><span class="sami-small sami-text-muted">5 min de lectura</span></div>
+          </article>
+          <div class="sami-panel sami-panel--warning">
+            <p class="sami-panel__title">Certificado por vencer</p>
+            <p class="sami-panel__text">El certificado digital vence en 9 días.</p>
+          </div>
+        </div>
+      </div>
+      <sami-code-snippet heading="Paneles">
+        <script type="text/plain" data-language="html" data-label="HTML">
+          <div class="sami-panel">
+            <div class="sami-panel__head">
+              <div>
+                <p class="sami-panel__title">Ventas de hoy</p>
+                <p class="sami-panel__sub">Hasta las 18:00</p>
+              </div>
+              <span class="sami-badge sami-badge--soft sami-badge--success">+12 %</span>
+            </div>
+            <p class="sami-fs-2xl sami-fw-semibold sami-tabular-nums">S/ 18 420</p>
+          </div>
+
+          <!-- Tarjeta que se pulsa entera -->
+          <article class="sami-panel sami-panel--flush sami-panel--interactive">
+            <img class="sami-panel__media" src="portada.jpg" alt="" />
+            <div class="sami-panel__body">
+              <h3 class="sami-panel__title"><a class="sami-stretched-link" href="/guias/cierre">Cierre de mes</a></h3>
+              <p class="sami-panel__text">Concilia bancos y exporta el reporte.</p>
+            </div>
+            <div class="sami-panel__foot">5 min de lectura</div>
+          </article>
+
+          <!-- Tonos: sami-panel--info · --success · --warning · --danger · --accent · --muted · --dashed · --elevated -->
+        </script>
+      </sami-code-snippet>
+    </section>
+    <section class="sami-docs-section" id="sami-docs-css-tables" aria-labelledby="sami-docs-css-tables-h">
+      <h2 id="sami-docs-css-tables-h">Tablas</h2>
+      <p>Envuelve la tabla en sami-tbl-wrap para que se desplace en pantallas estrechas. Las cifras se alinean con sami-tabular-nums y sami-text-end.</p>
+      <div class="sami-docs-css-demo">
+        <div class="sami-tbl-wrap">
+          <table class="sami-tbl sami-tbl--striped">
+            <caption class="sami-visually-hidden">Comprobantes del mes</caption>
+            <thead><tr><th scope="col">Comprobante</th><th scope="col">Cliente</th><th scope="col" class="sami-text-end">Total</th><th scope="col">Estado</th></tr></thead>
+            <tbody>
+              <tr><td>F001-1024</td><td>Norte Retail</td><td class="sami-text-end sami-tabular-nums">S/ 4 310,00</td><td><span class="sami-badge sami-badge--soft sami-badge--success">Pagado</span></td></tr>
+              <tr><td>F001-1025</td><td>Norte Educación</td><td class="sami-text-end sami-tabular-nums">S/ 640,00</td><td><span class="sami-badge sami-badge--soft sami-badge--warning">Por vencer</span></td></tr>
+              <tr><td>B001-0312</td><td>Norte Salud</td><td class="sami-text-end sami-tabular-nums">S/ 89,90</td><td><span class="sami-badge sami-badge--soft sami-badge--danger">Vencido</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <sami-code-snippet heading="Tablas">
+        <script type="text/plain" data-language="html" data-label="HTML">
+          <div class="sami-tbl-wrap">
+            <table class="sami-tbl sami-tbl--striped">
+              <caption class="sami-visually-hidden">Comprobantes del mes</caption>
+              <thead>
+                <tr><th scope="col">Comprobante</th><th scope="col" class="sami-text-end">Total</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>F001-1024</td><td class="sami-text-end sami-tabular-nums">S/ 4 310,00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Variantes: sami-tbl--striped · --bordered · --borderless · --compact -->
+        </script>
+      </sami-code-snippet>
+    </section>
+    <section class="sami-docs-section" id="sami-docs-css-status" aria-labelledby="sami-docs-css-status-h">
+      <h2 id="sami-docs-css-status-h">Estados y texturas</h2>
+      <p>Un estado es un punto y un texto con el color del tono. El texto siempre dice el estado: el color solo acompaña.</p>
+      <div class="sami-docs-css-demo">
+        <div class="sami-cluster">
+          <span class="sami-status sami-tone--success"><span class="sami-status__dot"></span>Operativo</span>
+          <span class="sami-status sami-status--pulse sami-tone--warning"><span class="sami-status__dot"></span>Degradado</span>
+          <span class="sami-status sami-tone--critical"><span class="sami-status__dot"></span>Caída total</span>
+          <span class="sami-tone--info sami-tone-bg sami-rounded sami-px-2">En revisión</span>
+        </div>
+        <div class="sami-grid sami-grid-cols-3 sami-mt-4">
+          <div class="sami-texture-dots sami-rounded-lg sami-border sami-p-6 sami-text-center sami-small">sami-texture-dots</div>
+          <div class="sami-texture-grid sami-rounded-lg sami-border sami-p-6 sami-text-center sami-small">sami-texture-grid</div>
+          <div class="sami-texture-hatch sami-rounded-lg sami-border sami-p-6 sami-text-center sami-small">sami-texture-hatch</div>
+        </div>
+      </div>
+      <sami-code-snippet heading="Estados">
+        <script type="text/plain" data-language="html" data-label="HTML">
+          <span class="sami-status sami-tone--success">
+            <span class="sami-status__dot"></span> Operativo
+          </span>
+          <!-- sami-status--pulse: el punto late (se apaga con «reducir movimiento») -->
+          <span class="sami-tone--info sami-tone-bg">En revisión</span>
+          <div class="sami-texture-dots">…</div>
+        </script>
+      </sami-code-snippet>
+    </section>
+    <section class="sami-docs-section" id="sami-docs-css-page" aria-labelledby="sami-docs-css-page-h">
+      <h2 id="sami-docs-css-page-h">Una pantalla completa solo con CSS</h2>
+      <p>Todo junto: contenedor, cabecera con acciones, cifras en rejilla, tabla y formulario. Ni una línea de JavaScript ni de CSS propio.</p>
+      <div class="sami-docs-css-demo">
+        <div class="sami-vstack" style="--sami-gap: var(--sami-space-5)">
+          <div class="sami-d-flex sami-flex-wrap sami-align-items-center sami-justify-between sami-gap-3">
+            <div>
+              <p class="sami-eyebrow sami-m-0">Norte Labs</p>
+              <h3 class="sami-m-0">Cobranzas</h3>
+            </div>
+            <div class="sami-cluster">
+              <a class="sami-btn sami-btn--secondary" href="#sami-docs-css-page">Exportar</a>
+              <a class="sami-btn sami-btn--primary" href="#sami-docs-css-page">Nueva factura</a>
+            </div>
+          </div>
+          <div class="sami-grid sami-grid-cols-1 sami-grid-cols-md-3">
+            <div class="sami-panel"><p class="sami-panel__sub sami-m-0">Por cobrar</p><p class="sami-fs-xl sami-fw-semibold sami-tabular-nums sami-m-0">S/ 5 039,90</p></div>
+            <div class="sami-panel"><p class="sami-panel__sub sami-m-0">Vencido</p><p class="sami-fs-xl sami-fw-semibold sami-tabular-nums sami-text-danger sami-m-0">S/ 89,90</p></div>
+            <div class="sami-panel"><p class="sami-panel__sub sami-m-0">Cobrado este mes</p><p class="sami-fs-xl sami-fw-semibold sami-tabular-nums sami-m-0">S/ 18 420,00</p></div>
+          </div>
+          <div class="sami-panel sami-panel--flush">
+            <div class="sami-tbl-wrap">
+              <table class="sami-tbl sami-tbl--borderless">
+                <caption class="sami-visually-hidden">Facturas pendientes</caption>
+                <thead><tr><th scope="col">Cliente</th><th scope="col">Vence</th><th scope="col" class="sami-text-end">Total</th></tr></thead>
+                <tbody>
+                  <tr><td>Norte Educación</td><td>en 3 días</td><td class="sami-text-end sami-tabular-nums">S/ 640,00</td></tr>
+                  <tr><td>Norte Salud</td><td><span class="sami-status sami-tone--danger"><span class="sami-status__dot"></span>hace 2 días</span></td><td class="sami-text-end sami-tabular-nums">S/ 89,90</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <sami-code-snippet heading="Pantalla completa">
+        <script type="text/plain" data-language="html" data-label="HTML">
+          <main class="sami-container sami-py-8 sami-vstack" style="--sami-gap: var(--sami-space-5)">
+            <header class="sami-d-flex sami-flex-wrap sami-align-items-center sami-justify-between sami-gap-3">
+              <div>
+                <p class="sami-eyebrow sami-m-0">Norte Labs</p>
+                <h1 class="sami-m-0">Cobranzas</h1>
+              </div>
+              <div class="sami-cluster">
+                <a class="sami-btn sami-btn--secondary" href="/cobranzas.csv">Exportar</a>
+                <a class="sami-btn sami-btn--primary" href="/facturas/nueva">Nueva factura</a>
+              </div>
+            </header>
+
+            <section class="sami-grid sami-grid-cols-1 sami-grid-cols-md-3" aria-label="Resumen">
+              <div class="sami-panel">
+                <p class="sami-panel__sub">Por cobrar</p>
+                <p class="sami-fs-xl sami-fw-semibold sami-tabular-nums">S/ 5 039,90</p>
+              </div>
+              …
+            </section>
+
+            <div class="sami-panel sami-panel--flush">
+              <div class="sami-tbl-wrap">
+                <table class="sami-tbl sami-tbl--borderless">…</table>
+              </div>
+            </div>
+          </main>
+        </script>
+      </sami-code-snippet>
+      <p class="sami-docs-note">¿Quieres más? Las secciones de sitio web (portada, servicios, precios, pie) también tienen su versión de solo HTML y CSS en <a href="components-personalizar.html#sami-docs-sites">Sitios web con SAMI</a>.</p>
+    </section>
+
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
+      <a class="sami-docs-pager__link is-prev" href="components.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Guía</span></a>
+      <a class="sami-docs-pager__link is-next" href="components-marca.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Marca y diseño</span></a>
+      <details class="sami-docs-pager__all">
+        <summary>Todas las páginas de la guía</summary>
+        <ol>
+        <li><a href="components.html">Guía</a></li>
+        <li><strong aria-current="page">Usar solo el CSS</strong></li>
+        <li><a href="components-marca.html">Marca y diseño</a></li>
+        <li><a href="components-personalizar.html">Personalizar y extender</a></li>
+        <li><a href="components-proyecto.html">Proyecto</a></li>
+        </ol>
+      </details>
+    </nav>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

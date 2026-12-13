@@ -1,6 +1,6 @@
 import { Component, Event, EventEmitter, h, Host, Method, Prop } from '@stencil/core';
-import { parseJson, uniqueId } from '../../../utils/format';
-import { getLocale, t } from '../../../utils/i18n';
+import { numberFormat, parseJson, uniqueId } from '../../../utils/format';
+import { t } from '../../../utils/i18n';
 
 export interface GuestRow {
   /** Clave en el valor (adults, children, infants, pets, rooms…). */
@@ -75,7 +75,7 @@ export class GuestPicker {
   }
 
   private summaryOf(v: GuestValue) {
-    const nf = new Intl.NumberFormat(getLocale());
+    const nf = numberFormat();
     return this.list()
       .filter(r => v[r.key] > 0)
       .map(r => `${nf.format(v[r.key])} ${v[r.key] === 1 ? r.one || r.label : r.other || r.label}`.toLowerCase())
@@ -103,7 +103,7 @@ export class GuestPicker {
     const v = this.current();
     const total = this.total(v);
     const skip = this.excludeFromTotal.split(',').map(s => s.trim());
-    const nf = new Intl.NumberFormat(getLocale());
+    const nf = numberFormat();
     return (
       <Host>
         <div class="sami-guests" role="group" aria-label={this.label || t('guests')}>

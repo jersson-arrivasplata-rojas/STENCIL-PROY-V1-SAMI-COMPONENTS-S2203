@@ -128,7 +128,8 @@
 </head>
 
 
-<body class="sami-body" data-page-title="Navegación">
+<body class="sami-body" data-docs-section="componentes" data-page-title="Navegación">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
   <sami-app-shell storage-key="sami-docs-shell">
     <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
     <sami-app-sidebar
@@ -144,7 +145,7 @@
       footer-description="Creador de SAMI"
       footer-avatar="Jersson G. Arrivasplata Rojas"
       footer-avatar-src="img/jersson-arrivasplata.jpg"
-      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
       width="md"
       resizable
       storage-key="sami-docs-sidebar"
@@ -152,10 +153,10 @@
       <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
     </sami-app-sidebar>
 
-    <sami-topbar slot="topbar">
-      <p class="sami-docs-crumb">Documentación</p>
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
-        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
         <sami-theme-toggle></sami-theme-toggle>
       </div>
@@ -179,8 +180,8 @@
             <p class="sami-small sami-text-muted">«Más» agrupa las pestañas que no caben (cambia el ancho de la ventana):</p>
             <sami-nav-overflow id="navo" label="Secciones del proyecto" value="resumen"></sami-nav-overflow>
             <sami-nav-overflow id="navo-pill" variant="pill" label="Filtros rápidos" value="todos"></sami-nav-overflow>
-          </div>
-
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-navbar id="navbar" brand="SAMI Analytics" brand-href="#" expand="md" label="Sitio">
@@ -222,14 +223,52 @@
           <p class="sami-small sami-text-muted">Si los subenlaces tienen <code>group</code> (o el enlace lleva <code>mega: true</code>), el submenú se abre como panel ancho en columnas, con icono o miniatura. En móvil los grupos se ven en el panel lateral.</p>
           <sami-navbar brand="Norte Industrial" expand="md" items='[{"label":"Inicio","href":"#","current":true},{"label":"Servicios","children":[{"label":"Estructuras metálicas","href":"#","group":"Fabricación","description":"Naves, mezzanines y escaleras","icon":"layers"},{"label":"Calderería","href":"#","group":"Fabricación","description":"Tanques y tolvas","icon":"package"},{"label":"Mantenimiento","href":"#","group":"Servicio en planta","description":"Preventivo y correctivo","icon":"wrench"},{"label":"Montaje","href":"#","group":"Servicio en planta","description":"Grúas y equipos propios","icon":"truck"}]},{"label":"Sectores","mega":true,"children":[{"label":"Minería","href":"#","image":"img/almacen.svg","description":"Plantas concentradoras"},{"label":"Energía","href":"#","image":"img/oficina.svg","description":"Subestaciones"},{"label":"Industria","href":"#","image":"img/tienda.svg","description":"Alimentos y bebidas"},{"label":"Construcción","href":"#","image":"img/equipo.svg","description":"Obras civiles"}]},{"label":"Nosotros","href":"#"}]'>
             <sami-button slot="actions" variant="primary" size="sm" label="Cotizar"></sami-button>
-          </sami-navbar>
-
+          </sami-navbar>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted">Si los subenlaces tienen <code>group</code> (o el enlace lleva <code>mega: true</code>), el submenú se abre como panel ancho en columnas, con icono o miniatura. En móvil los grupos se ven en el panel lateral.</p>
               <sami-navbar brand="Norte Industrial" expand="md" items='[{"label":"Inicio","href":"#","current":true},{"label":"Servicios","children":[{"label":"Estructuras metálicas","href":"#","group":"Fabricación","description":"Naves, mezzanines y escaleras","icon":"layers"},{"label":"Calderería","href":"#","group":"Fabricación","description":"Tanques y tolvas","icon":"package"},{"label":"Mantenimiento","href":"#","group":"Servicio en planta","description":"Preventivo y correctivo","icon":"wrench"},{"label":"Montaje","href":"#","group":"Servicio en planta","description":"Grúas y equipos propios","icon":"truck"}]},{"label":"Sectores","mega":true,"children":[{"label":"Minería","href":"#","image":"img/almacen.svg","description":"Plantas concentradoras"},{"label":"Energía","href":"#","image":"img/oficina.svg","description":"Subestaciones"},{"label":"Industria","href":"#","image":"img/tienda.svg","description":"Alimentos y bebidas"},{"label":"Construcción","href":"#","image":"img/equipo.svg","description":"Obras civiles"}]},{"label":"Nosotros","href":"#"}]'>
                 <sami-button slot="actions" variant="primary" size="sm" label="Cotizar"></sami-button>
               </sami-navbar>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-catmenu">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-catmenu">Cabecera de tienda con categorías</h3>
+          <p class="sami-small sami-text-muted">Con <code>categories</code> la barra muestra el botón «Categorías»: a la izquierda la lista y a la derecha los grupos de la categoría activa en columnas (los grupos con la misma <code>column</code> se apilan). El slot <code>search</code> pone el buscador junto a la marca y <code>layout="stacked"</code> lleva los enlaces a una segunda barra. En móvil el panel ocupa la pantalla y se navega por niveles.</p>
+          <sami-navbar brand="Norte Tech" brand-href="#" expand="lg" layout="stacked" label="Tienda" categories-label="Categorías"
+            categories='[{"id":"componentes","label":"Componentes","icon":"cpu","href":"#","groups":[{"heading":"Procesadores","links":[{"label":"Ver todo","href":"#"},{"label":"Serie Norte R5","href":"#"},{"label":"Serie Norte R7","href":"#"},{"label":"Serie Norte R9","href":"#"}]},{"heading":"Tarjetas de video","links":[{"label":"Ver todo","href":"#"},{"label":"8 GB","href":"#"},{"label":"12 GB","href":"#"},{"label":"16 GB","href":"#"}]},{"heading":"Memoria","links":[{"label":"Ver todo","href":"#"},{"label":"DDR4","href":"#"},{"label":"DDR5","href":"#"}]},{"heading":"Almacenamiento","column":3,"links":[{"label":"Ver todo","href":"#"},{"label":"SSD NVMe","href":"#"},{"label":"SSD SATA","href":"#"},{"label":"Discos duros","href":"#"}]},{"heading":"Fuentes y cases","links":[{"label":"Ver todo","href":"#"},{"label":"Fuentes de poder","href":"#"},{"label":"Cases ATX","href":"#"},{"label":"Refrigeración","href":"#"}]}]},{"id":"perifericos","label":"Periféricos","icon":"keyboard","href":"#","groups":[{"heading":"Teclados","links":[{"label":"Ver todo","href":"#"},{"label":"Mecánicos","href":"#"},{"label":"Inalámbricos","href":"#"},{"label":"Compactos","href":"#"}]},{"heading":"Mouse","links":[{"label":"Ver todo","href":"#"},{"label":"Ergonómicos","href":"#"},{"label":"Para juegos","href":"#"},{"label":"Inalámbricos","href":"#"}]},{"heading":"Audio","links":[{"label":"Ver todo","href":"#"},{"label":"Audífonos","href":"#"},{"label":"Micrófonos","href":"#"},{"label":"Parlantes","href":"#"}]},{"heading":"Cámaras web","links":[{"label":"Ver todo","href":"#"},{"label":"Full HD","href":"#"},{"label":"4K","href":"#"}]}]},{"id":"monitores","label":"Monitores","icon":"monitor","href":"#","groups":[{"heading":"Por marca","links":[{"label":"Ver todo","href":"#"},{"label":"Norte Vision","href":"#"},{"label":"Orbe","href":"#"},{"label":"Cuarzo","href":"#"},{"label":"Vértice","href":"#"},{"label":"Lumen","href":"#"}]},{"heading":"Por resolución","links":[{"label":"Ver todo","href":"#"},{"label":"HD","href":"#"},{"label":"Full HD","href":"#"},{"label":"QHD","href":"#"},{"label":"UHD 4K","href":"#"}]},{"heading":"Por tasa de refresco (Hz)","column":3,"links":[{"label":"Ver todo","href":"#"},{"label":"60 Hz - 75 Hz","href":"#"},{"label":"100 Hz - 165 Hz","href":"#"},{"label":"180 Hz - 240 Hz","href":"#"}]},{"heading":"Por uso","column":3,"links":[{"label":"Ver todo","href":"#"},{"label":"Oficina","href":"#"},{"label":"Diseño","href":"#"},{"label":"Juegos","href":"#"}]},{"heading":"Soportes","links":[{"label":"Ver todo","href":"#"},{"label":"Brazos","href":"#"},{"label":"Bases de escritorio","href":"#"},{"label":"Soportes de pared","href":"#"}]}]},{"id":"laptops","label":"Laptops","icon":"smartphone","href":"#","groups":[{"heading":"Por uso","links":[{"label":"Ver todo","href":"#"},{"label":"Hogar y estudio","href":"#"},{"label":"Empresa","href":"#"},{"label":"Juegos","href":"#"},{"label":"Diseño","href":"#"}]},{"heading":"Por pantalla","links":[{"label":"Ver todo","href":"#"},{"label":"13\" - 14\"","href":"#"},{"label":"15.6\"","href":"#"},{"label":"16\" o más","href":"#"}]},{"heading":"Accesorios","links":[{"label":"Ver todo","href":"#"},{"label":"Mochilas","href":"#"},{"label":"Cargadores","href":"#"},{"label":"Bases refrigerantes","href":"#"}]}]},{"id":"pc","label":"PC de escritorio","icon":"server","href":"#","groups":[{"heading":"Armadas","links":[{"label":"Ver todo","href":"#"},{"label":"Oficina","href":"#"},{"label":"Juegos","href":"#"},{"label":"Estación de trabajo","href":"#"}]},{"heading":"Todo en uno","links":[{"label":"Ver todo","href":"#"},{"label":"21\"","href":"#"},{"label":"24\"","href":"#"},{"label":"27\"","href":"#"}]},{"heading":"Mini PC","links":[{"label":"Ver todo","href":"#"},{"label":"Básicas","href":"#"},{"label":"Profesionales","href":"#"}]}]},{"id":"trabajo","label":"Equipos de trabajo","icon":"briefcase","href":"#","groups":[{"heading":"Impresión","links":[{"label":"Ver todo","href":"#"},{"label":"Multifuncionales","href":"#"},{"label":"Láser","href":"#"},{"label":"Tinta continua","href":"#"}]},{"heading":"Proyección","links":[{"label":"Ver todo","href":"#"},{"label":"Proyectores","href":"#"},{"label":"Ecran","href":"#"}]},{"heading":"Energía","links":[{"label":"Ver todo","href":"#"},{"label":"UPS","href":"#"},{"label":"Estabilizadores","href":"#"}]}]},{"id":"redes","label":"Redes y conectividad","icon":"wifi","href":"#","groups":[{"heading":"Inalámbrico","links":[{"label":"Ver todo","href":"#"},{"label":"Routers Wi-Fi 6","href":"#"},{"label":"Repetidores","href":"#"},{"label":"Sistemas mesh","href":"#"}]},{"heading":"Cableado","links":[{"label":"Ver todo","href":"#"},{"label":"Switches","href":"#"},{"label":"Patch cords","href":"#"},{"label":"Gabinetes","href":"#"}]},{"heading":"Rack","links":[{"label":"Ver todo","href":"#"},{"label":"Gabinetes de piso","href":"#"},{"label":"Gabinetes de pared","href":"#"},{"label":"Bandejas","href":"#"}]}]},{"id":"licencias","label":"Licencias","icon":"key-round","href":"#","groups":[{"heading":"Oficina","links":[{"label":"Ver todo","href":"#"},{"label":"Suite de oficina","href":"#"},{"label":"Correo empresarial","href":"#"}]},{"heading":"Seguridad","links":[{"label":"Ver todo","href":"#"},{"label":"Antivirus","href":"#"},{"label":"Copias de seguridad","href":"#"}]}]},{"id":"cables","label":"Cables y accesorios","icon":"link","href":"#","groups":[{"heading":"Cables","links":[{"label":"Ver todo","href":"#"},{"label":"HDMI","href":"#"},{"label":"DisplayPort","href":"#"},{"label":"USB-C","href":"#"}]},{"heading":"Adaptadores","links":[{"label":"Ver todo","href":"#"},{"label":"Hubs USB","href":"#"},{"label":"Convertidores de video","href":"#"}]}]},{"id":"ofertas","label":"Ofertas de la semana","icon":"percent","href":"#"}]'
+            items='[{"label":"Marcas","children":[{"label":"Norte Vision","href":"#"},{"label":"Orbe","href":"#"},{"label":"Cuarzo","href":"#"},{"label":"Vértice","href":"#"}]},{"label":"Ofertas","href":"#"},{"label":"Términos","href":"#"},{"label":"Servicios","children":[{"label":"Soporte técnico","href":"#"},{"label":"Garantías","href":"#"},{"label":"Ventas corporativas","href":"#"}]},{"label":"Contacto","href":"#"},{"label":"Nosotros","href":"#"}]'>
+            <sami-text-field slot="search" type="search" icon="search" label="Buscar productos" hide-label placeholder="¿Qué estás buscando?"></sami-text-field>
+            <sami-button slot="actions" variant="ghost" icon="user" label="Iniciar sesión"></sami-button>
+            <sami-button slot="actions" variant="secondary" icon="shopping-cart" label="Carrito (2)"></sami-button>
+          </sami-navbar>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <p class="sami-small sami-text-muted">Con <code>categories</code> la barra muestra el botón «Categorías»: a la izquierda la lista y a la derecha los grupos de la categoría activa en columnas (los grupos con la misma <code>column</code> se apilan). El slot <code>search</code> pone el buscador junto a la marca y <code>layout="stacked"</code> lleva los enlaces a una segunda barra. En móvil el panel ocupa la pantalla y se navega por niveles.</p>
+              <sami-navbar brand="Norte Tech" brand-href="#" expand="lg" layout="stacked" label="Tienda" categories-label="Categorías" categories='[{"id":"componentes","label":"Componentes","icon":"cpu","href":"#","groups":[{"heading":"Procesadores","links":[{"label":"Ver todo","href":"#"},{"label":"Serie Norte R5","href":"#"},{"label":"Serie Norte R7","href":"#"},{"label":"Serie Norte R9","href":"#"}]},{"heading":"Tarjetas de video","links":[{"label":"Ver todo","href":"#"},{"label":"8 GB","href":"#"},{"label":"12 GB","href":"#"},{"label":"16 GB","href":"#"}]},{"heading":"Memoria","links":[{"label":"Ver todo","href":"#"},{"label":"DDR4","href":"#"},{"label":"DDR5","href":"#"}]},{"heading":"Almacenamiento","column":3,"links":[{"label":"Ver todo","href":"#"},{"label":"SSD NVMe","href":"#"},{"label":"SSD SATA","href":"#"},{"label":"Discos duros","href":"#"}]},{"heading":"Fuentes y cases","links":[{"label":"Ver todo","href":"#"},{"label":"Fuentes de poder","href":"#"},{"label":"Cases ATX","href":"#"},{"label":"Refrigeración","href":"#"}]}]},{"id":"perifericos","label":"Periféricos","icon":"keyboard","href":"#","groups":[{"heading":"Teclados","links":[{"label":"Ver todo","href":"#"},{"label":"Mecánicos","href":"#"},{"label":"Inalámbricos","href":"#"},{"label":"Compactos","href":"#"}]},{"heading":"Mouse","links":[{"label":"Ver todo","href":"#"},{"label":"Ergonómicos","href":"#"},{"label":"Para juegos","href":"#"},{"label":"Inalámbricos","href":"#"}]},{"heading":"Audio","links":[{"label":"Ver todo","href":"#"},{"label":"Audífonos","href":"#"},{"label":"Micrófonos","href":"#"},{"label":"Parlantes","href":"#"}]},{"heading":"Cámaras web","links":[{"label":"Ver todo","href":"#"},{"label":"Full HD","href":"#"},{"label":"4K","href":"#"}]}]},{"id":"monitores","label":"Monitores","icon":"monitor","href":"#","groups":[{"heading":"Por marca","links":[{"label":"Ver todo","href":"#"},{"label":"Norte Vision","href":"#"},{"label":"Orbe","href":"#"},{"label":"Cuarzo","href":"#"},{"label":"Vértice","href":"#"},{"label":"Lumen","href":"#"}]},{"heading":"Por resolución","links":[{"label":"Ver todo","href":"#"},{"label":"HD","href":"#"},{"label":"Full HD","href":"#"},{"label":"QHD","href":"#"},{"label":"UHD 4K","href":"#"}]},{"heading":"Por tasa de refresco (Hz)","column":3,"links":[{"label":"Ver todo","href":"#"},{"label":"60 Hz - 75 Hz","href":"#"},{"label":"100 Hz - 165 Hz","href":"#"},{"label":"180 Hz - 240 Hz","href":"#"}]},{"heading":"Por uso","column":3,"links":[{"label":"Ver todo","href":"#"},{"label":"Oficina","href":"#"},{"label":"Diseño","href":"#"},{"label":"Juegos","href":"#"}]},{"heading":"Soportes","links":[{"label":"Ver todo","href":"#"},{"label":"Brazos","href":"#"},{"label":"Bases de escritorio","href":"#"},{"label":"Soportes de pared","href":"#"}]}]},{"id":"laptops","label":"Laptops","icon":"smartphone","href":"#","groups":[{"heading":"Por uso","links":[{"label":"Ver todo","href":"#"},{"label":"Hogar y estudio","href":"#"},{"label":"Empresa","href":"#"},{"label":"Juegos","href":"#"},{"label":"Diseño","href":"#"}]},{"heading":"Por pantalla","links":[{"label":"Ver todo","href":"#"},{"label":"13\" - 14\"","href":"#"},{"label":"15.6\"","href":"#"},{"label":"16\" o más","href":"#"}]},{"heading":"Accesorios","links":[{"label":"Ver todo","href":"#"},{"label":"Mochilas","href":"#"},{"label":"Cargadores","href":"#"},{"label":"Bases refrigerantes","href":"#"}]}]},{"id":"pc","label":"PC de escritorio","icon":"server","href":"#","groups":[{"heading":"Armadas","links":[{"label":"Ver todo","href":"#"},{"label":"Oficina","href":"#"},{"label":"Juegos","href":"#"},{"label":"Estación de trabajo","href":"#"}]},{"heading":"Todo en uno","links":[{"label":"Ver todo","href":"#"},{"label":"21\"","href":"#"},{"label":"24\"","href":"#"},{"label":"27\"","href":"#"}]},{"heading":"Mini PC","links":[{"label":"Ver todo","href":"#"},{"label":"Básicas","href":"#"},{"label":"Profesionales","href":"#"}]}]},{"id":"trabajo","label":"Equipos de trabajo","icon":"briefcase","href":"#","groups":[{"heading":"Impresión","links":[{"label":"Ver todo","href":"#"},{"label":"Multifuncionales","href":"#"},{"label":"Láser","href":"#"},{"label":"Tinta continua","href":"#"}]},{"heading":"Proyección","links":[{"label":"Ver todo","href":"#"},{"label":"Proyectores","href":"#"},{"label":"Ecran","href":"#"}]},{"heading":"Energía","links":[{"label":"Ver todo","href":"#"},{"label":"UPS","href":"#"},{"label":"Estabilizadores","href":"#"}]}]},{"id":"redes","label":"Redes y conectividad","icon":"wifi","href":"#","groups":[{"heading":"Inalámbrico","links":[{"label":"Ver todo","href":"#"},{"label":"Routers Wi-Fi 6","href":"#"},{"label":"Repetidores","href":"#"},{"label":"Sistemas mesh","href":"#"}]},{"heading":"Cableado","links":[{"label":"Ver todo","href":"#"},{"label":"Switches","href":"#"},{"label":"Patch cords","href":"#"},{"label":"Gabinetes","href":"#"}]},{"heading":"Rack","links":[{"label":"Ver todo","href":"#"},{"label":"Gabinetes de piso","href":"#"},{"label":"Gabinetes de pared","href":"#"},{"label":"Bandejas","href":"#"}]}]},{"id":"licencias","label":"Licencias","icon":"key-round","href":"#","groups":[{"heading":"Oficina","links":[{"label":"Ver todo","href":"#"},{"label":"Suite de oficina","href":"#"},{"label":"Correo empresarial","href":"#"}]},{"heading":"Seguridad","links":[{"label":"Ver todo","href":"#"},{"label":"Antivirus","href":"#"},{"label":"Copias de seguridad","href":"#"}]}]},{"id":"cables","label":"Cables y accesorios","icon":"link","href":"#","groups":[{"heading":"Cables","links":[{"label":"Ver todo","href":"#"},{"label":"HDMI","href":"#"},{"label":"DisplayPort","href":"#"},{"label":"USB-C","href":"#"}]},{"heading":"Adaptadores","links":[{"label":"Ver todo","href":"#"},{"label":"Hubs USB","href":"#"},{"label":"Convertidores de video","href":"#"}]}]},{"id":"ofertas","label":"Ofertas de la semana","icon":"percent","href":"#"}]' items='[{"label":"Marcas","children":[{"label":"Norte Vision","href":"#"},{"label":"Orbe","href":"#"},{"label":"Cuarzo","href":"#"},{"label":"Vértice","href":"#"}]},{"label":"Ofertas","href":"#"},{"label":"Términos","href":"#"},{"label":"Servicios","children":[{"label":"Soporte técnico","href":"#"},{"label":"Garantías","href":"#"},{"label":"Ventas corporativas","href":"#"}]},{"label":"Contacto","href":"#"},{"label":"Nosotros","href":"#"}]'>
+                <sami-text-field slot="search" type="search" icon="search" label="Buscar productos" hide-label placeholder="¿Qué estás buscando?"></sami-text-field>
+                <sami-button slot="actions" variant="ghost" icon="user" label="Iniciar sesión"></sami-button>
+                <sami-button slot="actions" variant="secondary" icon="shopping-cart" label="Carrito (2)"></sami-button>
+              </sami-navbar>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-catmenu-solo">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-catmenu-solo">Menú de categorías suelto</h3>
+          <p class="sami-small sami-text-muted"><code>sami-category-menu</code> también funciona fuera de la barra: el panel se alinea con la cabecera que lo contiene (o con el elemento de <code>anchor</code>). Una categoría sin grupos es un enlace directo.</p>
+          <header class="sami-gallery-row sami-gallery-catbar">
+            <sami-category-menu variant="secondary" label="Departamentos" columns="3" items='[{"id":"hogar","label":"Hogar","icon":"home","href":"#","description":"Todo para equipar tu casa.","groups":[{"heading":"Cocina","links":[{"label":"Ver todo","href":"#"},{"label":"Ollas","href":"#"},{"label":"Sartenes","href":"#"},{"label":"Utensilios","href":"#"}]},{"heading":"Dormitorio","links":[{"label":"Ver todo","href":"#"},{"label":"Sábanas","href":"#"},{"label":"Almohadas","href":"#"}]},{"heading":"Baño","links":[{"label":"Ver todo","href":"#"},{"label":"Toallas","href":"#"},{"label":"Organizadores","href":"#"}]}]},{"id":"oficina","label":"Oficina","icon":"briefcase","href":"#","groups":[{"heading":"Escritorio","links":[{"label":"Ver todo","href":"#"},{"label":"Sillas","href":"#"},{"label":"Escritorios","href":"#"},{"label":"Lámparas","href":"#"}]},{"heading":"Papelería","links":[{"label":"Ver todo","href":"#"},{"label":"Cuadernos","href":"#"},{"label":"Archivadores","href":"#"}]}]},{"id":"jardin","label":"Jardín","icon":"leaf","href":"#","groups":[{"heading":"Plantas","links":[{"label":"Ver todo","href":"#"},{"label":"Interior","href":"#"},{"label":"Exterior","href":"#"}]},{"heading":"Herramientas","links":[{"label":"Ver todo","href":"#"},{"label":"Riego","href":"#"},{"label":"Macetas","href":"#"}]}]},{"id":"novedades","label":"Novedades","icon":"sparkles","href":"#"}]'></sami-category-menu>
+            <strong>Casa Norte</strong>
+          </header>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <p class="sami-small sami-text-muted"><code>sami-category-menu</code> también funciona fuera de la barra: el panel se alinea con la cabecera que lo contiene (o con el elemento de <code>anchor</code>). Una categoría sin grupos es un enlace directo.</p>
+              <sami-category-menu variant="secondary" label="Departamentos" columns="3" items='[{"id":"hogar","label":"Hogar","icon":"home","href":"#","description":"Todo para equipar tu casa.","groups":[{"heading":"Cocina","links":[{"label":"Ver todo","href":"#"},{"label":"Ollas","href":"#"},{"label":"Sartenes","href":"#"},{"label":"Utensilios","href":"#"}]},{"heading":"Dormitorio","links":[{"label":"Ver todo","href":"#"},{"label":"Sábanas","href":"#"},{"label":"Almohadas","href":"#"}]},{"heading":"Baño","links":[{"label":"Ver todo","href":"#"},{"label":"Toallas","href":"#"},{"label":"Organizadores","href":"#"}]}]},{"id":"oficina","label":"Oficina","icon":"briefcase","href":"#","groups":[{"heading":"Escritorio","links":[{"label":"Ver todo","href":"#"},{"label":"Sillas","href":"#"},{"label":"Escritorios","href":"#"},{"label":"Lámparas","href":"#"}]},{"heading":"Papelería","links":[{"label":"Ver todo","href":"#"},{"label":"Cuadernos","href":"#"},{"label":"Archivadores","href":"#"}]}]},{"id":"jardin","label":"Jardín","icon":"leaf","href":"#","groups":[{"heading":"Plantas","links":[{"label":"Ver todo","href":"#"},{"label":"Interior","href":"#"},{"label":"Exterior","href":"#"}]},{"heading":"Herramientas","links":[{"label":"Ver todo","href":"#"},{"label":"Riego","href":"#"},{"label":"Macetas","href":"#"}]}]},{"id":"novedades","label":"Novedades","icon":"sparkles","href":"#"}]'></sami-category-menu>
+              <strong>Casa Norte</strong>
             </script>
           </sami-code-snippet>
         </section>
@@ -324,8 +363,8 @@
               <sami-menu-item icon="link" value="enlace">Copiar enlace</sami-menu-item>
             </sami-popover>
           </div>
-          <p class="sami-gallery-panel sami-gallery-menu-out" id="menu-out" aria-live="polite">Elige una opción de cualquier menú.</p>
-
+          <p class="sami-gallery-panel sami-gallery-menu-out" id="menu-out" aria-live="polite">Elige una opción de cualquier menú.</p>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-app-sidebar id="side-dark" label="Barra lateral oscura" logo-text="SA" workspace="analytics" workspaces='[{"value": "analytics", "label": "SAMI Analytics", "description": "Plan Pro · 12 usuarios"}, {"value": "norte", "label": "Norte Labs", "description": "Plan Growth · 24 usuarios"}, {"value": "delta", "label": "Norte Delta", "description": "Plan Starter · 3 usuarios"}]' workspace-actions='[{"separator": true}, {"label": "Crear espacio", "icon": "plus", "value": "new"}]' footer-avatar="Ana Torres" footer-heading="Ana Torres" footer-description="ana@sami-analytics.example" footer-menu='[{"label": "Mi perfil", "icon": "user", "value": "perfil"}, {"label": "Preferencias", "icon": "settings", "value": "prefs", "hint": "Ctrl+,"}, {"label": "Facturación", "icon": "credit-card", "value": "billing"}, {"separator": true}, {"heading": "Tema"}, {"label": "Claro", "type": "radio", "group": "tema", "value": "light"}, {"label": "Oscuro", "type": "radio", "group": "tema", "value": "dark"}, {"label": "Según el sistema", "type": "radio", "group": "tema", "value": "system", "checked": true}, {"separator": true}, {"label": "Cerrar sesión", "icon": "log-out", "tone": "danger", "value": "logout"}]' width="sm" resizable>
@@ -449,8 +488,8 @@
               <sami-button variant="primary" href="sitio.html" target="_blank" icon-end="external-link">Abrir el sitio de ejemplo</sami-button>
               <p class="sami-gallery-panel">El marco muestra la vista móvil: pulsa <strong>Menú</strong>. En una ventana de 1100 px o más la barra queda fija a la izquierda y la barra superior desaparece.</p>
             </div>
-          </div>
-
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-app-sidebar variant="dark" collapsible="false" heading="Oscuro" subheading="variant=&quot;dark&quot;" logo-text="NL" label="Barra lateral oscura">
@@ -492,8 +531,8 @@
             <sami-tabs id="tabs-pill" variant="pill" label="Periodo">
             </sami-tabs>
             <sami-stepper id="stepper" clickable current="1"></sami-stepper>
-          </div>
-
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-breadcrumbs id="crumbs" max-items="4"></sami-breadcrumbs>
@@ -540,8 +579,8 @@
             <div data-tab="seguridad" class="sami-gallery-panel">Contraseña, verificación en dos pasos y sesiones abiertas.</div>
             <div data-tab="avisos" class="sami-gallery-panel">Qué notificaciones recibes por correo y en la app.</div>
             <div data-tab="facturacion" class="sami-gallery-panel">Plan actual, método de pago y facturas.</div>
-          </sami-tabs>
-
+          </sami-tabs>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-tabs id="tabs-v" orientation="vertical" label="Ajustes de la cuenta">
@@ -573,8 +612,8 @@
               <p>Invita a tu equipo o envía un PDF cada lunes. Los permisos se gestionan por espacio de trabajo.</p>
               <p>Los enlaces públicos caducan a los 30 días.</p>
             </div>
-          </div>
-
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-grid sami-grid-cols-3 sami-gap-4">
@@ -599,8 +638,8 @@
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-catnav">Navegación por categorías y selector de región</h3>
           <div class="sami-gallery-row sami-mb-4"><sami-locale-picker id="sami-gallery-locale"></sami-locale-picker><sami-locale-picker id="sami-gallery-locale-c" compact></sami-locale-picker></div>
           <sami-category-nav id="sami-gallery-catnav" label="Categorías"></sami-category-nav>
-          <div class="sami-mt-4"><sami-category-nav id="sami-gallery-catnav-tabs" variant="tabs" deselectable label="Categorías en pestañas"></sami-category-nav></div>
-
+          <div class="sami-mt-4"><sami-category-nav id="sami-gallery-catnav-tabs" variant="tabs" deselectable label="Categorías en pestañas"></sami-category-nav></div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-locale-picker id="sami-gallery-locale"></sami-locale-picker><sami-locale-picker id="sami-gallery-locale-c" compact></sami-locale-picker>
@@ -616,8 +655,8 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-bn">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-bn">Navegación inferior (móvil)</h3>
-          <sami-bottom-nav id="bnav" always active="#/inicio" label="Navegación de la app"></sami-bottom-nav>
-
+          <sami-bottom-nav id="bnav" always active="#/inicio" label="Navegación de la app"></sami-bottom-nav>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-bottom-nav id="bnav" always active="#/inicio" label="Navegación de la app"></sami-bottom-nav>
@@ -642,12 +681,8 @@
       <a class="sami-docs-pager__link is-prev" href="components-widgets.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Widgets</span></a>
       <a class="sami-docs-pager__link is-next" href="components-busqueda.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Búsqueda y filtros</span></a>
       <details class="sami-docs-pager__all">
-        <summary>Todas las páginas</summary>
+        <summary>Todas las categorías</summary>
         <ol>
-        <li><a href="components.html">Guía</a></li>
-        <li><a href="components-marca.html">Marca y diseño</a></li>
-        <li><a href="components-personalizar.html">Personalizar y extender</a></li>
-        <li><a href="components-proyecto.html">Proyecto</a></li>
         <li><a href="components-diseno.html">Diseño y rejilla</a></li>
         <li><a href="components-botones.html">Botones</a></li>
         <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
@@ -684,6 +719,7 @@
   </sami-drawer>
 
   <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
 
   <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
   <script src="gallery-demo.js"></script>

@@ -1,6 +1,6 @@
 import { Component, Event, EventEmitter, h, Host, Prop, Watch } from '@stencil/core';
-import { moneyFormat, parseJson } from '../../../utils/format';
-import { getLocale, t } from '../../../utils/i18n';
+import { moneyFormat, numberFormat, parseJson } from '../../../utils/format';
+import { t } from '../../../utils/i18n';
 import { PromoResult } from '../../molecules/promo-code/promo-code';
 
 export interface CartItem {
@@ -146,7 +146,7 @@ export class Cart {
   render() {
     const items = this.list();
     const tt = this.totals(items);
-    const nf = new Intl.NumberFormat(getLocale());
+    const nf = numberFormat();
     const heading = this.heading || t('cartHeading');
     if (!items.length) {
       return (

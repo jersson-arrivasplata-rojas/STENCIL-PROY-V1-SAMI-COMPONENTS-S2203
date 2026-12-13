@@ -1,5 +1,5 @@
 import { Component, Event, EventEmitter, h, Host, Prop } from '@stencil/core';
-import { parseJson } from '../../../utils/format';
+import { numberFormat, parseJson } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
 import { safeUrl } from '../../../utils/sanitize';
 
@@ -119,7 +119,7 @@ export class Itinerary {
   render() {
     const days = this.list();
     const all = days.reduce((a, d) => a.concat(d.items || []), [] as ItineraryItem[]);
-    const nf = new Intl.NumberFormat(getLocale());
+    const nf = numberFormat();
     const count = (k: string) => all.filter(i => (i.kind || 'place') === k).length;
     const stats = [
       { icon: 'map-pin', n: count('place'), one: t('itinPlace'), other: t('itinPlaces') },

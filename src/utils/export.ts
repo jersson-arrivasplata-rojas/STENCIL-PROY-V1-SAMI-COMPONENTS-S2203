@@ -1,3 +1,4 @@
+import { numberFormat } from './format';
 /**
  * Exportación sin dependencias: Excel (.xlsx), Word (.docx), PDF, CSV, JSON, HTML y Markdown.
  *
@@ -113,10 +114,10 @@ export function formatCell(v: unknown, col: ExportColumn, locale = 'es', currenc
   const n = toNumber(v);
   const type = col.type || 'text';
   try {
-    if (type === 'currency' && n !== null) return new Intl.NumberFormat(locale, { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
-    if (type === 'percent' && n !== null) return new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1 }).format(n / 100);
-    if (type === 'integer' && n !== null) return new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(n);
-    if (type === 'number' && n !== null) return new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(n);
+    if (type === 'currency' && n !== null) return numberFormat({ style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }, locale).format(n);
+    if (type === 'percent' && n !== null) return numberFormat({ style: 'percent', maximumFractionDigits: 1 }, locale).format(n / 100);
+    if (type === 'integer' && n !== null) return numberFormat({ maximumFractionDigits: 0 }, locale).format(n);
+    if (type === 'number' && n !== null) return numberFormat({ maximumFractionDigits: 2 }, locale).format(n);
     if (type === 'date' && typeof v === 'string' && ISO_DATE.test(v)) {
       const [, y, m, d] = ISO_DATE.exec(v) as RegExpExecArray;
       return new Date(Date.UTC(+y, +m - 1, +d)).toLocaleDateString(locale, { timeZone: 'UTC', day: '2-digit', month: '2-digit', year: 'numeric' });

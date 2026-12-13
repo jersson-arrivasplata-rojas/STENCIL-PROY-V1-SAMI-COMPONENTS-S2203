@@ -1,6 +1,6 @@
 import { Component, h, Host, Prop } from '@stencil/core';
-import { parseJson } from '../../../utils/format';
-import { getLocale, t } from '../../../utils/i18n';
+import { numberFormat, parseJson } from '../../../utils/format';
+import { t } from '../../../utils/i18n';
 
 export interface BlueprintItem {
   /** Nombre del equipo o pieza («Mesa CNC · planta»). */
@@ -53,7 +53,7 @@ export class Blueprint {
 
   private fmt(n: number): string {
     try {
-      return new Intl.NumberFormat(getLocale(), { maximumFractionDigits: 2 }).format(n);
+      return numberFormat({ maximumFractionDigits: 2 }).format(n);
     } catch (e) {
       return String(n);
     }

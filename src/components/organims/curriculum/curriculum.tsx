@@ -1,6 +1,6 @@
 import { Component, Event, EventEmitter, h, Host, Prop, State, Watch } from '@stencil/core';
-import { parseJson, uniqueId } from '../../../utils/format';
-import { getLocale, t } from '../../../utils/i18n';
+import { numberFormat, parseJson, uniqueId } from '../../../utils/format';
+import { t } from '../../../utils/i18n';
 import { safeUrl } from '../../../utils/sanitize';
 
 export type LessonType = 'video' | 'reading' | 'quiz' | 'project' | 'live' | 'file';
@@ -115,7 +115,7 @@ export class Curriculum {
     const all = mods.reduce((a, m) => a.concat(m.lessons), [] as Lesson[]);
     const done = all.filter(l => l.status === 'done').length;
     const total = all.reduce((s, l) => s + this.mins(l.duration), 0);
-    const nf = new Intl.NumberFormat(getLocale());
+    const nf = numberFormat();
     const allOpen = mods.every(m => this.open[m.id]);
     const anyProgress = all.some(l => l.status === 'done' || l.status === 'current');
     return (

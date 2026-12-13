@@ -571,14 +571,14 @@ export declare interface SamiBottomNav extends Components.SamiBottomNav {
 
 
 @ProxyCmp({
-  inputs: ['description', 'href', 'label', 'name']
+  inputs: ['description', 'href', 'label', 'layout', 'name']
 })
 @Component({
   selector: 'sami-brand',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['description', 'href', 'label', 'name'],
+  inputs: ['description', 'href', 'label', 'layout', 'name'],
 })
 export class SamiBrand {
   protected el: HTMLElement;
@@ -593,14 +593,14 @@ export declare interface SamiBrand extends Components.SamiBrand {}
 
 
 @ProxyCmp({
-  inputs: ['items', 'maxItems', 'separator']
+  inputs: ['items', 'label', 'maxItems', 'separator']
 })
 @Component({
   selector: 'sami-breadcrumbs',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['items', 'maxItems', 'separator'],
+  inputs: ['items', 'label', 'maxItems', 'separator'],
 })
 export class SamiBreadcrumbs {
   protected el: HTMLElement;
@@ -890,6 +890,41 @@ export declare interface SamiCart extends Components.SamiCart {
 
 
 @ProxyCmp({
+  inputs: ['anchor', 'breakpoint', 'columns', 'items', 'label', 'open', 'value', 'variant'],
+  methods: ['show', 'hide', 'toggle']
+})
+@Component({
+  selector: 'sami-category-menu',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anchor', 'breakpoint', 'columns', 'items', 'label', 'open', 'value', 'variant'],
+})
+export class SamiCategoryMenu {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiToggle', 'samiSelect']);
+  }
+}
+
+
+import type { CategoryMenuSelect as ISamiCategoryMenuCategoryMenuSelect } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiCategoryMenu extends Components.SamiCategoryMenu {
+  /**
+   * Se emite al abrir o cerrar; el detalle es el nuevo estado.
+   */
+  samiToggle: EventEmitter<CustomEvent<boolean>>;
+  /**
+   * Se emite al elegir un enlace o una categoría sin grupos. Con `preventDefault()` no se navega.
+   */
+  samiSelect: EventEmitter<CustomEvent<ISamiCategoryMenuCategoryMenuSelect>>;
+}
+
+
+@ProxyCmp({
   inputs: ['deselectable', 'items', 'label', 'minTile', 'value', 'variant']
 })
 @Component({
@@ -940,7 +975,7 @@ export declare interface SamiChart extends Components.SamiChart {}
 
 
 @ProxyCmp({
-  inputs: ['avatar', 'composer', 'heading', 'height', 'me', 'messages', 'placeholder', 'status', 'subheading'],
+  inputs: ['avatar', 'composer', 'heading', 'height', 'label', 'me', 'messages', 'placeholder', 'status', 'subheading'],
   methods: ['addMessage', 'setFocus']
 })
 @Component({
@@ -948,7 +983,7 @@ export declare interface SamiChart extends Components.SamiChart {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['avatar', 'composer', 'heading', 'height', 'me', 'messages', 'placeholder', 'status', 'subheading'],
+  inputs: ['avatar', 'composer', 'heading', 'height', 'label', 'me', 'messages', 'placeholder', 'status', 'subheading'],
 })
 export class SamiChat {
   protected el: HTMLElement;
@@ -3241,14 +3276,14 @@ export declare interface SamiNavStack extends Components.SamiNavStack {
 
 
 @ProxyCmp({
-  inputs: ['brand', 'brandHref', 'expand', 'items', 'label', 'logo', 'sticky', 'translucent', 'variant']
+  inputs: ['brand', 'brandHref', 'categories', 'categoriesLabel', 'expand', 'items', 'label', 'layout', 'logo', 'sticky', 'translucent', 'variant']
 })
 @Component({
   selector: 'sami-navbar',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['brand', 'brandHref', 'expand', 'items', 'label', 'logo', 'sticky', 'translucent', 'variant'],
+  inputs: ['brand', 'brandHref', 'categories', 'categoriesLabel', 'expand', 'items', 'label', 'layout', 'logo', 'sticky', 'translucent', 'variant'],
 })
 export class SamiNavbar {
   protected el: HTMLElement;
@@ -3440,6 +3475,35 @@ export class SamiPageHeader {
 
 
 export declare interface SamiPageHeader extends Components.SamiPageHeader {}
+
+
+@ProxyCmp({
+  inputs: ['logo', 'message', 'minDuration', 'open', 'timeout', 'variant', 'waitFor'],
+  methods: ['show', 'hide']
+})
+@Component({
+  selector: 'sami-page-loader',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['logo', 'message', 'minDuration', 'open', 'timeout', 'variant', 'waitFor'],
+})
+export class SamiPageLoader {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiLoaded']);
+  }
+}
+
+
+export declare interface SamiPageLoader extends Components.SamiPageLoader {
+  /**
+   * Se emite al quitarse.
+   */
+  samiLoaded: EventEmitter<CustomEvent<void>>;
+}
 
 
 @ProxyCmp({
@@ -3910,7 +3974,7 @@ export declare interface SamiQrCode extends Components.SamiQrCode {}
 
 
 @ProxyCmp({
-  inputs: ['addLabel', 'collapsible', 'disabled', 'max', 'min', 'name', 'size', 'step', 'value', 'variant'],
+  inputs: ['addLabel', 'collapsible', 'disabled', 'label', 'max', 'min', 'name', 'size', 'step', 'value', 'variant'],
   methods: ['setFocus']
 })
 @Component({
@@ -3918,7 +3982,7 @@ export declare interface SamiQrCode extends Components.SamiQrCode {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['addLabel', 'collapsible', 'disabled', 'max', 'min', 'name', 'size', 'step', 'value', 'variant'],
+  inputs: ['addLabel', 'collapsible', 'disabled', 'label', 'max', 'min', 'name', 'size', 'step', 'value', 'variant'],
 })
 export class SamiQuantityStepper {
   protected el: HTMLElement;
@@ -4315,6 +4379,34 @@ export declare interface SamiSearchBar extends Components.SamiSearchBar {
    * Enviaron la búsqueda; detalle: valores por `name` (y `data` si el segmento la tiene).
    */
   samiSearch: EventEmitter<CustomEvent<Record<string, unknown>>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['compact', 'label', 'shortcut']
+})
+@Component({
+  selector: 'sami-search-button',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['compact', 'label', 'shortcut'],
+})
+export class SamiSearchButton {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiSearchOpen']);
+  }
+}
+
+
+export declare interface SamiSearchButton extends Components.SamiSearchButton {
+  /**
+   * Al pulsarlo: pide abrir la búsqueda.
+   */
+  samiSearchOpen: EventEmitter<CustomEvent<void>>;
 }
 
 
@@ -4778,14 +4870,14 @@ export declare interface SamiStat extends Components.SamiStat {}
 
 
 @ProxyCmp({
-  inputs: ['clickable', 'current', 'orientation', 'steps']
+  inputs: ['clickable', 'current', 'label', 'orientation', 'steps']
 })
 @Component({
   selector: 'sami-stepper',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['clickable', 'current', 'orientation', 'steps'],
+  inputs: ['clickable', 'current', 'label', 'orientation', 'steps'],
 })
 export class SamiStepper {
   protected el: HTMLElement;
@@ -5362,6 +5454,51 @@ export declare interface SamiToggleButton extends Components.SamiToggleButton {
 
 
 @ProxyCmp({
+  inputs: ['kind', 'label', 'sample', 'tokens']
+})
+@Component({
+  selector: 'sami-token-scale',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['kind', 'label', 'sample', 'tokens'],
+})
+export class SamiTokenScale {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SamiTokenScale extends Components.SamiTokenScale {}
+
+
+@ProxyCmp({
+  inputs: ['heading', 'themes', 'tokens'],
+  methods: ['refresh']
+})
+@Component({
+  selector: 'sami-token-swatches',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['heading', 'themes', 'tokens'],
+})
+export class SamiTokenSwatches {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SamiTokenSwatches extends Components.SamiTokenSwatches {}
+
+
+@ProxyCmp({
   inputs: ['back', 'backHref', 'backLabel', 'heading', 'headingLevel', 'sticky']
 })
 @Component({
@@ -5412,14 +5549,14 @@ export declare interface SamiTooltip extends Components.SamiTooltip {}
 
 
 @ProxyCmp({
-  inputs: ['menuLabel', 'menuPlacement', 'mobileOnly', 'searchLabel']
+  inputs: ['menuLabel', 'menuPlacement', 'mobileOnly', 'searchLabel', 'searchPlacement']
 })
 @Component({
   selector: 'sami-topbar',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['menuLabel', 'menuPlacement', 'mobileOnly', 'searchLabel'],
+  inputs: ['menuLabel', 'menuPlacement', 'mobileOnly', 'searchLabel', 'searchPlacement'],
 })
 export class SamiTopbar {
   protected el: HTMLElement;

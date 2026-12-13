@@ -4,6 +4,7 @@ import { parseJson, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { haptic, onBackButton } from '../../../utils/platform';
 import { safeUrl } from '../../../utils/sanitize';
+import { lockScroll, unlockScroll } from '../../../utils/scroll-lock';
 
 export interface OnboardingSlide {
   title: string;
@@ -65,6 +66,7 @@ export class Onboarding {
   }
 
   disconnectedCallback() {
+    unlockScroll(this);
     if (this.offBack) this.offBack();
   }
 
@@ -76,7 +78,7 @@ export class Onboarding {
       this.index = 0;
       this.skipped = true;
       openDialog(dlg);
-      document.documentElement.classList.add('sami-modal-open');
+      lockScroll(this);
       this.offBack = onBackButton(() => {
         if (this.index > 0) this.go(this.index - 1);
         else this.finish(true);
@@ -130,7 +132,7 @@ export class Onboarding {
   }
 
   private onNativeClose = () => {
-    document.documentElement.classList.remove('sami-modal-open');
+    unlockScroll(this);
     if (this.offBack) this.offBack();
     this.offBack = undefined;
     if (this.open) {

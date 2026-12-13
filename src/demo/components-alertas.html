@@ -128,7 +128,8 @@
 </head>
 
 
-<body class="sami-body" data-page-title="Alertas y avisos">
+<body class="sami-body" data-docs-section="componentes" data-page-title="Alertas y avisos">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
   <sami-app-shell storage-key="sami-docs-shell">
     <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
     <sami-app-sidebar
@@ -144,7 +145,7 @@
       footer-description="Creador de SAMI"
       footer-avatar="Jersson G. Arrivasplata Rojas"
       footer-avatar-src="img/jersson-arrivasplata.jpg"
-      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
       width="md"
       resizable
       storage-key="sami-docs-sidebar"
@@ -152,10 +153,10 @@
       <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
     </sami-app-sidebar>
 
-    <sami-topbar slot="topbar">
-      <p class="sami-docs-crumb">Documentación</p>
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
-        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
         <sami-theme-toggle></sami-theme-toggle>
       </div>
@@ -187,6 +188,25 @@
           </sami-code-snippet>
         </section>
 
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-pageloader">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-pageloader">Carga de la página</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Se ve desde el primer pintado, antes de que llegue JavaScript, y se apaga sola cuando la página terminó de cargar. Esta documentación lo usa en cada página. En una app de una página, <code>show()</code> al cambiar de ruta y <code>hide()</code> al terminar.</p>
+          <div class="sami-gallery-row">
+            <sami-button id="sami-gallery-pl-open" icon="hourglass" label="Pantalla completa (2 s)"></sami-button>
+            <sami-button id="sami-gallery-pl-bar-open" variant="secondary" label="Barra arriba (2 s)"></sami-button>
+          </div>
+          <sami-page-loader id="sami-gallery-pl-bar" variant="bar" open="false"></sami-page-loader>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <p class="sami-small sami-text-muted sami-mb-3">Se ve desde el primer pintado, antes de que llegue JavaScript, y se apaga sola cuando la página terminó de cargar. Esta documentación lo usa en cada página. En una app de una página, <code>show()</code> al cambiar de ruta y <code>hide()</code> al terminar.</p>
+              <sami-button id="sami-gallery-pl-open" icon="hourglass" label="Pantalla completa (2 s)"></sami-button>
+              <sami-button id="sami-gallery-pl-bar-open" variant="secondary" label="Barra arriba (2 s)"></sami-button>
+              <sami-page-loader id="sami-gallery-pl" open="false" logo="img/sami-mark.svg" message="Cargando Norte Labs…"></sami-page-loader>
+              <sami-page-loader id="sami-gallery-pl-bar" variant="bar" open="false"></sami-page-loader>
+            </script>
+          </sami-code-snippet>
+        </section>
+
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-alerts">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-alerts">Alertas</h3>
           <div class="sami-gallery-stack">
@@ -196,7 +216,7 @@
               <sami-button slot="actions" size="sm" variant="secondary" label="Ampliar plan"></sami-button>
             </sami-alert>
             <sami-alert tone="danger" heading="No se pudo sincronizar">Norte Labs rechazó la conexión. Reintenta en unos minutos.</sami-alert>
-          </div>
+          </div>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -218,7 +238,7 @@
             <sami-banner tone="warning" heading="Tu certificado vence en 5 días" message="Renuévalo para seguir emitiendo comprobantes." action-label="Renovar"></sami-banner>
             <sami-banner tone="danger" variant="solid" message="No se pudo sincronizar. Reintentaremos en 1 minuto." dismissible></sami-banner>
             <sami-banner tone="accent" variant="solid" icon="sparkles" heading="Nuevo" message="Arma tu viaje día a día con Mi viaje." action-label="Probar"></sami-banner>
-          </div>
+          </div>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -242,7 +262,7 @@
           <p id="sami-gallery-ad-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
           <sami-alert-dialog id="sami-gallery-ad-ok-d" tone="success" heading="Pedido enviado" message="Te avisaremos cuando salga del almacén." auto-close="4000"></sami-alert-dialog>
           <sami-alert-dialog id="sami-gallery-ad-ask-d" tone="question" heading="¿Enviar la factura al cliente?" message="Se enviará F001-00004821 por correo." confirm-label="Enviar" cancel-label="No enviar"></sami-alert-dialog>
-          <sami-alert-dialog id="sami-gallery-ad-del-d" tone="danger" heading="¿Eliminar el proyecto?" message="Se borrarán 48 tareas. No se puede deshacer." confirm-label="Eliminar" cancel-label="Cancelar" confirm-text="ELIMINAR"></sami-alert-dialog>
+          <sami-alert-dialog id="sami-gallery-ad-del-d" tone="danger" heading="¿Eliminar el proyecto?" message="Se borrarán 48 tareas. No se puede deshacer." confirm-label="Eliminar" cancel-label="Cancelar" confirm-text="ELIMINAR"></sami-alert-dialog>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -268,7 +288,7 @@
             <sami-button id="sami-gallery-tour-steps" variant="ghost" icon="compass" label="Recorrido de 3 pasos"></sami-button>
           </div>
           <sami-tour id="sami-gallery-tour-a"></sami-tour>
-          <sami-tour id="sami-gallery-tour-b" variant="surface" spotlight></sami-tour>
+          <sami-tour id="sami-gallery-tour-b" variant="surface" spotlight></sami-tour>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -299,12 +319,8 @@
       <a class="sami-docs-pager__link is-prev" href="components-busqueda.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Búsqueda y filtros</span></a>
       <a class="sami-docs-pager__link is-next" href="components-capas.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Modales y capas</span></a>
       <details class="sami-docs-pager__all">
-        <summary>Todas las páginas</summary>
+        <summary>Todas las categorías</summary>
         <ol>
-        <li><a href="components.html">Guía</a></li>
-        <li><a href="components-marca.html">Marca y diseño</a></li>
-        <li><a href="components-personalizar.html">Personalizar y extender</a></li>
-        <li><a href="components-proyecto.html">Proyecto</a></li>
         <li><a href="components-diseno.html">Diseño y rejilla</a></li>
         <li><a href="components-botones.html">Botones</a></li>
         <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
@@ -337,6 +353,7 @@
   </sami-app-shell>
 
   <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
 
   <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
   <script src="gallery-demo.js"></script>

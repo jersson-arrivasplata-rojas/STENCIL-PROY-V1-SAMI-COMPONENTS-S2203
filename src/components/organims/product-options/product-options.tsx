@@ -1,6 +1,6 @@
 import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State } from '@stencil/core';
-import { moneyFormat, parseJson, uniqueId } from '../../../utils/format';
-import { getLocale, t } from '../../../utils/i18n';
+import { moneyFormat, numberFormat, parseJson, uniqueId } from '../../../utils/format';
+import { t } from '../../../utils/i18n';
 
 export interface ProductOption {
   id: string;
@@ -349,7 +349,7 @@ export class ProductOptions {
               ) : null}
               {this.showSubmit ? (
                 <sami-button class="sami-popt__submit" variant="primary" block onClick={() => this.submit()}>
-                  {(this.submitLabel || t('optSubmit')).replace('{n}', new Intl.NumberFormat(getLocale()).format(this.quantity)).replace('{total}', this.money(d.total))}
+                  {(this.submitLabel || t('optSubmit')).replace('{n}', numberFormat().format(this.quantity)).replace('{total}', this.money(d.total))}
                 </sami-button>
               ) : null}
             </div>

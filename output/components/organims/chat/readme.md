@@ -15,17 +15,18 @@ samiSend se puede cancelar (preventDefault) si la app añade el mensaje por su c
 
 ## Properties
 
-| Property      | Attribute     | Description                                                  | Type                                        | Default     |
-| ------------- | ------------- | ------------------------------------------------------------ | ------------------------------------------- | ----------- |
-| `avatar`      | `avatar`      | Avatar del contacto en la cabecera.                          | `string`                                    | `undefined` |
-| `composer`    | `composer`    | Muestra el redactor.                                         | `boolean`                                   | `true`      |
-| `heading`     | `heading`     | Nombre del contacto o del canal (cabecera).                  | `string`                                    | `undefined` |
-| `height`      | `height`      | Altura del hilo (CSS); por defecto ocupa el alto disponible. | `string`                                    | `undefined` |
-| `me`          | `me`          | Tu nombre, para los mensajes enviados desde el redactor.     | `string`                                    | `''`        |
-| `messages`    | `messages`    | Mensajes: array o JSON, del más antiguo al más reciente.     | `ChatMessage[] \| string`                   | `[]`        |
-| `placeholder` | `placeholder` | Placeholder del redactor.                                    | `string`                                    | `undefined` |
-| `status`      | `status`      | Estado del contacto.                                         | `"away" \| "busy" \| "offline" \| "online"` | `undefined` |
-| `subheading`  | `subheading`  | Texto bajo el nombre (p. ej. «En línea»).                    | `string`                                    | `undefined` |
+| Property      | Attribute     | Description                                                     | Type                                        | Default     |
+| ------------- | ------------- | --------------------------------------------------------------- | ------------------------------------------- | ----------- |
+| `avatar`      | `avatar`      | Avatar del contacto en la cabecera.                             | `string`                                    | `undefined` |
+| `composer`    | `composer`    | Muestra el redactor.                                            | `boolean`                                   | `true`      |
+| `heading`     | `heading`     | Nombre del contacto o del canal (cabecera).                     | `string`                                    | `undefined` |
+| `height`      | `height`      | Altura del hilo (CSS); por defecto ocupa el alto disponible.    | `string`                                    | `undefined` |
+| `label`       | `label`       | Nombre accesible del hilo de mensajes (por defecto «Mensajes»). | `string`                                    | `undefined` |
+| `me`          | `me`          | Tu nombre, para los mensajes enviados desde el redactor.        | `string`                                    | `''`        |
+| `messages`    | `messages`    | Mensajes: array o JSON, del más antiguo al más reciente.        | `ChatMessage[] \| string`                   | `[]`        |
+| `placeholder` | `placeholder` | Placeholder del redactor.                                       | `string`                                    | `undefined` |
+| `status`      | `status`      | Estado del contacto.                                            | `"away" \| "busy" \| "offline" \| "online"` | `undefined` |
+| `subheading`  | `subheading`  | Texto bajo el nombre (p. ej. «En línea»).                       | `string`                                    | `undefined` |
 
 
 ## Events

@@ -4,7 +4,7 @@
   "description": "Librería de Web Components accesible, segura y en tres idiomas (español, inglés y portugués).",
   "lang": "es",
   "dir": "ltr",
-  "start_url": "./",
+  "start_url": "./demo/ejemplos.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f5f7fb",

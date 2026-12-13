@@ -1,6 +1,6 @@
 import { Component, Element, Event, EventEmitter, h, Host, Prop, State } from '@stencil/core';
-import { parseJson } from '../../../utils/format';
-import { getLocale, t } from '../../../utils/i18n';
+import { numberFormat, parseJson } from '../../../utils/format';
+import { t } from '../../../utils/i18n';
 import { safeUrl } from '../../../utils/sanitize';
 
 export interface CategoryItem {
@@ -95,7 +95,7 @@ export class CategoryNav {
 
   render() {
     const list = parseJson<CategoryItem[]>(this.items, []);
-    const nf = new Intl.NumberFormat(getLocale());
+    const nf = numberFormat();
     const tabs = this.variant === 'tabs';
     return (
       <Host>

@@ -1,0 +1,75 @@
+/* Insignia (.sami-badge): la usa sami-badge y el kit «solo CSS».
+   Variables y mixins: @stencil/sass solo los inyecta en el archivo de entrada. */
+@use "../variables.scss" as *;
+@use "../mixins.scss" as *;
+
+.sami-badge {
+  @include sami-type(var(--sami-text-xs), 500);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--sami-radius-full);
+  border: 1px solid transparent;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  --tone-text: var(--sami-ink-2);
+  --tone-soft: var(--sami-surface-2);
+  --tone-solid: var(--sami-ink-2);
+  --tone-ink: var(--sami-on-solid);
+}
+
+.sami-badge--sm {
+  height: 18px;
+  padding: 0 6px;
+  font-size: var(--sami-text-2xs);
+}
+
+@include sami-tone-vars('.sami-badge');
+
+.sami-badge--soft {
+  background: var(--tone-soft);
+  color: var(--tone-text);
+}
+
+.sami-badge--outline {
+  background: transparent;
+  border-color: var(--sami-line-strong);
+  color: var(--sami-ink-2);
+}
+
+.sami-badge--solid {
+  background: var(--tone-solid);
+  color: var(--tone-ink);
+  font-weight: 600;
+}
+
+/* Cancelado, desactivado: atenuado */
+.sami-badge--muted {
+  opacity: 0.85;
+}
+.sami-badge--muted.sami-badge--outline {
+  border-style: dashed;
+}
+
+/* Estado en curso */
+.sami-badge .sami-spin {
+  animation: sami-spin 0.9s linear infinite;
+  @include sami-reduced-motion {
+    animation: none;
+  }
+}
+
+.sami-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone-solid);
+  flex-shrink: 0;
+}
+
+.sami-badge--square {
+  border-radius: var(--sami-radius-xs);
+}

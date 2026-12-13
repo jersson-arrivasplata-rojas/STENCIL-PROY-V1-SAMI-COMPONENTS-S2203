@@ -7,6 +7,7 @@
  */
 
 import { GALLERY_DICT } from './i18n-gallery.js';
+import { DOCS_DICT } from './i18n-docs.js';
 
 /** [español, inglés, portugués] */
 const DICT = [
@@ -571,7 +572,8 @@ const DICT = [
 ];
 
 const MAPS = { en: new Map(), pt: new Map() };
-DICT.concat(GALLERY_DICT).forEach(([es, en, pt]) => {
+// Primero los textos de las páginas de componentes: si un texto ya estaba en la demo, gana su traducción
+DOCS_DICT.concat(DICT, GALLERY_DICT).forEach(([es, en, pt]) => {
   MAPS.en.set(es, en);
   MAPS.pt.set(es, pt);
 });
@@ -601,8 +603,8 @@ export function tr(text) {
   return hit === undefined ? text : String(text).replace(key, hit);
 }
 
-const ATTRS = ['label', 'heading', 'text', 'holder', 'note', 'subheading', 'description', 'placeholder', 'aria-label', 'title', 'footer-heading', 'footer-description', 'link-label', 'value-text', 'search-placeholder', 'meta', 'hint', 'caption', 'empty-text', 'target-label', 'delta-label', 'link-text', 'action-label', 'menu-label', 'eyebrow', 'image-alt', 'excerpt', 'category', 'badge', 'dates', 'image-tag', 'price-note', 'price-unit', 'due-label', 'total-label', 'alt'];
-const JSON_ATTRS = ['workspaces', 'workspace-actions', 'footer-menu', 'options', 'items', 'methods', 'lanes', 'segments', 'images', 'actions'];
+const ATTRS = ['label', 'heading', 'text', 'holder', 'note', 'subheading', 'description', 'placeholder', 'aria-label', 'title', 'footer-heading', 'footer-description', 'link-label', 'value-text', 'search-placeholder', 'meta', 'hint', 'caption', 'empty-text', 'target-label', 'delta-label', 'link-text', 'action-label', 'menu-label', 'eyebrow', 'image-alt', 'excerpt', 'category', 'badge', 'dates', 'image-tag', 'price-note', 'price-unit', 'due-label', 'total-label', 'alt', 'categories-label', 'error', 'pattern-message', 'required-message', 'label-open', 'back-label', 'filter-placeholder'];
+const JSON_ATTRS = ['workspaces', 'workspace-actions', 'footer-menu', 'options', 'items', 'methods', 'lanes', 'segments', 'images', 'actions', 'categories'];
 const SKIP = /^(SCRIPT|STYLE|CODE|PRE|TEXTAREA|SAMI-CODE-SNIPPET|SAMI-ICON|SVG)$/;
 const textSrc = new WeakMap();
 const attrSrc = new WeakMap();

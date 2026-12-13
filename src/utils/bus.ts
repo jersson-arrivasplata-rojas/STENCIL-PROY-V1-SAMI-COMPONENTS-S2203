@@ -9,6 +9,10 @@
  * - Entre pestañas: `crossTab: true` usa BroadcastChannel si existe.
  * - Con iframes: `connectFrame(win, origin)` reenvía por postMessage y solo
  *   acepta mensajes de los orígenes que indiques.
+ * - Petición y respuesta: `request(tema, datos)` devuelve una promesa con lo que
+ *   conteste quien registró `reply(tema, fn)` (otra app, otro iframe, otra pestaña).
+ * - `scope('pagos')` da la misma API con los temas bajo «pagos/…», para que cada
+ *   equipo use sus nombres sin chocar con los demás.
  *
  *   const bus = createBus('tienda');
  *   const off = bus.on('carrito:actualizado', d => pintar(d.total), { replay: true });
@@ -44,13 +48,34 @@ export interface OnOptions {
   ignoreSelf?: boolean;
 }
 
-export interface SamiBus {
-  readonly name: string;
+export interface RequestOptions {
+  /** Milisegundos de espera antes de rechazar la promesa (5000 por defecto). */
+  timeout?: number;
+}
+
+/** Contesta a `request()`: lo que devuelva (o la promesa que resuelva) es la respuesta. */
+export type ReplyHandler<T = any, R = any> = (detail: T, meta: BusMeta) => R | Promise<R>;
+
+/** Lo común al bus y a sus ámbitos (`scope`). */
+export interface SamiBusApi {
   emit<T = any>(topic: string, detail?: T): void;
   on<T = any>(topic: string, handler: BusHandler<T>, options?: OnOptions): () => void;
   once<T = any>(topic: string, handler: BusHandler<T>): () => void;
   /** Último valor emitido de un tema (o `undefined`). */
   last<T = any>(topic: string): T | undefined;
+  /**
+   * Pide algo a otra app y espera su respuesta (la primera que llegue). Se rechaza si
+   * nadie contesta a tiempo o si quien contesta lanza un error.
+   */
+  request<R = any, T = any>(topic: string, detail?: T, options?: RequestOptions): Promise<R>;
+  /** Contesta las peticiones de un tema. Devuelve la función para dejar de contestar. */
+  reply<T = any, R = any>(topic: string, handler: ReplyHandler<T, R>): () => void;
+  /** La misma API con los temas bajo «prefijo/…». */
+  scope(prefix: string): SamiBusApi;
+}
+
+export interface SamiBus extends SamiBusApi {
+  readonly name: string;
   /** Reenvía un evento DOM (p. ej. `samiChange` de un componente) como tema del bus. */
   forward(target: EventTarget, eventName: string, topic: string): () => void;
   /** Conecta un iframe (o la ventana padre) por postMessage. */
@@ -60,6 +85,8 @@ export interface SamiBus {
 
 const EVENT = 'sami:bus';
 const TOPIC_RE = /^[\w.:/-]{1,120}$/;
+/** Sufijo del tema por el que vuelven las respuestas de `request()`. */
+const REPLY = '/reply';
 
 interface Envelope {
   __samiBus: string;
@@ -143,13 +170,19 @@ export function createBus(name: string = 'sami', options: BusOptions = {}): Sami
     };
   }
 
+  /** Emite y devuelve el id del mensaje (lo usa `request` para casar la respuesta). */
+  const send = (topic: string, detail: any, id: string = newId()): string => {
+    checkTopic(topic);
+    const env: Envelope = { __samiBus: name, topic, detail, meta: { topic, source, time: Date.now(), id } };
+    deliver(env);
+    broadcast(env);
+    return env.meta.id;
+  };
+
   const bus: SamiBus = {
     name,
     emit(topic, detail) {
-      checkTopic(topic);
-      const env: Envelope = { __samiBus: name, topic, detail, meta: { topic, source, time: Date.now(), id: newId() } };
-      deliver(env);
-      broadcast(env);
+      send(topic, detail);
     },
     on(topic, handler, opts = {}) {
       if (topic !== '*') checkTopic(topic);
@@ -177,6 +210,47 @@ export function createBus(name: string = 'sami', options: BusOptions = {}): Sami
     },
     last(topic) {
       return st.last[topic];
+    },
+    request(topic, detail, opts = {}) {
+      checkTopic(topic + REPLY);
+      const timeout = opts.timeout == null ? 5000 : opts.timeout;
+      return new Promise((resolve, reject) => {
+        // El id va antes de emitir: una respuesta síncrona (un error inmediato) ya lo encuentra
+        const id = newId();
+        let timer: any = null;
+        // Se escucha antes de emitir: quien contesta en la misma página lo hace enseguida
+        const off = bus.on(topic + REPLY, (d: any) => {
+          if (!d || d.re !== id) return;
+          off();
+          clearTimeout(timer);
+          if (d.ok) resolve(d.value);
+          else reject(new Error(d.error || `[sami] bus: «${topic}» respondió con un error.`));
+        });
+        send(topic, detail, id);
+        timer = setTimeout(() => {
+          off();
+          reject(new Error(`[sami] bus: nadie respondió a «${topic}» en ${timeout} ms.`));
+        }, timeout);
+      });
+    },
+    reply(topic, handler) {
+      checkTopic(topic + REPLY);
+      return bus.on(topic, (d, meta) => {
+        let out: any;
+        try {
+          out = handler(d, meta);
+        } catch (e) {
+          send(topic + REPLY, { re: meta.id, ok: false, error: String((e && (e as Error).message) || e) });
+          return;
+        }
+        Promise.resolve(out).then(
+          value => send(topic + REPLY, { re: meta.id, ok: true, value }),
+          e => send(topic + REPLY, { re: meta.id, ok: false, error: String((e && e.message) || e) }),
+        );
+      });
+    },
+    scope(prefix) {
+      return scoped(bus, prefix);
     },
     forward(target, eventName, topic) {
       checkTopic(topic);
@@ -213,4 +287,30 @@ export function createBus(name: string = 'sami', options: BusOptions = {}): Sami
     },
   };
   return bus;
+}
+
+/** Ámbito: la misma API con los temas bajo «prefijo/…» (el comodín * solo oye los suyos). */
+function scoped(base: SamiBusApi, prefix: string): SamiBusApi {
+  checkTopic(prefix);
+  const p = prefix + '/';
+  const full = (topic: string) => p + topic;
+  const api: SamiBusApi = {
+    emit: (topic, detail) => base.emit(full(topic), detail),
+    on(topic, handler, opts) {
+      if (topic !== '*') return base.on(full(topic), handler, opts);
+      return base.on(
+        '*',
+        (d, m) => {
+          if (m.topic.indexOf(p) === 0) handler(d, { topic: m.topic.slice(p.length), source: m.source, time: m.time, id: m.id });
+        },
+        opts,
+      );
+    },
+    once: (topic, handler) => base.once(full(topic), handler),
+    last: topic => base.last(full(topic)),
+    request: (topic, detail, opts) => base.request(full(topic), detail, opts),
+    reply: (topic, handler) => base.reply(full(topic), handler),
+    scope: sub => scoped(api, sub),
+  };
+  return api;
 }

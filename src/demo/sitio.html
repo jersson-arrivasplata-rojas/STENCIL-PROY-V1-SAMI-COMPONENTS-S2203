@@ -112,6 +112,7 @@
     })();
   </script>
   <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="site.css" />
   <script type="module" src="../build/sami.esm.js"></script>
   <style>
     /* Solo el layout del ejemplo: los colores salen de los tokens */
@@ -138,6 +139,7 @@
 </head>
 
 <body class="sami-body">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
   <sami-app-shell breakpoint="1100" id="site">
     <sami-app-sidebar slot="sidebar" id="site-side" variant="muted" width="272" collapsible="false"
       heading="Norte Labs" subheading="Ingeniería de software y producto" logo-text="NL" href="#inicio" label="Menú del sitio">
@@ -289,6 +291,9 @@
   </script>
   <script type="module">
     import { autoTranslate, translateDom } from './i18n.js';
+    import { setupPageView } from './view-toggle.js';
+    // «Escritorio | Móvil»: con Móvil, este mismo sitio dentro de un teléfono
+    setupPageView(document.querySelector('.site-demo'), { iconOnly: false });
     autoTranslate(document.body);
     document.getElementById('site-lang').addEventListener('samiChange', function () {
       translateDom(document.body);
@@ -302,7 +307,7 @@
       <ul>
         <li><a href="components.html">Documentación y componentes</a></li>
         <li><a href="components-sitios.html">Secciones de sitio web</a></li>
-        <li><a href="../index.html">Demo SAMI Suite</a></li>
+        <li><a href="ejemplos.html">Demo SAMI Suite</a></li>
       </ul>
     </div>
   </noscript>

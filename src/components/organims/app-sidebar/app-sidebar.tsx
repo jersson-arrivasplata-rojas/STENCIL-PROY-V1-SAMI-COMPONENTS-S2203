@@ -1,5 +1,5 @@
 import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State, Watch } from '@stencil/core';
-import { parseJson, uniqueId } from '../../../utils/format';
+import { initials, parseJson, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { safeUrl } from '../../../utils/sanitize';
 import { hostChildren } from '../../../utils/slots';
@@ -360,11 +360,12 @@ export class AppSidebar {
     );
   }
 
-  private renderLogo() {
+  /** Logo de la marca o del espacio activo: imagen, logo-text o las iniciales del nombre. */
+  private renderLogo(name = this.heading) {
     const src = safeUrl(this.logo, { images: true });
     return (
       <span class="sami-app-sidebar__logo" aria-hidden="true">
-        {src ? <img src={src} alt="" width="32" height="32" /> : (this.logoText || (this.heading || 'S').slice(0, 2)).toUpperCase()}
+        {src ? <img src={src} alt="" width="32" height="32" /> : (this.logoText || initials(name || 'SAMI')).toUpperCase()}
       </span>
     );
   }
@@ -388,7 +389,7 @@ export class AppSidebar {
       spaces.length > 1 || actions.length ? (
         <sami-popover class="sami-app-sidebar__menu" placement="bottom-start" width="264px" label={t('sidebarWorkspaces')} {...this.onSelect('workspace', actions)}>
           <button slot="trigger" type="button" class="sami-app-sidebar__button" title={t('sidebarSwitchWorkspace')}>
-            {this.renderLogo()}
+            {this.renderLogo(title)}
             {this.renderText(title, sub)}
             <sami-icon class="sami-app-sidebar__chevron" name="chevrons-up-down" size={16}></sami-icon>
           </button>
@@ -403,12 +404,12 @@ export class AppSidebar {
         </sami-popover>
       ) : this.href ? (
         <a class="sami-app-sidebar__button" href={safeUrl(this.href)} title={title}>
-          {this.renderLogo()}
+          {this.renderLogo(title)}
           {this.renderText(title, sub)}
         </a>
       ) : (
         <div class="sami-app-sidebar__button is-static">
-          {this.renderLogo()}
+          {this.renderLogo(title)}
           {this.renderText(title, sub)}
         </div>
       );

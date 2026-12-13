@@ -58,6 +58,9 @@ export class Chat {
   /** Altura del hilo (CSS); por defecto ocupa el alto disponible. */
   @Prop() height?: string;
 
+  /** Nombre accesible del hilo de mensajes (por defecto «Mensajes»). */
+  @Prop() label?: string;
+
   /** Envío desde el redactor; detalle: el texto. Cancelable. */
   @Event({ cancelable: true }) samiSend: EventEmitter<string>;
 
@@ -148,7 +151,7 @@ export class Chat {
               </div>
             </header>
           ) : null}
-          <div class="sami-chat__log" role="log" aria-live="polite" aria-label={t('messages')} tabindex="0" ref={el => (this.logEl = el)} style={this.height ? { height: this.height } : undefined}>
+          <div class="sami-chat__log" role="log" aria-live="polite" aria-label={this.label || t('messages')} tabindex="0" ref={el => (this.logEl = el)} style={this.height ? { height: this.height } : undefined}>
             {list.map(m => {
               const d = parseISODate(m.time) || today();
               const dayKey = m.time.slice(0, 10);

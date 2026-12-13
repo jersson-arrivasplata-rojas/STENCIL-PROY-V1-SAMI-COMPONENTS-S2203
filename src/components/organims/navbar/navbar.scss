@@ -153,9 +153,71 @@ sami-navbar[sticky] {
   cursor: pointer;
 }
 
+/* Tiendas: botón de categorías, buscador y segunda barra de enlaces */
+.sami-navbar__categories {
+  flex-shrink: 0;
+}
+.sami-navbar--search .sami-navbar__inner {
+  gap: var(--sami-space-4);
+}
+.sami-navbar__search {
+  flex: 1;
+  min-width: 0;
+  max-width: var(--sami-navbar-search-max, 640px);
+  margin: 0 auto;
+}
+.sami-navbar__row2 {
+  border-top: var(--sami-border-width) solid var(--sami-line);
+  background: var(--sami-navbar-subbar-bg, var(--sami-surface-2));
+  color: var(--sami-navbar-subbar-ink, inherit);
+}
+.sami-navbar--inverse .sami-navbar__row2 {
+  border-top-color: rgba(var(--sami-light-rgb), 0.08);
+  background: var(--sami-navbar-subbar-bg, rgba(var(--sami-light-rgb), 0.04));
+}
+.sami-navbar__inner--row2 {
+  height: 44px;
+  .sami-navbar__links {
+    justify-content: flex-end;
+  }
+  .sami-navbar__link {
+    height: 32px;
+    font-size: var(--sami-text-sm);
+  }
+}
+
+/* Pantallas estrechas: el buscador baja a su propia fila */
+@media (max-width: 639.98px) {
+  .sami-navbar--search .sami-navbar__inner:not(.sami-navbar__inner--row2) {
+    flex-wrap: wrap;
+    row-gap: var(--sami-space-2);
+    column-gap: var(--sami-space-2);
+    height: auto;
+    padding-top: var(--sami-space-2);
+    padding-bottom: var(--sami-space-3);
+  }
+  .sami-navbar--search .sami-navbar__search {
+    order: 10;
+    flex: 1 0 100%;
+    max-width: none;
+  }
+  /* La marca toma el espacio que sobra (y se recorta): la primera fila no se parte */
+  .sami-navbar--search .sami-navbar__brand {
+    flex: 1 1 0;
+  }
+  /* Las acciones con icono (cuenta, carrito) muestran solo el icono */
+  .sami-navbar--search .sami-navbar__actions sami-button[icon] .sami-btn__label {
+    @include sami-visually-hidden;
+  }
+  .sami-navbar--search .sami-navbar__actions {
+    gap: var(--sami-space-1);
+  }
+}
+
 /* Por debajo del punto de expansión: enlaces al panel */
 @mixin sami-navbar-collapsed {
-  .sami-navbar__nav {
+  .sami-navbar__nav,
+  .sami-navbar__row2 {
     display: none;
   }
   .sami-navbar__toggler {

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Gráfico · SAMI</title>
+  <meta name="description" content="Gráfico SVG sin dependencias, con las reglas de dataviz:" />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
+  <link rel="author" href="https://jerssonarrivasplata.com" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="componente-chart.html" />
+  <link rel="alternate" hreflang="es" href="componente-chart.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="componente-chart.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="componente-chart.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="componente-chart.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Gráfico · SAMI" />
+  <meta property="og:description" content="Gráfico SVG sin dependencias, con las reglas de dataviz:" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gráfico · SAMI" />
+  <meta name="twitter:description" content="Gráfico SVG sin dependencias, con las reglas de dataviz:" />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Gráfico",
+      "description": "Gráfico SVG sin dependencias, con las reglas de dataviz:",
+      "inLanguage": "es",
+      "url": "componente-chart.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Componentes",
+          "item": "componentes.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Gráfico",
+          "item": "componente-chart.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Gráfico" data-docs-section="componentes">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+  <div class="sami-docs-layout">
+  <article class="sami-docs-article" id="sami-docs-article">
+    <header class="sami-docs-page-head sami-docs-comp-head">
+      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Gráficos e indicadores","href":"components-graficos.html"},{"label":"Gráfico"}]'></sami-breadcrumbs>
+      <p class="sami-docs-eyebrow"><sami-icon name="bar-chart" size="14"></sami-icon> Gráficos e indicadores</p>
+      <h1 class="sami-docs-page-title">Gráfico</h1>
+      <p class="sami-docs-page-lead" lang="es">Gráfico SVG sin dependencias, con las reglas de dataviz:</p>
+      <div class="sami-docs-comp-more" lang="es">
+        <ul class="sami-docs-list"><li>Colores categóricos en orden fijo (--sami-series-1…8), validados para daltonismo.</li><li>Marcas finas: líneas de 2px, barras ≤ 24px con extremo de dato redondeado (4px) y esquina recta en la base, 2px de hueco entre barras/segmentos, anillo de superficie en los puntos.</li><li>Leyenda con ≥ 2 series; tooltip con crosshair (línea/área) o por banda (barras); mismo detalle con teclado.</li><li>Vista de tabla siempre disponible; textura 45°/135° opcional (CVD, impresión).</li><li>Al recargar (<code>loading</code>) conserva el render anterior con opacidad reducida: sin saltos.</li></ul>
+        <p>Tipos: line, area, bar (vertical u <code>horizontal</code>, agrupadas o <code>stacked</code>), donut, pie, scatter (series con <code>points: [[x, y], …]</code>) y gauge (un valor sobre <code>max</code>).</p>
+      </div>
+      <div class="sami-docs-comp-meta">
+        <code class="sami-docs-tag" translate="no">&lt;sami-chart&gt;</code>
+        <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-chart&gt;&lt;/sami-chart&gt;" label="Copiar la etiqueta"></sami-copy-button>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-graficos.html#sami-gallery-title-charts" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/chart/chart.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/chart/readme.md" target="_blank" label="Readme"></sami-button></span>
+      </div>
+    </header>
+    <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
+      <h2 id="sami-docs-c-mobile">En el teléfono</h2>
+      <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span> <span>Toca un punto o una barra para ver su valor.</span></sami-alert>
+      <p class="sami-docs-note"><span>Funciona en apps híbridas (Capacitor, Cordova o PWA): es un Web Component dentro de la vista web.</span> <span>Pulsa «Vista móvil» en cualquier ejemplo para verlo a 390 px.</span> <a href="components-movil.html#sami-gallery-support">Qué pasa con cada componente en el teléfono</a></p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-examples">
+      <h2 id="sami-docs-c-examples">Ejemplos</h2>
+      <div class="sami-docs-examples">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-basic-h">
+        <h3 class="sami-gallery-card__title" id="sami-docs-c-basic-h">Básico</h3>
+        <div class="sami-docs-demo">
+          <sami-chart id="ch-pie" type="pie" label="Visitas por canal" height="220"></sami-chart>
+        </div>
+        <template class="sami-docs-src" data-js="ch-pie:data">
+          <div class="sami-docs-demo">
+            <sami-chart id="ch-pie" type="pie" label="Visitas por canal" height="220"></sami-chart>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-chart id="ch-pie" type="pie" label="Visitas por canal" height="220"></sami-chart>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('#ch-pie').data = { labels: ['Orgánico', 'Pago', 'Referidos', 'Correo', 'Redes'], series: [{ name: 'Visitas', values: [4200, 2600, 1500, 900, 700] }] };
+          </script>
+        </sami-code-snippet>
+      </section>
+      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
+      <div class="sami-docs-more-grid">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">type</code>, <code translate="no">value-format</code> y <code translate="no">max</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-graficos.html#sami-gallery-title-charts">Gráficos</a></p>
+        <div class="sami-docs-demo">
+          <sami-chart id="ch-gauge" type="gauge" label="Cuota trimestral" value-format="percent" max="100" target="85" target-label="Meta"></sami-chart>
+        </div>
+        <template class="sami-docs-src" data-js="ch-gauge:data">
+          <div class="sami-docs-demo">
+            <sami-chart id="ch-gauge" type="gauge" label="Cuota trimestral" value-format="percent" max="100" target="85" target-label="Meta"></sami-chart>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-chart
+              id="ch-gauge"
+              type="gauge"
+              label="Cuota trimestral"
+              value-format="percent"
+              max="100"
+              target="85"
+              target-label="Meta"
+            ></sami-chart>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('#ch-gauge').data = { labels: ['Cuota'], series: [{ name: 'Cuota', values: [72] }] };
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">type</code>, <code translate="no">x-label</code> y <code translate="no">y-label</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-graficos.html#sami-gallery-title-charts">Gráficos</a></p>
+        <div class="sami-docs-demo">
+          <sami-chart id="ch-scatter" type="scatter" label="Usuarios frente a tickets" x-label="Usuarios activos" y-label="Tickets al mes" height="240"></sami-chart>
+        </div>
+        <template class="sami-docs-src" data-js="ch-scatter:data">
+          <div class="sami-docs-demo">
+            <sami-chart id="ch-scatter" type="scatter" label="Usuarios frente a tickets" x-label="Usuarios activos" y-label="Tickets al mes" height="240"></sami-chart>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-chart
+              id="ch-scatter"
+              type="scatter"
+              label="Usuarios frente a tickets"
+              x-label="Usuarios activos"
+              y-label="Tickets al mes"
+              height="240"
+            ></sami-chart>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('#ch-scatter').data = { labels: [], series: [
+              { name: 'Plan Pro', points: [[12, 4], [25, 7], [31, 6], [44, 11], [52, 9], [60, 14]] },
+              { name: 'Plan Empresa', points: [[80, 12], [96, 18], [120, 15], [140, 22], [165, 19]] }
+            ] };
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-3-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-3-h">Con <code translate="no">type</code>, <code translate="no">horizontal</code> y <code translate="no">value-format</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-graficos.html#sami-gallery-title-charts">Gráficos</a></p>
+        <div class="sami-docs-demo">
+          <sami-chart id="ch-hbar" type="bar" horizontal label="Ingresos por región" value-format="currency" height="220"></sami-chart>
+        </div>
+        <template class="sami-docs-src" data-js="ch-hbar:data">
+          <div class="sami-docs-demo">
+            <sami-chart id="ch-hbar" type="bar" horizontal label="Ingresos por región" value-format="currency" height="220"></sami-chart>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-chart
+              id="ch-hbar"
+              type="bar"
+              horizontal
+              label="Ingresos por región"
+              value-format="currency"
+              height="220"
+            ></sami-chart>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('#ch-hbar').data = { labels: ['Lima Metropolitana', 'Arequipa', 'La Libertad', 'Piura', 'Cusco'], series: [{ name: 'Ingresos', values: [184000, 62000, 48000, 31000, 27000] }] };
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-4-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-4-h">Con <code translate="no">type</code> y <code translate="no">show-values</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-graficos.html#sami-gallery-title-charts">Gráficos</a></p>
+        <div class="sami-docs-demo">
+          <sami-chart id="ch-heat" type="heatmap" label="Tickets por día y hora" height="220" show-values></sami-chart>
+        </div>
+        <template class="sami-docs-src" data-js="ch-heat:data">
+          <div class="sami-docs-demo">
+            <sami-chart id="ch-heat" type="heatmap" label="Tickets por día y hora" height="220" show-values></sami-chart>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-chart id="ch-heat" type="heatmap" label="Tickets por día y hora" height="220" show-values></sami-chart>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('#ch-heat').data = { labels: hours, series: [
+              { name: 'Lun', values: [12, 28, 35, 30, 22, 9] },
+              { name: 'Mar', values: [10, 25, 31, 33, 20, 8] },
+              { name: 'Mié', values: [14, 30, 38, 29, 24, 11] },
+              { name: 'Jue', values: [9, 22, 27, 26, 18, 7] },
+              { name: 'Vie', values: [8, 18, 24, 21, 15, null] }
+            ] };
+          </script>
+        </sami-code-snippet>
+      </section>
+      </div>
+      <div id="sami-docs-c-context">
+        <h3 class="sami-docs-h3">En contexto</h3>
+        <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-graficos.html#sami-gallery-title-charts"><span>Gráficos</span></a></li></ul>
+      </div>
+      </div>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-usage">
+      <h2 id="sami-docs-c-usage">Uso</h2>
+      <p>Con SAMI cargado en la página, la etiqueta funciona en HTML y en cualquier framework. Si tu proyecto usa un empaquetador, importa solo este componente.</p>
+      <sami-code-snippet heading="Instalar y usar">
+        <script type="text/plain" data-language="html" data-label="HTML">
+<link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
+<script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
+
+<sami-chart type="pie" label="Visitas por canal" height="220"></sami-chart>
+        </script>
+        <script type="text/plain" data-language="bash" data-label="npm">
+npm install @jersson-arrivasplata-rojas/sami
+        </script>
+        <script type="text/plain" data-language="js" data-label="Solo este componente">
+import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+import { defineCustomElement } from '@jersson-arrivasplata-rojas/sami/dist/components/sami-chart';
+
+defineCustomElement(); // registra <sami-chart> y los componentes que usa
+        </script>
+        <script type="text/plain" data-language="tsx" data-label="React">
+// React 19: la etiqueta tal cual.
+// React 16–18: envoltorios <SamiChart> (ver la guía por framework).
+// Tipos: HTMLSamiChartElement en @jersson-arrivasplata-rojas/sami
+export function Ejemplo() {
+  return (
+    <sami-chart type="pie" label="Visitas por canal" height="220" />
+  );
+}
+        </script>
+        <script type="text/plain" data-language="vue" data-label="Vue">
+<!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
+<template>
+  <sami-chart type="pie" label="Visitas por canal" height="220"></sami-chart>
+</template>
+        </script>
+        <script type="text/plain" data-language="angular" data-label="Angular">
+<!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
+<sami-chart type="pie" label="Visitas por canal" height="220"></sami-chart>
+        </script>
+      </sami-code-snippet>
+      <p class="sami-docs-note">Svelte, Solid y los demás, y los detalles de cada framework: <a href="components.html#sami-docs-install">guía de instalación</a> · <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía por framework</a>.</p>
+
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-api">
+      <h2 id="sami-docs-c-api">API</h2>
+      
+      <h3 class="sami-docs-h3" id="sami-docs-c-props">Propiedades</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Propiedad / atributo</th><th scope="col">Descripción</th><th scope="col">Tipo</th><th scope="col">Por defecto</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">compact</code></th><td><span lang="es">Vista previa sin ejes, leyenda ni interacción (tarjetas).</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">currency</code></th><td><span lang="es">Moneda para valueFormat="currency".</span></td><td><code translate="no">string</code></td><td><code translate="no">'USD'</code></td></tr>
+            <tr><th scope="row"><code translate="no">data</code></th><td><span lang="es">Datos: { labels: string[], series: [{ name, values, slot?, comparison? }] } (objeto o JSON).</span></td><td><code translate="no"><a href="#sami-docs-t-ChartData">ChartData</a> | string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">height</code></th><td><span lang="es">Alto del área de dibujo en px.</span></td><td><code translate="no">number</code></td><td><code translate="no">260</code></td></tr>
+            <tr><th scope="row"><code translate="no">horizontal</code></th><td><span lang="es">Barras horizontales (etiquetas largas o rankings). Solo type="bar".</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">label</code></th><td><span lang="es">Nombre accesible del gráfico (y título de la tabla).</span></td><td><code translate="no">string</code></td><td><code translate="no">''</code></td></tr>
+            <tr><th scope="row"><code translate="no">legend</code></th><td><span lang="es">Leyenda: auto (≥ 2 series) o none.</span></td><td><code translate="no">"auto" | "none"</code></td><td><code translate="no">'auto'</code></td></tr>
+            <tr><th scope="row"><code translate="no">loading</code></th><td><span lang="es">Recargando: mantiene el marco anterior atenuado.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">max</code></th><td><span lang="es">Máximo de la escala del indicador (type="gauge").</span></td><td><code translate="no">number</code></td><td><code translate="no">100</code></td></tr>
+            <tr><th scope="row"><code translate="no">showValues</code><br><code class="sami-docs-attr" translate="no">show-values</code></th><td><span lang="es">Mapa de calor: escribe el valor dentro de cada celda (si cabe), con tinta que contrasta con el relleno.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">showViewToggle</code><br><code class="sami-docs-attr" translate="no">show-view-toggle</code></th><td><span lang="es">Muestra el botón para alternar gráfico / tabla.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">true</code></td></tr>
+            <tr><th scope="row"><code translate="no">stacked</code></th><td><span lang="es">Barras apiladas en lugar de agrupadas.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">target</code></th><td><span lang="es">Línea de referencia (objetivo, límite).</span></td><td><code translate="no">number</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">targetLabel</code><br><code class="sami-docs-attr" translate="no">target-label</code></th><td><span lang="es">Nombre de la línea de referencia.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">texture</code></th><td><span lang="es">Activa la textura de rayas (canal de accesibilidad, no decorativo).</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">type</code></th><td><span lang="es">Tipo de gráfico.</span></td><td><code translate="no">"area" | "bar" | "donut" | "gauge" | "heatmap" | "line" | "pie" | "polar" | "radar" | "scatter"</code></td><td><code translate="no">'line'</code></td></tr>
+            <tr><th scope="row"><code translate="no">valueFormat</code><br><code class="sami-docs-attr" translate="no">value-format</code></th><td><span lang="es">Formato de los valores.</span></td><td><code translate="no">"compact" | "currency" | "decimal" | "duration" | "number" | "percent" | "time"</code></td><td><code translate="no">'number'</code></td></tr>
+            <tr><th scope="row"><code translate="no">view</code> <sami-badge size="sm">Cambia sola</sami-badge></th><td><span lang="es">Vista actual.</span></td><td><code translate="no">"chart" | "table"</code></td><td><code translate="no">'chart'</code></td></tr>
+            <tr><th scope="row"><code translate="no">xFormat</code><br><code class="sami-docs-attr" translate="no">x-format</code></th><td><span lang="es">Formato de los valores del eje X (type="scatter").</span></td><td><code translate="no">"compact" | "currency" | "decimal" | "duration" | "number" | "percent" | "time"</code></td><td><code translate="no">'number'</code></td></tr>
+            <tr><th scope="row"><code translate="no">xLabel</code><br><code class="sami-docs-attr" translate="no">x-label</code></th><td><span lang="es">Título del eje X (type="scatter").</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">yLabel</code><br><code class="sami-docs-attr" translate="no">y-label</code></th><td><span lang="es">Título del eje Y (type="scatter").</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-types">Tipos de datos</h3>
+        <p>Forma de las listas y objetos que acepta. Asígnalos por JavaScript o, si el tipo admite texto, como JSON en el atributo.</p>
+        <h4 class="sami-docs-h4" id="sami-docs-t-ChartData"><code translate="no">ChartData</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export interface ChartData {
+  labels: string[];
+  series: ChartSeries[];
+}
+          </script>
+        </sami-code-snippet>
+        <h4 class="sami-docs-h4" id="sami-docs-t-ChartType"><code translate="no">ChartType</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export type ChartType = 'line' | 'area' | 'bar' | 'donut' | 'pie' | 'polar' | 'scatter' | 'gauge' | 'radar' | 'heatmap';
+          </script>
+        </sami-code-snippet>
+        <h4 class="sami-docs-h4" id="sami-docs-t-ValueFormat"><code translate="no">ValueFormat</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export type ValueFormat = 'number' | 'compact' | 'currency' | 'percent' | 'decimal' | 'time' | 'duration';
+          </script>
+        </sami-code-snippet>
+      <p class="sami-docs-note">Colores, radios, espacios y tipografía salen de los tokens <code translate="no">--sami-*</code>: <a href="components-personalizar.html#sami-docs-tokens">estilos desde un solo lugar</a>.</p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-related">
+      <h2 id="sami-docs-c-related">Relacionados</h2>
+      <h3 class="sami-docs-h3">Usa</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-skeleton.html"><span>Esqueleto de carga</span><code translate="no">sami-skeleton</code></a></li><li><a class="sami-docs-chip" href="componente-empty-state.html"><span>Estado vacío</span><code translate="no">sami-empty-state</code></a></li><li><a class="sami-docs-chip" href="componente-button.html"><span>Botón</span><code translate="no">sami-button</code></a></li></ul>
+      <h3 class="sami-docs-h3">Lo usan</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-report-card.html"><span>Tarjeta de informe</span><code translate="no">sami-report-card</code></a></li></ul>
+      <h3 class="sami-docs-h3">En Gráficos e indicadores</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-progress.html"><span>Barra de progreso</span><code translate="no">sami-progress</code></a></li><li><a class="sami-docs-chip" href="componente-review-score.html"><span>Nota de reseñas</span><code translate="no">sami-review-score</code></a></li><li><a class="sami-docs-chip" href="componente-rating-breakdown.html"><span>Resumen de reseñas</span><code translate="no">sami-rating-breakdown</code></a></li></ul>
+    </section>
+    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
+      <a class="sami-docs-pager__link is-prev" href="componente-progress.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Barra de progreso</span></a>
+      <a class="sami-docs-pager__link is-next" href="componente-review-score.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Nota de reseñas</span></a>
+    </nav>
+  </article>
+  <aside class="sami-docs-toc" aria-label="En esta página">
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+  </aside>
+  </div>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

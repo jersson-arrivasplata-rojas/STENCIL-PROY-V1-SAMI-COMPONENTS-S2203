@@ -1,0 +1,36 @@
+/*
+  Barra superior del sitio: las secciones de site.js (Guía SAMI, Solo CSS, Diseño,
+  Componentes y Ejemplos). La usan la documentación (vía gallery.css) y Ejemplos, que es
+  la suite y no carga los estilos de la galería. Solo tokens.
+*/
+/* Las secciones son un sami-nav-overflow: muestra las pestañas que caben y el resto en «Más»
+   (mide el espacio él mismo). Aquí solo se ajusta a la altura de la barra superior. */
+sami-topbar .sami-topbar__start:has(> .sami-docs-topnav) { flex: 1 1 auto; align-self: stretch; }
+.sami-docs-topnav { flex: 1 1 auto; align-self: stretch; min-width: 0; }
+.sami-docs-topnav .sami-navo { height: 100%; }
+.sami-docs-topnav .sami-navo--underline { border-bottom: 0; }
+.sami-docs-topnav .sami-navo__list { height: 100%; }
+.sami-docs-topnav .sami-navo__link { height: calc(var(--sami-topbar-height) - 1px); color: var(--sami-ink-2); }
+.sami-docs-topnav .sami-navo__link.is-current { color: var(--sami-accent-text); font-weight: 600; }
+/* El buscador (sami-search-button) va a la derecha, junto a las acciones (search-placement="end") */
+/* (desde 640px: por debajo, sami-topbar lo deja en un botón de solo icono) */
+@media (min-width: 640px) { sami-topbar:has(.sami-docs-topnav) .sami-topbar__search { --sami-search-button-width: min(260px, 100%); flex-shrink: 0; } }
+@media (min-width: 640px) and (max-width: 1279.98px) { sami-topbar:has(.sami-docs-topnav) .sami-topbar__search { --sami-search-button-width: min(220px, 100%); } }
+@media (max-width: 1439.98px) { .sami-docs-topnav .sami-navo__link { padding: 0 var(--sami-space-2); } }
+/* Por debajo de 900px la barra se oculta y las secciones pasan al menú lateral */
+@media (max-width: 899.98px) { .sami-docs-topnav { display: none; } }
+/* Vista móvil (view-toggle.js): selector y teléfono, en la documentación y en las páginas completas */
+/* Selector «Escritorio | Móvil» (sami-segmented, de view-toggle.js) */
+.sami-docs-view { display: flex; width: fit-content; }
+.sami-gallery-card > .sami-docs-view { margin: 0 0 var(--sami-space-3) auto; }
+:is(.sami-docs-page-head, .sami-docs-hero) > .sami-docs-view { margin-top: var(--sami-space-4); }
+/* Dentro del teléfono no hay selector (la página ya se está viendo en móvil), ni en un teléfono de verdad */
+.is-phone-embed .sami-docs-view { display: none; }
+@media (max-width: 639.98px) { .sami-docs-view { display: none; } }
+/* Vista móvil de una página completa (sami-modal con el teléfono) */
+.sami-docs-phone-modal .sami-docs-phone { margin: 0 auto; }
+.sami-docs-phone { display: flex; flex-direction: column; align-items: center; gap: var(--sami-space-2); padding: var(--sami-space-4) var(--sami-space-2); border-radius: var(--sami-radius-lg); background: var(--sami-surface-2); }
+.sami-docs-phone[hidden], .sami-gallery-card > [hidden] { display: none !important; }
+.sami-docs-phone__device { max-width: 100%; overflow: hidden; padding: 10px 6px; border: 1px solid var(--sami-line-strong); border-radius: 28px; background: var(--sami-surface-3); box-shadow: var(--sami-shadow-2); }
+.sami-docs-phone iframe { display: block; max-width: 100%; height: 200px; border: 0; border-radius: 20px; background: var(--sami-bg); }
+.sami-docs-phone__cap { margin: 0; color: var(--sami-muted); font-size: var(--sami-text-xs); }

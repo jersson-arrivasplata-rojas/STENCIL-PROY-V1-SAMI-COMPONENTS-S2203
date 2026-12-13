@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Comparador antes y después · SAMI</title>
+  <meta name="description" content="Comparador «antes / después»: dos imágenes superpuestas y un divisor que se arrastra (o se mueve con las flechas, Inicio y Fin) para descubrir una u otra. El divisor es un input ty" />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
+  <link rel="author" href="https://jerssonarrivasplata.com" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="componente-compare-slider.html" />
+  <link rel="alternate" hreflang="es" href="componente-compare-slider.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="componente-compare-slider.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="componente-compare-slider.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="componente-compare-slider.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Comparador antes y después · SAMI" />
+  <meta property="og:description" content="Comparador «antes / después»: dos imágenes superpuestas y un divisor que se arrastra (o se mueve con las flechas, Inicio y Fin) para descubrir una u otra. El divisor es un input ty" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Comparador antes y después · SAMI" />
+  <meta name="twitter:description" content="Comparador «antes / después»: dos imágenes superpuestas y un divisor que se arrastra (o se mueve con las flechas, Inicio y Fin) para descubrir una u otra. El divisor es un input ty" />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Comparador antes y después",
+      "description": "Comparador «antes / después»: dos imágenes superpuestas y un divisor que se arrastra (o se mueve con las flechas, Inicio y Fin) para descubrir una u otra. El divisor es un input ty",
+      "inLanguage": "es",
+      "url": "componente-compare-slider.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Componentes",
+          "item": "componentes.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Comparador antes y después",
+          "item": "componente-compare-slider.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Comparador antes y después" data-docs-section="componentes">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+  <div class="sami-docs-layout">
+  <article class="sami-docs-article" id="sami-docs-article">
+    <header class="sami-docs-page-head sami-docs-comp-head">
+      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Medios e imágenes","href":"components-medios.html"},{"label":"Comparador antes y después"}]'></sami-breadcrumbs>
+      <p class="sami-docs-eyebrow"><sami-icon name="image" size="14"></sami-icon> Medios e imágenes</p>
+      <h1 class="sami-docs-page-title">Comparador antes y después</h1>
+      <p class="sami-docs-page-lead" lang="es">Comparador «antes / después»: dos imágenes superpuestas y un divisor que se arrastra (o se mueve con las flechas, Inicio y Fin) para descubrir una u otra. El divisor es un <code>input type="range"</code> nativo, así que funciona con teclado, lectores de pantalla y táctil sin código extra.</p>
+      
+      <div class="sami-docs-comp-meta">
+        <code class="sami-docs-tag" translate="no">&lt;sami-compare-slider&gt;</code>
+        <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-compare-slider&gt;&lt;/sami-compare-slider&gt;" label="Copiar la etiqueta"></sami-copy-button>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-medios.html#sami-gallery-title-compare" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/compare-slider/compare-slider.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/compare-slider/readme.md" target="_blank" label="Readme"></sami-button></span>
+      </div>
+    </header>
+    <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
+      <h2 id="sami-docs-c-mobile">En el teléfono</h2>
+      <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
+      <p class="sami-docs-note"><span>Funciona en apps híbridas (Capacitor, Cordova o PWA): es un Web Component dentro de la vista web.</span> <span>Pulsa «Vista móvil» en cualquier ejemplo para verlo a 390 px.</span> <a href="components-movil.html#sami-gallery-support">Qué pasa con cada componente en el teléfono</a></p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-examples">
+      <h2 id="sami-docs-c-examples">Ejemplos</h2>
+      <div class="sami-docs-examples">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-basic-h">
+        <h3 class="sami-gallery-card__title" id="sami-docs-c-basic-h">Básico</h3>
+        <div class="sami-docs-demo">
+          <sami-compare-slider id="sami-gallery-compare" before-src="img/tienda.svg" before-alt="Escaparate, foto original" after-alt="Escaparate, foto retocada" before-label="Original" after-label="Retocada" ratio="3 / 2" label="Comparar la foto original con la retocada"></sami-compare-slider>
+        </div>
+        <template class="sami-docs-src" data-js="sami-gallery-compare:afterSrc">
+          <div class="sami-docs-demo">
+            <sami-compare-slider id="sami-gallery-compare" before-src="img/tienda.svg" before-alt="Escaparate, foto original" after-alt="Escaparate, foto retocada" before-label="Original" after-label="Retocada" ratio="3 / 2" label="Comparar la foto original con la retocada"></sami-compare-slider>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-compare-slider
+              id="sami-gallery-compare"
+              before-src="img/tienda.svg"
+              before-alt="Escaparate, foto original"
+              after-alt="Escaparate, foto retocada"
+              before-label="Original"
+              after-label="Retocada"
+              ratio="3 / 2"
+              label="Comparar la foto original con la retocada"
+            ></sami-compare-slider>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('#sami-gallery-compare').afterSrc = null /* tu valor */;
+          </script>
+        </sami-code-snippet>
+      </section>
+      <div id="sami-docs-c-context">
+        <h3 class="sami-docs-h3">En contexto</h3>
+        <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-medios.html#sami-gallery-title-compare"><span>Comparador antes y después</span></a></li></ul>
+      </div>
+      </div>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-usage">
+      <h2 id="sami-docs-c-usage">Uso</h2>
+      <p>Con SAMI cargado en la página, la etiqueta funciona en HTML y en cualquier framework. Si tu proyecto usa un empaquetador, importa solo este componente.</p>
+      <sami-code-snippet heading="Instalar y usar">
+        <script type="text/plain" data-language="html" data-label="HTML">
+<link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
+<script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
+
+<sami-compare-slider
+  before-src="img/tienda.svg"
+  before-alt="Escaparate, foto original"
+  after-alt="Escaparate, foto retocada"
+  before-label="Original"
+  after-label="Retocada"
+  ratio="3 / 2"
+  label="Comparar la foto original con la retocada"
+></sami-compare-slider>
+        </script>
+        <script type="text/plain" data-language="js" data-label="JavaScript">
+const el = document.querySelector('sami-compare-slider');
+
+// Al mover el divisor; detalle: posición 0–100.
+el.addEventListener('samiChange', event => {
+  console.log(event.detail); // number
+});
+        </script>
+        <script type="text/plain" data-language="bash" data-label="npm">
+npm install @jersson-arrivasplata-rojas/sami
+        </script>
+        <script type="text/plain" data-language="js" data-label="Solo este componente">
+import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+import { defineCustomElement } from '@jersson-arrivasplata-rojas/sami/dist/components/sami-compare-slider';
+
+defineCustomElement(); // registra <sami-compare-slider> y los componentes que usa
+        </script>
+        <script type="text/plain" data-language="tsx" data-label="React">
+// React 19: la etiqueta tal cual; onsamiChange escucha el evento samiChange.
+// React 16–18: envoltorios <SamiCompareSlider onSamiChange> (ver la guía por framework).
+// Tipos: HTMLSamiCompareSliderElement en @jersson-arrivasplata-rojas/sami
+export function Ejemplo() {
+  return (
+    <sami-compare-slider
+      onsamiChange={e => console.log(e.detail)}
+      before-src="img/tienda.svg"
+      before-alt="Escaparate, foto original"
+      after-alt="Escaparate, foto retocada"
+      before-label="Original"
+      after-label="Retocada"
+      ratio="3 / 2"
+      label="Comparar la foto original con la retocada"
+    />
+  );
+}
+        </script>
+        <script type="text/plain" data-language="vue" data-label="Vue">
+<!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
+<template>
+  <sami-compare-slider
+    @samiChange="onChange"
+    before-src="img/tienda.svg"
+    before-alt="Escaparate, foto original"
+    after-alt="Escaparate, foto retocada"
+    before-label="Original"
+    after-label="Retocada"
+    ratio="3 / 2"
+    label="Comparar la foto original con la retocada"
+  ></sami-compare-slider>
+</template>
+
+<script setup>
+const onChange = event => console.log(event.detail);
+<\/script>
+        </script>
+        <script type="text/plain" data-language="angular" data-label="Angular">
+<!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
+<sami-compare-slider
+  (samiChange)="onChange($event.detail)"
+  before-src="img/tienda.svg"
+  before-alt="Escaparate, foto original"
+  after-alt="Escaparate, foto retocada"
+  before-label="Original"
+  after-label="Retocada"
+  ratio="3 / 2"
+  label="Comparar la foto original con la retocada"
+></sami-compare-slider>
+        </script>
+      </sami-code-snippet>
+      <p class="sami-docs-note">Svelte, Solid y los demás, y los detalles de cada framework: <a href="components.html#sami-docs-install">guía de instalación</a> · <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía por framework</a>.</p>
+
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-api">
+      <h2 id="sami-docs-c-api">API</h2>
+      
+      <h3 class="sami-docs-h3" id="sami-docs-c-props">Propiedades</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Propiedad / atributo</th><th scope="col">Descripción</th><th scope="col">Tipo</th><th scope="col">Por defecto</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">afterAlt</code><br><code class="sami-docs-attr" translate="no">after-alt</code></th><td><span lang="es">Texto alternativo de la imagen «después».</span></td><td><code translate="no">string</code></td><td><code translate="no">''</code></td></tr>
+            <tr><th scope="row"><code translate="no">afterLabel</code><br><code class="sami-docs-attr" translate="no">after-label</code></th><td><span lang="es">Etiqueta visible sobre «después».</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">afterSrc</code><br><code class="sami-docs-attr" translate="no">after-src</code> <sami-badge size="sm" tone="danger">Obligatoria</sami-badge></th><td><span lang="es">Imagen «después» (a la derecha).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">beforeAlt</code><br><code class="sami-docs-attr" translate="no">before-alt</code></th><td><span lang="es">Texto alternativo de la imagen «antes».</span></td><td><code translate="no">string</code></td><td><code translate="no">''</code></td></tr>
+            <tr><th scope="row"><code translate="no">beforeLabel</code><br><code class="sami-docs-attr" translate="no">before-label</code></th><td><span lang="es">Etiqueta visible sobre «antes» (vacío: la traducción de «Antes»).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">beforeSrc</code><br><code class="sami-docs-attr" translate="no">before-src</code> <sami-badge size="sm" tone="danger">Obligatoria</sami-badge></th><td><span lang="es">Imagen «antes» (a la izquierda).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">hideLabels</code><br><code class="sami-docs-attr" translate="no">hide-labels</code></th><td><span lang="es">Oculta las etiquetas «Antes» y «Después».</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">label</code></th><td><span lang="es">Nombre accesible del control (por defecto «Comparar antes y después»).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">ratio</code></th><td><span lang="es">Proporción del marco.</span></td><td><code translate="no">string</code></td><td><code translate="no">'16 / 9'</code></td></tr>
+            <tr><th scope="row"><code translate="no">value</code> <sami-badge size="sm">Cambia sola</sami-badge></th><td><span lang="es">Posición del divisor, 0–100.</span></td><td><code translate="no">number</code></td><td><code translate="no">50</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-events">Eventos</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Evento</th><th scope="col">Descripción</th><th scope="col">Detalle</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">samiChange</code></th><td><span lang="es">Al mover el divisor; detalle: posición 0–100.</span></td><td><code translate="no">CustomEvent&lt;number&gt;</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <p class="sami-docs-note">Colores, radios, espacios y tipografía salen de los tokens <code translate="no">--sami-*</code>: <a href="components-personalizar.html#sami-docs-tokens">estilos desde un solo lugar</a>.</p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-related">
+      <h2 id="sami-docs-c-related">Relacionados</h2>
+      <h3 class="sami-docs-h3">En Medios e imágenes</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-carousel.html"><span>Carrusel</span><code translate="no">sami-carousel</code></a></li><li><a class="sami-docs-chip" href="componente-lightbox.html"><span>Galería con visor</span><code translate="no">sami-lightbox</code></a></li><li><a class="sami-docs-chip" href="componente-image-zoom.html"><span>Imagen con lupa</span><code translate="no">sami-image-zoom</code></a></li><li><a class="sami-docs-chip" href="componente-image-cropper.html"><span>Recortador de imágenes</span><code translate="no">sami-image-cropper</code></a></li><li><a class="sami-docs-chip" href="componente-media-player.html"><span>Reproductor multimedia</span><code translate="no">sami-media-player</code></a></li></ul>
+    </section>
+    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
+      <a class="sami-docs-pager__link is-prev" href="componente-carousel.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Carrusel</span></a>
+      <a class="sami-docs-pager__link is-next" href="componente-lightbox.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Galería con visor</span></a>
+    </nav>
+  </article>
+  <aside class="sami-docs-toc" aria-label="En esta página">
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+  </aside>
+  </div>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

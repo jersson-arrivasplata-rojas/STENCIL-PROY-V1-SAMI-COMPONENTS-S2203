@@ -71,3 +71,21 @@ sami-brand {
 .sami-sidebar.is-collapsed .sami-brand__text {
   display: none;
 }
+
+/* layout="stacked": logo encima del nombre, centrada */
+sami-brand[layout='stacked'] {
+  .sami-brand {
+    flex-direction: column;
+    gap: var(--sami-space-3);
+    text-align: center;
+  }
+  .sami-brand__text {
+    align-items: center;
+  }
+  .sami-brand__name {
+    font-size: var(--sami-text-lg);
+  }
+  .sami-brand__desc {
+    font-size: var(--sami-text-sm);
+  }
+}

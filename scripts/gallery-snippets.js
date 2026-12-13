@@ -22,14 +22,21 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { importDemo } = require('./import-demo.js');
 
 const DEMO = path.join(__dirname, '..', 'src', 'demo');
-/** Páginas de la galería, en el orden de la navegación. Una categoría nueva se añade aquí. */
+/**
+ * Páginas de la galería, en el orden de lectura. Una categoría nueva se añade aquí.
+ * Las de la guía van primero; las categorías de componentes se reconocen por su cabecera
+ * (sami-gallery-cat) y la sección de cada página de la guía la dice src/demo/site.js.
+ */
 const PAGES = [
   'components.html',
+  'components-css.html',
   'components-marca.html',
   'components-personalizar.html',
   'components-proyecto.html',
+  // Desde aquí, las categorías de componentes (el paginador no mezcla la guía con ellas)
   'components-diseno.html',
   'components-botones.html',
   'components-identidad.html',
@@ -338,8 +345,11 @@ const navTitle = p => (p.file === 'components.html' ? 'Guía' : p.title);
 function staticPage(name, pages) {
   const file = path.join(DEMO, name);
   let html = fs.readFileSync(file, 'utf8');
-  const i = pages.findIndex(p => p.file === name);
-  const page = pages[i];
+  const page = pages.find(p => p.file === name);
+  // El paginador recorre solo su grupo: la guía (en orden de lectura) o las categorías de componentes
+  const inGuide = !page.cat;
+  const group = pages.filter(p => !p.cat === inGuide);
+  const i = group.findIndex(p => p.file === name);
   const desc = metaContent(html, /<meta name="description" content="([^"]*)"/);
   const title = metaContent(html, /<title>([^<]*)<\/title>/);
 
@@ -394,18 +404,27 @@ function staticPage(name, pages) {
     p
       ? `<a class="sami-docs-pager__link is-${kind}" href="${p.file}" rel="${kind}"><span class="sami-docs-pager__kind">${kind === 'prev' ? 'Anterior' : 'Siguiente'}</span><span class="sami-docs-pager__title">${escText(navTitle(p))}</span></a>`
       : '<span></span>';
-  const list = pages
+  const list = group
     .map(p => `<li>${p.file === name ? `<strong aria-current="page">${escText(navTitle(p))}</strong>` : `<a href="${p.file}">${escText(navTitle(p))}</a>`}</li>`)
     .join('\n        ');
   const pager =
-    `\n      ${link(pages[i - 1], 'prev')}\n      ${link(pages[i + 1], 'next')}` +
-    `\n      <details class="sami-docs-pager__all">\n        <summary>Todas las páginas</summary>\n        <ol>\n        ${list}\n        </ol>\n      </details>\n    `;
+    `\n      ${link(group[i - 1], 'prev')}\n      ${link(group[i + 1], 'next')}` +
+    `\n      <details class="sami-docs-pager__all">\n        <summary>${inGuide ? 'Todas las páginas de la guía' : 'Todas las categorías'}</summary>\n        <ol>\n        ${list}\n        </ol>\n      </details>\n    `;
   html = html.replace(/(<nav class="sami-docs-pager" id="sami-docs-pager"[^>]*>)[\s\S]*?(<\/nav>)/, (m, a, b) => a + pager + b);
+
+  // Barra superior y sección de la página: de src/demo/site.js (una sola definición)
+  const section = page.cat ? 'componentes' : SITE_MOD.sectionOf(name);
+  html = SITE_MOD.siteChrome(html, section);
+  html = html.replace(/<body class="sami-body"( data-docs-section="[^"]*")?/, `<body class="sami-body" data-docs-section="${section}"`);
 
   if (html !== fs.readFileSync(file, 'utf8')) fs.writeFileSync(file, html);
 }
 
-function run() {
+/** src/demo/site.js (módulo ES): secciones del sitio y marcado de la barra superior. */
+let SITE_MOD;
+
+async function run() {
+  SITE_MOD = await importDemo('site.js');
   const script = fs.readFileSync(SCRIPT, 'utf8');
   let total = 0;
   const pages = [];
@@ -435,4 +454,7 @@ function run() {
   console.log(`cuadros «Cómo usarlo»: ${total} en ${pages.length} páginas`);
 }
 
-run();
+run().catch(e => {
+  console.error(e);
+  process.exit(1);
+});

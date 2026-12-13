@@ -1,0 +1,74 @@
+/* Casilla y opción (.sami-check__input): la usa sami-checkbox y el kit «solo CSS».
+   Variables y mixins: @stencil/sass solo los inyecta en el archivo de entrada. */
+@use "../variables.scss" as *;
+@use "../mixins.scss" as *;
+
+.sami-check__input {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-xs);
+  background: var(--sami-surface);
+  cursor: pointer;
+  transition:
+    background-color var(--sami-duration-1) var(--sami-ease-out),
+    border-color var(--sami-duration-1) var(--sami-ease-out);
+
+  &:hover {
+    border-color: var(--sami-muted);
+  }
+  &:checked,
+  &:indeterminate {
+    background: var(--sami-accent);
+    border-color: var(--sami-accent);
+  }
+  &:focus {
+    outline: none;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus);
+    outline-offset: 2px;
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Solo CSS: marca dibujada con bordes (sami-checkbox usa su icono, .sami-check__mark) */
+.sami-check__tick {
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  width: 6px;
+  height: 10px;
+  border: solid var(--sami-accent-ink);
+  border-width: 0 2px 2px 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: rotate(45deg) scale(0.6);
+  transition:
+    opacity var(--sami-duration-1) var(--sami-ease-out),
+    transform var(--sami-duration-1) var(--sami-ease-out);
+}
+.sami-check__input:checked + .sami-check__tick {
+  opacity: 1;
+  transform: rotate(45deg);
+}
+
+/* Solo CSS: opción redonda; el punto es el fondo de acento que deja ver el anillo */
+.sami-check__input[type='radio'] {
+  border-radius: 50%;
+  &:checked {
+    box-shadow: inset 0 0 0 4px var(--sami-surface);
+  }
+}
+
+@include sami-reduced-motion {
+  .sami-check__tick {
+    transition: none;
+  }
+}

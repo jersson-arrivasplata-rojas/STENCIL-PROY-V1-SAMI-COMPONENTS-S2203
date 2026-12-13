@@ -240,13 +240,15 @@ export const SamiBrand = /*@__PURE__*/ defineContainer<JSX.SamiBrand>('sami-bran
   'name',
   'description',
   'href',
-  'label'
+  'label',
+  'layout'
 ]);
 
 
 export const SamiBreadcrumbs = /*@__PURE__*/ defineContainer<JSX.SamiBreadcrumbs>('sami-breadcrumbs', undefined, [
   'items',
   'maxItems',
+  'label',
   'separator',
   'samiNavigate'
 ]);
@@ -391,6 +393,20 @@ export const SamiCart = /*@__PURE__*/ defineContainer<JSX.SamiCart>('sami-cart',
 ]);
 
 
+export const SamiCategoryMenu = /*@__PURE__*/ defineContainer<JSX.SamiCategoryMenu>('sami-category-menu', undefined, [
+  'items',
+  'label',
+  'value',
+  'open',
+  'anchor',
+  'columns',
+  'breakpoint',
+  'variant',
+  'samiToggle',
+  'samiSelect'
+]);
+
+
 export const SamiCategoryNav = /*@__PURE__*/ defineContainer<JSX.SamiCategoryNav, JSX.SamiCategoryNav["value"]>('sami-category-nav', undefined, [
   'items',
   'value',
@@ -438,6 +454,7 @@ export const SamiChat = /*@__PURE__*/ defineContainer<JSX.SamiChat>('sami-chat',
   'composer',
   'placeholder',
   'height',
+  'label',
   'samiSend'
 ]);
 
@@ -1521,7 +1538,10 @@ export const SamiNavbar = /*@__PURE__*/ defineContainer<JSX.SamiNavbar>('sami-na
   'sticky',
   'translucent',
   'variant',
-  'label'
+  'label',
+  'categories',
+  'categoriesLabel',
+  'layout'
 ]);
 
 
@@ -1603,6 +1623,18 @@ export const SamiOtpInput = /*@__PURE__*/ defineContainer<JSX.SamiOtpInput, JSX.
 export const SamiPageHeader = /*@__PURE__*/ defineContainer<JSX.SamiPageHeader>('sami-page-header', undefined, [
   'heading',
   'description'
+]);
+
+
+export const SamiPageLoader = /*@__PURE__*/ defineContainer<JSX.SamiPageLoader>('sami-page-loader', undefined, [
+  'open',
+  'variant',
+  'message',
+  'logo',
+  'waitFor',
+  'minDuration',
+  'timeout',
+  'samiLoaded'
 ]);
 
 
@@ -1865,6 +1897,7 @@ export const SamiQuantityStepper = /*@__PURE__*/ defineContainer<JSX.SamiQuantit
   'collapsible',
   'addLabel',
   'name',
+  'label',
   'size',
   'variant',
   'disabled',
@@ -2075,6 +2108,14 @@ export const SamiSearchBar = /*@__PURE__*/ defineContainer<JSX.SamiSearchBar>('s
 ]);
 
 
+export const SamiSearchButton = /*@__PURE__*/ defineContainer<JSX.SamiSearchButton>('sami-search-button', undefined, [
+  'label',
+  'shortcut',
+  'compact',
+  'samiSearchOpen'
+]);
+
+
 export const SamiSearchField = /*@__PURE__*/ defineContainer<JSX.SamiSearchField>('sami-search-field', undefined, [
   'label',
   'placeholder',
@@ -2266,6 +2307,7 @@ export const SamiStepper = /*@__PURE__*/ defineContainer<JSX.SamiStepper>('sami-
   'current',
   'orientation',
   'clickable',
+  'label',
   'samiStepClick'
 ]);
 
@@ -2555,6 +2597,21 @@ export const SamiToggleButton = /*@__PURE__*/ defineContainer<JSX.SamiToggleButt
 ]);
 
 
+export const SamiTokenScale = /*@__PURE__*/ defineContainer<JSX.SamiTokenScale>('sami-token-scale', undefined, [
+  'kind',
+  'tokens',
+  'sample',
+  'label'
+]);
+
+
+export const SamiTokenSwatches = /*@__PURE__*/ defineContainer<JSX.SamiTokenSwatches>('sami-token-swatches', undefined, [
+  'heading',
+  'tokens',
+  'themes'
+]);
+
+
 export const SamiToolbar = /*@__PURE__*/ defineContainer<JSX.SamiToolbar>('sami-toolbar', undefined, [
   'heading',
   'headingLevel',
@@ -2576,6 +2633,7 @@ export const SamiTooltip = /*@__PURE__*/ defineContainer<JSX.SamiTooltip>('sami-
 
 export const SamiTopbar = /*@__PURE__*/ defineContainer<JSX.SamiTopbar>('sami-topbar', undefined, [
   'searchLabel',
+  'searchPlacement',
   'menuLabel',
   'menuPlacement',
   'mobileOnly',

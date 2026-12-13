@@ -1,6 +1,6 @@
 import { Component, Event, EventEmitter, h, Host, Method, Prop, State } from '@stencil/core';
-import { parseJson, uniqueId } from '../../../utils/format';
-import { getLocale, t } from '../../../utils/i18n';
+import { numberFormat, parseJson, uniqueId } from '../../../utils/format';
+import { t } from '../../../utils/i18n';
 
 export interface FacetOption {
   value: string;
@@ -85,7 +85,7 @@ export class Facet {
   render() {
     const list = this.list();
     const sel = this.selected();
-    const nf = new Intl.NumberFormat(getLocale());
+    const nf = numberFormat();
     const limit = this.limit > 0 && !this.expanded ? this.limit : list.length;
     // Lo elegido siempre a la vista aunque esté más allá del límite
     const shown = list.filter((o, i) => i < limit || sel.includes(o.value));

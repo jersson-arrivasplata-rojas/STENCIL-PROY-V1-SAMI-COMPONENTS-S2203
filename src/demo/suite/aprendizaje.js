@@ -7,11 +7,11 @@
 */
 import { esc, j, ok, info, header, panel, cols, $in } from '../kit.js';
 
-const COURSE = n => `demo/img/cursos/${n}.svg`;
-const EVENT = n => `demo/img/eventos/${n}.svg`;
-const VIDEO = 'demo/media/curso-paneles.webm';
-const VTT = 'demo/media/curso-paneles.es.vtt';
-const POSTER = 'demo/media/curso-paneles-poster.jpg';
+const COURSE = n => `img/cursos/${n}.svg`;
+const EVENT = n => `img/eventos/${n}.svg`;
+const VIDEO = 'media/curso-paneles.webm';
+const VTT = 'media/curso-paneles.es.vtt';
+const POSTER = 'media/curso-paneles-poster.jpg';
 const NOTE = `<p class="sami-text-muted sami-fs-sm sami-mt-5">Marcas, personas, precios y datos ficticios, solo para demostrar los componentes.</p>`;
 const qs = (k, d) => new URLSearchParams(location.hash.split('?')[1] || '').get(k) || d;
 const inDays = (d, h = 20) => {
@@ -275,7 +275,7 @@ function misEntradas() {
 
 /* ================================================================ video */
 const VIDEOS = [
-  { title: 'Ceviche en 10 minutos', thumb: 'demo/img/comida/ceviche.svg', channel: 'Cocina Norte', views: 184000, published: new Date(Date.now() - 2 * 864e5).toISOString(), duration: 642, verified: true },
+  { title: 'Ceviche en 10 minutos', thumb: 'img/comida/ceviche.svg', channel: 'Cocina Norte', views: 184000, published: new Date(Date.now() - 2 * 864e5).toISOString(), duration: 642, verified: true },
   { title: 'Cómo leer un tablero de datos', thumb: COURSE('datos'), channel: 'Norte Academia', views: 52100, published: new Date(Date.now() - 9 * 864e5).toISOString(), duration: 1310, progress: 65 },
   { title: 'Concierto completo: Orquesta Juvenil', thumb: EVENT('concierto'), channel: 'Norte Tickets', views: 1250000, published: new Date(Date.now() - 40 * 864e5).toISOString(), duration: 5420, verified: true },
   { title: 'En vivo: feria gastronómica', thumb: EVENT('feria'), channel: 'Norte TV', views: 3200, live: true },

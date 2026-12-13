@@ -1,5 +1,6 @@
 /** Cálculos y formatos numéricos compartidos por varios componentes. */
 import { getLocale } from './i18n';
+import { numberFormat } from './format';
 
 /** Cuota de un préstamo francés con tasa efectiva anual (TEA, %). */
 export function loanInstallment(financed: number, teaPercent: number, months: number): number {
@@ -12,7 +13,7 @@ export function loanInstallment(financed: number, teaPercent: number, months: nu
 /** «754» → «754», 12 400 → «12 k», 1 250 000 → «1,3 M» (según el idioma). */
 export function compactNumber(n: number, locale = getLocale()): string {
   try {
-    return new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 } as any).format(n);
+    return numberFormat({ notation: 'compact', maximumFractionDigits: 1 } as any, locale).format(n);
   } catch (e) {
     return String(n);
   }

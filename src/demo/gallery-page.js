@@ -6,6 +6,10 @@
 import { autoTranslate, translateDom, tr } from './i18n.js';
 import { applySeo } from './seo.js';
 import { initDocs, redirectLegacyHash } from './docs.js';
+import { enterSolo } from './docs-phone.js';
+
+// Dentro del teléfono de una tarjeta (?solo=<id>&vista=movil): solo esa tarjeta
+enterSolo();
 
 // Enlace antiguo a una sección que ahora vive en otra página (components.html#sami-docs-icons…)
 if (!redirectLegacyHash()) {

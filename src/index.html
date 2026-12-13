@@ -6,8 +6,8 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="renderer" content="webkit" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Informes · SAMI</title>
-  <meta name="description" content="SAMI Components: librería de Web Components accesible y en tres idiomas (español, inglés y portugués) para paneles, tiendas, reservas y formularios. Demo de SAMI Suite." />
+  <title>SAMI Components · Web Components accesibles en tres idiomas</title>
+  <meta name="description" content="SAMI Components: librería de Web Components accesible y en tres idiomas (español, inglés y portugués) para paneles, sitios, tiendas, reservas y formularios. Funciona en HTML y en cualquier framework." />
   <meta name="author" content="Jersson G. Arrivasplata Rojas" />
   <link rel="author" href="https://jerssonarrivasplata.com" />
   <meta name="color-scheme" content="light dark" />
@@ -30,8 +30,9 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SAMI Components" />
-  <meta property="og:title" content="SAMI Suite · Demo de SAMI Components" />
-  <meta property="og:description" content="Librería de Web Components accesible, segura y en tres idiomas para paneles, tiendas, reservas y formularios." />
+  <meta property="og:title" content="SAMI Components · Web Components accesibles en tres idiomas" />
+  <meta property="og:description" content="Librería de Web Components accesible, segura y en tres idiomas para paneles, sitios, tiendas, reservas y formularios." />
+  <meta property="og:url" content="./" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="pt_BR" />
@@ -42,21 +43,31 @@
   <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="demo/img/sami-og.png" />
-  <meta name="twitter:title" content="SAMI Suite · Demo de SAMI Components" />
-  <meta name="twitter:description" content="Librería de Web Components accesible, segura y en tres idiomas para paneles, tiendas, reservas y formularios." />
+  <meta name="twitter:title" content="SAMI Components · Web Components accesibles en tres idiomas" />
+  <meta name="twitter:description" content="Librería de Web Components accesible, segura y en tres idiomas para paneles, sitios, tiendas, reservas y formularios." />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "SoftwareSourceCode",
-      "name": "SAMI Components",
-      "description": "Librería de Web Components accesible, segura y en tres idiomas (español, inglés y portugués) construida con Stencil.",
-      "programmingLanguage": ["TypeScript", "HTML", "CSS"],
-      "runtimePlatform": "Navegador web (Web Components)",
-      "codeRepository": "https://www.npmjs.com/package/@jersson-arrivasplata-rojas/sami",
-      "inLanguage": ["es", "en", "pt"],
-      "license": "https://opensource.org/licenses/MIT",
-      "isAccessibleForFree": true,
-      "author": { "@type": "Person", "name": "Jersson G. Arrivasplata Rojas", "url": "https://jerssonarrivasplata.com" }
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "SAMI Components",
+          "url": "./",
+          "inLanguage": ["es", "en", "pt"]
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "SAMI Components",
+          "description": "Librería de Web Components accesible, segura y en tres idiomas (español, inglés y portugués) construida con Stencil.",
+          "programmingLanguage": ["TypeScript", "HTML", "CSS"],
+          "runtimePlatform": "Navegador web (Web Components)",
+          "codeRepository": "https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203",
+          "inLanguage": ["es", "en", "pt"],
+          "license": "https://opensource.org/licenses/MIT",
+          "isAccessibleForFree": true,
+          "author": { "@type": "Person", "name": "Jersson G. Arrivasplata Rojas", "url": "https://jerssonarrivasplata.com" }
+        }
+      ]
     }
   </script>
 
@@ -75,361 +86,162 @@
       } catch (e) {}
       if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
     })();
-    (function () {
-      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
-      try {
-        var raw = localStorage.getItem('sami-demo-theme');
-        var css = raw && JSON.parse(raw).css;
-        if (!css) return;
-        var st = document.createElement('style');
-        st.id = 'sami-theme';
-        st.textContent = css;
-        document.head.appendChild(st);
-        // Después de sami.css, para ganarle con la misma especificidad
-        document.addEventListener('DOMContentLoaded', function () {
-          if (st.parentNode) document.head.appendChild(st);
-        });
-      } catch (e) {}
-    })();
   </script>
 
   <link rel="stylesheet" href="build/sami.css" />
+  <link rel="stylesheet" href="demo/landing.css" />
   <!-- Rutas relativas (build/…): funcionan igual en el servidor de desarrollo y en cualquier subcarpeta -->
   <script type="module" src="build/sami.esm.js"></script>
-
-  <style>
-    [data-view][hidden] { display: none !important; }
-    /* hidden manda sobre el display de las utilidades de SAMI (sami-hstack, sami-grid…) */
-    sami-app-shell [hidden], .sami-modal [hidden] { display: none !important; }
-    /* El título recibe el foco al cambiar de página (para lectores de pantalla); no es un control, no lleva anillo */
-    .sami-page-header__title[tabindex="-1"]:focus, #page-root h1[tabindex="-1"]:focus { outline: none !important; }
-    </style>
 </head>
 
-<body class="sami-body">
-  <!-- Sin JavaScript (navegadores de texto, buscadores que no lo ejecutan): qué es y adónde ir -->
-  <noscript>
-    <div class="sami-noscript">
-      <h1>SAMI Suite · Demo de SAMI Components</h1>
-      <p>SAMI Components es una librería de Web Components accesible, segura y en tres idiomas (español, inglés y portugués) para paneles de negocio, tiendas online, reservas, formularios y documentos.</p>
-      <p>Esta demo interactiva necesita JavaScript. Sin él puedes consultar:</p>
+<body class="sami-body sami-landing">
+  <sami-page-loader logo="demo/img/sami-mark.svg"></sami-page-loader>
+  <a class="sami-landing__skip" href="#sami-landing-main">Saltar al contenido</a>
+  <header class="sami-landing__bar">
+    <a class="sami-landing__brand" href="./" aria-label="SAMI Components, inicio">
+      <img src="demo/img/sami-mark.svg" width="28" height="28" alt="" />
+      <span>SAMI</span>
+    </a>
+    <nav class="sami-landing__nav" aria-label="Secciones del sitio">
+      <a href="demo/components.html">Guía SAMI</a>
+      <a href="demo/componentes.html">Componentes</a>
+      <a href="demo/components-movil.html">Móvil</a>
+      <a href="demo/ejemplos.html">Ejemplos</a>
+      <a href="demo/components-marca.html">Diseño</a>
+    </nav>
+    <div class="sami-landing__actions">
+      <sami-button variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
+      <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+      <sami-theme-toggle></sami-theme-toggle>
+    </div>
+  </header>
+
+  <main id="sami-landing-main">
+    <section class="sami-landing__hero" aria-labelledby="sami-landing-title">
+      <img class="sami-landing__logo" src="demo/img/sami-mark.svg" width="88" height="88" alt="" />
+      <h1 id="sami-landing-title">Interfaces accesibles, en tres idiomas, con Web Components</h1>
+      <p class="sami-landing__lead">SAMI reúne <span data-landing-count="components">206</span> componentes para paneles, sitios, tiendas, reservas y formularios. Escribe una etiqueta y funciona en HTML, React, Angular, Vue o el framework que uses.</p>
+      <div class="sami-landing__ctas">
+        <sami-button variant="primary" size="lg" icon="book-open" href="demo/components.html" label="Empezar"></sami-button>
+        <sami-button variant="secondary" size="lg" icon="layout-grid" href="demo/componentes.html" label="Ver componentes"></sami-button>
+      </div>
+      <div class="sami-landing__install">
+        <code translate="no">npm install @jersson-arrivasplata-rojas/sami</code>
+        <sami-copy-button size="sm" variant="ghost" icon-only text="npm install @jersson-arrivasplata-rojas/sami" label="Copiar"></sami-copy-button>
+      </div>
+      <p class="sami-landing__meta">Versión 0.1.0 · Licencia MIT · Español, inglés y portugués</p>
+    </section>
+
+    <section class="sami-landing__stats" aria-label="SAMI en cifras">
       <ul>
-        <li><a href="demo/components.html">Galería de componentes</a>, con el código de cada uno para copiar y pegar.</li>
-        <li><a href="https://www.npmjs.com/package/@jersson-arrivasplata-rojas/sami">Paquete en npm</a>: <code>npm install @jersson-arrivasplata-rojas/sami</code>.</li>
+        <li><strong data-landing-count="components">206</strong><span>componentes</span></li>
+        <li><strong data-landing-count="categories">24</strong><span>categorías</span></li>
+        <li><strong data-landing-count="icons">284</strong><span>iconos</span></li>
+        <li><strong>3</strong><span>idiomas</span></li>
       </ul>
-      <p lang="en">SAMI Components is an accessible Web Components library in Spanish, English and Portuguese. This demo needs JavaScript; see the <a href="demo/components.html">component gallery</a>.</p>
-      <p lang="pt">SAMI Components é uma biblioteca de Web Components acessível em espanhol, inglês e português. Esta demo precisa de JavaScript; veja a <a href="demo/components.html">galeria de componentes</a>.</p>
-    </div>
-  </noscript>
-  <sami-app-shell>
-
-    <!-- ============================ RAIL ============================ -->
-    <!-- <sami-app-sidebar>: selector de espacio, botón para contraer, navegación, uso del plan
-         y menú de ayuda. Ancho «md» redimensionable; recuerda ancho y estado. -->
-    <sami-app-sidebar
-      slot="sidebar"
-      id="app-sidebar"
-      label="Barra lateral"
-      heading="SAMI Suite"
-      subheading="Norte Labs · Plan Growth"
-      logo="demo/img/sami-mark.svg"
-      workspace="norte-labs"
-      workspaces='[{"value":"norte-labs","label":"Norte Labs","description":"Plan Growth · 24 personas"},{"value":"norte-retail","label":"Norte Retail","description":"Plan Pro · 9 personas"},{"value":"norte-educacion","label":"Norte Educación","description":"Plan Starter · 3 personas"}]'
-      workspace-actions='[{"separator":true},{"label":"Ajustes del espacio","icon":"settings","href":"#/ajustes"},{"label":"Equipo y accesos","icon":"users","href":"#/equipo"},{"label":"Crear espacio de trabajo","icon":"plus","value":"nuevo"}]'
-      footer-heading="Ayuda y recursos"
-      footer-description="Guías, atajos y estado"
-      footer-icon="help-circle"
-      footer-menu='[{"label":"Centro de ayuda","icon":"help-circle","href":"#/ayuda"},{"label":"Buscar y atajos","icon":"command","value":"atajos","hint":"Ctrl K"},{"label":"Galería de componentes","icon":"layout-grid","href":"demo/components.html"},{"separator":true},{"label":"Estado del servicio","icon":"activity","href":"#/ayuda","description":"Todos los sistemas operativos","meta":"hace 2 min"}]'
-      width="md"
-      resizable
-      storage-key="sami-app-sidebar"
-    >
-      <sami-nav id="nav" filterable label="Navegación principal"></sami-nav>
-      <sami-usage-card slot="extra" heading="Créditos de análisis" description="Se renuevan el 1 de enero" value="6800" max="10000" label="Usados" value-text="6.800 de 10.000" href="#/suscripcion" link-label="Ampliar el plan"></sami-usage-card>
-    </sami-app-sidebar>
-
-    <!-- ============================ TOPBAR ============================ -->
-    <sami-topbar slot="topbar" search-label="Buscar páginas, productos, informes…">
-      <div slot="actions" style="display: contents">
-
-        <sami-popover kind="dialog" width="360px" label="Mensajes">
-          <span slot="trigger" class="sami-count-anchor" data-count-wrap>
-            <sami-button variant="ghost" icon-only icon="mail" label="Mensajes, 2 sin leer"></sami-button>
-            <sami-badge class="sami-count" tone="danger" variant="solid" size="sm" data-count aria-hidden="true">2</sami-badge>
-          </span>
-          <div class="sami-menu-header">
-            <span>Mensajes</span>
-            <sami-button size="sm" variant="ghost" id="mark-read">Marcar todo como leído</sami-button>
-          </div>
-          <div class="sami-p-1">
-            <sami-menu-item href="#/mensajes/lucia" unread description="¿Podemos mover la revisión trimestral al jueves por la tarde?" meta="hace 8 minutos">
-              <sami-avatar slot="start" name="Lucía Paredes" size="32" decorative></sami-avatar>Lucía Paredes
-            </sami-menu-item>
-            <sami-menu-item href="#/mensajes/mateo" unread description="Te dejé comentarios en el informe de churn por región." meta="hace 1 hora">
-              <sami-avatar slot="start" name="Mateo Quispe" size="32" decorative></sami-avatar>Mateo Quispe
-            </sami-menu-item>
-            <sami-menu-item href="#/mensajes/valeria" description="Listo, ya actualicé los objetivos de MRR para 2027." meta="ayer">
-              <sami-avatar slot="start" name="Valeria Soto" size="32" decorative></sami-avatar>Valeria Soto
-            </sami-menu-item>
-          </div>
-          <div class="sami-border-top sami-px-3 sami-py-2 sami-fs-sm sami-fw-medium"><a href="#/mensajes">Ir a la bandeja de mensajes</a></div>
-        </sami-popover>
-
-        <sami-popover kind="dialog" width="380px" label="Notificaciones">
-          <span slot="trigger" class="sami-count-anchor" data-count-wrap>
-            <sami-button variant="ghost" icon-only icon="bell" label="Notificaciones, 3 nuevas"></sami-button>
-            <sami-badge class="sami-count" tone="danger" variant="solid" size="sm" data-count aria-hidden="true">3</sami-badge>
-          </span>
-          <div class="sami-menu-header">
-            <span>Notificaciones</span>
-            <sami-badge tone="accent" size="sm">3 nuevas</sami-badge>
-          </div>
-          <div class="sami-p-1">
-            <sami-menu-item href="#/informes" unread description="El informe «Ingresos recurrentes mensuales» se envió a 6 personas." meta="ahora mismo">
-              <span slot="start" class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-success-soft sami-text-success" style="inline-size: 32px; block-size: 32px; flex: none"><sami-icon name="send" size="15"></sami-icon></span>Envío programado completado
-            </sami-menu-item>
-            <sami-menu-item href="#/facturas" unread description="El pago de Altiplano Foods fue rechazado. Se reintentará mañana a las 9:00." meta="hace 25 minutos">
-              <span slot="start" class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-danger-soft sami-text-danger" style="inline-size: 32px; block-size: 32px; flex: none"><sami-icon name="credit-card" size="15"></sami-icon></span>Pago rechazado
-            </sami-menu-item>
-            <sami-menu-item href="#/clientes" unread description="Rumbo Logística pasó de 40 a 55 licencias." meta="hace 2 horas">
-              <span slot="start" class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-accent-soft sami-text-accent" style="inline-size: 32px; block-size: 32px; flex: none"><sami-icon name="trending-up" size="15"></sami-icon></span>Expansión de cuenta
-            </sami-menu-item>
-            <sami-menu-item href="#/analisis/detalle" description="Mateo Quispe compartió «Churn de clientes» contigo." meta="ayer, 16:10">
-              <span slot="start" class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-surface-2 sami-text-ink-2" style="inline-size: 32px; block-size: 32px; flex: none"><sami-icon name="share" size="15"></sami-icon></span>Informe compartido
-            </sami-menu-item>
-          </div>
-          <div class="sami-border-top sami-px-3 sami-py-2 sami-fs-sm sami-fw-medium"><a href="#/notificaciones">Abrir el centro de notificaciones</a></div>
-        </sami-popover>
-
-        <sami-language-switcher id="lang" storage-key="sami-lang"></sami-language-switcher>
-        <sami-theme-toggle></sami-theme-toggle>
-
-        <sami-popover width="240px" label="Menú de la cuenta">
-          <sami-account-button slot="trigger" name="Ana Torres" description="Directora de Finanzas" status="online"></sami-account-button>
-          <div class="sami-hstack sami-gap-2 sami-px-2 sami-pt-2 sami-pb-2" role="presentation">
-            <sami-avatar name="Ana Torres" size="36" decorative></sami-avatar>
-            <div class="sami-min-w-0"><p class="sami-m-0 sami-fw-semibold">Ana Torres</p><p class="sami-m-0 sami-fs-sm sami-text-muted sami-truncate">ana.torres@nortelabs.example</p></div>
-          </div>
-          <div class="sami-menu-separator" role="separator"></div>
-          <sami-menu-item icon="user" href="#/perfil">Mi perfil</sami-menu-item>
-          <sami-menu-item icon="settings" href="#/ajustes/notificaciones">Preferencias</sami-menu-item>
-          <sami-menu-item icon="credit-card" href="#/suscripcion">Suscripción</sami-menu-item>
-          <div class="sami-menu-separator" role="separator"></div>
-          <sami-menu-item icon="command" id="menu-shortcuts" hint="⌘K">Buscar y atajos</sami-menu-item>
-          <sami-menu-item icon="help-circle" href="#/ayuda">Ayuda</sami-menu-item>
-          <div class="sami-menu-separator" role="separator"></div>
-          <sami-menu-item icon="log-out" tone="danger" href="#/acceso">Cerrar sesión</sami-menu-item>
-        </sami-popover>
-      </div>
-    </sami-topbar>
-
-    <!-- ============================ MAIN ============================ -->
-    <sami-page-header data-view="informes" heading="Informes" description="Vistas guardadas del negocio de suscripciones, listas para abrir, compartir o enviar con programación. Cada vista previa sigue el rango y los filtros de abajo.">
-      <sami-facts id="counters" variant="inline" label="Resumen de informes" aria-live="polite"></sami-facts>
-      <div slot="actions" style="display: contents">
-        <sami-button icon="download" id="export-all">Exportar</sami-button>
-        <sami-button variant="primary" icon="plus" id="new-report">Nuevo informe</sami-button>
-      </div>
-    </sami-page-header>
-
-    <!-- Filtros: una fila, encima de todo lo que afectan -->
-    <section class="sami-panel sami-hstack sami-flex-wrap sami-col-gap-3 sami-row-gap-2 sami-p-3 sami-mt-8" data-view="informes" aria-label="Rango de fechas y filtros">
-      <sami-segmented id="range" label="Rango de fechas" value="12M"></sami-segmented>
-      <sami-divider orientation="vertical" spacing="sm" style="align-self: stretch"></sami-divider>
-      <sami-select id="compare" label="Comparar con" label-position="inline" size="md" value="previous"></sami-select>
-      <sami-select id="f-plan" label="Plan" label-position="inline" placeholder="Todos" value=""></sami-select>
-      <sami-select id="f-region" label="Región" label-position="inline" placeholder="Todas" value=""></sami-select>
-      <sami-select id="f-segment" label="Segmento" label-position="inline" placeholder="Todos" value=""></sami-select>
-      <sami-button class="sami-ms-auto" variant="ghost" icon="refresh" id="reset" disabled>Restablecer</sami-button>
-
-      <div class="sami-hstack sami-flex-wrap sami-items-end sami-gap-3 sami-pt-3 sami-border-top sami-w-100" id="custom-range" hidden>
-        <sami-date-picker style="inline-size: 200px" id="from" type="month" label="Desde" min="2025-10" max="2026-11" value="2026-01"></sami-date-picker>
-        <sami-date-picker style="inline-size: 200px" id="to" type="month" label="Hasta" min="2025-10" max="2026-11" value="2026-11"></sami-date-picker>
-        <sami-button variant="secondary" id="apply-range">Aplicar rango</sami-button>
-        <p class="sami-mt-0 sami-mb-2 sami-fs-sm sami-text-muted" id="custom-hint">Hasta 12 meses completos, desde octubre de 2025.</p>
-      </div>
-      <p class="sami-w-100 sami-m-0 sami-fs-sm sami-text-muted" id="filters-summary" aria-live="polite"></p>
     </section>
 
-    <!-- Cifras fijadas -->
-    <section class="sami-mt-10" data-view="informes" aria-labelledby="pinned-title">
-      <div class="sami-hstack sami-flex-wrap sami-justify-between sami-items-end sami-col-gap-6 sami-row-gap-3 sami-mb-4">
-        <div>
-          <h2 class="sami-section-title" id="pinned-title">Cifras fijadas</h2>
-          <p class="sami-section-sub">Los cuatro números que el equipo directivo lee primero, para el rango y los filtros de arriba.</p>
-        </div>
-        <sami-button icon="download" size="sm" id="export-figures">Exportar cifras</sami-button>
-      </div>
-      <div class="sami-grid sami-grid-cols-1 sami-grid-cols-sm-2 sami-grid-cols-xl-4">
-        <sami-stat id="stat-mrr" label="MRR" loading></sami-stat>
-        <sami-stat id="stat-customers" label="Clientes activos" loading></sami-stat>
-        <sami-stat id="stat-churn" label="Churn mensual" delta-suffix="pp" invert loading></sami-stat>
-        <sami-stat id="stat-arpa" label="Ingreso medio por cuenta" loading></sami-stat>
-      </div>
-
-      <div class="sami-grid sami-mt-4">
-        <article class="sami-panel sami-min-w-0 sami-g-col-12 sami-g-col-xl-8">
-          <header class="sami-panel__head">
-            <div>
-              <h3 class="sami-panel__title">Ingresos recurrentes</h3>
-              <p class="sami-panel__sub">MRR al cierre de cada mes frente al periodo de comparación.</p>
-            </div>
-          </header>
-          <sami-chart id="chart-mrr" type="area" label="Ingresos recurrentes por mes" value-format="currency" height="280" target-label="Objetivo"></sami-chart>
-        </article>
-        <article class="sami-panel sami-min-w-0 sami-g-col-12 sami-g-col-xl-4">
-          <header class="sami-panel__head">
-            <div>
-              <h3 class="sami-panel__title">MRR por plan</h3>
-              <p class="sami-panel__sub">Reparto al cierre del rango.</p>
-            </div>
-          </header>
-          <sami-chart id="chart-plan" type="donut" label="MRR por plan" value-format="currency" height="220"></sami-chart>
-        </article>
-        <article class="sami-panel sami-min-w-0 sami-g-col-12 sami-g-col-lg-6">
-          <header class="sami-panel__head">
-            <div>
-              <h3 class="sami-panel__title">Altas y bajas de clientes</h3>
-              <p class="sami-panel__sub">Cuentas nuevas y cancelaciones por mes.</p>
-            </div>
-          </header>
-          <sami-chart id="chart-flow" type="bar" label="Altas y bajas de clientes por mes" height="240"></sami-chart>
-        </article>
-        <article class="sami-panel sami-min-w-0 sami-g-col-12 sami-g-col-lg-6">
-          <header class="sami-panel__head">
-            <div>
-              <h3 class="sami-panel__title">Nuevo MRR por origen</h3>
-              <p class="sami-panel__sub">Ventas nuevas, expansión y reactivación, apilados.</p>
-            </div>
-          </header>
-          <sami-chart id="chart-sources" type="bar" stacked label="Nuevo MRR por origen" value-format="currency" height="240"></sami-chart>
-        </article>
-      </div>
+    <section class="sami-landing__section" aria-labelledby="sami-landing-explore">
+      <h2 id="sami-landing-explore">Explora la documentación</h2>
+      <ul class="sami-landing__cards">
+        <li><a class="sami-landing__card" href="demo/components.html">
+          <span class="sami-landing__icon"><sami-icon name="book-open" size="24"></sami-icon></span>
+          <strong>Guía SAMI</strong>
+          <span>Instalación, carga parcial, solo el CSS, marca, tokens, idiomas y validación.</span>
+        </a></li>
+        <li><a class="sami-landing__card" href="demo/componentes.html">
+          <span class="sami-landing__icon"><sami-icon name="layout-grid" size="24"></sami-icon></span>
+          <strong>Componentes</strong>
+          <span>Una página por componente: ejemplos en vivo, cómo usarlo y su API completa.</span>
+        </a></li>
+        <li><a class="sami-landing__card" href="demo/ejemplos.html">
+          <span class="sami-landing__icon"><sami-icon name="monitor" size="24"></sami-icon></span>
+          <strong>Ejemplos</strong>
+          <span>Un dashboard completo, una app móvil, un sitio web, plantillas por sector y fragmentos.</span>
+        </a></li>
+        <li><a class="sami-landing__card" href="demo/iconos.html">
+          <span class="sami-landing__icon"><sami-icon name="sparkles" size="24"></sami-icon></span>
+          <strong>Iconos</strong>
+          <span>Catálogo con búsqueda y categorías, listo para copiar en HTML, JSX, botones y campos.</span>
+        </a></li>
+        <li><a class="sami-landing__card" href="demo/components-movil.html">
+          <span class="sami-landing__icon"><sami-icon name="smartphone" size="24"></sami-icon></span>
+          <strong>Móvil e híbridas</strong>
+          <span>Apps para Android e iOS con Capacitor, Cordova o PWA: hojas, pantallas apiladas, gestos y zonas seguras.</span>
+        </a></li>
+        <li><a class="sami-landing__card" href="demo/components-personalizar.html#sami-docs-mfe">
+          <span class="sami-landing__icon"><sami-icon name="workflow" size="24"></sami-icon></span>
+          <strong>Microfrontends y micro-apps</strong>
+          <span>Varias apps en una página, cada una con su framework: bus de eventos, estado, idioma y tema compartidos.</span>
+        </a></li>
+      </ul>
     </section>
 
-    <!-- Informes guardados -->
-    <section class="sami-mt-10" data-view="informes" aria-labelledby="reports-title">
-      <div class="sami-hstack sami-flex-wrap sami-justify-between sami-items-end sami-col-gap-6 sami-row-gap-3 sami-mb-4">
-        <div>
-          <h2 class="sami-section-title" id="reports-title">Informes guardados y compartidos</h2>
-          <p class="sami-section-sub">Abre un informe para ver el gráfico completo y sus números, o usa el menú de cada tarjeta para programarlo, compartirlo o exportarlo.</p>
-        </div>
-      </div>
-      <div class="sami-hstack sami-flex-wrap sami-col-gap-3 sami-row-gap-2 sami-mb-4">
-        <sami-text-field id="report-search" type="search" icon="search" label="Buscar un informe" hide-label placeholder="Buscar un informe"></sami-text-field>
-        <sami-segmented id="report-filter" label="Mostrar" size="md" value="all"></sami-segmented>
-        <div class="sami-hstack sami-flex-wrap sami-gap-2 sami-ms-auto">
-          <sami-select id="report-sort" label="Ordenar" label-position="inline" value="recent"></sami-select>
-          <sami-segmented id="report-view" label="Vista" value="card" icon-only></sami-segmented>
-        </div>
-      </div>
-      <div class="sami-grid-fit" style="--sami-min: 300px" id="reports" aria-live="polite"></div>
-    </section>
-
-    <!-- Tabla -->
-    <section class="sami-mt-10" data-view="informes" aria-labelledby="accounts-title">
-      <div class="sami-hstack sami-flex-wrap sami-justify-between sami-items-end sami-col-gap-6 sami-row-gap-3 sami-mb-4">
-        <div>
-          <h2 class="sami-section-title" id="accounts-title">Cuentas con más ingresos</h2>
-          <p class="sami-section-sub">Ordena por cualquier columna o busca una cuenta. Las cuentas en riesgo tienen uso a la baja en los últimos 30 días.</p>
-        </div>
-      </div>
-      <sami-data-table id="accounts" caption="Cuentas con más ingresos" search-placeholder="Buscar cuenta, responsable o plan" page-size="6" row-clickable loading>
-        <sami-button slot="toolbar" size="sm" icon="download" id="export-accounts">Exportar CSV</sami-button>
-      </sami-data-table>
-    </section>
-
-    <!-- Resto de páginas: las dibuja demo/pages.js según la ruta (#/pedidos, #/tickets…) -->
-    <div id="page-root" data-view="page" hidden></div>
-
-    <!-- ============================ FOOTER ============================ -->
-    <div slot="footer" class="sami-hstack sami-flex-wrap sami-col-gap-5 sami-row-gap-3 sami-fs-sm">
-      <span>© 2026 SAMI</span>
-      <a class="sami-text-muted sami-text-decoration-none" href="#/privacidad">Privacidad</a>
-      <a class="sami-text-muted sami-text-decoration-none" href="#/terminos">Términos</a>
-      <a class="sami-text-muted sami-text-decoration-none" href="#/ayuda">Ayuda</a>
-      <span class="sami-ms-auto"><sami-badge tone="success" dot>Todos los sistemas operativos</sami-badge></span>
-    </div>
-  </sami-app-shell>
-
-  <!-- ============================ DIÁLOGOS ============================ -->
-  <sami-modal id="modal-new" heading="Nuevo informe" description="Elige una métrica, cómo dividirla y cómo dibujarla. La vista previa se actualiza mientras editas." size="lg">
-    <div class="sami-grid sami-gap-6">
-      <div class="sami-g-col-12 sami-g-col-md-5 sami-min-w-0">
-      <sami-form class="sami-vstack sami-gap-4" id="new-form" validation="proactive">
-        <sami-text-field id="nr-name" label="Nombre" required minlength="3" required-message="Ponle un nombre al informe para poder encontrarlo después." placeholder="Por ejemplo: MRR de clientes Enterprise" hint="Así aparecerá en tus informes y en los envíos." auto-focus></sami-text-field>
-        <div class="sami-grid sami-grid-cols-2 sami-gap-4">
-          <sami-select id="nr-metric" label="Métrica" value="mrr"></sami-select>
-          <sami-select id="nr-split" label="Dividir por" value="none"></sami-select>
-        </div>
-        <div>
-          <span class="sami-field__label sami-d-block sami-mb-2" id="nr-chart-label">Gráfico</span>
-          <sami-segmented id="nr-chart" label="Tipo de gráfico" value="area" block></sami-segmented>
-        </div>
-        <sami-select id="nr-range" label="Rango de fechas" value="page"></sami-select>
-        <div class="sami-border-top sami-pt-3">
-          <span class="sami-field__label sami-d-block sami-mb-2" id="nr-validation-label">Cuándo se corrigen los errores</span>
-          <sami-segmented id="nr-validation" label="Cuándo se corrigen los errores" value="proactive" size="sm" block options='[{"value":"proactive","label":"Al escribir","icon":"zap"},{"value":"reactive","label":"Al guardar","icon":"mouse-pointer"}]'></sami-segmented>
-          <p class="sami-fs-sm sami-text-muted sami-mt-2 sami-mb-0" id="nr-validation-hint">Proactiva: tras pulsar «Guardar», el rojo desaparece en cuanto el nombre es correcto.</p>
-        </div>
-      </sami-form>
-      </div>
-      <div class="sami-g-col-12 sami-g-col-md-7 sami-border sami-rounded-md sami-p-4 sami-min-w-0" style="background: var(--sami-bg)">
-        <p class="sami-mt-0 sami-mb-3 sami-fs-sm sami-text-muted">Vista previa</p>
-        <sami-chart id="nr-preview" type="area" label="Vista previa del informe" height="220" show-view-toggle="false"></sami-chart>
-      </div>
-    </div>
-    <div slot="footer" style="display: contents">
-      <sami-button id="nr-cancel">Cancelar</sami-button>
-      <sami-button variant="primary" id="nr-save" label="Guardar en mis informes"></sami-button>
-    </div>
-  </sami-modal>
-
-  <sami-modal id="modal-schedule" heading="Programar envío" description="Envía este informe por correo de forma periódica.">
-    <div class="sami-vstack sami-gap-4">
+    <section class="sami-landing__section sami-landing__split" aria-labelledby="sami-landing-start">
       <div>
-        <span class="sami-field__label sami-d-block sami-mb-2">Frecuencia</span>
-        <sami-segmented id="sc-freq" label="Frecuencia" value="weekly" block></sami-segmented>
+        <h2 id="sami-landing-start">Empieza en un minuto</h2>
+        <p>Carga el CSS y el script de SAMI y usa cualquier etiqueta. Con un empaquetador, importa solo los componentes que necesites.</p>
+        <sami-button variant="ghost" icon="arrow-right" href="demo/components.html#sami-docs-install" label="Guía de instalación"></sami-button>
       </div>
-      <div class="sami-grid sami-grid-cols-2 sami-gap-4">
-        <sami-select id="sc-day" label="Día" value="1"></sami-select>
-        <sami-select id="sc-time" label="Hora" value="08:00"></sami-select>
-      </div>
-      <sami-chips-input id="sc-to" label="Enviar a" placeholder="nombre@empresa.com" hint="Pulsa Enter o escribe una coma para añadir a alguien."></sami-chips-input>
-      <div>
-        <span class="sami-field__label sami-d-block sami-mb-2">Adjuntar como</span>
-        <sami-segmented id="sc-format" label="Adjuntar como" value="pdf"></sami-segmented>
-      </div>
-      <div>
-        <span class="sami-field__label sami-d-block sami-mb-2">Próximos envíos</span>
-        <ul class="sami-list-unstyled sami-vstack sami-gap-1 sami-m-0 sami-text-ink-2 sami-tabular-nums" id="sc-next"></ul>
-      </div>
-    </div>
-    <div slot="footer" style="display: contents">
-      <sami-button variant="danger-ghost" id="sc-stop" data-align="start">Detener envíos</sami-button>
-      <sami-button id="sc-cancel">Cancelar</sami-button>
-      <sami-button variant="primary" id="sc-save">Guardar programación</sami-button>
-    </div>
-  </sami-modal>
+      <sami-code-snippet heading="Instalar SAMI">
+        <script type="text/plain" data-language="html" data-label="HTML">
+<link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
+<script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
 
-  <sami-modal id="modal-share" heading="Compartir informe" size="sm">
-    <div class="sami-vstack sami-gap-4">
-      <sami-select id="sh-perm" label="Las personas con acceso" value="view"></sami-select>
-      <p class="sami-hstack sami-items-start sami-gap-2 sami-m-0 sami-px-3 sami-py-2 sami-rounded-md sami-bg-surface-2 sami-text-ink-2 sami-fs-sm"><sami-icon class="sami-text-muted sami-mt-1" name="users" size="15"></sami-icon><span>Cualquier persona de Norte Labs con el enlace puede ver este informe.</span></p>
-      <sami-text-field id="sh-link" label="Enlace" readonly value="">
-        <sami-button slot="end" size="sm" icon="link" id="sh-copy">Copiar</sami-button>
-      </sami-text-field>
-    </div>
-    <div slot="footer" style="display: contents">
-      <sami-button id="sh-cancel">Cancelar</sami-button>
-      <sami-button variant="primary" id="sh-save">Guardar acceso</sami-button>
-    </div>
-  </sami-modal>
+<sami-text-field label="Correo" type="email" required></sami-text-field>
+<sami-button variant="primary" label="Crear cuenta"></sami-button>
+        </script>
+        <script type="text/plain" data-language="bash" data-label="npm">
+npm install @jersson-arrivasplata-rojas/sami
+        </script>
+        <script type="text/plain" data-language="js" data-label="Solo algunos">
+import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+import { defineCustomElement } from '@jersson-arrivasplata-rojas/sami/dist/components/sami-button';
 
-  <sami-command-palette id="cmd"></sami-command-palette>
+defineCustomElement();
+        </script>
+      </sami-code-snippet>
+    </section>
+
+    <section class="sami-landing__section" aria-labelledby="sami-landing-why">
+      <h2 id="sami-landing-why">Pensado para equipos que publican en serio</h2>
+      <ul class="sami-landing__features">
+        <li><sami-icon name="accessibility" size="22"></sami-icon><strong>Accesible</strong><span>Teclado, lectores de pantalla, foco visible y contraste cuidado en claro y oscuro.</span></li>
+        <li><sami-icon name="languages" size="22"></sami-icon><strong>Tres idiomas</strong><span>Los textos internos siguen el idioma de la página y cambian en vivo.</span></li>
+        <li><sami-icon name="palette" size="22"></sami-icon><strong>Tu marca en una línea</strong><span>Un color genera toda la paleta; los tokens cambian el resto desde un solo lugar.</span></li>
+        <li><sami-icon name="puzzle" size="22"></sami-icon><strong>Cualquier framework</strong><span>Web Components estándar: HTML puro, React, Angular, Vue, Svelte y más.</span></li>
+        <li><sami-icon name="smartphone" size="22"></sami-icon><strong>Móvil e híbridas</strong><span>Hojas, pantallas apiladas, gestos y áreas seguras para Android e iOS.</span></li>
+        <li><sami-icon name="workflow" size="22"></sami-icon><strong>Microfrontends</strong><span>Un solo SAMI para varias apps: bus de eventos entre pestañas e iframes, estado compartido y una marca por app.</span></li>
+        <li><sami-icon name="shield-check" size="22"></sami-icon><strong>Seguro</strong><span>Funciona con una política de seguridad de contenido (CSP) estricta y pinta los textos como texto, nunca como HTML.</span></li>
+        <li><sami-icon name="paintbrush" size="22"></sami-icon><strong>También sin JavaScript</strong><span>El kit «solo CSS» da rejilla, botones, formularios y tablas a páginas estáticas.</span></li>
+      </ul>
+    </section>
+
+    <section class="sami-landing__section sami-landing__demo" aria-labelledby="sami-landing-demo">
+      <div>
+        <h2 id="sami-landing-demo">Míralo en una aplicación real</h2>
+        <p>SAMI Suite es un dashboard de gestión hecho solo con SAMI: más de cien pantallas con datos de ejemplo de Norte Labs S.A.C.</p>
+      </div>
+      <div class="sami-landing__ctas">
+        <sami-button variant="primary" icon="layout-dashboard" href="demo/ejemplos.html" label="Abrir SAMI Suite"></sami-button>
+        <sami-button variant="secondary" icon="smartphone" href="demo/movil.html" label="Abrir la app móvil"></sami-button>
+        <sami-button variant="secondary" icon="monitor" href="demo/ejemplos.html" label="Todos los ejemplos"></sami-button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sami-landing__footer">
+    <p>SAMI Components · Licencia MIT · Creado por <a href="https://jerssonarrivasplata.com" target="_blank" rel="noopener">Jersson G. Arrivasplata Rojas</a></p>
+    <nav aria-label="Enlaces del pie">
+      <a href="demo/components-proyecto.html">Proyecto</a>
+      <a href="demo/components-proyecto.html#sami-docs-contribute">Cómo aportar</a>
+      <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </footer>
+
   <sami-toaster></sami-toaster>
-
-  <script type="module" src="demo/reports.js"></script>
+  <script type="module" src="demo/landing.js"></script>
+  <noscript><p class="sami-noscript">SAMI usa componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code> o abre la <a href="demo/components.html">documentación</a>.</p></noscript>
 </body>
 
 </html>

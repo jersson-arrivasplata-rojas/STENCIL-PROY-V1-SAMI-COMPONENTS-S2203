@@ -18,6 +18,7 @@ permiten volver atrás.
 | ------------- | ------------- | ------------------------------------------------------------------------------ | ---------------------------- | -------------- |
 | `clickable`   | `clickable`   | Permite volver a pasos completados haciendo clic.                              | `boolean`                    | `false`        |
 | `current`     | `current`     | Índice del paso actual (desde 0).                                              | `number`                     | `0`            |
+| `label`       | `label`       | Nombre accesible de la lista de pasos («Hitos del proyecto»).                  | `string`                     | `undefined`    |
 | `orientation` | `orientation` | Disposición. En pantallas estrechas el horizontal muestra solo el paso actual. | `"horizontal" \| "vertical"` | `'horizontal'` |
 | `steps`       | `steps`       | Pasos: array o JSON `[{ "label": "Cuenta", "description": "Datos básicos" }]`. | `StepItem[] \| string`       | `[]`           |
 

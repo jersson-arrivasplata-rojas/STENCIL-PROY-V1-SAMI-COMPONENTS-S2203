@@ -1,0 +1,125 @@
+/* Aviso (.sami-alert): lo usa sami-alert y el kit «solo CSS».
+   Variables y mixins: @stencil/sass solo los inyecta en el archivo de entrada. */
+@use "../variables.scss" as *;
+@use "../mixins.scss" as *;
+
+.sami-alert {
+  @include sami-type;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sami-space-3);
+  padding: var(--sami-space-3) var(--sami-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--sami-radius-md);
+  color: var(--sami-ink);
+}
+
+.sami-alert__icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.sami-alert__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.sami-alert__title {
+  margin: 0 0 2px;
+  font-weight: 600;
+}
+
+.sami-alert__text {
+  color: var(--sami-ink-2);
+  p {
+    margin: 0;
+  }
+}
+
+.sami-alert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sami-space-2);
+  &:not(:empty) {
+    margin-top: var(--sami-space-3);
+  }
+}
+
+.sami-alert__close {
+  flex-shrink: 0;
+  margin: -4px -6px -4px 0;
+}
+
+@include sami-tone-vars('.sami-alert');
+
+/* soft: fondo suave del tono e icono en su color */
+.sami-alert--soft {
+  background: var(--tone-soft);
+  border-color: var(--tone-soft);
+  .sami-alert__icon {
+    color: var(--tone-text);
+  }
+}
+.sami-alert--soft.sami-alert--neutral {
+  border-color: var(--sami-line);
+  .sami-alert__icon {
+    color: var(--sami-muted);
+  }
+}
+
+/* outline: superficie normal, borde y barra lateral del tono */
+.sami-alert--outline {
+  background: var(--sami-surface);
+  border-left-width: 3px;
+  border-color: var(--tone-text);
+  .sami-alert__icon {
+    color: var(--tone-text);
+  }
+}
+.sami-alert--outline.sami-alert--neutral {
+  border-color: var(--sami-line-strong);
+}
+
+/* solid: relleno del tono; el texto pasa a blanco (oscuro sobre el ámbar, por contraste) */
+.sami-alert--solid {
+  --sami-alert-ink: var(--tone-ink);
+  background: var(--tone-solid);
+  border-color: var(--tone-solid);
+  color: var(--sami-alert-ink);
+  .sami-alert__text,
+  .sami-alert__icon {
+    color: var(--sami-alert-ink);
+  }
+  .sami-alert__close .sami-btn {
+    color: var(--sami-alert-ink);
+    &:hover {
+      background: rgba(var(--sami-light-rgb), 0.16);
+    }
+  }
+}
+.sami-alert--solid.sami-alert--warning .sami-alert__close .sami-btn:hover {
+  background: rgba(var(--sami-shade-rgb), 0.08);
+}
+.sami-alert--solid.sami-alert--neutral {
+  background: var(--sami-ink);
+  border-color: var(--sami-ink);
+  --sami-alert-ink: var(--sami-surface);
+}
+
+/* Crítico: siempre con la barra lateral marcada, también en soft */
+.sami-alert--soft.sami-alert--critical {
+  border-left: 3px solid var(--tone-solid);
+}
+
+.sami-alert .sami-spin {
+  animation: sami-spin 0.9s linear infinite;
+  @include sami-reduced-motion {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-alert {
+    border-color: CanvasText;
+  }
+}

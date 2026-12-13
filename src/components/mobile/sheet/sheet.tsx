@@ -4,6 +4,7 @@ import { parseJson, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { haptic, onBackButton } from '../../../utils/platform';
 import { hostChildren } from '../../../utils/slots';
+import { lockScroll, unlockScroll } from '../../../utils/scroll-lock';
 
 /**
  * Hoja inferior con alturas de parada (bottom sheet): sube desde abajo y se queda en
@@ -80,6 +81,7 @@ export class Sheet {
   }
 
   disconnectedCallback() {
+    unlockScroll(this);
     if (this.offBack) this.offBack();
     this.offBack = undefined;
   }
@@ -92,7 +94,7 @@ export class Sheet {
       this.current = this.startPoint();
       this.dragPx = null;
       openDialog(dlg, () => this.dismissible && (this.open = false));
-      document.documentElement.classList.add('sami-modal-open');
+      lockScroll(this);
       this.offBack = onBackButton(() => {
         if (this.dismissible) this.open = false;
       }, 100);
@@ -156,7 +158,7 @@ export class Sheet {
   }
 
   private onNativeClose = () => {
-    document.documentElement.classList.remove('sami-modal-open');
+    unlockScroll(this);
     if (this.offBack) this.offBack();
     this.offBack = undefined;
     if (this.open) this.open = false;

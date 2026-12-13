@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Deslizador · SAMI</title>
+  <meta name="description" content="Deslizador sobre &lt;input type=&quot;range&quot;&gt; nativo (teclado, táctil y lectores de pantalla sin trabajo extra). Con dual elige un intervalo con dos tiradores." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
+  <link rel="author" href="https://jerssonarrivasplata.com" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="componente-range.html" />
+  <link rel="alternate" hreflang="es" href="componente-range.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="componente-range.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="componente-range.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="componente-range.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Deslizador · SAMI" />
+  <meta property="og:description" content="Deslizador sobre &lt;input type=&quot;range&quot;&gt; nativo (teclado, táctil y lectores de pantalla sin trabajo extra). Con dual elige un intervalo con dos tiradores." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Deslizador · SAMI" />
+  <meta name="twitter:description" content="Deslizador sobre &lt;input type=&quot;range&quot;&gt; nativo (teclado, táctil y lectores de pantalla sin trabajo extra). Con dual elige un intervalo con dos tiradores." />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Deslizador",
+      "description": "Deslizador sobre <input type=\"range\"> nativo (teclado, táctil y lectores de pantalla sin trabajo extra). Con dual elige un intervalo con dos tiradores.",
+      "inLanguage": "es",
+      "url": "componente-range.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Componentes",
+          "item": "componentes.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Deslizador",
+          "item": "componente-range.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Deslizador" data-docs-section="componentes">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+  <div class="sami-docs-layout">
+  <article class="sami-docs-article" id="sami-docs-article">
+    <header class="sami-docs-page-head sami-docs-comp-head">
+      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Formularios y campos","href":"components-formularios.html"},{"label":"Deslizador"}]'></sami-breadcrumbs>
+      <p class="sami-docs-eyebrow"><sami-icon name="type" size="14"></sami-icon> Formularios y campos</p>
+      <h1 class="sami-docs-page-title">Deslizador</h1>
+      <p class="sami-docs-page-lead" lang="es">Deslizador sobre &lt;input type="range"&gt; nativo (teclado, táctil y lectores de pantalla sin trabajo extra). Con <code>dual</code> elige un intervalo con dos tiradores.</p>
+      <div class="sami-docs-comp-more" lang="es">
+        <p>Úsalo para valores aproximados (presupuesto, umbral); si el número exacto importa, acompáñalo de un campo numérico.</p>
+      </div>
+      <div class="sami-docs-comp-meta">
+        <code class="sami-docs-tag" translate="no">&lt;sami-range&gt;</code>
+        <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-range&gt;&lt;/sami-range&gt;" label="Copiar la etiqueta"></sami-copy-button>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-formularios.html#sami-gallery-title-pick" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/fields/range/range.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/fields/range/readme.md" target="_blank" label="Readme"></sami-button></span>
+      </div>
+    </header>
+    <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
+      <h2 id="sami-docs-c-mobile">En el teléfono</h2>
+      <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
+      <p class="sami-docs-note"><span>Funciona en apps híbridas (Capacitor, Cordova o PWA): es un Web Component dentro de la vista web.</span> <span>Pulsa «Vista móvil» en cualquier ejemplo para verlo a 390 px.</span> <a href="components-movil.html#sami-gallery-support">Qué pasa con cada componente en el teléfono</a></p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-examples">
+      <h2 id="sami-docs-c-examples">Ejemplos</h2>
+      <div class="sami-docs-examples">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-basic-h">
+        <h3 class="sami-gallery-card__title" id="sami-docs-c-basic-h">Básico</h3>
+        <div class="sami-docs-demo">
+          <sami-range id="sami-gallery-usage-range" label="Consumo (prueba el tono automático)" min="0" max="10000" step="100" value="6800"></sami-range>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-range id="sami-gallery-usage-range" label="Consumo (prueba el tono automático)" min="0" max="10000" step="100" value="6800"></sami-range>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-range
+              id="sami-gallery-usage-range"
+              label="Consumo (prueba el tono automático)"
+              min="0"
+              max="10000"
+              step="100"
+              value="6800"
+            ></sami-range>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('#sami-gallery-usage-range').addEventListener('samiChange', e => console.log(e.detail));
+          </script>
+        </sami-code-snippet>
+      </section>
+      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
+      <div class="sami-docs-more-grid">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">dual</code>, <code translate="no">max</code> y <code translate="no">step</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-busqueda.html#sami-gallery-title-filters">Filtros en pastillas y facetas</a></p>
+        <div class="sami-docs-demo">
+          <sami-range id="sami-gallery-fp-range" label="Rango de precio" dual min="0" max="500" step="10" value="[0, 500]" value-format="currency" currency="PEN"></sami-range>
+        </div>
+        <template class="sami-docs-src" data-js="sami-gallery-fp-range:value">
+          <div class="sami-docs-demo">
+            <sami-range id="sami-gallery-fp-range" label="Rango de precio" dual min="0" max="500" step="10" value="[0, 500]" value-format="currency" currency="PEN"></sami-range>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-range
+              id="sami-gallery-fp-range"
+              label="Rango de precio"
+              dual
+              min="0"
+              max="500"
+              step="10"
+              value="[0, 500]"
+              value-format="currency"
+              currency="PEN"
+            ></sami-range>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('#sami-gallery-fp-range').value = [0, 500];
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">dual</code>, <code translate="no">min</code> y <code translate="no">max</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-fechas.html#sami-gallery-title-hours">Hora, horarios y cantidades</a></p>
+        <div class="sami-docs-demo">
+          <sami-range label="Ventana de entrega" dual min="480" max="1260" step="30" value="[600, 840]" value-format="time" show-limits></sami-range>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-range label="Ventana de entrega" dual min="480" max="1260" step="30" value="[600, 840]" value-format="time" show-limits></sami-range>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-range
+              label="Ventana de entrega"
+              dual
+              min="480"
+              max="1260"
+              step="30"
+              value="[600, 840]"
+              value-format="time"
+              show-limits
+            ></sami-range>
+          </script>
+        </sami-code-snippet>
+      </section>
+      </div>
+      <div id="sami-docs-c-context">
+        <h3 class="sami-docs-h3">En contexto</h3>
+        <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-formularios.html#sami-gallery-title-pick"><span>Combobox, código OTP, fecha y rango</span></a></li><li><a class="sami-docs-chip" href="components-busqueda.html#sami-gallery-title-filters"><span>Filtros en pastillas y facetas</span></a></li><li><a class="sami-docs-chip" href="components-fechas.html#sami-gallery-title-hours"><span>Hora, horarios y cantidades</span></a></li><li><a class="sami-docs-chip" href="components-identidad.html#sami-gallery-title-shell-parts"><span>Marca, uso del plan y cuenta</span></a></li><li><a class="sami-docs-chip" href="components-turismo.html#sami-gallery-title-tur-results"><span>Resultados con filtros rápidos, filtros avanzados y mapa</span></a></li></ul>
+      </div>
+      </div>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-usage">
+      <h2 id="sami-docs-c-usage">Uso</h2>
+      <p>Con SAMI cargado en la página, la etiqueta funciona en HTML y en cualquier framework. Si tu proyecto usa un empaquetador, importa solo este componente.</p>
+      <sami-code-snippet heading="Instalar y usar">
+        <script type="text/plain" data-language="html" data-label="HTML">
+<link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
+<script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
+
+<sami-range
+  label="Consumo (prueba el tono automático)"
+  min="0"
+  max="10000"
+  step="100"
+  value="6800"
+></sami-range>
+        </script>
+        <script type="text/plain" data-language="js" data-label="JavaScript">
+const el = document.querySelector('sami-range');
+
+// Al soltar; detalle: número o [desde, hasta].
+el.addEventListener('samiChange', event => {
+  console.log(event.detail); // number | number[]
+});
+// Más eventos: samiInput
+        </script>
+        <script type="text/plain" data-language="bash" data-label="npm">
+npm install @jersson-arrivasplata-rojas/sami
+        </script>
+        <script type="text/plain" data-language="js" data-label="Solo este componente">
+import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+import { defineCustomElement } from '@jersson-arrivasplata-rojas/sami/dist/components/sami-range';
+
+defineCustomElement(); // registra <sami-range> y los componentes que usa
+        </script>
+        <script type="text/plain" data-language="tsx" data-label="React">
+// React 19: la etiqueta tal cual; onsamiChange escucha el evento samiChange.
+// React 16–18: envoltorios <SamiRange onSamiChange> (ver la guía por framework).
+// Tipos: HTMLSamiRangeElement en @jersson-arrivasplata-rojas/sami
+export function Ejemplo() {
+  return (
+    <sami-range
+      onsamiChange={e => console.log(e.detail)}
+      label="Consumo (prueba el tono automático)"
+      min="0"
+      max="10000"
+      step="100"
+      value="6800"
+    />
+  );
+}
+        </script>
+        <script type="text/plain" data-language="vue" data-label="Vue">
+<!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
+<template>
+  <sami-range
+    @samiChange="onChange"
+    label="Consumo (prueba el tono automático)"
+    min="0"
+    max="10000"
+    step="100"
+    value="6800"
+  ></sami-range>
+</template>
+
+<script setup>
+const onChange = event => console.log(event.detail);
+<\/script>
+        </script>
+        <script type="text/plain" data-language="angular" data-label="Angular">
+<!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
+<sami-range
+  (samiChange)="onChange($event.detail)"
+  label="Consumo (prueba el tono automático)"
+  min="0"
+  max="10000"
+  step="100"
+  value="6800"
+></sami-range>
+        </script>
+      </sami-code-snippet>
+      <p class="sami-docs-note">Svelte, Solid y los demás, y los detalles de cada framework: <a href="components.html#sami-docs-install">guía de instalación</a> · <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía por framework</a>.</p>
+
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-api">
+      <h2 id="sami-docs-c-api">API</h2>
+      
+      <h3 class="sami-docs-h3" id="sami-docs-c-props">Propiedades</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Propiedad / atributo</th><th scope="col">Descripción</th><th scope="col">Tipo</th><th scope="col">Por defecto</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">currency</code></th><td><span lang="es">Moneda para valueFormat="currency".</span></td><td><code translate="no">string</code></td><td><code translate="no">'USD'</code></td></tr>
+            <tr><th scope="row"><code translate="no">disabled</code></th><td><span lang="es">Deshabilitado.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">dual</code></th><td><span lang="es">Dos tiradores para elegir un intervalo.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">hideLabel</code><br><code class="sami-docs-attr" translate="no">hide-label</code></th><td><span lang="es">Oculta la etiqueta visualmente.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">hint</code></th><td><span lang="es">Texto de ayuda.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">label</code></th><td><span lang="es">Etiqueta visible.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">max</code></th><td><span lang="es">Máximo.</span></td><td><code translate="no">number</code></td><td><code translate="no">100</code></td></tr>
+            <tr><th scope="row"><code translate="no">min</code></th><td><span lang="es">Mínimo.</span></td><td><code translate="no">number</code></td><td><code translate="no">0</code></td></tr>
+            <tr><th scope="row"><code translate="no">name</code></th><td><span lang="es">name para formularios (con <code>dual</code> se envían <code>name</code> dos veces).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">showLimits</code><br><code class="sami-docs-attr" translate="no">show-limits</code></th><td><span lang="es">Muestra el mínimo y el máximo bajo la pista.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">true</code></td></tr>
+            <tr><th scope="row"><code translate="no">showValue</code><br><code class="sami-docs-attr" translate="no">show-value</code></th><td><span lang="es">Muestra el valor actual junto a la etiqueta.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">true</code></td></tr>
+            <tr><th scope="row"><code translate="no">step</code></th><td><span lang="es">Paso.</span></td><td><code translate="no">number</code></td><td><code translate="no">1</code></td></tr>
+            <tr><th scope="row"><code translate="no">suffix</code></th><td><span lang="es">Sufijo tras el valor (p. ej. " GB").</span></td><td><code translate="no">string</code></td><td><code translate="no">''</code></td></tr>
+            <tr><th scope="row"><code translate="no">value</code> <sami-badge size="sm">Cambia sola</sami-badge></th><td><span lang="es">Valor: número, o <code>[desde, hasta]</code> (array o JSON) con <code>dual</code>.</span></td><td><code translate="no">number | number[] | string</code></td><td><code translate="no">0</code></td></tr>
+            <tr><th scope="row"><code translate="no">valueFormat</code><br><code class="sami-docs-attr" translate="no">value-format</code></th><td><span lang="es">Formato del valor mostrado.</span></td><td><code translate="no">"compact" | "currency" | "decimal" | "duration" | "number" | "percent" | "time"</code></td><td><code translate="no">'number'</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-events">Eventos</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Evento</th><th scope="col">Descripción</th><th scope="col">Detalle</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">samiChange</code></th><td><span lang="es">Al soltar; detalle: número o [desde, hasta].</span></td><td><code translate="no">CustomEvent&lt;number | number[]&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">samiInput</code></th><td><span lang="es">Mientras se arrastra; detalle: número o [desde, hasta].</span></td><td><code translate="no">CustomEvent&lt;number | number[]&gt;</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-types">Tipos de datos</h3>
+        <p>Forma de las listas y objetos que acepta. Asígnalos por JavaScript o, si el tipo admite texto, como JSON en el atributo.</p>
+        <h4 class="sami-docs-h4" id="sami-docs-t-ValueFormat"><code translate="no">ValueFormat</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export type ValueFormat = 'number' | 'compact' | 'currency' | 'percent' | 'decimal' | 'time' | 'duration';
+          </script>
+        </sami-code-snippet>
+      <p class="sami-docs-note">Colores, radios, espacios y tipografía salen de los tokens <code translate="no">--sami-*</code>: <a href="components-personalizar.html#sami-docs-tokens">estilos desde un solo lugar</a>.</p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-related">
+      <h2 id="sami-docs-c-related">Relacionados</h2>
+      <h3 class="sami-docs-h3">Lo usan</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-loan-calculator.html"><span>Simulador de crédito</span><code translate="no">sami-loan-calculator</code></a></li><li><a class="sami-docs-chip" href="componente-theme-editor.html"><span>Editor de tema</span><code translate="no">sami-theme-editor</code></a></li></ul>
+      <h3 class="sami-docs-h3">En Formularios y campos</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-textarea.html"><span>Área de texto</span><code translate="no">sami-textarea</code></a></li><li><a class="sami-docs-chip" href="componente-chips-input.html"><span>Campo de chips</span><code translate="no">sami-chips-input</code></a></li><li><a class="sami-docs-chip" href="componente-password-field.html"><span>Campo de contraseña</span><code translate="no">sami-password-field</code></a></li><li><a class="sami-docs-chip" href="componente-text-field.html"><span>Campo de texto</span><code translate="no">sami-text-field</code></a></li><li><a class="sami-docs-chip" href="componente-number-field.html"><span>Campo numérico</span><code translate="no">sami-number-field</code></a></li><li><a class="sami-docs-chip" href="componente-checkbox.html"><span>Casilla de verificación</span><code translate="no">sami-checkbox</code></a></li><li><a class="sami-docs-chip" href="componente-otp-input.html"><span>Código de verificación</span><code translate="no">sami-otp-input</code></a></li><li><a class="sami-docs-chip" href="componente-combobox.html"><span>Combobox</span><code translate="no">sami-combobox</code></a></li><li><a class="sami-docs-chip" href="componente-segmented.html"><span>Control segmentado</span><code translate="no">sami-segmented</code></a></li><li><a class="sami-docs-chip" href="componente-rich-text.html"><span>Editor de texto enriquecido</span><code translate="no">sami-rich-text</code></a></li><li><a class="sami-docs-chip" href="componente-form.html"><span>Formulario</span><code translate="no">sami-form</code></a></li><li><a class="sami-docs-chip" href="componente-wizard.html"><span>Formulario por pasos</span><code translate="no">sami-wizard</code></a></li><li><a class="sami-docs-chip" href="componente-chip-group.html"><span>Grupo de chips</span><code translate="no">sami-chip-group</code></a></li><li><a class="sami-docs-chip" href="componente-radio-group.html"><span>Grupo de radios</span><code translate="no">sami-radio-group</code></a></li><li><a class="sami-docs-chip" href="componente-switch.html"><span>Interruptor</span><code translate="no">sami-switch</code></a></li><li><a class="sami-docs-chip" href="componente-transfer.html"><span>Lista de transferencia</span><code translate="no">sami-transfer</code></a></li><li><a class="sami-docs-chip" href="componente-select.html"><span>Select</span><code translate="no">sami-select</code></a></li><li><a class="sami-docs-chip" href="componente-quantity-stepper.html"><span>Selector de cantidad</span><code translate="no">sami-quantity-stepper</code></a></li><li><a class="sami-docs-chip" href="componente-color-picker.html"><span>Selector de color</span><code translate="no">sami-color-picker</code></a></li><li><a class="sami-docs-chip" href="componente-file-upload.html"><span>Subida de archivos</span><code translate="no">sami-file-upload</code></a></li><li><a class="sami-docs-chip" href="componente-rating.html"><span>Valoración</span><code translate="no">sami-rating</code></a></li></ul>
+    </section>
+    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
+      <a class="sami-docs-pager__link is-prev" href="componente-segmented.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Control segmentado</span></a>
+      <a class="sami-docs-pager__link is-next" href="componente-rich-text.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Editor de texto enriquecido</span></a>
+    </nav>
+  </article>
+  <aside class="sami-docs-toc" aria-label="En esta página">
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+  </aside>
+  </div>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

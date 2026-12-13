@@ -128,7 +128,8 @@
 </head>
 
 
-<body class="sami-body" data-page-title="Proyecto">
+<body class="sami-body" data-docs-section="docs" data-page-title="Proyecto">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
   <sami-app-shell storage-key="sami-docs-shell">
     <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
     <sami-app-sidebar
@@ -144,7 +145,7 @@
       footer-description="Creador de SAMI"
       footer-avatar="Jersson G. Arrivasplata Rojas"
       footer-avatar-src="img/jersson-arrivasplata.jpg"
-      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"#sami-docs-contribute"}]'
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"#sami-docs-contribute"}]'
       width="md"
       resizable
       storage-key="sami-docs-sidebar"
@@ -152,10 +153,10 @@
       <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
     </sami-app-sidebar>
 
-    <sami-topbar slot="topbar">
-      <p class="sami-docs-crumb">Documentación</p>
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="docs" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
-        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
         <sami-theme-toggle></sami-theme-toggle>
       </div>
@@ -176,6 +177,7 @@
           <tbody>
             <tr><td><a href="https://lucide.dev" target="_blank" rel="noopener noreferrer">Lucide</a></td><td>Trazos de los iconos (adaptados)</td><td><a href="https://lucide.dev/license" target="_blank" rel="noopener noreferrer">ISC</a></td></tr>
             <tr><td><a href="https://stenciljs.com" target="_blank" rel="noopener noreferrer">Stencil</a></td><td>Compilador de los Web Components</td><td>MIT</td></tr>
+            <tr><td><a href="https://sass-lang.com" target="_blank" rel="noopener noreferrer">Sass</a> (@stencil/sass)</td><td>Compilación de los estilos y de sami.css</td><td>MIT</td></tr>
             <tr><td><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></td><td>Mapas y datos del componente de mapa</td><td>ODbL · © colaboradores de OpenStreetMap</td></tr>
             <tr><td><a href="https://rsms.me/inter/" target="_blank" rel="noopener noreferrer">Inter</a></td><td>Tipografía recomendada (no incluida)</td><td>SIL OFL 1.1</td></tr>
             <tr><td><a href="https://sonner.emilkowal.ski" target="_blank" rel="noopener noreferrer">Sonner</a></td><td>Inspiración de los avisos (código propio)</td><td>MIT</td></tr>
@@ -186,6 +188,7 @@
             <tr><td>ISO/IEC 18004</td><td>Especificación del código QR (implementación propia)</td><td>Norma</td></tr>
             <tr><td><a href="https://schema.org" target="_blank" rel="noopener noreferrer">schema.org</a></td><td>Datos estructurados para SEO</td><td>CC BY-SA 3.0</td></tr>
             <tr><td><a href="https://llmstxt.org" target="_blank" rel="noopener noreferrer">llms.txt</a></td><td>Formato del índice para asistentes de IA</td><td>Propuesta abierta</td></tr>
+            <tr><td>Textos en español, inglés y portugués</td><td>Componentes y documentación (traducción propia); añade más idiomas con registerDictionary()</td><td>MIT (SAMI)</td></tr>
             <tr><td>Ilustraciones y datos de la demo</td><td>Dibujos propios; empresas, personas y documentos ficticios</td><td>MIT (SAMI)</td></tr>
           </tbody>
         </table>
@@ -200,7 +203,7 @@
         <div class="sami-docs-author__body">
           <p class="sami-docs-author__name">Jersson G. Arrivasplata Rojas</p>
           <p class="sami-text-muted sami-m-0">Creador y mantenedor de SAMI Components.</p>
-          <p class="sami-m-0">SAMI nació para tener componentes accesibles, en español y listos para producción. Se comparte con licencia MIT: puedes usarlo en proyectos personales y comerciales, modificarlo y distribuirlo, manteniendo el aviso de copyright.</p>
+          <p class="sami-m-0">SAMI nació para tener componentes accesibles, listos para producción y en tres idiomas: español, inglés y portugués, tanto en los textos de los componentes como en esta documentación. Se comparte con licencia MIT: puedes usarlo en proyectos personales y comerciales, modificarlo y distribuirlo, manteniendo el aviso de copyright.</p>
           <div class="sami-gallery-row">
             <sami-button variant="primary" icon="globe" href="https://jerssonarrivasplata.com" target="_blank" label="Sitio personal"></sami-button>
             <sami-button variant="secondary" icon="code" href="https://github.com/jersson-arrivasplata-rojas" target="_blank" label="GitHub"></sami-button>
@@ -252,38 +255,15 @@
 
     <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
       <a class="sami-docs-pager__link is-prev" href="components-personalizar.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Personalizar y extender</span></a>
-      <a class="sami-docs-pager__link is-next" href="components-diseno.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Diseño y rejilla</span></a>
+      <span></span>
       <details class="sami-docs-pager__all">
-        <summary>Todas las páginas</summary>
+        <summary>Todas las páginas de la guía</summary>
         <ol>
         <li><a href="components.html">Guía</a></li>
+        <li><a href="components-css.html">Usar solo el CSS</a></li>
         <li><a href="components-marca.html">Marca y diseño</a></li>
         <li><a href="components-personalizar.html">Personalizar y extender</a></li>
         <li><strong aria-current="page">Proyecto</strong></li>
-        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
-        <li><a href="components-botones.html">Botones</a></li>
-        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
-        <li><a href="components-formularios.html">Formularios y campos</a></li>
-        <li><a href="components-fechas.html">Fechas y horas</a></li>
-        <li><a href="components-widgets.html">Widgets</a></li>
-        <li><a href="components-navegacion.html">Navegación</a></li>
-        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
-        <li><a href="components-alertas.html">Alertas y avisos</a></li>
-        <li><a href="components-capas.html">Modales y capas</a></li>
-        <li><a href="components-tablas.html">Tablas</a></li>
-        <li><a href="components-listas.html">Listas y árboles</a></li>
-        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
-        <li><a href="components-tarjetas.html">Tarjetas</a></li>
-        <li><a href="components-medios.html">Medios e imágenes</a></li>
-        <li><a href="components-mapas.html">Mapas</a></li>
-        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
-        <li><a href="components-documentos.html">Documentos y exportación</a></li>
-        <li><a href="components-colaboracion.html">Colaboración</a></li>
-        <li><a href="components-herramientas.html">Herramientas</a></li>
-        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
-        <li><a href="components-referencia.html">Sitios de referencia</a></li>
-        <li><a href="components-turismo.html">Viajes y turismo</a></li>
-        <li><a href="components-movil.html">Móvil e híbridas</a></li>
         </ol>
       </details>
     </nav>
@@ -292,6 +272,7 @@
   </sami-app-shell>
 
   <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
 
   <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
   <script src="gallery-demo.js"></script>

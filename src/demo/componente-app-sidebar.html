@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Barra lateral de aplicación · SAMI</title>
+  <meta name="description" content="Cabecera con la marca o un selector de espacio de trabajo, cuerpo con desplazamiento propio (normalmente un sami-nav), zona extra (uso del plan) y pie con un menú (cuenta, ayuda)." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
+  <link rel="author" href="https://jerssonarrivasplata.com" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="componente-app-sidebar.html" />
+  <link rel="alternate" hreflang="es" href="componente-app-sidebar.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="componente-app-sidebar.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="componente-app-sidebar.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="componente-app-sidebar.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Barra lateral de aplicación · SAMI" />
+  <meta property="og:description" content="Cabecera con la marca o un selector de espacio de trabajo, cuerpo con desplazamiento propio (normalmente un sami-nav), zona extra (uso del plan) y pie con un menú (cuenta, ayuda)." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Barra lateral de aplicación · SAMI" />
+  <meta name="twitter:description" content="Cabecera con la marca o un selector de espacio de trabajo, cuerpo con desplazamiento propio (normalmente un sami-nav), zona extra (uso del plan) y pie con un menú (cuenta, ayuda)." />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Barra lateral de aplicación",
+      "description": "Cabecera con la marca o un selector de espacio de trabajo, cuerpo con desplazamiento propio (normalmente un sami-nav), zona extra (uso del plan) y pie con un menú (cuenta, ayuda).",
+      "inLanguage": "es",
+      "url": "componente-app-sidebar.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Componentes",
+          "item": "componentes.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Barra lateral de aplicación",
+          "item": "componente-app-sidebar.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Barra lateral de aplicación" data-docs-section="componentes">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+  <div class="sami-docs-layout">
+  <article class="sami-docs-article" id="sami-docs-article">
+    <header class="sami-docs-page-head sami-docs-comp-head">
+      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Navegación","href":"components-navegacion.html"},{"label":"Barra lateral de aplicación"}]'></sami-breadcrumbs>
+      <p class="sami-docs-eyebrow"><sami-icon name="compass" size="14"></sami-icon> Navegación</p>
+      <h1 class="sami-docs-page-title">Barra lateral de aplicación</h1>
+      <p class="sami-docs-page-lead" lang="es">Cabecera con la marca o un selector de espacio de trabajo, cuerpo con desplazamiento propio (normalmente un <code>sami-nav</code>), zona extra (uso del plan) y pie con un menú (cuenta, ayuda).</p>
+      <div class="sami-docs-comp-more" lang="es">
+        <ul class="sami-docs-list"><li>Anchos: <code>width="sm|md|lg|xl"</code> (232, 272, 312 o 352 px) o un número en px. Con <code>resizable</code> se ajusta arrastrando el borde o con las flechas del teclado; doble clic vuelve al ancho elegido.</li><li><code>collapsible</code> añade el botón para contraerla a 64 px (solo iconos): el <code>sami-nav</code> pasa a <code>collapsed</code> y la <code>sami-usage-card</code> a <code>compact</code> sin tocar nada más.</li><li>Colores: <code>variant="dark|light|muted|tinted|accent|inverse"</code>; un color propio con los tokens <code>--sami-sidebar-bg</code>, <code>-ink</code>, <code>-muted</code>, <code>-line</code>, <code>-hover</code>, <code>-active</code>, <code>-accent</code>, <code>-input</code>, <code>-badge</code> y <code>-link</code> (en :root, en el shell o en la barra).</li><li><code>storage-key</code> recuerda ancho y estado.</li><li>Dentro de <code>sami-app-shell</code> (con <code>slot="sidebar"</code>) el shell sigue su ancho y su estado; en móvil se abre como panel, siempre expandida.</li></ul>
+      </div>
+      <div class="sami-docs-comp-meta">
+        <code class="sami-docs-tag" translate="no">&lt;sami-app-sidebar&gt;</code>
+        <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-app-sidebar&gt;&lt;/sami-app-sidebar&gt;" label="Copiar la etiqueta"></sami-copy-button>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-navegacion.html#sami-gallery-title-sbcolors" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/app-sidebar/app-sidebar.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/app-sidebar/readme.md" target="_blank" label="Readme"></sami-button></span>
+      </div>
+    </header>
+    <section class="sami-docs-block sami-docs-mobile is-reflow" aria-labelledby="sami-docs-c-mobile">
+      <h2 id="sami-docs-c-mobile">En el teléfono</h2>
+      <sami-alert tone="info" icon="smartphone" heading="Cambia de forma en el teléfono"><span>Dentro de sami-app-shell, en el teléfono se abre como panel deslizante y siempre expandida.</span></sami-alert>
+      <p class="sami-docs-note"><span>Funciona en apps híbridas (Capacitor, Cordova o PWA): es un Web Component dentro de la vista web.</span> <span>Pulsa «Vista móvil» en cualquier ejemplo para verlo a 390 px.</span> <a href="components-movil.html#sami-gallery-support">Qué pasa con cada componente en el teléfono</a></p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-examples">
+      <h2 id="sami-docs-c-examples">Ejemplos</h2>
+      <div class="sami-docs-examples">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-basic-h">
+        <h3 class="sami-gallery-card__title" id="sami-docs-c-basic-h">Básico</h3>
+        <div class="sami-docs-demo">
+          <sami-app-sidebar heading="Norte Labs" subheading="Facturación" logo-text="NL" width="sm" label="Navegación de Norte Labs">
+            <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},{"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}]'></sami-nav>
+          </sami-app-sidebar>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-app-sidebar heading="Norte Labs" subheading="Facturación" logo-text="NL" width="sm" label="Navegación de Norte Labs">
+              <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},{"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}]'></sami-nav>
+            </sami-app-sidebar>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-app-sidebar heading="Norte Labs" subheading="Facturación" logo-text="NL" width="sm" label="Navegación de Norte Labs">
+              <sami-nav
+                label="Secciones"
+                data='[
+                  {"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},
+                  {"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}
+                ]'
+              ></sami-nav>
+            </sami-app-sidebar>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-v-variant-h">
+        <h3 class="sami-gallery-card__title" id="sami-docs-c-v-variant-h">Variantes</h3>
+        <div class="sami-docs-vars is-wide">
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-app-sidebar heading="Norte Labs" subheading="Facturación" logo-text="NL" width="sm" label="Navegación de Norte Labs" variant="accent">
+                <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},{"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}]'></sami-nav>
+              </sami-app-sidebar>
+            </div>
+            <figcaption><code translate="no">variant="accent"</code></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-app-sidebar heading="Norte Labs" subheading="Facturación" logo-text="NL" width="sm" label="Navegación de Norte Labs" variant="dark">
+                <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},{"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}]'></sami-nav>
+              </sami-app-sidebar>
+            </div>
+            <figcaption><code translate="no">variant="dark"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-app-sidebar heading="Norte Labs" subheading="Facturación" logo-text="NL" width="sm" label="Navegación de Norte Labs" variant="inverse">
+                <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},{"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}]'></sami-nav>
+              </sami-app-sidebar>
+            </div>
+            <figcaption><code translate="no">variant="inverse"</code></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-app-sidebar heading="Norte Labs" subheading="Facturación" logo-text="NL" width="sm" label="Navegación de Norte Labs" variant="light">
+                <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},{"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}]'></sami-nav>
+              </sami-app-sidebar>
+            </div>
+            <figcaption><code translate="no">variant="light"</code></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-app-sidebar heading="Norte Labs" subheading="Facturación" logo-text="NL" width="sm" label="Navegación de Norte Labs" variant="muted">
+                <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},{"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}]'></sami-nav>
+              </sami-app-sidebar>
+            </div>
+            <figcaption><code translate="no">variant="muted"</code></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-app-sidebar heading="Norte Labs" subheading="Facturación" logo-text="NL" width="sm" label="Navegación de Norte Labs" variant="tinted">
+                <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},{"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}]'></sami-nav>
+              </sami-app-sidebar>
+            </div>
+            <figcaption><code translate="no">variant="tinted"</code></figcaption>
+          </figure>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-vars is-wide">
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-app-sidebar heading="Norte Labs" subheading="Facturación" logo-text="NL" width="sm" label="Navegación de Norte Labs" variant="accent">
+                  <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},{"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}]'></sami-nav>
+                </sami-app-sidebar>
+              </div>
+              <figcaption><code translate="no">variant="accent"</code></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-app-sidebar heading="Norte Labs" subheading="Facturación" logo-text="NL" width="sm" label="Navegación de Norte Labs" variant="dark">
+                  <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},{"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}]'></sami-nav>
+                </sami-app-sidebar>
+              </div>
+              <figcaption><code translate="no">variant="dark"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-app-sidebar heading="Norte Labs" subheading="Facturación" logo-text="NL" width="sm" label="Navegación de Norte Labs" variant="inverse">
+                  <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},{"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}]'></sami-nav>
+                </sami-app-sidebar>
+              </div>
+              <figcaption><code translate="no">variant="inverse"</code></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-app-sidebar heading="Norte Labs" subheading="Facturación" logo-text="NL" width="sm" label="Navegación de Norte Labs" variant="light">
+                  <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},{"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}]'></sami-nav>
+                </sami-app-sidebar>
+              </div>
+              <figcaption><code translate="no">variant="light"</code></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-app-sidebar heading="Norte Labs" subheading="Facturación" logo-text="NL" width="sm" label="Navegación de Norte Labs" variant="muted">
+                  <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},{"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}]'></sami-nav>
+                </sami-app-sidebar>
+              </div>
+              <figcaption><code translate="no">variant="muted"</code></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-app-sidebar heading="Norte Labs" subheading="Facturación" logo-text="NL" width="sm" label="Navegación de Norte Labs" variant="tinted">
+                  <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},{"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}]'></sami-nav>
+                </sami-app-sidebar>
+              </div>
+              <figcaption><code translate="no">variant="tinted"</code></figcaption>
+            </figure>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-app-sidebar heading="Norte Labs" subheading="Facturación" logo-text="NL" width="sm" label="Navegación de Norte Labs" variant="accent">
+              <sami-nav
+                label="Secciones"
+                data='[
+                  {"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},
+                  {"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}
+                ]'
+              ></sami-nav>
+            </sami-app-sidebar>
+            <!-- Las demás copias: solo cambia variant="dark" · variant="inverse" · variant="light" · variant="muted" · variant="tinted" -->
+          </script>
+        </sami-code-snippet>
+      </section>
+      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
+      <div class="sami-docs-more-grid">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-x-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-x-1-h">Enlaces con subelementos</h4>
+        <p class="sami-small sami-text-muted">Cada ítem con <code translate="no">href</code> es un enlace real: lleva a esa ruta. Los <code translate="no">children</code> forman un subgrupo plegable que se abre solo si contiene el ítem activo; <code translate="no">external</code> abre en otra pestaña. Con un router de SPA escucha <code translate="no">samiNavigate</code> y llama a <code translate="no">preventDefault()</code>. Tipos: <a href="#sami-docs-t-SidebarMenuItem">SidebarMenuItem</a> y los de <a href="componente-nav.html#sami-docs-c-types">sami-nav</a>.</p>
+        <div class="sami-docs-demo">
+          <sami-app-sidebar variant="light" heading="Norte Labs" subheading="Ventas" logo-text="NL" href="#/inicio" width="md" label="Navegación con subelementos">
+            <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio"},{"label":"Ventas","icon":"receipt","children":[{"label":"Facturas","href":"#/ventas/facturas","active":true},{"label":"Notas de crédito","href":"#/ventas/notas"},{"label":"Cobranzas","href":"#/ventas/cobranzas","badge":4}]},{"label":"Clientes","icon":"users","children":[{"label":"Empresas","href":"#/clientes/empresas"},{"label":"Contactos","href":"#/clientes/contactos"}]}]},{"heading":"Cuenta","collapsible":true,"items":[{"label":"Ajustes","icon":"settings","href":"#/ajustes"},{"label":"Centro de ayuda","icon":"help-circle","href":"https://norte-labs.example/ayuda","external":true}]}]'></sami-nav>
+          </sami-app-sidebar>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-app-sidebar variant="light" heading="Norte Labs" subheading="Ventas" logo-text="NL" href="#/inicio" width="md" label="Navegación con subelementos">
+              <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio"},{"label":"Ventas","icon":"receipt","children":[{"label":"Facturas","href":"#/ventas/facturas","active":true},{"label":"Notas de crédito","href":"#/ventas/notas"},{"label":"Cobranzas","href":"#/ventas/cobranzas","badge":4}]},{"label":"Clientes","icon":"users","children":[{"label":"Empresas","href":"#/clientes/empresas"},{"label":"Contactos","href":"#/clientes/contactos"}]}]},{"heading":"Cuenta","collapsible":true,"items":[{"label":"Ajustes","icon":"settings","href":"#/ajustes"},{"label":"Centro de ayuda","icon":"help-circle","href":"https://norte-labs.example/ayuda","external":true}]}]'></sami-nav>
+            </sami-app-sidebar>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-app-sidebar variant="light" heading="Norte Labs" subheading="Ventas" logo-text="NL" href="#/inicio" width="md" label="Navegación con subelementos">
+              <sami-nav
+                label="Secciones"
+                data='[
+                  {"items":[{"label":"Inicio","icon":"home","href":"#/inicio"},{"label":"Ventas","icon":"receipt","children":[{"label":"Facturas","href":"#/ventas/facturas","active":true},{"label":"Notas de crédito","href":"#/ventas/notas"},{"label":"Cobranzas","href":"#/ventas/cobranzas","badge":4}]},{"label":"Clientes","icon":"users","children":[{"label":"Empresas","href":"#/clientes/empresas"},{"label":"Contactos","href":"#/clientes/contactos"}]}]},
+                  {"heading":"Cuenta","collapsible":true,"items":[{"label":"Ajustes","icon":"settings","href":"#/ajustes"},{"label":"Centro de ayuda","icon":"help-circle","href":"https://norte-labs.example/ayuda","external":true}]}
+                ]'
+              ></sami-nav>
+            </sami-app-sidebar>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-x-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-x-2-h">Espacios de trabajo y menú de cuenta</h4>
+        <p class="sami-small sami-text-muted"><code translate="no">workspaces</code> recibe una lista de <a href="#sami-docs-t-SidebarWorkspace">SidebarWorkspace</a> (<code translate="no">value</code>, <code translate="no">label</code>, <code translate="no">description</code>); <code translate="no">workspace-actions</code> y <code translate="no">footer-menu</code>, de <a href="#sami-docs-t-SidebarMenuItem">SidebarMenuItem</a> (con <code translate="no">href</code> redirigen; con <code translate="no">value</code> emiten <code translate="no">samiMenuSelect</code>).</p>
+        <div class="sami-docs-demo">
+          <sami-app-sidebar workspace="norte" workspaces='[{"value":"norte","label":"Norte Labs","description":"Plan Growth · 24 usuarios"},{"value":"delta","label":"Norte Delta","description":"Plan Starter · 3 usuarios"}]' workspace-actions='[{"separator":true},{"label":"Crear espacio","icon":"plus","value":"new"}]' footer-avatar="Ana Torres" footer-heading="Ana Torres" footer-description="ana@norte-labs.example" footer-menu='[{"label":"Mi perfil","icon":"user","href":"#/perfil"},{"label":"Preferencias","icon":"settings","value":"prefs"},{"separator":true},{"label":"Cerrar sesión","icon":"log-out","tone":"danger","value":"logout"}]' width="md" resizable label="Barra con espacios de trabajo">
+            <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},{"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}]'></sami-nav>
+            <sami-usage-card slot="extra" heading="Comprobantes del mes" value="72" max="100" value-text="72 de 100"></sami-usage-card>
+          </sami-app-sidebar>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-app-sidebar workspace="norte" workspaces='[{"value":"norte","label":"Norte Labs","description":"Plan Growth · 24 usuarios"},{"value":"delta","label":"Norte Delta","description":"Plan Starter · 3 usuarios"}]' workspace-actions='[{"separator":true},{"label":"Crear espacio","icon":"plus","value":"new"}]' footer-avatar="Ana Torres" footer-heading="Ana Torres" footer-description="ana@norte-labs.example" footer-menu='[{"label":"Mi perfil","icon":"user","href":"#/perfil"},{"label":"Preferencias","icon":"settings","value":"prefs"},{"separator":true},{"label":"Cerrar sesión","icon":"log-out","tone":"danger","value":"logout"}]' width="md" resizable label="Barra con espacios de trabajo">
+              <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},{"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}]'></sami-nav>
+              <sami-usage-card slot="extra" heading="Comprobantes del mes" value="72" max="100" value-text="72 de 100"></sami-usage-card>
+            </sami-app-sidebar>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-app-sidebar workspace="norte" workspaces='[{"value":"norte","label":"Norte Labs","description":"Plan Growth · 24 usuarios"},{"value":"delta","label":"Norte Delta","description":"Plan Starter · 3 usuarios"}]' workspace-actions='[{"separator":true},{"label":"Crear espacio","icon":"plus","value":"new"}]' footer-avatar="Ana Torres" footer-heading="Ana Torres" footer-description="ana@norte-labs.example" footer-menu='[{"label":"Mi perfil","icon":"user","href":"#/perfil"},{"label":"Preferencias","icon":"settings","value":"prefs"},{"separator":true},{"label":"Cerrar sesión","icon":"log-out","tone":"danger","value":"logout"}]' width="md" resizable label="Barra con espacios de trabajo">
+              <sami-nav
+                label="Secciones"
+                data='[
+                  {"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},
+                  {"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}
+                ]'
+              ></sami-nav>
+              <sami-usage-card
+                slot="extra"
+                heading="Comprobantes del mes"
+                value="72"
+                max="100"
+                value-text="72 de 100"
+              ></sami-usage-card>
+            </sami-app-sidebar>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-x-3-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-x-3-h">Plegada: solo iconos</h4>
+        <p class="sami-small sami-text-muted">Con <code translate="no">collapsed</code> queda en 64 px; el nombre sale en un tooltip y los subgrupos se abren en un menú lateral.</p>
+        <div class="sami-docs-demo">
+          <sami-app-sidebar collapsed variant="tinted" heading="Norte Labs" logo-text="NL" label="Barra plegada">
+            <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio"},{"label":"Ventas","icon":"receipt","children":[{"label":"Facturas","href":"#/ventas/facturas","active":true},{"label":"Notas de crédito","href":"#/ventas/notas"},{"label":"Cobranzas","href":"#/ventas/cobranzas","badge":4}]},{"label":"Clientes","icon":"users","children":[{"label":"Empresas","href":"#/clientes/empresas"},{"label":"Contactos","href":"#/clientes/contactos"}]}]},{"heading":"Cuenta","collapsible":true,"items":[{"label":"Ajustes","icon":"settings","href":"#/ajustes"},{"label":"Centro de ayuda","icon":"help-circle","href":"https://norte-labs.example/ayuda","external":true}]}]'></sami-nav>
+          </sami-app-sidebar>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-app-sidebar collapsed variant="tinted" heading="Norte Labs" logo-text="NL" label="Barra plegada">
+              <sami-nav label="Secciones" data='[{"items":[{"label":"Inicio","icon":"home","href":"#/inicio"},{"label":"Ventas","icon":"receipt","children":[{"label":"Facturas","href":"#/ventas/facturas","active":true},{"label":"Notas de crédito","href":"#/ventas/notas"},{"label":"Cobranzas","href":"#/ventas/cobranzas","badge":4}]},{"label":"Clientes","icon":"users","children":[{"label":"Empresas","href":"#/clientes/empresas"},{"label":"Contactos","href":"#/clientes/contactos"}]}]},{"heading":"Cuenta","collapsible":true,"items":[{"label":"Ajustes","icon":"settings","href":"#/ajustes"},{"label":"Centro de ayuda","icon":"help-circle","href":"https://norte-labs.example/ayuda","external":true}]}]'></sami-nav>
+            </sami-app-sidebar>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-app-sidebar collapsed variant="tinted" heading="Norte Labs" logo-text="NL" label="Barra plegada">
+              <sami-nav
+                label="Secciones"
+                data='[
+                  {"items":[{"label":"Inicio","icon":"home","href":"#/inicio"},{"label":"Ventas","icon":"receipt","children":[{"label":"Facturas","href":"#/ventas/facturas","active":true},{"label":"Notas de crédito","href":"#/ventas/notas"},{"label":"Cobranzas","href":"#/ventas/cobranzas","badge":4}]},{"label":"Clientes","icon":"users","children":[{"label":"Empresas","href":"#/clientes/empresas"},{"label":"Contactos","href":"#/clientes/contactos"}]}]},
+                  {"heading":"Cuenta","collapsible":true,"items":[{"label":"Ajustes","icon":"settings","href":"#/ajustes"},{"label":"Centro de ayuda","icon":"help-circle","href":"https://norte-labs.example/ayuda","external":true}]}
+                ]'
+              ></sami-nav>
+            </sami-app-sidebar>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">variant</code> y <code translate="no">collapsible</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-navegacion.html#sami-gallery-title-sbcolors">Barra lateral: colores</a></p>
+        <div class="sami-docs-demo">
+          <sami-app-sidebar variant="dark" collapsible="false" heading="Oscuro" subheading="variant=&quot;dark&quot;" logo-text="NL" label="Barra lateral oscura">
+            <sami-nav data-sbnav label="Navegación de ejemplo"></sami-nav>
+          </sami-app-sidebar>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-app-sidebar variant="dark" collapsible="false" heading="Oscuro" subheading="variant=&quot;dark&quot;" logo-text="NL" label="Barra lateral oscura">
+              <sami-nav data-sbnav label="Navegación de ejemplo"></sami-nav>
+            </sami-app-sidebar>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-app-sidebar variant="dark" collapsible="false" heading="Oscuro" subheading="variant=&quot;dark&quot;" logo-text="NL" label="Barra lateral oscura">
+              <sami-nav data-sbnav label="Navegación de ejemplo"></sami-nav>
+            </sami-app-sidebar>
+          </script>
+        </sami-code-snippet>
+      </section>
+      </div>
+      <div id="sami-docs-c-context">
+        <h3 class="sami-docs-h3">En contexto</h3>
+        <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-sbcolors"><span>Barra lateral: colores</span></a></li><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-side"><span>Barras laterales y menús</span></a></li></ul>
+      </div>
+      </div>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-try">
+      <h2 id="sami-docs-c-try">Probar sus métodos</h2>
+      <p>Cada botón llama al método sobre el primer <code translate="no">&lt;sami-app-sidebar&gt;</code> de los ejemplos de arriba; el resultado sale debajo. Todos devuelven una promesa: usa <code translate="no">await</code>.</p>
+      <div class="sami-docs-methods" data-sami-methods="sami-app-sidebar">
+        <div class="sami-gallery-row"><sami-button size="sm" variant="secondary" data-sami-method="getWidth" data-sami-args="[]" label="getWidth()" translate="no"></sami-button><sami-button size="sm" variant="secondary" data-sami-method="setWidth" data-sami-args="[320]" label="setWidth(320)" translate="no"></sami-button><sami-button size="sm" variant="secondary" data-sami-method="toggle" data-sami-args="[]" label="toggle()" translate="no"></sami-button></div>
+        <pre class="sami-docs-methods__out" aria-live="polite" translate="no"></pre>
+      </div>
+      <sami-code-snippet heading="Métodos">
+        <script type="text/plain" data-language="js" data-label="JavaScript">
+const el = document.querySelector('sami-app-sidebar');
+
+// Ancho actual en píxeles (expandida)
+const r = await el.getWidth(); // → number
+
+// Fija el ancho en píxeles (entre 200 y 440)
+await el.setWidth(320);
+
+// Contrae o expande (sin argumento, alterna)
+await el.toggle();
+        </script>
+      </sami-code-snippet>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-usage">
+      <h2 id="sami-docs-c-usage">Uso</h2>
+      <p>Con SAMI cargado en la página, la etiqueta funciona en HTML y en cualquier framework. Si tu proyecto usa un empaquetador, importa solo este componente.</p>
+      <sami-code-snippet heading="Instalar y usar">
+        <script type="text/plain" data-language="html" data-label="HTML">
+<link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
+<script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
+
+<sami-app-sidebar heading="Norte Labs" subheading="Facturación" logo-text="NL" width="sm" label="Navegación de Norte Labs">
+  <sami-nav
+    label="Secciones"
+    data='[
+      {"items":[{"label":"Inicio","icon":"home","href":"#/inicio","active":true},{"label":"Proyectos","icon":"folder","href":"#/proyectos","badge":3},{"label":"Clientes","icon":"users","href":"#/clientes"}]},
+      {"heading":"Cuenta","items":[{"label":"Facturación","icon":"credit-card","href":"#/facturacion"},{"label":"Ajustes","icon":"settings","href":"#/ajustes"}]}
+    ]'
+  ></sami-nav>
+</sami-app-sidebar>
+        </script>
+        <script type="text/plain" data-language="js" data-label="JavaScript">
+const el = document.querySelector('sami-app-sidebar');
+
+// Al contraer o expandir.
+el.addEventListener('samiCollapse', event => {
+  console.log(event.detail); // { collapsed: boolean; }
+});
+// Más eventos: samiMenuSelect, samiResize, samiSidebarState, samiWorkspaceChange
+
+// Métodos (devuelven una promesa)
+await el.getWidth(); // Ancho actual en píxeles (expandida)
+await el.setWidth(px); // Fija el ancho en píxeles (entre 200 y 440)
+        </script>
+        <script type="text/plain" data-language="bash" data-label="npm">
+npm install @jersson-arrivasplata-rojas/sami
+        </script>
+        <script type="text/plain" data-language="js" data-label="Solo este componente">
+import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+import { defineCustomElement } from '@jersson-arrivasplata-rojas/sami/dist/components/sami-app-sidebar';
+
+defineCustomElement(); // registra <sami-app-sidebar> y los componentes que usa
+        </script>
+        <script type="text/plain" data-language="tsx" data-label="React">
+// React 19: la etiqueta tal cual; onsamiCollapse escucha el evento samiCollapse.
+// React 16–18: envoltorios <SamiAppSidebar onSamiCollapse> (ver la guía por framework).
+// Tipos: HTMLSamiAppSidebarElement en @jersson-arrivasplata-rojas/sami
+export function Ejemplo() {
+  return (
+    <sami-app-sidebar
+      onsamiCollapse={e => console.log(e.detail)}
+      heading="Norte Labs"
+      subheading="Facturación"
+      logo-text="NL"
+      width="sm"
+      label="Navegación de Norte Labs"
+    />
+  );
+}
+        </script>
+        <script type="text/plain" data-language="vue" data-label="Vue">
+<!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
+<template>
+  <sami-app-sidebar
+    @samiCollapse="onChange"
+    heading="Norte Labs"
+    subheading="Facturación"
+    logo-text="NL"
+    width="sm"
+    label="Navegación de Norte Labs"
+  ></sami-app-sidebar>
+</template>
+
+<script setup>
+const onChange = event => console.log(event.detail);
+<\/script>
+        </script>
+        <script type="text/plain" data-language="angular" data-label="Angular">
+<!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
+<sami-app-sidebar
+  (samiCollapse)="onChange($event.detail)"
+  heading="Norte Labs"
+  subheading="Facturación"
+  logo-text="NL"
+  width="sm"
+  label="Navegación de Norte Labs"
+></sami-app-sidebar>
+        </script>
+      </sami-code-snippet>
+      <p class="sami-docs-note">Svelte, Solid y los demás, y los detalles de cada framework: <a href="components.html#sami-docs-install">guía de instalación</a> · <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía por framework</a>.</p>
+      <h3 class="sami-docs-h3" id="sami-docs-c-notes-html">Notas de uso</h3>
+      <div class="sami-docs-md" lang="es">
+        <p>```html &lt;sami-app-shell&gt;   &lt;sami-app-sidebar     slot="sidebar"     heading="Norte Labs"     subheading="Plan Growth"     logo="img/logo.svg"     width="md"     resizable     storage-key="mi-app-sidebar"     workspace="norte-labs"     workspaces='[{"value":"norte-labs","label":"Norte Labs","description":"Plan Growth"},{"value":"norte-retail","label":"Norte Retail","description":"Plan Pro"}]'     footer-heading="Ayuda y recursos"     footer-icon="help-circle"     footer-menu='[{"label":"Centro de ayuda","icon":"book-open","href":"/ayuda"},{"label":"Atajos de teclado","icon":"keyboard","value":"atajos"}]'   &gt;     &lt;sami-nav id="nav"&gt;&lt;/sami-nav&gt;     &lt;sami-usage-card slot="extra" heading="Créditos" value="320" max="500" value-text="320 de 500"&gt;&lt;/sami-usage-card&gt;   &lt;/sami-app-sidebar&gt;   &lt;main&gt;…&lt;/main&gt; &lt;/sami-app-shell&gt;</p>
+        <p>&lt;script&gt;   const side = document.querySelector('sami-app-sidebar');   side.addEventListener('samiMenuSelect', e =&gt; console.log('menú', e.detail.value));   side.addEventListener('samiWorkspaceChange', e =&gt; console.log('espacio', e.detail.value));   // side.toggle();       contrae o expande   // side.setWidth(320);  ancho en px (200–440) &lt;/script&gt; ```</p>
+        <p>Anchos: <code>sm</code> 232 px, <code>md</code> 272 px, <code>lg</code> 312 px, <code>xl</code> 352 px o un número.</p>
+        <h4 class="sami-docs-h4">Colores</h4>
+        <p>| <code>variant</code> | Fondo | <code>sami-nav</code> de dentro | |---|---|---| | <code>dark</code> (por defecto) | rail de marca | <code>rail</code> | | <code>light</code> | superficie (blanco) | <code>light</code> | | <code>muted</code> | gris | <code>light</code> | | <code>tinted</code> | tinte del acento | <code>light</code> | | <code>accent</code> | color de marca (los botones primarios pasan a blanco) | <code>rail</code> | | <code>inverse</code> | negro neutro | <code>rail</code> |</p>
+        <p>Todas siguen el tema claro u oscuro. Para un color propio, sin tocar el componente, define los tokens <code>--sami-sidebar-*</code> en <code>:root</code>, en <code>sami-app-shell</code> o en la barra. Elige <code>variant="dark"</code> si el fondo es oscuro y <code>light</code> si es claro:</p>
+        <p>``<code>css sami-app-sidebar {   --sami-sidebar-bg: #0f3d2e;   --sami-sidebar-ink: #ecfdf3;   --sami-sidebar-muted: #a7d7bf;   --sami-sidebar-line: rgba(255, 255, 255, 0.12);   --sami-sidebar-hover: rgba(255, 255, 255, 0.08);   --sami-sidebar-active: rgba(255, 255, 255, 0.14);   --sami-sidebar-accent: #7ee2b0;   /* también: --sami-sidebar-input, --sami-sidebar-badge, --sami-sidebar-link */ } </code>``</p>
+        <p>Los valores de partida de <code>muted</code>, <code>tinted</code>, <code>accent</code> e <code>inverse</code> también son tokens (<code>--sami-sidebar-muted-bg</code>, <code>--sami-sidebar-tinted-bg</code>, <code>--sami-sidebar-accent-bg</code>, <code>--sami-sidebar-inverse-bg</code>…), con su versión para el tema oscuro.</p>
+        <h4 class="sami-docs-h4">Barra lateral de un sitio web (con menú móvil)</h4>
+        <p>``<code>html &lt;sami-app-shell breakpoint="1100"&gt;   &lt;sami-app-sidebar slot="sidebar" variant="muted" collapsible="false"     heading="Norte Labs" subheading="Ingeniería de software" logo-text="NL" href="#inicio"&gt;     &lt;sami-nav id="nav" indicator="bar" scrollspy spy-offset="96"&gt;&lt;/sami-nav&gt;     &lt;div slot="extra"&gt;       &lt;sami-button variant="primary" block href="#contacto"&gt;Solicitar propuesta&lt;/sami-button&gt;       &lt;sami-language-switcher storage-key="sami-lang"&gt;&lt;/sami-language-switcher&gt;     &lt;/div&gt;   &lt;/sami-app-sidebar&gt;   &lt;sami-topbar slot="topbar" mobile-only menu-label="Menú" menu-placement="end"&gt;     &lt;a href="#inicio"&gt;Norte Labs&lt;/a&gt;   &lt;/sami-topbar&gt;   &lt;section id="inicio"&gt;…&lt;/section&gt;   &lt;section id="servicios"&gt;…&lt;/section&gt; &lt;/sami-app-shell&gt; &lt;script&gt;   document.getElementById('nav').data = [     { heading: 'Estudio', collapsible: true, items: [       { label: 'Inicio', href: '#inicio' },       { label: 'Servicios', href: '#servicios' },     ] },     { heading: 'Recursos', collapsible: true, collapsed: true, items: [       { label: 'Guías', href: '/guias' },     ] },   ]; &lt;/script&gt; </code>``</p>
+        <ul class="sami-docs-list"><li>Desde 1100 px la barra queda fija; por debajo, <code>sami-topbar mobile-only</code> muestra la marca y el botón «Menú» (<code>aria-expanded</code>), que abre la barra como panel con fondo, <code>Esc</code>, bloqueo del scroll y foco de vuelta al botón. Elegir un enlace cierra el panel.</li><li><code>indicator="bar"</code> marca el activo con una barra a la izquierda; <code>scrollspy</code> lo mueve a la sección visible (<code>aria-current="location"</code>).</li><li>Ejemplo completo: <code>demo/sitio.html</code>.</li></ul>
+      </div>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-api">
+      <h2 id="sami-docs-c-api">API</h2>
+      
+      <h3 class="sami-docs-h3" id="sami-docs-c-props">Propiedades</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Propiedad / atributo</th><th scope="col">Descripción</th><th scope="col">Tipo</th><th scope="col">Por defecto</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">collapsed</code> <sami-badge size="sm">Cambia sola</sami-badge></th><td><span lang="es">Contraída a 64 px (solo iconos).</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">collapsible</code></th><td><span lang="es">Muestra el botón para contraer.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">true</code></td></tr>
+            <tr><th scope="row"><code translate="no">drawer</code></th><td><span lang="es">La pone <code>sami-app-shell</code> en móvil: panel deslizante, siempre expandida.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">footerAvatar</code><br><code class="sami-docs-attr" translate="no">footer-avatar</code></th><td><span lang="es">Nombre para el avatar del pie (en lugar del icono).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">footerAvatarSrc</code><br><code class="sami-docs-attr" translate="no">footer-avatar-src</code></th><td><span lang="es">Foto del avatar del pie (si no carga, se ven las iniciales de <code>footer-avatar</code>).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">footerDescription</code><br><code class="sami-docs-attr" translate="no">footer-description</code></th><td><span lang="es">Segunda línea del pie.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">footerHeading</code><br><code class="sami-docs-attr" translate="no">footer-heading</code></th><td><span lang="es">Título del pie («Ana Torres», «Ayuda y recursos»).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">footerIcon</code><br><code class="sami-docs-attr" translate="no">footer-icon</code></th><td><span lang="es">Icono del pie.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">footerMenu</code><br><code class="sami-docs-attr" translate="no">footer-menu</code></th><td><span lang="es">Opciones del menú del pie.</span></td><td><code translate="no"><a href="#sami-docs-t-SidebarMenuItem">SidebarMenuItem</a>[] | string</code></td><td><code translate="no">[]</code></td></tr>
+            <tr><th scope="row"><code translate="no">heading</code></th><td><span lang="es">Nombre de la marca o del espacio actual.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">href</code></th><td><span lang="es">Enlace de la marca (cuando no hay selector de espacios).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">label</code></th><td><span lang="es">Nombre accesible. Por defecto «Barra lateral».</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">logo</code></th><td><span lang="es">Logotipo (URL de imagen).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">logoText</code><br><code class="sami-docs-attr" translate="no">logo-text</code></th><td><span lang="es">Iniciales en el logotipo si no hay imagen («SA»).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">resizable</code></th><td><span lang="es">Permite cambiar el ancho arrastrando el borde o con el teclado.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">storageKey</code><br><code class="sami-docs-attr" translate="no">storage-key</code></th><td><span lang="es">Guarda en <code>localStorage</code> el ancho y si está contraída.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">subheading</code></th><td><span lang="es">Segunda línea (plan, organización).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">variant</code></th><td><span lang="es">Colores: dark (rail de marca), light (superficie), muted (gris), tinted (tinte del acento), accent (color de marca) o inverse (negro).</span></td><td><code translate="no">"accent" | "dark" | "inverse" | "light" | "muted" | "tinted"</code></td><td><code translate="no">'dark'</code></td></tr>
+            <tr><th scope="row"><code translate="no">width</code></th><td><span lang="es">Ancho: tamaño o número de píxeles.</span></td><td><code translate="no">number | string</code></td><td><code translate="no">'md'</code></td></tr>
+            <tr><th scope="row"><code translate="no">workspace</code> <sami-badge size="sm">Cambia sola</sami-badge></th><td><span lang="es">Espacio actual (valor).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">workspaceActions</code><br><code class="sami-docs-attr" translate="no">workspace-actions</code></th><td><span lang="es">Opciones bajo los espacios («Ajustes del espacio», «Crear espacio»).</span></td><td><code translate="no"><a href="#sami-docs-t-SidebarMenuItem">SidebarMenuItem</a>[] | string</code></td><td><code translate="no">[]</code></td></tr>
+            <tr><th scope="row"><code translate="no">workspaces</code></th><td><span lang="es">Espacios de trabajo: con más de uno, la cabecera abre un selector.</span></td><td><code translate="no"><a href="#sami-docs-t-SidebarWorkspace">SidebarWorkspace</a>[] | string</code></td><td><code translate="no">[]</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-events">Eventos</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Evento</th><th scope="col">Descripción</th><th scope="col">Detalle</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">samiCollapse</code></th><td><span lang="es">Al contraer o expandir.</span></td><td><code translate="no">CustomEvent&lt;{ collapsed: boolean; }&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">samiMenuSelect</code></th><td><span lang="es">Al elegir una opción de un menú de la barra (también las que llevan <code>href</code>).</span></td><td><code translate="no">CustomEvent&lt;{ menu: "footer" | "workspace"; value?: string; href?: string; }&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">samiResize</code></th><td><span lang="es">Al cambiar el ancho.</span></td><td><code translate="no">CustomEvent&lt;{ width: number; }&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">samiSidebarState</code></th><td><span lang="es">Estado completo (lo escucha <code>sami-app-shell</code>).</span></td><td><code translate="no">CustomEvent&lt;<a href="#sami-docs-t-SidebarState">SidebarState</a>&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">samiWorkspaceChange</code></th><td><span lang="es">Al elegir otro espacio de trabajo.</span></td><td><code translate="no">CustomEvent&lt;{ value: string; }&gt;</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-methods">Métodos</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Método</th><th scope="col">Descripción</th><th scope="col">Firma</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">getWidth</code></th><td><span lang="es">Ancho actual en píxeles (expandida).</span></td><td><code translate="no">getWidth() =&gt; Promise&lt;number&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">setWidth</code></th><td><span lang="es">Fija el ancho en píxeles (entre 200 y 440).</span></td><td><code translate="no">setWidth(px: number) =&gt; Promise&lt;void&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">toggle</code></th><td><span lang="es">Contrae o expande (sin argumento, alterna).</span></td><td><code translate="no">toggle(force?: boolean) =&gt; Promise&lt;void&gt;</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-types">Tipos de datos</h3>
+        <p>Forma de las listas y objetos que acepta. Asígnalos por JavaScript o, si el tipo admite texto, como JSON en el atributo.</p>
+        <h4 class="sami-docs-h4" id="sami-docs-t-SidebarMenuItem"><code translate="no">SidebarMenuItem</code></h4>
+        <p><span lang="es">Opción de un menú de la barra (selector de espacio o menú del pie).</span></p>
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export interface SidebarMenuItem {
+  label?: string;
+  value?: string;
+  href?: string;
+  icon?: string;
+  hint?: string;
+  description?: string;
+  meta?: string;
+  tone?: 'default' | 'danger';
+  /** Opción marcable (tema, densidad…). */
+  type?: 'item' | 'checkbox' | 'radio';
+  checked?: boolean;
+  /** Grupo de opciones radio. */
+  group?: string;
+  disabled?: boolean;
+  /** Destino del enlace (`_blank` añade `rel="noopener noreferrer"`). */
+  target?: string;
+  /** Línea separadora (ignora el resto de campos). */
+  separator?: boolean;
+  /** Título de sección (ignora el resto de campos). */
+  heading?: string;
+}
+          </script>
+        </sami-code-snippet>
+        <h4 class="sami-docs-h4" id="sami-docs-t-SidebarVariant"><code translate="no">SidebarVariant</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export type SidebarVariant = 'dark' | 'light' | 'muted' | 'tinted' | 'accent' | 'inverse';
+          </script>
+        </sami-code-snippet>
+        <h4 class="sami-docs-h4" id="sami-docs-t-SidebarWidth"><code translate="no">SidebarWidth</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export type SidebarWidth = 'sm' | 'md' | 'lg' | 'xl';
+          </script>
+        </sami-code-snippet>
+        <h4 class="sami-docs-h4" id="sami-docs-t-SidebarWorkspace"><code translate="no">SidebarWorkspace</code></h4>
+        <p><span lang="es">Espacio de trabajo para el selector de la cabecera.</span></p>
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export interface SidebarWorkspace {
+  value: string;
+  label: string;
+  description?: string;
+}
+          </script>
+        </sami-code-snippet>
+        <h4 class="sami-docs-h4" id="sami-docs-t-SidebarState"><code translate="no">SidebarState</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export interface SidebarState {
+  collapsed: boolean;
+  width: number;
+  variant: SidebarVariant;
+  /** Se está arrastrando el borde (sin transiciones). */
+  resizing: boolean;
+}
+          </script>
+        </sami-code-snippet>
+      <h3 class="sami-docs-h3" id="sami-docs-c-slots">Slots</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Slot</th><th scope="col">Descripción</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Por defecto</th><td><span lang="es">Cuerpo: navegación (<code>sami-nav</code>) u otro contenido.</span></td></tr>
+            <tr><th scope="row"><code translate="no">extra</code></th><td><span lang="es">Entre el cuerpo y el pie (p. ej. <code>sami-usage-card</code>).</span></td></tr>
+            <tr><th scope="row"><code translate="no">footer</code></th><td><span lang="es">Pie propio (si no se usan <code>footer-heading</code> / <code>footer-menu</code>).</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <p class="sami-docs-note">Colores, radios, espacios y tipografía salen de los tokens <code translate="no">--sami-*</code>: <a href="components-personalizar.html#sami-docs-tokens">estilos desde un solo lugar</a>.</p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-related">
+      <h2 id="sami-docs-c-related">Relacionados</h2>
+      <h3 class="sami-docs-h3">Usa</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-menu-item.html"><span>Ítem de menú</span><code translate="no">sami-menu-item</code></a></li><li><a class="sami-docs-chip" href="componente-popover.html"><span>Popover</span><code translate="no">sami-popover</code></a></li><li><a class="sami-docs-chip" href="componente-avatar.html"><span>Avatar</span><code translate="no">sami-avatar</code></a></li></ul>
+      <h3 class="sami-docs-h3">En Navegación</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-navbar.html"><span>Barra de navegación</span><code translate="no">sami-navbar</code></a></li><li><a class="sami-docs-chip" href="componente-topbar.html"><span>Barra superior</span><code translate="no">sami-topbar</code></a></li><li><a class="sami-docs-chip" href="componente-app-shell.html"><span>Estructura de aplicación</span><code translate="no">sami-app-shell</code></a></li><li><a class="sami-docs-chip" href="componente-scrollspy.html"><span>Índice de la página</span><code translate="no">sami-scrollspy</code></a></li><li><a class="sami-docs-chip" href="componente-menu-item.html"><span>Ítem de menú</span><code translate="no">sami-menu-item</code></a></li><li><a class="sami-docs-chip" href="componente-category-menu.html"><span>Menú de categorías</span><code translate="no">sami-category-menu</code></a></li><li><a class="sami-docs-chip" href="componente-breadcrumbs.html"><span>Migas de pan</span><code translate="no">sami-breadcrumbs</code></a></li><li><a class="sami-docs-chip" href="componente-nav-overflow.html"><span>Navegación adaptable</span><code translate="no">sami-nav-overflow</code></a></li><li><a class="sami-docs-chip" href="componente-bottom-nav.html"><span>Navegación inferior</span><code translate="no">sami-bottom-nav</code></a></li><li><a class="sami-docs-chip" href="componente-nav.html"><span>Navegación lateral</span><code translate="no">sami-nav</code></a></li><li><a class="sami-docs-chip" href="componente-stepper.html"><span>Pasos</span><code translate="no">sami-stepper</code></a></li><li><a class="sami-docs-chip" href="componente-tabs.html"><span>Pestañas</span><code translate="no">sami-tabs</code></a></li><li><a class="sami-docs-chip" href="componente-language-switcher.html"><span>Selector de idioma</span><code translate="no">sami-language-switcher</code></a></li><li><a class="sami-docs-chip" href="componente-locale-picker.html"><span>Selector de región</span><code translate="no">sami-locale-picker</code></a></li></ul>
+    </section>
+    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
+      <a class="sami-docs-pager__link is-prev" href="componente-navbar.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Barra de navegación</span></a>
+      <a class="sami-docs-pager__link is-next" href="componente-topbar.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Barra superior</span></a>
+    </nav>
+  </article>
+  <aside class="sami-docs-toc" aria-label="En esta página">
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-v-variant","label":"Variantes","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-notes-html","label":"Notas de uso","level":3},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+  </aside>
+  </div>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

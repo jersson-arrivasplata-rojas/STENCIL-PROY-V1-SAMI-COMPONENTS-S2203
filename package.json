@@ -51,6 +51,7 @@
     "test.watch": "stencil test --spec --e2e --watchAll",
     "generate": "stencil generate",
     "gallery:snippets": "node scripts/gallery-snippets.js",
+    "docs:site": "node scripts/docs-site.js",
     "seo": "node scripts/seo-files.js"
   },
   "devDependencies": {

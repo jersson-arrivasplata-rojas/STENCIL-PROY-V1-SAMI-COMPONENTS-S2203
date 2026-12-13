@@ -1,5 +1,5 @@
 import { Component, h, Host, Prop } from '@stencil/core';
-import { parseJson } from '../../../utils/format';
+import { numberFormat, parseJson } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
 
 export interface RatingCategory {
@@ -45,8 +45,8 @@ export class RatingBreakdown {
     const avg = this.average != null ? Number(this.average) : total ? stars.reduce((s, k) => s + k * (Number(dist[k]) || 0), 0) / total : 0;
     const cats = parseJson<RatingCategory[]>(this.categories, []);
     const loc = getLocale();
-    const f1 = new Intl.NumberFormat(loc, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
-    const nf = new Intl.NumberFormat(loc);
+    const f1 = numberFormat({ minimumFractionDigits: 1, maximumFractionDigits: 2 }, loc);
+    const nf = numberFormat({}, loc);
     const scale = this.scale === 10 ? 10 : 5;
     return (
       <Host>

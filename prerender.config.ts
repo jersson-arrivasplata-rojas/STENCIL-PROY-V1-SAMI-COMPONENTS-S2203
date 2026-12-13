@@ -8,10 +8,11 @@ import { join } from 'path';
  * grupo de la guía y por categoría), además de las que encuentre siguiendo enlaces.
  */
 const demoPages = readdirSync(join(process.cwd(), 'src', 'demo'))
-  .filter(f => /\.html$/.test(f))
+  .filter(f => /\.html$/.test(f) && f !== 'index.html') // demo/index.html solo redirige
   .map(f => '/demo/' + f);
 
 export const config: PrerenderConfig = {
+  // SAMI Suite está en /demo/ejemplos.html (dashboard.html solo redirige a ella)
   entryUrls: ['/'].concat(demoPages),
   hydrateOptions() {
     return {

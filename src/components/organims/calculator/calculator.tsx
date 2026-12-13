@@ -1,6 +1,7 @@
 import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 import { evaluate, press, shuffled, toNum, CalcNum, CalcToken } from '../../../utils/calc';
 import { getLocale, t } from '../../../utils/i18n';
+import { numberFormat } from '../../../utils/format';
 
 export type CalculatorShuffle = 'off' | 'load' | 'press';
 
@@ -146,7 +147,7 @@ export class Calculator {
     const { dec } = this.separators();
     if (abs !== 0 && (abs >= 1e15 || abs < 1e-9)) return v.toExponential(6).replace('.', dec).replace('-', '−');
     try {
-      return new Intl.NumberFormat(this.locale(), { maximumFractionDigits: Math.max(0, Math.min(20, this.precision)) }).format(v).replace('-', '−');
+      return numberFormat({ maximumFractionDigits: Math.max(0, Math.min(20, this.precision)) }, this.locale()).format(v).replace('-', '−');
     } catch (e) {
       return String(v);
     }

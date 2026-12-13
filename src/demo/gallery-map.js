@@ -6,6 +6,10 @@ export const GALLERY_PAGES = [
     "title": "Componentes"
   },
   {
+    "file": "components-css.html",
+    "title": "Usar solo el CSS"
+  },
+  {
     "file": "components-marca.html",
     "title": "Marca y diseño"
   },
@@ -22,7 +26,7 @@ export const GALLERY_PAGES = [
     "title": "Diseño y rejilla",
     "cat": "diseno",
     "icon": "layout-grid",
-    "cards": 6
+    "cards": 7
   },
   {
     "file": "components-botones.html",
@@ -64,7 +68,7 @@ export const GALLERY_PAGES = [
     "title": "Navegación",
     "cat": "navegacion",
     "icon": "compass",
-    "cards": 9
+    "cards": 11
   },
   {
     "file": "components-busqueda.html",
@@ -78,7 +82,7 @@ export const GALLERY_PAGES = [
     "title": "Alertas y avisos",
     "cat": "alertas",
     "icon": "bell",
-    "cards": 5
+    "cards": 6
   },
   {
     "file": "components-capas.html",
@@ -191,12 +195,34 @@ export const GALLERY_PAGES = [
 export const GALLERY_IDS = {
   "sami-docs-intro": "components.html",
   "sami-docs-intro-h": "components.html",
+  "sami-docs-overview": "components.html",
+  "sami-docs-overview-h": "components.html",
   "sami-docs-install": "components.html",
   "sami-gallery-start-h": "components.html",
   "sami-docs-partial": "components.html",
   "sami-docs-partial-h": "components.html",
-  "sami-docs-css": "components.html",
-  "sami-docs-css-h": "components.html",
+  "sami-docs-css": "components-css.html",
+  "sami-docs-css-h": "components-css.html",
+  "sami-docs-css-theme": "components-css.html",
+  "sami-docs-css-theme-h": "components-css.html",
+  "sami-docs-css-layout": "components-css.html",
+  "sami-docs-css-layout-h": "components-css.html",
+  "sami-docs-css-utils": "components-css.html",
+  "sami-docs-css-utils-h": "components-css.html",
+  "sami-docs-css-type": "components-css.html",
+  "sami-docs-css-type-h": "components-css.html",
+  "sami-docs-css-kit": "components-css.html",
+  "sami-docs-css-kit-h": "components-css.html",
+  "sami-docs-css-forms": "components-css.html",
+  "sami-docs-css-forms-h": "components-css.html",
+  "sami-docs-css-panels": "components-css.html",
+  "sami-docs-css-panels-h": "components-css.html",
+  "sami-docs-css-tables": "components-css.html",
+  "sami-docs-css-tables-h": "components-css.html",
+  "sami-docs-css-status": "components-css.html",
+  "sami-docs-css-status-h": "components-css.html",
+  "sami-docs-css-page": "components-css.html",
+  "sami-docs-css-page-h": "components-css.html",
   "sami-docs-brand": "components-marca.html",
   "sami-docs-brand-h": "components-marca.html",
   "sami-docs-colors": "components-marca.html",
@@ -211,8 +237,6 @@ export const GALLERY_IDS = {
   "sami-docs-variants-h": "components-marca.html",
   "sami-docs-foundations": "components-marca.html",
   "sami-docs-foundations-h": "components-marca.html",
-  "sami-docs-icons": "components-marca.html",
-  "sami-docs-icons-h": "components-marca.html",
   "sami-docs-tokens": "components-personalizar.html",
   "sami-docs-tokens-h": "components-personalizar.html",
   "sami-docs-pattern": "components-personalizar.html",
@@ -238,6 +262,7 @@ export const GALLERY_IDS = {
   "sami-gallery-title-phead": "components-diseno.html",
   "sami-gallery-title-layout": "components-diseno.html",
   "sami-gallery-title-var": "components-diseno.html",
+  "sami-gallery-title-tokens": "components-diseno.html",
   "sami-gallery-title-divider": "components-diseno.html",
   "sami-gallery-title-arrange": "components-diseno.html",
   "sami-gallery-title-auth": "components-diseno.html",
@@ -284,6 +309,8 @@ export const GALLERY_IDS = {
   "sami-gallery-cat-navegacion-h": "components-navegacion.html",
   "sami-gallery-title-navbar": "components-navegacion.html",
   "sami-gallery-title-mega": "components-navegacion.html",
+  "sami-gallery-title-catmenu": "components-navegacion.html",
+  "sami-gallery-title-catmenu-solo": "components-navegacion.html",
   "sami-gallery-title-side": "components-navegacion.html",
   "sami-gallery-title-sbcolors": "components-navegacion.html",
   "sami-gallery-title-nav": "components-navegacion.html",
@@ -299,6 +326,7 @@ export const GALLERY_IDS = {
   "sami-gallery-cat-alertas": "components-alertas.html",
   "sami-gallery-cat-alertas-h": "components-alertas.html",
   "sami-gallery-title-empty": "components-alertas.html",
+  "sami-gallery-title-pageloader": "components-alertas.html",
   "sami-gallery-title-alerts": "components-alertas.html",
   "sami-gallery-title-banner": "components-alertas.html",
   "sami-gallery-title-adlg": "components-alertas.html",

@@ -1,3 +1,5 @@
+/* Barra superior del sitio (secciones de site.js): compartida con demo/ejemplos.html */
+@import url("site.css");
 /* Estilos de la galería (demo/components*.html). */
 /* Solo layout de la galería: lo visual viene de los tokens */
 .sami-gallery-wrap { max-width: 1120px; margin: 0 auto; padding: var(--sami-space-6) var(--sami-space-5) var(--sami-space-9, 64px); }
@@ -15,6 +17,7 @@
 .sami-gallery-cat__desc { margin: 0; color: var(--sami-muted); font-size: var(--sami-text-sm); }
 .sami-gallery-stack > * + * { margin-top: var(--sami-space-4); }
 .sami-gallery-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sami-space-3); }
+.sami-gallery-catbar { padding: var(--sami-space-3) var(--sami-space-4); border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); background: var(--sami-surface); }
 .sami-gallery-panel { color: var(--sami-ink-2); }
 .sami-gallery-slide { margin: 0; border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); overflow: hidden; background: var(--sami-surface); }
 .sami-gallery-slide img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
@@ -81,6 +84,9 @@ sami-app-shell .sami-gallery-wrap { max-width: 1120px; margin: 0 auto; padding: 
 .sami-docs-hero h1 { margin: 0; font-size: var(--sami-text-3xl); letter-spacing: -0.02em; line-height: 1.15; }
 .sami-docs-hero .sami-eyebrow { margin: 0; }
 .sami-docs-h3 { margin: 0 0 var(--sami-space-2); font-size: var(--sami-text-md); }
+/* Tipos de datos de la API: un título por interfaz, enlazado desde las tablas */
+.sami-docs-h4 { margin: var(--sami-space-5) 0 var(--sami-space-2); font-size: var(--sami-text-sm); scroll-margin-top: 88px; }
+.sami-docs-api code a { color: var(--sami-accent-text); }
 .sami-docs-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--sami-space-4); align-items: start; }
 .sami-docs-cols .sami-panel p { margin: 0; color: var(--sami-ink-2); }
 .sami-docs-status { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--sami-space-4); align-items: start; }
@@ -95,21 +101,9 @@ sami-app-shell .sami-gallery-wrap { max-width: 1120px; margin: 0 auto; padding: 
 .sami-docs-facts li { display: flex; align-items: center; gap: var(--sami-space-2); color: var(--sami-ink-2); }
 .sami-docs-facts sami-icon { color: var(--sami-accent-text); flex: none; }
 .sami-docs-brand { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: var(--sami-space-5); align-items: start; }
-.sami-docs-logo { display: flex; flex-direction: column; align-items: center; gap: var(--sami-space-3); margin: 0; padding: var(--sami-space-6) var(--sami-space-4); border: 1px dashed var(--sami-line-strong); border-radius: var(--sami-radius-lg); background: var(--sami-surface-2); text-align: center; }
-.sami-docs-logo figcaption { display: flex; flex-direction: column; font-size: var(--sami-text-sm); color: var(--sami-muted); }
-.sami-docs-logo figcaption strong { color: var(--sami-ink); font-size: var(--sami-text-md); }
-.sami-docs-rules, .sami-docs-principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--sami-space-3); margin: 0; padding: 0; list-style: none; }
-.sami-docs-rules li, .sami-docs-principles li { display: flex; flex-direction: column; gap: 2px; padding: var(--sami-space-3); border-left: 3px solid var(--sami-accent); background: var(--sami-surface-2); border-radius: 0 var(--sami-radius-sm) var(--sami-radius-sm) 0; font-size: var(--sami-text-sm); color: var(--sami-ink-2); }
-.sami-docs-rules strong, .sami-docs-principles strong { color: var(--sami-ink); }
+.sami-docs-logo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sami-space-3); margin: 0; padding: var(--sami-space-6) var(--sami-space-4); border: 1px dashed var(--sami-line-strong); border-radius: var(--sami-radius-lg); background: var(--sami-surface-2); text-align: center; }
+.sami-docs-rules, .sami-docs-principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--sami-space-3); }
 .sami-docs-swatches { display: grid; gap: var(--sami-space-5); }
-.sami-docs-swatch-group h3 { margin: 0 0 var(--sami-space-2); font-size: var(--sami-text-sm); color: var(--sami-ink-2); }
-.sami-docs-swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: var(--sami-space-3); margin: 0; padding: 0; list-style: none; }
-.sami-docs-swatch { overflow: hidden; border: 1px solid var(--sami-line); border-radius: var(--sami-radius-md); background: var(--sami-surface); font-size: var(--sami-text-xs); }
-.sami-docs-swatch__chips { display: flex; height: 48px; }
-.sami-docs-swatch__chips span { flex: 1; }
-.sami-docs-swatch__body { display: flex; flex-direction: column; gap: 2px; padding: var(--sami-space-2); }
-.sami-docs-swatch__body code { font-family: var(--sami-font-mono); color: var(--sami-ink); font-size: 11px; word-break: break-all; }
-.sami-docs-swatch__body span { color: var(--sami-muted); font-variant-numeric: tabular-nums; }
 .sami-docs-theme { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--sami-space-5); align-items: start; }
 .sami-docs-theme__pick { display: grid; gap: var(--sami-space-3); }
 .sami-docs-theme__preview { display: grid; gap: var(--sami-space-3); padding: var(--sami-space-4); border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); background: var(--sami-bg, var(--sami-surface-2)); }
@@ -117,13 +111,6 @@ sami-app-shell .sami-gallery-wrap { max-width: 1120px; margin: 0 auto; padding: 
 .sami-docs-theme__preview a { color: var(--sami-accent-text); }
 .sami-docs-steps, .sami-docs-list { margin: 0; padding-left: 1.25em; color: var(--sami-ink-2); }
 .sami-docs-steps li + li, .sami-docs-list li + li { margin-top: var(--sami-space-1); }
-.sami-docs-scale { display: grid; gap: var(--sami-space-2); margin: var(--sami-space-3) 0 0; padding: 0; list-style: none; }
-.sami-docs-scale li { display: flex; align-items: center; gap: var(--sami-space-3); min-width: 0; }
-.sami-docs-scale code { flex: none; width: 128px; font-family: var(--sami-font-mono); font-size: 11px; color: var(--sami-muted); }
-.sami-docs-scale__bar { height: 10px; border-radius: 3px; background: var(--sami-accent); }
-.sami-docs-scale__sample { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--sami-ink); }
-.sami-docs-radius { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: var(--sami-space-3); margin-top: var(--sami-space-3); }
-.sami-docs-radius div { display: flex; align-items: flex-end; height: 72px; padding: 6px; border: 1px solid var(--sami-line); background: var(--sami-surface); font: 11px var(--sami-font-mono); color: var(--sami-muted); }
 .sami-docs-icons { display: flex; flex-wrap: wrap; gap: var(--sami-space-3); margin-top: var(--sami-space-3); color: var(--sami-ink-2); }
 .sami-docs-credits td:first-child { white-space: nowrap; font-weight: 500; }
 .sami-docs-author { display: flex; flex-wrap: wrap; gap: var(--sami-space-5); align-items: flex-start; }
@@ -159,7 +146,9 @@ sami-app-shell .sami-gallery-cat { scroll-margin-top: 80px; }
 @media (max-width: 560px) { .sami-docs-pager { grid-template-columns: 1fr; } .sami-docs-pager__link.is-next { grid-column: auto; } }
 
 /* Cabecera de las páginas de la guía (un solo h1 por página) */
-.sami-docs-page-head { display: grid; gap: var(--sami-space-2); margin: 0 0 var(--sami-space-6); }
+.sami-docs-page-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sami-space-2); margin: 0 0 var(--sami-space-6); }
+/* Código en línea largo (rutas, atributos JSON) en textos: corta donde haga falta en pantallas estrechas */
+.sami-docs-page-head code, .sami-docs-md code, .sami-docs-note code, .sami-docs-block td code { overflow-wrap: anywhere; }
 .sami-docs-page-title { margin: 0; font-size: var(--sami-text-2xl); line-height: var(--sami-leading-tight); letter-spacing: -0.02em; }
 .sami-docs-page-lead { max-width: 72ch; margin: 0; color: var(--sami-muted); font-size: var(--sami-text-md); }
 
@@ -178,12 +167,13 @@ sami-app-shell .sami-gallery-cat { scroll-margin-top: 80px; }
 .sami-gallery-mrow > span { display: grid; gap: 2px; min-width: 0; }
 .sami-gallery-mrow > span > span { overflow: hidden; color: var(--sami-muted); font-size: var(--sami-text-sm); text-overflow: ellipsis; white-space: nowrap; }
 .sami-gallery-phone--stack { overflow: hidden; }
-.sami-gallery-phone--stack > sami-nav-stack { height: 100%; }
-.sami-gallery-phone--stack button[data-order] { display: flex; align-items: center; width: 100%; min-height: 64px; padding: var(--sami-space-2) var(--sami-space-4); border: 0; background: var(--sami-surface); color: var(--sami-ink); font: inherit; text-align: start; cursor: pointer; }
-.sami-gallery-phone--stack button[data-order] > span { display: grid; gap: 2px; min-width: 0; }
-.sami-gallery-phone--stack button[data-order] > span > span { color: var(--sami-muted); font-size: var(--sami-text-sm); }
-.sami-gallery-phone--stack button[data-order]:hover { background: var(--sami-surface-2); }
-.sami-gallery-phone--stack button[data-order]:focus-visible { outline: 2px solid var(--sami-focus, var(--sami-accent)); outline-offset: -2px; }
+:is(.sami-gallery-phone--stack, .sami-docs-screen) sami-nav-stack { display: block; height: 100%; }
+.sami-docs-screen .sami-docs-demo > sami-nav-stack { flex: 1 1 auto; }
+:is(.sami-gallery-phone--stack, .sami-docs-screen) button[data-order] { display: flex; align-items: center; width: 100%; min-height: 64px; padding: var(--sami-space-2) var(--sami-space-4); border: 0; background: var(--sami-surface); color: var(--sami-ink); font: inherit; text-align: start; cursor: pointer; }
+:is(.sami-gallery-phone--stack, .sami-docs-screen) button[data-order] > span { display: grid; gap: 2px; min-width: 0; }
+:is(.sami-gallery-phone--stack, .sami-docs-screen) button[data-order] > span > span { color: var(--sami-muted); font-size: var(--sami-text-sm); }
+:is(.sami-gallery-phone--stack, .sami-docs-screen) button[data-order]:hover { background: var(--sami-surface-2); }
+:is(.sami-gallery-phone--stack, .sami-docs-screen) button[data-order]:focus-visible { outline: 2px solid var(--sami-focus, var(--sami-accent)); outline-offset: -2px; }
 .sami-gallery-mpad { margin: 0; padding: var(--sami-space-4); color: var(--sami-ink); }
 .sami-gallery-stackcol { display: grid; gap: var(--sami-space-3); }
 /* Móvil: tabla de todos los componentes en apps híbridas */
@@ -191,7 +181,8 @@ sami-app-shell .sami-gallery-cat { scroll-margin-top: 80px; }
 .sami-gallery-support h2 { margin: 0 0 var(--sami-space-2); font-size: var(--sami-text-xl, 1.25rem); }
 .sami-gallery-support .sami-tbl-wrap { max-height: 70vh; overflow: auto; }
 .sami-gallery-support thead th { position: sticky; top: 0; z-index: 1; background: var(--sami-surface); }
-.sami-gallery-support td:first-child { white-space: nowrap; }
+.sami-gallery-support td:first-child, .sami-gallery-support tbody th, .sami-gallery-support td:nth-child(5) { white-space: nowrap; }
+.sami-gallery-support__desk { margin: 0; padding-left: var(--sami-space-5); }
 
 /* Sitios de referencia */
 .sami-gallery-ref-title { margin: 0; font-family: var(--sami-font-heading); font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.15; }
@@ -232,3 +223,172 @@ sami-app-shell .sami-gallery-cat { scroll-margin-top: 80px; }
 .sami-gallery-val__form { padding: var(--sami-space-4); border: var(--sami-border-width) solid var(--sami-line); border-radius: var(--sami-radius-lg); background: var(--sami-surface); }
 .sami-gallery-val__form > sami-badge { align-self: flex-start; }
 .sami-gallery-val__form > sami-button { align-self: flex-start; }
+
+/* ======================================================================
+   Sitio de documentación: secciones (barra superior), páginas de componente,
+   índice de componentes, ejemplos e iconos (scripts/docs-site.js)
+   ====================================================================== */
+
+/* Secciones del sitio en la barra superior: site.css (compartido con Ejemplos) */
+
+/* Página de un componente: artículo + índice «En esta página» a la derecha */
+.sami-docs-layout { display: grid; grid-template-columns: minmax(0, 1fr) 208px; gap: var(--sami-space-8, 32px); align-items: start; }
+.sami-docs-article { min-width: 0; }
+.sami-docs-toc { position: sticky; top: calc(var(--sami-topbar-height, 60px) + var(--sami-space-5)); max-height: calc(100vh - var(--sami-topbar-height, 60px) - var(--sami-space-8, 32px)); overflow: auto; }
+@media (max-width: 1199.98px) { .sami-docs-layout { grid-template-columns: minmax(0, 1fr); } .sami-docs-toc { display: none; } }
+.sami-docs-crumbs { margin-bottom: var(--sami-space-2); }
+.sami-docs-eyebrow { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--sami-accent-text); font-size: var(--sami-text-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.sami-docs-comp-head .sami-docs-page-title { font-size: var(--sami-text-3xl); }
+.sami-docs-comp-more { max-width: 72ch; color: var(--sami-ink-2); }
+.sami-docs-comp-more > * { margin: 0 0 var(--sami-space-2); }
+.sami-docs-comp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sami-space-2); margin-top: var(--sami-space-2); }
+.sami-docs-tag { padding: 4px 10px; border: 1px solid var(--sami-line); border-radius: var(--sami-radius-sm); background: var(--sami-surface-2); color: var(--sami-ink); font: 600 var(--sami-text-sm) / 1.4 var(--sami-font-mono, monospace); }
+.sami-docs-comp-links { display: inline-flex; flex-wrap: wrap; gap: var(--sami-space-2); margin-left: auto; }
+.sami-docs-comp-head sami-alert { margin-top: var(--sami-space-3); }
+.sami-docs-block { scroll-margin-top: 88px; margin-top: var(--sami-space-10, 40px); }
+.sami-docs-block > h2 { scroll-margin-top: 88px; margin: 0 0 var(--sami-space-4); padding-bottom: var(--sami-space-2); border-bottom: 1px solid var(--sami-line); font-size: var(--sami-text-xl); letter-spacing: -0.01em; }
+.sami-docs-block > p { max-width: 72ch; margin: 0 0 var(--sami-space-4); color: var(--sami-ink-2); }
+.sami-docs-block .sami-docs-h3 { scroll-margin-top: 88px; margin: var(--sami-space-6) 0 var(--sami-space-3); }
+.sami-docs-h4 { margin: var(--sami-space-4) 0 var(--sami-space-2); font-size: var(--sami-text-base); }
+.sami-docs-examples { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sami-space-5); }
+.sami-docs-examples > .sami-gallery-card { min-width: 0; scroll-margin-top: 88px; }
+.sami-docs-examples .sami-gallery-card__title { scroll-margin-top: 88px; }
+/* Ejemplos centrados en el componente: vista previa, copias por variante y estado */
+.sami-docs-demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sami-space-3); min-width: 0; }
+.sami-docs-demo > * { min-width: 0; max-width: 100%; }
+.sami-docs-demo > :only-child:not(sami-button):not(sami-badge):not(sami-avatar):not(sami-icon):not(sami-chip):not(sami-tag) { flex: 1 1 100%; }
+.sami-docs-vars { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: var(--sami-space-4); }
+.sami-docs-vars.is-wide { grid-template-columns: minmax(0, 1fr); }
+.sami-docs-var { display: flex; flex-direction: column; gap: var(--sami-space-2); min-width: 0; margin: 0; }
+.sami-docs-var__demo { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; min-height: 40px; }
+.sami-docs-var__demo > * { min-width: 0; max-width: 100%; }
+.sami-docs-var__demo > :not(sami-button):not(sami-badge):not(sami-avatar):not(sami-chip):not(sami-tag):not(sami-spinner) { flex: 1 1 100%; }
+/* Barras laterales: con su ancho y alto propios, junto a un lienzo que hace de contenido */
+.sami-docs-demo:has(> sami-app-sidebar) { align-items: stretch; flex-wrap: nowrap; height: 520px; padding: var(--sami-space-2); background: var(--sami-surface-2); border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); }
+.sami-docs-demo:has(> sami-app-sidebar)::after { content: ""; flex: 1 1 0; min-width: 0; border: 1px dashed var(--sami-line-strong, var(--sami-line)); border-radius: var(--sami-radius-md); }
+.sami-docs-demo > sami-app-sidebar { flex: 0 0 auto !important; height: 100%; border-radius: var(--sami-radius-md); overflow: hidden; }
+.sami-docs-vars:has(sami-app-sidebar), .sami-docs-vars.is-wide:has(sami-app-sidebar) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+.sami-docs-var__demo > sami-app-sidebar { height: 360px; border-radius: var(--sami-radius-md); overflow: hidden; }
+.sami-docs-phone-body .sami-docs-demo:has(> sami-app-sidebar) { height: 100%; min-height: 520px; }
+.sami-docs-var figcaption { color: var(--sami-muted); font-size: var(--sami-text-xs, 12px); }
+.sami-docs-var figcaption code { color: var(--sami-ink-2); font: 12px var(--sami-font-mono, monospace); }
+.sami-docs-var__def { color: var(--sami-muted); }
+.sami-docs-more-h { scroll-margin-top: 88px; }
+.sami-docs-more-h .sami-docs-h3 { margin: var(--sami-space-2) 0 0; }
+.sami-docs-more-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: var(--sami-space-5); align-items: start; }
+.sami-docs-more-grid > .sami-gallery-card { min-width: 0; }
+.sami-docs-ex-card h4.sami-gallery-card__title { font-size: var(--sami-text-base); }
+.sami-docs-ex-card h4 code, .sami-docs-ex-card h3 code { font-size: 0.92em; }
+#sami-docs-c-context { scroll-margin-top: 88px; }
+/* Componentes fijos a la ventana (FAB, barra inferior, avisos): dentro de una «pantalla».
+   El transform hace que position: fixed se mida contra este marco y no contra la ventana. */
+.sami-docs-screen { position: relative; overflow: hidden; height: 360px; transform: translateZ(0); border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); background: repeating-linear-gradient(180deg, var(--sami-surface-2) 0 12px, transparent 12px 40px) 24px 24px / calc(100% - 48px) 160px no-repeat, var(--sami-surface); }
+.sami-docs-screen.is-small { height: 220px; }
+/* Fichas de componentes: «Probar sus métodos» */
+.sami-docs-methods { margin: var(--sami-space-3) 0 var(--sami-space-4); padding: var(--sami-space-4); border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); background: var(--sami-surface); }
+.sami-docs-methods .sami-gallery-row { flex-wrap: wrap; gap: var(--sami-space-2); }
+.sami-docs-methods__out { min-height: 2.6em; max-height: 260px; margin: var(--sami-space-3) 0 0; padding: var(--sami-space-3); overflow: auto; border-radius: var(--sami-radius-md); background: var(--sami-surface-2); color: var(--sami-ink-2); font: var(--sami-text-sm)/1.5 var(--sami-font-mono, ui-monospace, monospace); white-space: pre-wrap; overflow-wrap: anywhere; }
+.sami-docs-methods__out:empty::before { content: '—'; color: var(--sami-muted); }
+
+/* Introducción (components.html#sami-docs-overview): cifras, mapa del sitio, pasos y principios */
+.sami-docs-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: var(--sami-space-3); margin: var(--sami-space-5) 0; }
+.sami-docs-stats > div { display: flex; flex-direction: column-reverse; gap: 2px; padding: var(--sami-space-4); border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); background: var(--sami-surface); }
+.sami-docs-stats dt { color: var(--sami-muted); font-size: var(--sami-text-sm); }
+.sami-docs-stats dd { margin: 0; color: var(--sami-ink); font-size: var(--sami-text-2xl); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.sami-docs-paths { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: var(--sami-space-3); margin: var(--sami-space-4) 0 var(--sami-space-6); padding: 0; list-style: none; }
+.sami-docs-section .sami-docs-paths a { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px var(--sami-space-3); height: 100%; padding: var(--sami-space-4); border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); background: var(--sami-surface); color: var(--sami-ink-2); text-decoration: none; transition: border-color 0.15s, box-shadow 0.15s; }
+.sami-docs-section .sami-docs-paths a:hover { border-color: var(--sami-accent); box-shadow: var(--sami-shadow-1); }
+.sami-docs-paths a:focus-visible { outline: 2px solid var(--sami-focus); outline-offset: 2px; }
+.sami-docs-paths sami-icon { grid-row: span 2; color: var(--sami-accent-text); }
+.sami-docs-section .sami-docs-paths strong { color: var(--sami-ink); }
+.sami-docs-section .sami-docs-paths span { color: var(--sami-ink-2); font-size: var(--sami-text-sm); }
+.sami-docs-steps { display: grid; gap: var(--sami-space-3); margin: var(--sami-space-4) 0 var(--sami-space-6); padding: 0; list-style: none; counter-reset: sami-step; }
+.sami-docs-steps > li { position: relative; padding: var(--sami-space-4) var(--sami-space-4) var(--sami-space-4) calc(var(--sami-space-4) + 40px); border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); background: var(--sami-surface); counter-increment: sami-step; }
+.sami-docs-steps > li::before { content: counter(sami-step); position: absolute; left: var(--sami-space-4); top: var(--sami-space-4); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--sami-accent-soft); color: var(--sami-accent-text); font-weight: 600; }
+.sami-docs-steps p { margin: 4px 0 var(--sami-space-3); color: var(--sami-ink-2); }
+.sami-docs-steps code { overflow-wrap: anywhere; }
+.sami-docs-tenets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--sami-space-4) var(--sami-space-5); margin: var(--sami-space-4) 0 0; padding: 0; list-style: none; }
+.sami-docs-tenets li { display: flex; gap: var(--sami-space-3); }
+.sami-docs-tenets sami-icon { flex: none; margin-top: 2px; color: var(--sami-accent-text); }
+.sami-docs-tenets div { display: flex; flex-direction: column; gap: 2px; }
+.sami-docs-tenets span { color: var(--sami-ink-2); font-size: var(--sami-text-sm); }
+@media (prefers-reduced-motion: reduce) { .sami-docs-paths a { transition: none; } }
+
+/* Guía «Usar solo el CSS» (components-css.html): caja de la demostración y cajitas de la rejilla */
+.sami-docs-css-demo { margin: var(--sami-space-4) 0 var(--sami-space-3); padding: var(--sami-space-5); border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); background: var(--sami-bg); }
+.sami-docs-box { padding: var(--sami-space-3); border-radius: var(--sami-radius-md); background: var(--sami-accent-soft); color: var(--sami-accent-text); font-size: var(--sami-text-sm); font-weight: 500; text-align: center; overflow-wrap: anywhere; }
+/* Vista de escritorio | Vista móvil de cada ejemplo (docs-phone.js) */
+/* Dentro del teléfono de una tarjeta (?solo=): solo la tarjeta, sin selector ni código */
+.is-docs-solo body { padding: var(--sami-space-3); }
+.sami-docs-solo > .sami-gallery-card { margin: 0; border: 0; box-shadow: none; padding: 0; background: none; }
+.sami-docs-solo .sami-docs-view, .sami-docs-solo .sami-gallery-code { display: none; }
+.sami-docs-phone-body { margin: 0; padding: var(--sami-space-4); background: var(--sami-bg); }
+.sami-docs-phone-body.is-screen { padding: 0; height: 100vh; overflow: auto; background: repeating-linear-gradient(180deg, var(--sami-surface-2) 0 12px, transparent 12px 40px) 20px 24px / calc(100% - 40px) 160px no-repeat, var(--sami-surface); }
+.sami-docs-phone-body.is-screen > .sami-docs-demo { min-height: 100%; }
+.sami-docs-screen .sami-docs-demo { height: 100%; }
+.sami-docs-screen sami-bottom-nav { display: block; }
+.sami-docs-screen sami-fab[position='bottom-left'] { left: var(--sami-fab-offset, 20px); }
+/* Ejemplos: pantallas de SAMI Suite por tipo (áreas, sectores, plantillas, componentes), como su menú */
+#sami-docs-c-context .sami-docs-h3 { margin-top: var(--sami-space-2); }
+#sami-docs-c-context .sami-docs-note { margin: 0 0 var(--sami-space-3); }
+.sami-docs-md { max-width: 80ch; color: var(--sami-ink-2); }
+.sami-docs-md > * + * { margin-top: var(--sami-space-3); }
+.sami-docs-md p, .sami-docs-md ul { margin-bottom: 0; }
+.sami-docs-api { margin: 0; }
+.sami-docs-api th[scope="row"] { white-space: nowrap; vertical-align: top; font-weight: 500; }
+.sami-docs-api td { vertical-align: top; }
+.sami-docs-api td:nth-child(3) code, .sami-docs-api td:nth-child(4) code { white-space: pre-wrap; word-break: break-word; }
+.sami-docs-api td:nth-child(3) { min-width: 140px; max-width: 280px; }
+.sami-docs-api code { font-family: var(--sami-font-mono, monospace); font-size: 0.85em; color: var(--sami-ink); }
+.sami-docs-attr { color: var(--sami-muted) !important; }
+.sami-docs-chips { display: flex; flex-wrap: wrap; gap: var(--sami-space-2); margin: 0; padding: 0; list-style: none; }
+.sami-docs-chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 6px 12px; border: 1px solid var(--sami-line); border-radius: var(--sami-radius-full, 999px); background: var(--sami-surface); color: var(--sami-ink); font-size: var(--sami-text-sm); text-decoration: none; }
+.sami-docs-chip code { color: var(--sami-muted); font: 11px var(--sami-font-mono, monospace); }
+.sami-docs-chip:hover { border-color: var(--sami-accent); color: var(--sami-accent-text); }
+.sami-docs-chip:focus-visible, .sami-docs-pill:focus-visible, .sami-docs-idx-item:focus-visible, .sami-docs-ic__item:focus-visible { outline: 2px solid var(--sami-focus); outline-offset: 2px; }
+.sami-docs-frame { overflow: hidden; border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); }
+.sami-docs-frame sami-topbar { position: static; }
+
+/* Índice de componentes */
+.sami-docs-idx-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sami-space-3) var(--sami-space-5); margin-bottom: var(--sami-space-4); }
+.sami-docs-idx-tools sami-text-field { flex: 1 1 320px; max-width: 520px; }
+.sami-docs-idx-status { margin: 0; color: var(--sami-muted); font-size: var(--sami-text-sm); }
+.sami-docs-pills { display: flex; flex-wrap: wrap; gap: var(--sami-space-2); margin: 0 0 var(--sami-space-6); padding: 0; list-style: none; }
+.sami-docs-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--sami-line); border-radius: var(--sami-radius-full, 999px); background: var(--sami-surface); color: var(--sami-ink-2); font: inherit; font-size: var(--sami-text-sm); text-decoration: none; cursor: pointer; }
+.sami-docs-pill > span { color: var(--sami-muted); font-size: var(--sami-text-xs); font-variant-numeric: tabular-nums; }
+.sami-docs-pill:hover { border-color: var(--sami-accent); color: var(--sami-ink); }
+.sami-docs-pill[aria-pressed="true"] { border-color: var(--sami-accent); background: var(--sami-accent-soft); color: var(--sami-accent-text); font-weight: 600; }
+.sami-docs-idx-group { scroll-margin-top: 88px; margin-bottom: var(--sami-space-8, 32px); }
+.sami-docs-idx-group__head { display: grid; gap: 4px; margin-bottom: var(--sami-space-4); padding-bottom: var(--sami-space-3); border-bottom: 1px solid var(--sami-line); }
+.sami-docs-idx-group__head h2 { display: flex; align-items: center; gap: var(--sami-space-2); margin: 0; font-size: var(--sami-text-xl); letter-spacing: -0.01em; }
+.sami-docs-idx-group__head h2 sami-icon { color: var(--sami-accent-text); }
+.sami-docs-idx-group__head p { max-width: 80ch; margin: 0; color: var(--sami-muted); font-size: var(--sami-text-sm); }
+.sami-docs-idx-count { padding: 1px 8px; border-radius: var(--sami-radius-full, 999px); background: var(--sami-surface-2); color: var(--sami-muted); font-size: var(--sami-text-xs); font-weight: 600; }
+.sami-docs-more { display: inline-flex; align-items: center; gap: 4px; justify-self: start; color: var(--sami-accent-text); font-size: var(--sami-text-sm); font-weight: 500; }
+.sami-docs-idx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: var(--sami-space-3); margin: 0; padding: 0; list-style: none; }
+.sami-docs-idx-item { display: grid; gap: 4px; height: 100%; padding: var(--sami-space-3) var(--sami-space-4); border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); background: var(--sami-surface); color: var(--sami-ink); text-decoration: none; transition: border-color var(--sami-duration-1, 120ms) ease-out, box-shadow var(--sami-duration-1, 120ms) ease-out; }
+.sami-docs-idx-item:hover { border-color: var(--sami-accent); box-shadow: var(--sami-shadow-1); }
+.sami-docs-idx-item__name { font-weight: 600; }
+.sami-docs-idx-item code { color: var(--sami-accent-text); font: 12px var(--sami-font-mono, monospace); }
+.sami-docs-idx-item__desc { color: var(--sami-muted); font-size: var(--sami-text-sm); line-height: 1.45; }
+
+/* Buscador del catálogo de iconos: ancho suficiente para el texto de ejemplo */
+.sami-docs-dev #ic-q { flex: 1 1 280px; max-width: 420px; }
+
+/* Iconos: lista y detalle del icono elegido */
+.sami-docs-ic-cats { margin: var(--sami-space-4) 0 var(--sami-space-2); }
+.sami-docs-ic { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sami-space-5); align-items: start; }
+.sami-docs-ic__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: var(--sami-space-2); margin: 0; padding: 0; list-style: none; }
+.sami-docs-ic__item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sami-space-2); width: 100%; min-height: 96px; padding: var(--sami-space-3) var(--sami-space-2); border: 1px solid var(--sami-line); border-radius: var(--sami-radius-md); background: var(--sami-surface); color: var(--sami-ink); font: inherit; cursor: pointer; }
+.sami-docs-ic__item > span { max-width: 100%; overflow: hidden; color: var(--sami-muted); font-size: var(--sami-text-xs); text-overflow: ellipsis; white-space: nowrap; }
+.sami-docs-ic__item:hover { border-color: var(--sami-accent); }
+.sami-docs-ic__item[aria-pressed="true"] { border-color: var(--sami-accent); background: var(--sami-accent-soft); color: var(--sami-accent-text); }
+.sami-docs-ic__detail { position: sticky; top: calc(var(--sami-topbar-height, 60px) + var(--sami-space-4)); display: grid; gap: var(--sami-space-3); min-width: 0; }
+.sami-docs-ic__hero { display: grid; place-items: center; height: 140px; border-radius: var(--sami-radius-md); background: var(--sami-surface-2); color: var(--sami-ink); }
+.sami-docs-ic__name { display: flex; align-items: center; justify-content: space-between; gap: var(--sami-space-2); margin: 0; }
+.sami-docs-ic__name code { font: 600 var(--sami-text-md) var(--sami-font-mono, monospace); color: var(--sami-ink); word-break: break-all; }
+.sami-docs-ic__cat { margin: 0; color: var(--sami-muted); font-size: var(--sami-text-sm); }
+.sami-docs-ic__sizes { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sami-space-2); padding: var(--sami-space-3); border: 1px dashed var(--sami-line-strong); border-radius: var(--sami-radius-md); }
+.sami-docs-ic__sizes > span { display: grid; justify-items: center; gap: 4px; color: var(--sami-ink-2); }
+.sami-docs-ic__sizes small { color: var(--sami-muted); font-size: 10px; }
+@media (max-width: 979.98px) { .sami-docs-ic { grid-template-columns: minmax(0, 1fr); } .sami-docs-ic__detail { position: static; } }

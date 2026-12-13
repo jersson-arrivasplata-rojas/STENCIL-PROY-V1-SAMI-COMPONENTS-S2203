@@ -15,6 +15,7 @@ Con más de `maxItems` elementos, los intermedios se pliegan en "…" (se despli
 | Property    | Attribute   | Description                                                                              | Type                                                 | Default     |
 | ----------- | ----------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------- |
 | `items`     | `items`     | Elementos: array o JSON `[{ "label": "Inicio", "href": "/" }, { "label": "Informes" }]`. | `BreadcrumbItem[] \| string`                         | `[]`        |
+| `label`     | `label`     | Nombre accesible de la navegación (por defecto «Ruta de navegación»).                    | `string`                                             | `undefined` |
 | `maxItems`  | `max-items` | A partir de cuántos elementos se pliegan los intermedios.                                | `number`                                             | `4`         |
 | `separator` | `separator` | Separador entre elementos.                                                               | `"arrow" \| "chevron" \| "dot" \| "pipe" \| "slash"` | `'chevron'` |
 

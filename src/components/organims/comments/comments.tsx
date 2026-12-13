@@ -1,7 +1,7 @@
 import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State, Watch } from '@stencil/core';
-import { initials, parseJson, relativeTime, uniqueId } from '../../../utils/format';
+import { initials, numberFormat, parseJson, relativeTime, uniqueId } from '../../../utils/format';
 import { confirmDialog } from '../../../utils/dialogs';
-import { getLocale, t } from '../../../utils/i18n';
+import { t } from '../../../utils/i18n';
 
 export interface CommentItem {
   id: string;
@@ -234,7 +234,7 @@ export class Comments {
     const exp = !!this.expanded[c.id];
     const replies = c.replies || [];
     const repOpen = !!this.openReplies[c.id];
-    const nf = new Intl.NumberFormat(getLocale());
+    const nf = numberFormat();
     const u = this.user();
     return (
       <li class={{ 'sami-cmt__item': true, 'is-pinned': !!c.pinned }} data-cmt={c.id}>
@@ -325,7 +325,7 @@ export class Comments {
 
   render() {
     const total = this.count ?? this.items.reduce((s, c) => s + 1 + (c.replies || []).length, 0);
-    const nf = new Intl.NumberFormat(getLocale());
+    const nf = numberFormat();
     return (
       <Host>
         <section class="sami-cmt" aria-labelledby={`${this.id}-h`}>

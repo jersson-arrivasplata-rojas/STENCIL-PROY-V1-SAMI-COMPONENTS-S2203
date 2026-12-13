@@ -2,6 +2,7 @@ import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, Watch }
 import { closeDialog, isDialogOpen, openDialog } from '../../../utils/dialog';
 import { t } from '../../../utils/i18n';
 import { onBackButton } from '../../../utils/platform';
+import { lockScroll, unlockScroll } from '../../../utils/scroll-lock';
 
 /**
  * Carga a pantalla completa: bloquea la app mientras termina algo que no se puede
@@ -52,7 +53,7 @@ export class Loading {
     if (!dlg) return;
     if (open && !isDialogOpen(dlg)) {
       openDialog(dlg);
-      document.documentElement.classList.add('sami-modal-open');
+      lockScroll(this);
       // El botón «atrás» no hace nada mientras carga
       this.offBack = onBackButton(() => undefined, 1000);
       window.clearTimeout(this.timer);
@@ -78,7 +79,7 @@ export class Loading {
     window.clearTimeout(this.timer);
     if (this.offBack) this.offBack();
     this.offBack = undefined;
-    document.documentElement.classList.remove('sami-modal-open');
+    unlockScroll(this);
   }
 
   private onNativeClose = () => {

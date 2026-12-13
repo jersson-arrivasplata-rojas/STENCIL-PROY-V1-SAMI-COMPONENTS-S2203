@@ -128,7 +128,8 @@
 </head>
 
 
-<body class="sami-body" data-page-title="Documentos y exportación">
+<body class="sami-body" data-docs-section="componentes" data-page-title="Documentos y exportación">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
   <sami-app-shell storage-key="sami-docs-shell">
     <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
     <sami-app-sidebar
@@ -144,7 +145,7 @@
       footer-description="Creador de SAMI"
       footer-avatar="Jersson G. Arrivasplata Rojas"
       footer-avatar-src="img/jersson-arrivasplata.jpg"
-      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
       width="md"
       resizable
       storage-key="sami-docs-sidebar"
@@ -152,10 +153,10 @@
       <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
     </sami-app-sidebar>
 
-    <sami-topbar slot="topbar">
-      <p class="sami-docs-crumb">Documentación</p>
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
-        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
         <sami-theme-toggle></sami-theme-toggle>
       </div>
@@ -175,7 +176,7 @@
             <sami-qr-code value="https://nortelabs.example/pagar?ref=NL-2048" size="140" label="QR para pagar el pedido NL-2048"></sami-qr-code>
             <sami-qr-code value="20999000123" size="140" level="H" margin="2" show-value label="QR con el RUC 20999000123"></sami-qr-code>
           </div>
-          <p class="sami-small sami-text-muted sami-mt-3">Se genera en el navegador, sin servicios externos.</p>
+          <p class="sami-small sami-text-muted sami-mt-3">Se genera en el navegador, sin servicios externos.</p>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -192,7 +193,7 @@
           <div class="sami-gallery-row">
             <sami-export-button id="sami-gallery-export" formats="xlsx,csv,pdf,docx,md" heading="Ventas por canal" filename="ventas-por-canal" currency="PEN" totals label="Exportar"></sami-export-button>
             <sami-export-button id="sami-gallery-export-icon" formats="xlsx,csv" heading="Ventas por canal" filename="ventas-por-canal" currency="PEN" icon-only variant="ghost"></sami-export-button>
-          </div>
+          </div>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -209,7 +210,7 @@
             <sami-segmented id="sami-gallery-inv-format" size="sm" label="Formato del comprobante"></sami-segmented>
             <sami-switch id="sami-gallery-inv-void" label="Anulado"></sami-switch>
           </div>
-          <div class="sami-panel sami-p-6"><sami-invoice id="sami-gallery-invoice" document-title="Factura electrónica" number="F001-00000128"></sami-invoice></div>
+          <div class="sami-panel sami-p-6"><sami-invoice id="sami-gallery-invoice" document-title="Factura electrónica" number="F001-00000128"></sami-invoice></div>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -225,7 +226,7 @@
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-fconv">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-fconv">Convertidor de archivos</h3>
-          <sami-file-converter heading="Convierte tus archivos" description="PDF, imágenes, Word, Excel, CSV, JSON, Markdown y más. Los archivos no salen del navegador."></sami-file-converter>
+          <sami-file-converter heading="Convierte tus archivos" description="PDF, imágenes, Word, Excel, CSV, JSON, Markdown y más. Los archivos no salen del navegador."></sami-file-converter>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -242,12 +243,8 @@
       <a class="sami-docs-pager__link is-prev" href="components-comercio.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Carrito, precios y pagos</span></a>
       <a class="sami-docs-pager__link is-next" href="components-colaboracion.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Colaboración</span></a>
       <details class="sami-docs-pager__all">
-        <summary>Todas las páginas</summary>
+        <summary>Todas las categorías</summary>
         <ol>
-        <li><a href="components.html">Guía</a></li>
-        <li><a href="components-marca.html">Marca y diseño</a></li>
-        <li><a href="components-personalizar.html">Personalizar y extender</a></li>
-        <li><a href="components-proyecto.html">Proyecto</a></li>
         <li><a href="components-diseno.html">Diseño y rejilla</a></li>
         <li><a href="components-botones.html">Botones</a></li>
         <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
@@ -280,6 +277,7 @@
   </sami-app-shell>
 
   <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
 
   <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
   <script src="gallery-demo.js"></script>

@@ -1,5 +1,6 @@
 import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, Watch } from '@stencil/core';
-import { getLocale, t } from '../../../utils/i18n';
+import { t } from '../../../utils/i18n';
+import { numberFormat } from '../../../utils/format';
 
 /**
  * Cantidad con − y + para carritos, menús y entradas. Con `collapsible`
@@ -34,6 +35,9 @@ export class QuantityStepper {
 
   /** Nombre del producto, para los nombres accesibles («Quitar un Lomo saltado»). */
   @Prop() name?: string;
+
+  /** Nombre accesible del grupo (por defecto «Cantidad de …» con `name`, o «Cantidad»). */
+  @Prop() label?: string;
 
   /** Tamaño. */
   @Prop({ reflect: true }) size: 'sm' | 'md' = 'md';
@@ -82,7 +86,7 @@ export class QuantityStepper {
 
   render() {
     const v = Number(this.value) || 0;
-    const nf = new Intl.NumberFormat(getLocale());
+    const nf = numberFormat();
     const name = this.name || '';
     const iconSize = this.size === 'sm' ? 14 : 16;
     if (this.collapsible && v <= 0) {
@@ -104,7 +108,7 @@ export class QuantityStepper {
     const removes = this.collapsible && v - this.step < Math.max(1, this.min);
     return (
       <Host>
-        <div class="sami-qty" role="group" aria-label={name ? t('qtyOf', { name }) : t('quantity')}>
+        <div class="sami-qty" role="group" aria-label={this.label || (name ? t('qtyOf', { name }) : t('quantity'))}>
           <button
             type="button"
             class="sami-qty__btn sami-qty__btn--minus"

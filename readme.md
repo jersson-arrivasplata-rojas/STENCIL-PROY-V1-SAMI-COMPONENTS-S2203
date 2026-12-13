@@ -26,25 +26,32 @@ Funciona con o sin framework, en navegadores actuales y antiguos.
 | Guía | Contenido |
 |---|---|
 | [SAMI en cualquier framework](docs/frameworks.md) | Más de 90 tecnologías en cinco recetas: React, Vue, Angular, Svelte, Solid, Qwik, Lit, Next.js, Nuxt, Astro, HTMX, Alpine, Hotwire, Blazor, Vaadin, Phoenix, Livewire, Rust, Python, Hugo, Docusaurus… y junto a Tailwind, Bootstrap o Material UI. |
-| [Apps móviles e híbridas](docs/mobile.md) | Android e iOS con Capacitor, Cordova o PWA: diseño de SAMI con el área táctil de cada sistema, áreas seguras, hápticos, botón «atrás», hoja de acciones y hoja inferior, pantallas apiladas con deslizar para volver, fecha en rueda, carga a pantalla completa, lector de códigos, firma, bienvenida, avisos de red y banner para instalar. Tabla de qué componentes tienen ejemplo en teléfono (todos funcionan en una app híbrida) y equivalencias con Ionic. |
+| [Apps móviles e híbridas](docs/mobile.md) | Android e iOS con Capacitor, Cordova o PWA: diseño de SAMI con el área táctil de cada sistema, áreas seguras, hápticos, botón «atrás», hoja de acciones y hoja inferior, pantallas apiladas con deslizar para volver, fecha en rueda, carga a pantalla completa, lector de códigos, firma, bienvenida, avisos de red y banner para instalar. Tabla de qué pasa con cada componente en el teléfono (se adapta, cambia de forma, se desplaza o solo escritorio; todos funcionan en una app híbrida) y equivalencias con Ionic. |
 | [Guía de inicio](docs/getting-started.md) | Instalar, primer uso, frameworks, aplicación completa con `sami-app-sidebar` y mostrar código con `sami-code-snippet`. |
 | [Idiomas](docs/i18n.md) | es / en / pt, `setLocale()`, `sami-language-switcher` y `registerDictionary()` para añadir idiomas. |
 | [Seguridad](docs/security.md) | Qué protege SAMI por su cuenta, CSP recomendada y lista de lo que te toca a ti. |
 | [SEO y buscadores](docs/seo.md) | `<head>` modelo, `hreflang`, Open Graph, prerenderizado, sitemap y lista de comprobación. |
 | [Compatibilidad con navegadores](docs/browser-support.md) | Soporte por motor (Blink, Gecko, WebKit, Goanna, EdgeHTML, Presto, Trident…) y qué se simplifica en cada caso. |
 | [Personalizar y extender](docs/customization.md) | Bordes, colores y tipografía desde un solo lugar (`tokens.scss` y `component-tokens.scss`), `pattern` en los campos, nuevos idiomas y cómo extender componentes. |
-| [Microfrontends y eventos](docs/microfrontends.md) | Varias apps en una página: `createBus()` (misma página, pestañas e iframes), idioma y tema compartidos y reglas para cargar SAMI una sola vez. |
+| [Microfrontends, eventos y estado compartido](docs/microfrontends.md) | Varias apps en una página, en iframes o en pestañas: `createBus()`, petición y respuesta (`request` / `reply`), ámbitos por equipo (`scope`), idioma y tema compartidos (`syncDocument`), una marca por app y reglas para cargar SAMI una sola vez. |
 | [Utilidades del navegador](docs/utilities.md) | `copyText`, `isMobile`, `deviceInfo`, `filterElements`, `downloadCanvas`, `openShare`, `nativeShare`, `highlightAll`… y cómo ampliarlas con `register…`. |
 | [Marca y tokens](docs/branding.md) | Logo, colores claro/oscuro, `applyBrand()` para cambiar la marca con un color, variantes y colores propios sin romper el sistema. |
 | [Estados y severidad](docs/status.md) | Ocho tonos (con `critical`, `neutral` y `discovery`) y 27 estados por categoría (operación, interacción, disponibilidad, novedades, seguridad) que aceptan las props `tone` de los componentes. |
 | [Créditos y licencias](docs/credits.md) | Lucide, Stencil, OpenStreetMap, Inter y las referencias de diseño, con su licencia. |
 | [Cómo aportar](CONTRIBUTING.md) | Pasos para enviar un *pull request* y reglas del proyecto. |
-| Galería (`demo/components.html`) | Documentación con barra lateral (instalación, carga parcial, solo CSS, marca, colores, créditos) y todos los componentes en vivo, cada uno con su bloque «Cómo usarlo». Cada grupo y cada categoría es una página propia (`demo/components-marca.html`, `demo/components-widgets.html`…), con «Anterior» y «Siguiente» al final. |
+| Guía SAMI (`demo/components.html`) | Documentación con barra lateral (instalación, carga parcial, solo CSS, marca, colores, créditos) y todos los componentes en vivo, cada uno con su bloque «Cómo usarlo». Cada grupo y cada categoría es una página propia (`demo/components-marca.html`, `demo/components-widgets.html`…), con «Anterior» y «Siguiente» al final. |
+| Componentes (`demo/componentes.html`) | Índice de los componentes por categoría, con filtro, y una página por componente (`demo/componente-button.html`…): ejemplos en vivo, cómo instalarlo, API completa (propiedades, eventos, métodos y slots), notas de uso, relacionados e índice «En esta página». |
+| Ejemplos (`demo/ejemplos.html`) y Diseño (`demo/components-marca.html`, `demo/iconos.html`) | SAMI Suite (el dashboard, con más de cien pantallas), la app móvil, el sitio web, plantillas por sector y composiciones de la galería; marca, colores, tema, tipografía y el catálogo de iconos con búsqueda, categorías y código para copiar. |
 
-Hay dos demos:
+El sitio tiene cinco secciones, las de la barra superior (definidas una sola vez en `src/demo/site.js` y pintadas con `sami-nav-overflow`: las que no caben pasan a «Más»). Todo lo que se ve en el sitio son componentes SAMI: la barra (`sami-topbar` con `sami-search-button`), el menú lateral (`sami-app-sidebar` + `sami-nav`), la carga de la página (`sami-page-loader`), la vista móvil (`sami-segmented` + `sami-modal`) y la página de Diseño (`sami-brand`, `sami-feature-card`, `sami-token-swatches`, `sami-token-scale`, `sami-theme-editor`).
 
-- `src/index.html`: un panel de **Informes** completo, hecho solo con estos componentes.
-- `src/demo/components.html` (en el build: `www/demo/components.html`): galería de formularios, navegación, avisos y paneles. Se reparte en 25 páginas (`components-*.html`) que comparten `gallery.css`, `gallery-demo.js` y `gallery-page.js`; los enlaces antiguos `components.html#sección` llevan a la página nueva.
+- `src/index.html`: portada (qué es SAMI, instalación y accesos a cada sección).
+- **Guía SAMI** — `src/demo/components.html` (en el build: `www/demo/components.html`): guía (introducción, instalación, apps móviles e híbridas, microfrontends, personalizar y extender) y, al final, lo propio del proyecto (créditos, creador, cómo aportar). Las páginas de la galería (`components-*.html`) comparten `gallery.css`, `gallery-demo.js` y `gallery-page.js`; los enlaces antiguos `components.html#sección` llevan a la página nueva.
+- **Solo CSS** — `src/demo/components-css.html`: usar SAMI sin JavaScript.
+- **Diseño** — `src/demo/components-marca.html` (marca, colores, tema, estados y tipografía) e `src/demo/iconos.html` (catálogo de iconos), con un menú lateral común.
+- **Componentes** — `src/demo/componentes.html` y una página por componente (`componente-*.html`), generadas con `npm run docs:site` a partir de `path/to/docs.json` y de las tarjetas de la galería. Cada ficha termina con **Tipos de datos**: las interfaces que aceptan sus propiedades (`NavItem`, `SidebarMenuItem`…), con sus campos.
+- **Ejemplos** — `src/demo/ejemplos.html`: SAMI Suite (un panel de **Informes** y más de cien pantallas hechas solo con estos componentes; su portada `#/inicio` presenta además la app móvil, el sitio web, las plantillas y las composiciones de la galería). `src/dashboard.html` solo redirige aquí a los enlaces antiguos.
+- `src/demo/index.html` lleva a la Guía (`components.html`) con la misma búsqueda y el mismo ancla.
 
 ## Empezar
 
@@ -55,6 +62,7 @@ npm run build      # dist/ (paquete) + www/ (demo estática)
 npx stencil test --spec
 npm run seo -- --site https://tu-dominio.com   # tras el build: sitemap.xml, robots.txt y URLs absolutas
 npm run gallery:snippets                         # regenera los bloques «Cómo usarlo» de la galería
+npm run docs:site                                # regenera las páginas de componentes, el índice, ejemplos e iconos
 ```
 
 ## Uso
@@ -229,13 +237,14 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-language-switcher` | Selector de idioma (Español, English, Português): cambia `<html lang>`, vuelve a pintar los componentes y lo recuerda con `storage-key`. |
 | `sami-code-snippet` | Bloque de código con resaltado (HTML, JS/TS, CSS, JSON, shell), pestañas, botón de copiar, `collapsible` y `format`. Nunca ejecuta el código. Como ventana de editor: `hide-heading` deja solo las pestañas de archivo y `runnable` añade «Ejecutar» (`samiRun`) con un panel de salida (`slot="output"`). |
 | `sami-nav` | Navegación por grupos, con submenús, contadores y filtro "Ir a una página". `remember` conserva el scroll y el foco al cambiar de página. `variant="light"` para barras claras; `collapsed` la deja en iconos con su nombre en un tooltip, y los submenús se abren en un menú lateral (también con →). |
-| `sami-topbar` | Barra superior: botón de menú en móvil, disparador de búsqueda (⌘K / Ctrl K) y slot `actions`. |
+| `sami-topbar` | Barra superior: botón de menú en móvil, disparador de búsqueda (⌘K / Ctrl K) y slot `actions`. `search-placement="end"` lleva el buscador a la derecha, junto a las acciones. |
+| `sami-search-button` | Botón de búsqueda con el atajo (`sami-kbd`, ⌘K / Ctrl K, también en `aria-keyshortcuts`); `compact` lo deja en solo icono. Emite `samiSearchOpen`; lo usa `sami-topbar`. |
 | `sami-page-header` | Título, descripción y acciones de la página. |
 | `sami-command-palette` | Paleta de comandos con búsqueda, grupos y teclado. Se abre con ⌘K / Ctrl K. |
 | `sami-auth-layout` | Pantalla de acceso (inicio de sesión, registro, recuperación…): `variant="card"` (tarjeta centrada) o `"split"` (panel de marca a la izquierda, se muestra desde 860 px de ancho del contenedor). `brand`, `heading`, `description`, `icon` + `tone` para pantallas de estado y `heading-level`. Slots: el formulario (por defecto), `logo`, `aside` y `footer`. |
 | `sami-preview-frame` | Marco de vista previa de escritorio (barra con dirección, `url`) o móvil (`device="mobile"`, 390 px). Su contenido se adapta al ancho del marco (`container-type`). |
 | `sami-divider` | Separador horizontal o vertical (`orientation`), con texto opcional (`label`, `align`) y `spacing`. `role="separator"`. |
-| `sami-brand` | Marca de la app: logotipo (slot `logo`, o iniciales), `name`, `description` (espacio de trabajo, plan) y `href`. En la barra lateral toma sus colores; contraída, solo el logotipo. |
+| `sami-brand` | Marca de la app: logotipo (slot `logo`, o iniciales), `name`, `description` (espacio de trabajo, plan) y `href`; `layout="stacked"` pone el nombre bajo el logotipo. En la barra lateral toma sus colores; contraída, solo el logotipo. |
 | `sami-usage-card` | Consumo de un plan o una cuota (`heading`, `value`, `max`, `value-text`) con barra, enlace para ampliar (`href`, `link-label`) y slot extra. Pensado para el pie de la barra lateral. |
 | `sami-account-button` | Botón de la cuenta para la barra superior: avatar con `status`, nombre, `description` y flecha. Se usa como `slot="trigger"` de `sami-popover`; `compact` (o menos de 900 px) deja solo el avatar. |
 
@@ -257,6 +266,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-invoice` | Comprobante (boleta o factura) en A4 o ticket de 80 mm (`format`): emisor, cliente, líneas, impuesto (`tax-rate`), importe en letras, QR y estado. |
 | `sami-qr-code` | Código QR en SVG, sin librerías externas: `value`, `level`, `size`, `margin` y texto opcional. |
 | `sami-export-button` | Exporta una tabla (`target`) o `rows`/`columns` a Excel (`xlsx`), CSV, PDF y Word (`docx`) desde un menú (`formats`), sin librerías externas. |
+| `sami-page-loader` | Carga de la página: se ve desde el primer pintado (sus estilos están en `sami.css`) y se quita sola al terminar de cargar; `wait-for` espera además a componentes concretos, `variant="bar"` es una barra fina arriba, `show()` / `hide()` para cambios de ruta. Marca `<html aria-busy>` y anuncia el mensaje. |
 | `sami-progress` | Barra con tamaños, `striped`, `animated`, `indeterminate` y `segments` (barra apilada con leyenda, p. ej. almacenamiento por tipo). |
 | `sami-avatar-group` | Avatares superpuestos con `max` (36 px por defecto, `size` para cambiarlo); el "+N" nombra a las personas ocultas para lectores de pantalla. Dentro del grupo no se pinta el punto de estado: el estado sigue en el nombre accesible. |
 | `sami-list-group` | Lista de elementos con icono, avatar, segunda línea, dato e insignia. `mode`: `static`, `action` (botones o enlaces), `single` (radios) o `multiple` (casillas); `flush`, `numbered`, `dense`. |
@@ -279,6 +289,8 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-modal` | Diálogo con título, descripción, slot `footer` y cierre con Esc. Tamaños `sm` a `2xl` y `fullscreen`; `fullscreen-below="md"` lo pone a pantalla completa en móvil. `tone="danger"` o `"warning"` añade icono (y `role="alertdialog"` en `danger`); `hide-close`, `persistent`. `samiRequestClose` (cancelable, con el motivo: `escape`, `backdrop`, `close-button`) permite pedir confirmación ante cambios sin guardar. Usa `<dialog>` nativo y, si el navegador no lo tiene, una alternativa con fondo, foco atrapado y Esc. |
 | `sami-toaster` | Notificaciones; se usa con la API `toast`. |
 | `sami-theme-toggle`, `sami-kbd`, `sami-icon` | Tema, atajos de teclado e iconos. |
+| `sami-token-swatches` | Muestras de los tokens de color con su valor real en claro y en oscuro; se actualizan solas al cambiar el tema o la marca (`applyBrand`). |
+| `sami-token-scale` | Escalas del tema dibujadas con sus tokens: `kind` `text`, `space`, `radius` o `shadow`. |
 | `sami-theme-editor` | Editor del tema completo: colores, grises, color del texto, estados, tipografía, interlineado, radios, bordes, sombras, densidad, velocidad de las animaciones y tokens sueltos («Avanzado»), con temas de partida. Con `preview`, vista previa en claro u oscuro que cambia con el tema. Aplica los cambios en vivo, los guarda (`persist`) y los exporta en CSS, JS o JSON, solo lo cambiado o el tema entero. |
 
 **Formularios**
@@ -291,7 +303,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-wizard` | Formulario por pasos: cada hijo con `data-step` es un paso, con su progreso arriba. «Siguiente» valida el paso (campos SAMI con `pattern` y validación nativa); `samiSubmit` entrega los datos de todos los pasos. Métodos `next()`, `back()`, `goTo()`, `validateStep()`, `getData()`, `submit()`. |
 | `sami-textarea` | Texto largo con contador (`maxlength`) y altura automática (`auto-resize`, `max-rows`). |
 | `sami-file-upload` | Arrastrar y soltar o elegir desde el equipo; valida tipo (`accept`), tamaño (`max-size-mb`) y número (`max-files`) con mensajes claros. Toda la zona abre el selector de archivos. No sube nada: entrega los `File` en `samiChange` y `getFiles()`. |
-| `sami-stepper` | Pasos de un formulario largo (horizontal o vertical); en móvil se resume como "Paso 2 de 4". |
+| `sami-stepper` | Pasos de un formulario largo (horizontal o vertical); en móvil se resume como "Paso 2 de 4". `label` da nombre a la lista de pasos. |
 | `sami-transfer` | Lista de transferencia: dos listas con casillas, «seleccionar todo», filtro y flechas para pasar elementos (doble clic pasa uno). `value` es la lista de la derecha; `samiChange`, `name` para formularios y `ngModel`/`v-model`. |
 | `sami-combobox` | Lista con búsqueda (sin acentos), grupos y opciones deshabilitadas. `multiple` muestra las elegidas como chips; `clearable` y `max`. Patrón combobox de ARIA 1.2. |
 | `sami-date-picker` | Calendario desplegable con teclado completo (flechas, Re Pág/Av Pág para meses, Mayús para años). `range` elige un periodo (`"2026-12-01/2026-12-15"`), `min`/`max` y primer día de la semana. `type="month"` elige meses en una rejilla de 12 (`"2026-03"`). El valor es ISO. |
@@ -312,9 +324,10 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | Componente | Para qué |
 |---|---|
 | `sami-tabs` | Pestañas accesibles (flechas, Inicio/Fin). Los paneles son hijos con `data-tab`; sin paneles sirven como filtro. Variantes `line` y `pill`; `orientation="vertical"` las pone en columna desde 768 px. |
-| `sami-breadcrumbs` | Migas de pan; las rutas largas se colapsan con "…". `separator`: `chevron`, `slash`, `arrow`, `pipe` o `dot`. `samiNavigate` es cancelable para routers. |
+| `sami-breadcrumbs` | Migas de pan; las rutas largas se colapsan con "…". `separator`: `chevron`, `slash`, `arrow`, `pipe` o `dot`. `samiNavigate` es cancelable para routers. `label` cambia el nombre del `nav`. |
 | `sami-accordion` + `sami-accordion-item` | Secciones plegables (una o varias abiertas con `multiple`). `toggle-all` añade «Expandir todo / Contraer todo» (con texto al lado en `slot="summary"`) y los métodos `expandAll()` y `collapseAll()`. |
-| `sami-navbar` | Barra de navegación para sitios y portales: marca, enlaces con submenús y slot `actions`. Por debajo de `expand` (`sm`, `md`, `lg`) los enlaces pasan a un panel lateral. `sticky`, `translucent`, `variant="inverse"`. Megamenú: subenlaces con `group` (columnas), `image` (miniatura) o `mega: true`. |
+| `sami-navbar` | Barra de navegación para sitios y portales: marca, enlaces con submenús y slot `actions`. Por debajo de `expand` (`sm`, `md`, `lg`) los enlaces pasan a un panel lateral. `sticky`, `translucent`, `variant="inverse"`. Megamenú: subenlaces con `group` (columnas), `image` (miniatura) o `mega: true`. Tiendas: `categories` (menú de categorías), slot `search` y `layout="stacked"` (enlaces en una segunda barra). |
+| `sami-category-menu` | Menú de categorías de tienda: botón «Categorías» y panel con la lista a la izquierda y los grupos de enlaces de la categoría activa en columnas (`column` apila grupos). Ratón, foco y flechas; en móvil, a pantalla completa y por niveles. `samiSelect` cancelable. |
 | `sami-nav-overflow` | Pestañas o filtros que nunca se salen de la fila: lo que no cabe pasa a un menú «Más» (patrón priority+). `keep` fija un elemento; `variant` `underline` o `pill`. |
 | `sami-scrollspy` | Índice «En esta página» que marca la sección visible. Lee los títulos de `target` (`headings`, por defecto `h2[id], h3[id]`) o usa `items`. `variant="compact"`: barra «Índice · sección actual» que despliega la lista, con `sticky` y `slot="actions"` (p. ej. «PDF»). |
 | `sami-collapse` | Bloque plegable animado con su botón (`label`, `label-open`) o con disparadores externos (`data-sami-toggle="collapse"` + `aria-controls`). Métodos `toggle`, `show`, `hide`. |
@@ -332,7 +345,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-calendar` | Calendario al estilo de Teams. Vistas `day`, `workweek`, `week`, `month` y `agenda` (elige cuáles con `views`). La rejilla horaria tiene fila "Todo el día", horario laboral sombreado (`work-hours`, `work-days`), franjas de `slot-minutes`, zona horaria (`show-timezone`), línea de la hora actual y eventos solapados en carriles. Cada evento puede llevar `location`, `joinUrl` (botón «Unirse» desde 15 min antes), `organizer`, `attendees`, `showAs` (ocupado, provisional, libre, fuera de la oficina, en otro lugar), `recurring`, `cancelled`, `private`, `category` y `locked`. `peek` abre una ficha rápida al pulsar un evento. Arrastrar en un hueco selecciona un rango (`samiRangeSelect`); con `editable`, los eventos se mueven y estiran con el ratón o con Alt + flechas (`samiEventChange`, cancelable). El título abre un minicalendario para saltar de fecha y el slot `actions` añade botones a la cabecera. Las series (`recurrence`: diaria, días laborables, semanal, mensual, anual y sus variantes relativas, con `recurrenceEnd`) se expanden solas. |
 | `sami-event-form` | Formulario de reunión: título, asistentes, fecha y horas con duración, «Todo el día», zona horaria, repetición, ubicación, reunión en línea, opciones y descripción. `submit()` valida y devuelve el evento listo para `sami-calendar` (también `samiSubmit`). |
 | `sami-lightbox` | Galería de miniaturas y visor a pantalla completa: flechas, deslizar en táctil, pie de foto y contador. `captions` muestra el pie sobre cada miniatura; `max` limita las miniaturas y la última indica «+N». `layout="mosaic"` alterna fotos anchas y normales en filas del mismo alto y `slot="cta"` añade una última celda con una llamada a la acción. |
-| `sami-chat` | Conversación agrupada por autor y día, con estado de lectura y cuadro de envío (Intro envía, Mayús+Intro salta de línea). `samiSend` es cancelable para enviar por tu API. |
+| `sami-chat` | Conversación agrupada por autor y día, con estado de lectura y cuadro de envío (Intro envía, Mayús+Intro salta de línea). `samiSend` es cancelable para enviar por tu API. `label` nombra el historial. |
 | `sami-arrange` | Área en la que cualquier contenido se reordena arrastrándolo o con teclado. Con `editing` se mueve; sin él, queda fijo. Áreas con el mismo `group` intercambian piezas (barra superior, cuerpo, barra inferior); `storage-key` guarda el orden; `layout` `stack`, `row`, `grid` o `none` y `data-span` en rejilla. |
 | `sami-media-player` | Reproductor de audio (con carátula) o vídeo (`kind`): capítulos, subtítulos, velocidad, anterior/siguiente y teclado. |
 | `sami-compare-slider` | Antes y después con un tirador (ratón, táctil o teclado). |
@@ -367,7 +380,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-product-card` | Producto vertical u horizontal con descuento, etiquetas, vendidos, cuenta atrás, agotado y botón o −/+. |
 | `sami-product-options` | Opciones del producto (una, varias o por cantidad) con precios extra, notas y validación. |
 | `sami-cart` | Carrito con envío, meta de envío gratis, tarifa de servicio, pedido mínimo y cupón. |
-| `sami-coupon`, `sami-promo-code`, `sami-quantity-stepper` | Cupón con código, campo de código con validador y selector −/+. |
+| `sami-coupon`, `sami-promo-code`, `sami-quantity-stepper` | Cupón con código, campo de código con validador y selector −/+ (`label` nombra el grupo). |
 | `sami-order-tracker` | Estado del pedido paso a paso, hora estimada y repartidor. |
 | `sami-currency-converter` | Cambio de moneda con compra y venta, ahorro frente al banco y cupón. |
 | `sami-loan-calculator` | Simulador de crédito hipotecario con cuota, intereses y cronograma. |

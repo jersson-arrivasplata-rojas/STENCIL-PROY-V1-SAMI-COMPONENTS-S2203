@@ -1,6 +1,6 @@
 import { Component, Event, EventEmitter, h, Host, Method, Prop, State } from '@stencil/core';
-import { moneyFormat, uniqueId } from '../../../utils/format';
-import { getLocale, t } from '../../../utils/i18n';
+import { moneyFormat, numberFormat, parseJson, uniqueId } from '../../../utils/format';
+import { t } from '../../../utils/i18n';
 import { loanInstallment } from '../../../utils/numbers';
 
 export interface LoanResult {
@@ -170,15 +170,10 @@ export class LoanCalculator {
     const { result: r, years } = this.schedule();
     const raw = String(this.currencies || '').trim();
     let curs: string[] = [];
-    if (raw.charAt(0) === '[') {
-      try {
-        curs = JSON.parse(raw).map((s: any) => String(s));
-      } catch (e) {
-        curs = [];
-      }
-    } else curs = raw.split(',').map(s => s.trim()).filter(Boolean);
+    if (raw.charAt(0) === '[') curs = parseJson<unknown[]>(raw, []).map(s => String(s));
+    else curs = raw.split(',').map(s => s.trim()).filter(Boolean);
     const pct = r.financed + r.totalInterest > 0 ? (r.financed / (r.financed + r.totalInterest)) * 100 : 100;
-    const nf = new Intl.NumberFormat(getLocale(), { maximumFractionDigits: 1 });
+    const nf = numberFormat({ maximumFractionDigits: 1 });
     return (
       <Host>
         <section class="sami-loan" aria-labelledby={`${this.id}-h`}>

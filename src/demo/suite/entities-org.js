@@ -287,7 +287,7 @@ entity({
   status: 'state',
   cols: [C('name', 'Reunión', 'text', { req: true }), C('when', 'Fecha y hora', 'date'), C('duration', 'Duración (min)', 'number', { hide: 900 }), C('host', 'Organiza', 'text', { form: 'select', opts: PEOPLE }), C('state', 'Estado', 'badge', { tones: MEET })],
   gen: (i, r) => ({ id: `RE-${200 + i}`, name: r.pick(['Planificación semanal', 'Revisión de diseño', 'Seguimiento con cliente', 'Retrospectiva', 'Comité de producto', 'Uno a uno']), when: hoursAgo(-r.int(-72, 160)), duration: r.pick([15, 30, 45, 60]), host: r.pick(PEOPLE), state: r.pick(Object.keys(MEET)) }),
-  extra: () => P('Orden del día y acuerdos', `<sami-accordion label="Orden del día"><sami-accordion-item heading="1. Estado de la semana" open><p>Cada área comparte avances y bloqueos.</p></sami-accordion-item><sami-accordion-item heading="2. Prioridades"><p>Se acordó adelantar la integración de pagos.</p></sami-accordion-item><sami-accordion-item heading="3. Acuerdos"><ul><li>Lucía envía el resumen hoy.</li><li>Próxima revisión el jueves.</li></ul></sami-accordion-item></sami-accordion>`),
+  extra: () => P('Orden del día y acuerdos', `<sami-accordion><sami-accordion-item heading="1. Estado de la semana" open><p>Cada área comparte avances y bloqueos.</p></sami-accordion-item><sami-accordion-item heading="2. Prioridades"><p>Se acordó adelantar la integración de pagos.</p></sami-accordion-item><sami-accordion-item heading="3. Acuerdos"><ul><li>Lucía envía el resumen hoy.</li><li>Próxima revisión el jueves.</li></ul></sami-accordion-item></sami-accordion>`),
   primary: { label: 'Unirse', icon: 'video', run: () => (location.hash = '#/comunicacion/videollamada') },
 });
 

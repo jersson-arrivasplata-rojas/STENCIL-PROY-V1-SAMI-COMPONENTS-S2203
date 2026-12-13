@@ -1,5 +1,5 @@
 import { Component, Event, EventEmitter, h, Host, Prop, State } from '@stencil/core';
-import { moneyFormat, parseJson, uniqueId } from '../../../utils/format';
+import { moneyFormat, numberFormat, parseJson, uniqueId } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
 import { safeUrl } from '../../../utils/sanitize';
 
@@ -237,7 +237,7 @@ export class ListingCard {
     const pics = this.pics();
     const meta = this.metaList();
     const tags = this.tagList();
-    const nf = new Intl.NumberFormat(getLocale());
+    const nf = numberFormat();
     const rating = this.rating != null ? Math.max(0, Math.min(5, Number(this.rating))) : null;
     const hasPrice = this.priceText || this.price != null;
     const titleId = `${this.id}-t`;

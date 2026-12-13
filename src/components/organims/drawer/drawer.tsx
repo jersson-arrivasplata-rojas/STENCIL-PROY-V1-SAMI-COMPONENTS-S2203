@@ -3,6 +3,7 @@ import { closeDialog, isDialogOpen, openDialog } from '../../../utils/dialog';
 import { uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { hostChildren } from '../../../utils/slots';
+import { lockScroll, unlockScroll } from '../../../utils/scroll-lock';
 
 /**
  * Panel lateral modal (offcanvas) para detalles, filtros o formularios largos
@@ -48,6 +49,10 @@ export class Drawer {
   private titleId = uniqueId('sami-drawer-title');
   private hasFooter = false;
 
+  disconnectedCallback() {
+    unlockScroll(this);
+  }
+
   componentWillLoad() {
     this.hasFooter = hostChildren(this.host).some(c => c.getAttribute('slot') === 'footer');
   }
@@ -64,7 +69,7 @@ export class Drawer {
       openDialog(dlg, () => {
         if (!this.persistent) this.open = false;
       });
-      document.documentElement.classList.add('sami-modal-open');
+      lockScroll(this);
       this.samiOpen.emit();
     } else if (!open && isDialogOpen(dlg)) {
       closeDialog(dlg);
@@ -84,7 +89,7 @@ export class Drawer {
   }
 
   private onNativeClose = () => {
-    document.documentElement.classList.remove('sami-modal-open');
+    unlockScroll(this);
     if (this.open) this.open = false;
     this.samiClose.emit();
   };

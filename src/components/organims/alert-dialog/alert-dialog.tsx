@@ -3,6 +3,7 @@ import { closeDialog, isDialogOpen, openDialog } from '../../../utils/dialog';
 import { uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { resolveTone, statusDef, statusIcon, ToneOrStatus } from '../../../utils/status';
+import { lockScroll, unlockScroll } from '../../../utils/scroll-lock';
 
 type AlertDialogTone = 'success' | 'info' | 'warning' | 'danger' | 'question' | 'critical';
 
@@ -93,7 +94,7 @@ export class AlertDialog {
       this.confirmed = false;
       this.typed = '';
       openDialog(dlg, () => this.backdrop());
-      document.documentElement.classList.add('sami-modal-open');
+      lockScroll(this);
       requestAnimationFrame(() => this.focusDefault());
       clearTimeout(this.timer);
       if (this.autoClose > 0) this.timer = window.setTimeout(() => this.finish(true), this.autoClose);
@@ -108,6 +109,7 @@ export class AlertDialog {
   }
 
   disconnectedCallback() {
+    unlockScroll(this);
     clearTimeout(this.timer);
   }
 
@@ -164,7 +166,7 @@ export class AlertDialog {
   }
 
   private onNativeClose = () => {
-    document.documentElement.classList.remove('sami-modal-open');
+    unlockScroll(this);
     if (this.open) this.open = false;
     const ok = this.confirmed;
     if (this.resolver) {

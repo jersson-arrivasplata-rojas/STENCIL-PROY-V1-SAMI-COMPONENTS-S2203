@@ -14,6 +14,8 @@ la paleta de comandos (⌘K / Ctrl K) y acciones a la derecha.
 - `mobile-only` la oculta en escritorio (sitios con barra lateral fija): dentro de
   `sami-app-shell` sigue su `breakpoint`; sola, se oculta desde 1024 px.
 - Dentro de `sami-app-shell` el botón lleva `aria-expanded` y `aria-controls`.
+- El buscador es un `sami-search-button`; `search-placement="end"` lo lleva a la
+  derecha, junto a las acciones.
 
 ## Usage
 
@@ -48,12 +50,13 @@ la paleta de comandos (⌘K / Ctrl K) y acciones a la derecha.
 
 ## Properties
 
-| Property        | Attribute        | Description                                                               | Type               | Default     |
-| --------------- | ---------------- | ------------------------------------------------------------------------- | ------------------ | ----------- |
-| `menuLabel`     | `menu-label`     | Texto visible del botón de navegación («Menú»). Sin él, solo el icono.    | `string`           | `undefined` |
-| `menuPlacement` | `menu-placement` | Lado del botón de navegación.                                             | `"end" \| "start"` | `'start'`   |
-| `mobileOnly`    | `mobile-only`    | Solo en móvil: se oculta cuando la barra lateral está fija.               | `boolean`          | `false`     |
-| `searchLabel`   | `search-label`   | Texto del disparador de búsqueda. Si se omite, no se muestra el buscador. | `string`           | `undefined` |
+| Property          | Attribute          | Description                                                                                 | Type               | Default     |
+| ----------------- | ------------------ | ------------------------------------------------------------------------------------------- | ------------------ | ----------- |
+| `menuLabel`       | `menu-label`       | Texto visible del botón de navegación («Menú»). Sin él, solo el icono.                      | `string`           | `undefined` |
+| `menuPlacement`   | `menu-placement`   | Lado del botón de navegación.                                                               | `"end" \| "start"` | `'start'`   |
+| `mobileOnly`      | `mobile-only`      | Solo en móvil: se oculta cuando la barra lateral está fija.                                 | `boolean`          | `false`     |
+| `searchLabel`     | `search-label`     | Texto del disparador de búsqueda. Si se omite, no se muestra el buscador.                   | `string`           | `undefined` |
+| `searchPlacement` | `search-placement` | Dónde va el buscador: tras el contenido (start) o a la derecha, junto a las acciones (end). | `"end" \| "start"` | `'start'`   |
 
 
 ## Events
@@ -77,16 +80,16 @@ la paleta de comandos (⌘K / Ctrl K) y acciones a la derecha.
 ### Depends on
 
 - [sami-button](../../atoms/button)
-- [sami-icon](../../atoms/icon)
-- [sami-kbd](../../atoms/kbd)
+- [sami-search-button](../../atoms/search-button)
 
 ### Graph
 ```mermaid
 graph TD;
   sami-topbar --> sami-button
-  sami-topbar --> sami-icon
-  sami-topbar --> sami-kbd
+  sami-topbar --> sami-search-button
   sami-button --> sami-icon
+  sami-search-button --> sami-icon
+  sami-search-button --> sami-kbd
   style sami-topbar fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

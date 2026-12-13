@@ -7,7 +7,7 @@
 */
 import { esc, j, ok, info, fail, header, panel, cols, labeled, $in } from '../kit.js';
 
-const IMG = n => `demo/img/viajes/${n}.svg`;
+const IMG = n => `img/viajes/${n}.svg`;
 /** Valor de un sami-range doble (puede llegar como array o como texto JSON). */
 const rangeOf = el => {
   const v = el.value;

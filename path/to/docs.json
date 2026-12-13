@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T13:20:39",
+  "timestamp": "2026-12-13T17:19:31",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.6",
@@ -6034,6 +6034,40 @@
           "setter": false
         },
         {
+          "name": "layout",
+          "type": "\"row\" | \"stacked\"",
+          "complexType": {
+            "original": "'row' | 'stacked'",
+            "resolved": "\"row\" | \"stacked\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "layout",
+          "reflectToAttr": true,
+          "docs": "En fila (logo y nombre al lado) o apilada (logo encima, centrada: presentación de marca, acceso, splash).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "'row'"
+            }
+          ],
+          "default": "'row'",
+          "values": [
+            {
+              "value": "row",
+              "type": "string"
+            },
+            {
+              "value": "stacked",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "name",
           "type": "string",
           "complexType": {
@@ -6077,7 +6111,7 @@
       "filePath": "src/components/molecules/breadcrumbs/breadcrumbs.tsx",
       "encapsulation": "none",
       "tag": "sami-breadcrumbs",
-      "docs": "Ruta de navegación. El último elemento es la página actual (aria-current=\"page\").\nCon más de `maxItems` elementos, los intermedios se pliegan en \"…\" (se despliegan al pulsar).",
+      "docs": "Ruta de navegación. El último elemento es la página actual (aria-current=\"page\").\r\nCon más de `maxItems` elementos, los intermedios se pliegan en \"…\" (se despliegan al pulsar).",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -6115,6 +6149,29 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible de la navegación (por defecto «Ruta de navegación»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -9777,6 +9834,371 @@
       }
     },
     {
+      "filePath": "src/components/organims/category-menu/category-menu.tsx",
+      "encapsulation": "none",
+      "tag": "sami-category-menu",
+      "docs": "Menú de categorías para tiendas y catálogos: un botón abre un panel con la lista de\r\ncategorías a la izquierda y, a la derecha, los grupos de enlaces de la categoría\r\nactiva en columnas («Por marca», «Por resolución»…). La categoría cambia al pasar el\r\nratón, con el foco o con las flechas. En pantallas estrechas ocupa la pantalla y se\r\nnavega por niveles (lista → categoría → volver).\r\n\r\nDentro de `sami-navbar` se usa con la propiedad `categories`.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "anchor",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "anchor",
+          "reflectToAttr": false,
+          "docs": "Elemento al que se alinea el panel (selector; primero se busca entre los ancestros). Por defecto, la cabecera que lo contiene.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "breakpoint",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "breakpoint",
+          "reflectToAttr": false,
+          "docs": "Ancho (px) por debajo del cual el panel ocupa la pantalla y se navega por niveles.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "1024"
+            }
+          ],
+          "default": "1024",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "columns",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "columns",
+          "reflectToAttr": false,
+          "docs": "Columnas de grupos en el panel.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "4"
+            }
+          ],
+          "default": "4",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "items",
+          "type": "CategoryMenuItem[] | string",
+          "complexType": {
+            "original": "string | CategoryMenuItem[]",
+            "resolved": "CategoryMenuItem[] | string",
+            "references": {
+              "CategoryMenuItem": {
+                "location": "local",
+                "path": "E:/Ketty/Jersson Arrivasplata/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/src/components/organims/category-menu/category-menu.tsx",
+                "id": "src/components/organims/category-menu/category-menu.tsx::CategoryMenuItem"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "items",
+          "reflectToAttr": false,
+          "docs": "Categorías (array o JSON).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "CategoryMenuItem[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Texto del botón (por defecto «Categorías»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "open",
+          "reflectToAttr": true,
+          "docs": "Panel abierto.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "value",
+          "reflectToAttr": true,
+          "docs": "Categoría activa (su `id`). Por defecto, la primera.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "variant",
+          "type": "\"ghost\" | \"primary\" | \"secondary\"",
+          "complexType": {
+            "original": "'primary' | 'secondary' | 'ghost'",
+            "resolved": "\"ghost\" | \"primary\" | \"secondary\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "variant",
+          "reflectToAttr": true,
+          "docs": "Estilo del botón.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "'primary'"
+            }
+          ],
+          "default": "'primary'",
+          "values": [
+            {
+              "value": "ghost",
+              "type": "string"
+            },
+            {
+              "value": "primary",
+              "type": "string"
+            },
+            {
+              "value": "secondary",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "hide",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "hide() => Promise<void>",
+          "parameters": [],
+          "docs": "Cierra el panel (el foco vuelve al botón si estaba dentro).",
+          "docsTags": []
+        },
+        {
+          "name": "show",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "show() => Promise<void>",
+          "parameters": [],
+          "docs": "Abre el panel.",
+          "docsTags": []
+        },
+        {
+          "name": "toggle",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "toggle() => Promise<void>",
+          "parameters": [],
+          "docs": "Abre o cierra el panel.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiSelect",
+          "detail": "CategoryMenuSelect",
+          "bubbles": true,
+          "complexType": {
+            "original": "CategoryMenuSelect",
+            "resolved": "CategoryMenuSelect",
+            "references": {
+              "CategoryMenuSelect": {
+                "location": "local",
+                "path": "E:/Ketty/Jersson Arrivasplata/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/src/components/organims/category-menu/category-menu.tsx",
+                "id": "src/components/organims/category-menu/category-menu.tsx::CategoryMenuSelect"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al elegir un enlace o una categoría sin grupos. Con `preventDefault()` no se navega.",
+          "docsTags": []
+        },
+        {
+          "event": "samiToggle",
+          "detail": "boolean",
+          "bubbles": true,
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al abrir o cerrar; el detalle es el nuevo estado.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [
+        "sami-navbar"
+      ],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-category-menu": [
+          "sami-icon"
+        ],
+        "sami-navbar": [
+          "sami-category-menu"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/molecules/category-nav/category-nav.tsx",
       "encapsulation": "none",
       "tag": "sami-category-nav",
@@ -10744,7 +11166,7 @@
       "filePath": "src/components/organims/chat/chat.tsx",
       "encapsulation": "none",
       "tag": "sami-chat",
-      "docs": "Conversación: burbujas agrupadas por autor y por día, desplazamiento al\núltimo mensaje y redactor (Enter envía, Mayús+Enter salta de línea).\nEl hilo es un role=\"log\": los lectores de pantalla anuncian lo nuevo.\n\nsamiSend se puede cancelar (preventDefault) si la app añade el mensaje por su cuenta.",
+      "docs": "Conversación: burbujas agrupadas por autor y por día, desplazamiento al\r\núltimo mensaje y redactor (Enter envía, Mayús+Enter salta de línea).\r\nEl hilo es un role=\"log\": los lectores de pantalla anuncian lo nuevo.\r\n\r\nsamiSend se puede cancelar (preventDefault) si la app añade el mensaje por su cuenta.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -10835,6 +11257,29 @@
           "attr": "height",
           "reflectToAttr": false,
           "docs": "Altura del hilo (CSS); por defecto ocupa el alto disponible.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible del hilo de mensajes (por defecto «Mensajes»).",
           "docsTags": [],
           "values": [
             {
@@ -26233,6 +26678,7 @@
         "sami-calendar",
         "sami-carousel",
         "sami-cart",
+        "sami-category-menu",
         "sami-category-nav",
         "sami-chat",
         "sami-checkbox",
@@ -26308,6 +26754,7 @@
         "sami-review-score",
         "sami-rich-text",
         "sami-scrollspy",
+        "sami-search-button",
         "sami-search-field",
         "sami-seat-map",
         "sami-segmented",
@@ -26334,7 +26781,6 @@
         "sami-toaster",
         "sami-toggle-button",
         "sami-toolbar",
-        "sami-topbar",
         "sami-transfer",
         "sami-tree",
         "sami-video-card",
@@ -26397,6 +26843,9 @@
           "sami-icon"
         ],
         "sami-cart": [
+          "sami-icon"
+        ],
+        "sami-category-menu": [
           "sami-icon"
         ],
         "sami-category-nav": [
@@ -26624,6 +27073,9 @@
         "sami-scrollspy": [
           "sami-icon"
         ],
+        "sami-search-button": [
+          "sami-icon"
+        ],
         "sami-search-field": [
           "sami-icon"
         ],
@@ -26700,9 +27152,6 @@
           "sami-icon"
         ],
         "sami-toolbar": [
-          "sami-icon"
-        ],
-        "sami-topbar": [
           "sami-icon"
         ],
         "sami-transfer": [
@@ -30271,14 +30720,14 @@
       "states": [],
       "dependents": [
         "sami-command-palette",
-        "sami-topbar"
+        "sami-search-button"
       ],
       "dependencies": [],
       "dependencyGraph": {
         "sami-command-palette": [
           "sami-kbd"
         ],
-        "sami-topbar": [
+        "sami-search-button": [
           "sami-kbd"
         ]
       }
@@ -37167,7 +37616,7 @@
       "filePath": "src/components/organims/navbar/navbar.tsx",
       "encapsulation": "none",
       "tag": "sami-navbar",
-      "docs": "Barra de navegación para sitios y portales (para la app con rail lateral\nusa sami-app-shell + sami-topbar). Marca, enlaces con submenús y acciones;\npor debajo de `expand` los enlaces pasan a un panel lateral con su botón.",
+      "docs": "Barra de navegación para sitios y portales (para la app con rail lateral\r\nusa sami-app-shell + sami-topbar). Marca, enlaces con submenús y acciones;\r\npor debajo de `expand` los enlaces pasan a un panel lateral con su botón.\r\n\r\nPara tiendas: `categories` añade el botón «Categorías» con su panel (sami-category-menu),\r\nel slot `search` deja un buscador junto a la marca y `layout=\"stacked\"` pasa los enlaces\r\na una segunda fila. En pantallas estrechas el buscador baja a su propia fila y los botones\r\nde `actions` con icono muestran solo el icono.",
       "docsTags": [
         {
           "name": "slot",
@@ -37176,6 +37625,10 @@
         {
           "name": "slot",
           "text": "brand - Marca propia (sustituye a `brand`/`logo`)."
+        },
+        {
+          "name": "slot",
+          "text": "search - Buscador entre la marca y las acciones (ocupa el espacio libre)."
         }
       ],
       "usage": {},
@@ -37234,6 +37687,62 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "categories",
+          "type": "CategoryMenuItem[] | string",
+          "complexType": {
+            "original": "string | CategoryMenuItem[]",
+            "resolved": "CategoryMenuItem[] | string",
+            "references": {
+              "CategoryMenuItem": {
+                "location": "import",
+                "path": "../category-menu/category-menu",
+                "id": "src/components/organims/category-menu/category-menu.tsx::CategoryMenuItem",
+                "referenceLocation": "CategoryMenuItem"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "categories",
+          "reflectToAttr": false,
+          "docs": "Categorías de la tienda: añade el botón «Categorías» antes de la marca (ver sami-category-menu).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "CategoryMenuItem[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "categoriesLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "categories-label",
+          "reflectToAttr": false,
+          "docs": "Texto del botón de categorías.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -37337,6 +37846,40 @@
             }
           ],
           "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "layout",
+          "type": "\"inline\" | \"stacked\"",
+          "complexType": {
+            "original": "'inline' | 'stacked'",
+            "resolved": "\"inline\" | \"stacked\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "layout",
+          "reflectToAttr": true,
+          "docs": "`inline`: marca, enlaces y acciones en una fila. `stacked`: los enlaces van en una segunda fila.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "'inline'"
+            }
+          ],
+          "default": "'inline'",
+          "values": [
+            {
+              "value": "inline",
+              "type": "string"
+            },
+            {
+              "value": "stacked",
+              "type": "string"
+            }
+          ],
+          "optional": false,
           "required": false,
           "getter": false,
           "setter": false
@@ -37469,6 +38012,10 @@
         {
           "name": "brand",
           "docs": "Marca propia (sustituye a `brand`/`logo`)."
+        },
+        {
+          "name": "search",
+          "docs": "Buscador entre la marca y las acciones (ocupa el espacio libre)."
         }
       ],
       "parts": [],
@@ -37478,6 +38025,7 @@
         "sami-popover",
         "sami-icon",
         "sami-menu-item",
+        "sami-category-menu",
         "sami-drawer"
       ],
       "dependencyGraph": {
@@ -37485,9 +38033,13 @@
           "sami-popover",
           "sami-icon",
           "sami-menu-item",
+          "sami-category-menu",
           "sami-drawer"
         ],
         "sami-menu-item": [
+          "sami-icon"
+        ],
+        "sami-category-menu": [
           "sami-icon"
         ],
         "sami-drawer": [
@@ -39256,6 +39808,276 @@
           "docs": "Botones de la página (la acción principal al final)."
         }
       ],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/molecules/page-loader/page-loader.tsx",
+      "encapsulation": "none",
+      "tag": "sami-page-loader",
+      "docs": "Carga de la página: se ve desde el primer pintado y se apaga sola cuando la página terminó\nde cargar (evento `load`). Ponlo como primer hijo de `<body>`.\n- Antes de que llegue JavaScript ya se ve: su aspecto está en sami.css (no espera al componente).\n  Si JavaScript fallara, sami.css lo quita a los 12 s para no bloquear la página.\n- `variant=\"overlay\"` (por defecto): cubre la página con el indicador y un mensaje, y evita ver\n  los componentes a medio pintar. `variant=\"bar\"`: una barra fina arriba que no tapa nada.\n- `wait-for=\"sami-app-shell, sami-chart\"`: además espera a que esos componentes estén listos.\n- En apps de una página: `show()` al cambiar de ruta y `hide()` al terminar.\n- Mientras carga, `<html>` lleva `aria-busy=\"true\"` y el mensaje se anuncia (role=\"status\").",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "logo",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "logo",
+          "reflectToAttr": false,
+          "docs": "Logo sobre el indicador (solo `overlay`).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "message",
+          "reflectToAttr": false,
+          "docs": "Mensaje (visible en `overlay`; en `bar`, solo para lectores de pantalla). Por defecto «Cargando…».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "minDuration",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "min-duration",
+          "reflectToAttr": false,
+          "docs": "Tiempo mínimo visible en ms, para que no parpadee en cargas muy rápidas.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "0"
+            }
+          ],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "open",
+          "reflectToAttr": true,
+          "docs": "Visible. Empieza visible y pasa a false al cargar la página.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "timeout",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "timeout",
+          "reflectToAttr": false,
+          "docs": "Tiempo máximo en ms: pasado este tiempo se quita aunque algo siga cargando.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "10000"
+            }
+          ],
+          "default": "10000",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "variant",
+          "type": "\"bar\" | \"overlay\"",
+          "complexType": {
+            "original": "'overlay' | 'bar'",
+            "resolved": "\"bar\" | \"overlay\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "variant",
+          "reflectToAttr": true,
+          "docs": "Forma: pantalla completa con indicador o barra fina arriba.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "'overlay'"
+            }
+          ],
+          "default": "'overlay'",
+          "values": [
+            {
+              "value": "bar",
+              "type": "string"
+            },
+            {
+              "value": "overlay",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "waitFor",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "wait-for",
+          "reflectToAttr": false,
+          "docs": "Selectores de componentes que también hay que esperar (separados por comas).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "hide",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "hide() => Promise<void>",
+          "parameters": [],
+          "docs": "Lo quita (respeta `min-duration`).",
+          "docsTags": []
+        },
+        {
+          "name": "show",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "show() => Promise<void>",
+          "parameters": [],
+          "docs": "Lo vuelve a mostrar (p. ej. al cambiar de ruta en una app de una página).",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiLoaded",
+          "detail": "void",
+          "bubbles": true,
+          "complexType": {
+            "original": "void",
+            "resolved": "void",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al quitarse.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
       "parts": [],
       "states": [],
       "dependents": [],
@@ -45275,7 +46097,7 @@
       "filePath": "src/components/atoms/quantity-stepper/quantity-stepper.tsx",
       "encapsulation": "none",
       "tag": "sami-quantity-stepper",
-      "docs": "Cantidad con − y + para carritos, menús y entradas. Con `collapsible`\n(por defecto) y cantidad 0 se ve como un botón «Agregar»; al pulsarlo pasa a\n− 1 +, y en 1 el − se convierte en papelera. El foco sigue al control que\naparece, para no perderse con teclado.",
+      "docs": "Cantidad con − y + para carritos, menús y entradas. Con `collapsible`\r\n(por defecto) y cantidad 0 se ve como un botón «Agregar»; al pulsarlo pasa a\r\n− 1 +, y en 1 el − se convierte en papelera. El foco sigue al control que\r\naparece, para no perderse con teclado.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -45356,6 +46178,29 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible del grupo (por defecto «Cantidad de …» con `name`, o «Cantidad»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -50382,6 +51227,135 @@
       }
     },
     {
+      "filePath": "src/components/atoms/search-button/search-button.tsx",
+      "encapsulation": "none",
+      "tag": "sami-search-button",
+      "docs": "Botón que abre una búsqueda (paleta de comandos, buscador del sitio): lupa, texto y atajo.\r\nParece un campo, pero es un botón: no se escribe en él, abre la búsqueda.\r\n- `shortcut` muestra el atajo con `sami-kbd` y lo anuncia con `aria-keyshortcuts`\r\n  (el atajo en sí lo escucha quien abre la búsqueda, p. ej. `sami-command-palette`).\r\n- `compact` deja solo la lupa (el texto queda como nombre accesible).\r\n- Ancho con `--sami-search-button-width` (por defecto hasta 380 px).\r\nLo usa `sami-topbar` con `search-label`.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "compact",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "compact",
+          "reflectToAttr": true,
+          "docs": "Solo la lupa, sin texto ni atajo.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Texto visible y nombre accesible. Por defecto, «Buscar».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "shortcut",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "shortcut",
+          "reflectToAttr": false,
+          "docs": "Atajo de teclado que se muestra (\"mod+k\"). Vacío para no mostrarlo.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "'mod+k'"
+            }
+          ],
+          "default": "'mod+k'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "samiSearchOpen",
+          "detail": "void",
+          "bubbles": true,
+          "complexType": {
+            "original": "void",
+            "resolved": "void",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al pulsarlo: pide abrir la búsqueda.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [
+        "sami-topbar"
+      ],
+      "dependencies": [
+        "sami-icon",
+        "sami-kbd"
+      ],
+      "dependencyGraph": {
+        "sami-search-button": [
+          "sami-icon",
+          "sami-kbd"
+        ],
+        "sami-topbar": [
+          "sami-search-button"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/organims/search-bar/search-field.tsx",
       "encapsulation": "none",
       "tag": "sami-search-field",
@@ -54859,7 +55833,7 @@
       "filePath": "src/components/molecules/stepper/stepper.tsx",
       "encapsulation": "none",
       "tag": "sami-stepper",
-      "docs": "Progreso en formularios por pasos (alta, configuración, checkout…).\nCada paso se anuncia con su estado (completado, actual, pendiente) y el\nactual lleva aria-current=\"step\". Con `clickable`, los pasos completados\npermiten volver atrás.",
+      "docs": "Progreso en formularios por pasos (alta, configuración, checkout…).\r\nCada paso se anuncia con su estado (completado, actual, pendiente) y el\r\nactual lleva aria-current=\"step\". Con `clickable`, los pasos completados\r\npermiten volver atrás.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -54917,6 +55891,29 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible de la lista de pasos («Hitos del proyecto»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -58990,7 +59987,7 @@
       "filePath": "src/components/atoms/theme-toggle/theme-toggle.tsx",
       "encapsulation": "none",
       "tag": "sami-theme-toggle",
-      "docs": "Alterna entre tema claro y oscuro escribiendo <html data-theme>.\nLa elección se guarda en localStorage; sin elección se sigue al sistema.",
+      "docs": "Alterna entre tema claro y oscuro escribiendo <html data-theme>.\nLa elección se guarda en localStorage; sin elección se sigue al sistema.\nSi otra parte cambia `data-theme` (syncDocument, otra microapp), el botón lo sigue.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -61489,6 +62486,273 @@
       }
     },
     {
+      "filePath": "src/components/molecules/token-scale/token-scale.tsx",
+      "encapsulation": "none",
+      "tag": "sami-token-scale",
+      "docs": "Una escala del sistema de diseño dibujada con sus propios tokens: tamaños de letra (con un\ntexto de muestra), espacios (barras), radios o sombras (casillas). Lee los valores de la\npágina, así que enseña también tu tema y se actualiza si cambia.\n- `kind`: text, space, radius o shadow. Sin `tokens`, la escala de SAMI.\n- `tokens`: tus propios tokens (array, JSON o separados por comas), p. ej. `--mi-espacio-1, …`.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "kind",
+          "type": "\"radius\" | \"shadow\" | \"space\" | \"text\"",
+          "complexType": {
+            "original": "'text' | 'space' | 'radius' | 'shadow'",
+            "resolved": "\"radius\" | \"shadow\" | \"space\" | \"text\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "kind",
+          "reflectToAttr": true,
+          "docs": "Qué escala dibuja.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "'space'"
+            }
+          ],
+          "default": "'space'",
+          "values": [
+            {
+              "value": "radius",
+              "type": "string"
+            },
+            {
+              "value": "shadow",
+              "type": "string"
+            },
+            {
+              "value": "space",
+              "type": "string"
+            },
+            {
+              "value": "text",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible de la lista.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "sample",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "sample",
+          "reflectToAttr": false,
+          "docs": "Texto de muestra de la escala de letra.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "'Aa'"
+            }
+          ],
+          "default": "'Aa'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "tokens",
+          "type": "string | string[]",
+          "complexType": {
+            "original": "string | string[]",
+            "resolved": "string | string[]",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "tokens",
+          "reflectToAttr": false,
+          "docs": "Tokens propios; si se omite, los de SAMI para ese `kind`.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/molecules/token-swatches/token-swatches.tsx",
+      "encapsulation": "none",
+      "tag": "sami-token-swatches",
+      "docs": "Muestras de color de un grupo de tokens: el color y su valor en el tema claro y en el oscuro.\nLee los valores reales de la página, así que enseña también tu marca (applyBrand(), un tema\npropio o tokens redefinidos) y se actualiza sola si cambian.\n- `tokens`: nombres de variables CSS, como array, JSON o separados por comas.\n- `themes=\"false\"`: solo el valor del tema actual.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "heading",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título del grupo («Superficies»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "themes",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "themes",
+          "reflectToAttr": false,
+          "docs": "Muestra el valor del tema claro y el del oscuro (si no, solo el actual).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "tokens",
+          "type": "string | string[]",
+          "complexType": {
+            "original": "string | string[]",
+            "resolved": "string | string[]",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "tokens",
+          "reflectToAttr": false,
+          "docs": "Tokens a mostrar: `[\"--sami-bg\",\"--sami-surface\"]` o `--sami-bg, --sami-surface`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "refresh",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "refresh() => Promise<void>",
+          "parameters": [],
+          "docs": "Vuelve a leer los valores (p. ej. tras cambiar tokens desde JavaScript).",
+          "docsTags": []
+        }
+      ],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/mobile/toolbar/toolbar.tsx",
       "encapsulation": "none",
       "tag": "sami-toolbar",
@@ -61881,7 +63145,7 @@
       "filePath": "src/components/organims/topbar/topbar.tsx",
       "encapsulation": "none",
       "tag": "sami-topbar",
-      "docs": "Barra superior del dashboard: botón de navegación (móvil), buscador que abre\r\nla paleta de comandos (⌘K / Ctrl K) y acciones a la derecha.\r\n- `menu-label` muestra el texto junto al icono del botón («Menú»);\r\n  `menu-placement=\"end\"` lo lleva a la derecha.\r\n- `mobile-only` la oculta en escritorio (sitios con barra lateral fija): dentro de\r\n  `sami-app-shell` sigue su `breakpoint`; sola, se oculta desde 1024 px.\r\n- Dentro de `sami-app-shell` el botón lleva `aria-expanded` y `aria-controls`.",
+      "docs": "Barra superior del dashboard: botón de navegación (móvil), buscador que abre\r\nla paleta de comandos (⌘K / Ctrl K) y acciones a la derecha.\r\n- `menu-label` muestra el texto junto al icono del botón («Menú»);\r\n  `menu-placement=\"end\"` lo lleva a la derecha.\r\n- `mobile-only` la oculta en escritorio (sitios con barra lateral fija): dentro de\r\n  `sami-app-shell` sigue su `breakpoint`; sola, se oculta desde 1024 px.\r\n- Dentro de `sami-app-shell` el botón lleva `aria-expanded` y `aria-controls`.\r\n- El buscador es un `sami-search-button`; `search-placement=\"end\"` lo lleva a la\r\n  derecha, junto a las acciones.",
       "docsTags": [
         {
           "name": "slot",
@@ -62004,6 +63268,40 @@
           "required": false,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "searchPlacement",
+          "type": "\"end\" | \"start\"",
+          "complexType": {
+            "original": "'start' | 'end'",
+            "resolved": "\"end\" | \"start\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "search-placement",
+          "reflectToAttr": true,
+          "docs": "Dónde va el buscador: tras el contenido (start) o a la derecha, junto a las acciones (end).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "'start'"
+            }
+          ],
+          "default": "'start'",
+          "values": [
+            {
+              "value": "end",
+              "type": "string"
+            },
+            {
+              "value": "start",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "methods": [],
@@ -62054,17 +63352,19 @@
       "dependents": [],
       "dependencies": [
         "sami-button",
-        "sami-icon",
-        "sami-kbd"
+        "sami-search-button"
       ],
       "dependencyGraph": {
         "sami-topbar": [
           "sami-button",
-          "sami-icon",
-          "sami-kbd"
+          "sami-search-button"
         ],
         "sami-button": [
           "sami-icon"
+        ],
+        "sami-search-button": [
+          "sami-icon",
+          "sami-kbd"
         ]
       }
     },
@@ -66768,7 +68068,7 @@
       "path": "src/components/organims/bottom-nav/bottom-nav.tsx"
     },
     "src/components/molecules/breadcrumbs/breadcrumbs.tsx::BreadcrumbItem": {
-      "declaration": "export interface BreadcrumbItem {\n  label: string;\n  href?: string;\n  icon?: string;\n}",
+      "declaration": "export interface BreadcrumbItem {\r\n  label: string;\r\n  href?: string;\r\n  icon?: string;\r\n}",
       "docstring": "",
       "path": "src/components/molecules/breadcrumbs/breadcrumbs.tsx"
     },
@@ -66817,6 +68117,16 @@
       "docstring": "",
       "path": "src/components/organims/cart/cart.tsx"
     },
+    "src/components/organims/category-menu/category-menu.tsx::CategoryMenuItem": {
+      "declaration": "export interface CategoryMenuItem {\r\n  /** Identificador (por defecto, la etiqueta). */\r\n  id?: string;\r\n  label: string;\r\n  icon?: string;\r\n  /** Página de la categoría: «Ver todo» en el panel, o el destino si no tiene grupos. */\r\n  href?: string;\r\n  /** Frase bajo el título del panel. */\r\n  description?: string;\r\n  groups?: CategoryMenuGroup[];\r\n}",
+      "docstring": "",
+      "path": "src/components/organims/category-menu/category-menu.tsx"
+    },
+    "src/components/organims/category-menu/category-menu.tsx::CategoryMenuSelect": {
+      "declaration": "export interface CategoryMenuSelect {\r\n  category: string;\r\n  label: string;\r\n  href?: string;\r\n}",
+      "docstring": "",
+      "path": "src/components/organims/category-menu/category-menu.tsx"
+    },
     "src/components/molecules/category-nav/category-nav.tsx::CategoryItem": {
       "declaration": "export interface CategoryItem {\r\n  value: string;\r\n  label: string;\r\n  icon?: string;\r\n  /** Imagen o ilustración en lugar del icono. */\r\n  image?: string;\r\n  /** Con `href`, el ítem es un enlace. */\r\n  href?: string;\r\n  /** Número de resultados (se muestra pequeño). */\r\n  count?: number;\r\n  description?: string;\r\n  /** Color del mosaico (fondo suave e icono del tono), para distinguir categorías. */\r\n  tone?: 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';\r\n}",
       "docstring": "",
@@ -66838,7 +68148,7 @@
       "path": "src/utils/format.ts"
     },
     "src/components/organims/chat/chat.tsx::ChatMessage": {
-      "declaration": "export interface ChatMessage {\n  id: string;\n  /** Nombre de quien escribe. */\n  author: string;\n  text: string;\n  /** Fecha y hora ISO. */\n  time: string;\n  /** Mensaje propio (a la derecha). */\n  mine?: boolean;\n  avatar?: string;\n  /** Estado de un mensaje propio. */\n  status?: 'sending' | 'sent' | 'read';\n}",
+      "declaration": "export interface ChatMessage {\r\n  id: string;\r\n  /** Nombre de quien escribe. */\r\n  author: string;\r\n  text: string;\r\n  /** Fecha y hora ISO. */\r\n  time: string;\r\n  /** Mensaje propio (a la derecha). */\r\n  mine?: boolean;\r\n  avatar?: string;\r\n  /** Estado de un mensaje propio. */\r\n  status?: 'sending' | 'sent' | 'read';\r\n}",
       "docstring": "",
       "path": "src/components/organims/chat/chat.tsx"
     },
@@ -67138,7 +68448,7 @@
       "path": "src/components/mobile/nav-stack/nav-stack.tsx"
     },
     "src/components/organims/navbar/navbar.tsx::NavbarLink": {
-      "declaration": "export interface NavbarLink {\n  label: string;\n  href?: string;\n  /** Página actual. */\n  current?: boolean;\n  /** Submenú. Con `group` o `mega` se muestra como megamenú en columnas. */\n  children?: NavbarSublink[];\n  /** Fuerza el megamenú (panel ancho en columnas) aunque no haya grupos. */\n  mega?: boolean;\n}",
+      "declaration": "export interface NavbarLink {\r\n  label: string;\r\n  href?: string;\r\n  /** Página actual. */\r\n  current?: boolean;\r\n  /** Submenú. Con `group` o `mega` se muestra como megamenú en columnas. */\r\n  children?: NavbarSublink[];\r\n  /** Fuerza el megamenú (panel ancho en columnas) aunque no haya grupos. */\r\n  mega?: boolean;\r\n}",
       "docstring": "",
       "path": "src/components/organims/navbar/navbar.tsx"
     },
@@ -67298,7 +68608,7 @@
       "path": "src/components/molecules/sortable/sortable.tsx"
     },
     "src/components/molecules/stepper/stepper.tsx::StepItem": {
-      "declaration": "export interface StepItem {\n  label: string;\n  description?: string;\n}",
+      "declaration": "export interface StepItem {\r\n  label: string;\r\n  description?: string;\r\n}",
       "docstring": "",
       "path": "src/components/molecules/stepper/stepper.tsx"
     },

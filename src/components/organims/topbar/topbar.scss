@@ -63,34 +63,17 @@ sami-topbar {
 }
 
 .sami-topbar__search {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  width: 380px;
-  max-width: 100%;
-  width: min(380px, 100%);
-  height: var(--sami-control-md);
-  padding: 0 8px 0 12px;
-  border: var(--sami-border-width) solid var(--sami-line-strong);
-  border-radius: var(--sami-radius-md);
-  background: var(--sami-surface);
-  color: var(--sami-muted);
-  font: inherit;
-  cursor: pointer;
-  transition: border-color var(--sami-duration-1) ease-out, box-shadow var(--sami-duration-1) ease-out;
-  @include sami-focus-ring(2px);
-  &:hover {
-    border-color: var(--sami-muted); /* respaldo sin color-mix() */
-    border-color: color-mix(in oklab, var(--sami-line-strong) 60%, var(--sami-ink));
-  }
+  --sami-search-button-width: min(380px, 100%);
+  flex: 0 1 auto;
 }
 
-.sami-topbar__search-label {
-  flex: 1;
-  text-align: left;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+/* search-placement="end": el buscador pasa a la derecha y empuja él las acciones */
+.sami-topbar--search-end .sami-topbar__search {
+  margin-left: auto;
+}
+
+.sami-topbar--search-end .sami-topbar__search ~ .sami-topbar__actions {
+  margin-left: 0;
 }
 
 .sami-topbar__actions {
@@ -112,13 +95,17 @@ sami-topbar {
     gap: var(--sami-space-2);
   }
   .sami-topbar__search {
-    width: var(--sami-control-md);
-    padding: 0;
-    justify-content: center;
-  }
-  .sami-topbar__search-label,
-  .sami-topbar__kbd {
-    display: none;
+    --sami-search-button-width: auto;
+    flex-shrink: 0;
+    .sami-search-button {
+      width: var(--sami-control-md);
+      padding: 0;
+      justify-content: center;
+    }
+    .sami-search-button__label,
+    .sami-search-button__kbd {
+      display: none;
+    }
   }
 }
 

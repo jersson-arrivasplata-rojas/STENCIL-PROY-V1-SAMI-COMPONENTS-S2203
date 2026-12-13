@@ -6,8 +6,8 @@
 */
 import { esc, j, ok, info, fail, header, panel, cols, $in } from '../kit.js';
 
-const FOOD = n => `demo/img/comida/${n}.svg`;
-const HOME = n => `demo/img/inmuebles/${n}.svg`;
+const FOOD = n => `img/comida/${n}.svg`;
+const HOME = n => `img/inmuebles/${n}.svg`;
 const pen = (v, d = 2) => new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN', minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
 const NOTE = `<p class="sami-text-muted sami-fs-sm sami-mt-5">Marcas, precios y datos ficticios, solo para demostrar los componentes.</p>`;
 const inH = h => new Date(Date.now() + h * 3600 * 1000).toISOString();
@@ -427,7 +427,7 @@ function inmueble() {
         <form id="id-form" class="sami-vstack sami-gap-3">
           <sami-text-field label="Nombre" name="name" required value="Ana Pérez"></sami-text-field>
           <sami-date-picker label="Fecha" name="date" required></sami-date-picker>
-          <sami-segmented label="Horario" name="slot" value="am" options="${j([{ value: 'am', label: 'Mañana' }, { value: 'pm', label: 'Tarde' }])}"></sami-segmented>
+          <sami-segmented label="Horario" value="am" options="${j([{ value: 'am', label: 'Mañana' }, { value: 'pm', label: 'Tarde' }])}"></sami-segmented>
           <sami-button type="submit" variant="primary" block label="Enviar solicitud"></sami-button>
         </form>
       </sami-modal>` +

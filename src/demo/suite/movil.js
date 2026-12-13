@@ -5,7 +5,7 @@
 */
 import { esc, header, $in } from '../kit.js';
 
-const APP = 'demo/movil.html';
+const APP = 'movil.html';
 
 const STEPS = [
   ['1', 'Instala Capacitor', 'npm i @capacitor/core @capacitor/app @capacitor/haptics @capacitor/keyboard\nnpm i -D @capacitor/cli\nnpx cap init "Norte Mensajes" com.nortelabs.mensajes --web-dir www'],
@@ -67,7 +67,7 @@ function movil() {
         <section class="sami-panel sami-vstack sami-gap-3" aria-labelledby="mv-pieces-title"><h2 class="sami-panel__title" id="mv-pieces-title">Piezas móviles</h2>
           <ul class="sami-vstack sami-gap-3 sami-m-0 sami-p-0" style="list-style: none">${pieces}</ul>
           <p class="sami-m-0 sami-text-muted sami-text-sm">Los demás componentes también funcionan en la app: son responsivos y se usan igual.</p>
-          <p class="sami-mt-2 sami-mb-0"><a href="demo/components-movil.html">Ver todos en la galería</a> · <a href="demo/components-movil.html#sami-gallery-support">Qué componentes tienen ejemplo en teléfono</a> · <a href="docs/mobile.md">Guía móvil</a></p>
+          <p class="sami-mt-2 sami-mb-0"><a href="components-movil.html">Ver todos en la galería</a> · <a href="components-movil.html#sami-gallery-support">Qué componentes tienen ejemplo en teléfono</a> · <a href="docs/mobile.md">Guía móvil</a></p>
         </section>
       </div>
     </div>

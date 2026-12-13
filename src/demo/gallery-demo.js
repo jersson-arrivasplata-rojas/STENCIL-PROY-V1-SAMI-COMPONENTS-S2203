@@ -999,7 +999,8 @@
       $('sami-gallery-wizard-out').textContent = 'Datos enviados: ' + JSON.stringify(e.detail.data);
     });
 
-    $('sami-gallery-cmd-open').addEventListener('click', function () { $('sami-gallery-cmd').show(); });
+    // Los dos sami-search-button de la tarjeta (con texto y compacto) abren la paleta
+    $('sami-gallery-cmd-open').closest('.sami-gallery-row').addEventListener('samiSearchOpen', function () { $('sami-gallery-cmd').show(); });
     $('sami-gallery-cmd').addEventListener('samiSelect', function (e) { $('sami-gallery-cmd-out').textContent = 'Elegiste: ' + e.detail.label; });
     $('sami-gallery-rcard').addEventListener('samiAction', function (e) { $('sami-gallery-rcard-out').textContent = 'Acción: ' + e.detail.action + ' · ' + e.detail.heading; });
 
@@ -1066,7 +1067,7 @@
           li.querySelector('strong').textContent = who;
           li.querySelector('span span').textContent = 'Nuevo mensaje · ahora';
           var list = real.getElementById('sami-gallery-refresher-list');
-          list.insertBefore(li, list.firstChild);
+          if (list) list.insertBefore(li, list.firstChild);
           e.detail.complete();
         }, 900);
       });
@@ -1077,6 +1078,8 @@
       var moves = 0;
       function addMoves() {
         var list = real.getElementById('sami-gallery-infinite-list');
+        // En las páginas de un componente solo se copian algunas tarjetas
+        if (!list) return;
         for (var k = 0; k < 8; k++) {
           moves++;
           var li = real.createElement('li');
@@ -1184,6 +1187,15 @@
         real.getElementById('sami-gallery-install-out').textContent = 'Banner cerrado (se pospone 14 días).';
       });
     })();
+
+    // Carga de la página: se muestra 2 s y se quita (en una app, al terminar la ruta)
+    [['sami-gallery-pl-open', 'sami-gallery-pl'], ['sami-gallery-pl-bar-open', 'sami-gallery-pl-bar']].forEach(function (pair) {
+      $(pair[0]).addEventListener('click', function () {
+        var l = $(pair[1]);
+        l.show();
+        setTimeout(function () { l.hide(); }, 2000);
+      });
+    });
 
     // Viajes y turismo: «Agregar a mi viaje» abre el modal; sus dos botones lo cierran
     $('sami-gallery-tur-add-open').addEventListener('click', function () { $('sami-gallery-tur-add').show(); });

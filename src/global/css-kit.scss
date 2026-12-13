@@ -1,0 +1,18 @@
+/*
+  css-kit.scss — Kit «solo CSS»: las clases de botón, insignia, aviso y casilla
+  que pintan sami-button, sami-badge, sami-alert y sami-checkbox, para páginas
+  sin JavaScript
+  (demo/components-css.html#sami-docs-css-kit).
+
+  Van en la capa `sami-kit`: los estilos sin capa (los de los componentes y los
+  tuyos) siempre les ganan, así que cargar un componente no cambia nada.
+  Navegadores sin @layer (anteriores a 2022) ignoran el bloque.
+*/
+@use "sass:meta";
+
+@layer sami-kit {
+  @include meta.load-css("./kit/button");
+  @include meta.load-css("./kit/badge");
+  @include meta.load-css("./kit/alert");
+  @include meta.load-css("./kit/check");
+}

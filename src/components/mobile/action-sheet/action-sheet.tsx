@@ -3,6 +3,7 @@ import { closeDialog, isDialogOpen, openDialog } from '../../../utils/dialog';
 import { parseJson, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { haptic, onBackButton } from '../../../utils/platform';
+import { lockScroll, unlockScroll } from '../../../utils/scroll-lock';
 
 export interface ActionSheetButton {
   /** Texto del botón. */
@@ -71,6 +72,7 @@ export class ActionSheet {
   }
 
   disconnectedCallback() {
+    unlockScroll(this);
     if (this.offBack) this.offBack();
   }
 
@@ -81,7 +83,7 @@ export class ActionSheet {
     if (open && !isDialogOpen(dlg)) {
       this.result = { role: 'cancel' };
       openDialog(dlg, () => (this.open = false));
-      document.documentElement.classList.add('sami-modal-open');
+      lockScroll(this);
       this.offBack = onBackButton(() => {
         this.open = false;
       }, 100);
@@ -108,7 +110,7 @@ export class ActionSheet {
   }
 
   private onNativeClose = () => {
-    document.documentElement.classList.remove('sami-modal-open');
+    unlockScroll(this);
     if (this.offBack) this.offBack();
     this.offBack = undefined;
     if (this.open) this.open = false;

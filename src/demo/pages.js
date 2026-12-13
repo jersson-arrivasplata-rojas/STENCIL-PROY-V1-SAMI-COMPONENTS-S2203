@@ -1,5 +1,5 @@
 /*
-  Páginas de la demo (todas menos Informes, que vive en index.html).
+  Páginas de la demo (todas menos Informes, que vive en demo/ejemplos.html).
   Cada página es HTML con componentes SAMI + un init() que conecta su comportamiento.
   Las listas se pasan como JSON en atributos. Datos ficticios y deterministas.
 */
@@ -2455,7 +2455,7 @@ function medios() {
   ];
   const all = Array.from({ length: 24 }, (_, i) => {
     const [file, cat, cap] = IMGS[i % IMGS.length];
-    return { src: `demo/img/${file}.svg`, alt: `${cap} (${Math.floor(i / IMGS.length) + 1})`, caption: `${cap} · ${2026 - Math.floor(i / 6)}`, cat };
+    return { src: `img/${file}.svg`, alt: `${cap} (${Math.floor(i / IMGS.length) + 1})`, caption: `${cap} · ${2026 - Math.floor(i / 6)}`, cat };
   });
   const brand = [
     { value: '#2563eb', label: 'Azul SAMI' },
@@ -2472,7 +2472,7 @@ function medios() {
         `<sami-button-group label="Descargar todo"><sami-button icon="download" id="md-zip" label="ZIP"></sami-button><sami-button id="md-pdf" label="PDF"></sami-button></sami-button-group><sami-button variant="primary" icon="upload" id="md-up" label="Subir imágenes"></sami-button>`,
       ) +
       `<sami-carousel label="Campañas destacadas" per-view="3" per-view-mobile="1" peek="48" show-dots>${IMGS.slice(0, 5)
-        .map(([f, , cap]) => `<figure class="sami-panel sami-panel--flush sami-m-0"><img class="sami-panel__media" src="demo/img/${f}.svg" alt="" /><figcaption class="sami-vstack sami-gap-0 sami-px-4 sami-py-3 sami-fs-sm sami-text-muted"><strong class="sami-text-ink">${esc(cap)}</strong><span>Campaña de diciembre</span></figcaption></figure>`)
+        .map(([f, , cap]) => `<figure class="sami-panel sami-panel--flush sami-m-0"><img class="sami-panel__media" src="img/${f}.svg" alt="" /><figcaption class="sami-vstack sami-gap-0 sami-px-4 sami-py-3 sami-fs-sm sami-text-muted"><strong class="sami-text-ink">${esc(cap)}</strong><span>Campaña de diciembre</span></figcaption></figure>`)
         .join('')}</sami-carousel>` +
       `<div class="sami-hstack sami-flex-wrap sami-justify-between sami-gap-3">
         <div class="sami-hstack sami-flex-wrap sami-row-gap-2">
@@ -2494,7 +2494,7 @@ function medios() {
           <ul class="sami-list-unstyled sami-vstack sami-gap-2 sami-mt-4 sami-mb-0" id="md-swatches"></ul>`,
           6,
         ),
-        panel('Subir imágenes', 'PNG, JPG o SVG de hasta 5 MB.', `<sami-file-upload id="md-file" label="Imágenes" hide-label accept="image/*" multiple max-size-mb="5"></sami-file-upload>`, 6),
+        panel('Subir imágenes', 'PNG, JPG o SVG de hasta 5 MB.', `<sami-file-upload id="md-file" label="Imágenes" accept="image/*" multiple max-size-mb="5"></sami-file-upload>`, 6),
       ),
     init(root) {
       const lb = $in(root, '#md-lb');
@@ -2768,8 +2768,8 @@ export const EXTRA_TITLES = {
 /** Dibuja la página `route` dentro de `root`. `param` es el resto de la ruta (p. ej. la conversación). */
 export function renderPage(route, root, param) {
   // Cierra paneles o diálogos que quedaran abiertos en la página anterior
+  // (el bloqueo del scroll lo libera cada capa al cerrarse o al salir del DOM: utils/scroll-lock)
   root.querySelectorAll('sami-drawer[open], sami-modal[open]').forEach(d => d.close && d.close());
-  document.documentElement.classList.remove('sami-modal-open');
   const page = PAGES[route](param);
   // Cada página recibe un contenedor nuevo: los oyentes que añade a `host` desaparecen con él.
   // (Si se añadieran a #page-root, cada visita sumaría otra copia y los avisos saldrían repetidos.)

@@ -128,7 +128,8 @@
 </head>
 
 
-<body class="sami-body" data-page-title="Formularios y campos">
+<body class="sami-body" data-docs-section="componentes" data-page-title="Formularios y campos">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
   <sami-app-shell storage-key="sami-docs-shell">
     <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
     <sami-app-sidebar
@@ -144,7 +145,7 @@
       footer-description="Creador de SAMI"
       footer-avatar="Jersson G. Arrivasplata Rojas"
       footer-avatar-src="img/jersson-arrivasplata.jpg"
-      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
       width="md"
       resizable
       storage-key="sami-docs-sidebar"
@@ -152,10 +153,10 @@
       <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
     </sami-app-sidebar>
 
-    <sami-topbar slot="topbar">
-      <p class="sami-docs-crumb">Documentación</p>
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
-        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
         <sami-theme-toggle></sami-theme-toggle>
       </div>
@@ -180,7 +181,7 @@
             <sami-checkbox id="terms" label="Acepto las condiciones" error="Debes aceptar para continuar" required></sami-checkbox>
             <sami-switch label="Enviar por correo cada lunes" hint="A las 8:00, hora local" checked></sami-switch>
             <sami-switch label="Modo compacto"></sami-switch>
-          </div>
+          </div>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -214,7 +215,7 @@
             <sami-chips-input label="Correos de aviso" pattern="[^@\s]+@[^@\s]+\.[a-z]{2,}" pattern-message="Escribe un correo válido."></sami-chips-input>
             <sami-button id="sami-gallery-pattern-check" icon="check" label="Validar campos"></sami-button>
           </div>
-          <p id="sami-gallery-pattern-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
+          <p id="sami-gallery-pattern-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -288,7 +289,7 @@
               <sami-text-field class="sami-input-group__grow" label="Buscar cliente" hide-label placeholder="Buscar cliente…" icon="search"></sami-text-field>
               <sami-button variant="primary" label="Buscar"></sami-button>
             </div>
-          </div>
+          </div>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -323,7 +324,7 @@
                 <sami-copy-button target="#api-key" label="Copiar"></sami-copy-button>
               </div>
             </div>
-          </div>
+          </div>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -361,7 +362,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-choice">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-choice">Opciones en tarjetas</h3>
-          <sami-radio-group label="Paquete de clases" name="paquete" variant="cards" value="8" options='[{"value":"4","label":"4 clases","description":"Una clase por semana durante un mes.","icon":"calendar","meta":"S/ 200"},{"value":"8","label":"8 clases","description":"Dos clases por semana; ideal antes de un examen.","icon":"book-open","badge":"-10 %","meta":"S/ 360"},{"value":"12","label":"12 clases","description":"Preparación completa con simulacros.","icon":"award","badge":"-15 %","meta":"S/ 510"}]'></sami-radio-group>
+          <sami-radio-group label="Paquete de clases" name="paquete" variant="cards" value="8" options='[{"value":"4","label":"4 clases","description":"Una clase por semana durante un mes.","icon":"calendar","meta":"S/ 200"},{"value":"8","label":"8 clases","description":"Dos clases por semana; ideal antes de un examen.","icon":"book-open","badge":"-10 %","meta":"S/ 360"},{"value":"12","label":"12 clases","description":"Preparación completa con simulacros.","icon":"award","badge":"-15 %","meta":"S/ 510"}]'></sami-radio-group>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -383,7 +384,7 @@
               </div>
               <sami-color-picker id="color" label="Color de la etiqueta" value="#16a34a" show-contrast hint="Elige una muestra o un color propio."></sami-color-picker>
             </div>
-          </div>
+          </div>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -403,7 +404,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-upload">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-upload">Subida de archivos</h3>
-          <sami-file-upload label="Adjuntos" hint="PDF o CSV, hasta 10 MB cada uno" accept=".pdf,.csv" multiple max-size-mb="10" max-files="5"></sami-file-upload>
+          <sami-file-upload label="Adjuntos" hint="PDF o CSV, hasta 10 MB cada uno" accept=".pdf,.csv" multiple max-size-mb="10" max-files="5"></sami-file-upload>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -420,7 +421,7 @@
             <sami-promo-code id="sami-gallery-promo" placeholder="Código de descuento"></sami-promo-code>
             <sami-promo-code collapsed></sami-promo-code>
             <div class="sami-gallery-row" style="align-items: center"><sami-quantity-stepper value="2" max="10"></sami-quantity-stepper><sami-quantity-stepper value="0" collapsible add-label="Agregar" size="sm"></sami-quantity-stepper></div>
-          </div>
+          </div>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -447,7 +448,7 @@
             <div class="sami-gallery-stack">
               <sami-transfer id="sami-gallery-transfer-err" label="Columnas del informe" source-label="Ocultas" target-label="Visibles" height="220px" filterable="false" error="Elige al menos tres columnas"></sami-transfer>
             </div>
-          </div>
+          </div>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -478,7 +479,7 @@
               </div>
             </div>
           </sami-wizard>
-          <p id="sami-gallery-wizard-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
+          <p id="sami-gallery-wizard-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
 
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
@@ -511,12 +512,8 @@
       <a class="sami-docs-pager__link is-prev" href="components-identidad.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Avatares, insignias y marca</span></a>
       <a class="sami-docs-pager__link is-next" href="components-fechas.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Fechas y horas</span></a>
       <details class="sami-docs-pager__all">
-        <summary>Todas las páginas</summary>
+        <summary>Todas las categorías</summary>
         <ol>
-        <li><a href="components.html">Guía</a></li>
-        <li><a href="components-marca.html">Marca y diseño</a></li>
-        <li><a href="components-personalizar.html">Personalizar y extender</a></li>
-        <li><a href="components-proyecto.html">Proyecto</a></li>
         <li><a href="components-diseno.html">Diseño y rejilla</a></li>
         <li><a href="components-botones.html">Botones</a></li>
         <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
@@ -549,6 +546,7 @@
   </sami-app-shell>
 
   <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
 
   <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
   <script src="gallery-demo.js"></script>

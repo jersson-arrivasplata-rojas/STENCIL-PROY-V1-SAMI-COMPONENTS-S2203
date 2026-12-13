@@ -88,7 +88,8 @@
 </head>
 
 
-<body class="sami-body" data-page-title="Componentes">
+<body class="sami-body" data-docs-section="docs" data-page-title="Componentes">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
   <sami-app-shell storage-key="sami-docs-shell">
     <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
     <sami-app-sidebar
@@ -104,7 +105,7 @@
       footer-description="Creador de SAMI"
       footer-avatar="Jersson G. Arrivasplata Rojas"
       footer-avatar-src="img/jersson-arrivasplata.jpg"
-      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
       width="md"
       resizable
       storage-key="sami-docs-sidebar"
@@ -112,10 +113,10 @@
       <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
     </sami-app-sidebar>
 
-    <sami-topbar slot="topbar">
-      <p class="sami-docs-crumb">Documentación</p>
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="docs" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
-        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
         <sami-theme-toggle></sami-theme-toggle>
       </div>
@@ -125,7 +126,7 @@
     <section class="sami-docs-section sami-docs-hero" id="sami-docs-intro" aria-labelledby="sami-docs-intro-h">
       <p class="sami-eyebrow">SAMI Components · v0.1.0</p>
       <h1 id="sami-docs-intro-h">Documentación y componentes</h1>
-      <p class="sami-lead">SAMI es un sistema de diseño con más de 150 Web Components accesibles, en español, inglés y portugués. Funciona con HTML, React, Angular y Vue, y todo su aspecto sale de tokens CSS: cambias un valor y cambia todo el sistema.</p>
+      <p class="sami-lead">SAMI es un sistema de diseño con más de 200 Web Components accesibles, en español, inglés y portugués. Funciona con HTML, React, Angular, Vue y todo su aspecto sale de tokens CSS: cambias un valor y cambia todo el sistema.</p>
       <ul class="sami-docs-facts">
         <li><sami-icon name="shield-check" size="18"></sami-icon><span>Accesible: teclado, lector de pantalla y contraste AA</span></li>
         <li><sami-icon name="globe" size="18"></sami-icon><span>Español, inglés y portugués</span></li>
@@ -133,12 +134,55 @@
         <li><sami-icon name="package" size="18"></sami-icon><span>Carga solo lo que usas</span></li>
         <li><sami-icon name="palette" size="18"></sami-icon><span>Un color de marca cambia todo</span></li>
         <li><sami-icon name="scale" size="18"></sami-icon><span>Licencia MIT, libre y gratis</span></li>
+        <li><sami-icon name="smartphone" size="18"></sami-icon><span>Apps móviles e híbridas: Capacitor, Cordova y PWA</span></li>
+        <li><sami-icon name="workflow" size="18"></sami-icon><span>Microfrontends: varias apps, un solo SAMI</span></li>
       </ul>
       <div class="sami-gallery-row">
         <sami-button variant="primary" icon="rocket" href="#sami-docs-install" label="Empezar"></sami-button>
         <sami-button variant="secondary" icon="layout-grid" href="components-diseno.html" label="Ver componentes"></sami-button>
+        <sami-button variant="secondary" icon="smartphone" href="components-movil.html" label="Móvil e híbridas"></sami-button>
+        <sami-button variant="secondary" icon="workflow" href="components-personalizar.html#sami-docs-mfe" label="Microfrontends"></sami-button>
         <sami-button variant="ghost" icon="git-pull-request" href="components-proyecto.html#sami-docs-contribute" label="Contribuir"></sami-button>
       </div>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-overview" aria-labelledby="sami-docs-overview-h">
+      <h2 id="sami-docs-overview-h">Qué es SAMI y qué incluye</h2>
+      <p>SAMI es una librería de Web Components: etiquetas HTML propias, como sami-button, sami-table o sami-chart, que el navegador entiende sin importar el framework. Detrás hay un sistema de diseño completo, así que lo que construyes combina desde el primer día: los formularios validan igual, las tablas se leen igual y todo respeta tu marca y el modo oscuro.</p>
+      <dl class="sami-docs-stats">
+        <div><dt>componentes</dt><dd>206</dd></div>
+        <div><dt>categorías</dt><dd>25</dd></div>
+        <div><dt>iconos</dt><dd>283</dd></div>
+        <div><dt>pantallas de ejemplo</dt><dd>116</dd></div>
+        <div><dt>idiomas incluidos</dt><dd>3</dd></div>
+      </dl>
+      <h3>Cómo está organizada la documentación</h3>
+      <p>La barra superior tiene cinco secciones; el menú lateral muestra solo lo de la sección en la que estás. Las apps móviles e híbridas y los microfrontends tienen su propia guía.</p>
+      <ul class="sami-docs-paths">
+        <li><a href="components.html#sami-docs-install"><sami-icon name="book-open" size="20" aria-hidden="true"></sami-icon><strong>Guía SAMI</strong><span>Instalación, carga parcial, personalización, idiomas y microfrontends. Empieza aquí.</span></a></li>
+        <li><a href="components-css.html"><sami-icon name="paintbrush" size="20" aria-hidden="true"></sami-icon><strong>Solo CSS</strong><span>Páginas sin JavaScript: rejilla, utilidades, botones, formularios y tablas solo con sami.css.</span></a></li>
+        <li><a href="components-marca.html"><sami-icon name="palette" size="20" aria-hidden="true"></sami-icon><strong>Diseño</strong><span>La marca SAMI, los colores, el editor de temas claro y oscuro, los estados, la tipografía y el catálogo de iconos, y cómo poner los tuyos.</span></a></li>
+        <li><a href="componentes.html"><sami-icon name="layout-grid" size="20" aria-hidden="true"></sami-icon><strong>Componentes</strong><span>Una ficha por componente: ejemplos en vivo, propiedades, eventos, métodos y cómo usarlo en cada framework.</span></a></li>
+        <li><a href="ejemplos.html"><sami-icon name="monitor" size="20" aria-hidden="true"></sami-icon><strong>Ejemplos</strong><span>SAMI Suite, un dashboard de gestión con más de cien pantallas, y además la app móvil, el sitio web y plantillas por sector.</span></a></li>
+        <li><a href="iconos.html"><sami-icon name="sparkles" size="20" aria-hidden="true"></sami-icon><strong>Iconos</strong><span>Dentro de Diseño: el set de iconos de trazo con buscador, categorías y el código para HTML, JSX, botones y campos.</span></a></li>
+        <li><a href="components-movil.html"><sami-icon name="smartphone" size="20" aria-hidden="true"></sami-icon><strong>Móvil e híbridas</strong><span>Apps para Android e iOS con Capacitor, Cordova o PWA: componentes móviles, áreas táctiles, zonas seguras y qué hace cada componente en el teléfono.</span></a></li>
+        <li><a href="components-personalizar.html#sami-docs-mfe"><sami-icon name="workflow" size="20" aria-hidden="true"></sami-icon><strong>Microfrontends y micro-apps</strong><span>Varias apps en una página, cada una con su framework: bus de eventos, estado, idioma y tema compartidos, y una marca por app.</span></a></li>
+      </ul>
+      <h3>Empieza en tres pasos</h3>
+      <ol class="sami-docs-steps">
+        <li><strong>Instala o enlaza</strong><p>Con npm o con dos etiquetas desde un CDN: la hoja sami.css y el cargador sami.esm.js. Los componentes se descargan solos cuando aparecen en la página.</p><div><sami-button variant="primary" icon="rocket" href="#sami-docs-install" label="Instalación" size="sm"></sami-button></div></li>
+        <li><strong>Escribe etiquetas</strong><p>Las propiedades simples van como atributos; las listas y objetos, por JavaScript. Escucha los eventos samiChange, samiClick… con addEventListener.</p><div><code>&lt;sami-button variant="primary" label="Guardar"&gt;&lt;/sami-button&gt;</code></div></li>
+        <li><strong>Ponle tu marca</strong><p>Un color con applyBrand() o la variable --sami-accent recalcula botones, enlaces, foco y gráficos. El modo oscuro es data-theme="dark" en cualquier contenedor.</p><div><sami-button variant="secondary" icon="palette" href="components-marca.html#sami-docs-theme" label="Cambiar el color de marca" size="sm"></sami-button></div></li>
+      </ol>
+      <h3>Principios</h3>
+      <ul class="sami-docs-tenets">
+        <li><sami-icon name="shield-check" size="18" aria-hidden="true"></sami-icon><div><strong>Accesible por defecto</strong><span>Roles y nombres ARIA, foco visible, teclado completo y contraste AA en claro y oscuro.</span></div></li>
+        <li><sami-icon name="code" size="18" aria-hidden="true"></sami-icon><div><strong>HTML estándar</strong><span>Son elementos del navegador: no atan tu proyecto a un framework y conviven con el que ya usas.</span></div></li>
+        <li><sami-icon name="palette" size="18" aria-hidden="true"></sami-icon><div><strong>Tokens, no colores sueltos</strong><span>Colores, espacios, radios y tipografía son variables CSS: un solo lugar para cambiar el aspecto.</span></div></li>
+        <li><sami-icon name="layers" size="18" aria-hidden="true"></sami-icon><div><strong>Sin Shadow DOM</strong><span>Los componentes pintan en el DOM normal: tus estilos y tus pruebas llegan dentro sin atravesar sombras ni usar ::part.</span></div></li>
+        <li><sami-icon name="package" size="18" aria-hidden="true"></sami-icon><div><strong>Carga diferida</strong><span>Cada componente se descarga la primera vez que aparece; también puedes registrar solo los que usas.</span></div></li>
+        <li><sami-icon name="smartphone" size="18" aria-hidden="true"></sami-icon><div><strong>Web, móvil e híbridas</strong><span>Áreas táctiles de 44 px, zonas seguras y vistas para teléfono; funciona en Capacitor, Cordova y WebViews.</span></div></li>
+      </ul>
     </section>
 
     <section class="sami-gallery-start sami-docs-section" id="sami-docs-install" aria-labelledby="sami-gallery-start-h">
@@ -299,93 +343,17 @@
       </sami-code-snippet>
     </section>
 
-    <section class="sami-docs-section" id="sami-docs-css" aria-labelledby="sami-docs-css-h">
-      <h2 id="sami-docs-css-h">Usar solo el CSS</h2>
-      <p>sami.css funciona sin JavaScript: tokens, tema claro y oscuro, rejilla, utilidades, tipografía, tablas, paneles, campos, casillas y barra lateral. Sirve para páginas estáticas, plantillas del servidor o cuando otro framework ya pinta el HTML.</p>
-      <div class="sami-docs-cols">
-        <div class="sami-panel">
-          <p class="sami-panel__eyebrow sami-eyebrow">Solo CSS</p>
-          <h3 class="sami-docs-h3">Datos de facturación</h3>
-          <div class="sami-field sami-mb-3">
-            <label class="sami-field__label" for="sami-docs-css-ruc">RUC</label>
-            <div class="sami-field__control"><input class="sami-field__input" id="sami-docs-css-ruc" value="20999000123" inputmode="numeric" maxlength="11" /></div>
-          </div>
-          <label class="sami-check"><input type="checkbox" checked /><span class="sami-check__box" aria-hidden="true"></span><span class="sami-check__label">Enviar copia por correo</span></label>
-        </div>
-        <div class="sami-tbl-wrap">
-          <table class="sami-tbl sami-tbl--striped">
-            <caption class="sami-visually-hidden">Ejemplo de tabla solo con CSS</caption>
-            <thead><tr><th scope="col">Cliente</th><th scope="col">RUC</th></tr></thead>
-            <tbody>
-              <tr><td>Norte Retail</td><td>20999000456</td></tr>
-              <tr><td>Norte Educación</td><td>20999000781</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <sami-code-snippet heading="Solo CSS">
-        <script type="text/plain" data-language="html" data-label="HTML">
-          <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
-
-          <div class="sami-panel">
-            <div class="sami-field">
-              <label class="sami-field__label" for="ruc">RUC</label>
-              <div class="sami-field__control"><input class="sami-field__input" id="ruc" inputmode="numeric" /></div>
-            </div>
-            <label class="sami-check">
-              <input type="checkbox" /><span class="sami-check__box" aria-hidden="true"></span>
-              <span class="sami-check__label">Enviar copia por correo</span>
-            </label>
-          </div>
-          <table class="sami-tbl sami-tbl--striped">…</table>
-        </script>
-        <script type="text/plain" data-language="css" data-label="Tus estilos con tokens">
-          /* Usa los tokens en tu propio CSS: respetan el tema claro/oscuro y la marca */
-          .mi-aviso {
-            padding: var(--sami-space-4);
-            border: 1px solid var(--sami-line);
-            border-radius: var(--sami-radius-md);
-            background: var(--sami-surface);
-            color: var(--sami-ink);
-          }
-        </script>
-      </sami-code-snippet>
-    </section>
-
     <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
       <span></span>
-      <a class="sami-docs-pager__link is-next" href="components-marca.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Marca y diseño</span></a>
+      <a class="sami-docs-pager__link is-next" href="components-css.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Usar solo el CSS</span></a>
       <details class="sami-docs-pager__all">
-        <summary>Todas las páginas</summary>
+        <summary>Todas las páginas de la guía</summary>
         <ol>
         <li><strong aria-current="page">Guía</strong></li>
+        <li><a href="components-css.html">Usar solo el CSS</a></li>
         <li><a href="components-marca.html">Marca y diseño</a></li>
         <li><a href="components-personalizar.html">Personalizar y extender</a></li>
         <li><a href="components-proyecto.html">Proyecto</a></li>
-        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
-        <li><a href="components-botones.html">Botones</a></li>
-        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
-        <li><a href="components-formularios.html">Formularios y campos</a></li>
-        <li><a href="components-fechas.html">Fechas y horas</a></li>
-        <li><a href="components-widgets.html">Widgets</a></li>
-        <li><a href="components-navegacion.html">Navegación</a></li>
-        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
-        <li><a href="components-alertas.html">Alertas y avisos</a></li>
-        <li><a href="components-capas.html">Modales y capas</a></li>
-        <li><a href="components-tablas.html">Tablas</a></li>
-        <li><a href="components-listas.html">Listas y árboles</a></li>
-        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
-        <li><a href="components-tarjetas.html">Tarjetas</a></li>
-        <li><a href="components-medios.html">Medios e imágenes</a></li>
-        <li><a href="components-mapas.html">Mapas</a></li>
-        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
-        <li><a href="components-documentos.html">Documentos y exportación</a></li>
-        <li><a href="components-colaboracion.html">Colaboración</a></li>
-        <li><a href="components-herramientas.html">Herramientas</a></li>
-        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
-        <li><a href="components-referencia.html">Sitios de referencia</a></li>
-        <li><a href="components-turismo.html">Viajes y turismo</a></li>
-        <li><a href="components-movil.html">Móvil e híbridas</a></li>
         </ol>
       </details>
     </nav>
@@ -394,6 +362,7 @@
   </sami-app-shell>
 
   <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
 
   <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
   <script src="gallery-demo.js"></script>

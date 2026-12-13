@@ -102,6 +102,8 @@ export const config: Config = {
       // Demo del dashboard (src/demo) servida en /demo
       copy: [
         { src: 'demo', dest: 'demo' },
+        // Enlaces antiguos a SAMI Suite: redirige a demo/ejemplos.html (la portada del sitio es index.html)
+        { src: 'dashboard.html', dest: 'dashboard.html' },
         // SEO y PWA en la raíz del sitio (sitemap.xml: `npm run seo -- --site https://…` tras el build)
         { src: 'robots.txt', dest: 'robots.txt' },
         { src: 'manifest.webmanifest', dest: 'manifest.webmanifest' },

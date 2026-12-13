@@ -2,6 +2,7 @@ import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State, 
 import { closeDialog, isDialogOpen, openDialog } from '../../../utils/dialog';
 import { parseJson, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { lockScroll, unlockScroll } from '../../../utils/scroll-lock';
 
 export interface ZoomImage {
   src: string;
@@ -84,6 +85,10 @@ export class ImageZoom {
     return this.src ? [{ src: this.src, alt: this.alt, zoomSrc: this.zoomSrc }] : [];
   }
 
+  disconnectedCallback() {
+    unlockScroll(this);
+  }
+
   @Watch('index')
   onIndex(i: number, prev: number) {
     const n = this.list().length;
@@ -103,7 +108,7 @@ export class ImageZoom {
     if (!dlg) return;
     if (v && !isDialogOpen(dlg)) {
       openDialog(dlg, () => (this.open = false));
-      document.documentElement.classList.add('sami-modal-open');
+      lockScroll(this);
       this.samiOpen.emit(this.index);
     } else if (!v && isDialogOpen(dlg)) {
       closeDialog(dlg);
@@ -254,7 +259,7 @@ export class ImageZoom {
   };
 
   private onNativeClose = () => {
-    document.documentElement.classList.remove('sami-modal-open');
+    unlockScroll(this);
     this.resetView();
     if (this.open) this.open = false;
     this.samiClose.emit();

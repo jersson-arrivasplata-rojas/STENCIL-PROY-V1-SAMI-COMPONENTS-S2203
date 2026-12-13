@@ -1,5 +1,5 @@
 import { Component, h, Host, Prop } from '@stencil/core';
-import { initials, moneyFormat, parseJson } from '../../../utils/format';
+import { initials, moneyFormat, numberFormat, parseJson } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
 import { safeUrl } from '../../../utils/sanitize';
 
@@ -95,7 +95,7 @@ export class CourseCard {
     const lvlN = level === t('levelBeginner') ? 1 : level === t('levelIntermediate') ? 2 : level === t('levelAdvanced') ? 3 : 0;
     const enrolled = this.progress != null;
     const pct = Math.max(0, Math.min(100, Math.round(this.progress || 0)));
-    const nf = new Intl.NumberFormat(getLocale());
+    const nf = numberFormat();
     const meta: string[] = [];
     if (this.duration) meta.push(this.duration);
     if (this.lessons) meta.push(t(this.lessons === 1 ? 'lessonsOne' : 'lessonsN', { n: nf.format(this.lessons) }));

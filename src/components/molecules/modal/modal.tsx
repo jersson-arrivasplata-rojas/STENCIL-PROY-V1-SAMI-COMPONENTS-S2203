@@ -4,6 +4,7 @@ import { t } from '../../../utils/i18n';
 import { uniqueId } from '../../../utils/format';
 import { resolveTone, statusIcon, ToneOrStatus } from '../../../utils/status';
 import { hostChildren } from '../../../utils/slots';
+import { lockScroll, unlockScroll } from '../../../utils/scroll-lock';
 
 /**
  * Diálogo modal sobre <dialog> nativo: foco atrapado, Esc, capa superior y
@@ -22,6 +23,10 @@ export class Modal {
 
   /** Hay contenido en el slot footer (sustituye a :has(), no disponible en navegadores antiguos). */
   private hasFooter = false;
+
+  disconnectedCallback() {
+    unlockScroll(this);
+  }
 
   componentWillLoad() {
     this.hasFooter = hostChildren(this.host).some(c => c.getAttribute('slot') === 'footer');
@@ -80,7 +85,7 @@ export class Modal {
     if (!dlg) return;
     if (open && !isDialogOpen(dlg)) {
       openDialog(dlg, () => this.request('backdrop'));
-      document.documentElement.classList.add('sami-modal-open');
+      lockScroll(this);
       this.samiOpen.emit();
     } else if (!open && isDialogOpen(dlg)) {
       closeDialog(dlg);
@@ -106,7 +111,7 @@ export class Modal {
   }
 
   private handleNativeClose = () => {
-    document.documentElement.classList.remove('sami-modal-open');
+    unlockScroll(this);
     if (this.open) this.open = false;
     this.samiClose.emit();
   };

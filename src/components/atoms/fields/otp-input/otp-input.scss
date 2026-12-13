@@ -9,6 +9,9 @@ sami-otp-input {
 
 .sami-otp__box {
   box-sizing: border-box;
+  /* Encoge si no caben todas (códigos largos en pantallas estrechas) */
+  flex: 0 1 44px;
+  min-width: 0;
   width: 44px;
   height: 48px;
   padding: 0;
@@ -53,6 +56,7 @@ sami-otp-input {
     gap: 6px;
   }
   .sami-otp__box {
+    flex-basis: 38px;
     width: 38px;
     height: 44px;
   }

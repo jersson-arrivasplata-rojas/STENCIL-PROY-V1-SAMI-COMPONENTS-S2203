@@ -3,6 +3,7 @@ import { parseJson } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { safeUrl } from '../../../utils/sanitize';
 import { hostChildren } from '../../../utils/slots';
+import type { CategoryMenuItem } from '../category-menu/category-menu';
 
 export interface NavbarLink {
   label: string;
@@ -45,8 +46,14 @@ function groupsOf(children: NavbarSublink[]): Array<{ name: string; links: Navba
  * usa sami-app-shell + sami-topbar). Marca, enlaces con submenús y acciones;
  * por debajo de `expand` los enlaces pasan a un panel lateral con su botón.
  *
+ * Para tiendas: `categories` añade el botón «Categorías» con su panel (sami-category-menu),
+ * el slot `search` deja un buscador junto a la marca y `layout="stacked"` pasa los enlaces
+ * a una segunda fila. En pantallas estrechas el buscador baja a su propia fila y los botones
+ * de `actions` con icono muestran solo el icono.
+ *
  * @slot actions - Botones a la derecha (iniciar sesión, CTA). Se ven siempre.
  * @slot brand - Marca propia (sustituye a `brand`/`logo`).
+ * @slot search - Buscador entre la marca y las acciones (ocupa el espacio libre).
  */
 @Component({
   tag: 'sami-navbar',
@@ -82,6 +89,15 @@ export class Navbar {
   /** Nombre accesible del `nav`. */
   @Prop() label?: string;
 
+  /** Categorías de la tienda: añade el botón «Categorías» antes de la marca (ver sami-category-menu). */
+  @Prop() categories?: string | CategoryMenuItem[];
+
+  /** Texto del botón de categorías. */
+  @Prop() categoriesLabel?: string;
+
+  /** `inline`: marca, enlaces y acciones en una fila. `stacked`: los enlaces van en una segunda fila. */
+  @Prop({ reflect: true }) layout: 'inline' | 'stacked' = 'inline';
+
   @State() menuOpen = false;
 
   private list(): NavbarLink[] {
@@ -100,9 +116,16 @@ export class Navbar {
   }
 
   private hasBrandSlot = false;
+  private hasSearchSlot = false;
 
   componentWillLoad() {
-    this.hasBrandSlot = hostChildren(this.host).some(c => c.getAttribute('slot') === 'brand');
+    const kids = hostChildren(this.host);
+    this.hasBrandSlot = kids.some(c => c.getAttribute('slot') === 'brand');
+    this.hasSearchSlot = kids.some(c => c.getAttribute('slot') === 'search');
+  }
+
+  private cats(): CategoryMenuItem[] {
+    return parseJson<CategoryMenuItem[]>(this.categories || [], []);
   }
 
   private renderBrand() {
@@ -118,6 +141,71 @@ export class Navbar {
   render() {
     const items = this.list();
     const label = this.label || t('mainNav');
+    const cats = this.cats();
+    const nav = (
+      <nav class="sami-navbar__nav" aria-label={label}>
+        <ul class="sami-navbar__links">
+          {items.map(it =>
+            it.children && it.children.length && this.isMega(it) ? (
+              <li>
+                <sami-popover placement="bottom-start" kind="dialog" width={this.megaWidth(it)} label={it.label}>
+                  <button slot="trigger" type="button" class={{ 'sami-navbar__link': true, 'is-current': !!it.current }}>
+                    <span>{it.label}</span>
+                    <sami-icon name="chevron-down" size={14}></sami-icon>
+                  </button>
+                  <div class={{ 'sami-navbar__mega': true, 'sami-navbar__mega--single': groupsOf(it.children).length === 1 }}>
+                    {groupsOf(it.children).map(g => (
+                      <div class="sami-navbar__mcol">
+                        {g.name ? <p class="sami-navbar__mhead">{g.name}</p> : null}
+                        <ul class="sami-navbar__mlist">
+                          {g.links.map(c => (
+                            <li>
+                              <a class="sami-navbar__mlink" href={safeUrl(c.href)}>
+                                {c.image ? (
+                                  <img class="sami-navbar__mimg" src={safeUrl(c.image, { images: true })} alt="" loading="lazy" />
+                                ) : c.icon ? (
+                                  <span class="sami-navbar__micon">
+                                    <sami-icon name={c.icon} size={18}></sami-icon>
+                                  </span>
+                                ) : null}
+                                <span class="sami-navbar__mtext">
+                                  <span class="sami-navbar__mlabel">{c.label}</span>
+                                  {c.description ? <span class="sami-navbar__mdesc">{c.description}</span> : null}
+                                </span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </sami-popover>
+              </li>
+            ) : it.children && it.children.length ? (
+              <li>
+                <sami-popover placement="bottom-start" width="280px" label={it.label}>
+                  <button slot="trigger" type="button" class={{ 'sami-navbar__link': true, 'is-current': !!it.current }} aria-haspopup="menu">
+                    <span>{it.label}</span>
+                    <sami-icon name="chevron-down" size={14}></sami-icon>
+                  </button>
+                  {it.children.map(c => (
+                    <sami-menu-item href={safeUrl(c.href)} icon={c.icon} description={c.description}>
+                      {c.label}
+                    </sami-menu-item>
+                  ))}
+                </sami-popover>
+              </li>
+            ) : (
+              <li>
+                <a class={{ 'sami-navbar__link': true, 'is-current': !!it.current }} href={safeUrl(it.href)} aria-current={it.current ? 'page' : undefined}>
+                  {it.label}
+                </a>
+              </li>
+            ),
+          )}
+        </ul>
+      </nav>
+    );
     return (
       <Host>
         <header
@@ -126,72 +214,19 @@ export class Navbar {
             [`sami-navbar--expand-${this.expand}`]: true,
             [`sami-navbar--${this.variant}`]: true,
             'sami-navbar--translucent': this.translucent,
+            'sami-navbar--search': this.hasSearchSlot,
+            'sami-navbar--stacked': this.layout === 'stacked',
           }}
         >
           <div class="sami-navbar__inner">
+            {cats.length ? <sami-category-menu class="sami-navbar__categories" items={cats} label={this.categoriesLabel} anchor=".sami-navbar"></sami-category-menu> : null}
             {this.renderBrand()}
-            <nav class="sami-navbar__nav" aria-label={label}>
-              <ul class="sami-navbar__links">
-                {items.map(it =>
-                  it.children && it.children.length && this.isMega(it) ? (
-                    <li>
-                      <sami-popover placement="bottom-start" kind="dialog" width={this.megaWidth(it)} label={it.label}>
-                        <button slot="trigger" type="button" class={{ 'sami-navbar__link': true, 'is-current': !!it.current }}>
-                          <span>{it.label}</span>
-                          <sami-icon name="chevron-down" size={14}></sami-icon>
-                        </button>
-                        <div class={{ 'sami-navbar__mega': true, 'sami-navbar__mega--single': groupsOf(it.children).length === 1 }}>
-                          {groupsOf(it.children).map(g => (
-                            <div class="sami-navbar__mcol">
-                              {g.name ? <p class="sami-navbar__mhead">{g.name}</p> : null}
-                              <ul class="sami-navbar__mlist">
-                                {g.links.map(c => (
-                                  <li>
-                                    <a class="sami-navbar__mlink" href={safeUrl(c.href)}>
-                                      {c.image ? (
-                                        <img class="sami-navbar__mimg" src={safeUrl(c.image, { images: true })} alt="" loading="lazy" />
-                                      ) : c.icon ? (
-                                        <span class="sami-navbar__micon">
-                                          <sami-icon name={c.icon} size={18}></sami-icon>
-                                        </span>
-                                      ) : null}
-                                      <span class="sami-navbar__mtext">
-                                        <span class="sami-navbar__mlabel">{c.label}</span>
-                                        {c.description ? <span class="sami-navbar__mdesc">{c.description}</span> : null}
-                                      </span>
-                                    </a>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          ))}
-                        </div>
-                      </sami-popover>
-                    </li>
-                  ) : it.children && it.children.length ? (
-                    <li>
-                      <sami-popover placement="bottom-start" width="280px" label={it.label}>
-                        <button slot="trigger" type="button" class={{ 'sami-navbar__link': true, 'is-current': !!it.current }} aria-haspopup="menu">
-                          <span>{it.label}</span>
-                          <sami-icon name="chevron-down" size={14}></sami-icon>
-                        </button>
-                        {it.children.map(c => (
-                          <sami-menu-item href={safeUrl(c.href)} icon={c.icon} description={c.description}>
-                            {c.label}
-                          </sami-menu-item>
-                        ))}
-                      </sami-popover>
-                    </li>
-                  ) : (
-                    <li>
-                      <a class={{ 'sami-navbar__link': true, 'is-current': !!it.current }} href={safeUrl(it.href)} aria-current={it.current ? 'page' : undefined}>
-                        {it.label}
-                      </a>
-                    </li>
-                  ),
-                )}
-              </ul>
-            </nav>
+            {this.hasSearchSlot ? (
+              <div class="sami-navbar__search">
+                <slot name="search"></slot>
+              </div>
+            ) : null}
+            {this.layout === 'stacked' ? null : nav}
             <div class="sami-navbar__actions">
               <slot name="actions"></slot>
             </div>
@@ -201,6 +236,11 @@ export class Navbar {
               </button>
             ) : null}
           </div>
+          {this.layout === 'stacked' && items.length ? (
+            <div class="sami-navbar__row2">
+              <div class="sami-navbar__inner sami-navbar__inner--row2">{nav}</div>
+            </div>
+          ) : null}
         </header>
         {this.expand !== 'always' && items.length ? (
           <sami-drawer heading={this.brand || label} side="right" size="sm" open={this.menuOpen} onSamiClose={() => (this.menuOpen = false)}>

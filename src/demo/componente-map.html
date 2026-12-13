@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Mapa · SAMI</title>
+  <meta name="description" content="Mapa de teselas (OpenStreetMap por defecto) con marcadores, ficha al pulsar, zoom con botones, teclado, doble clic, pellizco y Ctrl/⌘ + rueda (la rueda sola desplaza la página, no " />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
+  <link rel="author" href="https://jerssonarrivasplata.com" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="componente-map.html" />
+  <link rel="alternate" hreflang="es" href="componente-map.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="componente-map.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="componente-map.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="componente-map.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Mapa · SAMI" />
+  <meta property="og:description" content="Mapa de teselas (OpenStreetMap por defecto) con marcadores, ficha al pulsar, zoom con botones, teclado, doble clic, pellizco y Ctrl/⌘ + rueda (la rueda sola desplaza la página, no " />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mapa · SAMI" />
+  <meta name="twitter:description" content="Mapa de teselas (OpenStreetMap por defecto) con marcadores, ficha al pulsar, zoom con botones, teclado, doble clic, pellizco y Ctrl/⌘ + rueda (la rueda sola desplaza la página, no " />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Mapa",
+      "description": "Mapa de teselas (OpenStreetMap por defecto) con marcadores, ficha al pulsar, zoom con botones, teclado, doble clic, pellizco y Ctrl/⌘ + rueda (la rueda sola desplaza la página, no ",
+      "inLanguage": "es",
+      "url": "componente-map.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Componentes",
+          "item": "componentes.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mapa",
+          "item": "componente-map.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Mapa" data-docs-section="componentes">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+  <div class="sami-docs-layout">
+  <article class="sami-docs-article" id="sami-docs-article">
+    <header class="sami-docs-page-head sami-docs-comp-head">
+      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Mapas","href":"components-mapas.html"},{"label":"Mapa"}]'></sami-breadcrumbs>
+      <p class="sami-docs-eyebrow"><sami-icon name="map" size="14"></sami-icon> Mapas</p>
+      <h1 class="sami-docs-page-title">Mapa</h1>
+      <p class="sami-docs-page-lead" lang="es">Mapa de teselas (OpenStreetMap por defecto) con marcadores, ficha al pulsar, zoom con botones, teclado, doble clic, pellizco y Ctrl/⌘ + rueda (la rueda sola desplaza la página, no el mapa). Sin dependencias.</p>
+      <div class="sami-docs-comp-more" lang="es">
+        <p>Accesible: el mapa es una región enfocable (flechas mueven, + y − acercan, Inicio vuelve a la vista inicial) y cada marcador es un botón con nombre. Para listas largas de ubicaciones ofrece también una tabla o lista.</p>
+        <p>Los marcadores con <code>draggable</code> muestran sus coordenadas mientras se arrastran y, al soltarlos, una ficha con latitud, longitud, grados/minutos/ segundos, copiar y abrir en OpenStreetMap (y la dirección, con <code>geocoder</code>). Con <code>route-mode</code> se dibujan tramos: cada pulsación añade un punto, los puntos se arrastran y el «+» de un tramo lo desvía; emite <code>samiRouteChange</code>.</p>
+        <p>Las teselas de OpenStreetMap exigen atribución y un uso moderado; para producción con mucho tráfico usa tu propio servidor (<code>tile-url</code>).</p>
+      </div>
+      <div class="sami-docs-comp-meta">
+        <code class="sami-docs-tag" translate="no">&lt;sami-map&gt;</code>
+        <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-map&gt;&lt;/sami-map&gt;" label="Copiar la etiqueta"></sami-copy-button>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-mapas.html#sami-gallery-title-map" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/map/map.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/map/readme.md" target="_blank" label="Readme"></sami-button></span>
+      </div>
+    </header>
+    <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
+      <h2 id="sami-docs-c-mobile">En el teléfono</h2>
+      <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span> <span>Se arrastra con el dedo dentro de su área. Área táctil ampliada en pantallas táctiles.</span></sami-alert>
+      <p class="sami-docs-note"><span>Funciona en apps híbridas (Capacitor, Cordova o PWA): es un Web Component dentro de la vista web.</span> <span>Pulsa «Vista móvil» en cualquier ejemplo para verlo a 390 px.</span> <a href="components-movil.html#sami-gallery-support">Qué pasa con cada componente en el teléfono</a></p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-examples">
+      <h2 id="sami-docs-c-examples">Ejemplos</h2>
+      <div class="sami-docs-examples">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-basic-h">
+        <h3 class="sami-gallery-card__title" id="sami-docs-c-basic-h">Básico</h3>
+        <div class="sami-docs-demo">
+          <sami-map id="map" label="Sedes y almacenes" height="380px" fit-markers locate></sami-map>
+        </div>
+        <template class="sami-docs-src" data-js="map:markers">
+          <div class="sami-docs-demo">
+            <sami-map id="map" label="Sedes y almacenes" height="380px" fit-markers locate></sami-map>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-map id="map" label="Sedes y almacenes" height="380px" fit-markers locate></sami-map>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('#map').markers = [
+              { id: 'hq', lat: -12.0931, lng: -77.0465, label: 'Sede central', description: 'San Isidro · 120 personas', tone: 'accent', text: 'HQ', href: '#' },
+              { id: 'alm', lat: -12.0566, lng: -77.1181, label: 'Almacén Callao', description: 'Stock sincronizado cada 5 minutos', tone: 'info' },
+              { id: 'sur', lat: -12.1467, lng: -77.0213, label: 'Oficina Barranco', description: 'Soporte y éxito de clientes', tone: 'success' },
+              { id: 'este', lat: -12.0717, lng: -76.9520, label: 'Centro Ate', description: 'Capacidad al 92 %', tone: 'warning' }
+            ];
+            document.querySelector('#map').addEventListener('samiMarkerClick', e => console.log(e.detail));
+          </script>
+        </sami-code-snippet>
+      </section>
+      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
+      <div class="sami-docs-more-grid">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">height</code>, <code translate="no">center</code> y <code translate="no">zoom</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-turismo.html#sami-gallery-title-tur-results">Resultados con filtros rápidos, filtros avanzados y mapa</a></p>
+        <div class="sami-docs-demo">
+          <sami-map class="sami-gallery-tur-map" label="Resultados en el mapa" height="560px" center="-13.38,-72.25" zoom="9" popup="dock" locate expandable selected="mp" markers='[{"id":"mp","lat":-13.163,"lng":-72.545,"label":"Ciudadela","icon":"mountain","showLabel":true,"image":"img/viajes/ruinas.svg","meta":"Desde S/ 420 · ★ 4.9 (2 345)","href":"#sami-gallery-title-tur-results"},{"id":"vs","lat":-13.33,"lng":-72.08,"label":"Valle Sagrado","icon":"route","showLabel":true},{"id":"cu","lat":-13.532,"lng":-71.967,"label":"Cusco","icon":"landmark"},{"id":"ft","lat":-13.45,"lng":-72.3,"label":"Mirador","icon":"camera"},{"id":"bs","lat":-13.6,"lng":-72.2,"label":"Terminal","icon":"bus"}]'></sami-map>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-map class="sami-gallery-tur-map" label="Resultados en el mapa" height="560px" center="-13.38,-72.25" zoom="9" popup="dock" locate expandable selected="mp" markers='[{"id":"mp","lat":-13.163,"lng":-72.545,"label":"Ciudadela","icon":"mountain","showLabel":true,"image":"img/viajes/ruinas.svg","meta":"Desde S/ 420 · ★ 4.9 (2 345)","href":"#sami-gallery-title-tur-results"},{"id":"vs","lat":-13.33,"lng":-72.08,"label":"Valle Sagrado","icon":"route","showLabel":true},{"id":"cu","lat":-13.532,"lng":-71.967,"label":"Cusco","icon":"landmark"},{"id":"ft","lat":-13.45,"lng":-72.3,"label":"Mirador","icon":"camera"},{"id":"bs","lat":-13.6,"lng":-72.2,"label":"Terminal","icon":"bus"}]'></sami-map>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-map
+              class="sami-gallery-tur-map"
+              label="Resultados en el mapa"
+              height="560px"
+              center="-13.38,-72.25"
+              zoom="9"
+              popup="dock"
+              locate
+              expandable
+              selected="mp"
+              markers='[
+                {"id":"mp","lat":-13.163,"lng":-72.545,"label":"Ciudadela","icon":"mountain","showLabel":true,"image":"img/viajes/ruinas.svg","meta":"Desde S/ 420 · ★ 4.9 (2 345)","href":"#sami-gallery-title-tur-results"},
+                {"id":"vs","lat":-13.33,"lng":-72.08,"label":"Valle Sagrado","icon":"route","showLabel":true},
+                {"id":"cu","lat":-13.532,"lng":-71.967,"label":"Cusco","icon":"landmark"},
+                {"id":"ft","lat":-13.45,"lng":-72.3,"label":"Mirador","icon":"camera"},
+                {"id":"bs","lat":-13.6,"lng":-72.2,"label":"Terminal","icon":"bus"}
+              ]'
+            ></sami-map>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">height</code>, <code translate="no">center</code> y <code translate="no">zoom</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-mapas.html#sami-gallery-title-map">Mapas</a></p>
+        <div class="sami-docs-demo">
+          <sami-map label="Arma tu ruta" height="420px" center="-12.135,-77.025" zoom="13" route-mode route-speed="30" map-style="muted"></sami-map>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-map label="Arma tu ruta" height="420px" center="-12.135,-77.025" zoom="13" route-mode route-speed="30" map-style="muted"></sami-map>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-map
+              label="Arma tu ruta"
+              height="420px"
+              center="-12.135,-77.025"
+              zoom="13"
+              route-mode
+              route-speed="30"
+              map-style="muted"
+            ></sami-map>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-3-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-3-h">Con <code translate="no">height</code>, <code translate="no">center</code> y <code translate="no">zoom</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-mapas.html#sami-gallery-title-map">Mapas</a></p>
+        <div class="sami-docs-demo">
+          <sami-map id="map-card" label="Ubicación de la oficina de Barranco" height="180px" center="-12.1467,-77.0213" zoom="15" interactive="false" show-scale="false"></sami-map>
+        </div>
+        <template class="sami-docs-src" data-js="map-card:markers">
+          <div class="sami-docs-demo">
+            <sami-map id="map-card" label="Ubicación de la oficina de Barranco" height="180px" center="-12.1467,-77.0213" zoom="15" interactive="false" show-scale="false"></sami-map>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-map
+              id="map-card"
+              label="Ubicación de la oficina de Barranco"
+              height="180px"
+              center="-12.1467,-77.0213"
+              zoom="15"
+              interactive="false"
+              show-scale="false"
+            ></sami-map>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('#map-card').markers = [{ id: 'bar', lat: -12.1467, lng: -77.0213, label: 'Oficina Barranco', tone: 'accent' }];
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-4-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-4-h">Con <code translate="no">height</code>, <code translate="no">center</code> y <code translate="no">zoom</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-mapas.html#sami-gallery-title-map">Mapas</a></p>
+        <div class="sami-docs-demo">
+          <sami-map label="Elige el punto de entrega" height="300px" center="-12.1211,-77.0297" zoom="14" pin-mode></sami-map>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-map label="Elige el punto de entrega" height="300px" center="-12.1211,-77.0297" zoom="14" pin-mode></sami-map>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-map
+              label="Elige el punto de entrega"
+              height="300px"
+              center="-12.1211,-77.0297"
+              zoom="14"
+              pin-mode
+            ></sami-map>
+          </script>
+        </sami-code-snippet>
+      </section>
+      </div>
+      <div id="sami-docs-c-context">
+        <h3 class="sami-docs-h3">En contexto</h3>
+        <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-mapas.html#sami-gallery-title-map"><span>Mapas</span></a></li><li><a class="sami-docs-chip" href="components-turismo.html#sami-gallery-title-tur-results"><span>Resultados con filtros rápidos, filtros avanzados y mapa</span></a></li></ul>
+      </div>
+      </div>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-try">
+      <h2 id="sami-docs-c-try">Probar sus métodos</h2>
+      <p>Cada botón llama al método sobre el primer <code translate="no">&lt;sami-map&gt;</code> de los ejemplos de arriba; el resultado sale debajo. Todos devuelven una promesa: usa <code translate="no">await</code>.</p>
+      <div class="sami-docs-methods" data-sami-methods="sami-map">
+        <div class="sami-gallery-row"><sami-button size="sm" variant="secondary" data-sami-method="clearRoute" data-sami-args="[]" label="clearRoute()" translate="no"></sami-button><sami-button size="sm" variant="secondary" data-sami-method="fitToMarkers" data-sami-args="[]" label="fitToMarkers()" translate="no"></sami-button><sami-button size="sm" variant="secondary" data-sami-method="flyTo" data-sami-args="[-12.0464,-77.0428,13]" label="flyTo(-12.0464, -77.0428, 13)" translate="no"></sami-button><sami-button size="sm" variant="secondary" data-sami-method="getRoute" data-sami-args="[]" label="getRoute()" translate="no"></sami-button><sami-button size="sm" variant="secondary" data-sami-method="toggleExpand" data-sami-args="[]" label="toggleExpand()" translate="no"></sami-button><sami-button size="sm" variant="secondary" data-sami-method="undoRoute" data-sami-args="[]" label="undoRoute()" translate="no"></sami-button><sami-button size="sm" variant="secondary" data-sami-method="zoomIn" data-sami-args="[]" label="zoomIn()" translate="no"></sami-button><sami-button size="sm" variant="secondary" data-sami-method="zoomOut" data-sami-args="[]" label="zoomOut()" translate="no"></sami-button></div>
+        <pre class="sami-docs-methods__out" aria-live="polite" translate="no"></pre>
+      </div>
+      <sami-code-snippet heading="Métodos">
+        <script type="text/plain" data-language="js" data-label="JavaScript">
+const el = document.querySelector('sami-map');
+
+// Borra la ruta
+await el.clearRoute();
+
+// Encaja todos los marcadores
+await el.fitToMarkers();
+
+// Centra en un punto (y zoom opcional)
+await el.flyTo(-12.0464, -77.0428, 13);
+
+// Ruta actual con tramos y distancias
+const r = await el.getRoute(); // → MapRoute
+
+// Entra o sale de pantalla completa (el mapa ocupa la ventana; Esc sale)
+await el.toggleExpand();
+
+// Quita el último punto de la ruta
+await el.undoRoute();
+
+// Acerca un nivel
+await el.zoomIn();
+
+// Aleja un nivel
+await el.zoomOut();
+        </script>
+      </sami-code-snippet>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-usage">
+      <h2 id="sami-docs-c-usage">Uso</h2>
+      <p>Con SAMI cargado en la página, la etiqueta funciona en HTML y en cualquier framework. Si tu proyecto usa un empaquetador, importa solo este componente.</p>
+      <sami-code-snippet heading="Instalar y usar">
+        <script type="text/plain" data-language="html" data-label="HTML">
+<link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
+<script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
+
+<sami-map label="Sedes y almacenes" height="380px" fit-markers locate></sami-map>
+        </script>
+        <script type="text/plain" data-language="js" data-label="JavaScript">
+const el = document.querySelector('sami-map');
+
+// Entra (true) o sale (false) de pantalla completa.
+el.addEventListener('samiExpand', event => {
+  console.log(event.detail); // boolean
+});
+// Más eventos: samiMapClick, samiMarkerClick, samiMarkerDrag, samiMarkerMove, samiMove, samiRouteChange, samiShapeClick
+
+// Métodos (devuelven una promesa)
+await el.clearRoute(); // Borra la ruta
+await el.fitToMarkers(); // Encaja todos los marcadores
+        </script>
+        <script type="text/plain" data-language="bash" data-label="npm">
+npm install @jersson-arrivasplata-rojas/sami
+        </script>
+        <script type="text/plain" data-language="js" data-label="Solo este componente">
+import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+import { defineCustomElement } from '@jersson-arrivasplata-rojas/sami/dist/components/sami-map';
+
+defineCustomElement(); // registra <sami-map> y los componentes que usa
+        </script>
+        <script type="text/plain" data-language="tsx" data-label="React">
+// React 19: la etiqueta tal cual; onsamiExpand escucha el evento samiExpand.
+// React 16–18: envoltorios <SamiMap onSamiExpand> (ver la guía por framework).
+// Tipos: HTMLSamiMapElement en @jersson-arrivasplata-rojas/sami
+export function Ejemplo() {
+  return (
+    <sami-map
+      onsamiExpand={e => console.log(e.detail)}
+      label="Sedes y almacenes"
+      height="380px"
+      fit-markers
+      locate
+    />
+  );
+}
+        </script>
+        <script type="text/plain" data-language="vue" data-label="Vue">
+<!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
+<template>
+  <sami-map
+    @samiExpand="onChange"
+    label="Sedes y almacenes"
+    height="380px"
+    fit-markers
+    locate
+  ></sami-map>
+</template>
+
+<script setup>
+const onChange = event => console.log(event.detail);
+<\/script>
+        </script>
+        <script type="text/plain" data-language="angular" data-label="Angular">
+<!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
+<sami-map
+  (samiExpand)="onChange($event.detail)"
+  label="Sedes y almacenes"
+  height="380px"
+  fit-markers
+  locate
+></sami-map>
+        </script>
+      </sami-code-snippet>
+      <p class="sami-docs-note">Svelte, Solid y los demás, y los detalles de cada framework: <a href="components.html#sami-docs-install">guía de instalación</a> · <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía por framework</a>.</p>
+
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-api">
+      <h2 id="sami-docs-c-api">API</h2>
+      
+      <h3 class="sami-docs-h3" id="sami-docs-c-props">Propiedades</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Propiedad / atributo</th><th scope="col">Descripción</th><th scope="col">Tipo</th><th scope="col">Por defecto</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">attribution</code></th><td><span lang="es">Atribución obligatoria del proveedor de teselas (texto).</span></td><td><code translate="no">string</code></td><td><code translate="no">'© OpenStreetMap'</code></td></tr>
+            <tr><th scope="row"><code translate="no">attributionHref</code><br><code class="sami-docs-attr" translate="no">attribution-href</code></th><td><span lang="es">Enlace de la atribución.</span></td><td><code translate="no">string</code></td><td><code translate="no">'https://www.openstreetmap.org/copyright'</code></td></tr>
+            <tr><th scope="row"><code translate="no">center</code> <sami-badge size="sm">Cambia sola</sami-badge></th><td><span lang="es">Centro: <code>"lat,lng"</code> o <code>[lat, lng]</code>.</span></td><td><code translate="no">number[] | string</code></td><td><code translate="no">'-12.0464,-77.0428'</code></td></tr>
+            <tr><th scope="row"><code translate="no">darkTiles</code><br><code class="sami-docs-attr" translate="no">dark-tiles</code></th><td><span lang="es">Atenúa e invierte las teselas en tema oscuro.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">true</code></td></tr>
+            <tr><th scope="row"><code translate="no">expandable</code></th><td><span lang="es">Botón de pantalla completa.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">fitMarkers</code><br><code class="sami-docs-attr" translate="no">fit-markers</code></th><td><span lang="es">Encaja la vista para que se vean todos los marcadores al cargar.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">geocoder</code></th><td><span lang="es">Función que devuelve la dirección de un punto (se llama al soltar un marcador).</span></td><td><code translate="no">(lat: number, lng: number) =&gt; Promise&lt;string&gt;</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">height</code></th><td><span lang="es">Alto del mapa (CSS).</span></td><td><code translate="no">string</code></td><td><code translate="no">'360px'</code></td></tr>
+            <tr><th scope="row"><code translate="no">interactive</code></th><td><span lang="es">Con <code>false</code>, mapa fijo (para tarjetas): sin controles, sin arrastre y sin foco.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">true</code></td></tr>
+            <tr><th scope="row"><code translate="no">label</code></th><td><span lang="es">Nombre accesible del mapa.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">labels</code></th><td><span lang="es">Muestra el nombre de todos los marcadores junto al pin.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">locate</code></th><td><span lang="es">Muestra el botón «Mi ubicación» (pide permiso de geolocalización).</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">mapStyle</code><br><code class="sami-docs-attr" translate="no">map-style</code></th><td><span lang="es">Estilo de las teselas: <code>standard</code> (color), <code>gray</code> (gris, deja destacar los datos) o <code>muted</code> (suave).</span></td><td><code translate="no">"gray" | "muted" | "standard"</code></td><td><code translate="no">'standard'</code></td></tr>
+            <tr><th scope="row"><code translate="no">markers</code> <sami-badge size="sm">Cambia sola</sami-badge></th><td><span lang="es">Marcadores: array o JSON.</span></td><td><code translate="no"><a href="#sami-docs-t-MapMarker">MapMarker</a>[] | string</code></td><td><code translate="no">[]</code></td></tr>
+            <tr><th scope="row"><code translate="no">maxZoom</code><br><code class="sami-docs-attr" translate="no">max-zoom</code></th><td><span lang="es">Zoom máximo permitido (el servidor de teselas suele llegar a 18–19).</span></td><td><code translate="no">number</code></td><td><code translate="no">18</code></td></tr>
+            <tr><th scope="row"><code translate="no">minZoom</code><br><code class="sami-docs-attr" translate="no">min-zoom</code></th><td><span lang="es">Zoom mínimo permitido.</span></td><td><code translate="no">number</code></td><td><code translate="no">2</code></td></tr>
+            <tr><th scope="row"><code translate="no">pinMode</code><br><code class="sami-docs-attr" translate="no">pin-mode</code></th><td><span lang="es">Modo «poner pin»: cursor de mira; cada clic en el mapa emite <code>samiMapClick</code>.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">popup</code></th><td><span lang="es">Ficha del marcador: <code>float</code> sobre el pin o <code>dock</code> fija abajo, a lo ancho (con foto a la izquierda).</span></td><td><code translate="no">"dock" | "float"</code></td><td><code translate="no">'float'</code></td></tr>
+            <tr><th scope="row"><code translate="no">route</code> <sami-badge size="sm">Cambia sola</sami-badge></th><td><span lang="es">Puntos de la ruta <code>[[lat, lng], …]</code> (JSON o array). Se actualiza al editarla.</span></td><td><code translate="no">[number, number][] | string</code></td><td><code translate="no">[]</code></td></tr>
+            <tr><th scope="row"><code translate="no">routeMode</code><br><code class="sami-docs-attr" translate="no">route-mode</code></th><td><span lang="es">Modo ruta: pulsar el mapa (o Intro) añade un punto; los puntos se arrastran y el «+» de cada tramo inserta otro.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">routeSpeed</code><br><code class="sami-docs-attr" translate="no">route-speed</code></th><td><span lang="es">Velocidad en km/h para estimar el tiempo de cada tramo (0 = sin tiempo).</span></td><td><code translate="no">number</code></td><td><code translate="no">0</code></td></tr>
+            <tr><th scope="row"><code translate="no">routeTone</code><br><code class="sami-docs-attr" translate="no">route-tone</code></th><td><span lang="es">Color de la ruta.</span></td><td><code translate="no">"accent" | "danger" | "info" | "neutral" | "success" | "warning"</code></td><td><code translate="no">'accent'</code></td></tr>
+            <tr><th scope="row"><code translate="no">selected</code> <sami-badge size="sm">Cambia sola</sami-badge></th><td><span lang="es">Id del marcador con la ficha abierta.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">shapes</code></th><td><span lang="es">Rutas, zonas y radios: array o JSON (ver <code>MapShape</code>).</span></td><td><code translate="no"><a href="#sami-docs-t-MapShape">MapShape</a>[] | string</code></td><td><code translate="no">[]</code></td></tr>
+            <tr><th scope="row"><code translate="no">showCoords</code><br><code class="sami-docs-attr" translate="no">show-coords</code></th><td><span lang="es">Muestra las coordenadas mientras se arrastra un marcador o un punto.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">true</code></td></tr>
+            <tr><th scope="row"><code translate="no">showScale</code><br><code class="sami-docs-attr" translate="no">show-scale</code></th><td><span lang="es">Escala gráfica (m/km).</span></td><td><code translate="no">boolean</code></td><td><code translate="no">true</code></td></tr>
+            <tr><th scope="row"><code translate="no">tileUrl</code><br><code class="sami-docs-attr" translate="no">tile-url</code></th><td><span lang="es">Plantilla de teselas: <code>{z}</code>, <code>{x}</code>, <code>{y}</code> y opcional <code>{s}</code> (a, b, c).</span></td><td><code translate="no">string</code></td><td><code translate="no">'https://tile.openstreetmap.org/{z}/{x}/{y}.png'</code></td></tr>
+            <tr><th scope="row"><code translate="no">zoom</code> <sami-badge size="sm">Cambia sola</sami-badge></th><td><span lang="es">Zoom (2 = continente, 12 = ciudad, 16 = calle).</span></td><td><code translate="no">number</code></td><td><code translate="no">12</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-events">Eventos</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Evento</th><th scope="col">Descripción</th><th scope="col">Detalle</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">samiExpand</code></th><td><span lang="es">Entra (<code>true</code>) o sale (<code>false</code>) de pantalla completa.</span></td><td><code translate="no">CustomEvent&lt;boolean&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">samiMapClick</code></th><td><span lang="es">Clic en un hueco del mapa (sin arrastrar); detalle: coordenadas. Úsalo para poner un pin.</span></td><td><code translate="no">CustomEvent&lt;{ lat: number; lng: number; }&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">samiMarkerClick</code></th><td><span lang="es">Clic o Intro en un marcador; detalle: el marcador.</span></td><td><code translate="no">CustomEvent&lt;<a href="#sami-docs-t-MapMarker">MapMarker</a>&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">samiMarkerDrag</code></th><td><span lang="es">Mientras se arrastra un marcador (en cada movimiento).</span></td><td><code translate="no">CustomEvent&lt;<a href="#sami-docs-t-MapMarker">MapMarker</a>&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">samiMarkerMove</code></th><td><span lang="es">Un marcador <code>draggable</code> se soltó en otro sitio; detalle: el marcador con sus nuevas coordenadas.</span></td><td><code translate="no">CustomEvent&lt;<a href="#sami-docs-t-MapMarker">MapMarker</a>&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">samiMove</code></th><td><span lang="es">Fin de un movimiento o zoom; detalle: centro y zoom.</span></td><td><code translate="no">CustomEvent&lt;{ lat: number; lng: number; zoom: number; }&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">samiRouteChange</code></th><td><span lang="es">Al añadir, mover o quitar un punto de la ruta.</span></td><td><code translate="no">CustomEvent&lt;<a href="#sami-docs-t-RouteSummary">RouteSummary</a>&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">samiShapeClick</code></th><td><span lang="es">Clic en una ruta, zona o radio; detalle: la forma.</span></td><td><code translate="no">CustomEvent&lt;<a href="#sami-docs-t-MapShape">MapShape</a>&gt;</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-methods">Métodos</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Método</th><th scope="col">Descripción</th><th scope="col">Firma</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">clearRoute</code></th><td><span lang="es">Borra la ruta.</span></td><td><code translate="no">clearRoute() =&gt; Promise&lt;void&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">fitToMarkers</code></th><td><span lang="es">Encaja todos los marcadores.</span></td><td><code translate="no">fitToMarkers() =&gt; Promise&lt;void&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">flyTo</code></th><td><span lang="es">Centra en un punto (y zoom opcional).</span></td><td><code translate="no">flyTo(lat: number, lng: number, zoom?: number) =&gt; Promise&lt;void&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">getRoute</code></th><td><span lang="es">Ruta actual con tramos y distancias.</span></td><td><code translate="no">getRoute() =&gt; Promise&lt;<a href="#sami-docs-t-MapRoute">MapRoute</a>&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">toggleExpand</code></th><td><span lang="es">Entra o sale de pantalla completa (el mapa ocupa la ventana; Esc sale).</span></td><td><code translate="no">toggleExpand(force?: boolean) =&gt; Promise&lt;void&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">undoRoute</code></th><td><span lang="es">Quita el último punto de la ruta.</span></td><td><code translate="no">undoRoute() =&gt; Promise&lt;void&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">zoomIn</code></th><td><span lang="es">Acerca un nivel.</span></td><td><code translate="no">zoomIn() =&gt; Promise&lt;void&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">zoomOut</code></th><td><span lang="es">Aleja un nivel.</span></td><td><code translate="no">zoomOut() =&gt; Promise&lt;void&gt;</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-types">Tipos de datos</h3>
+        <p>Forma de las listas y objetos que acepta. Asígnalos por JavaScript o, si el tipo admite texto, como JSON en el atributo.</p>
+        <h4 class="sami-docs-h4" id="sami-docs-t-MapGeocoder"><code translate="no">MapGeocoder</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+(lat: number, lng: number) => Promise<string>
+          </script>
+        </sami-code-snippet>
+        <h4 class="sami-docs-h4" id="sami-docs-t-MapMarker"><code translate="no">MapMarker</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export interface MapMarker {
+  id: string;
+  lat: number;
+  lng: number;
+  /** Nombre (y nombre accesible del marcador). */
+  label: string;
+  description?: string;
+  tone?: 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
+  /** Enlace «Ver detalle» en la ficha. */
+  href?: string;
+  /** Texto corto dentro del marcador (número, inicial; en `pill`, el precio). */
+  text?: string;
+  /** `pin` (gota, por defecto) o `pill`: etiqueta con texto, como los precios de un mapa de alojamientos. */
+  variant?: 'pin' | 'pill';
+  /** Se puede arrastrar (o mover con Alt + flechas); emite `samiMarkerMove`. */
+  draggable?: boolean;
+  /** Icono (nombre de sami-icon) dentro del pin, en lugar de `text`. */
+  icon?: string;
+  /** Muestra el nombre junto al pin siempre (también con `labels` en el mapa). */
+  showLabel?: boolean;
+  /** Foto para la ficha. */
+  image?: string;
+  /** Dato destacado en la ficha («Desde S/ 420», «★ 4.9 (2 345)»). */
+  meta?: string;
+}
+          </script>
+        </sami-code-snippet>
+        <h4 class="sami-docs-h4" id="sami-docs-t-MapShape"><code translate="no">MapShape</code></h4>
+        <p><span lang="es">Ruta (línea), zona (polígono) o radio (círculo) dibujados sobre el mapa.</span></p>
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export interface MapShape {
+  id: string;
+  type: 'line' | 'polygon' | 'circle';
+  /** Puntos `[lat, lng]` de la línea o del polígono. */
+  points?: Array<[number, number]>;
+  /** Centro `[lat, lng]` del círculo. */
+  center?: [number, number];
+  /** Radio del círculo, en metros. */
+  radius?: number;
+  /** Nombre (ficha y lista accesible). */
+  label?: string;
+  description?: string;
+  tone?: 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
+  /** Trazo discontinuo (tramo previsto, límite aproximado). */
+  dashed?: boolean;
+}
+          </script>
+        </sami-code-snippet>
+        <h4 class="sami-docs-h4" id="sami-docs-t-MapRoute"><code translate="no">MapRoute</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export interface RouteSummary {
+  points: Array<[number, number]>;
+  legs: RouteLeg[];
+  /** Metros en total. */
+  distance: number;
+  /** Minutos en total (si hay velocidad). */
+  duration?: number;
+}
+          </script>
+        </sami-code-snippet>
+        <h4 class="sami-docs-h4" id="sami-docs-t-RouteSummary"><code translate="no">RouteSummary</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export interface RouteSummary {
+  points: Array<[number, number]>;
+  legs: RouteLeg[];
+  /** Metros en total. */
+  distance: number;
+  /** Minutos en total (si hay velocidad). */
+  duration?: number;
+}
+          </script>
+        </sami-code-snippet>
+      <p class="sami-docs-note">Colores, radios, espacios y tipografía salen de los tokens <code translate="no">--sami-*</code>: <a href="components-personalizar.html#sami-docs-tokens">estilos desde un solo lugar</a>.</p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-related">
+      <h2 id="sami-docs-c-related">Relacionados</h2>
+      <h3 class="sami-docs-h3">Usa</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-copy-button.html"><span>Botón de copiar</span><code translate="no">sami-copy-button</code></a></li><li><a class="sami-docs-chip" href="componente-button.html"><span>Botón</span><code translate="no">sami-button</code></a></li><li><a class="sami-docs-chip" href="componente-close-button.html"><span>Botón de cerrar</span><code translate="no">sami-close-button</code></a></li></ul>
+      <h3 class="sami-docs-h3">En Mapas</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-seat-map.html"><span>Mapa de asientos</span><code translate="no">sami-seat-map</code></a></li></ul>
+    </section>
+    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
+      <a class="sami-docs-pager__link is-prev" href="componente-media-player.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Reproductor multimedia</span></a>
+      <a class="sami-docs-pager__link is-next" href="componente-seat-map.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Mapa de asientos</span></a>
+    </nav>
+  </article>
+  <aside class="sami-docs-toc" aria-label="En esta página">
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+  </aside>
+  </div>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

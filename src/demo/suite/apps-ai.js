@@ -311,7 +311,7 @@ function editorPagina() {
         quote: '<section class="sami-px-6 sami-py-8 sami-vstack sami-gap-3"><blockquote class="sami-blockquote"><p>«Cerramos el mes en dos días.»</p><footer>— Valeria Soto, Norte Labs</footer></blockquote></section>',
         price: `<section class="sami-px-6 sami-py-8 sami-grid-fit" style="--sami-min: 160px">${[['Starter', 'Gratis'], ['Growth', 'US$ 29'], ['Business', 'US$ 79']].map(([n, v]) => `<div class="sami-panel sami-vstack sami-items-center sami-gap-1"><strong>${n}</strong><span class="sami-heading-3">${v}</span></div>`).join('')}</section>`,
         cta: '<section class="sami-px-6 sami-py-8 sami-vstack sami-gap-3 sami-items-center sami-text-center sami-bg-surface-2"><h2 class="sami-heading-2">¿Empezamos?</h2><sami-button variant="primary" label="Crear cuenta"></sami-button></section>',
-        faq: '<section class="sami-px-6 sami-py-8 sami-vstack sami-gap-3"><sami-accordion label="Preguntas"><sami-accordion-item heading="¿Hay prueba gratis?"><p>Sí, 14 días.</p></sami-accordion-item></sami-accordion></section>',
+        faq: '<section class="sami-px-6 sami-py-8 sami-vstack sami-gap-3"><sami-accordion><sami-accordion-item heading="¿Hay prueba gratis?"><p>Sí, 14 días.</p></sami-accordion-item></sami-accordion></section>',
       }[b.k]);
       const draw = () => {
         $in(root, '#pe-list').items = blocks.map(b => ({ id: b.id, label: BLOCKS[b.k][0], icon: BLOCKS[b.k][1] }));

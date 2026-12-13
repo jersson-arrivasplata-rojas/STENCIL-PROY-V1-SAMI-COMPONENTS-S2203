@@ -29,4 +29,9 @@ describe('sami-stepper', () => {
     const page = await newSpecPage({ components: [Stepper], html: `<sami-stepper current="9" steps='${STEPS}'></sami-stepper>` });
     expect(page.root.querySelectorAll('li')[2].getAttribute('aria-current')).toBe('step');
   });
+
+  it('label da nombre a la lista de pasos', async () => {
+    const page = await newSpecPage({ components: [Stepper], html: `<sami-stepper label="Pasos del pedido" steps='${STEPS}'></sami-stepper>` });
+    expect(page.root.querySelector('ol').getAttribute('aria-label')).toBe('Pasos del pedido');
+  });
 });

@@ -18,10 +18,11 @@ if (!/^https:\/\/[^\s/]+/.test(site)) {
 const WWW = path.join(__dirname, '..', 'www');
 // Todas las páginas del sitio: la demo, la portada de la galería y cada página de la guía y de categoría
 const demoPages = fs.existsSync(path.join(WWW, 'demo'))
-  ? fs.readdirSync(path.join(WWW, 'demo')).filter(f => /\.html$/.test(f)).sort()
+  ? fs.readdirSync(path.join(WWW, 'demo')).filter(f => /\.html$/.test(f) && f !== 'index.html').sort()
   : [];
+// dashboard.html y demo/index.html no entran: solo redirigen (a Ejemplos y a la Guía SAMI)
 const PAGES = [{ loc: '/', priority: '1.0' }].concat(
-  demoPages.map(f => ({ loc: '/demo/' + f, priority: f === 'components.html' ? '0.9' : '0.8' })),
+  demoPages.map(f => ({ loc: '/demo/' + f, priority: f === 'components.html' || f === 'ejemplos.html' ? '0.9' : '0.8' })),
 );
 const LANGS = ['es', 'en', 'pt'];
 const today = new Date().toISOString().slice(0, 10);

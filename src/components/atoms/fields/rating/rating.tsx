@@ -1,5 +1,5 @@
 import { Component, Event, EventEmitter, h, Host, Prop, State } from '@stencil/core';
-import { uniqueId } from '../../../../utils/format';
+import { numberFormat, parseJson, uniqueId } from '../../../../utils/format';
 import { getLocale, t } from '../../../../utils/i18n';
 
 const SHAPES: Record<string, string> = {
@@ -81,7 +81,7 @@ export class Rating {
 
   private num(v: number): string {
     try {
-      return new Intl.NumberFormat(getLocale(), { maximumFractionDigits: 1 }).format(v);
+      return numberFormat({ maximumFractionDigits: 1 }).format(v);
     } catch (e) {
       return String(v);
     }
@@ -97,13 +97,7 @@ export class Rating {
     if (!l) return [];
     if (Array.isArray(l)) return l;
     const s = String(l).trim();
-    if (s.charAt(0) === '[') {
-      try {
-        return JSON.parse(s);
-      } catch (e) {
-        return [];
-      }
-    }
+    if (s.charAt(0) === '[') return parseJson<string[]>(s, []);
     return s.split(',').map(x => x.trim());
   }
 

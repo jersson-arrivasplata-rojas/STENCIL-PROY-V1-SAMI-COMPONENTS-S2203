@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tabla de datos · SAMI</title>
+  <meta name="description" content="Búsqueda, orden por columna (aria-sort), paginación, esqueleto de carga, estado vacío que enseña y filas clicables opcionales. Cifras con tabular-nums y alineadas a la derecha." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
+  <link rel="author" href="https://jerssonarrivasplata.com" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="componente-data-table.html" />
+  <link rel="alternate" hreflang="es" href="componente-data-table.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="componente-data-table.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="componente-data-table.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="componente-data-table.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Tabla de datos · SAMI" />
+  <meta property="og:description" content="Búsqueda, orden por columna (aria-sort), paginación, esqueleto de carga, estado vacío que enseña y filas clicables opcionales. Cifras con tabular-nums y alineadas a la derecha." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tabla de datos · SAMI" />
+  <meta name="twitter:description" content="Búsqueda, orden por columna (aria-sort), paginación, esqueleto de carga, estado vacío que enseña y filas clicables opcionales. Cifras con tabular-nums y alineadas a la derecha." />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Tabla de datos",
+      "description": "Búsqueda, orden por columna (aria-sort), paginación, esqueleto de carga, estado vacío que enseña y filas clicables opcionales. Cifras con tabular-nums y alineadas a la derecha.",
+      "inLanguage": "es",
+      "url": "componente-data-table.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Componentes",
+          "item": "componentes.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tabla de datos",
+          "item": "componente-data-table.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Tabla de datos" data-docs-section="componentes">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+  <div class="sami-docs-layout">
+  <article class="sami-docs-article" id="sami-docs-article">
+    <header class="sami-docs-page-head sami-docs-comp-head">
+      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Tablas","href":"components-tablas.html"},{"label":"Tabla de datos"}]'></sami-breadcrumbs>
+      <p class="sami-docs-eyebrow"><sami-icon name="table" size="14"></sami-icon> Tablas</p>
+      <h1 class="sami-docs-page-title">Tabla de datos</h1>
+      <p class="sami-docs-page-lead" lang="es">Búsqueda, orden por columna (aria-sort), paginación, esqueleto de carga, estado vacío que enseña y filas clicables opcionales. Cifras con tabular-nums y alineadas a la derecha.</p>
+      
+      <div class="sami-docs-comp-meta">
+        <code class="sami-docs-tag" translate="no">&lt;sami-data-table&gt;</code>
+        <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-data-table&gt;&lt;/sami-data-table&gt;" label="Copiar la etiqueta"></sami-copy-button>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-tablas.html#sami-gallery-title-edit" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/data-table/data-table.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/data-table/readme.md" target="_blank" label="Readme"></sami-button></span>
+      </div>
+    </header>
+    <section class="sami-docs-block sami-docs-mobile is-scroll" aria-labelledby="sami-docs-c-mobile">
+      <h2 id="sami-docs-c-mobile">En el teléfono</h2>
+      <sami-alert tone="warning" icon="more-horizontal" heading="Se desplaza en horizontal"><span>Las columnas se desplazan en horizontal; deja pocas columnas o usa sami-list-group en el teléfono.</span></sami-alert>
+      <p class="sami-docs-note"><span>Funciona en apps híbridas (Capacitor, Cordova o PWA): es un Web Component dentro de la vista web.</span> <span>Pulsa «Vista móvil» en cualquier ejemplo para verlo a 390 px.</span> <a href="components-movil.html#sami-gallery-support">Qué pasa con cada componente en el teléfono</a></p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-examples">
+      <h2 id="sami-docs-c-examples">Ejemplos</h2>
+      <div class="sami-docs-examples">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-basic-h">
+        <h3 class="sami-gallery-card__title" id="sami-docs-c-basic-h">Básico</h3>
+        <div class="sami-docs-demo">
+          <sami-data-table id="table-edit" caption="Precios por proveedor" searchable="false" page-size="0" density="compact"></sami-data-table>
+        </div>
+        <template class="sami-docs-src" data-js="table-edit:columns,rows">
+          <div class="sami-docs-demo">
+            <sami-data-table id="table-edit" caption="Precios por proveedor" searchable="false" page-size="0" density="compact"></sami-data-table>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-data-table
+              id="table-edit"
+              caption="Precios por proveedor"
+              searchable="false"
+              page-size="0"
+              density="compact"
+            ></sami-data-table>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('#table-edit').columns = [
+              { key: 'name', label: 'Proveedor', editable: 'text' },
+              { key: 'cost', label: 'Costo', type: 'currency', editable: 'number' },
+              { key: 'days', label: 'Plazo (días)', type: 'number', editable: 'number' },
+              { key: 'state', label: 'Estado', type: 'badge', tones: { Activo: 'success', 'En revisión': 'warning', Pausado: 'neutral' }, editable: 'select', options: ['Activo', 'En revisión', 'Pausado'] }
+            ];
+            document.querySelector('#table-edit').rows = [
+              { id: 1, name: 'Andes Textil', cost: 12.4, days: 7, state: 'Activo' },
+              { id: 2, name: 'Pacífico Pack', cost: 3.9, days: 3, state: 'En revisión' },
+              { id: 3, name: 'Selva Viva', cost: 8, days: 12, state: 'Activo' },
+              { id: 4, name: 'Puerto Claro', cost: 21.5, days: 15, state: 'Pausado' }
+            ];
+            document.querySelector('#table-edit').addEventListener('samiCellEdit', e => console.log(e.detail));
+          </script>
+        </sami-code-snippet>
+      </section>
+      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
+      <div class="sami-docs-more-grid">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">striped</code>, <code translate="no">bordered</code> y <code translate="no">selectable</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-tablas.html#sami-gallery-title-table">Tabla de datos</a></p>
+        <div class="sami-docs-demo">
+          <sami-data-table id="table" striped bordered selectable resizable column-toggle persist-key="demo-clientes" caption="Clientes" page-size="5" density="compact"></sami-data-table>
+        </div>
+        <template class="sami-docs-src" data-js="table:columns,rows">
+          <div class="sami-docs-demo">
+            <sami-data-table id="table" striped bordered selectable resizable column-toggle persist-key="demo-clientes" caption="Clientes" page-size="5" density="compact"></sami-data-table>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-data-table
+              id="table"
+              striped
+              bordered
+              selectable
+              resizable
+              column-toggle
+              persist-key="demo-clientes"
+              caption="Clientes"
+              page-size="5"
+              density="compact"
+            ></sami-data-table>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('#table').columns = [
+              { key: 'name', label: 'Cliente', type: 'user', sortable: true },
+              { key: 'plan', label: 'Plan', type: 'badge', tones: { Pro: 'accent', Empresa: 'success', Básico: 'neutral' } },
+              { key: 'mrr', label: 'MRR', type: 'currency', sortable: true },
+              { key: 'delta', label: 'Variación', type: 'delta' }
+            ];
+            document.querySelector('#table').rows = [
+              { id: 1, name: { name: 'Norte Labs', sub: 'Lima' }, plan: 'Empresa', mrr: 4200, delta: 8.2 },
+              { id: 2, name: { name: 'Río Café', sub: 'Cusco' }, plan: 'Básico', mrr: 240, delta: -2.1 },
+              { id: 3, name: { name: 'Delta SAC', sub: 'Arequipa' }, plan: 'Pro', mrr: 960, delta: 0 },
+              { id: 4, name: { name: 'Grupo Andino', sub: 'Trujillo' }, plan: 'Empresa', mrr: 3200, delta: 12.4 },
+              { id: 5, name: { name: 'Vértice Studio', sub: 'Piura' }, plan: 'Pro', mrr: 520, delta: 3.3 },
+              { id: 6, name: { name: 'Pampa Foods', sub: 'Ica' }, plan: 'Pro', mrr: 1280, delta: -0.8 }
+            ];
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">infinite</code>, <code translate="no">page-size</code> y <code translate="no">search-placeholder</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-tablas.html#sami-gallery-title-edit">Tabla editable con carga continua</a></p>
+        <div class="sami-docs-demo">
+          <sami-data-table caption="Pedidos" infinite page-size="8" density="compact" search-placeholder="Buscar pedido"></sami-data-table>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-data-table caption="Pedidos" infinite page-size="8" density="compact" search-placeholder="Buscar pedido"></sami-data-table>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-data-table
+              caption="Pedidos"
+              infinite
+              page-size="8"
+              density="compact"
+              search-placeholder="Buscar pedido"
+            ></sami-data-table>
+          </script>
+        </sami-code-snippet>
+      </section>
+      </div>
+      <div id="sami-docs-c-context">
+        <h3 class="sami-docs-h3">En contexto</h3>
+        <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-tablas.html#sami-gallery-title-edit"><span>Tabla editable con carga continua</span></a></li><li><a class="sami-docs-chip" href="components-tablas.html#sami-gallery-title-table"><span>Tabla de datos</span></a></li></ul>
+      </div>
+      </div>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-try">
+      <h2 id="sami-docs-c-try">Probar sus métodos</h2>
+      <p>Cada botón llama al método sobre el primer <code translate="no">&lt;sami-data-table&gt;</code> de los ejemplos de arriba; el resultado sale debajo. Todos devuelven una promesa: usa <code translate="no">await</code>.</p>
+      <div class="sami-docs-methods" data-sami-methods="sami-data-table">
+        <div class="sami-gallery-row"><sami-button size="sm" variant="secondary" data-sami-method="getExportData" data-sami-args="[]" label="getExportData()" translate="no"></sami-button></div>
+        <pre class="sami-docs-methods__out" aria-live="polite" translate="no"></pre>
+      </div>
+      <sami-code-snippet heading="Métodos">
+        <script type="text/plain" data-language="js" data-label="JavaScript">
+const el = document.querySelector('sami-data-table');
+
+// Columnas visibles y filas tal como se ven (con la búsqueda y el orden aplicados), para exportarlas o imprimirlas
+const r = await el.getExportData(); // → { columns: DataTableColumn[]; rows: DataTableRow[]; }
+        </script>
+      </sami-code-snippet>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-usage">
+      <h2 id="sami-docs-c-usage">Uso</h2>
+      <p>Con SAMI cargado en la página, la etiqueta funciona en HTML y en cualquier framework. Si tu proyecto usa un empaquetador, importa solo este componente.</p>
+      <sami-code-snippet heading="Instalar y usar">
+        <script type="text/plain" data-language="html" data-label="HTML">
+<link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
+<script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
+
+<sami-data-table
+  caption="Precios por proveedor"
+  searchable="false"
+  page-size="0"
+  density="compact"
+></sami-data-table>
+        </script>
+        <script type="text/plain" data-language="js" data-label="JavaScript">
+const el = document.querySelector('sami-data-table');
+
+// Se guardó una celda editable; detalle: fila, columna, valor nuevo y anterior.
+el.addEventListener('samiCellEdit', event => {
+  console.log(event.detail); // DataTableCellEdit
+});
+// Más eventos: samiColumnResize, samiColumnsChange, samiLoadMore, samiRowClick, samiSelectionChange, samiSort
+
+// Métodos (devuelven una promesa)
+await el.getExportData(); // Columnas visibles y filas tal como se ven (con la búsqueda y el orden aplicados), para exportarlas o imprimirlas
+        </script>
+        <script type="text/plain" data-language="bash" data-label="npm">
+npm install @jersson-arrivasplata-rojas/sami
+        </script>
+        <script type="text/plain" data-language="js" data-label="Solo este componente">
+import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+import { defineCustomElement } from '@jersson-arrivasplata-rojas/sami/dist/components/sami-data-table';
+
+defineCustomElement(); // registra <sami-data-table> y los componentes que usa
+        </script>
+        <script type="text/plain" data-language="tsx" data-label="React">
+// React 19: la etiqueta tal cual; onsamiCellEdit escucha el evento samiCellEdit.
+// React 16–18: envoltorios <SamiDataTable onSamiCellEdit> (ver la guía por framework).
+// Tipos: HTMLSamiDataTableElement en @jersson-arrivasplata-rojas/sami
+export function Ejemplo() {
+  return (
+    <sami-data-table
+      onsamiCellEdit={e => console.log(e.detail)}
+      caption="Precios por proveedor"
+      searchable="false"
+      page-size="0"
+      density="compact"
+    />
+  );
+}
+        </script>
+        <script type="text/plain" data-language="vue" data-label="Vue">
+<!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
+<template>
+  <sami-data-table
+    @samiCellEdit="onChange"
+    caption="Precios por proveedor"
+    searchable="false"
+    page-size="0"
+    density="compact"
+  ></sami-data-table>
+</template>
+
+<script setup>
+const onChange = event => console.log(event.detail);
+<\/script>
+        </script>
+        <script type="text/plain" data-language="angular" data-label="Angular">
+<!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
+<sami-data-table
+  (samiCellEdit)="onChange($event.detail)"
+  caption="Precios por proveedor"
+  searchable="false"
+  page-size="0"
+  density="compact"
+></sami-data-table>
+        </script>
+      </sami-code-snippet>
+      <p class="sami-docs-note">Svelte, Solid y los demás, y los detalles de cada framework: <a href="components.html#sami-docs-install">guía de instalación</a> · <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía por framework</a>.</p>
+
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-api">
+      <h2 id="sami-docs-c-api">API</h2>
+      
+      <h3 class="sami-docs-h3" id="sami-docs-c-props">Propiedades</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Propiedad / atributo</th><th scope="col">Descripción</th><th scope="col">Tipo</th><th scope="col">Por defecto</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">bordered</code></th><td><span lang="es">Bordes entre todas las celdas.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">caption</code></th><td><span lang="es">Título accesible (caption).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">columnToggle</code><br><code class="sami-docs-attr" translate="no">column-toggle</code></th><td><span lang="es">Muestra el botón «Columnas» para ocultar o mostrar columnas.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">columns</code></th><td><span lang="es">Columnas (array o JSON).</span></td><td><code translate="no"><a href="#sami-docs-t-DataTableColumn">DataTableColumn</a>[] | string</code></td><td><code translate="no">[]</code></td></tr>
+            <tr><th scope="row"><code translate="no">currency</code></th><td><span lang="es">Moneda de las columnas currency.</span></td><td><code translate="no">string</code></td><td><code translate="no">'USD'</code></td></tr>
+            <tr><th scope="row"><code translate="no">density</code></th><td><span lang="es">Densidad.</span></td><td><code translate="no">"comfortable" | "compact"</code></td><td><code translate="no">'comfortable'</code></td></tr>
+            <tr><th scope="row"><code translate="no">emptyDescription</code><br><code class="sami-docs-attr" translate="no">empty-description</code></th><td><span lang="es">Descripción del estado vacío.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">emptyHeading</code><br><code class="sami-docs-attr" translate="no">empty-heading</code></th><td><span lang="es">Titular del estado vacío sin búsqueda (por defecto, «Aún no hay datos» en el idioma de la página).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">hasMore</code><br><code class="sami-docs-attr" translate="no">has-more</code></th><td><span lang="es">Con <code>infinite</code>: hay más filas en el servidor. Al agotarse las cargadas se emite <code>samiLoadMore</code>.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">infinite</code></th><td><span lang="es">Carga continua en lugar de páginas: muestra <code>page-size</code> filas y añade más al llegar al final (o con «Cargar más»).</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">loading</code></th><td><span lang="es">Estado de carga (esqueleto).</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">pageSize</code><br><code class="sami-docs-attr" translate="no">page-size</code></th><td><span lang="es">Filas por página (0 = sin paginar).</span></td><td><code translate="no">number</code></td><td><code translate="no">8</code></td></tr>
+            <tr><th scope="row"><code translate="no">persistKey</code><br><code class="sami-docs-attr" translate="no">persist-key</code></th><td><span lang="es">Guarda anchos y columnas ocultas en localStorage con esta clave (se recuperan al volver).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">resizable</code></th><td><span lang="es">Permite cambiar el ancho de las columnas arrastrando el borde de la cabecera (o con ← → desde su asa). Doble clic o Enter ajustan al contenido; Inicio o Esc restablecen.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">rowClickable</code><br><code class="sami-docs-attr" translate="no">row-clickable</code></th><td><span lang="es">Filas clicables: emiten samiRowClick y son accesibles con teclado.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">rowKey</code><br><code class="sami-docs-attr" translate="no">row-key</code></th><td><span lang="es">Clave única de fila.</span></td><td><code translate="no">string</code></td><td><code translate="no">'id'</code></td></tr>
+            <tr><th scope="row"><code translate="no">rows</code></th><td><span lang="es">Filas (array o JSON).</span></td><td><code translate="no"><a href="#sami-docs-t-DataTableRow">DataTableRow</a>[] | string</code></td><td><code translate="no">[]</code></td></tr>
+            <tr><th scope="row"><code translate="no">searchPlaceholder</code><br><code class="sami-docs-attr" translate="no">search-placeholder</code></th><td><span lang="es">Placeholder del buscador.</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
+            <tr><th scope="row"><code translate="no">searchable</code></th><td><span lang="es">Muestra el buscador.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">true</code></td></tr>
+            <tr><th scope="row"><code translate="no">selectable</code></th><td><span lang="es">Casillas para seleccionar filas (acciones en lote). Usa <code>rowKey</code> como identificador.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            <tr><th scope="row"><code translate="no">selected</code> <sami-badge size="sm">Cambia sola</sami-badge></th><td><span lang="es">Claves de las filas seleccionadas: array o JSON.</span></td><td><code translate="no">(string | number)[] | string</code></td><td><code translate="no">[]</code></td></tr>
+            <tr><th scope="row"><code translate="no">striped</code></th><td><span lang="es">Filas alternas sombreadas (tablas largas de muchas columnas).</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-events">Eventos</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Evento</th><th scope="col">Descripción</th><th scope="col">Detalle</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">samiCellEdit</code></th><td><span lang="es">Se guardó una celda editable; detalle: fila, columna, valor nuevo y anterior.</span></td><td><code translate="no">CustomEvent&lt;<a href="#sami-docs-t-DataTableCellEdit">DataTableCellEdit</a>&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">samiColumnResize</code></th><td><span lang="es">Se cambió el ancho de una columna.</span></td><td><code translate="no">CustomEvent&lt;{ key: string; width: number; }&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">samiColumnsChange</code></th><td><span lang="es">Cambió el conjunto de columnas ocultas (con <code>column-toggle</code>); detalle: claves ocultas.</span></td><td><code translate="no">CustomEvent&lt;string[]&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">samiLoadMore</code></th><td><span lang="es">Con <code>infinite</code> y <code>has-more</code>: se mostraron todas las filas cargadas; añade más a <code>rows</code>.</span></td><td><code translate="no">CustomEvent&lt;{ loaded: number; }&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">samiRowClick</code></th><td><span lang="es">Clic o Enter sobre una fila.</span></td><td><code translate="no">CustomEvent&lt;{ [x: string]: any; }&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">samiSelectionChange</code></th><td><span lang="es">Cambio de selección (con <code>selectable</code>); detalle: claves seleccionadas.</span></td><td><code translate="no">CustomEvent&lt;(string | number)[]&gt;</code></td></tr>
+            <tr><th scope="row"><code translate="no">samiSort</code></th><td><span lang="es">Cambio de orden.</span></td><td><code translate="no">CustomEvent&lt;{ key: string; direction: "desc" | "asc"; }&gt;</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-methods">Métodos</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Método</th><th scope="col">Descripción</th><th scope="col">Firma</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">getExportData</code></th><td><span lang="es">Columnas visibles y filas tal como se ven (con la búsqueda y el orden aplicados), para exportarlas o imprimirlas. Lo usa <code>sami-export-button</code>.</span></td><td><code translate="no">getExportData() =&gt; Promise&lt;{ columns: <a href="#sami-docs-t-DataTableColumn">DataTableColumn</a>[]; rows: <a href="#sami-docs-t-DataTableRow">DataTableRow</a>[]; }&gt;</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <h3 class="sami-docs-h3" id="sami-docs-c-types">Tipos de datos</h3>
+        <p>Forma de las listas y objetos que acepta. Asígnalos por JavaScript o, si el tipo admite texto, como JSON en el atributo.</p>
+        <h4 class="sami-docs-h4" id="sami-docs-t-DataTableColumn"><code translate="no">DataTableColumn</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export interface DataTableColumn {
+  key: string;
+  label: string;
+  type?: ColumnType;
+  sortable?: boolean;
+  /** Alineación; por defecto los números van a la derecha. */
+  align?: 'start' | 'end' | 'center';
+  /**
+   * badge: valor → tono o estado (`{ "Pagada": "completed", "Vencida": "failed" }`).
+   * Sin mapa, si el valor ya es un estado (`pending`, `online`…) se usa tal cual
+   * y se muestra su nombre traducido.
+   */
+  tones?: Record<string, ToneOrStatus>;
+  /** delta: true si bajar es bueno. */
+  invert?: boolean;
+  /** Ancho CSS opcional. */
+  width?: string;
+  /** Oculta la columna bajo este ancho de viewport (px). */
+  hideBelow?: number;
+  /**
+   * Edición en la celda: `text`, `number` o `select` (con `options`).
+   * Enter, F2 o clic abren el editor; Enter o salir guardan; Esc cancela.
+   */
+  editable?: 'text' | 'number' | 'select' | boolean;
+  /** Opciones del editor `select`. */
+  options?: string[];
+}
+          </script>
+        </sami-code-snippet>
+        <h4 class="sami-docs-h4" id="sami-docs-t-DataTableRow"><code translate="no">DataTableRow</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export type DataTableRow = Record<string, any>;
+          </script>
+        </sami-code-snippet>
+        <h4 class="sami-docs-h4" id="sami-docs-t-DataTableCellEdit"><code translate="no">DataTableCellEdit</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export interface DataTableCellEdit {
+  row: DataTableRow;
+  key: string;
+  value: any;
+  previous: any;
+}
+          </script>
+        </sami-code-snippet>
+        <h4 class="sami-docs-h4" id="sami-docs-t-ToneOrStatus"><code translate="no">ToneOrStatus</code></h4>
+        
+        <sami-code-snippet hide-heading>
+          <script type="text/plain" data-language="ts">
+export type ToneOrStatus = BaseTone | SamiStatus | (string & {});
+          </script>
+        </sami-code-snippet>
+      <h3 class="sami-docs-h3" id="sami-docs-c-slots">Slots</h3>
+        <div class="sami-tbl-wrap sami-docs-api">
+          <table class="sami-tbl">
+            <thead><tr><th scope="col">Slot</th><th scope="col">Descripción</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><code translate="no">toolbar</code></th><td><span lang="es">Controles extra a la derecha de la búsqueda (filtros, exportar).</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      <p class="sami-docs-note">Colores, radios, espacios y tipografía salen de los tokens <code translate="no">--sami-*</code>: <a href="components-personalizar.html#sami-docs-tokens">estilos desde un solo lugar</a>.</p>
+    </section>
+    <section class="sami-docs-block" aria-labelledby="sami-docs-c-related">
+      <h2 id="sami-docs-c-related">Relacionados</h2>
+      <h3 class="sami-docs-h3">Usa</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-badge.html"><span>Insignia</span><code translate="no">sami-badge</code></a></li><li><a class="sami-docs-chip" href="componente-avatar.html"><span>Avatar</span><code translate="no">sami-avatar</code></a></li><li><a class="sami-docs-chip" href="componente-popover.html"><span>Popover</span><code translate="no">sami-popover</code></a></li><li><a class="sami-docs-chip" href="componente-button.html"><span>Botón</span><code translate="no">sami-button</code></a></li><li><a class="sami-docs-chip" href="componente-checkbox.html"><span>Casilla de verificación</span><code translate="no">sami-checkbox</code></a></li><li><a class="sami-docs-chip" href="componente-text-field.html"><span>Campo de texto</span><code translate="no">sami-text-field</code></a></li><li><a class="sami-docs-chip" href="componente-skeleton.html"><span>Esqueleto de carga</span><code translate="no">sami-skeleton</code></a></li><li><a class="sami-docs-chip" href="componente-empty-state.html"><span>Estado vacío</span><code translate="no">sami-empty-state</code></a></li><li><a class="sami-docs-chip" href="componente-spinner.html"><span>Spinner</span><code translate="no">sami-spinner</code></a></li><li><a class="sami-docs-chip" href="componente-pagination.html"><span>Paginación</span><code translate="no">sami-pagination</code></a></li></ul>
+      <h3 class="sami-docs-h3">En Tablas</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-pagination.html"><span>Paginación</span><code translate="no">sami-pagination</code></a></li></ul>
+    </section>
+    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
+      <a class="sami-docs-pager__link is-prev" href="componente-pagination.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Paginación</span></a>
+      <a class="sami-docs-pager__link is-next" href="componente-accordion.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Acordeón</span></a>
+    </nav>
+  </article>
+  <aside class="sami-docs-toc" aria-label="En esta página">
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+  </aside>
+  </div>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

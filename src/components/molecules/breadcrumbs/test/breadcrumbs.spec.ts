@@ -28,4 +28,9 @@ describe('sami-breadcrumbs', () => {
     page.root.querySelector('a').dispatchEvent(click);
     expect(click.defaultPrevented).toBe(true);
   });
+
+  it('label cambia el nombre del nav', async () => {
+    const page = await newSpecPage({ components: [Breadcrumbs], html: `<sami-breadcrumbs label="Ruta de la tienda" items='${items(2)}'></sami-breadcrumbs>` });
+    expect(page.root.querySelector('nav').getAttribute('aria-label')).toBe('Ruta de la tienda');
+  });
 });

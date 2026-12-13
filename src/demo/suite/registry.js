@@ -19,16 +19,36 @@ import { COMMERCE_PAGES } from './comercio.js';
 import { LEARN_PAGES } from './aprendizaje.js';
 import { TOOL_PAGES } from './herramientas.js';
 import { DESIGN_PAGES } from './diseno.js';
+import { homePage } from './inicio.js';
 
 /** Enlace del menú a la lista de una entidad. */
 const L = (id, label) => ({ label: label || ENTITIES[id].title, href: ENTITIES[id].list });
 const I = (label, href, icon, extra = {}) => ({ label, href, icon, ...extra });
 const G = (label, icon, children) => ({ label, icon, children });
 
+/**
+ * Tipos de grupo del menú, en orden. La portada (#/inicio) los usa para presentar las áreas con
+ * los mismos textos que el menú (y scripts/docs-site.js, para la versión sin JavaScript).
+ */
+export const NAV_KINDS = [
+  { kind: 'suite', title: 'Áreas del negocio', desc: 'Lo que usa una empresa en el día a día, con datos de ejemplo de Norte Labs S.A.C.' },
+  { kind: 'sector', title: 'Apps por sector', desc: 'Aplicaciones de otros rubros, cada una con su flujo de principio a fin.' },
+  { kind: 'templates', title: 'Plantillas de pantallas', desc: 'Pantallas sueltas que casi todo proyecto necesita: acceso, precios, perfil, páginas legales y de error.' },
+  { kind: 'components', title: 'Componentes en contexto', desc: 'Los componentes dentro de pantallas reales, para comparar variantes antes de elegir.' },
+];
+
+/**
+ * Menú de SAMI Suite. Cada grupo lleva `kind` (ver NAV_KINDS), un icono y una descripción
+ * corta: sami-nav ignora esos campos; la portada y la página de ejemplos los muestran.
+ */
 export const NAV = [
   {
     heading: 'General',
+    kind: 'suite',
+    icon: 'layout-dashboard',
+    desc: 'El punto de partida: paneles por área, tu día, el calendario, las tareas y tus archivos.',
     items: [
+      I('Inicio', '#/inicio', 'home'),
       G('Paneles', 'layout-dashboard', [
         { label: 'General', href: '#/panel/general' },
         { label: 'Ventas', href: '#/panel/ventas' },
@@ -55,6 +75,9 @@ export const NAV = [
   },
   {
     heading: 'Comercial',
+    kind: 'suite',
+    icon: 'target',
+    desc: 'CRM, clientes, marketing y sitio web: de la primera visita a la venta ganada.',
     items: [
       G('CRM', 'target', [L('leads'), L('deals'), { label: 'Pipeline', href: '#/pipeline' }, L('quotes'), L('activities'), L('trials')]),
       G('Clientes', 'users', [{ label: 'Resumen de clientes', href: '#/clientes' }, L('companies'), L('people'), L('segments'), L('shoppers'), L('feedback'), { label: 'Ficha 360°', href: '#/analitica/cliente' }]),
@@ -73,6 +96,9 @@ export const NAV = [
   },
   {
     heading: 'Tienda y ventas',
+    kind: 'suite',
+    icon: 'store',
+    desc: 'Catálogo, pedidos, promociones, reseñas y el flujo de compra de una tienda online.',
     items: [
       I('Resumen de la tienda', '#/tienda', 'store'),
       G('Catálogo', 'tag', [
@@ -93,6 +119,9 @@ export const NAV = [
   },
   {
     heading: 'Facturación y pagos',
+    kind: 'suite',
+    icon: 'file-text',
+    desc: 'Facturas, boletas, suscripciones, pasarela de pagos y finanzas.',
     items: [
       G('Facturación', 'file-text', [{ label: 'Resumen de facturas', href: '#/facturas' }, L('invoices'), { label: 'Nueva factura', href: '#/facturacion/nueva-factura' }, L('receipts'), L('refunds'), L('subscriptions'), { label: 'Resumen de suscripciones', href: '#/suscripciones' }]),
       G('Boletas y facturas', 'receipt', [
@@ -124,6 +153,9 @@ export const NAV = [
   },
   {
     heading: 'Operación',
+    kind: 'suite',
+    icon: 'package',
+    desc: 'Reservas, inventario y compras, sedes, proyectos y aprobaciones.',
     items: [
       G('Reservas', 'calendar-check', [L('bookings'), L('services'), { label: 'Página de reserva', href: '#/reservas/reservar' }]),
       G('Inventario y compras', 'package', [L('pos'), L('transfers'), L('suppliers')]),
@@ -134,6 +166,9 @@ export const NAV = [
   },
   {
     heading: 'Personas',
+    kind: 'suite',
+    icon: 'users',
+    desc: 'Equipo, vacaciones, turnos, boletas de pago y selección de personal.',
     items: [
       G('Equipo', 'users', [{ label: 'Panel de personas', href: '#/panel/personas' }, L('employees'), L('positions'), { label: 'Desempeño', href: '#/personas/desempeno' }]),
       G('Tiempo y pagos', 'clock', [L('timeoff'), L('timesheets'), { label: 'Turnos', href: '#/personas/turnos' }, L('payslips')]),
@@ -142,6 +177,9 @@ export const NAV = [
   },
   {
     heading: 'Comunicación',
+    kind: 'suite',
+    icon: 'message-square',
+    desc: 'Mensajes, chat del equipo, correo, videollamadas, anuncios y notificaciones.',
     items: [
       I('Mensajes', '#/mensajes', 'message-square'),
       G('Conversaciones', 'inbox', [
@@ -156,6 +194,9 @@ export const NAV = [
   },
   {
     heading: 'Soporte',
+    kind: 'suite',
+    icon: 'life-buoy',
+    desc: 'Mesa de ayuda, tickets, respuestas guardadas y centro de ayuda.',
     items: [
       I('Mesa de ayuda', '#/soporte/mesa', 'inbox'),
       I('Tickets', '#/tickets', 'life-buoy', { badge: 16, badgeTone: 'accent' }),
@@ -167,6 +208,9 @@ export const NAV = [
   },
   {
     heading: 'Analítica',
+    kind: 'suite',
+    icon: 'bar-chart',
+    desc: 'Informes, constructor de informes, embudos y uso del producto.',
     items: [
       G('Análisis', 'bar-chart', [
         { label: 'Informes', href: '#/informes' },
@@ -183,6 +227,9 @@ export const NAV = [
   },
   {
     heading: 'Inteligencia artificial',
+    kind: 'suite',
+    icon: 'bot',
+    desc: 'Asistentes, agentes, flujos automáticos y creación de imagen, vídeo y voz.',
     items: [
       G('Asistentes', 'bot', [{ label: 'Panel de IA', href: '#/panel/ia' }, { label: 'Asistente', href: '#/ia/asistente' }, L('agents'), { label: 'Constructor de agentes', href: '#/ia/constructor-agente' }, L('calls'), { label: 'Espacio del equipo', href: '#/ia/espacio' }]),
       G('Automatización', 'workflow', [L('workflows'), { label: 'Constructor de flujos', href: '#/ia/constructor-flujo' }, L('agentRuns'), L('aiReviews'), { label: 'Modo revisión', href: '#/ia/modo-revision' }]),
@@ -193,6 +240,9 @@ export const NAV = [
   },
   {
     heading: 'Herramientas y documentos',
+    kind: 'suite',
+    icon: 'pencil',
+    desc: 'Pizarra, convertidor de archivos, multimedia y exportación a Excel, Word y PDF.',
     items: [
       I('Pizarra', '#/pizarra', 'pencil'),
       I('Convertidor de archivos', '#/convertidor', 'refresh'),
@@ -211,7 +261,22 @@ export const NAV = [
     ],
   },
   {
+    heading: 'Accesos y sistema',
+    kind: 'suite',
+    icon: 'shield',
+    desc: 'Usuarios, roles y permisos, estado del sistema, auditoría y ajustes.',
+    items: [
+      G('Accesos', 'shield', [L('users'), L('roles'), { label: 'Matriz de permisos', href: '#/accesos/permisos' }, L('invitations'), L('accessRequests'), L('accessActivity'), L('signins'), { label: 'Equipo y accesos', href: '#/equipo' }]),
+      G('Sistema', 'server', [{ label: 'Estado del sistema', href: '#/sistema/estado' }, L('audit'), L('events'), L('errors'), L('jobs'), L('backups'), L('connections'), L('maintenance')]),
+      I('Seguridad', '#/seguridad', 'lock'),
+      I('Ajustes', '#/ajustes', 'settings'),
+    ],
+  },
+  {
     heading: 'Viajes y reservas',
+    kind: 'sector',
+    icon: 'plane',
+    desc: 'Norte Viajes: buscador, resultados con filtros, ficha, reserva y pagos.',
     items: [
       G('Norte Viajes', 'plane', [
         { label: 'Inicio y buscador', href: '#/viajes' },
@@ -223,6 +288,9 @@ export const NAV = [
   },
   {
     heading: 'Comercio y servicios',
+    kind: 'sector',
+    icon: 'utensils',
+    desc: 'Comida a domicilio, cupones, inmuebles, cambio de moneda y calculadoras.',
     items: [
       G('Comida a domicilio', 'utensils', [
         { label: 'Restaurantes', href: '#/comida' },
@@ -240,6 +308,9 @@ export const NAV = [
   },
   {
     heading: 'Aprendizaje y entretenimiento',
+    kind: 'sector',
+    icon: 'presentation',
+    desc: 'Cursos con clases y cuestionarios, entradas con elección de asientos y vídeo.',
     items: [
       G('Cursos', 'presentation', [
         { label: 'Catálogo y planes', href: '#/cursos' },
@@ -256,6 +327,9 @@ export const NAV = [
   },
   {
     heading: 'Salud',
+    kind: 'sector',
+    icon: 'stethoscope',
+    desc: 'Recepción, flujo de pacientes, urgencias, telemedicina e historia clínica.',
     items: [
       G('Atención', 'stethoscope', [
         { label: 'Panel médico', href: '#/panel/medico' },
@@ -270,16 +344,10 @@ export const NAV = [
     ],
   },
   {
-    heading: 'Accesos y sistema',
-    items: [
-      G('Accesos', 'shield', [L('users'), L('roles'), { label: 'Matriz de permisos', href: '#/accesos/permisos' }, L('invitations'), L('accessRequests'), L('accessActivity'), L('signins'), { label: 'Equipo y accesos', href: '#/equipo' }]),
-      G('Sistema', 'server', [{ label: 'Estado del sistema', href: '#/sistema/estado' }, L('audit'), L('events'), L('errors'), L('jobs'), L('backups'), L('connections'), L('maintenance')]),
-      I('Seguridad', '#/seguridad', 'lock'),
-      I('Ajustes', '#/ajustes', 'settings'),
-    ],
-  },
-  {
-    heading: 'Pantallas',
+    heading: 'Plantillas de pantallas',
+    kind: 'templates',
+    icon: 'file',
+    desc: 'Sitio de marca, inicio de sesión y registro, precios, perfil, páginas legales, de error y de mantenimiento.',
     items: [
       I('Sitio de marca', '#/marca', 'globe'),
       G('Acceso', 'log-in', AUTH_KINDS.map(k => ({ label: k.title, href: `#/pantallas/${k.key}` }))),
@@ -302,7 +370,10 @@ export const NAV = [
     ],
   },
   {
-    heading: 'Componentes',
+    heading: 'Componentes en contexto',
+    kind: 'components',
+    icon: 'layers',
+    desc: 'Interfaz, formularios, tablas y gráficos dentro de la suite, alertas y recorridos, y la versión móvil.',
     items: [
       G('Interfaz', 'layers', SHOWCASE.ui.map(x => ({ label: x.title, href: `#/ui/${x.key}` }))),
       G('Formularios', 'pencil', SHOWCASE.forms.map(x => ({ label: x.title, href: `#/formularios/${x.key}` }))),
@@ -311,9 +382,10 @@ export const NAV = [
       I('Organizar página', '#/diseno/organizar', 'move'),
       I('Alertas y recorridos', '#/alertas', 'bell'),
       I('App móvil (Android · iOS)', '#/movil', 'smartphone'),
-      // Iconos, funciones y tema de la interfaz son material de consulta: viven en la galería
+      // Iconos, funciones y tema de la interfaz son material de consulta: viven en la documentación
       // (los enlaces antiguos redirigen: MOVED_TO_GALLERY en reports.js)
-      I('Galería de componentes', 'demo/components.html', 'layout-grid'),
+      // (esta página es Ejemplos: su portada es #/inicio)
+      I('Documentación de componentes', 'componentes.html', 'book-open'),
     ],
   },
 ];
@@ -335,6 +407,7 @@ export const SUITE_PAGES = {
   ...TOOL_PAGES,
   ...DESIGN_PAGES,
   ...MOBILE_PAGES,
+  '#/inicio': () => homePage(NAV, NAV_KINDS),
 };
 
 /** Rutas de detalle: no están en el menú, pero el router y el buscador las conocen. */

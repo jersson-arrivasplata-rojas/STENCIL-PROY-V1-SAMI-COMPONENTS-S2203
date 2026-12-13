@@ -60,4 +60,11 @@ describe('sami-bottom-nav', () => {
     expect(links[0].hasAttribute('aria-current')).toBe(false);
     expect(links[1].textContent).toContain('(3)');
   });
+
+  it('label nombra el historial; sin él usa «Mensajes» traducido', async () => {
+    const page = await newSpecPage({ components: [Chat], html: `<sami-chat label="Conversación con soporte" messages='${MSGS}'></sami-chat>` });
+    expect(page.root.querySelector('[role="log"]').getAttribute('aria-label')).toBe('Conversación con soporte');
+    const plain = await newSpecPage({ components: [Chat], html: `<sami-chat messages='${MSGS}'></sami-chat>` });
+    expect(plain.root.querySelector('[role="log"]').getAttribute('aria-label')).toBeTruthy();
+  });
 });

@@ -22,6 +22,7 @@ import { CalculatorDetail, CalculatorShuffle } from "./components/organims/calcu
 import { CalendarChange, CalendarEvent } from "./components/organims/calendar/calendar";
 import { CartItem, CartTotals } from "./components/organims/cart/cart";
 import { PromoResult } from "./components/molecules/promo-code/promo-code";
+import { CategoryMenuItem, CategoryMenuSelect } from "./components/organims/category-menu/category-menu";
 import { CategoryItem } from "./components/molecules/category-nav/category-nav";
 import { ChartType } from "./components/organims/chart/chart";
 import { ChartData } from "./utils/chart";
@@ -72,6 +73,7 @@ import { NavGroup, NavItem } from "./components/organims/nav/nav";
 import { NavOverflowItem } from "./components/molecules/nav-overflow/nav-overflow";
 import { NavChange } from "./components/mobile/nav-stack/nav-stack";
 import { NavbarLink } from "./components/organims/navbar/navbar";
+import { CategoryMenuItem as CategoryMenuItem1 } from "./components/organims/category-menu/category-menu";
 import { OnboardingSlide } from "./components/mobile/onboarding/onboarding";
 import { Courier, TrackerStep } from "./components/organims/order-tracker/order-tracker";
 import { PayMethod } from "./components/molecules/pay-info/pay-info";
@@ -134,6 +136,7 @@ export { CalculatorDetail, CalculatorShuffle } from "./components/organims/calcu
 export { CalendarChange, CalendarEvent } from "./components/organims/calendar/calendar";
 export { CartItem, CartTotals } from "./components/organims/cart/cart";
 export { PromoResult } from "./components/molecules/promo-code/promo-code";
+export { CategoryMenuItem, CategoryMenuSelect } from "./components/organims/category-menu/category-menu";
 export { CategoryItem } from "./components/molecules/category-nav/category-nav";
 export { ChartType } from "./components/organims/chart/chart";
 export { ChartData } from "./utils/chart";
@@ -184,6 +187,7 @@ export { NavGroup, NavItem } from "./components/organims/nav/nav";
 export { NavOverflowItem } from "./components/molecules/nav-overflow/nav-overflow";
 export { NavChange } from "./components/mobile/nav-stack/nav-stack";
 export { NavbarLink } from "./components/organims/navbar/navbar";
+export { CategoryMenuItem as CategoryMenuItem1 } from "./components/organims/category-menu/category-menu";
 export { OnboardingSlide } from "./components/mobile/onboarding/onboarding";
 export { Courier, TrackerStep } from "./components/organims/order-tracker/order-tracker";
 export { PayMethod } from "./components/molecules/pay-info/pay-info";
@@ -1098,6 +1102,11 @@ export namespace Components {
          */
         "label"?: string;
         /**
+          * En fila (logo y nombre al lado) o apilada (logo encima, centrada: presentación de marca, acceso, splash).
+          * @default 'row'
+         */
+        "layout": 'row' | 'stacked';
+        /**
           * Nombre de la aplicación o la empresa.
          */
         "name": string;
@@ -1112,6 +1121,10 @@ export namespace Components {
           * @default []
          */
         "items": string | BreadcrumbItem[];
+        /**
+          * Nombre accesible de la navegación (por defecto «Ruta de navegación»).
+         */
+        "label"?: string;
         /**
           * A partir de cuántos elementos se pliegan los intermedios.
           * @default 4
@@ -1638,6 +1651,65 @@ export namespace Components {
         "serviceFee"?: number;
     }
     /**
+     * Menú de categorías para tiendas y catálogos: un botón abre un panel con la lista de
+     * categorías a la izquierda y, a la derecha, los grupos de enlaces de la categoría
+     * activa en columnas («Por marca», «Por resolución»…). La categoría cambia al pasar el
+     * ratón, con el foco o con las flechas. En pantallas estrechas ocupa la pantalla y se
+     * navega por niveles (lista → categoría → volver).
+     * Dentro de `sami-navbar` se usa con la propiedad `categories`.
+     */
+    interface SamiCategoryMenu {
+        /**
+          * Elemento al que se alinea el panel (selector; primero se busca entre los ancestros). Por defecto, la cabecera que lo contiene.
+         */
+        "anchor"?: string;
+        /**
+          * Ancho (px) por debajo del cual el panel ocupa la pantalla y se navega por niveles.
+          * @default 1024
+         */
+        "breakpoint": number;
+        /**
+          * Columnas de grupos en el panel.
+          * @default 4
+         */
+        "columns": number;
+        /**
+          * Cierra el panel (el foco vuelve al botón si estaba dentro).
+         */
+        "hide": () => Promise<void>;
+        /**
+          * Categorías (array o JSON).
+          * @default []
+         */
+        "items": string | CategoryMenuItem[];
+        /**
+          * Texto del botón (por defecto «Categorías»).
+         */
+        "label"?: string;
+        /**
+          * Panel abierto.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Abre el panel.
+         */
+        "show": () => Promise<void>;
+        /**
+          * Abre o cierra el panel.
+         */
+        "toggle": () => Promise<void>;
+        /**
+          * Categoría activa (su `id`). Por defecto, la primera.
+         */
+        "value"?: string;
+        /**
+          * Estilo del botón.
+          * @default 'primary'
+         */
+        "variant": 'primary' | 'secondary' | 'ghost';
+    }
+    /**
      * Navegación por categorías con icono o ilustración: los mosaicos de
      * «Explora también» o la fila de categorías con icono de los buscadores
      * (Tours · Guías · Experiencias · Movilidad…).
@@ -1817,6 +1889,10 @@ export namespace Components {
           * Altura del hilo (CSS); por defecto ocupa el alto disponible.
          */
         "height"?: string;
+        /**
+          * Nombre accesible del hilo de mensajes (por defecto «Mensajes»).
+         */
+        "label"?: string;
         /**
           * Tu nombre, para los mensajes enviados desde el redactor.
           * @default ''
@@ -5805,6 +5881,10 @@ export namespace Components {
      * Barra de navegación para sitios y portales (para la app con rail lateral
      * usa sami-app-shell + sami-topbar). Marca, enlaces con submenús y acciones;
      * por debajo de `expand` los enlaces pasan a un panel lateral con su botón.
+     * Para tiendas: `categories` añade el botón «Categorías» con su panel (sami-category-menu),
+     * el slot `search` deja un buscador junto a la marca y `layout="stacked"` pasa los enlaces
+     * a una segunda fila. En pantallas estrechas el buscador baja a su propia fila y los botones
+     * de `actions` con icono muestran solo el icono.
      */
     interface SamiNavbar {
         /**
@@ -5817,6 +5897,14 @@ export namespace Components {
           * @default '/'
          */
         "brandHref": string;
+        /**
+          * Categorías de la tienda: añade el botón «Categorías» antes de la marca (ver sami-category-menu).
+         */
+        "categories"?: string | CategoryMenuItem1[];
+        /**
+          * Texto del botón de categorías.
+         */
+        "categoriesLabel"?: string;
         /**
           * Desde qué ancho se ven los enlaces en la barra (por debajo, menú en panel).
           * @default 'md'
@@ -5831,6 +5919,11 @@ export namespace Components {
           * Nombre accesible del `nav`.
          */
         "label"?: string;
+        /**
+          * `inline`: marca, enlaces y acciones en una fila. `stacked`: los enlaces van en una segunda fila.
+          * @default 'inline'
+         */
+        "layout": 'inline' | 'stacked';
         /**
           * Logo (URL de imagen); decorativo, el nombre va en `brand`.
          */
@@ -6133,6 +6226,59 @@ export namespace Components {
           * @default ''
          */
         "heading": string;
+    }
+    /**
+     * Carga de la página: se ve desde el primer pintado y se apaga sola cuando la página terminó
+     * de cargar (evento `load`). Ponlo como primer hijo de `<body>`.
+     * - Antes de que llegue JavaScript ya se ve: su aspecto está en sami.css (no espera al componente).
+     *   Si JavaScript fallara, sami.css lo quita a los 12 s para no bloquear la página.
+     * - `variant="overlay"` (por defecto): cubre la página con el indicador y un mensaje, y evita ver
+     *   los componentes a medio pintar. `variant="bar"`: una barra fina arriba que no tapa nada.
+     * - `wait-for="sami-app-shell, sami-chart"`: además espera a que esos componentes estén listos.
+     * - En apps de una página: `show()` al cambiar de ruta y `hide()` al terminar.
+     * - Mientras carga, `<html>` lleva `aria-busy="true"` y el mensaje se anuncia (role="status").
+     */
+    interface SamiPageLoader {
+        /**
+          * Lo quita (respeta `min-duration`).
+         */
+        "hide": () => Promise<void>;
+        /**
+          * Logo sobre el indicador (solo `overlay`).
+         */
+        "logo"?: string;
+        /**
+          * Mensaje (visible en `overlay`; en `bar`, solo para lectores de pantalla). Por defecto «Cargando…».
+         */
+        "message"?: string;
+        /**
+          * Tiempo mínimo visible en ms, para que no parpadee en cargas muy rápidas.
+          * @default 0
+         */
+        "minDuration": number;
+        /**
+          * Visible. Empieza visible y pasa a false al cargar la página.
+          * @default true
+         */
+        "open": boolean;
+        /**
+          * Lo vuelve a mostrar (p. ej. al cambiar de ruta en una app de una página).
+         */
+        "show": () => Promise<void>;
+        /**
+          * Tiempo máximo en ms: pasado este tiempo se quita aunque algo siga cargando.
+          * @default 10000
+         */
+        "timeout": number;
+        /**
+          * Forma: pantalla completa con indicador o barra fina arriba.
+          * @default 'overlay'
+         */
+        "variant": 'overlay' | 'bar';
+        /**
+          * Selectores de componentes que también hay que esperar (separados por comas).
+         */
+        "waitFor"?: string;
     }
     /**
      * Paginación con rango legible ("Mostrando 1–8 de 42"), anterior/siguiente
@@ -7104,6 +7250,10 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
+          * Nombre accesible del grupo (por defecto «Cantidad de …» con `name`, o «Cantidad»).
+         */
+        "label"?: string;
+        /**
           * Máximo.
           * @default 99
          */
@@ -7911,6 +8061,31 @@ export namespace Components {
         "submitLabel"?: string;
     }
     /**
+     * Botón que abre una búsqueda (paleta de comandos, buscador del sitio): lupa, texto y atajo.
+     * Parece un campo, pero es un botón: no se escribe en él, abre la búsqueda.
+     * - `shortcut` muestra el atajo con `sami-kbd` y lo anuncia con `aria-keyshortcuts`
+     *   (el atajo en sí lo escucha quien abre la búsqueda, p. ej. `sami-command-palette`).
+     * - `compact` deja solo la lupa (el texto queda como nombre accesible).
+     * - Ancho con `--sami-search-button-width` (por defecto hasta 380 px).
+     * Lo usa `sami-topbar` con `search-label`.
+     */
+    interface SamiSearchButton {
+        /**
+          * Solo la lupa, sin texto ni atajo.
+          * @default false
+         */
+        "compact": boolean;
+        /**
+          * Texto visible y nombre accesible. Por defecto, «Buscar».
+         */
+        "label"?: string;
+        /**
+          * Atajo de teclado que se muestra ("mod+k"). Vacío para no mostrarlo.
+          * @default 'mod+k'
+         */
+        "shortcut": string;
+    }
+    /**
      * Segmento de `sami-search-bar`: una etiqueta arriba («Destino») y el valor
      * debajo («Cusco»).
      * - `type="text"`: campo de texto con sugerencias (combobox).
@@ -8606,6 +8781,10 @@ export namespace Components {
          */
         "current": number;
         /**
+          * Nombre accesible de la lista de pasos («Hitos del proyecto»).
+         */
+        "label"?: string;
+        /**
           * Disposición. En pantallas estrechas el horizontal muestra solo el paso actual.
           * @default 'horizontal'
          */
@@ -9244,6 +9423,7 @@ export namespace Components {
     /**
      * Alterna entre tema claro y oscuro escribiendo <html data-theme>.
      * La elección se guarda en localStorage; sin elección se sigue al sistema.
+     * Si otra parte cambia `data-theme` (syncDocument, otra microapp), el botón lo sigue.
      */
     interface SamiThemeToggle {
         /**
@@ -9651,6 +9831,60 @@ export namespace Components {
         "value": string;
     }
     /**
+     * Una escala del sistema de diseño dibujada con sus propios tokens: tamaños de letra (con un
+     * texto de muestra), espacios (barras), radios o sombras (casillas). Lee los valores de la
+     * página, así que enseña también tu tema y se actualiza si cambia.
+     * - `kind`: text, space, radius o shadow. Sin `tokens`, la escala de SAMI.
+     * - `tokens`: tus propios tokens (array, JSON o separados por comas), p. ej. `--mi-espacio-1, …`.
+     */
+    interface SamiTokenScale {
+        /**
+          * Qué escala dibuja.
+          * @default 'space'
+         */
+        "kind": 'text' | 'space' | 'radius' | 'shadow';
+        /**
+          * Nombre accesible de la lista.
+         */
+        "label"?: string;
+        /**
+          * Texto de muestra de la escala de letra.
+          * @default 'Aa'
+         */
+        "sample": string;
+        /**
+          * Tokens propios; si se omite, los de SAMI para ese `kind`.
+         */
+        "tokens"?: string | string[];
+    }
+    /**
+     * Muestras de color de un grupo de tokens: el color y su valor en el tema claro y en el oscuro.
+     * Lee los valores reales de la página, así que enseña también tu marca (applyBrand(), un tema
+     * propio o tokens redefinidos) y se actualiza sola si cambian.
+     * - `tokens`: nombres de variables CSS, como array, JSON o separados por comas.
+     * - `themes="false"`: solo el valor del tema actual.
+     */
+    interface SamiTokenSwatches {
+        /**
+          * Título del grupo («Superficies»).
+         */
+        "heading"?: string;
+        /**
+          * Vuelve a leer los valores (p. ej. tras cambiar tokens desde JavaScript).
+         */
+        "refresh": () => Promise<void>;
+        /**
+          * Muestra el valor del tema claro y el del oscuro (si no, solo el actual).
+          * @default true
+         */
+        "themes": boolean;
+        /**
+          * Tokens a mostrar: `["--sami-bg","--sami-surface"]` o `--sami-bg, --sami-surface`.
+          * @default []
+         */
+        "tokens": string | string[];
+    }
+    /**
      * Barra superior de una pantalla de app: botón atrás, título y acciones.
      * Respeta la muesca (`--sami-safe-top`) y usa el alto de barra del modo (56 px en
      * Android, 44 px en iOS). El botón atrás emite `samiBack` (cancelable); dentro de
@@ -9722,6 +9956,8 @@ export namespace Components {
      * - `mobile-only` la oculta en escritorio (sitios con barra lateral fija): dentro de
      *   `sami-app-shell` sigue su `breakpoint`; sola, se oculta desde 1024 px.
      * - Dentro de `sami-app-shell` el botón lleva `aria-expanded` y `aria-controls`.
+     * - El buscador es un `sami-search-button`; `search-placement="end"` lo lleva a la
+     *   derecha, junto a las acciones.
      */
     interface SamiTopbar {
         /**
@@ -9742,6 +9978,11 @@ export namespace Components {
           * Texto del disparador de búsqueda. Si se omite, no se muestra el buscador.
          */
         "searchLabel"?: string;
+        /**
+          * Dónde va el buscador: tras el contenido (start) o a la derecha, junto a las acciones (end).
+          * @default 'start'
+         */
+        "searchPlacement": 'start' | 'end';
     }
     /**
      * Recorrido guiado o anuncio de novedad: un globo que señala un elemento de la
@@ -10501,6 +10742,10 @@ export interface SamiCartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiCartElement;
 }
+export interface SamiCategoryMenuCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiCategoryMenuElement;
+}
 export interface SamiCategoryNavCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiCategoryNavElement;
@@ -10733,6 +10978,10 @@ export interface SamiOtpInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiOtpInputElement;
 }
+export interface SamiPageLoaderCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiPageLoaderElement;
+}
 export interface SamiPaginationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiPaginationElement;
@@ -10808,6 +11057,10 @@ export interface SamiScrollspyCustomEvent<T> extends CustomEvent<T> {
 export interface SamiSearchBarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiSearchBarElement;
+}
+export interface SamiSearchButtonCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiSearchButtonElement;
 }
 export interface SamiSearchFieldCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -11511,6 +11764,32 @@ declare global {
     var HTMLSamiCartElement: {
         prototype: HTMLSamiCartElement;
         new (): HTMLSamiCartElement;
+    };
+    interface HTMLSamiCategoryMenuElementEventMap {
+        "samiToggle": boolean;
+        "samiSelect": CategoryMenuSelect;
+    }
+    /**
+     * Menú de categorías para tiendas y catálogos: un botón abre un panel con la lista de
+     * categorías a la izquierda y, a la derecha, los grupos de enlaces de la categoría
+     * activa en columnas («Por marca», «Por resolución»…). La categoría cambia al pasar el
+     * ratón, con el foco o con las flechas. En pantallas estrechas ocupa la pantalla y se
+     * navega por niveles (lista → categoría → volver).
+     * Dentro de `sami-navbar` se usa con la propiedad `categories`.
+     */
+    interface HTMLSamiCategoryMenuElement extends Components.SamiCategoryMenu, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiCategoryMenuElementEventMap>(type: K, listener: (this: HTMLSamiCategoryMenuElement, ev: SamiCategoryMenuCustomEvent<HTMLSamiCategoryMenuElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiCategoryMenuElementEventMap>(type: K, listener: (this: HTMLSamiCategoryMenuElement, ev: SamiCategoryMenuCustomEvent<HTMLSamiCategoryMenuElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLSamiCategoryMenuElement: {
+        prototype: HTMLSamiCategoryMenuElement;
+        new (): HTMLSamiCategoryMenuElement;
     };
     interface HTMLSamiCategoryNavElementEventMap {
         "samiChange": string;
@@ -13102,6 +13381,10 @@ declare global {
      * Barra de navegación para sitios y portales (para la app con rail lateral
      * usa sami-app-shell + sami-topbar). Marca, enlaces con submenús y acciones;
      * por debajo de `expand` los enlaces pasan a un panel lateral con su botón.
+     * Para tiendas: `categories` añade el botón «Categorías» con su panel (sami-category-menu),
+     * el slot `search` deja un buscador junto a la marca y `layout="stacked"` pasa los enlaces
+     * a una segunda fila. En pantallas estrechas el buscador baja a su propia fila y los botones
+     * de `actions` con icono muestran solo el icono.
      */
     interface HTMLSamiNavbarElement extends Components.SamiNavbar, HTMLStencilElement {
     }
@@ -13237,6 +13520,34 @@ declare global {
     var HTMLSamiPageHeaderElement: {
         prototype: HTMLSamiPageHeaderElement;
         new (): HTMLSamiPageHeaderElement;
+    };
+    interface HTMLSamiPageLoaderElementEventMap {
+        "samiLoaded": void;
+    }
+    /**
+     * Carga de la página: se ve desde el primer pintado y se apaga sola cuando la página terminó
+     * de cargar (evento `load`). Ponlo como primer hijo de `<body>`.
+     * - Antes de que llegue JavaScript ya se ve: su aspecto está en sami.css (no espera al componente).
+     *   Si JavaScript fallara, sami.css lo quita a los 12 s para no bloquear la página.
+     * - `variant="overlay"` (por defecto): cubre la página con el indicador y un mensaje, y evita ver
+     *   los componentes a medio pintar. `variant="bar"`: una barra fina arriba que no tapa nada.
+     * - `wait-for="sami-app-shell, sami-chart"`: además espera a que esos componentes estén listos.
+     * - En apps de una página: `show()` al cambiar de ruta y `hide()` al terminar.
+     * - Mientras carga, `<html>` lleva `aria-busy="true"` y el mensaje se anuncia (role="status").
+     */
+    interface HTMLSamiPageLoaderElement extends Components.SamiPageLoader, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiPageLoaderElementEventMap>(type: K, listener: (this: HTMLSamiPageLoaderElement, ev: SamiPageLoaderCustomEvent<HTMLSamiPageLoaderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiPageLoaderElementEventMap>(type: K, listener: (this: HTMLSamiPageLoaderElement, ev: SamiPageLoaderCustomEvent<HTMLSamiPageLoaderElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLSamiPageLoaderElement: {
+        prototype: HTMLSamiPageLoaderElement;
+        new (): HTMLSamiPageLoaderElement;
     };
     interface HTMLSamiPaginationElementEventMap {
         "samiPageChange": number;
@@ -13855,6 +14166,32 @@ declare global {
         prototype: HTMLSamiSearchBarElement;
         new (): HTMLSamiSearchBarElement;
     };
+    interface HTMLSamiSearchButtonElementEventMap {
+        "samiSearchOpen": void;
+    }
+    /**
+     * Botón que abre una búsqueda (paleta de comandos, buscador del sitio): lupa, texto y atajo.
+     * Parece un campo, pero es un botón: no se escribe en él, abre la búsqueda.
+     * - `shortcut` muestra el atajo con `sami-kbd` y lo anuncia con `aria-keyshortcuts`
+     *   (el atajo en sí lo escucha quien abre la búsqueda, p. ej. `sami-command-palette`).
+     * - `compact` deja solo la lupa (el texto queda como nombre accesible).
+     * - Ancho con `--sami-search-button-width` (por defecto hasta 380 px).
+     * Lo usa `sami-topbar` con `search-label`.
+     */
+    interface HTMLSamiSearchButtonElement extends Components.SamiSearchButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiSearchButtonElementEventMap>(type: K, listener: (this: HTMLSamiSearchButtonElement, ev: SamiSearchButtonCustomEvent<HTMLSamiSearchButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiSearchButtonElementEventMap>(type: K, listener: (this: HTMLSamiSearchButtonElement, ev: SamiSearchButtonCustomEvent<HTMLSamiSearchButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLSamiSearchButtonElement: {
+        prototype: HTMLSamiSearchButtonElement;
+        new (): HTMLSamiSearchButtonElement;
+    };
     interface HTMLSamiSearchFieldElementEventMap {
         "samiOpen": void;
         "samiClose": void;
@@ -14352,6 +14689,7 @@ declare global {
     /**
      * Alterna entre tema claro y oscuro escribiendo <html data-theme>.
      * La elección se guarda en localStorage; sin elección se sigue al sistema.
+     * Si otra parte cambia `data-theme` (syncDocument, otra microapp), el botón lo sigue.
      */
     interface HTMLSamiThemeToggleElement extends Components.SamiThemeToggle, HTMLStencilElement {
         addEventListener<K extends keyof HTMLSamiThemeToggleElementEventMap>(type: K, listener: (this: HTMLSamiThemeToggleElement, ev: SamiThemeToggleCustomEvent<HTMLSamiThemeToggleElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -14512,6 +14850,32 @@ declare global {
         prototype: HTMLSamiToggleButtonElement;
         new (): HTMLSamiToggleButtonElement;
     };
+    /**
+     * Una escala del sistema de diseño dibujada con sus propios tokens: tamaños de letra (con un
+     * texto de muestra), espacios (barras), radios o sombras (casillas). Lee los valores de la
+     * página, así que enseña también tu tema y se actualiza si cambia.
+     * - `kind`: text, space, radius o shadow. Sin `tokens`, la escala de SAMI.
+     * - `tokens`: tus propios tokens (array, JSON o separados por comas), p. ej. `--mi-espacio-1, …`.
+     */
+    interface HTMLSamiTokenScaleElement extends Components.SamiTokenScale, HTMLStencilElement {
+    }
+    var HTMLSamiTokenScaleElement: {
+        prototype: HTMLSamiTokenScaleElement;
+        new (): HTMLSamiTokenScaleElement;
+    };
+    /**
+     * Muestras de color de un grupo de tokens: el color y su valor en el tema claro y en el oscuro.
+     * Lee los valores reales de la página, así que enseña también tu marca (applyBrand(), un tema
+     * propio o tokens redefinidos) y se actualiza sola si cambian.
+     * - `tokens`: nombres de variables CSS, como array, JSON o separados por comas.
+     * - `themes="false"`: solo el valor del tema actual.
+     */
+    interface HTMLSamiTokenSwatchesElement extends Components.SamiTokenSwatches, HTMLStencilElement {
+    }
+    var HTMLSamiTokenSwatchesElement: {
+        prototype: HTMLSamiTokenSwatchesElement;
+        new (): HTMLSamiTokenSwatchesElement;
+    };
     interface HTMLSamiToolbarElementEventMap {
         "samiBack": void;
     }
@@ -14560,6 +14924,8 @@ declare global {
      * - `mobile-only` la oculta en escritorio (sitios con barra lateral fija): dentro de
      *   `sami-app-shell` sigue su `breakpoint`; sola, se oculta desde 1024 px.
      * - Dentro de `sami-app-shell` el botón lleva `aria-expanded` y `aria-controls`.
+     * - El buscador es un `sami-search-button`; `search-placement="end"` lo lleva a la
+     *   derecha, junto a las acciones.
      */
     interface HTMLSamiTopbarElement extends Components.SamiTopbar, HTMLStencilElement {
         addEventListener<K extends keyof HTMLSamiTopbarElementEventMap>(type: K, listener: (this: HTMLSamiTopbarElement, ev: SamiTopbarCustomEvent<HTMLSamiTopbarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -14875,6 +15241,7 @@ declare global {
         "sami-card-image": HTMLSamiCardImageElement;
         "sami-carousel": HTMLSamiCarouselElement;
         "sami-cart": HTMLSamiCartElement;
+        "sami-category-menu": HTMLSamiCategoryMenuElement;
         "sami-category-nav": HTMLSamiCategoryNavElement;
         "sami-chart": HTMLSamiChartElement;
         "sami-chat": HTMLSamiChatElement;
@@ -14962,6 +15329,7 @@ declare global {
         "sami-order-tracker": HTMLSamiOrderTrackerElement;
         "sami-otp-input": HTMLSamiOtpInputElement;
         "sami-page-header": HTMLSamiPageHeaderElement;
+        "sami-page-loader": HTMLSamiPageLoaderElement;
         "sami-pagination": HTMLSamiPaginationElement;
         "sami-paragraph": HTMLSamiParagraphElement;
         "sami-password-field": HTMLSamiPasswordFieldElement;
@@ -14993,6 +15361,7 @@ declare global {
         "sami-scrollspy": HTMLSamiScrollspyElement;
         "sami-seal": HTMLSamiSealElement;
         "sami-search-bar": HTMLSamiSearchBarElement;
+        "sami-search-button": HTMLSamiSearchButtonElement;
         "sami-search-field": HTMLSamiSearchFieldElement;
         "sami-seat-map": HTMLSamiSeatMapElement;
         "sami-section-heading": HTMLSamiSectionHeadingElement;
@@ -15031,6 +15400,8 @@ declare global {
         "sami-timeline": HTMLSamiTimelineElement;
         "sami-toaster": HTMLSamiToasterElement;
         "sami-toggle-button": HTMLSamiToggleButtonElement;
+        "sami-token-scale": HTMLSamiTokenScaleElement;
+        "sami-token-swatches": HTMLSamiTokenSwatchesElement;
         "sami-toolbar": HTMLSamiToolbarElement;
         "sami-tooltip": HTMLSamiTooltipElement;
         "sami-topbar": HTMLSamiTopbarElement;
@@ -15918,6 +16289,11 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * En fila (logo y nombre al lado) o apilada (logo encima, centrada: presentación de marca, acceso, splash).
+          * @default 'row'
+         */
+        "layout"?: 'row' | 'stacked';
+        /**
           * Nombre de la aplicación o la empresa.
          */
         "name": string;
@@ -15932,6 +16308,10 @@ declare namespace LocalJSX {
           * @default []
          */
         "items"?: string | BreadcrumbItem[];
+        /**
+          * Nombre accesible de la navegación (por defecto «Ruta de navegación»).
+         */
+        "label"?: string;
         /**
           * A partir de cuántos elementos se pliegan los intermedios.
           * @default 4
@@ -16498,6 +16878,61 @@ declare namespace LocalJSX {
         "serviceFee"?: number;
     }
     /**
+     * Menú de categorías para tiendas y catálogos: un botón abre un panel con la lista de
+     * categorías a la izquierda y, a la derecha, los grupos de enlaces de la categoría
+     * activa en columnas («Por marca», «Por resolución»…). La categoría cambia al pasar el
+     * ratón, con el foco o con las flechas. En pantallas estrechas ocupa la pantalla y se
+     * navega por niveles (lista → categoría → volver).
+     * Dentro de `sami-navbar` se usa con la propiedad `categories`.
+     */
+    interface SamiCategoryMenu {
+        /**
+          * Elemento al que se alinea el panel (selector; primero se busca entre los ancestros). Por defecto, la cabecera que lo contiene.
+         */
+        "anchor"?: string;
+        /**
+          * Ancho (px) por debajo del cual el panel ocupa la pantalla y se navega por niveles.
+          * @default 1024
+         */
+        "breakpoint"?: number;
+        /**
+          * Columnas de grupos en el panel.
+          * @default 4
+         */
+        "columns"?: number;
+        /**
+          * Categorías (array o JSON).
+          * @default []
+         */
+        "items"?: string | CategoryMenuItem[];
+        /**
+          * Texto del botón (por defecto «Categorías»).
+         */
+        "label"?: string;
+        /**
+          * Se emite al elegir un enlace o una categoría sin grupos. Con `preventDefault()` no se navega.
+         */
+        "onSamiSelect"?: (event: SamiCategoryMenuCustomEvent<CategoryMenuSelect>) => void;
+        /**
+          * Se emite al abrir o cerrar; el detalle es el nuevo estado.
+         */
+        "onSamiToggle"?: (event: SamiCategoryMenuCustomEvent<boolean>) => void;
+        /**
+          * Panel abierto.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Categoría activa (su `id`). Por defecto, la primera.
+         */
+        "value"?: string;
+        /**
+          * Estilo del botón.
+          * @default 'primary'
+         */
+        "variant"?: 'primary' | 'secondary' | 'ghost';
+    }
+    /**
      * Navegación por categorías con icono o ilustración: los mosaicos de
      * «Explora también» o la fila de categorías con icono de los buscadores
      * (Tours · Guías · Experiencias · Movilidad…).
@@ -16677,6 +17112,10 @@ declare namespace LocalJSX {
           * Altura del hilo (CSS); por defecto ocupa el alto disponible.
          */
         "height"?: string;
+        /**
+          * Nombre accesible del hilo de mensajes (por defecto «Mensajes»).
+         */
+        "label"?: string;
         /**
           * Tu nombre, para los mensajes enviados desde el redactor.
           * @default ''
@@ -20715,6 +21154,10 @@ declare namespace LocalJSX {
      * Barra de navegación para sitios y portales (para la app con rail lateral
      * usa sami-app-shell + sami-topbar). Marca, enlaces con submenús y acciones;
      * por debajo de `expand` los enlaces pasan a un panel lateral con su botón.
+     * Para tiendas: `categories` añade el botón «Categorías» con su panel (sami-category-menu),
+     * el slot `search` deja un buscador junto a la marca y `layout="stacked"` pasa los enlaces
+     * a una segunda fila. En pantallas estrechas el buscador baja a su propia fila y los botones
+     * de `actions` con icono muestran solo el icono.
      */
     interface SamiNavbar {
         /**
@@ -20727,6 +21170,14 @@ declare namespace LocalJSX {
           * @default '/'
          */
         "brandHref"?: string;
+        /**
+          * Categorías de la tienda: añade el botón «Categorías» antes de la marca (ver sami-category-menu).
+         */
+        "categories"?: string | CategoryMenuItem1[];
+        /**
+          * Texto del botón de categorías.
+         */
+        "categoriesLabel"?: string;
         /**
           * Desde qué ancho se ven los enlaces en la barra (por debajo, menú en panel).
           * @default 'md'
@@ -20741,6 +21192,11 @@ declare namespace LocalJSX {
           * Nombre accesible del `nav`.
          */
         "label"?: string;
+        /**
+          * `inline`: marca, enlaces y acciones en una fila. `stacked`: los enlaces van en una segunda fila.
+          * @default 'inline'
+         */
+        "layout"?: 'inline' | 'stacked';
         /**
           * Logo (URL de imagen); decorativo, el nombre va en `brand`.
          */
@@ -21047,6 +21503,55 @@ declare namespace LocalJSX {
           * @default ''
          */
         "heading"?: string;
+    }
+    /**
+     * Carga de la página: se ve desde el primer pintado y se apaga sola cuando la página terminó
+     * de cargar (evento `load`). Ponlo como primer hijo de `<body>`.
+     * - Antes de que llegue JavaScript ya se ve: su aspecto está en sami.css (no espera al componente).
+     *   Si JavaScript fallara, sami.css lo quita a los 12 s para no bloquear la página.
+     * - `variant="overlay"` (por defecto): cubre la página con el indicador y un mensaje, y evita ver
+     *   los componentes a medio pintar. `variant="bar"`: una barra fina arriba que no tapa nada.
+     * - `wait-for="sami-app-shell, sami-chart"`: además espera a que esos componentes estén listos.
+     * - En apps de una página: `show()` al cambiar de ruta y `hide()` al terminar.
+     * - Mientras carga, `<html>` lleva `aria-busy="true"` y el mensaje se anuncia (role="status").
+     */
+    interface SamiPageLoader {
+        /**
+          * Logo sobre el indicador (solo `overlay`).
+         */
+        "logo"?: string;
+        /**
+          * Mensaje (visible en `overlay`; en `bar`, solo para lectores de pantalla). Por defecto «Cargando…».
+         */
+        "message"?: string;
+        /**
+          * Tiempo mínimo visible en ms, para que no parpadee en cargas muy rápidas.
+          * @default 0
+         */
+        "minDuration"?: number;
+        /**
+          * Se emite al quitarse.
+         */
+        "onSamiLoaded"?: (event: SamiPageLoaderCustomEvent<void>) => void;
+        /**
+          * Visible. Empieza visible y pasa a false al cargar la página.
+          * @default true
+         */
+        "open"?: boolean;
+        /**
+          * Tiempo máximo en ms: pasado este tiempo se quita aunque algo siga cargando.
+          * @default 10000
+         */
+        "timeout"?: number;
+        /**
+          * Forma: pantalla completa con indicador o barra fina arriba.
+          * @default 'overlay'
+         */
+        "variant"?: 'overlay' | 'bar';
+        /**
+          * Selectores de componentes que también hay que esperar (separados por comas).
+         */
+        "waitFor"?: string;
     }
     /**
      * Paginación con rango legible ("Mostrando 1–8 de 42"), anterior/siguiente
@@ -22038,6 +22543,10 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * Nombre accesible del grupo (por defecto «Cantidad de …» con `name`, o «Cantidad»).
+         */
+        "label"?: string;
+        /**
           * Máximo.
           * @default 99
          */
@@ -22865,6 +23374,35 @@ declare namespace LocalJSX {
         "submitLabel"?: string;
     }
     /**
+     * Botón que abre una búsqueda (paleta de comandos, buscador del sitio): lupa, texto y atajo.
+     * Parece un campo, pero es un botón: no se escribe en él, abre la búsqueda.
+     * - `shortcut` muestra el atajo con `sami-kbd` y lo anuncia con `aria-keyshortcuts`
+     *   (el atajo en sí lo escucha quien abre la búsqueda, p. ej. `sami-command-palette`).
+     * - `compact` deja solo la lupa (el texto queda como nombre accesible).
+     * - Ancho con `--sami-search-button-width` (por defecto hasta 380 px).
+     * Lo usa `sami-topbar` con `search-label`.
+     */
+    interface SamiSearchButton {
+        /**
+          * Solo la lupa, sin texto ni atajo.
+          * @default false
+         */
+        "compact"?: boolean;
+        /**
+          * Texto visible y nombre accesible. Por defecto, «Buscar».
+         */
+        "label"?: string;
+        /**
+          * Al pulsarlo: pide abrir la búsqueda.
+         */
+        "onSamiSearchOpen"?: (event: SamiSearchButtonCustomEvent<void>) => void;
+        /**
+          * Atajo de teclado que se muestra ("mod+k"). Vacío para no mostrarlo.
+          * @default 'mod+k'
+         */
+        "shortcut"?: string;
+    }
+    /**
      * Segmento de `sami-search-bar`: una etiqueta arriba («Destino») y el valor
      * debajo («Cusco»).
      * - `type="text"`: campo de texto con sugerencias (combobox).
@@ -23536,6 +24074,10 @@ declare namespace LocalJSX {
          */
         "current"?: number;
         /**
+          * Nombre accesible de la lista de pasos («Hitos del proyecto»).
+         */
+        "label"?: string;
+        /**
           * Se emite al pulsar un paso completado (con `clickable`); el detalle es su índice.
          */
         "onSamiStepClick"?: (event: SamiStepperCustomEvent<number>) => void;
@@ -24166,6 +24708,7 @@ declare namespace LocalJSX {
     /**
      * Alterna entre tema claro y oscuro escribiendo <html data-theme>.
      * La elección se guarda en localStorage; sin elección se sigue al sistema.
+     * Si otra parte cambia `data-theme` (syncDocument, otra microapp), el botón lo sigue.
      */
     interface SamiThemeToggle {
         /**
@@ -24589,6 +25132,56 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * Una escala del sistema de diseño dibujada con sus propios tokens: tamaños de letra (con un
+     * texto de muestra), espacios (barras), radios o sombras (casillas). Lee los valores de la
+     * página, así que enseña también tu tema y se actualiza si cambia.
+     * - `kind`: text, space, radius o shadow. Sin `tokens`, la escala de SAMI.
+     * - `tokens`: tus propios tokens (array, JSON o separados por comas), p. ej. `--mi-espacio-1, …`.
+     */
+    interface SamiTokenScale {
+        /**
+          * Qué escala dibuja.
+          * @default 'space'
+         */
+        "kind"?: 'text' | 'space' | 'radius' | 'shadow';
+        /**
+          * Nombre accesible de la lista.
+         */
+        "label"?: string;
+        /**
+          * Texto de muestra de la escala de letra.
+          * @default 'Aa'
+         */
+        "sample"?: string;
+        /**
+          * Tokens propios; si se omite, los de SAMI para ese `kind`.
+         */
+        "tokens"?: string | string[];
+    }
+    /**
+     * Muestras de color de un grupo de tokens: el color y su valor en el tema claro y en el oscuro.
+     * Lee los valores reales de la página, así que enseña también tu marca (applyBrand(), un tema
+     * propio o tokens redefinidos) y se actualiza sola si cambian.
+     * - `tokens`: nombres de variables CSS, como array, JSON o separados por comas.
+     * - `themes="false"`: solo el valor del tema actual.
+     */
+    interface SamiTokenSwatches {
+        /**
+          * Título del grupo («Superficies»).
+         */
+        "heading"?: string;
+        /**
+          * Muestra el valor del tema claro y el del oscuro (si no, solo el actual).
+          * @default true
+         */
+        "themes"?: boolean;
+        /**
+          * Tokens a mostrar: `["--sami-bg","--sami-surface"]` o `--sami-bg, --sami-surface`.
+          * @default []
+         */
+        "tokens"?: string | string[];
+    }
+    /**
      * Barra superior de una pantalla de app: botón atrás, título y acciones.
      * Respeta la muesca (`--sami-safe-top`) y usa el alto de barra del modo (56 px en
      * Android, 44 px en iOS). El botón atrás emite `samiBack` (cancelable); dentro de
@@ -24664,6 +25257,8 @@ declare namespace LocalJSX {
      * - `mobile-only` la oculta en escritorio (sitios con barra lateral fija): dentro de
      *   `sami-app-shell` sigue su `breakpoint`; sola, se oculta desde 1024 px.
      * - Dentro de `sami-app-shell` el botón lleva `aria-expanded` y `aria-controls`.
+     * - El buscador es un `sami-search-button`; `search-placement="end"` lo lleva a la
+     *   derecha, junto a las acciones.
      */
     interface SamiTopbar {
         /**
@@ -24692,6 +25287,11 @@ declare namespace LocalJSX {
           * Texto del disparador de búsqueda. Si se omite, no se muestra el buscador.
          */
         "searchLabel"?: string;
+        /**
+          * Dónde va el buscador: tras el contenido (start) o a la derecha, junto a las acciones (end).
+          * @default 'start'
+         */
+        "searchPlacement"?: 'start' | 'end';
     }
     /**
      * Recorrido guiado o anuncio de novedad: un globo que señala un elemento de la
@@ -25520,10 +26120,12 @@ declare namespace LocalJSX {
         "description": string;
         "href": string;
         "label": string;
+        "layout": 'row' | 'stacked';
     }
     interface SamiBreadcrumbsAttributes {
         "items": string | BreadcrumbItem[];
         "maxItems": number;
+        "label": string;
         "separator": 'chevron' | 'slash' | 'arrow' | 'pipe' | 'dot';
     }
     interface SamiButtonAttributes {
@@ -25632,6 +26234,16 @@ declare namespace LocalJSX {
         "hideSummary": boolean;
         "editable": boolean;
     }
+    interface SamiCategoryMenuAttributes {
+        "items": string | CategoryMenuItem[];
+        "label": string;
+        "value": string;
+        "open": boolean;
+        "anchor": string;
+        "columns": number;
+        "breakpoint": number;
+        "variant": 'primary' | 'secondary' | 'ghost';
+    }
     interface SamiCategoryNavAttributes {
         "items": string | CategoryItem[];
         "value": string;
@@ -25673,6 +26285,7 @@ declare namespace LocalJSX {
         "composer": boolean;
         "placeholder": string;
         "height": string;
+        "label": string;
     }
     interface SamiCheckboxAttributes {
         "requiredMessage": string;
@@ -26489,6 +27102,9 @@ declare namespace LocalJSX {
         "translucent": boolean;
         "variant": 'surface' | 'inverse';
         "label": string;
+        "categories": string | CategoryMenuItem[];
+        "categoriesLabel": string;
+        "layout": 'inline' | 'stacked';
     }
     interface SamiNumberFieldAttributes {
         "requiredMessage": string;
@@ -26548,6 +27164,15 @@ declare namespace LocalJSX {
     interface SamiPageHeaderAttributes {
         "heading": string;
         "description": string;
+    }
+    interface SamiPageLoaderAttributes {
+        "open": boolean;
+        "variant": 'overlay' | 'bar';
+        "message": string;
+        "logo": string;
+        "waitFor": string;
+        "minDuration": number;
+        "timeout": number;
     }
     interface SamiPaginationAttributes {
         "page": number;
@@ -26755,6 +27380,7 @@ declare namespace LocalJSX {
         "collapsible": boolean;
         "addLabel": string;
         "name": string;
+        "label": string;
         "size": 'sm' | 'md';
         "variant": 'solid' | 'outline';
         "disabled": boolean;
@@ -26916,6 +27542,11 @@ declare namespace LocalJSX {
         "size": 'md' | 'lg';
         "autoAdvance": boolean;
     }
+    interface SamiSearchButtonAttributes {
+        "label": string;
+        "shortcut": string;
+        "compact": boolean;
+    }
     interface SamiSearchFieldAttributes {
         "label": string;
         "placeholder": string;
@@ -27053,6 +27684,7 @@ declare namespace LocalJSX {
         "current": number;
         "orientation": 'horizontal' | 'vertical';
         "clickable": boolean;
+        "label": string;
     }
     interface SamiStopwatchAttributes {
         "mode": 'stopwatch' | 'timer';
@@ -27270,6 +27902,17 @@ declare namespace LocalJSX {
         "attribute": string;
         "value": string;
     }
+    interface SamiTokenScaleAttributes {
+        "kind": 'text' | 'space' | 'radius' | 'shadow';
+        "tokens": string | string[];
+        "sample": string;
+        "label": string;
+    }
+    interface SamiTokenSwatchesAttributes {
+        "heading": string;
+        "tokens": string | string[];
+        "themes": boolean;
+    }
     interface SamiToolbarAttributes {
         "heading": string;
         "headingLevel": 1 | 2 | 3;
@@ -27286,6 +27929,7 @@ declare namespace LocalJSX {
     }
     interface SamiTopbarAttributes {
         "searchLabel": string;
+        "searchPlacement": 'start' | 'end';
         "menuLabel": string;
         "menuPlacement": 'start' | 'end';
         "mobileOnly": boolean;
@@ -27445,6 +28089,7 @@ declare namespace LocalJSX {
         "sami-card-image": Omit<SamiCardImage, keyof SamiCardImageAttributes> & { [K in keyof SamiCardImage & keyof SamiCardImageAttributes]?: SamiCardImage[K] } & { [K in keyof SamiCardImage & keyof SamiCardImageAttributes as `attr:${K}`]?: SamiCardImageAttributes[K] } & { [K in keyof SamiCardImage & keyof SamiCardImageAttributes as `prop:${K}`]?: SamiCardImage[K] };
         "sami-carousel": Omit<SamiCarousel, keyof SamiCarouselAttributes> & { [K in keyof SamiCarousel & keyof SamiCarouselAttributes]?: SamiCarousel[K] } & { [K in keyof SamiCarousel & keyof SamiCarouselAttributes as `attr:${K}`]?: SamiCarouselAttributes[K] } & { [K in keyof SamiCarousel & keyof SamiCarouselAttributes as `prop:${K}`]?: SamiCarousel[K] };
         "sami-cart": Omit<SamiCart, keyof SamiCartAttributes> & { [K in keyof SamiCart & keyof SamiCartAttributes]?: SamiCart[K] } & { [K in keyof SamiCart & keyof SamiCartAttributes as `attr:${K}`]?: SamiCartAttributes[K] } & { [K in keyof SamiCart & keyof SamiCartAttributes as `prop:${K}`]?: SamiCart[K] };
+        "sami-category-menu": Omit<SamiCategoryMenu, keyof SamiCategoryMenuAttributes> & { [K in keyof SamiCategoryMenu & keyof SamiCategoryMenuAttributes]?: SamiCategoryMenu[K] } & { [K in keyof SamiCategoryMenu & keyof SamiCategoryMenuAttributes as `attr:${K}`]?: SamiCategoryMenuAttributes[K] } & { [K in keyof SamiCategoryMenu & keyof SamiCategoryMenuAttributes as `prop:${K}`]?: SamiCategoryMenu[K] };
         "sami-category-nav": Omit<SamiCategoryNav, keyof SamiCategoryNavAttributes> & { [K in keyof SamiCategoryNav & keyof SamiCategoryNavAttributes]?: SamiCategoryNav[K] } & { [K in keyof SamiCategoryNav & keyof SamiCategoryNavAttributes as `attr:${K}`]?: SamiCategoryNavAttributes[K] } & { [K in keyof SamiCategoryNav & keyof SamiCategoryNavAttributes as `prop:${K}`]?: SamiCategoryNav[K] };
         "sami-chart": Omit<SamiChart, keyof SamiChartAttributes> & { [K in keyof SamiChart & keyof SamiChartAttributes]?: SamiChart[K] } & { [K in keyof SamiChart & keyof SamiChartAttributes as `attr:${K}`]?: SamiChartAttributes[K] } & { [K in keyof SamiChart & keyof SamiChartAttributes as `prop:${K}`]?: SamiChart[K] };
         "sami-chat": Omit<SamiChat, keyof SamiChatAttributes> & { [K in keyof SamiChat & keyof SamiChatAttributes]?: SamiChat[K] } & { [K in keyof SamiChat & keyof SamiChatAttributes as `attr:${K}`]?: SamiChatAttributes[K] } & { [K in keyof SamiChat & keyof SamiChatAttributes as `prop:${K}`]?: SamiChat[K] };
@@ -27532,6 +28177,7 @@ declare namespace LocalJSX {
         "sami-order-tracker": Omit<SamiOrderTracker, keyof SamiOrderTrackerAttributes> & { [K in keyof SamiOrderTracker & keyof SamiOrderTrackerAttributes]?: SamiOrderTracker[K] } & { [K in keyof SamiOrderTracker & keyof SamiOrderTrackerAttributes as `attr:${K}`]?: SamiOrderTrackerAttributes[K] } & { [K in keyof SamiOrderTracker & keyof SamiOrderTrackerAttributes as `prop:${K}`]?: SamiOrderTracker[K] };
         "sami-otp-input": Omit<SamiOtpInput, keyof SamiOtpInputAttributes> & { [K in keyof SamiOtpInput & keyof SamiOtpInputAttributes]?: SamiOtpInput[K] } & { [K in keyof SamiOtpInput & keyof SamiOtpInputAttributes as `attr:${K}`]?: SamiOtpInputAttributes[K] } & { [K in keyof SamiOtpInput & keyof SamiOtpInputAttributes as `prop:${K}`]?: SamiOtpInput[K] };
         "sami-page-header": Omit<SamiPageHeader, keyof SamiPageHeaderAttributes> & { [K in keyof SamiPageHeader & keyof SamiPageHeaderAttributes]?: SamiPageHeader[K] } & { [K in keyof SamiPageHeader & keyof SamiPageHeaderAttributes as `attr:${K}`]?: SamiPageHeaderAttributes[K] } & { [K in keyof SamiPageHeader & keyof SamiPageHeaderAttributes as `prop:${K}`]?: SamiPageHeader[K] };
+        "sami-page-loader": Omit<SamiPageLoader, keyof SamiPageLoaderAttributes> & { [K in keyof SamiPageLoader & keyof SamiPageLoaderAttributes]?: SamiPageLoader[K] } & { [K in keyof SamiPageLoader & keyof SamiPageLoaderAttributes as `attr:${K}`]?: SamiPageLoaderAttributes[K] } & { [K in keyof SamiPageLoader & keyof SamiPageLoaderAttributes as `prop:${K}`]?: SamiPageLoader[K] };
         "sami-pagination": Omit<SamiPagination, keyof SamiPaginationAttributes> & { [K in keyof SamiPagination & keyof SamiPaginationAttributes]?: SamiPagination[K] } & { [K in keyof SamiPagination & keyof SamiPaginationAttributes as `attr:${K}`]?: SamiPaginationAttributes[K] } & { [K in keyof SamiPagination & keyof SamiPaginationAttributes as `prop:${K}`]?: SamiPagination[K] };
         "sami-paragraph": Omit<SamiParagraph, keyof SamiParagraphAttributes> & { [K in keyof SamiParagraph & keyof SamiParagraphAttributes]?: SamiParagraph[K] } & { [K in keyof SamiParagraph & keyof SamiParagraphAttributes as `attr:${K}`]?: SamiParagraphAttributes[K] } & { [K in keyof SamiParagraph & keyof SamiParagraphAttributes as `prop:${K}`]?: SamiParagraph[K] };
         "sami-password-field": Omit<SamiPasswordField, keyof SamiPasswordFieldAttributes> & { [K in keyof SamiPasswordField & keyof SamiPasswordFieldAttributes]?: SamiPasswordField[K] } & { [K in keyof SamiPasswordField & keyof SamiPasswordFieldAttributes as `attr:${K}`]?: SamiPasswordFieldAttributes[K] } & { [K in keyof SamiPasswordField & keyof SamiPasswordFieldAttributes as `prop:${K}`]?: SamiPasswordField[K] };
@@ -27563,6 +28209,7 @@ declare namespace LocalJSX {
         "sami-scrollspy": Omit<SamiScrollspy, keyof SamiScrollspyAttributes> & { [K in keyof SamiScrollspy & keyof SamiScrollspyAttributes]?: SamiScrollspy[K] } & { [K in keyof SamiScrollspy & keyof SamiScrollspyAttributes as `attr:${K}`]?: SamiScrollspyAttributes[K] } & { [K in keyof SamiScrollspy & keyof SamiScrollspyAttributes as `prop:${K}`]?: SamiScrollspy[K] };
         "sami-seal": Omit<SamiSeal, keyof SamiSealAttributes> & { [K in keyof SamiSeal & keyof SamiSealAttributes]?: SamiSeal[K] } & { [K in keyof SamiSeal & keyof SamiSealAttributes as `attr:${K}`]?: SamiSealAttributes[K] } & { [K in keyof SamiSeal & keyof SamiSealAttributes as `prop:${K}`]?: SamiSeal[K] };
         "sami-search-bar": Omit<SamiSearchBar, keyof SamiSearchBarAttributes> & { [K in keyof SamiSearchBar & keyof SamiSearchBarAttributes]?: SamiSearchBar[K] } & { [K in keyof SamiSearchBar & keyof SamiSearchBarAttributes as `attr:${K}`]?: SamiSearchBarAttributes[K] } & { [K in keyof SamiSearchBar & keyof SamiSearchBarAttributes as `prop:${K}`]?: SamiSearchBar[K] };
+        "sami-search-button": Omit<SamiSearchButton, keyof SamiSearchButtonAttributes> & { [K in keyof SamiSearchButton & keyof SamiSearchButtonAttributes]?: SamiSearchButton[K] } & { [K in keyof SamiSearchButton & keyof SamiSearchButtonAttributes as `attr:${K}`]?: SamiSearchButtonAttributes[K] } & { [K in keyof SamiSearchButton & keyof SamiSearchButtonAttributes as `prop:${K}`]?: SamiSearchButton[K] };
         "sami-search-field": Omit<SamiSearchField, keyof SamiSearchFieldAttributes> & { [K in keyof SamiSearchField & keyof SamiSearchFieldAttributes]?: SamiSearchField[K] } & { [K in keyof SamiSearchField & keyof SamiSearchFieldAttributes as `attr:${K}`]?: SamiSearchFieldAttributes[K] } & { [K in keyof SamiSearchField & keyof SamiSearchFieldAttributes as `prop:${K}`]?: SamiSearchField[K] } & OneOf<"label", SamiSearchField["label"], SamiSearchFieldAttributes["label"]>;
         "sami-seat-map": Omit<SamiSeatMap, keyof SamiSeatMapAttributes> & { [K in keyof SamiSeatMap & keyof SamiSeatMapAttributes]?: SamiSeatMap[K] } & { [K in keyof SamiSeatMap & keyof SamiSeatMapAttributes as `attr:${K}`]?: SamiSeatMapAttributes[K] } & { [K in keyof SamiSeatMap & keyof SamiSeatMapAttributes as `prop:${K}`]?: SamiSeatMap[K] };
         "sami-section-heading": Omit<SamiSectionHeading, keyof SamiSectionHeadingAttributes> & { [K in keyof SamiSectionHeading & keyof SamiSectionHeadingAttributes]?: SamiSectionHeading[K] } & { [K in keyof SamiSectionHeading & keyof SamiSectionHeadingAttributes as `attr:${K}`]?: SamiSectionHeadingAttributes[K] } & { [K in keyof SamiSectionHeading & keyof SamiSectionHeadingAttributes as `prop:${K}`]?: SamiSectionHeading[K] };
@@ -27601,6 +28248,8 @@ declare namespace LocalJSX {
         "sami-timeline": Omit<SamiTimeline, keyof SamiTimelineAttributes> & { [K in keyof SamiTimeline & keyof SamiTimelineAttributes]?: SamiTimeline[K] } & { [K in keyof SamiTimeline & keyof SamiTimelineAttributes as `attr:${K}`]?: SamiTimelineAttributes[K] } & { [K in keyof SamiTimeline & keyof SamiTimelineAttributes as `prop:${K}`]?: SamiTimeline[K] };
         "sami-toaster": Omit<SamiToaster, keyof SamiToasterAttributes> & { [K in keyof SamiToaster & keyof SamiToasterAttributes]?: SamiToaster[K] } & { [K in keyof SamiToaster & keyof SamiToasterAttributes as `attr:${K}`]?: SamiToasterAttributes[K] } & { [K in keyof SamiToaster & keyof SamiToasterAttributes as `prop:${K}`]?: SamiToaster[K] };
         "sami-toggle-button": Omit<SamiToggleButton, keyof SamiToggleButtonAttributes> & { [K in keyof SamiToggleButton & keyof SamiToggleButtonAttributes]?: SamiToggleButton[K] } & { [K in keyof SamiToggleButton & keyof SamiToggleButtonAttributes as `attr:${K}`]?: SamiToggleButtonAttributes[K] } & { [K in keyof SamiToggleButton & keyof SamiToggleButtonAttributes as `prop:${K}`]?: SamiToggleButton[K] };
+        "sami-token-scale": Omit<SamiTokenScale, keyof SamiTokenScaleAttributes> & { [K in keyof SamiTokenScale & keyof SamiTokenScaleAttributes]?: SamiTokenScale[K] } & { [K in keyof SamiTokenScale & keyof SamiTokenScaleAttributes as `attr:${K}`]?: SamiTokenScaleAttributes[K] } & { [K in keyof SamiTokenScale & keyof SamiTokenScaleAttributes as `prop:${K}`]?: SamiTokenScale[K] };
+        "sami-token-swatches": Omit<SamiTokenSwatches, keyof SamiTokenSwatchesAttributes> & { [K in keyof SamiTokenSwatches & keyof SamiTokenSwatchesAttributes]?: SamiTokenSwatches[K] } & { [K in keyof SamiTokenSwatches & keyof SamiTokenSwatchesAttributes as `attr:${K}`]?: SamiTokenSwatchesAttributes[K] } & { [K in keyof SamiTokenSwatches & keyof SamiTokenSwatchesAttributes as `prop:${K}`]?: SamiTokenSwatches[K] };
         "sami-toolbar": Omit<SamiToolbar, keyof SamiToolbarAttributes> & { [K in keyof SamiToolbar & keyof SamiToolbarAttributes]?: SamiToolbar[K] } & { [K in keyof SamiToolbar & keyof SamiToolbarAttributes as `attr:${K}`]?: SamiToolbarAttributes[K] } & { [K in keyof SamiToolbar & keyof SamiToolbarAttributes as `prop:${K}`]?: SamiToolbar[K] };
         "sami-tooltip": Omit<SamiTooltip, keyof SamiTooltipAttributes> & { [K in keyof SamiTooltip & keyof SamiTooltipAttributes]?: SamiTooltip[K] } & { [K in keyof SamiTooltip & keyof SamiTooltipAttributes as `attr:${K}`]?: SamiTooltipAttributes[K] } & { [K in keyof SamiTooltip & keyof SamiTooltipAttributes as `prop:${K}`]?: SamiTooltip[K] };
         "sami-topbar": Omit<SamiTopbar, keyof SamiTopbarAttributes> & { [K in keyof SamiTopbar & keyof SamiTopbarAttributes]?: SamiTopbar[K] } & { [K in keyof SamiTopbar & keyof SamiTopbarAttributes as `attr:${K}`]?: SamiTopbarAttributes[K] } & { [K in keyof SamiTopbar & keyof SamiTopbarAttributes as `prop:${K}`]?: SamiTopbar[K] };
@@ -27859,6 +28508,15 @@ declare module "@stencil/core" {
              * el pago hasta alcanzarlo. Opcionalmente incluye el campo de cupón.
              */
             "sami-cart": LocalJSX.IntrinsicElements["sami-cart"] & JSXBase.HTMLAttributes<HTMLSamiCartElement>;
+            /**
+             * Menú de categorías para tiendas y catálogos: un botón abre un panel con la lista de
+             * categorías a la izquierda y, a la derecha, los grupos de enlaces de la categoría
+             * activa en columnas («Por marca», «Por resolución»…). La categoría cambia al pasar el
+             * ratón, con el foco o con las flechas. En pantallas estrechas ocupa la pantalla y se
+             * navega por niveles (lista → categoría → volver).
+             * Dentro de `sami-navbar` se usa con la propiedad `categories`.
+             */
+            "sami-category-menu": LocalJSX.IntrinsicElements["sami-category-menu"] & JSXBase.HTMLAttributes<HTMLSamiCategoryMenuElement>;
             /**
              * Navegación por categorías con icono o ilustración: los mosaicos de
              * «Explora también» o la fila de categorías con icono de los buscadores
@@ -28417,6 +29075,10 @@ declare module "@stencil/core" {
              * Barra de navegación para sitios y portales (para la app con rail lateral
              * usa sami-app-shell + sami-topbar). Marca, enlaces con submenús y acciones;
              * por debajo de `expand` los enlaces pasan a un panel lateral con su botón.
+             * Para tiendas: `categories` añade el botón «Categorías» con su panel (sami-category-menu),
+             * el slot `search` deja un buscador junto a la marca y `layout="stacked"` pasa los enlaces
+             * a una segunda fila. En pantallas estrechas el buscador baja a su propia fila y los botones
+             * de `actions` con icono muestran solo el icono.
              */
             "sami-navbar": LocalJSX.IntrinsicElements["sami-navbar"] & JSXBase.HTMLAttributes<HTMLSamiNavbarElement>;
             /**
@@ -28460,6 +29122,18 @@ declare module "@stencil/core" {
              * Encabezado de página: título (h1), descripción y acciones a la derecha.
              */
             "sami-page-header": LocalJSX.IntrinsicElements["sami-page-header"] & JSXBase.HTMLAttributes<HTMLSamiPageHeaderElement>;
+            /**
+             * Carga de la página: se ve desde el primer pintado y se apaga sola cuando la página terminó
+             * de cargar (evento `load`). Ponlo como primer hijo de `<body>`.
+             * - Antes de que llegue JavaScript ya se ve: su aspecto está en sami.css (no espera al componente).
+             *   Si JavaScript fallara, sami.css lo quita a los 12 s para no bloquear la página.
+             * - `variant="overlay"` (por defecto): cubre la página con el indicador y un mensaje, y evita ver
+             *   los componentes a medio pintar. `variant="bar"`: una barra fina arriba que no tapa nada.
+             * - `wait-for="sami-app-shell, sami-chart"`: además espera a que esos componentes estén listos.
+             * - En apps de una página: `show()` al cambiar de ruta y `hide()` al terminar.
+             * - Mientras carga, `<html>` lleva `aria-busy="true"` y el mensaje se anuncia (role="status").
+             */
+            "sami-page-loader": LocalJSX.IntrinsicElements["sami-page-loader"] & JSXBase.HTMLAttributes<HTMLSamiPageLoaderElement>;
             /**
              * Paginación con rango legible ("Mostrando 1–8 de 42"), anterior/siguiente
              * y páginas con elipsis. aria-current marca la página actual.
@@ -28700,6 +29374,16 @@ declare module "@stencil/core" {
              */
             "sami-search-bar": LocalJSX.IntrinsicElements["sami-search-bar"] & JSXBase.HTMLAttributes<HTMLSamiSearchBarElement>;
             /**
+             * Botón que abre una búsqueda (paleta de comandos, buscador del sitio): lupa, texto y atajo.
+             * Parece un campo, pero es un botón: no se escribe en él, abre la búsqueda.
+             * - `shortcut` muestra el atajo con `sami-kbd` y lo anuncia con `aria-keyshortcuts`
+             *   (el atajo en sí lo escucha quien abre la búsqueda, p. ej. `sami-command-palette`).
+             * - `compact` deja solo la lupa (el texto queda como nombre accesible).
+             * - Ancho con `--sami-search-button-width` (por defecto hasta 380 px).
+             * Lo usa `sami-topbar` con `search-label`.
+             */
+            "sami-search-button": LocalJSX.IntrinsicElements["sami-search-button"] & JSXBase.HTMLAttributes<HTMLSamiSearchButtonElement>;
+            /**
              * Segmento de `sami-search-bar`: una etiqueta arriba («Destino») y el valor
              * debajo («Cusco»).
              * - `type="text"`: campo de texto con sugerencias (combobox).
@@ -28860,6 +29544,7 @@ declare module "@stencil/core" {
             /**
              * Alterna entre tema claro y oscuro escribiendo <html data-theme>.
              * La elección se guarda en localStorage; sin elección se sigue al sistema.
+             * Si otra parte cambia `data-theme` (syncDocument, otra microapp), el botón lo sigue.
              */
             "sami-theme-toggle": LocalJSX.IntrinsicElements["sami-theme-toggle"] & JSXBase.HTMLAttributes<HTMLSamiThemeToggleElement>;
             /**
@@ -28922,6 +29607,22 @@ declare module "@stencil/core" {
              */
             "sami-toggle-button": LocalJSX.IntrinsicElements["sami-toggle-button"] & JSXBase.HTMLAttributes<HTMLSamiToggleButtonElement>;
             /**
+             * Una escala del sistema de diseño dibujada con sus propios tokens: tamaños de letra (con un
+             * texto de muestra), espacios (barras), radios o sombras (casillas). Lee los valores de la
+             * página, así que enseña también tu tema y se actualiza si cambia.
+             * - `kind`: text, space, radius o shadow. Sin `tokens`, la escala de SAMI.
+             * - `tokens`: tus propios tokens (array, JSON o separados por comas), p. ej. `--mi-espacio-1, …`.
+             */
+            "sami-token-scale": LocalJSX.IntrinsicElements["sami-token-scale"] & JSXBase.HTMLAttributes<HTMLSamiTokenScaleElement>;
+            /**
+             * Muestras de color de un grupo de tokens: el color y su valor en el tema claro y en el oscuro.
+             * Lee los valores reales de la página, así que enseña también tu marca (applyBrand(), un tema
+             * propio o tokens redefinidos) y se actualiza sola si cambian.
+             * - `tokens`: nombres de variables CSS, como array, JSON o separados por comas.
+             * - `themes="false"`: solo el valor del tema actual.
+             */
+            "sami-token-swatches": LocalJSX.IntrinsicElements["sami-token-swatches"] & JSXBase.HTMLAttributes<HTMLSamiTokenSwatchesElement>;
+            /**
              * Barra superior de una pantalla de app: botón atrás, título y acciones.
              * Respeta la muesca (`--sami-safe-top`) y usa el alto de barra del modo (56 px en
              * Android, 44 px en iOS). El botón atrás emite `samiBack` (cancelable); dentro de
@@ -28944,6 +29645,8 @@ declare module "@stencil/core" {
              * - `mobile-only` la oculta en escritorio (sitios con barra lateral fija): dentro de
              *   `sami-app-shell` sigue su `breakpoint`; sola, se oculta desde 1024 px.
              * - Dentro de `sami-app-shell` el botón lleva `aria-expanded` y `aria-controls`.
+             * - El buscador es un `sami-search-button`; `search-placement="end"` lo lleva a la
+             *   derecha, junto a las acciones.
              */
             "sami-topbar": LocalJSX.IntrinsicElements["sami-topbar"] & JSXBase.HTMLAttributes<HTMLSamiTopbarElement>;
             /**

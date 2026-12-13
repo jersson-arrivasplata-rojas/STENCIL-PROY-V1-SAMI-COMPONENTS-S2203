@@ -1,6 +1,6 @@
 import { Component, Event, EventEmitter, h, Host, Prop } from '@stencil/core';
-import { moneyFormat, parseJson } from '../../../utils/format';
-import { getLocale, t } from '../../../utils/i18n';
+import { moneyFormat, numberFormat, parseJson } from '../../../utils/format';
+import { t } from '../../../utils/i18n';
 
 export interface TicketType {
   id: string;
@@ -92,7 +92,7 @@ export class TicketSelector {
 
   render() {
     const d = this.detail();
-    const nf = new Intl.NumberFormat(getLocale());
+    const nf = numberFormat();
     const fees = d.lines.reduce((s, l) => s + l.fees, 0);
     return (
       <Host>

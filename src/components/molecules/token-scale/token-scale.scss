@@ -1,0 +1,77 @@
+sami-token-scale {
+  display: block;
+}
+
+.sami-token-scale {
+  @include sami-type(var(--sami-text-sm));
+  display: grid;
+  gap: var(--sami-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  code {
+    font-family: var(--sami-font-mono);
+    font-size: 11px;
+    color: var(--sami-muted);
+  }
+}
+
+.sami-token-scale__row {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-3);
+  min-width: 0;
+  > code {
+    flex: none;
+    width: 150px;
+  }
+}
+
+.sami-token-scale__sample {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--sami-ink);
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sami-token-scale__bar {
+  height: 10px;
+  border-radius: 3px;
+  background: var(--sami-accent);
+}
+
+.sami-token-scale--tiles {
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: var(--sami-space-3);
+}
+
+.sami-token-scale__tile {
+  display: flex;
+  align-items: flex-end;
+  min-height: 64px;
+  padding: var(--sami-space-2);
+  border: var(--sami-border-width) solid var(--sami-line);
+  background: var(--sami-surface);
+}
+
+sami-token-scale[kind='shadow'] .sami-token-scale__tile {
+  border-color: transparent;
+  border-radius: var(--sami-radius-md);
+}
+
+/* Letra: el nombre encima de la muestra, así cabe aunque el panel sea estrecho */
+sami-token-scale[kind='text'] .sami-token-scale__row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  > code {
+    width: auto;
+  }
+}
+
+sami-token-scale + sami-token-scale {
+  margin-top: var(--sami-space-3);
+}

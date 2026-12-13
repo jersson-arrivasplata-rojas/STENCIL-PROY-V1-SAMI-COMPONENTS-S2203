@@ -29,6 +29,9 @@ export class Brand {
   /** Nombre accesible del enlace, si debe decir algo más que el nombre (p. ej. «SAMI Suite, inicio»). */
   @Prop() label?: string;
 
+  /** En fila (logo y nombre al lado) o apilada (logo encima, centrada: presentación de marca, acceso, splash). */
+  @Prop({ reflect: true }) layout: 'row' | 'stacked' = 'row';
+
   private hasLogo = false;
 
   componentWillLoad() {

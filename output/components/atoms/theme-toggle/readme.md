@@ -9,6 +9,7 @@
 
 Alterna entre tema claro y oscuro escribiendo <html data-theme>.
 La elección se guarda en localStorage; sin elección se sigue al sistema.
+Si otra parte cambia `data-theme` (syncDocument, otra microapp), el botón lo sigue.
 
 ## Properties
 

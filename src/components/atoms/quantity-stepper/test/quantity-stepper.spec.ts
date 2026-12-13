@@ -22,4 +22,9 @@ describe('sami-quantity-stepper', () => {
     await page.waitForChanges();
     expect(page.root.value).toBe(2);
   });
+
+  it('label da nombre al grupo de botones', async () => {
+    const page = await newSpecPage({ components: [QuantityStepper], html: `<sami-quantity-stepper value="2" label="Cantidad de cuadernos"></sami-quantity-stepper>` });
+    expect(page.root.querySelector('[role="group"]').getAttribute('aria-label')).toBe('Cantidad de cuadernos');
+  });
 });

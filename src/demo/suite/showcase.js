@@ -9,7 +9,7 @@ import { rowsOf } from './crud.js';
 const IMGS = ['oficina', 'equipo', 'evento', 'producto', 'almacen'];
 const row = (...xs) => `<div class="sami-hstack sami-flex-wrap sami-row-gap-2">${xs.join('')}</div>`;
 const stack = (...xs) => `<div class="sami-vstack sami-gap-4">${xs.join('')}</div>`;
-const page = (title, desc, body, init) => () => ({ html: header(title, desc, `<sami-button variant="ghost" icon="layers" href="demo/components.html" label="Galería completa"></sami-button>`) + (typeof body === 'function' ? body() : body), init: init || (() => {}) });
+const page = (title, desc, body, init) => () => ({ html: header(title, desc, `<sami-button variant="ghost" icon="layers" href="components.html" label="Galería completa"></sami-button>`) + (typeof body === 'function' ? body() : body), init: init || (() => {}) });
 
 /* ================================================================== UI */
 const UI = {
@@ -43,11 +43,11 @@ const UI = {
   tarjetas: ['Tarjetas y paneles', 'Contenedores para cifras, contenido e imágenes.', () =>
     grid(
       ...['Ingresos', 'Clientes', 'Tickets'].map((t, i) => panel(t, 'Este mes', `<p class="sami-heading-2 sami-mb-3">${['US$ 84.200', '1.284', '16'][i]}</p><sami-progress label="Meta" value="${[72, 88, 40][i]}" max="100" size="sm"></sami-progress>`, 4)),
-      ...IMGS.slice(0, 3).map((f, i) => `<article class="sami-panel sami-panel--flush sami-g-col-12 sami-g-col-xl-4"><img class="sami-panel__media" src="demo/img/${f}.svg" alt="" /><div class="sami-panel__body"><h3 class="sami-panel__title">${['Nueva oficina', 'Equipo de soporte', 'Encuentro anual'][i]}</h3><p class="sami-panel__text">Una tarjeta con imagen, texto y acción.</p><sami-button size="sm" variant="ghost" icon-end="arrow-right" label="Leer más"></sami-button></div></article>`),
+      ...IMGS.slice(0, 3).map((f, i) => `<article class="sami-panel sami-panel--flush sami-g-col-12 sami-g-col-xl-4"><img class="sami-panel__media" src="img/${f}.svg" alt="" /><div class="sami-panel__body"><h3 class="sami-panel__title">${['Nueva oficina', 'Equipo de soporte', 'Encuentro anual'][i]}</h3><p class="sami-panel__text">Una tarjeta con imagen, texto y acción.</p><sami-button size="sm" variant="ghost" icon-end="arrow-right" label="Leer más"></sami-button></div></article>`),
     )],
   acordeon: ['Acordeón y desplegables', 'Contenido que se abre y se cierra.', () =>
     grid(
-      panel('Acordeón', null, '<sami-accordion label="Preguntas"><sami-accordion-item heading="¿Cómo exporto mis datos?" open><p>Desde Ajustes → Datos → Exportar.</p></sami-accordion-item><sami-accordion-item heading="¿Puedo invitar a mi contador?" icon="users"><p>Sí, con el rol Facturación.</p></sami-accordion-item><sami-accordion-item heading="Opción bloqueada" disabled><p>—</p></sami-accordion-item></sami-accordion>', 7),
+      panel('Acordeón', null, '<sami-accordion><sami-accordion-item heading="¿Cómo exporto mis datos?" open><p>Desde Ajustes → Datos → Exportar.</p></sami-accordion-item><sami-accordion-item heading="¿Puedo invitar a mi contador?" icon="users"><p>Sí, con el rol Facturación.</p></sami-accordion-item><sami-accordion-item heading="Opción bloqueada" disabled><p>—</p></sami-accordion-item></sami-accordion>', 7),
       panel('Desplegable', null, '<sami-collapse label="Mostrar filtros avanzados" label-open="Ocultar filtros avanzados"><div class="sami-vstack sami-gap-4"><sami-checkbox label="Solo clientes activos"></sami-checkbox><sami-checkbox label="Con deuda"></sami-checkbox></div></sami-collapse>', 5),
     )],
   pestanas: ['Pestañas', 'Navegación entre secciones de una misma página.', () =>
@@ -127,8 +127,8 @@ const UI = {
       panel('Pasos clicables', null, `<sami-stepper label="Alta de cliente" clickable current="1" steps='${JSON.stringify([{ label: 'Empresa', description: 'Datos fiscales' }, { label: 'Contacto' }, { label: 'Plan' }, { label: 'Confirmar' }])}'></sami-stepper>`, 12),
     ), root => $in(root, '#pg').addEventListener('samiPageChange', ev => info(`Página ${ev.detail}`))],
   carrusel: ['Carrusel y galería', 'Contenido deslizable y visor de imágenes.', () =>
-    `<sami-carousel label="Novedades" per-view="3" per-view-mobile="1" peek="48" show-dots>${IMGS.map((f, i) => `<figure class="sami-panel sami-panel--flush sami-m-0"><img class="sami-panel__media" src="demo/img/${f}.svg" alt="" /><figcaption class="sami-panel__body"><strong>${['Nueva oficina', 'Equipo', 'Encuentro anual', 'Informes programados', 'Inventario en vivo'][i]}</strong><span class="sami-text-muted sami-small">Novedad de diciembre</span></figcaption></figure>`).join('')}</sami-carousel>` +
-    panel('Galería', 'Abre una imagen para verla en grande.', `<sami-lightbox label="Fotos del evento" columns="5" ratio="landscape" captions images="${j(IMGS.map((f, i) => ({ src: `demo/img/${f}.svg`, alt: `Foto ${i + 1}`, caption: `Foto ${i + 1}` })))}"></sami-lightbox>`)],
+    `<sami-carousel label="Novedades" per-view="3" per-view-mobile="1" peek="48" show-dots>${IMGS.map((f, i) => `<figure class="sami-panel sami-panel--flush sami-m-0"><img class="sami-panel__media" src="img/${f}.svg" alt="" /><figcaption class="sami-panel__body"><strong>${['Nueva oficina', 'Equipo', 'Encuentro anual', 'Informes programados', 'Inventario en vivo'][i]}</strong><span class="sami-text-muted sami-small">Novedad de diciembre</span></figcaption></figure>`).join('')}</sami-carousel>` +
+    panel('Galería', 'Abre una imagen para verla en grande.', `<sami-lightbox label="Fotos del evento" columns="5" ratio="landscape" captions images="${j(IMGS.map((f, i) => ({ src: `img/${f}.svg`, alt: `Foto ${i + 1}`, caption: `Foto ${i + 1}` })))}"></sami-lightbox>`)],
   arbol: ['Árbol', 'Jerarquías: carpetas, categorías o permisos.', () =>
     grid(
       panel('Archivos', null, `<sami-tree label="Archivos" variant="files" guides expanded='["docs","fin"]' items="${j([{ id: 'docs', label: 'Documentos', icon: 'folder', children: [{ id: 'c1', label: 'Contrato Norte Labs.pdf', icon: 'file-text', meta: '284 KB' }, { id: 'fin', label: 'Finanzas', icon: 'folder', children: [{ id: 'f1', label: 'Cierre noviembre.xlsx', icon: 'table', meta: '48 KB' }] }] }, { id: 'img', label: 'Imágenes', icon: 'folder', badge: 12, children: [{ id: 'i1', label: 'logo.svg', icon: 'image' }] }])}"></sami-tree>`, 6),

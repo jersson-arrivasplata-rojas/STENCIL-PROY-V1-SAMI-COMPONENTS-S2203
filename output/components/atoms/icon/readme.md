@@ -55,6 +55,7 @@ Icono de interfaz.
  - [sami-calendar](../../organims/calendar)
  - [sami-carousel](../../organims/carousel)
  - [sami-cart](../../organims/cart)
+ - [sami-category-menu](../../organims/category-menu)
  - [sami-category-nav](../../molecules/category-nav)
  - [sami-chat](../../organims/chat)
  - [sami-checkbox](../fields/checkbox)
@@ -130,6 +131,7 @@ Icono de interfaz.
  - [sami-review-score](../review-score)
  - [sami-rich-text](../../organims/rich-text)
  - [sami-scrollspy](../../molecules/scrollspy)
+ - [sami-search-button](../search-button)
  - [sami-search-field](../../organims/search-bar)
  - [sami-seat-map](../../organims/seat-map)
  - [sami-segmented](../../molecules/segmented)
@@ -156,7 +158,6 @@ Icono de interfaz.
  - [sami-toaster](../../molecules/toaster)
  - [sami-toggle-button](../toggle-button)
  - [sami-toolbar](../../mobile/toolbar)
- - [sami-topbar](../../organims/topbar)
  - [sami-transfer](../../molecules/transfer)
  - [sami-tree](../../molecules/tree)
  - [sami-video-card](../../organims/video-card)
@@ -186,6 +187,7 @@ graph TD;
   sami-calendar --> sami-icon
   sami-carousel --> sami-icon
   sami-cart --> sami-icon
+  sami-category-menu --> sami-icon
   sami-category-nav --> sami-icon
   sami-chat --> sami-icon
   sami-checkbox --> sami-icon
@@ -261,6 +263,7 @@ graph TD;
   sami-review-score --> sami-icon
   sami-rich-text --> sami-icon
   sami-scrollspy --> sami-icon
+  sami-search-button --> sami-icon
   sami-search-field --> sami-icon
   sami-seat-map --> sami-icon
   sami-segmented --> sami-icon
@@ -287,7 +290,6 @@ graph TD;
   sami-toaster --> sami-icon
   sami-toggle-button --> sami-icon
   sami-toolbar --> sami-icon
-  sami-topbar --> sami-icon
   sami-transfer --> sami-icon
   sami-tree --> sami-icon
   sami-video-card --> sami-icon

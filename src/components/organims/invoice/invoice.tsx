@@ -1,5 +1,5 @@
 import { Component, h, Host, Method, Prop } from '@stencil/core';
-import { initials, parseJson } from '../../../utils/format';
+import { initials, numberFormat, parseJson } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
 import { amountInWords } from '../../../utils/words';
 
@@ -179,18 +179,18 @@ export class Invoice {
 
   private money(v: number) {
     try {
-      return new Intl.NumberFormat(this.locale, { style: 'currency', currency: this.currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+      return numberFormat({ style: 'currency', currency: this.currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }, this.locale).format(v);
     } catch (e) {
       return `${this.currency} ${v.toFixed(2)}`;
     }
   }
 
   private num(v: number, digits = 2) {
-    return new Intl.NumberFormat(this.locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v);
+    return numberFormat({ minimumFractionDigits: digits, maximumFractionDigits: digits }, this.locale).format(v);
   }
 
   private qty(v: number) {
-    return new Intl.NumberFormat(this.locale, { maximumFractionDigits: 3 }).format(Number(v) || 0);
+    return numberFormat({ maximumFractionDigits: 3 }, this.locale).format(Number(v) || 0);
   }
 
   private date(iso: string) {

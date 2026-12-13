@@ -1,5 +1,5 @@
 import { Component, Event, EventEmitter, h, Host, Method, Prop, State, Watch, Element } from '@stencil/core';
-import { formatValue, uniqueId, ValueFormat } from '../../../../utils/format';
+import { formatValue, numberFormat, uniqueId, ValueFormat } from '../../../../utils/format';
 import { getLocale, t } from '../../../../utils/i18n';
 import { ValidationMode, fieldError, shouldValidate, validationMode } from '../../../../utils/validation';
 
@@ -176,7 +176,7 @@ export class NumberField {
 
   private show(n?: number | null): string {
     if (n === undefined || n === null || Number.isNaN(Number(n))) return '';
-    return new Intl.NumberFormat(getLocale(), { useGrouping: false, minimumFractionDigits: this.decimals(), maximumFractionDigits: this.decimals() }).format(Number(n));
+    return numberFormat({ useGrouping: false, minimumFractionDigits: this.decimals(), maximumFractionDigits: this.decimals() }).format(Number(n));
   }
 
   private commit(n: number | null) {
