@@ -49,10 +49,28 @@ export { t, getLocale, setLocale, registerDictionary, availableLocales, LOCALES,
 export { parseTime } from './utils/time';
 export { amountInWords, numberToWords } from './utils/words';
 
+/* Utilidades del navegador (portapapeles, dispositivo, DOM, descargas, compartir, código): úsalas en vez de reescribirlas */
+export { copyText, copyFrom, readCopySource, readClipboard } from './utils/clipboard';
+export type { CopyOptions } from './utils/clipboard';
+export { isMobile, isTouch, isIOS, isAndroid, isApple, isStandalone, prefersReducedMotion, prefersDark, matches, onMedia, deviceInfo, registerDeviceCheck, registerMobilePattern } from './utils/device';
+export type { DeviceInfo } from './utils/device';
+export { byId, qs, qsa, cssEscape, normalizeText, filterElements } from './utils/dom';
+export type { FilterOptions, FilterResult, FilterSource, FilterTarget, FilterMatch } from './utils/dom';
+export { downloadBlob, downloadText, downloadDataUrl, dataUrlToBlob, canvasToBlob, downloadCanvas, timestampName, captureElement, downloadElementImage, registerCaptureRenderer, hasCaptureRenderer } from './utils/download';
+export type { ImageOptions, CaptureOptions, CaptureRenderer } from './utils/download';
+export { shareUrl, whatsappUrl, maskPhone, openShare, nativeShare, canNativeShare, registerShareNetwork, shareNetworks } from './utils/links';
+export type { ShareNetwork, ShareNetworkDef, OpenShareOptions, NativeShareData } from './utils/links';
+export { tokenize, dedent, formatHtml, highlight, highlightElement, highlightAll, registerLanguage } from './utils/code';
+export type { CodeToken, CodeTokenType } from './utils/code';
+
 /* Marca: un color → todos los tokens de acento (claro y oscuro), global o por bloque */
 export { applyBrand, resetBrand, brandCss, brandTokens } from './utils/brand';
 export type { BrandTokens, BrandTokenMap, BrandCssOptions, ApplyBrandOptions } from './utils/brand';
 export { normalizeHex, contrastRatio, readableInk } from './utils/color';
+/* Tema completo (UI theme): marca, neutros, estados, tipografía, radios, bordes, sombras y densidad; lo edita sami-theme-editor */
+export { applyTheme, resetTheme, themeCss, themeJs, themeTokens, diffTheme, normalizeTheme, saveTheme, loadTheme, restoreTheme, THEME_DEFAULTS, THEME_PRESETS, THEME_FONTS } from './utils/theme';
+export type { ThemeConfig, ThemeTokens, ThemeCssOptions, ApplyThemeOptions, ThemeNeutral, ThemeShadow, TokenMap } from './utils/theme';
+export type { ThemeChangeDetail, ThemeExportScope, ThemeExportFormat } from './components/organims/theme-editor/theme-editor';
 /* Microfrontends: bus de eventos entre apps, pestañas e iframes */
 export { createBus } from './utils/bus';
 export type { SamiBus, BusHandler, BusMeta, BusOptions, OnOptions } from './utils/bus';

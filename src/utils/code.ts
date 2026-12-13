@@ -158,9 +158,23 @@ function tokenizeHtml(src: string): CodeToken[] {
   return out;
 }
 
+/** Lenguajes añadidos con `registerLanguage()`. */
+const LANGUAGES: Record<string, (code: string) => CodeToken[]> = {};
+
+/**
+ * Añade (o reemplaza) un lenguaje: una función que divide el código en fragmentos
+ * con tipo. Lo usan sami-code-snippet, highlight() y highlightAll().
+ *
+ *   registerLanguage('sql', code => [{ type: 'plain', text: code }]);
+ */
+export function registerLanguage(name: string | string[], tokenizer: (code: string) => CodeToken[]): void {
+  (Array.isArray(name) ? name : [name]).forEach(n => (LANGUAGES[n.toLowerCase()] = tokenizer));
+}
+
 /** Fragmentos con tipo para `code` en `language`. */
 export function tokenize(code: string, language: string = 'html'): CodeToken[] {
   const lang = (language || '').toLowerCase();
+  if (LANGUAGES[lang]) return LANGUAGES[lang](code);
   if (lang === 'html' || lang === 'vue' || lang === 'angular' || lang === 'xml' || lang === 'svg') return tokenizeHtml(code);
   if (lang === 'js' || lang === 'javascript' || lang === 'ts' || lang === 'typescript' || lang === 'jsx' || lang === 'tsx' || lang === 'react') return scan(code, JS_RULES);
   if (lang === 'css' || lang === 'scss') return scan(code, CSS_RULES);
@@ -245,4 +259,56 @@ export function formatHtml(html: string, indent = '  '): string {
     }
   }
   return lines.join('\n');
+}
+
+const escapeCode = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/**
+ * Código resaltado como HTML seguro: todo el texto va escapado y cada fragmento
+ * en `<span class="sami-tk sami-tk--tipo">`. Los colores están en el CSS global de SAMI.
+ */
+export function highlight(code: string, language: string = 'html'): string {
+  return tokenize(code, language)
+    .map(tk => (tk.type === 'plain' ? escapeCode(tk.text) : `<span class="sami-tk sami-tk--${tk.type}">${escapeCode(tk.text)}</span>`))
+    .join('');
+}
+
+/** Lenguaje de un bloque: `class="language-js"`, `lang-js` o `data-language="js"` (en el code o en su pre). */
+function languageOf(el: Element): string {
+  const from = (node: Element | null) => {
+    if (!node) return '';
+    const data = node.getAttribute('data-language');
+    if (data) return data;
+    const m = (node.getAttribute('class') || '').match(/(?:^|\s)(?:language|lang)-([\w-]+)/);
+    return m ? m[1] : '';
+  };
+  return from(el) || from(el.parentElement) || 'plain';
+}
+
+/** Resalta un `<code>` (o `<pre>`) en su sitio. Devuelve el lenguaje usado. */
+export function highlightElement(el: HTMLElement, language?: string): string {
+  const lang = language || languageOf(el);
+  el.innerHTML = highlight(el.textContent || '', lang);
+  el.setAttribute('data-highlighted', lang);
+  const pre = el.tagName === 'PRE' ? el : el.parentElement && el.parentElement.tagName === 'PRE' ? el.parentElement : null;
+  if (pre) pre.classList.add('sami-pre', 'sami-pre--code');
+  return lang;
+}
+
+/**
+ * Resalta todos los bloques de código de la página (como `hljs.highlightAll()`):
+ * por defecto `pre code[class*="language-"]` y `pre code[data-language]` que aún no se resaltaron.
+ * Devuelve cuántos resaltó.
+ */
+export function highlightAll(selector = 'pre code[class*="language-"], pre code[class*="lang-"], pre code[data-language]', root?: Document | Element): number {
+  const r: any = root || (typeof document !== 'undefined' ? document : null);
+  if (!r) return 0;
+  const list: HTMLElement[] = Array.prototype.slice.call(r.querySelectorAll(selector));
+  let n = 0;
+  list.forEach(el => {
+    if (el.hasAttribute('data-highlighted')) return;
+    highlightElement(el);
+    n++;
+  });
+  return n;
 }

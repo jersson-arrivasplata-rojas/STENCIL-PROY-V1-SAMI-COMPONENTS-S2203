@@ -55,7 +55,8 @@ import { ListGroupItem } from "./components/molecules/list-group/list-group";
 import { ListingImage, ListingMeta } from "./components/organims/listing-card/listing-card";
 import { LoanResult } from "./components/organims/loan-calculator/loan-calculator";
 import { LocaleOption, LocaleValue } from "./components/molecules/locale-picker/locale-picker";
-import { MapMarker, MapShape } from "./components/organims/map/map";
+import { MapGeocoder, MapMarker, MapRoute, MapShape } from "./components/organims/map/map";
+import { RouteSummary } from "./utils/geo";
 import { MediaChapter } from "./components/organims/media-player/media-player";
 import { NavGroup, NavItem } from "./components/organims/nav/nav";
 import { NavOverflowItem } from "./components/molecules/nav-overflow/nav-overflow";
@@ -86,6 +87,8 @@ import { FooterColumn, FooterLink } from "./components/organims/site-footer/site
 import { SortableChange, SortableItem } from "./components/molecules/sortable/sortable";
 import { StepItem } from "./components/molecules/stepper/stepper";
 import { TabItem } from "./components/molecules/tabs-nav/tabs-nav";
+import { ThemeConfig } from "./utils/theme";
+import { ThemeChangeDetail } from "./components/organims/theme-editor/theme-editor";
 import { TicketLine, TicketType } from "./components/organims/ticket-selector/ticket-selector";
 import { TimelineItem } from "./components/molecules/timeline/timeline";
 import { ToastOptions } from "./utils/toast";
@@ -1977,7 +1980,7 @@ export namespace Components {
      * Copia texto al portapapeles y lo confirma (icono ✓ y aviso para lectores
      * de pantalla). El texto sale de `text` o de otro elemento con `target`
      * (su value si es un campo; si no, su texto visible).
-     * Funciona sin la Clipboard API (http, navegadores antiguos) con execCommand.
+     * Funciona sin la Clipboard API (http, navegadores antiguos): usa copyText() de utils/clipboard.
      */
     interface SamiCopyButton {
         /**
@@ -4042,6 +4045,11 @@ export namespace Components {
      * Accesible: el mapa es una región enfocable (flechas mueven, + y − acercan,
      * Inicio vuelve a la vista inicial) y cada marcador es un botón con nombre.
      * Para listas largas de ubicaciones ofrece también una tabla o lista.
+     * Los marcadores con `draggable` muestran sus coordenadas mientras se
+     * arrastran y, al soltarlos, una ficha con latitud, longitud, grados/minutos/
+     * segundos, copiar y abrir en OpenStreetMap (y la dirección, con `geocoder`).
+     * Con `route-mode` se dibujan tramos: cada pulsación añade un punto, los puntos
+     * se arrastran y el «+» de un tramo lo desvía; emite `samiRouteChange`.
      * Las teselas de OpenStreetMap exigen atribución y un uso moderado; para
      * producción con mucho tráfico usa tu propio servidor (`tile-url`).
      */
@@ -4059,6 +4067,10 @@ export namespace Components {
          */
         "center": string | number[];
         /**
+          * Borra la ruta.
+         */
+        "clearRoute": () => Promise<void>;
+        /**
           * Atenúa e invierte las teselas en tema oscuro.
          */
         "darkTiles": boolean;
@@ -4074,6 +4086,14 @@ export namespace Components {
           * Centra en un punto (y zoom opcional).
          */
         "flyTo": (lat: number, lng: number, zoom?: number) => Promise<void>;
+        /**
+          * Función que devuelve la dirección de un punto (se llama al soltar un marcador).
+         */
+        "geocoder"?: MapGeocoder;
+        /**
+          * Ruta actual con tramos y distancias.
+         */
+        "getRoute": () => Promise<MapRoute>;
         /**
           * Alto del mapa (CSS).
          */
@@ -4111,6 +4131,22 @@ export namespace Components {
          */
         "pinMode": boolean;
         /**
+          * Puntos de la ruta `[[lat, lng], …]` (JSON o array). Se actualiza al editarla.
+         */
+        "route": string | Array<[number, number]>;
+        /**
+          * Modo ruta: pulsar el mapa (o Intro) añade un punto; los puntos se arrastran y el «+» de cada tramo inserta otro.
+         */
+        "routeMode": boolean;
+        /**
+          * Velocidad en km/h para estimar el tiempo de cada tramo (0 = sin tiempo).
+         */
+        "routeSpeed": number;
+        /**
+          * Color de la ruta.
+         */
+        "routeTone": 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
+        /**
           * Id del marcador con la ficha abierta.
          */
         "selected"?: string;
@@ -4119,6 +4155,10 @@ export namespace Components {
          */
         "shapes": string | MapShape[];
         /**
+          * Muestra las coordenadas mientras se arrastra un marcador o un punto.
+         */
+        "showCoords": boolean;
+        /**
           * Escala gráfica (m/km).
          */
         "showScale": boolean;
@@ -4126,6 +4166,10 @@ export namespace Components {
           * Plantilla de teselas: `{z}`, `{x}`, `{y}` y opcional `{s}` (a, b, c).
          */
         "tileUrl": string;
+        /**
+          * Quita el último punto de la ruta.
+         */
+        "undoRoute": () => Promise<void>;
         /**
           * Zoom (2 = continente, 12 = ciudad, 16 = calle).
          */
@@ -6328,7 +6372,7 @@ export namespace Components {
          */
         "native": boolean;
         /**
-          * Redes (lista separada por comas).
+          * Redes (lista separada por comas). Acepta también las añadidas con `registerShareNetwork()`.
          */
         "networks": string;
         /**
@@ -6987,6 +7031,56 @@ export namespace Components {
           * Valor.
          */
         "value": string;
+    }
+    /**
+     * Editor de tema completo (UI theme): marca, fondos, estados, barra lateral,
+     * tipografía, tamaño de letra, radios, bordes, sombras y densidad. Cada cambio
+     * reescribe los tokens de SAMI y se ve al momento en toda la página (o solo en
+     * `target`). Exporta solo lo cambiado o el tema completo, en CSS, JavaScript o JSON,
+     * con las instrucciones para aplicarlo.
+     * Con `persist` guarda el tema en localStorage y lo recupera al volver.
+     */
+    interface SamiThemeEditor {
+        /**
+          * Nombre del archivo exportado (sin extensión).
+         */
+        "fileName": string;
+        /**
+          * Configuración actual (lo cambiado).
+         */
+        "getConfig": () => Promise<ThemeConfig>;
+        /**
+          * CSS del tema: solo los cambios o, con `full`, todos los tokens.
+         */
+        "getCss": (full?: boolean) => Promise<string>;
+        /**
+          * Título del editor.
+         */
+        "heading"?: string;
+        /**
+          * Aplica cada cambio al momento. Con `false`, solo emite `samiThemeChange` y exporta.
+         */
+        "live": boolean;
+        /**
+          * Clave de localStorage para guardar y recuperar el tema.
+         */
+        "persist"?: string;
+        /**
+          * Muestra los temas de partida.
+         */
+        "presets": boolean;
+        /**
+          * Vuelve al tema de SAMI.
+         */
+        "reset": () => Promise<void>;
+        /**
+          * Dónde se aplica: `:root` (toda la página, por defecto) o un selector CSS.
+         */
+        "target": string;
+        /**
+          * Tema inicial: objeto `ThemeConfig` o JSON.
+         */
+        "value": string | ThemeConfig;
     }
     /**
      * Alterna entre tema claro y oscuro escribiendo <html data-theme>.
@@ -8309,6 +8403,10 @@ export interface SamiTextareaCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiTextareaElement;
 }
+export interface SamiThemeEditorCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiThemeEditorElement;
+}
 export interface SamiThemeToggleCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiThemeToggleElement;
@@ -8885,7 +8983,7 @@ declare global {
      * Copia texto al portapapeles y lo confirma (icono ✓ y aviso para lectores
      * de pantalla). El texto sale de `text` o de otro elemento con `target`
      * (su value si es un campo; si no, su texto visible).
-     * Funciona sin la Clipboard API (http, navegadores antiguos) con execCommand.
+     * Funciona sin la Clipboard API (http, navegadores antiguos): usa copyText() de utils/clipboard.
      */
     interface HTMLSamiCopyButtonElement extends Components.SamiCopyButton, HTMLStencilElement {
     }
@@ -9422,6 +9520,11 @@ declare global {
      * Accesible: el mapa es una región enfocable (flechas mueven, + y − acercan,
      * Inicio vuelve a la vista inicial) y cada marcador es un botón con nombre.
      * Para listas largas de ubicaciones ofrece también una tabla o lista.
+     * Los marcadores con `draggable` muestran sus coordenadas mientras se
+     * arrastran y, al soltarlos, una ficha con latitud, longitud, grados/minutos/
+     * segundos, copiar y abrir en OpenStreetMap (y la dirección, con `geocoder`).
+     * Con `route-mode` se dibujan tramos: cada pulsación añade un punto, los puntos
+     * se arrastran y el «+» de un tramo lo desvía; emite `samiRouteChange`.
      * Las teselas de OpenStreetMap exigen atribución y un uso moderado; para
      * producción con mucho tráfico usa tu propio servidor (`tile-url`).
      */
@@ -10136,6 +10239,20 @@ declare global {
         new (): HTMLSamiTextareaElement;
     };
     /**
+     * Editor de tema completo (UI theme): marca, fondos, estados, barra lateral,
+     * tipografía, tamaño de letra, radios, bordes, sombras y densidad. Cada cambio
+     * reescribe los tokens de SAMI y se ve al momento en toda la página (o solo en
+     * `target`). Exporta solo lo cambiado o el tema completo, en CSS, JavaScript o JSON,
+     * con las instrucciones para aplicarlo.
+     * Con `persist` guarda el tema en localStorage y lo recupera al volver.
+     */
+    interface HTMLSamiThemeEditorElement extends Components.SamiThemeEditor, HTMLStencilElement {
+    }
+    var HTMLSamiThemeEditorElement: {
+        prototype: HTMLSamiThemeEditorElement;
+        new (): HTMLSamiThemeEditorElement;
+    };
+    /**
      * Alterna entre tema claro y oscuro escribiendo <html data-theme>.
      * La elección se guarda en localStorage; sin elección se sigue al sistema.
      */
@@ -10559,6 +10676,7 @@ declare global {
         "sami-tag": HTMLSamiTagElement;
         "sami-text-field": HTMLSamiTextFieldElement;
         "sami-textarea": HTMLSamiTextareaElement;
+        "sami-theme-editor": HTMLSamiThemeEditorElement;
         "sami-theme-toggle": HTMLSamiThemeToggleElement;
         "sami-ticket": HTMLSamiTicketElement;
         "sami-ticket-selector": HTMLSamiTicketSelectorElement;
@@ -12528,7 +12646,7 @@ declare namespace LocalJSX {
      * Copia texto al portapapeles y lo confirma (icono ✓ y aviso para lectores
      * de pantalla). El texto sale de `text` o de otro elemento con `target`
      * (su value si es un campo; si no, su texto visible).
-     * Funciona sin la Clipboard API (http, navegadores antiguos) con execCommand.
+     * Funciona sin la Clipboard API (http, navegadores antiguos): usa copyText() de utils/clipboard.
      */
     interface SamiCopyButton {
         /**
@@ -14654,6 +14772,11 @@ declare namespace LocalJSX {
      * Accesible: el mapa es una región enfocable (flechas mueven, + y − acercan,
      * Inicio vuelve a la vista inicial) y cada marcador es un botón con nombre.
      * Para listas largas de ubicaciones ofrece también una tabla o lista.
+     * Los marcadores con `draggable` muestran sus coordenadas mientras se
+     * arrastran y, al soltarlos, una ficha con latitud, longitud, grados/minutos/
+     * segundos, copiar y abrir en OpenStreetMap (y la dirección, con `geocoder`).
+     * Con `route-mode` se dibujan tramos: cada pulsación añade un punto, los puntos
+     * se arrastran y el «+» de un tramo lo desvía; emite `samiRouteChange`.
      * Las teselas de OpenStreetMap exigen atribución y un uso moderado; para
      * producción con mucho tráfico usa tu propio servidor (`tile-url`).
      */
@@ -14678,6 +14801,10 @@ declare namespace LocalJSX {
           * Encaja la vista para que se vean todos los marcadores al cargar.
          */
         "fitMarkers"?: boolean;
+        /**
+          * Función que devuelve la dirección de un punto (se llama al soltar un marcador).
+         */
+        "geocoder"?: MapGeocoder;
         /**
           * Alto del mapa (CSS).
          */
@@ -14719,6 +14846,10 @@ declare namespace LocalJSX {
          */
         "onSamiMarkerClick"?: (event: SamiMapCustomEvent<MapMarker>) => void;
         /**
+          * Mientras se arrastra un marcador (en cada movimiento).
+         */
+        "onSamiMarkerDrag"?: (event: SamiMapCustomEvent<MapMarker>) => void;
+        /**
           * Un marcador `draggable` se soltó en otro sitio; detalle: el marcador con sus nuevas coordenadas.
          */
         "onSamiMarkerMove"?: (event: SamiMapCustomEvent<MapMarker>) => void;
@@ -14726,6 +14857,10 @@ declare namespace LocalJSX {
           * Fin de un movimiento o zoom; detalle: centro y zoom.
          */
         "onSamiMove"?: (event: SamiMapCustomEvent<{ lat: number; lng: number; zoom: number }>) => void;
+        /**
+          * Al añadir, mover o quitar un punto de la ruta.
+         */
+        "onSamiRouteChange"?: (event: SamiMapCustomEvent<MapRoute>) => void;
         /**
           * Clic en una ruta, zona o radio; detalle: la forma.
          */
@@ -14735,6 +14870,22 @@ declare namespace LocalJSX {
          */
         "pinMode"?: boolean;
         /**
+          * Puntos de la ruta `[[lat, lng], …]` (JSON o array). Se actualiza al editarla.
+         */
+        "route"?: string | Array<[number, number]>;
+        /**
+          * Modo ruta: pulsar el mapa (o Intro) añade un punto; los puntos se arrastran y el «+» de cada tramo inserta otro.
+         */
+        "routeMode"?: boolean;
+        /**
+          * Velocidad en km/h para estimar el tiempo de cada tramo (0 = sin tiempo).
+         */
+        "routeSpeed"?: number;
+        /**
+          * Color de la ruta.
+         */
+        "routeTone"?: 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
+        /**
           * Id del marcador con la ficha abierta.
          */
         "selected"?: string;
@@ -14742,6 +14893,10 @@ declare namespace LocalJSX {
           * Rutas, zonas y radios: array o JSON (ver `MapShape`).
          */
         "shapes"?: string | MapShape[];
+        /**
+          * Muestra las coordenadas mientras se arrastra un marcador o un punto.
+         */
+        "showCoords"?: boolean;
         /**
           * Escala gráfica (m/km).
          */
@@ -17037,13 +17192,13 @@ declare namespace LocalJSX {
          */
         "native"?: boolean;
         /**
-          * Redes (lista separada por comas).
+          * Redes (lista separada por comas). Acepta también las añadidas con `registerShareNetwork()`.
          */
         "networks"?: string;
         /**
           * Al compartir o copiar.
          */
-        "onSamiShare"?: (event: SamiShareCustomEvent<{ network: ShareNetwork | 'native'; url: string }>) => void;
+        "onSamiShare"?: (event: SamiShareCustomEvent<{ network: ShareNetwork | 'native' | (string & {}); url: string }>) => void;
         /**
           * Título o texto que acompaña al enlace.
          */
@@ -17692,6 +17847,48 @@ declare namespace LocalJSX {
           * Valor.
          */
         "value"?: string;
+    }
+    /**
+     * Editor de tema completo (UI theme): marca, fondos, estados, barra lateral,
+     * tipografía, tamaño de letra, radios, bordes, sombras y densidad. Cada cambio
+     * reescribe los tokens de SAMI y se ve al momento en toda la página (o solo en
+     * `target`). Exporta solo lo cambiado o el tema completo, en CSS, JavaScript o JSON,
+     * con las instrucciones para aplicarlo.
+     * Con `persist` guarda el tema en localStorage y lo recupera al volver.
+     */
+    interface SamiThemeEditor {
+        /**
+          * Nombre del archivo exportado (sin extensión).
+         */
+        "fileName"?: string;
+        /**
+          * Título del editor.
+         */
+        "heading"?: string;
+        /**
+          * Aplica cada cambio al momento. Con `false`, solo emite `samiThemeChange` y exporta.
+         */
+        "live"?: boolean;
+        /**
+          * Cada vez que cambia el tema.
+         */
+        "onSamiThemeChange"?: (event: SamiThemeEditorCustomEvent<ThemeChangeDetail>) => void;
+        /**
+          * Clave de localStorage para guardar y recuperar el tema.
+         */
+        "persist"?: string;
+        /**
+          * Muestra los temas de partida.
+         */
+        "presets"?: boolean;
+        /**
+          * Dónde se aplica: `:root` (toda la página, por defecto) o un selector CSS.
+         */
+        "target"?: string;
+        /**
+          * Tema inicial: objeto `ThemeConfig` o JSON.
+         */
+        "value"?: string | ThemeConfig;
     }
     /**
      * Alterna entre tema claro y oscuro escribiendo <html data-theme>.
@@ -18814,6 +19011,7 @@ declare namespace LocalJSX {
         "sami-tag": SamiTag;
         "sami-text-field": SamiTextField;
         "sami-textarea": SamiTextarea;
+        "sami-theme-editor": SamiThemeEditor;
         "sami-theme-toggle": SamiThemeToggle;
         "sami-ticket": SamiTicket;
         "sami-ticket-selector": SamiTicketSelector;
@@ -19152,7 +19350,7 @@ declare module "@stencil/core" {
              * Copia texto al portapapeles y lo confirma (icono ✓ y aviso para lectores
              * de pantalla). El texto sale de `text` o de otro elemento con `target`
              * (su value si es un campo; si no, su texto visible).
-             * Funciona sin la Clipboard API (http, navegadores antiguos) con execCommand.
+             * Funciona sin la Clipboard API (http, navegadores antiguos): usa copyText() de utils/clipboard.
              */
             "sami-copy-button": LocalJSX.SamiCopyButton & JSXBase.HTMLAttributes<HTMLSamiCopyButtonElement>;
             /**
@@ -19439,6 +19637,11 @@ declare module "@stencil/core" {
              * Accesible: el mapa es una región enfocable (flechas mueven, + y − acercan,
              * Inicio vuelve a la vista inicial) y cada marcador es un botón con nombre.
              * Para listas largas de ubicaciones ofrece también una tabla o lista.
+             * Los marcadores con `draggable` muestran sus coordenadas mientras se
+             * arrastran y, al soltarlos, una ficha con latitud, longitud, grados/minutos/
+             * segundos, copiar y abrir en OpenStreetMap (y la dirección, con `geocoder`).
+             * Con `route-mode` se dibujan tramos: cada pulsación añade un punto, los puntos
+             * se arrastran y el «+» de un tramo lo desvía; emite `samiRouteChange`.
              * Las teselas de OpenStreetMap exigen atribución y un uso moderado; para
              * producción con mucho tráfico usa tu propio servidor (`tile-url`).
              */
@@ -19837,6 +20040,15 @@ declare module "@stencil/core" {
              * Con `autoResize` crece con el contenido hasta `maxRows`.
              */
             "sami-textarea": LocalJSX.SamiTextarea & JSXBase.HTMLAttributes<HTMLSamiTextareaElement>;
+            /**
+             * Editor de tema completo (UI theme): marca, fondos, estados, barra lateral,
+             * tipografía, tamaño de letra, radios, bordes, sombras y densidad. Cada cambio
+             * reescribe los tokens de SAMI y se ve al momento en toda la página (o solo en
+             * `target`). Exporta solo lo cambiado o el tema completo, en CSS, JavaScript o JSON,
+             * con las instrucciones para aplicarlo.
+             * Con `persist` guarda el tema en localStorage y lo recupera al volver.
+             */
+            "sami-theme-editor": LocalJSX.SamiThemeEditor & JSXBase.HTMLAttributes<HTMLSamiThemeEditorElement>;
             /**
              * Alterna entre tema claro y oscuro escribiendo <html data-theme>.
              * La elección se guarda en localStorage; sin elección se sigue al sistema.

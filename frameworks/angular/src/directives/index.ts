@@ -157,6 +157,7 @@ export const DIRECTIVES = [
   d.SamiTag,
   d.SamiTextField,
   d.SamiTextarea,
+  d.SamiThemeEditor,
   d.SamiThemeToggle,
   d.SamiTicket,
   d.SamiTicketSelector,

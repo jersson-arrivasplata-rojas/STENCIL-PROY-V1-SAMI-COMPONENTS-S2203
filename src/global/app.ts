@@ -9,6 +9,13 @@ import { contrastRatio, readableInk } from '../utils/color';
 import { getLocale } from '../utils/i18n';
 import { amountInWords, numberToWords } from '../utils/words';
 import { encodeQr } from '../utils/qr';
+import { copyFrom, copyText } from '../utils/clipboard';
+import { deviceInfo, isAndroid, isIOS, isMobile, isTouch, onMedia } from '../utils/device';
+import { byId, filterElements, normalizeText, qs, qsa } from '../utils/dom';
+import { canvasToBlob, captureElement, downloadBlob, downloadCanvas, downloadDataUrl, downloadElementImage, downloadText, hasCaptureRenderer, registerCaptureRenderer } from '../utils/download';
+import { nativeShare, openShare, registerShareNetwork, shareUrl } from '../utils/links';
+import { highlight, highlightAll, registerLanguage } from '../utils/code';
+import { applyTheme, resetTheme, restoreTheme, themeCss } from '../utils/theme';
 
 /**
  * Script global de SAMI: se ejecuta una vez al cargar la librería.
@@ -16,7 +23,8 @@ import { encodeQr } from '../utils/qr';
  * - Marca <html> con clases de compatibilidad para navegadores antiguos.
  * - Expone helpers para HTML plano: window.samiToast, window.samiConfirm, window.samiAlert y window.samiRegisterIcons,
  *   y todas las funciones juntas en window.sami (toast, confirm, alert, formatValue, relativeTime, passwordStrength…),
- *   más exportación (exportTable, exportDocument, toXlsx, toDocx, toPdf…), importes en letras y codificación QR.
+ *   más exportación (exportTable, exportDocument, toXlsx, toDocx, toPdf…), importes en letras, codificación QR
+ *   y utilidades del navegador (copyText, isMobile, filterElements, downloadCanvas, openShare, highlightAll…).
  */
 export default async () => {
   if (typeof window === 'undefined') return;
@@ -66,10 +74,44 @@ export default async () => {
     toMarkdown: lazyExport('toMarkdown'),
     htmlToBlocks: lazyExport('htmlToBlocks'),
     fileName: lazyExport('fileName'),
-    downloadBlob: lazyExport('downloadBlob'),
     amountInWords,
     numberToWords,
     encodeQr,
+    // Navegador: portapapeles, dispositivo, DOM, descargas, compartir y código
+    copyText,
+    copyFrom,
+    isMobile,
+    isTouch,
+    isIOS,
+    isAndroid,
+    deviceInfo,
+    onMedia,
+    byId,
+    qs,
+    qsa,
+    normalizeText,
+    filterElements,
+    downloadBlob,
+    downloadText,
+    downloadDataUrl,
+    canvasToBlob,
+    downloadCanvas,
+    captureElement,
+    downloadElementImage,
+    registerCaptureRenderer,
+    hasCaptureRenderer,
+    shareUrl,
+    openShare,
+    nativeShare,
+    registerShareNetwork,
+    highlight,
+    highlightAll,
+    registerLanguage,
+    // Tema completo
+    applyTheme,
+    resetTheme,
+    restoreTheme,
+    themeCss,
   });
 };
 

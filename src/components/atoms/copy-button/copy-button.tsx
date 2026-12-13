@@ -1,4 +1,5 @@
 import { Component, Element, Event, EventEmitter, h, Host, Prop, State } from '@stencil/core';
+import { copyText, readCopySource } from '../../../utils/clipboard';
 import { t } from '../../../utils/i18n';
 import type { ButtonSize, ButtonVariant } from '../button/button';
 
@@ -7,7 +8,7 @@ import type { ButtonSize, ButtonVariant } from '../button/button';
  * de pantalla). El texto sale de `text` o de otro elemento con `target`
  * (su value si es un campo; si no, su texto visible).
  *
- * Funciona sin la Clipboard API (http, navegadores antiguos) con execCommand.
+ * Funciona sin la Clipboard API (http, navegadores antiguos): usa copyText() de utils/clipboard.
  */
 @Component({
   tag: 'sami-copy-button',
@@ -54,45 +55,13 @@ export class CopyButton {
   private source(): string {
     if (this.text !== undefined && this.text !== null) return String(this.text);
     if (!this.target) return '';
-    const el = document.querySelector(this.target) as HTMLElement | null;
-    if (!el) return '';
-    // Campos (también los de sami-text-field / sami-textarea, que viven en light DOM)
-    const field = (el.matches && el.matches('input, textarea') ? el : el.querySelector('input, textarea')) as HTMLInputElement | null;
-    return field ? field.value : (el.innerText || el.textContent || '').trim();
-  }
-
-  private async write(text: string): Promise<boolean> {
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        return true;
-      }
-    } catch (e) {
-      /* sigue con el método antiguo */
-    }
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.top = '-1000px';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    const prev = document.activeElement as HTMLElement | null;
-    ta.select();
-    let ok = false;
-    try {
-      ok = document.execCommand('copy');
-    } catch (e) {
-      ok = false;
-    }
-    document.body.removeChild(ta);
-    prev && prev.focus && prev.focus();
-    return ok;
+    // Campos (también los de sami-text-field / sami-textarea, que viven en light DOM) o texto visible
+    return readCopySource(document.querySelector(this.target));
   }
 
   private copy = async () => {
     const text = this.source();
-    const ok = !!text && (await this.write(text));
+    const ok = !!text && (await copyText(text));
     this.status = ok ? 'copied' : 'error';
     if (ok) this.samiCopy.emit(text);
     clearTimeout(this.timer);

@@ -102,10 +102,16 @@ Las claves que falten se muestran en español. Para que el idioma aparezca en el
 De menor a mayor esfuerzo:
 
 1. **Configurar.** Propiedades, slots y tokens cubren la mayoría de casos.
-2. **Registrar.** Hay tres puntos de extensión globales:
+2. **Registrar.** Puntos de extensión globales:
    - `registerIcons({ nombre: '<path …/>' })` para iconos propios o de marca (respeta su licencia);
    - `registerDictionary()` para textos;
-   - `registerConverter(desde, hacia, fn)` para formatos de `sami-file-converter`.
+   - `registerConverter(desde, hacia, fn)` para formatos de `sami-file-converter`;
+   - `registerShareNetwork()` para redes en `sami-share` y `openShare()`;
+   - `registerLanguage()` para lenguajes en `sami-code-snippet` y `highlightAll()`;
+   - `registerCaptureRenderer()` para capturar HTML como imagen;
+   - `registerDeviceCheck()` y `registerMobilePattern()` para la detección del dispositivo.
+
+   Ver [Utilidades del navegador](utilities.md).
 3. **Componer.** Crea tu propio elemento que use componentes SAMI por dentro y reemita sus eventos:
 
    ```js

@@ -2,6 +2,57 @@
 
 ## Sin publicar
 
+### Tema completo de la interfaz
+- `sami-theme-editor`: edita el tema entero y lo aplica en vivo a toda la página.
+  - Colores de marca, grises (fríos, neutros o cálidos), barra lateral y los cuatro estados.
+  - Tipografía del texto y de los títulos (o una fuente propia), tamaño base e interlineado.
+  - Radio de las esquinas, grosor de los bordes, sombras y densidad.
+  - Siete temas de partida (SAMI, Cálido, Bosque, Grafito, Redondeado, Editorial, Compacto).
+  - Exporta en CSS, JavaScript o JSON, **solo lo que cambiaste** o el **tema completo**, con descarga y los pasos para aplicarlo.
+  - `persist` lo guarda en `localStorage`; `target` lo limita a un bloque; `samiThemeChange`, `getConfig()`, `getCss()` y `reset()`.
+- Funciones `applyTheme`, `themeCss`, `themeJs`, `themeTokens`, `diffTheme`, `normalizeTheme`, `resetTheme`, `saveTheme`, `loadTheme`, `restoreTheme`, `THEME_PRESETS`, `THEME_FONTS` y `THEME_DEFAULTS` (también `applyTheme`, `resetTheme`, `restoreTheme` y `themeCss` en `window.sami`).
+- Demo: página `#/tema` con una vista de ejemplo junto al editor; el tema elegido se mantiene en toda la demo (panel, galería y sitio). Galería: sección «Tema completo de la interfaz».
+
+### Mapa: coordenadas al arrastrar y tramos de viaje
+- `sami-map`:
+  - al arrastrar un marcador muestra las coordenadas en vivo (`show-coords`) y emite `samiMarkerDrag`;
+  - al soltarlo abre una ficha con decimales, grados (DMS), copiar, enlace a OpenStreetMap y la dirección si se pasa `geocoder`;
+  - `route-mode` para trazar tramos de viaje: clic o Intro para añadir puntos, arrastrar o Alt + flechas para moverlos, «+» entre dos puntos para insertar uno, Supr o doble clic para quitarlo;
+  - distancia de cada tramo y total con tiempo estimado (`route-speed`, `route-tone`); `route`, `samiRouteChange`, `getRoute()`, `undoRoute()` y `clearRoute()`.
+- `utils/geo`: `toDms` y `routeSummary`.
+- Galería: «Tramos de viaje» (a pie, bicicleta o auto, deshacer, borrar y descargar en GeoJSON) y el pin con su dirección.
+- 86 claves de idioma nuevas (1246 por idioma).
+
+### Utilidades del navegador
+- Funciones públicas para no reescribir lo de siempre (en `import { … }` y en `window.sami`). Referencia: `docs/utilities.md`; para probarlas, `#/funciones` en la demo.
+  - **Portapapeles:** `copyText`, `copyFrom`, `readCopySource` y `readClipboard`, con respaldo `execCommand` en http y aviso opcional.
+  - **Dispositivo:**
+    - `isMobile`, `isTouch`, `isIOS` (también el iPad que se presenta como Mac), `isAndroid`, `isApple` e `isStandalone`;
+    - `prefersReducedMotion`, `prefersDark`, `matches`, `onMedia` y `deviceInfo`;
+    - se amplían con `registerMobilePattern` y `registerDeviceCheck`.
+  - **DOM:**
+    - `byId`, `qs`, `qsa`, `cssEscape` y `normalizeText`;
+    - `filterElements` filtra por texto, clase, atributo o función, sin distinguir tildes, oculta el elemento, su padre o un ancestro, y devuelve cuántos quedan.
+  - **Descargas:**
+    - `downloadText`, `downloadDataUrl`, `dataUrlToBlob`, `canvasToBlob`, `downloadCanvas` y `timestampName`;
+    - `captureElement` y `downloadElementImage`, con un motor que se conecta con `registerCaptureRenderer` (p. ej. html2canvas; si `window.html2canvas` existe, se usa solo);
+    - `downloadBlob` pasa a `utils/download` y se sigue exportando desde `utils/export`.
+  - **Compartir:**
+    - `openShare` abre una ventana emergente centrada; con `email` usa el programa de correo y con `copy` copia el enlace;
+    - `nativeShare` usa el menú del sistema, con una red de respaldo;
+    - `canNativeShare` dice si ese menú existe;
+    - `registerShareNetwork` y `shareNetworks` añaden y listan redes, y las redes registradas también aparecen en `sami-share`.
+  - **Código:**
+    - `highlight`, `highlightElement` y `highlightAll` resaltan `pre > code` como highlight.js, sin dependencias y con el texto escapado;
+    - `registerLanguage` añade lenguajes, también a `sami-code-snippet`;
+    - se exportan `tokenize`, `dedent` y `formatHtml`;
+    - nuevas clases globales `sami-pre--code` y `sami-tk--*`.
+- `sami-copy-button` y `sami-share` usan `copyText`; `sami-kbd` y `sami-rich-text` usan `isApple`. Ya no tienen copias propias.
+- `sami-share`:
+  - acepta las redes registradas;
+  - si copiar falla, avisa con «No se pudo copiar» en vez de «Enlace copiado».
+- Galería y demo (`#/calculadora`): clave de 6 dígitos con los números al azar que no se mueven al escribir (`shuffle="load"`).
+
 ### Teclado de clave y teclado en pantalla
 - `sami-pin-pad`: teclado para una clave numérica (PIN), como el de la banca en línea:
   - números en orden (1-2-3 arriba y 0 abajo) o al azar al abrir (`shuffle="load"`) o tras cada dígito (`shuffle="press"`);

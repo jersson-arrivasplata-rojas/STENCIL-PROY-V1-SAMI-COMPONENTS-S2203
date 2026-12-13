@@ -1,4 +1,5 @@
 import { Component, Element, Event, EventEmitter, h, Host, Prop, State, Watch } from '@stencil/core';
+import { isApple } from '../../../utils/device';
 import { uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { htmlText, safeHref, sanitizeHtml } from '../../../utils/sanitize';
@@ -469,7 +470,7 @@ export class RichText {
                 const def = TOOLS[tool];
                 btn++;
                 const mine = btn;
-                const label = t(def.label) + (def.key ? ` (${isMac() ? '⌘' : 'Ctrl+'}${def.key})` : '');
+                const label = t(def.label) + (def.key ? ` (${isApple() ? '⌘' : 'Ctrl+'}${def.key})` : '');
                 return (
                   <button
                     type="button"
@@ -593,6 +594,3 @@ function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function isMac(): boolean {
-  return typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
-}

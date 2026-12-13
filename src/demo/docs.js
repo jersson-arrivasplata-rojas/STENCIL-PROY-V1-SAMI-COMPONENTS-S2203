@@ -29,6 +29,7 @@ const GUIDE = [
       { label: 'Marca SAMI', href: '#sami-docs-brand', icon: 'sparkles' },
       { label: 'Colores', href: '#sami-docs-colors', icon: 'palette' },
       { label: 'Cambiar el color de marca', href: '#sami-docs-theme', icon: 'wand' },
+      { label: 'Tema completo de la interfaz', href: '#sami-docs-uitheme', icon: 'palette' },
       { label: 'Botones y colores propios', href: '#sami-docs-variants', icon: 'puzzle' },
       { label: 'Tipografía y espacios', href: '#sami-docs-foundations', icon: 'type' },
     ],

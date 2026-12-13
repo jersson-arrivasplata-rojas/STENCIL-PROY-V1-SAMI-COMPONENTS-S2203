@@ -995,19 +995,5 @@ export function fileName(base: string, format: ExportFormat): string {
   return `${clean || 'exportacion'}.${format}`;
 }
 
-/** Descarga un Blob con un nombre (crea y suelta un enlace temporal). */
-export function downloadBlob(blob: Blob, name: string): void {
-  if (typeof document === 'undefined') return;
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = name;
-  a.rel = 'noopener';
-  a.style.display = 'none';
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(() => {
-    URL.revokeObjectURL(url);
-    a.remove();
-  }, 1000);
-}
+/* downloadBlob vive en utils/download (lo usan también las imágenes y capturas) */
+export { downloadBlob } from './download';

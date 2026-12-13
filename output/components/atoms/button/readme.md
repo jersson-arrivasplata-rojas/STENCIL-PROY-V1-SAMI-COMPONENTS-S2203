@@ -78,6 +78,7 @@ Estados: hover, active (scale .97), focus-visible, disabled y loading.
  - [sami-rich-text](../../organims/rich-text)
  - [sami-search-bar](../../organims/search-bar)
  - [sami-share](../../molecules/share)
+ - [sami-theme-editor](../../organims/theme-editor)
  - [sami-theme-toggle](../theme-toggle)
  - [sami-ticket-selector](../../organims/ticket-selector)
  - [sami-toaster](../../molecules/toaster)
@@ -131,6 +132,7 @@ graph TD;
   sami-rich-text --> sami-button
   sami-search-bar --> sami-button
   sami-share --> sami-button
+  sami-theme-editor --> sami-button
   sami-theme-toggle --> sami-button
   sami-ticket-selector --> sami-button
   sami-toaster --> sami-button

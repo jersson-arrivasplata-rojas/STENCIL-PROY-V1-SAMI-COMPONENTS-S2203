@@ -47,11 +47,13 @@ importa, acompáñalo de un campo numérico.
 ### Used by
 
  - [sami-loan-calculator](../../../organims/loan-calculator)
+ - [sami-theme-editor](../../../organims/theme-editor)
 
 ### Graph
 ```mermaid
 graph TD;
   sami-loan-calculator --> sami-range
+  sami-theme-editor --> sami-range
   style sami-range fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

@@ -311,6 +311,7 @@ export const NAV = [
       I('Alertas y recorridos', '#/alertas', 'bell'),
       I('Iconos', '#/iconos', 'sparkles'),
       I('Funciones', '#/funciones', 'square-code'),
+      I('Tema de la interfaz', '#/tema', 'palette'),
       I('Galería de componentes', 'demo/components.html', 'layout-grid'),
     ],
   },

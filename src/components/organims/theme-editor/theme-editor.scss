@@ -1,0 +1,179 @@
+/* Editor de tema: grupos de ajustes en columnas que se adaptan al ancho. Todo con tokens. */
+sami-theme-editor {
+  --sami-te-col: 260px;
+  display: block;
+  min-width: 0;
+}
+
+.sami-theme-editor {
+  @include sami-type(var(--sami-text-base));
+  display: grid;
+  gap: var(--sami-space-5);
+  min-width: 0;
+  color: var(--sami-ink);
+}
+
+.sami-theme-editor__heading {
+  margin: 0;
+  font-family: var(--sami-font-heading);
+  font-size: var(--sami-text-xl);
+  line-height: var(--sami-leading-tight);
+}
+
+.sami-theme-editor__intro,
+.sami-theme-editor__changes {
+  margin: 0;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-sm);
+}
+
+.sami-theme-editor__groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sami-te-col)), 1fr));
+  gap: var(--sami-space-4);
+  align-items: start;
+}
+
+.sami-theme-editor__group {
+  display: grid;
+  gap: var(--sami-space-4);
+  min-width: 0;
+  margin: 0;
+  padding: var(--sami-space-4);
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+}
+
+.sami-theme-editor__group--wide {
+  grid-column: 1 / -1;
+}
+
+.sami-theme-editor__legend {
+  padding: 0 var(--sami-space-1);
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+  color: var(--sami-ink);
+}
+
+.sami-theme-editor__field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--sami-space-2);
+  min-width: 0;
+}
+
+.sami-theme-editor__export-opts .sami-theme-editor__field {
+  align-items: flex-start;
+}
+
+.sami-theme-editor__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sami-space-2);
+}
+
+.sami-theme-editor__preset {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sami-space-2);
+  min-height: var(--sami-control-md);
+  padding: 0 var(--sami-space-3);
+  border: var(--sami-border-width) solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-full);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  font: inherit;
+  font-size: var(--sami-text-sm);
+  cursor: pointer;
+  transition: border-color var(--sami-duration-1) var(--sami-ease-out), background-color var(--sami-duration-1) var(--sami-ease-out);
+
+  &:hover {
+    background: var(--sami-surface-2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus);
+    outline-offset: 2px;
+  }
+
+  &.is-active {
+    border-color: var(--sami-accent);
+    background: var(--sami-accent-soft);
+    color: var(--sami-accent-text);
+    font-weight: 600;
+  }
+}
+
+.sami-theme-editor__preset-sw {
+  display: inline-flex;
+  gap: 2px;
+
+  i {
+    display: block;
+    width: 14px;
+    height: 14px;
+    box-shadow: inset 0 0 0 1px var(--sami-line);
+  }
+}
+
+.sami-theme-editor__export {
+  display: grid;
+  gap: var(--sami-space-3);
+  min-width: 0;
+  padding: var(--sami-space-4);
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+}
+
+.sami-theme-editor__export-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sami-space-3);
+}
+
+.sami-theme-editor__title {
+  margin: 0;
+  font-size: var(--sami-text-md);
+  font-weight: 600;
+}
+
+.sami-theme-editor__subtitle {
+  margin: 0 0 var(--sami-space-2);
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+}
+
+.sami-theme-editor__export-opts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--sami-space-3);
+}
+
+.sami-theme-editor__code {
+  min-width: 0;
+}
+
+.sami-theme-editor__how {
+  font-size: var(--sami-text-sm);
+  color: var(--sami-ink-2);
+
+  ol {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+
+  li + li {
+    margin-top: var(--sami-space-1);
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-theme-editor__preset.is-active {
+    outline: 2px solid Highlight;
+  }
+}

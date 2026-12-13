@@ -65,6 +65,54 @@ Solo CSS, después de `sami.css`:
 /* y los pasos oscuros en [data-theme="dark"] y @media (prefers-color-scheme: dark) */
 ```
 
+## Tema completo de la interfaz
+
+El color de marca es solo una parte del tema. `<sami-theme-editor>` (y las
+funciones de `utils/theme`) cambian a la vez los tokens de colores, grises,
+estados, barra lateral, tipografía, tamaño de letra, interlineado, radios,
+grosor de bordes, sombras y densidad. Cada cambio se aplica en vivo a toda la
+página.
+
+```html
+<sami-theme-editor persist="mi-tema"></sami-theme-editor>
+```
+
+- `persist`: clave de `localStorage` donde se guarda el tema; al recargar,
+  `restoreTheme('mi-tema')` lo vuelve a aplicar.
+- `target`: selector al que se aplica (por defecto `:root`; `.mi-zona` para
+  probarlo solo en un bloque).
+- `live="false"`: no lo aplica, solo emite `samiThemeChange`
+  (`{ config, changes, css }`).
+- Métodos `getConfig()`, `getCss(full)` y `reset()`.
+
+Al final, el editor exporta el resultado en CSS, JavaScript o JSON:
+
+- **Solo lo que cambiaste:** sobrescribe únicamente esos tokens. Lo demás
+  sigue con los valores de SAMI y recibe sus mejoras al actualizar la librería.
+  Es la opción recomendada.
+- **Tema completo:** escribe todos los tokens que controla el editor, para
+  fijar el aspecto aunque SAMI cambie sus valores por defecto.
+
+Cómo aplicarlo: pega el CSS **después** de `sami.css` (al final de tu hoja o en
+un `<style>` al final de `<head>`). Desde JavaScript:
+
+```js
+import { applyTheme, themeCss, resetTheme, THEME_PRESETS } from '@jersson-arrivasplata-rojas/sami';
+
+const tema = { brand: '#0f766e', neutral: 'warm', font: 'humanist', radius: 12, density: 0.9 };
+applyTheme(tema);                               // <style id="sami-theme"> al final de <head>
+applyTheme(tema, { selector: '.mi-zona' });     // solo dentro de .mi-zona
+const css = themeCss(tema);                     // solo los cambios
+const todo = themeCss(tema, { full: true });    // todos los tokens
+applyTheme(THEME_PRESETS.forest);               // un tema de partida
+resetTheme();                                   // vuelve a SAMI
+```
+
+Los colores de estado y de marca pasan por el mismo cálculo que `applyBrand()`
+(pasos claros y oscuros con contraste comprobado). Con CSP estricta usa
+`themeCss()` en tu hoja o `applyTheme(tema, { nonce })`. La demo lo muestra en
+`#/tema` y en la galería, en «Tema completo de la interfaz».
+
 ## Botones y colores propios sin romper el diseño
 
 No edites los estilos de SAMI. Crea una clase tuya y redefine en ella los

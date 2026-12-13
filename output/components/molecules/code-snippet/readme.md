@@ -99,6 +99,10 @@ Type: `Promise<void>`
 
 ## Dependencies
 
+### Used by
+
+ - [sami-theme-editor](../../organims/theme-editor)
+
 ### Depends on
 
 - [sami-copy-button](../../atoms/copy-button)
@@ -111,6 +115,7 @@ graph TD;
   sami-code-snippet --> sami-icon
   sami-copy-button --> sami-button
   sami-button --> sami-icon
+  sami-theme-editor --> sami-code-snippet
   style sami-code-snippet fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

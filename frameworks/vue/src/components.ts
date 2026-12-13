@@ -1251,11 +1251,19 @@ export const SamiMap = /*@__PURE__*/ defineContainer<JSX.SamiMap>('sami-map', un
   'showScale',
   'darkTiles',
   'selected',
+  'routeMode',
+  'route',
+  'routeSpeed',
+  'routeTone',
+  'showCoords',
+  'geocoder',
   'samiMarkerClick',
   'samiMove',
   'samiMapClick',
   'samiMarkerMove',
-  'samiShapeClick'
+  'samiShapeClick',
+  'samiMarkerDrag',
+  'samiRouteChange'
 ]);
 
 
@@ -2139,6 +2147,18 @@ export const SamiTextarea = /*@__PURE__*/ defineContainer<JSX.SamiTextarea, JSX.
   'samiChange'
 ],
 'value', 'samiInput');
+
+
+export const SamiThemeEditor = /*@__PURE__*/ defineContainer<JSX.SamiThemeEditor>('sami-theme-editor', undefined, [
+  'heading',
+  'value',
+  'target',
+  'persist',
+  'live',
+  'presets',
+  'fileName',
+  'samiThemeChange'
+]);
 
 
 export const SamiThemeToggle = /*@__PURE__*/ defineContainer<JSX.SamiThemeToggle>('sami-theme-toggle', undefined, [

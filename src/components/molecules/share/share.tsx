@@ -1,10 +1,18 @@
 import { Component, Event, EventEmitter, h, Host, Prop, State } from '@stencil/core';
 import { t } from '../../../utils/i18n';
+import { copyText } from '../../../utils/clipboard';
 import { toast } from '../../../utils/toast';
-import { ShareNetwork, shareUrl } from '../../../utils/links';
+import { customShareNetwork, ShareNetwork, shareUrl } from '../../../utils/links';
 
 const NAMES: Record<ShareNetwork, string> = { whatsapp: 'WhatsApp', facebook: 'Facebook', x: 'X', linkedin: 'LinkedIn', telegram: 'Telegram', email: '', copy: '' };
 const ICONS: Record<ShareNetwork, string> = { whatsapp: 'message-square', facebook: 'globe', x: 'hash', linkedin: 'briefcase', telegram: 'send', email: 'mail', copy: 'link' };
+
+/** Nombre e icono de una red, de serie o registrada con registerShareNetwork(). */
+function netInfo(n: string): { name: string; icon: string } {
+  const custom = customShareNetwork(n);
+  if (custom) return { name: custom.label, icon: custom.icon || 'share' };
+  return { name: NAMES[n as ShareNetwork], icon: ICONS[n as ShareNetwork] };
+}
 
 
 /**
@@ -24,7 +32,7 @@ export class Share {
   /** Título o texto que acompaña al enlace. */
   @Prop() text?: string;
 
-  /** Redes (lista separada por comas). */
+  /** Redes (lista separada por comas). Acepta también las añadidas con `registerShareNetwork()`. */
   @Prop() networks: string = 'whatsapp,facebook,x,linkedin,telegram,email,copy';
 
   /** `menu` (botón con panel) o `buttons` (lista a la vista). */
@@ -40,7 +48,7 @@ export class Share {
   @Prop() iconOnly: boolean = false;
 
   /** Al compartir o copiar. */
-  @Event() samiShare: EventEmitter<{ network: ShareNetwork | 'native'; url: string }>;
+  @Event() samiShare: EventEmitter<{ network: ShareNetwork | 'native' | (string & {}); url: string }>;
 
   @State() copied = false;
 
@@ -48,27 +56,22 @@ export class Share {
     return this.url || (typeof location !== 'undefined' ? location.href : '');
   }
 
-  private nets(): ShareNetwork[] {
-    return this.networks.split(',').map(s => s.trim() as ShareNetwork).filter(n => n in ICONS);
+  private nets(): string[] {
+    return this.networks
+      .split(',')
+      .map(s => s.trim().toLowerCase())
+      .filter(n => n in ICONS || !!customShareNetwork(n));
   }
 
   private async copy() {
     const url = this.href();
-    try {
-      await navigator.clipboard.writeText(url);
-    } catch (e) {
-      const ta = document.createElement('textarea');
-      ta.value = url;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
+    // El aviso se pide aquí (no con la opción toast) para que sami-toaster siga siendo dependencia declarada
+    if (!(await copyText(url))) {
+      toast.error(t('copyFailed'));
+      return;
     }
-    this.copied = true;
     toast.success(t('shareCopied'));
+    this.copied = true;
     window.setTimeout(() => (this.copied = false), 2000);
     this.samiShare.emit({ network: 'copy', url });
   }
@@ -78,12 +81,13 @@ export class Share {
     return (
       <ul class="sami-share__list">
         {this.nets().map(n => {
-          const name = n === 'email' ? t('shareEmail') : n === 'copy' ? (this.copied ? t('shareCopiedShort') : t('shareCopy')) : NAMES[n];
+          const info = netInfo(n);
+          const name = customShareNetwork(n) ? info.name : n === 'email' ? t('shareEmail') : n === 'copy' ? (this.copied ? t('shareCopiedShort') : t('shareCopy')) : info.name;
           return (
             <li>
               {n === 'copy' ? (
                 <button type="button" class="sami-share__item" onClick={() => this.copy()}>
-                  <sami-icon name={this.copied ? 'check' : ICONS[n]} size={16}></sami-icon>
+                  <sami-icon name={this.copied ? 'check' : info.icon} size={16}></sami-icon>
                   <span>{name}</span>
                 </button>
               ) : (
@@ -94,9 +98,9 @@ export class Share {
                   rel="noopener noreferrer"
                   onClick={() => this.samiShare.emit({ network: n, url })}
                 >
-                  <sami-icon name={ICONS[n]} size={16}></sami-icon>
+                  <sami-icon name={info.icon} size={16}></sami-icon>
                   <span>{name}</span>
-                  {n === 'email' ? null : <span class="sami-visually-hidden"> ({t('opensNewWindow')})</span>}
+                  {n === 'email' ? null : <span class="sami-visually-hidden"> {t('opensNewWindow')}</span>}
                 </a>
               )}
             </li>

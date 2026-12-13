@@ -100,3 +100,59 @@ export function areaKm2(points: Array<{ lat: number; lng: number }>): number {
   }
   return Math.abs(a) / 2;
 }
+
+/** Grados, minutos y segundos: (-12.0464, -77.0428) → «12°02′47″ S, 77°02′34″ O» (O/W según idioma). */
+export function toDms(lat: number, lng: number, west = 'O'): string {
+  const part = (v: number, pos: string, neg: string) => {
+    const a = Math.abs(v);
+    let d = Math.floor(a);
+    let m = Math.floor((a - d) * 60);
+    let s = Math.round(((a - d) * 60 - m) * 60);
+    if (s === 60) {
+      s = 0;
+      m += 1;
+    }
+    if (m === 60) {
+      m = 0;
+      d += 1;
+    }
+    const p = (n: number) => (n < 10 ? '0' : '') + n;
+    return `${d}°${p(m)}′${p(s)}″ ${v < 0 ? neg : pos}`;
+  };
+  return `${part(lat, 'N', 'S')}, ${part(lng, 'E', west)}`;
+}
+
+export interface RouteLeg {
+  /** Índices de los puntos que une. */
+  from: number;
+  to: number;
+  /** Metros. */
+  distance: number;
+  /** Minutos a la velocidad dada (si la hay). */
+  duration?: number;
+}
+
+export interface RouteSummary {
+  points: Array<[number, number]>;
+  legs: RouteLeg[];
+  /** Metros en total. */
+  distance: number;
+  /** Minutos en total (si hay velocidad). */
+  duration?: number;
+}
+
+/** Tramos de una ruta (línea recta entre puntos) con distancia y, con `speedKmh`, tiempo. */
+export function routeSummary(points: Array<[number, number]>, speedKmh = 0): RouteSummary {
+  const legs: RouteLeg[] = [];
+  let total = 0;
+  for (let i = 1; i < points.length; i++) {
+    const d = distance({ lat: points[i - 1][0], lng: points[i - 1][1] }, { lat: points[i][0], lng: points[i][1] });
+    total += d;
+    const leg: RouteLeg = { from: i - 1, to: i, distance: Math.round(d) };
+    if (speedKmh > 0) leg.duration = Math.round((d / 1000 / speedKmh) * 60);
+    legs.push(leg);
+  }
+  const out: RouteSummary = { points: points.map(p => [p[0], p[1]] as [number, number]), legs, distance: Math.round(total) };
+  if (speedKmh > 0) out.duration = Math.round((total / 1000 / speedKmh) * 60);
+  return out;
+}

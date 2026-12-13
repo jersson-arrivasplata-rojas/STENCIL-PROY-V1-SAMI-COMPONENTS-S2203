@@ -2622,28 +2622,29 @@ export declare interface SamiMain extends Components.SamiMain {}
 
 
 @ProxyCmp({
-  inputs: ['attribution', 'attributionHref', 'center', 'darkTiles', 'fitMarkers', 'height', 'interactive', 'label', 'locate', 'mapStyle', 'markers', 'maxZoom', 'minZoom', 'pinMode', 'selected', 'shapes', 'showScale', 'tileUrl', 'zoom'],
-  methods: ['zoomIn', 'zoomOut', 'flyTo', 'fitToMarkers']
+  inputs: ['attribution', 'attributionHref', 'center', 'darkTiles', 'fitMarkers', 'geocoder', 'height', 'interactive', 'label', 'locate', 'mapStyle', 'markers', 'maxZoom', 'minZoom', 'pinMode', 'route', 'routeMode', 'routeSpeed', 'routeTone', 'selected', 'shapes', 'showCoords', 'showScale', 'tileUrl', 'zoom'],
+  methods: ['zoomIn', 'zoomOut', 'flyTo', 'fitToMarkers', 'getRoute', 'clearRoute', 'undoRoute']
 })
 @Component({
   selector: 'sami-map',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['attribution', 'attributionHref', 'center', 'darkTiles', 'fitMarkers', 'height', 'interactive', 'label', 'locate', 'mapStyle', 'markers', 'maxZoom', 'minZoom', 'pinMode', 'selected', 'shapes', 'showScale', 'tileUrl', 'zoom'],
+  inputs: ['attribution', 'attributionHref', 'center', 'darkTiles', 'fitMarkers', 'geocoder', 'height', 'interactive', 'label', 'locate', 'mapStyle', 'markers', 'maxZoom', 'minZoom', 'pinMode', 'route', 'routeMode', 'routeSpeed', 'routeTone', 'selected', 'shapes', 'showCoords', 'showScale', 'tileUrl', 'zoom'],
 })
 export class SamiMap {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
-    proxyOutputs(this, this.el, ['samiMarkerClick', 'samiMove', 'samiMapClick', 'samiMarkerMove', 'samiShapeClick']);
+    proxyOutputs(this, this.el, ['samiMarkerClick', 'samiMove', 'samiMapClick', 'samiMarkerMove', 'samiShapeClick', 'samiMarkerDrag', 'samiRouteChange']);
   }
 }
 
 
 import type { MapMarker as ISamiMapMapMarker } from '@jersson-arrivasplata-rojas/sami';
 import type { MapShape as ISamiMapMapShape } from '@jersson-arrivasplata-rojas/sami';
+import type { MapRoute as ISamiMapMapRoute } from '@jersson-arrivasplata-rojas/sami';
 
 export declare interface SamiMap extends Components.SamiMap {
   /**
@@ -2666,6 +2667,14 @@ export declare interface SamiMap extends Components.SamiMap {
    * Clic en una ruta, zona o radio; detalle: la forma.
    */
   samiShapeClick: EventEmitter<CustomEvent<ISamiMapMapShape>>;
+  /**
+   * Mientras se arrastra un marcador (en cada movimiento).
+   */
+  samiMarkerDrag: EventEmitter<CustomEvent<ISamiMapMapMarker>>;
+  /**
+   * Al añadir, mover o quitar un punto de la ruta.
+   */
+  samiRouteChange: EventEmitter<CustomEvent<ISamiMapMapRoute>>;
 }
 
 
@@ -3957,7 +3966,7 @@ export declare interface SamiShare extends Components.SamiShare {
   /**
    * Al compartir o copiar.
    */
-  samiShare: EventEmitter<CustomEvent<{ network: ISamiShareShareNetwork | 'native'; url: string }>>;
+  samiShare: EventEmitter<CustomEvent<{ network: ISamiShareShareNetwork | 'native' | (string & {}); url: string }>>;
 }
 
 
@@ -4409,6 +4418,37 @@ export declare interface SamiTextarea extends Components.SamiTextarea {
    * Se emite al confirmar el cambio (blur).
    */
   samiChange: EventEmitter<CustomEvent<string>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['fileName', 'heading', 'live', 'persist', 'presets', 'target', 'value'],
+  methods: ['getConfig', 'getCss', 'reset']
+})
+@Component({
+  selector: 'sami-theme-editor',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['fileName', 'heading', 'live', 'persist', 'presets', 'target', 'value'],
+})
+export class SamiThemeEditor {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiThemeChange']);
+  }
+}
+
+
+import type { ThemeChangeDetail as ISamiThemeEditorThemeChangeDetail } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiThemeEditor extends Components.SamiThemeEditor {
+  /**
+   * Cada vez que cambia el tema.
+   */
+  samiThemeChange: EventEmitter<CustomEvent<ISamiThemeEditorThemeChangeDetail>>;
 }
 
 

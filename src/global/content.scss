@@ -162,6 +162,62 @@ $sami-displays-type: (
   line-height: 1.6;
   tab-size: 2;
 }
+/* Bloque de código resaltado con highlight() / highlightAll() (utils/code): mismos colores que sami-code-snippet */
+.sami-pre.sami-pre--code {
+  border-color: transparent;
+  background: var(--sami-code-bg);
+  color: var(--sami-code-ink);
+  code {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+  }
+}
+.sami-tk--tag,
+.sami-tk--prop {
+  color: var(--sami-code-tag);
+}
+.sami-tk--attr {
+  color: var(--sami-code-attr);
+}
+.sami-tk--string {
+  color: var(--sami-code-string);
+}
+.sami-tk--comment {
+  color: var(--sami-code-comment);
+  font-style: italic;
+}
+.sami-tk--keyword {
+  color: var(--sami-code-keyword);
+}
+.sami-tk--number {
+  color: var(--sami-code-number);
+}
+.sami-tk--punct {
+  color: var(--sami-code-muted);
+}
+@media (forced-colors: active) {
+  .sami-pre.sami-pre--code {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+  .sami-tk {
+    color: CanvasText;
+  }
+}
+@media print {
+  .sami-pre.sami-pre--code {
+    border-color: var(--sami-line);
+    background: none;
+    color: var(--sami-print-ink);
+    white-space: pre-wrap;
+  }
+  .sami-tk {
+    color: var(--sami-print-ink);
+  }
+}
 
 /* ---------- Imágenes ---------- */
 .sami-img-fluid {

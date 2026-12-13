@@ -3,6 +3,7 @@
   Usan window.sami, que el script global de SAMI publica para HTML plano.
 */
 import { esc, ok, info, header, panel, grid, $in } from './kit.js';
+import { tr } from './i18n.js';
 
 const code = s => `<pre class="sami-pre sami-pre"><code>${esc(s.trim())}</code></pre>`;
 
@@ -200,6 +201,84 @@ const yes = await sami.confirm({
           <div class="sami-vstack sami-gap-1 sami-mt-4 sami-p-4 sami-rounded-md sami-fs-sm" id="fn-color-out"></div>` + code(`sami.readableInk('#2f6bea')               // "#ffffff"\nsami.contrastRatio('#2f6bea', '#ffffff')  // 4.8`),
           6,
         ),
+        panel(
+          'Portapapeles · copyText y copyFrom',
+          'Copian con o sin la Clipboard API (también en http) y pueden mostrar el aviso «Copiado».',
+          `<div class="sami-vstack sami-gap-3">
+            <sami-text-field id="fn-copy-field" label="RUC" value="20999000123"></sami-text-field>
+            <div class="sami-hstack sami-flex-wrap sami-row-gap-2">
+              <sami-button id="fn-copy-1" icon="copy" label="Copiar el RUC"></sami-button>
+              <sami-button id="fn-copy-2" variant="secondary" icon="copy" label="Copiar texto fijo"></sami-button>
+              <span class="sami-text-muted" id="fn-copy-out" aria-live="polite"></span>
+            </div>
+          </div>` + code(`await sami.copyFrom('#ruc', { toast: true });     // valor del campo
+await sami.copyText('20999000123', { toast: 'RUC copiado' });`),
+          6,
+        ),
+        panel(
+          'Dispositivo · isMobile, isTouch y deviceInfo',
+          'Para lo que el CSS no hace: abrir otra app, cambiar un atajo o decir «Toca» en vez de «Haz clic». Se actualiza al cambiar el tamaño de la ventana.',
+          `<dl class="sami-dl sami-tabular-nums sami-my-0" id="fn-dev-out"></dl>` + code(`if (sami.isMobile()) abrirApp();
+const stop = sami.onMedia('(max-width: 768px)', narrow => …);`),
+          6,
+        ),
+        panel(
+          'Filtrar · filterElements',
+          'Muestra solo los elementos que contienen el texto, sin distinguir tildes ni mayúsculas, y devuelve cuántos quedan.',
+          `<sami-text-field id="fn-filter" label="Buscar producto" placeholder="cafe, te, frio…" icon="search"></sami-text-field>
+          <ul class="sami-list-unstyled sami-vstack sami-gap-2 sami-mt-3 sami-mb-2" id="fn-filter-list">
+            <li class="sami-p-2 sami-rounded-md sami-bg-surface-2" data-tags="bebida caliente">Café de Norte · 250 g</li>
+            <li class="sami-p-2 sami-rounded-md sami-bg-surface-2" data-tags="bebida fria">Café helado Norte</li>
+            <li class="sami-p-2 sami-rounded-md sami-bg-surface-2" data-tags="bebida caliente">Té verde Norte Andino</li>
+            <li class="sami-p-2 sami-rounded-md sami-bg-surface-2" data-tags="postre">Alfajor de manjar</li>
+          </ul>
+          <p class="sami-small sami-text-muted sami-m-0" aria-live="polite">Productos visibles: <strong class="sami-tabular-nums" id="fn-filter-out"></strong></p>` + code(`const { shown } = sami.filterElements('#productos li', 'cafe');
+sami.filterElements('#productos li', 'fria', { by: 'data-tags' });`),
+          6,
+        ),
+        panel(
+          'Descargas · downloadCanvas, downloadText y downloadElementImage',
+          'Guardan un canvas como PNG o un texto como archivo. Para capturar HTML registra un motor (por ejemplo html2canvas) con registerCaptureRenderer.',
+          `<canvas id="fn-canvas" width="320" height="120" class="sami-d-block sami-rounded-md sami-mw-100" role="img" aria-label="Tarjeta de ejemplo de Norte Labs"></canvas>
+          <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-mt-3">
+            <sami-button id="fn-dl-png" icon="download" label="Descargar PNG"></sami-button>
+            <sami-button id="fn-dl-txt" variant="secondary" icon="file-text" label="Descargar .txt"></sami-button>
+            <sami-button id="fn-dl-el" variant="secondary" icon="image" label="Capturar este panel"></sami-button>
+          </div>
+          <p class="sami-small sami-text-muted sami-mt-2 sami-mb-0" id="fn-dl-out" aria-live="polite"></p>` + code(`await sami.downloadCanvas(canvas, 'tarjeta.png');
+sami.downloadText('RUC 20999000123', 'ruc.txt');
+sami.registerCaptureRenderer((el, o) => html2canvas(el, { scale: o.scale }));
+await sami.downloadElementImage(recibo, 'recibo.png');`),
+          6,
+        ),
+        panel(
+          'Compartir · openShare, nativeShare y registerShareNetwork',
+          'Ventana emergente centrada para cada red, menú del sistema con respaldo y redes propias que también aparecen en sami-share.',
+          `<div class="sami-hstack sami-flex-wrap sami-row-gap-2">
+            <sami-button id="fn-sh-native" icon="share" label="Menú del sistema"></sami-button>
+            <sami-button id="fn-sh-li" variant="secondary" icon="briefcase" label="LinkedIn"></sami-button>
+            <sami-button id="fn-sh-wa" variant="secondary" icon="message-square" label="WhatsApp"></sami-button>
+            <sami-button id="fn-sh-copy" variant="secondary" icon="link" label="Copiar enlace"></sami-button>
+          </div>
+          <p class="sami-small sami-text-muted sami-mt-2 sami-mb-3" id="fn-sh-out" aria-live="polite"></p>
+          <sami-share id="fn-share" variant="buttons" url="https://norte.example/blog/cierre-2026" text="Cierre contable 2026" networks="whatsapp,linkedin,copy"></sami-share>` + code(`sami.openShare('linkedin', url);
+await sami.nativeShare({ url, title }, 'copy');   // sin menú → copia
+sami.registerShareNetwork('nortesocial', {
+  label: 'Norte Social', icon: 'globe',
+  build: (url, text) => 'https://social.norte.example/share?u=' + encodeURIComponent(url)
+});`),
+          6,
+        ),
+        panel(
+          'Código · highlight y highlightAll',
+          'Resalta los bloques pre > code con class="language-…", como highlight.js pero sin dependencias. El código se escapa: nunca se ejecuta.',
+          `<pre class="sami-pre sami-mb-3" translate="no"><code id="fn-hl" class="language-js">// Total con IGV
+const total = items.reduce((s, i) => s + i.precio * i.cantidad, 0);
+console.log('Total', total * 1.18);</code></pre>
+          <sami-button id="fn-hl-btn" icon="sparkles" label="Resaltar"></sami-button>` + code(`sami.highlightAll();                 // pre code[class*="language-"]
+sami.registerLanguage('sql', code => [...]);`),
+          6,
+        ),
       ),
     init(root) {
       const s = window.sami;
@@ -295,6 +374,179 @@ const yes = await sami.confirm({
       };
       $in(root, '#fn-color').addEventListener('samiChange', color);
       color();
+
+      // Portapapeles
+      const copyOut = $in(root, '#fn-copy-out');
+      $in(root, '#fn-copy-1').addEventListener('click', async () => {
+        const done = await s.copyFrom($in(root, '#fn-copy-field'), { toast: true });
+        copyOut.textContent = `→ ${done}`;
+      });
+      $in(root, '#fn-copy-2').addEventListener('click', async () => {
+        const done = await s.copyText('Norte Labs S.A.C. · RUC 20999000123', { toast: tr('Datos de la empresa copiados') });
+        copyOut.textContent = `→ ${done}`;
+      });
+
+      // Dispositivo
+      const yesNo = v => tr(v ? 'Sí' : 'No');
+      // Sin limpieza al cambiar de página: el oyente se quita solo cuando el panel ya no está
+      let stopMedia = () => undefined;
+      const dev = () => {
+        if (!root.isConnected) {
+          stopMedia();
+          window.removeEventListener('resize', dev);
+          return;
+        }
+        const d = s.deviceInfo();
+        $in(root, '#fn-dev-out').innerHTML = [
+          ['isMobile()', yesNo(d.mobile)],
+          ['isTouch()', yesNo(d.touch)],
+          ['isIOS() · isAndroid()', `${yesNo(d.ios)} · ${yesNo(d.android)}`],
+          ['width × height', `${d.width} × ${d.height} px`],
+          ['pixelRatio', String(d.pixelRatio)],
+          ['reducedMotion · dark', `${yesNo(d.reducedMotion)} · ${yesNo(d.dark)}`],
+        ]
+          .map(([k, v]) => `<dt><code>${k}</code></dt><dd>${esc(v)}</dd>`)
+          .join('');
+      };
+      stopMedia = s.onMedia('(min-width: 768px)', dev);
+      window.addEventListener('resize', dev);
+
+      // Filtrar
+      const filter = () => {
+        const r = s.filterElements('#fn-filter-list li', $in(root, '#fn-filter').value || '', { root, by: el => `${el.textContent} ${el.getAttribute('data-tags')}` });
+        $in(root, '#fn-filter-out').textContent = `${r.shown} / ${r.total}`;
+      };
+      $in(root, '#fn-filter').addEventListener('samiInput', filter);
+      filter();
+
+      // Descargas: el canvas usa los colores del tema
+      const canvas = $in(root, '#fn-canvas');
+      const paint = () => {
+        const css = getComputedStyle(document.documentElement);
+        const tok = n => css.getPropertyValue(n).trim();
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = tok('--sami-accent');
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = tok('--sami-accent-ink') || tok('--sami-surface');
+        ctx.font = '600 22px system-ui, sans-serif';
+        ctx.fillText('Norte Labs S.A.C.', 20, 52);
+        ctx.font = '15px system-ui, sans-serif';
+        ctx.fillText('RUC 20999000123', 20, 84);
+      };
+      paint();
+      const dlOut = $in(root, '#fn-dl-out');
+      $in(root, '#fn-dl-png').addEventListener('click', async () => {
+        await s.downloadCanvas(canvas, 'norte-labs.png');
+        dlOut.textContent = `${tr('Se descargó')} norte-labs.png`;
+      });
+      $in(root, '#fn-dl-txt').addEventListener('click', () => {
+        s.downloadText('Norte Labs S.A.C.\nRUC 20999000123\n', 'norte-labs.txt');
+        dlOut.textContent = `${tr('Se descargó')} norte-labs.txt`;
+      });
+      $in(root, '#fn-dl-el').addEventListener('click', async () => {
+        if (!s.hasCaptureRenderer()) {
+          dlOut.textContent = tr('Sin motor de captura: carga html2canvas o usa registerCaptureRenderer().');
+          return;
+        }
+        await s.downloadElementImage(canvas.closest('section') || canvas.parentElement, 'panel.png');
+        dlOut.textContent = `${tr('Se descargó')} panel.png`;
+      });
+
+      // Compartir
+      s.registerShareNetwork('nortesocial', {
+        label: 'Norte Social',
+        icon: 'globe',
+        build: url => 'https://social.norte.example/share?u=' + encodeURIComponent(url),
+      });
+      // La red propia aparece en sami-share en cuanto se nombra
+      $in(root, '#fn-share').networks = 'whatsapp,linkedin,nortesocial,copy';
+      const shUrl = 'https://norte.example/blog/cierre-2026';
+      const shOut = $in(root, '#fn-sh-out');
+      $in(root, '#fn-sh-native').addEventListener('click', async () => {
+        const how = await s.nativeShare({ url: shUrl, title: 'Cierre contable 2026' }, 'copy');
+        shOut.textContent = `→ ${how}`;
+      });
+      $in(root, '#fn-sh-li').addEventListener('click', () => s.openShare('linkedin', shUrl));
+      $in(root, '#fn-sh-wa').addEventListener('click', () => s.openShare('whatsapp', shUrl, 'Cierre contable 2026'));
+      $in(root, '#fn-sh-copy').addEventListener('click', () => s.openShare('copy', shUrl));
+
+      // Código
+      $in(root, '#fn-hl-btn').addEventListener('click', () => {
+        const n = s.highlightAll('#fn-hl', root);
+        info(tr(n ? 'Bloque resaltado' : 'Ya estaba resaltado'));
+      });
+    },
+  };
+}
+
+/* Tema de la interfaz: el editor cambia los tokens de toda la demo; a la derecha, una pantalla de ejemplo */
+function tema() {
+  const rows = [
+    { id: 'F-0193', cliente: 'Rumbo Logística', total: 18400, estado: 'Pagada' },
+    { id: 'F-0194', cliente: 'Norte Labs S.A.C.', total: 7250, estado: 'Pendiente' },
+    { id: 'F-0195', cliente: 'Delta SAC', total: 2310, estado: 'Vencida' },
+  ];
+  const tone = { Pagada: 'success', Pendiente: 'warning', Vencida: 'danger' };
+  return {
+    html:
+      header(
+        'Tema de la interfaz',
+        'Cambia colores, tipografía, radios, bordes, sombras y densidad: toda la demo se actualiza al momento y el tema se guarda en este navegador. Al terminar, expórtalo.',
+        `<sami-button icon="layers" variant="secondary" href="demo/components.html#sami-docs-uitheme" label="Ver en la galería"></sami-button>`,
+      ) +
+      `<div class="sami-grid sami-items-start sami-mt-4">
+        <div class="sami-g-col-12 sami-g-col-xl-5 sami-min-w-0">
+          <sami-theme-editor id="tema-editor" persist="sami-demo-theme"></sami-theme-editor>
+        </div>
+        <div class="sami-g-col-12 sami-g-col-xl-7 sami-min-w-0">
+          <div class="sami-vstack sami-gap-4" style="position: sticky; top: calc(var(--sami-topbar-height) + 16px)">
+            <p class="sami-small sami-text-muted sami-m-0">Vista de ejemplo: se ve igual que el resto de la demo con el tema actual.</p>
+            <div class="sami-grid sami-grid-cols-1 sami-grid-cols-sm-3">
+              <sami-stat label="Ventas del mes" value="S/ 84 200" delta="12.4" period="vs. mes anterior"></sami-stat>
+              <sami-stat label="Pedidos" value="1 284" delta="-3.1" period="vs. mes anterior"></sami-stat>
+              <sami-stat label="Clientes nuevos" value="96" delta="8" period="vs. mes anterior"></sami-stat>
+            </div>
+            <article class="sami-panel">
+              <header class="sami-panel__head"><div><h3 class="sami-panel__title">Nueva factura</h3><p class="sami-panel__sub">Norte Labs S.A.C. · RUC 20999000123</p></div><sami-badge tone="accent">Borrador</sami-badge></header>
+              <div class="sami-grid sami-grid-cols-1 sami-grid-cols-sm-2">
+                <sami-text-field label="Cliente" value="Rumbo Logística"></sami-text-field>
+                <sami-select label="Moneda" value="PEN" options='[{"value":"PEN","label":"Sol (PEN)"},{"value":"USD","label":"Dólar (USD)"}]'></sami-select>
+              </div>
+              <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-mt-4">
+                <sami-switch label="Enviar por correo" checked></sami-switch>
+                <sami-checkbox label="Recordar cliente" checked></sami-checkbox>
+              </div>
+              <div class="sami-mt-4"><sami-progress label="Límite de crédito usado" value="64"></sami-progress></div>
+              <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-mt-4">
+                <sami-button variant="primary" icon="check" label="Emitir factura"></sami-button>
+                <sami-button variant="secondary" label="Guardar borrador"></sami-button>
+                <sami-button variant="ghost" label="Cancelar"></sami-button>
+              </div>
+            </article>
+            <div class="sami-grid sami-grid-cols-1 sami-grid-cols-sm-2">
+              <sami-alert tone="success" heading="Pago recibido">F-0193 · S/ 18 400</sami-alert>
+              <sami-alert tone="warning" heading="Stock bajo">Quedan 5 unidades.</sami-alert>
+              <sami-alert tone="danger" heading="Factura vencida">F-0195 venció hace 3 días.</sami-alert>
+              <sami-alert tone="info" heading="Mantenimiento">Domingo de 02:00 a 04:00.</sami-alert>
+            </div>
+            <article class="sami-panel">
+              <header class="sami-panel__head"><div><h3 class="sami-panel__title">Últimas facturas</h3></div></header>
+              <ul class="sami-list-unstyled sami-vstack sami-gap-2 sami-m-0">
+                ${rows
+                  .map(
+                    r => `<li class="sami-hstack sami-justify-between sami-gap-3 sami-p-3 sami-rounded-md sami-bg-surface-2"><span><strong>${esc(r.id)}</strong> · ${esc(r.cliente)}</span><span class="sami-hstack sami-gap-3"><span class="sami-tabular-nums">S/ ${r.total.toLocaleString('es-PE')}</span><sami-badge tone="${tone[r.estado]}" dot>${esc(r.estado)}</sami-badge></span></li>`,
+                  )
+                  .join('')}
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>`,
+    init(root) {
+      $in(root, '#tema-editor').addEventListener('samiThemeChange', ev => {
+        const n = Object.keys(ev.detail.changes).length;
+        root.querySelector('#tema-editor').dataset.changes = String(n);
+      });
     },
   };
 }
@@ -302,4 +554,5 @@ const yes = await sami.confirm({
 export const DEV_PAGES = {
   '#/iconos': iconos,
   '#/funciones': funciones,
+  '#/tema': tema,
 };

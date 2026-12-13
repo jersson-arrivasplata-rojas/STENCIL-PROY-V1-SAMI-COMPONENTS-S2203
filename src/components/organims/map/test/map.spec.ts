@@ -73,3 +73,89 @@ describe('utils/geo', () => {
     expect(d).toBeLessThan(10000);
   });
 });
+
+describe('sami-map: tramos de viaje y coordenadas', () => {
+  const sized = async (html: string) => {
+    const page = await newSpecPage({ components: [SamiMap], html });
+    await new Promise(r => setTimeout(r, 30)); // deja pasar la medición inicial (0 × 0 en pruebas)
+    const inst = page.rootInstance as any;
+    inst.w = 600;
+    inst.h = 400;
+    await page.waitForChanges();
+    return page;
+  };
+
+  it('route: dibuja puntos numerados, «+» por tramo, distancias y el total', async () => {
+    const page = await sized(`<sami-map route-mode route-speed="30" center="-12.1,-77.03" zoom="13"></sami-map>`);
+    page.root.route = [[-12.0566, -77.0337], [-12.0858, -77.031], [-12.1132, -77.0268]];
+    await page.waitForChanges();
+    expect(page.root.querySelectorAll('.sami-map__vertex:not(.sami-map__vertex--mid)').length).toBe(3);
+    expect(page.root.querySelectorAll('.sami-map__vertex--mid').length).toBe(2);
+    expect(page.root.querySelector('.sami-map__route-total').textContent).toMatch(/6,3 km · 13 min · 2 tramos/);
+    const legs = Array.from(page.root.querySelectorAll('ol.sami-visually-hidden li')).map(li => li.textContent);
+    expect(legs).toEqual([expect.stringMatching(/^Tramo 1: 3,3 km · 7 min$/), expect.stringMatching(/^Tramo 2: 3,1 km · 6 min$/)]);
+    expect(page.root.querySelector('.sami-map__route-hint')).toBeNull();
+  });
+
+  it('Intro añade un punto en el centro; Supr lo quita; undo y clear; emite samiRouteChange', async () => {
+    const page = await sized(`<sami-map route-mode center="-12.1,-77.03" zoom="13"></sami-map>`);
+    expect(page.root.querySelector('.sami-map__route-hint')).not.toBeNull();
+    const spy = jest.fn();
+    page.root.addEventListener('samiRouteChange', spy);
+    const view = page.root.querySelector('.sami-map__view') as HTMLElement;
+    view.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    await page.waitForChanges();
+    expect(page.root.route).toEqual([[-12.1, -77.03]]);
+    expect(spy.mock.calls[0][0].detail.points.length).toBe(1);
+    page.root.route = [[-12.1, -77.03], [-12.12, -77.03], [-12.14, -77.03]];
+    await page.waitForChanges();
+    const v = page.root.querySelector('[data-vertex="1"]') as HTMLElement;
+    v.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true }));
+    await page.waitForChanges();
+    expect(page.root.route).toEqual([[-12.1, -77.03], [-12.14, -77.03]]);
+    expect(page.root.querySelector('p[role="status"]').textContent).toBe('Punto 2 quitado');
+    await page.root.undoRoute();
+    expect(page.root.route).toEqual([[-12.1, -77.03]]);
+    const r = await page.root.getRoute();
+    expect(r.legs.length).toBe(0);
+    await page.root.clearRoute();
+    expect(page.root.route).toEqual([]);
+  });
+
+  it('el «+» de un tramo inserta un punto en el medio (teclado)', async () => {
+    const page = await sized(`<sami-map route-mode center="-12.1,-77.03" zoom="12"></sami-map>`);
+    page.root.route = [[-12.0, -77.0], [-12.2, -77.0]];
+    await page.waitForChanges();
+    const mid = page.root.querySelector('.sami-map__vertex--mid') as HTMLElement;
+    mid.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    await page.waitForChanges();
+    expect(page.root.route).toEqual([[-12.0, -77.0], [-12.1, -77.0], [-12.2, -77.0]]);
+  });
+
+  it('marcador arrastrable: la ficha muestra coordenadas, DMS, copiar, OpenStreetMap y la dirección', async () => {
+    const page = await sized(`<sami-map center="-12.0464,-77.0428" zoom="14"></sami-map>`);
+    page.root.markers = [{ id: 'p', lat: -12.0464, lng: -77.0428, label: 'Entrega', draggable: true }];
+    page.root.geocoder = async () => 'Jr. de la Unión 100, Lima';
+    await page.waitForChanges();
+    const inst = page.rootInstance as any;
+    inst.commitMarker(page.root.markers[0], { lat: -12.05, lng: -77.04 });
+    await page.waitForChanges();
+    await new Promise(r => setTimeout(r, 0));
+    await page.waitForChanges();
+    const card = page.root.querySelector('.sami-map__popup');
+    expect(card.querySelector('.sami-map__point-num').textContent).toBe('-12.050000, -77.040000');
+    expect(card.querySelector('.sami-map__point-dms').textContent).toBe('12°03′00″ S, 77°02′24″ O');
+    expect(card.querySelector('sami-copy-button').getAttribute('text') || (card.querySelector('sami-copy-button') as any).text).toBe('-12.050000, -77.040000');
+    expect(card.querySelector('a[href*="openstreetmap.org/?mlat=-12.050000"]')).not.toBeNull();
+    expect(card.querySelector('.sami-map__point-addr').textContent).toBe('Jr. de la Unión 100, Lima');
+  });
+
+  it('toDms y routeSummary', () => {
+    const { toDms, routeSummary } = require('../../../../utils/geo');
+    expect(toDms(-12.0464, -77.0428)).toBe('12°02′47″ S, 77°02′34″ O');
+    expect(toDms(40.7128, -74.006, 'W')).toBe('40°42′46″ N, 74°00′22″ W');
+    const r = routeSummary([[0, 0], [0, 1]], 60);
+    expect(r.distance).toBe(111195);
+    expect(r.duration).toBe(111);
+  });
+});

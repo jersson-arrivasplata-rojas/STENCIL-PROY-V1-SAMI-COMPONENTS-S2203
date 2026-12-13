@@ -503,9 +503,10 @@ function calculadora() {
       ) +
       panel('Historial', 'Los últimos cálculos de las dos calculadoras', `<ol id="calc-hist" class="sami-m-0"></ol><p id="calc-empty" class="sami-text-muted sami-m-0">Aún no hay cálculos.</p>`) +
       cols(
-        [6, 6],
+        [4, 4, 4],
         panel('Clave de internet', 'Seis dígitos con los números en orden', `<sami-pin-pad id="pin-web" label="Clave de internet" length="6"></sami-pin-pad>`),
         panel('Clave de la tarjeta', 'Los números cambian de lugar tras cada dígito. Clave de prueba: 2580', `<sami-pin-pad id="pin-card" label="Clave de la tarjeta" length="4" shuffle="press" auto-submit="false" revealable></sami-pin-pad>`),
+        panel('Clave de 6 dígitos al azar', 'Se mezclan al abrir y no se mueven mientras escribes. Clave de prueba: 482916', `<sami-pin-pad id="pin-load" label="Clave de 6 dígitos al azar" length="6" shuffle="load"></sami-pin-pad>`),
       ) +
       cols(
         [5, 7],
@@ -546,6 +547,13 @@ function calculadora() {
         const pad = ev.target;
         if (ev.detail.value === '2580') {
           ok('Clave correcta', 'Tarjeta desbloqueada.');
+          pad.clear();
+        } else pad.error = 'Clave incorrecta. Inténtalo de nuevo.';
+      });
+      $('#pin-load').addEventListener('samiComplete', ev => {
+        const pad = ev.target;
+        if (ev.detail.value === '482916') {
+          ok('Clave correcta', 'Las teclas no se movieron mientras escribías.');
           pad.clear();
         } else pad.error = 'Clave incorrecta. Inténtalo de nuevo.';
       });

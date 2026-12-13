@@ -14,22 +14,22 @@ muestra la lista siempre a la vista.
 
 ## Properties
 
-| Property   | Attribute   | Description                                              | Type                  | Default                                              |
-| ---------- | ----------- | -------------------------------------------------------- | --------------------- | ---------------------------------------------------- |
-| `iconOnly` | `icon-only` | Botón solo con icono.                                    | `boolean`             | `false`                                              |
-| `label`    | `label`     | Texto del botón.                                         | `string`              | `undefined`                                          |
-| `native`   | `native`    | Usa el menú del sistema si existe (solo `menu`).         | `boolean`             | `true`                                               |
-| `networks` | `networks`  | Redes (lista separada por comas).                        | `string`              | `'whatsapp,facebook,x,linkedin,telegram,email,copy'` |
-| `text`     | `text`      | Título o texto que acompaña al enlace.                   | `string`              | `undefined`                                          |
-| `url`      | `url`       | Dirección (por defecto, la de la página).                | `string`              | `undefined`                                          |
-| `variant`  | `variant`   | `menu` (botón con panel) o `buttons` (lista a la vista). | `"buttons" \| "menu"` | `'menu'`                                             |
+| Property   | Attribute   | Description                                                                                 | Type                  | Default                                              |
+| ---------- | ----------- | ------------------------------------------------------------------------------------------- | --------------------- | ---------------------------------------------------- |
+| `iconOnly` | `icon-only` | Botón solo con icono.                                                                       | `boolean`             | `false`                                              |
+| `label`    | `label`     | Texto del botón.                                                                            | `string`              | `undefined`                                          |
+| `native`   | `native`    | Usa el menú del sistema si existe (solo `menu`).                                            | `boolean`             | `true`                                               |
+| `networks` | `networks`  | Redes (lista separada por comas). Acepta también las añadidas con `registerShareNetwork()`. | `string`              | `'whatsapp,facebook,x,linkedin,telegram,email,copy'` |
+| `text`     | `text`      | Título o texto que acompaña al enlace.                                                      | `string`              | `undefined`                                          |
+| `url`      | `url`       | Dirección (por defecto, la de la página).                                                   | `string`              | `undefined`                                          |
+| `variant`  | `variant`   | `menu` (botón con panel) o `buttons` (lista a la vista).                                    | `"buttons" \| "menu"` | `'menu'`                                             |
 
 
 ## Events
 
-| Event       | Description            | Type                                                               |
-| ----------- | ---------------------- | ------------------------------------------------------------------ |
-| `samiShare` | Al compartir o copiar. | `CustomEvent<{ network: "native" \| ShareNetwork; url: string; }>` |
+| Event       | Description            | Type                                                                                |
+| ----------- | ---------------------- | ----------------------------------------------------------------------------------- |
+| `samiShare` | Al compartir o copiar. | `CustomEvent<{ network: "native" \| ShareNetwork \| (string & {}); url: string; }>` |
 
 
 ## Dependencies

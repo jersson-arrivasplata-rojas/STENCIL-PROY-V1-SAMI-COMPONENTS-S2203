@@ -148,7 +148,7 @@ export class ContactCard {
               >
                 <sami-icon name="message-square" size={16}></sami-icon>
                 <span>{t('contactWhatsapp')}</span>
-                <span class="sami-visually-hidden"> ({t('opensNewWindow')})</span>
+                <span class="sami-visually-hidden"> {t('opensNewWindow')}</span>
               </a>
             ) : null}
             {this.phone ? (

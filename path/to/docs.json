@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T23:02:52",
+  "timestamp": "2026-12-12T23:52:59",
   "compiler": {
     "name": "@stencil/core",
     "version": "2.22.3",
@@ -3484,6 +3484,7 @@
         "sami-rich-text",
         "sami-search-bar",
         "sami-share",
+        "sami-theme-editor",
         "sami-theme-toggle",
         "sami-ticket-selector",
         "sami-toaster",
@@ -3606,6 +3607,9 @@
           "sami-button"
         ],
         "sami-share": [
+          "sami-button"
+        ],
+        "sami-theme-editor": [
           "sami-button"
         ],
         "sami-theme-toggle": [
@@ -7166,7 +7170,9 @@
       "styles": [],
       "slots": [],
       "parts": [],
-      "dependents": [],
+      "dependents": [
+        "sami-theme-editor"
+      ],
       "dependencies": [
         "sami-copy-button",
         "sami-icon"
@@ -7181,6 +7187,9 @@
         ],
         "sami-button": [
           "sami-icon"
+        ],
+        "sami-theme-editor": [
+          "sami-code-snippet"
         ]
       }
     },
@@ -7532,7 +7541,9 @@
       "styles": [],
       "slots": [],
       "parts": [],
-      "dependents": [],
+      "dependents": [
+        "sami-theme-editor"
+      ],
       "dependencies": [
         "sami-icon",
         "sami-button"
@@ -7544,6 +7555,9 @@
         ],
         "sami-button": [
           "sami-icon"
+        ],
+        "sami-theme-editor": [
+          "sami-color-picker"
         ]
       }
     },
@@ -8901,7 +8915,7 @@
       "filePath": "./src/components/atoms/copy-button/copy-button.tsx",
       "encapsulation": "none",
       "tag": "sami-copy-button",
-      "docs": "Copia texto al portapapeles y lo confirma (icono ✓ y aviso para lectores\nde pantalla). El texto sale de `text` o de otro elemento con `target`\n(su value si es un campo; si no, su texto visible).\n\nFunciona sin la Clipboard API (http, navegadores antiguos) con execCommand.",
+      "docs": "Copia texto al portapapeles y lo confirma (icono ✓ y aviso para lectores\nde pantalla). El texto sale de `text` o de otro elemento con `target`\n(su value si es un campo; si no, su texto visible).\n\nFunciona sin la Clipboard API (http, navegadores antiguos): usa copyText() de utils/clipboard.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -9083,7 +9097,8 @@
       "dependents": [
         "sami-calculator",
         "sami-code-snippet",
-        "sami-coupon"
+        "sami-coupon",
+        "sami-map"
       ],
       "dependencies": [
         "sami-button"
@@ -9102,6 +9117,9 @@
           "sami-copy-button"
         ],
         "sami-coupon": [
+          "sami-copy-button"
+        ],
+        "sami-map": [
           "sami-copy-button"
         ]
       }
@@ -19086,7 +19104,7 @@
       "filePath": "./src/components/organims/map/map.tsx",
       "encapsulation": "none",
       "tag": "sami-map",
-      "docs": "Mapa de teselas (OpenStreetMap por defecto) con marcadores, ficha al\npulsar, zoom con botones, teclado, doble clic, pellizco y Ctrl/⌘ + rueda\n(la rueda sola desplaza la página, no el mapa). Sin dependencias.\n\nAccesible: el mapa es una región enfocable (flechas mueven, + y − acercan,\nInicio vuelve a la vista inicial) y cada marcador es un botón con nombre.\nPara listas largas de ubicaciones ofrece también una tabla o lista.\n\nLas teselas de OpenStreetMap exigen atribución y un uso moderado; para\nproducción con mucho tráfico usa tu propio servidor (`tile-url`).",
+      "docs": "Mapa de teselas (OpenStreetMap por defecto) con marcadores, ficha al\npulsar, zoom con botones, teclado, doble clic, pellizco y Ctrl/⌘ + rueda\n(la rueda sola desplaza la página, no el mapa). Sin dependencias.\n\nAccesible: el mapa es una región enfocable (flechas mueven, + y − acercan,\nInicio vuelve a la vista inicial) y cada marcador es un botón con nombre.\nPara listas largas de ubicaciones ofrece también una tabla o lista.\n\nLos marcadores con `draggable` muestran sus coordenadas mientras se\narrastran y, al soltarlos, una ficha con latitud, longitud, grados/minutos/\nsegundos, copiar y abrir en OpenStreetMap (y la dirección, con `geocoder`).\nCon `route-mode` se dibujan tramos: cada pulsación añade un punto, los puntos\nse arrastran y el «+» de un tramo lo desvía; emite `samiRouteChange`.\n\nLas teselas de OpenStreetMap exigen atribución y un uso moderado; para\nproducción con mucho tráfico usa tu propio servidor (`tile-url`).",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -19176,6 +19194,21 @@
             }
           ],
           "optional": false,
+          "required": false
+        },
+        {
+          "name": "geocoder",
+          "type": "(lat: number, lng: number) => Promise<string>",
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Función que devuelve la dirección de un punto (se llama al soltar un marcador).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "(lat: number, lng: number) => Promise<string>"
+            }
+          ],
+          "optional": true,
           "required": false
         },
         {
@@ -19343,6 +19376,98 @@
           "required": false
         },
         {
+          "name": "route",
+          "type": "[number, number][] | string",
+          "mutable": true,
+          "attr": "route",
+          "reflectToAttr": false,
+          "docs": "Puntos de la ruta `[[lat, lng], …]` (JSON o array). Se actualiza al editarla.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "[number, number][]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "routeMode",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "route-mode",
+          "reflectToAttr": false,
+          "docs": "Modo ruta: pulsar el mapa (o Intro) añade un punto; los puntos se arrastran y el «+» de cada tramo inserta otro.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "routeSpeed",
+          "type": "number",
+          "mutable": false,
+          "attr": "route-speed",
+          "reflectToAttr": false,
+          "docs": "Velocidad en km/h para estimar el tiempo de cada tramo (0 = sin tiempo).",
+          "docsTags": [],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "routeTone",
+          "type": "\"accent\" | \"danger\" | \"info\" | \"neutral\" | \"success\" | \"warning\"",
+          "mutable": false,
+          "attr": "route-tone",
+          "reflectToAttr": false,
+          "docs": "Color de la ruta.",
+          "docsTags": [],
+          "default": "'accent'",
+          "values": [
+            {
+              "value": "accent",
+              "type": "string"
+            },
+            {
+              "value": "danger",
+              "type": "string"
+            },
+            {
+              "value": "info",
+              "type": "string"
+            },
+            {
+              "value": "neutral",
+              "type": "string"
+            },
+            {
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "value": "warning",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
           "name": "selected",
           "type": "string",
           "mutable": true,
@@ -19373,6 +19498,23 @@
             },
             {
               "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "showCoords",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "show-coords",
+          "reflectToAttr": false,
+          "docs": "Muestra las coordenadas mientras se arrastra un marcador o un punto.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
             }
           ],
           "optional": false,
@@ -19432,6 +19574,17 @@
       ],
       "methods": [
         {
+          "name": "clearRoute",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "clearRoute() => Promise<void>",
+          "parameters": [],
+          "docs": "Borra la ruta.",
+          "docsTags": []
+        },
+        {
           "name": "fitToMarkers",
           "returns": {
             "type": "Promise<void>",
@@ -19451,6 +19604,28 @@
           "signature": "flyTo(lat: number, lng: number, zoom?: number) => Promise<void>",
           "parameters": [],
           "docs": "Centra en un punto (y zoom opcional).",
+          "docsTags": []
+        },
+        {
+          "name": "getRoute",
+          "returns": {
+            "type": "Promise<RouteSummary>",
+            "docs": ""
+          },
+          "signature": "getRoute() => Promise<MapRoute>",
+          "parameters": [],
+          "docs": "Ruta actual con tramos y distancias.",
+          "docsTags": []
+        },
+        {
+          "name": "undoRoute",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "undoRoute() => Promise<void>",
+          "parameters": [],
+          "docs": "Quita el último punto de la ruta.",
           "docsTags": []
         },
         {
@@ -19496,6 +19671,15 @@
           "docsTags": []
         },
         {
+          "event": "samiMarkerDrag",
+          "detail": "MapMarker",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Mientras se arrastra un marcador (en cada movimiento).",
+          "docsTags": []
+        },
+        {
           "event": "samiMarkerMove",
           "detail": "MapMarker",
           "bubbles": true,
@@ -19511,6 +19695,15 @@
           "cancelable": true,
           "composed": true,
           "docs": "Fin de un movimiento o zoom; detalle: centro y zoom.",
+          "docsTags": []
+        },
+        {
+          "event": "samiRouteChange",
+          "detail": "RouteSummary",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al añadir, mover o quitar un punto de la ruta.",
           "docsTags": []
         },
         {
@@ -19530,12 +19723,20 @@
       "dependents": [],
       "dependencies": [
         "sami-icon",
+        "sami-copy-button",
         "sami-close-button"
       ],
       "dependencyGraph": {
         "sami-map": [
           "sami-icon",
+          "sami-copy-button",
           "sami-close-button"
+        ],
+        "sami-copy-button": [
+          "sami-button"
+        ],
+        "sami-button": [
+          "sami-icon"
         ],
         "sami-close-button": [
           "sami-icon"
@@ -26596,11 +26797,15 @@
       "slots": [],
       "parts": [],
       "dependents": [
-        "sami-loan-calculator"
+        "sami-loan-calculator",
+        "sami-theme-editor"
       ],
       "dependencies": [],
       "dependencyGraph": {
         "sami-loan-calculator": [
+          "sami-range"
+        ],
+        "sami-theme-editor": [
           "sami-range"
         ]
       }
@@ -27924,7 +28129,7 @@
       "filePath": "./src/components/organims/rich-text/rich-text.tsx",
       "encapsulation": "none",
       "tag": "sami-rich-text",
-      "docs": "Editor de texto enriquecido ligero: negrita, cursiva, subrayado, tachado,\r\ntítulo, listas, cita y enlaces. El valor es HTML saneado (solo etiquetas\r\nbásicas, sin estilos ni scripts), también al pegar desde Word o la web.\r\n\r\nTeclado: Ctrl/⌘ + B, I, U, E (código), K (enlace), Z, Y. En la barra, ← →\r\nrecorren los botones y Tab vuelve al texto. Atajos Markdown al empezar una\r\nlínea: `# ` título, `- ` o `* ` lista, `1. ` lista numerada, `> ` cita,\r\n` ``` ` + Intro bloque de código y `---` + Intro separador.",
+      "docs": "Editor de texto enriquecido ligero: negrita, cursiva, subrayado, tachado,\ntítulo, listas, cita y enlaces. El valor es HTML saneado (solo etiquetas\nbásicas, sin estilos ni scripts), también al pegar desde Word o la web.\n\nTeclado: Ctrl/⌘ + B, I, U, E (código), K (enlace), Z, Y. En la barra, ← →\nrecorren los botones y Tab vuelve al texto. Atajos Markdown al empezar una\nlínea: `# ` título, `- ` o `* ` lista, `1. ` lista numerada, `> ` cita,\n` ``` ` + Intro bloque de código y `---` + Intro separador.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -29360,7 +29565,8 @@
         "sami-currency-converter",
         "sami-image-cropper",
         "sami-loan-calculator",
-        "sami-pricing"
+        "sami-pricing",
+        "sami-theme-editor"
       ],
       "dependencies": [
         "sami-icon"
@@ -29385,6 +29591,9 @@
           "sami-segmented"
         ],
         "sami-pricing": [
+          "sami-segmented"
+        ],
+        "sami-theme-editor": [
           "sami-segmented"
         ]
       }
@@ -29650,7 +29859,8 @@
       "parts": [],
       "dependents": [
         "sami-event-form",
-        "sami-file-converter"
+        "sami-file-converter",
+        "sami-theme-editor"
       ],
       "dependencies": [
         "sami-icon"
@@ -29663,6 +29873,9 @@
           "sami-select"
         ],
         "sami-file-converter": [
+          "sami-select"
+        ],
+        "sami-theme-editor": [
           "sami-select"
         ]
       }
@@ -29731,7 +29944,7 @@
           "mutable": false,
           "attr": "networks",
           "reflectToAttr": false,
-          "docs": "Redes (lista separada por comas).",
+          "docs": "Redes (lista separada por comas). Acepta también las añadidas con `registerShareNetwork()`.",
           "docsTags": [],
           "default": "'whatsapp,facebook,x,linkedin,telegram,email,copy'",
           "values": [
@@ -29801,7 +30014,7 @@
       "events": [
         {
           "event": "samiShare",
-          "detail": "{ network: \"native\" | ShareNetwork; url: string; }",
+          "detail": "{ network: \"native\" | ShareNetwork | (string & {}); url: string; }",
           "bubbles": true,
           "cancelable": true,
           "composed": true,
@@ -32434,7 +32647,8 @@
       "parts": [],
       "dependents": [
         "sami-data-table",
-        "sami-event-form"
+        "sami-event-form",
+        "sami-theme-editor"
       ],
       "dependencies": [
         "sami-icon"
@@ -32447,6 +32661,9 @@
           "sami-text-field"
         ],
         "sami-event-form": [
+          "sami-text-field"
+        ],
+        "sami-theme-editor": [
           "sami-text-field"
         ]
       }
@@ -32784,6 +33001,232 @@
         ],
         "sami-product-options": [
           "sami-textarea"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/organims/theme-editor/theme-editor.tsx",
+      "encapsulation": "none",
+      "tag": "sami-theme-editor",
+      "docs": "Editor de tema completo (UI theme): marca, fondos, estados, barra lateral,\r\ntipografía, tamaño de letra, radios, bordes, sombras y densidad. Cada cambio\r\nreescribe los tokens de SAMI y se ve al momento en toda la página (o solo en\r\n`target`). Exporta solo lo cambiado o el tema completo, en CSS, JavaScript o JSON,\r\ncon las instrucciones para aplicarlo.\r\n\r\nCon `persist` guarda el tema en localStorage y lo recupera al volver.",
+      "docsTags": [],
+      "usage": {
+        "html": "```html\n<!-- Toda la página; guarda el tema en localStorage y lo recupera al volver -->\n<sami-theme-editor heading=\"Tema de la interfaz\" persist=\"mi-app-tema\"></sami-theme-editor>\n\n<!-- Solo un bloque, partiendo de un tema -->\n<sami-theme-editor target=\".vista-previa\" value='{\"brand\":\"#0f766e\",\"radius\":14}'></sami-theme-editor>\n\n<script>\n  document.querySelector('sami-theme-editor').addEventListener('samiThemeChange', e => {\n    console.log(e.detail.changes, e.detail.css);\n  });\n</script>\n```\n\nSin el editor, con JavaScript:\n\n```js\nimport { applyTheme, themeCss, restoreTheme } from '@jersson-arrivasplata-rojas/sami';\n\napplyTheme({ brand: '#7c3aed', neutral: 'warm', radius: 14, font: 'Georgia, serif', density: 0.9 });\nconst css = themeCss({ brand: '#7c3aed' }, { full: true }); // todos los tokens\nrestoreTheme('mi-app-tema');                                 // el que guardó el editor\n```\n"
+      },
+      "props": [
+        {
+          "name": "fileName",
+          "type": "string",
+          "mutable": false,
+          "attr": "file-name",
+          "reflectToAttr": false,
+          "docs": "Nombre del archivo exportado (sin extensión).",
+          "docsTags": [],
+          "default": "'sami-theme'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título del editor.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "live",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "live",
+          "reflectToAttr": false,
+          "docs": "Aplica cada cambio al momento. Con `false`, solo emite `samiThemeChange` y exporta.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "persist",
+          "type": "string",
+          "mutable": false,
+          "attr": "persist",
+          "reflectToAttr": false,
+          "docs": "Clave de localStorage para guardar y recuperar el tema.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "presets",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "presets",
+          "reflectToAttr": false,
+          "docs": "Muestra los temas de partida.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "mutable": false,
+          "attr": "target",
+          "reflectToAttr": false,
+          "docs": "Dónde se aplica: `:root` (toda la página, por defecto) o un selector CSS.",
+          "docsTags": [],
+          "default": "':root'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "ThemeConfig | string",
+          "mutable": false,
+          "attr": "value",
+          "reflectToAttr": false,
+          "docs": "Tema inicial: objeto `ThemeConfig` o JSON.",
+          "docsTags": [],
+          "default": "{}",
+          "values": [
+            {
+              "type": "ThemeConfig"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "getConfig",
+          "returns": {
+            "type": "Promise<ThemeConfig>",
+            "docs": ""
+          },
+          "signature": "getConfig() => Promise<ThemeConfig>",
+          "parameters": [],
+          "docs": "Configuración actual (lo cambiado).",
+          "docsTags": []
+        },
+        {
+          "name": "getCss",
+          "returns": {
+            "type": "Promise<string>",
+            "docs": ""
+          },
+          "signature": "getCss(full?: boolean) => Promise<string>",
+          "parameters": [],
+          "docs": "CSS del tema: solo los cambios o, con `full`, todos los tokens.",
+          "docsTags": []
+        },
+        {
+          "name": "reset",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "reset() => Promise<void>",
+          "parameters": [],
+          "docs": "Vuelve al tema de SAMI.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiThemeChange",
+          "detail": "ThemeChangeDetail",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Cada vez que cambia el tema.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-color-picker",
+        "sami-range",
+        "sami-button",
+        "sami-segmented",
+        "sami-code-snippet",
+        "sami-select",
+        "sami-text-field"
+      ],
+      "dependencyGraph": {
+        "sami-theme-editor": [
+          "sami-color-picker",
+          "sami-range",
+          "sami-button",
+          "sami-segmented",
+          "sami-code-snippet",
+          "sami-select",
+          "sami-text-field"
+        ],
+        "sami-color-picker": [
+          "sami-icon",
+          "sami-button"
+        ],
+        "sami-button": [
+          "sami-icon"
+        ],
+        "sami-segmented": [
+          "sami-icon"
+        ],
+        "sami-code-snippet": [
+          "sami-copy-button",
+          "sami-icon"
+        ],
+        "sami-copy-button": [
+          "sami-button"
+        ],
+        "sami-select": [
+          "sami-icon"
+        ],
+        "sami-text-field": [
+          "sami-icon"
         ]
       }
     },

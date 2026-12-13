@@ -11,7 +11,7 @@ Copia texto al portapapeles y lo confirma (icono ✓ y aviso para lectores
 de pantalla). El texto sale de `text` o de otro elemento con `target`
 (su value si es un campo; si no, su texto visible).
 
-Funciona sin la Clipboard API (http, navegadores antiguos) con execCommand.
+Funciona sin la Clipboard API (http, navegadores antiguos): usa copyText() de utils/clipboard.
 
 ## Properties
 
@@ -41,6 +41,7 @@ Funciona sin la Clipboard API (http, navegadores antiguos) con execCommand.
  - [sami-calculator](../../organims/calculator)
  - [sami-code-snippet](../../molecules/code-snippet)
  - [sami-coupon](../../molecules/coupon)
+ - [sami-map](../../organims/map)
 
 ### Depends on
 
@@ -54,6 +55,7 @@ graph TD;
   sami-calculator --> sami-copy-button
   sami-code-snippet --> sami-copy-button
   sami-coupon --> sami-copy-button
+  sami-map --> sami-copy-button
   style sami-copy-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

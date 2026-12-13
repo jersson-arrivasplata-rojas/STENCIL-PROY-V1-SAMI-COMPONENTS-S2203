@@ -98,7 +98,7 @@ export class Fab {
                   <span class="sami-fab__ibtn" aria-hidden="true">
                     <sami-icon name={a.icon} size={18}></sami-icon>
                   </span>
-                  {a.external ? <span class="sami-visually-hidden"> ({t('opensNewWindow')})</span> : null}
+                  {a.external ? <span class="sami-visually-hidden"> {t('opensNewWindow')}</span> : null}
                 </a>
               </li>
             ))}

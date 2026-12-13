@@ -1,7 +1,7 @@
 import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State, Watch } from '@stencil/core';
 import { parseJson, uniqueId } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
-import { areaKm2, distance, fitBounds, parseLatLng, project, TILE, unproject } from '../../../utils/geo';
+import { areaKm2, distance, fitBounds, parseLatLng, project, routeSummary, RouteSummary, TILE, toDms, unproject } from '../../../utils/geo';
 import { safeUrl } from '../../../utils/sanitize';
 
 export interface MapMarker {
@@ -42,6 +42,12 @@ export interface MapShape {
 
 type LatLng = { lat: number; lng: number };
 
+/** Detalle de `samiRouteChange`: puntos, tramos, distancia (m) y, con `route-speed`, minutos. */
+export type MapRoute = RouteSummary;
+
+/** Busca la dirección de un punto (lo pones tú: Nominatim, tu API…). */
+export type MapGeocoder = (lat: number, lng: number) => Promise<string>;
+
 function fmtMeters(m: number): string {
   const nf = (n: number, d: number) => new Intl.NumberFormat(getLocale(), { maximumFractionDigits: d }).format(n);
   return m >= 1000 ? `${nf(m / 1000, m >= 10000 ? 0 : 1)} km` : `${nf(Math.round(m / 10) * 10, 0)} m`;
@@ -55,6 +61,12 @@ function fmtMeters(m: number): string {
  * Accesible: el mapa es una región enfocable (flechas mueven, + y − acercan,
  * Inicio vuelve a la vista inicial) y cada marcador es un botón con nombre.
  * Para listas largas de ubicaciones ofrece también una tabla o lista.
+ *
+ * Los marcadores con `draggable` muestran sus coordenadas mientras se
+ * arrastran y, al soltarlos, una ficha con latitud, longitud, grados/minutos/
+ * segundos, copiar y abrir en OpenStreetMap (y la dirección, con `geocoder`).
+ * Con `route-mode` se dibujan tramos: cada pulsación añade un punto, los puntos
+ * se arrastran y el «+» de un tramo lo desvía; emite `samiRouteChange`.
  *
  * Las teselas de OpenStreetMap exigen atribución y un uso moderado; para
  * producción con mucho tráfico usa tu propio servidor (`tile-url`).
@@ -123,6 +135,24 @@ export class SamiMap {
   /** Id del marcador con la ficha abierta. */
   @Prop({ mutable: true, reflect: true }) selected?: string;
 
+  /** Modo ruta: pulsar el mapa (o Intro) añade un punto; los puntos se arrastran y el «+» de cada tramo inserta otro. */
+  @Prop() routeMode: boolean = false;
+
+  /** Puntos de la ruta `[[lat, lng], …]` (JSON o array). Se actualiza al editarla. */
+  @Prop({ mutable: true }) route: string | Array<[number, number]> = [];
+
+  /** Velocidad en km/h para estimar el tiempo de cada tramo (0 = sin tiempo). */
+  @Prop() routeSpeed: number = 0;
+
+  /** Color de la ruta. */
+  @Prop() routeTone: 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' = 'accent';
+
+  /** Muestra las coordenadas mientras se arrastra un marcador o un punto. */
+  @Prop() showCoords: boolean = true;
+
+  /** Función que devuelve la dirección de un punto (se llama al soltar un marcador). */
+  @Prop() geocoder?: MapGeocoder;
+
   /** Clic o Intro en un marcador; detalle: el marcador. */
   @Event() samiMarkerClick: EventEmitter<MapMarker>;
 
@@ -138,6 +168,12 @@ export class SamiMap {
   /** Clic en una ruta, zona o radio; detalle: la forma. */
   @Event() samiShapeClick: EventEmitter<MapShape>;
 
+  /** Mientras se arrastra un marcador (en cada movimiento). */
+  @Event() samiMarkerDrag: EventEmitter<MapMarker>;
+
+  /** Al añadir, mover o quitar un punto de la ruta. */
+  @Event() samiRouteChange: EventEmitter<MapRoute>;
+
   @State() w = 0;
   @State() h = 0;
   @State() hint: string = '';
@@ -145,6 +181,9 @@ export class SamiMap {
   @State() status: string = '';
   @State() shapeSel: { id: string; lat: number; lng: number } | null = null;
   @State() dragPos: { id: string; lat: number; lng: number } | null = null;
+  /** Punto de la ruta que se arrastra (`insert`: el «+» de un tramo, aún no existe). */
+  @State() vPos: { i: number; insert: boolean; lat: number; lng: number } | null = null;
+  @State() addr: Record<string, string> = {};
 
   private c: LatLng = { lat: -12.0464, lng: -77.0428 };
   private initial = { lat: -12.0464, lng: -77.0428, zoom: 12 };
@@ -153,6 +192,7 @@ export class SamiMap {
   private pointers = new Map<number, { x: number; y: number }>();
   private dragStart?: { x: number; y: number; cx: number; cy: number; moved: boolean; target: HTMLElement };
   private mDrag?: { id: string; x0: number; y0: number; dx: number; dy: number; moved: boolean; pointerId: number };
+  private vDrag?: { i: number; insert: boolean; x0: number; y0: number; moved: boolean; pointerId: number };
   private suppressClick = false;
   private pinch?: { d: number; z: number; mx: number; my: number };
   private hintTimer?: any;
@@ -286,8 +326,253 @@ export class SamiMap {
     this.fit(true);
   }
 
+  /** Ruta actual con tramos y distancias. */
+  @Method()
+  async getRoute(): Promise<MapRoute> {
+    return routeSummary(this.routePoints(), this.routeSpeed);
+  }
+
+  /** Borra la ruta. */
+  @Method()
+  async clearRoute() {
+    this.setRoute([]);
+  }
+
+  /** Quita el último punto de la ruta. */
+  @Method()
+  async undoRoute() {
+    const pts = this.routePoints();
+    if (pts.length) this.removePoint(pts.length - 1);
+  }
+
+  /* ---------- Ruta ---------- */
+
+  private routePoints(): Array<[number, number]> {
+    return parseJson<Array<[number, number]>>(this.route, []).filter(p => Array.isArray(p) && isFinite(Number(p[0])) && isFinite(Number(p[1]))).map(p => [Number(p[0]), Number(p[1])] as [number, number]);
+  }
+
+  private setRoute(pts: Array<[number, number]>) {
+    this.route = pts.map(([lat, lng]) => [Number(lat.toFixed(6)), Number(lng.toFixed(6))] as [number, number]);
+    this.samiRouteChange.emit(routeSummary(this.route as Array<[number, number]>, this.routeSpeed));
+  }
+
+  private addPoint(at: LatLng, index?: number) {
+    const pts = this.routePoints();
+    const i = index === undefined ? pts.length : index;
+    pts.splice(i, 0, [at.lat, at.lng]);
+    this.setRoute(pts);
+    this.status = t('mapPointAdded', { n: i + 1, lat: at.lat.toFixed(5), lng: at.lng.toFixed(5) });
+  }
+
+  private movePoint(i: number, at: LatLng) {
+    const pts = this.routePoints();
+    if (!pts[i]) return;
+    pts[i] = [at.lat, at.lng];
+    this.setRoute(pts);
+    this.status = t('mapPointMoved', { n: i + 1, lat: at.lat.toFixed(5), lng: at.lng.toFixed(5) });
+  }
+
+  private removePoint(i: number) {
+    const pts = this.routePoints();
+    if (!pts[i]) return;
+    pts.splice(i, 1);
+    this.setRoute(pts);
+    this.status = t('mapPointRemoved', { n: i + 1 });
+  }
+
+  private fmtDuration(min: number): string {
+    if (min < 60) return t('mapDurMin', { m: Math.max(1, min) });
+    return t('mapDurHour', { h: Math.floor(min / 60), m: min % 60 });
+  }
+
+  private legText(d: number, min?: number): string {
+    return min !== undefined ? `${fmtMeters(d)} · ${this.fmtDuration(min)}` : fmtMeters(d);
+  }
+
+  private onVertexDown(ev: PointerEvent, i: number, insert: boolean) {
+    if (!this.interactive) return;
+    if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+    ev.stopPropagation();
+    (ev.currentTarget as HTMLElement).setPointerCapture?.(ev.pointerId);
+    const pt = this.local(ev);
+    this.vDrag = { i, insert, x0: pt.x, y0: pt.y, moved: false, pointerId: ev.pointerId };
+  }
+
+  private onVertexMove(ev: PointerEvent) {
+    const d = this.vDrag;
+    if (!d || d.pointerId !== ev.pointerId) return;
+    const pt = this.local(ev);
+    if (!d.moved && Math.hypot(pt.x - d.x0, pt.y - d.y0) < 4) return;
+    d.moved = true;
+    this.vPos = { i: d.i, insert: d.insert, ...this.toLatLng(pt.x, pt.y) };
+  }
+
+  private onVertexUp(ev: PointerEvent) {
+    const d = this.vDrag;
+    if (!d || d.pointerId !== ev.pointerId) return;
+    this.vDrag = undefined;
+    const pos = this.vPos;
+    this.vPos = null;
+    if (d.insert) {
+      // El «+» de un tramo: arrastrado, inserta donde se suelta; pulsado, en el medio del tramo
+      const pts = this.routePoints();
+      const a = pts[d.i];
+      const b = pts[d.i + 1];
+      if (!a || !b) return;
+      this.addPoint(pos && d.moved ? pos : { lat: (a[0] + b[0]) / 2, lng: (a[1] + b[1]) / 2 }, d.i + 1);
+      return;
+    }
+    if (d.moved && pos) this.movePoint(d.i, pos);
+  }
+
+  /** Alt + flechas mueve el punto; Supr o Retroceso lo quita. */
+  private onVertexKey(ev: KeyboardEvent, i: number) {
+    if (ev.key === 'Delete' || ev.key === 'Backspace') {
+      ev.preventDefault();
+      ev.stopPropagation();
+      this.removePoint(i);
+      requestAnimationFrame(() => {
+        const next = this.host.querySelector(`[data-vertex="${Math.max(0, i - 1)}"]`) as HTMLElement | null;
+        (next || this.viewEl)?.focus();
+      });
+      return;
+    }
+    if (!ev.altKey) return;
+    const step = ev.shiftKey ? 48 : 12;
+    const dir: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+    const v = dir[ev.key];
+    const pts = this.routePoints();
+    if (!v || !pts[i]) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    const p = this.screen(pts[i][0], pts[i][1]);
+    this.movePoint(i, this.toLatLng(p.x + v[0], p.y + v[1]));
+  }
+
+  private renderRoute() {
+    if (!this.w) return null;
+    const pts = this.routePoints().map(p => [p[0], p[1]] as [number, number]);
+    const vp = this.vPos;
+    if (vp && !vp.insert && pts[vp.i]) pts[vp.i] = [vp.lat, vp.lng];
+    if (vp && vp.insert) pts.splice(vp.i + 1, 0, [vp.lat, vp.lng]);
+    if (!pts.length) return null;
+    const scr = pts.map(([lat, lng]) => this.screen(lat, lng));
+    const line = scr.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+    const sum = routeSummary(pts, this.routeSpeed);
+    const editing = this.routeMode && this.interactive;
+    const realIndex = (k: number) => (vp && vp.insert && k > vp.i ? k - 1 : k);
+    return [
+      scr.length > 1 ? (
+        <svg key="route-svg" class="sami-map__shapes sami-map__route" width={this.w} height={this.h} aria-hidden="true">
+          <g class={{ 'sami-map__shape': true, [`sami-map__shape--${this.routeTone}`]: true }}>
+            <polyline class="sami-map__line-casing" points={line}></polyline>
+            <polyline class="sami-map__line" points={line}></polyline>
+          </g>
+        </svg>
+      ) : null,
+      ...sum.legs.map((leg, k) => {
+        const a = scr[leg.from];
+        const b = scr[leg.to];
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2;
+        if (Math.hypot(b.x - a.x, b.y - a.y) < 70) return null;
+        return (
+          <span key={`leg-${k}`} class="sami-map__leg" style={{ transform: `translate(${Math.round(mx)}px, ${Math.round(my)}px)` }} aria-hidden="true">
+            <span>{this.legText(leg.distance, leg.duration)}</span>
+          </span>
+        );
+      }),
+      ...(editing && !vp
+        ? sum.legs.map((leg, k) => {
+            const a = scr[leg.from];
+            const b = scr[leg.to];
+            if (Math.hypot(b.x - a.x, b.y - a.y) < 44) return null;
+            return (
+              <button
+                key={`mid-${k}`}
+                type="button"
+                class="sami-map__vertex sami-map__vertex--mid"
+                style={{ transform: `translate(${Math.round((a.x + b.x) / 2)}px, ${Math.round((a.y + b.y) / 2)}px)` }}
+                aria-label={t('mapInsertPoint', { n: k + 1 })}
+                onPointerDown={(ev: PointerEvent) => this.onVertexDown(ev, k, true)}
+                onPointerMove={(ev: PointerEvent) => this.onVertexMove(ev)}
+                onPointerUp={(ev: PointerEvent) => this.onVertexUp(ev)}
+                onPointerCancel={(ev: PointerEvent) => this.onVertexUp(ev)}
+                onKeyDown={(ev: KeyboardEvent) => {
+                  if (ev.key !== 'Enter' && ev.key !== ' ') return;
+                  ev.preventDefault();
+                  ev.stopPropagation();
+                  const ps = this.routePoints();
+                  this.addPoint({ lat: (ps[k][0] + ps[k + 1][0]) / 2, lng: (ps[k][1] + ps[k + 1][1]) / 2 }, k + 1);
+                }}
+              >
+                <sami-icon name="plus" size={12}></sami-icon>
+              </button>
+            );
+          })
+        : []),
+      ...scr.map((p, k) => {
+        const ghost = vp && vp.insert && k === vp.i + 1;
+        const i = realIndex(k);
+        const last = k === scr.length - 1;
+        const [lat, lng] = pts[k];
+        return (
+          <button
+            key={ghost ? 'v-ghost' : `v-${i}`}
+            type="button"
+            data-vertex={ghost ? undefined : String(i)}
+            class={{
+              'sami-map__vertex': true,
+              'is-end': k === 0 || last,
+              'is-dragging': !!vp && (ghost || (!vp.insert && vp.i === i)),
+              [`sami-map__vertex--${this.routeTone}`]: true,
+            }}
+            tabIndex={editing ? undefined : -1}
+            style={{ transform: `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px)` }}
+            aria-label={[t('mapRoutePoint', { n: k + 1, lat: lat.toFixed(5), lng: lng.toFixed(5) }), editing ? t('mapVertexHint') : null].filter(Boolean).join(', ')}
+            onPointerDown={(ev: PointerEvent) => editing && this.onVertexDown(ev, i, false)}
+            onPointerMove={(ev: PointerEvent) => this.onVertexMove(ev)}
+            onPointerUp={(ev: PointerEvent) => this.onVertexUp(ev)}
+            onPointerCancel={(ev: PointerEvent) => this.onVertexUp(ev)}
+            onDblClick={(ev: MouseEvent) => {
+              ev.stopPropagation();
+              if (editing) this.removePoint(i);
+            }}
+            onKeyDown={(ev: KeyboardEvent) => editing && this.onVertexKey(ev, i)}
+          >
+            <span aria-hidden="true">{k + 1}</span>
+          </button>
+        );
+      }),
+      scr.length > 1 ? (
+        <div key="route-total" class="sami-map__route-total" aria-hidden="true">
+          <sami-icon name="route" size={14}></sami-icon>
+          <span>
+            {this.legText(sum.distance, sum.duration)} · {sum.legs.length === 1 ? t('mapLegOne') : t('mapLegs', { n: sum.legs.length })}
+          </span>
+        </div>
+      ) : null,
+    ];
+  }
+
+  /** Etiqueta con las coordenadas del punto que se arrastra. */
+  private renderCoords() {
+    if (!this.showCoords || !this.w) return null;
+    const pos = this.dragPos || this.vPos;
+    if (!pos) return null;
+    const p = this.screen(pos.lat, pos.lng);
+    return (
+      <span class="sami-map__coords" style={{ transform: `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px)` }} aria-hidden="true">
+        <span>
+          {pos.lat.toFixed(5)}, {pos.lng.toFixed(5)}
+        </span>
+      </span>
+    );
+  }
+
   private fit(emit: boolean) {
     const pts = this.list().map(m => ({ lat: Number(m.lat), lng: Number(m.lng) }));
+    this.routePoints().forEach(([lat, lng]) => pts.push({ lat, lng }));
     this.shapeList().forEach(sh => {
       if (sh.type === 'circle') {
         const d = sh.radius / 111320;
@@ -313,7 +598,7 @@ export class SamiMap {
 
   private onPointerDown = (ev: PointerEvent) => {
     if (!this.interactive) return;
-    if ((ev.target as HTMLElement).closest('.sami-map__marker, .sami-map__popup, .sami-map__controls, .sami-map__attr')) return;
+    if ((ev.target as HTMLElement).closest('.sami-map__marker, .sami-map__vertex, .sami-map__popup, .sami-map__controls, .sami-map__attr')) return;
     if (ev.button !== 0 && ev.pointerType === 'mouse') return;
     const target = ev.target as HTMLElement;
     this.viewEl!.setPointerCapture?.(ev.pointerId);
@@ -373,6 +658,13 @@ export class SamiMap {
     const at = this.toLatLng(s.x, s.y);
     const shapeEl = s.target && s.target.closest ? (s.target.closest('[data-shape]') as HTMLElement | null) : null;
     const shape = shapeEl ? this.shapeList().find(x => x.id === shapeEl.getAttribute('data-shape')) : undefined;
+    if (this.routeMode) {
+      this.selected = undefined;
+      this.shapeSel = null;
+      this.addPoint(at);
+      this.samiMapClick.emit(at);
+      return;
+    }
     if (shape && !this.pinMode) {
       this.selected = undefined;
       this.shapeSel = { id: shape.id, ...at };
@@ -408,7 +700,7 @@ export class SamiMap {
   };
 
   private onDblClick = (ev: MouseEvent) => {
-    if ((ev.target as HTMLElement).closest('.sami-map__marker, .sami-map__popup, .sami-map__controls')) return;
+    if ((ev.target as HTMLElement).closest('.sami-map__marker, .sami-map__vertex, .sami-map__popup, .sami-map__controls')) return;
     const pt = this.local(ev);
     this.zoomAround(Math.round(this.zoom) + (ev.shiftKey ? -1 : 1), pt.x, pt.y);
   };
@@ -452,6 +744,13 @@ export class SamiMap {
         this.selected = undefined;
         this.shapeSel = null;
         break;
+      case 'Enter':
+        if (!this.routeMode) {
+          handled = false;
+          break;
+        }
+        this.addPoint({ ...this.c });
+        break;
       default:
         handled = false;
     }
@@ -490,6 +789,48 @@ export class SamiMap {
     this.markers = this.list().map(x => (x.id === m.id ? { ...x, lat, lng } : x));
     this.status = t('mapPinMoved', { label: m.label, lat: lat.toFixed(5), lng: lng.toFixed(5) });
     this.samiMarkerMove.emit({ ...m, lat, lng });
+    // Al soltarlo se abre su ficha con las coordenadas (y la dirección, si hay geocoder)
+    this.selected = m.id;
+    this.shapeSel = null;
+    this.lookup(m.id, lat, lng);
+  }
+
+  private async lookup(id: string, lat: number, lng: number) {
+    if (typeof this.geocoder !== 'function') return;
+    this.addr = { ...this.addr, [id]: t('mapAddressLoading') };
+    let text = '';
+    try {
+      text = String((await this.geocoder(lat, lng)) || '');
+    } catch (e) {
+      text = '';
+    }
+    this.addr = { ...this.addr, [id]: text };
+  }
+
+  /** Coordenadas, DMS, copiar y abrir en OpenStreetMap (marcadores arrastrables). */
+  private renderPointInfo(m: MapMarker) {
+    const lat = Number(m.lat);
+    const lng = Number(m.lng);
+    const dec = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+    const address = this.addr[m.id];
+    return (
+      <div class="sami-map__point">
+        {address ? <p class="sami-map__popup-desc sami-map__point-addr">{address}</p> : null}
+        <dl class="sami-map__point-dl">
+          <dt>{t('mapCoords')}</dt>
+          <dd class="sami-map__point-num">{dec}</dd>
+          <dd class="sami-map__point-dms">{toDms(lat, lng, t('mapWestLetter'))}</dd>
+        </dl>
+        <div class="sami-map__point-actions">
+          <sami-copy-button size="sm" variant="secondary" text={dec} label={t('mapCopyCoords')} copiedLabel={t('copied')}></sami-copy-button>
+          <a class="sami-icon-link" href={`https://www.openstreetmap.org/?mlat=${lat.toFixed(6)}&mlon=${lng.toFixed(6)}#map=17/${lat.toFixed(6)}/${lng.toFixed(6)}`} target="_blank" rel="noopener noreferrer">
+            {t('mapOpenOsm')}
+            <sami-icon name="external-link" size={14}></sami-icon>
+            <span class="sami-visually-hidden"> {t('opensNewWindow')}</span>
+          </a>
+        </div>
+      </div>
+    );
   }
 
   private onMarkerDown(ev: PointerEvent, m: MapMarker) {
@@ -509,6 +850,8 @@ export class SamiMap {
     if (!d.moved && Math.hypot(pt.x - d.x0, pt.y - d.y0) < 4) return;
     d.moved = true;
     this.dragPos = { id: d.id, ...this.toLatLng(pt.x - d.dx, pt.y - d.dy) };
+    const m = this.list().find(x => x.id === d.id);
+    if (m) this.samiMarkerDrag.emit({ ...m, lat: this.dragPos.lat, lng: this.dragPos.lng });
   }
 
   private onMarkerUp(ev: PointerEvent, m: MapMarker) {
@@ -652,7 +995,7 @@ export class SamiMap {
             'sami-map--dark-tiles': this.darkTiles,
             [`sami-map--${this.mapStyle}`]: this.mapStyle !== 'standard',
             'sami-map--static': !live,
-            'sami-map--picking': this.pinMode,
+            'sami-map--picking': this.pinMode || this.routeMode,
           }}
           style={{ height: this.height }}
         >
@@ -676,6 +1019,7 @@ export class SamiMap {
               {this.renderTiles()}
             </div>
             {this.renderShapes(shapes)}
+            {this.renderRoute()}
             {this.w
               ? markers.map(m => {
                   const p = this.screen(Number(m.lat), Number(m.lng));
@@ -729,6 +1073,7 @@ export class SamiMap {
                       <div class="sami-map__popup-card">
                         <p class="sami-map__popup-title">{sel.label}</p>
                         {sel.description ? <p class="sami-map__popup-desc">{sel.description}</p> : null}
+                        {sel.draggable ? this.renderPointInfo(sel) : null}
                         {sel.href ? (
                           <a class="sami-icon-link sami-map__popup-link" href={safeUrl(sel.href)}>
                             {t('viewDetails')}
@@ -757,6 +1102,12 @@ export class SamiMap {
                   );
                 })()
               : null}
+            {this.renderCoords()}
+            {this.routeMode && live && this.routePoints().length < 2 ? (
+              <p class="sami-map__route-hint" aria-hidden="true">
+                {t('mapRouteHint')}
+              </p>
+            ) : null}
             <div class={{ 'sami-map__hint': true, 'is-visible': !!this.hint }} aria-hidden="true">
               {this.hint}
             </div>
@@ -772,7 +1123,7 @@ export class SamiMap {
                 <sami-icon name="minus" size={16}></sami-icon>
               </button>
             </div>
-            {markers.length + shapes.length > 1 ? (
+            {markers.length + shapes.length + (this.routePoints().length > 1 ? 1 : 0) > 1 ? (
               <button type="button" class="sami-map__ctl sami-map__ctl--solo" aria-label={t('mapFit')} title={t('mapFit')} onClick={() => this.fit(true)}>
                 <sami-icon name="maximize" size={16}></sami-icon>
               </button>
@@ -793,7 +1144,20 @@ export class SamiMap {
           </div>
           <p class="sami-visually-hidden" id={`${this.id}-help`}>
             {t('mapHelp')}
+            {this.routeMode ? ` ${t('mapRouteHelp')}` : ''}
           </p>
+          {this.routePoints().length > 1
+            ? (() => {
+                const sum = routeSummary(this.routePoints(), this.routeSpeed);
+                return (
+                  <ol class="sami-visually-hidden" aria-label={`${t('mapRoute')}: ${this.legText(sum.distance, sum.duration)}`}>
+                    {sum.legs.map((leg, k) => (
+                      <li key={`srl-${k}`}>{t('mapLegLabel', { n: k + 1, d: this.legText(leg.distance, leg.duration) })}</li>
+                    ))}
+                  </ol>
+                );
+              })()
+            : null}
           {shapes.length ? (
             <ul class="sami-visually-hidden" aria-label={t('mapShapes')}>
               {shapes.map(sh => (

@@ -38,6 +38,10 @@ El valor siempre es `#rrggbb` en minúsculas.
 
 ## Dependencies
 
+### Used by
+
+ - [sami-theme-editor](../../../organims/theme-editor)
+
 ### Depends on
 
 - [sami-icon](../../icon)
@@ -49,6 +53,7 @@ graph TD;
   sami-color-picker --> sami-icon
   sami-color-picker --> sami-button
   sami-button --> sami-icon
+  sami-theme-editor --> sami-color-picker
   style sami-color-picker fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

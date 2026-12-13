@@ -163,6 +163,7 @@ export const SamiTabs = /*@__PURE__*/createReactComponent<JSX.SamiTabs, HTMLSami
 export const SamiTag = /*@__PURE__*/createReactComponent<JSX.SamiTag, HTMLSamiTagElement>('sami-tag');
 export const SamiTextField = /*@__PURE__*/createReactComponent<JSX.SamiTextField, HTMLSamiTextFieldElement>('sami-text-field');
 export const SamiTextarea = /*@__PURE__*/createReactComponent<JSX.SamiTextarea, HTMLSamiTextareaElement>('sami-textarea');
+export const SamiThemeEditor = /*@__PURE__*/createReactComponent<JSX.SamiThemeEditor, HTMLSamiThemeEditorElement>('sami-theme-editor');
 export const SamiThemeToggle = /*@__PURE__*/createReactComponent<JSX.SamiThemeToggle, HTMLSamiThemeToggleElement>('sami-theme-toggle');
 export const SamiTicket = /*@__PURE__*/createReactComponent<JSX.SamiTicket, HTMLSamiTicketElement>('sami-ticket');
 export const SamiTicketSelector = /*@__PURE__*/createReactComponent<JSX.SamiTicketSelector, HTMLSamiTicketSelectorElement>('sami-ticket-selector');

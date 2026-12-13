@@ -39,6 +39,7 @@ Teclado: flechas mueven y seleccionan, Home/End van a los extremos.
  - [sami-image-cropper](../../organims/image-cropper)
  - [sami-loan-calculator](../../organims/loan-calculator)
  - [sami-pricing](../../organims/pricing)
+ - [sami-theme-editor](../../organims/theme-editor)
 
 ### Depends on
 
@@ -54,6 +55,7 @@ graph TD;
   sami-image-cropper --> sami-segmented
   sami-loan-calculator --> sami-segmented
   sami-pricing --> sami-segmented
+  sami-theme-editor --> sami-segmented
   style sami-segmented fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

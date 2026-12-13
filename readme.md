@@ -32,6 +32,7 @@ Funciona con o sin framework, en navegadores actuales y antiguos.
 | [Compatibilidad con navegadores](docs/browser-support.md) | Soporte por motor (Blink, Gecko, WebKit, Goanna, EdgeHTML, Presto, Trident…) y qué se simplifica en cada caso. |
 | [Personalizar y extender](docs/customization.md) | Bordes, colores y tipografía desde un solo lugar (`tokens.scss` y `component-tokens.scss`), `pattern` en los campos, nuevos idiomas y cómo extender componentes. |
 | [Microfrontends y eventos](docs/microfrontends.md) | Varias apps en una página: `createBus()` (misma página, pestañas e iframes), idioma y tema compartidos y reglas para cargar SAMI una sola vez. |
+| [Utilidades del navegador](docs/utilities.md) | `copyText`, `isMobile`, `deviceInfo`, `filterElements`, `downloadCanvas`, `openShare`, `nativeShare`, `highlightAll`… y cómo ampliarlas con `register…`. |
 | [Marca y tokens](docs/branding.md) | Logo, colores claro/oscuro, `applyBrand()` para cambiar la marca con un color, variantes y colores propios sin romper el sistema. |
 | [Créditos y licencias](docs/credits.md) | Lucide, Stencil, OpenStreetMap, Inter y las referencias de diseño, con su licencia. |
 | [Cómo aportar](CONTRIBUTING.md) | Pasos para enviar un *pull request* y reglas del proyecto. |
@@ -76,6 +77,7 @@ Todo el estilo sale de variables CSS `--sami-*` (`src/global/tokens.scss`): colo
 
 - **Claro / oscuro:** sigue `prefers-color-scheme`; se fuerza con `data-theme="light|dark"` en `<html>`. `<sami-theme-toggle>` lo alterna y lo recuerda en `localStorage`.
 - **Marca:** `applyBrand('#6d28d9')` calcula los ocho tokens del acento (claro y oscuro, con contraste comprobado); `brandCss()` te da el CSS. Con `{ selector: '.mi-promo' }` solo cambia ese bloque. Ver [Marca y tokens](docs/branding.md).
+- **Tema completo:** `<sami-theme-editor>` o `applyTheme({ brand, neutral, font, radius, density, … })` cambian tipografía, colores, bordes, sombras y densidad a la vez; `themeCss(tema)` exporta solo lo cambiado y `themeCss(tema, { full: true })` el tema entero. Ver [Tema completo](docs/branding.md#tema-completo-de-la-interfaz).
 - **Desde un solo lugar:** bordes (`--sami-border-width`, `--sami-radius-*`), tipografía (`--sami-font`, `--sami-font-heading`, `--sami-text-*`) y los colores propios de algunos componentes (tarjeta de pago, código, pie de sitio, portada…) en `src/global/component-tokens.scss`. Ningún componente lleva colores fijos. Ver [Personalizar y extender](docs/customization.md).
 - **Estado reservado:** `success`, `warning`, `danger` e `info` solo comunican estado. No los uses como colores de serie.
 
@@ -227,7 +229,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-progress` | Barra con tamaños, `striped`, `animated`, `indeterminate` y `segments` (barra apilada con leyenda, p. ej. almacenamiento por tipo). |
 | `sami-avatar-group` | Avatares superpuestos con `max` (36 px por defecto, `size` para cambiarlo); el "+N" nombra a las personas ocultas para lectores de pantalla. Dentro del grupo no se pinta el punto de estado: el estado sigue en el nombre accesible. |
 | `sami-list-group` | Lista de elementos con icono, avatar, segunda línea, dato e insignia. `mode`: `static`, `action` (botones o enlaces), `single` (radios) o `multiple` (casillas); `flush`, `numbered`, `dense`. |
-| `sami-map` | Mapa de teselas sin librerías externas (OpenStreetMap por defecto, `tile-url` para otro servidor). Marcadores con ficha, `fit-markers`, escala, «mi ubicación» (`locate`), arrastre, pellizco, Ctrl/⌘ + rueda y teclado (flechas, + y −). Formas (`shapes`: rutas, polígonos y círculos con distancia, área o radio), estilos `map-style` (`standard`, `gray`, `muted`), marcadores `draggable`, `pin-mode` para colocar un pin y modo estático (`interactive="false"`). Métodos `zoomIn`, `zoomOut`, `flyTo`, `fitToMarkers`; eventos `samiMarkerClick`, `samiMarkerMove`, `samiShapeClick`, `samiMapClick` y `samiMove`. |
+| `sami-map` | Mapa de teselas sin librerías externas (OpenStreetMap por defecto, `tile-url` para otro servidor). Marcadores con ficha, `fit-markers`, escala, «mi ubicación» (`locate`), arrastre, pellizco, Ctrl/⌘ + rueda y teclado (flechas, + y −). Formas (`shapes`: rutas, polígonos y círculos con distancia, área o radio), estilos `map-style` (`standard`, `gray`, `muted`), marcadores `draggable`, `pin-mode` para colocar un pin y modo estático (`interactive="false"`). Al arrastrar un marcador muestra las coordenadas en vivo y luego una ficha con decimales, grados (DMS), copiar, OpenStreetMap y la dirección si pasas un `geocoder`. `route-mode` dibuja tramos de viaje: clic para añadir puntos, arrastrar para moverlos, «+» entre dos puntos para insertar uno, distancia y tiempo por tramo (`route-speed`). Métodos `zoomIn`, `zoomOut`, `flyTo`, `fitToMarkers`, `getRoute`, `undoRoute`, `clearRoute`; eventos `samiMarkerClick`, `samiMarkerMove`, `samiMarkerDrag`, `samiRouteChange`, `samiShapeClick`, `samiMapClick` y `samiMove`. |
 | `sami-badge`, `sami-avatar`, `sami-skeleton`, `sami-empty-state`, `sami-spinner` | Piezas de apoyo. `sami-badge` admite `shape="square"`. `sami-spinner` (aro o puntos) anuncia su estado con `role="status"`. |
 
 **Entrada y acciones**
@@ -245,6 +247,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-modal` | Diálogo con título, descripción, slot `footer` y cierre con Esc. Tamaños `sm` a `2xl` y `fullscreen`; `fullscreen-below="md"` lo pone a pantalla completa en móvil. `tone="danger"` o `"warning"` añade icono (y `role="alertdialog"` en `danger`); `hide-close`, `persistent`. `samiRequestClose` (cancelable, con el motivo: `escape`, `backdrop`, `close-button`) permite pedir confirmación ante cambios sin guardar. Usa `<dialog>` nativo y, si el navegador no lo tiene, una alternativa con fondo, foco atrapado y Esc. |
 | `sami-toaster` | Notificaciones; se usa con la API `toast`. |
 | `sami-theme-toggle`, `sami-kbd`, `sami-icon` | Tema, atajos de teclado e iconos. |
+| `sami-theme-editor` | Editor del tema completo: colores, grises, estados, tipografía, interlineado, radios, bordes, sombras y densidad, con temas de partida. Aplica los cambios en vivo, los guarda (`persist`) y los exporta en CSS, JS o JSON, solo lo cambiado o el tema entero. |
 
 **Formularios**
 
@@ -488,7 +491,13 @@ Crean un `sami-modal` pequeño y devuelven `true`/`false`. Sin bundler: `window.
 
 ### Funciones en HTML plano
 
-Al cargar SAMI, `window.sami` reúne todas las utilidades: `toast`, `confirm`, `alert`, `formatValue`, `formatDelta`, `relativeTime`, `plural`, `initials`, `passwordStrength`, `sanitizeHtml`, `parseTime`, `contrastRatio`, `readableInk`, `registerIcons`, `iconNames` y `getLocale`.
+Al cargar SAMI, `window.sami` reúne las utilidades:
+
+- avisos y diálogos: `toast`, `confirm`, `alert`;
+- formato: `formatValue`, `formatDelta`, `relativeTime`, `plural`, `initials`;
+- `passwordStrength`, `sanitizeHtml`, `parseTime`, `contrastRatio`, `readableInk`, `getLocale`;
+- iconos: `registerIcons`, `iconNames`;
+- las [utilidades del navegador](docs/utilities.md): `copyText`, `isMobile`, `deviceInfo`, `filterElements`, `downloadCanvas`, `openShare`, `highlightAll`…
 
 ```js
 sami.formatValue(1284567.5, 'compact'); // "1,3 M"
@@ -496,6 +505,30 @@ sami.relativeTime(pedido.fecha);        // "hace 2 días"
 ```
 
 La demo tiene una página para probar cada una (`#/funciones`).
+
+### Utilidades del navegador
+
+Antes de escribir tu propia función para copiar, detectar el móvil, filtrar una lista, descargar una imagen, compartir o resaltar código, usa la de SAMI: es la misma que usan los componentes y se puede ampliar.
+
+```js
+import { copyText, isMobile, filterElements, downloadCanvas, openShare, highlightAll } from '@jersson-arrivasplata-rojas/sami';
+
+await copyText('20999000123', { toast: 'RUC copiado' });  // también en http
+if (isMobile()) abrirApp();
+const { shown } = filterElements('#productos li', 'cafe'); // sin distinguir tildes
+await downloadCanvas(grafico, 'ventas.png');
+openShare('linkedin', location.href);
+highlightAll();                                             // pre code[class*="language-"]
+```
+
+Para ampliarlas:
+
+- `registerShareNetwork()` añade redes, que también aparecen en `sami-share`.
+- `registerLanguage()` añade lenguajes a `sami-code-snippet` y a `highlightAll`.
+- `registerCaptureRenderer()` conecta html2canvas u otro motor para capturar HTML.
+- `registerDeviceCheck()` y `registerMobilePattern()` amplían la detección del dispositivo.
+
+Referencia completa: [Utilidades del navegador](docs/utilities.md).
 
 ### Iconos
 
@@ -653,7 +686,7 @@ Se tomó como referencia el menú de una plantilla de administración comercial 
 | Date/Time Fields | `sami-date-picker` (fecha o rango), `sami-time-picker` | Fecha y hora en un solo campo |
 | Components (UI) | accordion, alert (3 variantes), avatar(-group), badge, breadcrumbs, button(-group), toggle-button, close-button, copy-button, chip-group, collapse, list-group, popover + menu-item, modal (hasta 2xl y pantalla completa, confirmaciones), drawer (4 lados), navbar, nav-overflow, scrollspy, progress, spinner, tabs (horizontal y vertical), toaster, tooltip (4 lados), lightbox, sortable, carousel, tree, rating, color-picker, password-field | Cuenta atrás |
 | Layout, Typography, Utilities | rejilla de 12 columnas, CSS Grid, pilas, tipografía, `sami-prose`, tablas simples, proporciones, utilidades responsive | — |
-| Maps | `sami-map` (teselas, estilos, marcadores con ficha y arrastrables, pin, rutas, polígonos, círculos, ubicación) | Agrupación de marcadores, rutas calculadas por calles |
+| Maps | `sami-map` (teselas, estilos, marcadores con ficha y arrastrables con coordenadas, pin, tramos de viaje editables, rutas, polígonos, círculos, ubicación) | Agrupación de marcadores, rutas calculadas por calles |
 | Tables | data-table (orden, búsqueda, paginación, tipos de celda, densidad, rayada, bordes, selección, columnas redimensionables y ajustables al contenido, mostrar/ocultar columnas, preferencias guardadas) | Filas expandibles |
 | Charts | `sami-chart`: línea, área, barras (verticales, apiladas, horizontales), anillo, circular, dispersión, indicador, radar y mapa de calor | Polar, burbujas y combinados barra + línea |
 | Calendar, Bookings | `sami-calendar` (día, semana laboral, semana, mes y agenda; ficha rápida, arrastrar para crear, mover y estirar) + `sami-event-form` para crear y editar, con repeticiones | Varias zonas horarias a la vez, excepciones dentro de una serie |
@@ -671,7 +704,7 @@ Se tomó como referencia el menú de una plantilla de administración comercial 
 - **Stencil 2.22:** es la última versión 2. Stencil 3 y 4 ya no generan la versión ES5, así que actualizar quitaría el soporte de navegadores antiguos de la tabla de arriba.
 - **Teselas del mapa:** `sami-map` usa por defecto los servidores de OpenStreetMap, pensados para uso moderado. Para producción con tráfico, apunta `tile-url` a un proveedor propio o de pago y respeta su atribución (`attribution`).
 - **Calendario:** desde esta versión `start-hour` y `end-hour` valen 0 y 24 por defecto (antes 7 y 21) y la vista abre en el horario laboral. Si dependías de la rejilla corta, pásalos de forma explícita.
-- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 174 suites, 571 pruebas.
+- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 177 suites, 605 pruebas.
 
 ## Creador
 
