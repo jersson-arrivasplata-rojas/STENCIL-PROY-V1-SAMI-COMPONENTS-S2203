@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -184,7 +184,7 @@
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-language-switcher&gt;</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-language-switcher&gt;&lt;/sami-language-switcher&gt;" label="Copiar la etiqueta"></sami-copy-button>
-        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-navegacion.html" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/language-switcher/language-switcher.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/language-switcher/readme.md" target="_blank" label="Readme"></sami-button></span>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-navegacion.html#sami-gallery-title-x-lang-names" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/language-switcher/language-switcher.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/language-switcher/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
     </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
@@ -195,12 +195,60 @@
     <section class="sami-docs-block" aria-labelledby="sami-docs-c-examples">
       <h2 id="sami-docs-c-examples">Ejemplos</h2>
       <div class="sami-docs-examples">
-      <p class="sami-docs-note">Es el selector de idioma de la barra superior de esta documentación.</p>
-      <sami-code-snippet heading="Ejemplo">
-        <script type="text/plain" data-language="html">
-<sami-language-switcher storage-key="mi-app-idioma"></sami-language-switcher>
-        </script>
-      </sami-code-snippet>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-lang-names">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-lang-names">Selector de idioma con nombres</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>show-name</code> muestra el nombre además del código y <code>languages</code> elige cuáles. Con <code>apply="false"</code> no cambia la página: solo avisa (<code>samiChange</code>) para que lo hagas tú.</p>
+        <sami-language-switcher id="sami-gallery-x-lang" show-name apply="false" languages="es,en,pt" value="es"></sami-language-switcher>
+        <p id="sami-gallery-x-lang-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-language-switcher').addEventListener('samiChange', e => {
+            location.href = '/' + e.detail.value + location.pathname.slice(3); // p. ej. /es/… → /en/…
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-language-switcher id="sami-gallery-x-lang" show-name apply="false" languages="es,en,pt" value="es"></sami-language-switcher>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-language-switcher').addEventListener('samiChange', e => {
+              location.href = '/' + e.detail.value + location.pathname.slice(3); // p. ej. /es/… → /en/…
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-lang-two">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-lang-two">Dos idiomas, en inglés</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>languages="es,en"</code> limita la lista y <code>value</code> fija el actual. Con <code>reload</code> recarga la página al cambiar (si tus textos vienen del servidor).</p>
+        <sami-language-switcher languages="es,en" value="en" apply="false"></sami-language-switcher>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-language-switcher languages="es,en" value="en" apply="false"></sami-language-switcher>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-lang-footer">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-lang-footer">Idioma en el pie de página</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">En el pie, <code>show-name</code> se entiende sin conocer los códigos. Si tus textos vienen del servidor, añade <code>reload</code> para recargar al cambiar; aquí <code>apply="false"</code> solo avisa con <code>samiChange</code>, para no cambiar esta página.</p>
+        <div class="sami-gallery-row sami-justify-between sami-p-3 sami-bg-surface-2">
+          <span class="sami-small sami-text-muted">© 2027 Norte Labs S.A.C.</span>
+          <sami-language-switcher id="sami-gallery-x-lang3" show-name apply="false"></sami-language-switcher>
+        </div>
+        <p id="sami-gallery-x-lang3-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          // En tu sitio: <sami-language-switcher show-name reload storage-key="idioma">
+          document.querySelector('sami-language-switcher').addEventListener('samiChange', e => console.log(e.detail)); // 'en'
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <span class="sami-small sami-text-muted">© 2027 Norte Labs S.A.C.</span>
+            <sami-language-switcher id="sami-gallery-x-lang3" show-name apply="false"></sami-language-switcher>
+          </script>
+          <script type="text/plain" data-language="js">
+            // En tu sitio: <sami-language-switcher show-name reload storage-key="idioma">
+            document.querySelector('sami-language-switcher').addEventListener('samiChange', e => console.log(e.detail)); // 'en'
+          </script>
+        </sami-code-snippet>
+      </section>
       </div>
     </section>
     <section class="sami-docs-block" aria-labelledby="sami-docs-c-usage">
@@ -211,7 +259,7 @@
 <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
 <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
 
-<sami-language-switcher></sami-language-switcher>
+<sami-language-switcher show-name apply="false" languages="es,en,pt" value="es"></sami-language-switcher>
         </script>
         <script type="text/plain" data-language="js" data-label="JavaScript">
 const el = document.querySelector('sami-language-switcher');
@@ -236,14 +284,26 @@ defineCustomElement(); // registra <sami-language-switcher> y los componentes qu
 // Tipos: HTMLSamiLanguageSwitcherElement en @jersson-arrivasplata-rojas/sami
 export function Ejemplo() {
   return (
-    <sami-language-switcher onsamiChange={e => console.log(e.detail)} />
+    <sami-language-switcher
+      onsamiChange={e => console.log(e.detail)}
+      show-name
+      apply="false"
+      languages="es,en,pt"
+      value="es"
+    />
   );
 }
         </script>
         <script type="text/plain" data-language="vue" data-label="Vue">
 <!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
 <template>
-  <sami-language-switcher @samiChange="onChange"></sami-language-switcher>
+  <sami-language-switcher
+    @samiChange="onChange"
+    show-name
+    apply="false"
+    languages="es,en,pt"
+    value="es"
+  ></sami-language-switcher>
 </template>
 
 <script setup>
@@ -252,7 +312,13 @@ const onChange = event => console.log(event.detail);
         </script>
         <script type="text/plain" data-language="angular" data-label="Angular">
 <!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
-<sami-language-switcher (samiChange)="onChange($event.detail)"></sami-language-switcher>
+<sami-language-switcher
+  (samiChange)="onChange($event.detail)"
+  show-name
+  apply="false"
+  languages="es,en,pt"
+  value="es"
+></sami-language-switcher>
         </script>
       </sami-code-snippet>
       <p class="sami-docs-note">Svelte, Solid y los demás, y los detalles de cada framework: <a href="components.html#sami-docs-install">guía de instalación</a> · <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía por framework</a>.</p>
@@ -305,17 +371,22 @@ const onChange = event => console.log(event.detail);
       <h3 class="sami-docs-h3">Usa</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-popover.html"><span>Popover</span><code translate="no">sami-popover</code></a></li><li><a class="sami-docs-chip" href="componente-menu-item.html"><span>Ítem de menú</span><code translate="no">sami-menu-item</code></a></li></ul>
       <h3 class="sami-docs-h3">En Navegación</h3>
-      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-pager.html"><span>Anterior y siguiente</span><code translate="no">sami-pager</code></a></li><li><a class="sami-docs-chip" href="componente-navbar.html"><span>Barra de navegación</span><code translate="no">sami-navbar</code></a></li><li><a class="sami-docs-chip" href="componente-app-sidebar.html"><span>Barra lateral de aplicación</span><code translate="no">sami-app-sidebar</code></a></li><li><a class="sami-docs-chip" href="componente-topbar.html"><span>Barra superior</span><code translate="no">sami-topbar</code></a></li><li><a class="sami-docs-chip" href="componente-app-shell.html"><span>Estructura de aplicación</span><code translate="no">sami-app-shell</code></a></li><li><a class="sami-docs-chip" href="componente-scrollspy.html"><span>Índice de la página</span><code translate="no">sami-scrollspy</code></a></li><li><a class="sami-docs-chip" href="componente-menu-item.html"><span>Ítem de menú</span><code translate="no">sami-menu-item</code></a></li><li><a class="sami-docs-chip" href="componente-category-menu.html"><span>Menú de categorías</span><code translate="no">sami-category-menu</code></a></li><li><a class="sami-docs-chip" href="componente-breadcrumbs.html"><span>Migas de pan</span><code translate="no">sami-breadcrumbs</code></a></li><li><a class="sami-docs-chip" href="componente-nav-overflow.html"><span>Navegación adaptable</span><code translate="no">sami-nav-overflow</code></a></li><li><a class="sami-docs-chip" href="componente-bottom-nav.html"><span>Navegación inferior</span><code translate="no">sami-bottom-nav</code></a></li><li><a class="sami-docs-chip" href="componente-nav.html"><span>Navegación lateral</span><code translate="no">sami-nav</code></a></li><li><a class="sami-docs-chip" href="componente-stepper.html"><span>Pasos</span><code translate="no">sami-stepper</code></a></li><li><a class="sami-docs-chip" href="componente-tabs.html"><span>Pestañas</span><code translate="no">sami-tabs</code></a></li><li><a class="sami-docs-chip" href="componente-locale-picker.html"><span>Selector de región</span><code translate="no">sami-locale-picker</code></a></li></ul>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-pager.html"><span>Anterior y siguiente</span><code translate="no">sami-pager</code></a></li><li><a class="sami-docs-chip" href="componente-navbar.html"><span>Barra de navegación</span><code translate="no">sami-navbar</code></a></li><li><a class="sami-docs-chip" href="componente-app-sidebar.html"><span>Barra lateral de aplicación</span><code translate="no">sami-app-sidebar</code></a></li><li><a class="sami-docs-chip" href="componente-topbar.html"><span>Barra superior</span><code translate="no">sami-topbar</code></a></li><li><a class="sami-docs-chip" href="componente-app-shell.html"><span>Estructura de aplicación</span><code translate="no">sami-app-shell</code></a></li><li><a class="sami-docs-chip" href="componente-scrollspy.html"><span>Índice de la página</span><code translate="no">sami-scrollspy</code></a></li><li><a class="sami-docs-chip" href="componente-menu-item.html"><span>Ítem de menú</span><code translate="no">sami-menu-item</code></a></li><li><a class="sami-docs-chip" href="componente-category-menu.html"><span>Menú de categorías</span><code translate="no">sami-category-menu</code></a></li><li><a class="sami-docs-chip" href="componente-nav-overflow.html"><span>Navegación adaptable</span><code translate="no">sami-nav-overflow</code></a></li><li><a class="sami-docs-chip" href="componente-bottom-nav.html"><span>Navegación inferior</span><code translate="no">sami-bottom-nav</code></a></li><li><a class="sami-docs-chip" href="componente-nav.html"><span>Navegación lateral</span><code translate="no">sami-nav</code></a></li><li><a class="sami-docs-chip" href="componente-stepper.html"><span>Pasos</span><code translate="no">sami-stepper</code></a></li><li><a class="sami-docs-chip" href="componente-tabs.html"><span>Pestañas</span><code translate="no">sami-tabs</code></a></li><li><a class="sami-docs-chip" href="componente-locale-picker.html"><span>Selector de región</span><code translate="no">sami-locale-picker</code></a></li></ul>
     </section>
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Pestañas","href":"componente-tabs.html"}' next='{"title":"Selector de región","href":"componente-locale-picker.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-notes-html","label":"Notas de uso","level":3},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-gallery-title-x-lang-names","label":"Selector de idioma con nombres","level":3},{"id":"sami-gallery-title-x-lang-two","label":"Dos idiomas, en inglés","level":3},{"id":"sami-gallery-title-x-lang-footer","label":"Idioma en el pie de página","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-notes-html","label":"Notas de uso","level":3},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>
+
+  <!-- Capas de los ejemplos (modales, paneles…) -->
+  <sami-drawer id="side-drawer" side="left" size="sm" heading="SAMI Analytics" description="Navegación en pantallas pequeñas">
+    <sami-nav id="nav-drawer" variant="light" filterable label="Navegación principal"></sami-nav>
+  </sami-drawer>
 
   <sami-toaster></sami-toaster>
   <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>

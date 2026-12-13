@@ -138,7 +138,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -154,7 +154,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -228,6 +228,71 @@
           </sami-code-snippet>
         </section>
 
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-pag-range">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-pag-range">Paginación con rango</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>total</code> y <code>page-size</code> calculan las páginas; <code>show-range</code> dice qué se ve («21–40 de 312»). <code>samiPageChange</code> trae la página nueva.</p>
+        <sami-pagination id="sami-gallery-x-pag" total="312" page-size="20" page="2"></sami-pagination>
+        <p id="sami-gallery-x-pag-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          const paginas = document.querySelector('sami-pagination');
+          paginas.addEventListener('samiPageChange', async e => {
+            paginas.page = e.detail;
+            tabla.rows = await fetch('/api/facturas?pagina=' + e.detail).then(r => r.json());
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-pagination id="sami-gallery-x-pag" total="312" page-size="20" page="2"></sami-pagination>
+          </script>
+          <script type="text/plain" data-language="js">
+            const paginas = document.querySelector('sami-pagination');
+            paginas.addEventListener('samiPageChange', async e => {
+              paginas.page = e.detail;
+              tabla.rows = await fetch('/api/facturas?pagina=' + e.detail).then(r => r.json());
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-pag-few">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-pag-few">Pocas páginas, sin rango</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Con pocas páginas se ven todas; <code>show-range="false"</code> quita el texto para dejarla más limpia (bajo una lista de tarjetas).</p>
+        <sami-pagination total="42" page-size="10" show-range="false"></sami-pagination>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-pagination total="42" page-size="10" show-range="false"></sami-pagination>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-pag-list">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-pag-list">Paginación que cambia una lista</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>page</code> fija la página de partida; al cambiar, <code>samiPageChange</code> trae el número y tú pintas esos elementos. Con <code>total="18"</code> y <code>page-size="4"</code> salen 5 páginas.</p>
+        <sami-list-group id="sami-gallery-x-pag2-list" flush label="Facturas" items='[{"id":"f1","label":"F001-00004821","description":"Norte Café S.A.C. · S/ 320,00","icon":"file-text"},{"id":"f2","label":"F001-00004822","description":"Norte Fit E.I.R.L. · S/ 377,00","icon":"file-text"},{"id":"f3","label":"F001-00004823","description":"Norte Viajes S.A.C. · S/ 434,00","icon":"file-text"},{"id":"f4","label":"F001-00004824","description":"Norte Café S.A.C. · S/ 491,00","icon":"file-text"}]'></sami-list-group>
+        <sami-pagination id="sami-gallery-x-pag2" total="18" page-size="4" page="1"></sami-pagination>
+        <template data-snippet-js>
+          const paginas = document.querySelector('sami-pagination');
+          const lista = document.querySelector('sami-list-group');
+          paginas.addEventListener('samiPageChange', async e => {
+            lista.items = await api.facturas({ pagina: e.detail, porPagina: 4 });
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-list-group id="sami-gallery-x-pag2-list" flush label="Facturas" items='[{"id":"f1","label":"F001-00004821","description":"Norte Café S.A.C. · S/ 320,00","icon":"file-text"},{"id":"f2","label":"F001-00004822","description":"Norte Fit E.I.R.L. · S/ 377,00","icon":"file-text"},{"id":"f3","label":"F001-00004823","description":"Norte Viajes S.A.C. · S/ 434,00","icon":"file-text"},{"id":"f4","label":"F001-00004824","description":"Norte Café S.A.C. · S/ 491,00","icon":"file-text"}]'></sami-list-group>
+            <sami-pagination id="sami-gallery-x-pag2" total="18" page-size="4" page="1"></sami-pagination>
+          </script>
+          <script type="text/plain" data-language="js">
+            const paginas = document.querySelector('sami-pagination');
+            const lista = document.querySelector('sami-list-group');
+            paginas.addEventListener('samiPageChange', async e => {
+              lista.items = await api.facturas({ pagina: e.detail, porPagina: 4 });
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
         </div>
       </section>
     </div>

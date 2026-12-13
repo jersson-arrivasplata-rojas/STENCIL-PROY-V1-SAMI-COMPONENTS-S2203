@@ -1,6 +1,7 @@
 import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State } from '@stencil/core';
 import { uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { ValidationMode, shouldValidate, validationMode } from '../../../utils/validation';
 
 interface Pt {
   x: number;
@@ -13,7 +14,8 @@ interface Pt {
  * presión del lápiz. «Deshacer» quita el último trazo y «Limpiar» todo.
  * Alternativa accesible: «Escribir mi nombre» dibuja la firma con el nombre escrito
  * (para quien usa teclado o lector de pantalla). Se exporta como PNG o SVG y, con `name`,
- * se envía en formularios como imagen PNG (data URL).
+ * se envía en formularios como imagen PNG (data URL). Con `required`, `sami-form` no se envía
+ * sin firma (`checkValidity()` muestra el error).
  */
 @Component({
   tag: 'sami-signature-pad',
@@ -37,6 +39,15 @@ export class SignaturePad {
   /** Obligatoria. */
   @Prop() required: boolean = false;
 
+  /** Mensaje si es obligatoria y está vacía. Por defecto: «Firma para continuar». */
+  @Prop() requiredMessage?: string;
+
+  /**
+   * Cómo se valida: `proactive` (el error se va al firmar) o `reactive` (solo al pedirlo).
+   * Si se omite, se hereda del `sami-form` más cercano.
+   */
+  @Prop() validation?: ValidationMode;
+
   @Prop() disabled: boolean = false;
 
   /** Ayuda bajo el área. */
@@ -48,6 +59,11 @@ export class SignaturePad {
   @State() strokes: Pt[][] = [];
   @State() typed = '';
   @State() typing = false;
+  /** Error de obligatoria (tras validar). */
+  @State() autoError?: string;
+
+  /** Ya se validó una vez: desde entonces el modo proactivo valida en cada cambio. */
+  private touched = false;
 
   private uid = uniqueId('sami-sign');
   private canvas?: HTMLCanvasElement;
@@ -91,6 +107,25 @@ export class SignaturePad {
     return this.empty();
   }
 
+  /** Valida ahora (obligatoria y vacía) y muestra el error si lo hay. Devuelve si es válida. */
+  @Method()
+  async checkValidity(): Promise<boolean> {
+    this.touched = true;
+    return this.validate();
+  }
+
+  /** Quita el error y vuelve al estado inicial. */
+  @Method()
+  async resetValidation() {
+    this.touched = false;
+    this.autoError = undefined;
+  }
+
+  private validate(): boolean {
+    this.autoError = this.required && !this.disabled && this.empty() ? this.requiredMessage || t('signRequired') : undefined;
+    return !this.autoError;
+  }
+
   /** Imagen de la firma (PNG por defecto) en data URL, con fondo transparente. */
   @Method()
   async toDataUrl(type: string = 'image/png'): Promise<string> {
@@ -119,6 +154,7 @@ export class SignaturePad {
       this.syncInput();
     });
     this.samiChange.emit({ empty: this.empty() });
+    if (shouldValidate(validationMode(this.host, this.validation), 'input', this.touched)) this.validate();
   }
 
   private syncInput() {
@@ -216,11 +252,12 @@ export class SignaturePad {
   };
 
   render() {
-    const hintId = this.hint ? `${this.uid}-hint` : undefined;
+    const errId = this.autoError ? `${this.uid}-err` : undefined;
+    const hintId = [this.hint ? `${this.uid}-hint` : '', errId || ''].filter(Boolean).join(' ') || undefined;
     const empty = this.empty();
     return (
       <Host>
-        <div class={{ 'sami-field': true, 'sami-sign': true, 'sami-field--disabled': this.disabled }}>
+        <div class={{ 'sami-field': true, 'sami-sign': true, 'sami-field--invalid': !!this.autoError, 'sami-field--disabled': this.disabled }}>
           {this.label ? (
             <span class="sami-field__label" id={`${this.uid}-label`}>
               {this.label}
@@ -235,6 +272,7 @@ export class SignaturePad {
               aria-labelledby={this.label ? `${this.uid}-label` : undefined}
               aria-label={this.label ? undefined : t('signLabel')}
               aria-describedby={hintId}
+              aria-invalid={this.autoError ? 'true' : undefined}
               onPointerDown={this.onDown}
               onPointerMove={this.onMove}
               onPointerUp={this.onUp}
@@ -276,8 +314,13 @@ export class SignaturePad {
             </div>
           ) : null}
           {this.hint ? (
-            <p class="sami-field__hint" id={hintId}>
+            <p class="sami-field__hint" id={`${this.uid}-hint`}>
               {this.hint}
+            </p>
+          ) : null}
+          {this.autoError ? (
+            <p class="sami-field__error" id={errId}>
+              {this.autoError}
             </p>
           ) : null}
           {this.name ? <input type="hidden" name={this.name} ref={el => (this.hidden = el)} required={this.required} /> : null}

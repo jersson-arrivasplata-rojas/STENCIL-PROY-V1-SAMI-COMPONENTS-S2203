@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -218,6 +218,81 @@
           </script>
         </sami-code-snippet>
 
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-adlg-more">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-adlg-more">Avisos con detalle y estados</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">El contenido del componente sale bajo el mensaje (un resumen, una lista). <code>tone</code> acepta también estados como <code>degraded</code> o <code>completed</code>.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-adlg-warn-open" icon="alert-triangle" label="Advertencia con resumen"></sami-button>
+          <sami-button id="sami-gallery-x-adlg-state-open" variant="ghost" icon="activity" label="Servicio degradado"></sami-button>
+        </div>
+        <sami-alert-dialog id="sami-gallery-x-adlg-warn" tone="warning" heading="Hay 3 facturas sin enviar" message="Si cierras el mes ahora, quedarán pendientes para el siguiente." confirm-label="Cerrar igual" cancel-label="Revisar">
+          <ul class="sami-small sami-mb-0">
+            <li>F001-00004821 · Norte Café S.A.C.</li>
+            <li>F001-00004822 · Norte Fit E.I.R.L.</li>
+            <li>F001-00004823 · Norte Viajes S.A.C.</li>
+          </ul>
+        </sami-alert-dialog>
+        <sami-alert-dialog id="sami-gallery-x-adlg-state" tone="degraded" heading="Pagos más lentos de lo normal" message="La pasarela responde con demora. Tus cobros se procesarán, pero pueden tardar unos minutos." confirm-label="Entendido"></sami-alert-dialog>
+        <template data-snippet-js>
+          // show() devuelve una promesa: true si se pulsó el botón principal
+          const cerrar = await document.querySelector('sami-alert-dialog').show();
+          if (cerrar) cerrarMes();
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-adlg-warn-open" icon="alert-triangle" label="Advertencia con resumen"></sami-button>
+            <sami-button id="sami-gallery-x-adlg-state-open" variant="ghost" icon="activity" label="Servicio degradado"></sami-button>
+            <sami-alert-dialog id="sami-gallery-x-adlg-warn" tone="warning" heading="Hay 3 facturas sin enviar" message="Si cierras el mes ahora, quedarán pendientes para el siguiente." confirm-label="Cerrar igual" cancel-label="Revisar">
+              <ul class="sami-small sami-mb-0">
+                <li>F001-00004821 · Norte Café S.A.C.</li>
+                <li>F001-00004822 · Norte Fit E.I.R.L.</li>
+                <li>F001-00004823 · Norte Viajes S.A.C.</li>
+              </ul>
+            </sami-alert-dialog>
+            <sami-alert-dialog id="sami-gallery-x-adlg-state" tone="degraded" heading="Pagos más lentos de lo normal" message="La pasarela responde con demora. Tus cobros se procesarán, pero pueden tardar unos minutos." confirm-label="Entendido"></sami-alert-dialog>
+          </script>
+          <script type="text/plain" data-language="js">
+            // show() devuelve una promesa: true si se pulsó el botón principal
+            const cerrar = await document.querySelector('sami-alert-dialog').show();
+            if (cerrar) cerrarMes();
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-adlg-type">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-adlg-type">Confirmar escribiendo y con carga</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Para acciones que no se deshacen: <code>confirm-text</code> pide escribir una palabra y <code>loading</code> muestra el botón ocupado mientras termina.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-adlg-type-open" variant="danger" icon="trash" label="Eliminar el proyecto"></sami-button>
+        </div>
+        <p id="sami-gallery-x-adlg-type-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-alert-dialog id="sami-gallery-x-adlg-type" tone="danger" persistent heading="¿Eliminar «Norte Analytics»?" message="Se borrarán 18 informes y 4 integraciones. No se puede deshacer." confirm-label="Eliminar para siempre" cancel-label="Cancelar" confirm-text="ELIMINAR"></sami-alert-dialog>
+        <template data-snippet-js>
+          const dialog = document.querySelector('sami-alert-dialog');
+          dialog.addEventListener('samiConfirm', async () => {
+            dialog.loading = true;
+            await eliminarProyecto();
+            dialog.loading = false;
+            dialog.hide();
+          });
+          dialog.show();
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-adlg-type-open" variant="danger" icon="trash" label="Eliminar el proyecto"></sami-button>
+            <sami-alert-dialog id="sami-gallery-x-adlg-type" tone="danger" persistent heading="¿Eliminar «Norte Analytics»?" message="Se borrarán 18 informes y 4 integraciones. No se puede deshacer." confirm-label="Eliminar para siempre" cancel-label="Cancelar" confirm-text="ELIMINAR"></sami-alert-dialog>
+          </script>
+          <script type="text/plain" data-language="js">
+            const dialog = document.querySelector('sami-alert-dialog');
+            dialog.addEventListener('samiConfirm', async () => {
+              dialog.loading = true;
+              await eliminarProyecto();
+              dialog.loading = false;
+              dialog.hide();
+            });
+            dialog.show();
+          </script>
+        </sami-code-snippet>
       </section>
       </div>
     </section>
@@ -396,7 +471,7 @@ export type ToneOrStatus = BaseTone | SamiStatus | (string & {});
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Carga de la página","href":"componente-page-loader.html"}' next='{"title":"Esqueleto de carga","href":"componente-skeleton.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-gallery-title-adlg","label":"Alertas modales","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-gallery-title-adlg","label":"Alertas modales","level":3},{"id":"sami-gallery-title-x-adlg-more","label":"Avisos con detalle y estados","level":3},{"id":"sami-gallery-title-x-adlg-type","label":"Confirmar escribiendo y con carga","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

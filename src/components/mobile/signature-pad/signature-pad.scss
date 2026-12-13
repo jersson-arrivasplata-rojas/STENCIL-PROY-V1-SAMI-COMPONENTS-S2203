@@ -13,6 +13,9 @@ sami-signature-pad {
 .sami-sign__pad:focus-within {
   border-color: var(--sami-accent);
 }
+.sami-field--invalid .sami-sign__pad {
+  border-color: var(--sami-danger);
+}
 
 .sami-sign__canvas {
   position: absolute;

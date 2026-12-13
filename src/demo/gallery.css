@@ -146,6 +146,8 @@ sami-app-shell .sami-gallery-cat { scroll-margin-top: 80px; }
 
 /* Introducción: rejillas de sami-feature-card (secciones, pasos, principios), ventajas y cifras */
 .sami-docs-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: var(--sami-space-3); margin: var(--sami-space-4) 0 var(--sami-space-6); }
+/* Dos tarjetas que llenan el ancho (las dos SAMI Skills) */
+.sami-docs-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .sami-docs-steps-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
 .sami-docs-tenets { gap: var(--sami-space-4) var(--sami-space-6); }
 .sami-docs-step-action { margin-top: var(--sami-space-3); }
@@ -202,6 +204,7 @@ sami-app-shell .sami-gallery-cat { scroll-margin-top: 80px; }
 .sami-gallery-card [data-theme] { color: var(--sami-ink); }
 .sami-gallery-ref-fab { position: relative; min-height: 300px; border: 1px dashed var(--sami-line-strong); border-radius: var(--sami-radius-md); }
 .sami-gallery-ref-fab sami-fab { position: absolute; right: var(--sami-space-4); bottom: var(--sami-space-4); }
+.sami-gallery-ref-fab sami-fab[position='bottom-left'] { right: auto; left: var(--sami-space-4); }
 
 /* ---- Viajes y turismo (components-turismo.html) ---- */
 .sami-gallery-tur-hero { display: flex; flex-direction: column; gap: var(--sami-space-3); padding: var(--sami-space-5); border-radius: var(--sami-radius-lg); background: linear-gradient(160deg, var(--sami-accent-soft), var(--sami-surface) 70%); }
@@ -383,3 +386,8 @@ sami-app-shell .sami-gallery-cat { scroll-margin-top: 80px; }
 .sami-docs-ic__sizes > span { display: grid; justify-items: center; gap: 4px; color: var(--sami-ink-2); }
 .sami-docs-ic__sizes small { color: var(--sami-muted); font-size: 10px; }
 @media (max-width: 979.98px) { .sami-docs-ic { grid-template-columns: minmax(0, 1fr); } .sami-docs-ic__detail { position: static; } }
+/* Pantalla completa en un iframe de 1280 × 800, escalada por gallery-demo.js al ancho disponible */
+.sami-gallery-app-frame { position: relative; overflow: hidden; height: 480px; }
+.sami-gallery-app-frame > iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; }
+/* La misma app a ancho de teléfono: por debajo del breakpoint de sami-app-shell */
+.sami-gallery-app-frame--phone > iframe { width: 390px; height: 720px; }

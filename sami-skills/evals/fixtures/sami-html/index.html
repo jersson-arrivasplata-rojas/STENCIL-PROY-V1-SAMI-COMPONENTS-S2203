@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Norte Labs · Panel</title>
+  <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"></script>
+</head>
+<body class="sami-body">
+  <sami-app-shell>
+    <sami-app-sidebar slot="sidebar" heading="Norte Labs" subheading="Plan Growth">
+      <sami-nav id="nav"></sami-nav>
+    </sami-app-sidebar>
+    <sami-topbar slot="topbar" search-label="Buscar…"></sami-topbar>
+    <main class="sami-container sami-stack">
+      <sami-page-header heading="Inicio" description="Resumen de la operación."></sami-page-header>
+    </main>
+  </sami-app-shell>
+  <script type="module">
+    document.getElementById('nav').data = [{ heading: 'General', items: [{ label: 'Inicio', href: 'index.html', icon: 'home', active: true }] }];
+  </script>
+</body>
+</html>

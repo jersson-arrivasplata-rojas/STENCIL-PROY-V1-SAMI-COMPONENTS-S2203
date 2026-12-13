@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -178,7 +178,7 @@
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-wizard&gt;</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-wizard&gt;&lt;/sami-wizard&gt;" label="Copiar la etiqueta"></sami-copy-button>
-        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-formularios.html#sami-gallery-title-wizard" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/wizard/wizard.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/wizard/readme.md" target="_blank" label="Readme"></sami-button></span>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-formularios.html#sami-gallery-title-x-wizard-labels" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/wizard/wizard.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/wizard/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
     </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-scroll" aria-labelledby="sami-docs-c-mobile">
@@ -292,10 +292,122 @@
           </script>
         </sami-code-snippet>
       </section>
+      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
+      <div class="sami-docs-more-grid">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">current</code>, <code translate="no">back-label</code> y <code translate="no">next-label</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-formularios.html#sami-gallery-title-x-wizard-labels">Textos propios y paso inicial</a></p>
+        <div class="sami-docs-demo">
+          <sami-wizard current="1" back-label="Volver" next-label="Continuar" submit-label="Reservar" label="Reserva de mesa">
+            <div data-step="Fecha">
+              <sami-date-picker name="fecha" label="Fecha" value="2026-12-19"></sami-date-picker>
+            </div>
+            <div data-step="Personas">
+              <sami-quantity-stepper name="personas" label="Personas" value="2" min="1" max="12"></sami-quantity-stepper>
+            </div>
+            <div data-step="Contacto">
+              <sami-text-field name="telefono" label="Teléfono" type="tel" value="+51 900 000 123"></sami-text-field>
+            </div>
+          </sami-wizard>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-wizard current="1" back-label="Volver" next-label="Continuar" submit-label="Reservar" label="Reserva de mesa">
+              <div data-step="Fecha">
+                <sami-date-picker name="fecha" label="Fecha" value="2026-12-19"></sami-date-picker>
+              </div>
+              <div data-step="Personas">
+                <sami-quantity-stepper name="personas" label="Personas" value="2" min="1" max="12"></sami-quantity-stepper>
+              </div>
+              <div data-step="Contacto">
+                <sami-text-field name="telefono" label="Teléfono" type="tel" value="+51 900 000 123"></sami-text-field>
+              </div>
+            </sami-wizard>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-wizard current="1" back-label="Volver" next-label="Continuar" submit-label="Reservar" label="Reserva de mesa">
+              <div data-step="Fecha">
+                <sami-date-picker name="fecha" label="Fecha" value="2026-12-19"></sami-date-picker>
+              </div>
+              <div data-step="Personas">
+                <sami-quantity-stepper
+                  name="personas"
+                  label="Personas"
+                  value="2"
+                  min="1"
+                  max="12"
+                ></sami-quantity-stepper>
+              </div>
+              <div data-step="Contacto">
+                <sami-text-field name="telefono" label="Teléfono" type="tel" value="+51 900 000 123"></sami-text-field>
+              </div>
+            </sami-wizard>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">linear</code> y <code translate="no">submit-label</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-formularios.html#sami-gallery-title-x-wizard-free">Asistente de pasos libres</a></p>
+        <div class="sami-docs-demo">
+          <sami-wizard linear="false" label="Configurar tu tienda" submit-label="Publicar tienda">
+            <div data-step="Marca" data-description="Nombre y color">
+              <div class="sami-gallery-stack">
+                <sami-text-field name="tienda" label="Nombre de la tienda" value="Norte Café"></sami-text-field>
+                <sami-color-picker name="color" label="Color principal" value="#0652dd"></sami-color-picker>
+              </div>
+            </div>
+            <div data-step="Envíos" data-description="Opcional">
+              <sami-checkbox name="delivery" label="Ofrecer delivery" checked></sami-checkbox>
+            </div>
+            <div data-step="Pagos" data-description="Opcional">
+              <sami-checkbox name="tarjeta" label="Tarjeta de crédito o débito" checked></sami-checkbox>
+            </div>
+          </sami-wizard>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-wizard linear="false" label="Configurar tu tienda" submit-label="Publicar tienda">
+              <div data-step="Marca" data-description="Nombre y color">
+                <div class="sami-gallery-stack">
+                  <sami-text-field name="tienda" label="Nombre de la tienda" value="Norte Café"></sami-text-field>
+                  <sami-color-picker name="color" label="Color principal" value="#0652dd"></sami-color-picker>
+                </div>
+              </div>
+              <div data-step="Envíos" data-description="Opcional">
+                <sami-checkbox name="delivery" label="Ofrecer delivery" checked></sami-checkbox>
+              </div>
+              <div data-step="Pagos" data-description="Opcional">
+                <sami-checkbox name="tarjeta" label="Tarjeta de crédito o débito" checked></sami-checkbox>
+              </div>
+            </sami-wizard>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-wizard linear="false" label="Configurar tu tienda" submit-label="Publicar tienda">
+              <div data-step="Marca" data-description="Nombre y color">
+                <div class="sami-gallery-stack">
+                  <sami-text-field name="tienda" label="Nombre de la tienda" value="Norte Café"></sami-text-field>
+                  <sami-color-picker name="color" label="Color principal" value="#0652dd"></sami-color-picker>
+                </div>
+              </div>
+              <div data-step="Envíos" data-description="Opcional">
+                <sami-checkbox name="delivery" label="Ofrecer delivery" checked></sami-checkbox>
+              </div>
+              <div data-step="Pagos" data-description="Opcional">
+                <sami-checkbox name="tarjeta" label="Tarjeta de crédito o débito" checked></sami-checkbox>
+              </div>
+            </sami-wizard>
+          </script>
+        </sami-code-snippet>
+      </section>
+      </div>
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-formularios.html#sami-gallery-title-wizard"><span>Formulario por pasos</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-formularios.html#sami-gallery-title-x-wizard-labels"><span>Textos propios y paso inicial</span></a></li><li><a class="sami-docs-chip" href="components-formularios.html#sami-gallery-title-x-wizard-free"><span>Asistente de pasos libres</span></a></li><li><a class="sami-docs-chip" href="components-formularios.html#sami-gallery-title-wizard"><span>Formulario por pasos</span></a></li></ul>
       </div>
       </div>
     </section>
@@ -499,12 +611,12 @@ export interface WizardSubmit {
       <h3 class="sami-docs-h3">Usa</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-stepper.html"><span>Pasos</span><code translate="no">sami-stepper</code></a></li><li><a class="sami-docs-chip" href="componente-button.html"><span>Botón</span><code translate="no">sami-button</code></a></li></ul>
       <h3 class="sami-docs-h3">En Formularios y campos</h3>
-      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-textarea.html"><span>Área de texto</span><code translate="no">sami-textarea</code></a></li><li><a class="sami-docs-chip" href="componente-chips-input.html"><span>Campo de chips</span><code translate="no">sami-chips-input</code></a></li><li><a class="sami-docs-chip" href="componente-password-field.html"><span>Campo de contraseña</span><code translate="no">sami-password-field</code></a></li><li><a class="sami-docs-chip" href="componente-text-field.html"><span>Campo de texto</span><code translate="no">sami-text-field</code></a></li><li><a class="sami-docs-chip" href="componente-number-field.html"><span>Campo numérico</span><code translate="no">sami-number-field</code></a></li><li><a class="sami-docs-chip" href="componente-checkbox.html"><span>Casilla de verificación</span><code translate="no">sami-checkbox</code></a></li><li><a class="sami-docs-chip" href="componente-otp-input.html"><span>Código de verificación</span><code translate="no">sami-otp-input</code></a></li><li><a class="sami-docs-chip" href="componente-combobox.html"><span>Combobox</span><code translate="no">sami-combobox</code></a></li><li><a class="sami-docs-chip" href="componente-segmented.html"><span>Control segmentado</span><code translate="no">sami-segmented</code></a></li><li><a class="sami-docs-chip" href="componente-range.html"><span>Deslizador</span><code translate="no">sami-range</code></a></li><li><a class="sami-docs-chip" href="componente-rich-text.html"><span>Editor de texto enriquecido</span><code translate="no">sami-rich-text</code></a></li><li><a class="sami-docs-chip" href="componente-form.html"><span>Formulario</span><code translate="no">sami-form</code></a></li><li><a class="sami-docs-chip" href="componente-feedback-form.html"><span>Formulario de sugerencias</span><code translate="no">sami-feedback-form</code></a></li><li><a class="sami-docs-chip" href="componente-chip-group.html"><span>Grupo de chips</span><code translate="no">sami-chip-group</code></a></li><li><a class="sami-docs-chip" href="componente-radio-group.html"><span>Grupo de radios</span><code translate="no">sami-radio-group</code></a></li><li><a class="sami-docs-chip" href="componente-switch.html"><span>Interruptor</span><code translate="no">sami-switch</code></a></li><li><a class="sami-docs-chip" href="componente-transfer.html"><span>Lista de transferencia</span><code translate="no">sami-transfer</code></a></li><li><a class="sami-docs-chip" href="componente-select.html"><span>Select</span><code translate="no">sami-select</code></a></li><li><a class="sami-docs-chip" href="componente-quantity-stepper.html"><span>Selector de cantidad</span><code translate="no">sami-quantity-stepper</code></a></li><li><a class="sami-docs-chip" href="componente-color-picker.html"><span>Selector de color</span><code translate="no">sami-color-picker</code></a></li><li><a class="sami-docs-chip" href="componente-file-upload.html"><span>Subida de archivos</span><code translate="no">sami-file-upload</code></a></li><li><a class="sami-docs-chip" href="componente-rating.html"><span>Valoración</span><code translate="no">sami-rating</code></a></li></ul>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-chips-input.html"><span>Campo de chips</span><code translate="no">sami-chips-input</code></a></li><li><a class="sami-docs-chip" href="componente-text-field.html"><span>Campo de texto</span><code translate="no">sami-text-field</code></a></li><li><a class="sami-docs-chip" href="componente-number-field.html"><span>Campo numérico</span><code translate="no">sami-number-field</code></a></li><li><a class="sami-docs-chip" href="componente-otp-input.html"><span>Código de verificación</span><code translate="no">sami-otp-input</code></a></li><li><a class="sami-docs-chip" href="componente-combobox.html"><span>Combobox</span><code translate="no">sami-combobox</code></a></li><li><a class="sami-docs-chip" href="componente-segmented.html"><span>Control segmentado</span><code translate="no">sami-segmented</code></a></li><li><a class="sami-docs-chip" href="componente-range.html"><span>Deslizador</span><code translate="no">sami-range</code></a></li><li><a class="sami-docs-chip" href="componente-rich-text.html"><span>Editor de texto enriquecido</span><code translate="no">sami-rich-text</code></a></li><li><a class="sami-docs-chip" href="componente-feedback-form.html"><span>Formulario de sugerencias</span><code translate="no">sami-feedback-form</code></a></li><li><a class="sami-docs-chip" href="componente-chip-group.html"><span>Grupo de chips</span><code translate="no">sami-chip-group</code></a></li><li><a class="sami-docs-chip" href="componente-radio-group.html"><span>Grupo de radios</span><code translate="no">sami-radio-group</code></a></li><li><a class="sami-docs-chip" href="componente-switch.html"><span>Interruptor</span><code translate="no">sami-switch</code></a></li><li><a class="sami-docs-chip" href="componente-transfer.html"><span>Lista de transferencia</span><code translate="no">sami-transfer</code></a></li><li><a class="sami-docs-chip" href="componente-select.html"><span>Select</span><code translate="no">sami-select</code></a></li><li><a class="sami-docs-chip" href="componente-quantity-stepper.html"><span>Selector de cantidad</span><code translate="no">sami-quantity-stepper</code></a></li><li><a class="sami-docs-chip" href="componente-color-picker.html"><span>Selector de color</span><code translate="no">sami-color-picker</code></a></li><li><a class="sami-docs-chip" href="componente-file-upload.html"><span>Subida de archivos</span><code translate="no">sami-file-upload</code></a></li><li><a class="sami-docs-chip" href="componente-rating.html"><span>Valoración</span><code translate="no">sami-rating</code></a></li></ul>
     </section>
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Formulario de sugerencias","href":"componente-feedback-form.html"}' next='{"title":"Grupo de chips","href":"componente-chip-group.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-notes-html","label":"Notas de uso","level":3},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-notes-html","label":"Notas de uso","level":3},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

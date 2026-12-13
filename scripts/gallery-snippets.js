@@ -9,8 +9,10 @@
  *
  * - Quita el título de la tarjeta, los textos de ayuda y las salidas de la demo.
  * - Desenvuelve los contenedores de maquetación de la galería (.sami-gallery-row…).
- * - Añade una pestaña JavaScript con las propiedades que la galería asigna por
+ * - Añade una pestaña JavaScript: la que trae la tarjeta en <template data-snippet-js> o,
+ *   si no trae ninguna, la que se deduce de las propiedades que la galería asigna por
  *   código (listas, fechas, funciones) y los eventos que escucha.
+ * - <template data-snippet-html> sustituye el HTML deducido de la demo (pantallas en un iframe).
  *
  * Mantiene también lo que cada página necesita sin JavaScript (navegadores antiguos o
  * de texto y buscadores que no ejecutan scripts): metadatos de compatibilidad,
@@ -25,6 +27,8 @@ const path = require('path');
 const { importDemo } = require('./import-demo.js');
 
 const DEMO = path.join(__dirname, '..', 'src', 'demo');
+/** Versión del paquete: la barra lateral de cada página la muestra (site.js, stampVersion). */
+const VERSION = require(path.join(__dirname, '..', 'package.json')).version;
 /**
  * Páginas de la galería, en el orden de lectura. Una categoría nueva se añade aquí.
  * Las de la guía van primero; las categorías de componentes se reconocen por su cabecera
@@ -35,6 +39,7 @@ const PAGES = [
   'components-css.html',
   'components-marca.html',
   'components-personalizar.html',
+  'components-skills.html',
   'components-proyecto.html',
   // Desde aquí, las categorías de componentes (el paginador no mezcla la guía con ellas)
   'components-diseno.html',
@@ -80,6 +85,8 @@ function action(tok) {
   const id = attr(tok, 'id') || '';
   if (cls.indexOf('sami-gallery-card__title') >= 0) return 'drop';
   if (cls.indexOf('sami-gallery-code') >= 0) return 'drop';
+  // Texto de ayuda de la tarjeta (explica el ejemplo): no va en el código para copiar
+  if (cls.indexOf('sami-gallery-help') >= 0) return 'drop';
   if (cls.indexOf('sami-gallery-sub') >= 0) return 'comment';
   if (cls.indexOf('sami-gallery-panel') >= 0 || /-out$/.test(id) || hasAttr(tok, 'aria-live') && /^(p|div|output|span)$/.test(tagName(tok))) return 'drop';
   if (cls.some(c => /^sami-gallery-/.test(c))) return 'unwrap';
@@ -205,6 +212,13 @@ function statement(script, start) {
   return [lines[0]].concat(rest.map(l => l.slice(base))).join('\n');
 }
 
+/** Quita las líneas en blanco de los extremos y la sangría común. */
+function dedent(s) {
+  const lines = s.replace(/^\s*\n|\n\s*$/g, '').split('\n');
+  const min = Math.min.apply(null, lines.filter(l => l.trim()).map(l => /^ */.exec(l)[0].length));
+  return lines.map(l => l.slice(min)).join('\n');
+}
+
 /** Propiedades asignadas y eventos escuchados en el script de la galería para los ids dados. */
 function snippetJs(ids, script) {
   const lines = [];
@@ -258,7 +272,8 @@ function snippetJs(ids, script) {
 function runPage(file, script) {
   let src = fs.readFileSync(file, 'utf8');
   // Quita los cuadros generados antes
-  src = src.replace(/\n[ \t]*<sami-code-snippet class="sami-gallery-code"[\s\S]*?<\/sami-code-snippet>/g, '');
+  // Hasta el cierre con la misma sangría: el ejemplo puede llevar su propio </sami-code-snippet> dentro
+  src = src.replace(/\n([ \t]*)<sami-code-snippet class="sami-gallery-code"[\s\S]*?\n\1<\/sami-code-snippet>/g, '');
   const scriptStart = src.length;
   let count = 0;
   const OPEN = '<section class="sami-gallery-card';
@@ -284,10 +299,16 @@ function runPage(file, script) {
     if (end < 0) break;
     i = src.indexOf('>', a) + 1;
     const inner = src.slice(i, end);
-    const html = snippetHtml(inner);
+    // <template data-snippet-js>: la tarjeta trae escrita su pestaña JavaScript (cómo se usa de verdad);
+    // sin ella, se deduce de gallery-demo.js (propiedades asignadas y eventos escuchados)
+    const own = /<template data-snippet-js>([\s\S]*?)<\/template>/.exec(inner);
+    // <template data-snippet-html>: el HTML para copiar cuando la demo no es el código que se usa
+    // (p. ej. una pantalla completa mostrada en un iframe)
+    const ownHtml = /<template data-snippet-html>([\s\S]*?)<\/template>/.exec(inner);
+    const html = ownHtml ? dedent(ownHtml[1]) : snippetHtml(inner.replace(/\s*<template data-snippet-(js|html)>[\s\S]*?<\/template>/g, ''));
     const ids = [];
     inner.replace(/\sid="([^"]+)"/g, (_, id) => ids.push(id));
-    const js = snippetJs(ids, script);
+    const js = own ? dedent(own[1]) : snippetJs(ids, script);
     const indent = (/\n([ \t]*)<\/section>$/.exec(src.slice(0, end + 10)) || [, '        '])[1] || '        ';
     const pad = indent + '  ';
     const safe = s => s.replace(/<\/script/gi, '<\\/script');
@@ -410,7 +431,7 @@ function staticPage(name, pages) {
 
   // Barra superior y sección de la página: de src/demo/site.js (una sola definición)
   const section = page.cat ? 'componentes' : SITE_MOD.sectionOf(name);
-  html = SITE_MOD.siteChrome(html, section);
+  html = SITE_MOD.siteChrome(html, section, VERSION);
   html = html.replace(/<body class="sami-body"( data-docs-section="[^"]*")?/, `<body class="sami-body" data-docs-section="${section}"`);
 
   if (html !== fs.readFileSync(file, 'utf8')) fs.writeFileSync(file, html);

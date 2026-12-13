@@ -138,7 +138,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -154,7 +154,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -628,6 +628,183 @@
             </script>
           </sami-code-snippet>
         </section>
+
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-contact-person">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-contact-person">Contacto de una persona</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Con foto (<code>avatar</code>), cargo y empresa. <code>mask-phone="false"</code> muestra el teléfono sin «Ver teléfono»; <code>whatsapp-message</code> deja el mensaje escrito.</p>
+        <sami-contact-card name="Jersson Arrivasplata" role="Asesor de cuentas" company="Norte Labs S.A.C." avatar="img/jersson-arrivasplata.jpg" email="cuentas@norte.example" phone="+51 900 000 456" mask-phone="false" whatsapp="+51900000456" whatsapp-message="Hola, quiero información sobre el plan Empresa." action-label="Agendar una llamada"></sami-contact-card>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-contact-card name="Jersson Arrivasplata" role="Asesor de cuentas" company="Norte Labs S.A.C." avatar="img/jersson-arrivasplata.jpg" email="cuentas@norte.example" phone="+51 900 000 456" mask-phone="false" whatsapp="+51900000456" whatsapp-message="Hola, quiero información sobre el plan Empresa." action-label="Agendar una llamada"></sami-contact-card>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-contact-inline">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-contact-inline">Contacto en una fila</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>layout="inline"</code> ocupa una sola fila: bajo una ficha de producto o un anuncio. <code>samiContact</code> dice qué canal se usó.</p>
+        <div class="sami-gallery-stack">
+          <sami-contact-card id="sami-gallery-x-contact" layout="inline" name="Norte Store" logo="img/tienda.svg" verified response-time="Responde en ~1 h" phone="+51 900 000 781" whatsapp="+51900000781"></sami-contact-card>
+          <sami-contact-card layout="inline" name="Soporte Norte Labs" logo="img/oficina.svg" hours="Lun a vie, 9:00 a 18:00" email="soporte@norte.example"></sami-contact-card>
+        </div>
+        <p id="sami-gallery-x-contact-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-contact-card').addEventListener('samiContact', e => {
+            analitica.registrar('contacto', e.detail.channel); // 'email' | 'phone' | 'whatsapp' | 'action'
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-contact-card id="sami-gallery-x-contact" layout="inline" name="Norte Store" logo="img/tienda.svg" verified response-time="Responde en ~1 h" phone="+51 900 000 781" whatsapp="+51900000781"></sami-contact-card>
+            <sami-contact-card layout="inline" name="Soporte Norte Labs" logo="img/oficina.svg" hours="Lun a vie, 9:00 a 18:00" email="soporte@norte.example"></sami-contact-card>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-contact-card').addEventListener('samiContact', e => {
+              analitica.registrar('contacto', e.detail.channel); // 'email' | 'phone' | 'whatsapp' | 'action'
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-event-h">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-event-h">Eventos en lista horizontal</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>layout="horizontal"</code> para listas y resultados de búsqueda. <code>status</code> avisa si es nuevo, quedan pocas, se aplazó o se canceló.</p>
+        <div class="sami-gallery-stack">
+          <sami-event-card layout="horizontal" heading="Noche de stand-up" image="img/eventos/standup.svg" venue="Teatro Norte" city="Arequipa" category="Comedia" price-from="45" status="new" href="#sami-gallery-title-x-event-h"></sami-event-card>
+          <sami-event-card layout="horizontal" heading="Feria gastronómica del Norte" image="img/eventos/feria.svg" venue="Parque Central" city="Chiclayo" category="Gastronomía" price-from="15" status="postponed" more-dates="2" href="#sami-gallery-title-x-event-h"></sami-event-card>
+          <sami-event-card layout="horizontal" heading="Obra: La casa de los espejos" image="img/eventos/teatro.svg" venue="Sala Norte" city="Lima" category="Teatro" price-from="60" status="cancelled" href="#sami-gallery-title-x-event-h"></sami-event-card>
+        </div>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-event-card layout="horizontal" heading="Noche de stand-up" image="img/eventos/standup.svg" venue="Teatro Norte" city="Arequipa" category="Comedia" price-from="45" status="new" href="#sami-gallery-title-x-event-h"></sami-event-card>
+            <sami-event-card layout="horizontal" heading="Feria gastronómica del Norte" image="img/eventos/feria.svg" venue="Parque Central" city="Chiclayo" category="Gastronomía" price-from="15" status="postponed" more-dates="2" href="#sami-gallery-title-x-event-h"></sami-event-card>
+            <sami-event-card layout="horizontal" heading="Obra: La casa de los espejos" image="img/eventos/teatro.svg" venue="Sala Norte" city="Lima" category="Teatro" price-from="60" status="cancelled" href="#sami-gallery-title-x-event-h"></sami-event-card>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-event-date">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-event-date">Evento con fecha y varias funciones</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>date</code> (ISO) pinta el día y la hora; <code>more-dates</code> añade «+N fechas». Sin <code>price-from</code>, no muestra precio (eventos gratis o por invitación).</p>
+        <sami-event-card heading="Concierto de Año Nuevo" image="img/eventos/concierto.svg" date="2026-12-31T21:00:00-05:00" more-dates="3" venue="Anfiteatro Norte" city="Lima" category="Música" price-from="80" href="#sami-gallery-title-x-event-date"></sami-event-card>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-event-card heading="Concierto de Año Nuevo" image="img/eventos/concierto.svg" date="2026-12-31T21:00:00-05:00" more-dates="3" venue="Anfiteatro Norte" city="Lima" category="Música" price-from="80" href="#sami-gallery-title-x-event-date"></sami-event-card>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-ticket-mobile">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-ticket-mobile">Entrada en el teléfono</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>layout="vertical"</code>: el talón con el QR va abajo, como en una app de entradas. <code>qr-value</code> cambia lo que lleva el QR.</p>
+        <sami-ticket layout="vertical" heading="Final del torneo de clubes" venue="Estadio Norte, Trujillo" date="2027-01-17T16:00:00-05:00" zone="Oriente" row="12" seat="34" gate="Puerta 5" holder="Ana Pérez" kind="General" code="NT-7KD4-1734" qr-value="https://entradas.norte.example/v/NT-7KD4-1734" image="img/eventos/futbol.svg"></sami-ticket>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-ticket layout="vertical" heading="Final del torneo de clubes" venue="Estadio Norte, Trujillo" date="2027-01-17T16:00:00-05:00" zone="Oriente" row="12" seat="34" gate="Puerta 5" holder="Ana Pérez" kind="General" code="NT-7KD4-1734" qr-value="https://entradas.norte.example/v/NT-7KD4-1734" image="img/eventos/futbol.svg"></sami-ticket>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-ticket-status">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-ticket-status">Entradas usadas y anuladas</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>status="used"</code> tras pasar la puerta y <code>cancelled</code> si se anuló: el QR deja de verse válido.</p>
+        <div class="sami-gallery-stack">
+          <sami-ticket heading="Orquesta Sinfónica Juvenil" venue="Gran Teatro Norte" date="2026-11-08T19:30:00-05:00" zone="Platea" row="C" seat="7" kind="Adulto" code="NT-9QX2-0710" status="used"></sami-ticket>
+          <sami-ticket heading="Noche de stand-up" venue="Teatro Norte" date="2026-12-20T21:00:00-05:00" kind="General" code="NT-3PL8-0042" status="cancelled"></sami-ticket>
+        </div>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-ticket heading="Orquesta Sinfónica Juvenil" venue="Gran Teatro Norte" date="2026-11-08T19:30:00-05:00" zone="Platea" row="C" seat="7" kind="Adulto" code="NT-9QX2-0710" status="used"></sami-ticket>
+            <sami-ticket heading="Noche de stand-up" venue="Teatro Norte" date="2026-12-20T21:00:00-05:00" kind="General" code="NT-3PL8-0042" status="cancelled"></sami-ticket>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-pcard-brands">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-pcard-brands">Tarjetas de distintas marcas y colores</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>brand</code> dibuja la marca y <code>theme</code> el color. <code>frozen</code> la muestra congelada (y lo dice a los lectores de pantalla).</p>
+        <div class="sami-gallery-cols">
+          <sami-payment-card brand="mastercard" theme="dark" bank="Banco Andino" holder="ANA TORRES" last4="5100" expiry="11/29"></sami-payment-card>
+          <sami-payment-card brand="amex" theme="green" bank="Norte Card" holder="LUIS QUISPE" last4="1005" expiry="03/28"></sami-payment-card>
+          <sami-payment-card brand="visa" theme="violet" bank="Caja Norte" holder="MARÍA SALAS" last4="7781" expiry="06/27" frozen></sami-payment-card>
+        </div>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-payment-card brand="mastercard" theme="dark" bank="Banco Andino" holder="ANA TORRES" last4="5100" expiry="11/29"></sami-payment-card>
+            <sami-payment-card brand="amex" theme="green" bank="Norte Card" holder="LUIS QUISPE" last4="1005" expiry="03/28"></sami-payment-card>
+            <sami-payment-card brand="visa" theme="violet" bank="Caja Norte" holder="MARÍA SALAS" last4="7781" expiry="06/27" frozen></sami-payment-card>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-pcard-reveal">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-pcard-reveal">Ver el número completo</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Con <code>number</code> y <code>reveal</code> se ve el número entero (por ejemplo, tras confirmar tu identidad); sin <code>reveal</code>, solo <code>•••• 4242</code>.</p>
+        <sami-payment-card id="sami-gallery-x-pcard" brand="visa" bank="Banco Andino" holder="ANA TORRES" number="4242 4242 4242 4242" last4="4242" expiry="08/28"></sami-payment-card>
+        <div class="sami-gallery-row sami-mt-3">
+          <sami-button id="sami-gallery-x-pcard-reveal" icon="eye" label="Mostrar número"></sami-button>
+        </div>
+        <template data-snippet-js>
+          const tarjeta = document.querySelector('sami-payment-card');
+          if (await confirmarIdentidad()) tarjeta.reveal = true;
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-payment-card id="sami-gallery-x-pcard" brand="visa" bank="Banco Andino" holder="ANA TORRES" number="4242 4242 4242 4242" last4="4242" expiry="08/28"></sami-payment-card>
+            <sami-button id="sami-gallery-x-pcard-reveal" icon="eye" label="Mostrar número"></sami-button>
+          </script>
+          <script type="text/plain" data-language="js">
+            const tarjeta = document.querySelector('sami-payment-card');
+            if (await confirmarIdentidad()) tarjeta.reveal = true;
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-rcard-list">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-rcard-list">Informes en lista</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>view="list"</code> para una biblioteca de informes; cada uno con su tipo de gráfico (<code>chart-type</code>) y <code>starred</code> para los destacados.</p>
+        <div class="sami-gallery-stack">
+          <sami-report-card view="list" starred heading="Cobranza por cliente" description="Pagadas, pendientes y vencidas" value="S/ 128 400" chart-type="bar" stacked meta="Actualizado hoy" data='{"labels":["Oct","Nov","Dic"],"series":[{"name":"Pagadas","values":[82,91,88]},{"name":"Pendientes","values":[12,8,9]},{"name":"Vencidas","values":[6,1,3]}]}'></sami-report-card>
+          <sami-report-card view="list" heading="Canales de venta" description="Participación del mes" value="4 canales" chart-type="donut" meta="Actualizado hace 1 día" data='{"labels":["Web","Tienda","App","Teléfono"],"series":[{"name":"Ventas","values":[46,28,19,7]}]}'></sami-report-card>
+        </div>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-report-card view="list" starred heading="Cobranza por cliente" description="Pagadas, pendientes y vencidas" value="S/ 128 400" chart-type="bar" stacked meta="Actualizado hoy" data='{"labels":["Oct","Nov","Dic"],"series":[{"name":"Pagadas","values":[82,91,88]},{"name":"Pendientes","values":[12,8,9]},{"name":"Vencidas","values":[6,1,3]}]}'></sami-report-card>
+            <sami-report-card view="list" heading="Canales de venta" description="Participación del mes" value="4 canales" chart-type="donut" meta="Actualizado hace 1 día" data='{"labels":["Web","Tienda","App","Teléfono"],"series":[{"name":"Ventas","values":[46,28,19,7]}]}'></sami-report-card>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-rcard-state">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-rcard-state">Cargando y con caída</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>loading</code> muestra el esqueleto mientras llegan los datos; <code>change-tone="danger"</code> marca una caída. <code>samiAction</code> trae la acción del menú (abrir, programar, exportar…).</p>
+        <div class="sami-gallery-stack">
+          <sami-report-card loading heading="Tiempo de respuesta"></sami-report-card>
+          <sami-report-card id="sami-gallery-x-rcard" report-id="tickets" heading="Tickets resueltos" description="Por día, últimos 7 días" value="312" change="−8,1 %" change-tone="danger" chart-type="line" data='{"labels":["L","M","X","J","V","S","D"],"series":[{"name":"Resueltos","values":[58,52,49,47,44,32,30]}]}'></sami-report-card>
+        </div>
+        <p id="sami-gallery-x-rcard-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          const informe = document.querySelector('sami-report-card');
+          informe.loading = true;
+          informe.data = await fetch('/api/informes/tickets').then(r => r.json());
+          informe.loading = false;
+          informe.addEventListener('samiAction', e => console.log(e.detail.action, e.detail.id));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-report-card loading heading="Tiempo de respuesta"></sami-report-card>
+            <sami-report-card id="sami-gallery-x-rcard" report-id="tickets" heading="Tickets resueltos" description="Por día, últimos 7 días" value="312" change="−8,1 %" change-tone="danger" chart-type="line" data='{"labels":["L","M","X","J","V","S","D"],"series":[{"name":"Resueltos","values":[58,52,49,47,44,32,30]}]}'></sami-report-card>
+          </script>
+          <script type="text/plain" data-language="js">
+            const informe = document.querySelector('sami-report-card');
+            informe.loading = true;
+            informe.data = await fetch('/api/informes/tickets').then(r => r.json());
+            informe.loading = false;
+            informe.addEventListener('samiAction', e => console.log(e.detail.action, e.detail.id));
+          </script>
+        </sami-code-snippet>
+      </section>
 
         </div>
       </section>

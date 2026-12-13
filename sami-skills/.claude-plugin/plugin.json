@@ -1,0 +1,20 @@
+{
+  "name": "sami-skills",
+  "version": "1.0.0",
+  "description": "Skills de SAMI: diseño (tokens, marca, tema, estados, movimiento) y componentes (<sami-…> en cualquier framework).",
+  "author": {
+    "name": "Jersson G. Arrivasplata Rojas",
+    "url": "https://jerssonarrivasplata.com"
+  },
+  "homepage": "https://sami.jerssonarrivasplata.com",
+  "repository": "https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203",
+  "license": "MIT",
+  "keywords": [
+    "sami",
+    "design-system",
+    "web-components",
+    "design-tokens",
+    "accessibility",
+    "i18n"
+  ]
+}

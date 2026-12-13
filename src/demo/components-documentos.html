@@ -138,7 +138,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -154,7 +154,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -232,6 +232,184 @@
           </sami-code-snippet>
         </section>
 
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-fc-images">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-fc-images">Comprimir fotos a WebP</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Un conversor de un solo propósito: <code>accept</code> limita a imágenes, <code>target="webp"</code> fija el destino, <code>quality</code> la compresión y <code>auto-convert</code> convierte al soltar.</p>
+        <sami-file-converter id="sami-gallery-x-fc" heading="Fotos para tu tienda" description="Más livianas para que la web cargue rápido." accept="image/*" target="webp" quality="0.8" max-files="10" max-size-mb="15" auto-convert></sami-file-converter>
+        <p id="sami-gallery-x-fc-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-file-converter').addEventListener('samiConvert', e => {
+            e.detail.items.forEach(item => console.log(item.name, '→', item.to, item.results));
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-file-converter id="sami-gallery-x-fc" heading="Fotos para tu tienda" description="Más livianas para que la web cargue rápido." accept="image/*" target="webp" quality="0.8" max-files="10" max-size-mb="15" auto-convert></sami-file-converter>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-file-converter').addEventListener('samiConvert', e => {
+              e.detail.items.forEach(item => console.log(item.name, '→', item.to, item.results));
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-fc-pdf">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-fc-pdf">Unir imágenes en un PDF</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>merge</code> junta todo en un solo PDF y <code>page-size</code> elige A4, carta o ajustada a cada imagen: para escanear recibos con el teléfono.</p>
+        <sami-file-converter heading="Recibos en un PDF" accept="image/*" target="pdf" merge page-size="a4"></sami-file-converter>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-file-converter heading="Recibos en un PDF" accept="image/*" target="pdf" merge page-size="a4"></sami-file-converter>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-inv-ticket">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-inv-ticket">Boleta en formato ticket</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>format="ticket"</code> la pinta para impresoras de 80 mm; <code>qr-value</code> añade el QR y <code>prices-include-tax</code> indica que los precios ya llevan impuestos.</p>
+        <sami-invoice format="ticket" document-title="Boleta de venta electrónica" number="B001-00001942" issue-date="2026-12-13" currency="PEN" prices-include-tax qr-value="20999000123|03|B001|1942|7.17|47.00|2026-12-13" issuer='{"name":"Norte Café S.A.C.","tradeName":"Norte Café","idType":"RUC","id":"20999000123","address":"Av. Principal 123, Lima"}' customer='{"name":"Clientes varios"}' items='[{"description":"Café americano","quantity":2,"price":9},{"description":"Sándwich de pollo","quantity":1,"price":18},{"description":"Brownie","quantity":1,"price":11}]' thanks="¡Gracias por tu compra!"></sami-invoice>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-invoice format="ticket" document-title="Boleta de venta electrónica" number="B001-00001942" issue-date="2026-12-13" currency="PEN" prices-include-tax qr-value="20999000123|03|B001|1942|7.17|47.00|2026-12-13" issuer='{"name":"Norte Café S.A.C.","tradeName":"Norte Café","idType":"RUC","id":"20999000123","address":"Av. Principal 123, Lima"}' customer='{"name":"Clientes varios"}' items='[{"description":"Café americano","quantity":2,"price":9},{"description":"Sándwich de pollo","quantity":1,"price":18},{"description":"Brownie","quantity":1,"price":11}]' thanks="¡Gracias por tu compra!"></sami-invoice>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-inv-void">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-inv-void">Factura en dólares, anulada</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>status="void"</code> (o <code>draft</code>) pone una marca de agua. Otra moneda (<code>currency</code>), <code>due-date</code>, <code>payment-terms</code> y <code>notes</code>.</p>
+        <sami-invoice status="void" document-title="Factura electrónica" number="F001-00004799" issue-date="2026-11-28" due-date="2026-12-28" currency="USD" currency-name="dólares americanos" payment-terms="Crédito a 30 días" notes="Anulada y reemplazada por F001-00004821." issuer='{"name":"Norte Labs S.A.C.","idType":"RUC","id":"20999000123","address":"Av. Principal 456, Lima","email":"facturas@norte.example"}' customer='{"name":"Norte Viajes S.A.C.","idType":"RUC","id":"20999000640","address":"Calle Los Pinos 220, Cusco"}' items='[{"code":"SRV-01","description":"Consultoría de datos","quantity":10,"unit":"h","price":85},{"code":"LIC-02","description":"Licencia Norte Analytics (anual)","quantity":1,"unit":"und","price":1200}]'></sami-invoice>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-invoice status="void" document-title="Factura electrónica" number="F001-00004799" issue-date="2026-11-28" due-date="2026-12-28" currency="USD" currency-name="dólares americanos" payment-terms="Crédito a 30 días" notes="Anulada y reemplazada por F001-00004821." issuer='{"name":"Norte Labs S.A.C.","idType":"RUC","id":"20999000123","address":"Av. Principal 456, Lima","email":"facturas@norte.example"}' customer='{"name":"Norte Viajes S.A.C.","idType":"RUC","id":"20999000640","address":"Calle Los Pinos 220, Cusco"}' items='[{"code":"SRV-01","description":"Consultoría de datos","quantity":10,"unit":"h","price":85},{"code":"LIC-02","description":"Licencia Norte Analytics (anual)","quantity":1,"unit":"und","price":1200}]'></sami-invoice>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-qr-colors">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-qr-colors">Códigos QR con color y tamaño</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>color</code> y <code>background</code> lo adaptan a tu marca (con buen contraste para que se lea); <code>size</code> en píxeles y <code>level</code> la corrección de errores.</p>
+        <div class="sami-gallery-row">
+          <sami-qr-code value="https://norte.example/menu" size="120" color="#0652dd" label="QR del menú"></sami-qr-code>
+          <sami-qr-code value="https://norte.example/resena" size="120" color="#14532d" background="#ecfdf5" level="Q" label="QR para dejar una reseña"></sami-qr-code>
+          <sami-qr-code value="NT-9QX2-0710" size="88" margin="1" show-value label="QR de la entrada NT-9QX2-0710"></sami-qr-code>
+        </div>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-qr-code value="https://norte.example/menu" size="120" color="#0652dd" label="QR del menú"></sami-qr-code>
+            <sami-qr-code value="https://norte.example/resena" size="120" color="#14532d" background="#ecfdf5" level="Q" label="QR para dejar una reseña"></sami-qr-code>
+            <sami-qr-code value="NT-9QX2-0710" size="88" margin="1" show-value label="QR de la entrada NT-9QX2-0710"></sami-qr-code>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-qr-wifi">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-qr-wifi">QR para conectarse al wifi</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>value</code> acepta cualquier texto: con el formato <code>WIFI:</code> el teléfono ofrece conectarse al escanearlo. También sirve para contactos (<code>BEGIN:VCARD</code>) o pagos.</p>
+        <sami-qr-code value="WIFI:T:WPA;S:NorteCafe-Clientes;P:cafe2026;;" size="160" level="M" label="QR para conectarse al wifi de Norte Café"></sami-qr-code>
+        <p class="sami-small sami-mt-2 sami-mb-0">Red: NorteCafe-Clientes</p>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-qr-code value="WIFI:T:WPA;S:NorteCafe-Clientes;P:cafe2026;;" size="160" level="M" label="QR para conectarse al wifi de Norte Café"></sami-qr-code>
+            <p class="sami-small sami-mt-2 sami-mb-0">Red: NorteCafe-Clientes</p>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-code-run">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-code-run">Código que se puede ejecutar</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>runnable</code> añade «Ejecutar»: con <code>samiRun</code> calculas el resultado y lo pones en el slot <code>output</code>. Útil en guías y cursos.</p>
+        <sami-code-snippet id="sami-gallery-x-code" heading="Total con IGV" language="js" runnable output-label="Resultado">
+          <script type="text/plain" data-language="js">
+      const subtotal = 1240;
+      const igv = subtotal * 0.18;
+      subtotal + igv;
+          </script>
+          <p slot="output" id="sami-gallery-x-code-out">Pulsa «Ejecutar».</p>
+        </sami-code-snippet>
+        <template data-snippet-js>
+          document.querySelector('sami-code-snippet').addEventListener('samiRun', e => {
+            // e.detail = { label, language: 'js', code: '…' }: ejecútalo en tu entorno y muestra el resultado
+            document.querySelector('[slot="output"]').textContent = '1.463,20';
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-code-snippet id="sami-gallery-x-code" heading="Total con IGV" language="js" runnable output-label="Resultado">
+              <script type="text/plain" data-language="js">
+                const subtotal = 1240; const igv = subtotal * 0.18; subtotal + igv;
+              <\/script>
+            </sami-code-snippet>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-code-snippet').addEventListener('samiRun', e => {
+              // e.detail = { label, language: 'js', code: '…' }: ejecútalo en tu entorno y muestra el resultado
+              document.querySelector('[slot="output"]').textContent = '1.463,20';
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-code-lines">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-code-lines">Números de línea y alto máximo</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>line-numbers</code> numera las líneas y <code>max-height</code> limita el alto (con scroll). Otro lenguaje: CSS.</p>
+        <sami-code-snippet heading="tema.css" language="css" line-numbers max-height="180px">
+          <script type="text/plain" data-language="css">
+      :root {
+        --sami-accent: #0f766e;
+        --sami-accent-hover: #0d6861;
+        --sami-radius-lg: 12px;
+      }
+      .mi-tarjeta {
+        background: var(--sami-surface);
+        border: 1px solid var(--sami-line);
+        border-radius: var(--sami-radius-lg);
+        padding: var(--sami-space-5);
+      }
+          </script>
+        </sami-code-snippet>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-code-snippet heading="tema.css" language="css" line-numbers max-height="180px">
+              <script type="text/plain" data-language="css">
+                :root { --sami-accent: #0f766e; --sami-accent-hover: #0d6861; --sami-radius-lg: 12px; } .mi-tarjeta { background: var(--sami-surface); border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); padding: var(--sami-space-5); }
+              <\/script>
+            </sami-code-snippet>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-code-tabs">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-code-tabs">Varios archivos en pestañas</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Un <code>&lt;script type="text/plain"&gt;</code> por archivo, con <code>data-label</code> (nombre de la pestaña) y <code>data-language</code>. «Copiar» copia la pestaña visible.</p>
+        <sami-code-snippet heading="Botón con aviso">
+          <script type="text/plain" data-label="index.html" data-language="html">
+      <sami-button id="guardar" variant="primary" label="Guardar"></sami-button>
+      <sami-toaster></sami-toaster>
+          </script>
+          <script type="text/plain" data-label="app.js" data-language="js">
+      document.querySelector('#guardar').addEventListener('click', () => {
+        samiToast.success('Cambios guardados');
+      });
+          </script>
+        </sami-code-snippet>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-code-snippet heading="Botón con aviso">
+              <script type="text/plain" data-label="index.html" data-language="html">
+                <sami-button id="guardar" variant="primary" label="Guardar"></sami-button>
+                <sami-toaster></sami-toaster>
+              <\/script>
+              <script type="text/plain" data-label="app.js" data-language="js">
+                document.querySelector('#guardar').addEventListener('click', () => { samiToast.success('Cambios guardados'); });
+              <\/script>
+            </sami-code-snippet>
+          </script>
+        </sami-code-snippet>
+      </section>
         </div>
       </section>
     </div>

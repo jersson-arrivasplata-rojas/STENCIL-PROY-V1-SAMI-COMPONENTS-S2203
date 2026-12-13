@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -194,30 +194,49 @@
       <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-basic-h">
         <h3 class="sami-gallery-card__title" id="sami-docs-c-basic-h">Básico</h3>
         <div class="sami-docs-demo">
-          <sami-list-group id="lg-action" mode="action" label="Bandeja" value="l1"></sami-list-group>
+          <sami-list-group label="Avisos"></sami-list-group>
         </div>
-        <template class="sami-docs-src" data-js="lg-action:items">
+        <template class="sami-docs-src">
           <div class="sami-docs-demo">
-            <sami-list-group id="lg-action" mode="action" label="Bandeja" value="l1"></sami-list-group>
+            <sami-list-group label="Avisos"></sami-list-group>
           </div>
         </template>
         <sami-code-snippet class="sami-gallery-code" collapsible>
           <script type="text/plain" data-language="html">
-            <sami-list-group id="lg-action" mode="action" label="Bandeja" value="l1"></sami-list-group>
-          </script>
-          <script type="text/plain" data-language="js">
-            document.querySelector('#lg-action').items = [
-              { id: 'l1', label: 'Lucía Ramos', description: '¿Agendamos la demo para el jueves?', avatar: 'Lucía Ramos', meta: '09:41', badge: '2', badgeTone: 'accent' },
-              { id: 'l2', label: 'Equipo de facturación', description: 'Factura F-0193 enviada', icon: 'file-text', meta: 'Ayer' },
-              { id: 'l3', label: 'Grupo Andino', description: 'Firma del contrato pendiente', avatar: 'Grupo Andino', meta: 'Lun' }
-            ];
+            <sami-list-group label="Avisos"></sami-list-group>
           </script>
         </sami-code-snippet>
       </section>
       <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
       <div class="sami-docs-more-grid">
       <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
-        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">numbered</code>, <code translate="no">dense</code> y <code translate="no">items</code></h4>
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">mode</code>, <code translate="no">flush</code> y <code translate="no">items</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-capas.html#sami-gallery-title-x-drawer-left">Menú lateral desde la izquierda</a></p>
+        <div class="sami-docs-demo">
+          <sami-list-group mode="action" flush items='[{"id":"inicio","label":"Inicio","icon":"home"},{"id":"tienda","label":"Tienda","icon":"shopping-bag"},{"id":"club","label":"Club","icon":"repeat"},{"id":"contacto","label":"Contacto","icon":"mail"}]'></sami-list-group>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-list-group mode="action" flush items='[{"id":"inicio","label":"Inicio","icon":"home"},{"id":"tienda","label":"Tienda","icon":"shopping-bag"},{"id":"club","label":"Club","icon":"repeat"},{"id":"contacto","label":"Contacto","icon":"mail"}]'></sami-list-group>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-list-group
+              mode="action"
+              flush
+              items='[
+                {"id":"inicio","label":"Inicio","icon":"home"},
+                {"id":"tienda","label":"Tienda","icon":"shopping-bag"},
+                {"id":"club","label":"Club","icon":"repeat"},
+                {"id":"contacto","label":"Contacto","icon":"mail"}
+              ]'
+            ></sami-list-group>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">numbered</code>, <code translate="no">dense</code> y <code translate="no">items</code></h4>
         <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-turismo.html#sami-gallery-title-tur-detail">Ficha informativa de un lugar</a></p>
         <div class="sami-docs-demo">
           <sami-list-group numbered dense label="Próximos pasos" items='[{"id":"n1","label":"Elegir día de visita"},{"id":"n2","label":"Marcar horario tentativo"},{"id":"n3","label":"Evaluar movilidad o guía"}]'></sami-list-group>
@@ -242,8 +261,8 @@
           </script>
         </sami-code-snippet>
       </section>
-      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
-        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">mode</code> y <code translate="no">show-label</code></h4>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-3-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-3-h">Con <code translate="no">mode</code> y <code translate="no">show-label</code></h4>
         <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-listas.html#sami-gallery-title-lists">Grupos de lista</a></p>
         <div class="sami-docs-demo">
           <sami-list-group id="lg-single" mode="single" label="Plan" show-label value="pro"></sami-list-group>
@@ -266,36 +285,11 @@
           </script>
         </sami-code-snippet>
       </section>
-      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-3-h">
-        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-3-h">Con <code translate="no">flush</code> y <code translate="no">items</code></h4>
-        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-alertas.html#sami-gallery-title-pl-panel">Carga de un panel</a></p>
-        <div class="sami-docs-demo">
-          <sami-list-group flush label="Últimas facturas" items='[{"id":"f1","label":"F001-00004821","description":"Norte Café S.A.C.","meta":"S/ 1 240,00","badge":"Pagada","badgeTone":"success"},{"id":"f2","label":"F001-00004822","description":"Norte Fit E.I.R.L.","meta":"S/ 860,00","badge":"Pendiente","badgeTone":"warning"},{"id":"f3","label":"F001-00004823","description":"Norte Viajes S.A.C.","meta":"S/ 2 315,50","badge":"Vencida","badgeTone":"danger"}]'></sami-list-group>
-        </div>
-        <template class="sami-docs-src">
-          <div class="sami-docs-demo">
-            <sami-list-group flush label="Últimas facturas" items='[{"id":"f1","label":"F001-00004821","description":"Norte Café S.A.C.","meta":"S/ 1 240,00","badge":"Pagada","badgeTone":"success"},{"id":"f2","label":"F001-00004822","description":"Norte Fit E.I.R.L.","meta":"S/ 860,00","badge":"Pendiente","badgeTone":"warning"},{"id":"f3","label":"F001-00004823","description":"Norte Viajes S.A.C.","meta":"S/ 2 315,50","badge":"Vencida","badgeTone":"danger"}]'></sami-list-group>
-          </div>
-        </template>
-        <sami-code-snippet class="sami-gallery-code" collapsible>
-          <script type="text/plain" data-language="html">
-            <sami-list-group
-              flush
-              label="Últimas facturas"
-              items='[
-                {"id":"f1","label":"F001-00004821","description":"Norte Café S.A.C.","meta":"S/ 1 240,00","badge":"Pagada","badgeTone":"success"},
-                {"id":"f2","label":"F001-00004822","description":"Norte Fit E.I.R.L.","meta":"S/ 860,00","badge":"Pendiente","badgeTone":"warning"},
-                {"id":"f3","label":"F001-00004823","description":"Norte Viajes S.A.C.","meta":"S/ 2 315,50","badge":"Vencida","badgeTone":"danger"}
-              ]'
-            ></sami-list-group>
-          </script>
-        </sami-code-snippet>
-      </section>
       </div>
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-listas.html#sami-gallery-title-lists"><span>Grupos de lista</span></a></li><li><a class="sami-docs-chip" href="components-alertas.html#sami-gallery-title-pl-panel"><span>Carga de un panel</span></a></li><li><a class="sami-docs-chip" href="components-turismo.html#sami-gallery-title-tur-board"><span>Itinerario completo por días</span></a></li><li><a class="sami-docs-chip" href="components-turismo.html#sami-gallery-title-tur-detail"><span>Ficha informativa de un lugar</span></a></li><li><a class="sami-docs-chip" href="components-tarjetas.html#sami-gallery-title-cards"><span>Tarjetas y estadísticas</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-listas.html#sami-gallery-title-lists"><span>Grupos de lista</span></a></li><li><a class="sami-docs-chip" href="components-diseno.html#sami-gallery-title-x-frame-mobile"><span>Marco de teléfono</span></a></li><li><a class="sami-docs-chip" href="components-tablas.html#sami-gallery-title-x-pag-list"><span>Paginación que cambia una lista</span></a></li><li><a class="sami-docs-chip" href="components-movil.html#sami-gallery-title-x-infinite-catalog"><span>Catálogo que carga por páginas</span></a></li><li><a class="sami-docs-chip" href="components-movil.html#sami-gallery-title-x-inf-threshold"><span>Avisos que se cargan antes de llegar al final</span></a></li><li><a class="sami-docs-chip" href="components-alertas.html#sami-gallery-title-pl-panel"><span>Carga de un panel</span></a></li><li><a class="sami-docs-chip" href="components-movil.html#sami-gallery-title-x-refresher-texts"><span>Tirar para actualizar, con textos propios</span></a></li><li><a class="sami-docs-chip" href="components-movil.html#sami-gallery-title-x-refresher-edit"><span>Sin gesto mientras editas</span></a></li><li><a class="sami-docs-chip" href="components-capas.html#sami-gallery-title-x-drawer-left"><span>Menú lateral desde la izquierda</span></a></li><li><a class="sami-docs-chip" href="components-movil.html#sami-gallery-title-x-navstack-history"><span>Con el «Atrás» del navegador</span></a></li><li><a class="sami-docs-chip" href="components-movil.html#sami-gallery-title-x-navstack-root"><span>Empezar en otra pantalla, sin gesto</span></a></li><li><a class="sami-docs-chip" href="components-turismo.html#sami-gallery-title-tur-board"><span>Itinerario completo por días</span></a></li></ul>
       </div>
       </div>
     </section>
@@ -307,7 +301,7 @@
 <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
 <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
 
-<sami-list-group mode="action" label="Bandeja" value="l1"></sami-list-group>
+<sami-list-group label="Avisos"></sami-list-group>
         </script>
         <script type="text/plain" data-language="js" data-label="JavaScript">
 const el = document.querySelector('sami-list-group');
@@ -333,24 +327,14 @@ defineCustomElement(); // registra <sami-list-group> y los componentes que usa
 // Tipos: HTMLSamiListGroupElement en @jersson-arrivasplata-rojas/sami
 export function Ejemplo() {
   return (
-    <sami-list-group
-      onsamiChange={e => console.log(e.detail)}
-      mode="action"
-      label="Bandeja"
-      value="l1"
-    />
+    <sami-list-group onsamiChange={e => console.log(e.detail)} label="Avisos" />
   );
 }
         </script>
         <script type="text/plain" data-language="vue" data-label="Vue">
 <!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
 <template>
-  <sami-list-group
-    @samiChange="onChange"
-    mode="action"
-    label="Bandeja"
-    value="l1"
-  ></sami-list-group>
+  <sami-list-group @samiChange="onChange" label="Avisos"></sami-list-group>
 </template>
 
 <script setup>
@@ -359,12 +343,7 @@ const onChange = event => console.log(event.detail);
         </script>
         <script type="text/plain" data-language="angular" data-label="Angular">
 <!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
-<sami-list-group
-  (samiChange)="onChange($event.detail)"
-  mode="action"
-  label="Bandeja"
-  value="l1"
-></sami-list-group>
+<sami-list-group (samiChange)="onChange($event.detail)" label="Avisos"></sami-list-group>
         </script>
       </sami-code-snippet>
       <p class="sami-docs-note">Svelte, Solid y los demás, y los detalles de cada framework: <a href="components.html#sami-docs-install">guía de instalación</a> · <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía por framework</a>.</p>

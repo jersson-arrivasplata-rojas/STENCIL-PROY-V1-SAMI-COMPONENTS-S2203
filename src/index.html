@@ -108,6 +108,7 @@
       <a href="demo/components-movil.html">Móvil</a>
       <a href="demo/ejemplos.html">Ejemplos</a>
       <a href="demo/components-marca.html">Diseño</a>
+      <a href="demo/components-skills.html">Skills IA</a>
     </nav>
     <div class="sami-landing__actions">
       <sami-button variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
@@ -129,7 +130,7 @@
         <code translate="no">npm install @jersson-arrivasplata-rojas/sami</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="npm install @jersson-arrivasplata-rojas/sami" label="Copiar"></sami-copy-button>
       </div>
-      <p class="sami-landing__meta">Versión 0.1.0 · Licencia MIT · Español, inglés y portugués</p>
+      <p class="sami-landing__meta">Versión 1.0.0 · Licencia MIT · Español, inglés y portugués</p>
     </section>
 
     <section class="sami-landing__stats" aria-label="SAMI en cifras">
@@ -174,6 +175,11 @@
           <strong>Microfrontends y micro-apps</strong>
           <span>Varias apps en una página, cada una con su framework: bus de eventos, estado, idioma y tema compartidos.</span>
         </a></li>
+        <li><a class="sami-landing__card" href="demo/components-skills.html">
+          <span class="sami-landing__icon"><sami-icon name="bot" size="24"></sami-icon></span>
+          <strong>SAMI Skills para IA</strong>
+          <span>Claude, GitHub Copilot, Cursor o Codex diseñan y construyen con SAMI: tokens, marca y componentes, sin inventar nada.</span>
+        </a></li>
       </ul>
     </section>
 
@@ -203,6 +209,33 @@ defineCustomElement();
       </sami-code-snippet>
     </section>
 
+    <section class="sami-landing__section sami-landing__split" aria-labelledby="sami-landing-ai">
+      <div>
+        <h2 id="sami-landing-ai">Construye con SAMI desde tu agente de IA</h2>
+        <p>Las SAMI Skills enseñan a Claude, GitHub Copilot, Cursor, Codex y otros agentes el lenguaje de diseño de SAMI y sus más de 180 componentes. Pides una pantalla y el agente usa las etiquetas y los tokens correctos, en lugar de colores fijos y componentes hechos a mano.</p>
+        <p>Vienen en el paquete npm y en el repositorio, y se generan desde la librería, así que siempre coinciden con tu versión.</p>
+        <div class="sami-landing__ctas">
+          <sami-button variant="primary" icon="bot" href="demo/components-skills.html" label="Ver SAMI Skills"></sami-button>
+          <sami-button variant="ghost" icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/tree/master/sami-skills" target="_blank" label="Skills en GitHub"></sami-button>
+        </div>
+      </div>
+      <sami-code-snippet heading="Instalar las SAMI Skills">
+        <script type="text/plain" data-language="text" data-label="Claude Code">
+/plugin marketplace add jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203
+/plugin install sami-skills@sami
+        </script>
+        <script type="text/plain" data-language="bash" data-label="Copilot">
+cp -r node_modules/@jersson-arrivasplata-rojas/sami/sami-skills/adapters/github/* .github/
+        </script>
+        <script type="text/plain" data-language="bash" data-label="Cursor">
+cp node_modules/@jersson-arrivasplata-rojas/sami/sami-skills/adapters/cursor/rules/*.mdc .cursor/rules/
+        </script>
+        <script type="text/plain" data-language="bash" data-label="AGENTS.md">
+cp node_modules/@jersson-arrivasplata-rojas/sami/sami-skills/adapters/AGENTS.md ./AGENTS.md
+        </script>
+      </sami-code-snippet>
+    </section>
+
     <section class="sami-landing__section" aria-labelledby="sami-landing-why">
       <h2 id="sami-landing-why">Pensado para equipos que publican en serio</h2>
       <ul class="sami-landing__features">
@@ -214,6 +247,7 @@ defineCustomElement();
         <li><sami-icon name="workflow" size="22"></sami-icon><strong>Microfrontends</strong><span>Un solo SAMI para varias apps: bus de eventos entre pestañas e iframes, estado compartido y una marca por app.</span></li>
         <li><sami-icon name="shield-check" size="22"></sami-icon><strong>Seguro</strong><span>Funciona con una política de seguridad de contenido (CSP) estricta y pinta los textos como texto, nunca como HTML.</span></li>
         <li><sami-icon name="paintbrush" size="22"></sami-icon><strong>También sin JavaScript</strong><span>El kit «solo CSS» da rejilla, botones, formularios y tablas a páginas estáticas.</span></li>
+        <li><sami-icon name="bot" size="22"></sami-icon><strong>Listo para IA</strong><span>SAMI Skills para Claude, Copilot, Cursor y Codex, y un llms.txt para asistentes que leen el sitio.</span></li>
       </ul>
     </section>
 
@@ -234,6 +268,7 @@ defineCustomElement();
     <p>SAMI Components · Licencia MIT · Creado por <a href="https://jerssonarrivasplata.com" target="_blank" rel="noopener">Jersson G. Arrivasplata Rojas</a></p>
     <nav aria-label="Enlaces del pie">
       <a href="demo/components-proyecto.html">Proyecto</a>
+      <a href="demo/components-skills.html">SAMI Skills</a>
       <a href="demo/components-proyecto.html#sami-docs-contribute">Cómo aportar</a>
       <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" rel="noopener">GitHub</a>
     </nav>

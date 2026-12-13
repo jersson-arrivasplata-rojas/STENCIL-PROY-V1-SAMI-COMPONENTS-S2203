@@ -138,7 +138,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -154,7 +154,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -550,6 +550,908 @@
           </sami-code-snippet>
         </section>
 
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-asheet-photo">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-asheet-photo">Hoja de acciones de una foto</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Sin título, como en las apps de fotos. <code>role: "destructive"</code> pinta en rojo la acción peligrosa y <code>disabled</code> deja una que hoy no se puede usar. <code>samiSelect</code> trae el <code>value</code> elegido.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-asheet-open" icon="image" label="Opciones de la foto"></sami-button>
+        </div>
+        <p id="sami-gallery-x-asheet-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-action-sheet id="sami-gallery-x-asheet" cancel-label="Cerrar" buttons='[{"label":"Compartir","value":"share","icon":"share"},{"label":"Usar como foto de perfil","value":"avatar","icon":"user"},{"label":"Descargar en alta calidad","value":"hd","icon":"download","disabled":true},{"label":"Eliminar foto","value":"delete","icon":"trash","role":"destructive"}]'></sami-action-sheet>
+        <template data-snippet-js>
+          const hoja = document.querySelector('sami-action-sheet');
+          await hoja.present();
+          hoja.addEventListener('samiSelect', e => {
+            if (e.detail.value === 'delete') eliminarFoto();
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-asheet-open" icon="image" label="Opciones de la foto"></sami-button>
+            <sami-action-sheet id="sami-gallery-x-asheet" cancel-label="Cerrar" buttons='[{"label":"Compartir","value":"share","icon":"share"},{"label":"Usar como foto de perfil","value":"avatar","icon":"user"},{"label":"Descargar en alta calidad","value":"hd","icon":"download","disabled":true},{"label":"Eliminar foto","value":"delete","icon":"trash","role":"destructive"}]'></sami-action-sheet>
+          </script>
+          <script type="text/plain" data-language="js">
+            const hoja = document.querySelector('sami-action-sheet');
+            await hoja.present();
+            hoja.addEventListener('samiSelect', e => {
+              if (e.detail.value === 'delete') eliminarFoto();
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-dtbtn-datetime">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-dtbtn-datetime">Fecha y hora en un solo botón</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>type="datetime"</code> abre ruedas de fecha y hora; <code>minute-step="15"</code> salta de cuarto en cuarto. Sin valor, muestra el <code>placeholder</code>.</p>
+        <sami-datetime-button id="sami-gallery-x-dtbtn" label="Recojo en tienda" type="datetime" minute-step="15" placeholder="Elige día y hora" hint="Atendemos de 9:00 a 20:00."></sami-datetime-button>
+        <p id="sami-gallery-x-dtbtn-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-datetime-button').addEventListener('samiChange', e => {
+            console.log(e.detail); // '2026-12-18T16:30'
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-datetime-button id="sami-gallery-x-dtbtn" label="Recojo en tienda" type="datetime" minute-step="15" placeholder="Elige día y hora" hint="Atendemos de 9:00 a 20:00."></sami-datetime-button>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-datetime-button').addEventListener('samiChange', e => {
+              console.log(e.detail); // '2026-12-18T16:30'
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-dtbtn-birth">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-dtbtn-birth">Fecha de nacimiento</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>min-year</code> y <code>max-year</code> acotan la rueda de años; con <code>name</code> el valor ISO viaja en el formulario.</p>
+        <sami-datetime-button label="Fecha de nacimiento" name="nacimiento" type="date" min-year="1930" max-year="2010" value="1992-05-14"></sami-datetime-button>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-datetime-button label="Fecha de nacimiento" name="nacimiento" type="date" min-year="1930" max-year="2010" value="1992-05-14"></sami-datetime-button>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-infinite-catalog">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-infinite-catalog">Catálogo que carga por páginas</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Debajo de un <code>sami-list-group</code>: en <code>samiInfinite</code> añade los productos y llama a <code>complete()</code>. Tras la última página, <code>disabled</code> y <code>end-text</code>.</p>
+        <div class="sami-gallery-phone">
+          <sami-list-group id="sami-gallery-x-inf-list" label="Productos"></sami-list-group>
+          <sami-infinite-scroll id="sami-gallery-x-inf" loading-text="Cargando más productos…" end-text="Ya viste todo el catálogo"></sami-infinite-scroll>
+        </div>
+        <template data-snippet-js>
+          const lista = document.querySelector('sami-list-group');
+          const infinito = document.querySelector('sami-infinite-scroll');
+          let pagina = 1;
+          infinito.addEventListener('samiInfinite', async e => {
+            const productos = await fetch('/api/productos?pagina=' + ++pagina).then(r => r.json());
+            lista.items = [...lista.items, ...productos];
+            e.detail.complete();
+            if (productos.length === 0) infinito.disabled = true; // muestra end-text
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-list-group id="sami-gallery-x-inf-list" label="Productos"></sami-list-group>
+            <sami-infinite-scroll id="sami-gallery-x-inf" loading-text="Cargando más productos…" end-text="Ya viste todo el catálogo"></sami-infinite-scroll>
+          </script>
+          <script type="text/plain" data-language="js">
+            const lista = document.querySelector('sami-list-group');
+            const infinito = document.querySelector('sami-infinite-scroll');
+            let pagina = 1;
+            infinito.addEventListener('samiInfinite', async e => {
+              const productos = await fetch('/api/productos?pagina=' + ++pagina).then(r => r.json());
+              lista.items = [...lista.items, ...productos];
+              e.detail.complete();
+              if (productos.length === 0) infinito.disabled = true; // muestra end-text
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-install-icon">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-install-icon">Banner de instalación con el icono de la app</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>icon</code> pone el icono de tu app; <code>snooze-days</code> decide cuántos días no vuelve a salir tras cerrarlo. <code>preview</code> lo muestra aunque el navegador no ofrezca instalar.</p>
+        <sami-install-banner id="sami-gallery-x-install" position="inline" preview icon="img/sami-mark-192.png" heading="Norte Café Club" description="Tu suscripción y tus envíos, a un toque." snooze-days="30" storage-key="sami-demo-install-cafe"></sami-install-banner>
+        <p id="sami-gallery-x-install-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          const banner = document.querySelector('sami-install-banner');
+          banner.addEventListener('samiInstall', e => console.log(e.detail.outcome)); // 'accepted' | 'dismissed'
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-install-banner id="sami-gallery-x-install" position="inline" preview icon="img/sami-mark-192.png" heading="Norte Café Club" description="Tu suscripción y tus envíos, a un toque." snooze-days="30" storage-key="sami-demo-install-cafe"></sami-install-banner>
+          </script>
+          <script type="text/plain" data-language="js">
+            const banner = document.querySelector('sami-install-banner');
+            banner.addEventListener('samiInstall', e => console.log(e.detail.outcome)); // 'accepted' | 'dismissed'
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-loading-steps">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-loading-steps">Carga con pasos y cierre al terminar</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Sin <code>duration</code> no se cierra sola: cambia <code>message</code> en cada paso y llama a <code>dismiss()</code> al terminar.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-loading-open" variant="primary" icon="send" label="Enviar pedido"></sami-button>
+        </div>
+        <p id="sami-gallery-x-loading-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-loading id="sami-gallery-x-loading" message="Validando tu pedido…"></sami-loading>
+        <template data-snippet-js>
+          const carga = document.querySelector('sami-loading');
+          await carga.present();
+          carga.message = 'Procesando el pago…';
+          await pagar();
+          carga.message = 'Confirmando con la tienda…';
+          await confirmar();
+          await carga.dismiss();
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-loading-open" variant="primary" icon="send" label="Enviar pedido"></sami-button>
+            <sami-loading id="sami-gallery-x-loading" message="Validando tu pedido…"></sami-loading>
+          </script>
+          <script type="text/plain" data-language="js">
+            const carga = document.querySelector('sami-loading');
+            await carga.present();
+            carga.message = 'Procesando el pago…';
+            await pagar();
+            carga.message = 'Confirmando con la tienda…';
+            await confirmar();
+            await carga.dismiss();
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-navstack-settings">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-navstack-settings">Ajustes en varias pantallas</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Cada pantalla es un elemento con <code>data-screen</code>; <code>push(id)</code> entra y el «atrás» de <code>sami-toolbar</code> (o deslizar desde el borde) vuelve. <code>samiNavChange</code> avisa de cada cambio.</p>
+        <div class="sami-gallery-phone sami-gallery-phone--stack">
+          <sami-nav-stack id="sami-gallery-x-navstack">
+            <section data-screen="ajustes">
+              <sami-toolbar heading="Ajustes" heading-level="3"></sami-toolbar>
+              <sami-list-group id="sami-gallery-x-navstack-menu" mode="action" flush items='[{"id":"cuenta","label":"Cuenta","description":"Nombre, correo y contraseña","icon":"user"},{"id":"avisos","label":"Notificaciones","description":"Correo y push","icon":"bell"}]'></sami-list-group>
+        <template data-snippet-js>
+          const pila = document.querySelector('sami-nav-stack');
+          document.querySelector('#menu').addEventListener('samiSelect', e => pila.push(e.detail.id));
+          pila.addEventListener('samiNavChange', e => console.log(e.detail.stack)); // ['ajustes', 'cuenta']
+        </template>
+      </section>
+            <section data-screen="cuenta">
+              <sami-toolbar heading="Cuenta" heading-level="3" back></sami-toolbar>
+              <div class="sami-p-4">
+                <sami-text-field label="Nombre" value="Ana Torres"></sami-text-field>
+              </div>
+            </section>
+            <section data-screen="avisos">
+              <sami-toolbar heading="Notificaciones" heading-level="3" back></sami-toolbar>
+              <div class="sami-p-4 sami-gallery-stack">
+                <sami-switch label="Avisos por correo" checked></sami-switch>
+                <sami-switch label="Avisos push"></sami-switch>
+              </div>
+            </section>
+          </sami-nav-stack>
+        </div>
+        <p id="sami-gallery-x-navstack-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-nav-stack id="sami-gallery-x-navstack">
+              <section data-screen="ajustes">
+                <sami-toolbar heading="Ajustes" heading-level="3"></sami-toolbar>
+                <sami-list-group id="sami-gallery-x-navstack-menu" mode="action" flush items='[{"id":"cuenta","label":"Cuenta","description":"Nombre, correo y contraseña","icon":"user"},{"id":"avisos","label":"Notificaciones","description":"Correo y push","icon":"bell"}]'></sami-list-group>
+              </section>
+              <section data-screen="cuenta">
+                <sami-toolbar heading="Cuenta" heading-level="3" back></sami-toolbar>
+                <div class="sami-p-4">
+                  <sami-text-field label="Nombre" value="Ana Torres"></sami-text-field>
+                </div>
+              </section>
+              <section data-screen="avisos">
+                <sami-toolbar heading="Notificaciones" heading-level="3" back></sami-toolbar>
+                <sami-switch label="Avisos por correo" checked></sami-switch>
+                <sami-switch label="Avisos push"></sami-switch>
+              </section>
+            </sami-nav-stack>
+          </script>
+          <script type="text/plain" data-language="js">
+            const pila = document.querySelector('sami-nav-stack');
+            document.querySelector('#menu').addEventListener('samiSelect', e => pila.push(e.detail.id));
+            pila.addEventListener('samiNavChange', e => console.log(e.detail.stack)); // ['ajustes', 'cuenta']
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-offline-texts">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-offline-texts">Aviso sin conexión con textos propios</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>offline-text</code> y <code>online-text</code> cambian los mensajes; <code>online-duration</code>, cuánto se ve «conexión recuperada». <code>samiNetworkChange</code> avisa del cambio.</p>
+        <sami-switch id="sami-gallery-x-offline-sim" label="Simular que se cae la conexión"></sami-switch>
+        <sami-offline-banner id="sami-gallery-x-offline" class="sami-mt-3" position="inline" offline-text="Sin conexión: guardamos tus pedidos y los enviamos al volver." online-text="De nuevo en línea: enviando 2 pedidos pendientes." online-duration="5000"></sami-offline-banner>
+        <p id="sami-gallery-x-offline-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-offline-banner').addEventListener('samiNetworkChange', e => {
+            if (e.detail.online) enviarPendientes();
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-switch id="sami-gallery-x-offline-sim" label="Simular que se cae la conexión"></sami-switch>
+            <sami-offline-banner id="sami-gallery-x-offline" class="sami-mt-3" position="inline" offline-text="Sin conexión: guardamos tus pedidos y los enviamos al volver." online-text="De nuevo en línea: enviando 2 pedidos pendientes." online-duration="5000"></sami-offline-banner>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-offline-banner').addEventListener('samiNetworkChange', e => {
+              if (e.detail.online) enviarPendientes();
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-onb-images">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-onb-images">Bienvenida con ilustraciones</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Cada diapositiva puede llevar <code>image</code> en lugar de icono. <code>samiDone</code> dice si la persona la terminó o la saltó (<code>skipped</code>).</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-onb-open" icon="sparkles" label="Ver la bienvenida"></sami-button>
+        </div>
+        <p id="sami-gallery-x-onb-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-onboarding id="sami-gallery-x-onb" done-label="Empezar a viajar" slides='[{"title":"Descubre destinos","text":"Playas, montañas y ciudades con guías locales.","image":"img/viajes/playa.svg","alt":""},{"title":"Arma tu viaje día a día","text":"Guarda lugares y ordénalos en tu itinerario.","image":"img/viajes/montana.svg","alt":""},{"title":"Paga como prefieras","text":"Tarjeta, transferencia o en cuotas.","image":"img/viajes/ciudad.svg","alt":""}]'></sami-onboarding>
+        <template data-snippet-js>
+          const bienvenida = document.querySelector('sami-onboarding');
+          bienvenida.present();
+          bienvenida.addEventListener('samiDone', e => console.log(e.detail.skipped ? 'saltada' : 'completa'));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-onb-open" icon="sparkles" label="Ver la bienvenida"></sami-button>
+            <sami-onboarding id="sami-gallery-x-onb" done-label="Empezar a viajar" slides='[{"title":"Descubre destinos","text":"Playas, montañas y ciudades con guías locales.","image":"img/viajes/playa.svg","alt":""},{"title":"Arma tu viaje día a día","text":"Guarda lugares y ordénalos en tu itinerario.","image":"img/viajes/montana.svg","alt":""},{"title":"Paga como prefieras","text":"Tarjeta, transferencia o en cuotas.","image":"img/viajes/ciudad.svg","alt":""}]'></sami-onboarding>
+          </script>
+          <script type="text/plain" data-language="js">
+            const bienvenida = document.querySelector('sami-onboarding');
+            bienvenida.present();
+            bienvenida.addEventListener('samiDone', e => console.log(e.detail.skipped ? 'saltada' : 'completa'));
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-refresher-texts">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-refresher-texts">Tirar para actualizar, con textos propios</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>pull-text</code>, <code>release-text</code> y <code>refreshing-text</code> acompañan el gesto; <code>threshold</code> fija cuánto hay que tirar. En escritorio, prueba con el botón (<code>refresh()</code>).</p>
+        <div class="sami-gallery-row sami-mb-3">
+          <sami-button id="sami-gallery-x-refresher-btn" size="sm" icon="refresh" label="Actualizar"></sami-button>
+        </div>
+        <div class="sami-gallery-phone">
+          <sami-refresher id="sami-gallery-x-refresher" threshold="96" pull-text="Tira para ver mensajes nuevos" release-text="Suelta para actualizar" refreshing-text="Buscando mensajes…">
+            <sami-list-group id="sami-gallery-x-refresher-list" flush label="Mensajes" items='[{"id":"m1","label":"Norte Café","description":"Tu envío salió hoy"},{"id":"m2","label":"Norte Labs","description":"Factura F001-00004821 pagada"}]'></sami-list-group>
+          </sami-refresher>
+        </div>
+        <template data-snippet-js>
+          document.querySelector('sami-refresher').addEventListener('samiRefresh', async e => {
+            lista.items = await fetch('/api/mensajes').then(r => r.json());
+            e.detail.complete();
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-refresher-btn" size="sm" icon="refresh" label="Actualizar"></sami-button>
+            <sami-refresher id="sami-gallery-x-refresher" threshold="96" pull-text="Tira para ver mensajes nuevos" release-text="Suelta para actualizar" refreshing-text="Buscando mensajes…">
+              <sami-list-group id="sami-gallery-x-refresher-list" flush label="Mensajes" items='[{"id":"m1","label":"Norte Café","description":"Tu envío salió hoy"},{"id":"m2","label":"Norte Labs","description":"Factura F001-00004821 pagada"}]'></sami-list-group>
+            </sami-refresher>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-refresher').addEventListener('samiRefresh', async e => {
+              lista.items = await fetch('/api/mensajes').then(r => r.json());
+              e.detail.complete();
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-scanner-ean">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-scanner-ean">Lector de códigos de productos</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>formats</code> limita lo que busca (aquí, códigos de barras de productos) y <code>continuous</code> sigue leyendo para escanear varios seguidos. El campo manual sirve sin cámara.</p>
+        <sami-barcode-scanner id="sami-gallery-x-scanner" label="Lector del inventario" formats='["ean_13","ean_8","upc_a"]' continuous></sami-barcode-scanner>
+        <p id="sami-gallery-x-scanner-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-barcode-scanner').addEventListener('samiScan', e => {
+            // e.detail = { value: '7750000000017', format: 'ean_13', source: 'camera' }
+            agregarAlInventario(e.detail.value);
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-barcode-scanner id="sami-gallery-x-scanner" label="Lector del inventario" formats='["ean_13","ean_8","upc_a"]' continuous></sami-barcode-scanner>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-barcode-scanner').addEventListener('samiScan', e => {
+              // e.detail = { value: '7750000000017', format: 'ean_13', source: 'camera' }
+              agregarAlInventario(e.detail.value);
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-sheet-auto">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-sheet-auto">Hoja a la medida del contenido, con acciones</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>breakpoints="auto"</code> la ajusta a su contenido; el slot <code>footer</code> deja los botones fijos abajo.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-sheet-open" icon="truck" label="Elegir envío"></sami-button>
+        </div>
+        <p id="sami-gallery-x-sheet-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-sheet id="sami-gallery-x-sheet" heading="Tipo de envío" breakpoints="auto">
+          <sami-radio-group id="sami-gallery-x-sheet-radio" label="Envío" hide-label value="normal" options='[{"value":"normal","label":"Normal · 2 a 3 días","hint":"Gratis"},{"value":"express","label":"Express · mañana","hint":"S/ 12,00"},{"value":"tienda","label":"Recojo en tienda","hint":"Hoy desde las 16:00"}]'></sami-radio-group>
+          <div slot="footer" class="sami-d-flex sami-gap-2">
+            <sami-button id="sami-gallery-x-sheet-cancel" label="Cancelar"></sami-button>
+            <sami-button id="sami-gallery-x-sheet-ok" variant="primary" label="Confirmar"></sami-button>
+          </div>
+        </sami-sheet>
+        <template data-snippet-js>
+          const hoja = document.querySelector('sami-sheet');
+          document.querySelector('#elegir-envio').addEventListener('click', () => hoja.present());
+          document.querySelector('#confirmar').addEventListener('click', () => hoja.dismiss());
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-sheet-open" icon="truck" label="Elegir envío"></sami-button>
+            <sami-sheet id="sami-gallery-x-sheet" heading="Tipo de envío" breakpoints="auto">
+              <sami-radio-group id="sami-gallery-x-sheet-radio" label="Envío" hide-label value="normal" options='[{"value":"normal","label":"Normal · 2 a 3 días","hint":"Gratis"},{"value":"express","label":"Express · mañana","hint":"S/ 12,00"},{"value":"tienda","label":"Recojo en tienda","hint":"Hoy desde las 16:00"}]'></sami-radio-group>
+              <div slot="footer" class="sami-d-flex sami-gap-2">
+                <sami-button id="sami-gallery-x-sheet-cancel" label="Cancelar"></sami-button>
+                <sami-button id="sami-gallery-x-sheet-ok" variant="primary" label="Confirmar"></sami-button>
+              </div>
+            </sami-sheet>
+          </script>
+          <script type="text/plain" data-language="js">
+            const hoja = document.querySelector('sami-sheet');
+            document.querySelector('#elegir-envio').addEventListener('click', () => hoja.present());
+            document.querySelector('#confirmar').addEventListener('click', () => hoja.dismiss());
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-sheet-locked">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-sheet-locked">Hoja que exige una decisión</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>dismissible="false"</code> no se cierra con el fondo, Esc ni arrastrando; sin asa (<code>handle="false"</code>) ni botón cerrar (<code>close-button="false"</code>): solo con sus botones.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-sheet2-open" icon="file-text" label="Ver términos"></sami-button>
+        </div>
+        <sami-sheet id="sami-gallery-x-sheet2" heading="Términos del servicio" breakpoints="[0.6]" dismissible="false" handle="false" close-button="false">
+          <p>Para usar Norte Café Club debes aceptar los términos: envíos mensuales, pausa y cancelación sin costo, y cobro automático a tu tarjeta.</p>
+          <div slot="footer" class="sami-d-flex sami-gap-2">
+            <sami-button id="sami-gallery-x-sheet2-no" label="Rechazar"></sami-button>
+            <sami-button id="sami-gallery-x-sheet2-ok" variant="primary" label="Aceptar"></sami-button>
+          </div>
+        </sami-sheet>
+        <template data-snippet-js>
+          const terminos = document.querySelector('sami-sheet');
+          terminos.present();
+          document.querySelector('#aceptar').addEventListener('click', () => terminos.dismiss());
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-sheet2-open" icon="file-text" label="Ver términos"></sami-button>
+            <sami-sheet id="sami-gallery-x-sheet2" heading="Términos del servicio" breakpoints="[0.6]" dismissible="false" handle="false" close-button="false">
+              <p>Para usar Norte Café Club debes aceptar los términos: envíos mensuales, pausa y cancelación sin costo, y cobro automático a tu tarjeta.</p>
+              <div slot="footer" class="sami-d-flex sami-gap-2">
+                <sami-button id="sami-gallery-x-sheet2-no" label="Rechazar"></sami-button>
+                <sami-button id="sami-gallery-x-sheet2-ok" variant="primary" label="Aceptar"></sami-button>
+              </div>
+            </sami-sheet>
+          </script>
+          <script type="text/plain" data-language="js">
+            const terminos = document.querySelector('sami-sheet');
+            terminos.present();
+            document.querySelector('#aceptar').addEventListener('click', () => terminos.dismiss());
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-sign-form">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-sign-form">Firma obligatoria con deshacer y exportar</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>required</code> la exige en el formulario y <code>pen-width</code> engrosa el trazo. Trae sus propios botones; desde fuera, <code>undo()</code>, <code>clear()</code> y <code>toDataUrl()</code> (la imagen PNG para guardarla).</p>
+        <sami-signature-pad id="sami-gallery-x-sign" label="Firma de conformidad" required hint="Firma con el dedo o el ratón." height="150" pen-width="3"></sami-signature-pad>
+        <div class="sami-gallery-row sami-mt-3">
+          <sami-button id="sami-gallery-x-sign-png" size="sm" variant="primary" icon="download" label="Ver como imagen"></sami-button>
+        </div>
+        <img id="sami-gallery-x-sign-img" class="sami-mt-3" alt="Firma exportada" hidden />
+        <template data-snippet-js>
+          const firma = document.querySelector('sami-signature-pad');
+          if (!(await firma.isEmpty())) {
+            const png = await firma.toDataUrl(); // data:image/png;base64,…
+            const svg = await firma.toSvg();
+          }
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-signature-pad id="sami-gallery-x-sign" label="Firma de conformidad" required hint="Firma con el dedo o el ratón." height="150" pen-width="3"></sami-signature-pad>
+            <sami-button id="sami-gallery-x-sign-png" size="sm" variant="primary" icon="download" label="Ver como imagen"></sami-button>
+            <img id="sami-gallery-x-sign-img" class="sami-mt-3" alt="Firma exportada" hidden />
+          </script>
+          <script type="text/plain" data-language="js">
+            const firma = document.querySelector('sami-signature-pad');
+            if (!(await firma.isEmpty())) {
+              const png = await firma.toDataUrl(); // data:image/png;base64,…
+              const svg = await firma.toSvg();
+            }
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-sliding-both">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-sliding-both">Correo con acciones a los dos lados</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Desliza a la derecha para marcar como leído y a la izquierda para archivar o eliminar (<code>expandable</code>: deslizando del todo, se ejecuta). En escritorio, abre con los botones.</p>
+        <sami-item-sliding id="sami-gallery-x-sliding" start-actions='[{"label":"Leído","value":"read","icon":"check","tone":"success"}]' end-actions='[{"label":"Archivar","value":"archive","icon":"archive","tone":"accent"},{"label":"Eliminar","value":"delete","icon":"trash","tone":"danger","expandable":true}]'>
+          <div class="sami-p-3"><strong>Norte Labs</strong><br /><span class="sami-small sami-text-muted">Tu factura de diciembre está lista</span></div>
+        </sami-item-sliding>
+        <div class="sami-gallery-row sami-mt-3">
+          <sami-button id="sami-gallery-x-sliding-start" size="sm" label="Abrir a la izquierda"></sami-button>
+          <sami-button id="sami-gallery-x-sliding-end" size="sm" label="Abrir a la derecha"></sami-button>
+        </div>
+        <p id="sami-gallery-x-sliding-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-item-sliding').addEventListener('samiAction', e => {
+            // e.detail = { value: 'delete', side: 'end' }
+            if (e.detail.value === 'delete') eliminarCorreo();
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-item-sliding id="sami-gallery-x-sliding" start-actions='[{"label":"Leído","value":"read","icon":"check","tone":"success"}]' end-actions='[{"label":"Archivar","value":"archive","icon":"archive","tone":"accent"},{"label":"Eliminar","value":"delete","icon":"trash","tone":"danger","expandable":true}]'>
+              <div class="sami-p-3"><strong>Norte Labs</strong><br /><span class="sami-small sami-text-muted">Tu factura de diciembre está lista</span></div>
+            </sami-item-sliding>
+            <sami-button id="sami-gallery-x-sliding-start" size="sm" label="Abrir a la izquierda"></sami-button>
+            <sami-button id="sami-gallery-x-sliding-end" size="sm" label="Abrir a la derecha"></sami-button>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-item-sliding').addEventListener('samiAction', e => {
+              // e.detail = { value: 'delete', side: 'end' }
+              if (e.detail.value === 'delete') eliminarCorreo();
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-wheel-time">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-wheel-time">Ruedas para la hora</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Tres columnas (<code>columns</code>): hora, minutos y a. m./p. m.; <code>flex</code> y <code>align</code> ajustan su ancho y alineación. <code>samiChange</code> trae todos los valores.</p>
+        <sami-wheel-picker id="sami-gallery-x-wheel" label="Hora del recordatorio" columns='[{"name":"h","label":"Hora","options":["1","2","3","4","5","6","7","8","9","10","11","12"],"value":"8","align":"end"},{"name":"m","label":"Minutos","options":["00","15","30","45"],"value":"30"},{"name":"ampm","label":"Periodo","options":["a. m.","p. m."],"value":"a. m.","align":"start"}]'></sami-wheel-picker>
+        <p id="sami-gallery-x-wheel-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          const ruedas = document.querySelector('sami-wheel-picker');
+          ruedas.addEventListener('samiChange', e => console.log(e.detail.values)); // { h: '8', m: '30', ampm: 'a. m.' }
+          await ruedas.setValue('m', '45');
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-wheel-picker id="sami-gallery-x-wheel" label="Hora del recordatorio" columns='[{"name":"h","label":"Hora","options":["1","2","3","4","5","6","7","8","9","10","11","12"],"value":"8","align":"end"},{"name":"m","label":"Minutos","options":["00","15","30","45"],"value":"30"},{"name":"ampm","label":"Periodo","options":["a. m.","p. m."],"value":"a. m.","align":"start"}]'></sami-wheel-picker>
+          </script>
+          <script type="text/plain" data-language="js">
+            const ruedas = document.querySelector('sami-wheel-picker');
+            ruedas.addEventListener('samiChange', e => console.log(e.detail.values)); // { h: '8', m: '30', ampm: 'a. m.' }
+            await ruedas.setValue('m', '45');
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-wheel-compact">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-wheel-compact">Rueda compacta de tres filas</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>visible-rows="3"</code> ocupa menos alto (dentro de una hoja o una tarjeta). Una sola columna sirve como selector simple.</p>
+        <sami-wheel-picker label="Propina" visible-rows="3" columns='[{"name":"tip","label":"Propina","options":["Sin propina","5 %","10 %","15 %","20 %"],"value":"10 %"}]'></sami-wheel-picker>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-wheel-picker label="Propina" visible-rows="3" columns='[{"name":"tip","label":"Propina","options":["Sin propina","5 %","10 %","15 %","20 %"],"value":"10 %"}]'></sami-wheel-picker>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-asheet-danger">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-asheet-danger">Acciones con una destructiva</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>role: "destructive"</code> pinta la acción en rojo, <code>disabled</code> la deja visible pero inactiva y <code>role: "cancel"</code> en <code>buttons</code> pone tu propio «Cancelar» (separado al pie).</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-asheet2-open" icon="more-horizontal" label="Opciones del chat"></sami-button>
+        </div>
+        <p id="sami-gallery-x-asheet2-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-action-sheet id="sami-gallery-x-asheet2" heading="Chat con Luis Quispe" buttons='[{"label":"Silenciar 8 horas","value":"mute","icon":"volume-x"},{"label":"Exportar el chat","value":"export","icon":"download","disabled":true},{"label":"Eliminar el chat","value":"delete","icon":"trash","role":"destructive"},{"label":"Volver","role":"cancel"}]'></sami-action-sheet>
+        <template data-snippet-js>
+          const hoja = document.querySelector('sami-action-sheet');
+          document.querySelector('#opciones').addEventListener('click', () => hoja.present());
+          hoja.addEventListener('samiSelect', e => {
+            if (e.detail.value === 'delete') eliminarChat();
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-asheet2-open" icon="more-horizontal" label="Opciones del chat"></sami-button>
+            <sami-action-sheet id="sami-gallery-x-asheet2" heading="Chat con Luis Quispe" buttons='[{"label":"Silenciar 8 horas","value":"mute","icon":"volume-x"},{"label":"Exportar el chat","value":"export","icon":"download","disabled":true},{"label":"Eliminar el chat","value":"delete","icon":"trash","role":"destructive"},{"label":"Volver","role":"cancel"}]'></sami-action-sheet>
+          </script>
+          <script type="text/plain" data-language="js">
+            const hoja = document.querySelector('sami-action-sheet');
+            document.querySelector('#opciones').addEventListener('click', () => hoja.present());
+            hoja.addEventListener('samiSelect', e => {
+              if (e.detail.value === 'delete') eliminarChat();
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-sheet-footer">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-sheet-footer">Hoja con tres alturas y acciones al pie</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>breakpoints</code> define las paradas e <code>initial-breakpoint</code> la de apertura; el slot <code>footer</code> deja las acciones fijas. <code>setBreakpoint()</code> la cambia desde fuera y <code>samiBreakpoint</code> avisa.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-sheet3-open" icon="map-pin" label="Elegir tienda"></sami-button>
+        </div>
+        <p id="sami-gallery-x-sheet3-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-sheet id="sami-gallery-x-sheet3" heading="Tiendas cerca de ti" breakpoints="[0.3, 0.6, 0.95]" initial-breakpoint="0.6">
+          <sami-radio-group name="tienda" label="Tienda" value="miraflores" options='[{"value":"miraflores","label":"Norte Café Miraflores","description":"A 650 m · abierto hasta las 22:00"},{"value":"barranco","label":"Norte Café Barranco","description":"A 2,1 km · abierto hasta las 23:00"},{"value":"surco","label":"Norte Café Surco","description":"A 4,8 km · cierra a las 20:00"}]'></sami-radio-group>
+          <div slot="footer" class="sami-d-flex sami-gap-2">
+            <sami-button id="sami-gallery-x-sheet3-max" label="Ver más"></sami-button>
+            <sami-button id="sami-gallery-x-sheet3-ok" variant="primary" label="Elegir"></sami-button>
+          </div>
+        </sami-sheet>
+        <template data-snippet-js>
+          const hoja = document.querySelector('sami-sheet');
+          hoja.present();                       // abre en initial-breakpoint (0.6)
+          document.querySelector('#ver-mas').addEventListener('click', () => hoja.setBreakpoint(0.95));
+          hoja.addEventListener('samiBreakpoint', e => console.log(e.detail.value));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-sheet3-open" icon="map-pin" label="Elegir tienda"></sami-button>
+            <sami-sheet id="sami-gallery-x-sheet3" heading="Tiendas cerca de ti" breakpoints="[0.3, 0.6, 0.95]" initial-breakpoint="0.6">
+              <sami-radio-group name="tienda" label="Tienda" value="miraflores" options='[{"value":"miraflores","label":"Norte Café Miraflores","description":"A 650 m · abierto hasta las 22:00"},{"value":"barranco","label":"Norte Café Barranco","description":"A 2,1 km · abierto hasta las 23:00"},{"value":"surco","label":"Norte Café Surco","description":"A 4,8 km · cierra a las 20:00"}]'></sami-radio-group>
+              <div slot="footer" class="sami-d-flex sami-gap-2">
+                <sami-button id="sami-gallery-x-sheet3-max" label="Ver más"></sami-button>
+                <sami-button id="sami-gallery-x-sheet3-ok" variant="primary" label="Elegir"></sami-button>
+              </div>
+            </sami-sheet>
+          </script>
+          <script type="text/plain" data-language="js">
+            const hoja = document.querySelector('sami-sheet');
+            hoja.present();                       // abre en initial-breakpoint (0.6)
+            document.querySelector('#ver-mas').addEventListener('click', () => hoja.setBreakpoint(0.95));
+            hoja.addEventListener('samiBreakpoint', e => console.log(e.detail.value));
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-loading-timeout">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-loading-timeout">Carga con tiempo máximo</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>duration</code> la cierra sola pasado ese tiempo (por si la respuesta no llega) y <code>samiClose</code> avisa para mostrar qué pasó.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-loading2-open" icon="credit-card" label="Pagar con tarjeta"></sami-button>
+        </div>
+        <p id="sami-gallery-x-loading2-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-loading id="sami-gallery-x-loading2" duration="2500" message="Conectando con el banco…"></sami-loading>
+        <template data-snippet-js>
+          const carga = document.querySelector('sami-loading');
+          carga.present();
+          const respuesta = await pagar();      // si llega antes, ciérrala tú:
+          carga.dismiss();
+          carga.addEventListener('samiClose', () => console.log('cerrada (o pasó duration)'));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-loading2-open" icon="credit-card" label="Pagar con tarjeta"></sami-button>
+            <sami-loading id="sami-gallery-x-loading2" duration="2500" message="Conectando con el banco…"></sami-loading>
+          </script>
+          <script type="text/plain" data-language="js">
+            const carga = document.querySelector('sami-loading');
+            carga.present();
+            const respuesta = await pagar();      // si llega antes, ciérrala tú:
+            carga.dismiss();
+            carga.addEventListener('samiClose', () => console.log('cerrada (o pasó duration)'));
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-onb-icons">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-onb-icons">Bienvenida con iconos</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Sin ilustraciones: cada pantalla con <code>icon</code>. <code>samiSlide</code> avisa de cada paso y <code>samiDone</code> trae <code>skipped</code> (si la saltó).</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-onb2-open" icon="sparkles" label="Ver la bienvenida"></sami-button>
+        </div>
+        <p id="sami-gallery-x-onb2-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-onboarding id="sami-gallery-x-onb2" done-label="Crear mi primera factura" slides='[{"title":"Factura en segundos","text":"Elige el cliente, añade productos y envía.","icon":"file-text"},{"title":"Cobra por enlace","text":"Tus clientes pagan con tarjeta o transferencia.","icon":"credit-card"},{"title":"Todo al día","text":"Tus ventas e impuestos del mes en un solo panel.","icon":"bar-chart"}]'></sami-onboarding>
+        <template data-snippet-js>
+          const bienvenida = document.querySelector('sami-onboarding');
+          bienvenida.present();
+          bienvenida.addEventListener('samiDone', e => (e.detail.skipped ? medir('saltada') : medir('completa')));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-onb2-open" icon="sparkles" label="Ver la bienvenida"></sami-button>
+            <sami-onboarding id="sami-gallery-x-onb2" done-label="Crear mi primera factura" slides='[{"title":"Factura en segundos","text":"Elige el cliente, añade productos y envía.","icon":"file-text"},{"title":"Cobra por enlace","text":"Tus clientes pagan con tarjeta o transferencia.","icon":"credit-card"},{"title":"Todo al día","text":"Tus ventas e impuestos del mes en un solo panel.","icon":"bar-chart"}]'></sami-onboarding>
+          </script>
+          <script type="text/plain" data-language="js">
+            const bienvenida = document.querySelector('sami-onboarding');
+            bienvenida.present();
+            bienvenida.addEventListener('samiDone', e => (e.detail.skipped ? medir('saltada') : medir('completa')));
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-scanner-front">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-scanner-front">Control de entradas con QR</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Solo QR (<code>formats</code>), con la cámara frontal (<code>facing="user"</code>) para un quiosco o tableta fija, y sin campo manual (<code>manual="false"</code>).</p>
+        <sami-barcode-scanner id="sami-gallery-x-scanner2" label="Lector de entradas" formats='["qr_code"]' facing="user" manual="false"></sami-barcode-scanner>
+        <p id="sami-gallery-x-scanner2-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-barcode-scanner').addEventListener('samiScan', async e => {
+            const entrada = await api.validarEntrada(e.detail.value);
+            samiToast(entrada.ok ? 'Entrada válida' : 'Entrada ya usada', { tone: entrada.ok ? 'success' : 'danger' });
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-barcode-scanner id="sami-gallery-x-scanner2" label="Lector de entradas" formats='["qr_code"]' facing="user" manual="false"></sami-barcode-scanner>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-barcode-scanner').addEventListener('samiScan', async e => {
+              const entrada = await api.validarEntrada(e.detail.value);
+              samiToast(entrada.ok ? 'Entrada válida' : 'Entrada ya usada', { tone: entrada.ok ? 'success' : 'danger' });
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-install-snooze">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-install-snooze">Aviso de instalación que no insiste</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Al cerrarlo no vuelve hasta pasados <code>snooze-days</code> días; <code>storage-key</code> separa el recuerdo de cada app. Aquí, <code>preview</code> lo muestra siempre.</p>
+        <sami-install-banner position="inline" preview snooze-days="30" storage-key="norte-viajes-instalar" icon="img/sami-mark-192.png" heading="Norte Viajes" description="Tus reservas, también sin conexión."></sami-install-banner>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-install-banner position="inline" preview snooze-days="30" storage-key="norte-viajes-instalar" icon="img/sami-mark-192.png" heading="Norte Viajes" description="Tus reservas, también sin conexión."></sami-install-banner>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-offline-quiet">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-offline-quiet">Aviso de conexión discreto</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>online-duration="0"</code> no muestra «Conexión recuperada» al volver; solo avisa mientras no hay red. Usa el interruptor de la tarjeta «Sin conexión» de arriba para probarlo, o <code>isOnline()</code>.</p>
+        <sami-offline-banner id="sami-gallery-x-offline2" position="inline" online-duration="0" offline-text="Estás sin conexión. Puedes seguir leyendo."></sami-offline-banner>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-offline2-check" size="sm" icon="wifi" label="¿Hay conexión?"></sami-button>
+        </div>
+        <p id="sami-gallery-x-offline2-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          const ok = await document.querySelector('sami-offline-banner').isOnline();
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-offline-banner id="sami-gallery-x-offline2" position="inline" online-duration="0" offline-text="Estás sin conexión. Puedes seguir leyendo."></sami-offline-banner>
+            <sami-button id="sami-gallery-x-offline2-check" size="sm" icon="wifi" label="¿Hay conexión?"></sami-button>
+          </script>
+          <script type="text/plain" data-language="js">
+            const ok = await document.querySelector('sami-offline-banner').isOnline();
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-inf-threshold">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-inf-threshold">Avisos que se cargan antes de llegar al final</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>threshold="60%"</code> pide la siguiente página con más margen (listas rápidas de recorrer). Cuando no hay más, <code>disabled</code> muestra <code>end-text</code>.</p>
+        <div class="sami-gallery-phone">
+          <sami-list-group id="sami-gallery-x-inf2-list" label="Avisos"></sami-list-group>
+          <sami-infinite-scroll id="sami-gallery-x-inf2" threshold="60%" loading-text="Cargando avisos…" end-text="No hay avisos anteriores"></sami-infinite-scroll>
+        </div>
+        <template data-snippet-js>
+          const lista = document.querySelector('sami-list-group');
+          const infinito = document.querySelector('sami-infinite-scroll');
+          infinito.addEventListener('samiInfinite', async e => {
+            const { items, hayMas } = await api.avisos(pagina++);
+            lista.items = [...lista.items, ...items];
+            e.detail.complete();
+            if (!hayMas) infinito.disabled = true; // muestra end-text
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-list-group id="sami-gallery-x-inf2-list" label="Avisos"></sami-list-group>
+            <sami-infinite-scroll id="sami-gallery-x-inf2" threshold="60%" loading-text="Cargando avisos…" end-text="No hay avisos anteriores"></sami-infinite-scroll>
+          </script>
+          <script type="text/plain" data-language="js">
+            const lista = document.querySelector('sami-list-group');
+            const infinito = document.querySelector('sami-infinite-scroll');
+            infinito.addEventListener('samiInfinite', async e => {
+              const { items, hayMas } = await api.avisos(pagina++);
+              lista.items = [...lista.items, ...items];
+              e.detail.complete();
+              if (!hayMas) infinito.disabled = true; // muestra end-text
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-sign-name">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-sign-name">Firma dentro de un formulario</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Con <code>name</code>, la firma viaja con el formulario (PNG en data URL). <code>disabled</code> la bloquea, por ejemplo después de enviarla.</p>
+        <sami-form id="sami-gallery-x-signform" validation="reactive">
+          <div class="sami-gallery-stack">
+            <sami-signature-pad id="sami-gallery-x-sign2" name="firma" label="Firma del repartidor" required height="130"></sami-signature-pad>
+            <sami-button type="submit" variant="primary" icon="check" label="Confirmar entrega"></sami-button>
+          </div>
+        </sami-form>
+        <p id="sami-gallery-x-signform-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-form').addEventListener('samiSubmit', e => {
+            if (e.detail.valid) api.confirmarEntrega({ firma: e.detail.values.firma }); // data:image/png;base64,…
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-form id="sami-gallery-x-signform" validation="reactive">
+              <sami-signature-pad id="sami-gallery-x-sign2" name="firma" label="Firma del repartidor" required height="130"></sami-signature-pad>
+              <sami-button type="submit" variant="primary" icon="check" label="Confirmar entrega"></sami-button>
+            </sami-form>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-form').addEventListener('samiSubmit', e => {
+              if (e.detail.valid) api.confirmarEntrega({ firma: e.detail.values.firma }); // data:image/png;base64,…
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-navstack-root">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-navstack-root">Empezar en otra pantalla, sin gesto</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>root</code> elige la pantalla inicial (aquí, el detalle de un pedido abierto desde un aviso) y <code>swipe-back="false"</code> quita el gesto de volver deslizando. <code>setRoot()</code> cambia la raíz.</p>
+        <div class="sami-gallery-phone sami-gallery-phone--stack">
+          <sami-nav-stack id="sami-gallery-x-navstack2" root="pedido" swipe-back="false">
+            <div data-screen="pedidos">
+              <sami-toolbar heading="Pedidos" heading-level="3"></sami-toolbar>
+              <sami-list-group id="sami-gallery-x-navstack2-list" mode="action" flush items='[{"id":"pedido","label":"Pedido 0042","description":"En camino","icon":"truck"},{"id":"pedido","label":"Pedido 0041","description":"Entregado","icon":"check"}]'></sami-list-group>
+            </div>
+            <div data-screen="pedido">
+              <sami-toolbar heading="Pedido 0042" heading-level="3" back></sami-toolbar>
+              <div class="sami-p-4 sami-gallery-stack">
+                <sami-button id="sami-gallery-x-navstack2-all" size="sm" variant="ghost" icon="list" label="Ver todos los pedidos"></sami-button>
+                <sami-order-tracker current="camino" steps='[{"key":"recibido","label":"Recibido","time":"10:12"},{"key":"preparando","label":"Preparando","time":"10:20"},{"key":"camino","label":"En camino","time":"10:40"},{"key":"entregado","label":"Entregado"}]'></sami-order-tracker>
+              </div>
+            </div>
+          </sami-nav-stack>
+        </div>
+        <template data-snippet-js>
+          const pila = document.querySelector('sami-nav-stack');
+          await pila.setRoot('pedidos'); // la lista pasa a ser la raíz
+          await pila.push('pedido');
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-nav-stack id="sami-gallery-x-navstack2" root="pedido" swipe-back="false">
+              <div data-screen="pedidos">
+                <sami-toolbar heading="Pedidos" heading-level="3"></sami-toolbar>
+                <sami-list-group id="sami-gallery-x-navstack2-list" mode="action" flush items='[{"id":"pedido","label":"Pedido 0042","description":"En camino","icon":"truck"},{"id":"pedido","label":"Pedido 0041","description":"Entregado","icon":"check"}]'></sami-list-group>
+              </div>
+              <div data-screen="pedido">
+                <sami-toolbar heading="Pedido 0042" heading-level="3" back></sami-toolbar>
+                <sami-button id="sami-gallery-x-navstack2-all" size="sm" variant="ghost" icon="list" label="Ver todos los pedidos"></sami-button>
+                <sami-order-tracker current="camino" steps='[{"key":"recibido","label":"Recibido","time":"10:12"},{"key":"preparando","label":"Preparando","time":"10:20"},{"key":"camino","label":"En camino","time":"10:40"},{"key":"entregado","label":"Entregado"}]'></sami-order-tracker>
+              </div>
+            </sami-nav-stack>
+          </script>
+          <script type="text/plain" data-language="js">
+            const pila = document.querySelector('sami-nav-stack');
+            await pila.setRoot('pedidos'); // la lista pasa a ser la raíz
+            await pila.push('pedido');
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-sliding-off">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-sliding-off">Gesto desactivado y acción que se expande</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>disabled</code> quita el gesto: la segunda factura ya está emitida y no se puede eliminar. La primera sí (desliza o usa <code>open()</code>).</p>
+        <div class="sami-gallery-phone">
+          <sami-item-sliding id="sami-gallery-x-sliding2" end-actions='[{"label":"Eliminar","value":"delete","icon":"trash","tone":"danger","expandable":true}]'>
+            <div class="sami-p-3"><strong>Borrador de factura</strong><br /><span class="sami-small sami-text-muted">Creado hoy, 10:12 · desliza a la izquierda</span></div>
+          </sami-item-sliding>
+          <sami-item-sliding disabled end-actions='[{"label":"Eliminar","value":"delete","icon":"trash","tone":"danger"}]'>
+            <div class="sami-p-3"><strong>F001-00004821</strong><br /><span class="sami-small sami-text-muted">Emitida · no se puede eliminar</span></div>
+          </sami-item-sliding>
+        </div>
+        <p id="sami-gallery-x-sliding2-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-item-sliding').addEventListener('samiAction', e => {
+            if (e.detail.value === 'delete') eliminarBorrador();
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-item-sliding id="sami-gallery-x-sliding2" end-actions='[{"label":"Eliminar","value":"delete","icon":"trash","tone":"danger","expandable":true}]'>
+              <div class="sami-p-3"><strong>Borrador de factura</strong><br /><span class="sami-small sami-text-muted">Creado hoy, 10:12 · desliza a la izquierda</span></div>
+            </sami-item-sliding>
+            <sami-item-sliding disabled end-actions='[{"label":"Eliminar","value":"delete","icon":"trash","tone":"danger"}]'>
+              <div class="sami-p-3"><strong>F001-00004821</strong><br /><span class="sami-small sami-text-muted">Emitida · no se puede eliminar</span></div>
+            </sami-item-sliding>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-item-sliding').addEventListener('samiAction', e => {
+              if (e.detail.value === 'delete') eliminarBorrador();
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-refresher-edit">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-refresher-edit">Sin gesto mientras editas</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>disabled</code> quita el gesto de tirar para actualizar, por ejemplo mientras editas la lista (para no recargarla a mitad de un cambio). Pulsa «Terminar de editar» y vuelve a funcionar.</p>
+        <div class="sami-gallery-row sami-mb-3">
+          <sami-toggle-button id="sami-gallery-x-refresher2-edit" size="sm" pressed icon="pencil" label="Editar lista" label-pressed="Terminar de editar"></sami-toggle-button>
+        </div>
+        <div class="sami-gallery-phone">
+          <sami-refresher id="sami-gallery-x-refresher2" disabled pull-text="Tira para actualizar las tareas">
+            <sami-list-group id="sami-gallery-x-refresher2-list" flush label="Tareas" items='[{"id":"t1","label":"Emitir factura a Norte Fit","description":"Hoy"},{"id":"t2","label":"Llamar a Norte Viajes","description":"Mañana"},{"id":"t3","label":"Revisar inventario","description":"Viernes"}]'></sami-list-group>
+          </sami-refresher>
+        </div>
+        <p id="sami-gallery-x-refresher2-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          const refresco = document.querySelector('sami-refresher');
+          document.querySelector('#editar').addEventListener('samiChange', e => {
+            refresco.disabled = e.detail; // editando: sin gesto
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-toggle-button id="sami-gallery-x-refresher2-edit" size="sm" pressed icon="pencil" label="Editar lista" label-pressed="Terminar de editar"></sami-toggle-button>
+            <sami-refresher id="sami-gallery-x-refresher2" disabled pull-text="Tira para actualizar las tareas">
+              <sami-list-group id="sami-gallery-x-refresher2-list" flush label="Tareas" items='[{"id":"t1","label":"Emitir factura a Norte Fit","description":"Hoy"},{"id":"t2","label":"Llamar a Norte Viajes","description":"Mañana"},{"id":"t3","label":"Revisar inventario","description":"Viernes"}]'></sami-list-group>
+            </sami-refresher>
+          </script>
+          <script type="text/plain" data-language="js">
+            const refresco = document.querySelector('sami-refresher');
+            document.querySelector('#editar').addEventListener('samiChange', e => {
+              refresco.disabled = e.detail; // editando: sin gesto
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-navstack-history">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-navstack-history">Con el «Atrás» del navegador</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>history</code> enlaza la pila con el historial: el «Atrás» del navegador (o del teléfono) vuelve de pantalla en lugar de salir de la página. Entra en «Cuenta» y prueba el atrás del navegador.</p>
+        <div class="sami-gallery-phone sami-gallery-phone--stack">
+          <sami-nav-stack id="sami-gallery-x-navstack3" history>
+            <div data-screen="ajustes">
+              <sami-toolbar heading="Ajustes" heading-level="3"></sami-toolbar>
+              <sami-list-group id="sami-gallery-x-navstack3-list" mode="action" flush items='[{"id":"cuenta","label":"Cuenta","description":"Nombre, correo y contraseña","icon":"user"},{"id":"avisos","label":"Notificaciones","description":"Pedidos y promociones","icon":"bell"}]'></sami-list-group>
+            </div>
+            <div data-screen="cuenta">
+              <sami-toolbar heading="Cuenta" heading-level="3" back></sami-toolbar>
+              <p class="sami-p-4 sami-m-0">Ana Torres · ana.torres@norte.example</p>
+            </div>
+            <div data-screen="avisos">
+              <sami-toolbar heading="Notificaciones" heading-level="3" back></sami-toolbar>
+              <p class="sami-p-4 sami-m-0">Te avisamos de tus pedidos; las promociones están apagadas.</p>
+            </div>
+          </sami-nav-stack>
+        </div>
+        <p id="sami-gallery-x-navstack3-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          const pila = document.querySelector('sami-nav-stack');
+          document.querySelector('sami-list-group').addEventListener('samiSelect', e => pila.push(e.detail.id));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-nav-stack id="sami-gallery-x-navstack3" history>
+              <div data-screen="ajustes">
+                <sami-toolbar heading="Ajustes" heading-level="3"></sami-toolbar>
+                <sami-list-group id="sami-gallery-x-navstack3-list" mode="action" flush items='[{"id":"cuenta","label":"Cuenta","description":"Nombre, correo y contraseña","icon":"user"},{"id":"avisos","label":"Notificaciones","description":"Pedidos y promociones","icon":"bell"}]'></sami-list-group>
+              </div>
+              <div data-screen="cuenta">
+                <sami-toolbar heading="Cuenta" heading-level="3" back></sami-toolbar>
+                <p class="sami-p-4 sami-m-0">Ana Torres · ana.torres@norte.example</p>
+              </div>
+              <div data-screen="avisos">
+                <sami-toolbar heading="Notificaciones" heading-level="3" back></sami-toolbar>
+                <p class="sami-p-4 sami-m-0">Te avisamos de tus pedidos; las promociones están apagadas.</p>
+              </div>
+            </sami-nav-stack>
+          </script>
+          <script type="text/plain" data-language="js">
+            const pila = document.querySelector('sami-nav-stack');
+            document.querySelector('sami-list-group').addEventListener('samiSelect', e => pila.push(e.detail.id));
+          </script>
+        </sami-code-snippet>
+      </section>
         </div>
         <!-- mobile-support:start -->
         <section class="sami-gallery-support" id="sami-gallery-support" aria-labelledby="sami-gallery-support-h">
@@ -571,7 +1473,7 @@
               <li><code>sami-whiteboard</code>: <span>Es una herramienta de diagramado con lienzo grande y muchas herramientas: en el teléfono funciona, pero es incómoda.</span> <strong>Alternativa:</strong> <span>En el teléfono muestra el resultado como imagen o, para firmar o dibujar algo corto, usa sami-signature-pad.</span></li>
             </ul>
           </sami-alert>
-          <p class="sami-small sami-text-muted"><strong>208</strong> <span>componentes</span> · <strong>28</strong> <span>con ejemplo en teléfono</span></p>
+          <p class="sami-small sami-text-muted"><strong>208</strong> <span>componentes</span> · <strong>33</strong> <span>con ejemplo en teléfono</span></p>
           <div class="sami-tbl-wrap">
             <table class="sami-tbl sami-tbl--striped">
               <caption class="sami-visually-hidden">Componentes de SAMI en el teléfono y en apps híbridas</caption>
@@ -585,12 +1487,12 @@
                 <tr><th scope="row"><code>sami-alert-dialog</code></th><td><a href="components-alertas.html">Avisos y estados</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-amenities</code></th><td><a href="components-listas.html">Listas y árboles</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-anatomy</code></th><td><a href="components-referencia.html">Sitios de referencia</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
-                <tr><th scope="row"><code>sami-app-shell</code></th><td><a href="components.html">Documentación y componentes</a></td><td>No</td><td>Sí</td><td><sami-badge tone="info">Cambia de forma en el teléfono</sami-badge></td><td><span>Por debajo de breakpoint (1024 px) el rail lateral pasa a un panel que se abre con el botón de menú de sami-topbar.</span></td></tr>
+                <tr><th scope="row"><code>sami-app-shell</code></th><td><a href="components-navegacion.html">Navegación</a></td><td>No</td><td>Sí</td><td><sami-badge tone="info">Cambia de forma en el teléfono</sami-badge></td><td><span>Por debajo de breakpoint (1024 px) el rail lateral pasa a un panel que se abre con el botón de menú de sami-topbar.</span></td></tr>
                 <tr><th scope="row"><code>sami-app-sidebar</code></th><td><a href="components-navegacion.html">Navegación</a></td><td>No</td><td>Sí</td><td><sami-badge tone="info">Cambia de forma en el teléfono</sami-badge></td><td><span>Dentro de sami-app-shell, en el teléfono se abre como panel deslizante y siempre expandida.</span></td></tr>
                 <tr><th scope="row"><code>sami-architecture</code></th><td><a href="components-referencia.html">Sitios de referencia</a></td><td>No</td><td>Sí</td><td><sami-badge tone="info">Cambia de forma en el teléfono</sami-badge></td><td><span>Con poco ancho los carriles se apilan de arriba abajo.</span></td></tr>
                 <tr><th scope="row"><code>sami-arrange</code></th><td><a href="components-diseno.html">Diseño y rejilla</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-auth-layout</code></th><td><a href="components-diseno.html">Diseño y rejilla</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
-                <tr><th scope="row"><code>sami-avatar</code></th><td><a href="components-identidad.html">Avatares, insignias y marca</a></td><td><a href="#sami-gallery-cat-movil">Esta página</a> · <a href="movil.html">App de ejemplo</a></td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
+                <tr><th scope="row"><code>sami-avatar</code></th><td><a href="components-navegacion.html">Navegación</a></td><td><a href="#sami-gallery-cat-movil">Esta página</a> · <a href="movil.html">App de ejemplo</a></td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-avatar-group</code></th><td><a href="components-identidad.html">Avatares, insignias y marca</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-badge</code></th><td><a href="components-turismo.html">Viajes y turismo</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-banner</code></th><td><a href="components-alertas.html">Avisos y estados</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
@@ -598,7 +1500,7 @@
                 <tr><th scope="row"><code>sami-blueprint</code></th><td><a href="components-referencia.html">Sitios de referencia</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><strong><code>sami-bottom-nav</code></strong></th><td><a href="components-navegacion.html">Navegación</a></td><td><a href="movil.html">App de ejemplo</a></td><td>Sí</td><td><sami-badge tone="success">Hecho para el teléfono</sami-badge></td><td><span>Barra inferior pensada para el teléfono; respeta la barra de gestos.</span></td></tr>
                 <tr><th scope="row"><code>sami-brand</code></th><td><a href="components-identidad.html">Avatares, insignias y marca</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
-                <tr><th scope="row"><code>sami-breadcrumbs</code></th><td><a href="components-diseno.html">Diseño y rejilla</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td><span>Área táctil ampliada en pantallas táctiles.</span></td></tr>
+                <tr><th scope="row"><code>sami-breadcrumbs</code></th><td><a href="components-navegacion.html">Navegación</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td><span>Área táctil ampliada en pantallas táctiles.</span></td></tr>
                 <tr><th scope="row"><code>sami-button</code></th><td><a href="components-botones.html">Botones</a></td><td><a href="#sami-gallery-cat-movil">Esta página</a> · <a href="movil.html">App de ejemplo</a></td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-button-group</code></th><td><a href="components-botones.html">Botones</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-calculator</code></th><td><a href="components-herramientas.html">Herramientas</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td><span>Toques rápidos, sin zoom por doble toque.</span></td></tr>
@@ -625,7 +1527,7 @@
                 <tr><th scope="row"><code>sami-comments</code></th><td><a href="components-colaboracion.html">Colaboración</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-compare-slider</code></th><td><a href="components-medios.html">Medios e imágenes</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-contact-card</code></th><td><a href="components-tarjetas.html">Tarjetas</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
-                <tr><th scope="row"><code>sami-cookie-consent</code></th><td><a href="components-botones.html">Botones</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
+                <tr><th scope="row"><code>sami-cookie-consent</code></th><td><a href="components-alertas.html">Avisos y estados</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-copy-button</code></th><td><a href="components-formularios.html">Formularios y campos</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-countdown</code></th><td><a href="components-widgets.html">Widgets</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-coupon</code></th><td><a href="components-formularios.html">Formularios y campos</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
@@ -639,7 +1541,7 @@
                 <tr><th scope="row"><code>sami-divider</code></th><td><a href="components-diseno.html">Diseño y rejilla</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-drawer</code></th><td><a href="components-capas.html">Modales y capas</a></td><td>No</td><td>Sí</td><td><sami-badge tone="info">Cambia de forma en el teléfono</sami-badge></td><td><span>Con side=&quot;bottom&quot; sube desde abajo, como una hoja.</span></td></tr>
                 <tr><th scope="row"><code>sami-dropdown</code></th><td>Sin demo: ver su readme</td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
-                <tr><th scope="row"><code>sami-empty-state</code></th><td><a href="components-alertas.html">Avisos y estados</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
+                <tr><th scope="row"><code>sami-empty-state</code></th><td><a href="components-diseno.html">Diseño y rejilla</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-event-card</code></th><td><a href="components-tarjetas.html">Tarjetas</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-event-form</code></th><td><a href="components-fechas.html">Fechas y horas</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-export-button</code></th><td><a href="components-documentos.html">Documentos y exportación</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
@@ -653,14 +1555,14 @@
                 <tr><th scope="row"><code>sami-file-upload</code></th><td><a href="components-formularios.html">Formularios y campos</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-filter-pill</code></th><td><a href="components-busqueda.html">Búsqueda y filtros</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-footer</code></th><td>Sin demo: ver su readme</td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
-                <tr><th scope="row"><code>sami-form</code></th><td><a href="components-formularios.html">Formularios y campos</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
+                <tr><th scope="row"><code>sami-form</code></th><td><a href="components-formularios.html">Formularios y campos</a></td><td><a href="#sami-gallery-cat-movil">Esta página</a></td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-grid</code></th><td>Sin demo: ver su readme</td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
-                <tr><th scope="row"><code>sami-guest-picker</code></th><td><a href="components-busqueda.html">Búsqueda y filtros</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
+                <tr><th scope="row"><code>sami-guest-picker</code></th><td><a href="components-comercio.html">Carrito, precios y pagos</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-header</code></th><td>Sin demo: ver su readme</td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-header-mobile</code></th><td>Sin demo: ver su readme</td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-hero</code></th><td><a href="components-sitios.html">Secciones de sitio web</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-hyperlink</code></th><td>Sin demo: ver su readme</td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
-                <tr><th scope="row"><code>sami-icon</code></th><td><a href="components-turismo.html">Viajes y turismo</a></td><td><a href="movil.html">App de ejemplo</a></td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
+                <tr><th scope="row"><code>sami-icon</code></th><td><a href="components-identidad.html">Avatares, insignias y marca</a></td><td><a href="movil.html">App de ejemplo</a></td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-image-cropper</code></th><td><a href="components-medios.html">Medios e imágenes</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td><span>Se arrastra con el dedo dentro de su área.</span></td></tr>
                 <tr><th scope="row"><code>sami-image-zoom</code></th><td><a href="components-medios.html">Medios e imágenes</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td><span>Se arrastra con el dedo dentro de su área.</span></td></tr>
                 <tr><th scope="row"><code>sami-img</code></th><td>Sin demo: ver su readme</td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
@@ -672,10 +1574,10 @@
                 <tr><th scope="row"><code>sami-itinerary</code></th><td><a href="components-turismo.html">Viajes y turismo</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-kanban</code></th><td><a href="components-colaboracion.html">Colaboración</a></td><td>No</td><td>Sí</td><td><sami-badge tone="warning">Se desplaza en horizontal</sami-badge></td><td><span>Las columnas se desplazan en horizontal y se ajustan una a una. Mantén pulsado (press-delay, 300 ms) para mover tarjetas.</span></td></tr>
                 <tr><th scope="row"><code>sami-kbd</code></th><td><a href="components-busqueda.html">Búsqueda y filtros</a></td><td>No</td><td>Sí</td><td><sami-badge tone="danger">Solo escritorio o tableta</sami-badge></td><td><span>Muestra atajos de teclado y en el teléfono no hay teclado físico.</span> <strong>Alternativa:</strong> <span>Ocúltalo en pantallas táctiles, por ejemplo con @media (hover: none).</span></td></tr>
-                <tr><th scope="row"><code>sami-language-switcher</code></th><td><a href="components.html">Documentación y componentes</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
+                <tr><th scope="row"><code>sami-language-switcher</code></th><td><a href="components-navegacion.html">Navegación</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-lightbox</code></th><td><a href="components-medios.html">Medios e imágenes</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-list</code></th><td>Sin demo: ver su readme</td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
-                <tr><th scope="row"><code>sami-list-group</code></th><td><a href="components-turismo.html">Viajes y turismo</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
+                <tr><th scope="row"><code>sami-list-group</code></th><td><a href="components-turismo.html">Viajes y turismo</a></td><td><a href="#sami-gallery-cat-movil">Esta página</a></td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-list-item</code></th><td>Sin demo: ver su readme</td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-listing-card</code></th><td><a href="components-turismo.html">Viajes y turismo</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-loader</code></th><td>Sin demo: ver su readme</td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
@@ -694,12 +1596,12 @@
                 <tr><th scope="row"><code>sami-number-field</code></th><td><a href="components-fechas.html">Fechas y horas</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td><span>Toques rápidos, sin zoom por doble toque.</span></td></tr>
                 <tr><th scope="row"><strong><code>sami-offline-banner</code></strong></th><td><a href="components-movil.html">Móvil e híbridas</a></td><td><a href="#sami-gallery-cat-movil">Esta página</a> · <a href="movil.html">App de ejemplo</a></td><td>Sí</td><td><sami-badge tone="success">Hecho para el teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><strong><code>sami-onboarding</code></strong></th><td><a href="components-movil.html">Móvil e híbridas</a></td><td><a href="#sami-gallery-cat-movil">Esta página</a> · <a href="movil.html">App de ejemplo</a></td><td>Sí</td><td><sami-badge tone="success">Hecho para el teléfono</sami-badge></td><td>—</td></tr>
-                <tr><th scope="row"><code>sami-order-tracker</code></th><td><a href="components-comercio.html">Carrito, precios y pagos</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
+                <tr><th scope="row"><code>sami-order-tracker</code></th><td><a href="components-comercio.html">Carrito, precios y pagos</a></td><td><a href="#sami-gallery-cat-movil">Esta página</a></td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-otp-input</code></th><td><a href="components-formularios.html">Formularios y campos</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-page-header</code></th><td><a href="components-diseno.html">Diseño y rejilla</a></td><td><a href="#sami-gallery-cat-movil">Esta página</a></td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-page-loader</code></th><td><a href="components-alertas.html">Avisos y estados</a></td><td><a href="movil.html">App de ejemplo</a></td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-pager</code></th><td><a href="components-navegacion.html">Navegación</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
-                <tr><th scope="row"><code>sami-pagination</code></th><td>Sin demo: ver su readme</td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
+                <tr><th scope="row"><code>sami-pagination</code></th><td><a href="components-tablas.html">Tablas</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-paragraph</code></th><td>Sin demo: ver su readme</td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-password-field</code></th><td><a href="components-diseno.html">Diseño y rejilla</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-pay-info</code></th><td><a href="components-referencia.html">Sitios de referencia</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
@@ -718,7 +1620,7 @@
                 <tr><th scope="row"><code>sami-qr-code</code></th><td><a href="components-documentos.html">Documentos y exportación</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-quantity-stepper</code></th><td><a href="components-formularios.html">Formularios y campos</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-quiz</code></th><td><a href="components-herramientas.html">Herramientas</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
-                <tr><th scope="row"><code>sami-radio-group</code></th><td><a href="components-formularios.html">Formularios y campos</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
+                <tr><th scope="row"><code>sami-radio-group</code></th><td><a href="components-formularios.html">Formularios y campos</a></td><td><a href="#sami-gallery-cat-movil">Esta página</a></td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-range</code></th><td><a href="components-identidad.html">Avatares, insignias y marca</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-range-calendar</code></th><td><a href="components-fechas.html">Fechas y horas</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-rating</code></th><td><a href="components-formularios.html">Formularios y campos</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
@@ -734,8 +1636,8 @@
                 <tr><th scope="row"><code>sami-search-field</code></th><td><a href="components-busqueda.html">Búsqueda y filtros</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-seat-map</code></th><td><a href="components-mapas.html">Mapas</a></td><td>No</td><td>Sí</td><td><sami-badge tone="warning">Se desplaza en horizontal</sami-badge></td><td><span>Si no cabe, se desplaza en horizontal.</span></td></tr>
                 <tr><th scope="row"><code>sami-section-heading</code></th><td><a href="components-sitios.html">Secciones de sitio web</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
-                <tr><th scope="row"><code>sami-segmented</code></th><td><a href="components-turismo.html">Viajes y turismo</a></td><td><a href="#sami-gallery-cat-movil">Esta página</a> · <a href="movil.html">App de ejemplo</a></td><td>Sí</td><td><sami-badge tone="warning">Se desplaza en horizontal</sami-badge></td><td><span>Si no cabe, se desplaza en horizontal.</span></td></tr>
-                <tr><th scope="row"><code>sami-select</code></th><td><a href="components-turismo.html">Viajes y turismo</a></td><td><a href="#sami-gallery-cat-movil">Esta página</a> · <a href="movil.html">App de ejemplo</a></td><td>Sí</td><td><sami-badge tone="info">Cambia de forma en el teléfono</sami-badge></td><td><span>Con interface=&quot;action-sheet&quot; abre una hoja de acciones; con native, el selector del sistema.</span></td></tr>
+                <tr><th scope="row"><code>sami-segmented</code></th><td><a href="components-alertas.html">Avisos y estados</a></td><td><a href="#sami-gallery-cat-movil">Esta página</a> · <a href="movil.html">App de ejemplo</a></td><td>Sí</td><td><sami-badge tone="warning">Se desplaza en horizontal</sami-badge></td><td><span>Si no cabe, se desplaza en horizontal.</span></td></tr>
+                <tr><th scope="row"><code>sami-select</code></th><td><a href="components-formularios.html">Formularios y campos</a></td><td><a href="#sami-gallery-cat-movil">Esta página</a> · <a href="movil.html">App de ejemplo</a></td><td>Sí</td><td><sami-badge tone="info">Cambia de forma en el teléfono</sami-badge></td><td><span>Con interface=&quot;action-sheet&quot; abre una hoja de acciones; con native, el selector del sistema.</span></td></tr>
                 <tr><th scope="row"><code>sami-share</code></th><td><a href="components-tarjetas.html">Tarjetas</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><strong><code>sami-sheet</code></strong></th><td><a href="components-movil.html">Móvil e híbridas</a></td><td><a href="#sami-gallery-cat-movil">Esta página</a> · <a href="movil.html">App de ejemplo</a></td><td>Sí</td><td><sami-badge tone="success">Hecho para el teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-sidebar</code></th><td>Sin demo: ver su readme</td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
@@ -757,23 +1659,23 @@
                 <tr><th scope="row"><code>sami-tab</code></th><td>Sin demo: ver su readme</td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-tabs</code></th><td><a href="components-navegacion.html">Navegación</a></td><td>No</td><td>Sí</td><td><sami-badge tone="warning">Se desplaza en horizontal</sami-badge></td><td><span>Si no cabe, se desplaza en horizontal.</span></td></tr>
                 <tr><th scope="row"><code>sami-tag</code></th><td>Sin demo: ver su readme</td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
-                <tr><th scope="row"><code>sami-text-field</code></th><td><a href="components-formularios.html">Formularios y campos</a></td><td><a href="movil.html">App de ejemplo</a></td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
-                <tr><th scope="row"><code>sami-textarea</code></th><td><a href="components-formularios.html">Formularios y campos</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
-                <tr><th scope="row"><code>sami-theme-editor</code></th><td><a href="components-marca.html">Marca y diseño</a></td><td>No</td><td>Sí</td><td><sami-badge tone="danger">Solo escritorio o tableta</sami-badge></td><td><span>Tiene decenas de controles y una vista previa al lado: es una herramienta para diseñar en escritorio.</span> <strong>Alternativa:</strong> <span>En el teléfono ofrece solo sami-theme-toggle (claro/oscuro).</span></td></tr>
-                <tr><th scope="row"><code>sami-theme-toggle</code></th><td><a href="components.html">Documentación y componentes</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
+                <tr><th scope="row"><code>sami-text-field</code></th><td><a href="components-formularios.html">Formularios y campos</a></td><td><a href="#sami-gallery-cat-movil">Esta página</a> · <a href="movil.html">App de ejemplo</a></td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
+                <tr><th scope="row"><code>sami-textarea</code></th><td><a href="components-capas.html">Modales y capas</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
+                <tr><th scope="row"><code>sami-theme-editor</code></th><td><a href="components-herramientas.html">Herramientas</a></td><td>No</td><td>Sí</td><td><sami-badge tone="danger">Solo escritorio o tableta</sami-badge></td><td><span>Tiene decenas de controles y una vista previa al lado: es una herramienta para diseñar en escritorio.</span> <strong>Alternativa:</strong> <span>En el teléfono ofrece solo sami-theme-toggle (claro/oscuro).</span></td></tr>
+                <tr><th scope="row"><code>sami-theme-toggle</code></th><td><a href="components-botones.html">Botones</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-ticket</code></th><td><a href="components-tarjetas.html">Tarjetas</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-ticket-selector</code></th><td><a href="components-comercio.html">Carrito, precios y pagos</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-time-picker</code></th><td><a href="components-formularios.html">Formularios y campos</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-time-progress</code></th><td><a href="components-widgets.html">Widgets</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-time-slots</code></th><td><a href="components-fechas.html">Fechas y horas</a></td><td>No</td><td>Sí</td><td><sami-badge tone="warning">Se desplaza en horizontal</sami-badge></td><td><span>Si no cabe, se desplaza en horizontal.</span></td></tr>
                 <tr><th scope="row"><code>sami-timeline</code></th><td><a href="components-listas.html">Listas y árboles</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
-                <tr><th scope="row"><code>sami-toaster</code></th><td><a href="components.html">Documentación y componentes</a></td><td><a href="movil.html">App de ejemplo</a></td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
-                <tr><th scope="row"><code>sami-toggle-button</code></th><td><a href="components-botones.html">Botones</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
+                <tr><th scope="row"><code>sami-toaster</code></th><td><a href="components-alertas.html">Avisos y estados</a></td><td><a href="movil.html">App de ejemplo</a></td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
+                <tr><th scope="row"><code>sami-toggle-button</code></th><td><a href="components-botones.html">Botones</a></td><td><a href="#sami-gallery-cat-movil">Esta página</a></td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-token-scale</code></th><td><a href="components-diseno.html">Diseño y rejilla</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-token-swatches</code></th><td><a href="components-diseno.html">Diseño y rejilla</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><strong><code>sami-toolbar</code></strong></th><td><a href="components-movil.html">Móvil e híbridas</a></td><td><a href="#sami-gallery-cat-movil">Esta página</a> · <a href="movil.html">App de ejemplo</a></td><td>Sí</td><td><sami-badge tone="success">Hecho para el teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-tooltip</code></th><td><a href="components-capas.html">Modales y capas</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td><span>En táctil aparece al tocar o enfocar; no guardes en la pista nada imprescindible.</span></td></tr>
-                <tr><th scope="row"><code>sami-topbar</code></th><td><a href="components.html">Documentación y componentes</a></td><td>No</td><td>Sí</td><td><sami-badge tone="info">Cambia de forma en el teléfono</sami-badge></td><td><span>En el teléfono muestra el botón que abre el menú lateral; mobile-only la oculta en escritorio.</span></td></tr>
+                <tr><th scope="row"><code>sami-topbar</code></th><td><a href="components-navegacion.html">Navegación</a></td><td>No</td><td>Sí</td><td><sami-badge tone="info">Cambia de forma en el teléfono</sami-badge></td><td><span>En el teléfono muestra el botón que abre el menú lateral; mobile-only la oculta en escritorio.</span></td></tr>
                 <tr><th scope="row"><code>sami-tour</code></th><td><a href="components-alertas.html">Avisos y estados</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>
                 <tr><th scope="row"><code>sami-transfer</code></th><td><a href="components-formularios.html">Formularios y campos</a></td><td>No</td><td>Sí</td><td><sami-badge tone="info">Cambia de forma en el teléfono</sami-badge></td><td><span>Con menos de 520 px de ancho las dos listas se apilan.</span></td></tr>
                 <tr><th scope="row"><code>sami-tree</code></th><td><a href="components-listas.html">Listas y árboles</a></td><td>No</td><td>Sí</td><td><sami-badge tone="neutral">Se adapta al teléfono</sami-badge></td><td>—</td></tr>

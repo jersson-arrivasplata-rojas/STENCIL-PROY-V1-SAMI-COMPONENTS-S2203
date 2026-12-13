@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -180,7 +180,7 @@
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-refresher&gt;</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-refresher&gt;&lt;/sami-refresher&gt;" label="Copiar la etiqueta"></sami-copy-button>
-        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-movil.html#sami-gallery-title-refresher" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/mobile/refresher/refresher.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/mobile/refresher/readme.md" target="_blank" label="Readme"></sami-button></span>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-movil.html#sami-gallery-title-x-refresher-texts" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/mobile/refresher/refresher.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/mobile/refresher/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
     </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-mobile" aria-labelledby="sami-docs-c-mobile">
@@ -225,10 +225,76 @@
           </script>
         </sami-code-snippet>
       </section>
+      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
+      <div class="sami-docs-more-grid">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">threshold</code>, <code translate="no">pull-text</code> y <code translate="no">release-text</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-movil.html#sami-gallery-title-x-refresher-texts">Tirar para actualizar, con textos propios</a></p>
+        <div class="sami-docs-demo">
+          <sami-refresher threshold="96" pull-text="Tira para ver mensajes nuevos" release-text="Suelta para actualizar" refreshing-text="Buscando mensajes…">
+            <sami-list-group id="sami-gallery-x-refresher-list" flush label="Mensajes" items='[{"id":"m1","label":"Norte Café","description":"Tu envío salió hoy"},{"id":"m2","label":"Norte Labs","description":"Factura F001-00004821 pagada"}]'></sami-list-group>
+          </sami-refresher>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-refresher threshold="96" pull-text="Tira para ver mensajes nuevos" release-text="Suelta para actualizar" refreshing-text="Buscando mensajes…">
+              <sami-list-group id="sami-gallery-x-refresher-list" flush label="Mensajes" items='[{"id":"m1","label":"Norte Café","description":"Tu envío salió hoy"},{"id":"m2","label":"Norte Labs","description":"Factura F001-00004821 pagada"}]'></sami-list-group>
+            </sami-refresher>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-refresher threshold="96" pull-text="Tira para ver mensajes nuevos" release-text="Suelta para actualizar" refreshing-text="Buscando mensajes…">
+              <sami-list-group
+                id="sami-gallery-x-refresher-list"
+                flush
+                label="Mensajes"
+                items='[
+                  {"id":"m1","label":"Norte Café","description":"Tu envío salió hoy"},
+                  {"id":"m2","label":"Norte Labs","description":"Factura F001-00004821 pagada"}
+                ]'
+              ></sami-list-group>
+            </sami-refresher>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">disabled</code> y <code translate="no">pull-text</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-movil.html#sami-gallery-title-x-refresher-edit">Sin gesto mientras editas</a></p>
+        <div class="sami-docs-demo">
+          <sami-refresher disabled pull-text="Tira para actualizar las tareas">
+            <sami-list-group id="sami-gallery-x-refresher2-list" flush label="Tareas" items='[{"id":"t1","label":"Emitir factura a Norte Fit","description":"Hoy"},{"id":"t2","label":"Llamar a Norte Viajes","description":"Mañana"},{"id":"t3","label":"Revisar inventario","description":"Viernes"}]'></sami-list-group>
+          </sami-refresher>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-refresher disabled pull-text="Tira para actualizar las tareas">
+              <sami-list-group id="sami-gallery-x-refresher2-list" flush label="Tareas" items='[{"id":"t1","label":"Emitir factura a Norte Fit","description":"Hoy"},{"id":"t2","label":"Llamar a Norte Viajes","description":"Mañana"},{"id":"t3","label":"Revisar inventario","description":"Viernes"}]'></sami-list-group>
+            </sami-refresher>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-refresher disabled pull-text="Tira para actualizar las tareas">
+              <sami-list-group
+                id="sami-gallery-x-refresher2-list"
+                flush
+                label="Tareas"
+                items='[
+                  {"id":"t1","label":"Emitir factura a Norte Fit","description":"Hoy"},
+                  {"id":"t2","label":"Llamar a Norte Viajes","description":"Mañana"},
+                  {"id":"t3","label":"Revisar inventario","description":"Viernes"}
+                ]'
+              ></sami-list-group>
+            </sami-refresher>
+          </script>
+        </sami-code-snippet>
+      </section>
+      </div>
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-movil.html#sami-gallery-title-refresher"><span>Deslizar para actualizar</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-movil.html#sami-gallery-title-x-refresher-texts"><span>Tirar para actualizar, con textos propios</span></a></li><li><a class="sami-docs-chip" href="components-movil.html#sami-gallery-title-x-refresher-edit"><span>Sin gesto mientras editas</span></a></li><li><a class="sami-docs-chip" href="components-movil.html#sami-gallery-title-refresher"><span>Deslizar para actualizar</span></a></li></ul>
       </div>
       </div>
     </section>
@@ -380,12 +446,12 @@ export interface RefreshDetail {
       <h3 class="sami-docs-h3">Usa</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-spinner.html"><span>Spinner</span><code translate="no">sami-spinner</code></a></li></ul>
       <h3 class="sami-docs-h3">En Móvil e híbridas</h3>
-      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-offline-banner.html"><span>Aviso sin conexión</span><code translate="no">sami-offline-banner</code></a></li><li><a class="sami-docs-chip" href="componente-install-banner.html"><span>Banner de instalación</span><code translate="no">sami-install-banner</code></a></li><li><a class="sami-docs-chip" href="componente-toolbar.html"><span>Barra de herramientas móvil</span><code translate="no">sami-toolbar</code></a></li><li><a class="sami-docs-chip" href="componente-onboarding.html"><span>Bienvenida</span><code translate="no">sami-onboarding</code></a></li><li><a class="sami-docs-chip" href="componente-datetime-button.html"><span>Botón de fecha y hora</span><code translate="no">sami-datetime-button</code></a></li><li><a class="sami-docs-chip" href="componente-loading.html"><span>Carga a pantalla completa</span><code translate="no">sami-loading</code></a></li><li><a class="sami-docs-chip" href="componente-item-sliding.html"><span>Elemento deslizable</span><code translate="no">sami-item-sliding</code></a></li><li><a class="sami-docs-chip" href="componente-signature-pad.html"><span>Firma</span><code translate="no">sami-signature-pad</code></a></li><li><a class="sami-docs-chip" href="componente-action-sheet.html"><span>Hoja de acciones</span><code translate="no">sami-action-sheet</code></a></li><li><a class="sami-docs-chip" href="componente-sheet.html"><span>Hoja inferior</span><code translate="no">sami-sheet</code></a></li><li><a class="sami-docs-chip" href="componente-barcode-scanner.html"><span>Lector de códigos</span><code translate="no">sami-barcode-scanner</code></a></li><li><a class="sami-docs-chip" href="componente-nav-stack.html"><span>Pila de pantallas</span><code translate="no">sami-nav-stack</code></a></li><li><a class="sami-docs-chip" href="componente-infinite-scroll.html"><span>Scroll infinito</span><code translate="no">sami-infinite-scroll</code></a></li><li><a class="sami-docs-chip" href="componente-wheel-picker.html"><span>Selector de rueda</span><code translate="no">sami-wheel-picker</code></a></li></ul>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-offline-banner.html"><span>Aviso sin conexión</span><code translate="no">sami-offline-banner</code></a></li><li><a class="sami-docs-chip" href="componente-install-banner.html"><span>Banner de instalación</span><code translate="no">sami-install-banner</code></a></li><li><a class="sami-docs-chip" href="componente-toolbar.html"><span>Barra de herramientas móvil</span><code translate="no">sami-toolbar</code></a></li><li><a class="sami-docs-chip" href="componente-onboarding.html"><span>Bienvenida</span><code translate="no">sami-onboarding</code></a></li><li><a class="sami-docs-chip" href="componente-toggle-button.html"><span>Botón de alternar</span><code translate="no">sami-toggle-button</code></a></li><li><a class="sami-docs-chip" href="componente-datetime-button.html"><span>Botón de fecha y hora</span><code translate="no">sami-datetime-button</code></a></li><li><a class="sami-docs-chip" href="componente-loading.html"><span>Carga a pantalla completa</span><code translate="no">sami-loading</code></a></li><li><a class="sami-docs-chip" href="componente-item-sliding.html"><span>Elemento deslizable</span><code translate="no">sami-item-sliding</code></a></li><li><a class="sami-docs-chip" href="componente-signature-pad.html"><span>Firma</span><code translate="no">sami-signature-pad</code></a></li><li><a class="sami-docs-chip" href="componente-form.html"><span>Formulario</span><code translate="no">sami-form</code></a></li><li><a class="sami-docs-chip" href="componente-action-sheet.html"><span>Hoja de acciones</span><code translate="no">sami-action-sheet</code></a></li><li><a class="sami-docs-chip" href="componente-sheet.html"><span>Hoja inferior</span><code translate="no">sami-sheet</code></a></li><li><a class="sami-docs-chip" href="componente-barcode-scanner.html"><span>Lector de códigos</span><code translate="no">sami-barcode-scanner</code></a></li><li><a class="sami-docs-chip" href="componente-nav-stack.html"><span>Pila de pantallas</span><code translate="no">sami-nav-stack</code></a></li><li><a class="sami-docs-chip" href="componente-infinite-scroll.html"><span>Scroll infinito</span><code translate="no">sami-infinite-scroll</code></a></li><li><a class="sami-docs-chip" href="componente-wheel-picker.html"><span>Selector de rueda</span><code translate="no">sami-wheel-picker</code></a></li></ul>
     </section>
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Carga a pantalla completa","href":"componente-loading.html"}' next='{"title":"Elemento deslizable","href":"componente-item-sliding.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -192,6 +192,33 @@
       <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-basic-h">
         <h3 class="sami-gallery-card__title" id="sami-docs-c-basic-h">Básico</h3>
         <div class="sami-docs-demo">
+          <sami-currency-converter base="USD" quote="PEN" buy="3.712" sell="3.738" amount="500" direction="sell-base" action-label="Vender dólares"></sami-currency-converter>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-currency-converter base="USD" quote="PEN" buy="3.712" sell="3.738" amount="500" direction="sell-base" action-label="Vender dólares"></sami-currency-converter>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-currency-converter
+              base="USD"
+              quote="PEN"
+              buy="3.712"
+              sell="3.738"
+              amount="500"
+              direction="sell-base"
+              action-label="Vender dólares"
+            ></sami-currency-converter>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
+      <div class="sami-docs-more-grid">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">bank-buy</code>, <code translate="no">bank-sell</code> y <code translate="no">amount</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-comercio.html#sami-gallery-title-fx">Conversor de moneda</a></p>
+        <div class="sami-docs-demo">
           <sami-currency-converter id="sami-gallery-fx" base="USD" quote="PEN" buy="3.712" sell="3.738" bank-buy="3.66" bank-sell="3.81" amount="1000" refresh="300" coupon action-label="Iniciar operación"></sami-currency-converter>
         </div>
         <template class="sami-docs-src" data-js="sami-gallery-fx:updatedAt">
@@ -220,10 +247,38 @@
           </script>
         </sami-code-snippet>
       </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">base</code>, <code translate="no">buy</code> y <code translate="no">sell</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-comercio.html#sami-gallery-title-x-fx-eur">Euros con cupón que mejora el tipo</a></p>
+        <div class="sami-docs-demo">
+          <sami-currency-converter base="EUR" quote="PEN" buy="4.02" sell="4.09" bank-buy="3.95" bank-sell="4.21" amount="300" coupon action-label="Cambiar euros"></sami-currency-converter>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-currency-converter base="EUR" quote="PEN" buy="4.02" sell="4.09" bank-buy="3.95" bank-sell="4.21" amount="300" coupon action-label="Cambiar euros"></sami-currency-converter>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-currency-converter
+              base="EUR"
+              quote="PEN"
+              buy="4.02"
+              sell="4.09"
+              bank-buy="3.95"
+              bank-sell="4.21"
+              amount="300"
+              coupon
+              action-label="Cambiar euros"
+            ></sami-currency-converter>
+          </script>
+        </sami-code-snippet>
+      </section>
+      </div>
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-comercio.html#sami-gallery-title-fx"><span>Conversor de moneda</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-comercio.html#sami-gallery-title-fx"><span>Conversor de moneda</span></a></li><li><a class="sami-docs-chip" href="components-comercio.html#sami-gallery-title-x-fx-sell"><span>Vender dólares</span></a></li><li><a class="sami-docs-chip" href="components-comercio.html#sami-gallery-title-x-fx-eur"><span>Euros con cupón que mejora el tipo</span></a></li></ul>
       </div>
       </div>
     </section>
@@ -256,12 +311,9 @@ const r = await el.getDetail(); // → ConversionDetail
   quote="PEN"
   buy="3.712"
   sell="3.738"
-  bank-buy="3.66"
-  bank-sell="3.81"
-  amount="1000"
-  refresh="300"
-  coupon
-  action-label="Iniciar operación"
+  amount="500"
+  direction="sell-base"
+  action-label="Vender dólares"
 ></sami-currency-converter>
         </script>
         <script type="text/plain" data-language="js" data-label="JavaScript">
@@ -297,12 +349,9 @@ export function Ejemplo() {
       quote="PEN"
       buy="3.712"
       sell="3.738"
-      bank-buy="3.66"
-      bank-sell="3.81"
-      amount="1000"
-      refresh="300"
-      coupon
-      action-label="Iniciar operación"
+      amount="500"
+      direction="sell-base"
+      action-label="Vender dólares"
     />
   );
 }
@@ -316,12 +365,9 @@ export function Ejemplo() {
     quote="PEN"
     buy="3.712"
     sell="3.738"
-    bank-buy="3.66"
-    bank-sell="3.81"
-    amount="1000"
-    refresh="300"
-    coupon
-    action-label="Iniciar operación"
+    amount="500"
+    direction="sell-base"
+    action-label="Vender dólares"
   ></sami-currency-converter>
 </template>
 
@@ -337,12 +383,9 @@ const onChange = event => console.log(event.detail);
   quote="PEN"
   buy="3.712"
   sell="3.738"
-  bank-buy="3.66"
-  bank-sell="3.81"
-  amount="1000"
-  refresh="300"
-  coupon
-  action-label="Iniciar operación"
+  amount="500"
+  direction="sell-base"
+  action-label="Vender dólares"
 ></sami-currency-converter>
         </script>
       </sami-code-snippet>
@@ -437,7 +480,7 @@ export interface ConversionDetail {
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Código de descuento","href":"componente-promo-code.html"}' next='{"title":"Cupón","href":"componente-coupon.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

@@ -30,13 +30,15 @@ const { importDemo } = require('./import-demo.js');
 
 const ROOT = path.join(__dirname, '..');
 const DEMO = path.join(ROOT, 'src', 'demo');
+/** Versión del paquete: la barra lateral de cada página la muestra (site.js, stampVersion). */
+const VERSION = require(path.join(ROOT, 'package.json')).version;
 const DOCS = require(path.join(ROOT, 'path', 'to', 'docs.json'));
 const REPO = 'https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203';
 const PKG = '@jersson-arrivasplata-rojas/sami';
 const AUTHOR = 'Jersson G. Arrivasplata Rojas';
 /** Componentes que salen en casi todas las tarjetas: no cuentan para elegir ejemplos de otros. */
 const IGNORE = new Set(['sami-icon', 'sami-code-snippet']);
-const MAX_EXAMPLES = 3;
+const MAX_EXAMPLES = 4;
 /**
  * Tarjetas preferidas (por id del título) para los componentes que la puntuación no encuentra
  * bien: los modales y paneles de la galería viven fuera de las tarjetas y se abren con botones.
@@ -44,10 +46,21 @@ const MAX_EXAMPLES = 3;
 const PREFER = {
   button: ['sami-gallery-title-btn'],
   modal: ['sami-gallery-title-modals', 'sami-gallery-title-tur-add'],
-  drawer: ['sami-gallery-title-modals'],
+  drawer: ['sami-gallery-title-modals', 'sami-gallery-title-x-drawer-left', 'sami-gallery-title-x-drawer-form', 'sami-gallery-title-x-drawer-top'],
   badge: ['sami-gallery-title-tur-states', 'sami-gallery-title-btn', 'sami-gallery-title-cards'],
   // La carga de la página tiene varias tarjetas propias: todas en su ficha (pasan de MAX_EXAMPLES)
+  // sami-icon no puntúa (está en todas las tarjetas): sus ejemplos van fijos
+  icon: ['sami-gallery-title-x-icon-sizes', 'sami-gallery-title-x-icon-a11y', 'sami-gallery-title-x-icon-tones'],
   'page-loader': ['sami-gallery-title-pageloader', 'sami-gallery-title-pl-look', 'sami-gallery-title-pl-panel', 'sami-gallery-title-pl-route'],
+  // sami-code-snippet tampoco puntúa (es el «Cómo usarlo» de cada tarjeta)
+  'code-snippet': ['sami-gallery-title-x-code-run', 'sami-gallery-title-x-code-lines', 'sami-gallery-title-x-code-tabs'],
+  // Comparten tarjeta con muchos otros componentes: la puntuación se queda corta
+  'theme-editor': ['sami-gallery-title-x-theme-preview', 'sami-gallery-title-x-theme-zone', 'sami-gallery-title-x-theme-export'],
+  'command-palette': ['sami-gallery-title-cmdk', 'sami-gallery-title-x-cmd-actions', 'sami-gallery-title-x-cmd-clients'],
+  // Fichas solo con código (CODE_ONLY): sus tarjetas de la galería, fijas
+  'app-shell': ['sami-gallery-title-x-shell-frame', 'sami-gallery-title-x-shell-phone'],
+  'cookie-consent': ['sami-gallery-title-x-cookies-bar', 'sami-gallery-title-x-cookies-card', 'sami-gallery-title-x-cookies-open'],
+  'language-switcher': ['sami-gallery-title-x-lang-names', 'sami-gallery-title-x-lang-two', 'sami-gallery-title-x-lang-footer'],
 };
 
 /* ------------------------------------------------------------- utilidades */
@@ -133,7 +146,8 @@ function readCards() {
   const cards = [];
   CATS.forEach(c => {
     const html = readText(path.join(DEMO, c.file));
-    const shellEnd = html.indexOf('</sami-app-shell>');
+    // La última: un ejemplo de la galería puede llevar su propio </sami-app-shell> en el código
+    const shellEnd = html.lastIndexOf('</sami-app-shell>');
     const overlays = shellEnd > 0 ? html.slice(shellEnd + '</sami-app-shell>'.length, html.indexOf('<sami-toaster')).trim() : '';
     const OPEN = '<section class="sami-gallery-card';
     let pos = 0;
@@ -345,7 +359,7 @@ function head(file, title, desc, crumbs) {
 function page(file, title, desc, crumbs, body, opts) {
   const o = opts || {};
   const shell0 = T_SHELL.replace(/data-page-title="[^"]*"/, `data-page-title="${escAttr(title)}"`);
-  const chrome = SITE_MOD.siteChrome(shell0, o.section || '');
+  const chrome = SITE_MOD.siteChrome(shell0, o.section || '', VERSION);
   const tail = o.overlays ? T_TAIL.replace('</sami-app-shell>\n', `</sami-app-shell>\n\n  <!-- Capas de los ejemplos (modales, paneles…) -->\n  ${o.overlays}\n`) : T_TAIL;
   return `${head(file, title, desc, crumbs)}<body class="sami-body" data-page-title="${escAttr(title)}"${o.section ? ` data-docs-section="${o.section}"` : ''}>${chrome.slice(chrome.indexOf('>') + 1)}<div class="sami-gallery-wrap${o.wide ? ' sami-docs-wrap--wide' : ''}">\n${body}\n${tail}`;
 }
@@ -1023,7 +1037,7 @@ function updateExamplesPage(nav, kinds, cards) {
   const b = html.indexOf(CLOSE);
   if (a < 0 || b < a) throw new Error('ejemplos.html: faltan las marcas ' + OPEN + ' … ' + CLOSE);
   const next = (html.slice(0, a + OPEN.length) + '\n' + examplesStatic(nav, kinds, cards) + '\n      ' + html.slice(b));
-  const done = SITE_MOD.siteChrome(next, 'ejemplos');
+  const done = SITE_MOD.siteChrome(next, 'ejemplos', VERSION);
   if (done !== html) fs.writeFileSync(file, done);
 }
 
@@ -1252,7 +1266,7 @@ const CHROME = [
   ['componentes para paneles, sitios, tiendas, reservas y formularios. Escribe una etiqueta y funciona en HTML, React, Angular, Vue o el framework que uses.', 'components for dashboards, websites, stores, bookings and forms. Write a tag and it works in HTML, React, Angular, Vue or whatever framework you use.', 'componentes para painéis, sites, lojas, reservas e formulários. Escreva uma tag e ela funciona em HTML, React, Angular, Vue ou no framework que você usa.'],
   ['Empezar', 'Get started', 'Começar'],
   ['Ver componentes', 'Browse components', 'Ver componentes'],
-  ['Versión 0.1.0 · Licencia MIT · Español, inglés y portugués', 'Version 0.1.0 · MIT license · Spanish, English and Portuguese', 'Versão 0.1.0 · Licença MIT · Espanhol, inglês e português'],
+  ['Versión 1.0.0 · Licencia MIT · Español, inglés y portugués', 'Version 1.0.0 · MIT license · Spanish, English and Portuguese', 'Versão 1.0.0 · Licença MIT · Espanhol, inglês e português'],
   ['SAMI en cifras', 'SAMI in numbers', 'SAMI em números'],
   ['componentes', 'components', 'componentes'],
   ['categorías', 'categories', 'categorias'],

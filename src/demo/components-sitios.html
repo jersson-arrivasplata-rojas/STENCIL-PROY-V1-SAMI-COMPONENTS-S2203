@@ -138,7 +138,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -154,7 +154,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -232,6 +232,39 @@
             </script>
           </sami-code-snippet>
         </section>
+
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-footer-surface">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-footer-surface">Pie claro con boletín</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>variant="surface"</code> usa los colores de la página. El slot por defecto va junto a la marca: aquí, un formulario de boletín.</p>
+        <sami-site-footer variant="surface" brand="Norte Café Club" logo="img/sami-mark.svg" description="Café de especialidad, tostado cada semana." columns='[{"heading":"Club","links":[{"label":"Planes","href":"#"},{"label":"Regalar","href":"#"},{"label":"Preguntas frecuentes","href":"#"}]},{"heading":"Ayuda","links":[{"label":"Envíos","href":"#"},{"label":"Contacto","href":"#"}]}]' legal='[{"label":"Privacidad","href":"#"},{"label":"Términos","href":"#"},{"label":"Libro de reclamaciones","href":"#"}]' social='[{"label":"Correo","href":"mailto:hola@norte.example","icon":"mail"},{"label":"Teléfono","href":"tel:+51900000781","icon":"phone"}]'>
+          <div class="sami-d-flex sami-gap-2 sami-mt-3">
+            <sami-text-field label="Recibe novedades" hide-label placeholder="tu@correo.com" type="email"></sami-text-field>
+            <sami-button variant="primary" label="Suscribirme"></sami-button>
+          </div>
+        </sami-site-footer>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-site-footer variant="surface" brand="Norte Café Club" logo="img/sami-mark.svg" description="Café de especialidad, tostado cada semana." columns='[{"heading":"Club","links":[{"label":"Planes","href":"#"},{"label":"Regalar","href":"#"},{"label":"Preguntas frecuentes","href":"#"}]},{"heading":"Ayuda","links":[{"label":"Envíos","href":"#"},{"label":"Contacto","href":"#"}]}]' legal='[{"label":"Privacidad","href":"#"},{"label":"Términos","href":"#"},{"label":"Libro de reclamaciones","href":"#"}]' social='[{"label":"Correo","href":"mailto:hola@norte.example","icon":"mail"},{"label":"Teléfono","href":"tel:+51900000781","icon":"phone"}]'>
+              <div class="sami-d-flex sami-gap-2 sami-mt-3">
+                <sami-text-field label="Recibe novedades" hide-label placeholder="tu@correo.com" type="email"></sami-text-field>
+                <sami-button variant="primary" label="Suscribirme"></sami-button>
+              </div>
+            </sami-site-footer>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-footer-min">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-footer-min">Pie mínimo</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Solo marca, enlaces legales y <code>copyright</code> propio: para apps internas o landings sencillas.</p>
+        <sami-site-footer brand="Norte Labs" copyright="© 2026 Norte Labs S.A.C. · RUC 20999000123" legal='[{"label":"Privacidad","href":"#"},{"label":"Términos","href":"#"}]'></sami-site-footer>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-site-footer brand="Norte Labs" copyright="© 2026 Norte Labs S.A.C. · RUC 20999000123" legal='[{"label":"Privacidad","href":"#"},{"label":"Términos","href":"#"}]'></sami-site-footer>
+          </script>
+        </sami-code-snippet>
+      </section>
 
         </div>
       </section>

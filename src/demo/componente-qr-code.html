@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -178,7 +178,7 @@
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-qr-code&gt;</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-qr-code&gt;&lt;/sami-qr-code&gt;" label="Copiar la etiqueta"></sami-copy-button>
-        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-documentos.html#sami-gallery-title-qr" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/qr-code/qr-code.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/qr-code/readme.md" target="_blank" label="Readme"></sami-button></span>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-documentos.html#sami-gallery-title-x-qr-colors" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/qr-code/qr-code.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/qr-code/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
     </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
@@ -212,25 +212,48 @@
       <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
       <div class="sami-docs-more-grid">
       <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
-        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">level</code>, <code translate="no">margin</code> y <code translate="no">show-value</code></h4>
-        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-documentos.html#sami-gallery-title-qr">Código QR</a></p>
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">size</code>, <code translate="no">color</code> y <code translate="no">background</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-documentos.html#sami-gallery-title-x-qr-colors">Códigos QR con color y tamaño</a></p>
         <div class="sami-docs-demo">
-          <sami-qr-code value="20999000123" size="140" level="H" margin="2" show-value label="QR con el RUC 20999000123"></sami-qr-code>
+          <sami-qr-code value="https://norte.example/resena" size="120" color="#14532d" background="#ecfdf5" level="Q" label="QR para dejar una reseña"></sami-qr-code>
         </div>
         <template class="sami-docs-src">
           <div class="sami-docs-demo">
-            <sami-qr-code value="20999000123" size="140" level="H" margin="2" show-value label="QR con el RUC 20999000123"></sami-qr-code>
+            <sami-qr-code value="https://norte.example/resena" size="120" color="#14532d" background="#ecfdf5" level="Q" label="QR para dejar una reseña"></sami-qr-code>
           </div>
         </template>
         <sami-code-snippet class="sami-gallery-code" collapsible>
           <script type="text/plain" data-language="html">
             <sami-qr-code
-              value="20999000123"
-              size="140"
-              level="H"
-              margin="2"
+              value="https://norte.example/resena"
+              size="120"
+              color="#14532d"
+              background="#ecfdf5"
+              level="Q"
+              label="QR para dejar una reseña"
+            ></sami-qr-code>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">size</code>, <code translate="no">margin</code> y <code translate="no">show-value</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-documentos.html#sami-gallery-title-x-qr-colors">Códigos QR con color y tamaño</a></p>
+        <div class="sami-docs-demo">
+          <sami-qr-code value="NT-9QX2-0710" size="88" margin="1" show-value label="QR de la entrada NT-9QX2-0710"></sami-qr-code>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-qr-code value="NT-9QX2-0710" size="88" margin="1" show-value label="QR de la entrada NT-9QX2-0710"></sami-qr-code>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-qr-code
+              value="NT-9QX2-0710"
+              size="88"
+              margin="1"
               show-value
-              label="QR con el RUC 20999000123"
+              label="QR de la entrada NT-9QX2-0710"
             ></sami-qr-code>
           </script>
         </sami-code-snippet>
@@ -239,7 +262,7 @@
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-documentos.html#sami-gallery-title-qr"><span>Código QR</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-documentos.html#sami-gallery-title-x-qr-colors"><span>Códigos QR con color y tamaño</span></a></li><li><a class="sami-docs-chip" href="components-documentos.html#sami-gallery-title-qr"><span>Código QR</span></a></li><li><a class="sami-docs-chip" href="components-documentos.html#sami-gallery-title-x-qr-wifi"><span>QR para conectarse al wifi</span></a></li></ul>
       </div>
       </div>
     </section>

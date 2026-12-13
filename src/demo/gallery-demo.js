@@ -1262,4 +1262,625 @@
       else c.open = true;
     });
   })();
+  // >>> más ejemplos: b1
+  (function () {
+    function $(x) { return document.getElementById(x); }
+    var real = window.document;
+    var toast = function () { return window.samiToast; };
+    var on = function (id, ev, fn) { var el = real.getElementById(id); if (el) el.addEventListener(ev, fn); };
+
+    // Avisos emergentes por tono
+    on('sami-gallery-x-toast-ok', 'click', function () { toast().success('Factura guardada', { description: 'F001-00004821 · Norte Café S.A.C.' }); });
+    on('sami-gallery-x-toast-info', 'click', function () { toast().info('Nueva versión disponible', { description: 'Recarga la página para usarla.' }); });
+    on('sami-gallery-x-toast-warn', 'click', function () { toast().warning('Tu certificado vence en 5 días'); });
+    on('sami-gallery-x-toast-err', 'click', function () { toast().error('No se pudo enviar la factura', { description: 'Revisa la conexión e inténtalo de nuevo.' }); });
+
+    // En curso que se actualiza, y con «Deshacer»
+    on('sami-gallery-x-toast-import', 'click', function () {
+      toast().loading('Importando facturas…').then(function (id) {
+        setTimeout(function () { toast().update(id, { title: '42 facturas importadas', tone: 'completed' }); }, 1800);
+      });
+    });
+    on('sami-gallery-x-toast-undo', 'click', function () {
+      toast()('Factura archivada', { action: { label: 'Deshacer', onClick: function () { toast().info('Factura restaurada'); } } });
+    });
+
+    // Posición y máximo: cambia el primer sami-toaster de la página (el que usa samiToast)
+    on('sami-gallery-x-toast-where', 'samiChange', function (e) {
+      var t = real.querySelector('sami-toaster');
+      if (t) t.position = e.detail;
+      toast().info('Ahora salen aquí');
+    });
+    on('sami-gallery-x-toast-burst', 'click', function () {
+      var t = real.querySelector('sami-toaster');
+      if (t) t.max = 3;
+      [1, 2, 3, 4, 5].forEach(function (n, i) { setTimeout(function () { toast()('Aviso ' + n + ' de 5'); }, i * 250); });
+    });
+
+    // Consentimiento de cookies: en la galería no se abre solo al entrar (se guarda una decisión
+    // de ejemplo si no hay ninguna); los botones lo vuelven a abrir con reset()
+    ['sami-demo-cookies-bar', 'sami-demo-cookies-card', 'sami-demo-cookies-open'].forEach(function (k) {
+      try { if (!window.localStorage.getItem(k)) window.localStorage.setItem(k, JSON.stringify({ date: new Date().toISOString(), categories: {} })); } catch (e) { /* sin almacenamiento */ }
+    });
+    var consentOut = function (out) {
+      return function (e) {
+        var cats = Object.keys(e.detail.categories || {}).filter(function (c) { return e.detail.categories[c]; });
+        $(out).textContent = cats.length ? 'Aceptadas: ' + cats.join(', ') : 'Solo las necesarias';
+      };
+    };
+    on('sami-gallery-x-cc-bar-open', 'click', function () { $('sami-gallery-x-cc-bar').reset(false); });
+    on('sami-gallery-x-cc-bar-config', 'click', function () { $('sami-gallery-x-cc-bar').reset(true); });
+    on('sami-gallery-x-cc-bar', 'samiConsent', consentOut('sami-gallery-x-cc-bar-out'));
+    on('sami-gallery-x-cc-card-open', 'click', function () { $('sami-gallery-x-cc-card').reset(false); });
+    on('sami-gallery-x-cc-card', 'samiConsent', consentOut('sami-gallery-x-cc-card-out'));
+
+    // Confirmar escribiendo una palabra, con el botón ocupado mientras «borra»
+    on('sami-gallery-x-adlg-type-open', 'click', function () { $('sami-gallery-x-adlg-type').show(); });
+    on('sami-gallery-x-adlg-type', 'samiConfirm', function () {
+      var d = $('sami-gallery-x-adlg-type');
+      d.loading = true;
+      setTimeout(function () {
+        d.loading = false;
+        d.hide();
+        $('sami-gallery-x-adlg-type-out').textContent = 'Proyecto eliminado.';
+      }, 1200);
+    });
+    on('sami-gallery-x-adlg-warn-open', 'click', function () { $('sami-gallery-x-adlg-warn').show(); });
+    on('sami-gallery-x-adlg-state-open', 'click', function () { $('sami-gallery-x-adlg-state').show(); });
+
+    // Recorrido de bienvenida que se recuerda
+    var tour = $('sami-gallery-x-tour');
+    tour.steps = [
+      { title: 'Bienvenido a Facturas', text: 'En dos pasos te mostramos lo esencial. Puedes salir cuando quieras.' },
+      { target: '#sami-gallery-x-tour-t1', title: 'Crea una factura', text: 'Elige el cliente, añade los productos y envíala por correo.', placement: 'bottom' },
+      { target: '#sami-gallery-x-tour-t2', title: 'Encuentra lo que buscas', text: 'Filtra por estado, cliente o fecha.', placement: 'bottom' },
+    ];
+    on('sami-gallery-x-tour-start', 'click', function () { tour.start(0); });
+    on('sami-gallery-x-tour-reset', 'click', function () { tour.resetSeen(); $('sami-gallery-x-tour-out').textContent = 'Olvidado: volverá a salir.'; });
+    on('sami-gallery-x-tour', 'samiFinish', function () { $('sami-gallery-x-tour-out').textContent = 'Recorrido completado.'; });
+    on('sami-gallery-x-tour', 'samiDismiss', function () { $('sami-gallery-x-tour-out').textContent = 'Descartado («Ahora no»).'; });
+
+    // Collapse con disparador externo
+    on('sami-gallery-x-collapse-btn', 'click', function () { $('sami-gallery-x-collapse-side').toggle(); });
+    on('sami-gallery-x-collapse-side', 'samiToggle', function (e) {
+      $('sami-gallery-x-collapse-btn').pressed = !!e.detail;
+      $('sami-gallery-x-collapse-out').textContent = e.detail ? 'Filtros abiertos' : 'Filtros cerrados';
+    });
+
+    // Barra de formato: los botones se activan y desactivan
+    real.querySelectorAll('#sami-gallery-x-bgroup-fmt sami-button').forEach(function (b) {
+      b.addEventListener('click', function () { b.pressed = !b.pressed; });
+    });
+
+    // Tema
+    on('sami-gallery-x-theme', 'samiThemeChange', function (e) { $('sami-gallery-x-theme-out').textContent = e.detail === 'dark' ? 'Tema oscuro' : 'Tema claro'; });
+  })();
+  // <<< más ejemplos: b1
+  // >>> más ejemplos: b2
+  (function () {
+    function $(x) { return document.getElementById(x); }
+    var real = window.document;
+    var on = function (id, ev, fn) { var el = real.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    var money = function (n, cur) { return new Intl.NumberFormat(real.documentElement.lang || 'es', { style: 'currency', currency: cur || 'PEN' }).format(n); };
+
+    // Calculadora: el resultado rellena el monto
+    on('sami-gallery-x-calc', 'samiCalculate', function (e) {
+      if (e.detail.value == null || isNaN(e.detail.value)) return;
+      $('sami-gallery-x-calc-amount').value = String(e.detail.value);
+      $('sami-gallery-x-calc-out').textContent = e.detail.expression + ' = ' + e.detail.value;
+    });
+
+    // Préstamo: la simulación en una línea
+    var showLoan = function (r) { $('sami-gallery-x-loan-out').textContent = money(r.installment, r.currency) + ' × ' + r.years * 12 + ' · ' + r.rate + ' %'; };
+    on('sami-gallery-x-loan', 'samiChange', function (e) { showLoan(e.detail); });
+    var loan = real.getElementById('sami-gallery-x-loan');
+    if (loan) customElements.whenDefined('sami-loan-calculator').then(function () { return loan.componentOnReady(); }).then(function () { return loan.getResult(); }).then(showLoan);
+
+    // Prueba de un intento
+    on('sami-gallery-x-quiz', 'samiFinish', function (e) {
+      $('sami-gallery-x-quiz-out').textContent = e.detail.correct + ' / ' + e.detail.total + ' · ' + (e.detail.passed ? 'Aprobado' : 'Desaprobado');
+    });
+
+    // Editor de tema que solo exporta
+    on('sami-gallery-x-theme-css', 'click', function () {
+      $('sami-gallery-x-theme-exp').getCss(true).then(function (css) { $('sami-gallery-x-theme-out').textContent = css; });
+    });
+
+    // Cuentas atrás
+    var now = Date.now();
+    $('sami-gallery-x-cd-days').target = new Date(now + 92 * 24 * 3600e3).toISOString();
+    $('sami-gallery-x-cd-min').target = new Date(now + (14 * 60 + 35) * 1000).toISOString();
+    var cdEnd = $('sami-gallery-x-cd-end');
+    var restart = function () {
+      $('sami-gallery-x-cd-buy').disabled = true;
+      cdEnd.target = new Date(Date.now() + 10 * 1000).toISOString();
+    };
+    restart();
+    on('sami-gallery-x-cd-again', 'click', restart);
+    on('sami-gallery-x-cd-end', 'samiEnd', function () { $('sami-gallery-x-cd-buy').disabled = false; });
+
+    // Cronómetro manejado desde fuera
+    var sw = $('sami-gallery-x-sw');
+    on('sami-gallery-x-sw-start', 'click', function () { sw.start(); });
+    on('sami-gallery-x-sw-lap', 'click', function () { sw.lap(); });
+    on('sami-gallery-x-sw-pause', 'click', function () { sw.pause(); });
+    on('sami-gallery-x-sw', 'samiLap', function (e) {
+      var d = e.detail || {};
+      $('sami-gallery-x-sw-out').textContent = 'samiLap · #' + d.n + ' · ' + (d.lap / 1000).toFixed(1) + ' s';
+    });
+  })();
+  // <<< más ejemplos: b2
+  // >>> más ejemplos: b3
+  (function () {
+    function $(x) { return document.getElementById(x); }
+    var real = window.document;
+    var on = function (id, ev, fn) { var el = real.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    var money = function (n, cur) { return new Intl.NumberFormat(real.documentElement.lang || 'es', { style: 'currency', currency: cur || 'PEN' }).format(n); };
+
+    // Carrito con cupón
+    $('sami-gallery-x-cart').promoValidate = function (code) {
+      return String(code || '').toUpperCase() === 'NORTE20' ? { ok: true, message: '20 % de descuento aplicado' } : { ok: false, message: 'El código no existe o ya venció.' };
+    };
+    on('sami-gallery-x-cart', 'samiCheckout', function (e) {
+      var t = e.detail.totals || {};
+      $('sami-gallery-x-cart-out').textContent = 'samiCheckout · ' + e.detail.items.length + ' · ' + money(t.total != null ? t.total : 0);
+    });
+
+    // Cambio de euros con cupón que mejora el tipo
+    $('sami-gallery-x-fx').couponValidate = function (code) {
+      return String(code || '').toUpperCase() === 'NORTEFX' ? { ok: true, message: 'Tipo de cambio mejorado', bonus: 0.015 } : { ok: false, message: 'El código no existe o ya venció.' };
+    };
+    on('sami-gallery-x-fx', 'samiSubmit', function (e) {
+      var d = e.detail;
+      $('sami-gallery-x-fx-out').textContent = money(d.send, d.sendCurrency) + ' → ' + money(d.receive, d.receiveCurrency) + ' · ' + d.rate;
+    });
+
+    // Combo con cantidades
+    on('sami-gallery-x-popts', 'samiChange', function (e) {
+      $('sami-gallery-x-popts-out').textContent = (e.detail.valid ? '' : '⚠ ') + e.detail.summary + ' · ' + money(e.detail.total);
+    });
+
+    // Pasajeros
+    on('sami-gallery-x-guests', 'samiChange', function (e) { $('sami-gallery-x-guests-out').textContent = e.detail.summary; });
+
+    // Precios: plan elegido
+    on('sami-gallery-x-pricing', 'samiSelect', function (e) {
+      $('sami-gallery-x-pricing-out').textContent = 'samiSelect · ' + e.detail.plan.name + ' · ' + money(e.detail.price);
+    });
+
+    // Entradas: al pago
+    on('sami-gallery-x-tsel', 'samiCheckout', function (e) {
+      $('sami-gallery-x-tsel-out').textContent = 'samiCheckout · ' + e.detail.count + ' · ' + money(e.detail.total);
+    });
+  })();
+  // <<< más ejemplos: b3
+  // >>> más ejemplos: b4
+  (function () {
+    function $(x) { return document.getElementById(x); }
+    var real = window.document;
+    var on = function (id, ev, fn) { var el = real.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    on('sami-gallery-x-contact', 'samiContact', function (e) { $('sami-gallery-x-contact-out').textContent = 'samiContact · ' + e.detail.channel; });
+    on('sami-gallery-x-contact', 'samiReveal', function () { $('sami-gallery-x-contact-out').textContent = 'samiReveal'; });
+    on('sami-gallery-x-pcard-reveal', 'click', function () {
+      var c = $('sami-gallery-x-pcard');
+      c.reveal = !c.reveal;
+      $('sami-gallery-x-pcard-reveal').label = c.reveal ? 'Ocultar número' : 'Mostrar número';
+    });
+    on('sami-gallery-x-rcard', 'samiAction', function (e) { $('sami-gallery-x-rcard-out').textContent = 'samiAction · ' + e.detail.action + ' · ' + e.detail.id; });
+  })();
+  // <<< más ejemplos: b4
+  // >>> más ejemplos: b5
+  (function () {
+    function $(x) { return document.getElementById(x); }
+    var real = window.document;
+    var on = function (id, ev, fn) { var el = real.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    var out = function (id, text) { var el = real.getElementById(id); if (el) el.textContent = text; };
+
+    // Hoja de acciones
+    on('sami-gallery-x-asheet-open', 'click', function () { $('sami-gallery-x-asheet').present(); });
+    on('sami-gallery-x-asheet', 'samiSelect', function (e) { out('sami-gallery-x-asheet-out', 'samiSelect · ' + (e.detail.value || e.detail.role || '')); });
+
+    // Fecha y hora
+    on('sami-gallery-x-dtbtn', 'samiChange', function (e) { out('sami-gallery-x-dtbtn-out', 'samiChange · ' + e.detail); });
+
+    // Catálogo por páginas
+    var infList = real.getElementById('sami-gallery-x-inf-list');
+    var page = 0;
+    var NAMES = ['Café en grano', 'Café molido', 'Taza de cerámica', 'Prensa francesa', 'Molinillo manual', 'Filtros de papel'];
+    var addPage = function () {
+      if (!infList) return;
+      page++;
+      var more = [];
+      for (var k = 0; k < 8; k++) {
+        var n = (page - 1) * 8 + k + 1;
+        more.push({ id: 'p' + n, label: NAMES[n % NAMES.length] + ' · ' + n, meta: 'S/ ' + (18 + (n % 7) * 6).toFixed(2) });
+      }
+      infList.items = (infList.items && infList.items.length ? infList.items : []).concat(more);
+    };
+    addPage();
+    on('sami-gallery-x-inf', 'samiInfinite', function (e) {
+      setTimeout(function () {
+        addPage();
+        e.detail.complete();
+        if (page >= 4) $('sami-gallery-x-inf').disabled = true;
+      }, 700);
+    });
+
+    // Banner de instalación
+    on('sami-gallery-x-install', 'samiInstall', function (e) { out('sami-gallery-x-install-out', 'samiInstall · ' + e.detail.outcome); });
+    on('sami-gallery-x-install', 'samiDismiss', function () { out('sami-gallery-x-install-out', 'samiDismiss'); });
+
+    // Carga con pasos
+    on('sami-gallery-x-loading-open', 'click', function () {
+      var l = $('sami-gallery-x-loading');
+      l.message = 'Validando tu pedido…';
+      l.present();
+      setTimeout(function () { l.message = 'Procesando el pago…'; }, 900);
+      setTimeout(function () { l.message = 'Confirmando con la tienda…'; }, 1800);
+      setTimeout(function () { l.dismiss(); out('sami-gallery-x-loading-out', 'Pedido enviado.'); }, 2700);
+    });
+
+    // Ajustes en varias pantallas
+    on('sami-gallery-x-navstack-menu', 'samiSelect', function (e) {
+      var id = e.detail && (e.detail.id || (e.detail.item && e.detail.item.id) || e.detail.value);
+      if (id) $('sami-gallery-x-navstack').push(id);
+    });
+    on('sami-gallery-x-navstack', 'samiNavChange', function (e) { out('sami-gallery-x-navstack-out', 'samiNavChange · ' + e.detail.direction + ' · ' + e.detail.stack.join(' › ')); });
+
+    // Sin conexión simulado
+    on('sami-gallery-x-offline-sim', 'samiChange', function (e) { window.dispatchEvent(new Event(e.detail ? 'offline' : 'online')); });
+    on('sami-gallery-x-offline', 'samiNetworkChange', function (e) { out('sami-gallery-x-offline-out', 'samiNetworkChange · ' + (e.detail.online ? 'online' : 'offline')); });
+
+    // Bienvenida con imágenes
+    on('sami-gallery-x-onb-open', 'click', function () { $('sami-gallery-x-onb').present(); });
+    on('sami-gallery-x-onb', 'samiDone', function (e) { out('sami-gallery-x-onb-out', e.detail.skipped ? 'La saltó' : 'La terminó'); });
+
+    // Tirar para actualizar
+    on('sami-gallery-x-refresher-btn', 'click', function () { $('sami-gallery-x-refresher').refresh(); });
+    var newMsgs = 0;
+    on('sami-gallery-x-refresher', 'samiRefresh', function (e) {
+      setTimeout(function () {
+        var l = real.getElementById('sami-gallery-x-refresher-list');
+        newMsgs++;
+        if (l) l.items = [{ id: 'n' + newMsgs, label: 'Norte Store', description: 'Mensaje nuevo ' + newMsgs, badge: 'Nuevo', badgeTone: 'accent' }].concat(l.items || []);
+        e.detail.complete();
+      }, 1000);
+    });
+
+    // Lector de códigos
+    on('sami-gallery-x-scanner', 'samiScan', function (e) { out('sami-gallery-x-scanner-out', 'samiScan · ' + e.detail.format + ' · ' + e.detail.value); });
+
+    // Hoja a la medida, con acciones
+    var sheet = $('sami-gallery-x-sheet');
+    on('sami-gallery-x-sheet-open', 'click', function () { sheet.present(); });
+    on('sami-gallery-x-sheet-cancel', 'click', function () { sheet.dismiss(); });
+    on('sami-gallery-x-sheet-ok', 'click', function () {
+      out('sami-gallery-x-sheet-out', 'Envío: ' + $('sami-gallery-x-sheet-radio').value);
+      sheet.dismiss();
+    });
+    var sheet2 = $('sami-gallery-x-sheet2');
+    on('sami-gallery-x-sheet2-open', 'click', function () { sheet2.present(); });
+    on('sami-gallery-x-sheet2-no', 'click', function () { sheet2.dismiss(); });
+    on('sami-gallery-x-sheet2-ok', 'click', function () { sheet2.dismiss(); });
+
+    // Firma
+    var sign = $('sami-gallery-x-sign');
+    on('sami-gallery-x-sign-undo', 'click', function () { sign.undo(); });
+    on('sami-gallery-x-sign-clear', 'click', function () { sign.clear(); var i = real.getElementById('sami-gallery-x-sign-img'); if (i) i.hidden = true; });
+    on('sami-gallery-x-sign-png', 'click', function () {
+      sign.isEmpty().then(function (empty) {
+        if (empty) return;
+        sign.toDataUrl().then(function (url) { var i = real.getElementById('sami-gallery-x-sign-img'); if (i) { i.src = url; i.hidden = false; } });
+      });
+    });
+
+    // Deslizar
+    on('sami-gallery-x-sliding-start', 'click', function () { $('sami-gallery-x-sliding').open('start'); });
+    on('sami-gallery-x-sliding-end', 'click', function () { $('sami-gallery-x-sliding').open('end'); });
+    on('sami-gallery-x-sliding', 'samiAction', function (e) { out('sami-gallery-x-sliding-out', 'samiAction · ' + e.detail.value); $('sami-gallery-x-sliding').close(); });
+
+    // Ruedas de la hora
+    on('sami-gallery-x-wheel', 'samiChange', function (e) { var v = e.detail.values; out('sami-gallery-x-wheel-out', v.h + ':' + v.m + ' ' + v.ampm); });
+  })();
+  // <<< más ejemplos: b5
+  // >>> más ejemplos: b6
+  (function () {
+    function $(x) { return document.getElementById(x); }
+    var real = window.document;
+    var on = function (id, ev, fn) { var el = real.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    var out = function (id, text) { var el = real.getElementById(id); if (el) el.textContent = text; };
+
+    // Barra inferior: cambia la «pantalla» sin salir de la página
+    on('sami-gallery-x-bnav', 'samiNavigate', function (e) {
+      if (e.preventDefault) e.preventDefault();
+      $('sami-gallery-x-bnav').active = e.detail.href;
+      out('sami-gallery-x-bnav-view', e.detail.label);
+    });
+    on('sami-gallery-x-catmenu', 'samiSelect', function (e) { out('sami-gallery-x-catmenu-out', 'samiSelect · ' + JSON.stringify(e.detail)); });
+    on('sami-gallery-x-navo', 'samiSelect', function (e) { $('sami-gallery-x-navo').value = e.detail.id; out('sami-gallery-x-navo-out', 'samiSelect · ' + e.detail.label); });
+    on('sami-gallery-x-pager', 'samiNavigate', function (e) {
+      e.detail.originalEvent && e.detail.originalEvent.preventDefault();
+      out('sami-gallery-x-pager-out', 'samiNavigate · ' + e.detail.kind + ' · ' + e.detail.href);
+    });
+    on('sami-gallery-x-lang', 'samiChange', function (e) { out('sami-gallery-x-lang-out', 'samiChange · ' + e.detail.value); });
+    on('sami-gallery-x-cmd-open', 'click', function () { $('sami-gallery-x-cmd').show(); });
+    on('sami-gallery-x-cmd', 'samiSelect', function (e) { out('sami-gallery-x-cmd-out', 'samiSelect · ' + e.detail.id); });
+    on('sami-gallery-x-sfield', 'samiFieldChange', function (e) { out('sami-gallery-x-sfield-out', 'samiFieldChange · ' + e.detail.value); });
+    on('sami-gallery-x-pag', 'samiPageChange', function (e) { $('sami-gallery-x-pag').page = e.detail; out('sami-gallery-x-pag-out', 'samiPageChange · ' + e.detail); });
+
+    // Pantallas en iframe a su ancho de CSS (1280 px, o 390 px con --phone), escaladas al ancho
+    // de la tarjeta: se ven como en escritorio o como en un teléfono
+    Array.prototype.forEach.call(real.querySelectorAll('.sami-gallery-app-frame'), function (box) {
+      var frame = box.querySelector('iframe');
+      var fit = function () {
+        var k = Math.min(1, box.clientWidth / (frame.offsetWidth || 1280));
+        frame.style.transform = 'scale(' + k + ')';
+        box.style.height = Math.round((frame.offsetHeight || 800) * k) + 'px';
+      };
+      fit();
+      if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fit).observe(box);
+    });
+  })();
+  // <<< más ejemplos: b6
+  // >>> más ejemplos: b7
+  (function () {
+    function $(x) { return document.getElementById(x); }
+    var real = window.document;
+    var on = function (id, ev, fn) { var el = real.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    var out = function (id, text) { var el = real.getElementById(id); if (el) el.textContent = text; };
+
+    on('sami-gallery-x-curr', 'samiLocked', function (e) { out('sami-gallery-x-curr-out', 'samiLocked · ' + e.detail.lesson.title); });
+    on('sami-gallery-x-curr', 'samiSelect', function (e) { out('sami-gallery-x-curr-out', 'samiSelect · ' + e.detail.lesson.title); });
+    on('sami-gallery-x-acc-open', 'click', function () { $('sami-gallery-x-acc').expandAll(); });
+    on('sami-gallery-x-acc-close', 'click', function () { $('sami-gallery-x-acc').collapseAll(); });
+    on('sami-gallery-x-acc', 'samiToggle', function (e) { out('sami-gallery-x-acc-out', 'samiToggle · ' + e.detail); });
+    on('sami-gallery-x-sort', 'samiChange', function (e) {
+      var items = (e.detail && (e.detail.items || e.detail)) || [];
+      out('sami-gallery-x-sort-out', 'samiChange · ' + (Array.isArray(items) ? items.map(function (i) { return i.id || i; }).join(', ') : ''));
+    });
+
+    // Chat que responde
+    var replies = ['Gracias, ya lo reviso.', 'Te la reenvié a tu correo. ¿Te llegó?', '¡Perfecto! ¿Algo más?'];
+    var turn = 0;
+    on('sami-gallery-x-chat', 'samiSend', function () {
+      var chat = $('sami-gallery-x-chat');
+      var t = new Date();
+      var time = ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2);
+      setTimeout(function () {
+        chat.addMessage({ id: 'r' + Date.now(), author: 'Soporte Norte Labs', text: replies[turn++ % replies.length], time: time });
+      }, 900);
+    });
+    on('sami-gallery-x-cmt', 'samiComment', function (e) { out('sami-gallery-x-cmt-out', 'samiComment · ' + e.detail.comment.text); });
+    on('sami-gallery-x-cmt', 'samiLike', function (e) { out('sami-gallery-x-cmt-out', 'samiLike · ' + e.detail.id + ' · ' + e.detail.likes); });
+    on('sami-gallery-x-kanban', 'samiCardMove', function (e) { out('sami-gallery-x-kanban-out', 'samiCardMove · ' + JSON.stringify(e.detail)); });
+    on('sami-gallery-x-fc', 'samiConvert', function (e) { out('sami-gallery-x-fc-out', 'samiConvert · ' + e.detail.items.length); });
+
+    // Código que se ejecuta: se calcula aquí (sin eval) y se muestra en el slot output
+    on('sami-gallery-x-code', 'samiRun', function () {
+      var total = 1240 * 1.18;
+      out('sami-gallery-x-code-out', new Intl.NumberFormat(real.documentElement.lang || 'es', { minimumFractionDigits: 2 }).format(total));
+    });
+
+    // Capas
+    on('sami-gallery-x-drawer-open', 'click', function () { $('sami-gallery-x-drawer').show(); });
+    on('sami-gallery-x-drawer2-open', 'click', function () { $('sami-gallery-x-drawer2').show(); });
+    on('sami-gallery-x-drawer2-cancel', 'click', function () { $('sami-gallery-x-drawer2').close(); });
+    on('sami-gallery-x-drawer2-save', 'click', function () { $('sami-gallery-x-drawer2').close(); if (window.samiToast) window.samiToast.success('Cliente guardado'); });
+    on('sami-gallery-x-modal-open', 'click', function () { $('sami-gallery-x-modal').show(); });
+    on('sami-gallery-x-modal-cancel', 'click', function () { $('sami-gallery-x-modal').close(); });
+    on('sami-gallery-x-modal-ok', 'click', function () { $('sami-gallery-x-modal').close(); if (window.samiToast) window.samiToast('Acceso quitado'); });
+    on('sami-gallery-x-modal2-open', 'click', function () { $('sami-gallery-x-modal2').show(); });
+    on('sami-gallery-x-modal2-save', 'click', function () { $('sami-gallery-x-modal2-text').value = ''; $('sami-gallery-x-modal2').close(); });
+    on('sami-gallery-x-modal2', 'samiRequestClose', function (e) {
+      if (!$('sami-gallery-x-modal2-text').value) return; // sin texto: se cierra solo
+      e.preventDefault();
+      window.samiConfirm({ title: '¿Descartar la nota?', message: 'Se perderá lo que escribiste.', confirmLabel: 'Descartar', tone: 'danger' }).then(function (ok) {
+        if (ok) { $('sami-gallery-x-modal2-text').value = ''; $('sami-gallery-x-modal2').close(); }
+      });
+    });
+  })();
+  // <<< más ejemplos: b7
+  // >>> más ejemplos: b8
+  (function () {
+    function $(x) { return document.getElementById(x); }
+    var real = window.document;
+    var on = function (id, ev, fn) { var el = real.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    var out = function (id, text) { var el = real.getElementById(id); if (el) el.textContent = text; };
+
+    // Formularios
+    var promo = $('sami-gallery-x-promo');
+    if (promo && promo.tagName) {
+      promo.validate = function (code) {
+        return new Promise(function (resolve) {
+          setTimeout(function () {
+            if (code === 'NORTE10') resolve({ ok: true, message: '−10 % aplicado' });
+            else if (code === 'VENCIDO1') resolve({ ok: false, message: 'Este código venció el 30 de noviembre.' });
+            else resolve({ ok: false, message: 'El código no existe.' });
+          }, 1000);
+        });
+      };
+    }
+    on('sami-gallery-x-promo', 'samiApply', function (e) { out('sami-gallery-x-promo-out', 'samiApply · ' + e.detail.code); });
+    on('sami-gallery-x-promo2', 'samiRemove', function (e) { out('sami-gallery-x-promo2-out', 'samiRemove · ' + e.detail.code); });
+    on('sami-gallery-x-cbx', 'samiChange', function (e) { out('sami-gallery-x-cbx-out', 'samiChange · ' + e.detail); });
+    on('sami-gallery-x-dp', 'samiChange', function (e) { out('sami-gallery-x-dp-out', 'samiChange · ' + e.detail); });
+    on('sami-gallery-x-rte', 'samiInput', function (e) { out('sami-gallery-x-rte-out', 'samiInput · ' + e.detail.length + ' car. de HTML'); });
+    on('sami-gallery-x-form', 'samiSubmit', function (e) {
+      e.preventDefault && e.preventDefault();
+      out('sami-gallery-x-form-out', 'samiSubmit · ' + (e.detail.valid ? 'válido' : 'con errores') + ' · ' + JSON.stringify(e.detail.values));
+    });
+    on('sami-gallery-x-form', 'samiInvalid', function (e) { out('sami-gallery-x-form-out', 'samiInvalid · ' + e.detail.count); });
+    on('sami-gallery-x-wizard', 'samiStepChange', function (e) { out('sami-gallery-x-wizard-out', 'samiStepChange · ' + e.detail.from + ' → ' + e.detail.to); });
+    on('sami-gallery-x-wizard', 'samiSubmit', function (e) { out('sami-gallery-x-wizard-out', 'samiSubmit · ' + JSON.stringify(e.detail.data)); });
+    on('sami-gallery-x-wizard-last', 'click', function () { $('sami-gallery-x-wizard').goTo(2); });
+
+    // Fechas
+    on('sami-gallery-x-cal', 'samiEventClick', function (e) { out('sami-gallery-x-cal-out', 'samiEventClick · ' + e.detail.title); });
+    on('sami-gallery-x-cal', 'samiMonthChange', function (e) { out('sami-gallery-x-cal-out', 'samiMonthChange · ' + e.detail); });
+    on('sami-gallery-x-cal2', 'samiRangeSelect', function (e) { out('sami-gallery-x-cal2-out', 'samiRangeSelect · ' + e.detail.start + ' → ' + e.detail.end); });
+    on('sami-gallery-x-cal2', 'samiEventClick', function (e) { out('sami-gallery-x-cal2-out', 'samiEventClick · ' + e.detail.title); });
+    on('sami-gallery-x-hours', 'samiChange', function (e) { out('sami-gallery-x-hours-out', 'samiChange · ' + JSON.stringify(e.detail)); });
+    on('sami-gallery-x-evform', 'samiSubmit', function (e) { out('sami-gallery-x-evform-out', 'samiSubmit · ' + e.detail.title + ' · ' + e.detail.start); });
+
+    // Mapas
+    on('sami-gallery-x-bus', 'samiChange', function (e) { out('sami-gallery-x-bus-out', 'samiChange · ' + e.detail.value.join(', ') + ' · S/ ' + e.detail.total); });
+    var cinema = $('sami-gallery-x-cinema');
+    function cinemaSummary() {
+      cinema.getSelection().then(function (s) {
+        out('sami-gallery-x-cinema-out', s.value.length ? s.value.length + ' entradas (' + s.value.join(', ') + ') · S/ ' + s.total : 'Elige tus asientos');
+      });
+    }
+    if (cinema && cinema.tagName) customElements.whenDefined('sami-seat-map').then(function () { return cinema.componentOnReady(); }).then(cinemaSummary);
+    on('sami-gallery-x-cinema', 'samiChange', cinemaSummary);
+    on('sami-gallery-x-cinema-buy', 'click', cinemaSummary);
+
+    // Medios
+    on('sami-gallery-x-compare', 'samiChange', function (e) { out('sami-gallery-x-compare-out', 'samiChange · ' + Math.round(e.detail) + ' %'); });
+    var cropTimer;
+    function cropPreview() {
+      clearTimeout(cropTimer);
+      cropTimer = setTimeout(function () {
+        $('sami-gallery-x-crop').toDataURL('image/png').then(function (url) { if (url) $('sami-gallery-x-crop-prev').src = url; });
+      }, 150);
+    }
+    on('sami-gallery-x-crop', 'samiChange', cropPreview);
+    on('sami-gallery-x-crop', 'samiLoad', cropPreview);
+    on('sami-gallery-x-zoom', 'samiChange', function (e) { out('sami-gallery-x-zoom-out', 'samiChange · ' + e.detail); });
+    Array.prototype.forEach.call(real.querySelectorAll('.sami-gallery-x-seek'), function (b) {
+      b.addEventListener('click', function () { $('sami-gallery-x-player').seek(+b.getAttribute('data-time')); });
+    });
+    on('sami-gallery-x-player', 'samiTimeUpdate', function (e) {
+      out('sami-gallery-x-player-out', 'samiTimeUpdate · ' + e.detail.currentTime.toFixed(1) + ' / ' + (e.detail.duration || 0).toFixed(1) + ' s');
+    });
+    on('sami-gallery-x-evform-save', 'click', function () {
+      $('sami-gallery-x-evform').submit().then(function (ev) { if (!ev) out('sami-gallery-x-evform-out', 'Revisa los campos marcados.'); });
+    });
+  })();
+  // <<< más ejemplos: b8
+  // >>> más ejemplos: b9
+  (function () {
+    function $(x) { return document.getElementById(x); }
+    var real = window.document;
+    var on = function (id, ev, fn) { var el = real.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    var out = function (id, text) { var el = real.getElementById(id); if (el) el.textContent = text; };
+
+    // Móvil
+    on('sami-gallery-x-asheet2-open', 'click', function () { $('sami-gallery-x-asheet2').present(); });
+    on('sami-gallery-x-asheet2', 'samiSelect', function (e) { out('sami-gallery-x-asheet2-out', 'samiSelect · ' + (e.detail.value || e.detail.role || '')); });
+    on('sami-gallery-x-sheet3-open', 'click', function () { $('sami-gallery-x-sheet3').present(); });
+    on('sami-gallery-x-sheet3-max', 'click', function () { $('sami-gallery-x-sheet3').setBreakpoint(0.95); });
+    on('sami-gallery-x-sheet3-ok', 'click', function () { $('sami-gallery-x-sheet3').dismiss(); });
+    on('sami-gallery-x-sheet3', 'samiBreakpoint', function (e) { out('sami-gallery-x-sheet3-out', 'samiBreakpoint · ' + e.detail.value); });
+    on('sami-gallery-x-loading2-open', 'click', function () { out('sami-gallery-x-loading2-out', ''); $('sami-gallery-x-loading2').present(); });
+    on('sami-gallery-x-loading2', 'samiClose', function () { out('sami-gallery-x-loading2-out', 'samiClose · el banco no respondió a tiempo: inténtalo de nuevo.'); });
+    on('sami-gallery-x-onb2-open', 'click', function () { $('sami-gallery-x-onb2').present(); });
+    on('sami-gallery-x-onb2', 'samiSlide', function (e) { out('sami-gallery-x-onb2-out', 'samiSlide · ' + e.detail.index); });
+    on('sami-gallery-x-onb2', 'samiDone', function (e) { out('sami-gallery-x-onb2-out', 'samiDone · skipped: ' + e.detail.skipped); });
+    on('sami-gallery-x-scanner2', 'samiScan', function (e) { out('sami-gallery-x-scanner2-out', 'samiScan · ' + e.detail.value); });
+    on('sami-gallery-x-offline2-check', 'click', function () {
+      $('sami-gallery-x-offline2').isOnline().then(function (ok) { out('sami-gallery-x-offline2-out', 'isOnline() · ' + ok); });
+    });
+
+    // Avisos que se cargan antes de llegar al final
+    var inf2List = $('sami-gallery-x-inf2-list');
+    var inf2Page = 0;
+    var AVISOS = ['Pago recibido', 'Nuevo pedido', 'Factura emitida', 'Cliente nuevo', 'Stock bajo', 'Reseña nueva'];
+    function inf2Add() {
+      inf2Page++;
+      var more = [];
+      for (var k = 0; k < 6; k++) {
+        var n = (inf2Page - 1) * 6 + k + 1;
+        more.push({ id: 'a' + n, label: AVISOS[n % AVISOS.length], description: 'Hace ' + n * 3 + ' min', icon: 'bell' });
+      }
+      inf2List.items = (inf2List.items && inf2List.items.length ? inf2List.items : []).concat(more);
+    }
+    if (inf2List && inf2List.tagName) inf2Add();
+    on('sami-gallery-x-inf2', 'samiInfinite', function (e) {
+      setTimeout(function () {
+        inf2Add();
+        e.detail.complete();
+        if (inf2Page >= 3) $('sami-gallery-x-inf2').disabled = true;
+      }, 500);
+    });
+
+    on('sami-gallery-x-signform', 'samiSubmit', function (e) {
+      if (!e.detail.valid) return;
+      out('sami-gallery-x-signform-out', 'samiSubmit · firma: ' + String(e.detail.values.firma).slice(0, 22) + '… (' + String(e.detail.values.firma).length + ' car.)');
+      $('sami-gallery-x-sign2').disabled = true;
+    });
+    on('sami-gallery-x-navstack2-list', 'samiSelect', function (e) { $('sami-gallery-x-navstack2').push(e.detail.id); });
+    on('sami-gallery-x-navstack2-all', 'click', function () { $('sami-gallery-x-navstack2').setRoot('pedidos'); });
+    on('sami-gallery-x-sliding2', 'samiAction', function (e) { out('sami-gallery-x-sliding2-out', 'samiAction · ' + e.detail.value); });
+
+    // Capas, avisos y colaboración
+    on('sami-gallery-x-drawer3-open', 'click', function () { $('sami-gallery-x-drawer3').show(); });
+    on('sami-gallery-x-tour2-start', 'click', function () { $('sami-gallery-x-tour2').start(0); });
+    on('sami-gallery-x-kanban2', 'samiAddCard', function (e) { out('sami-gallery-x-kanban2-out', 'samiAddCard · ' + e.detail); });
+  })();
+  // <<< más ejemplos: b9
+  // >>> más ejemplos: b10
+  (function () {
+    function $(x) { return document.getElementById(x); }
+    var real = window.document;
+    var on = function (id, ev, fn) { var el = real.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    var out = function (id, text) { var el = real.getElementById(id); if (el) el.textContent = text; };
+
+    // Paginación que cambia una lista (18 facturas, 4 por página)
+    var FACT = [];
+    var CLI = ['Norte Café S.A.C.', 'Norte Fit E.I.R.L.', 'Norte Viajes S.A.C.'];
+    for (var f = 0; f < 18; f++) FACT.push({ id: 'f' + (f + 1), label: 'F001-0000' + (4821 + f), description: CLI[f % 3] + ' · S/ ' + (320 + f * 57) + ',00', icon: 'file-text' });
+    on('sami-gallery-x-pag2', 'samiPageChange', function (e) { $('sami-gallery-x-pag2-list').items = FACT.slice((e.detail - 1) * 4, e.detail * 4); });
+
+    // Barra inferior de reparto
+    on('sami-gallery-x-bnav2', 'samiNavigate', function (e) {
+      if (e.preventDefault) e.preventDefault();
+      $('sami-gallery-x-bnav2').active = e.detail.href;
+      out('sami-gallery-x-bnav2-view', e.detail.label);
+    });
+
+    // Idioma en el pie (no cambia la página)
+    on('sami-gallery-x-lang3', 'samiChange', function (e) { out('sami-gallery-x-lang3-out', 'samiChange · ' + e.detail); });
+
+    // Tirar para actualizar, desactivado mientras se edita
+    on('sami-gallery-x-refresher2-edit', 'samiChange', function (e) {
+      $('sami-gallery-x-refresher2').disabled = e.detail;
+      out('sami-gallery-x-refresher2-out', e.detail ? 'disabled · sin gesto' : 'Gesto activo: tira de la lista hacia abajo');
+    });
+    on('sami-gallery-x-refresher2', 'samiRefresh', function (e) {
+      setTimeout(function () {
+        out('sami-gallery-x-refresher2-out', 'samiRefresh · tareas al día');
+        e.detail.complete();
+      }, 900);
+    });
+
+    // Pila con el historial del navegador
+    on('sami-gallery-x-navstack3-list', 'samiSelect', function (e) { $('sami-gallery-x-navstack3').push(e.detail.id); });
+    on('sami-gallery-x-navstack3', 'samiNavChange', function (e) { out('sami-gallery-x-navstack3-out', 'samiNavChange · ' + e.detail.direction + ' · ' + e.detail.stack.join(' › ')); });
+
+    // Cookies: abrir con open y leer la elección
+    on('sami-gallery-x-cc3-open', 'click', function () { $('sami-gallery-x-cc3').open = true; });
+    on('sami-gallery-x-cc3-get', 'click', function () {
+      $('sami-gallery-x-cc3').getConsent().then(function (c) {
+        var cats = c ? Object.keys(c.categories || {}).filter(function (k) { return c.categories[k]; }) : [];
+        out('sami-gallery-x-cc3-out', 'getConsent() · ' + (cats.length ? cats.join(', ') : 'solo las necesarias'));
+      });
+    });
+    on('sami-gallery-x-cc3', 'samiConsent', function (e) {
+      var cats = Object.keys(e.detail.categories || {}).filter(function (k) { return e.detail.categories[k]; });
+      out('sami-gallery-x-cc3-out', 'samiConsent · ' + (cats.length ? cats.join(', ') : 'solo las necesarias'));
+    });
+
+    // Paleta para ir a un cliente
+    on('sami-gallery-x-cmd3-open', 'click', function () { $('sami-gallery-x-cmd3').show(); });
+    on('sami-gallery-x-cmd3', 'samiSelect', function (e) { out('sami-gallery-x-cmd3-out', 'samiSelect · ' + e.detail.label + (e.detail.hint ? ' · RUC ' + e.detail.hint : '')); });
+
+    // Evento de todo el día
+    on('sami-gallery-x-evform3-save', 'click', function () {
+      $('sami-gallery-x-evform3').submit().then(function (ev) {
+        out('sami-gallery-x-evform3-out', ev ? 'submit() · ' + ev.title + ' · ' + ev.start + (ev.end ? ' → ' + ev.end : '') : 'submit() · revisa el formulario');
+      });
+    });
+    on('sami-gallery-x-evform3-reset', 'click', function () { $('sami-gallery-x-evform3').reset(); out('sami-gallery-x-evform3-out', 'reset()'); });
+  })();
+  // <<< más ejemplos: b10
 })();

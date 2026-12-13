@@ -1,6 +1,46 @@
 # Cambios
 
-## Sin publicar
+## 1.0.0 (sin publicar)
+
+Primera versión estable. La 0.1.0 queda **deprecada**: no llegó a publicarse en npm (la última publicada es la 0.0.9) y sus cambios, incluido el cambio incompatible de `sami.css`, llegan con esta versión.
+
+### SAMI Skills: SAMI para agentes de IA
+- Carpeta nueva **`sami-skills/`** con dos skills para que cualquier proyecto diseñe y construya con SAMI desde Claude, GitHub Copilot, Cursor, Codex u otros agentes. Sustituye como guía de diseño a las skills externas de `Base/` (emilkowalski, impeccable): todo sale de SAMI.
+  - **`sami-design`** (nivel diseño): tokens `--sami-*`, marca y tema completo, claro/oscuro, escalas, movimiento, estados, rejilla, kit solo CSS y un formato de revisión `Antes | Después | Por qué`.
+  - **`sami-components`** (nivel componentes): instalación, contrato de props y eventos, elección de componente, recetas por framework, pantallas completas y apps móviles.
+- `npm run skills:build` (`scripts/sami-skills.js`) genera desde la librería el catálogo, una ficha de API por componente (185), la tabla de tokens en claro y oscuro, los adaptadores para Copilot (`.github/instructions`), Cursor (`.mdc`) y `AGENTS.md`, y el plugin/marketplace de Claude Code. El paquete npm incluye la carpeta.
+- Las fichas de API incluyen los **tipos de datos** de cada prop, evento y método (`NavItem`, `DataTableColumn`, `ChartData`…, con los tipos que contienen) y los valores válidos de cada prop.
+- Referencias nuevas: **iconos** por categoría (desde `icons.ts`), **API de JavaScript** con firmas y JSDoc leídas con el compilador de TypeScript (incluye lo que solo está en `window.sami`, como `exportTable` o `toXlsx`), e **idiomas**, **seguridad** y **SEO** para agentes.
+- `skills:build` **valida** los ejemplos escritos a mano contra la librería (etiquetas, atributos, valores, eventos, iconos, imports, funciones, `window.sami` y enlaces): si algo no existe, falla con archivo y línea y no genera los ZIP.
+- `npm run skills:test` (`sami-skills/evals/`): 15 pruebas con Claude Code sobre cinco proyectos de ejemplo; comprueban que se active la skill correcta y, con `--full`, lo que escribe el agente.
+- Descripciones de las skills reescritas tras las pruebas («úsala siempre que el proyecto use SAMI, aunque el cambio sea pequeño») y `adapters/CLAUDE.md` para el proyecto que adopta SAMI: sin él la activación fue de 13/15; con él, 9/9 en los casos que fallaban, sin activaciones de más.
+
+### SAMI Skills en el sitio, en GitHub y en npm
+- Página nueva **Skills IA** (`demo/components-skills.html`), sexta pestaña de la barra superior con su propio menú lateral: qué son las SAMI Skills, para qué sirven (con el mismo pedido escrito sin y con skills), cómo instalarlas en cada agente (pestañas para Claude Code, Claude.ai, Copilot, Cursor y `AGENTS.md`), cómo usarlas, qué incluyen y cómo mantenerlas al día. Traducida al inglés y al portugués.
+- Enlazada desde la portada (menú, tarjeta, una sección «Construye con SAMI desde tu agente de IA», la ventaja «Listo para IA» y el pie), desde la introducción de la Guía SAMI y desde `llms.txt`.
+- **Instalación en una línea en Claude Code**: `.claude-plugin/marketplace.json` en la raíz del repositorio (apunta a `sami-skills/`), así que basta con `/plugin marketplace add jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203` y `/plugin install sami-skills@sami`.
+- `skills:build` genera además **`sami-skills/zip/sami-design.zip` y `sami-components.zip`** para subirlos a Claude.ai (sin dependencias, con zlib; idénticos byte a byte si nada cambia). El sitio los sirve en `sami-skills/zip/` (copia de `sami-skills/` en `www/`).
+- **Paquete npm**: versión `1.0.0` (npm tiene publicada la `0.0.9`; la `0.1.0` queda deprecada), descripción y palabras clave actualizadas, `prepublishOnly` (`build` + `skills:build`), `sami-skills/evals/` fuera del paquete y las dependencias solo de compilación (`rollup-plugin-node-polyfills`, `@stencil/webpack`, `copy-webpack-plugin`, `@types/estree`, `@types/webrtc`) pasan a `devDependencies`, para que no se instalen en los proyectos que usan SAMI.
+- README: sección **SAMI Skills: SAMI para agentes de IA** (qué es, instalar por agente, usar) y lista de pasos para publicar.
+- La versión de la barra lateral de la documentación («Documentación · v1.0.0») y de la cabecera de la guía sale de `package.json`: `siteChrome()` la escribe con `stampVersion()` (`src/demo/site.js`) al ejecutar `gallery:snippets` y `docs:site`.
+
+### Más ejemplos en las fichas de componentes
+- **187 tarjetas nuevas en la galería** para los componentes que tenían uno o dos ejemplos: ahora todos los componentes vigentes tienen **al menos tres** en su ficha. La única excepción es `sami-app-shell`, con dos, porque ocupa la pantalla entera. Cada tarjeta enseña un caso real con datos ficticios, explica en una línea qué propiedades usa y, si tiene interacción, la muestra en vivo con su evento o método (por ejemplo, el «Atrás» del navegador en `sami-nav-stack history`, una paginación que cambia la lista, el consentimiento de cookies abierto con `open`, la paleta de comandos para ir a un cliente o el editor de temas con vista previa). Todo está traducido al inglés y al portugués.
+- **Corrección en `sami-signature-pad`:** `required` no impedía enviar el formulario sin firmar. Ahora valida como los demás campos: `checkValidity()`, `resetValidation()`, `requiredMessage` y `validation`, con el error bajo el área de firma, `aria-invalid` y borde de error. Tiene una prueba nueva.
+- **Corrección en el tema con selector propio** (`themeCss`, `applyTheme`, `sami-theme-editor target`): dentro de la zona, las partes que tienen su propio `data-theme` (como la vista previa del editor, o una tarjeta en claro u oscuro) volvían a los colores de SAMI. Ahora también reciben el tema.
+- Galería:
+  - Las tarjetas pueden dar su código «Cómo usarlo» con `<template data-snippet-js>` y `<template data-snippet-html>`.
+  - Los textos de ayuda (`.sami-gallery-help`) se traducen como un párrafo entero, con su `<code>`, y se restauran al volver al español.
+  - `gallery-snippets.js` ya no acumula código repetido cuando un ejemplo incluye su propio `</sami-code-snippet>`. Se limpió el que se había acumulado en Documentos y Referencia.
+- `scripts/docs-site.js`:
+  - Hasta cuatro ejemplos completos por ficha (`MAX_EXAMPLES`).
+  - Tarjetas preferidas para los componentes que la puntuación no encuentra bien.
+  - Ya no ignora las tarjetas que hay después de un ejemplo que incluye su propio `</sami-app-shell>`.
+
+### Carga de la página: `contained` y más ejemplos; «Avisos y estados»
+- `sami-page-loader` gana **`contained`**: cubre solo su contenedor (un panel que recarga datos, una vista previa) en lugar de toda la página. No se apaga solo al cargar la página (se maneja con `open`, `show()` y `hide()`), marca `aria-busy` en el contenedor y no en `<html>`, y sami.css pone el contenedor en `position: relative` sin especificidad. Prueba nueva.
+- Su ficha pasa de un ejemplo a cuatro: pantalla completa y barra (ahora con su propio loader: el botón «Pantalla completa» no hacía nada), variantes en vista previa (por defecto, con logo, mensaje propio y barra), carga de un panel con `min-duration` y cambio de ruta en una app de una página con `samiLoaded`.
+- La categoría «Alertas y avisos» pasa a llamarse **«Avisos y estados»**, con icono `message-square`: incluye también la carga de la página y los estados vacíos, que no son alertas. La dirección (`components-alertas.html`) no cambia.
 
 ### Corrección: «Ir a una página» del menú lateral
 - El filtro de `sami-nav` (`filterable`) no filtraba: al escribir, el pintado de los resultados fallaba porque la variable del bucle se llamaba `h` y tapaba la función `h` de JSX. Ahora filtra en la documentación, en Ejemplos y en cualquier `sami-app-sidebar`, y muestra «Nada coincide con…» si no hay resultados.
@@ -717,7 +757,7 @@
 - Las etiquetas del eje X en barras horizontales estrechas ya no se superponen: se reducen o se alternan.
 - Un texto oculto para lectores de pantalla dentro de tablas y tableros con scroll horizontal ensanchaba la página en móvil.
 
-## 0.1.0
+## 0.1.0 (deprecada, no publicada: sus cambios llegan con la 1.0.0)
 
 ### Cambio incompatible
 - Los componentes ya no importan `global/base.scss` cada uno. Hay que cargar `dist/sami/sami.css` una vez en la página. Antes, cada componente repetía las utilidades globales en su CSS.

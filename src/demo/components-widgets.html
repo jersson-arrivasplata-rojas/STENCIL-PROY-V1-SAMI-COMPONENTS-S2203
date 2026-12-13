@@ -138,7 +138,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -154,7 +154,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -291,6 +291,168 @@
             </script>
           </sami-code-snippet>
         </section>
+
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-countdown-units">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-countdown-units">Cuenta atrás con otras unidades</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>units</code> elige qué se ve: solo días para fechas lejanas, o minutos y segundos para algo inminente.</p>
+        <div class="sami-gallery-stack">
+          <sami-countdown id="sami-gallery-x-cd-days" label="Faltan para Norte Summit 2027" units="days" size="sm"></sami-countdown>
+          <sami-countdown id="sami-gallery-x-cd-min" label="Tu reserva se libera en" units="minutes,seconds"></sami-countdown>
+        </div>
+        <template data-snippet-js>
+          // La fecha de destino: ISO o milisegundos
+          document.querySelector('sami-countdown').target = '2027-03-15T09:00:00-05:00';
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-countdown id="sami-gallery-x-cd-days" label="Faltan para Norte Summit 2027" units="days" size="sm"></sami-countdown>
+            <sami-countdown id="sami-gallery-x-cd-min" label="Tu reserva se libera en" units="minutes,seconds"></sami-countdown>
+          </script>
+          <script type="text/plain" data-language="js">
+            // La fecha de destino: ISO o milisegundos
+            document.querySelector('sami-countdown').target = '2027-03-15T09:00:00-05:00';
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-countdown-end">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-countdown-end">Al llegar a cero</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>samiEnd</code> avisa al terminar: aquí abre la venta. Cambiar <code>target</code> la reinicia.</p>
+        <sami-countdown id="sami-gallery-x-cd-end" label="La venta abre en" units="seconds" size="sm"></sami-countdown>
+        <div class="sami-gallery-row sami-mt-3">
+          <sami-button id="sami-gallery-x-cd-buy" variant="primary" icon="ticket" label="Comprar entradas" disabled></sami-button>
+          <sami-button id="sami-gallery-x-cd-again" variant="ghost" icon="refresh" label="Otra vez"></sami-button>
+        </div>
+        <template data-snippet-js>
+          const cuenta = document.querySelector('sami-countdown');
+          cuenta.target = Date.now() + 10_000;
+          cuenta.addEventListener('samiEnd', () => (document.querySelector('#comprar').disabled = false));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-countdown id="sami-gallery-x-cd-end" label="La venta abre en" units="seconds" size="sm"></sami-countdown>
+            <sami-button id="sami-gallery-x-cd-buy" variant="primary" icon="ticket" label="Comprar entradas" disabled></sami-button>
+            <sami-button id="sami-gallery-x-cd-again" variant="ghost" icon="refresh" label="Otra vez"></sami-button>
+          </script>
+          <script type="text/plain" data-language="js">
+            const cuenta = document.querySelector('sami-countdown');
+            cuenta.target = Date.now() + 10_000;
+            cuenta.addEventListener('samiEnd', () => (document.querySelector('#comprar').disabled = false));
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-tprog-one">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-tprog-one">Un solo periodo</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Para el avance del año o del trimestre en un panel: <code>periods</code> con uno solo y más <code>decimals</code>.</p>
+        <sami-time-progress label="Avance del año" periods="year" decimals="2"></sami-time-progress>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-time-progress label="Avance del año" periods="year" decimals="2"></sami-time-progress>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-tprog-at">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-tprog-at">En una fecha fija</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>at</code> calcula el avance en una fecha dada (informes, capturas, pruebas) en lugar de ahora.</p>
+        <sami-time-progress label="Al cierre del 30 de junio de 2026" at="2026-06-30T18:00:00" periods="month,quarter,year" decimals="0"></sami-time-progress>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-time-progress label="Al cierre del 30 de junio de 2026" at="2026-06-30T18:00:00" periods="month,quarter,year" decimals="0"></sami-time-progress>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-stopwatch-timer">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-stopwatch-timer">Temporizador sin atajos ni décimas</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Para un tiempo fijo (una pausa, un ejercicio): <code>presets=""</code> quita los tiempos rápidos y <code>tenths="false"</code> las décimas.</p>
+        <sami-stopwatch mode="timer" duration="90" presets="" tenths="false" label="Plancha: 90 segundos"></sami-stopwatch>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-stopwatch mode="timer" duration="90" presets="" tenths="false" label="Plancha: 90 segundos"></sami-stopwatch>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-stopwatch-api">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-stopwatch-api">Cronómetro manejado desde fuera</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Sus métodos <code>start()</code>, <code>pause()</code>, <code>lap()</code> y <code>reset()</code> sirven para controlarlo desde tu interfaz; <code>samiLap</code> trae cada vuelta.</p>
+        <sami-stopwatch id="sami-gallery-x-sw" label="Vueltas a la pista"></sami-stopwatch>
+        <div class="sami-gallery-row sami-mt-3">
+          <sami-button id="sami-gallery-x-sw-start" size="sm" icon="play" label="Iniciar"></sami-button>
+          <sami-button id="sami-gallery-x-sw-lap" size="sm" icon="bookmark" label="Vuelta"></sami-button>
+          <sami-button id="sami-gallery-x-sw-pause" size="sm" icon="pause" label="Pausar"></sami-button>
+        </div>
+        <p id="sami-gallery-x-sw-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          const crono = document.querySelector('sami-stopwatch');
+          await crono.start();
+          await crono.lap();
+          await crono.pause();
+          crono.addEventListener('samiLap', e => console.log(e.detail));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-stopwatch id="sami-gallery-x-sw" label="Vueltas a la pista"></sami-stopwatch>
+            <sami-button id="sami-gallery-x-sw-start" size="sm" icon="play" label="Iniciar"></sami-button>
+            <sami-button id="sami-gallery-x-sw-lap" size="sm" icon="bookmark" label="Vuelta"></sami-button>
+            <sami-button id="sami-gallery-x-sw-pause" size="sm" icon="pause" label="Pausar"></sami-button>
+          </script>
+          <script type="text/plain" data-language="js">
+            const crono = document.querySelector('sami-stopwatch');
+            await crono.start();
+            await crono.lap();
+            await crono.pause();
+            crono.addEventListener('samiLap', e => console.log(e.detail));
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-sysstatus-min">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-sysstatus-min">Estado mínimo: hora y conexión</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>items</code> elige qué datos y en qué orden; <code>hour12</code> fuerza el reloj de 12 horas.</p>
+        <sami-system-status label="Ahora" items="time,date,connection" hour12></sami-system-status>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-system-status label="Ahora" items="time,date,connection" hour12></sami-system-status>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-sysstatus-device">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-sysstatus-device">Datos del equipo para soporte</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">En un formulario de soporte, ayuda a saber desde dónde escribe el usuario: dispositivo, navegador, pantalla, tema e idioma.</p>
+        <sami-system-status label="Tu equipo" items="device,browser,screen,scheme,language,zone"></sami-system-status>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-system-status label="Tu equipo" items="device,browser,screen,scheme,language,zone"></sami-system-status>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-wclock-12">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-wclock-12">Relojes con segundos y de 12 horas</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>show-local="false"</code> quita «Aquí»; <code>seconds</code> y <code>hour12</code> cambian el formato. Cada zona lleva su nombre tras «|».</p>
+        <sami-world-clock label="Oficinas de Norte Labs" show-local="false" seconds hour12 zones="America/Lima|Lima, America/Bogota|Bogotá, America/New_York|Nueva York"></sami-world-clock>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-world-clock label="Oficinas de Norte Labs" show-local="false" seconds hour12 zones="America/Lima|Lima, America/Bogota|Bogotá, America/New_York|Nueva York"></sami-world-clock>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-wclock-at">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-wclock-at">Hora de una reunión en cada ciudad</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Con <code>at</code> muestra una hora concreta en todas las zonas: «la reunión es a las 10:00 en Lima, ¿qué hora es para el resto?».</p>
+        <sami-world-clock label="Reunión: martes 10:00 (Lima)" at="2026-12-15T15:00:00Z" show-local="false" zones="America/Lima|Lima, America/Mexico_City|Ciudad de México, Europe/Madrid|Madrid, Asia/Tokyo|Tokio"></sami-world-clock>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-world-clock label="Reunión: martes 10:00 (Lima)" at="2026-12-15T15:00:00Z" show-local="false" zones="America/Lima|Lima, America/Mexico_City|Ciudad de México, Europe/Madrid|Madrid, Asia/Tokyo|Tokio"></sami-world-clock>
+          </script>
+        </sami-code-snippet>
+      </section>
 
         </div>
       </section>

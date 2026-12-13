@@ -8,6 +8,12 @@ Librería de Web Components (Stencil 4) para construir paneles de operación y a
 
 Funciona con o sin framework, en navegadores actuales y antiguos.
 
+**Sitio y documentación:** [sami.jerssonarrivasplata.com](https://sami.jerssonarrivasplata.com/) · **Repositorio:** [GitHub](https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203) · **npm:** [`@jersson-arrivasplata-rojas/sami`](https://www.npmjs.com/package/@jersson-arrivasplata-rojas/sami) · **Para agentes de IA:** [SAMI Skills](#sami-skills-sami-para-agentes-de-ia)
+
+```bash
+npm install @jersson-arrivasplata-rojas/sami
+```
+
 **Por qué SAMI**
 
 - **Más de 160 componentes** listos para producción. En la galería, cada uno trae su bloque «Cómo usarlo» con el código para copiar y pegar.
@@ -20,6 +26,7 @@ Funciona con o sin framework, en navegadores actuales y antiguos.
   - exportación CSV sin inyección de fórmulas.
 - **Pensado para buscadores**: HTML semántico en *light DOM*, plantillas de `<head>` con `hreflang`, Open Graph y JSON-LD, `robots.txt`, `sitemap.xml` y `llms.txt`.
 - **Funciona en todas partes**: HTML puro, React, Angular y Vue, con fallbacks CSS para navegadores con menos funciones.
+- **Listo para agentes de IA**: las [SAMI Skills](#sami-skills-sami-para-agentes-de-ia) enseñan a Claude, GitHub Copilot, Cursor, Codex y otros agentes a diseñar y construir con SAMI (tokens, marca y componentes) en tu proyecto, y `llms.txt` resume el sitio para asistentes.
 
 ## Documentación
 
@@ -39,17 +46,19 @@ Funciona con o sin framework, en navegadores actuales y antiguos.
 | [Estados y severidad](docs/status.md) | Ocho tonos (con `critical`, `neutral` y `discovery`) y 27 estados por categoría (operación, interacción, disponibilidad, novedades, seguridad) que aceptan las props `tone` de los componentes. |
 | [Créditos y licencias](docs/credits.md) | Lucide, Stencil, OpenStreetMap, Inter y las referencias de diseño, con su licencia. |
 | [Cómo aportar](CONTRIBUTING.md) | Pasos para enviar un *pull request* y reglas del proyecto. |
+| [SAMI Skills](sami-skills/README.md) · [página](https://sami.jerssonarrivasplata.com/demo/components-skills.html) | Skills para agentes de IA (Claude Code, Claude.ai, GitHub Copilot, Cursor, Codex…) para que otros proyectos diseñen y construyan con SAMI: `sami-design` (tokens, marca, tema, estados, movimiento) y `sami-components` (catálogo, API de cada componente, frameworks y pantallas completas). `npm run skills:build` las regenera desde la librería. |
 | Guía SAMI (`demo/components.html`) | Documentación con barra lateral (instalación, carga parcial, solo CSS, marca, colores, créditos) y todos los componentes en vivo, cada uno con su bloque «Cómo usarlo». Cada grupo y cada categoría es una página propia (`demo/components-marca.html`, `demo/components-widgets.html`…), con «Anterior» y «Siguiente» al final. |
 | Componentes (`demo/componentes.html`) | Índice de los componentes por categoría, con filtro, y una página por componente (`demo/componente-button.html`…): ejemplos en vivo, cómo instalarlo, API completa (propiedades, eventos, métodos y slots), notas de uso, relacionados e índice «En esta página». |
 | Ejemplos (`demo/ejemplos.html`) y Diseño (`demo/components-marca.html`, `demo/iconos.html`) | SAMI Suite (el dashboard, con más de cien pantallas), la app móvil, el sitio web, plantillas por sector y composiciones de la galería; marca, colores, tema, tipografía y el catálogo de iconos con búsqueda, categorías y código para copiar. |
 
-El sitio tiene cinco secciones, las de la barra superior (definidas una sola vez en `src/demo/site.js` y pintadas con `sami-nav-overflow`: las que no caben pasan a «Más»). Todo lo que se ve en el sitio son componentes SAMI: la barra (`sami-topbar` con `sami-search-button`), el menú lateral (`sami-app-sidebar` + `sami-nav`), la carga de la página (`sami-page-loader`), la vista móvil (`sami-segmented` + `sami-modal`) y la página de Diseño (`sami-brand`, `sami-feature-card`, `sami-token-swatches`, `sami-token-scale`, `sami-theme-editor`).
+El sitio tiene seis secciones, las de la barra superior (definidas una sola vez en `src/demo/site.js` y pintadas con `sami-nav-overflow`: las que no caben pasan a «Más»). Todo lo que se ve en el sitio son componentes SAMI: la barra (`sami-topbar` con `sami-search-button`), el menú lateral (`sami-app-sidebar` + `sami-nav`), la carga de la página (`sami-page-loader`), la vista móvil (`sami-segmented` + `sami-modal`) y la página de Diseño (`sami-brand`, `sami-feature-card`, `sami-token-swatches`, `sami-token-scale`, `sami-theme-editor`).
 
 - `src/index.html`: portada (qué es SAMI, instalación y accesos a cada sección).
 - **Guía SAMI** — `src/demo/components.html` (en el build: `www/demo/components.html`): guía (introducción, instalación, apps móviles e híbridas, microfrontends, personalizar y extender) y, al final, lo propio del proyecto (créditos, creador, cómo aportar). Las páginas de la galería (`components-*.html`) comparten `gallery.css`, `gallery-demo.js` y `gallery-page.js`; los enlaces antiguos `components.html#sección` llevan a la página nueva.
 - **Solo CSS** — `src/demo/components-css.html`: usar SAMI sin JavaScript.
 - **Diseño** — `src/demo/components-marca.html` (marca, colores, tema, estados y tipografía) e `src/demo/iconos.html` (catálogo de iconos), con un menú lateral común.
 - **Componentes** — `src/demo/componentes.html` y una página por componente (`componente-*.html`), generadas con `npm run docs:site` a partir de `path/to/docs.json` y de las tarjetas de la galería. Cada ficha termina con **Tipos de datos**: las interfaces que aceptan sus propiedades (`NavItem`, `SidebarMenuItem`…), con sus campos.
+- **Skills IA** — `src/demo/components-skills.html`: qué son las SAMI Skills, para qué sirven, cómo instalarlas en cada agente (con los ZIP para Claude.ai, servidos desde `www/sami-skills/zip/`), cómo usarlas y cómo mantenerlas al día.
 - **Ejemplos** — `src/demo/ejemplos.html`: SAMI Suite (un panel de **Informes** y más de cien pantallas hechas solo con estos componentes; su portada `#/inicio` presenta además la app móvil, el sitio web, las plantillas y las composiciones de la galería). Incluye apps por sector (suscripciones, gimnasio, bolsa de empleo, donaciones, viajes, comercio, cursos, salud) y cinco **landing pages** completas (software, app móvil, evento, curso y restaurante). `src/dashboard.html` solo redirige aquí a los enlaces antiguos.
 - `src/demo/index.html` lleva a la Guía (`components.html`) con la misma búsqueda y el mismo ancla.
 
@@ -63,11 +72,12 @@ npx stencil test --spec
 npm run seo -- --site https://tu-dominio.com   # tras el build: sitemap.xml, robots.txt y URLs absolutas
 npm run gallery:snippets                         # regenera los bloques «Cómo usarlo» de la galería
 npm run docs:site                                # regenera las páginas de componentes, el índice, ejemplos e iconos
+npm run skills:build                             # regenera las SAMI Skills (catálogo, API, tokens, adaptadores y ZIP)
 ```
 
 ## Uso
 
-Carga **una vez** la hoja global y el loader. Desde la 0.1.0 los componentes ya no incluyen los estilos base por su cuenta: sin `sami.css` no hay tokens, ni tipografía, ni campos.
+Carga **una vez** la hoja global y el loader. Desde la 1.0.0 los componentes ya no incluyen los estilos base por su cuenta: sin `sami.css` no hay tokens, ni tipografía, ni campos.
 
 ```html
 <link rel="stylesheet" href="node_modules/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
@@ -81,6 +91,43 @@ Carga **una vez** la hoja global y el loader. Desde la 0.1.0 los componentes ya 
 - `class="sami-body"` en `<body>` aplica el fondo, la tipografía, el anillo de foco, la selección y las barras de scroll. Es opcional: los componentes funcionan sin ella.
 - Idioma: los textos internos (paginación, búsqueda, estados vacíos…) siguen `<html lang>`. Se incluyen `es` (por defecto), `en` y `pt`; `setLocale('en')` o `<sami-language-switcher>` cambian el idioma en vivo. Ver [Idiomas](docs/i18n.md).
 - Las props que reciben listas (`data`, `columns`, `rows`, `items`, `options`) aceptan un array por JavaScript o JSON en el atributo HTML.
+
+## SAMI Skills: SAMI para agentes de IA
+
+Si trabajas con un agente de IA (Claude Code, Claude.ai, GitHub Copilot, Cursor, Codex…), instala las **SAMI Skills** en tu proyecto. Sin ellas, el agente escribe interfaces de memoria: colores fijos, componentes hechos a mano que SAMI ya tiene y atributos que no existen. Con ellas, conoce el lenguaje de diseño de SAMI y sus más de 180 componentes, y escribe el código como lo haría alguien que conoce SAMI a fondo.
+
+Guía completa con ejemplos: **[sami.jerssonarrivasplata.com/demo/components-skills.html](https://sami.jerssonarrivasplata.com/demo/components-skills.html)** · carpeta [`sami-skills/`](sami-skills/README.md).
+
+| Skill | Para qué sirve | Se activa al… |
+|---|---|---|
+| `sami-design` | Tokens `--sami-*`, marca (`applyBrand`), tema completo (`applyTheme`), claro/oscuro, estados, movimiento, accesibilidad, rejilla y kit solo CSS; revisa interfaces con una tabla *Antes / Después / Por qué*. | diseñar, dar estilo, tematizar o revisar una interfaz, con o sin los componentes. |
+| `sami-components` | Instalar y cargar SAMI, elegir el componente correcto, una ficha de API por componente (props, eventos, métodos, slots y tipos), recetas por framework, pantallas completas y apps móviles. | escribir marcado `<sami-…>`, integrar SAMI en un framework o migrar componentes deprecados. |
+
+Un proyecto que solo carga `sami.css` usa `sami-design`; uno que usa las etiquetas usa las dos.
+
+### Instalar
+
+| Agente | Cómo |
+|---|---|
+| **Claude Code** (plugin, recomendado) | `/plugin marketplace add jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203` y luego `/plugin install sami-skills@sami`. Para actualizar: `/plugin marketplace update sami`. |
+| **Claude Code** (copiar) | `mkdir -p .claude/skills && cp -r node_modules/@jersson-arrivasplata-rojas/sami/sami-skills/skills/* .claude/skills/` (o en `~/.claude/skills/` para todas tus sesiones). |
+| **Claude.ai / Claude Desktop** | Descarga [`sami-design.zip`](sami-skills/zip/sami-design.zip) y [`sami-components.zip`](sami-skills/zip/sami-components.zip) y súbelos en **Configuración → Capacidades → Skills**. |
+| **GitHub Copilot** | `cp -r node_modules/@jersson-arrivasplata-rojas/sami/sami-skills/adapters/github/* .github/` (instrucciones del repositorio y por tipo de archivo). |
+| **Cursor** | `cp node_modules/@jersson-arrivasplata-rojas/sami/sami-skills/adapters/cursor/rules/*.mdc .cursor/rules/` |
+| **Codex, Jules, Aider, Windsurf, Zed** | `cp node_modules/@jersson-arrivasplata-rojas/sami/sami-skills/adapters/AGENTS.md ./AGENTS.md` (o añade su contenido a tu `AGENTS.md`). |
+
+### Usar
+
+No hace falta llamarlas: el agente las carga cuando la tarea encaja. Pide lo que necesitas como siempre (o nómbralas: «usa sami-design para revisar esta pantalla»).
+
+| Le pides | Con las SAMI Skills, el agente… |
+|---|---|
+| «Crea una pantalla de facturas con filtros, tabla y botón para exportar.» | usa `sami-page-header`, `sami-data-table` y `sami-export-button`, sin colores fijos. |
+| «Cambia la marca a verde #0f766e.» | usa `applyBrand()` / `brandCss()` y no toca `sami.css`. |
+| «Revisa este CSS.» | responde con la tabla *Antes / Después / Por qué* y cambia valores fijos por tokens. |
+| «Este proyecto usa `sami-card`.» | avisa de que está deprecado y propone `sami-feature-card`. |
+
+Las skills se generan desde la librería (`npm run skills:build`) y se publican con cada versión: actualízalas cuando actualices SAMI.
 
 ## Temas y tokens
 
@@ -266,7 +313,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-invoice` | Comprobante (boleta o factura) en A4 o ticket de 80 mm (`format`): emisor, cliente, líneas, impuesto (`tax-rate`), importe en letras, QR y estado. |
 | `sami-qr-code` | Código QR en SVG, sin librerías externas: `value`, `level`, `size`, `margin` y texto opcional. |
 | `sami-export-button` | Exporta una tabla (`target`) o `rows`/`columns` a Excel (`xlsx`), CSV, PDF y Word (`docx`) desde un menú (`formats`), sin librerías externas. |
-| `sami-page-loader` | Carga de la página: se ve desde el primer pintado (sus estilos están en `sami.css`) y se quita sola al terminar de cargar; `wait-for` espera además a componentes concretos, `variant="bar"` es una barra fina arriba, `show()` / `hide()` para cambios de ruta. Marca `<html aria-busy>` y anuncia el mensaje. |
+| `sami-page-loader` | Carga de la página: se ve desde el primer pintado (sus estilos están en `sami.css`) y se quita sola al terminar de cargar; `wait-for` espera además a componentes concretos, `variant="bar"` es una barra fina arriba, `show()` / `hide()` para cambios de ruta y `contained` para cubrir solo un panel. Marca `<html aria-busy>` (o el contenedor) y anuncia el mensaje. |
 | `sami-progress` | Barra con tamaños, `striped`, `animated`, `indeterminate` y `segments` (barra apilada con leyenda, p. ej. almacenamiento por tipo). |
 | `sami-avatar-group` | Avatares superpuestos con `max` (36 px por defecto, `size` para cambiarlo); el "+N" nombra a las personas ocultas para lectores de pantalla. Dentro del grupo no se pinta el punto de estado: el estado sigue en el nombre accesible. |
 | `sami-list-group` | Lista de elementos con icono, avatar, segunda línea, dato e insignia. `mode`: `static`, `action` (botones o enlaces), `single` (radios) o `multiple` (casillas); `flush`, `numbered`, `dense`. |
@@ -660,13 +707,24 @@ La carpeta `Base/` recoge las guías que siguen los componentes:
 
 Notas de mantenimiento, ordenadas a partir de `data/data.txt`. El paquete es `@jersson-arrivasplata-rojas/sami`.
 
+### Qué se publica
+
+`package.json` → `files` publica solo `dist/` (componentes, `sami.css`, tipos y custom elements sueltos), `loader/`, `docs/` y `sami-skills/` (sin `sami-skills/evals/`), más `readme.md`, `CHANGELOG.md`, `LICENSE` y `package.json`. Las dependencias que solo usa la compilación (Stencil Sass, polyfills de Rollup, webpack, `@types/*`) están en `devDependencies`, así que no se instalan en los proyectos que usan SAMI.
+
+### Antes de publicar
+
+1. Sube la versión en `package.json` (`npm version patch|minor|major --no-git-tag-version`) y en la portada (`src/index.html` y su traducción en `src/demo/i18n-docs.js`). La barra lateral de la documentación y las SAMI Skills la toman de `package.json` al ejecutar `npm run gallery:snippets`, `npm run docs:site` y `npm run skills:build`.
+2. Pasa «Sin publicar» del `CHANGELOG.md` a un encabezado con la versión y la fecha.
+3. `npm test` y revisa el contenido del paquete con `npm pack --dry-run`.
+4. Publica. `prepublishOnly` ejecuta `npm run build` y `npm run skills:build`, así que `dist/` y las SAMI Skills salen de la misma versión.
+5. Etiqueta la versión en git (`git tag v<versión> && git push --tags`) y despliega `www/` en [sami.jerssonarrivasplata.com](https://sami.jerssonarrivasplata.com/) (con `npm run seo -- --site https://sami.jerssonarrivasplata.com`).
+
 ### npm (registro público)
 
 ```bash
 npm login --registry=https://registry.npmjs.org/ --scope=@jersson-arrivasplata-rojas
 npm config set @jersson-arrivasplata-rojas:registry https://registry.npmjs.org/
-npm run build
-npm publish --access=public
+npm publish --access=public   # prepublishOnly compila y regenera las skills
 ```
 
 Instalar en otro proyecto:

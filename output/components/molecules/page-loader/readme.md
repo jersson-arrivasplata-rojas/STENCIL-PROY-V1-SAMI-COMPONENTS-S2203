@@ -13,11 +13,15 @@ de cargar (evento `load`). Ponlo como primer hijo de `<body>`.
 - `wait-for="sami-app-shell, sami-chart"`: además espera a que esos componentes estén listos.
 - En apps de una página: `show()` al cambiar de ruta y `hide()` al terminar.
 - Mientras carga, `<html>` lleva `aria-busy="true"` y el mensaje se anuncia (role="status").
+- `contained`: cubre solo su contenedor (un panel que recarga datos, una vista previa) en lugar
+  de toda la página. No se apaga solo al cargar la página: lo manejas con `open`, `show()` y
+  `hide()`, y `aria-busy` va en el contenedor.
 
 ## Properties
 
 | Property      | Attribute      | Description                                                                                        | Type                 | Default     |
 | ------------- | -------------- | -------------------------------------------------------------------------------------------------- | -------------------- | ----------- |
+| `contained`   | `contained`    | Cubre solo su contenedor en lugar de toda la página; se maneja con `open`, `show()` y `hide()`.    | `boolean`            | `false`     |
 | `logo`        | `logo`         | Logo sobre el indicador (solo `overlay`).                                                          | `string`             | `undefined` |
 | `message`     | `message`      | Mensaje (visible en `overlay`; en `bar`, solo para lectores de pantalla). Por defecto «Cargando…». | `string`             | `undefined` |
 | `minDuration` | `min-duration` | Tiempo mínimo visible en ms, para que no parpadee en cargas muy rápidas.                           | `number`             | `0`         |

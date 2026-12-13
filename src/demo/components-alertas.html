@@ -138,7 +138,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -154,7 +154,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -207,7 +207,7 @@
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-pl-look">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-pl-look">Carga de la página: variantes</h3>
-          <p class="sami-small sami-text-muted sami-mb-3">Vistas previas con <code>contained</code>: cada una cubre solo su panel. En tu página, sin <code>contained</code>, cubren toda la pantalla y se quitan solas al cargar.</p>
+          <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Vistas previas con <code>contained</code>: cada una cubre solo su panel. En tu página, sin <code>contained</code>, cubren toda la pantalla y se quitan solas al cargar.</p>
           <div class="sami-gallery-cols">
             <div class="sami-panel">
               <sami-skeleton width="45%" height="18px"></sami-skeleton>
@@ -222,12 +222,16 @@
             <div class="sami-panel">
               <sami-skeleton width="45%" height="18px"></sami-skeleton>
               <sami-skeleton lines="5"></sami-skeleton>
+              <sami-page-loader contained message="Guardando tus cambios…"></sami-page-loader>
+            </div>
+            <div class="sami-panel">
+              <sami-skeleton width="45%" height="18px"></sami-skeleton>
+              <sami-skeleton lines="5"></sami-skeleton>
               <sami-page-loader contained variant="bar"></sami-page-loader>
             </div>
           </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
-              <p class="sami-small sami-text-muted sami-mb-3">Vistas previas con <code>contained</code>: cada una cubre solo su panel. En tu página, sin <code>contained</code>, cubren toda la pantalla y se quitan solas al cargar.</p>
               <div class="sami-panel">
                 <sami-skeleton width="45%" height="18px"></sami-skeleton>
                 <sami-skeleton lines="5"></sami-skeleton>
@@ -241,6 +245,11 @@
               <div class="sami-panel">
                 <sami-skeleton width="45%" height="18px"></sami-skeleton>
                 <sami-skeleton lines="5"></sami-skeleton>
+                <sami-page-loader contained message="Guardando tus cambios…"></sami-page-loader>
+              </div>
+              <div class="sami-panel">
+                <sami-skeleton width="45%" height="18px"></sami-skeleton>
+                <sami-skeleton lines="5"></sami-skeleton>
                 <sami-page-loader contained variant="bar"></sami-page-loader>
               </div>
             </script>
@@ -249,7 +258,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-pl-panel">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-pl-panel">Carga de un panel</h3>
-          <p class="sami-small sami-text-muted sami-mb-3">Con <code>contained</code> cubre solo el panel que se actualiza y marca ocupado (<code>aria-busy</code>) ese panel, no la página. <code>min-duration</code> evita que parpadee si la respuesta llega enseguida.</p>
+          <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Con <code>contained</code> cubre solo el panel que se actualiza y marca ocupado (<code>aria-busy</code>) ese panel, no la página. <code>min-duration</code> evita que parpadee si la respuesta llega enseguida.</p>
           <div class="sami-gallery-row">
             <sami-button id="sami-gallery-pl-panel-btn" variant="secondary" icon="refresh" label="Actualizar facturas"></sami-button>
           </div>
@@ -260,7 +269,6 @@
           <p id="sami-gallery-pl-panel-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
-              <p class="sami-small sami-text-muted sami-mb-3">Con <code>contained</code> cubre solo el panel que se actualiza y marca ocupado (<code>aria-busy</code>) ese panel, no la página. <code>min-duration</code> evita que parpadee si la respuesta llega enseguida.</p>
               <sami-button id="sami-gallery-pl-panel-btn" variant="secondary" icon="refresh" label="Actualizar facturas"></sami-button>
               <div class="sami-panel sami-panel--flush sami-mt-3">
                 <sami-list-group flush label="Últimas facturas" items='[{"id":"f1","label":"F001-00004821","description":"Norte Café S.A.C.","meta":"S/ 1 240,00","badge":"Pagada","badgeTone":"success"},{"id":"f2","label":"F001-00004822","description":"Norte Fit E.I.R.L.","meta":"S/ 860,00","badge":"Pendiente","badgeTone":"warning"},{"id":"f3","label":"F001-00004823","description":"Norte Viajes S.A.C.","meta":"S/ 2 315,50","badge":"Vencida","badgeTone":"danger"}]'></sami-list-group>
@@ -275,7 +283,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-pl-route">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-pl-route">Cambio de ruta (app de una página)</h3>
-          <p class="sami-small sami-text-muted sami-mb-3">La barra fina avisa del cambio sin tapar la pantalla: <code>show()</code> al empezar la navegación y <code>hide()</code> cuando la vista nueva está lista. <code>samiLoaded</code> avisa al terminar.</p>
+          <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">La barra fina avisa del cambio sin tapar la pantalla: <code>show()</code> al empezar la navegación y <code>hide()</code> cuando la vista nueva está lista. <code>samiLoaded</code> avisa al terminar.</p>
           <sami-segmented id="sami-gallery-pl-route-nav" label="Sección" value="inicio" options='[{"value":"inicio","label":"Inicio","icon":"home"},{"value":"facturas","label":"Facturas","icon":"file-text"},{"value":"clientes","label":"Clientes","icon":"users"}]'></sami-segmented>
           <div class="sami-panel sami-mt-3">
             <p id="sami-gallery-pl-route-view" class="sami-mb-0">Resumen del mes: 128 comprobantes emitidos.</p>
@@ -284,7 +292,6 @@
           <p id="sami-gallery-pl-route-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
-              <p class="sami-small sami-text-muted sami-mb-3">La barra fina avisa del cambio sin tapar la pantalla: <code>show()</code> al empezar la navegación y <code>hide()</code> cuando la vista nueva está lista. <code>samiLoaded</code> avisa al terminar.</p>
               <sami-segmented id="sami-gallery-pl-route-nav" label="Sección" value="inicio" options='[{"value":"inicio","label":"Inicio","icon":"home"},{"value":"facturas","label":"Facturas","icon":"file-text"},{"value":"clientes","label":"Clientes","icon":"users"}]'></sami-segmented>
               <div class="sami-panel sami-mt-3">
                 <p id="sami-gallery-pl-route-view" class="sami-mb-0">Resumen del mes: 128 comprobantes emitidos.</p>
@@ -402,6 +409,340 @@
 
         </section>
 
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-toast-tones">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-toast-tones">Avisos emergentes por tono</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Una sola línea de JavaScript: <code>samiToast.success()</code>, <code>.info()</code>, <code>.warning()</code>, <code>.error()</code> o <code>.critical()</code>. Los errores duran más (6 s).</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-toast-ok" icon="check" label="Éxito"></sami-button>
+          <sami-button id="sami-gallery-x-toast-info" icon="info" label="Información"></sami-button>
+          <sami-button id="sami-gallery-x-toast-warn" icon="alert-triangle" label="Advertencia"></sami-button>
+          <sami-button id="sami-gallery-x-toast-err" variant="danger" icon="x" label="Error"></sami-button>
+        </div>
+        <sami-toaster></sami-toaster>
+        <template data-snippet-js>
+          // Un <sami-toaster> en la página (si no hay, se crea solo)
+          samiToast.success('Factura guardada', { description: 'F001-00004821 · Norte Café S.A.C.' });
+          samiToast.info('Nueva versión disponible');
+          samiToast.warning('Tu certificado vence en 5 días');
+          samiToast.error('No se pudo enviar la factura', { description: 'Revisa la conexión e inténtalo de nuevo.' });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-toast-ok" icon="check" label="Éxito"></sami-button>
+            <sami-button id="sami-gallery-x-toast-info" icon="info" label="Información"></sami-button>
+            <sami-button id="sami-gallery-x-toast-warn" icon="alert-triangle" label="Advertencia"></sami-button>
+            <sami-button id="sami-gallery-x-toast-err" variant="danger" icon="x" label="Error"></sami-button>
+            <sami-toaster></sami-toaster>
+          </script>
+          <script type="text/plain" data-language="js">
+            // Un <sami-toaster> en la página (si no hay, se crea solo)
+            samiToast.success('Factura guardada', { description: 'F001-00004821 · Norte Café S.A.C.' });
+            samiToast.info('Nueva versión disponible');
+            samiToast.warning('Tu certificado vence en 5 días');
+            samiToast.error('No se pudo enviar la factura', { description: 'Revisa la conexión e inténtalo de nuevo.' });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-toast-progress">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-toast-progress">Aviso en curso y con «Deshacer»</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>samiToast.loading()</code> no se cierra solo y devuelve un id: con <code>samiToast.update(id, …)</code> lo cambias al terminar. <code>action</code> añade un botón (p. ej. «Deshacer»).</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-toast-import" variant="primary" icon="upload" label="Importar facturas"></sami-button>
+          <sami-button id="sami-gallery-x-toast-undo" icon="archive" label="Archivar factura"></sami-button>
+        </div>
+        <sami-toaster></sami-toaster>
+        <template data-snippet-js>
+          // En curso: no se cierra solo; al terminar se actualiza
+          const id = await samiToast.loading('Importando facturas…');
+          await importar();
+          samiToast.update(id, { title: '42 facturas importadas', tone: 'completed' });
+
+          // Con acción
+          samiToast('Factura archivada', {
+            action: { label: 'Deshacer', onClick: () => restaurar() },
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-toast-import" variant="primary" icon="upload" label="Importar facturas"></sami-button>
+            <sami-button id="sami-gallery-x-toast-undo" icon="archive" label="Archivar factura"></sami-button>
+            <sami-toaster></sami-toaster>
+          </script>
+          <script type="text/plain" data-language="js">
+            // En curso: no se cierra solo; al terminar se actualiza
+            const id = await samiToast.loading('Importando facturas…');
+            await importar();
+            samiToast.update(id, { title: '42 facturas importadas', tone: 'completed' });
+            
+            // Con acción
+            samiToast('Factura archivada', {
+              action: { label: 'Deshacer', onClick: () => restaurar() },
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-toast-pos">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-toast-pos">Posición y máximo a la vez</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>position</code> elige la esquina y <code>max</code> cuántos se ven a la vez (los más antiguos se van).</p>
+        <sami-segmented id="sami-gallery-x-toast-where" label="Posición" value="bottom-right" options='[{"value":"bottom-right","label":"Abajo a la derecha"},{"value":"bottom-center","label":"Abajo al centro"},{"value":"top-right","label":"Arriba a la derecha"}]'></sami-segmented>
+        <div class="sami-gallery-row sami-mt-3">
+          <sami-button id="sami-gallery-x-toast-burst" icon="layers" label="Lanzar 5 avisos"></sami-button>
+        </div>
+        <sami-toaster max="3"></sami-toaster>
+        <template data-snippet-js>
+          const toaster = document.querySelector('sami-toaster');
+          toaster.position = 'top-right'; // 'bottom-right' | 'bottom-center' | 'top-right'
+          toaster.max = 3;
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-segmented id="sami-gallery-x-toast-where" label="Posición" value="bottom-right" options='[{"value":"bottom-right","label":"Abajo a la derecha"},{"value":"bottom-center","label":"Abajo al centro"},{"value":"top-right","label":"Arriba a la derecha"}]'></sami-segmented>
+            <sami-button id="sami-gallery-x-toast-burst" icon="layers" label="Lanzar 5 avisos"></sami-button>
+            <sami-toaster max="3"></sami-toaster>
+          </script>
+          <script type="text/plain" data-language="js">
+            const toaster = document.querySelector('sami-toaster');
+            toaster.position = 'top-right'; // 'bottom-right' | 'bottom-center' | 'top-right'
+            toaster.max = 3;
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-cookies-bar">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-cookies-bar">Consentimiento de cookies: barra</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Sale solo la primera vez (guarda la decisión en <code>storage-key</code>). <code>reset()</code> lo vuelve a abrir, por ejemplo desde «Preferencias de cookies» del pie de página.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-cc-bar-open" icon="shield-check" label="Ver la barra"></sami-button>
+          <sami-button id="sami-gallery-x-cc-bar-config" variant="ghost" icon="settings" label="Preferencias de cookies"></sami-button>
+        </div>
+        <p id="sami-gallery-x-cc-bar-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-cookie-consent id="sami-gallery-x-cc-bar" storage-key="sami-demo-cookies-bar" policy-href="#sami-gallery-title-x-cookies-bar" heading="Usamos cookies" message="Las necesarias hacen funcionar el sitio; las demás nos ayudan a mejorarlo. Tú eliges."></sami-cookie-consent>
+        <template data-snippet-js>
+          const cookies = document.querySelector('sami-cookie-consent');
+          cookies.addEventListener('samiConsent', e => {
+            if (e.detail.categories.analitica) cargarAnalitica();
+          });
+          // «Preferencias de cookies» en el pie de página: la vuelve a abrir
+          document.querySelector('#preferencias-cookies').addEventListener('click', () => cookies.reset(true));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-cc-bar-open" icon="shield-check" label="Ver la barra"></sami-button>
+            <sami-button id="sami-gallery-x-cc-bar-config" variant="ghost" icon="settings" label="Preferencias de cookies"></sami-button>
+            <sami-cookie-consent id="sami-gallery-x-cc-bar" storage-key="sami-demo-cookies-bar" policy-href="#sami-gallery-title-x-cookies-bar" heading="Usamos cookies" message="Las necesarias hacen funcionar el sitio; las demás nos ayudan a mejorarlo. Tú eliges."></sami-cookie-consent>
+          </script>
+          <script type="text/plain" data-language="js">
+            const cookies = document.querySelector('sami-cookie-consent');
+            cookies.addEventListener('samiConsent', e => {
+              if (e.detail.categories.analitica) cargarAnalitica();
+            });
+            // «Preferencias de cookies» en el pie de página: la vuelve a abrir
+            document.querySelector('#preferencias-cookies').addEventListener('click', () => cookies.reset(true));
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-cookies-card">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-cookies-card">Consentimiento de cookies: tarjeta y categorías propias</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>variant="card"</code> sale en una esquina y no tapa el contenido. <code>categories</code> define qué se puede aceptar; <code>required</code> no se puede desactivar.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-cc-card-open" icon="shield-check" label="Ver la tarjeta"></sami-button>
+        </div>
+        <p id="sami-gallery-x-cc-card-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-cookie-consent id="sami-gallery-x-cc-card" variant="card" storage-key="sami-demo-cookies-card" heading="Tu privacidad" categories='[{"id":"necesarias","label":"Necesarias","description":"Inicio de sesión, carrito y seguridad.","required":true},{"id":"preferencias","label":"Preferencias","description":"Idioma, moneda y tema.","default":true},{"id":"analitica","label":"Analítica","description":"Cómo se usa el sitio, sin datos personales."},{"id":"publicidad","label":"Publicidad","description":"Anuncios según tus intereses."}]'></sami-cookie-consent>
+        <template data-snippet-js>
+          const consent = await document.querySelector('sami-cookie-consent').getConsent();
+          // { date: '2026-12-13T…', categories: { necesarias: true, preferencias: true, analitica: false, … } }
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-cc-card-open" icon="shield-check" label="Ver la tarjeta"></sami-button>
+            <sami-cookie-consent id="sami-gallery-x-cc-card" variant="card" storage-key="sami-demo-cookies-card" heading="Tu privacidad" categories='[{"id":"necesarias","label":"Necesarias","description":"Inicio de sesión, carrito y seguridad.","required":true},{"id":"preferencias","label":"Preferencias","description":"Idioma, moneda y tema.","default":true},{"id":"analitica","label":"Analítica","description":"Cómo se usa el sitio, sin datos personales."},{"id":"publicidad","label":"Publicidad","description":"Anuncios según tus intereses."}]'></sami-cookie-consent>
+          </script>
+          <script type="text/plain" data-language="js">
+            const consent = await document.querySelector('sami-cookie-consent').getConsent();
+            // { date: '2026-12-13T…', categories: { necesarias: true, preferencias: true, analitica: false, … } }
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-adlg-type">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-adlg-type">Confirmar escribiendo y con carga</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Para acciones que no se deshacen: <code>confirm-text</code> pide escribir una palabra y <code>loading</code> muestra el botón ocupado mientras termina.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-adlg-type-open" variant="danger" icon="trash" label="Eliminar el proyecto"></sami-button>
+        </div>
+        <p id="sami-gallery-x-adlg-type-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-alert-dialog id="sami-gallery-x-adlg-type" tone="danger" persistent heading="¿Eliminar «Norte Analytics»?" message="Se borrarán 18 informes y 4 integraciones. No se puede deshacer." confirm-label="Eliminar para siempre" cancel-label="Cancelar" confirm-text="ELIMINAR"></sami-alert-dialog>
+        <template data-snippet-js>
+          const dialog = document.querySelector('sami-alert-dialog');
+          dialog.addEventListener('samiConfirm', async () => {
+            dialog.loading = true;
+            await eliminarProyecto();
+            dialog.loading = false;
+            dialog.hide();
+          });
+          dialog.show();
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-adlg-type-open" variant="danger" icon="trash" label="Eliminar el proyecto"></sami-button>
+            <sami-alert-dialog id="sami-gallery-x-adlg-type" tone="danger" persistent heading="¿Eliminar «Norte Analytics»?" message="Se borrarán 18 informes y 4 integraciones. No se puede deshacer." confirm-label="Eliminar para siempre" cancel-label="Cancelar" confirm-text="ELIMINAR"></sami-alert-dialog>
+          </script>
+          <script type="text/plain" data-language="js">
+            const dialog = document.querySelector('sami-alert-dialog');
+            dialog.addEventListener('samiConfirm', async () => {
+              dialog.loading = true;
+              await eliminarProyecto();
+              dialog.loading = false;
+              dialog.hide();
+            });
+            dialog.show();
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-adlg-more">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-adlg-more">Avisos con detalle y estados</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">El contenido del componente sale bajo el mensaje (un resumen, una lista). <code>tone</code> acepta también estados como <code>degraded</code> o <code>completed</code>.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-adlg-warn-open" icon="alert-triangle" label="Advertencia con resumen"></sami-button>
+          <sami-button id="sami-gallery-x-adlg-state-open" variant="ghost" icon="activity" label="Servicio degradado"></sami-button>
+        </div>
+        <sami-alert-dialog id="sami-gallery-x-adlg-warn" tone="warning" heading="Hay 3 facturas sin enviar" message="Si cierras el mes ahora, quedarán pendientes para el siguiente." confirm-label="Cerrar igual" cancel-label="Revisar">
+          <ul class="sami-small sami-mb-0">
+            <li>F001-00004821 · Norte Café S.A.C.</li>
+            <li>F001-00004822 · Norte Fit E.I.R.L.</li>
+            <li>F001-00004823 · Norte Viajes S.A.C.</li>
+          </ul>
+        </sami-alert-dialog>
+        <sami-alert-dialog id="sami-gallery-x-adlg-state" tone="degraded" heading="Pagos más lentos de lo normal" message="La pasarela responde con demora. Tus cobros se procesarán, pero pueden tardar unos minutos." confirm-label="Entendido"></sami-alert-dialog>
+        <template data-snippet-js>
+          // show() devuelve una promesa: true si se pulsó el botón principal
+          const cerrar = await document.querySelector('sami-alert-dialog').show();
+          if (cerrar) cerrarMes();
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-adlg-warn-open" icon="alert-triangle" label="Advertencia con resumen"></sami-button>
+            <sami-button id="sami-gallery-x-adlg-state-open" variant="ghost" icon="activity" label="Servicio degradado"></sami-button>
+            <sami-alert-dialog id="sami-gallery-x-adlg-warn" tone="warning" heading="Hay 3 facturas sin enviar" message="Si cierras el mes ahora, quedarán pendientes para el siguiente." confirm-label="Cerrar igual" cancel-label="Revisar">
+              <ul class="sami-small sami-mb-0">
+                <li>F001-00004821 · Norte Café S.A.C.</li>
+                <li>F001-00004822 · Norte Fit E.I.R.L.</li>
+                <li>F001-00004823 · Norte Viajes S.A.C.</li>
+              </ul>
+            </sami-alert-dialog>
+            <sami-alert-dialog id="sami-gallery-x-adlg-state" tone="degraded" heading="Pagos más lentos de lo normal" message="La pasarela responde con demora. Tus cobros se procesarán, pero pueden tardar unos minutos." confirm-label="Entendido"></sami-alert-dialog>
+          </script>
+          <script type="text/plain" data-language="js">
+            // show() devuelve una promesa: true si se pulsó el botón principal
+            const cerrar = await document.querySelector('sami-alert-dialog').show();
+            if (cerrar) cerrarMes();
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-tour-onboard">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-tour-onboard">Recorrido de bienvenida que se recuerda</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Con <code>storage-key</code> no vuelve a salir una vez visto; <code>dismiss-label</code> añade «Ahora no». Un paso sin <code>target</code> sale centrado. <code>resetSeen()</code> lo olvida.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-tour-start" variant="primary" icon="compass" label="Empezar el recorrido"></sami-button>
+          <sami-button id="sami-gallery-x-tour-reset" variant="ghost" icon="refresh" label="Olvidar que lo vi"></sami-button>
+        </div>
+        <div class="sami-gallery-row sami-mt-3">
+          <sami-button id="sami-gallery-x-tour-t1" size="sm" icon="plus" label="Nueva factura"></sami-button>
+          <sami-button id="sami-gallery-x-tour-t2" size="sm" variant="secondary" icon="filter" label="Filtros"></sami-button>
+        </div>
+        <p id="sami-gallery-x-tour-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-tour id="sami-gallery-x-tour" variant="surface" storage-key="sami-demo-tour-facturas" dismiss-label="Ahora no" done-label="Listo"></sami-tour>
+        <template data-snippet-js>
+          const tour = document.querySelector('sami-tour');
+          tour.steps = [
+            { title: 'Bienvenido a Facturas', text: 'En dos pasos te mostramos lo esencial.' },
+            { target: '#nueva-factura', title: 'Crea una factura', text: 'Elige el cliente y añade los productos.', placement: 'bottom' },
+            { target: '#filtros', title: 'Encuentra lo que buscas', text: 'Filtra por estado, cliente o fecha.', placement: 'bottom' },
+          ];
+          tour.start(); // no sale si ya se completó o descartó (storage-key)
+          tour.addEventListener('samiFinish', () => console.log('Completado'));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-tour-start" variant="primary" icon="compass" label="Empezar el recorrido"></sami-button>
+            <sami-button id="sami-gallery-x-tour-reset" variant="ghost" icon="refresh" label="Olvidar que lo vi"></sami-button>
+            <sami-button id="sami-gallery-x-tour-t1" size="sm" icon="plus" label="Nueva factura"></sami-button>
+            <sami-button id="sami-gallery-x-tour-t2" size="sm" variant="secondary" icon="filter" label="Filtros"></sami-button>
+            <sami-tour id="sami-gallery-x-tour" variant="surface" storage-key="sami-demo-tour-facturas" dismiss-label="Ahora no" done-label="Listo"></sami-tour>
+          </script>
+          <script type="text/plain" data-language="js">
+            const tour = document.querySelector('sami-tour');
+            tour.steps = [
+              { title: 'Bienvenido a Facturas', text: 'En dos pasos te mostramos lo esencial.' },
+              { target: '#nueva-factura', title: 'Crea una factura', text: 'Elige el cliente y añade los productos.', placement: 'bottom' },
+              { target: '#filtros', title: 'Encuentra lo que buscas', text: 'Filtra por estado, cliente o fecha.', placement: 'bottom' },
+            ];
+            tour.start(); // no sale si ya se completó o descartó (storage-key)
+            tour.addEventListener('samiFinish', () => console.log('Completado'));
+          </script>
+        </sami-code-snippet>
+      </section>
+
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-tour-news">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-tour-news">Novedades con imagen y enlace</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Cada paso admite <code>image</code> y un botón propio (<code>actionLabel</code> + <code>href</code>). <code>width</code> ensancha el globo y <code>hide-back</code> quita «Anterior».</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-tour2-start" icon="sparkles" label="Ver novedades"></sami-button>
+          <sami-button id="sami-gallery-x-tour2-t1" size="sm" variant="secondary" icon="bar-chart" label="Informes"></sami-button>
+        </div>
+        <sami-tour id="sami-gallery-x-tour2" width="360px" hide-back steps='[{"title":"Nuevo: informes programados","text":"Recibe tus ventas cada lunes en tu correo.","image":"img/oficina.svg","imageAlt":"","actionLabel":"Programar uno","href":"#sami-gallery-title-x-tour-news"},{"target":"#sami-gallery-x-tour2-t1","title":"Están aquí","text":"En «Informes», pulsa «Programar».","placement":"bottom"}]'></sami-tour>
+        <template data-snippet-js>
+          document.querySelector('#novedades').addEventListener('click', () => document.querySelector('sami-tour').start(0));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-tour2-start" icon="sparkles" label="Ver novedades"></sami-button>
+            <sami-button id="sami-gallery-x-tour2-t1" size="sm" variant="secondary" icon="bar-chart" label="Informes"></sami-button>
+            <sami-tour id="sami-gallery-x-tour2" width="360px" hide-back steps='[{"title":"Nuevo: informes programados","text":"Recibe tus ventas cada lunes en tu correo.","image":"img/oficina.svg","imageAlt":"","actionLabel":"Programar uno","href":"#sami-gallery-title-x-tour-news"},{"target":"#sami-gallery-x-tour2-t1","title":"Están aquí","text":"En «Informes», pulsa «Programar».","placement":"bottom"}]'></sami-tour>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('#novedades').addEventListener('click', () => document.querySelector('sami-tour').start(0));
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-cookies-open">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-cookies-open">Consentimiento: abrir sin olvidar la elección</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>open</code> la muestra sin borrar lo que se eligió (a diferencia de <code>reset()</code>, que lo olvida). <code>getConsent()</code> devuelve la elección guardada para decidir qué cargar.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-cc3-open" icon="shield-check" label="Mostrar"></sami-button>
+          <sami-button id="sami-gallery-x-cc3-get" variant="ghost" icon="list" label="Ver la elección guardada"></sami-button>
+        </div>
+        <p id="sami-gallery-x-cc3-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-cookie-consent id="sami-gallery-x-cc3" variant="card" storage-key="sami-demo-cookies-open" policy-href="#sami-gallery-title-x-cookies-open" heading="Cookies en Norte Store" message="Usamos cookies para tu carrito y, si lo permites, para recomendarte productos." categories='[{"id":"necesarias","label":"Necesarias","description":"Carrito, pago y seguridad.","required":true},{"id":"recomendaciones","label":"Recomendaciones","description":"Productos según lo que ves."}]'></sami-cookie-consent>
+        <template data-snippet-js>
+          const cookies = document.querySelector('sami-cookie-consent');
+          document.querySelector('#mostrar').addEventListener('click', () => (cookies.open = true));
+          const eleccion = await cookies.getConsent(); // null si aún no eligió
+          if (eleccion && eleccion.categories.recomendaciones) cargarRecomendaciones();
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-cc3-open" icon="shield-check" label="Mostrar"></sami-button>
+            <sami-button id="sami-gallery-x-cc3-get" variant="ghost" icon="list" label="Ver la elección guardada"></sami-button>
+            <sami-cookie-consent id="sami-gallery-x-cc3" variant="card" storage-key="sami-demo-cookies-open" policy-href="#sami-gallery-title-x-cookies-open" heading="Cookies en Norte Store" message="Usamos cookies para tu carrito y, si lo permites, para recomendarte productos." categories='[{"id":"necesarias","label":"Necesarias","description":"Carrito, pago y seguridad.","required":true},{"id":"recomendaciones","label":"Recomendaciones","description":"Productos según lo que ves."}]'></sami-cookie-consent>
+          </script>
+          <script type="text/plain" data-language="js">
+            const cookies = document.querySelector('sami-cookie-consent');
+            document.querySelector('#mostrar').addEventListener('click', () => (cookies.open = true));
+            const eleccion = await cookies.getConsent(); // null si aún no eligió
+            if (eleccion && eleccion.categories.recomendaciones) cargarRecomendaciones();
+          </script>
+        </sami-code-snippet>
+      </section>
         </div>
       </section>
     </div>

@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -199,7 +199,6 @@
           <sami-button id="m-confirm" variant="danger" icon="trash" label="Eliminar proyecto"></sami-button>
           <sami-button id="m-alert" variant="ghost" icon="info" label="Aviso"></sami-button>
         </div>
-
 
         <sami-code-snippet class="sami-gallery-code" collapsible>
           <script type="text/plain" data-language="html">
@@ -253,6 +252,90 @@
             document.querySelector('#sami-gallery-tur-add-open').addEventListener('click', e => console.log(e.detail));
             document.querySelector('#sami-gallery-tur-add-cancel').addEventListener('click', e => console.log(e.detail));
             document.querySelector('#sami-gallery-tur-add-ok').addEventListener('click', e => console.log(e.detail));
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-modal-danger">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-modal-danger">Modal de acción destructiva</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>tone="danger"</code> añade el icono de aviso y el color; el slot <code>footer</code> lleva las acciones (la principal a la derecha).</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-modal-open" variant="danger" icon="trash" label="Quitar acceso"></sami-button>
+        </div>
+        <sami-modal id="sami-gallery-x-modal" size="sm" tone="danger" heading="¿Quitar el acceso a Luis Quispe?" description="Dejará de ver los proyectos de Norte Labs.">
+          <p>Sus informes y comentarios se conservan. Puedes invitarlo de nuevo cuando quieras.</p>
+          <div slot="footer" class="sami-d-flex sami-gap-2">
+            <sami-button id="sami-gallery-x-modal-cancel" label="Cancelar"></sami-button>
+            <sami-button id="sami-gallery-x-modal-ok" variant="danger" label="Quitar acceso"></sami-button>
+          </div>
+        </sami-modal>
+        <template data-snippet-js>
+          const modal = document.querySelector('sami-modal');
+          modal.show();
+          document.querySelector('#confirmar').addEventListener('click', async () => {
+            await quitarAcceso();
+            modal.close();
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-modal-open" variant="danger" icon="trash" label="Quitar acceso"></sami-button>
+            <sami-modal id="sami-gallery-x-modal" size="sm" tone="danger" heading="¿Quitar el acceso a Luis Quispe?" description="Dejará de ver los proyectos de Norte Labs.">
+              <p>Sus informes y comentarios se conservan. Puedes invitarlo de nuevo cuando quieras.</p>
+              <div slot="footer" class="sami-d-flex sami-gap-2">
+                <sami-button id="sami-gallery-x-modal-cancel" label="Cancelar"></sami-button>
+                <sami-button id="sami-gallery-x-modal-ok" variant="danger" label="Quitar acceso"></sami-button>
+              </div>
+            </sami-modal>
+          </script>
+          <script type="text/plain" data-language="js">
+            const modal = document.querySelector('sami-modal');
+            modal.show();
+            document.querySelector('#confirmar').addEventListener('click', async () => {
+              await quitarAcceso();
+              modal.close();
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-modal-guard">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-modal-guard">Avisar antes de perder cambios</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>samiRequestClose</code> avisa del intento de cierre (Esc o ✕); con <code>preventDefault()</code> sigue abierto. Aquí, si hay texto escrito, pide confirmación. <code>persistent</code> evita que se cierre al pulsar fuera.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-modal2-open" icon="message-square" label="Escribir nota"></sami-button>
+        </div>
+        <sami-modal id="sami-gallery-x-modal2" persistent heading="Nueva nota">
+          <sami-textarea id="sami-gallery-x-modal2-text" label="Nota" placeholder="Escribe algo y prueba a cerrar…"></sami-textarea>
+          <div slot="footer" class="sami-d-flex sami-gap-2">
+            <sami-button id="sami-gallery-x-modal2-save" variant="primary" label="Guardar"></sami-button>
+          </div>
+        </sami-modal>
+        <template data-snippet-js>
+          const modal = document.querySelector('sami-modal');
+          modal.addEventListener('samiRequestClose', async e => {
+            // e.detail: 'escape' | 'close-button' (con persistent, el clic en el fondo no cierra)
+            if (!nota.value) return;          // nada que perder: se cierra
+            e.preventDefault();               // sigue abierto hasta que confirme
+            if (await samiConfirm({ title: '¿Descartar la nota?', confirmLabel: 'Descartar', tone: 'danger' })) modal.close();
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-modal2-open" icon="message-square" label="Escribir nota"></sami-button>
+            <sami-modal id="sami-gallery-x-modal2" persistent heading="Nueva nota">
+              <sami-textarea id="sami-gallery-x-modal2-text" label="Nota" placeholder="Escribe algo y prueba a cerrar…"></sami-textarea>
+              <div slot="footer" class="sami-d-flex sami-gap-2">
+                <sami-button id="sami-gallery-x-modal2-save" variant="primary" label="Guardar"></sami-button>
+              </div>
+            </sami-modal>
+          </script>
+          <script type="text/plain" data-language="js">
+            const modal = document.querySelector('sami-modal');
+            modal.addEventListener('samiRequestClose', async e => {
+              // e.detail: 'escape' | 'close-button' (con persistent, el clic en el fondo no cierra)
+              if (!nota.value) return;          // nada que perder: se cierra
+              e.preventDefault();               // sigue abierto hasta que confirme
+              if (await samiConfirm({ title: '¿Descartar la nota?', confirmLabel: 'Descartar', tone: 'danger' })) modal.close();
+            });
           </script>
         </sami-code-snippet>
       </section>
@@ -425,12 +508,12 @@ export type ToneOrStatus = BaseTone | SamiStatus | (string & {});
       <h3 class="sami-docs-h3">Lo usan</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-amenities.html"><span>Servicios y comodidades</span><code translate="no">sami-amenities</code></a></li><li><a class="sami-docs-chip" href="componente-comments.html"><span>Comentarios</span><code translate="no">sami-comments</code></a></li><li><a class="sami-docs-chip" href="componente-whiteboard.html"><span>Pizarra</span><code translate="no">sami-whiteboard</code></a></li></ul>
       <h3 class="sami-docs-h3">En Modales y capas</h3>
-      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-drawer.html"><span>Panel lateral (drawer)</span><code translate="no">sami-drawer</code></a></li><li><a class="sami-docs-chip" href="componente-popover.html"><span>Popover</span><code translate="no">sami-popover</code></a></li><li><a class="sami-docs-chip" href="componente-tooltip.html"><span>Tooltip</span><code translate="no">sami-tooltip</code></a></li></ul>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-textarea.html"><span>Área de texto</span><code translate="no">sami-textarea</code></a></li><li><a class="sami-docs-chip" href="componente-drawer.html"><span>Panel lateral (drawer)</span><code translate="no">sami-drawer</code></a></li><li><a class="sami-docs-chip" href="componente-popover.html"><span>Popover</span><code translate="no">sami-popover</code></a></li><li><a class="sami-docs-chip" href="componente-tooltip.html"><span>Tooltip</span><code translate="no">sami-tooltip</code></a></li></ul>
     </section>
-    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Recorrido guiado","href":"componente-tour.html"}' next='{"title":"Panel lateral (drawer)","href":"componente-drawer.html"}'></sami-pager>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Área de texto","href":"componente-textarea.html"}' next='{"title":"Panel lateral (drawer)","href":"componente-drawer.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-gallery-title-modals","label":"Modales y paneles","level":3},{"id":"sami-gallery-title-tur-add","label":"Agregar un lugar al itinerario","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-gallery-title-modals","label":"Modales y paneles","level":3},{"id":"sami-gallery-title-tur-add","label":"Agregar un lugar al itinerario","level":3},{"id":"sami-gallery-title-x-modal-danger","label":"Modal de acción destructiva","level":3},{"id":"sami-gallery-title-x-modal-guard","label":"Avisar antes de perder cambios","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

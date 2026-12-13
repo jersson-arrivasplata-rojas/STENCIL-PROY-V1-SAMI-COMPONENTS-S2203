@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -194,6 +194,32 @@
       <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-basic-h">
         <h3 class="sami-gallery-card__title" id="sami-docs-c-basic-h">Básico</h3>
         <div class="sami-docs-demo">
+          <sami-architecture label="Norte Café: arquitectura de la app" lanes='[{"label":"clientes","nodes":[{"title":"App móvil","meta":"PWA"},{"title":"Web","meta":"SAMI"}]},{"label":"servicios","nodes":[{"title":"API","meta":"Node","emphasis":true,"href":"#"},{"title":"Pagos","meta":"Pasarela"},{"title":"Correo","meta":"Colas"}]},{"label":"datos","columns":2,"nodes":[{"title":"Base de datos","meta":"PostgreSQL"},{"title":"Archivos","meta":"Almacenamiento"}]}]'></sami-architecture>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-architecture label="Norte Café: arquitectura de la app" lanes='[{"label":"clientes","nodes":[{"title":"App móvil","meta":"PWA"},{"title":"Web","meta":"SAMI"}]},{"label":"servicios","nodes":[{"title":"API","meta":"Node","emphasis":true,"href":"#"},{"title":"Pagos","meta":"Pasarela"},{"title":"Correo","meta":"Colas"}]},{"label":"datos","columns":2,"nodes":[{"title":"Base de datos","meta":"PostgreSQL"},{"title":"Archivos","meta":"Almacenamiento"}]}]'></sami-architecture>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-architecture
+              label="Norte Café: arquitectura de la app"
+              lanes='[
+                {"label":"clientes","nodes":[{"title":"App móvil","meta":"PWA"},{"title":"Web","meta":"SAMI"}]},
+                {"label":"servicios","nodes":[{"title":"API","meta":"Node","emphasis":true,"href":"#"},{"title":"Pagos","meta":"Pasarela"},{"title":"Correo","meta":"Colas"}]},
+                {"label":"datos","columns":2,"nodes":[{"title":"Base de datos","meta":"PostgreSQL"},{"title":"Archivos","meta":"Almacenamiento"}]}
+              ]'
+            ></sami-architecture>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
+      <div class="sami-docs-more-grid">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">lanes</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-referencia.html#sami-gallery-title-ref-arch">Diagrama de arquitectura</a></p>
+        <div class="sami-docs-demo">
           <sami-architecture label="Tienda Norte: arquitectura de microservicios" lanes='[{"label":"cliente","nodes":[{"title":"Web","meta":"Angular"},{"title":"Web build","meta":"dist"}]},{"label":"entrada","nodes":[{"title":"Gateway","meta":"Spring Cloud Gateway","emphasis":true}]},{"label":"servicios de dominio","columns":2,"nodes":[{"title":"Auth","meta":"API-AUTH"},{"title":"Producto","meta":"API-PRODUCT"},{"title":"Pedido","meta":"API-ORDER"},{"title":"Inventario","meta":"API-INVENTORY"},{"title":"Carrito","meta":"API-CART"},{"title":"Reseñas","meta":"API-REVIEW"},{"separator":true},{"title":"Config Server","meta":"SRV-CONFIG"},{"title":"Discovery","meta":"SRV-DISCOVERY"}]}]'></sami-architecture>
         </div>
         <template class="sami-docs-src">
@@ -214,10 +240,35 @@
           </script>
         </sami-code-snippet>
       </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">lanes</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-referencia.html#sami-gallery-title-x-arch-flow">Flujo de datos: comprobantes electrónicos</a></p>
+        <div class="sami-docs-demo">
+          <sami-architecture label="Norte Labs: emisión de comprobantes electrónicos" lanes='[{"label":"origen","nodes":[{"title":"Caja","meta":"POS"},{"title":"Tienda web","meta":"SAMI"}]},{"label":"proceso","nodes":[{"title":"Cola","meta":"Mensajes"},{"title":"Firma digital","meta":"Certificado","emphasis":true}]},{"label":"destino","nodes":[{"title":"Administración tributaria","meta":"Validación"},{"title":"Archivo","meta":"PDF y XML"},{"title":"Correo al cliente","meta":"Envío"}]}]'></sami-architecture>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-architecture label="Norte Labs: emisión de comprobantes electrónicos" lanes='[{"label":"origen","nodes":[{"title":"Caja","meta":"POS"},{"title":"Tienda web","meta":"SAMI"}]},{"label":"proceso","nodes":[{"title":"Cola","meta":"Mensajes"},{"title":"Firma digital","meta":"Certificado","emphasis":true}]},{"label":"destino","nodes":[{"title":"Administración tributaria","meta":"Validación"},{"title":"Archivo","meta":"PDF y XML"},{"title":"Correo al cliente","meta":"Envío"}]}]'></sami-architecture>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-architecture
+              label="Norte Labs: emisión de comprobantes electrónicos"
+              lanes='[
+                {"label":"origen","nodes":[{"title":"Caja","meta":"POS"},{"title":"Tienda web","meta":"SAMI"}]},
+                {"label":"proceso","nodes":[{"title":"Cola","meta":"Mensajes"},{"title":"Firma digital","meta":"Certificado","emphasis":true}]},
+                {"label":"destino","nodes":[{"title":"Administración tributaria","meta":"Validación"},{"title":"Archivo","meta":"PDF y XML"},{"title":"Correo al cliente","meta":"Envío"}]}
+              ]'
+            ></sami-architecture>
+          </script>
+        </sami-code-snippet>
+      </section>
+      </div>
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-referencia.html#sami-gallery-title-ref-arch"><span>Diagrama de arquitectura</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-referencia.html#sami-gallery-title-ref-arch"><span>Diagrama de arquitectura</span></a></li><li><a class="sami-docs-chip" href="components-referencia.html#sami-gallery-title-x-arch-simple"><span>Arquitectura de una app sencilla</span></a></li><li><a class="sami-docs-chip" href="components-referencia.html#sami-gallery-title-x-arch-flow"><span>Flujo de datos: comprobantes electrónicos</span></a></li></ul>
       </div>
       </div>
     </section>
@@ -230,11 +281,11 @@
 <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
 
 <sami-architecture
-  label="Tienda Norte: arquitectura de microservicios"
+  label="Norte Café: arquitectura de la app"
   lanes='[
-    {"label":"cliente","nodes":[{"title":"Web","meta":"Angular"},{"title":"Web build","meta":"dist"}]},
-    {"label":"entrada","nodes":[{"title":"Gateway","meta":"Spring Cloud Gateway","emphasis":true}]},
-    {"label":"servicios de dominio","columns":2,"nodes":[{"title":"Auth","meta":"API-AUTH"},{"title":"Producto","meta":"API-PRODUCT"},{"title":"Pedido","meta":"API-ORDER"},{"title":"Inventario","meta":"API-INVENTORY"},{"title":"Carrito","meta":"API-CART"},{"title":"Reseñas","meta":"API-REVIEW"},{"separator":true},{"title":"Config Server","meta":"SRV-CONFIG"},{"title":"Discovery","meta":"SRV-DISCOVERY"}]}
+    {"label":"clientes","nodes":[{"title":"App móvil","meta":"PWA"},{"title":"Web","meta":"SAMI"}]},
+    {"label":"servicios","nodes":[{"title":"API","meta":"Node","emphasis":true,"href":"#"},{"title":"Pagos","meta":"Pasarela"},{"title":"Correo","meta":"Colas"}]},
+    {"label":"datos","columns":2,"nodes":[{"title":"Base de datos","meta":"PostgreSQL"},{"title":"Archivos","meta":"Almacenamiento"}]}
   ]'
 ></sami-architecture>
         </script>
@@ -244,66 +295,48 @@ const el = document.querySelector('sami-architecture');
 // Listas y objetos: también como propiedad, sin JSON en el HTML
 el.lanes = [
   {
-    "label": "cliente",
+    "label": "clientes",
     "nodes": [
       {
-        "title": "Web",
-        "meta": "Angular"
+        "title": "App móvil",
+        "meta": "PWA"
       },
       {
-        "title": "Web build",
-        "meta": "dist"
+        "title": "Web",
+        "meta": "SAMI"
       }
     ]
   },
   {
-    "label": "entrada",
+    "label": "servicios",
     "nodes": [
       {
-        "title": "Gateway",
-        "meta": "Spring Cloud Gateway",
-        "emphasis": true
+        "title": "API",
+        "meta": "Node",
+        "emphasis": true,
+        "href": "#"
+      },
+      {
+        "title": "Pagos",
+        "meta": "Pasarela"
+      },
+      {
+        "title": "Correo",
+        "meta": "Colas"
       }
     ]
   },
   {
-    "label": "servicios de dominio",
+    "label": "datos",
     "columns": 2,
     "nodes": [
       {
-        "title": "Auth",
-        "meta": "API-AUTH"
+        "title": "Base de datos",
+        "meta": "PostgreSQL"
       },
       {
-        "title": "Producto",
-        "meta": "API-PRODUCT"
-      },
-      {
-        "title": "Pedido",
-        "meta": "API-ORDER"
-      },
-      {
-        "title": "Inventario",
-        "meta": "API-INVENTORY"
-      },
-      {
-        "title": "Carrito",
-        "meta": "API-CART"
-      },
-      {
-        "title": "Reseñas",
-        "meta": "API-REVIEW"
-      },
-      {
-        "separator": true
-      },
-      {
-        "title": "Config Server",
-        "meta": "SRV-CONFIG"
-      },
-      {
-        "title": "Discovery",
-        "meta": "SRV-DISCOVERY"
+        "title": "Archivos",
+        "meta": "Almacenamiento"
       }
     ]
   }
@@ -325,11 +358,11 @@ defineCustomElement(); // registra <sami-architecture> y los componentes que usa
 export function Ejemplo() {
   return (
     <sami-architecture
-      label="Tienda Norte: arquitectura de microservicios"
+      label="Norte Café: arquitectura de la app"
       lanes='[
-        {"label":"cliente","nodes":[{"title":"Web","meta":"Angular"},{"title":"Web build","meta":"dist"}]},
-        {"label":"entrada","nodes":[{"title":"Gateway","meta":"Spring Cloud Gateway","emphasis":true}]},
-        {"label":"servicios de dominio","columns":2,"nodes":[{"title":"Auth","meta":"API-AUTH"},{"title":"Producto","meta":"API-PRODUCT"},{"title":"Pedido","meta":"API-ORDER"},{"title":"Inventario","meta":"API-INVENTORY"},{"title":"Carrito","meta":"API-CART"},{"title":"Reseñas","meta":"API-REVIEW"},{"separator":true},{"title":"Config Server","meta":"SRV-CONFIG"},{"title":"Discovery","meta":"SRV-DISCOVERY"}]}
+        {"label":"clientes","nodes":[{"title":"App móvil","meta":"PWA"},{"title":"Web","meta":"SAMI"}]},
+        {"label":"servicios","nodes":[{"title":"API","meta":"Node","emphasis":true,"href":"#"},{"title":"Pagos","meta":"Pasarela"},{"title":"Correo","meta":"Colas"}]},
+        {"label":"datos","columns":2,"nodes":[{"title":"Base de datos","meta":"PostgreSQL"},{"title":"Archivos","meta":"Almacenamiento"}]}
       ]'
     />
   );
@@ -339,11 +372,11 @@ export function Ejemplo() {
 <!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
 <template>
   <sami-architecture
-    label="Tienda Norte: arquitectura de microservicios"
+    label="Norte Café: arquitectura de la app"
     lanes='[
-      {"label":"cliente","nodes":[{"title":"Web","meta":"Angular"},{"title":"Web build","meta":"dist"}]},
-      {"label":"entrada","nodes":[{"title":"Gateway","meta":"Spring Cloud Gateway","emphasis":true}]},
-      {"label":"servicios de dominio","columns":2,"nodes":[{"title":"Auth","meta":"API-AUTH"},{"title":"Producto","meta":"API-PRODUCT"},{"title":"Pedido","meta":"API-ORDER"},{"title":"Inventario","meta":"API-INVENTORY"},{"title":"Carrito","meta":"API-CART"},{"title":"Reseñas","meta":"API-REVIEW"},{"separator":true},{"title":"Config Server","meta":"SRV-CONFIG"},{"title":"Discovery","meta":"SRV-DISCOVERY"}]}
+      {"label":"clientes","nodes":[{"title":"App móvil","meta":"PWA"},{"title":"Web","meta":"SAMI"}]},
+      {"label":"servicios","nodes":[{"title":"API","meta":"Node","emphasis":true,"href":"#"},{"title":"Pagos","meta":"Pasarela"},{"title":"Correo","meta":"Colas"}]},
+      {"label":"datos","columns":2,"nodes":[{"title":"Base de datos","meta":"PostgreSQL"},{"title":"Archivos","meta":"Almacenamiento"}]}
     ]'
   ></sami-architecture>
 </template>
@@ -351,11 +384,11 @@ export function Ejemplo() {
         <script type="text/plain" data-language="angular" data-label="Angular">
 <!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
 <sami-architecture
-  label="Tienda Norte: arquitectura de microservicios"
+  label="Norte Café: arquitectura de la app"
   lanes='[
-    {"label":"cliente","nodes":[{"title":"Web","meta":"Angular"},{"title":"Web build","meta":"dist"}]},
-    {"label":"entrada","nodes":[{"title":"Gateway","meta":"Spring Cloud Gateway","emphasis":true}]},
-    {"label":"servicios de dominio","columns":2,"nodes":[{"title":"Auth","meta":"API-AUTH"},{"title":"Producto","meta":"API-PRODUCT"},{"title":"Pedido","meta":"API-ORDER"},{"title":"Inventario","meta":"API-INVENTORY"},{"title":"Carrito","meta":"API-CART"},{"title":"Reseñas","meta":"API-REVIEW"},{"separator":true},{"title":"Config Server","meta":"SRV-CONFIG"},{"title":"Discovery","meta":"SRV-DISCOVERY"}]}
+    {"label":"clientes","nodes":[{"title":"App móvil","meta":"PWA"},{"title":"Web","meta":"SAMI"}]},
+    {"label":"servicios","nodes":[{"title":"API","meta":"Node","emphasis":true,"href":"#"},{"title":"Pagos","meta":"Pasarela"},{"title":"Correo","meta":"Colas"}]},
+    {"label":"datos","columns":2,"nodes":[{"title":"Base de datos","meta":"PostgreSQL"},{"title":"Archivos","meta":"Almacenamiento"}]}
   ]'
 ></sami-architecture>
         </script>
@@ -402,7 +435,7 @@ export interface ArchitectureLane {
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Datos de pago","href":"componente-pay-info.html"}' next='{"title":"Plano a escala","href":"componente-blueprint.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

@@ -8688,9 +8688,14 @@ export namespace Components {
      * presión del lápiz. «Deshacer» quita el último trazo y «Limpiar» todo.
      * Alternativa accesible: «Escribir mi nombre» dibuja la firma con el nombre escrito
      * (para quien usa teclado o lector de pantalla). Se exporta como PNG o SVG y, con `name`,
-     * se envía en formularios como imagen PNG (data URL).
+     * se envía en formularios como imagen PNG (data URL). Con `required`, `sami-form` no se envía
+     * sin firma (`checkValidity()` muestra el error).
      */
     interface SamiSignaturePad {
+        /**
+          * Valida ahora (obligatoria y vacía) y muestra el error si lo hay. Devuelve si es válida.
+         */
+        "checkValidity": () => Promise<boolean>;
         /**
           * Borra la firma.
          */
@@ -8731,6 +8736,14 @@ export namespace Components {
          */
         "required": boolean;
         /**
+          * Mensaje si es obligatoria y está vacía. Por defecto: «Firma para continuar».
+         */
+        "requiredMessage"?: string;
+        /**
+          * Quita el error y vuelve al estado inicial.
+         */
+        "resetValidation": () => Promise<void>;
+        /**
           * Imagen de la firma (PNG por defecto) en data URL, con fondo transparente.
          */
         "toDataUrl": (type?: string) => Promise<string>;
@@ -8742,6 +8755,10 @@ export namespace Components {
           * Quita el último trazo.
          */
         "undo": () => Promise<void>;
+        /**
+          * Cómo se valida: `proactive` (el error se va al firmar) o `reactive` (solo al pedirlo). Si se omite, se hereda del `sami-form` más cercano.
+         */
+        "validation"?: ValidationMode;
     }
     /**
      * Pie de un sitio web: marca y descripción, columnas de enlaces, redes y
@@ -14710,7 +14727,8 @@ declare global {
      * presión del lápiz. «Deshacer» quita el último trazo y «Limpiar» todo.
      * Alternativa accesible: «Escribir mi nombre» dibuja la firma con el nombre escrito
      * (para quien usa teclado o lector de pantalla). Se exporta como PNG o SVG y, con `name`,
-     * se envía en formularios como imagen PNG (data URL).
+     * se envía en formularios como imagen PNG (data URL). Con `required`, `sami-form` no se envía
+     * sin firma (`checkValidity()` muestra el error).
      */
     interface HTMLSamiSignaturePadElement extends Components.SamiSignaturePad, HTMLStencilElement {
         addEventListener<K extends keyof HTMLSamiSignaturePadElementEventMap>(type: K, listener: (this: HTMLSamiSignaturePadElement, ev: SamiSignaturePadCustomEvent<HTMLSamiSignaturePadElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -24348,7 +24366,8 @@ declare namespace LocalJSX {
      * presión del lápiz. «Deshacer» quita el último trazo y «Limpiar» todo.
      * Alternativa accesible: «Escribir mi nombre» dibuja la firma con el nombre escrito
      * (para quien usa teclado o lector de pantalla). Se exporta como PNG o SVG y, con `name`,
-     * se envía en formularios como imagen PNG (data URL).
+     * se envía en formularios como imagen PNG (data URL). Con `required`, `sami-form` no se envía
+     * sin firma (`checkValidity()` muestra el error).
      */
     interface SamiSignaturePad {
         /**
@@ -24386,6 +24405,14 @@ declare namespace LocalJSX {
           * @default false
          */
         "required"?: boolean;
+        /**
+          * Mensaje si es obligatoria y está vacía. Por defecto: «Firma para continuar».
+         */
+        "requiredMessage"?: string;
+        /**
+          * Cómo se valida: `proactive` (el error se va al firmar) o `reactive` (solo al pedirlo). Si se omite, se hereda del `sami-form` más cercano.
+         */
+        "validation"?: ValidationMode;
     }
     /**
      * Pie de un sitio web: marca y descripción, columnas de enlaces, redes y
@@ -28208,6 +28235,8 @@ declare namespace LocalJSX {
         "penWidth": number;
         "name": string;
         "required": boolean;
+        "requiredMessage": string;
+        "validation": ValidationMode;
         "disabled": boolean;
         "hint": string;
     }
@@ -30112,7 +30141,8 @@ declare module "@stencil/core" {
              * presión del lápiz. «Deshacer» quita el último trazo y «Limpiar» todo.
              * Alternativa accesible: «Escribir mi nombre» dibuja la firma con el nombre escrito
              * (para quien usa teclado o lector de pantalla). Se exporta como PNG o SVG y, con `name`,
-             * se envía en formularios como imagen PNG (data URL).
+             * se envía en formularios como imagen PNG (data URL). Con `required`, `sami-form` no se envía
+             * sin firma (`checkValidity()` muestra el error).
              */
             "sami-signature-pad": LocalJSX.IntrinsicElements["sami-signature-pad"] & JSXBase.HTMLAttributes<HTMLSamiSignaturePadElement>;
             /**

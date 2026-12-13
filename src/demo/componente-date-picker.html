@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -180,7 +180,7 @@
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-date-picker&gt;</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-date-picker&gt;&lt;/sami-date-picker&gt;" label="Copiar la etiqueta"></sami-copy-button>
-        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-formularios.html#sami-gallery-title-pick" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/fields/date-picker/date-picker.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/fields/date-picker/readme.md" target="_blank" label="Readme"></sami-button></span>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-formularios.html#sami-gallery-title-x-dp-month" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/fields/date-picker/date-picker.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/fields/date-picker/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
     </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
@@ -214,7 +214,48 @@
       <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
       <div class="sami-docs-more-grid">
       <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
-        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">range</code></h4>
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">min</code>, <code translate="no">max</code> y <code translate="no">first-day-of-week</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-formularios.html#sami-gallery-title-x-dp-month">Elegir un mes o fechas permitidas</a></p>
+        <div class="sami-docs-demo">
+          <sami-date-picker label="Fecha de recojo" hint="Del 14 al 31 de diciembre." min="2026-12-14" max="2026-12-31" first-day-of-week="0" required></sami-date-picker>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-date-picker label="Fecha de recojo" hint="Del 14 al 31 de diciembre." min="2026-12-14" max="2026-12-31" first-day-of-week="0" required></sami-date-picker>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-date-picker
+              label="Fecha de recojo"
+              hint="Del 14 al 31 de diciembre."
+              min="2026-12-14"
+              max="2026-12-31"
+              first-day-of-week="0"
+              required
+            ></sami-date-picker>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">type</code>, <code translate="no">min</code> y <code translate="no">max</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-formularios.html#sami-gallery-title-x-dp-month">Elegir un mes o fechas permitidas</a></p>
+        <div class="sami-docs-demo">
+          <sami-date-picker type="month" label="Periodo" value="2026-12" min="2026-01" max="2026-12"></sami-date-picker>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-date-picker type="month" label="Periodo" value="2026-12" min="2026-01" max="2026-12"></sami-date-picker>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-date-picker type="month" label="Periodo" value="2026-12" min="2026-01" max="2026-12"></sami-date-picker>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-3-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-3-h">Con <code translate="no">range</code></h4>
         <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-formularios.html#sami-gallery-title-pick">Combobox, código OTP, fecha y rango</a></p>
         <div class="sami-docs-demo">
           <sami-date-picker label="Periodo del informe" range></sami-date-picker>
@@ -234,7 +275,7 @@
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-formularios.html#sami-gallery-title-pick"><span>Combobox, código OTP, fecha y rango</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-formularios.html#sami-gallery-title-x-dp-month"><span>Elegir un mes o fechas permitidas</span></a></li><li><a class="sami-docs-chip" href="components-formularios.html#sami-gallery-title-x-wizard-labels"><span>Textos propios y paso inicial</span></a></li><li><a class="sami-docs-chip" href="components-formularios.html#sami-gallery-title-pick"><span>Combobox, código OTP, fecha y rango</span></a></li></ul>
       </div>
       </div>
     </section>

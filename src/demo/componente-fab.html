@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -178,7 +178,7 @@
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-fab&gt;</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-fab&gt;&lt;/sami-fab&gt;" label="Copiar la etiqueta"></sami-copy-button>
-        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-referencia.html#sami-gallery-title-ref-fab" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/fab/fab.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/fab/readme.md" target="_blank" label="Readme"></sami-button></span>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-referencia.html#sami-gallery-title-x-fab-extended" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/fab/fab.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/fab/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
     </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
@@ -191,6 +191,105 @@
       <div class="sami-docs-examples">
       <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-basic-h">
         <h3 class="sami-gallery-card__title" id="sami-docs-c-basic-h">Básico</h3>
+        <div class="sami-docs-screen">
+          <div class="sami-docs-demo">
+            <sami-fab kind="link" extended icon="plus" label="Nueva venta" href="#"></sami-fab>
+          </div>
+        </div>
+        <template class="sami-docs-src" data-frame="screen">
+          <div class="sami-docs-demo">
+            <sami-fab kind="link" extended icon="plus" label="Nueva venta" href="#"></sami-fab>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-fab kind="link" extended icon="plus" label="Nueva venta" href="#"></sami-fab>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-v-tone-h">
+        <h3 class="sami-gallery-card__title" id="sami-docs-c-v-tone-h">Tonos</h3>
+        <div class="sami-docs-vars">
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo sami-docs-screen is-small">
+              <sami-fab kind="link" extended icon="plus" label="Nueva venta" href="#" tone="accent"></sami-fab>
+            </div>
+            <figcaption><code translate="no">tone="accent"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo sami-docs-screen is-small">
+              <sami-fab kind="link" extended icon="plus" label="Nueva venta" href="#" tone="neutral"></sami-fab>
+            </div>
+            <figcaption><code translate="no">tone="neutral"</code></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo sami-docs-screen is-small">
+              <sami-fab kind="link" extended icon="plus" label="Nueva venta" href="#" tone="success"></sami-fab>
+            </div>
+            <figcaption><code translate="no">tone="success"</code></figcaption>
+          </figure>
+        </div>
+        <template class="sami-docs-src" data-frame="screen">
+          <div class="sami-docs-vars">
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo sami-docs-screen is-small">
+                <sami-fab kind="link" extended icon="plus" label="Nueva venta" href="#" tone="accent"></sami-fab>
+              </div>
+              <figcaption><code translate="no">tone="accent"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo sami-docs-screen is-small">
+                <sami-fab kind="link" extended icon="plus" label="Nueva venta" href="#" tone="neutral"></sami-fab>
+              </div>
+              <figcaption><code translate="no">tone="neutral"</code></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo sami-docs-screen is-small">
+                <sami-fab kind="link" extended icon="plus" label="Nueva venta" href="#" tone="success"></sami-fab>
+              </div>
+              <figcaption><code translate="no">tone="success"</code></figcaption>
+            </figure>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-fab kind="link" extended icon="plus" label="Nueva venta" href="#" tone="accent"></sami-fab>
+            <sami-fab kind="link" extended icon="plus" label="Nueva venta" href="#" tone="neutral"></sami-fab>
+            <sami-fab kind="link" extended icon="plus" label="Nueva venta" href="#" tone="success"></sami-fab>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
+      <div class="sami-docs-more-grid">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">position</code>, <code translate="no">tone</code> y <code translate="no">icon</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-referencia.html#sami-gallery-title-x-fab-extended">Botón flotante con texto, a la izquierda</a></p>
+        <div class="sami-docs-screen">
+          <div class="sami-docs-demo">
+            <sami-fab kind="link" position="bottom-left" tone="neutral" icon="help-circle" label="Ayuda" href="#"></sami-fab>
+          </div>
+        </div>
+        <template class="sami-docs-src" data-frame="screen">
+          <div class="sami-docs-demo">
+            <sami-fab kind="link" position="bottom-left" tone="neutral" icon="help-circle" label="Ayuda" href="#"></sami-fab>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-fab
+              kind="link"
+              position="bottom-left"
+              tone="neutral"
+              icon="help-circle"
+              label="Ayuda"
+              href="#"
+            ></sami-fab>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">kind</code>, <code translate="no">icon</code> y <code translate="no">tone</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-referencia.html#sami-gallery-title-ref-fab">Botón flotante con panel de contacto</a></p>
         <div class="sami-docs-screen">
           <div class="sami-docs-demo">
             <sami-fab kind="menu" icon="message-square" tone="success" label="Contacto" heading="Norte Estudio" description="Lun–sáb 9:00–19:00 · responde en minutos" actions='[{"label":"Escribir por WhatsApp","icon":"message-square","href":"#","tone":"success"},{"label":"Llamar","icon":"phone","href":"tel:+51900000123"},{"label":"Compartir esta página","icon":"share","href":"#"}]'></sami-fab>
@@ -219,73 +318,11 @@
           </script>
         </sami-code-snippet>
       </section>
-      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-v-tone-h">
-        <h3 class="sami-gallery-card__title" id="sami-docs-c-v-tone-h">Tonos</h3>
-        <div class="sami-docs-vars is-wide">
-          <figure class="sami-docs-var">
-            <div class="sami-docs-var__demo sami-docs-screen is-small">
-              <sami-fab kind="menu" icon="message-square" tone="accent" label="Contacto" heading="Norte Estudio" description="Lun–sáb 9:00–19:00 · responde en minutos" actions='[{"label":"Escribir por WhatsApp","icon":"message-square","href":"#","tone":"success"},{"label":"Llamar","icon":"phone","href":"tel:+51900000123"},{"label":"Compartir esta página","icon":"share","href":"#"}]'></sami-fab>
-            </div>
-            <figcaption><code translate="no">tone="accent"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
-          </figure>
-          <figure class="sami-docs-var">
-            <div class="sami-docs-var__demo sami-docs-screen is-small">
-              <sami-fab kind="menu" icon="message-square" tone="neutral" label="Contacto" heading="Norte Estudio" description="Lun–sáb 9:00–19:00 · responde en minutos" actions='[{"label":"Escribir por WhatsApp","icon":"message-square","href":"#","tone":"success"},{"label":"Llamar","icon":"phone","href":"tel:+51900000123"},{"label":"Compartir esta página","icon":"share","href":"#"}]'></sami-fab>
-            </div>
-            <figcaption><code translate="no">tone="neutral"</code></figcaption>
-          </figure>
-          <figure class="sami-docs-var">
-            <div class="sami-docs-var__demo sami-docs-screen is-small">
-              <sami-fab kind="menu" icon="message-square" tone="success" label="Contacto" heading="Norte Estudio" description="Lun–sáb 9:00–19:00 · responde en minutos" actions='[{"label":"Escribir por WhatsApp","icon":"message-square","href":"#","tone":"success"},{"label":"Llamar","icon":"phone","href":"tel:+51900000123"},{"label":"Compartir esta página","icon":"share","href":"#"}]'></sami-fab>
-            </div>
-            <figcaption><code translate="no">tone="success"</code></figcaption>
-          </figure>
-        </div>
-        <template class="sami-docs-src" data-frame="screen">
-          <div class="sami-docs-vars is-wide">
-            <figure class="sami-docs-var">
-              <div class="sami-docs-var__demo sami-docs-screen is-small">
-                <sami-fab kind="menu" icon="message-square" tone="accent" label="Contacto" heading="Norte Estudio" description="Lun–sáb 9:00–19:00 · responde en minutos" actions='[{"label":"Escribir por WhatsApp","icon":"message-square","href":"#","tone":"success"},{"label":"Llamar","icon":"phone","href":"tel:+51900000123"},{"label":"Compartir esta página","icon":"share","href":"#"}]'></sami-fab>
-              </div>
-              <figcaption><code translate="no">tone="accent"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
-            </figure>
-            <figure class="sami-docs-var">
-              <div class="sami-docs-var__demo sami-docs-screen is-small">
-                <sami-fab kind="menu" icon="message-square" tone="neutral" label="Contacto" heading="Norte Estudio" description="Lun–sáb 9:00–19:00 · responde en minutos" actions='[{"label":"Escribir por WhatsApp","icon":"message-square","href":"#","tone":"success"},{"label":"Llamar","icon":"phone","href":"tel:+51900000123"},{"label":"Compartir esta página","icon":"share","href":"#"}]'></sami-fab>
-              </div>
-              <figcaption><code translate="no">tone="neutral"</code></figcaption>
-            </figure>
-            <figure class="sami-docs-var">
-              <div class="sami-docs-var__demo sami-docs-screen is-small">
-                <sami-fab kind="menu" icon="message-square" tone="success" label="Contacto" heading="Norte Estudio" description="Lun–sáb 9:00–19:00 · responde en minutos" actions='[{"label":"Escribir por WhatsApp","icon":"message-square","href":"#","tone":"success"},{"label":"Llamar","icon":"phone","href":"tel:+51900000123"},{"label":"Compartir esta página","icon":"share","href":"#"}]'></sami-fab>
-              </div>
-              <figcaption><code translate="no">tone="success"</code></figcaption>
-            </figure>
-          </div>
-        </template>
-        <sami-code-snippet class="sami-gallery-code" collapsible>
-          <script type="text/plain" data-language="html">
-            <sami-fab
-              kind="menu"
-              icon="message-square"
-              tone="accent"
-              label="Contacto"
-              heading="Norte Estudio"
-              description="Lun–sáb 9:00–19:00 · responde en minutos"
-              actions='[
-                {"label":"Escribir por WhatsApp","icon":"message-square","href":"#","tone":"success"},
-                {"label":"Llamar","icon":"phone","href":"tel:+51900000123"},
-                {"label":"Compartir esta página","icon":"share","href":"#"}
-              ]'
-            ></sami-fab>
-            <!-- Las demás copias: solo cambia tone="neutral" · tone="success" -->
-          </script>
-        </sami-code-snippet>
-      </section>
+      </div>
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-referencia.html#sami-gallery-title-ref-fab"><span>Botón flotante con panel de contacto</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-referencia.html#sami-gallery-title-x-fab-extended"><span>Botón flotante con texto, a la izquierda</span></a></li><li><a class="sami-docs-chip" href="components-referencia.html#sami-gallery-title-ref-fab"><span>Botón flotante con panel de contacto</span></a></li></ul>
       </div>
       </div>
     </section>
@@ -297,42 +334,7 @@
 <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
 <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
 
-<sami-fab
-  kind="menu"
-  icon="message-square"
-  tone="success"
-  label="Contacto"
-  heading="Norte Estudio"
-  description="Lun–sáb 9:00–19:00 · responde en minutos"
-  actions='[
-    {"label":"Escribir por WhatsApp","icon":"message-square","href":"#","tone":"success"},
-    {"label":"Llamar","icon":"phone","href":"tel:+51900000123"},
-    {"label":"Compartir esta página","icon":"share","href":"#"}
-  ]'
-></sami-fab>
-        </script>
-        <script type="text/plain" data-language="js" data-label="JavaScript">
-const el = document.querySelector('sami-fab');
-
-// Listas y objetos: también como propiedad, sin JSON en el HTML
-el.actions = [
-  {
-    "label": "Escribir por WhatsApp",
-    "icon": "message-square",
-    "href": "#",
-    "tone": "success"
-  },
-  {
-    "label": "Llamar",
-    "icon": "phone",
-    "href": "tel:+51900000123"
-  },
-  {
-    "label": "Compartir esta página",
-    "icon": "share",
-    "href": "#"
-  }
-];
+<sami-fab kind="link" extended icon="plus" label="Nueva venta" href="#"></sami-fab>
         </script>
         <script type="text/plain" data-language="bash" data-label="npm">
 npm install @jersson-arrivasplata-rojas/sami
@@ -349,55 +351,19 @@ defineCustomElement(); // registra <sami-fab> y los componentes que usa
 // Tipos: HTMLSamiFabElement en @jersson-arrivasplata-rojas/sami
 export function Ejemplo() {
   return (
-    <sami-fab
-      kind="menu"
-      icon="message-square"
-      tone="success"
-      label="Contacto"
-      heading="Norte Estudio"
-      description="Lun–sáb 9:00–19:00 · responde en minutos"
-      actions='[
-        {"label":"Escribir por WhatsApp","icon":"message-square","href":"#","tone":"success"},
-        {"label":"Llamar","icon":"phone","href":"tel:+51900000123"},
-        {"label":"Compartir esta página","icon":"share","href":"#"}
-      ]'
-    />
+    <sami-fab kind="link" extended icon="plus" label="Nueva venta" href="#" />
   );
 }
         </script>
         <script type="text/plain" data-language="vue" data-label="Vue">
 <!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
 <template>
-  <sami-fab
-    kind="menu"
-    icon="message-square"
-    tone="success"
-    label="Contacto"
-    heading="Norte Estudio"
-    description="Lun–sáb 9:00–19:00 · responde en minutos"
-    actions='[
-      {"label":"Escribir por WhatsApp","icon":"message-square","href":"#","tone":"success"},
-      {"label":"Llamar","icon":"phone","href":"tel:+51900000123"},
-      {"label":"Compartir esta página","icon":"share","href":"#"}
-    ]'
-  ></sami-fab>
+  <sami-fab kind="link" extended icon="plus" label="Nueva venta" href="#"></sami-fab>
 </template>
         </script>
         <script type="text/plain" data-language="angular" data-label="Angular">
 <!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
-<sami-fab
-  kind="menu"
-  icon="message-square"
-  tone="success"
-  label="Contacto"
-  heading="Norte Estudio"
-  description="Lun–sáb 9:00–19:00 · responde en minutos"
-  actions='[
-    {"label":"Escribir por WhatsApp","icon":"message-square","href":"#","tone":"success"},
-    {"label":"Llamar","icon":"phone","href":"tel:+51900000123"},
-    {"label":"Compartir esta página","icon":"share","href":"#"}
-  ]'
-></sami-fab>
+<sami-fab kind="link" extended icon="plus" label="Nueva venta" href="#"></sami-fab>
         </script>
       </sami-code-snippet>
       <p class="sami-docs-note">Svelte, Solid y los demás, y los detalles de cada framework: <a href="components.html#sami-docs-install">guía de instalación</a> · <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía por framework</a>.</p>
@@ -447,12 +413,12 @@ export interface FabAction {
     <section class="sami-docs-block" aria-labelledby="sami-docs-c-related">
       <h2 id="sami-docs-c-related">Relacionados</h2>
       <h3 class="sami-docs-h3">En Botones</h3>
-      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-button.html"><span>Botón</span><code translate="no">sami-button</code></a></li><li><a class="sami-docs-chip" href="componente-toggle-button.html"><span>Botón de alternar</span><code translate="no">sami-toggle-button</code></a></li><li><a class="sami-docs-chip" href="componente-close-button.html"><span>Botón de cerrar</span><code translate="no">sami-close-button</code></a></li><li><a class="sami-docs-chip" href="componente-copy-button.html"><span>Botón de copiar</span><code translate="no">sami-copy-button</code></a></li><li><a class="sami-docs-chip" href="componente-favorite-button.html"><span>Botón de favorito</span><code translate="no">sami-favorite-button</code></a></li><li><a class="sami-docs-chip" href="componente-theme-toggle.html"><span>Cambio de tema</span><code translate="no">sami-theme-toggle</code></a></li><li><a class="sami-docs-chip" href="componente-collapse.html"><span>Colapsable</span><code translate="no">sami-collapse</code></a></li><li><a class="sami-docs-chip" href="componente-button-group.html"><span>Grupo de botones</span><code translate="no">sami-button-group</code></a></li><li><a class="sami-docs-chip" href="componente-spinner.html"><span>Spinner</span><code translate="no">sami-spinner</code></a></li></ul>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-button.html"><span>Botón</span><code translate="no">sami-button</code></a></li><li><a class="sami-docs-chip" href="componente-close-button.html"><span>Botón de cerrar</span><code translate="no">sami-close-button</code></a></li><li><a class="sami-docs-chip" href="componente-copy-button.html"><span>Botón de copiar</span><code translate="no">sami-copy-button</code></a></li><li><a class="sami-docs-chip" href="componente-favorite-button.html"><span>Botón de favorito</span><code translate="no">sami-favorite-button</code></a></li><li><a class="sami-docs-chip" href="componente-theme-toggle.html"><span>Cambio de tema</span><code translate="no">sami-theme-toggle</code></a></li><li><a class="sami-docs-chip" href="componente-checkbox.html"><span>Casilla de verificación</span><code translate="no">sami-checkbox</code></a></li><li><a class="sami-docs-chip" href="componente-collapse.html"><span>Colapsable</span><code translate="no">sami-collapse</code></a></li><li><a class="sami-docs-chip" href="componente-button-group.html"><span>Grupo de botones</span><code translate="no">sami-button-group</code></a></li><li><a class="sami-docs-chip" href="componente-spinner.html"><span>Spinner</span><code translate="no">sami-spinner</code></a></li></ul>
     </section>
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Botón de favorito","href":"componente-favorite-button.html"}' next='{"title":"Cambio de tema","href":"componente-theme-toggle.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-v-tone","label":"Tonos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-v-tone","label":"Tonos","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

@@ -641,17 +641,48 @@ function translateJson(value) {
 const looksJson = v => /^\s*[[{]/.test(v || '');
 
 /**
+ * Párrafos de ayuda de las tarjetas: mezclan texto y `<code>`, así que se traducen enteros
+ * (la clave es su HTML con los espacios colapsados) en lugar de trozo a trozo.
+ */
+const HTML_UNITS = '.sami-gallery-help';
+const htmlSrc = new WeakMap();
+const normHtml = s => s.replace(/\s+/g, ' ').trim();
+
+function translateHtmlUnits(root) {
+  if (!root.querySelectorAll) return;
+  const map = MAPS[demoLang()];
+  const els = Array.prototype.slice.call(root.querySelectorAll(HTML_UNITS));
+  if (root.matches && root.matches(HTML_UNITS)) els.unshift(root);
+  els.forEach(el => {
+    let rec = htmlSrc.get(el);
+    const cur = el.innerHTML;
+    if (!rec || cur !== rec.out) htmlSrc.set(el, (rec = { src: cur, out: cur }));
+    const hit = map ? map.get(normHtml(rec.src)) : undefined;
+    const next = hit === undefined ? rec.src : hit;
+    if (cur !== next) el.innerHTML = next;
+    rec.out = el.innerHTML;
+  });
+}
+
+/** El texto está dentro de un párrafo de ayuda ya traducido entero. */
+const inTranslatedUnit = el => {
+  const rec = el.classList && el.classList.contains('sami-gallery-help') ? htmlSrc.get(el) : null;
+  return !!rec && rec.src !== rec.out;
+};
+
+/**
  * Traduce textos y atributos de `root` al idioma actual. Recuerda el original en
  * español, así que se puede volver a llamar tras cambiar de idioma (también a «es»).
  */
 export function translateDom(root = document.body) {
   if (!root) return;
+  translateHtmlUnits(root);
   // Textos. Se guarda el original y lo último que escribimos: si el componente cambió
   // el texto después (un contador, otro estado), ese valor nuevo pasa a ser el original.
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       // translate="no" (estándar HTML): teclas de teclados, códigos… se dejan tal cual
-      for (let el = node.parentElement; el && el !== root.parentElement; el = el.parentElement) if (SKIP.test(el.tagName) || el.getAttribute('translate') === 'no') return NodeFilter.FILTER_REJECT;
+      for (let el = node.parentElement; el && el !== root.parentElement; el = el.parentElement) if (SKIP.test(el.tagName) || el.getAttribute('translate') === 'no' || inTranslatedUnit(el)) return NodeFilter.FILTER_REJECT;
       return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
     },
   });

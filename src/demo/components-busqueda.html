@@ -138,7 +138,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -154,7 +154,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -255,6 +255,93 @@
           </sami-code-snippet>
         </section>
 
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-cmd-actions">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-cmd-actions">Paleta de comandos con acciones</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Además de páginas (<code>href</code>), puede ejecutar acciones: sin <code>href</code>, <code>samiSelect</code> trae el elemento. <code>keywords</code> encuentra por sinónimos y <code>hint</code> muestra el atajo. Aquí sin atajo global (<code>hotkey="false"</code>).</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-cmd-open" icon="command" label="Abrir la paleta"></sami-button>
+        </div>
+        <p id="sami-gallery-x-cmd-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-command-palette id="sami-gallery-x-cmd" hotkey="false" placeholder="¿Qué quieres hacer?" items='[{"id":"nueva","label":"Crear factura","group":"Acciones","icon":"plus","hint":"N","keywords":"emitir comprobante"},{"id":"cliente","label":"Agregar cliente","group":"Acciones","icon":"user-plus","keywords":"nuevo contacto"},{"id":"tema","label":"Cambiar a tema oscuro","group":"Preferencias","icon":"moon","keywords":"noche apariencia"},{"id":"ayuda","label":"Centro de ayuda","group":"Enlaces","icon":"help-circle","href":"#sami-gallery-title-x-cmd-actions"}]'></sami-command-palette>
+        <template data-snippet-js>
+          const paleta = document.querySelector('sami-command-palette');
+          paleta.addEventListener('samiSelect', e => {
+            if (e.detail.id === 'nueva') crearFactura();
+            if (e.detail.id === 'tema') document.documentElement.dataset.theme = 'dark';
+          });
+          paleta.show();
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-cmd-open" icon="command" label="Abrir la paleta"></sami-button>
+            <sami-command-palette id="sami-gallery-x-cmd" hotkey="false" placeholder="¿Qué quieres hacer?" items='[{"id":"nueva","label":"Crear factura","group":"Acciones","icon":"plus","hint":"N","keywords":"emitir comprobante"},{"id":"cliente","label":"Agregar cliente","group":"Acciones","icon":"user-plus","keywords":"nuevo contacto"},{"id":"tema","label":"Cambiar a tema oscuro","group":"Preferencias","icon":"moon","keywords":"noche apariencia"},{"id":"ayuda","label":"Centro de ayuda","group":"Enlaces","icon":"help-circle","href":"#sami-gallery-title-x-cmd-actions"}]'></sami-command-palette>
+          </script>
+          <script type="text/plain" data-language="js">
+            const paleta = document.querySelector('sami-command-palette');
+            paleta.addEventListener('samiSelect', e => {
+              if (e.detail.id === 'nueva') crearFactura();
+              if (e.detail.id === 'tema') document.documentElement.dataset.theme = 'dark';
+            });
+            paleta.show();
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-sfield-text">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-sfield-text">Campo de búsqueda con sugerencias</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>type="text"</code>: se escribe y aparecen <code>suggestions</code> agrupadas, con icono y descripción. <code>clearable</code> añade la ✕. Dentro de un <code>sami-search-bar</code> es un segmento de la barra.</p>
+        <sami-search-bar label="Buscar destino" submit-label="Buscar" size="md">
+          <sami-search-field id="sami-gallery-x-sfield" type="text" label="Destino" icon="map-pin" placeholder="Ciudad o lugar" clearable suggestions='[{"value":"cusco","label":"Cusco","description":"Ciudad · Perú","icon":"map-pin","group":"Ciudades"},{"value":"arequipa","label":"Arequipa","description":"Ciudad · Perú","icon":"map-pin","group":"Ciudades"},{"value":"machu-picchu","label":"Machu Picchu","description":"Lugar · Cusco","icon":"mountain","group":"Lugares"},{"value":"colca","label":"Cañón del Colca","description":"Lugar · Arequipa","icon":"mountain","group":"Lugares"}]'></sami-search-field>
+        </sami-search-bar>
+        <p id="sami-gallery-x-sfield-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-search-field').addEventListener('samiFieldChange', e => {
+            // e.detail = { value: 'cusco', suggestion: { value: 'cusco', label: 'Cusco', … } }
+            buscar(e.detail.value);
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-search-bar label="Buscar destino" submit-label="Buscar" size="md">
+              <sami-search-field id="sami-gallery-x-sfield" type="text" label="Destino" icon="map-pin" placeholder="Ciudad o lugar" clearable suggestions='[{"value":"cusco","label":"Cusco","description":"Ciudad · Perú","icon":"map-pin","group":"Ciudades"},{"value":"arequipa","label":"Arequipa","description":"Ciudad · Perú","icon":"map-pin","group":"Ciudades"},{"value":"machu-picchu","label":"Machu Picchu","description":"Lugar · Cusco","icon":"mountain","group":"Lugares"},{"value":"colca","label":"Cañón del Colca","description":"Lugar · Arequipa","icon":"mountain","group":"Lugares"}]'></sami-search-field>
+            </sami-search-bar>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-search-field').addEventListener('samiFieldChange', e => {
+              // e.detail = { value: 'cusco', suggestion: { value: 'cusco', label: 'Cusco', … } }
+              buscar(e.detail.value);
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-cmd-clients">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-cmd-clients">Ir a un cliente</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">La paleta también sirve para saltar a un registro: cada elemento con <code>hint</code> (aquí, el RUC) y <code>keywords</code> para encontrarlo por otros datos (prueba «Cusco» o «café»). <code>show()</code> la abre desde tu botón.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-cmd3-open" icon="users" label="Buscar cliente"></sami-button>
+        </div>
+        <p id="sami-gallery-x-cmd3-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-command-palette id="sami-gallery-x-cmd3" hotkey="false" placeholder="Nombre, RUC o ciudad…" items='[{"id":"20999000456","label":"Norte Café S.A.C.","group":"Clientes","icon":"building","hint":"20999000456","keywords":"Lima cafetería café"},{"id":"20999000781","label":"Norte Fit E.I.R.L.","group":"Clientes","icon":"building","hint":"20999000781","keywords":"Arequipa gimnasio"},{"id":"20999000315","label":"Norte Metal S.A.C.","group":"Clientes","icon":"building","hint":"20999000315","keywords":"Trujillo taller"},{"id":"20999000640","label":"Norte Viajes S.A.C.","group":"Clientes","icon":"building","hint":"20999000640","keywords":"Cusco turismo agencia"},{"id":"nuevo","label":"Nuevo cliente","group":"Acciones","icon":"plus"}]'></sami-command-palette>
+        <template data-snippet-js>
+          const paleta = document.querySelector('sami-command-palette');
+          document.querySelector('#buscar-cliente').addEventListener('click', () => paleta.show());
+          paleta.addEventListener('samiSelect', e => abrirCliente(e.detail.id)); // el RUC
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-cmd3-open" icon="users" label="Buscar cliente"></sami-button>
+            <sami-command-palette id="sami-gallery-x-cmd3" hotkey="false" placeholder="Nombre, RUC o ciudad…" items='[{"id":"20999000456","label":"Norte Café S.A.C.","group":"Clientes","icon":"building","hint":"20999000456","keywords":"Lima cafetería café"},{"id":"20999000781","label":"Norte Fit E.I.R.L.","group":"Clientes","icon":"building","hint":"20999000781","keywords":"Arequipa gimnasio"},{"id":"20999000315","label":"Norte Metal S.A.C.","group":"Clientes","icon":"building","hint":"20999000315","keywords":"Trujillo taller"},{"id":"20999000640","label":"Norte Viajes S.A.C.","group":"Clientes","icon":"building","hint":"20999000640","keywords":"Cusco turismo agencia"},{"id":"nuevo","label":"Nuevo cliente","group":"Acciones","icon":"plus"}]'></sami-command-palette>
+          </script>
+          <script type="text/plain" data-language="js">
+            const paleta = document.querySelector('sami-command-palette');
+            document.querySelector('#buscar-cliente').addEventListener('click', () => paleta.show());
+            paleta.addEventListener('samiSelect', e => abrirCliente(e.detail.id)); // el RUC
+          </script>
+        </sami-code-snippet>
+      </section>
         </div>
       </section>
     </div>

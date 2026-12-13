@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -180,7 +180,7 @@
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-theme-editor&gt;</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-theme-editor&gt;&lt;/sami-theme-editor&gt;" label="Copiar la etiqueta"></sami-copy-button>
-        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-herramientas.html" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/theme-editor/theme-editor.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/theme-editor/readme.md" target="_blank" label="Readme"></sami-button></span>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-herramientas.html#sami-gallery-title-x-theme-preview" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/theme-editor/theme-editor.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/theme-editor/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
     </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-desktop" aria-labelledby="sami-docs-c-mobile">
@@ -191,12 +191,79 @@
     <section class="sami-docs-block" aria-labelledby="sami-docs-c-examples">
       <h2 id="sami-docs-c-examples">Ejemplos</h2>
       <div class="sami-docs-examples">
-      <p class="sami-docs-note">Pruébalo en «Tema completo de la interfaz», en Marca y diseño.</p>
-      <sami-code-snippet heading="Ejemplo">
-        <script type="text/plain" data-language="html">
-<sami-theme-editor persist="mi-app-tema"></sami-theme-editor>
-        </script>
-      </sami-code-snippet>
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-theme-preview">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-theme-preview">Editor con vista previa</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>preview</code> pone al lado una pantalla de ejemplo, en claro u oscuro, que cambia con el tema. Aquí <code>target</code> limita el tema a esta tarjeta y los temas de partida (<code>presets</code>) dan un punto de inicio.</p>
+        <div id="sami-gallery-x-theme3-zone">
+          <sami-theme-editor heading="Prueba un tema" preview target="#sami-gallery-x-theme3-zone" value='{"brand":"#b45309"}'></sami-theme-editor>
+        </div>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <div id="sami-gallery-x-theme3-zone">
+              <sami-theme-editor heading="Prueba un tema" preview target="#sami-gallery-x-theme3-zone" value='{"brand":"#b45309"}'></sami-theme-editor>
+            </div>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-theme-zone">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-theme-zone">Editor de tema aplicado a una zona</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>target</code> limita el tema a un selector (aquí, el panel de la derecha) en lugar de toda la página; <code>value</code> fija el color de partida.</p>
+        <div class="sami-gallery-cols">
+          <sami-theme-editor heading="Tema del panel" target="#sami-gallery-x-theme-zone" presets="false" value='{"brand":"#0f766e","neutral":"warm"}'></sami-theme-editor>
+          <div id="sami-gallery-x-theme-zone" class="sami-panel">
+            <p class="sami-text-lg sami-fw-semibold sami-mb-2">Norte Café Club</p>
+            <p class="sami-small sami-text-muted">Tu próxima entrega sale el lunes.</p>
+            <div class="sami-gallery-row sami-mb-3">
+              <sami-badge tone="accent">Plan mensual</sami-badge>
+              <sami-badge tone="success">Activa</sami-badge>
+            </div>
+            <sami-alert tone="info">Puedes pausar tu suscripción cuando quieras.</sami-alert>
+            <div class="sami-gallery-row sami-mt-3">
+              <sami-button variant="primary" label="Cambiar de plan"></sami-button>
+              <sami-button label="Pausar"></sami-button>
+            </div>
+          </div>
+        </div>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-theme-editor heading="Tema del panel" target="#sami-gallery-x-theme-zone" presets="false" value='{"brand":"#0f766e","neutral":"warm"}'></sami-theme-editor>
+            <div id="sami-gallery-x-theme-zone" class="sami-panel">
+              <p class="sami-text-lg sami-fw-semibold sami-mb-2">Norte Café Club</p>
+              <p class="sami-small sami-text-muted">Tu próxima entrega sale el lunes.</p>
+              <sami-badge tone="accent">Plan mensual</sami-badge>
+              <sami-badge tone="success">Activa</sami-badge>
+              <sami-alert tone="info">Puedes pausar tu suscripción cuando quieras.</sami-alert>
+              <sami-button variant="primary" label="Cambiar de plan"></sami-button>
+              <sami-button label="Pausar"></sami-button>
+            </div>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-theme-export">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-theme-export">Editor sin aplicar: solo exportar</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Con <code>live="false"</code> no cambia nada en la página: emite <code>samiThemeChange</code> y <code>getCss()</code> da el CSS listo para pegar en tu proyecto.</p>
+        <sami-theme-editor id="sami-gallery-x-theme-exp" heading="Tema para exportar" live="false" file-name="norte-tema"></sami-theme-editor>
+        <div class="sami-gallery-row sami-mt-3">
+          <sami-button id="sami-gallery-x-theme-css" icon="code" label="Ver el CSS"></sami-button>
+        </div>
+        <pre id="sami-gallery-x-theme-out" class="sami-small sami-mt-3" aria-live="polite"></pre>
+        <template data-snippet-js>
+          const editor = document.querySelector('sami-theme-editor');
+          editor.addEventListener('samiThemeChange', e => console.log(e.detail));
+          const css = await editor.getCss(true); // el tema completo: :root { --sami-accent: …; … }
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-theme-editor id="sami-gallery-x-theme-exp" heading="Tema para exportar" live="false" file-name="norte-tema"></sami-theme-editor>
+            <sami-button id="sami-gallery-x-theme-css" icon="code" label="Ver el CSS"></sami-button>
+          </script>
+          <script type="text/plain" data-language="js">
+            const editor = document.querySelector('sami-theme-editor');
+            editor.addEventListener('samiThemeChange', e => console.log(e.detail));
+            const css = await editor.getCss(true); // el tema completo: :root { --sami-accent: …; … }
+          </script>
+        </sami-code-snippet>
+      </section>
       </div>
     </section>
     <section class="sami-docs-block" aria-labelledby="sami-docs-c-try">
@@ -229,10 +296,20 @@ await el.reset();
 <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
 <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
 
-<sami-theme-editor></sami-theme-editor>
+<sami-theme-editor
+  heading="Prueba un tema"
+  preview
+  target="#sami-gallery-x-theme3-zone"
+  value='{"brand":"#b45309"}'
+></sami-theme-editor>
         </script>
         <script type="text/plain" data-language="js" data-label="JavaScript">
 const el = document.querySelector('sami-theme-editor');
+
+// Listas y objetos: también como propiedad, sin JSON en el HTML
+el.value = {
+  "brand": "#b45309"
+};
 
 // Cada vez que cambia el tema.
 el.addEventListener('samiThemeChange', event => {
@@ -258,14 +335,26 @@ defineCustomElement(); // registra <sami-theme-editor> y los componentes que usa
 // Tipos: HTMLSamiThemeEditorElement en @jersson-arrivasplata-rojas/sami
 export function Ejemplo() {
   return (
-    <sami-theme-editor onsamiThemeChange={e => console.log(e.detail)} />
+    <sami-theme-editor
+      onsamiThemeChange={e => console.log(e.detail)}
+      heading="Prueba un tema"
+      preview
+      target="#sami-gallery-x-theme3-zone"
+      value='{"brand":"#b45309"}'
+    />
   );
 }
         </script>
         <script type="text/plain" data-language="vue" data-label="Vue">
 <!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
 <template>
-  <sami-theme-editor @samiThemeChange="onChange"></sami-theme-editor>
+  <sami-theme-editor
+    @samiThemeChange="onChange"
+    heading="Prueba un tema"
+    preview
+    target="#sami-gallery-x-theme3-zone"
+    value='{"brand":"#b45309"}'
+  ></sami-theme-editor>
 </template>
 
 <script setup>
@@ -274,7 +363,13 @@ const onChange = event => console.log(event.detail);
         </script>
         <script type="text/plain" data-language="angular" data-label="Angular">
 <!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
-<sami-theme-editor (samiThemeChange)="onChange($event.detail)"></sami-theme-editor>
+<sami-theme-editor
+  (samiThemeChange)="onChange($event.detail)"
+  heading="Prueba un tema"
+  preview
+  target="#sami-gallery-x-theme3-zone"
+  value='{"brand":"#b45309"}'
+></sami-theme-editor>
         </script>
       </sami-code-snippet>
       <p class="sami-docs-note">Svelte, Solid y los demás, y los detalles de cada framework: <a href="components.html#sami-docs-install">guía de instalación</a> · <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía por framework</a>.</p>
@@ -422,7 +517,7 @@ export interface ThemeChangeDetail {
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Datos clave","href":"componente-facts.html"}' next='{"title":"Simulador de crédito","href":"componente-loan-calculator.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-notes-html","label":"Notas de uso","level":3},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-gallery-title-x-theme-preview","label":"Editor con vista previa","level":3},{"id":"sami-gallery-title-x-theme-zone","label":"Editor de tema aplicado a una zona","level":3},{"id":"sami-gallery-title-x-theme-export","label":"Editor sin aplicar: solo exportar","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-notes-html","label":"Notas de uso","level":3},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

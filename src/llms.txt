@@ -14,6 +14,7 @@
 - [Ejemplos: SAMI Suite (dashboard con más de cien pantallas), apps, plantillas por sector y fragmentos](demo/ejemplos.html)
 - [Usar solo el CSS, sin JavaScript](demo/components-css.html)
 - [Iconos](demo/iconos.html)
+- [SAMI Skills para agentes de IA (Claude, GitHub Copilot, Cursor, Codex y AGENTS.md): qué son, para qué sirven, cómo instalarlas y usarlas](demo/components-skills.html) · [README](sami-skills/README.md) · [catálogo de componentes](sami-skills/skills/sami-components/references/catalog.md) · [tokens](sami-skills/skills/sami-design/references/tokens.md)
 - [Sitio de ejemplo: barra lateral fija, scrollspy y menú móvil](demo/sitio.html)
 - Sitios de varias páginas HTML: `<sami-nav remember="clave">` (o `rememberNav(el, { key })`) conserva el scroll de la barra lateral y deja el foco en el enlace activo al cambiar de página. Número sobre un botón de icono: `<span class="sami-count-anchor">` + `<sami-badge class="sami-count">`.
 - [Guía de inicio](docs/getting-started.md)

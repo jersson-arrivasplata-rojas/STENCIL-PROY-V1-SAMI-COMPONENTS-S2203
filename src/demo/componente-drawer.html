@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -200,7 +200,6 @@
           <sami-button id="m-alert" variant="ghost" icon="info" label="Aviso"></sami-button>
         </div>
 
-
         <sami-code-snippet class="sami-gallery-code" collapsible>
           <script type="text/plain" data-language="html">
             <sami-button id="m-sm" variant="secondary" label="Pequeño"></sami-button>
@@ -213,6 +212,118 @@
           <script type="text/plain" data-language="js">
             document.querySelector('#m-confirm').addEventListener('click', e => console.log(e.detail));
             document.querySelector('#m-alert').addEventListener('click', e => console.log(e.detail));
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-drawer-left">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-drawer-left">Menú lateral desde la izquierda</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>side="left"</code> y <code>size="sm"</code>: el menú de un sitio en el teléfono. El slot <code>footer</code> deja acciones fijas al pie.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-drawer-open" icon="menu" label="Abrir menú"></sami-button>
+        </div>
+        <sami-drawer id="sami-gallery-x-drawer" side="left" size="sm" heading="Norte Café">
+          <sami-list-group mode="action" flush items='[{"id":"inicio","label":"Inicio","icon":"home"},{"id":"tienda","label":"Tienda","icon":"shopping-bag"},{"id":"club","label":"Club","icon":"repeat"},{"id":"contacto","label":"Contacto","icon":"mail"}]'></sami-list-group>
+          <div slot="footer" class="sami-d-flex sami-gap-2">
+            <sami-button block variant="primary" label="Iniciar sesión"></sami-button>
+          </div>
+        </sami-drawer>
+        <template data-snippet-js>
+          const menu = document.querySelector('sami-drawer');
+          document.querySelector('#abrir-menu').addEventListener('click', () => menu.show());
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-drawer-open" icon="menu" label="Abrir menú"></sami-button>
+            <sami-drawer id="sami-gallery-x-drawer" side="left" size="sm" heading="Norte Café">
+              <sami-list-group mode="action" flush items='[{"id":"inicio","label":"Inicio","icon":"home"},{"id":"tienda","label":"Tienda","icon":"shopping-bag"},{"id":"club","label":"Club","icon":"repeat"},{"id":"contacto","label":"Contacto","icon":"mail"}]'></sami-list-group>
+              <div slot="footer" class="sami-d-flex sami-gap-2">
+                <sami-button block variant="primary" label="Iniciar sesión"></sami-button>
+              </div>
+            </sami-drawer>
+          </script>
+          <script type="text/plain" data-language="js">
+            const menu = document.querySelector('sami-drawer');
+            document.querySelector('#abrir-menu').addEventListener('click', () => menu.show());
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-drawer-form">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-drawer-form">Panel de edición que no se cierra por error</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>persistent</code>: no se cierra al pulsar fuera (hay un formulario a medias). <code>size="lg"</code> para formularios largos y <code>description</code> bajo el título.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-drawer2-open" icon="pencil" label="Editar cliente"></sami-button>
+        </div>
+        <sami-drawer id="sami-gallery-x-drawer2" persistent size="lg" heading="Editar cliente" description="Norte Viajes S.A.C. · RUC 20999000640">
+          <div class="sami-gallery-stack">
+            <sami-text-field label="Razón social" value="Norte Viajes S.A.C."></sami-text-field>
+            <sami-text-field label="Correo de facturación" type="email" value="facturas@norteviajes.example"></sami-text-field>
+            <sami-textarea label="Notas internas"></sami-textarea>
+          </div>
+          <div slot="footer" class="sami-d-flex sami-gap-2">
+            <sami-button id="sami-gallery-x-drawer2-cancel" label="Cancelar"></sami-button>
+            <sami-button id="sami-gallery-x-drawer2-save" variant="primary" label="Guardar"></sami-button>
+          </div>
+        </sami-drawer>
+        <template data-snippet-js>
+          const panel = document.querySelector('sami-drawer');
+          panel.show();
+          document.querySelector('#guardar').addEventListener('click', async () => {
+            await guardarCliente();
+            panel.close();
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-drawer2-open" icon="pencil" label="Editar cliente"></sami-button>
+            <sami-drawer id="sami-gallery-x-drawer2" persistent size="lg" heading="Editar cliente" description="Norte Viajes S.A.C. · RUC 20999000640">
+              <sami-text-field label="Razón social" value="Norte Viajes S.A.C."></sami-text-field>
+              <sami-text-field label="Correo de facturación" type="email" value="facturas@norteviajes.example"></sami-text-field>
+              <sami-textarea label="Notas internas"></sami-textarea>
+              <div slot="footer" class="sami-d-flex sami-gap-2">
+                <sami-button id="sami-gallery-x-drawer2-cancel" label="Cancelar"></sami-button>
+                <sami-button id="sami-gallery-x-drawer2-save" variant="primary" label="Guardar"></sami-button>
+              </div>
+            </sami-drawer>
+          </script>
+          <script type="text/plain" data-language="js">
+            const panel = document.querySelector('sami-drawer');
+            panel.show();
+            document.querySelector('#guardar').addEventListener('click', async () => {
+              await guardarCliente();
+              panel.close();
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-drawer-top">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-drawer-top">Panel desde arriba</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>side="top"</code> lo baja como una hoja horizontal: búsquedas o avisos rápidos. Con <code>side="bottom"</code> sube desde abajo.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-drawer3-open" icon="search" label="Buscar"></sami-button>
+        </div>
+        <sami-drawer id="sami-gallery-x-drawer3" side="top" size="sm" heading="Buscar en Norte Café">
+          <sami-text-field type="search" label="Buscar" hide-label placeholder="Productos, recetas, tiendas…"></sami-text-field>
+          <div class="sami-gallery-row sami-mt-3">
+            <sami-button size="sm" variant="ghost" icon="search" label="Café de altura"></sami-button>
+            <sami-button size="sm" variant="ghost" icon="search" label="Prensa francesa"></sami-button>
+            <sami-button size="sm" variant="ghost" icon="search" label="Tiendas abiertas"></sami-button>
+          </div>
+        </sami-drawer>
+        <template data-snippet-js>
+          document.querySelector('#buscar').addEventListener('click', () => document.querySelector('sami-drawer').show());
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-drawer3-open" icon="search" label="Buscar"></sami-button>
+            <sami-drawer id="sami-gallery-x-drawer3" side="top" size="sm" heading="Buscar en Norte Café">
+              <sami-text-field type="search" label="Buscar" hide-label placeholder="Productos, recetas, tiendas…"></sami-text-field>
+              <sami-button size="sm" variant="ghost" icon="search" label="Café de altura"></sami-button>
+              <sami-button size="sm" variant="ghost" icon="search" label="Prensa francesa"></sami-button>
+              <sami-button size="sm" variant="ghost" icon="search" label="Tiendas abiertas"></sami-button>
+            </sami-drawer>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('#buscar').addEventListener('click', () => document.querySelector('sami-drawer').show());
           </script>
         </sami-code-snippet>
       </section>
@@ -245,7 +356,7 @@ await el.show();
 <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
 <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
 
-<sami-drawer></sami-drawer>
+<sami-drawer side="left" size="sm" heading="Norte Café"></sami-drawer>
         </script>
         <script type="text/plain" data-language="js" data-label="JavaScript">
 const el = document.querySelector('sami-drawer');
@@ -275,14 +386,24 @@ defineCustomElement(); // registra <sami-drawer> y los componentes que usa
 // Tipos: HTMLSamiDrawerElement en @jersson-arrivasplata-rojas/sami
 export function Ejemplo() {
   return (
-    <sami-drawer onsamiClose={e => console.log(e.detail)} />
+    <sami-drawer
+      onsamiClose={e => console.log(e.detail)}
+      side="left"
+      size="sm"
+      heading="Norte Café"
+    />
   );
 }
         </script>
         <script type="text/plain" data-language="vue" data-label="Vue">
 <!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
 <template>
-  <sami-drawer @samiClose="onChange"></sami-drawer>
+  <sami-drawer
+    @samiClose="onChange"
+    side="left"
+    size="sm"
+    heading="Norte Café"
+  ></sami-drawer>
 </template>
 
 <script setup>
@@ -291,7 +412,12 @@ const onChange = event => console.log(event.detail);
         </script>
         <script type="text/plain" data-language="angular" data-label="Angular">
 <!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
-<sami-drawer (samiClose)="onChange($event.detail)"></sami-drawer>
+<sami-drawer
+  (samiClose)="onChange($event.detail)"
+  side="left"
+  size="sm"
+  heading="Norte Café"
+></sami-drawer>
         </script>
       </sami-code-snippet>
       <p class="sami-docs-note">Svelte, Solid y los demás, y los detalles de cada framework: <a href="components.html#sami-docs-install">guía de instalación</a> · <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía por framework</a>.</p>
@@ -353,12 +479,12 @@ const onChange = event => console.log(event.detail);
       <h3 class="sami-docs-h3">Lo usan</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-navbar.html"><span>Barra de navegación</span><code translate="no">sami-navbar</code></a></li></ul>
       <h3 class="sami-docs-h3">En Modales y capas</h3>
-      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-modal.html"><span>Modal</span><code translate="no">sami-modal</code></a></li><li><a class="sami-docs-chip" href="componente-popover.html"><span>Popover</span><code translate="no">sami-popover</code></a></li><li><a class="sami-docs-chip" href="componente-tooltip.html"><span>Tooltip</span><code translate="no">sami-tooltip</code></a></li></ul>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-textarea.html"><span>Área de texto</span><code translate="no">sami-textarea</code></a></li><li><a class="sami-docs-chip" href="componente-modal.html"><span>Modal</span><code translate="no">sami-modal</code></a></li><li><a class="sami-docs-chip" href="componente-popover.html"><span>Popover</span><code translate="no">sami-popover</code></a></li><li><a class="sami-docs-chip" href="componente-tooltip.html"><span>Tooltip</span><code translate="no">sami-tooltip</code></a></li></ul>
     </section>
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Modal","href":"componente-modal.html"}' next='{"title":"Popover","href":"componente-popover.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-gallery-title-modals","label":"Modales y paneles","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-gallery-title-modals","label":"Modales y paneles","level":3},{"id":"sami-gallery-title-x-drawer-left","label":"Menú lateral desde la izquierda","level":3},{"id":"sami-gallery-title-x-drawer-form","label":"Panel de edición que no se cierra por error","level":3},{"id":"sami-gallery-title-x-drawer-top","label":"Panel desde arriba","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

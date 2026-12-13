@@ -138,7 +138,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -154,7 +154,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -285,6 +285,248 @@
           </sami-code-snippet>
         </section>
 
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-cart-summary">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-cart-summary">Resumen de un pedido ya hecho</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">En la confirmación o en «Mis pedidos»: <code>editable="false"</code> fija las cantidades, <code>hide-checkout</code> quita el botón de pago y <code>discount</code> con <code>discount-label</code> muestra el cupón usado.</p>
+        <sami-cart heading="Pedido N-48210" merchant="Norte Café" currency="PEN" editable="false" hide-checkout delivery-fee="6" discount="9.8" discount-label="Cupón NORTE20" items='[{"id":"c1","name":"Café de especialidad 500 g","options":"Molido · Tostado medio","price":38,"quantity":1},{"id":"c2","name":"Prensa francesa 350 ml","price":10,"quantity":1}]'></sami-cart>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-cart heading="Pedido N-48210" merchant="Norte Café" currency="PEN" editable="false" hide-checkout delivery-fee="6" discount="9.8" discount-label="Cupón NORTE20" items='[{"id":"c1","name":"Café de especialidad 500 g","options":"Molido · Tostado medio","price":38,"quantity":1},{"id":"c2","name":"Prensa francesa 350 ml","price":10,"quantity":1}]'></sami-cart>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-cart-promo">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-cart-promo">Carrito con ofertas y cupón</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>oldPrice</code> tacha el precio anterior; con <code>promo</code> y <code>promoValidate</code> se valida el cupón (prueba <strong>NORTE20</strong>). <code>max</code> limita las unidades de un producto.</p>
+        <sami-cart id="sami-gallery-x-cart" heading="Tu carrito" merchant="Norte Store" currency="PEN" promo free-delivery-from="150" delivery-fee="9" checkout-label="Continuar con el pago" items='[{"id":"p1","name":"Audífonos inalámbricos","price":129,"oldPrice":179,"quantity":1},{"id":"p2","name":"Funda de silicona","options":"Color: azul","price":25,"quantity":2,"max":3}]'></sami-cart>
+        <p id="sami-gallery-x-cart-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          const cart = document.querySelector('sami-cart');
+          cart.promoValidate = async code => {
+            const r = await fetch('/api/cupones/' + encodeURIComponent(code)).then(r => r.json());
+            return r.valido ? { ok: true, message: r.mensaje } : { ok: false, message: 'El código no existe o ya venció.' };
+          };
+          cart.addEventListener('samiCheckout', e => irAlPago(e.detail.items, e.detail.totals));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-cart id="sami-gallery-x-cart" heading="Tu carrito" merchant="Norte Store" currency="PEN" promo free-delivery-from="150" delivery-fee="9" checkout-label="Continuar con el pago" items='[{"id":"p1","name":"Audífonos inalámbricos","price":129,"oldPrice":179,"quantity":1},{"id":"p2","name":"Funda de silicona","options":"Color: azul","price":25,"quantity":2,"max":3}]'></sami-cart>
+          </script>
+          <script type="text/plain" data-language="js">
+            const cart = document.querySelector('sami-cart');
+            cart.promoValidate = async code => {
+              const r = await fetch('/api/cupones/' + encodeURIComponent(code)).then(r => r.json());
+              return r.valido ? { ok: true, message: r.mensaje } : { ok: false, message: 'El código no existe o ya venció.' };
+            };
+            cart.addEventListener('samiCheckout', e => irAlPago(e.detail.items, e.detail.totals));
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-fx-sell">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-fx-sell">Vender dólares</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>direction="sell-base"</code> empieza en la operación de venta. Sin precios del banco ni cupón, queda la forma más simple.</p>
+        <sami-currency-converter base="USD" quote="PEN" buy="3.712" sell="3.738" amount="500" direction="sell-base" action-label="Vender dólares"></sami-currency-converter>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-currency-converter base="USD" quote="PEN" buy="3.712" sell="3.738" amount="500" direction="sell-base" action-label="Vender dólares"></sami-currency-converter>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-fx-eur">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-fx-eur">Euros con cupón que mejora el tipo</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Otra moneda base y <code>couponValidate</code>: si el cupón vale, su <code>bonus</code> mejora el tipo de cambio (prueba <strong>NORTEFX</strong>). <code>samiSubmit</code> trae la operación.</p>
+        <sami-currency-converter id="sami-gallery-x-fx" base="EUR" quote="PEN" buy="4.02" sell="4.09" bank-buy="3.95" bank-sell="4.21" amount="300" coupon action-label="Cambiar euros"></sami-currency-converter>
+        <p id="sami-gallery-x-fx-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          const fx = document.querySelector('sami-currency-converter');
+          fx.couponValidate = code =>
+            code.toUpperCase() === 'NORTEFX' ? { ok: true, message: 'Tipo de cambio mejorado', bonus: 0.015 } : { ok: false };
+          fx.addEventListener('samiSubmit', e => {
+            // e.detail = { direction, send, sendCurrency, receive, receiveCurrency, rate, savings }
+            crearOperacion(e.detail);
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-currency-converter id="sami-gallery-x-fx" base="EUR" quote="PEN" buy="4.02" sell="4.09" bank-buy="3.95" bank-sell="4.21" amount="300" coupon action-label="Cambiar euros"></sami-currency-converter>
+          </script>
+          <script type="text/plain" data-language="js">
+            const fx = document.querySelector('sami-currency-converter');
+            fx.couponValidate = code =>
+              code.toUpperCase() === 'NORTEFX' ? { ok: true, message: 'Tipo de cambio mejorado', bonus: 0.015 } : { ok: false };
+            fx.addEventListener('samiSubmit', e => {
+              // e.detail = { direction, send, sendCurrency, receive, receiveCurrency, rate, savings }
+              crearOperacion(e.detail);
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-popts-pizza">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-popts-pizza">Elegir tamaño y extras</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Un grupo de una opción (<code>single</code>, obligatorio con <code>min: 1</code>) y otro de varias (<code>multi</code>, hasta <code>max</code>). Cada opción puede sumar al precio; <code>submit-label</code> usa <code>{n}</code> y <code>{total}</code>.</p>
+        <sami-product-options base-price="32" currency="PEN" submit-label="Agregar {n} · {total}" groups='[{"id":"size","label":"Tamaño","type":"single","min":1,"options":[{"id":"m","label":"Mediana"},{"id":"l","label":"Familiar","price":12},{"id":"xl","label":"Extra grande","price":20}]},{"id":"extras","label":"Extras","description":"Hasta 3","type":"multi","max":3,"options":[{"id":"cheese","label":"Doble queso","price":5},{"id":"olives","label":"Aceitunas","price":3},{"id":"pepper","label":"Pimiento","price":3},{"id":"bacon","label":"Tocino","price":6,"disabled":true,"description":"Agotado"}]}]'></sami-product-options>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-product-options base-price="32" currency="PEN" submit-label="Agregar {n} · {total}" groups='[{"id":"size","label":"Tamaño","type":"single","min":1,"options":[{"id":"m","label":"Mediana"},{"id":"l","label":"Familiar","price":12},{"id":"xl","label":"Extra grande","price":20}]},{"id":"extras","label":"Extras","description":"Hasta 3","type":"multi","max":3,"options":[{"id":"cheese","label":"Doble queso","price":5},{"id":"olives","label":"Aceitunas","price":3},{"id":"pepper","label":"Pimiento","price":3},{"id":"bacon","label":"Tocino","price":6,"disabled":true,"description":"Agotado"}]}]'></sami-product-options>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-popts-combo">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-popts-combo">Combo con cantidades por opción</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>type: "quantity"</code> reparte unidades entre opciones (6 empanadas a elegir). Sin notas ni botón: <code>show-notes="false"</code>, <code>show-submit="false"</code>; <code>samiChange</code> da el total.</p>
+        <sami-product-options id="sami-gallery-x-popts" base-price="36" currency="PEN" show-notes="false" show-submit="false" groups='[{"id":"flavors","label":"Elige 6 empanadas","type":"quantity","min":6,"max":6,"options":[{"id":"beef","label":"Carne"},{"id":"chicken","label":"Pollo"},{"id":"cheese","label":"Queso"},{"id":"veg","label":"Verduras"}]}]' value='{"flavors":{"beef":3,"chicken":3}}'></sami-product-options>
+        <p id="sami-gallery-x-popts-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-product-options').addEventListener('samiChange', e => {
+            // e.detail = { value: { flavors: { beef: 3, chicken: 3 } }, total, valid, summary, … }
+            botonAgregar.disabled = !e.detail.valid;
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-product-options id="sami-gallery-x-popts" base-price="36" currency="PEN" show-notes="false" show-submit="false" groups='[{"id":"flavors","label":"Elige 6 empanadas","type":"quantity","min":6,"max":6,"options":[{"id":"beef","label":"Carne"},{"id":"chicken","label":"Pollo"},{"id":"cheese","label":"Queso"},{"id":"veg","label":"Verduras"}]}]' value='{"flavors":{"beef":3,"chicken":3}}'></sami-product-options>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-product-options').addEventListener('samiChange', e => {
+              // e.detail = { value: { flavors: { beef: 3, chicken: 3 } }, total, valid, summary, … }
+              botonAgregar.disabled = !e.detail.valid;
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-guests-flight">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-guests-flight">Pasajeros de un vuelo</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Filas propias (<code>rows</code>) con su edad, mínimos y singular/plural (<code>one</code>/<code>other</code>). <code>max-total</code> limita los asientos; los infantes no cuentan.</p>
+        <sami-guest-picker id="sami-gallery-x-guests" label="Pasajeros" max-total="9" exclude-from-total="infants" value='{"adults":1}' rows='[{"key":"adults","label":"Adultos","description":"12 años o más","min":1,"max":9,"one":"adulto","other":"adultos"},{"key":"children","label":"Niños","description":"De 2 a 11 años","one":"niño","other":"niños"},{"key":"infants","label":"Infantes","description":"Menores de 2 años, en brazos","max":2,"one":"infante","other":"infantes"}]'></sami-guest-picker>
+        <p id="sami-gallery-x-guests-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-guest-picker').addEventListener('samiChange', e => {
+            // e.detail = { value: { adults: 2, children: 1, infants: 0 }, summary: '2 adultos, 1 niño' }
+            campoPasajeros.value = e.detail.summary;
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-guest-picker id="sami-gallery-x-guests" label="Pasajeros" max-total="9" exclude-from-total="infants" value='{"adults":1}' rows='[{"key":"adults","label":"Adultos","description":"12 años o más","min":1,"max":9,"one":"adulto","other":"adultos"},{"key":"children","label":"Niños","description":"De 2 a 11 años","one":"niño","other":"niños"},{"key":"infants","label":"Infantes","description":"Menores de 2 años, en brazos","max":2,"one":"infante","other":"infantes"}]'></sami-guest-picker>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-guest-picker').addEventListener('samiChange', e => {
+              // e.detail = { value: { adults: 2, children: 1, infants: 0 }, summary: '2 adultos, 1 niño' }
+              campoPasajeros.value = e.detail.summary;
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-guests-rooms">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-guests-rooms">Habitaciones y mascotas</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Las habitaciones y las mascotas son filas que no suman personas (<code>exclude-from-total</code>); <code>note</code> explica la política.</p>
+        <sami-guest-picker label="Tu estadía" max-total="8" value='{"rooms":1,"adults":2}' note="Se admiten hasta 2 mascotas pequeñas por habitación." rows='[{"key":"rooms","label":"Habitaciones","min":1,"max":4,"one":"habitación","other":"habitaciones"},{"key":"adults","label":"Adultos","min":1,"one":"adulto","other":"adultos"},{"key":"children","label":"Niños","description":"Hasta 12 años","one":"niño","other":"niños"},{"key":"pets","label":"Mascotas","max":2,"one":"mascota","other":"mascotas"}]'></sami-guest-picker>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-guest-picker label="Tu estadía" max-total="8" value='{"rooms":1,"adults":2}' note="Se admiten hasta 2 mascotas pequeñas por habitación." rows='[{"key":"rooms","label":"Habitaciones","min":1,"max":4,"one":"habitación","other":"habitaciones"},{"key":"adults","label":"Adultos","min":1,"one":"adulto","other":"adultos"},{"key":"children","label":"Niños","description":"Hasta 12 años","one":"niño","other":"niños"},{"key":"pets","label":"Mascotas","max":2,"one":"mascota","other":"mascotas"}]'></sami-guest-picker>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-pricing-seats">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-pricing-seats">Planes por usuario y plan actual</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>seats</code> añade el selector de usuarios y multiplica el precio; <code>current</code> marca el plan que ya tienes; <code>billing="annual"</code> empieza en anual.</p>
+        <sami-pricing currency="USD" billing="annual" annual-note="Ahorra 20 %" plans='[{"id":"team","name":"Equipo","description":"Para equipos que empiezan","price":{"monthly":12,"annual":10},"unit":"usuario / mes","current":true,"features":["Hasta 10 proyectos","Informes básicos","Soporte por correo"],"seats":{"min":2,"max":50,"label":"Usuarios"},"cta":"Tu plan actual"},{"id":"business","name":"Empresa","description":"Para áreas completas","price":{"monthly":24,"annual":19},"unit":"usuario / mes","highlighted":true,"badge":"Recomendado","features":["Proyectos ilimitados","Informes avanzados","Inicio de sesión único","Soporte prioritario"],"seats":{"min":5,"max":200,"label":"Usuarios"},"cta":"Cambiar a Empresa"}]'></sami-pricing>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-pricing currency="USD" billing="annual" annual-note="Ahorra 20 %" plans='[{"id":"team","name":"Equipo","description":"Para equipos que empiezan","price":{"monthly":12,"annual":10},"unit":"usuario / mes","current":true,"features":["Hasta 10 proyectos","Informes básicos","Soporte por correo"],"seats":{"min":2,"max":50,"label":"Usuarios"},"cta":"Tu plan actual"},{"id":"business","name":"Empresa","description":"Para áreas completas","price":{"monthly":24,"annual":19},"unit":"usuario / mes","highlighted":true,"badge":"Recomendado","features":["Proyectos ilimitados","Informes avanzados","Inicio de sesión único","Soporte prioritario"],"seats":{"min":5,"max":200,"label":"Usuarios"},"cta":"Cambiar a Empresa"}]'></sami-pricing>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-pricing-simple">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-pricing-simple">Precios únicos, sin mensual ni anual</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Si los planes tienen un solo precio no sale el selector. <code>oldPrice</code> tacha el anterior y <code>note</code> añade una línea bajo el botón. <code>samiSelect</code> dice qué plan se eligió.</p>
+        <sami-pricing id="sami-gallery-x-pricing" currency="PEN" plans='[{"id":"basic","name":"Curso básico","price":149,"unit":"pago único","features":["12 lecciones en video","Ejercicios descargables"],"cta":"Inscribirme"},{"id":"pro","name":"Curso + mentoría","price":299,"oldPrice":390,"unit":"pago único","highlighted":true,"badge":"Más elegido","features":["Todo el curso básico","4 sesiones en vivo","Certificado"],"cta":"Inscribirme","note":"Cupos limitados"},{"id":"team","name":"Para empresas","price":0,"priceLabel":"A medida","features":["Grupos desde 10 personas","Factura a tu empresa"],"cta":"Hablar con ventas"}]'></sami-pricing>
+        <p id="sami-gallery-x-pricing-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-pricing').addEventListener('samiSelect', e => {
+            const { plan, billing, seats, price } = e.detail;
+            location.href = '/pago?plan=' + plan.id;
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-pricing id="sami-gallery-x-pricing" currency="PEN" plans='[{"id":"basic","name":"Curso básico","price":149,"unit":"pago único","features":["12 lecciones en video","Ejercicios descargables"],"cta":"Inscribirme"},{"id":"pro","name":"Curso + mentoría","price":299,"oldPrice":390,"unit":"pago único","highlighted":true,"badge":"Más elegido","features":["Todo el curso básico","4 sesiones en vivo","Certificado"],"cta":"Inscribirme","note":"Cupos limitados"},{"id":"team","name":"Para empresas","price":0,"priceLabel":"A medida","features":["Grupos desde 10 personas","Factura a tu empresa"],"cta":"Hablar con ventas"}]'></sami-pricing>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-pricing').addEventListener('samiSelect', e => {
+              const { plan, billing, seats, price } = e.detail;
+              location.href = '/pago?plan=' + plan.id;
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-track-ship">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-track-ship">Envío por courier con pasos propios</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>steps</code> define los pasos de tu negocio (con hora e icono) y <code>eta-label</code> cambia el rótulo de la llegada.</p>
+        <sami-order-tracker order-id="ENV-20931" current="transit" eta="Jueves 18 de diciembre" eta-label="Entrega estimada" steps='[{"key":"paid","label":"Pago confirmado","time":"Lun 10:12","icon":"credit-card"},{"key":"packed","label":"Empaquetado","time":"Lun 16:40","icon":"package"},{"key":"transit","label":"En tránsito","description":"Salió del almacén de Lima","time":"Mar 08:05","icon":"truck"},{"key":"delivered","label":"Entregado","icon":"home"}]'></sami-order-tracker>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-order-tracker order-id="ENV-20931" current="transit" eta="Jueves 18 de diciembre" eta-label="Entrega estimada" steps='[{"key":"paid","label":"Pago confirmado","time":"Lun 10:12","icon":"credit-card"},{"key":"packed","label":"Empaquetado","time":"Lun 16:40","icon":"package"},{"key":"transit","label":"En tránsito","description":"Salió del almacén de Lima","time":"Mar 08:05","icon":"truck"},{"key":"delivered","label":"Entregado","icon":"home"}]'></sami-order-tracker>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-track-cancel">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-track-cancel">Pedido cancelado</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>status="cancelled"</code> detiene el seguimiento en el paso donde se canceló.</p>
+        <sami-order-tracker heading="Pedido cancelado" order-id="N-48177" current="preparing" status="cancelled"></sami-order-tracker>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-order-tracker heading="Pedido cancelado" order-id="N-48177" current="preparing" status="cancelled"></sami-order-tracker>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-tsel-status">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-tsel-status">Entradas agotadas, próximas y con cargo</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Cada tipo tiene <code>status</code> (<code>soldout</code>, <code>soon</code>, <code>ended</code>), <code>fee</code> de servicio y <code>available</code>: por debajo de <code>few-threshold</code> avisa «Quedan N».</p>
+        <sami-ticket-selector heading="Norte Summit 2027" currency="PEN" few-threshold="15" checkout-label="Comprar" tickets='[{"id":"early","name":"Preventa","price":180,"status":"ended","note":"Terminó el 30 de noviembre"},{"id":"general","name":"General","description":"Acceso a todas las charlas","price":250,"fee":12,"available":9},{"id":"vip","name":"VIP","description":"Primera fila y almuerzo con ponentes","price":520,"fee":20,"status":"soldout"},{"id":"online","name":"En línea","description":"Transmisión en vivo y grabaciones","price":90,"status":"soon","note":"Disponible desde enero"}]'></sami-ticket-selector>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-ticket-selector heading="Norte Summit 2027" currency="PEN" few-threshold="15" checkout-label="Comprar" tickets='[{"id":"early","name":"Preventa","price":180,"status":"ended","note":"Terminó el 30 de noviembre"},{"id":"general","name":"General","description":"Acceso a todas las charlas","price":250,"fee":12,"available":9},{"id":"vip","name":"VIP","description":"Primera fila y almuerzo con ponentes","price":520,"fee":20,"status":"soldout"},{"id":"online","name":"En línea","description":"Transmisión en vivo y grabaciones","price":90,"status":"soon","note":"Disponible desde enero"}]'></sami-ticket-selector>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-tsel-max">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-tsel-max">Límite por compra y por tipo</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>max-total</code> limita todas las entradas juntas y <code>max</code> cada tipo; <code>value</code> trae una selección inicial. <code>samiCheckout</code> lleva la selección al pago.</p>
+        <sami-ticket-selector id="sami-gallery-x-tsel" heading="Función de las 20:00" currency="PEN" max-total="4" value='{"adult":2}' checkout-label="Elegir butacas" tickets='[{"id":"adult","name":"Adulto","price":24},{"id":"kid","name":"Niño (hasta 11 años)","price":16},{"id":"senior","name":"Adulto mayor","price":16,"max":2}]'></sami-ticket-selector>
+        <p id="sami-gallery-x-tsel-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-ticket-selector').addEventListener('samiCheckout', e => {
+            // e.detail = { value: { adult: 2 }, lines: […], total: 48, count: 2 }
+            elegirButacas(e.detail.value);
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-ticket-selector id="sami-gallery-x-tsel" heading="Función de las 20:00" currency="PEN" max-total="4" value='{"adult":2}' checkout-label="Elegir butacas" tickets='[{"id":"adult","name":"Adulto","price":24},{"id":"kid","name":"Niño (hasta 11 años)","price":16},{"id":"senior","name":"Adulto mayor","price":16,"max":2}]'></sami-ticket-selector>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-ticket-selector').addEventListener('samiCheckout', e => {
+              // e.detail = { value: { adult: 2 }, lines: […], total: 48, count: 2 }
+              elegirButacas(e.detail.value);
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
         </div>
       </section>
     </div>

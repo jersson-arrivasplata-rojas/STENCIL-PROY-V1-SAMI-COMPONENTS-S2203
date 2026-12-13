@@ -138,7 +138,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -154,7 +154,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -176,7 +176,6 @@
             <figure class="sami-gallery-slide"><img src="img/producto.svg" alt="" /><figcaption><strong>Informes programados</strong><span>Envía PDF cada lunes a tu equipo.</span></figcaption></figure>
             <figure class="sami-gallery-slide"><img src="img/almacen.svg" alt="" /><figcaption><strong>Inventario en vivo</strong><span>Stock sincronizado cada 5 minutos.</span></figcaption></figure>
           </sami-carousel>
-
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-carousel label="Novedades" per-view="3" per-view-mobile="1" peek="56" autoplay="6000">
@@ -188,6 +187,7 @@
               </sami-carousel>
             </script>
           </sami-code-snippet>
+
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-lb">
@@ -202,7 +202,6 @@
               <sami-lightbox id="lightbox-album" label="Álbum del evento" ratio="square" columns="2" max="4"></sami-lightbox>
             </div>
           </div>
-
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-row sami-g-5">
@@ -228,6 +227,7 @@
               document.querySelector('#lightbox-album').images = [ /* … */ ];
             </script>
           </sami-code-snippet>
+
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-player">
@@ -243,7 +243,6 @@
               <p class="sami-small sami-text-muted sami-mt-3">El audio se sintetiza en el navegador. Con el foco en el reproductor: espacio, flechas para avanzar 5 s y M para silenciar.</p>
             </div>
           </div>
-
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-row sami-g-5">
@@ -263,13 +262,13 @@
               document.querySelector('#sami-gallery-audio').src = null /* tu valor */;
             </script>
           </sami-code-snippet>
+
         </section>
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-compare">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-compare">Comparador antes y después</h3>
           <sami-compare-slider id="sami-gallery-compare" before-src="img/tienda.svg" before-alt="Escaparate, foto original" after-alt="Escaparate, foto retocada" before-label="Original" after-label="Retocada" ratio="3 / 2" label="Comparar la foto original con la retocada"></sami-compare-slider>
           <p class="sami-small sami-text-muted sami-mt-3">Arrastra el divisor o usa las flechas con el foco en él.</p>
-
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-compare-slider id="sami-gallery-compare" before-src="img/tienda.svg" before-alt="Escaparate, foto original" after-alt="Escaparate, foto retocada" before-label="Original" after-label="Retocada" ratio="3 / 2" label="Comparar la foto original con la retocada"></sami-compare-slider>
@@ -279,6 +278,7 @@
               document.querySelector('#sami-gallery-compare').afterSrc = null /* tu valor */;
             </script>
           </sami-code-snippet>
+
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-crop">
@@ -297,7 +297,6 @@
               <sami-image-zoom id="sami-gallery-zoom" label="Fotos del producto" ratio="3 / 2"></sami-image-zoom>
             </div>
           </div>
-
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-row sami-g-5">
@@ -318,7 +317,147 @@
               document.querySelector('#sami-gallery-zoom').images = null /* tu valor */;
             </script>
           </sami-code-snippet>
+
         </section>
+
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-compare-plan">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-compare-plan">Plano y resultado, cuadrado</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Cualquier par de imágenes del mismo encuadre: <code>ratio="1 / 1"</code>, el divisor empieza en <code>value="30"</code> y <code>samiChange</code> trae la posición.</p>
+        <sami-compare-slider id="sami-gallery-x-compare" before-src="img/inmuebles/plano.svg" after-src="img/inmuebles/sala.svg" before-label="Plano" after-label="Acabado" before-alt="Plano de la sala" after-alt="Sala terminada" ratio="1 / 1" value="30" label="Comparar el plano con la sala terminada"></sami-compare-slider>
+        <p id="sami-gallery-x-compare-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-compare-slider').addEventListener('samiChange', e => console.log(e.detail)); // 0–100
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-compare-slider id="sami-gallery-x-compare" before-src="img/inmuebles/plano.svg" after-src="img/inmuebles/sala.svg" before-label="Plano" after-label="Acabado" before-alt="Plano de la sala" after-alt="Sala terminada" ratio="1 / 1" value="30" label="Comparar el plano con la sala terminada"></sami-compare-slider>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-compare-slider').addEventListener('samiChange', e => console.log(e.detail)); // 0–100
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-compare-nolabels">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-compare-nolabels">Sin etiquetas</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>hide-labels</code> deja solo las imágenes (el nombre accesible sigue en <code>label</code>). Se mueve con el ratón, el dedo o las flechas.</p>
+        <sami-compare-slider before-src="img/viajes/lago.svg" after-src="img/viajes/montana.svg" before-alt="Lago en verano" after-alt="Montaña en invierno" hide-labels ratio="16 / 9" label="Comparar verano e invierno"></sami-compare-slider>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-compare-slider before-src="img/viajes/lago.svg" after-src="img/viajes/montana.svg" before-alt="Lago en verano" after-alt="Montaña en invierno" hide-labels ratio="16 / 9" label="Comparar verano e invierno"></sami-compare-slider>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-crop-avatar">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-crop-avatar">Foto de perfil</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Proporción fija (<code>aspect="1:1"</code>, <code>aspects=""</code> sin selector), sin barra (<code>toolbar="false"</code>), salida PNG de 256 px. Con <code>samiChange</code> refrescas la vista previa.</p>
+        <div class="sami-d-flex sami-gap-4 sami-items-center">
+          <sami-image-cropper id="sami-gallery-x-crop" class="sami-flex-fill" src="img/equipo.svg" alt="Foto del equipo" aspect="1:1" aspects="" toolbar="false" output-type="image/png" output-width="256" height="240px"></sami-image-cropper>
+          <sami-avatar id="sami-gallery-x-crop-prev" size="96" name="Ana Torres"></sami-avatar>
+        </div>
+        <template data-snippet-js>
+          const recorte = document.querySelector('sami-image-cropper');
+          recorte.addEventListener('samiChange', async () => {
+            document.querySelector('sami-avatar').src = await recorte.toDataURL('image/png');
+          });
+          const archivo = await recorte.toBlob(); // para subirlo
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <div class="sami-d-flex sami-gap-4 sami-items-center">
+              <sami-image-cropper id="sami-gallery-x-crop" class="sami-flex-fill" src="img/equipo.svg" alt="Foto del equipo" aspect="1:1" aspects="" toolbar="false" output-type="image/png" output-width="256" height="240px"></sami-image-cropper>
+              <sami-avatar id="sami-gallery-x-crop-prev" size="96" name="Ana Torres"></sami-avatar>
+            </div>
+          </script>
+          <script type="text/plain" data-language="js">
+            const recorte = document.querySelector('sami-image-cropper');
+            recorte.addEventListener('samiChange', async () => {
+              document.querySelector('sami-avatar').src = await recorte.toDataURL('image/png');
+            });
+            const archivo = await recorte.toBlob(); // para subirlo
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-crop-cover">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-crop-cover">Portada panorámica</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>aspects</code> limita las proporciones que se ofrecen (aquí 16:9 y 3:1) y la barra permite girar y voltear. <code>output-type="image/webp"</code> con <code>quality</code> para subirla liviana.</p>
+        <sami-image-cropper src="img/evento.svg" alt="Portada del evento" aspect="16:9" aspects="16:9,3:1" output-type="image/webp" quality="0.8" output-width="1600" height="260px"></sami-image-cropper>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-image-cropper src="img/evento.svg" alt="Portada del evento" aspect="16:9" aspects="16:9,3:1" output-type="image/webp" quality="0.8" output-width="1600" height="260px"></sami-image-cropper>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-zoom-single">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-zoom-single">Una sola imagen con lupa</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Sin <code>images</code>: <code>src</code> y <code>zoom-src</code> (versión grande). <code>zoom="3"</code> aumenta la lupa al pasar el ratón; un clic la abre a pantalla completa.</p>
+        <sami-image-zoom src="img/inmuebles/fachada.svg" zoom-src="img/inmuebles/fachada.svg" alt="Fachada del edificio" zoom="3" ratio="4 / 3"></sami-image-zoom>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-image-zoom src="img/inmuebles/fachada.svg" zoom-src="img/inmuebles/fachada.svg" alt="Fachada del edificio" zoom="3" ratio="4 / 3"></sami-image-zoom>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-zoom-start">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-zoom-start">Miniaturas al costado</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>thumbs="start"</code> pone las miniaturas a la izquierda (en pantallas angostas pasan abajo). <code>index</code> elige la inicial y <code>samiChange</code> avisa al cambiar.</p>
+        <sami-image-zoom id="sami-gallery-x-zoom" label="Departamento en Miraflores" thumbs="start" index="1" ratio="4 / 3" images='[{"src":"img/inmuebles/sala.svg","alt":"Sala"},{"src":"img/inmuebles/cocina.svg","alt":"Cocina"},{"src":"img/inmuebles/dormitorio.svg","alt":"Dormitorio"},{"src":"img/inmuebles/terraza.svg","alt":"Terraza"}]'></sami-image-zoom>
+        <p id="sami-gallery-x-zoom-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-image-zoom').addEventListener('samiChange', e => console.log('foto', e.detail));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-image-zoom id="sami-gallery-x-zoom" label="Departamento en Miraflores" thumbs="start" index="1" ratio="4 / 3" images='[{"src":"img/inmuebles/sala.svg","alt":"Sala"},{"src":"img/inmuebles/cocina.svg","alt":"Cocina"},{"src":"img/inmuebles/dormitorio.svg","alt":"Dormitorio"},{"src":"img/inmuebles/terraza.svg","alt":"Terraza"}]'></sami-image-zoom>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-image-zoom').addEventListener('samiChange', e => console.log('foto', e.detail));
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-player-chapters">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-player-chapters">Clase con capítulos</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>chapters</code> marca secciones en la barra y <code>playback-rates</code> las velocidades. Con <code>seek()</code> saltas desde tu propio índice y <code>samiTimeUpdate</code> trae el avance (para guardar el progreso).</p>
+        <sami-media-player id="sami-gallery-x-player" kind="video" src="media/curso-paneles.webm" poster="media/curso-paneles-poster.jpg" heading="Paneles que se entienden" description="Norte Academia · Clase 3" playback-rates="1,1.5,2" chapters='[{"time":0,"label":"Introducción"},{"time":13,"label":"Jerarquía"},{"time":26,"label":"Color"}]'></sami-media-player>
+        <div class="sami-gallery-row sami-mt-3">
+          <sami-button class="sami-gallery-x-seek" data-time="0" size="sm" variant="ghost" label="Introducción"></sami-button>
+          <sami-button class="sami-gallery-x-seek" data-time="13" size="sm" variant="ghost" label="Jerarquía"></sami-button>
+          <sami-button class="sami-gallery-x-seek" data-time="26" size="sm" variant="ghost" label="Color"></sami-button>
+        </div>
+        <p id="sami-gallery-x-player-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
+        <template data-snippet-js>
+          const reproductor = document.querySelector('sami-media-player');
+          reproductor.seek(13); // salta a «Jerarquía» (segundos)
+          reproductor.addEventListener('samiTimeUpdate', e => guardarProgreso(e.detail.currentTime, e.detail.duration));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-media-player id="sami-gallery-x-player" kind="video" src="media/curso-paneles.webm" poster="media/curso-paneles-poster.jpg" heading="Paneles que se entienden" description="Norte Academia · Clase 3" playback-rates="1,1.5,2" chapters='[{"time":0,"label":"Introducción"},{"time":13,"label":"Jerarquía"},{"time":26,"label":"Color"}]'></sami-media-player>
+          </script>
+          <script type="text/plain" data-language="js">
+            const reproductor = document.querySelector('sami-media-player');
+            reproductor.seek(13); // salta a «Jerarquía» (segundos)
+            reproductor.addEventListener('samiTimeUpdate', e => guardarProgreso(e.detail.currentTime, e.detail.duration));
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-player-podcast">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-player-podcast">Audio con portada</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>kind="audio"</code> con <code>artwork</code> (portada) y <code>description</code>: para pódcast, clases en audio o mensajes de voz.</p>
+        <sami-media-player kind="audio" artwork="img/cursos/finanzas.svg" heading="Episodio 12: flujo de caja" description="Norte Finanzas · 24 min"></sami-media-player>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-media-player kind="audio" artwork="img/cursos/finanzas.svg" heading="Episodio 12: flujo de caja" description="Norte Finanzas · 24 min"></sami-media-player>
+          </script>
+        </sami-code-snippet>
+      </section>
 
         </div>
       </section>

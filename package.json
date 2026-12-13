@@ -1,7 +1,7 @@
 {
   "name": "@jersson-arrivasplata-rojas/sami",
   "version": "1.0.0",
-  "description": "Web Components (Stencil) para paneles de operación y analítica: shell, navegación, cifras, gráficos, tablas, informes, diálogos y notificaciones.",
+  "description": "Más de 200 Web Components (Stencil) accesibles y en tres idiomas (es, en, pt) para paneles, sitios, tiendas, reservas y formularios, con un sistema de diseño por tokens y SAMI Skills para agentes de IA (Claude, Copilot, Cursor, Codex).",
   "keywords": [
     "web-components",
     "custom-elements",
@@ -24,7 +24,15 @@
     "whiteboard",
     "calendar",
     "forms",
-    "datatable"
+    "datatable",
+    "ai",
+    "ai-agents",
+    "agent-skills",
+    "claude",
+    "claude-code",
+    "github-copilot",
+    "cursor",
+    "llm"
   ],
   "main": "dist/index.cjs.js",
   "module": "dist/index.js",
@@ -37,7 +45,9 @@
   "files": [
     "dist/",
     "loader/",
-    "docs/"
+    "docs/",
+    "sami-skills/",
+    "!sami-skills/evals/"
   ],
   "scripts": {
     "build": "stencil build --docs",
@@ -52,19 +62,27 @@
     "generate": "stencil generate",
     "gallery:snippets": "node scripts/gallery-snippets.js",
     "docs:site": "node scripts/docs-site.js",
-    "seo": "node scripts/seo-files.js"
+    "seo": "node scripts/seo-files.js",
+    "skills:build": "node scripts/sami-skills.js",
+    "skills:test": "node sami-skills/evals/run.js",
+    "prepublishOnly": "npm run build && npm run skills:build"
   },
   "devDependencies": {
     "@stencil/angular-output-target": "^0.8.4",
     "@stencil/react-output-target": "^0.5.3",
     "@stencil/sass": "^3.3.4",
     "@stencil/vue-output-target": "^0.8.9",
+    "@stencil/webpack": "^0.0.6",
     "@types/babel__core": "^7.1.19",
     "@types/eslint": "^8.4.1",
+    "@types/estree": "^0.0.51",
     "@types/jest": "^29.5.14",
+    "@types/webrtc": "^0.0.32",
+    "copy-webpack-plugin": "^10.2.4",
     "jest": "^29.7.0",
     "jest-cli": "^29.7.0",
     "puppeteer": "^24.43.1",
+    "rollup-plugin-node-polyfills": "^0.2.1",
     "typescript": "~5.8.3"
   },
   "author": {
@@ -85,11 +103,6 @@
   "homepage": "https://sami.jerssonarrivasplata.com/",
   "dependencies": {
     "@jersson-arrivasplata-rojas/sami-utils": "^0.0.18",
-    "@stencil/core": "^4.45.6",
-    "@stencil/webpack": "^0.0.6",
-    "@types/estree": "^0.0.51",
-    "@types/webrtc": "^0.0.32",
-    "copy-webpack-plugin": "^10.2.4",
-    "rollup-plugin-node-polyfills": "^0.2.1"
+    "@stencil/core": "^4.45.6"
   }
 }

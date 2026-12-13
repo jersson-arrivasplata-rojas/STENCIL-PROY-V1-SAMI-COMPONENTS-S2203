@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -180,7 +180,7 @@
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-icon&gt;</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-icon&gt;&lt;/sami-icon&gt;" label="Copiar la etiqueta"></sami-copy-button>
-        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-identidad.html" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/icon/icon.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/icon/readme.md" target="_blank" label="Readme"></sami-button></span>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-identidad.html#sami-gallery-title-x-icon-sizes" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/icon/icon.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/icon/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
     </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
@@ -191,22 +191,67 @@
     <section class="sami-docs-block" aria-labelledby="sami-docs-c-examples">
       <h2 id="sami-docs-c-examples">Ejemplos</h2>
       <div class="sami-docs-examples">
-      <section class="sami-gallery-card" aria-labelledby="sami-docs-c-live-h">
-        <h3 class="sami-gallery-card__title" id="sami-docs-c-live-h">Ejemplo básico</h3>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-icon-sizes">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-icon-sizes">Iconos: tamaño, grosor y relleno</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>size</code> en píxeles, <code>stroke-width</code> para trazos más finos o gruesos y <code>filled</code> para estados activos (favorito, valoración).</p>
         <div class="sami-gallery-row">
-          <sami-icon name="home" size="24"></sami-icon>
-          <sami-icon name="shopping-cart" size="24"></sami-icon>
-          <sami-icon name="calendar" size="24"></sami-icon>
-          <sami-icon name="heart" size="24" label="Favorito"></sami-icon>
-          <sami-icon name="settings" size="32" stroke-width="1.5"></sami-icon>
+          <sami-icon name="bell" size="16"></sami-icon>
+          <sami-icon name="bell" size="20"></sami-icon>
+          <sami-icon name="bell" size="24"></sami-icon>
+          <sami-icon name="bell" size="32"></sami-icon>
+          <sami-icon name="settings" size="32" stroke-width="1.25"></sami-icon>
+          <sami-icon name="settings" size="32" stroke-width="2.5"></sami-icon>
+          <sami-icon name="star" size="24"></sami-icon>
+          <sami-icon name="star" size="24" filled label="Favorito"></sami-icon>
+          <sami-icon name="heart" size="24" filled label="Me gusta"></sami-icon>
         </div>
         <sami-code-snippet class="sami-gallery-code" collapsible>
           <script type="text/plain" data-language="html">
-            <sami-icon name="home" size="24"></sami-icon>
-            <sami-icon name="shopping-cart" size="24"></sami-icon>
-            <sami-icon name="calendar" size="24"></sami-icon>
-            <sami-icon name="heart" size="24" label="Favorito"></sami-icon>
-            <sami-icon name="settings" size="32" stroke-width="1.5"></sami-icon>
+            <sami-icon name="bell" size="16"></sami-icon>
+            <sami-icon name="bell" size="20"></sami-icon>
+            <sami-icon name="bell" size="24"></sami-icon>
+            <sami-icon name="bell" size="32"></sami-icon>
+            <sami-icon name="settings" size="32" stroke-width="1.25"></sami-icon>
+            <sami-icon name="settings" size="32" stroke-width="2.5"></sami-icon>
+            <sami-icon name="star" size="24"></sami-icon>
+            <sami-icon name="star" size="24" filled label="Favorito"></sami-icon>
+            <sami-icon name="heart" size="24" filled label="Me gusta"></sami-icon>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-icon-a11y">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-icon-a11y">Iconos con texto y solos</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Junto a un texto, el icono es decorativo (sin <code>label</code>). Si está solo y comunica algo, dale <code>label</code>: lo leen los lectores de pantalla. Toman el color del texto.</p>
+        <ul class="sami-list-unstyled sami-gallery-stack">
+          <li><sami-icon name="check-circle" class="sami-text-success"></sami-icon> Pago recibido</li>
+          <li><sami-icon name="clock" class="sami-text-warning"></sami-icon> Pendiente de aprobación</li>
+          <li><sami-icon name="alert-triangle" class="sami-text-danger"></sami-icon> Factura vencida</li>
+          <li>Estado de la conexión: <sami-icon name="wifi" label="En línea" class="sami-text-success"></sami-icon></li>
+        </ul>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <li><sami-icon name="check-circle" class="sami-text-success"></sami-icon> Pago recibido</li>
+            <li><sami-icon name="clock" class="sami-text-warning"></sami-icon> Pendiente de aprobación</li>
+            <li><sami-icon name="alert-triangle" class="sami-text-danger"></sami-icon> Factura vencida</li>
+            <li>Estado de la conexión: <sami-icon name="wifi" label="En línea" class="sami-text-success"></sami-icon></li>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-icon-tones">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-icon-tones">Iconos de estado en un círculo</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Un icono en un círculo de fondo suave resume el estado de una fila. Usa las clases de color del kit (<code>sami-bg-success-soft</code> con <code>sami-text-success</code>…): cambian solas en modo oscuro.</p>
+        <ul class="sami-list-unstyled sami-gallery-stack">
+          <li class="sami-d-flex sami-items-center sami-gap-3"><span class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-success-soft sami-text-success sami-p-2"><sami-icon name="check" size="18"></sami-icon></span> Pago confirmado</li>
+          <li class="sami-d-flex sami-items-center sami-gap-3"><span class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-warning-soft sami-text-warning sami-p-2"><sami-icon name="clock" size="18"></sami-icon></span> Esperando aprobación</li>
+          <li class="sami-d-flex sami-items-center sami-gap-3"><span class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-danger-soft sami-text-danger sami-p-2"><sami-icon name="x" size="18"></sami-icon></span> Pago rechazado</li>
+          <li class="sami-d-flex sami-items-center sami-gap-3"><span class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-accent-soft sami-text-accent sami-p-2"><sami-icon name="sparkles" size="18"></sami-icon></span> Pedido nuevo</li>
+        </ul>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <li class="sami-d-flex sami-items-center sami-gap-3"><span class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-success-soft sami-text-success sami-p-2"><sami-icon name="check" size="18"></sami-icon></span> Pago confirmado</li>
+            <li class="sami-d-flex sami-items-center sami-gap-3"><span class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-warning-soft sami-text-warning sami-p-2"><sami-icon name="clock" size="18"></sami-icon></span> Esperando aprobación</li>
+            <li class="sami-d-flex sami-items-center sami-gap-3"><span class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-danger-soft sami-text-danger sami-p-2"><sami-icon name="x" size="18"></sami-icon></span> Pago rechazado</li>
+            <li class="sami-d-flex sami-items-center sami-gap-3"><span class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-accent-soft sami-text-accent sami-p-2"><sami-icon name="sparkles" size="18"></sami-icon></span> Pedido nuevo</li>
           </script>
         </sami-code-snippet>
       </section>
@@ -220,7 +265,7 @@
 <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
 <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
 
-<sami-icon></sami-icon>
+<sami-icon name="bell" size="16"></sami-icon>
         </script>
         <script type="text/plain" data-language="bash" data-label="npm">
 npm install @jersson-arrivasplata-rojas/sami
@@ -237,19 +282,19 @@ defineCustomElement(); // registra <sami-icon> y los componentes que usa
 // Tipos: HTMLSamiIconElement en @jersson-arrivasplata-rojas/sami
 export function Ejemplo() {
   return (
-    <sami-icon />
+    <sami-icon name="bell" size="16" />
   );
 }
         </script>
         <script type="text/plain" data-language="vue" data-label="Vue">
 <!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
 <template>
-  <sami-icon></sami-icon>
+  <sami-icon name="bell" size="16"></sami-icon>
 </template>
         </script>
         <script type="text/plain" data-language="angular" data-label="Angular">
 <!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
-<sami-icon></sami-icon>
+<sami-icon name="bell" size="16"></sami-icon>
         </script>
       </sami-code-snippet>
       <p class="sami-docs-note">Svelte, Solid y los demás, y los detalles de cada framework: <a href="components.html#sami-docs-install">guía de instalación</a> · <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía por framework</a>.</p>
@@ -286,7 +331,7 @@ export function Ejemplo() {
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Grupo de avatares","href":"componente-avatar-group.html"}' next='{"title":"Insignia","href":"componente-badge.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-live-h","label":"Ejemplo básico","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-notes-angular","label":"Uso (angular)","level":3},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-gallery-title-x-icon-sizes","label":"Iconos: tamaño, grosor y relleno","level":3},{"id":"sami-gallery-title-x-icon-a11y","label":"Iconos con texto y solos","level":3},{"id":"sami-gallery-title-x-icon-tones","label":"Iconos de estado en un círculo","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-notes-angular","label":"Uso (angular)","level":3},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

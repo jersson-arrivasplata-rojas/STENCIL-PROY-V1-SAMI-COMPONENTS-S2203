@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -192,6 +192,42 @@
       <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-basic-h">
         <h3 class="sami-gallery-card__title" id="sami-docs-c-basic-h">Básico</h3>
         <div class="sami-docs-demo">
+          <sami-system-status label="Tu equipo" items="device,browser,screen,scheme,language,zone"></sami-system-status>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-system-status label="Tu equipo" items="device,browser,screen,scheme,language,zone"></sami-system-status>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-system-status label="Tu equipo" items="device,browser,screen,scheme,language,zone"></sami-system-status>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
+      <div class="sami-docs-more-grid">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">items</code> y <code translate="no">hour12</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-widgets.html#sami-gallery-title-x-sysstatus-min">Estado mínimo: hora y conexión</a></p>
+        <div class="sami-docs-demo">
+          <sami-system-status label="Ahora" items="time,date,connection" hour12></sami-system-status>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-system-status label="Ahora" items="time,date,connection" hour12></sami-system-status>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-system-status label="Ahora" items="time,date,connection" hour12></sami-system-status>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">items</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-widgets.html#sami-gallery-title-wg-system">Estado del sistema</a></p>
+        <div class="sami-docs-demo">
           <sami-system-status items="time,date,zone,language,connection,screen,scheme,battery,device,browser"></sami-system-status>
         </div>
         <template class="sami-docs-src">
@@ -207,10 +243,11 @@
           </script>
         </sami-code-snippet>
       </section>
+      </div>
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-widgets.html#sami-gallery-title-wg-system"><span>Estado del sistema</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-widgets.html#sami-gallery-title-wg-system"><span>Estado del sistema</span></a></li><li><a class="sami-docs-chip" href="components-widgets.html#sami-gallery-title-x-sysstatus-min"><span>Estado mínimo: hora y conexión</span></a></li><li><a class="sami-docs-chip" href="components-widgets.html#sami-gallery-title-x-sysstatus-device"><span>Datos del equipo para soporte</span></a></li></ul>
       </div>
       </div>
     </section>
@@ -222,9 +259,7 @@
 <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
 <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
 
-<sami-system-status
-  items="time,date,zone,language,connection,screen,scheme,battery,device,browser"
-></sami-system-status>
+<sami-system-status label="Tu equipo" items="device,browser,screen,scheme,language,zone"></sami-system-status>
         </script>
         <script type="text/plain" data-language="bash" data-label="npm">
 npm install @jersson-arrivasplata-rojas/sami
@@ -241,25 +276,19 @@ defineCustomElement(); // registra <sami-system-status> y los componentes que us
 // Tipos: HTMLSamiSystemStatusElement en @jersson-arrivasplata-rojas/sami
 export function Ejemplo() {
   return (
-    <sami-system-status
-      items="time,date,zone,language,connection,screen,scheme,battery,device,browser"
-    />
+    <sami-system-status label="Tu equipo" items="device,browser,screen,scheme,language,zone" />
   );
 }
         </script>
         <script type="text/plain" data-language="vue" data-label="Vue">
 <!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
 <template>
-  <sami-system-status
-    items="time,date,zone,language,connection,screen,scheme,battery,device,browser"
-  ></sami-system-status>
+  <sami-system-status label="Tu equipo" items="device,browser,screen,scheme,language,zone"></sami-system-status>
 </template>
         </script>
         <script type="text/plain" data-language="angular" data-label="Angular">
 <!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
-<sami-system-status
-  items="time,date,zone,language,connection,screen,scheme,battery,device,browser"
-></sami-system-status>
+<sami-system-status label="Tu equipo" items="device,browser,screen,scheme,language,zone"></sami-system-status>
         </script>
       </sami-code-snippet>
       <p class="sami-docs-note">Svelte, Solid y los demás, y los detalles de cada framework: <a href="components.html#sami-docs-install">guía de instalación</a> · <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía por framework</a>.</p>
@@ -289,7 +318,7 @@ export function Ejemplo() {
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Cuenta atrás","href":"componente-countdown.html"}' next='{"title":"Progreso del tiempo","href":"componente-time-progress.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

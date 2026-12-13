@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T18:22:54",
+  "timestamp": "2026-12-13T19:38:43",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.6",
@@ -40396,10 +40396,39 @@
       "filePath": "src/components/molecules/page-loader/page-loader.tsx",
       "encapsulation": "none",
       "tag": "sami-page-loader",
-      "docs": "Carga de la página: se ve desde el primer pintado y se apaga sola cuando la página terminó\nde cargar (evento `load`). Ponlo como primer hijo de `<body>`.\n- Antes de que llegue JavaScript ya se ve: su aspecto está en sami.css (no espera al componente).\n  Si JavaScript fallara, sami.css lo quita a los 12 s para no bloquear la página.\n- `variant=\"overlay\"` (por defecto): cubre la página con el indicador y un mensaje, y evita ver\n  los componentes a medio pintar. `variant=\"bar\"`: una barra fina arriba que no tapa nada.\n- `wait-for=\"sami-app-shell, sami-chart\"`: además espera a que esos componentes estén listos.\n- En apps de una página: `show()` al cambiar de ruta y `hide()` al terminar.\n- Mientras carga, `<html>` lleva `aria-busy=\"true\"` y el mensaje se anuncia (role=\"status\").",
+      "docs": "Carga de la página: se ve desde el primer pintado y se apaga sola cuando la página terminó\nde cargar (evento `load`). Ponlo como primer hijo de `<body>`.\n- Antes de que llegue JavaScript ya se ve: su aspecto está en sami.css (no espera al componente).\n  Si JavaScript fallara, sami.css lo quita a los 12 s para no bloquear la página.\n- `variant=\"overlay\"` (por defecto): cubre la página con el indicador y un mensaje, y evita ver\n  los componentes a medio pintar. `variant=\"bar\"`: una barra fina arriba que no tapa nada.\n- `wait-for=\"sami-app-shell, sami-chart\"`: además espera a que esos componentes estén listos.\n- En apps de una página: `show()` al cambiar de ruta y `hide()` al terminar.\n- Mientras carga, `<html>` lleva `aria-busy=\"true\"` y el mensaje se anuncia (role=\"status\").\n- `contained`: cubre solo su contenedor (un panel que recarga datos, una vista previa) en lugar\n  de toda la página. No se apaga solo al cargar la página: lo manejas con `open`, `show()` y\n  `hide()`, y `aria-busy` va en el contenedor.",
       "docsTags": [],
       "usage": {},
       "props": [
+        {
+          "name": "contained",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "contained",
+          "reflectToAttr": true,
+          "docs": "Cubre solo su contenedor en lugar de toda la página; se maneja con `open`, `show()` y `hide()`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
         {
           "name": "logo",
           "type": "string",
@@ -54957,7 +54986,7 @@
       "filePath": "src/components/mobile/signature-pad/signature-pad.tsx",
       "encapsulation": "none",
       "tag": "sami-signature-pad",
-      "docs": "Firma con el dedo, el lápiz o el ratón. El trazo se suaviza y su grosor sigue la\npresión del lápiz. «Deshacer» quita el último trazo y «Limpiar» todo.\nAlternativa accesible: «Escribir mi nombre» dibuja la firma con el nombre escrito\n(para quien usa teclado o lector de pantalla). Se exporta como PNG o SVG y, con `name`,\nse envía en formularios como imagen PNG (data URL).",
+      "docs": "Firma con el dedo, el lápiz o el ratón. El trazo se suaviza y su grosor sigue la\r\npresión del lápiz. «Deshacer» quita el último trazo y «Limpiar» todo.\r\nAlternativa accesible: «Escribir mi nombre» dibuja la firma con el nombre escrito\r\n(para quien usa teclado o lector de pantalla). Se exporta como PNG o SVG y, con `name`,\r\nse envía en formularios como imagen PNG (data URL). Con `required`, `sami-form` no se envía\r\nsin firma (`checkValidity()` muestra el error).",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -55145,9 +55174,89 @@
           "required": false,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "requiredMessage",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "required-message",
+          "reflectToAttr": false,
+          "docs": "Mensaje si es obligatoria y está vacía. Por defecto: «Firma para continuar».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "validation",
+          "type": "\"proactive\" | \"reactive\"",
+          "complexType": {
+            "original": "ValidationMode",
+            "resolved": "\"proactive\" | \"reactive\"",
+            "references": {
+              "ValidationMode": {
+                "location": "import",
+                "path": "../../../utils/validation",
+                "id": "src/utils/validation.ts::ValidationMode",
+                "referenceLocation": "ValidationMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "validation",
+          "reflectToAttr": false,
+          "docs": "Cómo se valida: `proactive` (el error se va al firmar) o `reactive` (solo al pedirlo).\r\nSi se omite, se hereda del `sami-form` más cercano.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "proactive",
+              "type": "string"
+            },
+            {
+              "value": "reactive",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "methods": [
+        {
+          "name": "checkValidity",
+          "returns": {
+            "type": "Promise<boolean>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<boolean>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<boolean>"
+          },
+          "signature": "checkValidity() => Promise<boolean>",
+          "parameters": [],
+          "docs": "Valida ahora (obligatoria y vacía) y muestra el error si lo hay. Devuelve si es válida.",
+          "docsTags": []
+        },
         {
           "name": "clear",
           "returns": {
@@ -55190,6 +55299,28 @@
           "signature": "isEmpty() => Promise<boolean>",
           "parameters": [],
           "docs": "No hay firma.",
+          "docsTags": []
+        },
+        {
+          "name": "resetValidation",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "resetValidation() => Promise<void>",
+          "parameters": [],
+          "docs": "Quita el error y vuelve al estado inicial.",
           "docsTags": []
         },
         {

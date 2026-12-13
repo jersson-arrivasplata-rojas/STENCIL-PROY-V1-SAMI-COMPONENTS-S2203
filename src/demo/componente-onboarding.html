@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -214,6 +214,56 @@
               { title: 'Todo listo', text: 'Norte Labs S.A.C. te da la bienvenida.', icon: 'check' }
             ];
             document.querySelector('#sami-gallery-onb').addEventListener('samiDone', e => console.log(e.detail));
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-onb-images">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-onb-images">Bienvenida con ilustraciones</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Cada diapositiva puede llevar <code>image</code> en lugar de icono. <code>samiDone</code> dice si la persona la terminó o la saltó (<code>skipped</code>).</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-onb-open" icon="sparkles" label="Ver la bienvenida"></sami-button>
+        </div>
+        <p id="sami-gallery-x-onb-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-onboarding id="sami-gallery-x-onb" done-label="Empezar a viajar" slides='[{"title":"Descubre destinos","text":"Playas, montañas y ciudades con guías locales.","image":"img/viajes/playa.svg","alt":""},{"title":"Arma tu viaje día a día","text":"Guarda lugares y ordénalos en tu itinerario.","image":"img/viajes/montana.svg","alt":""},{"title":"Paga como prefieras","text":"Tarjeta, transferencia o en cuotas.","image":"img/viajes/ciudad.svg","alt":""}]'></sami-onboarding>
+        <template data-snippet-js>
+          const bienvenida = document.querySelector('sami-onboarding');
+          bienvenida.present();
+          bienvenida.addEventListener('samiDone', e => console.log(e.detail.skipped ? 'saltada' : 'completa'));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-onb-open" icon="sparkles" label="Ver la bienvenida"></sami-button>
+            <sami-onboarding id="sami-gallery-x-onb" done-label="Empezar a viajar" slides='[{"title":"Descubre destinos","text":"Playas, montañas y ciudades con guías locales.","image":"img/viajes/playa.svg","alt":""},{"title":"Arma tu viaje día a día","text":"Guarda lugares y ordénalos en tu itinerario.","image":"img/viajes/montana.svg","alt":""},{"title":"Paga como prefieras","text":"Tarjeta, transferencia o en cuotas.","image":"img/viajes/ciudad.svg","alt":""}]'></sami-onboarding>
+          </script>
+          <script type="text/plain" data-language="js">
+            const bienvenida = document.querySelector('sami-onboarding');
+            bienvenida.present();
+            bienvenida.addEventListener('samiDone', e => console.log(e.detail.skipped ? 'saltada' : 'completa'));
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-onb-icons">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-onb-icons">Bienvenida con iconos</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Sin ilustraciones: cada pantalla con <code>icon</code>. <code>samiSlide</code> avisa de cada paso y <code>samiDone</code> trae <code>skipped</code> (si la saltó).</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-onb2-open" icon="sparkles" label="Ver la bienvenida"></sami-button>
+        </div>
+        <p id="sami-gallery-x-onb2-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-onboarding id="sami-gallery-x-onb2" done-label="Crear mi primera factura" slides='[{"title":"Factura en segundos","text":"Elige el cliente, añade productos y envía.","icon":"file-text"},{"title":"Cobra por enlace","text":"Tus clientes pagan con tarjeta o transferencia.","icon":"credit-card"},{"title":"Todo al día","text":"Tus ventas e impuestos del mes en un solo panel.","icon":"bar-chart"}]'></sami-onboarding>
+        <template data-snippet-js>
+          const bienvenida = document.querySelector('sami-onboarding');
+          bienvenida.present();
+          bienvenida.addEventListener('samiDone', e => (e.detail.skipped ? medir('saltada') : medir('completa')));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-onb2-open" icon="sparkles" label="Ver la bienvenida"></sami-button>
+            <sami-onboarding id="sami-gallery-x-onb2" done-label="Crear mi primera factura" slides='[{"title":"Factura en segundos","text":"Elige el cliente, añade productos y envía.","icon":"file-text"},{"title":"Cobra por enlace","text":"Tus clientes pagan con tarjeta o transferencia.","icon":"credit-card"},{"title":"Todo al día","text":"Tus ventas e impuestos del mes en un solo panel.","icon":"bar-chart"}]'></sami-onboarding>
+          </script>
+          <script type="text/plain" data-language="js">
+            const bienvenida = document.querySelector('sami-onboarding');
+            bienvenida.present();
+            bienvenida.addEventListener('samiDone', e => (e.detail.skipped ? medir('saltada') : medir('completa')));
           </script>
         </sami-code-snippet>
       </section>
@@ -358,12 +408,12 @@ export interface OnboardingSlide {
       <h3 class="sami-docs-h3">Usa</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-button.html"><span>Botón</span><code translate="no">sami-button</code></a></li></ul>
       <h3 class="sami-docs-h3">En Móvil e híbridas</h3>
-      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-offline-banner.html"><span>Aviso sin conexión</span><code translate="no">sami-offline-banner</code></a></li><li><a class="sami-docs-chip" href="componente-install-banner.html"><span>Banner de instalación</span><code translate="no">sami-install-banner</code></a></li><li><a class="sami-docs-chip" href="componente-toolbar.html"><span>Barra de herramientas móvil</span><code translate="no">sami-toolbar</code></a></li><li><a class="sami-docs-chip" href="componente-datetime-button.html"><span>Botón de fecha y hora</span><code translate="no">sami-datetime-button</code></a></li><li><a class="sami-docs-chip" href="componente-loading.html"><span>Carga a pantalla completa</span><code translate="no">sami-loading</code></a></li><li><a class="sami-docs-chip" href="componente-refresher.html"><span>Deslizar para actualizar</span><code translate="no">sami-refresher</code></a></li><li><a class="sami-docs-chip" href="componente-item-sliding.html"><span>Elemento deslizable</span><code translate="no">sami-item-sliding</code></a></li><li><a class="sami-docs-chip" href="componente-signature-pad.html"><span>Firma</span><code translate="no">sami-signature-pad</code></a></li><li><a class="sami-docs-chip" href="componente-action-sheet.html"><span>Hoja de acciones</span><code translate="no">sami-action-sheet</code></a></li><li><a class="sami-docs-chip" href="componente-sheet.html"><span>Hoja inferior</span><code translate="no">sami-sheet</code></a></li><li><a class="sami-docs-chip" href="componente-barcode-scanner.html"><span>Lector de códigos</span><code translate="no">sami-barcode-scanner</code></a></li><li><a class="sami-docs-chip" href="componente-nav-stack.html"><span>Pila de pantallas</span><code translate="no">sami-nav-stack</code></a></li><li><a class="sami-docs-chip" href="componente-infinite-scroll.html"><span>Scroll infinito</span><code translate="no">sami-infinite-scroll</code></a></li><li><a class="sami-docs-chip" href="componente-wheel-picker.html"><span>Selector de rueda</span><code translate="no">sami-wheel-picker</code></a></li></ul>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-offline-banner.html"><span>Aviso sin conexión</span><code translate="no">sami-offline-banner</code></a></li><li><a class="sami-docs-chip" href="componente-install-banner.html"><span>Banner de instalación</span><code translate="no">sami-install-banner</code></a></li><li><a class="sami-docs-chip" href="componente-toolbar.html"><span>Barra de herramientas móvil</span><code translate="no">sami-toolbar</code></a></li><li><a class="sami-docs-chip" href="componente-toggle-button.html"><span>Botón de alternar</span><code translate="no">sami-toggle-button</code></a></li><li><a class="sami-docs-chip" href="componente-datetime-button.html"><span>Botón de fecha y hora</span><code translate="no">sami-datetime-button</code></a></li><li><a class="sami-docs-chip" href="componente-loading.html"><span>Carga a pantalla completa</span><code translate="no">sami-loading</code></a></li><li><a class="sami-docs-chip" href="componente-refresher.html"><span>Deslizar para actualizar</span><code translate="no">sami-refresher</code></a></li><li><a class="sami-docs-chip" href="componente-item-sliding.html"><span>Elemento deslizable</span><code translate="no">sami-item-sliding</code></a></li><li><a class="sami-docs-chip" href="componente-signature-pad.html"><span>Firma</span><code translate="no">sami-signature-pad</code></a></li><li><a class="sami-docs-chip" href="componente-form.html"><span>Formulario</span><code translate="no">sami-form</code></a></li><li><a class="sami-docs-chip" href="componente-action-sheet.html"><span>Hoja de acciones</span><code translate="no">sami-action-sheet</code></a></li><li><a class="sami-docs-chip" href="componente-sheet.html"><span>Hoja inferior</span><code translate="no">sami-sheet</code></a></li><li><a class="sami-docs-chip" href="componente-barcode-scanner.html"><span>Lector de códigos</span><code translate="no">sami-barcode-scanner</code></a></li><li><a class="sami-docs-chip" href="componente-nav-stack.html"><span>Pila de pantallas</span><code translate="no">sami-nav-stack</code></a></li><li><a class="sami-docs-chip" href="componente-infinite-scroll.html"><span>Scroll infinito</span><code translate="no">sami-infinite-scroll</code></a></li><li><a class="sami-docs-chip" href="componente-wheel-picker.html"><span>Selector de rueda</span><code translate="no">sami-wheel-picker</code></a></li></ul>
     </section>
-    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Barra de herramientas móvil","href":"componente-toolbar.html"}' next='{"title":"Botón de fecha y hora","href":"componente-datetime-button.html"}'></sami-pager>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Barra de herramientas móvil","href":"componente-toolbar.html"}' next='{"title":"Botón de alternar","href":"componente-toggle-button.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-gallery-title-onboarding","label":"Bienvenida","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-gallery-title-onboarding","label":"Bienvenida","level":3},{"id":"sami-gallery-title-x-onb-images","label":"Bienvenida con ilustraciones","level":3},{"id":"sami-gallery-title-x-onb-icons","label":"Bienvenida con iconos","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

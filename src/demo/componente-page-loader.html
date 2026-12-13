@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -175,7 +175,7 @@
       <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Avisos y estados","href":"components-alertas.html"},{"label":"Carga de la página"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Se ve desde el primer pintado y se apaga sola cuando la página terminó de cargar (evento <code>load</code>). Ponlo como primer hijo de <code>&lt;body&gt;</code>.</p>
       <div class="sami-docs-comp-more" lang="es">
-        <ul class="sami-docs-list"><li>Antes de que llegue JavaScript ya se ve: su aspecto está en sami.css (no espera al componente). Si JavaScript fallara, sami.css lo quita a los 12 s para no bloquear la página.</li><li><code>variant="overlay"</code> (por defecto): cubre la página con el indicador y un mensaje, y evita ver los componentes a medio pintar. <code>variant="bar"</code>: una barra fina arriba que no tapa nada.</li><li><code>wait-for="sami-app-shell, sami-chart"</code>: además espera a que esos componentes estén listos.</li><li>En apps de una página: <code>show()</code> al cambiar de ruta y <code>hide()</code> al terminar.</li><li>Mientras carga, <code>&lt;html&gt;</code> lleva <code>aria-busy="true"</code> y el mensaje se anuncia (role="status").</li></ul>
+        <ul class="sami-docs-list"><li>Antes de que llegue JavaScript ya se ve: su aspecto está en sami.css (no espera al componente). Si JavaScript fallara, sami.css lo quita a los 12 s para no bloquear la página.</li><li><code>variant="overlay"</code> (por defecto): cubre la página con el indicador y un mensaje, y evita ver los componentes a medio pintar. <code>variant="bar"</code>: una barra fina arriba que no tapa nada.</li><li><code>wait-for="sami-app-shell, sami-chart"</code>: además espera a que esos componentes estén listos.</li><li>En apps de una página: <code>show()</code> al cambiar de ruta y <code>hide()</code> al terminar.</li><li>Mientras carga, <code>&lt;html&gt;</code> lleva <code>aria-busy="true"</code> y el mensaje se anuncia (role="status").</li><li><code>contained</code>: cubre solo su contenedor (un panel que recarga datos, una vista previa) en lugar de toda la página. No se apaga solo al cargar la página: lo manejas con <code>open</code>, <code>show()</code> y <code>hide()</code>, y <code>aria-busy</code> va en el contenedor.</li></ul>
       </div>
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-page-loader&gt;</code>
@@ -212,7 +212,7 @@
       </section>
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-pl-look">
         <h3 class="sami-gallery-card__title" id="sami-gallery-title-pl-look">Carga de la página: variantes</h3>
-        <p class="sami-small sami-text-muted sami-mb-3">Vistas previas con <code>contained</code>: cada una cubre solo su panel. En tu página, sin <code>contained</code>, cubren toda la pantalla y se quitan solas al cargar.</p>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Vistas previas con <code>contained</code>: cada una cubre solo su panel. En tu página, sin <code>contained</code>, cubren toda la pantalla y se quitan solas al cargar.</p>
         <div class="sami-gallery-cols">
           <div class="sami-panel">
             <sami-skeleton width="45%" height="18px"></sami-skeleton>
@@ -227,12 +227,16 @@
           <div class="sami-panel">
             <sami-skeleton width="45%" height="18px"></sami-skeleton>
             <sami-skeleton lines="5"></sami-skeleton>
+            <sami-page-loader contained message="Guardando tus cambios…"></sami-page-loader>
+          </div>
+          <div class="sami-panel">
+            <sami-skeleton width="45%" height="18px"></sami-skeleton>
+            <sami-skeleton lines="5"></sami-skeleton>
             <sami-page-loader contained variant="bar"></sami-page-loader>
           </div>
         </div>
         <sami-code-snippet class="sami-gallery-code" collapsible>
           <script type="text/plain" data-language="html">
-            <p class="sami-small sami-text-muted sami-mb-3">Vistas previas con <code>contained</code>: cada una cubre solo su panel. En tu página, sin <code>contained</code>, cubren toda la pantalla y se quitan solas al cargar.</p>
             <div class="sami-panel">
               <sami-skeleton width="45%" height="18px"></sami-skeleton>
               <sami-skeleton lines="5"></sami-skeleton>
@@ -246,6 +250,11 @@
             <div class="sami-panel">
               <sami-skeleton width="45%" height="18px"></sami-skeleton>
               <sami-skeleton lines="5"></sami-skeleton>
+              <sami-page-loader contained message="Guardando tus cambios…"></sami-page-loader>
+            </div>
+            <div class="sami-panel">
+              <sami-skeleton width="45%" height="18px"></sami-skeleton>
+              <sami-skeleton lines="5"></sami-skeleton>
               <sami-page-loader contained variant="bar"></sami-page-loader>
             </div>
           </script>
@@ -253,7 +262,7 @@
       </section>
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-pl-panel">
         <h3 class="sami-gallery-card__title" id="sami-gallery-title-pl-panel">Carga de un panel</h3>
-        <p class="sami-small sami-text-muted sami-mb-3">Con <code>contained</code> cubre solo el panel que se actualiza y marca ocupado (<code>aria-busy</code>) ese panel, no la página. <code>min-duration</code> evita que parpadee si la respuesta llega enseguida.</p>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Con <code>contained</code> cubre solo el panel que se actualiza y marca ocupado (<code>aria-busy</code>) ese panel, no la página. <code>min-duration</code> evita que parpadee si la respuesta llega enseguida.</p>
         <div class="sami-gallery-row">
           <sami-button id="sami-gallery-pl-panel-btn" variant="secondary" icon="refresh" label="Actualizar facturas"></sami-button>
         </div>
@@ -264,7 +273,6 @@
         <p id="sami-gallery-pl-panel-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
         <sami-code-snippet class="sami-gallery-code" collapsible>
           <script type="text/plain" data-language="html">
-            <p class="sami-small sami-text-muted sami-mb-3">Con <code>contained</code> cubre solo el panel que se actualiza y marca ocupado (<code>aria-busy</code>) ese panel, no la página. <code>min-duration</code> evita que parpadee si la respuesta llega enseguida.</p>
             <sami-button id="sami-gallery-pl-panel-btn" variant="secondary" icon="refresh" label="Actualizar facturas"></sami-button>
             <div class="sami-panel sami-panel--flush sami-mt-3">
               <sami-list-group flush label="Últimas facturas" items='[{"id":"f1","label":"F001-00004821","description":"Norte Café S.A.C.","meta":"S/ 1 240,00","badge":"Pagada","badgeTone":"success"},{"id":"f2","label":"F001-00004822","description":"Norte Fit E.I.R.L.","meta":"S/ 860,00","badge":"Pendiente","badgeTone":"warning"},{"id":"f3","label":"F001-00004823","description":"Norte Viajes S.A.C.","meta":"S/ 2 315,50","badge":"Vencida","badgeTone":"danger"}]'></sami-list-group>
@@ -278,7 +286,7 @@
       </section>
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-pl-route">
         <h3 class="sami-gallery-card__title" id="sami-gallery-title-pl-route">Cambio de ruta (app de una página)</h3>
-        <p class="sami-small sami-text-muted sami-mb-3">La barra fina avisa del cambio sin tapar la pantalla: <code>show()</code> al empezar la navegación y <code>hide()</code> cuando la vista nueva está lista. <code>samiLoaded</code> avisa al terminar.</p>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">La barra fina avisa del cambio sin tapar la pantalla: <code>show()</code> al empezar la navegación y <code>hide()</code> cuando la vista nueva está lista. <code>samiLoaded</code> avisa al terminar.</p>
         <sami-segmented id="sami-gallery-pl-route-nav" label="Sección" value="inicio" options='[{"value":"inicio","label":"Inicio","icon":"home"},{"value":"facturas","label":"Facturas","icon":"file-text"},{"value":"clientes","label":"Clientes","icon":"users"}]'></sami-segmented>
         <div class="sami-panel sami-mt-3">
           <p id="sami-gallery-pl-route-view" class="sami-mb-0">Resumen del mes: 128 comprobantes emitidos.</p>
@@ -287,7 +295,6 @@
         <p id="sami-gallery-pl-route-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
         <sami-code-snippet class="sami-gallery-code" collapsible>
           <script type="text/plain" data-language="html">
-            <p class="sami-small sami-text-muted sami-mb-3">La barra fina avisa del cambio sin tapar la pantalla: <code>show()</code> al empezar la navegación y <code>hide()</code> cuando la vista nueva está lista. <code>samiLoaded</code> avisa al terminar.</p>
             <sami-segmented id="sami-gallery-pl-route-nav" label="Sección" value="inicio" options='[{"value":"inicio","label":"Inicio","icon":"home"},{"value":"facturas","label":"Facturas","icon":"file-text"},{"value":"clientes","label":"Clientes","icon":"users"}]'></sami-segmented>
             <div class="sami-panel sami-mt-3">
               <p id="sami-gallery-pl-route-view" class="sami-mb-0">Resumen del mes: 128 comprobantes emitidos.</p>
@@ -403,6 +410,7 @@ const onChange = event => console.log(event.detail);
           <table class="sami-tbl">
             <thead><tr><th scope="col">Propiedad / atributo</th><th scope="col">Descripción</th><th scope="col">Tipo</th><th scope="col">Por defecto</th></tr></thead>
             <tbody>
+            <tr><th scope="row"><code translate="no">contained</code></th><td><span lang="es">Cubre solo su contenedor en lugar de toda la página; se maneja con <code>open</code>, <code>show()</code> y <code>hide()</code>.</span></td><td><code translate="no">boolean</code></td><td><code translate="no">false</code></td></tr>
             <tr><th scope="row"><code translate="no">logo</code></th><td><span lang="es">Logo sobre el indicador (solo <code>overlay</code>).</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
             <tr><th scope="row"><code translate="no">message</code></th><td><span lang="es">Mensaje (visible en <code>overlay</code>; en <code>bar</code>, solo para lectores de pantalla). Por defecto «Cargando…».</span></td><td><code translate="no">string</code></td><td><span class="sami-text-muted">—</span></td></tr>
             <tr><th scope="row"><code translate="no">minDuration</code><br><code class="sami-docs-attr" translate="no">min-duration</code></th><td><span lang="es">Tiempo mínimo visible en ms, para que no parpadee en cargas muy rápidas.</span></td><td><code translate="no">number</code></td><td><code translate="no">0</code></td></tr>

@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -180,7 +180,7 @@
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-search-bar&gt;</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-search-bar&gt;&lt;/sami-search-bar&gt;" label="Copiar la etiqueta"></sami-copy-button>
-        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-busqueda.html#sami-gallery-title-sbar" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/search-bar/search-bar.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/search-bar/readme.md" target="_blank" label="Readme"></sami-button></span>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-busqueda.html#sami-gallery-title-x-sfield-text" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/search-bar/search-bar.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/search-bar/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
     </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
@@ -295,7 +295,43 @@
       <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
       <div class="sami-docs-more-grid">
       <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
-        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Otro ejemplo</h4>
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">submit-label</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-busqueda.html#sami-gallery-title-x-sfield-text">Campo de búsqueda con sugerencias</a></p>
+        <div class="sami-docs-demo">
+          <sami-search-bar label="Buscar destino" submit-label="Buscar" size="md">
+            <sami-search-field id="sami-gallery-x-sfield" type="text" label="Destino" icon="map-pin" placeholder="Ciudad o lugar" clearable suggestions='[{"value":"cusco","label":"Cusco","description":"Ciudad · Perú","icon":"map-pin","group":"Ciudades"},{"value":"arequipa","label":"Arequipa","description":"Ciudad · Perú","icon":"map-pin","group":"Ciudades"},{"value":"machu-picchu","label":"Machu Picchu","description":"Lugar · Cusco","icon":"mountain","group":"Lugares"},{"value":"colca","label":"Cañón del Colca","description":"Lugar · Arequipa","icon":"mountain","group":"Lugares"}]'></sami-search-field>
+          </sami-search-bar>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-search-bar label="Buscar destino" submit-label="Buscar" size="md">
+              <sami-search-field id="sami-gallery-x-sfield" type="text" label="Destino" icon="map-pin" placeholder="Ciudad o lugar" clearable suggestions='[{"value":"cusco","label":"Cusco","description":"Ciudad · Perú","icon":"map-pin","group":"Ciudades"},{"value":"arequipa","label":"Arequipa","description":"Ciudad · Perú","icon":"map-pin","group":"Ciudades"},{"value":"machu-picchu","label":"Machu Picchu","description":"Lugar · Cusco","icon":"mountain","group":"Lugares"},{"value":"colca","label":"Cañón del Colca","description":"Lugar · Arequipa","icon":"mountain","group":"Lugares"}]'></sami-search-field>
+            </sami-search-bar>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-search-bar label="Buscar destino" submit-label="Buscar" size="md">
+              <sami-search-field
+                id="sami-gallery-x-sfield"
+                type="text"
+                label="Destino"
+                icon="map-pin"
+                placeholder="Ciudad o lugar"
+                clearable
+                suggestions='[
+                  {"value":"cusco","label":"Cusco","description":"Ciudad · Perú","icon":"map-pin","group":"Ciudades"},
+                  {"value":"arequipa","label":"Arequipa","description":"Ciudad · Perú","icon":"map-pin","group":"Ciudades"},
+                  {"value":"machu-picchu","label":"Machu Picchu","description":"Lugar · Cusco","icon":"mountain","group":"Lugares"},
+                  {"value":"colca","label":"Cañón del Colca","description":"Lugar · Arequipa","icon":"mountain","group":"Lugares"}
+                ]'
+              ></sami-search-field>
+            </sami-search-bar>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Otro ejemplo</h4>
         <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-busqueda.html#sami-gallery-title-sbar">Buscador por segmentos</a></p>
         <div class="sami-docs-demo">
           <sami-search-bar id="sami-gallery-sbar" size="md" label="Buscar viajes">
@@ -337,7 +373,7 @@
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-busqueda.html#sami-gallery-title-sbar"><span>Buscador por segmentos</span></a></li><li><a class="sami-docs-chip" href="components-turismo.html#sami-gallery-title-tur-home"><span>Portada de un buscador de viajes</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-busqueda.html#sami-gallery-title-x-sfield-text"><span>Campo de búsqueda con sugerencias</span></a></li><li><a class="sami-docs-chip" href="components-busqueda.html#sami-gallery-title-sbar"><span>Buscador por segmentos</span></a></li><li><a class="sami-docs-chip" href="components-turismo.html#sami-gallery-title-tur-home"><span>Portada de un buscador de viajes</span></a></li></ul>
       </div>
       </div>
     </section>

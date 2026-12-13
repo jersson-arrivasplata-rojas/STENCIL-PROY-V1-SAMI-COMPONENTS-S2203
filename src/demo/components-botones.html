@@ -138,7 +138,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -154,7 +154,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -293,6 +293,166 @@
             </script>
           </sami-code-snippet>
         </section>
+
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-bgroup-format">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-bgroup-format">Barra de formato</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Botones solo icono unidos, con <code>pressed</code> para los que se activan y desactivan. <code>label</code> nombra el grupo para lectores de pantalla.</p>
+        <div class="sami-gallery-row">
+          <sami-button-group label="Formato de texto" id="sami-gallery-x-bgroup-fmt">
+            <sami-button icon="bold" icon-only label="Negrita" pressed></sami-button>
+            <sami-button icon="italic" icon-only label="Cursiva"></sami-button>
+            <sami-button icon="underline" icon-only label="Subrayado"></sami-button>
+          </sami-button-group>
+          <sami-button-group label="Alineación del párrafo">
+            <sami-button icon="align-left" icon-only label="Izquierda" pressed></sami-button>
+            <sami-button icon="align-center" icon-only label="Centro"></sami-button>
+            <sami-button icon="align-right" icon-only label="Derecha"></sami-button>
+          </sami-button-group>
+        </div>
+        <template data-snippet-js>
+          document.querySelectorAll('sami-button-group sami-button').forEach(b =>
+            b.addEventListener('click', () => (b.pressed = !b.pressed)),
+          );
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button-group label="Formato de texto" id="sami-gallery-x-bgroup-fmt">
+              <sami-button icon="bold" icon-only label="Negrita" pressed></sami-button>
+              <sami-button icon="italic" icon-only label="Cursiva"></sami-button>
+              <sami-button icon="underline" icon-only label="Subrayado"></sami-button>
+            </sami-button-group>
+            <sami-button-group label="Alineación del párrafo">
+              <sami-button icon="align-left" icon-only label="Izquierda" pressed></sami-button>
+              <sami-button icon="align-center" icon-only label="Centro"></sami-button>
+              <sami-button icon="align-right" icon-only label="Derecha"></sami-button>
+            </sami-button-group>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelectorAll('sami-button-group sami-button').forEach(b =>
+              b.addEventListener('click', () => (b.pressed = !b.pressed)),
+            );
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-bgroup-detached">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-bgroup-detached">Separados y en vertical</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>detached</code> deja espacio entre botones (acciones de una fila); <code>orientation="vertical"</code> los apila (menús laterales, controles de mapa).</p>
+        <div class="sami-gallery-row">
+          <sami-button-group label="Acciones de la factura" detached>
+            <sami-button size="sm" icon="eye" label="Ver"></sami-button>
+            <sami-button size="sm" icon="download" label="PDF"></sami-button>
+            <sami-button size="sm" variant="danger-ghost" icon="trash" label="Anular"></sami-button>
+          </sami-button-group>
+          <sami-button-group label="Zoom del mapa" orientation="vertical">
+            <sami-button icon="plus" icon-only label="Acercar"></sami-button>
+            <sami-button icon="minus" icon-only label="Alejar"></sami-button>
+            <sami-button icon="locate" icon-only label="Mi ubicación"></sami-button>
+          </sami-button-group>
+        </div>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button-group label="Acciones de la factura" detached>
+              <sami-button size="sm" icon="eye" label="Ver"></sami-button>
+              <sami-button size="sm" icon="download" label="PDF"></sami-button>
+              <sami-button size="sm" variant="danger-ghost" icon="trash" label="Anular"></sami-button>
+            </sami-button-group>
+            <sami-button-group label="Zoom del mapa" orientation="vertical">
+              <sami-button icon="plus" icon-only label="Acercar"></sami-button>
+              <sami-button icon="minus" icon-only label="Alejar"></sami-button>
+              <sami-button icon="locate" icon-only label="Mi ubicación"></sami-button>
+            </sami-button-group>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-collapse-more">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-collapse-more">«Ver más / Ver menos»</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Con <code>label</code> y <code>label-open</code> el componente trae su propio botón, que cambia de texto al abrirse.</p>
+        <p class="sami-mb-2">Norte Café Club envía cada mes dos bolsas de café de especialidad, tostado la semana del envío.</p>
+        <sami-collapse label="Ver más" label-open="Ver menos">
+          <p>Eliges molido o en grano, puedes pausar cuando quieras y cambiar de plan sin costo. Los envíos salen los lunes y llegan en 24 a 48 horas a Lima y en 3 a 5 días al resto del país.</p>
+        </sami-collapse>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <p class="sami-mb-2">Norte Café Club envía cada mes dos bolsas de café de especialidad, tostado la semana del envío.</p>
+            <sami-collapse label="Ver más" label-open="Ver menos">
+              <p>Eliges molido o en grano, puedes pausar cuando quieras y cambiar de plan sin costo. Los envíos salen los lunes y llegan en 24 a 48 horas a Lima y en 3 a 5 días al resto del país.</p>
+            </sami-collapse>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-collapse-ext">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-collapse-ext">Con tu propio botón y en horizontal</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Sin <code>label</code>, lo abres desde fuera con <code>toggle()</code>; <code>direction="horizontal"</code> anima el ancho, útil para paneles laterales. <code>samiToggle</code> avisa del estado.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-collapse-btn" icon="filter" label="Filtros"></sami-button>
+        </div>
+        <div class="sami-d-flex sami-mt-3">
+          <sami-collapse id="sami-gallery-x-collapse-side" direction="horizontal">
+            <div class="sami-panel sami-me-3">
+              <sami-checkbox label="Pagadas" checked></sami-checkbox>
+              <sami-checkbox label="Pendientes"></sami-checkbox>
+              <sami-checkbox label="Vencidas"></sami-checkbox>
+            </div>
+          </sami-collapse>
+          <p class="sami-mb-0">128 facturas este mes.</p>
+        </div>
+        <p id="sami-gallery-x-collapse-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          const filtros = document.querySelector('sami-collapse');
+          document.querySelector('#boton-filtros').addEventListener('click', () => filtros.toggle());
+          filtros.addEventListener('samiToggle', e => console.log(e.detail ? 'abierto' : 'cerrado'));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-collapse-btn" icon="filter" label="Filtros"></sami-button>
+            <div class="sami-d-flex sami-mt-3">
+              <sami-collapse id="sami-gallery-x-collapse-side" direction="horizontal">
+                <div class="sami-panel sami-me-3">
+                  <sami-checkbox label="Pagadas" checked></sami-checkbox>
+                  <sami-checkbox label="Pendientes"></sami-checkbox>
+                  <sami-checkbox label="Vencidas"></sami-checkbox>
+                </div>
+              </sami-collapse>
+              <p class="sami-mb-0">128 facturas este mes.</p>
+            </div>
+          </script>
+          <script type="text/plain" data-language="js">
+            const filtros = document.querySelector('sami-collapse');
+            document.querySelector('#boton-filtros').addEventListener('click', () => filtros.toggle());
+            filtros.addEventListener('samiToggle', e => console.log(e.detail ? 'abierto' : 'cerrado'));
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-theme-toggle">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-theme-toggle">Cambio de tema claro / oscuro</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Cambia el tema de toda la página y lo recuerda. Dos tamaños (<code>sm</code> para barras compactas); <code>samiThemeChange</code> dice el tema elegido.</p>
+        <div class="sami-gallery-row">
+          <sami-theme-toggle id="sami-gallery-x-theme"></sami-theme-toggle>
+          <sami-theme-toggle size="sm"></sami-theme-toggle>
+        </div>
+        <p id="sami-gallery-x-theme-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-theme-toggle').addEventListener('samiThemeChange', e => {
+            console.log(e.detail); // 'dark' | 'light'
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-theme-toggle id="sami-gallery-x-theme"></sami-theme-toggle>
+            <sami-theme-toggle size="sm"></sami-theme-toggle>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-theme-toggle').addEventListener('samiThemeChange', e => {
+              console.log(e.detail); // 'dark' | 'light'
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
 
         </div>
       </section>

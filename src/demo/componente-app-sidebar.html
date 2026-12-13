@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -459,11 +459,37 @@
           </script>
         </sami-code-snippet>
       </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">logo</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-navegacion.html#sami-gallery-title-x-shell-phone">La misma app en un teléfono</a></p>
+        <div class="sami-docs-demo">
+          <sami-app-sidebar heading="Norte Labs" subheading="Plan Empresa" logo="img/logo.svg">
+            <sami-nav label="Secciones" data='[{"heading":"Ventas","items":[{"label":"Facturas","icon":"file-text","href":"#/facturas"},{"label":"Clientes","icon":"users","href":"#/clientes"}]}]'></sami-nav>
+          </sami-app-sidebar>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-app-sidebar heading="Norte Labs" subheading="Plan Empresa" logo="img/logo.svg">
+              <sami-nav label="Secciones" data='[{"heading":"Ventas","items":[{"label":"Facturas","icon":"file-text","href":"#/facturas"},{"label":"Clientes","icon":"users","href":"#/clientes"}]}]'></sami-nav>
+            </sami-app-sidebar>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-app-sidebar heading="Norte Labs" subheading="Plan Empresa" logo="img/logo.svg">
+              <sami-nav
+                label="Secciones"
+                data='[{"heading":"Ventas","items":[{"label":"Facturas","icon":"file-text","href":"#/facturas"},{"label":"Clientes","icon":"users","href":"#/clientes"}]}]'
+              ></sami-nav>
+            </sami-app-sidebar>
+          </script>
+        </sami-code-snippet>
+      </section>
       </div>
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-sbcolors"><span>Barra lateral: colores</span></a></li><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-side"><span>Barras laterales y menús</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-sbcolors"><span>Barra lateral: colores</span></a></li><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-x-shell-phone"><span>La misma app en un teléfono</span></a></li><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-x-shell-frame"><span>Estructura de una app con barra lateral</span></a></li><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-side"><span>Barras laterales y menús</span></a></li></ul>
       </div>
       </div>
     </section>
@@ -734,7 +760,7 @@ export interface SidebarState {
       <h3 class="sami-docs-h3">Usa</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-menu-item.html"><span>Ítem de menú</span><code translate="no">sami-menu-item</code></a></li><li><a class="sami-docs-chip" href="componente-popover.html"><span>Popover</span><code translate="no">sami-popover</code></a></li><li><a class="sami-docs-chip" href="componente-avatar.html"><span>Avatar</span><code translate="no">sami-avatar</code></a></li></ul>
       <h3 class="sami-docs-h3">En Navegación</h3>
-      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-pager.html"><span>Anterior y siguiente</span><code translate="no">sami-pager</code></a></li><li><a class="sami-docs-chip" href="componente-navbar.html"><span>Barra de navegación</span><code translate="no">sami-navbar</code></a></li><li><a class="sami-docs-chip" href="componente-topbar.html"><span>Barra superior</span><code translate="no">sami-topbar</code></a></li><li><a class="sami-docs-chip" href="componente-app-shell.html"><span>Estructura de aplicación</span><code translate="no">sami-app-shell</code></a></li><li><a class="sami-docs-chip" href="componente-scrollspy.html"><span>Índice de la página</span><code translate="no">sami-scrollspy</code></a></li><li><a class="sami-docs-chip" href="componente-menu-item.html"><span>Ítem de menú</span><code translate="no">sami-menu-item</code></a></li><li><a class="sami-docs-chip" href="componente-category-menu.html"><span>Menú de categorías</span><code translate="no">sami-category-menu</code></a></li><li><a class="sami-docs-chip" href="componente-breadcrumbs.html"><span>Migas de pan</span><code translate="no">sami-breadcrumbs</code></a></li><li><a class="sami-docs-chip" href="componente-nav-overflow.html"><span>Navegación adaptable</span><code translate="no">sami-nav-overflow</code></a></li><li><a class="sami-docs-chip" href="componente-bottom-nav.html"><span>Navegación inferior</span><code translate="no">sami-bottom-nav</code></a></li><li><a class="sami-docs-chip" href="componente-nav.html"><span>Navegación lateral</span><code translate="no">sami-nav</code></a></li><li><a class="sami-docs-chip" href="componente-stepper.html"><span>Pasos</span><code translate="no">sami-stepper</code></a></li><li><a class="sami-docs-chip" href="componente-tabs.html"><span>Pestañas</span><code translate="no">sami-tabs</code></a></li><li><a class="sami-docs-chip" href="componente-language-switcher.html"><span>Selector de idioma</span><code translate="no">sami-language-switcher</code></a></li><li><a class="sami-docs-chip" href="componente-locale-picker.html"><span>Selector de región</span><code translate="no">sami-locale-picker</code></a></li></ul>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-pager.html"><span>Anterior y siguiente</span><code translate="no">sami-pager</code></a></li><li><a class="sami-docs-chip" href="componente-navbar.html"><span>Barra de navegación</span><code translate="no">sami-navbar</code></a></li><li><a class="sami-docs-chip" href="componente-topbar.html"><span>Barra superior</span><code translate="no">sami-topbar</code></a></li><li><a class="sami-docs-chip" href="componente-app-shell.html"><span>Estructura de aplicación</span><code translate="no">sami-app-shell</code></a></li><li><a class="sami-docs-chip" href="componente-scrollspy.html"><span>Índice de la página</span><code translate="no">sami-scrollspy</code></a></li><li><a class="sami-docs-chip" href="componente-menu-item.html"><span>Ítem de menú</span><code translate="no">sami-menu-item</code></a></li><li><a class="sami-docs-chip" href="componente-category-menu.html"><span>Menú de categorías</span><code translate="no">sami-category-menu</code></a></li><li><a class="sami-docs-chip" href="componente-nav-overflow.html"><span>Navegación adaptable</span><code translate="no">sami-nav-overflow</code></a></li><li><a class="sami-docs-chip" href="componente-bottom-nav.html"><span>Navegación inferior</span><code translate="no">sami-bottom-nav</code></a></li><li><a class="sami-docs-chip" href="componente-nav.html"><span>Navegación lateral</span><code translate="no">sami-nav</code></a></li><li><a class="sami-docs-chip" href="componente-stepper.html"><span>Pasos</span><code translate="no">sami-stepper</code></a></li><li><a class="sami-docs-chip" href="componente-tabs.html"><span>Pestañas</span><code translate="no">sami-tabs</code></a></li><li><a class="sami-docs-chip" href="componente-language-switcher.html"><span>Selector de idioma</span><code translate="no">sami-language-switcher</code></a></li><li><a class="sami-docs-chip" href="componente-locale-picker.html"><span>Selector de región</span><code translate="no">sami-locale-picker</code></a></li></ul>
     </section>
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Barra de navegación","href":"componente-navbar.html"}' next='{"title":"Barra superior","href":"componente-topbar.html"}'></sami-pager>
   </article>

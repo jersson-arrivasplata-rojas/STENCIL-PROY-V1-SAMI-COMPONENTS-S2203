@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -178,7 +178,7 @@
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-nav-overflow&gt;</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-nav-overflow&gt;&lt;/sami-nav-overflow&gt;" label="Copiar la etiqueta"></sami-copy-button>
-        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-navegacion.html#sami-gallery-title-navbar" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/nav-overflow/nav-overflow.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/nav-overflow/readme.md" target="_blank" label="Readme"></sami-button></span>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-navegacion.html#sami-gallery-title-x-navo-counts" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/nav-overflow/nav-overflow.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/nav-overflow/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
     </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
@@ -220,22 +220,60 @@
       <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
       <div class="sami-docs-more-grid">
       <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
-        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">variant</code></h4>
-        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-navegacion.html#sami-gallery-title-navbar">Barra de navegación y navegación adaptable</a></p>
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">more-label</code> y <code translate="no">items</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-navegacion.html#sami-gallery-title-x-navo-counts">Pestañas con contadores que no caben</a></p>
         <div class="sami-docs-demo">
-          <sami-nav-overflow id="navo-pill" variant="pill" label="Filtros rápidos" value="todos"></sami-nav-overflow>
+          <sami-nav-overflow label="Bandeja" value="entrada" more-label="Otras" items='[{"id":"entrada","label":"Entrada","icon":"inbox","count":24},{"id":"destacados","label":"Destacados","icon":"star","count":3},{"id":"enviados","label":"Enviados","icon":"send"},{"id":"borradores","label":"Borradores","icon":"file-text","count":2},{"id":"programados","label":"Programados","icon":"clock"},{"id":"archivo","label":"Archivo","icon":"archive"},{"id":"spam","label":"Spam","icon":"shield-alert","count":7,"keep":true}]'></sami-nav-overflow>
         </div>
-        <template class="sami-docs-src" data-js="navo-pill:items">
+        <template class="sami-docs-src">
           <div class="sami-docs-demo">
-            <sami-nav-overflow id="navo-pill" variant="pill" label="Filtros rápidos" value="todos"></sami-nav-overflow>
+            <sami-nav-overflow label="Bandeja" value="entrada" more-label="Otras" items='[{"id":"entrada","label":"Entrada","icon":"inbox","count":24},{"id":"destacados","label":"Destacados","icon":"star","count":3},{"id":"enviados","label":"Enviados","icon":"send"},{"id":"borradores","label":"Borradores","icon":"file-text","count":2},{"id":"programados","label":"Programados","icon":"clock"},{"id":"archivo","label":"Archivo","icon":"archive"},{"id":"spam","label":"Spam","icon":"shield-alert","count":7,"keep":true}]'></sami-nav-overflow>
           </div>
         </template>
         <sami-code-snippet class="sami-gallery-code" collapsible>
           <script type="text/plain" data-language="html">
-            <sami-nav-overflow id="navo-pill" variant="pill" label="Filtros rápidos" value="todos"></sami-nav-overflow>
+            <sami-nav-overflow
+              label="Bandeja"
+              value="entrada"
+              more-label="Otras"
+              items='[
+                {"id":"entrada","label":"Entrada","icon":"inbox","count":24},
+                {"id":"destacados","label":"Destacados","icon":"star","count":3},
+                {"id":"enviados","label":"Enviados","icon":"send"},
+                {"id":"borradores","label":"Borradores","icon":"file-text","count":2},
+                {"id":"programados","label":"Programados","icon":"clock"},
+                {"id":"archivo","label":"Archivo","icon":"archive"},
+                {"id":"spam","label":"Spam","icon":"shield-alert","count":7,"keep":true}
+              ]'
+            ></sami-nav-overflow>
           </script>
-          <script type="text/plain" data-language="js">
-            document.querySelector('#navo-pill').items = [ /* … */ ];
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">variant</code> y <code translate="no">items</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-navegacion.html#sami-gallery-title-x-navo-counts">Pestañas con contadores que no caben</a></p>
+        <div class="sami-docs-demo">
+          <sami-nav-overflow variant="pill" label="Estado del pedido" value="todos" items='[{"id":"todos","label":"Todos","count":128},{"id":"pendientes","label":"Pendientes","count":9},{"id":"enviados","label":"Enviados","count":101},{"id":"devueltos","label":"Devueltos","count":4},{"id":"cancelados","label":"Cancelados","count":14}]'></sami-nav-overflow>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-nav-overflow variant="pill" label="Estado del pedido" value="todos" items='[{"id":"todos","label":"Todos","count":128},{"id":"pendientes","label":"Pendientes","count":9},{"id":"enviados","label":"Enviados","count":101},{"id":"devueltos","label":"Devueltos","count":4},{"id":"cancelados","label":"Cancelados","count":14}]'></sami-nav-overflow>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-nav-overflow
+              variant="pill"
+              label="Estado del pedido"
+              value="todos"
+              items='[
+                {"id":"todos","label":"Todos","count":128},
+                {"id":"pendientes","label":"Pendientes","count":9},
+                {"id":"enviados","label":"Enviados","count":101},
+                {"id":"devueltos","label":"Devueltos","count":4},
+                {"id":"cancelados","label":"Cancelados","count":14}
+              ]'
+            ></sami-nav-overflow>
           </script>
         </sami-code-snippet>
       </section>
@@ -243,7 +281,7 @@
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-navbar"><span>Barra de navegación y navegación adaptable</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-x-navo-counts"><span>Pestañas con contadores que no caben</span></a></li><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-navbar"><span>Barra de navegación y navegación adaptable</span></a></li></ul>
       </div>
       </div>
     </section>
@@ -364,9 +402,9 @@ export interface NavOverflowItem {
       <h3 class="sami-docs-h3">Usa</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-popover.html"><span>Popover</span><code translate="no">sami-popover</code></a></li><li><a class="sami-docs-chip" href="componente-menu-item.html"><span>Ítem de menú</span><code translate="no">sami-menu-item</code></a></li></ul>
       <h3 class="sami-docs-h3">En Navegación</h3>
-      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-pager.html"><span>Anterior y siguiente</span><code translate="no">sami-pager</code></a></li><li><a class="sami-docs-chip" href="componente-navbar.html"><span>Barra de navegación</span><code translate="no">sami-navbar</code></a></li><li><a class="sami-docs-chip" href="componente-app-sidebar.html"><span>Barra lateral de aplicación</span><code translate="no">sami-app-sidebar</code></a></li><li><a class="sami-docs-chip" href="componente-topbar.html"><span>Barra superior</span><code translate="no">sami-topbar</code></a></li><li><a class="sami-docs-chip" href="componente-app-shell.html"><span>Estructura de aplicación</span><code translate="no">sami-app-shell</code></a></li><li><a class="sami-docs-chip" href="componente-scrollspy.html"><span>Índice de la página</span><code translate="no">sami-scrollspy</code></a></li><li><a class="sami-docs-chip" href="componente-menu-item.html"><span>Ítem de menú</span><code translate="no">sami-menu-item</code></a></li><li><a class="sami-docs-chip" href="componente-category-menu.html"><span>Menú de categorías</span><code translate="no">sami-category-menu</code></a></li><li><a class="sami-docs-chip" href="componente-breadcrumbs.html"><span>Migas de pan</span><code translate="no">sami-breadcrumbs</code></a></li><li><a class="sami-docs-chip" href="componente-bottom-nav.html"><span>Navegación inferior</span><code translate="no">sami-bottom-nav</code></a></li><li><a class="sami-docs-chip" href="componente-nav.html"><span>Navegación lateral</span><code translate="no">sami-nav</code></a></li><li><a class="sami-docs-chip" href="componente-stepper.html"><span>Pasos</span><code translate="no">sami-stepper</code></a></li><li><a class="sami-docs-chip" href="componente-tabs.html"><span>Pestañas</span><code translate="no">sami-tabs</code></a></li><li><a class="sami-docs-chip" href="componente-language-switcher.html"><span>Selector de idioma</span><code translate="no">sami-language-switcher</code></a></li><li><a class="sami-docs-chip" href="componente-locale-picker.html"><span>Selector de región</span><code translate="no">sami-locale-picker</code></a></li></ul>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-pager.html"><span>Anterior y siguiente</span><code translate="no">sami-pager</code></a></li><li><a class="sami-docs-chip" href="componente-navbar.html"><span>Barra de navegación</span><code translate="no">sami-navbar</code></a></li><li><a class="sami-docs-chip" href="componente-app-sidebar.html"><span>Barra lateral de aplicación</span><code translate="no">sami-app-sidebar</code></a></li><li><a class="sami-docs-chip" href="componente-topbar.html"><span>Barra superior</span><code translate="no">sami-topbar</code></a></li><li><a class="sami-docs-chip" href="componente-app-shell.html"><span>Estructura de aplicación</span><code translate="no">sami-app-shell</code></a></li><li><a class="sami-docs-chip" href="componente-scrollspy.html"><span>Índice de la página</span><code translate="no">sami-scrollspy</code></a></li><li><a class="sami-docs-chip" href="componente-menu-item.html"><span>Ítem de menú</span><code translate="no">sami-menu-item</code></a></li><li><a class="sami-docs-chip" href="componente-category-menu.html"><span>Menú de categorías</span><code translate="no">sami-category-menu</code></a></li><li><a class="sami-docs-chip" href="componente-bottom-nav.html"><span>Navegación inferior</span><code translate="no">sami-bottom-nav</code></a></li><li><a class="sami-docs-chip" href="componente-nav.html"><span>Navegación lateral</span><code translate="no">sami-nav</code></a></li><li><a class="sami-docs-chip" href="componente-stepper.html"><span>Pasos</span><code translate="no">sami-stepper</code></a></li><li><a class="sami-docs-chip" href="componente-tabs.html"><span>Pestañas</span><code translate="no">sami-tabs</code></a></li><li><a class="sami-docs-chip" href="componente-language-switcher.html"><span>Selector de idioma</span><code translate="no">sami-language-switcher</code></a></li><li><a class="sami-docs-chip" href="componente-locale-picker.html"><span>Selector de región</span><code translate="no">sami-locale-picker</code></a></li></ul>
     </section>
-    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Migas de pan","href":"componente-breadcrumbs.html"}' next='{"title":"Navegación inferior","href":"componente-bottom-nav.html"}'></sami-pager>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Menú de categorías","href":"componente-category-menu.html"}' next='{"title":"Navegación inferior","href":"componente-bottom-nav.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

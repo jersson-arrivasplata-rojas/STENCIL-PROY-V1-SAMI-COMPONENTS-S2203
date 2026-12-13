@@ -138,7 +138,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -154,7 +154,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -170,7 +170,7 @@
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-kanban">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-kanban">Kanban</h3>
           <sami-kanban id="kanban" label="Embudo de ventas" addable></sami-kanban>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-kanban id="kanban" label="Embudo de ventas" addable></sami-kanban>
@@ -199,7 +199,7 @@
       <section class="sami-gallery-card sami-gallery-chat-card" aria-labelledby="sami-gallery-title-chat">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-chat">Chat</h3>
           <sami-chat id="chat" heading="Lucía Ramos" subheading="En línea" status="online" me="Ana Torres" height="300px"></sami-chat>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-chat id="chat" heading="Lucía Ramos" subheading="En línea" status="online" me="Ana Torres" height="300px"></sami-chat>
@@ -218,7 +218,7 @@
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-cmt">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-cmt">Comentarios</h3>
           <sami-comments id="sami-gallery-cmt" heading="Comentarios" count="318"></sami-comments>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-comments id="sami-gallery-cmt" heading="Comentarios" count="318"></sami-comments>
@@ -230,7 +230,7 @@
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-wb">Pizarra</h3>
           <p class="sami-small sami-text-muted sami-mb-3">10 figuras, conectores que siguen a las figuras (rectos, curvos o en ángulo), marcos, notas, imágenes, resaltador y puntero láser; plantillas, guías al mover, agrupar, bloquear y minimapa. Exporta a PNG o SVG (con la pizarra dentro, para volver a abrirla), PDF, HTML, JSON, draw.io o Mermaid, e importa draw.io, Excalidraw y Mermaid. Pulsa <kbd>?</kbd> para ver los atajos.</p>
           <sami-whiteboard id="sami-gallery-wb" height="420px" label="Pizarra de ejemplo"></sami-whiteboard>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">10 figuras, conectores que siguen a las figuras (rectos, curvos o en ángulo), marcos, notas, imágenes, resaltador y puntero láser; plantillas, guías al mover, agrupar, bloquear y minimapa. Exporta a PNG o SVG (con la pizarra dentro, para volver a abrirla), PDF, HTML, JSON, draw.io o Mermaid, e importa draw.io, Excalidraw y Mermaid. Pulsa <kbd>?</kbd> para ver los atajos.</p>
@@ -239,6 +239,122 @@
           </sami-code-snippet>
         </section>
 
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-chat-support">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-chat-support">Chat de soporte que responde</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>samiSend</code> trae lo escrito; con <code>addMessage()</code> pintas la respuesta. Cada mensaje propio lleva <code>status</code> (enviando, enviado, leído).</p>
+        <sami-chat id="sami-gallery-x-chat" heading="Soporte Norte Labs" subheading="Responde en ~2 min" status="online" me="Ana Torres" height="300px" placeholder="Escribe tu consulta…" messages='[{"id":"1","author":"Soporte Norte Labs","text":"¡Hola, Ana! ¿En qué te ayudamos?","time":"10:02"},{"id":"2","author":"Ana Torres","text":"No me llega la factura F001-00004821.","time":"10:03","mine":true,"status":"read"}]'></sami-chat>
+        <template data-snippet-js>
+          const chat = document.querySelector('sami-chat');
+          chat.addEventListener('samiSend', async e => {
+            const respuesta = await enviarAlSoporte(e.detail); // e.detail: el texto escrito
+            chat.addMessage({ id: respuesta.id, author: 'Soporte Norte Labs', text: respuesta.texto, time: '10:05' });
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-chat id="sami-gallery-x-chat" heading="Soporte Norte Labs" subheading="Responde en ~2 min" status="online" me="Ana Torres" height="300px" placeholder="Escribe tu consulta…" messages='[{"id":"1","author":"Soporte Norte Labs","text":"¡Hola, Ana! ¿En qué te ayudamos?","time":"10:02"},{"id":"2","author":"Ana Torres","text":"No me llega la factura F001-00004821.","time":"10:03","mine":true,"status":"read"}]'></sami-chat>
+          </script>
+          <script type="text/plain" data-language="js">
+            const chat = document.querySelector('sami-chat');
+            chat.addEventListener('samiSend', async e => {
+              const respuesta = await enviarAlSoporte(e.detail); // e.detail: el texto escrito
+              chat.addMessage({ id: respuesta.id, author: 'Soporte Norte Labs', text: respuesta.texto, time: '10:05' });
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-cmt-thread">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-cmt-thread">Comentarios con respuestas y fijado</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>pinned</code> fija arriba un comentario y <code>isAuthor</code> marca al autor de la publicación; <code>replies</code> anida respuestas. <code>sort="new"</code> ordena por fecha y <code>max-length</code> limita el texto.</p>
+        <sami-comments id="sami-gallery-x-cmt" heading="Preguntas sobre el curso" sort="new" max-length="280" current-user='{"name":"Ana Torres"}' comments='[{"id":"c1","author":"Norte Academia","date":"2026-12-10T09:00:00","text":"Las grabaciones quedan disponibles 12 meses.","pinned":true,"isAuthor":true,"likes":14},{"id":"c2","author":"Luis Quispe","date":"2026-12-12T18:20:00","text":"¿Se entrega certificado?","likes":3,"replies":[{"id":"c3","author":"Norte Academia","date":"2026-12-12T19:05:00","text":"Sí, al aprobar el examen final.","isAuthor":true}]}]'></sami-comments>
+        <p id="sami-gallery-x-cmt-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          const comentarios = document.querySelector('sami-comments');
+          comentarios.addEventListener('samiComment', e => api.publicar(e.detail.comment, e.detail.parentId));
+          comentarios.addEventListener('samiLike', e => api.meGusta(e.detail.id, e.detail.liked));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-comments id="sami-gallery-x-cmt" heading="Preguntas sobre el curso" sort="new" max-length="280" current-user='{"name":"Ana Torres"}' comments='[{"id":"c1","author":"Norte Academia","date":"2026-12-10T09:00:00","text":"Las grabaciones quedan disponibles 12 meses.","pinned":true,"isAuthor":true,"likes":14},{"id":"c2","author":"Luis Quispe","date":"2026-12-12T18:20:00","text":"¿Se entrega certificado?","likes":3,"replies":[{"id":"c3","author":"Norte Academia","date":"2026-12-12T19:05:00","text":"Sí, al aprobar el examen final.","isAuthor":true}]}]'></sami-comments>
+          </script>
+          <script type="text/plain" data-language="js">
+            const comentarios = document.querySelector('sami-comments');
+            comentarios.addEventListener('samiComment', e => api.publicar(e.detail.comment, e.detail.parentId));
+            comentarios.addEventListener('samiLike', e => api.meGusta(e.detail.id, e.detail.liked));
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-cmt-readonly">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-cmt-readonly">Solo lectura</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>readonly</code> (o sin <code>current-user</code>) muestra la conversación sin poder comentar: para hilos cerrados o visitantes sin cuenta.</p>
+        <sami-comments heading="Reseñas del producto" readonly count="2" comments='[{"id":"r1","author":"María Salas","date":"2026-11-30T12:00:00","text":"Llegó en 24 horas y muy bien empacado.","likes":8},{"id":"r2","author":"Jorge Ruiz","date":"2026-12-02T08:40:00","text":"Buen café, aunque prefiero un tostado más oscuro.","likes":2}]'></sami-comments>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-comments heading="Reseñas del producto" readonly count="2" comments='[{"id":"r1","author":"María Salas","date":"2026-11-30T12:00:00","text":"Llegó en 24 horas y muy bien empacado.","likes":8},{"id":"r2","author":"Jorge Ruiz","date":"2026-12-02T08:40:00","text":"Buen café, aunque prefiero un tostado más oscuro.","likes":2}]'></sami-comments>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-kanban-tasks">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-kanban-tasks">Tablero de tareas con límite por columna</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Sin montos: tareas con <code>priority</code>, <code>due</code>, etiquetas y responsables. <code>limit</code> avisa si una columna tiene demasiadas tarjetas. <code>samiCardMove</code> trae cada movimiento.</p>
+        <sami-kanban id="sami-gallery-x-kanban" label="Sprint 14" columns='[{"id":"todo","title":"Por hacer"},{"id":"doing","title":"En curso","tone":"info","limit":2},{"id":"done","title":"Hecho","tone":"success"}]' cards='[{"id":"k1","column":"todo","title":"Diseñar la pantalla de pago","priority":"high","due":"2026-12-18","tags":[{"label":"Diseño","tone":"accent"}],"assignees":["Ana Torres"]},{"id":"k2","column":"doing","title":"Conectar la pasarela","priority":"medium","tags":["Backend"],"assignees":["Luis Quispe"],"comments":4},{"id":"k3","column":"doing","title":"Pruebas en teléfonos","priority":"low","assignees":["María Salas"]},{"id":"k4","column":"done","title":"Definir el alcance","tags":["Producto"],"assignees":["Ana Torres","Luis Quispe"]}]'></sami-kanban>
+        <p id="sami-gallery-x-kanban-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-kanban').addEventListener('samiCardMove', e => api.moverTarea(e.detail));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-kanban id="sami-gallery-x-kanban" label="Sprint 14" columns='[{"id":"todo","title":"Por hacer"},{"id":"doing","title":"En curso","tone":"info","limit":2},{"id":"done","title":"Hecho","tone":"success"}]' cards='[{"id":"k1","column":"todo","title":"Diseñar la pantalla de pago","priority":"high","due":"2026-12-18","tags":[{"label":"Diseño","tone":"accent"}],"assignees":["Ana Torres"]},{"id":"k2","column":"doing","title":"Conectar la pasarela","priority":"medium","tags":["Backend"],"assignees":["Luis Quispe"],"comments":4},{"id":"k3","column":"doing","title":"Pruebas en teléfonos","priority":"low","assignees":["María Salas"]},{"id":"k4","column":"done","title":"Definir el alcance","tags":["Producto"],"assignees":["Ana Torres","Luis Quispe"]}]'></sami-kanban>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-kanban').addEventListener('samiCardMove', e => api.moverTarea(e.detail));
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-wb-readonly">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-wb-readonly">Pizarra de solo lectura con un diagrama</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>value</code> carga elementos guardados (formas, notas y flechas unidas con <code>start</code>/<code>end</code>) y <code>readonly</code> deja solo mirar, moverse y acercar: para compartir un diagrama sin que lo cambien.</p>
+        <sami-whiteboard height="340px" readonly minimap="false" label="Flujo de compra" value='[{"id": "s", "type": "pill", "x": 20, "y": 60, "w": 130, "h": 56, "stroke": "accent", "fill": "accent-soft", "width": 2, "text": "Carrito", "fontSize": 16}, {"id": "d", "type": "diamond", "x": 220, "y": 40, "w": 150, "h": 96, "stroke": "ink", "fill": "surface", "width": 2, "text": "¿Con cuenta?", "fontSize": 15}, {"id": "p", "type": "rect", "x": 450, "y": 60, "w": 140, "h": 56, "stroke": "ink", "fill": "surface", "width": 2, "text": "Pago", "fontSize": 16}, {"id": "g", "type": "rect", "x": 220, "y": 200, "w": 150, "h": 56, "stroke": "muted", "fill": "muted-soft", "width": 2, "text": "Compra como invitado", "fontSize": 14}, {"id": "n", "type": "note", "x": 450, "y": 180, "w": 150, "h": 100, "stroke": "ink", "fill": "warning-soft", "width": 1, "text": "Probar el pago con QR", "fontSize": 14}, {"id": "a1", "type": "arrow", "x": 150, "y": 88, "w": 70, "h": 0, "stroke": "ink", "fill": "none", "width": 2, "start": "s", "end": "d"}, {"id": "a2", "type": "arrow", "x": 370, "y": 88, "w": 80, "h": 0, "stroke": "ink", "fill": "none", "width": 2, "start": "d", "end": "p", "text": "Sí"}, {"id": "a3", "type": "arrow", "x": 295, "y": 136, "w": 0, "h": 64, "stroke": "ink", "fill": "none", "width": 2, "start": "d", "end": "g", "text": "No"}]'></sami-whiteboard>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-whiteboard height="340px" readonly minimap="false" label="Flujo de compra" value='[{"id": "s", "type": "pill", "x": 20, "y": 60, "w": 130, "h": 56, "stroke": "accent", "fill": "accent-soft", "width": 2, "text": "Carrito", "fontSize": 16}, {"id": "d", "type": "diamond", "x": 220, "y": 40, "w": 150, "h": 96, "stroke": "ink", "fill": "surface", "width": 2, "text": "¿Con cuenta?", "fontSize": 15}, {"id": "p", "type": "rect", "x": 450, "y": 60, "w": 140, "h": 56, "stroke": "ink", "fill": "surface", "width": 2, "text": "Pago", "fontSize": 16}, {"id": "g", "type": "rect", "x": 220, "y": 200, "w": 150, "h": 56, "stroke": "muted", "fill": "muted-soft", "width": 2, "text": "Compra como invitado", "fontSize": 14}, {"id": "n", "type": "note", "x": 450, "y": 180, "w": 150, "h": 100, "stroke": "ink", "fill": "warning-soft", "width": 1, "text": "Probar el pago con QR", "fontSize": 14}, {"id": "a1", "type": "arrow", "x": 150, "y": 88, "w": 70, "h": 0, "stroke": "ink", "fill": "none", "width": 2, "start": "s", "end": "d"}, {"id": "a2", "type": "arrow", "x": 370, "y": 88, "w": 80, "h": 0, "stroke": "ink", "fill": "none", "width": 2, "start": "d", "end": "p", "text": "Sí"}, {"id": "a3", "type": "arrow", "x": 295, "y": 136, "w": 0, "h": 64, "stroke": "ink", "fill": "none", "width": 2, "start": "d", "end": "g", "text": "No"}]'></sami-whiteboard>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-chat-history">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-chat-history">Historial sin redactor</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>composer="false"</code> lo deja solo para leer (conversaciones cerradas, auditoría). <code>avatar</code> pone la foto del contacto y <code>label</code> el nombre accesible del hilo.</p>
+        <sami-chat heading="Pedido 0042 · Norte Café" subheading="Conversación cerrada" avatar="img/sami-mark-192.png" composer="false" label="Historial del pedido 0042" height="240px" me="Ana Torres" messages='[{"id":"1","author":"Norte Café","text":"Tu pedido salió a las 10:40.","time":"10:41"},{"id":"2","author":"Ana Torres","text":"¡Gracias! ¿Llega antes de las 12?","time":"10:42","mine":true,"status":"read"},{"id":"3","author":"Norte Café","text":"Sí, en unos 30 minutos.","time":"10:43"}]'></sami-chat>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-chat heading="Pedido 0042 · Norte Café" subheading="Conversación cerrada" avatar="img/sami-mark-192.png" composer="false" label="Historial del pedido 0042" height="240px" me="Ana Torres" messages='[{"id":"1","author":"Norte Café","text":"Tu pedido salió a las 10:40.","time":"10:41"},{"id":"2","author":"Ana Torres","text":"¡Gracias! ¿Llega antes de las 12?","time":"10:42","mine":true,"status":"read"},{"id":"3","author":"Norte Café","text":"Sí, en unos 30 minutos.","time":"10:43"}]'></sami-chat>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-kanban-add">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-kanban-add">Embudo en dólares con «Añadir tarjeta»</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>addable</code> muestra «Añadir tarjeta» en cada columna (<code>samiAddCard</code> trae la columna); <code>value-format="currency"</code> con <code>currency="USD"</code> suma los montos.</p>
+        <sami-kanban id="sami-gallery-x-kanban2" label="Oportunidades" addable value-format="currency" currency="USD" columns='[{"id":"nuevo","title":"Nuevo"},{"id":"propuesta","title":"Propuesta","tone":"info"},{"id":"ganado","title":"Ganado","tone":"success"}]' cards='[{"id":"o1","column":"nuevo","title":"Norte Viajes","value":4800},{"id":"o2","column":"propuesta","title":"Norte Café","value":12500,"priority":"high"},{"id":"o3","column":"ganado","title":"Norte Metal","value":7300}]'></sami-kanban>
+        <p id="sami-gallery-x-kanban2-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-kanban').addEventListener('samiAddCard', e => nuevaOportunidad(e.detail)); // id de la columna
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-kanban id="sami-gallery-x-kanban2" label="Oportunidades" addable value-format="currency" currency="USD" columns='[{"id":"nuevo","title":"Nuevo"},{"id":"propuesta","title":"Propuesta","tone":"info"},{"id":"ganado","title":"Ganado","tone":"success"}]' cards='[{"id":"o1","column":"nuevo","title":"Norte Viajes","value":4800},{"id":"o2","column":"propuesta","title":"Norte Café","value":12500,"priority":"high"},{"id":"o3","column":"ganado","title":"Norte Metal","value":7300}]'></sami-kanban>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-kanban').addEventListener('samiAddCard', e => nuevaOportunidad(e.detail)); // id de la columna
+          </script>
+        </sami-code-snippet>
+      </section>
         </div>
       </section>
     </div>

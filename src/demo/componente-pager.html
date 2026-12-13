@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -178,7 +178,7 @@
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-pager&gt;</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-pager&gt;&lt;/sami-pager&gt;" label="Copiar la etiqueta"></sami-copy-button>
-        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-navegacion.html#sami-gallery-title-pager" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/pager/pager.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/pager/readme.md" target="_blank" label="Readme"></sami-button></span>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-navegacion.html#sami-gallery-title-x-pager-simple" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/pager/pager.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/pager/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
     </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
@@ -192,35 +192,77 @@
       <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-basic-h">
         <h3 class="sami-gallery-card__title" id="sami-docs-c-basic-h">Básico</h3>
         <div class="sami-docs-demo">
-          <sami-pager label="Lecciones del curso" prev='{"title":"Facturas y boletas","href":"#leccion-3"}' next='{"title":"Notas de crédito","href":"#leccion-5"}' pages-label="Todas las lecciones" pages='[{"label":"Primeros pasos","href":"#leccion-1"},{"label":"Clientes","href":"#leccion-2"},{"label":"Facturas y boletas","href":"#leccion-3"},{"label":"Cobros","href":"#leccion-4","current":true},{"label":"Notas de crédito","href":"#leccion-5"}]'></sami-pager>
+          <sami-pager label="Lecciones" next='{"title":"Lección 2: variables","href":"#leccion-2"}'></sami-pager>
         </div>
         <template class="sami-docs-src">
           <div class="sami-docs-demo">
-            <sami-pager label="Lecciones del curso" prev='{"title":"Facturas y boletas","href":"#leccion-3"}' next='{"title":"Notas de crédito","href":"#leccion-5"}' pages-label="Todas las lecciones" pages='[{"label":"Primeros pasos","href":"#leccion-1"},{"label":"Clientes","href":"#leccion-2"},{"label":"Facturas y boletas","href":"#leccion-3"},{"label":"Cobros","href":"#leccion-4","current":true},{"label":"Notas de crédito","href":"#leccion-5"}]'></sami-pager>
+            <sami-pager label="Lecciones" next='{"title":"Lección 2: variables","href":"#leccion-2"}'></sami-pager>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-pager label="Lecciones" next='{"title":"Lección 2: variables","href":"#leccion-2"}'></sami-pager>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
+      <div class="sami-docs-more-grid">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">prev-label</code>, <code translate="no">next-label</code> y <code translate="no">pages-label</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-navegacion.html#sami-gallery-title-x-pager-labels">Pasos de un proceso con índice</a></p>
+        <div class="sami-docs-demo">
+          <sami-pager label="Pasos de la guía" prev-label="Paso anterior" next-label="Paso siguiente" pages-label="Todos los pasos" prev='{"title":"Crea tu cuenta","href":"#paso-1"}' next='{"title":"Emite tu primera factura","href":"#paso-3"}' pages='[{"label":"Crea tu cuenta","href":"#paso-1"},{"label":"Configura tu empresa","href":"#paso-2","current":true},{"label":"Emite tu primera factura","href":"#paso-3"},{"label":"Cobra en línea","href":"#paso-4"}]'></sami-pager>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-pager label="Pasos de la guía" prev-label="Paso anterior" next-label="Paso siguiente" pages-label="Todos los pasos" prev='{"title":"Crea tu cuenta","href":"#paso-1"}' next='{"title":"Emite tu primera factura","href":"#paso-3"}' pages='[{"label":"Crea tu cuenta","href":"#paso-1"},{"label":"Configura tu empresa","href":"#paso-2","current":true},{"label":"Emite tu primera factura","href":"#paso-3"},{"label":"Cobra en línea","href":"#paso-4"}]'></sami-pager>
           </div>
         </template>
         <sami-code-snippet class="sami-gallery-code" collapsible>
           <script type="text/plain" data-language="html">
             <sami-pager
-              label="Lecciones del curso"
-              prev='{"title":"Facturas y boletas","href":"#leccion-3"}'
-              next='{"title":"Notas de crédito","href":"#leccion-5"}'
-              pages-label="Todas las lecciones"
+              label="Pasos de la guía"
+              prev-label="Paso anterior"
+              next-label="Paso siguiente"
+              pages-label="Todos los pasos"
+              prev='{"title":"Crea tu cuenta","href":"#paso-1"}'
+              next='{"title":"Emite tu primera factura","href":"#paso-3"}'
               pages='[
-                {"label":"Primeros pasos","href":"#leccion-1"},
-                {"label":"Clientes","href":"#leccion-2"},
-                {"label":"Facturas y boletas","href":"#leccion-3"},
-                {"label":"Cobros","href":"#leccion-4","current":true},
-                {"label":"Notas de crédito","href":"#leccion-5"}
+                {"label":"Crea tu cuenta","href":"#paso-1"},
+                {"label":"Configura tu empresa","href":"#paso-2","current":true},
+                {"label":"Emite tu primera factura","href":"#paso-3"},
+                {"label":"Cobra en línea","href":"#paso-4"}
               ]'
             ></sami-pager>
           </script>
         </sami-code-snippet>
       </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">prev</code> y <code translate="no">next</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-navegacion.html#sami-gallery-title-x-pager-simple">Anterior y siguiente, sin índice</a></p>
+        <div class="sami-docs-demo">
+          <sami-pager label="Lecciones" prev='{"title":"Lección 2: variables","href":"#leccion-2"}' next='{"title":"Lección 4: funciones","href":"#leccion-4"}'></sami-pager>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-pager label="Lecciones" prev='{"title":"Lección 2: variables","href":"#leccion-2"}' next='{"title":"Lección 4: funciones","href":"#leccion-4"}'></sami-pager>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-pager
+              label="Lecciones"
+              prev='{"title":"Lección 2: variables","href":"#leccion-2"}'
+              next='{"title":"Lección 4: funciones","href":"#leccion-4"}'
+            ></sami-pager>
+          </script>
+        </sami-code-snippet>
+      </section>
+      </div>
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-pager"><span>Anterior y siguiente</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-x-pager-simple"><span>Anterior y siguiente, sin índice</span></a></li><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-pager"><span>Anterior y siguiente</span></a></li><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-x-pager-labels"><span>Pasos de un proceso con índice</span></a></li></ul>
       </div>
       </div>
     </section>
@@ -232,47 +274,16 @@
 <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
 <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
 
-<sami-pager
-  label="Lecciones del curso"
-  prev='{"title":"Facturas y boletas","href":"#leccion-3"}'
-  next='{"title":"Notas de crédito","href":"#leccion-5"}'
-  pages-label="Todas las lecciones"
-  pages='[
-    {"label":"Primeros pasos","href":"#leccion-1"},
-    {"label":"Clientes","href":"#leccion-2"},
-    {"label":"Facturas y boletas","href":"#leccion-3"},
-    {"label":"Cobros","href":"#leccion-4","current":true},
-    {"label":"Notas de crédito","href":"#leccion-5"}
-  ]'
-></sami-pager>
+<sami-pager label="Lecciones" next='{"title":"Lección 2: variables","href":"#leccion-2"}'></sami-pager>
         </script>
         <script type="text/plain" data-language="js" data-label="JavaScript">
 const el = document.querySelector('sami-pager');
 
 // Listas y objetos: también como propiedad, sin JSON en el HTML
-el.prev = {
-  "title": "Facturas y boletas",
-  "href": "#leccion-3"
-};
 el.next = {
-  "title": "Notas de crédito",
-  "href": "#leccion-5"
+  "title": "Lección 2: variables",
+  "href": "#leccion-2"
 };
-el.pages = [
-  {
-    "label": "Primeros pasos",
-    "href": "#leccion-1"
-  },
-  {
-    "label": "Clientes",
-    "href": "#leccion-2"
-  },
-  {
-    "label": "Facturas y boletas",
-    "href": "#leccion-3"
-  },
-  // …
-];
 
 // Al elegir un enlace. Cancelable: preventDefault() para navegar con tu router.
 el.addEventListener('samiNavigate', event => {
@@ -296,17 +307,8 @@ export function Ejemplo() {
   return (
     <sami-pager
       onsamiNavigate={e => console.log(e.detail)}
-      label="Lecciones del curso"
-      prev='{"title":"Facturas y boletas","href":"#leccion-3"}'
-      next='{"title":"Notas de crédito","href":"#leccion-5"}'
-      pages-label="Todas las lecciones"
-      pages='[
-        {"label":"Primeros pasos","href":"#leccion-1"},
-        {"label":"Clientes","href":"#leccion-2"},
-        {"label":"Facturas y boletas","href":"#leccion-3"},
-        {"label":"Cobros","href":"#leccion-4","current":true},
-        {"label":"Notas de crédito","href":"#leccion-5"}
-      ]'
+      label="Lecciones"
+      next='{"title":"Lección 2: variables","href":"#leccion-2"}'
     />
   );
 }
@@ -316,17 +318,8 @@ export function Ejemplo() {
 <template>
   <sami-pager
     @samiNavigate="onChange"
-    label="Lecciones del curso"
-    prev='{"title":"Facturas y boletas","href":"#leccion-3"}'
-    next='{"title":"Notas de crédito","href":"#leccion-5"}'
-    pages-label="Todas las lecciones"
-    pages='[
-      {"label":"Primeros pasos","href":"#leccion-1"},
-      {"label":"Clientes","href":"#leccion-2"},
-      {"label":"Facturas y boletas","href":"#leccion-3"},
-      {"label":"Cobros","href":"#leccion-4","current":true},
-      {"label":"Notas de crédito","href":"#leccion-5"}
-    ]'
+    label="Lecciones"
+    next='{"title":"Lección 2: variables","href":"#leccion-2"}'
   ></sami-pager>
 </template>
 
@@ -338,17 +331,8 @@ const onChange = event => console.log(event.detail);
 <!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
 <sami-pager
   (samiNavigate)="onChange($event.detail)"
-  label="Lecciones del curso"
-  prev='{"title":"Facturas y boletas","href":"#leccion-3"}'
-  next='{"title":"Notas de crédito","href":"#leccion-5"}'
-  pages-label="Todas las lecciones"
-  pages='[
-    {"label":"Primeros pasos","href":"#leccion-1"},
-    {"label":"Clientes","href":"#leccion-2"},
-    {"label":"Facturas y boletas","href":"#leccion-3"},
-    {"label":"Cobros","href":"#leccion-4","current":true},
-    {"label":"Notas de crédito","href":"#leccion-5"}
-  ]'
+  label="Lecciones"
+  next='{"title":"Lección 2: variables","href":"#leccion-2"}'
 ></sami-pager>
         </script>
       </sami-code-snippet>
@@ -412,12 +396,12 @@ export interface PagerPage {
     <section class="sami-docs-block" aria-labelledby="sami-docs-c-related">
       <h2 id="sami-docs-c-related">Relacionados</h2>
       <h3 class="sami-docs-h3">En Navegación</h3>
-      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-navbar.html"><span>Barra de navegación</span><code translate="no">sami-navbar</code></a></li><li><a class="sami-docs-chip" href="componente-app-sidebar.html"><span>Barra lateral de aplicación</span><code translate="no">sami-app-sidebar</code></a></li><li><a class="sami-docs-chip" href="componente-topbar.html"><span>Barra superior</span><code translate="no">sami-topbar</code></a></li><li><a class="sami-docs-chip" href="componente-app-shell.html"><span>Estructura de aplicación</span><code translate="no">sami-app-shell</code></a></li><li><a class="sami-docs-chip" href="componente-scrollspy.html"><span>Índice de la página</span><code translate="no">sami-scrollspy</code></a></li><li><a class="sami-docs-chip" href="componente-menu-item.html"><span>Ítem de menú</span><code translate="no">sami-menu-item</code></a></li><li><a class="sami-docs-chip" href="componente-category-menu.html"><span>Menú de categorías</span><code translate="no">sami-category-menu</code></a></li><li><a class="sami-docs-chip" href="componente-breadcrumbs.html"><span>Migas de pan</span><code translate="no">sami-breadcrumbs</code></a></li><li><a class="sami-docs-chip" href="componente-nav-overflow.html"><span>Navegación adaptable</span><code translate="no">sami-nav-overflow</code></a></li><li><a class="sami-docs-chip" href="componente-bottom-nav.html"><span>Navegación inferior</span><code translate="no">sami-bottom-nav</code></a></li><li><a class="sami-docs-chip" href="componente-nav.html"><span>Navegación lateral</span><code translate="no">sami-nav</code></a></li><li><a class="sami-docs-chip" href="componente-stepper.html"><span>Pasos</span><code translate="no">sami-stepper</code></a></li><li><a class="sami-docs-chip" href="componente-tabs.html"><span>Pestañas</span><code translate="no">sami-tabs</code></a></li><li><a class="sami-docs-chip" href="componente-language-switcher.html"><span>Selector de idioma</span><code translate="no">sami-language-switcher</code></a></li><li><a class="sami-docs-chip" href="componente-locale-picker.html"><span>Selector de región</span><code translate="no">sami-locale-picker</code></a></li></ul>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-navbar.html"><span>Barra de navegación</span><code translate="no">sami-navbar</code></a></li><li><a class="sami-docs-chip" href="componente-app-sidebar.html"><span>Barra lateral de aplicación</span><code translate="no">sami-app-sidebar</code></a></li><li><a class="sami-docs-chip" href="componente-topbar.html"><span>Barra superior</span><code translate="no">sami-topbar</code></a></li><li><a class="sami-docs-chip" href="componente-app-shell.html"><span>Estructura de aplicación</span><code translate="no">sami-app-shell</code></a></li><li><a class="sami-docs-chip" href="componente-scrollspy.html"><span>Índice de la página</span><code translate="no">sami-scrollspy</code></a></li><li><a class="sami-docs-chip" href="componente-menu-item.html"><span>Ítem de menú</span><code translate="no">sami-menu-item</code></a></li><li><a class="sami-docs-chip" href="componente-category-menu.html"><span>Menú de categorías</span><code translate="no">sami-category-menu</code></a></li><li><a class="sami-docs-chip" href="componente-nav-overflow.html"><span>Navegación adaptable</span><code translate="no">sami-nav-overflow</code></a></li><li><a class="sami-docs-chip" href="componente-bottom-nav.html"><span>Navegación inferior</span><code translate="no">sami-bottom-nav</code></a></li><li><a class="sami-docs-chip" href="componente-nav.html"><span>Navegación lateral</span><code translate="no">sami-nav</code></a></li><li><a class="sami-docs-chip" href="componente-stepper.html"><span>Pasos</span><code translate="no">sami-stepper</code></a></li><li><a class="sami-docs-chip" href="componente-tabs.html"><span>Pestañas</span><code translate="no">sami-tabs</code></a></li><li><a class="sami-docs-chip" href="componente-language-switcher.html"><span>Selector de idioma</span><code translate="no">sami-language-switcher</code></a></li><li><a class="sami-docs-chip" href="componente-locale-picker.html"><span>Selector de región</span><code translate="no">sami-locale-picker</code></a></li></ul>
     </section>
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Reloj mundial","href":"componente-world-clock.html"}' next='{"title":"Barra de navegación","href":"componente-navbar.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

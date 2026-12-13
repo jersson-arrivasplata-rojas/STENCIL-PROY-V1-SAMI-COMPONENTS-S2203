@@ -68,6 +68,19 @@ const GUIDE = [
     ],
   },
   {
+    // Una página propia (components-skills.html): SAMI para agentes de IA
+    section: 'skills',
+    heading: 'SAMI Skills para IA',
+    items: [
+      { label: 'Qué son las SAMI Skills', href: '#sami-docs-skills', icon: 'bot' },
+      { label: 'Para qué te sirven', href: '#sami-docs-skills-why', icon: 'sparkles' },
+      { label: 'Instalar en tu agente', href: '#sami-docs-skills-install', icon: 'download' },
+      { label: 'Cómo usarlas', href: '#sami-docs-skills-use', icon: 'message-square' },
+      { label: 'Qué incluyen', href: '#sami-docs-skills-content', icon: 'folder-open' },
+      { label: 'Mantenerlas al día', href: '#sami-docs-skills-update', icon: 'refresh' },
+    ],
+  },
+  {
     section: 'docs',
     heading: 'Personalizar y extender',
     items: [

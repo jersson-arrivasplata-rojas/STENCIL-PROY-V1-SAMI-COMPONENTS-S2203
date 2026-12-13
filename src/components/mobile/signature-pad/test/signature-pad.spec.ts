@@ -55,4 +55,24 @@ describe('sami-signature-pad', () => {
     expect(svg).toContain('&lt;b>&amp;&quot;x');
     expect(svg).not.toContain('<b>');
   });
+
+  it('con required, checkValidity() falla sin firma y muestra el error (para sami-form)', async () => {
+    const page = await newSpecPage({ components: [SignaturePad], html: `<sami-signature-pad label="Firma" required name="firma"></sami-signature-pad>` });
+    expect(await page.root.checkValidity()).toBe(false);
+    await page.waitForChanges();
+    const err = page.root.querySelector('.sami-field__error');
+    expect(err.textContent).toBe('Firma para continuar.');
+    expect(page.root.querySelector('canvas').getAttribute('aria-describedby')).toBe(err.id);
+    expect(page.root.querySelector('.sami-field--invalid')).not.toBeNull();
+    // Al firmar (proactivo) el error se va
+    (page.root.querySelectorAll('.sami-sign__tools sami-button')[2] as HTMLElement).click();
+    await page.waitForChanges();
+    const input = page.root.querySelector('.sami-sign__typed input') as HTMLInputElement;
+    input.value = 'Ana Díaz';
+    input.dispatchEvent(new Event('input'));
+    await page.waitForChanges();
+    expect(page.root.querySelector('.sami-field__error')).toBeNull();
+    expect(await page.root.checkValidity()).toBe(true);
+    await page.root.resetValidation();
+  });
 });

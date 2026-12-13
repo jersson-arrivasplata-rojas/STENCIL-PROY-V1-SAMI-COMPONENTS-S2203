@@ -138,7 +138,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -154,7 +154,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -173,7 +173,6 @@
             <sami-list-group id="lg-action" mode="action" label="Bandeja" value="l1"></sami-list-group>
             <sami-list-group id="lg-single" mode="single" label="Plan" show-label value="pro"></sami-list-group>
           </div>
-
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-list-group id="lg-action" mode="action" label="Bandeja" value="l1"></sami-list-group>
@@ -192,12 +191,12 @@
               ];
             </script>
           </sami-code-snippet>
+
         </section>
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-tree">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-tree">Árbol</h3>
           <sami-tree id="tree" label="Documentos" variant="files" filterable filter-placeholder="Buscar archivos…" checkable></sami-tree>
-
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-tree id="tree" label="Documentos" variant="files" filterable filter-placeholder="Buscar archivos…" checkable></sami-tree>
@@ -225,6 +224,7 @@
               document.querySelector('#tree').addEventListener('samiSelect', e => console.log(e.detail));
             </script>
           </sami-code-snippet>
+
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-sort">
@@ -233,7 +233,6 @@
             <sami-sortable id="sort-a" group="tareas" label="Pendientes" empty-text="Suelta tareas aquí"></sami-sortable>
             <sami-sortable id="sort-b" group="tareas" label="Hechas" empty-text="Suelta tareas aquí"></sami-sortable>
           </div>
-
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-sortable id="sort-a" group="tareas" label="Pendientes" empty-text="Suelta tareas aquí"></sami-sortable>
@@ -248,6 +247,7 @@
               document.querySelector('#sort-b').items = [{ id: 't4', label: 'Enviar factura F-0193', meta: 'Lun' }];
             </script>
           </sami-code-snippet>
+
         </section>
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-faq">
@@ -263,7 +263,6 @@
               Disponible en el plan Empresa.
             </sami-accordion-item>
           </sami-accordion>
-
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-accordion bordered>
@@ -279,12 +278,12 @@
               </sami-accordion>
             </script>
           </sami-code-snippet>
+
         </section>
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-time">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-time">Línea de actividad</h3>
           <sami-timeline id="timeline"></sami-timeline>
-
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-timeline id="timeline"></sami-timeline>
@@ -298,12 +297,12 @@
               ];
             </script>
           </sami-code-snippet>
+
         </section>
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-curr">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-curr">Temario</h3>
           <sami-curriculum id="sami-gallery-curr" heading="Contenido del curso" current="l3" show-summary></sami-curriculum>
-
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-curriculum id="sami-gallery-curr" heading="Contenido del curso" current="l3" show-summary></sami-curriculum>
@@ -323,12 +322,12 @@
               ];
             </script>
           </sami-code-snippet>
+
         </section>
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-itin">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-itin">Itinerario</h3>
           <sami-itinerary id="sami-gallery-itin" heading="Mi itinerario" dates="14 – 16 ene 2027"></sami-itinerary>
-
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-itinerary id="sami-gallery-itin" heading="Mi itinerario" dates="14 – 16 ene 2027"></sami-itinerary>
@@ -341,12 +340,12 @@
               ];
             </script>
           </sami-code-snippet>
+
         </section>
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-amen">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-amen">Lista de servicios</h3>
           <sami-amenities id="sami-gallery-amen" limit="6"></sami-amenities>
-
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-amenities id="sami-gallery-amen" limit="6"></sami-amenities>
@@ -359,8 +358,137 @@
               ];
             </script>
           </sami-code-snippet>
+
         </section>
 
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-amen-groups">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-amen-groups">Servicios agrupados y no incluidos</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>available: false</code> los tacha (lo que no incluye) y <code>group</code> los ordena por secciones en «Mostrar todos». <code>limit</code> decide cuántos se ven antes; <code>columns="2"</code> para tarjetas estrechas.</p>
+        <sami-amenities heading="Qué incluye la habitación" columns="2" limit="4" items='[{"label":"Wifi rápido","icon":"wifi","group":"Básicos"},{"label":"Agua caliente","icon":"bath","group":"Básicos"},{"label":"Calefacción","icon":"flame","group":"Básicos","description":"Eléctrica, en el dormitorio"},{"label":"Desayuno","icon":"coffee","group":"Servicios","description":"De 7:00 a 10:00"},{"label":"Traslado al aeropuerto","icon":"car","group":"Servicios","available":false},{"label":"Lavandería","icon":"washing-machine","group":"Servicios","available":false}]'></sami-amenities>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-amenities heading="Qué incluye la habitación" columns="2" limit="4" items='[{"label":"Wifi rápido","icon":"wifi","group":"Básicos"},{"label":"Agua caliente","icon":"bath","group":"Básicos"},{"label":"Calefacción","icon":"flame","group":"Básicos","description":"Eléctrica, en el dormitorio"},{"label":"Desayuno","icon":"coffee","group":"Servicios","description":"De 7:00 a 10:00"},{"label":"Traslado al aeropuerto","icon":"car","group":"Servicios","available":false},{"label":"Lavandería","icon":"washing-machine","group":"Servicios","available":false}]'></sami-amenities>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-amen-plan">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-amen-plan">Lo que incluye un plan</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">También sirve fuera del turismo: aquí, lo que incluye un plan de software. <code>limit</code> muestra los primeros y deja «Ver todo» para el resto.</p>
+        <sami-amenities heading="Plan Empresa" columns="1" limit="4" items='[{"label":"Usuarios ilimitados","icon":"users"},{"label":"Inicio de sesión único","icon":"key"},{"label":"Informes programados","icon":"calendar"},{"label":"API y webhooks","icon":"code"},{"label":"Soporte prioritario 24/7","icon":"headphones"},{"label":"Copia de seguridad diaria","icon":"database"}]'></sami-amenities>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-amenities heading="Plan Empresa" columns="1" limit="4" items='[{"label":"Usuarios ilimitados","icon":"users"},{"label":"Inicio de sesión único","icon":"key"},{"label":"Informes programados","icon":"calendar"},{"label":"API y webhooks","icon":"code"},{"label":"Soporte prioritario 24/7","icon":"headphones"},{"label":"Copia de seguridad diaria","icon":"database"}]'></sami-amenities>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-curr-locked">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-curr-locked">Temario con clases bloqueadas y de muestra</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Cada clase tiene <code>type</code> (video, lectura, examen…), <code>duration</code> y <code>status</code>: <code>locked</code> avisa con <code>samiLocked</code> y <code>preview</code> marca las gratuitas. <code>expanded</code> abre todos los módulos.</p>
+        <sami-curriculum id="sami-gallery-x-curr" heading="Hojas de cálculo para finanzas" expanded modules='[{"id":"m1","title":"Fundamentos","lessons":[{"id":"a1","title":"Bienvenida","type":"video","duration":"3 min","status":"done","preview":true},{"id":"a2","title":"Fórmulas esenciales","type":"reading","duration":"12 min","status":"current"}]},{"id":"m2","title":"Análisis","description":"Disponible al terminar el módulo 1","lessons":[{"id":"b1","title":"Tablas dinámicas","type":"video","duration":"18 min","status":"locked"},{"id":"b2","title":"Examen del módulo","type":"quiz","duration":"10 preguntas","status":"locked"}]}]'></sami-curriculum>
+        <p id="sami-gallery-x-curr-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          const temario = document.querySelector('sami-curriculum');
+          temario.addEventListener('samiSelect', e => abrirClase(e.detail.lesson.id));
+          temario.addEventListener('samiLocked', e => mostrarPlanes()); // clase bloqueada
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-curriculum id="sami-gallery-x-curr" heading="Hojas de cálculo para finanzas" expanded modules='[{"id":"m1","title":"Fundamentos","lessons":[{"id":"a1","title":"Bienvenida","type":"video","duration":"3 min","status":"done","preview":true},{"id":"a2","title":"Fórmulas esenciales","type":"reading","duration":"12 min","status":"current"}]},{"id":"m2","title":"Análisis","description":"Disponible al terminar el módulo 1","lessons":[{"id":"b1","title":"Tablas dinámicas","type":"video","duration":"18 min","status":"locked"},{"id":"b2","title":"Examen del módulo","type":"quiz","duration":"10 preguntas","status":"locked"}]}]'></sami-curriculum>
+          </script>
+          <script type="text/plain" data-language="js">
+            const temario = document.querySelector('sami-curriculum');
+            temario.addEventListener('samiSelect', e => abrirClase(e.detail.lesson.id));
+            temario.addEventListener('samiLocked', e => mostrarPlanes()); // clase bloqueada
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-acc-multiple">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-acc-multiple">Varios abiertos a la vez</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Por defecto, abrir uno cierra los demás; <code>multiple</code> deja abrir varios y <code>toggle-all</code> añade «Abrir todo / Cerrar todo».</p>
+        <sami-accordion multiple toggle-all>
+          <sami-accordion-item heading="Envíos" icon="truck" open>Lima: 24 a 48 horas. Resto del país: 3 a 5 días hábiles.</sami-accordion-item>
+          <sami-accordion-item heading="Cambios y devoluciones" icon="refresh">Tienes 30 días para devolver un producto sin usar.</sami-accordion-item>
+          <sami-accordion-item heading="Medios de pago" icon="credit-card">Tarjeta, transferencia o pago en efectivo en agentes.</sami-accordion-item>
+        </sami-accordion>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-accordion multiple toggle-all>
+              <sami-accordion-item heading="Envíos" icon="truck" open>Lima: 24 a 48 horas. Resto del país: 3 a 5 días hábiles.</sami-accordion-item>
+              <sami-accordion-item heading="Cambios y devoluciones" icon="refresh">Tienes 30 días para devolver un producto sin usar.</sami-accordion-item>
+              <sami-accordion-item heading="Medios de pago" icon="credit-card">Tarjeta, transferencia o pago en efectivo en agentes.</sami-accordion-item>
+            </sami-accordion>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-acc-api">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-acc-api">Abrir y cerrar desde fuera</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>expandAll()</code> y <code>collapseAll()</code> en el acordeón; <code>toggle()</code> en cada elemento. <code>level</code> ajusta el nivel del título y <code>samiToggle</code> avisa de cada cambio.</p>
+        <div class="sami-gallery-row sami-mb-3">
+          <sami-button id="sami-gallery-x-acc-open" size="sm" icon="chevron-down" label="Abrir todo"></sami-button>
+          <sami-button id="sami-gallery-x-acc-close" size="sm" variant="ghost" icon="chevron-up" label="Cerrar todo"></sami-button>
+        </div>
+        <sami-accordion id="sami-gallery-x-acc" multiple bordered>
+          <sami-accordion-item level="4" heading="Datos de la empresa" description="RUC, razón social y dirección">Norte Labs S.A.C. · RUC 20999000123 · Lima.</sami-accordion-item>
+          <sami-accordion-item level="4" heading="Facturación" description="Serie, moneda e impuestos">Serie F001 · Soles · IGV 18 %.</sami-accordion-item>
+        </sami-accordion>
+        <p id="sami-gallery-x-acc-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          const acordeon = document.querySelector('sami-accordion');
+          await acordeon.expandAll();
+          await acordeon.collapseAll();
+          document.querySelector('sami-accordion-item').toggle();
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-acc-open" size="sm" icon="chevron-down" label="Abrir todo"></sami-button>
+            <sami-button id="sami-gallery-x-acc-close" size="sm" variant="ghost" icon="chevron-up" label="Cerrar todo"></sami-button>
+            <sami-accordion id="sami-gallery-x-acc" multiple bordered>
+              <sami-accordion-item level="4" heading="Datos de la empresa" description="RUC, razón social y dirección">Norte Labs S.A.C. · RUC 20999000123 · Lima.</sami-accordion-item>
+              <sami-accordion-item level="4" heading="Facturación" description="Serie, moneda e impuestos">Serie F001 · Soles · IGV 18 %.</sami-accordion-item>
+            </sami-accordion>
+          </script>
+          <script type="text/plain" data-language="js">
+            const acordeon = document.querySelector('sami-accordion');
+            await acordeon.expandAll();
+            await acordeon.collapseAll();
+            document.querySelector('sami-accordion-item').toggle();
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-sort-handle">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-sort-handle">Ordenar prioridades</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Una sola lista para reordenar (con el ratón, el dedo o las flechas del teclado). Cada elemento con <code>icon</code>, <code>description</code> y <code>meta</code>; <code>samiChange</code> trae el orden nuevo.</p>
+        <sami-sortable id="sami-gallery-x-sort" label="Prioridades del trimestre" items='[{"id":"t1","label":"Lanzar la app móvil","description":"Equipo de producto","icon":"smartphone","meta":"Q1"},{"id":"t2","label":"Bajar el tiempo de respuesta","description":"Soporte","icon":"clock","meta":"Q1"},{"id":"t3","label":"Abrir la tienda en Arequipa","description":"Operaciones","icon":"map-pin","meta":"Q2"},{"id":"t4","label":"Facturación en dólares","description":"Finanzas","icon":"coins","meta":"Q2"}]'></sami-sortable>
+        <p id="sami-gallery-x-sort-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-sortable').addEventListener('samiChange', e => guardarOrden(e.detail));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-sortable id="sami-gallery-x-sort" label="Prioridades del trimestre" items='[{"id":"t1","label":"Lanzar la app móvil","description":"Equipo de producto","icon":"smartphone","meta":"Q1"},{"id":"t2","label":"Bajar el tiempo de respuesta","description":"Soporte","icon":"clock","meta":"Q1"},{"id":"t3","label":"Abrir la tienda en Arequipa","description":"Operaciones","icon":"map-pin","meta":"Q2"},{"id":"t4","label":"Facturación en dólares","description":"Finanzas","icon":"coins","meta":"Q2"}]'></sami-sortable>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-sortable').addEventListener('samiChange', e => guardarOrden(e.detail));
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-curr-compact">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-curr-compact">Temario compacto en la clase actual</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>show-summary="false"</code> quita totales y progreso (para una barra lateral) y <code>current</code> marca la clase que se está viendo por su id.</p>
+        <sami-curriculum show-summary="false" current="b1" modules='[{"id":"m1","title":"Fundamentos","lessons":[{"id":"a1","title":"Bienvenida","type":"video","duration":"3 min","status":"done"},{"id":"a2","title":"Fórmulas esenciales","type":"reading","duration":"12 min","status":"done"}]},{"id":"m2","title":"Análisis","lessons":[{"id":"b1","title":"Tablas dinámicas","type":"video","duration":"18 min"},{"id":"b2","title":"Proyecto final","type":"project","duration":"1 h"}]}]'></sami-curriculum>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-curriculum show-summary="false" current="b1" modules='[{"id":"m1","title":"Fundamentos","lessons":[{"id":"a1","title":"Bienvenida","type":"video","duration":"3 min","status":"done"},{"id":"a2","title":"Fórmulas esenciales","type":"reading","duration":"12 min","status":"done"}]},{"id":"m2","title":"Análisis","lessons":[{"id":"b1","title":"Tablas dinámicas","type":"video","duration":"18 min"},{"id":"b2","title":"Proyecto final","type":"project","duration":"1 h"}]}]'></sami-curriculum>
+          </script>
+        </sami-code-snippet>
+      </section>
         </div>
       </section>
     </div>

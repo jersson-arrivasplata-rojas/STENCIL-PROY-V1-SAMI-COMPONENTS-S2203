@@ -1,0 +1,14 @@
+.contenido { padding: 15px; background: #ffffff; }
+.titulo { font-size: 27px; color: #0652dd; }
+.tarjeta { border-radius: 7px; box-shadow: 0 3px 9px rgba(0, 0, 0, 0.3); background: #fff; }
+.boton {
+  background: #0652dd;
+  color: white;
+  padding: 9px 14px;
+  border: none;
+  outline: none;
+  transition: all 0.4s ease-in;
+  z-index: 9999;
+}
+.boton:hover { background: #2b6cff; }
+.premium { background: #c0262d; color: #fff; }

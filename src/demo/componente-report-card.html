@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -178,7 +178,7 @@
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-report-card&gt;</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-report-card&gt;&lt;/sami-report-card&gt;" label="Copiar la etiqueta"></sami-copy-button>
-        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-tarjetas.html#sami-gallery-title-rcard" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/report-card/report-card.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/report-card/readme.md" target="_blank" label="Readme"></sami-button></span>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-tarjetas.html#sami-gallery-title-x-rcard-list" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/report-card/report-card.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/report-card/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
     </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
@@ -191,6 +191,107 @@
       <div class="sami-docs-examples">
       <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-basic-h">
         <h3 class="sami-gallery-card__title" id="sami-docs-c-basic-h">Básico</h3>
+        <div class="sami-docs-demo">
+          <sami-report-card loading heading="Tiempo de respuesta"></sami-report-card>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-report-card loading heading="Tiempo de respuesta"></sami-report-card>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-report-card loading heading="Tiempo de respuesta"></sami-report-card>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-v-change-tone-h">
+        <h3 class="sami-gallery-card__title" id="sami-docs-c-v-change-tone-h">Tono del cambio</h3>
+        <div class="sami-docs-vars">
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-report-card loading heading="Tiempo de respuesta" change-tone="danger"></sami-report-card>
+            </div>
+            <figcaption><code translate="no">change-tone="danger"</code></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-report-card loading heading="Tiempo de respuesta" change-tone="neutral"></sami-report-card>
+            </div>
+            <figcaption><code translate="no">change-tone="neutral"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-report-card loading heading="Tiempo de respuesta" change-tone="success"></sami-report-card>
+            </div>
+            <figcaption><code translate="no">change-tone="success"</code></figcaption>
+          </figure>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-vars">
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-report-card loading heading="Tiempo de respuesta" change-tone="danger"></sami-report-card>
+              </div>
+              <figcaption><code translate="no">change-tone="danger"</code></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-report-card loading heading="Tiempo de respuesta" change-tone="neutral"></sami-report-card>
+              </div>
+              <figcaption><code translate="no">change-tone="neutral"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-report-card loading heading="Tiempo de respuesta" change-tone="success"></sami-report-card>
+              </div>
+              <figcaption><code translate="no">change-tone="success"</code></figcaption>
+            </figure>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-report-card loading heading="Tiempo de respuesta" change-tone="danger"></sami-report-card>
+            <sami-report-card loading heading="Tiempo de respuesta" change-tone="neutral"></sami-report-card>
+            <sami-report-card loading heading="Tiempo de respuesta" change-tone="success"></sami-report-card>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
+      <div class="sami-docs-more-grid">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">view</code>, <code translate="no">starred</code> y <code translate="no">chart-type</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-tarjetas.html#sami-gallery-title-x-rcard-list">Informes en lista</a></p>
+        <div class="sami-docs-demo">
+          <sami-report-card view="list" starred heading="Cobranza por cliente" description="Pagadas, pendientes y vencidas" value="S/ 128 400" chart-type="bar" stacked meta="Actualizado hoy" data='{"labels":["Oct","Nov","Dic"],"series":[{"name":"Pagadas","values":[82,91,88]},{"name":"Pendientes","values":[12,8,9]},{"name":"Vencidas","values":[6,1,3]}]}'></sami-report-card>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-report-card view="list" starred heading="Cobranza por cliente" description="Pagadas, pendientes y vencidas" value="S/ 128 400" chart-type="bar" stacked meta="Actualizado hoy" data='{"labels":["Oct","Nov","Dic"],"series":[{"name":"Pagadas","values":[82,91,88]},{"name":"Pendientes","values":[12,8,9]},{"name":"Vencidas","values":[6,1,3]}]}'></sami-report-card>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-report-card
+              view="list"
+              starred
+              heading="Cobranza por cliente"
+              description="Pagadas, pendientes y vencidas"
+              value="S/ 128 400"
+              chart-type="bar"
+              stacked
+              meta="Actualizado hoy"
+              data='{
+                "labels": ["Oct","Nov","Dic"],
+                "series": [{"name":"Pagadas","values":[82,91,88]},{"name":"Pendientes","values":[12,8,9]},{"name":"Vencidas","values":[6,1,3]}]
+              }'
+            ></sami-report-card>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">report-id</code>, <code translate="no">change</code> y <code translate="no">change-tone</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-tarjetas.html#sami-gallery-title-rcard">Tarjeta de informe</a></p>
         <div class="sami-docs-demo">
           <sami-report-card id="sami-gallery-rcard" report-id="ventas-mes" heading="Ventas del mes" description="Ingresos por semana, todas las sedes" value="S/ 84 200" change="+12,4 %" change-tone="success" meta="Actualizado hace 2 h" schedule="Lunes 8:00" chart-type="area" data='{"labels":["S1","S2","S3","S4"],"series":[{"name":"Ventas","values":[18200,20500,21900,23600]}]}'></sami-report-card>
         </div>
@@ -223,10 +324,11 @@
           </script>
         </sami-code-snippet>
       </section>
+      </div>
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-tarjetas.html#sami-gallery-title-rcard"><span>Tarjeta de informe</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-tarjetas.html#sami-gallery-title-x-rcard-list"><span>Informes en lista</span></a></li><li><a class="sami-docs-chip" href="components-tarjetas.html#sami-gallery-title-x-rcard-state"><span>Cargando y con caída</span></a></li><li><a class="sami-docs-chip" href="components-tarjetas.html#sami-gallery-title-rcard"><span>Tarjeta de informe</span></a></li></ul>
       </div>
       </div>
     </section>
@@ -238,45 +340,10 @@
 <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
 <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
 
-<sami-report-card
-  report-id="ventas-mes"
-  heading="Ventas del mes"
-  description="Ingresos por semana, todas las sedes"
-  value="S/ 84 200"
-  change="+12,4 %"
-  change-tone="success"
-  meta="Actualizado hace 2 h"
-  schedule="Lunes 8:00"
-  chart-type="area"
-  data='{
-    "labels": ["S1","S2","S3","S4"],
-    "series": [{"name":"Ventas","values":[18200,20500,21900,23600]}]
-  }'
-></sami-report-card>
+<sami-report-card loading heading="Tiempo de respuesta"></sami-report-card>
         </script>
         <script type="text/plain" data-language="js" data-label="JavaScript">
 const el = document.querySelector('sami-report-card');
-
-// Listas y objetos: también como propiedad, sin JSON en el HTML
-el.data = {
-  "labels": [
-    "S1",
-    "S2",
-    "S3",
-    "S4"
-  ],
-  "series": [
-    {
-      "name": "Ventas",
-      "values": [
-        18200,
-        20500,
-        21900,
-        23600
-      ]
-    }
-  ]
-};
 
 // Acción elegida en la tarjeta o en su menú.
 el.addEventListener('samiAction', event => {
@@ -300,19 +367,8 @@ export function Ejemplo() {
   return (
     <sami-report-card
       onsamiAction={e => console.log(e.detail)}
-      report-id="ventas-mes"
-      heading="Ventas del mes"
-      description="Ingresos por semana, todas las sedes"
-      value="S/ 84 200"
-      change="+12,4 %"
-      change-tone="success"
-      meta="Actualizado hace 2 h"
-      schedule="Lunes 8:00"
-      chart-type="area"
-      data='{
-        "labels": ["S1","S2","S3","S4"],
-        "series": [{"name":"Ventas","values":[18200,20500,21900,23600]}]
-      }'
+      loading
+      heading="Tiempo de respuesta"
     />
   );
 }
@@ -322,19 +378,8 @@ export function Ejemplo() {
 <template>
   <sami-report-card
     @samiAction="onChange"
-    report-id="ventas-mes"
-    heading="Ventas del mes"
-    description="Ingresos por semana, todas las sedes"
-    value="S/ 84 200"
-    change="+12,4 %"
-    change-tone="success"
-    meta="Actualizado hace 2 h"
-    schedule="Lunes 8:00"
-    chart-type="area"
-    data='{
-      "labels": ["S1","S2","S3","S4"],
-      "series": [{"name":"Ventas","values":[18200,20500,21900,23600]}]
-    }'
+    loading
+    heading="Tiempo de respuesta"
   ></sami-report-card>
 </template>
 
@@ -346,19 +391,8 @@ const onChange = event => console.log(event.detail);
 <!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
 <sami-report-card
   (samiAction)="onChange($event.detail)"
-  report-id="ventas-mes"
-  heading="Ventas del mes"
-  description="Ingresos por semana, todas las sedes"
-  value="S/ 84 200"
-  change="+12,4 %"
-  change-tone="success"
-  meta="Actualizado hace 2 h"
-  schedule="Lunes 8:00"
-  chart-type="area"
-  data='{
-    "labels": ["S1","S2","S3","S4"],
-    "series": [{"name":"Ventas","values":[18200,20500,21900,23600]}]
-  }'
+  loading
+  heading="Tiempo de respuesta"
 ></sami-report-card>
         </script>
       </sami-code-snippet>
@@ -446,7 +480,7 @@ export type ReportAction = 'open' | 'star' | 'edit' | 'duplicate' | 'schedule' |
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Tarjeta de evento","href":"componente-event-card.html"}' next='{"title":"Tarjeta de pago","href":"componente-payment-card.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-v-change-tone","label":"Tono del cambio","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

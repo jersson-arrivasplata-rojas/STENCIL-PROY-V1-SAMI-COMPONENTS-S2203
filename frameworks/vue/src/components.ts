@@ -2261,6 +2261,8 @@ export const SamiSignaturePad = /*@__PURE__*/ defineContainer<JSX.SamiSignatureP
   'penWidth',
   'name',
   'required',
+  'requiredMessage',
+  'validation',
   'disabled',
   'hint',
   'samiChange'

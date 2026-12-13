@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -210,10 +210,62 @@
           </script>
         </sami-code-snippet>
       </section>
+      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
+      <div class="sami-docs-more-grid">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">base-price</code>, <code translate="no">show-notes</code> y <code translate="no">show-submit</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-comercio.html#sami-gallery-title-x-popts-combo">Combo con cantidades por opción</a></p>
+        <div class="sami-docs-demo">
+          <sami-product-options base-price="36" currency="PEN" show-notes="false" show-submit="false" groups='[{"id":"flavors","label":"Elige 6 empanadas","type":"quantity","min":6,"max":6,"options":[{"id":"beef","label":"Carne"},{"id":"chicken","label":"Pollo"},{"id":"cheese","label":"Queso"},{"id":"veg","label":"Verduras"}]}]' value='{"flavors":{"beef":3,"chicken":3}}'></sami-product-options>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-product-options base-price="36" currency="PEN" show-notes="false" show-submit="false" groups='[{"id":"flavors","label":"Elige 6 empanadas","type":"quantity","min":6,"max":6,"options":[{"id":"beef","label":"Carne"},{"id":"chicken","label":"Pollo"},{"id":"cheese","label":"Queso"},{"id":"veg","label":"Verduras"}]}]' value='{"flavors":{"beef":3,"chicken":3}}'></sami-product-options>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-product-options
+              base-price="36"
+              currency="PEN"
+              show-notes="false"
+              show-submit="false"
+              groups='[{"id":"flavors","label":"Elige 6 empanadas","type":"quantity","min":6,"max":6,"options":[{"id":"beef","label":"Carne"},{"id":"chicken","label":"Pollo"},{"id":"cheese","label":"Queso"},{"id":"veg","label":"Verduras"}]}]'
+              value='{"flavors":{"beef":3,"chicken":3}}'
+            ></sami-product-options>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">base-price</code>, <code translate="no">submit-label</code> y <code translate="no">groups</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-comercio.html#sami-gallery-title-x-popts-pizza">Elegir tamaño y extras</a></p>
+        <div class="sami-docs-demo">
+          <sami-product-options base-price="32" currency="PEN" submit-label="Agregar {n} · {total}" groups='[{"id":"size","label":"Tamaño","type":"single","min":1,"options":[{"id":"m","label":"Mediana"},{"id":"l","label":"Familiar","price":12},{"id":"xl","label":"Extra grande","price":20}]},{"id":"extras","label":"Extras","description":"Hasta 3","type":"multi","max":3,"options":[{"id":"cheese","label":"Doble queso","price":5},{"id":"olives","label":"Aceitunas","price":3},{"id":"pepper","label":"Pimiento","price":3},{"id":"bacon","label":"Tocino","price":6,"disabled":true,"description":"Agotado"}]}]'></sami-product-options>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-product-options base-price="32" currency="PEN" submit-label="Agregar {n} · {total}" groups='[{"id":"size","label":"Tamaño","type":"single","min":1,"options":[{"id":"m","label":"Mediana"},{"id":"l","label":"Familiar","price":12},{"id":"xl","label":"Extra grande","price":20}]},{"id":"extras","label":"Extras","description":"Hasta 3","type":"multi","max":3,"options":[{"id":"cheese","label":"Doble queso","price":5},{"id":"olives","label":"Aceitunas","price":3},{"id":"pepper","label":"Pimiento","price":3},{"id":"bacon","label":"Tocino","price":6,"disabled":true,"description":"Agotado"}]}]'></sami-product-options>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-product-options
+              base-price="32"
+              currency="PEN"
+              submit-label="Agregar {n} · {total}"
+              groups='[
+                {"id":"size","label":"Tamaño","type":"single","min":1,"options":[{"id":"m","label":"Mediana"},{"id":"l","label":"Familiar","price":12},{"id":"xl","label":"Extra grande","price":20}]},
+                {"id":"extras","label":"Extras","description":"Hasta 3","type":"multi","max":3,"options":[{"id":"cheese","label":"Doble queso","price":5},{"id":"olives","label":"Aceitunas","price":3},{"id":"pepper","label":"Pimiento","price":3},{"id":"bacon","label":"Tocino","price":6,"disabled":true,"description":"Agotado"}]}
+              ]'
+            ></sami-product-options>
+          </script>
+        </sami-code-snippet>
+      </section>
+      </div>
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-comercio.html#sami-gallery-title-popt"><span>Opciones de producto</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-comercio.html#sami-gallery-title-popt"><span>Opciones de producto</span></a></li><li><a class="sami-docs-chip" href="components-comercio.html#sami-gallery-title-x-popts-pizza"><span>Elegir tamaño y extras</span></a></li><li><a class="sami-docs-chip" href="components-comercio.html#sami-gallery-title-x-popts-combo"><span>Combo con cantidades por opción</span></a></li></ul>
       </div>
       </div>
     </section>
@@ -415,7 +467,7 @@ export interface ProductOptionsDetail {
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Desglose de precio","href":"componente-price-breakdown.html"}' next='{"title":"Planes y precios","href":"componente-pricing.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

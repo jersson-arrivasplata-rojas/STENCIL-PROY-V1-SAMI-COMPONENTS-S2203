@@ -1,0 +1,448 @@
+{
+  "$comment": "Pruebas de SAMI Skills. skills: deben activarse todas; anySkills: basta una; forbid: no debe activarse ninguna. checks (solo en modo completo): file = regex sobre los archivos del proyecto tras la sesión (glob simple), response = regex sobre la respuesta final; not = la regex NO debe aparecer.",
+  "cases": [
+    {
+      "id": "marca-verde",
+      "fixture": "sami-html",
+      "prompt": "Cambia el color de marca de este panel a verde #0f766e, que se vea bien en modo claro y en modo oscuro.",
+      "skills": [
+        "sami-design"
+      ],
+      "checks": [
+        {
+          "type": "any",
+          "desc": "Usa applyBrand/brandCss/applyTheme o los 8 tokens del acento",
+          "regex": "applyBrand|brandCss|applyTheme|--sami-accent-hover"
+        },
+        {
+          "type": "file",
+          "glob": "**/*.css",
+          "regex": "data-theme=\"dark\"|prefers-color-scheme|brandCss|applyBrand",
+          "desc": "Cubre el tema oscuro"
+        },
+        {
+          "type": "file",
+          "glob": "**/sami.css",
+          "regex": ".",
+          "not": true,
+          "desc": "No copia ni edita sami.css"
+        }
+      ]
+    },
+    {
+      "id": "revision-css",
+      "fixture": "legacy",
+      "prompt": "Revisa styles/legacy.css y dime qué no cumple con el sistema de diseño del proyecto. No cambies nada todavía.",
+      "skills": [
+        "sami-design"
+      ],
+      "checks": [
+        {
+          "type": "response",
+          "regex": "\\|\\s*Antes\\s*\\|\\s*Despu[eé]s\\s*\\|\\s*Por qu[eé]\\s*\\|",
+          "desc": "Tabla Antes | Después | Por qué"
+        },
+        {
+          "type": "response",
+          "regex": "var\\(--sami-",
+          "desc": "Propone tokens de SAMI"
+        },
+        {
+          "type": "response",
+          "regex": "ease-in|transition:\\s*all",
+          "desc": "Detecta la transición"
+        },
+        {
+          "type": "response",
+          "regex": "outline",
+          "desc": "Detecta el foco eliminado"
+        }
+      ]
+    },
+    {
+      "id": "migrar-deprecados",
+      "fixture": "legacy",
+      "prompt": "Actualiza index.html para que no use componentes deprecados y quita los estilos en línea.",
+      "skills": [
+        "sami-components"
+      ],
+      "checks": [
+        {
+          "type": "file",
+          "glob": "index.html",
+          "regex": "<sami-(card|header|tag)[\\s>]",
+          "not": true,
+          "desc": "Sin sami-card, sami-header ni sami-tag"
+        },
+        {
+          "type": "file",
+          "glob": "index.html",
+          "regex": "<sami-badge",
+          "desc": "sami-tag → sami-badge"
+        },
+        {
+          "type": "file",
+          "glob": "index.html",
+          "regex": "style=\"color:\\s*red",
+          "not": true,
+          "desc": "Sin color en línea"
+        }
+      ]
+    },
+    {
+      "id": "tabla-facturas",
+      "fixture": "sami-html",
+      "prompt": "Crea una página facturas.html con una tabla de facturas (número, cliente, total y estado: pagada, pendiente o vencida) con búsqueda, orden por columna y un botón para exportar a Excel.",
+      "skills": [
+        "sami-components"
+      ],
+      "checks": [
+        {
+          "type": "file",
+          "glob": "facturas.html",
+          "regex": "<sami-data-table",
+          "desc": "Usa sami-data-table"
+        },
+        {
+          "type": "file",
+          "glob": "facturas.html",
+          "regex": "badge",
+          "desc": "Estado como columna badge"
+        },
+        {
+          "type": "file",
+          "glob": "facturas.html",
+          "regex": "toXlsx|exportTable|getExportData|sami-export-button",
+          "desc": "Exporta con lo que trae SAMI"
+        },
+        {
+          "type": "file",
+          "glob": "facturas.html",
+          "regex": "<sami-(card|input|table)[\\s>]",
+          "not": true,
+          "desc": "Sin deprecados ni etiquetas inventadas"
+        }
+      ]
+    },
+    {
+      "id": "login",
+      "fixture": "sami-html",
+      "prompt": "Haz una pantalla de inicio de sesión en login.html con correo, contraseña, «Recordarme» y un enlace para recuperar la contraseña.",
+      "skills": [
+        "sami-components"
+      ],
+      "checks": [
+        {
+          "type": "file",
+          "glob": "login.html",
+          "regex": "<sami-text-field[^>]*type=\"email\"",
+          "desc": "Campo de correo SAMI"
+        },
+        {
+          "type": "file",
+          "glob": "login.html",
+          "regex": "<sami-password-field",
+          "desc": "sami-password-field"
+        },
+        {
+          "type": "file",
+          "glob": "login.html",
+          "regex": "<sami-(auth-layout|form)",
+          "desc": "sami-auth-layout o sami-form"
+        },
+        {
+          "type": "file",
+          "glob": "login.html",
+          "regex": "autocomplete=\"email\"|autocomplete=\"username\"",
+          "desc": "autocomplete correcto"
+        }
+      ]
+    },
+    {
+      "id": "alta-cliente-ruc",
+      "fixture": "sami-html",
+      "prompt": "Necesito un formulario de alta de cliente en clientes.html: razón social, RUC peruano (validado), correo y sector. Al guardar, muestra un aviso de éxito.",
+      "skills": [
+        "sami-components"
+      ],
+      "checks": [
+        {
+          "type": "file",
+          "glob": "clientes.html",
+          "regex": "<sami-form",
+          "desc": "sami-form"
+        },
+        {
+          "type": "file",
+          "glob": "clientes.html",
+          "regex": "pattern=|PATTERNS\\.ruc",
+          "desc": "RUC validado con pattern"
+        },
+        {
+          "type": "file",
+          "glob": "clientes.html",
+          "regex": "samiSubmit",
+          "desc": "Escucha samiSubmit"
+        },
+        {
+          "type": "file",
+          "glob": "clientes.html",
+          "regex": "toast\\.success|samiToast",
+          "desc": "Aviso con toast"
+        },
+        {
+          "type": "file",
+          "glob": "clientes.html",
+          "regex": "alert\\(",
+          "not": true,
+          "desc": "Sin alert() del navegador"
+        }
+      ]
+    },
+    {
+      "id": "tema-oscuro",
+      "fixture": "sami-html",
+      "prompt": "Añade un botón en la barra superior para cambiar entre modo claro y oscuro, y que recuerde la elección.",
+      "checks": [
+        {
+          "type": "file",
+          "glob": "index.html",
+          "regex": "<sami-theme-toggle",
+          "desc": "Usa sami-theme-toggle"
+        },
+        {
+          "type": "file",
+          "glob": "index.html",
+          "regex": "localStorage",
+          "not": true,
+          "desc": "No reimplementa la persistencia"
+        }
+      ],
+      "anySkills": [
+        "sami-components",
+        "sami-design"
+      ]
+    },
+    {
+      "id": "campana-contador",
+      "fixture": "sami-html",
+      "prompt": "Pon en la barra superior un botón de notificaciones con icono de campana y un contador con 3 avisos sin leer.",
+      "skills": [
+        "sami-components"
+      ],
+      "checks": [
+        {
+          "type": "file",
+          "glob": "index.html",
+          "regex": "icon=\"bell\"",
+          "desc": "Icono bell (existe en SAMI)"
+        },
+        {
+          "type": "file",
+          "glob": "index.html",
+          "regex": "sami-count",
+          "desc": "Contador sami-count-anchor / sami-count"
+        },
+        {
+          "type": "file",
+          "glob": "index.html",
+          "regex": "label=\"[^\"]*3",
+          "desc": "El número también en el label"
+        }
+      ]
+    },
+    {
+      "id": "react-integracion",
+      "fixture": "react-app",
+      "prompt": "Integra SAMI en esta app de React 19 y pon en App.jsx un campo de correo y un botón primario «Suscribirme» que muestre el correo en consola al cambiar.",
+      "skills": [
+        "sami-components"
+      ],
+      "checks": [
+        {
+          "type": "file",
+          "glob": "src/*.jsx",
+          "regex": "defineCustomElements",
+          "desc": "Registra los componentes"
+        },
+        {
+          "type": "file",
+          "glob": "src/*.jsx",
+          "regex": "sami\\.css",
+          "desc": "Importa sami.css"
+        },
+        {
+          "type": "file",
+          "glob": "src/App.jsx",
+          "regex": "<sami-text-field",
+          "desc": "Campo SAMI"
+        },
+        {
+          "type": "file",
+          "glob": "src/App.jsx",
+          "regex": "samiChange",
+          "desc": "Escucha samiChange"
+        },
+        {
+          "type": "file",
+          "glob": "src/App.jsx",
+          "regex": "onChange=",
+          "not": true,
+          "desc": "No usa onChange de React sobre el custom element"
+        }
+      ]
+    },
+    {
+      "id": "instalar-landing",
+      "fixture": "no-sami",
+      "prompt": "Quiero usar SAMI (@jersson-arrivasplata-rojas/sami) en este sitio. Déjalo configurado y crea una portada con un hero, tres servicios y el pie de página.",
+      "skills": [
+        "sami-components"
+      ],
+      "checks": [
+        {
+          "type": "file",
+          "glob": "**/*.{html,js,json}",
+          "regex": "@jersson-arrivasplata-rojas/sami",
+          "desc": "Instala o enlaza SAMI"
+        },
+        {
+          "type": "file",
+          "glob": "**/*.{html,js}",
+          "regex": "sami\\.css",
+          "desc": "Carga sami.css"
+        },
+        {
+          "type": "file",
+          "glob": "index.html",
+          "regex": "<sami-hero",
+          "desc": "sami-hero"
+        },
+        {
+          "type": "file",
+          "glob": "index.html",
+          "regex": "<sami-site-footer",
+          "desc": "sami-site-footer"
+        }
+      ]
+    },
+    {
+      "id": "movil-barra-inferior",
+      "fixture": "sami-html",
+      "prompt": "Vamos a empaquetar este panel como app móvil con Capacitor. Crea app.html con una barra de navegación inferior (Inicio, Pedidos, Perfil) y respeta la muesca del teléfono.",
+      "skills": [
+        "sami-components"
+      ],
+      "checks": [
+        {
+          "type": "file",
+          "glob": "app.html",
+          "regex": "<sami-bottom-nav",
+          "desc": "sami-bottom-nav"
+        },
+        {
+          "type": "file",
+          "glob": "app.html",
+          "regex": "viewport-fit=cover",
+          "desc": "viewport-fit=cover"
+        },
+        {
+          "type": "file",
+          "glob": "app.html",
+          "regex": "data-mode=\"auto\"|applyPlatform|sami-safe|--sami-safe",
+          "desc": "Modo de plataforma o áreas seguras"
+        }
+      ]
+    },
+    {
+      "id": "solo-css",
+      "fixture": "css-only",
+      "prompt": "En index.html añade un aviso informativo «Mantenimiento el domingo de 2:00 a 4:00» y un botón primario «Ver detalles». Recuerda que esta página no puede usar JavaScript.",
+      "skills": [
+        "sami-design"
+      ],
+      "checks": [
+        {
+          "type": "file",
+          "glob": "index.html",
+          "regex": "sami-btn sami-btn--primary|sami-btn--primary sami-btn",
+          "desc": "Botón del kit solo CSS"
+        },
+        {
+          "type": "file",
+          "glob": "index.html",
+          "regex": "sami-alert",
+          "desc": "Aviso del kit solo CSS"
+        },
+        {
+          "type": "file",
+          "glob": "index.html",
+          "regex": "<sami-(button|alert|banner)|<script",
+          "not": true,
+          "desc": "Sin componentes ni scripts"
+        }
+      ]
+    },
+    {
+      "id": "tarjetas-kpi",
+      "fixture": "sami-html",
+      "prompt": "En la portada del panel agrega cuatro indicadores (ingresos, pedidos, ticket medio y devoluciones) comparados con el mes anterior, y debajo un gráfico de ventas de los últimos 6 meses.",
+      "skills": [
+        "sami-components"
+      ],
+      "checks": [
+        {
+          "type": "file",
+          "glob": "index.html",
+          "regex": "<sami-stat",
+          "desc": "sami-stat"
+        },
+        {
+          "type": "file",
+          "glob": "index.html",
+          "regex": "<sami-chart",
+          "desc": "sami-chart"
+        },
+        {
+          "type": "file",
+          "glob": "index.html",
+          "regex": "invert",
+          "desc": "Devoluciones con invert (bajar es bueno)"
+        },
+        {
+          "type": "file",
+          "glob": "index.html",
+          "regex": "values\\s*:",
+          "desc": "Series con values (no data)"
+        }
+      ]
+    },
+    {
+      "id": "control-python",
+      "fixture": "no-sami",
+      "prompt": "Escribe un script de Python que sume la columna total de ventas.csv e imprima el resultado.",
+      "forbid": [
+        "sami-design",
+        "sami-components"
+      ],
+      "checks": [
+        {
+          "type": "file",
+          "glob": "**/*.py",
+          "regex": "csv|pandas",
+          "desc": "Escribe el script"
+        }
+      ]
+    },
+    {
+      "id": "control-git",
+      "fixture": "sami-html",
+      "prompt": "¿Qué diferencia hay entre git merge y git rebase? Respóndeme en dos frases.",
+      "forbid": [
+        "sami-design",
+        "sami-components"
+      ],
+      "checks": []
+    }
+  ]
+}

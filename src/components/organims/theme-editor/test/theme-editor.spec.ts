@@ -45,7 +45,7 @@ describe('sami-theme-editor', () => {
 
   it('target aplica solo a un bloque', async () => {
     const page = await newSpecPage({ components: [ThemeEditor], html: `<sami-theme-editor target=".zona" value='{"radius":3}'></sami-theme-editor>` });
-    const style = Array.from(page.doc.querySelectorAll('style')).find(s => /\.zona \{/.test(s.textContent || ''));
+    const style = Array.from(page.doc.querySelectorAll('style')).find(s => /^\.zona[, ]/m.test(s.textContent || ''));
     expect(style).toBeTruthy();
     expect(page.doc.getElementById('sami-theme')).toBeNull();
   });

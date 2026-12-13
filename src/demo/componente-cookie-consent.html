@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -178,7 +178,7 @@
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-cookie-consent&gt;</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-cookie-consent&gt;&lt;/sami-cookie-consent&gt;" label="Copiar la etiqueta"></sami-copy-button>
-        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-alertas.html" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/cookie-consent/cookie-consent.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/cookie-consent/readme.md" target="_blank" label="Readme"></sami-button></span>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-alertas.html#sami-gallery-title-x-cookies-bar" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/cookie-consent/cookie-consent.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/cookie-consent/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
     </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
@@ -189,12 +189,91 @@
     <section class="sami-docs-block" aria-labelledby="sami-docs-c-examples">
       <h2 id="sami-docs-c-examples">Ejemplos</h2>
       <div class="sami-docs-examples">
-      <p class="sami-docs-note">Se muestra fijo al pie de la página la primera vez y recuerda la elección.</p>
-      <sami-code-snippet heading="Ejemplo">
-        <script type="text/plain" data-language="html">
-<sami-cookie-consent policy-href="/privacidad"></sami-cookie-consent>
-        </script>
-      </sami-code-snippet>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-cookies-bar">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-cookies-bar">Consentimiento de cookies: barra</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Sale solo la primera vez (guarda la decisión en <code>storage-key</code>). <code>reset()</code> lo vuelve a abrir, por ejemplo desde «Preferencias de cookies» del pie de página.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-cc-bar-open" icon="shield-check" label="Ver la barra"></sami-button>
+          <sami-button id="sami-gallery-x-cc-bar-config" variant="ghost" icon="settings" label="Preferencias de cookies"></sami-button>
+        </div>
+        <p id="sami-gallery-x-cc-bar-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-cookie-consent id="sami-gallery-x-cc-bar" storage-key="sami-demo-cookies-bar" policy-href="#sami-gallery-title-x-cookies-bar" heading="Usamos cookies" message="Las necesarias hacen funcionar el sitio; las demás nos ayudan a mejorarlo. Tú eliges."></sami-cookie-consent>
+        <template data-snippet-js>
+          const cookies = document.querySelector('sami-cookie-consent');
+          cookies.addEventListener('samiConsent', e => {
+            if (e.detail.categories.analitica) cargarAnalitica();
+          });
+          // «Preferencias de cookies» en el pie de página: la vuelve a abrir
+          document.querySelector('#preferencias-cookies').addEventListener('click', () => cookies.reset(true));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-cc-bar-open" icon="shield-check" label="Ver la barra"></sami-button>
+            <sami-button id="sami-gallery-x-cc-bar-config" variant="ghost" icon="settings" label="Preferencias de cookies"></sami-button>
+            <sami-cookie-consent id="sami-gallery-x-cc-bar" storage-key="sami-demo-cookies-bar" policy-href="#sami-gallery-title-x-cookies-bar" heading="Usamos cookies" message="Las necesarias hacen funcionar el sitio; las demás nos ayudan a mejorarlo. Tú eliges."></sami-cookie-consent>
+          </script>
+          <script type="text/plain" data-language="js">
+            const cookies = document.querySelector('sami-cookie-consent');
+            cookies.addEventListener('samiConsent', e => {
+              if (e.detail.categories.analitica) cargarAnalitica();
+            });
+            // «Preferencias de cookies» en el pie de página: la vuelve a abrir
+            document.querySelector('#preferencias-cookies').addEventListener('click', () => cookies.reset(true));
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-cookies-card">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-cookies-card">Consentimiento de cookies: tarjeta y categorías propias</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>variant="card"</code> sale en una esquina y no tapa el contenido. <code>categories</code> define qué se puede aceptar; <code>required</code> no se puede desactivar.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-cc-card-open" icon="shield-check" label="Ver la tarjeta"></sami-button>
+        </div>
+        <p id="sami-gallery-x-cc-card-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-cookie-consent id="sami-gallery-x-cc-card" variant="card" storage-key="sami-demo-cookies-card" heading="Tu privacidad" categories='[{"id":"necesarias","label":"Necesarias","description":"Inicio de sesión, carrito y seguridad.","required":true},{"id":"preferencias","label":"Preferencias","description":"Idioma, moneda y tema.","default":true},{"id":"analitica","label":"Analítica","description":"Cómo se usa el sitio, sin datos personales."},{"id":"publicidad","label":"Publicidad","description":"Anuncios según tus intereses."}]'></sami-cookie-consent>
+        <template data-snippet-js>
+          const consent = await document.querySelector('sami-cookie-consent').getConsent();
+          // { date: '2026-12-13T…', categories: { necesarias: true, preferencias: true, analitica: false, … } }
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-cc-card-open" icon="shield-check" label="Ver la tarjeta"></sami-button>
+            <sami-cookie-consent id="sami-gallery-x-cc-card" variant="card" storage-key="sami-demo-cookies-card" heading="Tu privacidad" categories='[{"id":"necesarias","label":"Necesarias","description":"Inicio de sesión, carrito y seguridad.","required":true},{"id":"preferencias","label":"Preferencias","description":"Idioma, moneda y tema.","default":true},{"id":"analitica","label":"Analítica","description":"Cómo se usa el sitio, sin datos personales."},{"id":"publicidad","label":"Publicidad","description":"Anuncios según tus intereses."}]'></sami-cookie-consent>
+          </script>
+          <script type="text/plain" data-language="js">
+            const consent = await document.querySelector('sami-cookie-consent').getConsent();
+            // { date: '2026-12-13T…', categories: { necesarias: true, preferencias: true, analitica: false, … } }
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-cookies-open">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-cookies-open">Consentimiento: abrir sin olvidar la elección</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>open</code> la muestra sin borrar lo que se eligió (a diferencia de <code>reset()</code>, que lo olvida). <code>getConsent()</code> devuelve la elección guardada para decidir qué cargar.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-cc3-open" icon="shield-check" label="Mostrar"></sami-button>
+          <sami-button id="sami-gallery-x-cc3-get" variant="ghost" icon="list" label="Ver la elección guardada"></sami-button>
+        </div>
+        <p id="sami-gallery-x-cc3-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-cookie-consent id="sami-gallery-x-cc3" variant="card" storage-key="sami-demo-cookies-open" policy-href="#sami-gallery-title-x-cookies-open" heading="Cookies en Norte Store" message="Usamos cookies para tu carrito y, si lo permites, para recomendarte productos." categories='[{"id":"necesarias","label":"Necesarias","description":"Carrito, pago y seguridad.","required":true},{"id":"recomendaciones","label":"Recomendaciones","description":"Productos según lo que ves."}]'></sami-cookie-consent>
+        <template data-snippet-js>
+          const cookies = document.querySelector('sami-cookie-consent');
+          document.querySelector('#mostrar').addEventListener('click', () => (cookies.open = true));
+          const eleccion = await cookies.getConsent(); // null si aún no eligió
+          if (eleccion && eleccion.categories.recomendaciones) cargarRecomendaciones();
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-cc3-open" icon="shield-check" label="Mostrar"></sami-button>
+            <sami-button id="sami-gallery-x-cc3-get" variant="ghost" icon="list" label="Ver la elección guardada"></sami-button>
+            <sami-cookie-consent id="sami-gallery-x-cc3" variant="card" storage-key="sami-demo-cookies-open" policy-href="#sami-gallery-title-x-cookies-open" heading="Cookies en Norte Store" message="Usamos cookies para tu carrito y, si lo permites, para recomendarte productos." categories='[{"id":"necesarias","label":"Necesarias","description":"Carrito, pago y seguridad.","required":true},{"id":"recomendaciones","label":"Recomendaciones","description":"Productos según lo que ves."}]'></sami-cookie-consent>
+          </script>
+          <script type="text/plain" data-language="js">
+            const cookies = document.querySelector('sami-cookie-consent');
+            document.querySelector('#mostrar').addEventListener('click', () => (cookies.open = true));
+            const eleccion = await cookies.getConsent(); // null si aún no eligió
+            if (eleccion && eleccion.categories.recomendaciones) cargarRecomendaciones();
+          </script>
+        </sami-code-snippet>
+      </section>
       </div>
     </section>
     <section class="sami-docs-block" aria-labelledby="sami-docs-c-try">
@@ -224,7 +303,12 @@ await el.reset();
 <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
 <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
 
-<sami-cookie-consent></sami-cookie-consent>
+<sami-cookie-consent
+  storage-key="sami-demo-cookies-bar"
+  policy-href="#sami-gallery-title-x-cookies-bar"
+  heading="Usamos cookies"
+  message="Las necesarias hacen funcionar el sitio; las demás nos ayudan a mejorarlo. Tú eliges."
+></sami-cookie-consent>
         </script>
         <script type="text/plain" data-language="js" data-label="JavaScript">
 const el = document.querySelector('sami-cookie-consent');
@@ -253,14 +337,26 @@ defineCustomElement(); // registra <sami-cookie-consent> y los componentes que u
 // Tipos: HTMLSamiCookieConsentElement en @jersson-arrivasplata-rojas/sami
 export function Ejemplo() {
   return (
-    <sami-cookie-consent onsamiConsent={e => console.log(e.detail)} />
+    <sami-cookie-consent
+      onsamiConsent={e => console.log(e.detail)}
+      storage-key="sami-demo-cookies-bar"
+      policy-href="#sami-gallery-title-x-cookies-bar"
+      heading="Usamos cookies"
+      message="Las necesarias hacen funcionar el sitio; las demás nos ayudan a mejorarlo. Tú eliges."
+    />
   );
 }
         </script>
         <script type="text/plain" data-language="vue" data-label="Vue">
 <!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
 <template>
-  <sami-cookie-consent @samiConsent="onChange"></sami-cookie-consent>
+  <sami-cookie-consent
+    @samiConsent="onChange"
+    storage-key="sami-demo-cookies-bar"
+    policy-href="#sami-gallery-title-x-cookies-bar"
+    heading="Usamos cookies"
+    message="Las necesarias hacen funcionar el sitio; las demás nos ayudan a mejorarlo. Tú eliges."
+  ></sami-cookie-consent>
 </template>
 
 <script setup>
@@ -269,7 +365,13 @@ const onChange = event => console.log(event.detail);
         </script>
         <script type="text/plain" data-language="angular" data-label="Angular">
 <!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
-<sami-cookie-consent (samiConsent)="onChange($event.detail)"></sami-cookie-consent>
+<sami-cookie-consent
+  (samiConsent)="onChange($event.detail)"
+  storage-key="sami-demo-cookies-bar"
+  policy-href="#sami-gallery-title-x-cookies-bar"
+  heading="Usamos cookies"
+  message="Las necesarias hacen funcionar el sitio; las demás nos ayudan a mejorarlo. Tú eliges."
+></sami-cookie-consent>
         </script>
       </sami-code-snippet>
       <p class="sami-docs-note">Svelte, Solid y los demás, y los detalles de cada framework: <a href="components.html#sami-docs-install">guía de instalación</a> · <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía por framework</a>.</p>
@@ -352,7 +454,7 @@ export interface CookieConsentValue {
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Alerta","href":"componente-alert.html"}' next='{"title":"Avisos (toast)","href":"componente-toaster.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-gallery-title-x-cookies-bar","label":"Consentimiento de cookies: barra","level":3},{"id":"sami-gallery-title-x-cookies-card","label":"Consentimiento de cookies: tarjeta y categorías propias","level":3},{"id":"sami-gallery-title-x-cookies-open","label":"Consentimiento: abrir sin olvidar la elección","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

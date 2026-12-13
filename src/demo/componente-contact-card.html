@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -178,7 +178,7 @@
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-contact-card&gt;</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-contact-card&gt;&lt;/sami-contact-card&gt;" label="Copiar la etiqueta"></sami-copy-button>
-        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-tarjetas.html#sami-gallery-title-contact" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/contact-card/contact-card.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/contact-card/readme.md" target="_blank" label="Readme"></sami-button></span>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-tarjetas.html#sami-gallery-title-x-contact-inline" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/contact-card/contact-card.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/contact-card/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
     </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
@@ -191,6 +191,110 @@
       <div class="sami-docs-examples">
       <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-basic-h">
         <h3 class="sami-gallery-card__title" id="sami-docs-c-basic-h">Básico</h3>
+        <div class="sami-docs-demo">
+          <sami-contact-card layout="inline" name="Soporte Norte Labs" logo="img/oficina.svg" hours="Lun a vie, 9:00 a 18:00" email="soporte@norte.example"></sami-contact-card>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-contact-card layout="inline" name="Soporte Norte Labs" logo="img/oficina.svg" hours="Lun a vie, 9:00 a 18:00" email="soporte@norte.example"></sami-contact-card>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-contact-card
+              layout="inline"
+              name="Soporte Norte Labs"
+              logo="img/oficina.svg"
+              hours="Lun a vie, 9:00 a 18:00"
+              email="soporte@norte.example"
+            ></sami-contact-card>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-v-layout-h">
+        <h3 class="sami-gallery-card__title" id="sami-docs-c-v-layout-h">Disposición</h3>
+        <div class="sami-docs-vars">
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-contact-card layout="card" name="Soporte Norte Labs" logo="img/oficina.svg" hours="Lun a vie, 9:00 a 18:00" email="soporte@norte.example"></sami-contact-card>
+            </div>
+            <figcaption><code translate="no">layout="card"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-contact-card layout="inline" name="Soporte Norte Labs" logo="img/oficina.svg" hours="Lun a vie, 9:00 a 18:00" email="soporte@norte.example"></sami-contact-card>
+            </div>
+            <figcaption><code translate="no">layout="inline"</code></figcaption>
+          </figure>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-vars">
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-contact-card layout="card" name="Soporte Norte Labs" logo="img/oficina.svg" hours="Lun a vie, 9:00 a 18:00" email="soporte@norte.example"></sami-contact-card>
+              </div>
+              <figcaption><code translate="no">layout="card"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-contact-card layout="inline" name="Soporte Norte Labs" logo="img/oficina.svg" hours="Lun a vie, 9:00 a 18:00" email="soporte@norte.example"></sami-contact-card>
+              </div>
+              <figcaption><code translate="no">layout="inline"</code></figcaption>
+            </figure>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-contact-card
+              layout="card"
+              name="Soporte Norte Labs"
+              logo="img/oficina.svg"
+              hours="Lun a vie, 9:00 a 18:00"
+              email="soporte@norte.example"
+            ></sami-contact-card>
+            <sami-contact-card
+              layout="inline"
+              name="Soporte Norte Labs"
+              logo="img/oficina.svg"
+              hours="Lun a vie, 9:00 a 18:00"
+              email="soporte@norte.example"
+            ></sami-contact-card>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
+      <div class="sami-docs-more-grid">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">role</code>, <code translate="no">company</code> y <code translate="no">avatar</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-tarjetas.html#sami-gallery-title-x-contact-person">Contacto de una persona</a></p>
+        <div class="sami-docs-demo">
+          <sami-contact-card name="Jersson Arrivasplata" role="Asesor de cuentas" company="Norte Labs S.A.C." avatar="img/jersson-arrivasplata.jpg" email="cuentas@norte.example" phone="+51 900 000 456" mask-phone="false" whatsapp="+51900000456" whatsapp-message="Hola, quiero información sobre el plan Empresa." action-label="Agendar una llamada"></sami-contact-card>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-contact-card name="Jersson Arrivasplata" role="Asesor de cuentas" company="Norte Labs S.A.C." avatar="img/jersson-arrivasplata.jpg" email="cuentas@norte.example" phone="+51 900 000 456" mask-phone="false" whatsapp="+51900000456" whatsapp-message="Hola, quiero información sobre el plan Empresa." action-label="Agendar una llamada"></sami-contact-card>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-contact-card
+              name="Jersson Arrivasplata"
+              role="Asesor de cuentas"
+              company="Norte Labs S.A.C."
+              avatar="img/jersson-arrivasplata.jpg"
+              email="cuentas@norte.example"
+              phone="+51 900 000 456"
+              mask-phone="false"
+              whatsapp="+51900000456"
+              whatsapp-message="Hola, quiero información sobre el plan Empresa."
+              action-label="Agendar una llamada"
+            ></sami-contact-card>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">role</code>, <code translate="no">verified</code> y <code translate="no">response-time</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-tarjetas.html#sami-gallery-title-contact">Tarjeta de contacto y compartir</a></p>
         <div class="sami-docs-demo">
           <sami-contact-card name="Inmobiliaria Norte Casa" role="Agente: Rosa Villanueva" verified response-time="Responde en menos de 1 hora" hours="Lun a sáb, 9:00 a 19:00" phone="+51 900 000 315" mask-phone whatsapp="+51900000315" email="ventas@norte.example" action-label="Solicitar visita" action-icon="calendar"></sami-contact-card>
         </div>
@@ -217,62 +321,11 @@
           </script>
         </sami-code-snippet>
       </section>
-      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-v-layout-h">
-        <h3 class="sami-gallery-card__title" id="sami-docs-c-v-layout-h">Disposición</h3>
-        <div class="sami-docs-vars is-wide">
-          <figure class="sami-docs-var">
-            <div class="sami-docs-var__demo">
-              <sami-contact-card name="Inmobiliaria Norte Casa" role="Agente: Rosa Villanueva" verified response-time="Responde en menos de 1 hora" hours="Lun a sáb, 9:00 a 19:00" phone="+51 900 000 315" mask-phone whatsapp="+51900000315" email="ventas@norte.example" action-label="Solicitar visita" action-icon="calendar" layout="card"></sami-contact-card>
-            </div>
-            <figcaption><code translate="no">layout="card"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
-          </figure>
-          <figure class="sami-docs-var">
-            <div class="sami-docs-var__demo">
-              <sami-contact-card name="Inmobiliaria Norte Casa" role="Agente: Rosa Villanueva" verified response-time="Responde en menos de 1 hora" hours="Lun a sáb, 9:00 a 19:00" phone="+51 900 000 315" mask-phone whatsapp="+51900000315" email="ventas@norte.example" action-label="Solicitar visita" action-icon="calendar" layout="inline"></sami-contact-card>
-            </div>
-            <figcaption><code translate="no">layout="inline"</code></figcaption>
-          </figure>
-        </div>
-        <template class="sami-docs-src">
-          <div class="sami-docs-vars is-wide">
-            <figure class="sami-docs-var">
-              <div class="sami-docs-var__demo">
-                <sami-contact-card name="Inmobiliaria Norte Casa" role="Agente: Rosa Villanueva" verified response-time="Responde en menos de 1 hora" hours="Lun a sáb, 9:00 a 19:00" phone="+51 900 000 315" mask-phone whatsapp="+51900000315" email="ventas@norte.example" action-label="Solicitar visita" action-icon="calendar" layout="card"></sami-contact-card>
-              </div>
-              <figcaption><code translate="no">layout="card"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
-            </figure>
-            <figure class="sami-docs-var">
-              <div class="sami-docs-var__demo">
-                <sami-contact-card name="Inmobiliaria Norte Casa" role="Agente: Rosa Villanueva" verified response-time="Responde en menos de 1 hora" hours="Lun a sáb, 9:00 a 19:00" phone="+51 900 000 315" mask-phone whatsapp="+51900000315" email="ventas@norte.example" action-label="Solicitar visita" action-icon="calendar" layout="inline"></sami-contact-card>
-              </div>
-              <figcaption><code translate="no">layout="inline"</code></figcaption>
-            </figure>
-          </div>
-        </template>
-        <sami-code-snippet class="sami-gallery-code" collapsible>
-          <script type="text/plain" data-language="html">
-            <sami-contact-card
-              name="Inmobiliaria Norte Casa"
-              role="Agente: Rosa Villanueva"
-              verified
-              response-time="Responde en menos de 1 hora"
-              hours="Lun a sáb, 9:00 a 19:00"
-              phone="+51 900 000 315"
-              mask-phone
-              whatsapp="+51900000315"
-              email="ventas@norte.example"
-              action-label="Solicitar visita"
-              action-icon="calendar"
-              layout="card"
-            ></sami-contact-card>
-            <!-- Las demás copias: solo cambia layout="inline" -->
-          </script>
-        </sami-code-snippet>
-      </section>
+      </div>
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-tarjetas.html#sami-gallery-title-contact"><span>Tarjeta de contacto y compartir</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-tarjetas.html#sami-gallery-title-x-contact-inline"><span>Contacto en una fila</span></a></li><li><a class="sami-docs-chip" href="components-tarjetas.html#sami-gallery-title-x-contact-person"><span>Contacto de una persona</span></a></li><li><a class="sami-docs-chip" href="components-tarjetas.html#sami-gallery-title-contact"><span>Tarjeta de contacto y compartir</span></a></li></ul>
       </div>
       </div>
     </section>
@@ -285,17 +338,11 @@
 <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
 
 <sami-contact-card
-  name="Inmobiliaria Norte Casa"
-  role="Agente: Rosa Villanueva"
-  verified
-  response-time="Responde en menos de 1 hora"
-  hours="Lun a sáb, 9:00 a 19:00"
-  phone="+51 900 000 315"
-  mask-phone
-  whatsapp="+51900000315"
-  email="ventas@norte.example"
-  action-label="Solicitar visita"
-  action-icon="calendar"
+  layout="inline"
+  name="Soporte Norte Labs"
+  logo="img/oficina.svg"
+  hours="Lun a vie, 9:00 a 18:00"
+  email="soporte@norte.example"
 ></sami-contact-card>
         </script>
         <script type="text/plain" data-language="js" data-label="JavaScript">
@@ -324,17 +371,11 @@ export function Ejemplo() {
   return (
     <sami-contact-card
       onsamiContact={e => console.log(e.detail)}
-      name="Inmobiliaria Norte Casa"
-      role="Agente: Rosa Villanueva"
-      verified
-      response-time="Responde en menos de 1 hora"
-      hours="Lun a sáb, 9:00 a 19:00"
-      phone="+51 900 000 315"
-      mask-phone
-      whatsapp="+51900000315"
-      email="ventas@norte.example"
-      action-label="Solicitar visita"
-      action-icon="calendar"
+      layout="inline"
+      name="Soporte Norte Labs"
+      logo="img/oficina.svg"
+      hours="Lun a vie, 9:00 a 18:00"
+      email="soporte@norte.example"
     />
   );
 }
@@ -344,17 +385,11 @@ export function Ejemplo() {
 <template>
   <sami-contact-card
     @samiContact="onChange"
-    name="Inmobiliaria Norte Casa"
-    role="Agente: Rosa Villanueva"
-    verified
-    response-time="Responde en menos de 1 hora"
-    hours="Lun a sáb, 9:00 a 19:00"
-    phone="+51 900 000 315"
-    mask-phone
-    whatsapp="+51900000315"
-    email="ventas@norte.example"
-    action-label="Solicitar visita"
-    action-icon="calendar"
+    layout="inline"
+    name="Soporte Norte Labs"
+    logo="img/oficina.svg"
+    hours="Lun a vie, 9:00 a 18:00"
+    email="soporte@norte.example"
   ></sami-contact-card>
 </template>
 
@@ -366,17 +401,11 @@ const onChange = event => console.log(event.detail);
 <!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
 <sami-contact-card
   (samiContact)="onChange($event.detail)"
-  name="Inmobiliaria Norte Casa"
-  role="Agente: Rosa Villanueva"
-  verified
-  response-time="Responde en menos de 1 hora"
-  hours="Lun a sáb, 9:00 a 19:00"
-  phone="+51 900 000 315"
-  mask-phone
-  whatsapp="+51900000315"
-  email="ventas@norte.example"
-  action-label="Solicitar visita"
-  action-icon="calendar"
+  layout="inline"
+  name="Soporte Norte Labs"
+  logo="img/oficina.svg"
+  hours="Lun a vie, 9:00 a 18:00"
+  email="soporte@norte.example"
 ></sami-contact-card>
         </script>
       </sami-code-snippet>
@@ -433,7 +462,7 @@ const onChange = event => console.log(event.detail);
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Tarjeta de característica","href":"componente-feature-card.html"}' next='{"title":"Tarjeta de curso","href":"componente-course-card.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-v-layout","label":"Disposición","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-v-layout","label":"Disposición","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

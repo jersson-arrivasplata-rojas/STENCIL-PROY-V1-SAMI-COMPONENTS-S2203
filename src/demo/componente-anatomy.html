@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -180,7 +180,7 @@
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-anatomy&gt;</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-anatomy&gt;&lt;/sami-anatomy&gt;" label="Copiar la etiqueta"></sami-copy-button>
-        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-referencia.html#sami-gallery-title-ref-anatomy" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/anatomy/anatomy.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/anatomy/readme.md" target="_blank" label="Readme"></sami-button></span>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-referencia.html#sami-gallery-title-x-anatomy-more" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/anatomy/anatomy.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/anatomy/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
     </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
@@ -193,6 +193,54 @@
       <div class="sami-docs-examples">
       <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-basic-h">
         <h3 class="sami-gallery-card__title" id="sami-docs-c-basic-h">Básico</h3>
+        <div class="sami-docs-demo">
+          <sami-anatomy segments='[{"text":"F001","caption":"Serie"},{"text":"00004821","caption":"Correlativo","tone":"accent"}]'></sami-anatomy>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-anatomy segments='[{"text":"F001","caption":"Serie"},{"text":"00004821","caption":"Correlativo","tone":"accent"}]'></sami-anatomy>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-anatomy
+              segments='[
+                {"text":"F001","caption":"Serie"},
+                {"text":"00004821","caption":"Correlativo","tone":"accent"}
+              ]'
+            ></sami-anatomy>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
+      <div class="sami-docs-more-grid">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">separator</code> y <code translate="no">segments</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-referencia.html#sami-gallery-title-x-anatomy-more">Explicar códigos y versiones</a></p>
+        <div class="sami-docs-demo">
+          <sami-anatomy separator="." segments='[{"text":"2","caption":"Mayor","tone":"strong"},{"text":"4","caption":"Menor"},{"text":"1","caption":"Parche","tone":"accent"}]'></sami-anatomy>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-anatomy separator="." segments='[{"text":"2","caption":"Mayor","tone":"strong"},{"text":"4","caption":"Menor"},{"text":"1","caption":"Parche","tone":"accent"}]'></sami-anatomy>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-anatomy
+              separator="."
+              segments='[
+                {"text":"2","caption":"Mayor","tone":"strong"},
+                {"text":"4","caption":"Menor"},
+                {"text":"1","caption":"Parche","tone":"accent"}
+              ]'
+            ></sami-anatomy>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">segments</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-referencia.html#sami-gallery-title-ref-anatomy">Anatomía de un nombre</a></p>
         <div class="sami-docs-demo">
           <sami-anatomy segments='[{"text":"ANGULAR","caption":"Framework","tone":"strong"},{"text":"PROY","caption":"Tipo"},{"text":"V1","caption":"Versión"},{"text":"TIENDA-NORTE","caption":"Proyecto","tone":"accent"},{"text":"S","caption":"Starter"},{"text":"26","caption":"Año"},{"text":"01","caption":"Mes"}]'></sami-anatomy>
         </div>
@@ -217,10 +265,11 @@
           </script>
         </sami-code-snippet>
       </section>
+      </div>
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-referencia.html#sami-gallery-title-ref-anatomy"><span>Anatomía de un nombre</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-referencia.html#sami-gallery-title-x-anatomy-more"><span>Explicar códigos y versiones</span></a></li><li><a class="sami-docs-chip" href="components-referencia.html#sami-gallery-title-ref-anatomy"><span>Anatomía de un nombre</span></a></li></ul>
       </div>
       </div>
     </section>
@@ -234,13 +283,8 @@
 
 <sami-anatomy
   segments='[
-    {"text":"ANGULAR","caption":"Framework","tone":"strong"},
-    {"text":"PROY","caption":"Tipo"},
-    {"text":"V1","caption":"Versión"},
-    {"text":"TIENDA-NORTE","caption":"Proyecto","tone":"accent"},
-    {"text":"S","caption":"Starter"},
-    {"text":"26","caption":"Año"},
-    {"text":"01","caption":"Mes"}
+    {"text":"F001","caption":"Serie"},
+    {"text":"00004821","caption":"Correlativo","tone":"accent"}
   ]'
 ></sami-anatomy>
         </script>
@@ -250,19 +294,14 @@ const el = document.querySelector('sami-anatomy');
 // Listas y objetos: también como propiedad, sin JSON en el HTML
 el.segments = [
   {
-    "text": "ANGULAR",
-    "caption": "Framework",
-    "tone": "strong"
+    "text": "F001",
+    "caption": "Serie"
   },
   {
-    "text": "PROY",
-    "caption": "Tipo"
-  },
-  {
-    "text": "V1",
-    "caption": "Versión"
-  },
-  // …
+    "text": "00004821",
+    "caption": "Correlativo",
+    "tone": "accent"
+  }
 ];
         </script>
         <script type="text/plain" data-language="bash" data-label="npm">
@@ -282,13 +321,8 @@ export function Ejemplo() {
   return (
     <sami-anatomy
       segments='[
-        {"text":"ANGULAR","caption":"Framework","tone":"strong"},
-        {"text":"PROY","caption":"Tipo"},
-        {"text":"V1","caption":"Versión"},
-        {"text":"TIENDA-NORTE","caption":"Proyecto","tone":"accent"},
-        {"text":"S","caption":"Starter"},
-        {"text":"26","caption":"Año"},
-        {"text":"01","caption":"Mes"}
+        {"text":"F001","caption":"Serie"},
+        {"text":"00004821","caption":"Correlativo","tone":"accent"}
       ]'
     />
   );
@@ -299,13 +333,8 @@ export function Ejemplo() {
 <template>
   <sami-anatomy
     segments='[
-      {"text":"ANGULAR","caption":"Framework","tone":"strong"},
-      {"text":"PROY","caption":"Tipo"},
-      {"text":"V1","caption":"Versión"},
-      {"text":"TIENDA-NORTE","caption":"Proyecto","tone":"accent"},
-      {"text":"S","caption":"Starter"},
-      {"text":"26","caption":"Año"},
-      {"text":"01","caption":"Mes"}
+      {"text":"F001","caption":"Serie"},
+      {"text":"00004821","caption":"Correlativo","tone":"accent"}
     ]'
   ></sami-anatomy>
 </template>
@@ -314,13 +343,8 @@ export function Ejemplo() {
 <!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
 <sami-anatomy
   segments='[
-    {"text":"ANGULAR","caption":"Framework","tone":"strong"},
-    {"text":"PROY","caption":"Tipo"},
-    {"text":"V1","caption":"Versión"},
-    {"text":"TIENDA-NORTE","caption":"Proyecto","tone":"accent"},
-    {"text":"S","caption":"Starter"},
-    {"text":"26","caption":"Año"},
-    {"text":"01","caption":"Mes"}
+    {"text":"F001","caption":"Serie"},
+    {"text":"00004821","caption":"Correlativo","tone":"accent"}
   ]'
 ></sami-anatomy>
         </script>
@@ -368,7 +392,7 @@ export interface AnatomySegment {
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Proceso","href":"componente-process.html"}' next='{"title":"Datos de pago","href":"componente-pay-info.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

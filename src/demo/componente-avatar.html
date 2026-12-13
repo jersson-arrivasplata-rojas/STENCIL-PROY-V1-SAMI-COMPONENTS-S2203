@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -192,6 +192,129 @@
       <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-basic-h">
         <h3 class="sami-gallery-card__title" id="sami-docs-c-basic-h">Básico</h3>
         <div class="sami-docs-demo">
+          <sami-avatar name="Ana Torres" size="32"></sami-avatar>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-avatar name="Ana Torres" size="32"></sami-avatar>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-avatar name="Ana Torres" size="32"></sami-avatar>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-v-shape-h">
+        <h3 class="sami-gallery-card__title" id="sami-docs-c-v-shape-h">Formas</h3>
+        <div class="sami-docs-vars">
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-avatar name="Ana Torres" size="32" shape="circle"></sami-avatar>
+            </div>
+            <figcaption><code translate="no">shape="circle"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-avatar name="Ana Torres" size="32" shape="square"></sami-avatar>
+            </div>
+            <figcaption><code translate="no">shape="square"</code></figcaption>
+          </figure>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-vars">
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-avatar name="Ana Torres" size="32" shape="circle"></sami-avatar>
+              </div>
+              <figcaption><code translate="no">shape="circle"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-avatar name="Ana Torres" size="32" shape="square"></sami-avatar>
+              </div>
+              <figcaption><code translate="no">shape="square"</code></figcaption>
+            </figure>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-avatar name="Ana Torres" size="32" shape="circle"></sami-avatar>
+            <sami-avatar name="Ana Torres" size="32" shape="square"></sami-avatar>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-v-status-h">
+        <h3 class="sami-gallery-card__title" id="sami-docs-c-v-status-h">Estado</h3>
+        <div class="sami-docs-vars">
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-avatar name="Ana Torres" size="32" status="away"></sami-avatar>
+            </div>
+            <figcaption><code translate="no">status="away"</code></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-avatar name="Ana Torres" size="32" status="busy"></sami-avatar>
+            </div>
+            <figcaption><code translate="no">status="busy"</code></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-avatar name="Ana Torres" size="32" status="offline"></sami-avatar>
+            </div>
+            <figcaption><code translate="no">status="offline"</code></figcaption>
+          </figure>
+          <figure class="sami-docs-var">
+            <div class="sami-docs-var__demo">
+              <sami-avatar name="Ana Torres" size="32" status="online"></sami-avatar>
+            </div>
+            <figcaption><code translate="no">status="online"</code></figcaption>
+          </figure>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-vars">
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-avatar name="Ana Torres" size="32" status="away"></sami-avatar>
+              </div>
+              <figcaption><code translate="no">status="away"</code></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-avatar name="Ana Torres" size="32" status="busy"></sami-avatar>
+              </div>
+              <figcaption><code translate="no">status="busy"</code></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-avatar name="Ana Torres" size="32" status="offline"></sami-avatar>
+              </div>
+              <figcaption><code translate="no">status="offline"</code></figcaption>
+            </figure>
+            <figure class="sami-docs-var">
+              <div class="sami-docs-var__demo">
+                <sami-avatar name="Ana Torres" size="32" status="online"></sami-avatar>
+              </div>
+              <figcaption><code translate="no">status="online"</code></figcaption>
+            </figure>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-avatar name="Ana Torres" size="32" status="away"></sami-avatar>
+            <sami-avatar name="Ana Torres" size="32" status="busy"></sami-avatar>
+            <sami-avatar name="Ana Torres" size="32" status="offline"></sami-avatar>
+            <sami-avatar name="Ana Torres" size="32" status="online"></sami-avatar>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
+      <div class="sami-docs-more-grid">
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">size</code> y <code translate="no">decorative</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-movil.html#sami-gallery-title-sliding">Acciones al deslizar</a></p>
+        <div class="sami-docs-demo">
           <sami-avatar name="Norte Café" size="40" decorative></sami-avatar>
         </div>
         <template class="sami-docs-src">
@@ -205,114 +328,8 @@
           </script>
         </sami-code-snippet>
       </section>
-      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-v-shape-h">
-        <h3 class="sami-gallery-card__title" id="sami-docs-c-v-shape-h">Formas</h3>
-        <div class="sami-docs-vars">
-          <figure class="sami-docs-var">
-            <div class="sami-docs-var__demo">
-              <sami-avatar name="Norte Café" size="40" decorative shape="circle"></sami-avatar>
-            </div>
-            <figcaption><code translate="no">shape="circle"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
-          </figure>
-          <figure class="sami-docs-var">
-            <div class="sami-docs-var__demo">
-              <sami-avatar name="Norte Café" size="40" decorative shape="square"></sami-avatar>
-            </div>
-            <figcaption><code translate="no">shape="square"</code></figcaption>
-          </figure>
-        </div>
-        <template class="sami-docs-src">
-          <div class="sami-docs-vars">
-            <figure class="sami-docs-var">
-              <div class="sami-docs-var__demo">
-                <sami-avatar name="Norte Café" size="40" decorative shape="circle"></sami-avatar>
-              </div>
-              <figcaption><code translate="no">shape="circle"</code> <span class="sami-docs-var__def">(por defecto)</span></figcaption>
-            </figure>
-            <figure class="sami-docs-var">
-              <div class="sami-docs-var__demo">
-                <sami-avatar name="Norte Café" size="40" decorative shape="square"></sami-avatar>
-              </div>
-              <figcaption><code translate="no">shape="square"</code></figcaption>
-            </figure>
-          </div>
-        </template>
-        <sami-code-snippet class="sami-gallery-code" collapsible>
-          <script type="text/plain" data-language="html">
-            <sami-avatar name="Norte Café" size="40" decorative shape="circle"></sami-avatar>
-            <sami-avatar name="Norte Café" size="40" decorative shape="square"></sami-avatar>
-          </script>
-        </sami-code-snippet>
-      </section>
-      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-v-status-h">
-        <h3 class="sami-gallery-card__title" id="sami-docs-c-v-status-h">Estado</h3>
-        <div class="sami-docs-vars">
-          <figure class="sami-docs-var">
-            <div class="sami-docs-var__demo">
-              <sami-avatar name="Norte Café" size="40" decorative status="away"></sami-avatar>
-            </div>
-            <figcaption><code translate="no">status="away"</code></figcaption>
-          </figure>
-          <figure class="sami-docs-var">
-            <div class="sami-docs-var__demo">
-              <sami-avatar name="Norte Café" size="40" decorative status="busy"></sami-avatar>
-            </div>
-            <figcaption><code translate="no">status="busy"</code></figcaption>
-          </figure>
-          <figure class="sami-docs-var">
-            <div class="sami-docs-var__demo">
-              <sami-avatar name="Norte Café" size="40" decorative status="offline"></sami-avatar>
-            </div>
-            <figcaption><code translate="no">status="offline"</code></figcaption>
-          </figure>
-          <figure class="sami-docs-var">
-            <div class="sami-docs-var__demo">
-              <sami-avatar name="Norte Café" size="40" decorative status="online"></sami-avatar>
-            </div>
-            <figcaption><code translate="no">status="online"</code></figcaption>
-          </figure>
-        </div>
-        <template class="sami-docs-src">
-          <div class="sami-docs-vars">
-            <figure class="sami-docs-var">
-              <div class="sami-docs-var__demo">
-                <sami-avatar name="Norte Café" size="40" decorative status="away"></sami-avatar>
-              </div>
-              <figcaption><code translate="no">status="away"</code></figcaption>
-            </figure>
-            <figure class="sami-docs-var">
-              <div class="sami-docs-var__demo">
-                <sami-avatar name="Norte Café" size="40" decorative status="busy"></sami-avatar>
-              </div>
-              <figcaption><code translate="no">status="busy"</code></figcaption>
-            </figure>
-            <figure class="sami-docs-var">
-              <div class="sami-docs-var__demo">
-                <sami-avatar name="Norte Café" size="40" decorative status="offline"></sami-avatar>
-              </div>
-              <figcaption><code translate="no">status="offline"</code></figcaption>
-            </figure>
-            <figure class="sami-docs-var">
-              <div class="sami-docs-var__demo">
-                <sami-avatar name="Norte Café" size="40" decorative status="online"></sami-avatar>
-              </div>
-              <figcaption><code translate="no">status="online"</code></figcaption>
-            </figure>
-          </div>
-        </template>
-        <sami-code-snippet class="sami-gallery-code" collapsible>
-          <script type="text/plain" data-language="html">
-            <sami-avatar name="Norte Café" size="40" decorative status="away"></sami-avatar>
-            <sami-avatar name="Norte Café" size="40" decorative status="busy"></sami-avatar>
-            <sami-avatar name="Norte Café" size="40" decorative status="offline"></sami-avatar>
-            <sami-avatar name="Norte Café" size="40" decorative status="online"></sami-avatar>
-          </script>
-        </sami-code-snippet>
-      </section>
-      <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
-      <div class="sami-docs-more-grid">
-      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
-        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">status</code> y <code translate="no">size</code></h4>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">status</code> y <code translate="no">size</code></h4>
         <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-identidad.html#sami-gallery-title-people">Avatares</a></p>
         <div class="sami-docs-demo">
           <sami-avatar name="Ana Torres" status="online" size="56"></sami-avatar>
@@ -328,28 +345,11 @@
           </script>
         </sami-code-snippet>
       </section>
-      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
-        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">status</code> y <code translate="no">size</code></h4>
-        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-identidad.html#sami-gallery-title-people">Avatares</a></p>
-        <div class="sami-docs-demo">
-          <sami-avatar name="Luis Pérez" status="away" size="56"></sami-avatar>
-        </div>
-        <template class="sami-docs-src">
-          <div class="sami-docs-demo">
-            <sami-avatar name="Luis Pérez" status="away" size="56"></sami-avatar>
-          </div>
-        </template>
-        <sami-code-snippet class="sami-gallery-code" collapsible>
-          <script type="text/plain" data-language="html">
-            <sami-avatar name="Luis Pérez" status="away" size="56"></sami-avatar>
-          </script>
-        </sami-code-snippet>
-      </section>
       </div>
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-identidad.html#sami-gallery-title-people"><span>Avatares</span></a></li><li><a class="sami-docs-chip" href="components-movil.html#sami-gallery-title-sliding"><span>Acciones al deslizar</span></a></li><li><a class="sami-docs-chip" href="components-movil.html#sami-gallery-title-refresher"><span>Deslizar para actualizar</span></a></li><li><a class="sami-docs-chip" href="components-tarjetas.html#sami-gallery-title-cards"><span>Tarjetas y estadísticas</span></a></li><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-side"><span>Barras laterales y menús</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-identidad.html#sami-gallery-title-people"><span>Avatares</span></a></li><li><a class="sami-docs-chip" href="components-movil.html#sami-gallery-title-sliding"><span>Acciones al deslizar</span></a></li><li><a class="sami-docs-chip" href="components-movil.html#sami-gallery-title-refresher"><span>Deslizar para actualizar</span></a></li><li><a class="sami-docs-chip" href="components-medios.html#sami-gallery-title-x-crop-avatar"><span>Foto de perfil</span></a></li><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-x-topbar-actions"><span>Barra superior con buscador y acciones</span></a></li><li><a class="sami-docs-chip" href="components-tarjetas.html#sami-gallery-title-cards"><span>Tarjetas y estadísticas</span></a></li><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-side"><span>Barras laterales y menús</span></a></li></ul>
       </div>
       </div>
     </section>
@@ -361,7 +361,7 @@
 <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
 <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
 
-<sami-avatar name="Norte Café" size="40" decorative></sami-avatar>
+<sami-avatar name="Ana Torres" size="32"></sami-avatar>
         </script>
         <script type="text/plain" data-language="bash" data-label="npm">
 npm install @jersson-arrivasplata-rojas/sami
@@ -378,19 +378,19 @@ defineCustomElement(); // registra <sami-avatar> y los componentes que usa
 // Tipos: HTMLSamiAvatarElement en @jersson-arrivasplata-rojas/sami
 export function Ejemplo() {
   return (
-    <sami-avatar name="Norte Café" size="40" decorative />
+    <sami-avatar name="Ana Torres" size="32" />
   );
 }
         </script>
         <script type="text/plain" data-language="vue" data-label="Vue">
 <!-- vite.config: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } }) -->
 <template>
-  <sami-avatar name="Norte Café" size="40" decorative></sami-avatar>
+  <sami-avatar name="Ana Torres" size="32"></sami-avatar>
 </template>
         </script>
         <script type="text/plain" data-language="angular" data-label="Angular">
 <!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
-<sami-avatar name="Norte Café" size="40" decorative></sami-avatar>
+<sami-avatar name="Ana Torres" size="32"></sami-avatar>
         </script>
       </sami-code-snippet>
       <p class="sami-docs-note">Svelte, Solid y los demás, y los detalles de cada framework: <a href="components.html#sami-docs-install">guía de instalación</a> · <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía por framework</a>.</p>

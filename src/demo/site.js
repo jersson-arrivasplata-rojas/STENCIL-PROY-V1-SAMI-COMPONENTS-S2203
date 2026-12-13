@@ -11,6 +11,8 @@
   - Iconos no tiene pestaña propia: es parte de Diseño (su catálogo sale en el menú lateral).
   - Fuera de la barra, lo que es solo del proyecto SAMI (créditos, creador, cómo aportar): sigue en
     la Guía SAMI, al final del menú lateral, y en el pie de la barra lateral.
+  - Skills IA: las SAMI Skills (sami-skills/) para que los agentes de IA (Claude, Copilot,
+    Cursor, Codex…) diseñen y construyan con SAMI en el proyecto de quien lo usa.
   - A la derecha, siempre igual: el buscador, GitHub, el idioma y el tema (siteChrome()).
 
   Sin dependencias del DOM: Node lo importa para generar las páginas.
@@ -29,6 +31,7 @@ export const SITE = [
   { id: 'diseno', label: 'Diseño', href: 'components-marca.html', icon: 'palette', pages: ['components-marca.html', 'iconos.html'] },
   { id: 'componentes', label: 'Componentes', href: 'componentes.html', icon: 'layout-grid' },
   { id: 'ejemplos', label: 'Ejemplos', href: 'ejemplos.html', icon: 'monitor' },
+  { id: 'skills', label: 'Skills IA', href: 'components-skills.html', icon: 'bot', pages: ['components-skills.html'] },
 ];
 
 /** Sección de una página de la guía por su archivo (o `fallback` si no es de la guía). */
@@ -68,13 +71,22 @@ export function actionsHtml() {
 export const PAGE_LOADER = '<sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>';
 
 /**
+ * Versión del paquete en la barra lateral («Documentación · v1.0.0») y en la cabecera de la guía
+ * («SAMI Components · v1.0.0»). Los generadores la toman de package.json: al subir de versión no
+ * se edita ninguna página a mano.
+ */
+export function stampVersion(html, version) {
+  return version ? html.replace(/((?:Documentación|SAMI Components) · v)\d+\.\d+\.\d+(?:-[\w.]+)?/g, '$1' + version) : html;
+}
+
+/**
  * Aplica a una página la barra común: secciones (`current` marcada), el buscador a la derecha
  * (search-placement="end"), la carga de la página (PAGE_LOADER) y, en la guía, las acciones de
- * actionsHtml(). La usan los
+ * actionsHtml() y la versión del paquete (stampVersion). La usan los
  * generadores (gallery-snippets.js y docs-site.js) para que ninguna página la copie a mano.
  */
-export function siteChrome(html, current = '') {
-  return html
+export function siteChrome(html, current = '', version = '') {
+  return stampVersion(html, version)
     .replace(/<(nav|sami-nav-overflow) class="sami-docs-topnav"[\s\S]*?<\/\1>/, topnavHtml(current))
     .replace(/<sami-topbar slot="topbar"(?![^>]*search-placement)/, '<sami-topbar slot="topbar" search-placement="end"')
     .replace(/<div slot="actions" class="sami-docs-actions">[\s\S]*?<\/div>/, () => actionsHtml())

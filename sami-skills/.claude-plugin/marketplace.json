@@ -1,0 +1,33 @@
+{
+  "name": "sami",
+  "owner": {
+    "name": "Jersson G. Arrivasplata Rojas",
+    "url": "https://jerssonarrivasplata.com"
+  },
+  "metadata": {
+    "description": "Marketplace de SAMI Components para Claude Code.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "sami-skills",
+      "source": "./",
+      "description": "Skills de SAMI: diseño (tokens, marca, tema, estados, movimiento) y componentes (<sami-…> en cualquier framework).",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "homepage": "https://sami.jerssonarrivasplata.com",
+      "license": "MIT",
+      "keywords": [
+        "sami",
+        "design-system",
+        "web-components",
+        "design-tokens",
+        "accessibility",
+        "i18n"
+      ]
+    }
+  ]
+}

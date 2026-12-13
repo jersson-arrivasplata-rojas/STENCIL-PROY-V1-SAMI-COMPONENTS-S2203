@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -178,7 +178,7 @@
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-sheet&gt;</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-sheet&gt;&lt;/sami-sheet&gt;" label="Copiar la etiqueta"></sami-copy-button>
-        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-movil.html#sami-gallery-title-sheet" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/mobile/sheet/sheet.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/mobile/sheet/readme.md" target="_blank" label="Readme"></sami-button></span>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-movil.html#sami-gallery-title-x-sheet-locked" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/mobile/sheet/sheet.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/mobile/sheet/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
     </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-mobile" aria-labelledby="sami-docs-c-mobile">
@@ -189,41 +189,115 @@
     <section class="sami-docs-block" aria-labelledby="sami-docs-c-examples">
       <h2 id="sami-docs-c-examples">Ejemplos</h2>
       <div class="sami-docs-examples">
-      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-sheet">
-        <h3 class="sami-gallery-card__title" id="sami-gallery-title-sheet">Hoja inferior con alturas</h3>
-        <p class="sami-small sami-text-muted sami-mb-3">Sube desde abajo y se detiene en las alturas que le indiques. Arrastra el asa, tócala o usa las flechas para cambiar de altura; arrástrala hacia abajo para cerrar. El pie queda fijo.</p>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-sheet-locked">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-sheet-locked">Hoja que exige una decisión</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>dismissible="false"</code> no se cierra con el fondo, Esc ni arrastrando; sin asa (<code>handle="false"</code>) ni botón cerrar (<code>close-button="false"</code>): solo con sus botones.</p>
         <div class="sami-gallery-row">
-          <sami-button id="sami-gallery-sheet-open" size="sm" variant="primary" icon="settings" label="Abrir filtros"></sami-button>
+          <sami-button id="sami-gallery-x-sheet2-open" icon="file-text" label="Ver términos"></sami-button>
         </div>
-        <sami-sheet id="sami-gallery-sheet" heading="Filtros" breakpoints="[0.4, 0.75, 1]">
-          <div class="sami-gallery-stackcol">
-            <sami-switch label="Solo pedidos pagados" checked></sami-switch>
-            <sami-switch label="Con envío a domicilio"></sami-switch>
-            <sami-switch label="Clientes con RUC"></sami-switch>
-          </div>
-          <div slot="footer">
-            <sami-button id="sami-gallery-sheet-apply" variant="primary" label="Aplicar" block></sami-button>
+        <sami-sheet id="sami-gallery-x-sheet2" heading="Términos del servicio" breakpoints="[0.6]" dismissible="false" handle="false" close-button="false">
+          <p>Para usar Norte Café Club debes aceptar los términos: envíos mensuales, pausa y cancelación sin costo, y cobro automático a tu tarjeta.</p>
+          <div slot="footer" class="sami-d-flex sami-gap-2">
+            <sami-button id="sami-gallery-x-sheet2-no" label="Rechazar"></sami-button>
+            <sami-button id="sami-gallery-x-sheet2-ok" variant="primary" label="Aceptar"></sami-button>
           </div>
         </sami-sheet>
-        <p class="sami-small sami-text-muted sami-mt-3 sami-mb-0" id="sami-gallery-sheet-out" aria-live="polite"></p>
-
+        <template data-snippet-js>
+          const terminos = document.querySelector('sami-sheet');
+          terminos.present();
+          document.querySelector('#aceptar').addEventListener('click', () => terminos.dismiss());
+        </template>
         <sami-code-snippet class="sami-gallery-code" collapsible>
           <script type="text/plain" data-language="html">
-            <p class="sami-small sami-text-muted sami-mb-3">Sube desde abajo y se detiene en las alturas que le indiques. Arrastra el asa, tócala o usa las flechas para cambiar de altura; arrástrala hacia abajo para cerrar. El pie queda fijo.</p>
-            <sami-button id="sami-gallery-sheet-open" size="sm" variant="primary" icon="settings" label="Abrir filtros"></sami-button>
-            <sami-sheet id="sami-gallery-sheet" heading="Filtros" breakpoints="[0.4, 0.75, 1]">
-              <sami-switch label="Solo pedidos pagados" checked></sami-switch>
-              <sami-switch label="Con envío a domicilio"></sami-switch>
-              <sami-switch label="Clientes con RUC"></sami-switch>
-              <div slot="footer">
-                <sami-button id="sami-gallery-sheet-apply" variant="primary" label="Aplicar" block></sami-button>
+            <sami-button id="sami-gallery-x-sheet2-open" icon="file-text" label="Ver términos"></sami-button>
+            <sami-sheet id="sami-gallery-x-sheet2" heading="Términos del servicio" breakpoints="[0.6]" dismissible="false" handle="false" close-button="false">
+              <p>Para usar Norte Café Club debes aceptar los términos: envíos mensuales, pausa y cancelación sin costo, y cobro automático a tu tarjeta.</p>
+              <div slot="footer" class="sami-d-flex sami-gap-2">
+                <sami-button id="sami-gallery-x-sheet2-no" label="Rechazar"></sami-button>
+                <sami-button id="sami-gallery-x-sheet2-ok" variant="primary" label="Aceptar"></sami-button>
               </div>
             </sami-sheet>
           </script>
           <script type="text/plain" data-language="js">
-            document.querySelector('#sami-gallery-sheet-open').addEventListener('click', e => console.log(e.detail));
-            document.querySelector('#sami-gallery-sheet').addEventListener('samiBreakpoint', e => console.log(e.detail));
-            document.querySelector('#sami-gallery-sheet-apply').addEventListener('click', e => console.log(e.detail));
+            const terminos = document.querySelector('sami-sheet');
+            terminos.present();
+            document.querySelector('#aceptar').addEventListener('click', () => terminos.dismiss());
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-sheet-auto">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-sheet-auto">Hoja a la medida del contenido, con acciones</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>breakpoints="auto"</code> la ajusta a su contenido; el slot <code>footer</code> deja los botones fijos abajo.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-sheet-open" icon="truck" label="Elegir envío"></sami-button>
+        </div>
+        <p id="sami-gallery-x-sheet-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-sheet id="sami-gallery-x-sheet" heading="Tipo de envío" breakpoints="auto">
+          <sami-radio-group id="sami-gallery-x-sheet-radio" label="Envío" hide-label value="normal" options='[{"value":"normal","label":"Normal · 2 a 3 días","hint":"Gratis"},{"value":"express","label":"Express · mañana","hint":"S/ 12,00"},{"value":"tienda","label":"Recojo en tienda","hint":"Hoy desde las 16:00"}]'></sami-radio-group>
+          <div slot="footer" class="sami-d-flex sami-gap-2">
+            <sami-button id="sami-gallery-x-sheet-cancel" label="Cancelar"></sami-button>
+            <sami-button id="sami-gallery-x-sheet-ok" variant="primary" label="Confirmar"></sami-button>
+          </div>
+        </sami-sheet>
+        <template data-snippet-js>
+          const hoja = document.querySelector('sami-sheet');
+          document.querySelector('#elegir-envio').addEventListener('click', () => hoja.present());
+          document.querySelector('#confirmar').addEventListener('click', () => hoja.dismiss());
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-sheet-open" icon="truck" label="Elegir envío"></sami-button>
+            <sami-sheet id="sami-gallery-x-sheet" heading="Tipo de envío" breakpoints="auto">
+              <sami-radio-group id="sami-gallery-x-sheet-radio" label="Envío" hide-label value="normal" options='[{"value":"normal","label":"Normal · 2 a 3 días","hint":"Gratis"},{"value":"express","label":"Express · mañana","hint":"S/ 12,00"},{"value":"tienda","label":"Recojo en tienda","hint":"Hoy desde las 16:00"}]'></sami-radio-group>
+              <div slot="footer" class="sami-d-flex sami-gap-2">
+                <sami-button id="sami-gallery-x-sheet-cancel" label="Cancelar"></sami-button>
+                <sami-button id="sami-gallery-x-sheet-ok" variant="primary" label="Confirmar"></sami-button>
+              </div>
+            </sami-sheet>
+          </script>
+          <script type="text/plain" data-language="js">
+            const hoja = document.querySelector('sami-sheet');
+            document.querySelector('#elegir-envio').addEventListener('click', () => hoja.present());
+            document.querySelector('#confirmar').addEventListener('click', () => hoja.dismiss());
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-sheet-footer">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-sheet-footer">Hoja con tres alturas y acciones al pie</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>breakpoints</code> define las paradas e <code>initial-breakpoint</code> la de apertura; el slot <code>footer</code> deja las acciones fijas. <code>setBreakpoint()</code> la cambia desde fuera y <code>samiBreakpoint</code> avisa.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-sheet3-open" icon="map-pin" label="Elegir tienda"></sami-button>
+        </div>
+        <p id="sami-gallery-x-sheet3-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-sheet id="sami-gallery-x-sheet3" heading="Tiendas cerca de ti" breakpoints="[0.3, 0.6, 0.95]" initial-breakpoint="0.6">
+          <sami-radio-group name="tienda" label="Tienda" value="miraflores" options='[{"value":"miraflores","label":"Norte Café Miraflores","description":"A 650 m · abierto hasta las 22:00"},{"value":"barranco","label":"Norte Café Barranco","description":"A 2,1 km · abierto hasta las 23:00"},{"value":"surco","label":"Norte Café Surco","description":"A 4,8 km · cierra a las 20:00"}]'></sami-radio-group>
+          <div slot="footer" class="sami-d-flex sami-gap-2">
+            <sami-button id="sami-gallery-x-sheet3-max" label="Ver más"></sami-button>
+            <sami-button id="sami-gallery-x-sheet3-ok" variant="primary" label="Elegir"></sami-button>
+          </div>
+        </sami-sheet>
+        <template data-snippet-js>
+          const hoja = document.querySelector('sami-sheet');
+          hoja.present();                       // abre en initial-breakpoint (0.6)
+          document.querySelector('#ver-mas').addEventListener('click', () => hoja.setBreakpoint(0.95));
+          hoja.addEventListener('samiBreakpoint', e => console.log(e.detail.value));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-sheet3-open" icon="map-pin" label="Elegir tienda"></sami-button>
+            <sami-sheet id="sami-gallery-x-sheet3" heading="Tiendas cerca de ti" breakpoints="[0.3, 0.6, 0.95]" initial-breakpoint="0.6">
+              <sami-radio-group name="tienda" label="Tienda" value="miraflores" options='[{"value":"miraflores","label":"Norte Café Miraflores","description":"A 650 m · abierto hasta las 22:00"},{"value":"barranco","label":"Norte Café Barranco","description":"A 2,1 km · abierto hasta las 23:00"},{"value":"surco","label":"Norte Café Surco","description":"A 4,8 km · cierra a las 20:00"}]'></sami-radio-group>
+              <div slot="footer" class="sami-d-flex sami-gap-2">
+                <sami-button id="sami-gallery-x-sheet3-max" label="Ver más"></sami-button>
+                <sami-button id="sami-gallery-x-sheet3-ok" variant="primary" label="Elegir"></sami-button>
+              </div>
+            </sami-sheet>
+          </script>
+          <script type="text/plain" data-language="js">
+            const hoja = document.querySelector('sami-sheet');
+            hoja.present();                       // abre en initial-breakpoint (0.6)
+            document.querySelector('#ver-mas').addEventListener('click', () => hoja.setBreakpoint(0.95));
+            hoja.addEventListener('samiBreakpoint', e => console.log(e.detail.value));
           </script>
         </sami-code-snippet>
       </section>
@@ -262,7 +336,13 @@ await el.setBreakpoint(0.5);
 <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
 <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
 
-<sami-sheet heading="Filtros" breakpoints="[0.4, 0.75, 1]"></sami-sheet>
+<sami-sheet
+  heading="Términos del servicio"
+  breakpoints="[0.6]"
+  dismissible="false"
+  handle="false"
+  close-button="false"
+></sami-sheet>
         </script>
         <script type="text/plain" data-language="js" data-label="JavaScript">
 const el = document.querySelector('sami-sheet');
@@ -294,8 +374,11 @@ export function Ejemplo() {
   return (
     <sami-sheet
       onsamiBreakpoint={e => console.log(e.detail)}
-      heading="Filtros"
-      breakpoints="[0.4, 0.75, 1]"
+      heading="Términos del servicio"
+      breakpoints="[0.6]"
+      dismissible="false"
+      handle="false"
+      close-button="false"
     />
   );
 }
@@ -305,8 +388,11 @@ export function Ejemplo() {
 <template>
   <sami-sheet
     @samiBreakpoint="onChange"
-    heading="Filtros"
-    breakpoints="[0.4, 0.75, 1]"
+    heading="Términos del servicio"
+    breakpoints="[0.6]"
+    dismissible="false"
+    handle="false"
+    close-button="false"
   ></sami-sheet>
 </template>
 
@@ -318,8 +404,11 @@ const onChange = event => console.log(event.detail);
 <!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
 <sami-sheet
   (samiBreakpoint)="onChange($event.detail)"
-  heading="Filtros"
-  breakpoints="[0.4, 0.75, 1]"
+  heading="Términos del servicio"
+  breakpoints="[0.6]"
+  dismissible="false"
+  handle="false"
+  close-button="false"
 ></sami-sheet>
         </script>
       </sami-code-snippet>
@@ -384,12 +473,12 @@ const onChange = event => console.log(event.detail);
       <h3 class="sami-docs-h3">Lo usan</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-datetime-button.html"><span>Botón de fecha y hora</span><code translate="no">sami-datetime-button</code></a></li></ul>
       <h3 class="sami-docs-h3">En Móvil e híbridas</h3>
-      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-offline-banner.html"><span>Aviso sin conexión</span><code translate="no">sami-offline-banner</code></a></li><li><a class="sami-docs-chip" href="componente-install-banner.html"><span>Banner de instalación</span><code translate="no">sami-install-banner</code></a></li><li><a class="sami-docs-chip" href="componente-toolbar.html"><span>Barra de herramientas móvil</span><code translate="no">sami-toolbar</code></a></li><li><a class="sami-docs-chip" href="componente-onboarding.html"><span>Bienvenida</span><code translate="no">sami-onboarding</code></a></li><li><a class="sami-docs-chip" href="componente-datetime-button.html"><span>Botón de fecha y hora</span><code translate="no">sami-datetime-button</code></a></li><li><a class="sami-docs-chip" href="componente-loading.html"><span>Carga a pantalla completa</span><code translate="no">sami-loading</code></a></li><li><a class="sami-docs-chip" href="componente-refresher.html"><span>Deslizar para actualizar</span><code translate="no">sami-refresher</code></a></li><li><a class="sami-docs-chip" href="componente-item-sliding.html"><span>Elemento deslizable</span><code translate="no">sami-item-sliding</code></a></li><li><a class="sami-docs-chip" href="componente-signature-pad.html"><span>Firma</span><code translate="no">sami-signature-pad</code></a></li><li><a class="sami-docs-chip" href="componente-action-sheet.html"><span>Hoja de acciones</span><code translate="no">sami-action-sheet</code></a></li><li><a class="sami-docs-chip" href="componente-barcode-scanner.html"><span>Lector de códigos</span><code translate="no">sami-barcode-scanner</code></a></li><li><a class="sami-docs-chip" href="componente-nav-stack.html"><span>Pila de pantallas</span><code translate="no">sami-nav-stack</code></a></li><li><a class="sami-docs-chip" href="componente-infinite-scroll.html"><span>Scroll infinito</span><code translate="no">sami-infinite-scroll</code></a></li><li><a class="sami-docs-chip" href="componente-wheel-picker.html"><span>Selector de rueda</span><code translate="no">sami-wheel-picker</code></a></li></ul>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-offline-banner.html"><span>Aviso sin conexión</span><code translate="no">sami-offline-banner</code></a></li><li><a class="sami-docs-chip" href="componente-install-banner.html"><span>Banner de instalación</span><code translate="no">sami-install-banner</code></a></li><li><a class="sami-docs-chip" href="componente-toolbar.html"><span>Barra de herramientas móvil</span><code translate="no">sami-toolbar</code></a></li><li><a class="sami-docs-chip" href="componente-onboarding.html"><span>Bienvenida</span><code translate="no">sami-onboarding</code></a></li><li><a class="sami-docs-chip" href="componente-toggle-button.html"><span>Botón de alternar</span><code translate="no">sami-toggle-button</code></a></li><li><a class="sami-docs-chip" href="componente-datetime-button.html"><span>Botón de fecha y hora</span><code translate="no">sami-datetime-button</code></a></li><li><a class="sami-docs-chip" href="componente-loading.html"><span>Carga a pantalla completa</span><code translate="no">sami-loading</code></a></li><li><a class="sami-docs-chip" href="componente-refresher.html"><span>Deslizar para actualizar</span><code translate="no">sami-refresher</code></a></li><li><a class="sami-docs-chip" href="componente-item-sliding.html"><span>Elemento deslizable</span><code translate="no">sami-item-sliding</code></a></li><li><a class="sami-docs-chip" href="componente-signature-pad.html"><span>Firma</span><code translate="no">sami-signature-pad</code></a></li><li><a class="sami-docs-chip" href="componente-form.html"><span>Formulario</span><code translate="no">sami-form</code></a></li><li><a class="sami-docs-chip" href="componente-action-sheet.html"><span>Hoja de acciones</span><code translate="no">sami-action-sheet</code></a></li><li><a class="sami-docs-chip" href="componente-barcode-scanner.html"><span>Lector de códigos</span><code translate="no">sami-barcode-scanner</code></a></li><li><a class="sami-docs-chip" href="componente-nav-stack.html"><span>Pila de pantallas</span><code translate="no">sami-nav-stack</code></a></li><li><a class="sami-docs-chip" href="componente-infinite-scroll.html"><span>Scroll infinito</span><code translate="no">sami-infinite-scroll</code></a></li><li><a class="sami-docs-chip" href="componente-wheel-picker.html"><span>Selector de rueda</span><code translate="no">sami-wheel-picker</code></a></li></ul>
     </section>
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Hoja de acciones","href":"componente-action-sheet.html"}' next='{"title":"Lector de códigos","href":"componente-barcode-scanner.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-gallery-title-sheet","label":"Hoja inferior con alturas","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-gallery-title-x-sheet-locked","label":"Hoja que exige una decisión","level":3},{"id":"sami-gallery-title-x-sheet-auto","label":"Hoja a la medida del contenido, con acciones","level":3},{"id":"sami-gallery-title-x-sheet-footer","label":"Hoja con tres alturas y acciones al pie","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

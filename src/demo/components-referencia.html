@@ -138,7 +138,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -154,7 +154,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -339,66 +339,6 @@
             </script>
             <p slot="output"><strong>¡Hola!</strong> Lima, Perú · disponible para conversar</p>
           </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
-            </script>
-          </sami-code-snippet>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-code-snippet hide-heading runnable line-numbers heading="Perfil profesional" output-label="stdout · exit 0">
@@ -510,6 +450,81 @@
           </sami-code-snippet>
         </section>
 
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-anatomy-more">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-anatomy-more">Explicar códigos y versiones</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Cualquier identificador con partes: <code>separator</code> cambia el guion por otro carácter (o ninguno) y <code>tone</code> resalta la parte importante.</p>
+        <div class="sami-gallery-stack">
+          <sami-anatomy segments='[{"text":"F001","caption":"Serie"},{"text":"00004821","caption":"Correlativo","tone":"accent"}]'></sami-anatomy>
+          <sami-anatomy separator="." segments='[{"text":"2","caption":"Mayor","tone":"strong"},{"text":"4","caption":"Menor"},{"text":"1","caption":"Parche","tone":"accent"}]'></sami-anatomy>
+        </div>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-anatomy segments='[{"text":"F001","caption":"Serie"},{"text":"00004821","caption":"Correlativo","tone":"accent"}]'></sami-anatomy>
+            <sami-anatomy separator="." segments='[{"text":"2","caption":"Mayor","tone":"strong"},{"text":"4","caption":"Menor"},{"text":"1","caption":"Parche","tone":"accent"}]'></sami-anatomy>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-arch-simple">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-arch-simple">Arquitectura de una app sencilla</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Cada carril (<code>lanes</code>) tiene nodos con <code>title</code> y <code>meta</code>; <code>emphasis</code> destaca el principal, <code>href</code> lo vuelve enlace y <code>columns</code> fija cuántos van por fila.</p>
+        <sami-architecture label="Norte Café: arquitectura de la app" lanes='[{"label":"clientes","nodes":[{"title":"App móvil","meta":"PWA"},{"title":"Web","meta":"SAMI"}]},{"label":"servicios","nodes":[{"title":"API","meta":"Node","emphasis":true,"href":"#"},{"title":"Pagos","meta":"Pasarela"},{"title":"Correo","meta":"Colas"}]},{"label":"datos","columns":2,"nodes":[{"title":"Base de datos","meta":"PostgreSQL"},{"title":"Archivos","meta":"Almacenamiento"}]}]'></sami-architecture>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-architecture label="Norte Café: arquitectura de la app" lanes='[{"label":"clientes","nodes":[{"title":"App móvil","meta":"PWA"},{"title":"Web","meta":"SAMI"}]},{"label":"servicios","nodes":[{"title":"API","meta":"Node","emphasis":true,"href":"#"},{"title":"Pagos","meta":"Pasarela"},{"title":"Correo","meta":"Colas"}]},{"label":"datos","columns":2,"nodes":[{"title":"Base de datos","meta":"PostgreSQL"},{"title":"Archivos","meta":"Almacenamiento"}]}]'></sami-architecture>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-blueprint-room">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-blueprint-room">Medidas de muebles en centímetros</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Todas las piezas a la misma escala: <code>unit="cm"</code>, <code>shape="round"</code> para mesas redondas y <code>widthLabel</code>/<code>heightLabel</code> para cotas con texto propio.</p>
+        <sami-blueprint label="Muebles de la sala" unit="cm" size="200" scale-bar="100" items='[{"label":"Sofá","width":220,"height":90},{"label":"Mesa de centro","width":90,"height":90,"shape":"round","widthLabel":"Ø 90 cm","heightLabel":""},{"label":"Rack de TV","width":180,"height":40}]'></sami-blueprint>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-blueprint label="Muebles de la sala" unit="cm" size="200" scale-bar="100" items='[{"label":"Sofá","width":220,"height":90},{"label":"Mesa de centro","width":90,"height":90,"shape":"round","widthLabel":"Ø 90 cm","heightLabel":""},{"label":"Rack de TV","width":180,"height":40}]'></sami-blueprint>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-fab-extended">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-fab-extended">Botón flotante con texto, a la izquierda</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>extended</code> muestra el texto junto al icono, <code>kind="link"</code> lo vuelve un enlace (<code>href</code>) y <code>position="bottom-left"</code> lo pasa a la esquina izquierda. <code>kind="top"</code> es «Volver arriba».</p>
+        <div class="sami-gallery-ref-fab">
+          <sami-fab kind="link" extended icon="plus" label="Nueva venta" href="#"></sami-fab>
+          <sami-fab kind="link" position="bottom-left" tone="neutral" icon="help-circle" label="Ayuda" href="#"></sami-fab>
+        </div>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-fab kind="link" extended icon="plus" label="Nueva venta" href="#"></sami-fab>
+            <sami-fab kind="link" position="bottom-left" tone="neutral" icon="help-circle" label="Ayuda" href="#"></sami-fab>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-arch-flow">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-arch-flow">Flujo de datos: comprobantes electrónicos</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">No solo para servicios: cada carril puede ser una etapa de un flujo, de izquierda a derecha. <code>emphasis</code> marca el paso crítico y <code>meta</code> dice con qué se hace.</p>
+        <sami-architecture label="Norte Labs: emisión de comprobantes electrónicos" lanes='[{"label":"origen","nodes":[{"title":"Caja","meta":"POS"},{"title":"Tienda web","meta":"SAMI"}]},{"label":"proceso","nodes":[{"title":"Cola","meta":"Mensajes"},{"title":"Firma digital","meta":"Certificado","emphasis":true}]},{"label":"destino","nodes":[{"title":"Administración tributaria","meta":"Validación"},{"title":"Archivo","meta":"PDF y XML"},{"title":"Correo al cliente","meta":"Envío"}]}]'></sami-architecture>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-architecture label="Norte Labs: emisión de comprobantes electrónicos" lanes='[{"label":"origen","nodes":[{"title":"Caja","meta":"POS"},{"title":"Tienda web","meta":"SAMI"}]},{"label":"proceso","nodes":[{"title":"Cola","meta":"Mensajes"},{"title":"Firma digital","meta":"Certificado","emphasis":true}]},{"label":"destino","nodes":[{"title":"Administración tributaria","meta":"Validación"},{"title":"Archivo","meta":"PDF y XML"},{"title":"Correo al cliente","meta":"Envío"}]}]'></sami-architecture>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-blueprint-rooms">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-blueprint-rooms">Ambientes de una oficina, en metros</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>unit="m"</code> para ambientes; <code>scale-bar="2"</code> dibuja una barra de 2 m y <code>size</code> fija cuántos píxeles ocupa la medida más grande. Todas las piezas comparten escala.</p>
+        <sami-blueprint label="Ambientes de la oficina de Norte Labs" unit="m" size="220" scale-bar="2" items='[{"label":"Sala de reuniones","width":6,"height":4},{"label":"Recepción","width":3,"height":3},{"label":"Cocina","width":3,"height":2},{"label":"Mesa redonda","width":2,"height":2,"shape":"round","widthLabel":"Ø 2 m","heightLabel":""}]'></sami-blueprint>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-blueprint label="Ambientes de la oficina de Norte Labs" unit="m" size="220" scale-bar="2" items='[{"label":"Sala de reuniones","width":6,"height":4},{"label":"Recepción","width":3,"height":3},{"label":"Cocina","width":3,"height":2},{"label":"Mesa redonda","width":2,"height":2,"shape":"round","widthLabel":"Ø 2 m","heightLabel":""}]'></sami-blueprint>
+          </script>
+        </sami-code-snippet>
+      </section>
         </div>
       </section>
     </div>

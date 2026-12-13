@@ -110,6 +110,8 @@ export const config: Config = {
         { src: 'llms.txt', dest: 'llms.txt' },
         // Guías (enlazadas desde llms.txt y el readme)
         { src: '../docs', dest: 'docs' },
+        // SAMI Skills para agentes de IA: los ZIP para Claude.ai y las referencias (demo/components-skills.html)
+        { src: '../sami-skills', dest: 'sami-skills' },
       ],
       baseUrl: 'http://localhost:8016/',
       prerenderConfig: './prerender.config.ts',

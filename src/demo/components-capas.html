@@ -138,7 +138,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -154,7 +154,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -177,7 +177,7 @@
             <sami-button id="m-confirm" variant="danger" icon="trash" label="Eliminar proyecto"></sami-button>
             <sami-button id="m-alert" variant="ghost" icon="info" label="Aviso"></sami-button>
           </div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-button id="m-sm" variant="secondary" label="Pequeño"></sami-button>
@@ -204,7 +204,7 @@
             <sami-button id="open-sheet" variant="secondary" label="Hoja inferior" icon="sliders"></sami-button>
             <sami-button id="open-full" variant="secondary" label="Modal completo" icon="maximize"></sami-button>
           </div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-tooltip text="Descarga los datos visibles en CSV">
@@ -222,6 +222,207 @@
           </sami-code-snippet>
         </section>
 
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-drawer-left">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-drawer-left">Menú lateral desde la izquierda</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>side="left"</code> y <code>size="sm"</code>: el menú de un sitio en el teléfono. El slot <code>footer</code> deja acciones fijas al pie.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-drawer-open" icon="menu" label="Abrir menú"></sami-button>
+        </div>
+        <sami-drawer id="sami-gallery-x-drawer" side="left" size="sm" heading="Norte Café">
+          <sami-list-group mode="action" flush items='[{"id":"inicio","label":"Inicio","icon":"home"},{"id":"tienda","label":"Tienda","icon":"shopping-bag"},{"id":"club","label":"Club","icon":"repeat"},{"id":"contacto","label":"Contacto","icon":"mail"}]'></sami-list-group>
+          <div slot="footer" class="sami-d-flex sami-gap-2">
+            <sami-button block variant="primary" label="Iniciar sesión"></sami-button>
+          </div>
+        </sami-drawer>
+        <template data-snippet-js>
+          const menu = document.querySelector('sami-drawer');
+          document.querySelector('#abrir-menu').addEventListener('click', () => menu.show());
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-drawer-open" icon="menu" label="Abrir menú"></sami-button>
+            <sami-drawer id="sami-gallery-x-drawer" side="left" size="sm" heading="Norte Café">
+              <sami-list-group mode="action" flush items='[{"id":"inicio","label":"Inicio","icon":"home"},{"id":"tienda","label":"Tienda","icon":"shopping-bag"},{"id":"club","label":"Club","icon":"repeat"},{"id":"contacto","label":"Contacto","icon":"mail"}]'></sami-list-group>
+              <div slot="footer" class="sami-d-flex sami-gap-2">
+                <sami-button block variant="primary" label="Iniciar sesión"></sami-button>
+              </div>
+            </sami-drawer>
+          </script>
+          <script type="text/plain" data-language="js">
+            const menu = document.querySelector('sami-drawer');
+            document.querySelector('#abrir-menu').addEventListener('click', () => menu.show());
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-drawer-form">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-drawer-form">Panel de edición que no se cierra por error</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>persistent</code>: no se cierra al pulsar fuera (hay un formulario a medias). <code>size="lg"</code> para formularios largos y <code>description</code> bajo el título.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-drawer2-open" icon="pencil" label="Editar cliente"></sami-button>
+        </div>
+        <sami-drawer id="sami-gallery-x-drawer2" persistent size="lg" heading="Editar cliente" description="Norte Viajes S.A.C. · RUC 20999000640">
+          <div class="sami-gallery-stack">
+            <sami-text-field label="Razón social" value="Norte Viajes S.A.C."></sami-text-field>
+            <sami-text-field label="Correo de facturación" type="email" value="facturas@norteviajes.example"></sami-text-field>
+            <sami-textarea label="Notas internas"></sami-textarea>
+          </div>
+          <div slot="footer" class="sami-d-flex sami-gap-2">
+            <sami-button id="sami-gallery-x-drawer2-cancel" label="Cancelar"></sami-button>
+            <sami-button id="sami-gallery-x-drawer2-save" variant="primary" label="Guardar"></sami-button>
+          </div>
+        </sami-drawer>
+        <template data-snippet-js>
+          const panel = document.querySelector('sami-drawer');
+          panel.show();
+          document.querySelector('#guardar').addEventListener('click', async () => {
+            await guardarCliente();
+            panel.close();
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-drawer2-open" icon="pencil" label="Editar cliente"></sami-button>
+            <sami-drawer id="sami-gallery-x-drawer2" persistent size="lg" heading="Editar cliente" description="Norte Viajes S.A.C. · RUC 20999000640">
+              <sami-text-field label="Razón social" value="Norte Viajes S.A.C."></sami-text-field>
+              <sami-text-field label="Correo de facturación" type="email" value="facturas@norteviajes.example"></sami-text-field>
+              <sami-textarea label="Notas internas"></sami-textarea>
+              <div slot="footer" class="sami-d-flex sami-gap-2">
+                <sami-button id="sami-gallery-x-drawer2-cancel" label="Cancelar"></sami-button>
+                <sami-button id="sami-gallery-x-drawer2-save" variant="primary" label="Guardar"></sami-button>
+              </div>
+            </sami-drawer>
+          </script>
+          <script type="text/plain" data-language="js">
+            const panel = document.querySelector('sami-drawer');
+            panel.show();
+            document.querySelector('#guardar').addEventListener('click', async () => {
+              await guardarCliente();
+              panel.close();
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-modal-danger">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-modal-danger">Modal de acción destructiva</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>tone="danger"</code> añade el icono de aviso y el color; el slot <code>footer</code> lleva las acciones (la principal a la derecha).</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-modal-open" variant="danger" icon="trash" label="Quitar acceso"></sami-button>
+        </div>
+        <sami-modal id="sami-gallery-x-modal" size="sm" tone="danger" heading="¿Quitar el acceso a Luis Quispe?" description="Dejará de ver los proyectos de Norte Labs.">
+          <p>Sus informes y comentarios se conservan. Puedes invitarlo de nuevo cuando quieras.</p>
+          <div slot="footer" class="sami-d-flex sami-gap-2">
+            <sami-button id="sami-gallery-x-modal-cancel" label="Cancelar"></sami-button>
+            <sami-button id="sami-gallery-x-modal-ok" variant="danger" label="Quitar acceso"></sami-button>
+          </div>
+        </sami-modal>
+        <template data-snippet-js>
+          const modal = document.querySelector('sami-modal');
+          modal.show();
+          document.querySelector('#confirmar').addEventListener('click', async () => {
+            await quitarAcceso();
+            modal.close();
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-modal-open" variant="danger" icon="trash" label="Quitar acceso"></sami-button>
+            <sami-modal id="sami-gallery-x-modal" size="sm" tone="danger" heading="¿Quitar el acceso a Luis Quispe?" description="Dejará de ver los proyectos de Norte Labs.">
+              <p>Sus informes y comentarios se conservan. Puedes invitarlo de nuevo cuando quieras.</p>
+              <div slot="footer" class="sami-d-flex sami-gap-2">
+                <sami-button id="sami-gallery-x-modal-cancel" label="Cancelar"></sami-button>
+                <sami-button id="sami-gallery-x-modal-ok" variant="danger" label="Quitar acceso"></sami-button>
+              </div>
+            </sami-modal>
+          </script>
+          <script type="text/plain" data-language="js">
+            const modal = document.querySelector('sami-modal');
+            modal.show();
+            document.querySelector('#confirmar').addEventListener('click', async () => {
+              await quitarAcceso();
+              modal.close();
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-modal-guard">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-modal-guard">Avisar antes de perder cambios</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>samiRequestClose</code> avisa del intento de cierre (Esc o ✕); con <code>preventDefault()</code> sigue abierto. Aquí, si hay texto escrito, pide confirmación. <code>persistent</code> evita que se cierre al pulsar fuera.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-modal2-open" icon="message-square" label="Escribir nota"></sami-button>
+        </div>
+        <sami-modal id="sami-gallery-x-modal2" persistent heading="Nueva nota">
+          <sami-textarea id="sami-gallery-x-modal2-text" label="Nota" placeholder="Escribe algo y prueba a cerrar…"></sami-textarea>
+          <div slot="footer" class="sami-d-flex sami-gap-2">
+            <sami-button id="sami-gallery-x-modal2-save" variant="primary" label="Guardar"></sami-button>
+          </div>
+        </sami-modal>
+        <template data-snippet-js>
+          const modal = document.querySelector('sami-modal');
+          modal.addEventListener('samiRequestClose', async e => {
+            // e.detail: 'escape' | 'close-button' (con persistent, el clic en el fondo no cierra)
+            if (!nota.value) return;          // nada que perder: se cierra
+            e.preventDefault();               // sigue abierto hasta que confirme
+            if (await samiConfirm({ title: '¿Descartar la nota?', confirmLabel: 'Descartar', tone: 'danger' })) modal.close();
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-modal2-open" icon="message-square" label="Escribir nota"></sami-button>
+            <sami-modal id="sami-gallery-x-modal2" persistent heading="Nueva nota">
+              <sami-textarea id="sami-gallery-x-modal2-text" label="Nota" placeholder="Escribe algo y prueba a cerrar…"></sami-textarea>
+              <div slot="footer" class="sami-d-flex sami-gap-2">
+                <sami-button id="sami-gallery-x-modal2-save" variant="primary" label="Guardar"></sami-button>
+              </div>
+            </sami-modal>
+          </script>
+          <script type="text/plain" data-language="js">
+            const modal = document.querySelector('sami-modal');
+            modal.addEventListener('samiRequestClose', async e => {
+              // e.detail: 'escape' | 'close-button' (con persistent, el clic en el fondo no cierra)
+              if (!nota.value) return;          // nada que perder: se cierra
+              e.preventDefault();               // sigue abierto hasta que confirme
+              if (await samiConfirm({ title: '¿Descartar la nota?', confirmLabel: 'Descartar', tone: 'danger' })) modal.close();
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-drawer-top">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-drawer-top">Panel desde arriba</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>side="top"</code> lo baja como una hoja horizontal: búsquedas o avisos rápidos. Con <code>side="bottom"</code> sube desde abajo.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-x-drawer3-open" icon="search" label="Buscar"></sami-button>
+        </div>
+        <sami-drawer id="sami-gallery-x-drawer3" side="top" size="sm" heading="Buscar en Norte Café">
+          <sami-text-field type="search" label="Buscar" hide-label placeholder="Productos, recetas, tiendas…"></sami-text-field>
+          <div class="sami-gallery-row sami-mt-3">
+            <sami-button size="sm" variant="ghost" icon="search" label="Café de altura"></sami-button>
+            <sami-button size="sm" variant="ghost" icon="search" label="Prensa francesa"></sami-button>
+            <sami-button size="sm" variant="ghost" icon="search" label="Tiendas abiertas"></sami-button>
+          </div>
+        </sami-drawer>
+        <template data-snippet-js>
+          document.querySelector('#buscar').addEventListener('click', () => document.querySelector('sami-drawer').show());
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-button id="sami-gallery-x-drawer3-open" icon="search" label="Buscar"></sami-button>
+            <sami-drawer id="sami-gallery-x-drawer3" side="top" size="sm" heading="Buscar en Norte Café">
+              <sami-text-field type="search" label="Buscar" hide-label placeholder="Productos, recetas, tiendas…"></sami-text-field>
+              <sami-button size="sm" variant="ghost" icon="search" label="Café de altura"></sami-button>
+              <sami-button size="sm" variant="ghost" icon="search" label="Prensa francesa"></sami-button>
+              <sami-button size="sm" variant="ghost" icon="search" label="Tiendas abiertas"></sami-button>
+            </sami-drawer>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('#buscar').addEventListener('click', () => document.querySelector('sami-drawer').show());
+          </script>
+        </sami-code-snippet>
+      </section>
         </div>
       </section>
     </div>

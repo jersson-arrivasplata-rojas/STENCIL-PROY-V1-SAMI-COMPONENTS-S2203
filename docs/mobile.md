@@ -78,7 +78,7 @@ La tabla se genera con `node scripts/mobile-support.js`, que lee `src/components
 
 <!-- mobile-support:start -->
 
-208 componentes. **Todos funcionan en una app híbrida**: son Web Components y la app es una vista web con la misma página. 28 tienen ejemplo en teléfono; en la documentación, cada ejemplo tiene además el botón **Vista móvil**, que lo muestra a 390 px.
+208 componentes. **Todos funcionan en una app híbrida**: son Web Components y la app es una vista web con la misma página. 33 tienen ejemplo en teléfono; en la documentación, cada ejemplo tiene además el botón **Vista móvil**, que lo muestra a 390 px.
 
 Qué pasa en el teléfono con cada uno (columna «En el teléfono»):
 
@@ -110,12 +110,12 @@ Qué pasa en el teléfono con cada uno (columna «En el teléfono»):
 | `sami-alert-dialog` | [Avisos y estados](../src/demo/components-alertas.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-amenities` | [Listas y árboles](../src/demo/components-listas.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-anatomy` | [Sitios de referencia](../src/demo/components-referencia.html) | No | Sí | Se adapta al teléfono | — |
-| `sami-app-shell` | [Documentación y componentes](../src/demo/components.html) | No | Sí | Cambia de forma en el teléfono | Por debajo de `breakpoint` (1024 px) el rail lateral pasa a un panel que se abre con el botón de menú de sami-topbar. |
+| `sami-app-shell` | [Navegación](../src/demo/components-navegacion.html) | No | Sí | Cambia de forma en el teléfono | Por debajo de `breakpoint` (1024 px) el rail lateral pasa a un panel que se abre con el botón de menú de sami-topbar. |
 | `sami-app-sidebar` | [Navegación](../src/demo/components-navegacion.html) | No | Sí | Cambia de forma en el teléfono | Dentro de sami-app-shell, en el teléfono se abre como panel deslizante y siempre expandida. |
 | `sami-architecture` | [Sitios de referencia](../src/demo/components-referencia.html) | No | Sí | Cambia de forma en el teléfono | Con poco ancho los carriles se apilan de arriba abajo. |
 | `sami-arrange` | [Diseño y rejilla](../src/demo/components-diseno.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-auth-layout` | [Diseño y rejilla](../src/demo/components-diseno.html) | No | Sí | Se adapta al teléfono | — |
-| `sami-avatar` | [Avatares, insignias y marca](../src/demo/components-identidad.html) | [Móvil e híbridas](../src/demo/components-movil.html) · [App de ejemplo](../src/demo/movil.html) | Sí | Se adapta al teléfono | — |
+| `sami-avatar` | [Navegación](../src/demo/components-navegacion.html) | [Móvil e híbridas](../src/demo/components-movil.html) · [App de ejemplo](../src/demo/movil.html) | Sí | Se adapta al teléfono | — |
 | `sami-avatar-group` | [Avatares, insignias y marca](../src/demo/components-identidad.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-badge` | [Viajes y turismo](../src/demo/components-turismo.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-banner` | [Avisos y estados](../src/demo/components-alertas.html) | No | Sí | Se adapta al teléfono | — |
@@ -123,7 +123,7 @@ Qué pasa en el teléfono con cada uno (columna «En el teléfono»):
 | `sami-blueprint` | [Sitios de referencia](../src/demo/components-referencia.html) | No | Sí | Se adapta al teléfono | — |
 | **`sami-bottom-nav`** | [Navegación](../src/demo/components-navegacion.html) | [App de ejemplo](../src/demo/movil.html) | Sí | Hecho para el teléfono | Barra inferior pensada para el teléfono; respeta la barra de gestos. |
 | `sami-brand` | [Avatares, insignias y marca](../src/demo/components-identidad.html) | No | Sí | Se adapta al teléfono | — |
-| `sami-breadcrumbs` | [Diseño y rejilla](../src/demo/components-diseno.html) | No | Sí | Se adapta al teléfono | Área táctil ampliada en pantallas táctiles. |
+| `sami-breadcrumbs` | [Navegación](../src/demo/components-navegacion.html) | No | Sí | Se adapta al teléfono | Área táctil ampliada en pantallas táctiles. |
 | `sami-button` | [Botones](../src/demo/components-botones.html) | [Móvil e híbridas](../src/demo/components-movil.html) · [App de ejemplo](../src/demo/movil.html) | Sí | Se adapta al teléfono | — |
 | `sami-button-group` | [Botones](../src/demo/components-botones.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-calculator` | [Herramientas](../src/demo/components-herramientas.html) | No | Sí | Se adapta al teléfono | Toques rápidos, sin zoom por doble toque. |
@@ -150,7 +150,7 @@ Qué pasa en el teléfono con cada uno (columna «En el teléfono»):
 | `sami-comments` | [Colaboración](../src/demo/components-colaboracion.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-compare-slider` | [Medios e imágenes](../src/demo/components-medios.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-contact-card` | [Tarjetas](../src/demo/components-tarjetas.html) | No | Sí | Se adapta al teléfono | — |
-| `sami-cookie-consent` | [Botones](../src/demo/components-botones.html) | No | Sí | Se adapta al teléfono | — |
+| `sami-cookie-consent` | [Avisos y estados](../src/demo/components-alertas.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-copy-button` | [Formularios y campos](../src/demo/components-formularios.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-countdown` | [Widgets](../src/demo/components-widgets.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-coupon` | [Formularios y campos](../src/demo/components-formularios.html) | No | Sí | Se adapta al teléfono | — |
@@ -164,7 +164,7 @@ Qué pasa en el teléfono con cada uno (columna «En el teléfono»):
 | `sami-divider` | [Diseño y rejilla](../src/demo/components-diseno.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-drawer` | [Modales y capas](../src/demo/components-capas.html) | No | Sí | Cambia de forma en el teléfono | Con side="bottom" sube desde abajo, como una hoja. |
 | `sami-dropdown` | Sin demo: [su readme](../output/components/molecules/dropdowns/dropdown/readme.md) | No | Sí | Se adapta al teléfono | — |
-| `sami-empty-state` | [Avisos y estados](../src/demo/components-alertas.html) | No | Sí | Se adapta al teléfono | — |
+| `sami-empty-state` | [Diseño y rejilla](../src/demo/components-diseno.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-event-card` | [Tarjetas](../src/demo/components-tarjetas.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-event-form` | [Fechas y horas](../src/demo/components-fechas.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-export-button` | [Documentos y exportación](../src/demo/components-documentos.html) | No | Sí | Se adapta al teléfono | — |
@@ -178,14 +178,14 @@ Qué pasa en el teléfono con cada uno (columna «En el teléfono»):
 | `sami-file-upload` | [Formularios y campos](../src/demo/components-formularios.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-filter-pill` | [Búsqueda y filtros](../src/demo/components-busqueda.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-footer` | Sin demo: [su readme](../output/components/atoms/footer/readme.md) | No | Sí | Se adapta al teléfono | — |
-| `sami-form` | [Formularios y campos](../src/demo/components-formularios.html) | No | Sí | Se adapta al teléfono | — |
+| `sami-form` | [Formularios y campos](../src/demo/components-formularios.html) | [Móvil e híbridas](../src/demo/components-movil.html) | Sí | Se adapta al teléfono | — |
 | `sami-grid` | Sin demo: [su readme](../output/components/organims/grids/grid/readme.md) | No | Sí | Se adapta al teléfono | — |
-| `sami-guest-picker` | [Búsqueda y filtros](../src/demo/components-busqueda.html) | No | Sí | Se adapta al teléfono | — |
+| `sami-guest-picker` | [Carrito, precios y pagos](../src/demo/components-comercio.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-header` | Sin demo: [su readme](../output/components/organims/headers/header/readme.md) | No | Sí | Se adapta al teléfono | — |
 | `sami-header-mobile` | Sin demo: [su readme](../output/components/organims/headers/header-mobile/readme.md) | No | Sí | Se adapta al teléfono | — |
 | `sami-hero` | [Secciones de sitio web](../src/demo/components-sitios.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-hyperlink` | Sin demo: [su readme](../output/components/atoms/hyperlinks/hyperlink/readme.md) | No | Sí | Se adapta al teléfono | — |
-| `sami-icon` | [Viajes y turismo](../src/demo/components-turismo.html) | [App de ejemplo](../src/demo/movil.html) | Sí | Se adapta al teléfono | — |
+| `sami-icon` | [Avatares, insignias y marca](../src/demo/components-identidad.html) | [App de ejemplo](../src/demo/movil.html) | Sí | Se adapta al teléfono | — |
 | `sami-image-cropper` | [Medios e imágenes](../src/demo/components-medios.html) | No | Sí | Se adapta al teléfono | Se arrastra con el dedo dentro de su área. |
 | `sami-image-zoom` | [Medios e imágenes](../src/demo/components-medios.html) | No | Sí | Se adapta al teléfono | Se arrastra con el dedo dentro de su área. |
 | `sami-img` | Sin demo: [su readme](../output/components/atoms/img/readme.md) | No | Sí | Se adapta al teléfono | — |
@@ -197,10 +197,10 @@ Qué pasa en el teléfono con cada uno (columna «En el teléfono»):
 | `sami-itinerary` | [Viajes y turismo](../src/demo/components-turismo.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-kanban` | [Colaboración](../src/demo/components-colaboracion.html) | No | Sí | Se desplaza en horizontal | Las columnas se desplazan en horizontal y se ajustan una a una. Mantén pulsado (press-delay, 300 ms) para mover tarjetas. |
 | `sami-kbd` | [Búsqueda y filtros](../src/demo/components-busqueda.html) | No | Sí | **Solo escritorio o tableta** | Muestra atajos de teclado y en el teléfono no hay teclado físico. Alternativa: Ocúltalo en pantallas táctiles, por ejemplo con @media (hover: none). |
-| `sami-language-switcher` | [Documentación y componentes](../src/demo/components.html) | No | Sí | Se adapta al teléfono | — |
+| `sami-language-switcher` | [Navegación](../src/demo/components-navegacion.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-lightbox` | [Medios e imágenes](../src/demo/components-medios.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-list` | Sin demo: [su readme](../output/components/atoms/lists/list/readme.md) | No | Sí | Se adapta al teléfono | — |
-| `sami-list-group` | [Viajes y turismo](../src/demo/components-turismo.html) | No | Sí | Se adapta al teléfono | — |
+| `sami-list-group` | [Viajes y turismo](../src/demo/components-turismo.html) | [Móvil e híbridas](../src/demo/components-movil.html) | Sí | Se adapta al teléfono | — |
 | `sami-list-item` | Sin demo: [su readme](../output/components/atoms/lists/list-item/readme.md) | No | Sí | Se adapta al teléfono | — |
 | `sami-listing-card` | [Viajes y turismo](../src/demo/components-turismo.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-loader` | Sin demo: [su readme](../output/components/atoms/loaders/loader/readme.md) | No | Sí | Se adapta al teléfono | — |
@@ -219,12 +219,12 @@ Qué pasa en el teléfono con cada uno (columna «En el teléfono»):
 | `sami-number-field` | [Fechas y horas](../src/demo/components-fechas.html) | No | Sí | Se adapta al teléfono | Toques rápidos, sin zoom por doble toque. |
 | **`sami-offline-banner`** | [Móvil e híbridas](../src/demo/components-movil.html) | [Móvil e híbridas](../src/demo/components-movil.html) · [App de ejemplo](../src/demo/movil.html) | Sí | Hecho para el teléfono | — |
 | **`sami-onboarding`** | [Móvil e híbridas](../src/demo/components-movil.html) | [Móvil e híbridas](../src/demo/components-movil.html) · [App de ejemplo](../src/demo/movil.html) | Sí | Hecho para el teléfono | — |
-| `sami-order-tracker` | [Carrito, precios y pagos](../src/demo/components-comercio.html) | No | Sí | Se adapta al teléfono | — |
+| `sami-order-tracker` | [Carrito, precios y pagos](../src/demo/components-comercio.html) | [Móvil e híbridas](../src/demo/components-movil.html) | Sí | Se adapta al teléfono | — |
 | `sami-otp-input` | [Formularios y campos](../src/demo/components-formularios.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-page-header` | [Diseño y rejilla](../src/demo/components-diseno.html) | [Móvil e híbridas](../src/demo/components-movil.html) | Sí | Se adapta al teléfono | — |
 | `sami-page-loader` | [Avisos y estados](../src/demo/components-alertas.html) | [App de ejemplo](../src/demo/movil.html) | Sí | Se adapta al teléfono | — |
 | `sami-pager` | [Navegación](../src/demo/components-navegacion.html) | No | Sí | Se adapta al teléfono | — |
-| `sami-pagination` | Sin demo: [su readme](../output/components/molecules/pagination/readme.md) | No | Sí | Se adapta al teléfono | — |
+| `sami-pagination` | [Tablas](../src/demo/components-tablas.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-paragraph` | Sin demo: [su readme](../output/components/atoms/paragraph/readme.md) | No | Sí | Se adapta al teléfono | — |
 | `sami-password-field` | [Diseño y rejilla](../src/demo/components-diseno.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-pay-info` | [Sitios de referencia](../src/demo/components-referencia.html) | No | Sí | Se adapta al teléfono | — |
@@ -243,7 +243,7 @@ Qué pasa en el teléfono con cada uno (columna «En el teléfono»):
 | `sami-qr-code` | [Documentos y exportación](../src/demo/components-documentos.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-quantity-stepper` | [Formularios y campos](../src/demo/components-formularios.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-quiz` | [Herramientas](../src/demo/components-herramientas.html) | No | Sí | Se adapta al teléfono | — |
-| `sami-radio-group` | [Formularios y campos](../src/demo/components-formularios.html) | No | Sí | Se adapta al teléfono | — |
+| `sami-radio-group` | [Formularios y campos](../src/demo/components-formularios.html) | [Móvil e híbridas](../src/demo/components-movil.html) | Sí | Se adapta al teléfono | — |
 | `sami-range` | [Avatares, insignias y marca](../src/demo/components-identidad.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-range-calendar` | [Fechas y horas](../src/demo/components-fechas.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-rating` | [Formularios y campos](../src/demo/components-formularios.html) | No | Sí | Se adapta al teléfono | — |
@@ -259,8 +259,8 @@ Qué pasa en el teléfono con cada uno (columna «En el teléfono»):
 | `sami-search-field` | [Búsqueda y filtros](../src/demo/components-busqueda.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-seat-map` | [Mapas](../src/demo/components-mapas.html) | No | Sí | Se desplaza en horizontal | Si no cabe, se desplaza en horizontal. |
 | `sami-section-heading` | [Secciones de sitio web](../src/demo/components-sitios.html) | No | Sí | Se adapta al teléfono | — |
-| `sami-segmented` | [Viajes y turismo](../src/demo/components-turismo.html) | [Móvil e híbridas](../src/demo/components-movil.html) · [App de ejemplo](../src/demo/movil.html) | Sí | Se desplaza en horizontal | Si no cabe, se desplaza en horizontal. |
-| `sami-select` | [Viajes y turismo](../src/demo/components-turismo.html) | [Móvil e híbridas](../src/demo/components-movil.html) · [App de ejemplo](../src/demo/movil.html) | Sí | Cambia de forma en el teléfono | Con interface="action-sheet" abre una hoja de acciones; con native, el selector del sistema. |
+| `sami-segmented` | [Avisos y estados](../src/demo/components-alertas.html) | [Móvil e híbridas](../src/demo/components-movil.html) · [App de ejemplo](../src/demo/movil.html) | Sí | Se desplaza en horizontal | Si no cabe, se desplaza en horizontal. |
+| `sami-select` | [Formularios y campos](../src/demo/components-formularios.html) | [Móvil e híbridas](../src/demo/components-movil.html) · [App de ejemplo](../src/demo/movil.html) | Sí | Cambia de forma en el teléfono | Con interface="action-sheet" abre una hoja de acciones; con native, el selector del sistema. |
 | `sami-share` | [Tarjetas](../src/demo/components-tarjetas.html) | No | Sí | Se adapta al teléfono | — |
 | **`sami-sheet`** | [Móvil e híbridas](../src/demo/components-movil.html) | [Móvil e híbridas](../src/demo/components-movil.html) · [App de ejemplo](../src/demo/movil.html) | Sí | Hecho para el teléfono | — |
 | `sami-sidebar` | Sin demo: [su readme](../output/components/organims/sidebars/sidebar/readme.md) | No | Sí | Se adapta al teléfono | — |
@@ -282,23 +282,23 @@ Qué pasa en el teléfono con cada uno (columna «En el teléfono»):
 | `sami-tab` | Sin demo: [su readme](../output/components/molecules/tabs/tab/readme.md) | No | Sí | Se adapta al teléfono | — |
 | `sami-tabs` | [Navegación](../src/demo/components-navegacion.html) | No | Sí | Se desplaza en horizontal | Si no cabe, se desplaza en horizontal. |
 | `sami-tag` | Sin demo: [su readme](../output/components/atoms/tag/readme.md) | No | Sí | Se adapta al teléfono | — |
-| `sami-text-field` | [Formularios y campos](../src/demo/components-formularios.html) | [App de ejemplo](../src/demo/movil.html) | Sí | Se adapta al teléfono | — |
-| `sami-textarea` | [Formularios y campos](../src/demo/components-formularios.html) | No | Sí | Se adapta al teléfono | — |
-| `sami-theme-editor` | [Marca y diseño](../src/demo/components-marca.html) | No | Sí | **Solo escritorio o tableta** | Tiene decenas de controles y una vista previa al lado: es una herramienta para diseñar en escritorio. Alternativa: En el teléfono ofrece solo sami-theme-toggle (claro/oscuro). |
-| `sami-theme-toggle` | [Documentación y componentes](../src/demo/components.html) | No | Sí | Se adapta al teléfono | — |
+| `sami-text-field` | [Formularios y campos](../src/demo/components-formularios.html) | [Móvil e híbridas](../src/demo/components-movil.html) · [App de ejemplo](../src/demo/movil.html) | Sí | Se adapta al teléfono | — |
+| `sami-textarea` | [Modales y capas](../src/demo/components-capas.html) | No | Sí | Se adapta al teléfono | — |
+| `sami-theme-editor` | [Herramientas](../src/demo/components-herramientas.html) | No | Sí | **Solo escritorio o tableta** | Tiene decenas de controles y una vista previa al lado: es una herramienta para diseñar en escritorio. Alternativa: En el teléfono ofrece solo sami-theme-toggle (claro/oscuro). |
+| `sami-theme-toggle` | [Botones](../src/demo/components-botones.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-ticket` | [Tarjetas](../src/demo/components-tarjetas.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-ticket-selector` | [Carrito, precios y pagos](../src/demo/components-comercio.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-time-picker` | [Formularios y campos](../src/demo/components-formularios.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-time-progress` | [Widgets](../src/demo/components-widgets.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-time-slots` | [Fechas y horas](../src/demo/components-fechas.html) | No | Sí | Se desplaza en horizontal | Si no cabe, se desplaza en horizontal. |
 | `sami-timeline` | [Listas y árboles](../src/demo/components-listas.html) | No | Sí | Se adapta al teléfono | — |
-| `sami-toaster` | [Documentación y componentes](../src/demo/components.html) | [App de ejemplo](../src/demo/movil.html) | Sí | Se adapta al teléfono | — |
-| `sami-toggle-button` | [Botones](../src/demo/components-botones.html) | No | Sí | Se adapta al teléfono | — |
+| `sami-toaster` | [Avisos y estados](../src/demo/components-alertas.html) | [App de ejemplo](../src/demo/movil.html) | Sí | Se adapta al teléfono | — |
+| `sami-toggle-button` | [Botones](../src/demo/components-botones.html) | [Móvil e híbridas](../src/demo/components-movil.html) | Sí | Se adapta al teléfono | — |
 | `sami-token-scale` | [Diseño y rejilla](../src/demo/components-diseno.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-token-swatches` | [Diseño y rejilla](../src/demo/components-diseno.html) | No | Sí | Se adapta al teléfono | — |
 | **`sami-toolbar`** | [Móvil e híbridas](../src/demo/components-movil.html) | [Móvil e híbridas](../src/demo/components-movil.html) · [App de ejemplo](../src/demo/movil.html) | Sí | Hecho para el teléfono | — |
 | `sami-tooltip` | [Modales y capas](../src/demo/components-capas.html) | No | Sí | Se adapta al teléfono | En táctil aparece al tocar o enfocar; no guardes en la pista nada imprescindible. |
-| `sami-topbar` | [Documentación y componentes](../src/demo/components.html) | No | Sí | Cambia de forma en el teléfono | En el teléfono muestra el botón que abre el menú lateral; `mobile-only` la oculta en escritorio. |
+| `sami-topbar` | [Navegación](../src/demo/components-navegacion.html) | No | Sí | Cambia de forma en el teléfono | En el teléfono muestra el botón que abre el menú lateral; `mobile-only` la oculta en escritorio. |
 | `sami-tour` | [Avisos y estados](../src/demo/components-alertas.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-transfer` | [Formularios y campos](../src/demo/components-formularios.html) | No | Sí | Cambia de forma en el teléfono | Con menos de 520 px de ancho las dos listas se apilan. |
 | `sami-tree` | [Listas y árboles](../src/demo/components-listas.html) | No | Sí | Se adapta al teléfono | — |

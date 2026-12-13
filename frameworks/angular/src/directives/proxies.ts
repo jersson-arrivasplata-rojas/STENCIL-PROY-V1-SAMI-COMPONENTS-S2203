@@ -4738,15 +4738,15 @@ export declare interface SamiSidebarDashboard extends Components.SamiSidebarDash
 
 
 @ProxyCmp({
-  inputs: ['disabled', 'height', 'hint', 'label', 'name', 'penWidth', 'required'],
-  methods: ['clear', 'undo', 'isEmpty', 'toDataUrl', 'toSvg']
+  inputs: ['disabled', 'height', 'hint', 'label', 'name', 'penWidth', 'required', 'requiredMessage', 'validation'],
+  methods: ['clear', 'undo', 'isEmpty', 'checkValidity', 'resetValidation', 'toDataUrl', 'toSvg']
 })
 @Component({
   selector: 'sami-signature-pad',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['disabled', 'height', 'hint', 'label', 'name', 'penWidth', 'required'],
+  inputs: ['disabled', 'height', 'hint', 'label', 'name', 'penWidth', 'required', 'requiredMessage', 'validation'],
 })
 export class SamiSignaturePad {
   protected el: HTMLElement;

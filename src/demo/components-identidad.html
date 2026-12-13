@@ -138,7 +138,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -154,7 +154,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -250,6 +250,114 @@
           </sami-code-snippet>
         </section>
 
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-brand-row">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-brand-row">Marca en fila</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Para la barra superior o la lateral: <code>description</code> añade una segunda línea (espacio de trabajo, plan, entorno) y <code>href</code> la hace enlace al inicio.</p>
+        <div class="sami-gallery-stack">
+          <sami-brand name="Norte Labs" href="#sami-gallery-title-x-brand-row"></sami-brand>
+          <sami-brand name="Norte Labs" description="Plan Empresa · Lima" href="#sami-gallery-title-x-brand-row"></sami-brand>
+          <sami-brand name="Norte Analytics" description="Entorno de pruebas">
+            <img slot="logo" src="img/sami-mark.svg" alt="" width="32" height="32" />
+          </sami-brand>
+        </div>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-brand name="Norte Labs" href="#sami-gallery-title-x-brand-row"></sami-brand>
+            <sami-brand name="Norte Labs" description="Plan Empresa · Lima" href="#sami-gallery-title-x-brand-row"></sami-brand>
+            <sami-brand name="Norte Analytics" description="Entorno de pruebas">
+              <img slot="logo" src="img/sami-mark.svg" alt="" width="32" height="32" />
+            </sami-brand>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-brand-stacked">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-brand-stacked">Marca apilada</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>layout="stacked"</code>: logo encima y centrado, para pantallas de acceso, de carga o de presentación.</p>
+        <div class="sami-gallery-cols">
+          <sami-brand layout="stacked" name="Norte Labs" description="Facturación y cobros"></sami-brand>
+          <sami-brand layout="stacked" name="Norte Café Club" description="Café de especialidad cada mes">
+            <img slot="logo" src="img/sami-mark.svg" alt="" width="32" height="32" />
+          </sami-brand>
+        </div>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-brand layout="stacked" name="Norte Labs" description="Facturación y cobros"></sami-brand>
+            <sami-brand layout="stacked" name="Norte Café Club" description="Café de especialidad cada mes">
+              <img slot="logo" src="img/sami-mark.svg" alt="" width="32" height="32" />
+            </sami-brand>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-icon-sizes">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-icon-sizes">Iconos: tamaño, grosor y relleno</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>size</code> en píxeles, <code>stroke-width</code> para trazos más finos o gruesos y <code>filled</code> para estados activos (favorito, valoración).</p>
+        <div class="sami-gallery-row">
+          <sami-icon name="bell" size="16"></sami-icon>
+          <sami-icon name="bell" size="20"></sami-icon>
+          <sami-icon name="bell" size="24"></sami-icon>
+          <sami-icon name="bell" size="32"></sami-icon>
+          <sami-icon name="settings" size="32" stroke-width="1.25"></sami-icon>
+          <sami-icon name="settings" size="32" stroke-width="2.5"></sami-icon>
+          <sami-icon name="star" size="24"></sami-icon>
+          <sami-icon name="star" size="24" filled label="Favorito"></sami-icon>
+          <sami-icon name="heart" size="24" filled label="Me gusta"></sami-icon>
+        </div>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-icon name="bell" size="16"></sami-icon>
+            <sami-icon name="bell" size="20"></sami-icon>
+            <sami-icon name="bell" size="24"></sami-icon>
+            <sami-icon name="bell" size="32"></sami-icon>
+            <sami-icon name="settings" size="32" stroke-width="1.25"></sami-icon>
+            <sami-icon name="settings" size="32" stroke-width="2.5"></sami-icon>
+            <sami-icon name="star" size="24"></sami-icon>
+            <sami-icon name="star" size="24" filled label="Favorito"></sami-icon>
+            <sami-icon name="heart" size="24" filled label="Me gusta"></sami-icon>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-icon-a11y">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-icon-a11y">Iconos con texto y solos</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Junto a un texto, el icono es decorativo (sin <code>label</code>). Si está solo y comunica algo, dale <code>label</code>: lo leen los lectores de pantalla. Toman el color del texto.</p>
+        <ul class="sami-list-unstyled sami-gallery-stack">
+          <li><sami-icon name="check-circle" class="sami-text-success"></sami-icon> Pago recibido</li>
+          <li><sami-icon name="clock" class="sami-text-warning"></sami-icon> Pendiente de aprobación</li>
+          <li><sami-icon name="alert-triangle" class="sami-text-danger"></sami-icon> Factura vencida</li>
+          <li>Estado de la conexión: <sami-icon name="wifi" label="En línea" class="sami-text-success"></sami-icon></li>
+        </ul>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <li><sami-icon name="check-circle" class="sami-text-success"></sami-icon> Pago recibido</li>
+            <li><sami-icon name="clock" class="sami-text-warning"></sami-icon> Pendiente de aprobación</li>
+            <li><sami-icon name="alert-triangle" class="sami-text-danger"></sami-icon> Factura vencida</li>
+            <li>Estado de la conexión: <sami-icon name="wifi" label="En línea" class="sami-text-success"></sami-icon></li>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-icon-tones">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-icon-tones">Iconos de estado en un círculo</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Un icono en un círculo de fondo suave resume el estado de una fila. Usa las clases de color del kit (<code>sami-bg-success-soft</code> con <code>sami-text-success</code>…): cambian solas en modo oscuro.</p>
+        <ul class="sami-list-unstyled sami-gallery-stack">
+          <li class="sami-d-flex sami-items-center sami-gap-3"><span class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-success-soft sami-text-success sami-p-2"><sami-icon name="check" size="18"></sami-icon></span> Pago confirmado</li>
+          <li class="sami-d-flex sami-items-center sami-gap-3"><span class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-warning-soft sami-text-warning sami-p-2"><sami-icon name="clock" size="18"></sami-icon></span> Esperando aprobación</li>
+          <li class="sami-d-flex sami-items-center sami-gap-3"><span class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-danger-soft sami-text-danger sami-p-2"><sami-icon name="x" size="18"></sami-icon></span> Pago rechazado</li>
+          <li class="sami-d-flex sami-items-center sami-gap-3"><span class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-accent-soft sami-text-accent sami-p-2"><sami-icon name="sparkles" size="18"></sami-icon></span> Pedido nuevo</li>
+        </ul>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <li class="sami-d-flex sami-items-center sami-gap-3"><span class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-success-soft sami-text-success sami-p-2"><sami-icon name="check" size="18"></sami-icon></span> Pago confirmado</li>
+            <li class="sami-d-flex sami-items-center sami-gap-3"><span class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-warning-soft sami-text-warning sami-p-2"><sami-icon name="clock" size="18"></sami-icon></span> Esperando aprobación</li>
+            <li class="sami-d-flex sami-items-center sami-gap-3"><span class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-danger-soft sami-text-danger sami-p-2"><sami-icon name="x" size="18"></sami-icon></span> Pago rechazado</li>
+            <li class="sami-d-flex sami-items-center sami-gap-3"><span class="sami-d-inline-flex sami-items-center sami-justify-center sami-rounded-circle sami-bg-accent-soft sami-text-accent sami-p-2"><sami-icon name="sparkles" size="18"></sami-icon></span> Pedido nuevo</li>
+          </script>
+        </sami-code-snippet>
+      </section>
         </div>
       </section>
     </div>

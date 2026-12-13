@@ -138,7 +138,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -154,7 +154,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -244,7 +244,6 @@
               </article>
             </div>
           </div>
-
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Arrastra para mover, Ctrl + rueda o pellizca para acercar. Con el foco en el mapa: flechas, + y −. Pulsa una ruta o una zona para ver su medida. Teselas © OpenStreetMap; trazados aproximados.</p>
@@ -331,18 +330,74 @@
               document.querySelector('#map-card').markers = [{ id: 'bar', lat: -12.1467, lng: -77.0213, label: 'Oficina Barranco', tone: 'accent' }];
             </script>
           </sami-code-snippet>
+
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-seats">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-seats">Mapa de asientos</h3>
           <sami-seat-map id="sami-gallery-seats" currency="PEN" max="4" label="Mapa de asientos de la sala"></sami-seat-map>
-
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-seat-map id="sami-gallery-seats" currency="PEN" max="4" label="Mapa de asientos de la sala"></sami-seat-map>
             </script>
           </sami-code-snippet>
+
         </section>
+
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-seats-bus">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-seats-bus">Asientos de un bus</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Sin <code>stage</code> no hay escenario. Cada fila es un texto: <code>o</code> asiento y <code>_</code> pasillo. <code>taken</code> marca los ocupados (fila + número: «C3»), <code>accessible</code> los de silla de ruedas y <code>max</code> limita la compra.</p>
+        <sami-seat-map id="sami-gallery-x-bus" label="Bus Lima–Ica, piso 1" max="2" taken="A2,B1,C3,C4" accessible="A1" zones='[{"id":"cama","label":"Cama 160°","price":95},{"id":"semi","label":"Semicama","price":65}]' rows='[{"label":"A","zone":"cama","seats":"o_oo"},{"label":"B","zone":"cama","seats":"o_oo"},{"label":"C","zone":"semi","seats":"oo_oo"},{"label":"D","zone":"semi","seats":"oo_oo"},{"label":"E","zone":"semi","seats":"oo_oo"}]'></sami-seat-map>
+        <p id="sami-gallery-x-bus-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-seat-map').addEventListener('samiChange', e => {
+            console.log(e.detail.value, e.detail.total); // ['D1', 'D2'], 130
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-seat-map id="sami-gallery-x-bus" label="Bus Lima–Ica, piso 1" max="2" taken="A2,B1,C3,C4" accessible="A1" zones='[{"id":"cama","label":"Cama 160°","price":95},{"id":"semi","label":"Semicama","price":65}]' rows='[{"label":"A","zone":"cama","seats":"o_oo"},{"label":"B","zone":"cama","seats":"o_oo"},{"label":"C","zone":"semi","seats":"oo_oo"},{"label":"D","zone":"semi","seats":"oo_oo"},{"label":"E","zone":"semi","seats":"oo_oo"}]'></sami-seat-map>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-seat-map').addEventListener('samiChange', e => {
+              console.log(e.detail.value, e.detail.total); // ['D1', 'D2'], 130
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-seats-cinema">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-seats-cinema">Sala de cine con selección guardada</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>value</code> recupera los asientos ya elegidos, <code>hide-summary</code> quita el resumen (lo pintas tú) y <code>getSelection()</code> devuelve asientos y total.</p>
+        <sami-seat-map id="sami-gallery-x-cinema" label="Sala 3" stage="Pantalla" max="6" hide-summary value='["C4","C5"]' taken="A3,A4,B6" zones='[{"id":"general","label":"General","price":18}]' rows='[{"label":"A","zone":"general","seats":"oo_oooo_oo"},{"label":"B","zone":"general","seats":"oo_oooo_oo"},{"label":"C","zone":"general","seats":"oo_oooo_oo"},{"label":"D","zone":"general","seats":"oo_oooo_oo"}]'></sami-seat-map>
+        <div class="sami-d-flex sami-justify-between sami-items-center sami-mt-3">
+          <span id="sami-gallery-x-cinema-out" class="sami-small" role="status"></span>
+          <sami-button id="sami-gallery-x-cinema-buy" size="sm" variant="primary" label="Continuar"></sami-button>
+        </div>
+        <template data-snippet-js>
+          const sala = document.querySelector('sami-seat-map');
+          sala.addEventListener('samiChange', async () => {
+            const { value, total } = await sala.getSelection();
+            resumen.textContent = `${value.length} entradas · S/ ${total}`;
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-seat-map id="sami-gallery-x-cinema" label="Sala 3" stage="Pantalla" max="6" hide-summary value='["C4","C5"]' taken="A3,A4,B6" zones='[{"id":"general","label":"General","price":18}]' rows='[{"label":"A","zone":"general","seats":"oo_oooo_oo"},{"label":"B","zone":"general","seats":"oo_oooo_oo"},{"label":"C","zone":"general","seats":"oo_oooo_oo"},{"label":"D","zone":"general","seats":"oo_oooo_oo"}]'></sami-seat-map>
+            <div class="sami-d-flex sami-justify-between sami-items-center sami-mt-3">
+              <sami-button id="sami-gallery-x-cinema-buy" size="sm" variant="primary" label="Continuar"></sami-button>
+            </div>
+          </script>
+          <script type="text/plain" data-language="js">
+            const sala = document.querySelector('sami-seat-map');
+            sala.addEventListener('samiChange', async () => {
+              const { value, total } = await sala.getSelection();
+              resumen.textContent = `${value.length} entradas · S/ ${total}`;
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
 
         </div>
       </section>

@@ -61,8 +61,10 @@ describe('theme', () => {
 
   it('selector propio y JS exportable', () => {
     const css = themeCss({ brand: '#7c3aed' }, { selector: '.zona' });
-    expect(css).toContain('.zona {');
+    expect(css).toContain('.zona, .zona [data-theme="light"] {');
     expect(css).toContain('[data-theme="dark"] .zona');
+    // Las zonas de dentro con su propio modo (una vista previa en oscuro) también lo reciben
+    expect(css).toContain('.zona [data-theme="dark"]');
     expect(themeJs({ radius: 4 })).toContain('applyTheme({\n  "radius": 4\n})');
   });
 

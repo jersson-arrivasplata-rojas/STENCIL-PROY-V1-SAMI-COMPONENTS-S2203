@@ -473,7 +473,10 @@ export function themeCss(config: ThemeConfig = {}, opts: ThemeCssOptions = {}): 
   const first = { ...tk.root, ...tk.light };
   const hasDark = Object.keys(tk.dark).length > 0;
   if (!Object.keys(first).length && !hasDark) return '';
-  const parts: string[] = [`/* SAMI · tema ${opts.full ? 'completo' : '(solo cambios)'} */`, block(sel, first)];
+  // Con un selector propio, las zonas de dentro con su propio data-theme (una vista previa, una
+  // tarjeta en claro u oscuro) reciben también el tema: sami.css les vuelve a poner sus tokens
+  const firstSel = global ? sel : each(sel, s => `${s}, ${s} [data-theme="light"]`);
+  const parts: string[] = [`/* SAMI · tema ${opts.full ? 'completo' : '(solo cambios)'} */`, block(firstSel, first)];
   if (hasDark) {
     if (global) {
       parts.push(`@media (prefers-color-scheme: dark) {\n${block(':root:not([data-theme="light"])', tk.dark).replace(/^/gm, '  ')}\n}`);
@@ -481,7 +484,7 @@ export function themeCss(config: ThemeConfig = {}, opts: ThemeCssOptions = {}): 
       if (Object.keys(tk.light).length) parts.push(block(':root[data-theme="light"], [data-theme="light"]', tk.light));
     } else {
       parts.push(`@media (prefers-color-scheme: dark) {\n${block(each(sel, s => `:root:not([data-theme="light"]) ${s}`), tk.dark).replace(/^/gm, '  ')}\n}`);
-      parts.push(block(each(sel, s => `[data-theme="dark"] ${s}, ${s}[data-theme="dark"]`), tk.dark));
+      parts.push(block(each(sel, s => `[data-theme="dark"] ${s}, ${s}[data-theme="dark"], ${s} [data-theme="dark"]`), tk.dark));
       if (Object.keys(tk.light).length) parts.push(block(each(sel, s => `[data-theme="light"] ${s}, ${s}[data-theme="light"]`), tk.light));
     }
   }

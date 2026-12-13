@@ -138,7 +138,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -154,7 +154,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -681,6 +681,385 @@
           </sami-code-snippet>
         </section>
 
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-bnav-badges">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-bnav-badges">Barra inferior con avisos</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">En el teléfono va fija abajo; <code>always</code> la deja en su sitio (maquetas, tabletas). <code>badge</code> pone el número de pendientes y <code>active</code> marca la sección actual.</p>
+        <div class="sami-gallery-phone sami-d-flex sami-flex-column">
+          <p class="sami-p-4 sami-flex-grow-1 sami-mb-0" id="sami-gallery-x-bnav-view">Inicio</p>
+          <sami-bottom-nav id="sami-gallery-x-bnav" always active="#inicio" label="Navegación de la app" items='[{"label":"Inicio","icon":"home","href":"#inicio"},{"label":"Pedidos","icon":"shopping-bag","href":"#pedidos","badge":2},{"label":"Mensajes","icon":"message-square","href":"#mensajes","badge":12},{"label":"Perfil","icon":"user","href":"#perfil"}]'></sami-bottom-nav>
+        </div>
+        <template data-snippet-js>
+          const barra = document.querySelector('sami-bottom-nav');
+          barra.addEventListener('samiNavigate', e => {
+            // e.detail = { label: 'Pedidos', icon: 'shopping-bag', href: '#pedidos', badge: 2 }
+            barra.active = e.detail.href;
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <p class="sami-p-4 sami-flex-grow-1 sami-mb-0" id="sami-gallery-x-bnav-view">Inicio</p>
+            <sami-bottom-nav id="sami-gallery-x-bnav" always active="#inicio" label="Navegación de la app" items='[{"label":"Inicio","icon":"home","href":"#inicio"},{"label":"Pedidos","icon":"shopping-bag","href":"#pedidos","badge":2},{"label":"Mensajes","icon":"message-square","href":"#mensajes","badge":12},{"label":"Perfil","icon":"user","href":"#perfil"}]'></sami-bottom-nav>
+          </script>
+          <script type="text/plain" data-language="js">
+            const barra = document.querySelector('sami-bottom-nav');
+            barra.addEventListener('samiNavigate', e => {
+              // e.detail = { label: 'Pedidos', icon: 'shopping-bag', href: '#pedidos', badge: 2 }
+              barra.active = e.detail.href;
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-catmenu-simple">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-catmenu-simple">Menú de categorías simple</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Sin <code>groups</code>, cada categoría es un enlace directo con su descripción. <code>variant="ghost"</code> para barras discretas; <code>samiSelect</code> dice qué se eligió.</p>
+        <sami-category-menu id="sami-gallery-x-catmenu" variant="ghost" label="Explorar" columns="2" items='[{"id":"cafe","label":"Café","icon":"coffee","href":"#cafe","description":"En grano y molido"},{"id":"accesorios","label":"Accesorios","icon":"package","href":"#accesorios","description":"Prensas, filtros y molinillos"},{"id":"regalos","label":"Regalos","icon":"gift","href":"#regalos","description":"Cajas y tarjetas de regalo"},{"id":"club","label":"Suscripción","icon":"repeat","href":"#club","description":"Café cada mes"}]'></sami-category-menu>
+        <p id="sami-gallery-x-catmenu-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-category-menu').addEventListener('samiSelect', e => console.log(e.detail));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-category-menu id="sami-gallery-x-catmenu" variant="ghost" label="Explorar" columns="2" items='[{"id":"cafe","label":"Café","icon":"coffee","href":"#cafe","description":"En grano y molido"},{"id":"accesorios","label":"Accesorios","icon":"package","href":"#accesorios","description":"Prensas, filtros y molinillos"},{"id":"regalos","label":"Regalos","icon":"gift","href":"#regalos","description":"Cajas y tarjetas de regalo"},{"id":"club","label":"Suscripción","icon":"repeat","href":"#club","description":"Café cada mes"}]'></sami-category-menu>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-category-menu').addEventListener('samiSelect', e => console.log(e.detail));
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-navo-counts">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-navo-counts">Pestañas con contadores que no caben</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Lo que no cabe pasa a «Más» (<code>more-label</code>). <code>count</code> pone un contador, <code>icon</code> un icono y <code>keep</code> deja siempre visible un elemento importante. Achica la ventana para verlo.</p>
+        <div class="sami-gallery-stack">
+          <sami-nav-overflow id="sami-gallery-x-navo" label="Bandeja" value="entrada" more-label="Otras" items='[{"id":"entrada","label":"Entrada","icon":"inbox","count":24},{"id":"destacados","label":"Destacados","icon":"star","count":3},{"id":"enviados","label":"Enviados","icon":"send"},{"id":"borradores","label":"Borradores","icon":"file-text","count":2},{"id":"programados","label":"Programados","icon":"clock"},{"id":"archivo","label":"Archivo","icon":"archive"},{"id":"spam","label":"Spam","icon":"shield-alert","count":7,"keep":true}]'></sami-nav-overflow>
+          <sami-nav-overflow variant="pill" label="Estado del pedido" value="todos" items='[{"id":"todos","label":"Todos","count":128},{"id":"pendientes","label":"Pendientes","count":9},{"id":"enviados","label":"Enviados","count":101},{"id":"devueltos","label":"Devueltos","count":4},{"id":"cancelados","label":"Cancelados","count":14}]'></sami-nav-overflow>
+        </div>
+        <p id="sami-gallery-x-navo-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          const pestanas = document.querySelector('sami-nav-overflow');
+          pestanas.addEventListener('samiSelect', e => (pestanas.value = e.detail.id));
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-nav-overflow id="sami-gallery-x-navo" label="Bandeja" value="entrada" more-label="Otras" items='[{"id":"entrada","label":"Entrada","icon":"inbox","count":24},{"id":"destacados","label":"Destacados","icon":"star","count":3},{"id":"enviados","label":"Enviados","icon":"send"},{"id":"borradores","label":"Borradores","icon":"file-text","count":2},{"id":"programados","label":"Programados","icon":"clock"},{"id":"archivo","label":"Archivo","icon":"archive"},{"id":"spam","label":"Spam","icon":"shield-alert","count":7,"keep":true}]'></sami-nav-overflow>
+            <sami-nav-overflow variant="pill" label="Estado del pedido" value="todos" items='[{"id":"todos","label":"Todos","count":128},{"id":"pendientes","label":"Pendientes","count":9},{"id":"enviados","label":"Enviados","count":101},{"id":"devueltos","label":"Devueltos","count":4},{"id":"cancelados","label":"Cancelados","count":14}]'></sami-nav-overflow>
+          </script>
+          <script type="text/plain" data-language="js">
+            const pestanas = document.querySelector('sami-nav-overflow');
+            pestanas.addEventListener('samiSelect', e => (pestanas.value = e.detail.id));
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-pager-simple">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-pager-simple">Anterior y siguiente, sin índice</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Sin <code>pages</code> no sale el desplegable. En la primera o la última página, pasa solo uno de los dos (<code>prev</code> o <code>next</code>).</p>
+        <div class="sami-gallery-stack">
+          <sami-pager label="Lecciones" prev='{"title":"Lección 2: variables","href":"#leccion-2"}' next='{"title":"Lección 4: funciones","href":"#leccion-4"}'></sami-pager>
+          <sami-pager label="Lecciones" next='{"title":"Lección 2: variables","href":"#leccion-2"}'></sami-pager>
+        </div>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-pager label="Lecciones" prev='{"title":"Lección 2: variables","href":"#leccion-2"}' next='{"title":"Lección 4: funciones","href":"#leccion-4"}'></sami-pager>
+            <sami-pager label="Lecciones" next='{"title":"Lección 2: variables","href":"#leccion-2"}'></sami-pager>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-pager-labels">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-pager-labels">Pasos de un proceso con índice</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>prev-label</code>, <code>next-label</code> y <code>pages-label</code> cambian los textos; <code>pages</code> con <code>current</code> marca dónde estás. <code>samiNavigate</code> permite navegar sin recargar.</p>
+        <sami-pager id="sami-gallery-x-pager" label="Pasos de la guía" prev-label="Paso anterior" next-label="Paso siguiente" pages-label="Todos los pasos" prev='{"title":"Crea tu cuenta","href":"#paso-1"}' next='{"title":"Emite tu primera factura","href":"#paso-3"}' pages='[{"label":"Crea tu cuenta","href":"#paso-1"},{"label":"Configura tu empresa","href":"#paso-2","current":true},{"label":"Emite tu primera factura","href":"#paso-3"},{"label":"Cobra en línea","href":"#paso-4"}]'></sami-pager>
+        <p id="sami-gallery-x-pager-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-pager').addEventListener('samiNavigate', e => {
+            e.detail.originalEvent.preventDefault();
+            router.go(e.detail.href); // navegar sin recargar
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-pager id="sami-gallery-x-pager" label="Pasos de la guía" prev-label="Paso anterior" next-label="Paso siguiente" pages-label="Todos los pasos" prev='{"title":"Crea tu cuenta","href":"#paso-1"}' next='{"title":"Emite tu primera factura","href":"#paso-3"}' pages='[{"label":"Crea tu cuenta","href":"#paso-1"},{"label":"Configura tu empresa","href":"#paso-2","current":true},{"label":"Emite tu primera factura","href":"#paso-3"},{"label":"Cobra en línea","href":"#paso-4"}]'></sami-pager>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-pager').addEventListener('samiNavigate', e => {
+              e.detail.originalEvent.preventDefault();
+              router.go(e.detail.href); // navegar sin recargar
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-spy-box">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-spy-box">Índice de un contenedor con scroll propio</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>target</code> apunta al contenedor: lee sus títulos (<code>headings</code>) y sigue su scroll. Desplázate por el texto de la derecha.</p>
+        <div class="sami-grid sami-gap-4" style="grid-template-columns: minmax(160px, 1fr) 2fr">
+          <sami-scrollspy id="sami-gallery-x-spy" target="#sami-gallery-x-spy-doc" headings="h4[id]" offset="12" label="Política de envíos"></sami-scrollspy>
+          <div id="sami-gallery-x-spy-doc" class="sami-gallery-phone sami-p-4">
+            <h4 id="sami-gallery-x-spy-1">Plazos</h4>
+            <p>Lima: 24 a 48 horas. Resto del país: de 3 a 5 días hábiles desde que se confirma el pago.</p>
+            <p>Los pedidos hechos después de las 14:00 salen al día siguiente.</p>
+            <h4 id="sami-gallery-x-spy-2">Costos</h4>
+            <p>Gratis desde S/ 150. Por debajo, S/ 9 en Lima y S/ 15 en provincias.</p>
+            <p>El recojo en tienda no tiene costo.</p>
+            <h4 id="sami-gallery-x-spy-3">Seguimiento</h4>
+            <p>Te enviamos el número de guía por correo y puedes seguirlo en «Mis pedidos».</p>
+            <h4 id="sami-gallery-x-spy-4">Devoluciones</h4>
+            <p>Tienes 30 días para devolver un producto sin usar, con su empaque original.</p>
+            <p>El reembolso llega en 5 a 10 días a tu medio de pago.</p>
+          </div>
+        </div>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <div class="sami-grid sami-gap-4" style="grid-template-columns: minmax(160px, 1fr) 2fr">
+              <sami-scrollspy id="sami-gallery-x-spy" target="#sami-gallery-x-spy-doc" headings="h4[id]" offset="12" label="Política de envíos"></sami-scrollspy>
+              <h4 id="sami-gallery-x-spy-1">Plazos</h4>
+              <p>Lima: 24 a 48 horas. Resto del país: de 3 a 5 días hábiles desde que se confirma el pago.</p>
+              <p>Los pedidos hechos después de las 14:00 salen al día siguiente.</p>
+              <h4 id="sami-gallery-x-spy-2">Costos</h4>
+              <p>Gratis desde S/ 150. Por debajo, S/ 9 en Lima y S/ 15 en provincias.</p>
+              <p>El recojo en tienda no tiene costo.</p>
+              <h4 id="sami-gallery-x-spy-3">Seguimiento</h4>
+              <p>Te enviamos el número de guía por correo y puedes seguirlo en «Mis pedidos».</p>
+              <h4 id="sami-gallery-x-spy-4">Devoluciones</h4>
+              <p>Tienes 30 días para devolver un producto sin usar, con su empaque original.</p>
+              <p>El reembolso llega en 5 a 10 días a tu medio de pago.</p>
+            </div>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-spy-compact">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-spy-compact">Índice compacto con acción</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>variant="compact"</code> es una barra con la sección actual que despliega el índice (pantallas estrechas). El slot <code>actions</code> pone un botón a la derecha.</p>
+        <sami-scrollspy variant="compact" label="Contenido" active="sami-gallery-x-spy-2" items='[{"id":"sami-gallery-x-spy-1","label":"Plazos"},{"id":"sami-gallery-x-spy-2","label":"Costos"},{"id":"sami-gallery-x-spy-3","label":"Seguimiento"},{"id":"sami-gallery-x-spy-4","label":"Devoluciones"}]'>
+          <sami-button slot="actions" size="sm" variant="ghost" icon="download" label="PDF"></sami-button>
+        </sami-scrollspy>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-scrollspy variant="compact" label="Contenido" active="sami-gallery-x-spy-2" items='[{"id":"sami-gallery-x-spy-1","label":"Plazos"},{"id":"sami-gallery-x-spy-2","label":"Costos"},{"id":"sami-gallery-x-spy-3","label":"Seguimiento"},{"id":"sami-gallery-x-spy-4","label":"Devoluciones"}]'>
+              <sami-button slot="actions" size="sm" variant="ghost" icon="download" label="PDF"></sami-button>
+            </sami-scrollspy>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-shell-frame">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-shell-frame">Estructura de una app con barra lateral</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>sami-app-shell</code> ocupa toda la ventana: une la barra lateral (slot <code>sidebar</code>), la barra superior (slot <code>topbar</code>) y el contenido. Abajo, una pantalla real de los ejemplos; en «Cómo usarlo», su estructura.</p>
+        <sami-preview-frame url="app.norte.example/facturas" min-height="480" label="Vista previa: app con barra lateral">
+          <div class="sami-gallery-app-frame"><iframe src="ejemplos.html#/facturas" title="App de ejemplo con sami-app-shell" loading="lazy"></iframe></div>
+        </sami-preview-frame>
+        <template data-snippet-html>
+          <sami-app-shell storage-key="mi-app-shell">
+            <sami-app-sidebar slot="sidebar" heading="Norte Labs" subheading="Plan Empresa" logo="img/logo.svg">
+              <sami-nav label="Secciones" data='[{"heading":"Ventas","items":[{"label":"Facturas","icon":"file-text","href":"#/facturas"},{"label":"Clientes","icon":"users","href":"#/clientes"}]}]'></sami-nav>
+            </sami-app-sidebar>
+            <sami-topbar slot="topbar" search-placement="end" search-label="Buscar…">
+              <sami-breadcrumbs items='[{"label":"Ventas","href":"#/"},{"label":"Facturas"}]'></sami-breadcrumbs>
+            </sami-topbar>
+            <main>
+              <!-- Tu pantalla -->
+            </main>
+          </sami-app-shell>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-app-shell storage-key="mi-app-shell">
+              <sami-app-sidebar slot="sidebar" heading="Norte Labs" subheading="Plan Empresa" logo="img/logo.svg">
+                <sami-nav label="Secciones" data='[{"heading":"Ventas","items":[{"label":"Facturas","icon":"file-text","href":"#/facturas"},{"label":"Clientes","icon":"users","href":"#/clientes"}]}]'></sami-nav>
+              </sami-app-sidebar>
+              <sami-topbar slot="topbar" search-placement="end" search-label="Buscar…">
+                <sami-breadcrumbs items='[{"label":"Ventas","href":"#/"},{"label":"Facturas"}]'></sami-breadcrumbs>
+              </sami-topbar>
+              <main>
+                <!-- Tu pantalla -->
+              </main>
+            </sami-app-shell>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-lang-names">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-lang-names">Selector de idioma con nombres</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>show-name</code> muestra el nombre además del código y <code>languages</code> elige cuáles. Con <code>apply="false"</code> no cambia la página: solo avisa (<code>samiChange</code>) para que lo hagas tú.</p>
+        <sami-language-switcher id="sami-gallery-x-lang" show-name apply="false" languages="es,en,pt" value="es"></sami-language-switcher>
+        <p id="sami-gallery-x-lang-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-language-switcher').addEventListener('samiChange', e => {
+            location.href = '/' + e.detail.value + location.pathname.slice(3); // p. ej. /es/… → /en/…
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-language-switcher id="sami-gallery-x-lang" show-name apply="false" languages="es,en,pt" value="es"></sami-language-switcher>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-language-switcher').addEventListener('samiChange', e => {
+              location.href = '/' + e.detail.value + location.pathname.slice(3); // p. ej. /es/… → /en/…
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-topbar-actions">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-topbar-actions">Barra superior con buscador y acciones</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">El contenido va a la izquierda (migas o título) y el slot <code>actions</code> a la derecha. <code>search-label</code> añade el buscador (Ctrl K) y <code>search-placement="end"</code> lo lleva junto a las acciones.</p>
+        <sami-topbar search-label="Buscar facturas, clientes…" search-placement="end" menu-label="Menú">
+          <sami-breadcrumbs items='[{"label":"Ventas","href":"#"},{"label":"Facturas"}]'></sami-breadcrumbs>
+          <div slot="actions" class="sami-d-flex sami-gap-2">
+            <sami-button variant="ghost" icon="bell" icon-only label="Notificaciones"></sami-button>
+            <sami-avatar name="Ana Torres" size="32"></sami-avatar>
+          </div>
+        </sami-topbar>
+        <template data-snippet-js>
+          const barra = document.querySelector('sami-topbar');
+          barra.addEventListener('samiOpenCommand', () => document.querySelector('sami-command-palette').show());
+          barra.addEventListener('samiToggleSidebar', () => document.querySelector('sami-app-shell').toggleSidebar());
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-topbar search-label="Buscar facturas, clientes…" search-placement="end" menu-label="Menú">
+              <sami-breadcrumbs items='[{"label":"Ventas","href":"#"},{"label":"Facturas"}]'></sami-breadcrumbs>
+              <div slot="actions" class="sami-d-flex sami-gap-2">
+                <sami-button variant="ghost" icon="bell" icon-only label="Notificaciones"></sami-button>
+                <sami-avatar name="Ana Torres" size="32"></sami-avatar>
+              </div>
+            </sami-topbar>
+          </script>
+          <script type="text/plain" data-language="js">
+            const barra = document.querySelector('sami-topbar');
+            barra.addEventListener('samiOpenCommand', () => document.querySelector('sami-command-palette').show());
+            barra.addEventListener('samiToggleSidebar', () => document.querySelector('sami-app-shell').toggleSidebar());
+          </script>
+        </sami-code-snippet>
+      </section>
+
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-topbar-end">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-topbar-end">Barra con el menú a la derecha</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>menu-placement="end"</code> pasa el botón de menú a la derecha (más cómodo con el pulgar). Sin <code>search-label</code> no hay buscador.</p>
+        <sami-topbar menu-placement="end" menu-label="Menú">
+          <strong>Norte Café</strong>
+        </sami-topbar>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-topbar menu-placement="end" menu-label="Menú">
+              <strong>Norte Café</strong>
+            </sami-topbar>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-lang-two">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-lang-two">Dos idiomas, en inglés</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>languages="es,en"</code> limita la lista y <code>value</code> fija el actual. Con <code>reload</code> recarga la página al cambiar (si tus textos vienen del servidor).</p>
+        <sami-language-switcher languages="es,en" value="en" apply="false"></sami-language-switcher>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-language-switcher languages="es,en" value="en" apply="false"></sami-language-switcher>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-bnav-driver">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-bnav-driver">Tres destinos: app de reparto</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Con pocos destinos cada uno gana espacio y se toca mejor. <code>label</code> nombra la barra para los lectores de pantalla; en <code>samiNavigate</code>, <code>preventDefault()</code> evita el salto del enlace y tú cambias la vista.</p>
+        <div class="sami-gallery-phone sami-d-flex sami-flex-column">
+          <p class="sami-p-4 sami-flex-grow-1 sami-mb-0" id="sami-gallery-x-bnav2-view">Entregas</p>
+          <sami-bottom-nav id="sami-gallery-x-bnav2" always active="#entregas" label="App de reparto" items='[{"label":"Ruta","icon":"map","href":"#ruta"},{"label":"Entregas","icon":"package","href":"#entregas","badge":5},{"label":"Cuenta","icon":"user","href":"#cuenta"}]'></sami-bottom-nav>
+        </div>
+        <template data-snippet-js>
+          const barra = document.querySelector('sami-bottom-nav');
+          barra.addEventListener('samiNavigate', e => {
+            e.preventDefault();          // sin salto: lo maneja tu router
+            barra.active = e.detail.href;
+            router.ir(e.detail.href);
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <p class="sami-p-4 sami-flex-grow-1 sami-mb-0" id="sami-gallery-x-bnav2-view">Entregas</p>
+            <sami-bottom-nav id="sami-gallery-x-bnav2" always active="#entregas" label="App de reparto" items='[{"label":"Ruta","icon":"map","href":"#ruta"},{"label":"Entregas","icon":"package","href":"#entregas","badge":5},{"label":"Cuenta","icon":"user","href":"#cuenta"}]'></sami-bottom-nav>
+          </script>
+          <script type="text/plain" data-language="js">
+            const barra = document.querySelector('sami-bottom-nav');
+            barra.addEventListener('samiNavigate', e => {
+              e.preventDefault();          // sin salto: lo maneja tu router
+              barra.active = e.detail.href;
+              router.ir(e.detail.href);
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-shell-phone">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-shell-phone">La misma app en un teléfono</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Por debajo de <code>breakpoint</code> (1024 px por defecto) la barra lateral pasa a ser un panel que se abre con el botón de menú de <code>sami-topbar</code> o con <code>toggleSidebar()</code>. En escritorio, <code>collapsed</code> la deja solo con iconos y <code>rail-texture="false"</code> quita la textura.</p>
+        <sami-preview-frame device="mobile" url="app.norte.example/facturas" min-height="560" label="Vista previa: app con barra lateral en un teléfono">
+          <div class="sami-gallery-app-frame sami-gallery-app-frame--phone"><iframe src="ejemplos.html#/facturas" title="App de ejemplo con sami-app-shell en un teléfono" loading="lazy"></iframe></div>
+        </sami-preview-frame>
+        <template data-snippet-html>
+          <sami-app-shell breakpoint="1200" collapsed rail-texture="false" storage-key="mi-app-shell">
+            <sami-app-sidebar slot="sidebar" heading="Norte Labs" subheading="Plan Empresa" logo="img/logo.svg">
+              <sami-nav label="Secciones" data='[{"heading":"Ventas","items":[{"label":"Facturas","icon":"file-text","href":"#/facturas"},{"label":"Clientes","icon":"users","href":"#/clientes"}]}]'></sami-nav>
+            </sami-app-sidebar>
+            <sami-topbar slot="topbar" search-placement="end"></sami-topbar>
+            <main>
+              <!-- Tu pantalla -->
+            </main>
+          </sami-app-shell>
+        </template>
+        <template data-snippet-js>
+          const shell = document.querySelector('sami-app-shell');
+          shell.addEventListener('samiCollapse', e => console.log('contraída:', e.detail));
+          document.querySelector('#menu').addEventListener('click', () => shell.toggleSidebar());
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-app-shell breakpoint="1200" collapsed rail-texture="false" storage-key="mi-app-shell">
+              <sami-app-sidebar slot="sidebar" heading="Norte Labs" subheading="Plan Empresa" logo="img/logo.svg">
+                <sami-nav label="Secciones" data='[{"heading":"Ventas","items":[{"label":"Facturas","icon":"file-text","href":"#/facturas"},{"label":"Clientes","icon":"users","href":"#/clientes"}]}]'></sami-nav>
+              </sami-app-sidebar>
+              <sami-topbar slot="topbar" search-placement="end"></sami-topbar>
+              <main>
+                <!-- Tu pantalla -->
+              </main>
+            </sami-app-shell>
+          </script>
+          <script type="text/plain" data-language="js">
+            const shell = document.querySelector('sami-app-shell');
+            shell.addEventListener('samiCollapse', e => console.log('contraída:', e.detail));
+            document.querySelector('#menu').addEventListener('click', () => shell.toggleSidebar());
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-lang-footer">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-lang-footer">Idioma en el pie de página</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">En el pie, <code>show-name</code> se entiende sin conocer los códigos. Si tus textos vienen del servidor, añade <code>reload</code> para recargar al cambiar; aquí <code>apply="false"</code> solo avisa con <code>samiChange</code>, para no cambiar esta página.</p>
+        <div class="sami-gallery-row sami-justify-between sami-p-3 sami-bg-surface-2">
+          <span class="sami-small sami-text-muted">© 2027 Norte Labs S.A.C.</span>
+          <sami-language-switcher id="sami-gallery-x-lang3" show-name apply="false"></sami-language-switcher>
+        </div>
+        <p id="sami-gallery-x-lang3-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          // En tu sitio: <sami-language-switcher show-name reload storage-key="idioma">
+          document.querySelector('sami-language-switcher').addEventListener('samiChange', e => console.log(e.detail)); // 'en'
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <span class="sami-small sami-text-muted">© 2027 Norte Labs S.A.C.</span>
+            <sami-language-switcher id="sami-gallery-x-lang3" show-name apply="false"></sami-language-switcher>
+          </script>
+          <script type="text/plain" data-language="js">
+            // En tu sitio: <sami-language-switcher show-name reload storage-key="idioma">
+            document.querySelector('sami-language-switcher').addEventListener('samiChange', e => console.log(e.detail)); // 'en'
+          </script>
+        </sami-code-snippet>
+      </section>
         </div>
       </section>
     </div>

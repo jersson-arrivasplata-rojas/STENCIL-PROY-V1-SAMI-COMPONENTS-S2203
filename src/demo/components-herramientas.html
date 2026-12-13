@@ -138,7 +138,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -154,7 +154,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -272,6 +272,192 @@
           </sami-code-snippet>
         </section>
 
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-calc-small">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-calc-small">Calculadora compacta con valor inicial</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>size="sm"</code> para paneles laterales, <code>value</code> para empezar con un número y <code>precision</code> para redondear (aquí, 2 decimales: dinero).</p>
+        <sami-calculator size="sm" value="1240" precision="2" label="Calculadora de la factura"></sami-calculator>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-calculator size="sm" value="1240" precision="2" label="Calculadora de la factura"></sami-calculator>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-calc-result">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-calc-result">Usar el resultado en un formulario</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>samiCalculate</code> llega al pulsar «=» con la expresión y el resultado; aquí rellena el campo del monto.</p>
+        <sami-calculator id="sami-gallery-x-calc" size="sm" precision="2"></sami-calculator>
+        <sami-text-field id="sami-gallery-x-calc-amount" class="sami-mt-3" label="Monto a cobrar (S/)" type="number" hint="Se rellena con el resultado de la calculadora."></sami-text-field>
+        <p id="sami-gallery-x-calc-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-calculator').addEventListener('samiCalculate', e => {
+            // e.detail = { expression: '1240 × 1,18', value: 1463.2 }
+            document.querySelector('#monto').value = String(e.detail.value);
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-calculator id="sami-gallery-x-calc" size="sm" precision="2"></sami-calculator>
+            <sami-text-field id="sami-gallery-x-calc-amount" class="sami-mt-3" label="Monto a cobrar (S/)" type="number" hint="Se rellena con el resultado de la calculadora."></sami-text-field>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-calculator').addEventListener('samiCalculate', e => {
+              // e.detail = { expression: '1240 × 1,18', value: 1463.2 }
+              document.querySelector('#monto').value = String(e.detail.value);
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-loan-car">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-loan-car">Crédito vehicular en dólares</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Otro bien, otra moneda y otros límites: <code>currencies=""</code> quita el selector, <code>years-min</code>/<code>years-max</code> y <code>down-min</code> acotan los deslizadores y <code>disclaimer</code> añade la nota legal.</p>
+        <sami-loan-calculator heading="Tu auto nuevo" price="25000" currency="USD" currencies="" down-payment="30" down-min="20" down-max="60" rate="12.5" years="5" years-min="1" years-max="7" disclaimer="Simulación referencial. La tasa final depende de tu evaluación crediticia."></sami-loan-calculator>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-loan-calculator heading="Tu auto nuevo" price="25000" currency="USD" currencies="" down-payment="30" down-min="20" down-max="60" rate="12.5" years="5" years-min="1" years-max="7" disclaimer="Simulación referencial. La tasa final depende de tu evaluación crediticia."></sami-loan-calculator>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-loan-result">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-loan-result">Leer la simulación</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>samiChange</code> avisa en cada cambio con la cuota, el monto financiado y el plazo, para enviarlo a tu formulario de solicitud. Sin seguro (<code>insurance="false"</code>).</p>
+        <sami-loan-calculator id="sami-gallery-x-loan" heading="Préstamo personal" price="18000" currency="PEN" currencies="" down-payment="0" down-min="0" down-max="0" rate="18" years="3" years-min="1" years-max="5" insurance="false"></sami-loan-calculator>
+        <p id="sami-gallery-x-loan-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-loan-calculator').addEventListener('samiChange', e => {
+            const { installment, financed, years, rate, currency } = e.detail;
+            solicitud.cuota = installment;
+          });
+          const inicial = await document.querySelector('sami-loan-calculator').getResult();
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-loan-calculator id="sami-gallery-x-loan" heading="Préstamo personal" price="18000" currency="PEN" currencies="" down-payment="0" down-min="0" down-max="0" rate="18" years="3" years-min="1" years-max="5" insurance="false"></sami-loan-calculator>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-loan-calculator').addEventListener('samiChange', e => {
+              const { installment, financed, years, rate, currency } = e.detail;
+              solicitud.cuota = installment;
+            });
+            const inicial = await document.querySelector('sami-loan-calculator').getResult();
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-quiz-end">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-quiz-end">Examen corregido al final</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>feedback="end"</code> no dice si acertaste hasta terminar (exámenes). Mezcla preguntas de una respuesta, de varias (<code>multiple</code>) y de verdadero o falso (<code>boolean</code>).</p>
+        <sami-quiz heading="Examen: facturación electrónica" feedback="end" pass-score="70" questions='[{"id":"q1","text":"¿Qué documento se emite a una empresa con RUC?","options":[{"id":"a","text":"Boleta"},{"id":"b","text":"Factura"},{"id":"c","text":"Ticket"}],"answer":"b","explanation":"A una empresa con RUC se le emite factura."},{"id":"q2","text":"¿Qué datos lleva siempre una factura? (marca todos)","type":"multiple","options":[{"id":"a","text":"RUC del emisor"},{"id":"b","text":"Fecha de emisión"},{"id":"c","text":"Color favorito del cliente"},{"id":"d","text":"Total con impuestos"}],"answer":["a","b","d"]},{"id":"q3","text":"Una factura anulada se puede volver a usar.","type":"boolean","answer":"false","explanation":"Se emite una nota de crédito y una factura nueva."}]'></sami-quiz>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-quiz heading="Examen: facturación electrónica" feedback="end" pass-score="70" questions='[{"id":"q1","text":"¿Qué documento se emite a una empresa con RUC?","options":[{"id":"a","text":"Boleta"},{"id":"b","text":"Factura"},{"id":"c","text":"Ticket"}],"answer":"b","explanation":"A una empresa con RUC se le emite factura."},{"id":"q2","text":"¿Qué datos lleva siempre una factura? (marca todos)","type":"multiple","options":[{"id":"a","text":"RUC del emisor"},{"id":"b","text":"Fecha de emisión"},{"id":"c","text":"Color favorito del cliente"},{"id":"d","text":"Total con impuestos"}],"answer":["a","b","d"]},{"id":"q3","text":"Una factura anulada se puede volver a usar.","type":"boolean","answer":"false","explanation":"Se emite una nota de crédito y una factura nueva."}]'></sami-quiz>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-quiz-result">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-quiz-result">Prueba de un intento con resultado</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>allow-retry="false"</code> deja un solo intento y <code>pass-score</code> fija la nota para aprobar. <code>samiFinish</code> trae el resultado para guardarlo.</p>
+        <sami-quiz id="sami-gallery-x-quiz" heading="Prueba rápida: café" allow-retry="false" pass-score="100" questions='[{"id":"c1","text":"¿A qué altura crece el café de especialidad de Norte Café?","options":[{"id":"a","text":"Menos de 500 m"},{"id":"b","text":"Entre 1200 y 2000 m"}],"answer":"b"},{"id":"c2","text":"El café en grano dura más fresco que el molido.","type":"boolean","answer":"true"}]'></sami-quiz>
+        <p id="sami-gallery-x-quiz-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <template data-snippet-js>
+          document.querySelector('sami-quiz').addEventListener('samiFinish', e => {
+            // e.detail = { correct: 2, total: 2, score: 100, passed: true, answers: { c1: ['b'], c2: ['true'] } }
+            guardarNota(e.detail.score);
+          });
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-quiz id="sami-gallery-x-quiz" heading="Prueba rápida: café" allow-retry="false" pass-score="100" questions='[{"id":"c1","text":"¿A qué altura crece el café de especialidad de Norte Café?","options":[{"id":"a","text":"Menos de 500 m"},{"id":"b","text":"Entre 1200 y 2000 m"}],"answer":"b"},{"id":"c2","text":"El café en grano dura más fresco que el molido.","type":"boolean","answer":"true"}]'></sami-quiz>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('sami-quiz').addEventListener('samiFinish', e => {
+              // e.detail = { correct: 2, total: 2, score: 100, passed: true, answers: { c1: ['b'], c2: ['true'] } }
+              guardarNota(e.detail.score);
+            });
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-theme-zone">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-theme-zone">Editor de tema aplicado a una zona</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>target</code> limita el tema a un selector (aquí, el panel de la derecha) en lugar de toda la página; <code>value</code> fija el color de partida.</p>
+        <div class="sami-gallery-cols">
+          <sami-theme-editor heading="Tema del panel" target="#sami-gallery-x-theme-zone" presets="false" value='{"brand":"#0f766e","neutral":"warm"}'></sami-theme-editor>
+          <div id="sami-gallery-x-theme-zone" class="sami-panel">
+            <p class="sami-text-lg sami-fw-semibold sami-mb-2">Norte Café Club</p>
+            <p class="sami-small sami-text-muted">Tu próxima entrega sale el lunes.</p>
+            <div class="sami-gallery-row sami-mb-3">
+              <sami-badge tone="accent">Plan mensual</sami-badge>
+              <sami-badge tone="success">Activa</sami-badge>
+            </div>
+            <sami-alert tone="info">Puedes pausar tu suscripción cuando quieras.</sami-alert>
+            <div class="sami-gallery-row sami-mt-3">
+              <sami-button variant="primary" label="Cambiar de plan"></sami-button>
+              <sami-button label="Pausar"></sami-button>
+            </div>
+          </div>
+        </div>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-theme-editor heading="Tema del panel" target="#sami-gallery-x-theme-zone" presets="false" value='{"brand":"#0f766e","neutral":"warm"}'></sami-theme-editor>
+            <div id="sami-gallery-x-theme-zone" class="sami-panel">
+              <p class="sami-text-lg sami-fw-semibold sami-mb-2">Norte Café Club</p>
+              <p class="sami-small sami-text-muted">Tu próxima entrega sale el lunes.</p>
+              <sami-badge tone="accent">Plan mensual</sami-badge>
+              <sami-badge tone="success">Activa</sami-badge>
+              <sami-alert tone="info">Puedes pausar tu suscripción cuando quieras.</sami-alert>
+              <sami-button variant="primary" label="Cambiar de plan"></sami-button>
+              <sami-button label="Pausar"></sami-button>
+            </div>
+          </script>
+        </sami-code-snippet>
+      </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-x-theme-export">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-theme-export">Editor sin aplicar: solo exportar</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3">Con <code>live="false"</code> no cambia nada en la página: emite <code>samiThemeChange</code> y <code>getCss()</code> da el CSS listo para pegar en tu proyecto.</p>
+        <sami-theme-editor id="sami-gallery-x-theme-exp" heading="Tema para exportar" live="false" file-name="norte-tema"></sami-theme-editor>
+        <div class="sami-gallery-row sami-mt-3">
+          <sami-button id="sami-gallery-x-theme-css" icon="code" label="Ver el CSS"></sami-button>
+        </div>
+        <pre id="sami-gallery-x-theme-out" class="sami-small sami-mt-3" aria-live="polite"></pre>
+        <template data-snippet-js>
+          const editor = document.querySelector('sami-theme-editor');
+          editor.addEventListener('samiThemeChange', e => console.log(e.detail));
+          const css = await editor.getCss(true); // el tema completo: :root { --sami-accent: …; … }
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-theme-editor id="sami-gallery-x-theme-exp" heading="Tema para exportar" live="false" file-name="norte-tema"></sami-theme-editor>
+            <sami-button id="sami-gallery-x-theme-css" icon="code" label="Ver el CSS"></sami-button>
+          </script>
+          <script type="text/plain" data-language="js">
+            const editor = document.querySelector('sami-theme-editor');
+            editor.addEventListener('samiThemeChange', e => console.log(e.detail));
+            const css = await editor.getCss(true); // el tema completo: :root { --sami-accent: …; … }
+          </script>
+        </sami-code-snippet>
+      </section>
+
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-x-theme-preview">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-x-theme-preview">Editor con vista previa</h3>
+        <p class="sami-gallery-help sami-small sami-text-muted sami-mb-3"><code>preview</code> pone al lado una pantalla de ejemplo, en claro u oscuro, que cambia con el tema. Aquí <code>target</code> limita el tema a esta tarjeta y los temas de partida (<code>presets</code>) dan un punto de inicio.</p>
+        <div id="sami-gallery-x-theme3-zone">
+          <sami-theme-editor heading="Prueba un tema" preview target="#sami-gallery-x-theme3-zone" value='{"brand":"#b45309"}'></sami-theme-editor>
+        </div>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <div id="sami-gallery-x-theme3-zone">
+              <sami-theme-editor heading="Prueba un tema" preview target="#sami-gallery-x-theme3-zone" value='{"brand":"#b45309"}'></sami-theme-editor>
+            </div>
+          </script>
+        </sami-code-snippet>
+      </section>
         </div>
       </section>
     </div>

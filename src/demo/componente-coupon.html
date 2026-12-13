@@ -144,7 +144,7 @@
       variant="light"
       label="Documentación"
       heading="SAMI Components"
-      subheading="Documentación · v0.1.0"
+      subheading="Documentación · v1.0.0"
       logo="img/sami-mark.svg"
       href="components.html#sami-docs-intro"
       footer-heading="Jersson G. Arrivasplata Rojas"
@@ -160,7 +160,7 @@
     </sami-app-sidebar>
 
     <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
-      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"}]'></sami-nav-overflow>
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="componentes" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
       <div slot="actions" class="sami-docs-actions">
         <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
         <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
@@ -178,7 +178,7 @@
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-coupon&gt;</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-coupon&gt;&lt;/sami-coupon&gt;" label="Copiar la etiqueta"></sami-copy-button>
-        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-formularios.html#sami-gallery-title-coupon" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/coupon/coupon.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/coupon/readme.md" target="_blank" label="Readme"></sami-button></span>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-formularios.html#sami-gallery-title-x-coupon-states" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/coupon/coupon.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/coupon/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
     </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
@@ -218,24 +218,50 @@
       <div class="sami-docs-more-h" id="sami-docs-c-more"><h3 class="sami-docs-h3">Más ejemplos</h3></div>
       <div class="sami-docs-more-grid">
       <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
-        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">code</code>, <code translate="no">tone</code> y <code translate="no">status</code></h4>
-        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-formularios.html#sami-gallery-title-coupon">Cupón, código promocional y cantidad</a></p>
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">value-label</code>, <code translate="no">code</code> y <code translate="no">tone</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-formularios.html#sami-gallery-title-x-coupon-states">Estados del cupón</a></p>
         <div class="sami-docs-demo">
-          <sami-coupon value="Envío gratis" heading="Pedidos desde S/ 40" code="ENVIOGRATIS" tone="success" status="applied"></sami-coupon>
+          <sami-coupon value="2×1" value-label="en cafés" heading="Martes de café" description="Solo en tienda, de 3 a 6 p. m." code="CAFE2X1" tone="warning" expires="2026-12-31" action-label="Guardar"></sami-coupon>
         </div>
         <template class="sami-docs-src">
           <div class="sami-docs-demo">
-            <sami-coupon value="Envío gratis" heading="Pedidos desde S/ 40" code="ENVIOGRATIS" tone="success" status="applied"></sami-coupon>
+            <sami-coupon value="2×1" value-label="en cafés" heading="Martes de café" description="Solo en tienda, de 3 a 6 p. m." code="CAFE2X1" tone="warning" expires="2026-12-31" action-label="Guardar"></sami-coupon>
           </div>
         </template>
         <sami-code-snippet class="sami-gallery-code" collapsible>
           <script type="text/plain" data-language="html">
             <sami-coupon
-              value="Envío gratis"
-              heading="Pedidos desde S/ 40"
-              code="ENVIOGRATIS"
-              tone="success"
-              status="applied"
+              value="2×1"
+              value-label="en cafés"
+              heading="Martes de café"
+              description="Solo en tienda, de 3 a 6 p. m."
+              code="CAFE2X1"
+              tone="warning"
+              expires="2026-12-31"
+              action-label="Guardar"
+            ></sami-coupon>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-2-h">
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-2-h">Con <code translate="no">value-label</code>, <code translate="no">code</code> y <code translate="no">status</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-formularios.html#sami-gallery-title-x-coupon-states">Estados del cupón</a></p>
+        <div class="sami-docs-demo">
+          <sami-coupon value="S/ 15" value-label="de regalo" heading="Por tu cumpleaños" code="CUMPLE15" status="used"></sami-coupon>
+        </div>
+        <template class="sami-docs-src">
+          <div class="sami-docs-demo">
+            <sami-coupon value="S/ 15" value-label="de regalo" heading="Por tu cumpleaños" code="CUMPLE15" status="used"></sami-coupon>
+          </div>
+        </template>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <sami-coupon
+              value="S/ 15"
+              value-label="de regalo"
+              heading="Por tu cumpleaños"
+              code="CUMPLE15"
+              status="used"
             ></sami-coupon>
           </script>
         </sami-code-snippet>
@@ -244,7 +270,7 @@
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-formularios.html#sami-gallery-title-coupon"><span>Cupón, código promocional y cantidad</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-formularios.html#sami-gallery-title-x-coupon-states"><span>Estados del cupón</span></a></li><li><a class="sami-docs-chip" href="components-formularios.html#sami-gallery-title-coupon"><span>Cupón, código promocional y cantidad</span></a></li></ul>
       </div>
       </div>
     </section>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>SAMI Skills para IA · SAMI</title>
+  <meta name="description" content="Skills para que Claude, GitHub Copilot, Cursor, Codex y otros agentes de IA diseñen y construyan con SAMI: tokens, marca y más de 180 componentes." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
+  <link rel="author" href="https://jerssonarrivasplata.com" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="components-skills.html" />
+  <link rel="alternate" hreflang="es" href="components-skills.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="components-skills.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="components-skills.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="components-skills.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="SAMI Skills para IA · SAMI" />
+  <meta property="og:description" content="Skills para que Claude, GitHub Copilot, Cursor, Codex y otros agentes de IA diseñen y construyan con SAMI: tokens, marca y más de 180 componentes." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SAMI Skills para IA · SAMI" />
+  <meta name="twitter:description" content="Skills para que Claude, GitHub Copilot, Cursor, Codex y otros agentes de IA diseñen y construyan con SAMI: tokens, marca y más de 180 componentes." />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "SAMI Skills para IA",
+      "description": "Skills para que Claude, GitHub Copilot, Cursor, Codex y otros agentes de IA diseñen y construyan con SAMI: tokens, marca y más de 180 componentes.",
+      "inLanguage": "es",
+      "url": "components-skills.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SAMI Skills para IA",
+          "item": "components-skills.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+</head>
+
+
+<body class="sami-body" data-docs-section="skills" data-page-title="SAMI Skills para IA">
+  <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v1.0.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"github","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar" search-placement="end" search-label="Buscar en la documentación">
+      <sami-nav-overflow class="sami-docs-topnav" label="Secciones del sitio" value="skills" items='[{"id":"docs","label":"Guía SAMI","href":"components.html"},{"id":"css","label":"Solo CSS","href":"components-css.html"},{"id":"diseno","label":"Diseño","href":"components-marca.html"},{"id":"componentes","label":"Componentes","href":"componentes.html"},{"id":"ejemplos","label":"Ejemplos","href":"ejemplos.html"},{"id":"skills","label":"Skills IA","href":"components-skills.html"}]'></sami-nav-overflow>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button class="sami-docs-github" variant="ghost" size="sm" icon-only icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="SAMI en GitHub"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+    <sami-page-header class="sami-docs-head" size="md" eyebrow="SAMI para agentes de IA" eyebrow-icon="bot" heading="SAMI Skills para IA" description="Enseña a tu agente de IA a diseñar y construir con SAMI: sus tokens, su marca y sus más de 180 componentes, sin inventar colores ni propiedades.">
+      <div slot="actions" class="sami-docs-head-actions"></div>
+    </sami-page-header>
+
+    <!-- ============================================================ Qué son -->
+    <section class="sami-docs-section" id="sami-docs-skills" aria-labelledby="sami-docs-skills-h">
+      <sami-section-heading class="sami-docs-sh" level="2" heading="Qué son las SAMI Skills" heading-id="sami-docs-skills-h" description="Una skill es un paquete de instrucciones y referencias que un agente de IA carga solo cuando la tarea lo necesita. SAMI trae dos, escritas desde la propia librería: cuando pides una pantalla, un formulario o un cambio de marca, el agente ya sabe qué componente usar, qué propiedades tiene y qué tokens aplicar."></sami-section-heading>
+      <sami-amenities class="sami-docs-facts" limit="0" columns="2" items='[{"label": "Claude Code, Claude.ai y Claude Desktop", "icon": "bot"}, {"label": "GitHub Copilot: chat, agente y revisión de código", "icon": "github"}, {"label": "Cursor", "icon": "mouse-pointer"}, {"label": "Codex, Jules, Aider, Windsurf y Zed con AGENTS.md", "icon": "cpu"}, {"label": "Incluidas en el paquete npm", "icon": "package"}, {"label": "Licencia MIT, libres y gratis", "icon": "scale"}]'></sami-amenities>
+      <div class="sami-docs-card-grid sami-docs-pair">
+        <sami-feature-card level="3" icon="palette" badge="Nivel diseño" heading="sami-design" description="El lenguaje de diseño de SAMI. Se activa al diseñar, dar estilo, tematizar o revisar una interfaz, con o sin los componentes." items='["Tokens --sami-* para color, espacio, radio, sombra y tipografía", "Tu marca con applyBrand y el tema completo con applyTheme", "Claro y oscuro, estados y severidad, movimiento y accesibilidad", "Rejilla, utilidades y kit solo CSS", "Un formato de revisión: Antes, Después y Por qué"]' href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/sami-skills/skills/sami-design/SKILL.md" link-label="Ver SKILL.md"></sami-feature-card>
+        <sami-feature-card level="3" icon="layout-grid" badge="Nivel componentes" heading="sami-components" description="Construir con las etiquetas sami-. Se activa al escribir marcado con SAMI, integrarlo en un framework o migrar componentes deprecados." items='["Instalar y cargar SAMI una sola vez por página", "Elegir el componente correcto entre más de 180", "Una ficha de API por componente: propiedades, eventos, métodos y slots", "Recetas para React, Vue, Angular, Svelte, Next.js, Nuxt, Astro y HTMX", "Pantallas completas y apps móviles listas para adaptar"]' href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/sami-skills/skills/sami-components/SKILL.md" link-label="Ver SKILL.md"></sami-feature-card>
+      </div>
+      <sami-alert tone="info" heading="¿Cuál necesito?">Si tu proyecto solo carga sami.css, basta con sami-design. Si usa las etiquetas de SAMI, instala las dos: se complementan.</sami-alert>
+    </section>
+
+    <!-- ============================================================ Para qué -->
+    <section class="sami-docs-section" id="sami-docs-skills-why" aria-labelledby="sami-docs-skills-why-h">
+      <sami-section-heading class="sami-docs-sh" level="2" heading="Para qué te sirven" heading-id="sami-docs-skills-why-h" description="Sin las skills, un agente escribe interfaces de memoria: colores fijos, componentes hechos a mano que SAMI ya tiene y atributos que no existen. Con ellas, el código sale como lo escribiría alguien que conoce SAMI a fondo."></sami-section-heading>
+      <div class="sami-docs-card-grid sami-docs-tenets">
+        <sami-feature-card level="3" variant="plain" icon="palette" heading="Nada de colores sueltos" description="Usa las variables --sami-* para color, espacio, radio y sombra: tu marca y el modo oscuro llegan a todo lo que escribe."></sami-feature-card>
+        <sami-feature-card level="3" variant="plain" icon="layout-grid" heading="El componente correcto" description="Busca en el catálogo antes de crear algo propio: tabla de datos, cabecera de página, paginador, avisos, formularios con validación…"></sami-feature-card>
+        <sami-feature-card level="3" variant="plain" icon="square-code" heading="Propiedades y eventos exactos" description="Consulta la ficha de API de cada componente: atributos, tipos, valores por defecto, eventos sami*, métodos y slots."></sami-feature-card>
+        <sami-feature-card level="3" variant="plain" icon="puzzle" heading="En tu framework" description="Sabe cómo usar SAMI en HTML puro, React, Vue, Angular, Svelte, Next.js, Nuxt, Astro, HTMX y apps híbridas."></sami-feature-card>
+        <sami-feature-card level="3" variant="plain" icon="check-check" heading="Revisiones con criterio" description="Revisa tu CSS y tus pantallas con una tabla Antes, Después y Por qué basada en los tokens y las reglas de SAMI."></sami-feature-card>
+        <sami-feature-card level="3" variant="plain" icon="refresh" heading="Siempre al día" description="El catálogo, las fichas de API y los tokens se generan desde la librería: coinciden con la versión que instalas."></sami-feature-card>
+      </div>
+      <sami-code-snippet heading="El mismo pedido, sin y con SAMI Skills">
+        <script type="text/plain" data-language="html" data-label="Sin skills">
+          <!-- «Crea una pantalla de facturas con buscador, tabla y botón para exportar» -->
+          <div style="background:#fff; border:1px solid #e5e7eb; border-radius:8px; padding:16px">
+            <h2 style="color:#111827; font-size:20px">Facturas</h2>
+            <input placeholder="Buscar…" style="border:1px solid #d1d5db" />
+            <button style="background:#2563eb; color:#fff">Exportar</button>
+            <table class="table">…</table>
+          </div>
+          <!-- Colores fijos, sin modo oscuro ni marca, sin teclado ni lector de pantalla, y una tabla hecha a mano -->
+        </script>
+        <script type="text/plain" data-language="html" data-label="Con SAMI Skills">
+          <sami-page-header heading="Facturas" description="Emitidas este mes">
+            <sami-export-button slot="actions" target="#facturas" heading="Facturas" formats="xlsx,csv,pdf"></sami-export-button>
+          </sami-page-header>
+
+          <sami-data-table id="facturas"></sami-data-table>
+
+          <script type="module">
+            const tabla = document.getElementById('facturas');
+            tabla.columns = [
+              { key: 'numero', label: 'Número' },
+              { key: 'cliente', label: 'Cliente' },
+              { key: 'total', label: 'Total', type: 'currency', align: 'end' },
+            ];
+            tabla.rows = await fetch('/api/facturas').then(r => r.json());
+          <\/script>
+          <!-- Buscador, orden, paginación, exportación, marca, modo oscuro, accesibilidad e idioma: ya vienen con SAMI -->
+        </script>
+      </sami-code-snippet>
+    </section>
+
+    <!-- ============================================================ Instalar -->
+    <section class="sami-docs-section" id="sami-docs-skills-install" aria-labelledby="sami-docs-skills-install-h">
+      <sami-section-heading class="sami-docs-sh" level="2" heading="Instalar en tu agente" heading-id="sami-docs-skills-install-h" description="Elige tu agente en las pestañas y copia el comando. Las skills están en la carpeta sami-skills del repositorio y del paquete npm."></sami-section-heading>
+      <sami-code-snippet heading="Instalar las SAMI Skills">
+        <script type="text/plain" data-language="text" data-label="Claude Code (plugin)">
+          # Dentro de Claude Code: añade el marketplace de SAMI desde GitHub e instala el plugin
+          /plugin marketplace add jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203
+          /plugin install sami-skills@sami
+
+          # Para recibir las novedades más adelante
+          /plugin marketplace update sami
+        </script>
+        <script type="text/plain" data-language="bash" data-label="Claude Code (copiar)">
+          # Desde el paquete npm, en la carpeta de skills del proyecto (las comparte todo el equipo)
+          npm install @jersson-arrivasplata-rojas/sami
+          mkdir -p .claude/skills
+          cp -r node_modules/@jersson-arrivasplata-rojas/sami/sami-skills/skills/* .claude/skills/
+
+          # O para tu usuario (todas tus sesiones): ~/.claude/skills/
+        </script>
+        <script type="text/plain" data-language="powershell" data-label="Windows">
+          # PowerShell: lo mismo que «Claude Code (copiar)»
+          npm install @jersson-arrivasplata-rojas/sami
+          New-Item -ItemType Directory -Force .claude\skills | Out-Null
+          Copy-Item -Recurse node_modules\@jersson-arrivasplata-rojas\sami\sami-skills\skills\* .claude\skills\
+        </script>
+        <script type="text/plain" data-language="text" data-label="Claude.ai">
+          1. Descarga sami-design.zip y sami-components.zip (botones de abajo).
+          2. En Claude: Configuración → Capacidades → Skills → Subir skill.
+          3. Sube cada ZIP por separado. Claude las usará cuando la tarea encaje.
+        </script>
+        <script type="text/plain" data-language="bash" data-label="GitHub Copilot">
+          # Instrucciones del repositorio (Copilot Chat, agente de código y revisión)
+          mkdir -p .github
+          cp -r node_modules/@jersson-arrivasplata-rojas/sami/sami-skills/adapters/github/* .github/
+          # Quedan .github/copilot-instructions.md y .github/instructions/sami-*.instructions.md
+
+          # Agent Skills (VS Code con Copilot y clientes compatibles con SKILL.md)
+          mkdir -p .github/skills
+          cp -r node_modules/@jersson-arrivasplata-rojas/sami/sami-skills/skills/* .github/skills/
+        </script>
+        <script type="text/plain" data-language="bash" data-label="Cursor">
+          mkdir -p .cursor/rules
+          cp node_modules/@jersson-arrivasplata-rojas/sami/sami-skills/adapters/cursor/rules/*.mdc .cursor/rules/
+        </script>
+        <script type="text/plain" data-language="bash" data-label="AGENTS.md">
+          # Codex, Jules, Aider, Windsurf, Zed y otros agentes que leen AGENTS.md
+          cp node_modules/@jersson-arrivasplata-rojas/sami/sami-skills/adapters/AGENTS.md ./AGENTS.md
+          # ¿Ya tienes un AGENTS.md? Añade su contenido al final:
+          # cat node_modules/@jersson-arrivasplata-rojas/sami/sami-skills/adapters/AGENTS.md >> AGENTS.md
+        </script>
+      </sami-code-snippet>
+      <div class="sami-gallery-row">
+        <sami-button variant="primary" icon="download" href="../sami-skills/zip/sami-design.zip" label="Descargar sami-design.zip"></sami-button>
+        <sami-button variant="primary" icon="download" href="../sami-skills/zip/sami-components.zip" label="Descargar sami-components.zip"></sami-button>
+        <sami-button variant="secondary" icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/tree/master/sami-skills" target="_blank" label="Ver las skills en GitHub"></sami-button>
+      </div>
+      <div class="sami-tbl-wrap">
+        <table class="sami-tbl">
+          <caption class="sami-visually-hidden">Qué se instala en cada agente</caption>
+          <thead><tr><th scope="col">Agente</th><th scope="col">Qué instalas</th><th scope="col">Cuándo lo usa</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Code</td><td>El plugin sami-skills o las carpetas de skills/ en .claude/skills/</td><td>Lo carga solo cuando la tarea encaja con la descripción de cada skill.</td></tr>
+            <tr><td>Claude.ai y Claude Desktop</td><td>Un ZIP por skill, subido en Configuración</td><td>En cualquier conversación en la que pidas una interfaz con SAMI.</td></tr>
+            <tr><td>GitHub Copilot</td><td>adapters/github/ en .github/</td><td>Siempre las reglas generales; las de diseño y componentes según el tipo de archivo.</td></tr>
+            <tr><td>Cursor</td><td>adapters/cursor/rules/ en .cursor/rules/</td><td>Según el tipo de archivo y la descripción de cada regla.</td></tr>
+            <tr><td>Codex, Jules, Aider, Windsurf y Zed</td><td>adapters/AGENTS.md en la raíz del proyecto</td><td>En todas las tareas del proyecto.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sami-docs-note">Los adaptadores para Copilot, Cursor y AGENTS.md enlazan el catálogo, las fichas de API y los tokens en GitHub, así que funcionan aunque no copies toda la carpeta.</p>
+    </section>
+
+    <!-- ============================================================ Usar -->
+    <section class="sami-docs-section" id="sami-docs-skills-use" aria-labelledby="sami-docs-skills-use-h">
+      <sami-section-heading class="sami-docs-sh" level="2" heading="Cómo usarlas" heading-id="sami-docs-skills-use-h" description="No hace falta llamarlas: el agente las carga cuando la tarea encaja con su descripción. Pide lo que necesitas como siempre; si quieres asegurarte, nómbralas."></sami-section-heading>
+      <div class="sami-tbl-wrap">
+        <table class="sami-tbl">
+          <caption class="sami-visually-hidden">Ejemplos de pedidos y lo que hace el agente con las SAMI Skills</caption>
+          <thead><tr><th scope="col">Le pides</th><th scope="col">Lo que hace con las SAMI Skills</th></tr></thead>
+          <tbody>
+            <tr><td>«Crea una pantalla de facturas con filtros, tabla y botón para exportar.»</td><td>Usa sami-page-header, sami-data-table y sami-export-button, sin colores fijos.</td></tr>
+            <tr><td>«Cambia la marca a verde #0f766e.»</td><td>Usa applyBrand() o brandCss() y no toca sami.css.</td></tr>
+            <tr><td>«Añade el modo oscuro.»</td><td>Usa data-theme y sami-theme-toggle: los tokens ya tienen sus valores oscuros.</td></tr>
+            <tr><td>«Revisa este CSS.»</td><td>Responde con una tabla Antes, Después y Por qué, y cambia los valores fijos por tokens de SAMI.</td></tr>
+            <tr><td>«Pasa este formulario a Vue.»</td><td>Usa los componentes para Vue con v-model y escucha samiSubmit de sami-form.</td></tr>
+            <tr><td>«Este proyecto usa sami-card, ¿qué hago?»</td><td>Te avisa de que está deprecado y te propone su sustituto, sami-feature-card.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <sami-code-snippet heading="Pedir una skill por su nombre">
+        <script type="text/plain" data-language="text" data-label="Diseño">
+          Usa sami-design para revisar esta pantalla y dime qué colores, espacios y sombras no salen de los tokens.
+        </script>
+        <script type="text/plain" data-language="text" data-label="Componentes">
+          Usa sami-components para crear la página de reservas: calendario, horarios disponibles y formulario de contacto.
+        </script>
+        <script type="text/plain" data-language="text" data-label="Las dos">
+          Con sami-design y sami-components, crea un panel de ventas con cifras, un gráfico mensual y una tabla de pedidos, con nuestra marca #0f766e y modo oscuro.
+        </script>
+      </sami-code-snippet>
+      <sami-alert tone="success" heading="Comprueba que funcionan">Abre un proyecto con SAMI instalado y pide una pantalla. Si el agente escribe etiquetas sami- y variables --sami- en lugar de HTML y colores propios, las skills están activas.</sami-alert>
+    </section>
+
+    <!-- ============================================================ Contenido -->
+    <section class="sami-docs-section" id="sami-docs-skills-content" aria-labelledby="sami-docs-skills-content-h">
+      <sami-section-heading class="sami-docs-sh" level="2" heading="Qué incluyen" heading-id="sami-docs-skills-content-h" description="Cada skill tiene un SKILL.md corto con las reglas y una carpeta de referencias que el agente abre solo cuando las necesita, para no llenar su contexto."></sami-section-heading>
+      <sami-code-snippet heading="Carpeta sami-skills">
+        <script type="text/plain" data-language="text" data-label="Estructura">
+          sami-skills/
+          ├── .claude-plugin/            plugin y marketplace de Claude Code
+          ├── skills/
+          │   ├── sami-design/
+          │   │   ├── SKILL.md
+          │   │   └── references/        tokens, marca y tema, estados, movimiento y accesibilidad, rejilla y CSS, revisión
+          │   └── sami-components/
+          │       ├── SKILL.md
+          │       └── references/        catálogo, api/<etiqueta>.md, frameworks, pantallas, móvil, idiomas, seguridad, SEO
+          ├── adapters/                  las mismas reglas para GitHub Copilot, Cursor y AGENTS.md
+          └── zip/                       un ZIP por skill para Claude.ai
+        </script>
+      </sami-code-snippet>
+      <div class="sami-docs-cols">
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">sami-design</h3>
+          <ul class="sami-docs-list">
+            <li><a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/sami-skills/skills/sami-design/references/tokens.md" target="_blank" rel="noopener">Tokens con sus valores reales en claro y oscuro</a></li>
+            <li><a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/sami-skills/skills/sami-design/references/brand-theme.md" target="_blank" rel="noopener">Marca y tema completo</a></li>
+            <li><a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/sami-skills/skills/sami-design/references/states.md" target="_blank" rel="noopener">Estados y severidad</a></li>
+            <li><a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/sami-skills/skills/sami-design/references/motion-a11y.md" target="_blank" rel="noopener">Movimiento y accesibilidad</a></li>
+            <li><a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/sami-skills/skills/sami-design/references/layout-css.md" target="_blank" rel="noopener">Rejilla, tipografía, utilidades y kit solo CSS</a></li>
+            <li><a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/sami-skills/skills/sami-design/references/review.md" target="_blank" rel="noopener">Revisar una interfaz con SAMI</a></li>
+          </ul>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">sami-components</h3>
+          <ul class="sami-docs-list">
+            <li><a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/sami-skills/skills/sami-components/references/catalog.md" target="_blank" rel="noopener">Catálogo de componentes por categoría</a></li>
+            <li><a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/tree/master/sami-skills/skills/sami-components/references/api" target="_blank" rel="noopener">Una ficha de API por componente</a></li>
+            <li><a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/sami-skills/skills/sami-components/references/frameworks.md" target="_blank" rel="noopener">SAMI en cada framework</a></li>
+            <li><a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/sami-skills/skills/sami-components/references/patterns.md" target="_blank" rel="noopener">Pantallas completas con SAMI</a></li>
+            <li><a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/sami-skills/skills/sami-components/references/mobile.md" target="_blank" rel="noopener">Apps móviles e híbridas</a></li>
+            <li><a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/sami-skills/skills/sami-components/references/i18n.md" target="_blank" rel="noopener">Idiomas, seguridad y SEO</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ Mantener -->
+    <section class="sami-docs-section" id="sami-docs-skills-update" aria-labelledby="sami-docs-skills-update-h">
+      <sami-section-heading class="sami-docs-sh" level="2" heading="Mantenerlas al día" heading-id="sami-docs-skills-update-h" description="Las skills se publican con cada versión de SAMI. Actualízalas cuando actualices la librería, para que el agente conozca los componentes nuevos y no use los retirados."></sami-section-heading>
+      <div class="sami-docs-cols">
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Si usas SAMI en tu proyecto</h3>
+          <ul class="sami-docs-list">
+            <li>Plugin de Claude Code: /plugin marketplace update sami.</li>
+            <li>Copia desde npm: npm update y vuelve a copiar las carpetas.</li>
+            <li>Claude.ai: descarga los ZIP nuevos y vuelve a subirlos.</li>
+            <li>Copilot, Cursor y AGENTS.md: vuelve a copiar los adaptadores.</li>
+          </ul>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Si desarrollas SAMI</h3>
+          <ul class="sami-docs-list">
+            <li>npm run skills:build regenera el catálogo, las fichas, los tokens, los adaptadores, los manifiestos y los ZIP.</li>
+            <li>Edita a mano solo los SKILL.md y las referencias que no dicen «Generado».</li>
+            <li>La descripción de cada skill decide cuándo se activa: si añades capacidades, añade también sus palabras clave.</li>
+          </ul>
+        </div>
+      </div>
+      <sami-code-snippet heading="Regenerar las skills (quien desarrolla SAMI)">
+        <script type="text/plain" data-language="bash" data-label="npm">
+          npm run docs:data      # actualiza path/to/docs.json
+          npm run docs:site      # actualiza src/demo/docs-map.js (categorías)
+          npm run skills:build   # catálogo, fichas de API, tokens, adaptadores, manifiestos y ZIP
+        </script>
+      </sami-code-snippet>
+      <div class="sami-gallery-row">
+        <sami-button variant="primary" icon="globe" href="https://sami.jerssonarrivasplata.com/" target="_blank" label="Sitio de SAMI"></sami-button>
+        <sami-button variant="secondary" icon="github" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203" target="_blank" label="Repositorio en GitHub"></sami-button>
+        <sami-button variant="ghost" icon="book-open" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/sami-skills/README.md" target="_blank" label="README de las skills"></sami-button>
+      </div>
+    </section>
+
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Páginas de la documentación" prev='{"title":"Personalizar y extender","href":"components-personalizar.html"}' next='{"title":"Proyecto","href":"components-proyecto.html"}' pages-label="Todas las páginas de la guía" pages='[{"label":"Guía","href":"components.html"},{"label":"Usar solo el CSS","href":"components-css.html"},{"label":"Marca y diseño","href":"components-marca.html"},{"label":"Personalizar y extender","href":"components-personalizar.html"},{"label":"SAMI Skills para IA","href":"components-skills.html","current":true},{"label":"Proyecto","href":"components-proyecto.html"}]'></sami-pager>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+  <sami-command-palette id="sami-docs-search" placeholder="Busca componentes, guías, ejemplos e iconos…"></sami-command-palette>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>
