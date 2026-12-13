@@ -26,7 +26,7 @@ Funciona con o sin framework, en navegadores actuales y antiguos.
 | Guía | Contenido |
 |---|---|
 | [SAMI en cualquier framework](docs/frameworks.md) | Más de 90 tecnologías en cinco recetas: React, Vue, Angular, Svelte, Solid, Qwik, Lit, Next.js, Nuxt, Astro, HTMX, Alpine, Hotwire, Blazor, Vaadin, Phoenix, Livewire, Rust, Python, Hugo, Docusaurus… y junto a Tailwind, Bootstrap o Material UI. |
-| [Apps móviles e híbridas](docs/mobile.md) | Android e iOS con Capacitor, Cordova o PWA: diseño de SAMI con el área táctil de cada sistema, áreas seguras, hápticos, botón «atrás», hoja de acciones, deslizar para actualizar, acciones al deslizar y carga al final. Equivalencias con cada componente de Ionic y plan por fases. |
+| [Apps móviles e híbridas](docs/mobile.md) | Android e iOS con Capacitor, Cordova o PWA: diseño de SAMI con el área táctil de cada sistema, áreas seguras, hápticos, botón «atrás», hoja de acciones y hoja inferior, pantallas apiladas con deslizar para volver, fecha en rueda, carga a pantalla completa, lector de códigos, firma, bienvenida, avisos de red y banner para instalar. Tabla de qué componentes tienen ejemplo en teléfono (todos funcionan en una app híbrida) y equivalencias con Ionic. |
 | [Guía de inicio](docs/getting-started.md) | Instalar, primer uso, frameworks, aplicación completa con `sami-app-sidebar` y mostrar código con `sami-code-snippet`. |
 | [Idiomas](docs/i18n.md) | es / en / pt, `setLocale()`, `sami-language-switcher` y `registerDictionary()` para añadir idiomas. |
 | [Seguridad](docs/security.md) | Qué protege SAMI por su cuenta, CSP recomendada y lista de lo que te toca a ti. |
@@ -113,6 +113,7 @@ Se desactivan solas con `prefers-reduced-transparency` y `forced-colors`. En gr�
 | Imágenes | `sami-img-fluid`, `sami-img-thumbnail`, `sami-figure`, `sami-ratio sami-ratio-16x9` (también `1x1`, `4x3`, `3x2`, `21x9`) |
 | Campos | `sami-input-group` (une campos y botones), afijos y etiqueta flotante en `sami-text-field` (`prefix-text`, `suffix-text`, `floating`) |
 | Utilidades | Visualización (`sami-d-*`), flex (`sami-justify-*`, `sami-items-*`, `sami-gap-N`), márgenes y rellenos (`sami-m*-N`, `sami-p*-N`), anchos, posición, `sami-sticky-top`, texto (`sami-text-*`, `sami-fs-*`, `sami-fw-*`, `sami-truncate`, `sami-line-clamp-N`), colores de texto y fondo con tokens, bordes, `sami-rounded-*`, sombras, opacidad, `sami-visually-hidden`, `sami-stretched-link`, `sami-focus-ring` |
+| Contadores sobre iconos | `sami-count-anchor` envuelve un botón de icono y `sami-count` en un `sami-badge` deja el número pequeño en la esquina del icono, con un aro del color del fondo (ver abajo) |
 
 ```html
 <div class="sami-container">
@@ -121,6 +122,15 @@ Se desactivan solas con `prefers-reduced-transparency` y `forced-colors`. En gr�
     <aside class="sami-col-12 sami-col-lg-4 sami-vstack sami-gap-3">…</aside>
   </div>
 </div>
+```
+
+Número sobre un botón de icono (mensajes, avisos, carrito). El número va también en el `label` del botón; el contador es decorativo:
+
+```html
+<span class="sami-count-anchor">
+  <sami-button variant="ghost" icon-only icon="bell" label="Notificaciones, 3 nuevas"></sami-button>
+  <sami-badge class="sami-count" tone="danger" variant="solid" aria-hidden="true">3</sami-badge>
+</span>
 ```
 
 Las utilidades usan `!important` (como cualquier capa de utilidades) y los colores salen siempre de los tokens, así que funcionan en claro y oscuro.
@@ -177,6 +187,18 @@ Dentro de `sami-app-shell`, el contenido se desplaza a la vez que la barra.
 </sami-app-shell>
 ```
 
+**Sitios de varias páginas HTML:** si cada enlace de la barra carga otra página, la barra vuelve arriba y el foco se pierde (con teclado hay que recorrer todo otra vez con Tab). `sami-nav remember` lo evita: guarda el scroll de la barra al pulsar un enlace y, en la página nueva, devuelve el scroll, deja el enlace activo a la vista y le pone el foco. Con teclado (Intro) se ve el anillo de foco y Tab sigue desde ese enlace; con ratón, el foco queda sin anillo, como hace el navegador con los clics. El valor es la clave en `sessionStorage` (una por menú). Para un menú propio, sin `sami-nav`: `rememberNav(elemento, { key })` y `restore()` cuando esté pintado (en HTML plano, `sami.rememberNav`).
+
+```html
+<sami-nav remember="docs"></sami-nav>
+```
+
+```js
+import { rememberNav } from '@jersson-arrivasplata-rojas/sami';
+const memoria = rememberNav(document.querySelector('#menu'), { key: 'menu-docs' });
+memoria.restore(); // reintenta ~1,5 s si el menú se pinta tarde
+```
+
 Para maquetar una barra propia sin el componente, `global/sidebar.scss` da el contenedor `.sami-sidebar` para montar una barra lateral fuera de `sami-app-shell`: `__header` (marca o selector de espacio de trabajo), `__body` (desplazamiento propio) y `__footer` (menú de usuario). `sami-sidebar--light` la pone sobre la superficie; `is-collapsed` la deja en 64 px. Dentro va `sami-nav` con `variant="light"` o `collapsed` a juego. Los textos que se ocultan al contraer llevan `sami-sidebar__text`; lo que sobra contraído (tarjeta de uso…) va en `sami-sidebar__extra`. Dentro de `sami-app-shell` (con `slot="sidebar"`) el shell la contrae: basta un botón con `data-shell-collapse`.
 
 ```html
@@ -206,7 +228,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-app-sidebar` | Barra lateral completa: espacio de trabajo, `sami-nav`, slot `extra`, menú del pie (con foto: `footer-avatar-src`), `width` `sm`/`md`/`lg`/`xl` o px, `resizable`, `collapsible`, `variant` `dark`/`light` y `storage-key`. Métodos `toggle()`, `setWidth()`, `getWidth()`; eventos `samiCollapse`, `samiResize`, `samiWorkspaceChange`, `samiMenuSelect`. |
 | `sami-language-switcher` | Selector de idioma (Español, English, Português): cambia `<html lang>`, vuelve a pintar los componentes y lo recuerda con `storage-key`. |
 | `sami-code-snippet` | Bloque de código con resaltado (HTML, JS/TS, CSS, JSON, shell), pestañas, botón de copiar, `collapsible` y `format`. Nunca ejecuta el código. |
-| `sami-nav` | Navegación por grupos, con submenús, contadores y filtro "Ir a una página". `variant="light"` para barras claras; `collapsed` la deja en iconos con su nombre en un tooltip, y los submenús se abren en un menú lateral (también con →). |
+| `sami-nav` | Navegación por grupos, con submenús, contadores y filtro "Ir a una página". `remember` conserva el scroll y el foco al cambiar de página. `variant="light"` para barras claras; `collapsed` la deja en iconos con su nombre en un tooltip, y los submenús se abren en un menú lateral (también con →). |
 | `sami-topbar` | Barra superior: botón de menú en móvil, disparador de búsqueda (⌘K / Ctrl K) y slot `actions`. |
 | `sami-page-header` | Título, descripción y acciones de la página. |
 | `sami-command-palette` | Paleta de comandos con búsqueda, grupos y teclado. Se abre con ⌘K / Ctrl K. |
@@ -514,6 +536,7 @@ Al cargar SAMI, `window.sami` reúne las utilidades:
 - avisos y diálogos: `toast`, `confirm`, `alert`;
 - formato: `formatValue`, `formatDelta`, `relativeTime`, `plural`, `initials`;
 - `passwordStrength`, `sanitizeHtml`, `parseTime`, `contrastRatio`, `readableInk`, `getLocale`;
+- navegación: `rememberNav` (scroll y foco de la barra lateral entre páginas);
 - iconos: `registerIcons`, `iconNames`;
 - estados: `resolveTone`, `statusDef`, `statusLabel`, `statusList`, `registerStatus`;
 - las [utilidades del navegador](docs/utilities.md): `copyText`, `isMobile`, `deviceInfo`, `filterElements`, `downloadCanvas`, `openShare`, `highlightAll`…

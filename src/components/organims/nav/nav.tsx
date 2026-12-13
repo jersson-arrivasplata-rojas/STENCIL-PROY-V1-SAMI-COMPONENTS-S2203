@@ -1,8 +1,9 @@
-import { Component, Event, EventEmitter, h, Host, Prop, State, Watch } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, h, Host, Prop, State, Watch } from '@stencil/core';
 import { parseJson, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import type { Tone } from '../../atoms/badge/badge';
 import { safeUrl } from '../../../utils/sanitize';
+import { rememberNav, NavMemory } from '../../../utils/nav-memory';
 
 export interface NavItem {
   label: string;
@@ -36,12 +37,16 @@ export interface NavGroup {
  * - Grupos con `collapsible: true` pliegan su lista desde el título.
  * - `scrollspy` marca solo el enlace a la sección visible (`href="#id"`) al
  *   desplazarse por la página, para sitios de una página o índices.
+ * - `remember` conserva la barra al cambiar de página (sitios de varias páginas HTML):
+ *   la página nueva abre con la barra en el mismo scroll y el foco en el enlace activo.
  */
 @Component({
   tag: 'sami-nav',
   styleUrl: 'nav.scss',
 })
 export class Nav {
+  @Element() host: HTMLElement;
+
   /** Grupos de navegación (array o JSON). */
   @Prop() data: string | NavGroup[] = [];
 
@@ -66,12 +71,21 @@ export class Nav {
   /** Distancia en px desde arriba a la que una sección pasa a ser la actual (alto de la cabecera fija + margen). */
   @Prop() spyOffset: number = 120;
 
+  /**
+   * Conserva la barra al pasar a otra página con un enlace del menú: la página nueva abre
+   * con la barra en el mismo scroll, el enlace activo a la vista y el foco en él.
+   * El valor es la clave en sessionStorage (vacío: `sami-nav`). Ver `rememberNav()`.
+   */
+  @Prop() remember?: string;
+
   @State() expanded: Set<string> = new Set();
   @State() closedGroups: Set<number> = new Set();
   @State() query = '';
   @State() spyHref?: string;
 
   private uid = uniqueId('sami-nav');
+  private memory?: NavMemory;
+  private restored = false;
   private spyFrame = 0;
   private spyOn = false;
 
@@ -98,10 +112,34 @@ export class Nav {
 
   componentDidLoad() {
     if (this.scrollspy) this.bindSpy(true);
+    this.onRemember();
+  }
+
+  componentDidRender() {
+    this.tryRestore();
+  }
+
+  /** Se restaura una sola vez, cuando ya hay enlaces pintados (data puede llegar después). */
+  private tryRestore() {
+    if (!this.memory || this.restored || !this.groups().length) return;
+    this.restored = true;
+    const memory = this.memory;
+    requestAnimationFrame(() => memory.restore());
   }
 
   disconnectedCallback() {
     this.bindSpy(false);
+    if (this.memory) this.memory.destroy();
+    this.memory = undefined;
+  }
+
+  @Watch('remember')
+  onRemember() {
+    if (this.memory) this.memory.destroy();
+    this.memory = undefined;
+    if (this.remember === undefined || this.remember === null || !this.host) return;
+    this.memory = rememberNav(this.host, { key: this.remember || 'sami-nav' });
+    this.tryRestore();
   }
 
   @Watch('scrollspy')

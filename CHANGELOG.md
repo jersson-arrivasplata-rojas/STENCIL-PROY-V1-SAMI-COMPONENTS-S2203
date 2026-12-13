@@ -2,6 +2,32 @@
 
 ## Sin publicar
 
+### Barra lateral entre páginas y contadores sobre iconos
+- `sami-nav remember="clave"`: en sitios de varias páginas HTML, al pulsar un enlace de la barra, la página nueva conserva el scroll de la barra y deja el foco en el enlace activo (con anillo si se llegó con teclado; Tab sigue desde ahí). Reintenta durante ~1,5 s si el menú se pinta tarde y no quita el foco si el usuario ya lo movió.
+- `rememberNav(el, opciones)` (también `sami.rememberNav`) hace lo mismo con cualquier menú propio; `scrollContainer(el)` da el contenedor que se desplaza.
+- La galería lo usa en su barra lateral.
+- Utilidad `sami-count-anchor` + `sami-count`: número pequeño en la esquina del icono, con un aro del color del fondo. Sustituye en el panel (mensajes y notificaciones) y en la tienda (carrito) al badge centrado en la esquina del botón, que quedaba grande, desplazado y pisaba el botón vecino.
+
+### Apps móviles e híbridas (fases 2 y 3)
+- Componentes nuevos de navegación y capas (fase 2):
+  - `sami-sheet`: hoja inferior con alturas de parada (`breakpoints`), asa que se arrastra, se toca o se maneja con flechas, pie fijo y cierre con el botón «atrás»;
+  - `sami-wheel-picker`: columnas en rueda con scroll, teclado y búsqueda por letra;
+  - `sami-datetime-button`: campo que abre la fecha o la hora en ruedas dentro de una hoja; guarda el valor en ISO;
+  - `sami-nav-stack`: pantallas apiladas con transición, deslizar desde el borde para volver, botón «atrás» de Android e historial opcional;
+  - `sami-toolbar`: barra superior con botón atrás (`samiBack` cancelable), título y acciones;
+  - `sami-loading` y `sami.loading()`: carga a pantalla completa.
+- `sami-select` acepta `interface="action-sheet"`: abre sus opciones en una hoja de acciones.
+- Componentes nuevos de app (fase 3):
+  - `sami-barcode-scanner`: QR y códigos de barras con el plugin `BarcodeScanner` de Capacitor, con `BarcodeDetector` en el navegador, o desde una foto o escritos a mano;
+  - `sami-signature-pad`: firma con el dedo, lápiz o ratón, o con el nombre escrito; exporta PNG o SVG y viaja con el formulario;
+  - `sami-onboarding`: pantallas de bienvenida; con `storage-key`, solo la primera vez;
+  - `sami-offline-banner`: aviso al perder y recuperar la red (`@capacitor/network` o eventos `online`/`offline`);
+  - `sami-install-banner`: invita a instalar la PWA (`beforeinstallprompt`; instrucciones en iPhone).
+- La app de ejemplo `demo/movil.html` usa todo lo nuevo: pantallas que se apilan con barra y botón atrás, búsqueda en hoja, agenda con sede en hoja de acciones, fecha y hora en rueda, horarios en hoja y reserva con carga; lector y firma en Ajustes; bienvenida la primera vez y simulador de «sin conexión».
+- Galería **Móvil e híbridas**: 11 tarjetas nuevas y, al final, la tabla **¿Y los demás componentes?** con los 195 componentes: dónde verlo, si tiene ejemplo en teléfono, que todos funcionan en una app híbrida y notas táctiles comprobadas en el código. La misma tabla está en `docs/mobile.md` y se genera con `node scripts/mobile-support.js`.
+- `docs/mobile.md`: sección «¿Qué componentes funcionan en una app híbrida?», uso de los componentes nuevos, plugins opcionales de Capacitor, equivalencias con Ionic actualizadas y lo que queda pendiente.
+- Textos de los componentes nuevos en español, inglés y portugués.
+
 ### Apps móviles e híbridas (fase 1)
 - Capa de plataforma opcional (`src/utils/platform.ts`, también en `window.sami`):
   - `applyPlatform()` o `<html data-mode="auto">` ponen `data-mode="ios|md"` y `data-platform`;

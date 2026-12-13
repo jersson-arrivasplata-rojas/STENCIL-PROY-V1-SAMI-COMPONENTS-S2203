@@ -1006,3 +1006,44 @@ $sami-radii: (0: 0, xs: var(--sami-radius-xs), sm: var(--sami-radius-sm), md: va
   container-type: inline-size;
 }
 
+
+/*
+ * Contador sobre un botón de icono (mensajes, notificaciones, carrito).
+ * El número queda pegado a la esquina del icono, pequeño y con un aro del color del fondo,
+ * sin salirse del botón ni pisar al vecino:
+ *
+ *   <span class="sami-count-anchor">
+ *     <sami-button variant="ghost" icon-only icon="bell" label="Notificaciones, 3 nuevas"></sami-button>
+ *     <sami-badge class="sami-count" tone="danger" variant="solid" aria-hidden="true">3</sami-badge>
+ *   </span>
+ *
+ * El número va también en el label del botón (el contador es decorativo). Más de 99: «99+».
+ */
+.sami-count-anchor {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+}
+.sami-count-anchor > .sami-count {
+  position: absolute;
+  top: 1px;
+  inset-inline-end: 1px;
+  z-index: 1;
+  pointer-events: none;
+}
+.sami-count > .sami-badge {
+  height: 16px;
+  min-width: 16px;
+  padding: 0 4px;
+  justify-content: center;
+  font-size: var(--sami-text-3xs);
+  font-weight: 700;
+  box-shadow: 0 0 0 2px var(--sami-count-ring, var(--sami-surface));
+}
+.sami-count[hidden] {
+  display: none;
+}
+/* En la barra superior el aro toma el color de la barra */
+.sami-topbar .sami-count-anchor {
+  --sami-count-ring: var(--sami-bg);
+}

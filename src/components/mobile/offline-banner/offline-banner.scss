@@ -1,0 +1,56 @@
+/* Aviso sin conexión: franja arriba o abajo que respeta la muesca y la barra de gestos */
+sami-offline-banner {
+  display: block;
+}
+sami-offline-banner[position='top'],
+sami-offline-banner[position='bottom'] {
+  position: fixed;
+  right: 0;
+  left: 0;
+  z-index: var(--sami-z-toast, 1000);
+  pointer-events: none;
+}
+sami-offline-banner[position='top'] {
+  top: 0;
+}
+sami-offline-banner[position='bottom'] {
+  bottom: 0;
+}
+
+.sami-offline__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sami-space-2);
+  padding: var(--sami-space-2) var(--sami-space-4);
+  background: var(--sami-warning-solid);
+  color: var(--sami-on-warning);
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+  animation: sami-offline-in var(--sami-duration-2) ease-out;
+  pointer-events: auto;
+}
+sami-offline-banner[position='top'] .sami-offline__inner {
+  padding-top: calc(var(--sami-space-2) + var(--sami-safe-top));
+}
+sami-offline-banner[position='bottom'] .sami-offline__inner {
+  padding-bottom: calc(var(--sami-space-2) + var(--sami-safe-bottom));
+}
+sami-offline-banner[position='inline'] .sami-offline__inner {
+  border-radius: var(--sami-radius-md);
+}
+.sami-offline.is-online .sami-offline__inner {
+  background: var(--sami-success-soft);
+  color: var(--sami-success);
+}
+
+@keyframes sami-offline-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sami-offline__inner {
+    animation: none;
+  }
+}

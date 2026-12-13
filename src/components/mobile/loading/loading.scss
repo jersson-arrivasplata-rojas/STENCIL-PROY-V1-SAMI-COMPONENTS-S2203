@@ -1,0 +1,60 @@
+/* Carga a pantalla completa: tarjeta centrada sobre el velo del tema */
+sami-loading {
+  display: contents;
+}
+
+.sami-loading {
+  position: fixed;
+  inset: 0;
+  display: none;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sami-ink);
+
+  &[open] {
+    display: grid;
+    place-items: center;
+    animation: sami-loading-in var(--sami-duration-2) ease-out;
+  }
+  &::backdrop {
+    background: var(--sami-overlay);
+  }
+}
+
+.sami-loading__box {
+  display: grid;
+  justify-items: center;
+  gap: var(--sami-space-3);
+  min-width: 160px;
+  max-width: min(320px, calc(100% - 48px));
+  padding: var(--sami-space-6) var(--sami-space-6) var(--sami-space-5);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-modal);
+  outline: none;
+}
+
+.sami-loading__msg {
+  margin: 0;
+  color: var(--sami-ink);
+  font-size: var(--sami-text-sm);
+  text-align: center;
+}
+
+@keyframes sami-loading-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sami-loading[open] {
+    animation: none;
+  }
+}

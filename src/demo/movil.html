@@ -7,7 +7,7 @@
   <meta name="renderer" content="webkit" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>App móvil de ejemplo · SAMI</title>
-  <meta name="description" content="App híbrida de ejemplo hecha con SAMI para Android e iOS: barra superior, deslizar para actualizar, acciones al deslizar un elemento, carga al llegar al final, hoja de acciones y barra de navegación inferior, con el diseño de SAMI." />
+  <meta name="description" content="App híbrida de ejemplo hecha con SAMI para Android e iOS: pantallas que se apilan y se cierran deslizando, deslizar para actualizar, acciones al deslizar, hojas inferiores, fecha en rueda, lector de códigos, firma con el dedo y aviso sin conexión, con el diseño de SAMI." />
   <meta name="author" content="Jersson G. Arrivasplata Rojas" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#2f6bea" />
@@ -126,11 +126,6 @@
     body { margin: 0; background: var(--sami-bg); overflow: hidden; }
     .app { display: flex; flex-direction: column; height: 100%; max-width: 560px; margin-inline: auto; background: var(--sami-surface); }
     html:not(.in-frame) .app { border-inline: var(--sami-border-width) solid var(--sami-line); }
-    .app-bar { display: flex; align-items: center; gap: var(--sami-space-1); min-height: var(--sami-toolbar-height); padding: var(--sami-safe-top) calc(var(--sami-space-2) + var(--sami-safe-right)) 0 calc(var(--sami-space-2) + var(--sami-safe-left)); border-bottom: var(--sami-border-width) solid var(--sami-line); background: var(--sami-surface); }
-    .app-bar h1 { flex: 1; min-width: 0; margin: 0; padding-inline: var(--sami-space-2); overflow: hidden; color: var(--sami-ink); font-size: 1.125rem; font-weight: 600; text-align: var(--sami-toolbar-title-align); text-overflow: ellipsis; white-space: nowrap; }
-    .app-icon-btn { display: inline-grid; place-items: center; width: var(--sami-touch-target); height: var(--sami-touch-target); padding: 0; border: 0; border-radius: var(--sami-radius-full); background: none; color: var(--sami-accent-text, var(--sami-accent)); cursor: pointer; }
-    .app-icon-btn:hover { background: var(--sami-surface-2); }
-    .app-icon-btn:focus-visible { outline: 2px solid var(--sami-focus, var(--sami-accent)); outline-offset: -2px; }
     .app-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sami-space-2); padding: var(--sami-space-2) var(--sami-space-4); border-bottom: var(--sami-border-width) solid var(--sami-line); color: var(--sami-muted); font-size: var(--sami-text-xs); }
     .app-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
     .app-list { margin: 0; padding: 0; list-style: none; }
@@ -147,29 +142,135 @@
     .app-empty { padding: var(--sami-space-8) var(--sami-space-4); color: var(--sami-muted); text-align: center; }
     .app-hint { margin: 0; padding: var(--sami-space-2) var(--sami-space-4); color: var(--sami-muted); font-size: var(--sami-text-xs); }
     .app-nav { flex: none; }
+    .app-stack { flex: 1; min-height: 0; }
+    .app-offline[position='inline'] .sami-offline__inner { border-radius: 0; }
+    .app-install { padding: var(--sami-space-3) var(--sami-space-4) 0; }
+    .app-pad { display: grid; align-content: start; gap: var(--sami-space-4); padding: var(--sami-space-4) calc(var(--sami-space-4) + var(--sami-safe-right)) var(--sami-space-6) calc(var(--sami-space-4) + var(--sami-safe-left)); }
+    .app-lead { margin: 0; color: var(--sami-muted); }
+    .app-muted { color: var(--sami-muted); font-size: var(--sami-text-sm); }
+    .app-sender { display: flex; align-items: center; gap: var(--sami-space-3); }
+    .app-sender__name { margin: 0; color: var(--sami-ink); font-size: 1.125rem; font-weight: 600; }
+    .app-msg-text { margin: 0; color: var(--sami-ink); font-size: var(--sami-text-md, 1rem); line-height: 1.6; }
+    .app-actions { display: grid; gap: var(--sami-space-2); }
+    .app-hint--flat { padding: 0; }
+    .app-alerts, .app-menu { margin: 0; padding: 0; list-style: none; }
+    .app-alerts > li { display: flex; align-items: flex-start; gap: var(--sami-space-3); padding: var(--sami-space-3) var(--sami-space-4); color: var(--sami-accent-text, var(--sami-accent)); }
+    .app-alerts > li > span { display: grid; gap: 2px; color: var(--sami-ink); }
+    .app-alerts > li + li, .app-menu > li + li { border-top: var(--sami-border-width) solid var(--sami-line); }
+    .app-link { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sami-space-3); width: 100%; min-height: max(56px, var(--sami-touch-target)); padding: var(--sami-space-2) var(--sami-space-4); border: 0; background: var(--sami-surface); color: var(--sami-ink); font: inherit; text-align: start; cursor: pointer; }
+    .app-link > sami-icon:first-child { color: var(--sami-accent-text, var(--sami-accent)); }
+    .app-link > sami-icon:last-child { color: var(--sami-subtle, var(--sami-muted)); }
+    .app-link:hover { background: var(--sami-surface-2); }
+    .app-link:focus-visible { outline: 2px solid var(--sami-focus, var(--sami-accent)); outline-offset: -2px; }
+    .app-menu__switch { padding: var(--sami-space-3) var(--sami-space-4); }
+    .app-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--sami-space-2); }
   </style>
 </head>
 
 <body class="sami-body">
   <div class="app">
-    <header class="app-bar">
-      <button type="button" class="app-icon-btn" id="app-search" aria-label="Buscar"><sami-icon name="search" size="22"></sami-icon></button>
-      <h1>Bandeja</h1>
-      <button type="button" class="app-icon-btn" id="app-more" aria-label="Más opciones"><sami-icon name="more-vertical" size="22"></sami-icon></button>
-    </header>
-    <div class="app-tools">
-      <sami-segmented id="app-mode" size="sm" label="Modo"></sami-segmented>
-      <span id="app-platform"></span>
-    </div>
-    <main class="app-content" id="app-content">
-      <sami-refresher id="app-refresher">
-        <p class="app-hint">Desliza hacia abajo para actualizar; desliza un mensaje a los lados para ver sus acciones.</p>
-        <ul class="app-list" id="app-list" aria-label="Mensajes"></ul>
-        <sami-infinite-scroll id="app-infinite" end-text="No hay más mensajes"></sami-infinite-scroll>
-      </sami-refresher>
-    </main>
+    <sami-offline-banner class="app-offline" position="inline"></sami-offline-banner>
+    <sami-nav-stack class="app-stack" id="app-stack">
+      <section data-screen="bandeja" id="app-content">
+        <sami-toolbar heading="Bandeja" id="app-title">
+          <button type="button" slot="end" id="app-search" aria-label="Buscar"><sami-icon name="search" size="22"></sami-icon></button>
+          <button type="button" slot="end" id="app-more" aria-label="Más opciones"><sami-icon name="more-vertical" size="22"></sami-icon></button>
+        </sami-toolbar>
+        <div class="app-tools">
+          <sami-segmented id="app-mode" size="sm" label="Modo"></sami-segmented>
+          <span id="app-platform"></span>
+        </div>
+        <sami-refresher id="app-refresher">
+          <sami-install-banner class="app-install" position="inline" heading="SAMI Móvil" storage-key="sami-demo-install"></sami-install-banner>
+          <p class="app-hint">Desliza hacia abajo para actualizar; desliza un mensaje a los lados para ver sus acciones; tócalo para abrirlo.</p>
+          <ul class="app-list" id="app-list" aria-label="Mensajes"></ul>
+          <sami-infinite-scroll id="app-infinite" end-text="No hay más mensajes"></sami-infinite-scroll>
+        </sami-refresher>
+      </section>
+
+      <section data-screen="mensaje" id="app-message">
+        <sami-toolbar heading="Mensaje" back>
+          <button type="button" slot="end" id="app-msg-more" aria-label="Más opciones"><sami-icon name="more-vertical" size="22"></sami-icon></button>
+        </sami-toolbar>
+        <div class="app-pad">
+          <div class="app-sender">
+            <sami-avatar id="app-msg-avatar" size="48" decorative></sami-avatar>
+            <div>
+              <h2 id="app-msg-from" class="app-sender__name"></h2>
+              <span id="app-msg-when" class="app-muted"></span>
+            </div>
+          </div>
+          <p id="app-msg-text" class="app-msg-text"></p>
+          <div class="app-actions">
+            <sami-button id="app-reply" variant="primary" icon="send" label="Responder" block></sami-button>
+            <sami-button id="app-sign" variant="secondary" icon="pencil" label="Firmar la recepción" block></sami-button>
+          </div>
+          <p class="app-hint app-hint--flat">Para volver: el botón atrás de la barra, el botón «atrás» de Android o desliza desde el borde izquierdo.</p>
+        </div>
+      </section>
+
+      <section data-screen="agenda">
+        <sami-toolbar heading="Agenda"></sami-toolbar>
+        <div class="app-pad">
+          <p class="app-lead">Reserva una cita en una sede de Norte Salud.</p>
+          <sami-select id="app-site" label="Sede" interface="action-sheet" placeholder="Elige una sede"></sami-select>
+          <sami-datetime-button id="app-date" label="Día" type="date" name="dia"></sami-datetime-button>
+          <sami-datetime-button id="app-time" label="Hora" type="time" minute-step="15" name="hora"></sami-datetime-button>
+          <div class="app-actions">
+            <sami-button id="app-slots-open" variant="secondary" icon="clock" label="Ver horarios libres" block></sami-button>
+            <sami-button id="app-book" variant="primary" icon="check" label="Reservar cita" block></sami-button>
+          </div>
+        </div>
+      </section>
+
+      <section data-screen="alertas">
+        <sami-toolbar heading="Alertas"></sami-toolbar>
+        <ul class="app-alerts" aria-label="Alertas">
+          <li><sami-icon name="truck" size="22" aria-hidden="true"></sami-icon><span><strong>Pedido 0042 en camino</strong><span class="app-muted">Norte Logística · hace 5 min</span></span></li>
+          <li><sami-icon name="calendar" size="22" aria-hidden="true"></sami-icon><span><strong>Cita confirmada</strong><span class="app-muted">Norte Salud · jueves 9:00</span></span></li>
+          <li><sami-icon name="shield" size="22" aria-hidden="true"></sami-icon><span><strong>Póliza renovada</strong><span class="app-muted">Norte Seguros · ayer</span></span></li>
+        </ul>
+      </section>
+
+      <section data-screen="ajustes">
+        <sami-toolbar heading="Ajustes"></sami-toolbar>
+        <ul class="app-menu">
+          <li><button type="button" class="app-link" data-go="escaner"><sami-icon name="qr-code" size="22" aria-hidden="true"></sami-icon><span>Escanear un código</span><sami-icon name="chevron-right" size="20" aria-hidden="true"></sami-icon></button></li>
+          <li><button type="button" class="app-link" data-go="firma"><sami-icon name="pencil" size="22" aria-hidden="true"></sami-icon><span>Firmar una entrega</span><sami-icon name="chevron-right" size="20" aria-hidden="true"></sami-icon></button></li>
+          <li><button type="button" class="app-link" id="app-tour"><sami-icon name="sparkles" size="22" aria-hidden="true"></sami-icon><span>Ver la bienvenida otra vez</span><sami-icon name="chevron-right" size="20" aria-hidden="true"></sami-icon></button></li>
+          <li class="app-menu__switch"><sami-switch id="app-offline" label="Simular sin conexión" hint="Muestra el aviso sin conexión sin cortar la red."></sami-switch></li>
+        </ul>
+      </section>
+
+      <section data-screen="escaner">
+        <sami-toolbar heading="Escanear código" back></sami-toolbar>
+        <div class="app-pad">
+          <sami-barcode-scanner id="app-scanner" label="Lector de la guía de envío"></sami-barcode-scanner>
+        </div>
+      </section>
+
+      <section data-screen="firma">
+        <sami-toolbar heading="Firmar entrega" back></sami-toolbar>
+        <div class="app-pad">
+          <p class="app-lead">Pedido 0042 · Norte Logística</p>
+          <sami-signature-pad id="app-signature" label="Firma de quien recibe" name="firma" required hint="Firma con el dedo o escribe tu nombre."></sami-signature-pad>
+          <sami-button id="app-sign-save" variant="primary" icon="check" label="Confirmar la entrega" block></sami-button>
+        </div>
+      </section>
+    </sami-nav-stack>
     <sami-bottom-nav class="app-nav" id="app-nav" always label="Secciones"></sami-bottom-nav>
   </div>
+
+  <sami-sheet id="app-search-sheet" heading="Buscar mensajes" breakpoints="[0.5, 1]">
+    <sami-text-field id="app-search-field" type="search" icon="search" label="Buscar por remitente o texto" placeholder="Buscar"></sami-text-field>
+    <p class="app-hint app-hint--flat" id="app-search-count" role="status"></p>
+  </sami-sheet>
+
+  <sami-sheet id="app-slots" heading="Horarios libres" breakpoints="[0.5, 1]">
+    <p class="app-hint app-hint--flat">Arrastra el asa hacia arriba para ver todo el día.</p>
+    <div class="app-slots" id="app-slot-list"></div>
+  </sami-sheet>
+
   <script type="module">
     import { autoTranslate, tr } from './i18n.js';
 
@@ -184,12 +285,14 @@
       'Se registró un pago de S/ 1 250,00.',
       'Recordatorio: cita el jueves a las 9:00.',
     ];
+    var stack = document.getElementById('app-stack');
     var list = document.getElementById('app-list');
     var content = document.getElementById('app-content');
     var refresher = document.getElementById('app-refresher');
     var infinite = document.getElementById('app-infinite');
     var counter = 0;
     var pages = 0;
+    var current = null;
 
     var END = [
       { label: tr('Archivar'), value: 'archive', icon: 'archive', tone: 'accent' },
@@ -236,7 +339,7 @@
       meta.append(time);
       btn.append(avatar, main, meta);
       btn.addEventListener('click', function () {
-        openActions(msg, li, btn);
+        openMessage(msg, li, btn);
       });
       sliding.addEventListener('samiAction', function (e) {
         act(e.detail.value, msg, li, btn);
@@ -263,6 +366,17 @@
       }
     }
 
+    // Pantalla de detalle: entra con transición; se vuelve con el botón atrás, el «atrás» de Android o deslizando desde el borde
+    function openMessage(msg, li, btn) {
+      current = { msg: msg, li: li, btn: btn };
+      document.getElementById('app-msg-avatar').name = msg.from;
+      document.getElementById('app-msg-from').textContent = msg.from;
+      document.getElementById('app-msg-when').textContent = when(msg.minutes);
+      document.getElementById('app-msg-text').textContent = tr(msg.text);
+      if (!msg.read) act('read', msg, li, btn);
+      stack.push('mensaje');
+    }
+
     function openActions(msg, li, btn) {
       sami
         .actionSheet({
@@ -278,9 +392,21 @@
         .then(function (r) {
           if (r.role === 'cancel') return;
           if (r.value === 'reply') sami.toast(tr('Borrador creado'), { description: msg.from });
-          else act(r.value, msg, li, btn);
+          else {
+            act(r.value, msg, li, btn);
+            if (r.value === 'archive' || r.value === 'delete') stack.pop();
+          }
         });
     }
+    document.getElementById('app-msg-more').addEventListener('click', function () {
+      if (current) openActions(current.msg, current.li, current.btn);
+    });
+    document.getElementById('app-reply').addEventListener('click', function () {
+      if (current) sami.toast(tr('Borrador creado'), { description: current.msg.from });
+    });
+    document.getElementById('app-sign').addEventListener('click', function () {
+      stack.push('firma');
+    });
 
     function empty() {
       var li = document.createElement('li');
@@ -332,6 +458,7 @@
       sami.haptic('selection');
     });
 
+    // Barra inferior: cada pestaña es una raíz de la pila de pantallas
     var nav = document.getElementById('app-nav');
     nav.items = [
       { label: tr('Bandeja'), icon: 'inbox', href: '#bandeja', badge: 3 },
@@ -343,8 +470,7 @@
     nav.addEventListener('samiNavigate', function (e) {
       e.preventDefault();
       nav.active = e.detail.href;
-      content.scrollTop = 0;
-      document.querySelector('.app-bar h1').textContent = e.detail.label;
+      stack.setRoot(e.detail.href.slice(1));
     });
 
     document.getElementById('app-more').addEventListener('click', function () {
@@ -367,9 +493,108 @@
           }
         });
     });
+
+    // Buscar: hoja inferior con alturas de parada que filtra la bandeja mientras se escribe
+    var searchSheet = document.getElementById('app-search-sheet');
+    var searchField = document.getElementById('app-search-field');
+    var searchCount = document.getElementById('app-search-count');
+    function filter(q) {
+      q = (q || '').trim().toLowerCase();
+      var n = 0;
+      Array.prototype.forEach.call(list.children, function (li) {
+        var hit = !q || li.textContent.toLowerCase().indexOf(q) >= 0;
+        li.hidden = !hit;
+        if (hit && !li.classList.contains('app-empty')) n++;
+      });
+      searchCount.textContent = q ? tr('{n} mensajes').replace('{n}', n) : '';
+    }
     document.getElementById('app-search').addEventListener('click', function () {
-      sami.toast(tr('La búsqueda llega en la fase 2 (barra de búsqueda en la barra superior).'));
+      searchSheet.present();
     });
+    searchField.addEventListener('samiInput', function (e) { filter(e.detail); });
+    searchSheet.addEventListener('samiClose', function (e) {
+      if (e.target === searchSheet) document.getElementById('app-search').focus();
+    });
+
+    // Agenda: select como hoja de acciones, fecha y hora en rueda, horarios en hoja y carga a pantalla completa
+    var site = document.getElementById('app-site');
+    site.options = [
+      { value: 'centro', label: 'Norte Salud Centro' },
+      { value: 'sur', label: 'Norte Salud Sur' },
+      { value: 'este', label: 'Norte Salud Este' },
+    ];
+    var date = document.getElementById('app-date');
+    var time = document.getElementById('app-time');
+    var tomorrow = new Date(Date.now() + 864e5);
+    date.value = tomorrow.getFullYear() + '-' + String(tomorrow.getMonth() + 1).padStart(2, '0') + '-' + String(tomorrow.getDate()).padStart(2, '0');
+    date.minYear = tomorrow.getFullYear();
+    date.maxYear = tomorrow.getFullYear() + 1;
+    var slots = document.getElementById('app-slots');
+    var slotList = document.getElementById('app-slot-list');
+    ['08:00', '08:30', '09:15', '10:00', '10:45', '11:30', '12:15', '15:00', '15:45', '16:30', '17:15', '18:00'].forEach(function (h) {
+      var b = document.createElement('sami-button');
+      b.variant = 'secondary';
+      b.label = h;
+      b.addEventListener('click', function () {
+        time.value = h;
+        slots.dismiss();
+        sami.toast(tr('Hora elegida'), { description: h });
+      });
+      slotList.append(b);
+    });
+    document.getElementById('app-slots-open').addEventListener('click', function () { slots.present(); });
+    document.getElementById('app-book').addEventListener('click', function () {
+      if (!site.value || !time.value) {
+        sami.toast(tr('Elige la sede y la hora'), { tone: 'warning' });
+        return;
+      }
+      var l = sami.loading(tr('Reservando la cita…'));
+      setTimeout(function () {
+        l.dismiss();
+        sami.toast(tr('Cita reservada'), { tone: 'success', description: date.value + ' · ' + time.value });
+      }, 1200);
+    });
+
+    // Ajustes: pantallas apiladas para el lector y la firma
+    Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (b) {
+      b.addEventListener('click', function () { stack.push(b.getAttribute('data-go')); });
+    });
+    document.getElementById('app-scanner').addEventListener('samiScan', function (e) {
+      sami.toast(tr('Código leído'), { tone: 'success', description: e.detail.value });
+    });
+    var signature = document.getElementById('app-signature');
+    document.getElementById('app-sign-save').addEventListener('click', function () {
+      signature.isEmpty().then(function (isEmpty) {
+        if (isEmpty) {
+          sami.toast(tr('Falta la firma'), { tone: 'warning' });
+          return;
+        }
+        var l = sami.loading(tr('Enviando la firma…'));
+        setTimeout(function () {
+          l.dismiss();
+          signature.clear();
+          sami.toast(tr('Entrega confirmada'), { tone: 'success', description: tr('Pedido 0042 · Norte Logística') });
+          stack.pop();
+        }, 1000);
+      });
+    });
+    // Simula la red: el aviso escucha los eventos online/offline (o el plugin Network de Capacitor)
+    document.getElementById('app-offline').addEventListener('samiChange', function (e) {
+      window.dispatchEvent(new Event(e.detail ? 'offline' : 'online'));
+    });
+
+    // Bienvenida: sale la primera vez (no dentro del marco del dashboard ni con ?tour=0)
+    var SLIDES = [
+      { title: tr('Tu bandeja, en el bolsillo'), text: tr('Desliza un mensaje para archivarlo y tira hacia abajo para ver los nuevos.'), icon: 'inbox' },
+      { title: tr('Reserva sin llamar'), text: tr('Elige sede, día y hora desde la Agenda.'), icon: 'calendar' },
+      { title: tr('Entregas con firma'), text: tr('Escanea la guía y firma con el dedo al recibir un pedido.'), icon: 'qr-code' },
+    ];
+    var tour = document.createElement('sami-onboarding');
+    tour.slides = SLIDES;
+    var auto = !document.documentElement.classList.contains('in-frame') && !/[?&]tour=0\b/.test(location.search);
+    if (auto) tour.storageKey = 'sami-demo-onboarding';
+    document.body.append(tour);
+    document.getElementById('app-tour').addEventListener('click', function () { tour.present(); });
 
     customElements.whenDefined('sami-item-sliding').then(function () {
       addPage();
@@ -388,7 +613,7 @@
   <noscript>
     <div class="sami-noscript">
       <h2>App móvil de ejemplo · SAMI</h2>
-      <p>App híbrida de ejemplo hecha con SAMI Components para Android e iOS: deslizar para actualizar, acciones al deslizar un mensaje, carga al llegar al final, hoja de acciones y barra de navegación inferior. Las marcas «Norte» son ficticias.</p>
+      <p>App híbrida de ejemplo hecha con SAMI Components para Android e iOS: pantallas que se apilan y se cierran deslizando, deslizar para actualizar, acciones al deslizar un mensaje, hojas inferiores, fecha y hora en rueda, lector de códigos, firma con el dedo, bienvenida y aviso sin conexión. Las marcas «Norte» son ficticias.</p>
       <p>La app necesita JavaScript.</p>
       <ul>
         <li><a href="components-movil.html">Componentes móviles e híbridos</a></li>

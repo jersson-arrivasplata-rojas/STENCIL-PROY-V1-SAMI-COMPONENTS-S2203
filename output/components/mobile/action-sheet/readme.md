@@ -59,6 +59,10 @@ Type: `Promise<void>`
 
 ## Dependencies
 
+### Used by
+
+ - [sami-select](../../atoms/fields/select)
+
 ### Depends on
 
 - [sami-icon](../../atoms/icon)
@@ -67,6 +71,7 @@ Type: `Promise<void>`
 ```mermaid
 graph TD;
   sami-action-sheet --> sami-icon
+  sami-select --> sami-action-sheet
   style sami-action-sheet fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

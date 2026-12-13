@@ -11,6 +11,7 @@ import { Amenity } from "./components/molecules/amenities/amenities";
 import { SidebarMenuItem, SidebarState, SidebarVariant, SidebarWidth, SidebarWorkspace } from "./components/organims/app-sidebar/app-sidebar";
 import { ArrangeChange } from "./components/organims/arrange/arrange";
 import { AvatarGroupItem } from "./components/molecules/avatar-group/avatar-group";
+import { ScanResult } from "./components/mobile/barcode-scanner/barcode-scanner";
 import { BottomNavItem } from "./components/organims/bottom-nav/bottom-nav";
 import { BreadcrumbItem } from "./components/molecules/breadcrumbs/breadcrumbs";
 import { ButtonSize, ButtonVariant } from "./components/atoms/button/button";
@@ -63,7 +64,9 @@ import { RouteSummary } from "./utils/geo";
 import { MediaChapter } from "./components/organims/media-player/media-player";
 import { NavGroup, NavItem } from "./components/organims/nav/nav";
 import { NavOverflowItem } from "./components/molecules/nav-overflow/nav-overflow";
+import { NavChange } from "./components/mobile/nav-stack/nav-stack";
 import { NavbarLink } from "./components/organims/navbar/navbar";
+import { OnboardingSlide } from "./components/mobile/onboarding/onboarding";
 import { Courier, TrackerStep } from "./components/organims/order-tracker/order-tracker";
 import { PaymentCardBrand } from "./components/molecules/payment-card/payment-card";
 import { PinPadShuffle } from "./components/organims/pin-pad/pin-pad";
@@ -102,6 +105,7 @@ import { TransferOption } from "./components/molecules/transfer/transfer";
 import { TreeItem } from "./components/molecules/tree/tree";
 import { VirtualKeyboardLayout, VirtualKeyboardShuffle } from "./components/organims/virtual-keyboard/virtual-keyboard";
 import { WeeklyHoursValue } from "./components/atoms/fields/weekly-hours/weekly-hours";
+import { WheelColumn } from "./components/mobile/wheel-picker/wheel-picker";
 import { WbElement } from "./components/organims/whiteboard/whiteboard";
 import { WbTemplate } from "./utils/whiteboard";
 import { WizardStepChange, WizardSubmit } from "./components/organims/wizard/wizard";
@@ -736,6 +740,48 @@ export namespace Components {
           * `soft` (fondo suave) o `solid` (fondo intenso).
          */
         "variant": 'soft' | 'solid';
+    }
+    /**
+     * Lector de códigos QR y de barras con la cámara.
+     * Usa, por orden: el plugin nativo `BarcodeScanner` de Capacitor (ML Kit) si está instalado;
+     * la API `BarcodeDetector` del navegador (Chrome y Edge en Android, Chrome en escritorio y
+     * Safari 17+ con la opción activada); y, si no hay ninguna, deja leer el código de una foto o
+     * escribirlo a mano. Pide permiso de cámara solo al pulsar «Activar cámara» y la apaga al leer,
+     * al detenerla o al salir de la página.
+     */
+    interface SamiBarcodeScanner {
+        /**
+          * Sigue leyendo después de cada código (si no, se detiene en el primero).
+         */
+        "continuous": boolean;
+        /**
+          * Cámara: trasera (`environment`) o frontal (`user`).
+         */
+        "facing": 'environment' | 'user';
+        /**
+          * Formatos que se buscan: JSON o array (`qr_code`, `ean_13`…).
+         */
+        "formats": string | string[];
+        /**
+          * Nombre accesible del lector.
+         */
+        "label"?: string;
+        /**
+          * Muestra el campo para escribir el código a mano.
+         */
+        "manual": boolean;
+        /**
+          * Lee el código de una imagen (archivo o blob). Devuelve el resultado o `null`.
+         */
+        "scanImage": (file: Blob) => Promise<ScanResult | null>;
+        /**
+          * Activa la cámara y empieza a leer.
+         */
+        "start": () => Promise<void>;
+        /**
+          * Apaga la cámara.
+         */
+        "stop": () => Promise<void>;
     }
     /**
      * Barra de navegación inferior para móvil (3–5 destinos principales).
@@ -2558,6 +2604,59 @@ export namespace Components {
         "value": string;
     }
     /**
+     * Botón de fecha u hora para móvil: muestra el valor como un campo y, al tocarlo, abre
+     * una hoja inferior con un selector de rueda (día, mes y año; hora y minutos).
+     * «Listo» guarda; «Cancelar», Esc, el fondo o el botón «atrás» descartan.
+     * El valor es ISO: `2026-12-24`, `18:30` o `2026-12-24T18:30`. Con `name` se envía en formularios.
+     */
+    interface SamiDatetimeButton {
+        /**
+          * Cierra el selector sin guardar.
+         */
+        "close": () => Promise<void>;
+        "disabled": boolean;
+        /**
+          * Ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Último año de la rueda (por defecto, dentro de 10 años).
+         */
+        "maxYear"?: number;
+        /**
+          * Primer año de la rueda (por defecto, hace 100 años).
+         */
+        "minYear"?: number;
+        /**
+          * Paso de los minutos (1, 5, 15…).
+         */
+        "minuteStep": number;
+        /**
+          * Nombre para formularios.
+         */
+        "name"?: string;
+        /**
+          * Abre el selector.
+         */
+        "open": () => Promise<void>;
+        /**
+          * Texto cuando no hay valor.
+         */
+        "placeholder"?: string;
+        /**
+          * Qué se elige.
+         */
+        "type": Kind;
+        /**
+          * Valor ISO (`YYYY-MM-DD`, `HH:MM` o `YYYY-MM-DDTHH:MM`).
+         */
+        "value": string;
+    }
+    /**
      * Separador entre bloques: una línea, o una línea con texto en medio
      * («o», «Hoy», «Mensajes nuevos»). En vertical separa elementos de una fila.
      */
@@ -3606,6 +3705,51 @@ export namespace Components {
         "type"?: string;
     }
     /**
+     * Banner para instalar la web como app (PWA). En Chrome, Edge y Samsung Internet usa el
+     * aviso de instalación del navegador (`beforeinstallprompt`); en iPhone y iPad, donde no
+     * existe, explica cómo hacerlo: «Compartir» y «Agregar a inicio». No sale si la app ya
+     * está instalada o corre dentro de Capacitor o Cordova, ni durante `snooze-days` días
+     * después de cerrarlo.
+     */
+    interface SamiInstallBanner {
+        /**
+          * Texto bajo el nombre.
+         */
+        "description"?: string;
+        /**
+          * Cierra el banner y lo pospone `snooze-days` días.
+         */
+        "dismiss": () => Promise<void>;
+        /**
+          * Nombre de la app.
+         */
+        "heading"?: string;
+        /**
+          * Icono de la app (URL).
+         */
+        "icon"?: string;
+        /**
+          * Abre el aviso de instalación (o las instrucciones en iOS).
+         */
+        "install": () => Promise<void>;
+        /**
+          * Dónde se muestra.
+         */
+        "position": 'bottom' | 'top' | 'inline';
+        /**
+          * Muéstralo aunque no haya aviso del navegador (para probarlo o en la documentación).
+         */
+        "preview": boolean;
+        /**
+          * Días sin volver a mostrarlo después de cerrarlo.
+         */
+        "snoozeDays": number;
+        /**
+          * Clave en localStorage para recordar que se cerró.
+         */
+        "storageKey": string;
+    }
+    /**
      * Comprobante de pago listo para ver, imprimir o enviar: boleta, factura, nota
      * de crédito, proforma… En formato A4 (cabecera con el recuadro del documento,
      * cliente, detalle, totales con impuesto e importe en letras, QR y resumen) o
@@ -4097,6 +4241,34 @@ export namespace Components {
         "type": string;
     }
     /**
+     * Carga a pantalla completa: bloquea la app mientras termina algo que no se puede
+     * interrumpir (pagar, enviar, sincronizar). Muestra un indicador y un mensaje que se
+     * anuncia a los lectores de pantalla. No se cierra con Esc ni con el botón «atrás».
+     * Con `duration` se cierra sola. Desde código: `const l = sami.loading('Enviando…'); … l.dismiss()`.
+     */
+    interface SamiLoading {
+        /**
+          * Quita la carga.
+         */
+        "dismiss": () => Promise<void>;
+        /**
+          * Se cierra sola tras estos milisegundos (0: no).
+         */
+        "duration": number;
+        /**
+          * Mensaje bajo el indicador.
+         */
+        "message"?: string;
+        /**
+          * Visible.
+         */
+        "open": boolean;
+        /**
+          * Muestra la carga.
+         */
+        "present": () => Promise<void>;
+    }
+    /**
      * Simulador de crédito hipotecario o vehicular: precio (en una o varias
      * monedas), cuota inicial (%), plazo (años), tasa efectiva anual y seguro de
      * desgravamen opcional. Muestra la cuota mensual, el monto financiado, los
@@ -4569,6 +4741,8 @@ export namespace Components {
      * - Grupos con `collapsible: true` pliegan su lista desde el título.
      * - `scrollspy` marca solo el enlace a la sección visible (`href="#id"`) al
      *   desplazarse por la página, para sitios de una página o índices.
+     * - `remember` conserva la barra al cambiar de página (sitios de varias páginas HTML):
+     *   la página nueva abre con la barra en el mismo scroll y el foco en el enlace activo.
      */
     interface SamiNav {
         /**
@@ -4591,6 +4765,10 @@ export namespace Components {
           * Nombre accesible del <nav>.
          */
         "label"?: string;
+        /**
+          * Conserva la barra al pasar a otra página con un enlace del menú: la página nueva abre con la barra en el mismo scroll, el enlace activo a la vista y el foco en él. El valor es la clave en sessionStorage (vacío: `sami-nav`). Ver `rememberNav()`.
+         */
+        "remember"?: string;
         /**
           * Marca como activo el enlace `#id` de la sección visible al desplazarse.
          */
@@ -4630,6 +4808,51 @@ export namespace Components {
           * Estilo: subrayado (pestañas de sección) o píldora.
          */
         "variant": 'underline' | 'pill';
+    }
+    /**
+     * Navegación por pantallas, como en una app: cada hijo con `data-screen="id"` es una
+     * pantalla; `push('id')` entra con una transición y `pop()` vuelve. Se vuelve también
+     * deslizando desde el borde izquierdo, con el botón «atrás» de Android, con el botón
+     * atrás de `sami-toolbar` y, con `history`, con el atrás del navegador.
+     * Cada pantalla conserva su scroll; el foco pasa al título de la pantalla nueva.
+     */
+    interface SamiNavStack {
+        /**
+          * Hay pantalla a la que volver.
+         */
+        "canGoBack": () => Promise<boolean>;
+        /**
+          * Pila actual, de la raíz a la visible.
+         */
+        "getStack": () => Promise<string[]>;
+        /**
+          * Usa el historial del navegador: el atrás del navegador vuelve de pantalla.
+         */
+        "history": boolean;
+        /**
+          * Vuelve a la pantalla anterior.
+         */
+        "pop": () => Promise<void>;
+        /**
+          * Vuelve a la pantalla raíz.
+         */
+        "popToRoot": () => Promise<void>;
+        /**
+          * Entra en una pantalla.
+         */
+        "push": (id: string) => Promise<void>;
+        /**
+          * Pantalla raíz (por defecto, la primera).
+         */
+        "root"?: string;
+        /**
+          * Cambia la raíz y vacía la pila (pestañas de la barra inferior).
+         */
+        "setRoot": (id: string) => Promise<void>;
+        /**
+          * Permite volver deslizando desde el borde izquierdo.
+         */
+        "swipeBack": boolean;
     }
     /**
      * Barra de navegación para sitios y portales (para la app con rail lateral
@@ -4756,6 +4979,66 @@ export namespace Components {
           * Formato del texto que se anuncia (aria-valuetext).
          */
         "valueFormat": ValueFormat;
+    }
+    /**
+     * Aviso sin conexión: aparece cuando el dispositivo se queda sin red y, al volver,
+     * dice «Conexión recuperada» unos segundos. Usa el plugin `Network` de Capacitor si está
+     * instalado y, si no, los eventos `online` y `offline` del navegador. Se anuncia a los
+     * lectores de pantalla. Con `position="inline"` queda donde lo pongas.
+     */
+    interface SamiOfflineBanner {
+        /**
+          * Hay conexión.
+         */
+        "isOnline": () => Promise<boolean>;
+        /**
+          * Texto sin conexión.
+         */
+        "offlineText"?: string;
+        /**
+          * Cuánto se ve «Conexión recuperada» (ms; 0 para no mostrarlo).
+         */
+        "onlineDuration": number;
+        /**
+          * Texto al recuperar la conexión.
+         */
+        "onlineText"?: string;
+        /**
+          * Dónde se muestra.
+         */
+        "position": 'top' | 'bottom' | 'inline';
+    }
+    /**
+     * Pantallas de bienvenida: diapositivas a pantalla completa que se pasan deslizando,
+     * con los puntos de avance y los botones Omitir, Siguiente y Empezar. Con `storage-key`
+     * se recuerda que ya se vieron y no vuelven a salir (`reset()` las muestra otra vez).
+     * Con teclado: ← → cambian de diapositiva y Esc omite.
+     */
+    interface SamiOnboarding {
+        /**
+          * Texto del último botón.
+         */
+        "doneLabel"?: string;
+        /**
+          * Abierta. Con `storage-key`, se abre sola la primera vez.
+         */
+        "open": boolean;
+        /**
+          * Muestra las pantallas.
+         */
+        "present": () => Promise<void>;
+        /**
+          * Olvida que se vieron (vuelven a salir con `storage-key`).
+         */
+        "reset": () => Promise<void>;
+        /**
+          * Diapositivas: JSON o array de `{ title, text?, icon?, image?, alt? }`.
+         */
+        "slides": string | OnboardingSlide[];
+        /**
+          * Clave en localStorage para no repetir las pantallas.
+         */
+        "storageKey"?: string;
     }
     /**
      * Seguimiento de un pedido o envío: hora estimada de llegada, barra por
@@ -6508,6 +6791,7 @@ export namespace Components {
      * ↓ ↑ Enter o Espacio abren; dentro, ↑ ↓ Inicio Fin Re Pág Av Pág recorren,
      * Enter o Espacio eligen, Esc cierra sin cambiar y escribir salta a la opción que empieza así.
      * Con `native` usa el <select> del sistema (útil en formularios muy largos en móvil).
+     * Con `interface="action-sheet"` las opciones salen en una hoja de acciones desde abajo (apps móviles).
      */
     interface SamiSelect {
         /**
@@ -6526,6 +6810,10 @@ export namespace Components {
           * Texto de ayuda.
          */
         "hint"?: string;
+        /**
+          * Cómo se muestran las opciones: lista bajo el campo o hoja de acciones desde abajo (móvil).
+         */
+        "interface": 'list' | 'action-sheet';
         /**
           * Etiqueta visible.
          */
@@ -6608,7 +6896,7 @@ export namespace Components {
      */
     interface SamiSheet {
         /**
-          * Alturas de parada, de 0 a 1 (fracción del alto de la pantalla): JSON o array.
+          * Alturas de parada, de 0 a 1 (fracción del alto de la pantalla): JSON o array. `auto`: la hoja toma el alto de su contenido y solo se arrastra hacia abajo para cerrar.
          */
         "breakpoints": string | number[];
         /**
@@ -6663,6 +6951,60 @@ export namespace Components {
           * Abre o cierra el menú lateral.
          */
         "show": () => Promise<void>;
+    }
+    /**
+     * Firma con el dedo, el lápiz o el ratón. El trazo se suaviza y su grosor sigue la
+     * presión del lápiz. «Deshacer» quita el último trazo y «Limpiar» todo.
+     * Alternativa accesible: «Escribir mi nombre» dibuja la firma con el nombre escrito
+     * (para quien usa teclado o lector de pantalla). Se exporta como PNG o SVG y, con `name`,
+     * se envía en formularios como imagen PNG (data URL).
+     */
+    interface SamiSignaturePad {
+        /**
+          * Borra la firma.
+         */
+        "clear": () => Promise<void>;
+        "disabled": boolean;
+        /**
+          * Alto del área de firma, en px.
+         */
+        "height": number;
+        /**
+          * Ayuda bajo el área.
+         */
+        "hint"?: string;
+        /**
+          * No hay firma.
+         */
+        "isEmpty": () => Promise<boolean>;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Nombre para formularios (PNG en data URL).
+         */
+        "name"?: string;
+        /**
+          * Grosor base del trazo, en px.
+         */
+        "penWidth": number;
+        /**
+          * Obligatoria.
+         */
+        "required": boolean;
+        /**
+          * Imagen de la firma (PNG por defecto) en data URL, con fondo transparente.
+         */
+        "toDataUrl": (type?: string) => Promise<string>;
+        /**
+          * La firma como SVG (trazos vectoriales).
+         */
+        "toSvg": () => Promise<string>;
+        /**
+          * Quita el último trazo.
+         */
+        "undo": () => Promise<void>;
     }
     /**
      * Pie de un sitio web: marca y descripción, columnas de enlaces, redes y
@@ -7793,6 +8135,38 @@ export namespace Components {
         "value": string;
     }
     /**
+     * Barra superior de una pantalla de app: botón atrás, título y acciones.
+     * Respeta la muesca (`--sami-safe-top`) y usa el alto de barra del modo (56 px en
+     * Android, 44 px en iOS). El botón atrás emite `samiBack` (cancelable); dentro de
+     * `sami-nav-stack` vuelve a la pantalla anterior; si no, va a `back-href` o atrás en el historial.
+     */
+    interface SamiToolbar {
+        /**
+          * Muestra el botón atrás.
+         */
+        "back": boolean;
+        /**
+          * Adónde lleva el botón atrás fuera de `sami-nav-stack`.
+         */
+        "backHref"?: string;
+        /**
+          * Texto del botón atrás (nombre accesible y, en pantallas anchas, visible).
+         */
+        "backLabel"?: string;
+        /**
+          * Título de la pantalla.
+         */
+        "heading"?: string;
+        /**
+          * Nivel del título (1 por defecto: el título de la pantalla).
+         */
+        "headingLevel": 1 | 2 | 3;
+        /**
+          * Fija la barra arriba al hacer scroll.
+         */
+        "sticky": boolean;
+    }
+    /**
      * Pista breve sobre un control: aparece al pasar el ratón (tras `delay` ms) o al
      * enfocarlo con teclado, y se cierra con Esc. Queda enlazada con aria-describedby.
      * Solo para información complementaria: en pantallas táctiles no hay hover,
@@ -8256,6 +8630,35 @@ export namespace Components {
         "value": string | WeeklyHoursValue;
     }
     /**
+     * Selector de rueda: una o varias columnas que se deslizan con el dedo y se detienen en
+     * una opción, como el selector de fecha y hora del celular. Cada columna es una lista
+     * (`role="listbox"`): con el foco, ↑ ↓ cambian de opción, Re Pág / Av Pág saltan 5,
+     * Inicio y Fin van a los extremos, y escribir salta a la opción que empieza así.
+     * Un toque en una opción la elige.
+     */
+    interface SamiWheelPicker {
+        /**
+          * Columnas: JSON o array de `{ name, label?, options, value? }`.
+         */
+        "columns": string | WheelColumn[];
+        /**
+          * Valores elegidos por columna.
+         */
+        "getValues": () => Promise<Record<string, string>>;
+        /**
+          * Nombre accesible del conjunto.
+         */
+        "label"?: string;
+        /**
+          * Elige un valor en una columna (sin emitir `samiChange`).
+         */
+        "setValue": (name: string, value: string) => Promise<void>;
+        /**
+          * Filas visibles (impar: la del centro es la elegida).
+         */
+        "visibleRows": number;
+    }
+    /**
      * Pizarra para pensar y diagramar en equipo.
      * - Herramientas: seleccionar, mano, lápiz, resaltador, puntero láser, borrador,
      *   10 figuras (rectángulo, píldora, elipse, rombo, triángulo, hexágono,
@@ -8487,6 +8890,10 @@ export interface SamiBannerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiBannerElement;
 }
+export interface SamiBarcodeScannerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiBarcodeScannerElement;
+}
 export interface SamiBottomNavCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiBottomNavElement;
@@ -8595,6 +9002,10 @@ export interface SamiDatePickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiDatePickerElement;
 }
+export interface SamiDatetimeButtonCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiDatetimeButtonElement;
+}
 export interface SamiDrawerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiDrawerElement;
@@ -8643,6 +9054,10 @@ export interface SamiInfiniteScrollCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiInfiniteScrollElement;
 }
+export interface SamiInstallBannerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiInstallBannerElement;
+}
 export interface SamiItemSlidingCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiItemSlidingElement;
@@ -8670,6 +9085,10 @@ export interface SamiListGroupCustomEvent<T> extends CustomEvent<T> {
 export interface SamiListingCardCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiListingCardElement;
+}
+export interface SamiLoadingCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiLoadingElement;
 }
 export interface SamiLoanCalculatorCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -8703,9 +9122,21 @@ export interface SamiNavOverflowCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiNavOverflowElement;
 }
+export interface SamiNavStackCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiNavStackElement;
+}
 export interface SamiNumberFieldCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiNumberFieldElement;
+}
+export interface SamiOfflineBannerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiOfflineBannerElement;
+}
+export interface SamiOnboardingCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiOnboardingElement;
 }
 export interface SamiOrderTrackerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -8815,6 +9246,10 @@ export interface SamiSheetCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiSheetElement;
 }
+export interface SamiSignaturePadCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiSignaturePadElement;
+}
 export interface SamiSortableCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiSortableElement;
@@ -8871,6 +9306,10 @@ export interface SamiToggleButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiToggleButtonElement;
 }
+export interface SamiToolbarCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiToolbarElement;
+}
 export interface SamiTopbarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiTopbarElement;
@@ -8894,6 +9333,10 @@ export interface SamiVirtualKeyboardCustomEvent<T> extends CustomEvent<T> {
 export interface SamiWeeklyHoursCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiWeeklyHoursElement;
+}
+export interface SamiWheelPickerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiWheelPickerElement;
 }
 export interface SamiWhiteboardCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -9101,6 +9544,20 @@ declare global {
     var HTMLSamiBannerElement: {
         prototype: HTMLSamiBannerElement;
         new (): HTMLSamiBannerElement;
+    };
+    /**
+     * Lector de códigos QR y de barras con la cámara.
+     * Usa, por orden: el plugin nativo `BarcodeScanner` de Capacitor (ML Kit) si está instalado;
+     * la API `BarcodeDetector` del navegador (Chrome y Edge en Android, Chrome en escritorio y
+     * Safari 17+ con la opción activada); y, si no hay ninguna, deja leer el código de una foto o
+     * escribirlo a mano. Pide permiso de cámara solo al pulsar «Activar cámara» y la apaga al leer,
+     * al detenerla o al salir de la página.
+     */
+    interface HTMLSamiBarcodeScannerElement extends Components.SamiBarcodeScanner, HTMLStencilElement {
+    }
+    var HTMLSamiBarcodeScannerElement: {
+        prototype: HTMLSamiBarcodeScannerElement;
+        new (): HTMLSamiBarcodeScannerElement;
     };
     /**
      * Barra de navegación inferior para móvil (3–5 destinos principales).
@@ -9559,6 +10016,18 @@ declare global {
         new (): HTMLSamiDatePickerElement;
     };
     /**
+     * Botón de fecha u hora para móvil: muestra el valor como un campo y, al tocarlo, abre
+     * una hoja inferior con un selector de rueda (día, mes y año; hora y minutos).
+     * «Listo» guarda; «Cancelar», Esc, el fondo o el botón «atrás» descartan.
+     * El valor es ISO: `2026-12-24`, `18:30` o `2026-12-24T18:30`. Con `name` se envía en formularios.
+     */
+    interface HTMLSamiDatetimeButtonElement extends Components.SamiDatetimeButton, HTMLStencilElement {
+    }
+    var HTMLSamiDatetimeButtonElement: {
+        prototype: HTMLSamiDatetimeButtonElement;
+        new (): HTMLSamiDatetimeButtonElement;
+    };
+    /**
      * Separador entre bloques: una línea, o una línea con texto en medio
      * («o», «Hoy», «Mensajes nuevos»). En vertical separa elementos de una fila.
      */
@@ -9855,6 +10324,19 @@ declare global {
         new (): HTMLSamiInputElement;
     };
     /**
+     * Banner para instalar la web como app (PWA). En Chrome, Edge y Samsung Internet usa el
+     * aviso de instalación del navegador (`beforeinstallprompt`); en iPhone y iPad, donde no
+     * existe, explica cómo hacerlo: «Compartir» y «Agregar a inicio». No sale si la app ya
+     * está instalada o corre dentro de Capacitor o Cordova, ni durante `snooze-days` días
+     * después de cerrarlo.
+     */
+    interface HTMLSamiInstallBannerElement extends Components.SamiInstallBanner, HTMLStencilElement {
+    }
+    var HTMLSamiInstallBannerElement: {
+        prototype: HTMLSamiInstallBannerElement;
+        new (): HTMLSamiInstallBannerElement;
+    };
+    /**
      * Comprobante de pago listo para ver, imprimir o enviar: boleta, factura, nota
      * de crédito, proforma… En formato A4 (cabecera con el recuadro del documento,
      * cliente, detalle, totales con impuesto e importe en letras, QR y resumen) o
@@ -9990,6 +10472,18 @@ declare global {
         new (): HTMLSamiLoaderElement;
     };
     /**
+     * Carga a pantalla completa: bloquea la app mientras termina algo que no se puede
+     * interrumpir (pagar, enviar, sincronizar). Muestra un indicador y un mensaje que se
+     * anuncia a los lectores de pantalla. No se cierra con Esc ni con el botón «atrás».
+     * Con `duration` se cierra sola. Desde código: `const l = sami.loading('Enviando…'); … l.dismiss()`.
+     */
+    interface HTMLSamiLoadingElement extends Components.SamiLoading, HTMLStencilElement {
+    }
+    var HTMLSamiLoadingElement: {
+        prototype: HTMLSamiLoadingElement;
+        new (): HTMLSamiLoadingElement;
+    };
+    /**
      * Simulador de crédito hipotecario o vehicular: precio (en una o varias
      * monedas), cuota inicial (%), plazo (años), tasa efectiva anual y seguro de
      * desgravamen opcional. Muestra la cuota mensual, el monto financiado, los
@@ -10089,6 +10583,8 @@ declare global {
      * - Grupos con `collapsible: true` pliegan su lista desde el título.
      * - `scrollspy` marca solo el enlace a la sección visible (`href="#id"`) al
      *   desplazarse por la página, para sitios de una página o índices.
+     * - `remember` conserva la barra al cambiar de página (sitios de varias páginas HTML):
+     *   la página nueva abre con la barra en el mismo scroll y el foco en el enlace activo.
      */
     interface HTMLSamiNavElement extends Components.SamiNav, HTMLStencilElement {
     }
@@ -10106,6 +10602,19 @@ declare global {
     var HTMLSamiNavOverflowElement: {
         prototype: HTMLSamiNavOverflowElement;
         new (): HTMLSamiNavOverflowElement;
+    };
+    /**
+     * Navegación por pantallas, como en una app: cada hijo con `data-screen="id"` es una
+     * pantalla; `push('id')` entra con una transición y `pop()` vuelve. Se vuelve también
+     * deslizando desde el borde izquierdo, con el botón «atrás» de Android, con el botón
+     * atrás de `sami-toolbar` y, con `history`, con el atrás del navegador.
+     * Cada pantalla conserva su scroll; el foco pasa al título de la pantalla nueva.
+     */
+    interface HTMLSamiNavStackElement extends Components.SamiNavStack, HTMLStencilElement {
+    }
+    var HTMLSamiNavStackElement: {
+        prototype: HTMLSamiNavStackElement;
+        new (): HTMLSamiNavStackElement;
     };
     /**
      * Barra de navegación para sitios y portales (para la app con rail lateral
@@ -10132,6 +10641,30 @@ declare global {
     var HTMLSamiNumberFieldElement: {
         prototype: HTMLSamiNumberFieldElement;
         new (): HTMLSamiNumberFieldElement;
+    };
+    /**
+     * Aviso sin conexión: aparece cuando el dispositivo se queda sin red y, al volver,
+     * dice «Conexión recuperada» unos segundos. Usa el plugin `Network` de Capacitor si está
+     * instalado y, si no, los eventos `online` y `offline` del navegador. Se anuncia a los
+     * lectores de pantalla. Con `position="inline"` queda donde lo pongas.
+     */
+    interface HTMLSamiOfflineBannerElement extends Components.SamiOfflineBanner, HTMLStencilElement {
+    }
+    var HTMLSamiOfflineBannerElement: {
+        prototype: HTMLSamiOfflineBannerElement;
+        new (): HTMLSamiOfflineBannerElement;
+    };
+    /**
+     * Pantallas de bienvenida: diapositivas a pantalla completa que se pasan deslizando,
+     * con los puntos de avance y los botones Omitir, Siguiente y Empezar. Con `storage-key`
+     * se recuerda que ya se vieron y no vuelven a salir (`reset()` las muestra otra vez).
+     * Con teclado: ← → cambian de diapositiva y Esc omite.
+     */
+    interface HTMLSamiOnboardingElement extends Components.SamiOnboarding, HTMLStencilElement {
+    }
+    var HTMLSamiOnboardingElement: {
+        prototype: HTMLSamiOnboardingElement;
+        new (): HTMLSamiOnboardingElement;
     };
     /**
      * Seguimiento de un pedido o envío: hora estimada de llegada, barra por
@@ -10576,6 +11109,7 @@ declare global {
      * ↓ ↑ Enter o Espacio abren; dentro, ↑ ↓ Inicio Fin Re Pág Av Pág recorren,
      * Enter o Espacio eligen, Esc cierra sin cambiar y escribir salta a la opción que empieza así.
      * Con `native` usa el <select> del sistema (útil en formularios muy largos en móvil).
+     * Con `interface="action-sheet"` las opciones salen en una hoja de acciones desde abajo (apps móviles).
      */
     interface HTMLSamiSelectElement extends Components.SamiSelect, HTMLStencilElement {
     }
@@ -10619,6 +11153,19 @@ declare global {
     var HTMLSamiSidebarDashboardElement: {
         prototype: HTMLSamiSidebarDashboardElement;
         new (): HTMLSamiSidebarDashboardElement;
+    };
+    /**
+     * Firma con el dedo, el lápiz o el ratón. El trazo se suaviza y su grosor sigue la
+     * presión del lápiz. «Deshacer» quita el último trazo y «Limpiar» todo.
+     * Alternativa accesible: «Escribir mi nombre» dibuja la firma con el nombre escrito
+     * (para quien usa teclado o lector de pantalla). Se exporta como PNG o SVG y, con `name`,
+     * se envía en formularios como imagen PNG (data URL).
+     */
+    interface HTMLSamiSignaturePadElement extends Components.SamiSignaturePad, HTMLStencilElement {
+    }
+    var HTMLSamiSignaturePadElement: {
+        prototype: HTMLSamiSignaturePadElement;
+        new (): HTMLSamiSignaturePadElement;
     };
     /**
      * Pie de un sitio web: marca y descripción, columnas de enlaces, redes y
@@ -10921,6 +11468,18 @@ declare global {
         new (): HTMLSamiToggleButtonElement;
     };
     /**
+     * Barra superior de una pantalla de app: botón atrás, título y acciones.
+     * Respeta la muesca (`--sami-safe-top`) y usa el alto de barra del modo (56 px en
+     * Android, 44 px en iOS). El botón atrás emite `samiBack` (cancelable); dentro de
+     * `sami-nav-stack` vuelve a la pantalla anterior; si no, va a `back-href` o atrás en el historial.
+     */
+    interface HTMLSamiToolbarElement extends Components.SamiToolbar, HTMLStencilElement {
+    }
+    var HTMLSamiToolbarElement: {
+        prototype: HTMLSamiToolbarElement;
+        new (): HTMLSamiToolbarElement;
+    };
+    /**
      * Pista breve sobre un control: aparece al pasar el ratón (tras `delay` ms) o al
      * enfocarlo con teclado, y se cierra con Esc. Queda enlazada con aria-describedby.
      * Solo para información complementaria: en pantallas táctiles no hay hover,
@@ -11052,6 +11611,19 @@ declare global {
         new (): HTMLSamiWeeklyHoursElement;
     };
     /**
+     * Selector de rueda: una o varias columnas que se deslizan con el dedo y se detienen en
+     * una opción, como el selector de fecha y hora del celular. Cada columna es una lista
+     * (`role="listbox"`): con el foco, ↑ ↓ cambian de opción, Re Pág / Av Pág saltan 5,
+     * Inicio y Fin van a los extremos, y escribir salta a la opción que empieza así.
+     * Un toque en una opción la elige.
+     */
+    interface HTMLSamiWheelPickerElement extends Components.SamiWheelPicker, HTMLStencilElement {
+    }
+    var HTMLSamiWheelPickerElement: {
+        prototype: HTMLSamiWheelPickerElement;
+        new (): HTMLSamiWheelPickerElement;
+    };
+    /**
      * Pizarra para pensar y diagramar en equipo.
      * - Herramientas: seleccionar, mano, lápiz, resaltador, puntero láser, borrador,
      *   10 figuras (rectángulo, píldora, elipse, rombo, triángulo, hexágono,
@@ -11118,6 +11690,7 @@ declare global {
         "sami-avatar-group": HTMLSamiAvatarGroupElement;
         "sami-badge": HTMLSamiBadgeElement;
         "sami-banner": HTMLSamiBannerElement;
+        "sami-barcode-scanner": HTMLSamiBarcodeScannerElement;
         "sami-bottom-nav": HTMLSamiBottomNavElement;
         "sami-brand": HTMLSamiBrandElement;
         "sami-breadcrumbs": HTMLSamiBreadcrumbsElement;
@@ -11155,6 +11728,7 @@ declare global {
         "sami-curriculum": HTMLSamiCurriculumElement;
         "sami-data-table": HTMLSamiDataTableElement;
         "sami-date-picker": HTMLSamiDatePickerElement;
+        "sami-datetime-button": HTMLSamiDatetimeButtonElement;
         "sami-divider": HTMLSamiDividerElement;
         "sami-drawer": HTMLSamiDrawerElement;
         "sami-dropdown": HTMLSamiDropdownElement;
@@ -11184,6 +11758,7 @@ declare global {
         "sami-img": HTMLSamiImgElement;
         "sami-infinite-scroll": HTMLSamiInfiniteScrollElement;
         "sami-input": HTMLSamiInputElement;
+        "sami-install-banner": HTMLSamiInstallBannerElement;
         "sami-invoice": HTMLSamiInvoiceElement;
         "sami-item-sliding": HTMLSamiItemSlidingElement;
         "sami-itinerary": HTMLSamiItineraryElement;
@@ -11196,6 +11771,7 @@ declare global {
         "sami-list-item": HTMLSamiListItemElement;
         "sami-listing-card": HTMLSamiListingCardElement;
         "sami-loader": HTMLSamiLoaderElement;
+        "sami-loading": HTMLSamiLoadingElement;
         "sami-loan-calculator": HTMLSamiLoanCalculatorElement;
         "sami-locale-picker": HTMLSamiLocalePickerElement;
         "sami-main": HTMLSamiMainElement;
@@ -11205,8 +11781,11 @@ declare global {
         "sami-modal": HTMLSamiModalElement;
         "sami-nav": HTMLSamiNavElement;
         "sami-nav-overflow": HTMLSamiNavOverflowElement;
+        "sami-nav-stack": HTMLSamiNavStackElement;
         "sami-navbar": HTMLSamiNavbarElement;
         "sami-number-field": HTMLSamiNumberFieldElement;
+        "sami-offline-banner": HTMLSamiOfflineBannerElement;
+        "sami-onboarding": HTMLSamiOnboardingElement;
         "sami-order-tracker": HTMLSamiOrderTrackerElement;
         "sami-otp-input": HTMLSamiOtpInputElement;
         "sami-page-header": HTMLSamiPageHeaderElement;
@@ -11248,6 +11827,7 @@ declare global {
         "sami-sheet": HTMLSamiSheetElement;
         "sami-sidebar": HTMLSamiSidebarElement;
         "sami-sidebar-dashboard": HTMLSamiSidebarDashboardElement;
+        "sami-signature-pad": HTMLSamiSignaturePadElement;
         "sami-site-footer": HTMLSamiSiteFooterElement;
         "sami-skeleton": HTMLSamiSkeletonElement;
         "sami-slider": HTMLSamiSliderElement;
@@ -11276,6 +11856,7 @@ declare global {
         "sami-timeline": HTMLSamiTimelineElement;
         "sami-toaster": HTMLSamiToasterElement;
         "sami-toggle-button": HTMLSamiToggleButtonElement;
+        "sami-toolbar": HTMLSamiToolbarElement;
         "sami-tooltip": HTMLSamiTooltipElement;
         "sami-topbar": HTMLSamiTopbarElement;
         "sami-tour": HTMLSamiTourElement;
@@ -11285,6 +11866,7 @@ declare global {
         "sami-video-card": HTMLSamiVideoCardElement;
         "sami-virtual-keyboard": HTMLSamiVirtualKeyboardElement;
         "sami-weekly-hours": HTMLSamiWeeklyHoursElement;
+        "sami-wheel-picker": HTMLSamiWheelPickerElement;
         "sami-whiteboard": HTMLSamiWhiteboardElement;
         "sami-wizard": HTMLSamiWizardElement;
         "sami-world-clock": HTMLSamiWorldClockElement;
@@ -11928,6 +12510,44 @@ declare namespace LocalJSX {
           * `soft` (fondo suave) o `solid` (fondo intenso).
          */
         "variant"?: 'soft' | 'solid';
+    }
+    /**
+     * Lector de códigos QR y de barras con la cámara.
+     * Usa, por orden: el plugin nativo `BarcodeScanner` de Capacitor (ML Kit) si está instalado;
+     * la API `BarcodeDetector` del navegador (Chrome y Edge en Android, Chrome en escritorio y
+     * Safari 17+ con la opción activada); y, si no hay ninguna, deja leer el código de una foto o
+     * escribirlo a mano. Pide permiso de cámara solo al pulsar «Activar cámara» y la apaga al leer,
+     * al detenerla o al salir de la página.
+     */
+    interface SamiBarcodeScanner {
+        /**
+          * Sigue leyendo después de cada código (si no, se detiene en el primero).
+         */
+        "continuous"?: boolean;
+        /**
+          * Cámara: trasera (`environment`) o frontal (`user`).
+         */
+        "facing"?: 'environment' | 'user';
+        /**
+          * Formatos que se buscan: JSON o array (`qr_code`, `ean_13`…).
+         */
+        "formats"?: string | string[];
+        /**
+          * Nombre accesible del lector.
+         */
+        "label"?: string;
+        /**
+          * Muestra el campo para escribir el código a mano.
+         */
+        "manual"?: boolean;
+        /**
+          * Se emite al leer un código.
+         */
+        "onSamiScan"?: (event: SamiBarcodeScannerCustomEvent<ScanResult>) => void;
+        /**
+          * Se emite si no se pudo usar la cámara: `{ reason }`.
+         */
+        "onSamiScanError"?: (event: SamiBarcodeScannerCustomEvent<{ reason: string }>) => void;
     }
     /**
      * Barra de navegación inferior para móvil (3–5 destinos principales).
@@ -13862,6 +14482,55 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * Botón de fecha u hora para móvil: muestra el valor como un campo y, al tocarlo, abre
+     * una hoja inferior con un selector de rueda (día, mes y año; hora y minutos).
+     * «Listo» guarda; «Cancelar», Esc, el fondo o el botón «atrás» descartan.
+     * El valor es ISO: `2026-12-24`, `18:30` o `2026-12-24T18:30`. Con `name` se envía en formularios.
+     */
+    interface SamiDatetimeButton {
+        "disabled"?: boolean;
+        /**
+          * Ayuda bajo el campo.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Último año de la rueda (por defecto, dentro de 10 años).
+         */
+        "maxYear"?: number;
+        /**
+          * Primer año de la rueda (por defecto, hace 100 años).
+         */
+        "minYear"?: number;
+        /**
+          * Paso de los minutos (1, 5, 15…).
+         */
+        "minuteStep"?: number;
+        /**
+          * Nombre para formularios.
+         */
+        "name"?: string;
+        /**
+          * Se emite al confirmar con «Listo»: el valor ISO.
+         */
+        "onSamiChange"?: (event: SamiDatetimeButtonCustomEvent<string>) => void;
+        /**
+          * Texto cuando no hay valor.
+         */
+        "placeholder"?: string;
+        /**
+          * Qué se elige.
+         */
+        "type"?: Kind;
+        /**
+          * Valor ISO (`YYYY-MM-DD`, `HH:MM` o `YYYY-MM-DDTHH:MM`).
+         */
+        "value"?: string;
+    }
+    /**
      * Separador entre bloques: una línea, o una línea con texto en medio
      * («o», «Hoy», «Mensajes nuevos»). En vertical separa elementos de una fila.
      */
@@ -14879,6 +15548,51 @@ declare namespace LocalJSX {
         "type"?: string;
     }
     /**
+     * Banner para instalar la web como app (PWA). En Chrome, Edge y Samsung Internet usa el
+     * aviso de instalación del navegador (`beforeinstallprompt`); en iPhone y iPad, donde no
+     * existe, explica cómo hacerlo: «Compartir» y «Agregar a inicio». No sale si la app ya
+     * está instalada o corre dentro de Capacitor o Cordova, ni durante `snooze-days` días
+     * después de cerrarlo.
+     */
+    interface SamiInstallBanner {
+        /**
+          * Texto bajo el nombre.
+         */
+        "description"?: string;
+        /**
+          * Nombre de la app.
+         */
+        "heading"?: string;
+        /**
+          * Icono de la app (URL).
+         */
+        "icon"?: string;
+        /**
+          * Se emite al cerrar el banner.
+         */
+        "onSamiDismiss"?: (event: SamiInstallBannerCustomEvent<void>) => void;
+        /**
+          * Resultado de instalar: `{ outcome: 'accepted' | 'dismissed' | 'ios' }`.
+         */
+        "onSamiInstall"?: (event: SamiInstallBannerCustomEvent<{ outcome: string }>) => void;
+        /**
+          * Dónde se muestra.
+         */
+        "position"?: 'bottom' | 'top' | 'inline';
+        /**
+          * Muéstralo aunque no haya aviso del navegador (para probarlo o en la documentación).
+         */
+        "preview"?: boolean;
+        /**
+          * Días sin volver a mostrarlo después de cerrarlo.
+         */
+        "snoozeDays"?: number;
+        /**
+          * Clave en localStorage para recordar que se cerró.
+         */
+        "storageKey"?: string;
+    }
+    /**
      * Comprobante de pago listo para ver, imprimir o enviar: boleta, factura, nota
      * de crédito, proforma… En formato A4 (cabecera con el recuadro del documento,
      * cliente, detalle, totales con impuesto e importe en letras, QR y resumen) o
@@ -15402,6 +16116,30 @@ declare namespace LocalJSX {
         "type"?: string;
     }
     /**
+     * Carga a pantalla completa: bloquea la app mientras termina algo que no se puede
+     * interrumpir (pagar, enviar, sincronizar). Muestra un indicador y un mensaje que se
+     * anuncia a los lectores de pantalla. No se cierra con Esc ni con el botón «atrás».
+     * Con `duration` se cierra sola. Desde código: `const l = sami.loading('Enviando…'); … l.dismiss()`.
+     */
+    interface SamiLoading {
+        /**
+          * Se cierra sola tras estos milisegundos (0: no).
+         */
+        "duration"?: number;
+        /**
+          * Mensaje bajo el indicador.
+         */
+        "message"?: string;
+        /**
+          * Se emite al cerrarse.
+         */
+        "onSamiClose"?: (event: SamiLoadingCustomEvent<void>) => void;
+        /**
+          * Visible.
+         */
+        "open"?: boolean;
+    }
+    /**
      * Simulador de crédito hipotecario o vehicular: precio (en una o varias
      * monedas), cuota inicial (%), plazo (años), tasa efectiva anual y seguro de
      * desgravamen opcional. Muestra la cuota mensual, el monto financiado, los
@@ -15879,6 +16617,8 @@ declare namespace LocalJSX {
      * - Grupos con `collapsible: true` pliegan su lista desde el título.
      * - `scrollspy` marca solo el enlace a la sección visible (`href="#id"`) al
      *   desplazarse por la página, para sitios de una página o índices.
+     * - `remember` conserva la barra al cambiar de página (sitios de varias páginas HTML):
+     *   la página nueva abre con la barra en el mismo scroll y el foco en el enlace activo.
      */
     interface SamiNav {
         /**
@@ -15909,6 +16649,10 @@ declare namespace LocalJSX {
           * Con `scrollspy`, al cambiar la sección actual.
          */
         "onSamiSpyChange"?: (event: SamiNavCustomEvent<{ href: string; item: NavItem }>) => void;
+        /**
+          * Conserva la barra al pasar a otra página con un enlace del menú: la página nueva abre con la barra en el mismo scroll, el enlace activo a la vista y el foco en él. El valor es la clave en sessionStorage (vacío: `sami-nav`). Ver `rememberNav()`.
+         */
+        "remember"?: string;
         /**
           * Marca como activo el enlace `#id` de la sección visible al desplazarse.
          */
@@ -15952,6 +16696,31 @@ declare namespace LocalJSX {
           * Estilo: subrayado (pestañas de sección) o píldora.
          */
         "variant"?: 'underline' | 'pill';
+    }
+    /**
+     * Navegación por pantallas, como en una app: cada hijo con `data-screen="id"` es una
+     * pantalla; `push('id')` entra con una transición y `pop()` vuelve. Se vuelve también
+     * deslizando desde el borde izquierdo, con el botón «atrás» de Android, con el botón
+     * atrás de `sami-toolbar` y, con `history`, con el atrás del navegador.
+     * Cada pantalla conserva su scroll; el foco pasa al título de la pantalla nueva.
+     */
+    interface SamiNavStack {
+        /**
+          * Usa el historial del navegador: el atrás del navegador vuelve de pantalla.
+         */
+        "history"?: boolean;
+        /**
+          * Se emite al cambiar de pantalla.
+         */
+        "onSamiNavChange"?: (event: SamiNavStackCustomEvent<NavChange>) => void;
+        /**
+          * Pantalla raíz (por defecto, la primera).
+         */
+        "root"?: string;
+        /**
+          * Permite volver deslizando desde el borde izquierdo.
+         */
+        "swipeBack"?: boolean;
     }
     /**
      * Barra de navegación para sitios y portales (para la app con rail lateral
@@ -16082,6 +16851,66 @@ declare namespace LocalJSX {
           * Formato del texto que se anuncia (aria-valuetext).
          */
         "valueFormat"?: ValueFormat;
+    }
+    /**
+     * Aviso sin conexión: aparece cuando el dispositivo se queda sin red y, al volver,
+     * dice «Conexión recuperada» unos segundos. Usa el plugin `Network` de Capacitor si está
+     * instalado y, si no, los eventos `online` y `offline` del navegador. Se anuncia a los
+     * lectores de pantalla. Con `position="inline"` queda donde lo pongas.
+     */
+    interface SamiOfflineBanner {
+        /**
+          * Texto sin conexión.
+         */
+        "offlineText"?: string;
+        /**
+          * Se emite al cambiar: `{ online }`.
+         */
+        "onSamiNetworkChange"?: (event: SamiOfflineBannerCustomEvent<{ online: boolean }>) => void;
+        /**
+          * Cuánto se ve «Conexión recuperada» (ms; 0 para no mostrarlo).
+         */
+        "onlineDuration"?: number;
+        /**
+          * Texto al recuperar la conexión.
+         */
+        "onlineText"?: string;
+        /**
+          * Dónde se muestra.
+         */
+        "position"?: 'top' | 'bottom' | 'inline';
+    }
+    /**
+     * Pantallas de bienvenida: diapositivas a pantalla completa que se pasan deslizando,
+     * con los puntos de avance y los botones Omitir, Siguiente y Empezar. Con `storage-key`
+     * se recuerda que ya se vieron y no vuelven a salir (`reset()` las muestra otra vez).
+     * Con teclado: ← → cambian de diapositiva y Esc omite.
+     */
+    interface SamiOnboarding {
+        /**
+          * Texto del último botón.
+         */
+        "doneLabel"?: string;
+        /**
+          * Se emite al terminar: `{ skipped }`.
+         */
+        "onSamiDone"?: (event: SamiOnboardingCustomEvent<{ skipped: boolean }>) => void;
+        /**
+          * Se emite al cambiar de diapositiva: `{ index }`.
+         */
+        "onSamiSlide"?: (event: SamiOnboardingCustomEvent<{ index: number }>) => void;
+        /**
+          * Abierta. Con `storage-key`, se abre sola la primera vez.
+         */
+        "open"?: boolean;
+        /**
+          * Diapositivas: JSON o array de `{ title, text?, icon?, image?, alt? }`.
+         */
+        "slides"?: string | OnboardingSlide[];
+        /**
+          * Clave en localStorage para no repetir las pantallas.
+         */
+        "storageKey"?: string;
     }
     /**
      * Seguimiento de un pedido o envío: hora estimada de llegada, barra por
@@ -17910,6 +18739,7 @@ declare namespace LocalJSX {
      * ↓ ↑ Enter o Espacio abren; dentro, ↑ ↓ Inicio Fin Re Pág Av Pág recorren,
      * Enter o Espacio eligen, Esc cierra sin cambiar y escribir salta a la opción que empieza así.
      * Con `native` usa el <select> del sistema (útil en formularios muy largos en móvil).
+     * Con `interface="action-sheet"` las opciones salen en una hoja de acciones desde abajo (apps móviles).
      */
     interface SamiSelect {
         /**
@@ -17928,6 +18758,10 @@ declare namespace LocalJSX {
           * Texto de ayuda.
          */
         "hint"?: string;
+        /**
+          * Cómo se muestran las opciones: lista bajo el campo o hoja de acciones desde abajo (móvil).
+         */
+        "interface"?: 'list' | 'action-sheet';
         /**
           * Etiqueta visible.
          */
@@ -18014,7 +18848,7 @@ declare namespace LocalJSX {
      */
     interface SamiSheet {
         /**
-          * Alturas de parada, de 0 a 1 (fracción del alto de la pantalla): JSON o array.
+          * Alturas de parada, de 0 a 1 (fracción del alto de la pantalla): JSON o array. `auto`: la hoja toma el alto de su contenido y solo se arrastra hacia abajo para cerrar.
          */
         "breakpoints"?: string | number[];
         /**
@@ -18057,6 +18891,44 @@ declare namespace LocalJSX {
     interface SamiSidebar {
     }
     interface SamiSidebarDashboard {
+    }
+    /**
+     * Firma con el dedo, el lápiz o el ratón. El trazo se suaviza y su grosor sigue la
+     * presión del lápiz. «Deshacer» quita el último trazo y «Limpiar» todo.
+     * Alternativa accesible: «Escribir mi nombre» dibuja la firma con el nombre escrito
+     * (para quien usa teclado o lector de pantalla). Se exporta como PNG o SVG y, con `name`,
+     * se envía en formularios como imagen PNG (data URL).
+     */
+    interface SamiSignaturePad {
+        "disabled"?: boolean;
+        /**
+          * Alto del área de firma, en px.
+         */
+        "height"?: number;
+        /**
+          * Ayuda bajo el área.
+         */
+        "hint"?: string;
+        /**
+          * Etiqueta visible.
+         */
+        "label"?: string;
+        /**
+          * Nombre para formularios (PNG en data URL).
+         */
+        "name"?: string;
+        /**
+          * Se emite al terminar cada trazo, al deshacer o al limpiar: `{ empty }`.
+         */
+        "onSamiChange"?: (event: SamiSignaturePadCustomEvent<{ empty: boolean }>) => void;
+        /**
+          * Grosor base del trazo, en px.
+         */
+        "penWidth"?: number;
+        /**
+          * Obligatoria.
+         */
+        "required"?: boolean;
     }
     /**
      * Pie de un sitio web: marca y descripción, columnas de enlaces, redes y
@@ -19199,6 +20071,42 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * Barra superior de una pantalla de app: botón atrás, título y acciones.
+     * Respeta la muesca (`--sami-safe-top`) y usa el alto de barra del modo (56 px en
+     * Android, 44 px en iOS). El botón atrás emite `samiBack` (cancelable); dentro de
+     * `sami-nav-stack` vuelve a la pantalla anterior; si no, va a `back-href` o atrás en el historial.
+     */
+    interface SamiToolbar {
+        /**
+          * Muestra el botón atrás.
+         */
+        "back"?: boolean;
+        /**
+          * Adónde lleva el botón atrás fuera de `sami-nav-stack`.
+         */
+        "backHref"?: string;
+        /**
+          * Texto del botón atrás (nombre accesible y, en pantallas anchas, visible).
+         */
+        "backLabel"?: string;
+        /**
+          * Título de la pantalla.
+         */
+        "heading"?: string;
+        /**
+          * Nivel del título (1 por defecto: el título de la pantalla).
+         */
+        "headingLevel"?: 1 | 2 | 3;
+        /**
+          * Pulsar atrás. Cancelable: con `preventDefault()` no se navega.
+         */
+        "onSamiBack"?: (event: SamiToolbarCustomEvent<void>) => void;
+        /**
+          * Fija la barra arriba al hacer scroll.
+         */
+        "sticky"?: boolean;
+    }
+    /**
      * Pista breve sobre un control: aparece al pasar el ratón (tras `delay` ms) o al
      * enfocarlo con teclado, y se cierra con Esc. Queda enlazada con aria-describedby.
      * Solo para información complementaria: en pantallas táctiles no hay hover,
@@ -19695,6 +20603,31 @@ declare namespace LocalJSX {
         "value"?: string | WeeklyHoursValue;
     }
     /**
+     * Selector de rueda: una o varias columnas que se deslizan con el dedo y se detienen en
+     * una opción, como el selector de fecha y hora del celular. Cada columna es una lista
+     * (`role="listbox"`): con el foco, ↑ ↓ cambian de opción, Re Pág / Av Pág saltan 5,
+     * Inicio y Fin van a los extremos, y escribir salta a la opción que empieza así.
+     * Un toque en una opción la elige.
+     */
+    interface SamiWheelPicker {
+        /**
+          * Columnas: JSON o array de `{ name, label?, options, value? }`.
+         */
+        "columns"?: string | WheelColumn[];
+        /**
+          * Nombre accesible del conjunto.
+         */
+        "label"?: string;
+        /**
+          * Se emite al detenerse en otra opción: `{ name, value, values }`.
+         */
+        "onSamiChange"?: (event: SamiWheelPickerCustomEvent<{ name: string; value: string; values: Record<string, string> }>) => void;
+        /**
+          * Filas visibles (impar: la del centro es la elegida).
+         */
+        "visibleRows"?: number;
+    }
+    /**
      * Pizarra para pensar y diagramar en equipo.
      * - Herramientas: seleccionar, mano, lápiz, resaltador, puntero láser, borrador,
      *   10 figuras (rectángulo, píldora, elipse, rombo, triángulo, hexágono,
@@ -19845,6 +20778,7 @@ declare namespace LocalJSX {
         "sami-avatar-group": SamiAvatarGroup;
         "sami-badge": SamiBadge;
         "sami-banner": SamiBanner;
+        "sami-barcode-scanner": SamiBarcodeScanner;
         "sami-bottom-nav": SamiBottomNav;
         "sami-brand": SamiBrand;
         "sami-breadcrumbs": SamiBreadcrumbs;
@@ -19882,6 +20816,7 @@ declare namespace LocalJSX {
         "sami-curriculum": SamiCurriculum;
         "sami-data-table": SamiDataTable;
         "sami-date-picker": SamiDatePicker;
+        "sami-datetime-button": SamiDatetimeButton;
         "sami-divider": SamiDivider;
         "sami-drawer": SamiDrawer;
         "sami-dropdown": SamiDropdown;
@@ -19911,6 +20846,7 @@ declare namespace LocalJSX {
         "sami-img": SamiImg;
         "sami-infinite-scroll": SamiInfiniteScroll;
         "sami-input": SamiInput;
+        "sami-install-banner": SamiInstallBanner;
         "sami-invoice": SamiInvoice;
         "sami-item-sliding": SamiItemSliding;
         "sami-itinerary": SamiItinerary;
@@ -19923,6 +20859,7 @@ declare namespace LocalJSX {
         "sami-list-item": SamiListItem;
         "sami-listing-card": SamiListingCard;
         "sami-loader": SamiLoader;
+        "sami-loading": SamiLoading;
         "sami-loan-calculator": SamiLoanCalculator;
         "sami-locale-picker": SamiLocalePicker;
         "sami-main": SamiMain;
@@ -19932,8 +20869,11 @@ declare namespace LocalJSX {
         "sami-modal": SamiModal;
         "sami-nav": SamiNav;
         "sami-nav-overflow": SamiNavOverflow;
+        "sami-nav-stack": SamiNavStack;
         "sami-navbar": SamiNavbar;
         "sami-number-field": SamiNumberField;
+        "sami-offline-banner": SamiOfflineBanner;
+        "sami-onboarding": SamiOnboarding;
         "sami-order-tracker": SamiOrderTracker;
         "sami-otp-input": SamiOtpInput;
         "sami-page-header": SamiPageHeader;
@@ -19975,6 +20915,7 @@ declare namespace LocalJSX {
         "sami-sheet": SamiSheet;
         "sami-sidebar": SamiSidebar;
         "sami-sidebar-dashboard": SamiSidebarDashboard;
+        "sami-signature-pad": SamiSignaturePad;
         "sami-site-footer": SamiSiteFooter;
         "sami-skeleton": SamiSkeleton;
         "sami-slider": SamiSlider;
@@ -20003,6 +20944,7 @@ declare namespace LocalJSX {
         "sami-timeline": SamiTimeline;
         "sami-toaster": SamiToaster;
         "sami-toggle-button": SamiToggleButton;
+        "sami-toolbar": SamiToolbar;
         "sami-tooltip": SamiTooltip;
         "sami-topbar": SamiTopbar;
         "sami-tour": SamiTour;
@@ -20012,6 +20954,7 @@ declare namespace LocalJSX {
         "sami-video-card": SamiVideoCard;
         "sami-virtual-keyboard": SamiVirtualKeyboard;
         "sami-weekly-hours": SamiWeeklyHours;
+        "sami-wheel-picker": SamiWheelPicker;
         "sami-whiteboard": SamiWhiteboard;
         "sami-wizard": SamiWizard;
         "sami-world-clock": SamiWorldClock;
@@ -20144,6 +21087,15 @@ declare module "@stencil/core" {
              * puede quedarse fija arriba (`sticky`) y recordar que se cerró (`storage-key`).
              */
             "sami-banner": LocalJSX.SamiBanner & JSXBase.HTMLAttributes<HTMLSamiBannerElement>;
+            /**
+             * Lector de códigos QR y de barras con la cámara.
+             * Usa, por orden: el plugin nativo `BarcodeScanner` de Capacitor (ML Kit) si está instalado;
+             * la API `BarcodeDetector` del navegador (Chrome y Edge en Android, Chrome en escritorio y
+             * Safari 17+ con la opción activada); y, si no hay ninguna, deja leer el código de una foto o
+             * escribirlo a mano. Pide permiso de cámara solo al pulsar «Activar cámara» y la apaga al leer,
+             * al detenerla o al salir de la página.
+             */
+            "sami-barcode-scanner": LocalJSX.SamiBarcodeScanner & JSXBase.HTMLAttributes<HTMLSamiBarcodeScannerElement>;
             /**
              * Barra de navegación inferior para móvil (3–5 destinos principales).
              * Fija al pie, respeta la zona segura del iPhone y marca la página actual con
@@ -20416,6 +21368,13 @@ declare module "@stencil/core" {
              */
             "sami-date-picker": LocalJSX.SamiDatePicker & JSXBase.HTMLAttributes<HTMLSamiDatePickerElement>;
             /**
+             * Botón de fecha u hora para móvil: muestra el valor como un campo y, al tocarlo, abre
+             * una hoja inferior con un selector de rueda (día, mes y año; hora y minutos).
+             * «Listo» guarda; «Cancelar», Esc, el fondo o el botón «atrás» descartan.
+             * El valor es ISO: `2026-12-24`, `18:30` o `2026-12-24T18:30`. Con `name` se envía en formularios.
+             */
+            "sami-datetime-button": LocalJSX.SamiDatetimeButton & JSXBase.HTMLAttributes<HTMLSamiDatetimeButtonElement>;
+            /**
              * Separador entre bloques: una línea, o una línea con texto en medio
              * («o», «Hoy», «Mensajes nuevos»). En vertical separa elementos de una fila.
              */
@@ -20567,6 +21526,14 @@ declare module "@stencil/core" {
             "sami-infinite-scroll": LocalJSX.SamiInfiniteScroll & JSXBase.HTMLAttributes<HTMLSamiInfiniteScrollElement>;
             "sami-input": LocalJSX.SamiInput & JSXBase.HTMLAttributes<HTMLSamiInputElement>;
             /**
+             * Banner para instalar la web como app (PWA). En Chrome, Edge y Samsung Internet usa el
+             * aviso de instalación del navegador (`beforeinstallprompt`); en iPhone y iPad, donde no
+             * existe, explica cómo hacerlo: «Compartir» y «Agregar a inicio». No sale si la app ya
+             * está instalada o corre dentro de Capacitor o Cordova, ni durante `snooze-days` días
+             * después de cerrarlo.
+             */
+            "sami-install-banner": LocalJSX.SamiInstallBanner & JSXBase.HTMLAttributes<HTMLSamiInstallBannerElement>;
+            /**
              * Comprobante de pago listo para ver, imprimir o enviar: boleta, factura, nota
              * de crédito, proforma… En formato A4 (cabecera con el recuadro del documento,
              * cliente, detalle, totales con impuesto e importe en letras, QR y resumen) o
@@ -20642,6 +21609,13 @@ declare module "@stencil/core" {
             "sami-listing-card": LocalJSX.SamiListingCard & JSXBase.HTMLAttributes<HTMLSamiListingCardElement>;
             "sami-loader": LocalJSX.SamiLoader & JSXBase.HTMLAttributes<HTMLSamiLoaderElement>;
             /**
+             * Carga a pantalla completa: bloquea la app mientras termina algo que no se puede
+             * interrumpir (pagar, enviar, sincronizar). Muestra un indicador y un mensaje que se
+             * anuncia a los lectores de pantalla. No se cierra con Esc ni con el botón «atrás».
+             * Con `duration` se cierra sola. Desde código: `const l = sami.loading('Enviando…'); … l.dismiss()`.
+             */
+            "sami-loading": LocalJSX.SamiLoading & JSXBase.HTMLAttributes<HTMLSamiLoadingElement>;
+            /**
              * Simulador de crédito hipotecario o vehicular: precio (en una o varias
              * monedas), cuota inicial (%), plazo (años), tasa efectiva anual y seguro de
              * desgravamen opcional. Muestra la cuota mensual, el monto financiado, los
@@ -20706,6 +21680,8 @@ declare module "@stencil/core" {
              * - Grupos con `collapsible: true` pliegan su lista desde el título.
              * - `scrollspy` marca solo el enlace a la sección visible (`href="#id"`) al
              *   desplazarse por la página, para sitios de una página o índices.
+             * - `remember` conserva la barra al cambiar de página (sitios de varias páginas HTML):
+             *   la página nueva abre con la barra en el mismo scroll y el foco en el enlace activo.
              */
             "sami-nav": LocalJSX.SamiNav & JSXBase.HTMLAttributes<HTMLSamiNavElement>;
             /**
@@ -20714,6 +21690,14 @@ declare module "@stencil/core" {
              * (`value`) y los marcados con `keep` siempre quedan a la vista.
              */
             "sami-nav-overflow": LocalJSX.SamiNavOverflow & JSXBase.HTMLAttributes<HTMLSamiNavOverflowElement>;
+            /**
+             * Navegación por pantallas, como en una app: cada hijo con `data-screen="id"` es una
+             * pantalla; `push('id')` entra con una transición y `pop()` vuelve. Se vuelve también
+             * deslizando desde el borde izquierdo, con el botón «atrás» de Android, con el botón
+             * atrás de `sami-toolbar` y, con `history`, con el atrás del navegador.
+             * Cada pantalla conserva su scroll; el foco pasa al título de la pantalla nueva.
+             */
+            "sami-nav-stack": LocalJSX.SamiNavStack & JSXBase.HTMLAttributes<HTMLSamiNavStackElement>;
             /**
              * Barra de navegación para sitios y portales (para la app con rail lateral
              * usa sami-app-shell + sami-topbar). Marca, enlaces con submenús y acciones;
@@ -20730,6 +21714,20 @@ declare module "@stencil/core" {
              *   (`currency`, `percent`, `duration`…), sin cambiar lo que se escribe.
              */
             "sami-number-field": LocalJSX.SamiNumberField & JSXBase.HTMLAttributes<HTMLSamiNumberFieldElement>;
+            /**
+             * Aviso sin conexión: aparece cuando el dispositivo se queda sin red y, al volver,
+             * dice «Conexión recuperada» unos segundos. Usa el plugin `Network` de Capacitor si está
+             * instalado y, si no, los eventos `online` y `offline` del navegador. Se anuncia a los
+             * lectores de pantalla. Con `position="inline"` queda donde lo pongas.
+             */
+            "sami-offline-banner": LocalJSX.SamiOfflineBanner & JSXBase.HTMLAttributes<HTMLSamiOfflineBannerElement>;
+            /**
+             * Pantallas de bienvenida: diapositivas a pantalla completa que se pasan deslizando,
+             * con los puntos de avance y los botones Omitir, Siguiente y Empezar. Con `storage-key`
+             * se recuerda que ya se vieron y no vuelven a salir (`reset()` las muestra otra vez).
+             * Con teclado: ← → cambian de diapositiva y Esc omite.
+             */
+            "sami-onboarding": LocalJSX.SamiOnboarding & JSXBase.HTMLAttributes<HTMLSamiOnboardingElement>;
             /**
              * Seguimiento de un pedido o envío: hora estimada de llegada, barra por
              * etapas, lista de pasos con su hora y tarjeta del repartidor con llamar y
@@ -20993,6 +21991,7 @@ declare module "@stencil/core" {
              * ↓ ↑ Enter o Espacio abren; dentro, ↑ ↓ Inicio Fin Re Pág Av Pág recorren,
              * Enter o Espacio eligen, Esc cierra sin cambiar y escribir salta a la opción que empieza así.
              * Con `native` usa el <select> del sistema (útil en formularios muy largos en móvil).
+             * Con `interface="action-sheet"` las opciones salen en una hoja de acciones desde abajo (apps móviles).
              */
             "sami-select": LocalJSX.SamiSelect & JSXBase.HTMLAttributes<HTMLSamiSelectElement>;
             /**
@@ -21012,6 +22011,14 @@ declare module "@stencil/core" {
             "sami-sheet": LocalJSX.SamiSheet & JSXBase.HTMLAttributes<HTMLSamiSheetElement>;
             "sami-sidebar": LocalJSX.SamiSidebar & JSXBase.HTMLAttributes<HTMLSamiSidebarElement>;
             "sami-sidebar-dashboard": LocalJSX.SamiSidebarDashboard & JSXBase.HTMLAttributes<HTMLSamiSidebarDashboardElement>;
+            /**
+             * Firma con el dedo, el lápiz o el ratón. El trazo se suaviza y su grosor sigue la
+             * presión del lápiz. «Deshacer» quita el último trazo y «Limpiar» todo.
+             * Alternativa accesible: «Escribir mi nombre» dibuja la firma con el nombre escrito
+             * (para quien usa teclado o lector de pantalla). Se exporta como PNG o SVG y, con `name`,
+             * se envía en formularios como imagen PNG (data URL).
+             */
+            "sami-signature-pad": LocalJSX.SamiSignaturePad & JSXBase.HTMLAttributes<HTMLSamiSignaturePadElement>;
             /**
              * Pie de un sitio web: marca y descripción, columnas de enlaces, redes y
              * contacto, enlaces legales y copyright. Colores en tokens propios
@@ -21173,6 +22180,13 @@ declare module "@stencil/core" {
              */
             "sami-toggle-button": LocalJSX.SamiToggleButton & JSXBase.HTMLAttributes<HTMLSamiToggleButtonElement>;
             /**
+             * Barra superior de una pantalla de app: botón atrás, título y acciones.
+             * Respeta la muesca (`--sami-safe-top`) y usa el alto de barra del modo (56 px en
+             * Android, 44 px en iOS). El botón atrás emite `samiBack` (cancelable); dentro de
+             * `sami-nav-stack` vuelve a la pantalla anterior; si no, va a `back-href` o atrás en el historial.
+             */
+            "sami-toolbar": LocalJSX.SamiToolbar & JSXBase.HTMLAttributes<HTMLSamiToolbarElement>;
+            /**
              * Pista breve sobre un control: aparece al pasar el ratón (tras `delay` ms) o al
              * enfocarlo con teclado, y se cierra con Esc. Queda enlazada con aria-describedby.
              * Solo para información complementaria: en pantallas táctiles no hay hover,
@@ -21258,6 +22272,14 @@ declare module "@stencil/core" {
              *   eventos de los campos internos no salen del componente.
              */
             "sami-weekly-hours": LocalJSX.SamiWeeklyHours & JSXBase.HTMLAttributes<HTMLSamiWeeklyHoursElement>;
+            /**
+             * Selector de rueda: una o varias columnas que se deslizan con el dedo y se detienen en
+             * una opción, como el selector de fecha y hora del celular. Cada columna es una lista
+             * (`role="listbox"`): con el foco, ↑ ↓ cambian de opción, Re Pág / Av Pág saltan 5,
+             * Inicio y Fin van a los extremos, y escribir salta a la opción que empieza así.
+             * Un toque en una opción la elige.
+             */
+            "sami-wheel-picker": LocalJSX.SamiWheelPicker & JSXBase.HTMLAttributes<HTMLSamiWheelPickerElement>;
             /**
              * Pizarra para pensar y diagramar en equipo.
              * - Herramientas: seleccionar, mano, lápiz, resaltador, puntero láser, borrador,

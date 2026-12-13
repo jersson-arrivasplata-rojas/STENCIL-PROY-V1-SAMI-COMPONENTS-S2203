@@ -16,13 +16,20 @@ const STEPS = [
 
 const PIECES = [
   ['sami-action-sheet', 'Hoja de acciones', 'Opciones que suben desde abajo; también sami.actionSheet().'],
+  ['sami-sheet', 'Hoja inferior con alturas', 'Se detiene en varias alturas y se arrastra desde el asa.'],
+  ['sami-nav-stack', 'Pantallas apiladas', 'Entrar y volver con transición, deslizando desde el borde.'],
+  ['sami-toolbar', 'Barra con botón atrás', 'Título, botón atrás y acciones de cada pantalla.'],
   ['sami-refresher', 'Deslizar para actualizar', 'Tirar hacia abajo al inicio de la lista.'],
   ['sami-item-sliding', 'Acciones al deslizar', 'Archivar o eliminar deslizando un elemento.'],
   ['sami-infinite-scroll', 'Carga al final', 'Pide la página siguiente al acercarse al final.'],
+  ['sami-datetime-button', 'Fecha y hora en rueda', 'Abre sami-wheel-picker dentro de una hoja.'],
+  ['sami-loading', 'Carga a pantalla completa', 'También sami.loading().'],
+  ['sami-barcode-scanner', 'Lector de códigos', 'QR y códigos de barras con la cámara.'],
+  ['sami-signature-pad', 'Firma con el dedo', 'PNG o SVG, o el nombre escrito.'],
+  ['sami-onboarding', 'Bienvenida', 'Pantallas de presentación la primera vez.'],
+  ['sami-offline-banner', 'Aviso sin conexión', 'Avisa al perder y al recuperar la red.'],
+  ['sami-install-banner', 'Banner para instalar', 'Invita a instalar la PWA.'],
   ['sami-bottom-nav', 'Navegación inferior', 'De 3 a 5 destinos, con zona segura.'],
-  ['sami-drawer', 'Hoja inferior y menú lateral', 'Panel que sale desde abajo o desde un lado.'],
-  ['sami-fab', 'Botón flotante', 'Acción principal de la pantalla.'],
-  ['sami-segmented', 'Segmentos', 'Cambiar de vista dentro de una pantalla.'],
 ];
 
 function movil() {
@@ -59,13 +66,14 @@ function movil() {
         </section>
         <section class="sami-panel sami-vstack sami-gap-3" aria-labelledby="mv-pieces-title"><h2 class="sami-panel__title" id="mv-pieces-title">Piezas móviles</h2>
           <ul class="sami-vstack sami-gap-3 sami-m-0 sami-p-0" style="list-style: none">${pieces}</ul>
-          <p class="sami-mt-4 sami-mb-0"><a href="demo/components-movil.html">Ver todos en la galería</a> · <a href="docs/mobile.md">Guía móvil (equivalencias con Ionic)</a></p>
+          <p class="sami-m-0 sami-text-muted sami-text-sm">Los demás componentes también funcionan en la app: son responsivos y se usan igual.</p>
+          <p class="sami-mt-2 sami-mb-0"><a href="demo/components-movil.html">Ver todos en la galería</a> · <a href="demo/components-movil.html#sami-gallery-support">Qué componentes tienen ejemplo en teléfono</a> · <a href="docs/mobile.md">Guía móvil</a></p>
         </section>
       </div>
     </div>
     <section class="sami-vstack sami-gap-4 sami-mt-6" aria-labelledby="mv-cap-title">
       <h2 id="mv-cap-title" class="sami-heading-5">Empaquetar como app nativa con Capacitor</h2>
-      <p class="sami-m-0 sami-text-muted">Capacitor envuelve la web en un proyecto de Android Studio y de Xcode. SAMI detecta la app nativa y usa sus plugins (App, Haptics) si están instalados; sin ellos funciona igual como PWA o en el navegador.</p>
+      <p class="sami-m-0 sami-text-muted">Capacitor envuelve la web en un proyecto de Android Studio y de Xcode. SAMI detecta la app nativa y usa sus plugins (App, Haptics, Network, BarcodeScanner) si están instalados; sin ellos funciona igual como PWA o en el navegador.</p>
       <ol class="sami-vstack sami-gap-4 sami-m-0 sami-p-0" style="list-style: none">${steps}</ol>
     </section>`;
 

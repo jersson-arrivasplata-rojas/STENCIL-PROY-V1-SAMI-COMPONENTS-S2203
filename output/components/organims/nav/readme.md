@@ -18,6 +18,8 @@ subgrupos se abren en un menú lateral (sami-popover placement="right-start").
 - Grupos con `collapsible: true` pliegan su lista desde el título.
 - `scrollspy` marca solo el enlace a la sección visible (`href="#id"`) al
   desplazarse por la página, para sitios de una página o índices.
+- `remember` conserva la barra al cambiar de página (sitios de varias páginas HTML):
+  la página nueva abre con la barra en el mismo scroll y el foco en el enlace activo.
 
 ## Usage
 
@@ -71,16 +73,17 @@ subgrupos se abren en un menú lateral (sami-popover placement="right-start").
 
 ## Properties
 
-| Property     | Attribute    | Description                                                                                                 | Type                   | Default     |
-| ------------ | ------------ | ----------------------------------------------------------------------------------------------------------- | ---------------------- | ----------- |
-| `collapsed`  | `collapsed`  | Solo iconos (barra lateral contraída). El contenedor decide el ancho (~64 px).                              | `boolean`              | `false`     |
-| `data`       | `data`       | Grupos de navegación (array o JSON).                                                                        | `NavGroup[] \| string` | `[]`        |
-| `filterable` | `filterable` | Muestra el filtro de páginas.                                                                               | `boolean`              | `false`     |
-| `indicator`  | `indicator`  | Cómo se marca el ítem activo: fill (fondo tintado) o bar (barra a la izquierda y texto en negrita).         | `"bar" \| "fill"`      | `'fill'`    |
-| `label`      | `label`      | Nombre accesible del <nav>.                                                                                 | `string`               | `undefined` |
-| `scrollspy`  | `scrollspy`  | Marca como activo el enlace `#id` de la sección visible al desplazarse.                                     | `boolean`              | `false`     |
-| `spyOffset`  | `spy-offset` | Distancia en px desde arriba a la que una sección pasa a ser la actual (alto de la cabecera fija + margen). | `number`               | `120`       |
-| `variant`    | `variant`    | rail: fondo oscuro de la app (por defecto). light: barra lateral clara.                                     | `"light" \| "rail"`    | `'rail'`    |
+| Property     | Attribute    | Description                                                                                                                                                                                                                                          | Type                   | Default     |
+| ------------ | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ----------- |
+| `collapsed`  | `collapsed`  | Solo iconos (barra lateral contraída). El contenedor decide el ancho (~64 px).                                                                                                                                                                       | `boolean`              | `false`     |
+| `data`       | `data`       | Grupos de navegación (array o JSON).                                                                                                                                                                                                                 | `NavGroup[] \| string` | `[]`        |
+| `filterable` | `filterable` | Muestra el filtro de páginas.                                                                                                                                                                                                                        | `boolean`              | `false`     |
+| `indicator`  | `indicator`  | Cómo se marca el ítem activo: fill (fondo tintado) o bar (barra a la izquierda y texto en negrita).                                                                                                                                                  | `"bar" \| "fill"`      | `'fill'`    |
+| `label`      | `label`      | Nombre accesible del <nav>.                                                                                                                                                                                                                          | `string`               | `undefined` |
+| `remember`   | `remember`   | Conserva la barra al pasar a otra página con un enlace del menú: la página nueva abre con la barra en el mismo scroll, el enlace activo a la vista y el foco en él. El valor es la clave en sessionStorage (vacío: `sami-nav`). Ver `rememberNav()`. | `string`               | `undefined` |
+| `scrollspy`  | `scrollspy`  | Marca como activo el enlace `#id` de la sección visible al desplazarse.                                                                                                                                                                              | `boolean`              | `false`     |
+| `spyOffset`  | `spy-offset` | Distancia en px desde arriba a la que una sección pasa a ser la actual (alto de la cabecera fija + margen).                                                                                                                                          | `number`               | `120`       |
+| `variant`    | `variant`    | rail: fondo oscuro de la app (por defecto). light: barra lateral clara.                                                                                                                                                                              | `"light" \| "rail"`    | `'rail'`    |
 
 
 ## Events

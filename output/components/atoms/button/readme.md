@@ -45,6 +45,7 @@ Estados: hover, active (scale .97), focus-visible, disabled y loading.
  - [sami-alert](../../molecules/alert)
  - [sami-alert-dialog](../../organims/alert-dialog)
  - [sami-amenities](../../molecules/amenities)
+ - [sami-barcode-scanner](../../mobile/barcode-scanner)
  - [sami-calendar](../../organims/calendar)
  - [sami-cart](../../organims/cart)
  - [sami-chart](../../organims/chart)
@@ -57,6 +58,7 @@ Estados: hover, active (scale .97), focus-visible, disabled y loading.
  - [sami-coupon](../../molecules/coupon)
  - [sami-currency-converter](../../organims/currency-converter)
  - [sami-data-table](../../organims/data-table)
+ - [sami-datetime-button](../../mobile/datetime-button)
  - [sami-drawer](../../organims/drawer)
  - [sami-export-button](../../molecules/export-button)
  - [sami-file-converter](../../organims/file-converter)
@@ -64,8 +66,10 @@ Estados: hover, active (scale .97), focus-visible, disabled y loading.
  - [sami-filter-pill](../../molecules/filter-pill)
  - [sami-image-cropper](../../organims/image-cropper)
  - [sami-image-zoom](../../organims/image-zoom)
+ - [sami-install-banner](../../mobile/install-banner)
  - [sami-itinerary](../../organims/itinerary)
  - [sami-modal](../../molecules/modal)
+ - [sami-onboarding](../../mobile/onboarding)
  - [sami-order-tracker](../../organims/order-tracker)
  - [sami-pin-pad](../../organims/pin-pad)
  - [sami-pricing](../../organims/pricing)
@@ -78,6 +82,7 @@ Estados: hover, active (scale .97), focus-visible, disabled y loading.
  - [sami-rich-text](../../organims/rich-text)
  - [sami-search-bar](../../organims/search-bar)
  - [sami-share](../../molecules/share)
+ - [sami-signature-pad](../../mobile/signature-pad)
  - [sami-stopwatch](../../molecules/stopwatch)
  - [sami-theme-editor](../../organims/theme-editor)
  - [sami-theme-toggle](../theme-toggle)
@@ -100,6 +105,7 @@ graph TD;
   sami-alert --> sami-button
   sami-alert-dialog --> sami-button
   sami-amenities --> sami-button
+  sami-barcode-scanner --> sami-button
   sami-calendar --> sami-button
   sami-cart --> sami-button
   sami-chart --> sami-button
@@ -112,6 +118,7 @@ graph TD;
   sami-coupon --> sami-button
   sami-currency-converter --> sami-button
   sami-data-table --> sami-button
+  sami-datetime-button --> sami-button
   sami-drawer --> sami-button
   sami-export-button --> sami-button
   sami-file-converter --> sami-button
@@ -119,8 +126,10 @@ graph TD;
   sami-filter-pill --> sami-button
   sami-image-cropper --> sami-button
   sami-image-zoom --> sami-button
+  sami-install-banner --> sami-button
   sami-itinerary --> sami-button
   sami-modal --> sami-button
+  sami-onboarding --> sami-button
   sami-order-tracker --> sami-button
   sami-pin-pad --> sami-button
   sami-pricing --> sami-button
@@ -133,6 +142,7 @@ graph TD;
   sami-rich-text --> sami-button
   sami-search-bar --> sami-button
   sami-share --> sami-button
+  sami-signature-pad --> sami-button
   sami-stopwatch --> sami-button
   sami-theme-editor --> sami-button
   sami-theme-toggle --> sami-button

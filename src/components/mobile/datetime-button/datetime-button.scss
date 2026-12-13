@@ -1,0 +1,41 @@
+/* Botón de fecha u hora: se ve como un campo de SAMI y abre la rueda en una hoja inferior */
+sami-datetime-button {
+  display: block;
+}
+
+.sami-dtb__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sami-space-2);
+  width: 100%;
+  min-height: var(--sami-touch-target);
+  text-align: start;
+  cursor: pointer;
+
+  &.is-placeholder .sami-dtb__value {
+    color: var(--sami-subtle);
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.sami-dtb__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sami-dtb__icon {
+  flex: none;
+  color: var(--sami-muted);
+}
+
+.sami-dtb__actions {
+  /* Dos botones del mismo ancho al alcance del pulgar */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sami-space-2);
+  width: 100%;
+}

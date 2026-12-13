@@ -1,6 +1,7 @@
 import { Component, Element, Event, EventEmitter, h, Host, Listen, Method, Prop, State, Watch } from '@stencil/core';
 import { parseJson, uniqueId } from '../../../../utils/format';
 import { onOutsidePointer } from '../../../../utils/position';
+import { actionSheet } from '../../../../utils/action-sheet';
 
 export interface SelectOption {
   value: string;
@@ -18,6 +19,7 @@ export interface SelectOption {
  * ↓ ↑ Enter o Espacio abren; dentro, ↑ ↓ Inicio Fin Re Pág Av Pág recorren,
  * Enter o Espacio eligen, Esc cierra sin cambiar y escribir salta a la opción que empieza así.
  * Con `native` usa el <select> del sistema (útil en formularios muy largos en móvil).
+ * Con `interface="action-sheet"` las opciones salen en una hoja de acciones desde abajo (apps móviles).
  */
 @Component({
   tag: 'sami-select',
@@ -61,6 +63,9 @@ export class Select {
 
   /** Usa el <select> nativo del sistema en lugar de la lista propia. */
   @Prop() native: boolean = false;
+
+  /** Cómo se muestran las opciones: lista bajo el campo o hoja de acciones desde abajo (móvil). */
+  @Prop() interface: 'list' | 'action-sheet' = 'list';
 
   /** Se emite al cambiar la selección. */
   @Event() samiChange: EventEmitter<string>;
@@ -164,10 +169,34 @@ export class Select {
     if (this.disabled) return;
     const items = this.items();
     if (!items.length) return;
+    if (this.interface === 'action-sheet') {
+      this.showSheet(items);
+      return;
+    }
     const sel = this.selectedIndex(items);
     this.active = at !== undefined ? at : sel >= 0 && !items[sel].disabled ? sel : this.firstEnabled(items);
     this.open = true;
     this.scrollActive = true;
+  }
+
+  @State() sheetOpen = false;
+
+  /**
+   * Opciones en una hoja de acciones: la elegida lleva una marca. El placeholder no es una
+   * opción de la hoja (para eso está Cancelar), salvo con la etiqueta en línea, donde «Todos» es un valor.
+   */
+  private showSheet(items: SelectOption[]) {
+    if (this.sheetOpen) return;
+    this.sheetOpen = true;
+    const skip = this.placeholder !== undefined && this.labelPosition !== 'inline' ? 1 : 0;
+    actionSheet({
+      heading: this.label || this.placeholder,
+      buttons: items.slice(skip).map(o => ({ label: o.label, value: o.value, icon: o.value === this.value ? 'check' : o.icon, disabled: o.disabled })),
+    }).then(r => {
+      this.sheetOpen = false;
+      if (r.role !== 'cancel' && r.index !== undefined) this.choose(r.index + skip);
+      else this.triggerEl?.focus();
+    });
   }
 
   private close(returnFocus = true) {
@@ -349,8 +378,8 @@ export class Select {
         ref={el => (this.triggerEl = el)}
         class={{ 'sami-field__input': true, 'sami-select__trigger': true, 'is-placeholder': isPlaceholder }}
         role="combobox"
-        aria-haspopup="listbox"
-        aria-expanded={this.open ? 'true' : 'false'}
+        aria-haspopup={this.interface === 'action-sheet' ? 'dialog' : 'listbox'}
+        aria-expanded={this.open || this.sheetOpen ? 'true' : 'false'}
         aria-controls={listId}
         aria-activedescendant={this.open && this.active >= 0 ? optId(this.active) : undefined}
         aria-invalid={this.error ? 'true' : undefined}

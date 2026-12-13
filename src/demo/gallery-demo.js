@@ -1073,6 +1073,95 @@
           e.detail.complete();
         }, 600);
       });
+
+      // ---- Fase 2: hoja, rueda, fecha, pantallas, carga y select en hoja ----
+      var gSheet = document.getElementById('sami-gallery-sheet');
+      document.getElementById('sami-gallery-sheet-open').addEventListener('click', function () { gSheet.present(); });
+      document.getElementById('sami-gallery-sheet-apply').addEventListener('click', function () {
+        gSheet.dismiss();
+        real.getElementById('sami-gallery-sheet-out').textContent = 'Filtros aplicados.';
+      });
+      document.getElementById('sami-gallery-sheet').addEventListener('samiBreakpoint', function (e) {
+        real.getElementById('sami-gallery-sheet-out').textContent = 'Altura: ' + Math.round(e.detail.value * 100) + ' %';
+      });
+
+      document.getElementById('sami-gallery-wheel').columns = [
+        { name: 'talla', label: 'Talla', options: ['XS', 'S', 'M', 'L', 'XL'], value: 'M' },
+        { name: 'cantidad', label: 'Cantidad', options: ['1', '2', '3', '4', '5', '6'], value: '1' }
+      ];
+      document.getElementById('sami-gallery-wheel').addEventListener('samiChange', function (e) {
+        real.getElementById('sami-gallery-wheel-out').textContent = 'Talla ' + e.detail.values.talla + ' · cantidad ' + e.detail.values.cantidad;
+      });
+
+      document.getElementById('sami-gallery-dt-date').addEventListener('samiChange', function (e) {
+        real.getElementById('sami-gallery-dt-out').textContent = 'Valor: ' + e.detail;
+      });
+      document.getElementById('sami-gallery-dt-time').addEventListener('samiChange', function (e) {
+        real.getElementById('sami-gallery-dt-out').textContent = 'Valor: ' + e.detail;
+      });
+
+      var gNav = document.getElementById('sami-gallery-nav');
+      Array.prototype.forEach.call(real.querySelectorAll('#sami-gallery-nav [data-order]'), function (b) {
+        b.addEventListener('click', function () {
+          real.getElementById('sami-gallery-nav-detail').textContent = b.querySelector('strong').textContent + ' · ' + b.querySelector('span span').textContent;
+          gNav.push('detalle');
+        });
+      });
+      document.getElementById('sami-gallery-nav').addEventListener('samiNavChange', function (e) {
+        real.getElementById('sami-gallery-nav-out').textContent = 'Pantalla: ' + e.detail.id + ' (' + e.detail.stack.join(' › ') + ')';
+      });
+
+      document.getElementById('sami-gallery-loading-btn').addEventListener('click', function () {
+        var l = window.sami.loading('Enviando pedido…');
+        setTimeout(function () {
+          l.dismiss();
+          real.getElementById('sami-gallery-loading-out').textContent = 'Pedido enviado.';
+        }, 1500);
+      });
+      var gLoading = document.getElementById('sami-gallery-loading');
+      document.getElementById('sami-gallery-loading-el').addEventListener('click', function () { gLoading.present(); });
+      document.getElementById('sami-gallery-loading').addEventListener('samiClose', function () {
+        real.getElementById('sami-gallery-loading-out').textContent = 'Carga cerrada.';
+      });
+
+      document.getElementById('sami-gallery-select-sheet').options = [
+        { value: 'centro', label: 'Norte Salud Centro' },
+        { value: 'sur', label: 'Norte Salud Sur' },
+        { value: 'este', label: 'Norte Salud Este', disabled: true }
+      ];
+      document.getElementById('sami-gallery-select-sheet').addEventListener('samiChange', function (e) {
+        real.getElementById('sami-gallery-select-sheet-out').textContent = 'Elegiste: ' + e.detail;
+      });
+
+      // ---- Fase 3: lector, firma, bienvenida, sin conexión e instalar ----
+      document.getElementById('sami-gallery-scanner').addEventListener('samiScan', function (e) {
+        real.getElementById('sami-gallery-scanner-out').textContent = 'Leído (' + e.detail.source + '): ' + e.detail.value;
+      });
+      document.getElementById('sami-gallery-signature').addEventListener('samiChange', function (e) {
+        real.getElementById('sami-gallery-signature-out').textContent = e.detail.empty ? 'Sin firma.' : 'Firma lista para guardar.';
+      });
+
+      document.getElementById('sami-gallery-onb').slides = [
+        { title: 'Pedidos al instante', text: 'Crea un pedido en segundos desde el teléfono.', icon: 'zap' },
+        { title: 'Sin conexión', text: 'Sigue trabajando sin internet; se envía al volver la red.', icon: 'wifi-off' },
+        { title: 'Todo listo', text: 'Norte Labs S.A.C. te da la bienvenida.', icon: 'check' }
+      ];
+      var gOnb = document.getElementById('sami-gallery-onb');
+      document.getElementById('sami-gallery-onb-open').addEventListener('click', function () { gOnb.present(); });
+      document.getElementById('sami-gallery-onb').addEventListener('samiDone', function (e) {
+        real.getElementById('sami-gallery-onb-out').textContent = e.detail.skipped ? 'Bienvenida saltada.' : 'Bienvenida completada.';
+      });
+
+      document.getElementById('sami-gallery-offline-sim').addEventListener('samiChange', function (e) {
+        window.dispatchEvent(new Event(e.detail ? 'offline' : 'online'));
+      });
+
+      document.getElementById('sami-gallery-install').addEventListener('samiInstall', function (e) {
+        real.getElementById('sami-gallery-install-out').textContent = 'Resultado: ' + e.detail.outcome;
+      });
+      document.getElementById('sami-gallery-install').addEventListener('samiDismiss', function () {
+        real.getElementById('sami-gallery-install-out').textContent = 'Banner cerrado (se pospone 14 días).';
+      });
     })();
 
     $('sami-gallery-cookies').addEventListener('click', function () {

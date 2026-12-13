@@ -439,6 +439,41 @@ export declare interface SamiBanner extends Components.SamiBanner {
 
 
 @ProxyCmp({
+  inputs: ['continuous', 'facing', 'formats', 'label', 'manual'],
+  methods: ['start', 'stop', 'scanImage']
+})
+@Component({
+  selector: 'sami-barcode-scanner',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['continuous', 'facing', 'formats', 'label', 'manual'],
+})
+export class SamiBarcodeScanner {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiScan', 'samiScanError']);
+  }
+}
+
+
+import type { ScanResult as ISamiBarcodeScannerScanResult } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiBarcodeScanner extends Components.SamiBarcodeScanner {
+  /**
+   * Se emite al leer un código.
+   */
+  samiScan: EventEmitter<CustomEvent<ISamiBarcodeScannerScanResult>>;
+  /**
+   * Se emite si no se pudo usar la cámara: `{ reason }`.
+   */
+  samiScanError: EventEmitter<CustomEvent<{ reason: string }>>;
+}
+
+
+@ProxyCmp({
   inputs: ['active', 'always', 'items', 'label']
 })
 @Component({
@@ -1541,6 +1576,35 @@ export declare interface SamiDatePicker extends Components.SamiDatePicker {
 
 
 @ProxyCmp({
+  inputs: ['disabled', 'hint', 'label', 'maxYear', 'minYear', 'minuteStep', 'name', 'placeholder', 'type', 'value'],
+  methods: ['open', 'close']
+})
+@Component({
+  selector: 'sami-datetime-button',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['disabled', 'hint', 'label', 'maxYear', 'minYear', 'minuteStep', 'name', 'placeholder', 'type', 'value'],
+})
+export class SamiDatetimeButton {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiChange']);
+  }
+}
+
+
+export declare interface SamiDatetimeButton extends Components.SamiDatetimeButton {
+  /**
+   * Se emite al confirmar con «Listo»: el valor ISO.
+   */
+  samiChange: EventEmitter<CustomEvent<string>>;
+}
+
+
+@ProxyCmp({
   inputs: ['align', 'label', 'orientation', 'spacing']
 })
 @Component({
@@ -2311,6 +2375,39 @@ export declare interface SamiInput extends Components.SamiInput {}
 
 
 @ProxyCmp({
+  inputs: ['description', 'heading', 'icon', 'position', 'preview', 'snoozeDays', 'storageKey'],
+  methods: ['install', 'dismiss']
+})
+@Component({
+  selector: 'sami-install-banner',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['description', 'heading', 'icon', 'position', 'preview', 'snoozeDays', 'storageKey'],
+})
+export class SamiInstallBanner {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiInstall', 'samiDismiss']);
+  }
+}
+
+
+export declare interface SamiInstallBanner extends Components.SamiInstallBanner {
+  /**
+   * Resultado de instalar: `{ outcome: 'accepted' | 'dismissed' | 'ios' }`.
+   */
+  samiInstall: EventEmitter<CustomEvent<{ outcome: string }>>;
+  /**
+   * Se emite al cerrar el banner.
+   */
+  samiDismiss: EventEmitter<CustomEvent<void>>;
+}
+
+
+@ProxyCmp({
   inputs: ['currency', 'currencyName', 'customer', 'documentTitle', 'dueDate', 'format', 'hash', 'issueDate', 'issuer', 'items', 'legend', 'locale', 'netPrices', 'notes', 'number', 'paymentTerms', 'pricesIncludeTax', 'qrValue', 'status', 'taxLabel', 'taxRate', 'thanks'],
   methods: ['getTotals']
 })
@@ -2662,6 +2759,35 @@ export declare interface SamiLoader extends Components.SamiLoader {}
 
 
 @ProxyCmp({
+  inputs: ['duration', 'message', 'open'],
+  methods: ['present', 'dismiss']
+})
+@Component({
+  selector: 'sami-loading',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['duration', 'message', 'open'],
+})
+export class SamiLoading {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiClose']);
+  }
+}
+
+
+export declare interface SamiLoading extends Components.SamiLoading {
+  /**
+   * Se emite al cerrarse.
+   */
+  samiClose: EventEmitter<CustomEvent<void>>;
+}
+
+
+@ProxyCmp({
   inputs: ['currencies', 'currency', 'disclaimer', 'downMax', 'downMin', 'downPayment', 'heading', 'insurance', 'insuranceRate', 'price', 'rate', 'years', 'yearsMax', 'yearsMin'],
   methods: ['getResult']
 })
@@ -2907,14 +3033,14 @@ export declare interface SamiModal extends Components.SamiModal {
 
 
 @ProxyCmp({
-  inputs: ['collapsed', 'data', 'filterable', 'indicator', 'label', 'scrollspy', 'spyOffset', 'variant']
+  inputs: ['collapsed', 'data', 'filterable', 'indicator', 'label', 'remember', 'scrollspy', 'spyOffset', 'variant']
 })
 @Component({
   selector: 'sami-nav',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['collapsed', 'data', 'filterable', 'indicator', 'label', 'scrollspy', 'spyOffset', 'variant'],
+  inputs: ['collapsed', 'data', 'filterable', 'indicator', 'label', 'remember', 'scrollspy', 'spyOffset', 'variant'],
 })
 export class SamiNav {
   protected el: HTMLElement;
@@ -2971,6 +3097,37 @@ export declare interface SamiNavOverflow extends Components.SamiNavOverflow {
 
 
 @ProxyCmp({
+  inputs: ['history', 'root', 'swipeBack'],
+  methods: ['push', 'pop', 'popToRoot', 'setRoot', 'canGoBack', 'getStack']
+})
+@Component({
+  selector: 'sami-nav-stack',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['history', 'root', 'swipeBack'],
+})
+export class SamiNavStack {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiNavChange']);
+  }
+}
+
+
+import type { NavChange as ISamiNavStackNavChange } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiNavStack extends Components.SamiNavStack {
+  /**
+   * Se emite al cambiar de pantalla.
+   */
+  samiNavChange: EventEmitter<CustomEvent<ISamiNavStackNavChange>>;
+}
+
+
+@ProxyCmp({
   inputs: ['brand', 'brandHref', 'expand', 'items', 'label', 'logo', 'sticky', 'translucent', 'variant']
 })
 @Component({
@@ -3022,6 +3179,68 @@ export declare interface SamiNumberField extends Components.SamiNumberField {
    * Al confirmar un valor (botones, flechas o al salir); detalle: el número o null.
    */
   samiChange: EventEmitter<CustomEvent<number | null>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['offlineText', 'onlineDuration', 'onlineText', 'position'],
+  methods: ['isOnline']
+})
+@Component({
+  selector: 'sami-offline-banner',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['offlineText', 'onlineDuration', 'onlineText', 'position'],
+})
+export class SamiOfflineBanner {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiNetworkChange']);
+  }
+}
+
+
+export declare interface SamiOfflineBanner extends Components.SamiOfflineBanner {
+  /**
+   * Se emite al cambiar: `{ online }`.
+   */
+  samiNetworkChange: EventEmitter<CustomEvent<{ online: boolean }>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['doneLabel', 'open', 'slides', 'storageKey'],
+  methods: ['present', 'reset']
+})
+@Component({
+  selector: 'sami-onboarding',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['doneLabel', 'open', 'slides', 'storageKey'],
+})
+export class SamiOnboarding {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiDone', 'samiSlide']);
+  }
+}
+
+
+export declare interface SamiOnboarding extends Components.SamiOnboarding {
+  /**
+   * Se emite al terminar: `{ skipped }`.
+   */
+  samiDone: EventEmitter<CustomEvent<{ skipped: boolean }>>;
+  /**
+   * Se emite al cambiar de diapositiva: `{ index }`.
+   */
+  samiSlide: EventEmitter<CustomEvent<{ index: number }>>;
 }
 
 
@@ -4070,7 +4289,7 @@ export declare interface SamiSegmented extends Components.SamiSegmented {
 
 
 @ProxyCmp({
-  inputs: ['disabled', 'error', 'hideLabel', 'hint', 'label', 'labelPosition', 'name', 'native', 'options', 'placeholder', 'size', 'value'],
+  inputs: ['disabled', 'error', 'hideLabel', 'hint', 'interface', 'label', 'labelPosition', 'name', 'native', 'options', 'placeholder', 'size', 'value'],
   methods: ['setFocus']
 })
 @Component({
@@ -4078,7 +4297,7 @@ export declare interface SamiSegmented extends Components.SamiSegmented {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['disabled', 'error', 'hideLabel', 'hint', 'label', 'labelPosition', 'name', 'native', 'options', 'placeholder', 'size', 'value'],
+  inputs: ['disabled', 'error', 'hideLabel', 'hint', 'interface', 'label', 'labelPosition', 'name', 'native', 'options', 'placeholder', 'size', 'value'],
 })
 export class SamiSelect {
   protected el: HTMLElement;
@@ -4129,6 +4348,43 @@ export declare interface SamiShare extends Components.SamiShare {
 
 
 @ProxyCmp({
+  inputs: ['breakpoints', 'closeButton', 'dismissible', 'handle', 'heading', 'initialBreakpoint', 'open'],
+  methods: ['present', 'dismiss', 'setBreakpoint', 'getBreakpoint']
+})
+@Component({
+  selector: 'sami-sheet',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['breakpoints', 'closeButton', 'dismissible', 'handle', 'heading', 'initialBreakpoint', 'open'],
+})
+export class SamiSheet {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiOpen', 'samiClose', 'samiBreakpoint']);
+  }
+}
+
+
+export declare interface SamiSheet extends Components.SamiSheet {
+  /**
+   * Se emite al abrir.
+   */
+  samiOpen: EventEmitter<CustomEvent<void>>;
+  /**
+   * Se emite al cerrar.
+   */
+  samiClose: EventEmitter<CustomEvent<void>>;
+  /**
+   * Se emite al cambiar de altura: `{ value }`.
+   */
+  samiBreakpoint: EventEmitter<CustomEvent<{ value: number }>>;
+}
+
+
+@ProxyCmp({
   methods: ['show']
 })
 @Component({
@@ -4170,6 +4426,35 @@ export class SamiSidebarDashboard {
 
 
 export declare interface SamiSidebarDashboard extends Components.SamiSidebarDashboard {}
+
+
+@ProxyCmp({
+  inputs: ['disabled', 'height', 'hint', 'label', 'name', 'penWidth', 'required'],
+  methods: ['clear', 'undo', 'isEmpty', 'toDataUrl', 'toSvg']
+})
+@Component({
+  selector: 'sami-signature-pad',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['disabled', 'height', 'hint', 'label', 'name', 'penWidth', 'required'],
+})
+export class SamiSignaturePad {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiChange']);
+  }
+}
+
+
+export declare interface SamiSignaturePad extends Components.SamiSignaturePad {
+  /**
+   * Se emite al terminar cada trazo, al deshacer o al limpiar: `{ empty }`.
+   */
+  samiChange: EventEmitter<CustomEvent<{ empty: boolean }>>;
+}
 
 
 @ProxyCmp({
@@ -4919,6 +5204,34 @@ export declare interface SamiToggleButton extends Components.SamiToggleButton {
 
 
 @ProxyCmp({
+  inputs: ['back', 'backHref', 'backLabel', 'heading', 'headingLevel', 'sticky']
+})
+@Component({
+  selector: 'sami-toolbar',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['back', 'backHref', 'backLabel', 'heading', 'headingLevel', 'sticky'],
+})
+export class SamiToolbar {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiBack']);
+  }
+}
+
+
+export declare interface SamiToolbar extends Components.SamiToolbar {
+  /**
+   * Pulsar atrás. Cancelable: con `preventDefault()` no se navega.
+   */
+  samiBack: EventEmitter<CustomEvent<void>>;
+}
+
+
+@ProxyCmp({
   inputs: ['delay', 'describe', 'placement', 'text']
 })
 @Component({
@@ -5199,6 +5512,35 @@ export declare interface SamiWeeklyHours extends Components.SamiWeeklyHours {
    * Al cambiar cualquier día; detalle: el horario completo.
    */
   samiChange: EventEmitter<CustomEvent<ISamiWeeklyHoursWeeklyHoursValue>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['columns', 'label', 'visibleRows'],
+  methods: ['getValues', 'setValue']
+})
+@Component({
+  selector: 'sami-wheel-picker',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['columns', 'label', 'visibleRows'],
+})
+export class SamiWheelPicker {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiChange']);
+  }
+}
+
+
+export declare interface SamiWheelPicker extends Components.SamiWheelPicker {
+  /**
+   * Se emite al detenerse en otra opción: `{ name, value, values }`.
+   */
+  samiChange: EventEmitter<CustomEvent<{ name: string; value: string; values: Record<string, string> }>>;
 }
 
 

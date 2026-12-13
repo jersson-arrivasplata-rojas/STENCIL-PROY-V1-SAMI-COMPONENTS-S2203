@@ -1,0 +1,96 @@
+/* Lector de códigos: visor de cámara con marco, estado y alternativas (foto o a mano) */
+sami-barcode-scanner {
+  display: block;
+}
+
+.sami-scan {
+  display: grid;
+  gap: var(--sami-space-3);
+}
+
+.sami-scan__view {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  max-height: 60vh;
+  overflow: hidden;
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface-2);
+  color: var(--sami-muted);
+
+  &.is-live {
+    border-color: transparent;
+    background: var(--sami-media-bg, rgba(var(--sami-shade-rgb), 0.9));
+  }
+}
+
+.sami-scan__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sami-scan__view:not(.is-live) .sami-scan__video {
+  visibility: hidden;
+}
+
+/* Marco de apuntado: esquinas en el acento */
+.sami-scan__frame {
+  position: relative;
+  width: min(62%, 260px);
+  aspect-ratio: 1;
+  border-radius: var(--sami-radius-md);
+  box-shadow: 0 0 0 100vmax rgba(var(--sami-shade-rgb), 0.35);
+  background:
+    linear-gradient(var(--sami-accent), var(--sami-accent)) top left / 28px 4px,
+    linear-gradient(var(--sami-accent), var(--sami-accent)) top left / 4px 28px,
+    linear-gradient(var(--sami-accent), var(--sami-accent)) top right / 28px 4px,
+    linear-gradient(var(--sami-accent), var(--sami-accent)) top right / 4px 28px,
+    linear-gradient(var(--sami-accent), var(--sami-accent)) bottom left / 28px 4px,
+    linear-gradient(var(--sami-accent), var(--sami-accent)) bottom left / 4px 28px,
+    linear-gradient(var(--sami-accent), var(--sami-accent)) bottom right / 28px 4px,
+    linear-gradient(var(--sami-accent), var(--sami-accent)) bottom right / 4px 28px;
+  background-repeat: no-repeat;
+}
+
+.sami-scan__status {
+  margin: 0;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-sm);
+
+  &.is-denied,
+  &.is-error {
+    color: var(--sami-danger);
+  }
+}
+
+.sami-scan__actions,
+.sami-scan__manual-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sami-space-2);
+}
+
+.sami-scan__manual {
+  display: grid;
+  gap: var(--sami-space-1);
+}
+.sami-scan__manual-control {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+@media (pointer: coarse) {
+  .sami-scan__manual-control {
+    min-height: var(--sami-touch-target);
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-scan__frame {
+    border: 3px solid Highlight;
+    background: none;
+  }
+}

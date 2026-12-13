@@ -47,6 +47,7 @@ Icono de interfaz.
  - [sami-auth-layout](../../organims/auth-layout)
  - [sami-badge](../badge)
  - [sami-banner](../../molecules/banner)
+ - [sami-barcode-scanner](../../mobile/barcode-scanner)
  - [sami-bottom-nav](../../organims/bottom-nav)
  - [sami-breadcrumbs](../../molecules/breadcrumbs)
  - [sami-button](../button)
@@ -75,6 +76,7 @@ Icono de interfaz.
  - [sami-curriculum](../../organims/curriculum)
  - [sami-data-table](../../organims/data-table)
  - [sami-date-picker](../fields/date-picker)
+ - [sami-datetime-button](../../mobile/datetime-button)
  - [sami-empty-state](../../molecules/empty-state)
  - [sami-event-card](../../organims/event-card)
  - [sami-event-form](../../organims/event-form)
@@ -87,6 +89,7 @@ Icono de interfaz.
  - [sami-filter-pill](../../molecules/filter-pill)
  - [sami-guest-picker](../../molecules/guest-picker)
  - [sami-image-zoom](../../organims/image-zoom)
+ - [sami-install-banner](../../mobile/install-banner)
  - [sami-item-sliding](../../mobile/item-sliding)
  - [sami-itinerary](../../organims/itinerary)
  - [sami-kanban](../../organims/kanban)
@@ -104,6 +107,8 @@ Icono de interfaz.
  - [sami-nav-overflow](../../molecules/nav-overflow)
  - [sami-navbar](../../organims/navbar)
  - [sami-number-field](../fields/number-field)
+ - [sami-offline-banner](../../mobile/offline-banner)
+ - [sami-onboarding](../../mobile/onboarding)
  - [sami-order-tracker](../../organims/order-tracker)
  - [sami-otp-input](../fields/otp-input)
  - [sami-pagination](../../molecules/pagination)
@@ -128,6 +133,7 @@ Icono de interfaz.
  - [sami-segmented](../../molecules/segmented)
  - [sami-select](../fields/select)
  - [sami-share](../../molecules/share)
+ - [sami-sheet](../../mobile/sheet)
  - [sami-site-footer](../../organims/site-footer)
  - [sami-sortable](../../molecules/sortable)
  - [sami-stat](../../molecules/stat)
@@ -147,6 +153,7 @@ Icono de interfaz.
  - [sami-timeline](../../molecules/timeline)
  - [sami-toaster](../../molecules/toaster)
  - [sami-toggle-button](../toggle-button)
+ - [sami-toolbar](../../mobile/toolbar)
  - [sami-topbar](../../organims/topbar)
  - [sami-transfer](../../molecules/transfer)
  - [sami-tree](../../molecules/tree)
@@ -169,6 +176,7 @@ graph TD;
   sami-auth-layout --> sami-icon
   sami-badge --> sami-icon
   sami-banner --> sami-icon
+  sami-barcode-scanner --> sami-icon
   sami-bottom-nav --> sami-icon
   sami-breadcrumbs --> sami-icon
   sami-button --> sami-icon
@@ -197,6 +205,7 @@ graph TD;
   sami-curriculum --> sami-icon
   sami-data-table --> sami-icon
   sami-date-picker --> sami-icon
+  sami-datetime-button --> sami-icon
   sami-empty-state --> sami-icon
   sami-event-card --> sami-icon
   sami-event-form --> sami-icon
@@ -209,6 +218,7 @@ graph TD;
   sami-filter-pill --> sami-icon
   sami-guest-picker --> sami-icon
   sami-image-zoom --> sami-icon
+  sami-install-banner --> sami-icon
   sami-item-sliding --> sami-icon
   sami-itinerary --> sami-icon
   sami-kanban --> sami-icon
@@ -226,6 +236,8 @@ graph TD;
   sami-nav-overflow --> sami-icon
   sami-navbar --> sami-icon
   sami-number-field --> sami-icon
+  sami-offline-banner --> sami-icon
+  sami-onboarding --> sami-icon
   sami-order-tracker --> sami-icon
   sami-otp-input --> sami-icon
   sami-pagination --> sami-icon
@@ -250,6 +262,7 @@ graph TD;
   sami-segmented --> sami-icon
   sami-select --> sami-icon
   sami-share --> sami-icon
+  sami-sheet --> sami-icon
   sami-site-footer --> sami-icon
   sami-sortable --> sami-icon
   sami-stat --> sami-icon
@@ -269,6 +282,7 @@ graph TD;
   sami-timeline --> sami-icon
   sami-toaster --> sami-icon
   sami-toggle-button --> sami-icon
+  sami-toolbar --> sami-icon
   sami-topbar --> sami-icon
   sami-transfer --> sami-icon
   sami-tree --> sami-icon

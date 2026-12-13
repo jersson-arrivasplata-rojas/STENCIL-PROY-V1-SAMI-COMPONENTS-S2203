@@ -1,0 +1,63 @@
+/* Firma: área con línea de firma; el trazo usa la tinta del tema */
+sami-signature-pad {
+  display: block;
+}
+
+.sami-sign__pad {
+  position: relative;
+  overflow: hidden;
+  border: var(--sami-border-width) solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+}
+.sami-sign__pad:focus-within {
+  border-color: var(--sami-accent);
+}
+
+.sami-sign__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--sami-ink);
+  touch-action: none;
+  cursor: crosshair;
+}
+.sami-field--disabled .sami-sign__canvas {
+  cursor: not-allowed;
+}
+
+.sami-sign__line {
+  position: absolute;
+  right: var(--sami-space-4);
+  bottom: 28%;
+  left: var(--sami-space-4);
+  border-bottom: var(--sami-border-width) dashed var(--sami-line-strong);
+  pointer-events: none;
+}
+
+.sami-sign__placeholder {
+  position: absolute;
+  bottom: calc(28% + var(--sami-space-2));
+  left: var(--sami-space-4);
+  color: var(--sami-subtle);
+  font-size: var(--sami-text-sm);
+  pointer-events: none;
+}
+
+.sami-sign__req {
+  color: var(--sami-danger);
+}
+
+.sami-sign__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sami-space-1);
+  margin-top: var(--sami-space-2);
+}
+
+.sami-sign__typed {
+  display: grid;
+  gap: var(--sami-space-1);
+  margin-top: var(--sami-space-2);
+}

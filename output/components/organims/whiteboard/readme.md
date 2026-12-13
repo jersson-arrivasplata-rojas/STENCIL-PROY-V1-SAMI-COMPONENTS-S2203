@@ -220,6 +220,8 @@ graph TD;
   sami-menu-item --> sami-icon
   sami-text-field --> sami-icon
   sami-select --> sami-icon
+  sami-select --> sami-action-sheet
+  sami-action-sheet --> sami-icon
   style sami-whiteboard fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

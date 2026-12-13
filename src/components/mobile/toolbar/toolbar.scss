@@ -1,0 +1,70 @@
+/* Barra superior de una pantalla de app: el diseño de SAMI con el alto de barra de cada sistema */
+sami-toolbar {
+  display: block;
+  flex: none;
+  z-index: 2;
+  background: var(--sami-surface);
+}
+sami-toolbar[sticky] {
+  position: sticky;
+  top: 0;
+}
+
+.sami-toolbar {
+  display: grid;
+  grid-template-columns: minmax(var(--sami-touch-target), auto) minmax(0, 1fr) minmax(var(--sami-touch-target), auto);
+  align-items: center;
+  gap: var(--sami-space-1);
+  min-height: var(--sami-toolbar-height);
+  padding: var(--sami-safe-top) calc(var(--sami-space-1) + var(--sami-safe-right)) 0 calc(var(--sami-space-1) + var(--sami-safe-left));
+  border-bottom: var(--sami-border-width) solid var(--sami-line);
+  box-sizing: content-box;
+}
+
+.sami-toolbar__start,
+.sami-toolbar__end {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.sami-toolbar__end {
+  justify-content: flex-end;
+}
+
+.sami-toolbar__title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--sami-ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: var(--sami-leading-tight, 1.25);
+  text-align: var(--sami-toolbar-title-align);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sami-toolbar__back,
+.sami-toolbar__end > button,
+.sami-toolbar__start > button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--sami-touch-target);
+  height: var(--sami-touch-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--sami-radius-full);
+  background: none;
+  color: var(--sami-accent-text, var(--sami-accent));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    background: var(--sami-surface-2);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: -2px;
+  }
+}

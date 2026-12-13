@@ -11,9 +11,10 @@
 - [Galería de componentes con código para copiar y pegar](demo/components.html)
 - [Demo SAMI Suite](index.html)
 - [Sitio de ejemplo: barra lateral fija, scrollspy y menú móvil](demo/sitio.html)
+- Sitios de varias páginas HTML: `<sami-nav remember="clave">` (o `rememberNav(el, { key })`) conserva el scroll de la barra lateral y deja el foco en el enlace activo al cambiar de página. Número sobre un botón de icono: `<span class="sami-count-anchor">` + `<sami-badge class="sami-count">`.
 - [Guía de inicio](docs/getting-started.md)
 - [SAMI en cualquier framework: React, Vue, Angular, Svelte, Solid, Qwik, Lit, Next.js, Nuxt, Astro, HTMX, Alpine, Hotwire, Blazor, Vaadin, Phoenix, Livewire, Rust, Python y sitios estáticos](docs/frameworks.md)
-- [Apps móviles e híbridas (Android e iOS con Capacitor, Cordova o PWA): diseño de SAMI con el área táctil de cada sistema, áreas seguras, hápticos, botón atrás, hoja de acciones, deslizar para actualizar, acciones al deslizar, carga al final y equivalencias con Ionic](docs/mobile.md)
+- [Apps móviles e híbridas (Android e iOS con Capacitor, Cordova o PWA): diseño de SAMI con el área táctil de cada sistema, áreas seguras, hápticos, botón atrás, hoja de acciones, hoja inferior con alturas, pantallas apiladas con deslizar para volver, fecha en rueda, carga a pantalla completa, lector de códigos, firma, bienvenida, aviso sin conexión, banner para instalar, qué componentes tienen ejemplo en teléfono y equivalencias con Ionic](docs/mobile.md)
 - [Galería: una página por grupo y por categoría (components-marca.html, components-widgets.html…)](demo/components.html)
 - [Seguridad](docs/security.md)
 - [SEO](docs/seo.md)

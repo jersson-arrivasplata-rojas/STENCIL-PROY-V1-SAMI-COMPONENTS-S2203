@@ -177,3 +177,18 @@ sami-app-shell .sami-gallery-cat { scroll-margin-top: 80px; }
 .sami-gallery-mrow { display: flex; align-items: center; gap: var(--sami-space-3); min-height: 64px; padding: var(--sami-space-2) var(--sami-space-4); background: var(--sami-surface); }
 .sami-gallery-mrow > span { display: grid; gap: 2px; min-width: 0; }
 .sami-gallery-mrow > span > span { overflow: hidden; color: var(--sami-muted); font-size: var(--sami-text-sm); text-overflow: ellipsis; white-space: nowrap; }
+.sami-gallery-phone--stack { overflow: hidden; }
+.sami-gallery-phone--stack > sami-nav-stack { height: 100%; }
+.sami-gallery-phone--stack button[data-order] { display: flex; align-items: center; width: 100%; min-height: 64px; padding: var(--sami-space-2) var(--sami-space-4); border: 0; background: var(--sami-surface); color: var(--sami-ink); font: inherit; text-align: start; cursor: pointer; }
+.sami-gallery-phone--stack button[data-order] > span { display: grid; gap: 2px; min-width: 0; }
+.sami-gallery-phone--stack button[data-order] > span > span { color: var(--sami-muted); font-size: var(--sami-text-sm); }
+.sami-gallery-phone--stack button[data-order]:hover { background: var(--sami-surface-2); }
+.sami-gallery-phone--stack button[data-order]:focus-visible { outline: 2px solid var(--sami-focus, var(--sami-accent)); outline-offset: -2px; }
+.sami-gallery-mpad { margin: 0; padding: var(--sami-space-4); color: var(--sami-ink); }
+.sami-gallery-stackcol { display: grid; gap: var(--sami-space-3); }
+/* Móvil: tabla de todos los componentes en apps híbridas */
+.sami-gallery-support { margin-top: var(--sami-space-8); }
+.sami-gallery-support h2 { margin: 0 0 var(--sami-space-2); font-size: var(--sami-text-xl, 1.25rem); }
+.sami-gallery-support .sami-tbl-wrap { max-height: 70vh; overflow: auto; }
+.sami-gallery-support thead th { position: sticky; top: 0; z-index: 1; background: var(--sami-surface); }
+.sami-gallery-support td:first-child { white-space: nowrap; }

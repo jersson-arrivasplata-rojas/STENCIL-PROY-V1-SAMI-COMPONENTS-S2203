@@ -1,0 +1,84 @@
+/* Pila de pantallas: cada pantalla ocupa todo el contenedor y tiene su propio scroll */
+sami-nav-stack {
+  position: relative;
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+sami-nav-stack > [data-screen] {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  background: var(--sami-surface);
+  outline: none;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+/* La pantalla de abajo se ve un poco desplazada y atenuada mientras entra la nueva */
+sami-nav-stack > .is-under {
+  z-index: 0;
+}
+sami-nav-stack > .is-entering,
+sami-nav-stack > .is-leaving,
+sami-nav-stack > .is-dragging:not(.is-under),
+sami-nav-stack > .is-settling:not(.is-under) {
+  z-index: 1;
+  box-shadow: var(--sami-shadow-modal);
+}
+sami-nav-stack > .is-entering {
+  animation: sami-nav-in var(--sami-duration-3) var(--sami-mobile-ease) both;
+}
+sami-nav-stack > .is-leaving {
+  animation: sami-nav-out var(--sami-duration-3) var(--sami-mobile-ease) both;
+}
+sami-nav-stack > .is-under.is-cover {
+  animation: sami-nav-under var(--sami-duration-3) var(--sami-mobile-ease) both;
+}
+sami-nav-stack > .is-under.is-back {
+  animation: sami-nav-under var(--sami-duration-3) var(--sami-mobile-ease) reverse both;
+}
+sami-nav-stack > .is-settling {
+  transition: transform 0.26s var(--sami-mobile-ease);
+}
+
+@keyframes sami-nav-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes sami-nav-out {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes sami-nav-under {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateX(-30%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  sami-nav-stack > * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

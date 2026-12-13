@@ -143,6 +143,8 @@ graph TD;
   sami-textarea --> sami-icon
   sami-text-field --> sami-icon
   sami-select --> sami-icon
+  sami-select --> sami-action-sheet
+  sami-action-sheet --> sami-icon
   sami-checkbox --> sami-icon
   sami-badge --> sami-icon
   sami-alert --> sami-icon

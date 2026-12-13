@@ -1248,7 +1248,7 @@ function tiendaVitrina() {
         <sami-navbar id="vt-nav" brand="Casa Norte" brand-href="#/tienda/vitrina" label="Tienda" expand="md" translucent>
           <div slot="actions" style="display: contents">
             <sami-button variant="ghost" icon-only icon="search" label="Buscar en la tienda"></sami-button>
-            <span class="sami-pos-relative sami-d-inline-flex"><sami-button variant="ghost" icon-only icon="shopping-cart" id="vt-cart-btn" href="#/tienda/checkout" label="Carrito, 0 productos"></sami-button><sami-badge class="sami-pos-absolute sami-top-0 sami-start-100 sami-translate-middle sami-pe-none" tone="danger" variant="solid" size="sm" id="vt-cart-badge" hidden aria-hidden="true"><span id="vt-cart-n">0</span></sami-badge></span>
+            <span class="sami-count-anchor"><sami-button variant="ghost" icon-only icon="shopping-cart" id="vt-cart-btn" href="#/tienda/checkout" label="Carrito, 0 productos"></sami-button><sami-badge class="sami-count" tone="danger" variant="solid" size="sm" id="vt-cart-badge" hidden aria-hidden="true"><span id="vt-cart-n">0</span></sami-badge></span>
           </div>
         </sami-navbar>
         <div class="sami-p-5" id="vt-body">

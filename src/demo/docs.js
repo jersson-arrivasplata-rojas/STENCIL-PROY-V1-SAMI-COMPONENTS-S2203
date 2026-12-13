@@ -133,7 +133,10 @@ function navData() {
 
 function renderNav() {
   const nav = $('sami-docs-nav');
-  if (nav) nav.data = navData();
+  if (!nav) return;
+  // Al pasar a otra página de la galería, la barra conserva su scroll y el foco vuelve al enlace activo
+  nav.remember = 'sami-docs-nav';
+  nav.data = navData();
 }
 
 /** «Anterior» y «Siguiente» al final de cada página, en el orden de la navegación. */

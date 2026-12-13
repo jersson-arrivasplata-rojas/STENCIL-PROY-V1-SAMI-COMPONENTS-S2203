@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T04:31:41",
+  "timestamp": "2026-12-13T05:29:05",
   "compiler": {
     "name": "@stencil/core",
     "version": "2.22.3",
@@ -519,13 +519,18 @@
       "styles": [],
       "slots": [],
       "parts": [],
-      "dependents": [],
+      "dependents": [
+        "sami-select"
+      ],
       "dependencies": [
         "sami-icon"
       ],
       "dependencyGraph": {
         "sami-action-sheet": [
           "sami-icon"
+        ],
+        "sami-select": [
+          "sami-action-sheet"
         ]
       }
     },
@@ -3500,6 +3505,181 @@
       }
     },
     {
+      "filePath": "./src/components/mobile/barcode-scanner/barcode-scanner.tsx",
+      "encapsulation": "none",
+      "tag": "sami-barcode-scanner",
+      "docs": "Lector de códigos QR y de barras con la cámara.\nUsa, por orden: el plugin nativo `BarcodeScanner` de Capacitor (ML Kit) si está instalado;\nla API `BarcodeDetector` del navegador (Chrome y Edge en Android, Chrome en escritorio y\nSafari 17+ con la opción activada); y, si no hay ninguna, deja leer el código de una foto o\nescribirlo a mano. Pide permiso de cámara solo al pulsar «Activar cámara» y la apaga al leer,\nal detenerla o al salir de la página.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "continuous",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "continuous",
+          "reflectToAttr": false,
+          "docs": "Sigue leyendo después de cada código (si no, se detiene en el primero).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "facing",
+          "type": "\"environment\" | \"user\"",
+          "mutable": false,
+          "attr": "facing",
+          "reflectToAttr": false,
+          "docs": "Cámara: trasera (`environment`) o frontal (`user`).",
+          "docsTags": [],
+          "default": "'environment'",
+          "values": [
+            {
+              "value": "environment",
+              "type": "string"
+            },
+            {
+              "value": "user",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "formats",
+          "type": "string | string[]",
+          "mutable": false,
+          "attr": "formats",
+          "reflectToAttr": false,
+          "docs": "Formatos que se buscan: JSON o array (`qr_code`, `ean_13`…).",
+          "docsTags": [],
+          "default": "DEFAULT_FORMATS",
+          "values": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string[]"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible del lector.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "manual",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "manual",
+          "reflectToAttr": false,
+          "docs": "Muestra el campo para escribir el código a mano.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "scanImage",
+          "returns": {
+            "type": "Promise<ScanResult>",
+            "docs": ""
+          },
+          "signature": "scanImage(file: Blob) => Promise<ScanResult | null>",
+          "parameters": [],
+          "docs": "Lee el código de una imagen (archivo o blob). Devuelve el resultado o `null`.",
+          "docsTags": []
+        },
+        {
+          "name": "start",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "start() => Promise<void>",
+          "parameters": [],
+          "docs": "Activa la cámara y empieza a leer.",
+          "docsTags": []
+        },
+        {
+          "name": "stop",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "stop() => Promise<void>",
+          "parameters": [],
+          "docs": "Apaga la cámara.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiScan",
+          "detail": "ScanResult",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al leer un código.",
+          "docsTags": []
+        },
+        {
+          "event": "samiScanError",
+          "detail": "{ reason: string; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite si no se pudo usar la cámara: `{ reason }`.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon",
+        "sami-button"
+      ],
+      "dependencyGraph": {
+        "sami-barcode-scanner": [
+          "sami-icon",
+          "sami-button"
+        ],
+        "sami-button": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/organims/bottom-nav/bottom-nav.tsx",
       "encapsulation": "none",
       "tag": "sami-bottom-nav",
@@ -4123,6 +4303,7 @@
         "sami-alert",
         "sami-alert-dialog",
         "sami-amenities",
+        "sami-barcode-scanner",
         "sami-calendar",
         "sami-cart",
         "sami-chart",
@@ -4135,6 +4316,7 @@
         "sami-coupon",
         "sami-currency-converter",
         "sami-data-table",
+        "sami-datetime-button",
         "sami-drawer",
         "sami-export-button",
         "sami-file-converter",
@@ -4142,8 +4324,10 @@
         "sami-filter-pill",
         "sami-image-cropper",
         "sami-image-zoom",
+        "sami-install-banner",
         "sami-itinerary",
         "sami-modal",
+        "sami-onboarding",
         "sami-order-tracker",
         "sami-pin-pad",
         "sami-pricing",
@@ -4156,6 +4340,7 @@
         "sami-rich-text",
         "sami-search-bar",
         "sami-share",
+        "sami-signature-pad",
         "sami-stopwatch",
         "sami-theme-editor",
         "sami-theme-toggle",
@@ -4181,6 +4366,9 @@
           "sami-button"
         ],
         "sami-amenities": [
+          "sami-button"
+        ],
+        "sami-barcode-scanner": [
           "sami-button"
         ],
         "sami-calendar": [
@@ -4219,6 +4407,9 @@
         "sami-data-table": [
           "sami-button"
         ],
+        "sami-datetime-button": [
+          "sami-button"
+        ],
         "sami-drawer": [
           "sami-button"
         ],
@@ -4240,10 +4431,16 @@
         "sami-image-zoom": [
           "sami-button"
         ],
+        "sami-install-banner": [
+          "sami-button"
+        ],
         "sami-itinerary": [
           "sami-button"
         ],
         "sami-modal": [
+          "sami-button"
+        ],
+        "sami-onboarding": [
           "sami-button"
         ],
         "sami-order-tracker": [
@@ -4280,6 +4477,9 @@
           "sami-button"
         ],
         "sami-share": [
+          "sami-button"
+        ],
+        "sami-signature-pad": [
           "sami-button"
         ],
         "sami-stopwatch": [
@@ -12057,6 +12257,249 @@
       }
     },
     {
+      "filePath": "./src/components/mobile/datetime-button/datetime-button.tsx",
+      "encapsulation": "none",
+      "tag": "sami-datetime-button",
+      "docs": "Botón de fecha u hora para móvil: muestra el valor como un campo y, al tocarlo, abre\nuna hoja inferior con un selector de rueda (día, mes y año; hora y minutos).\n«Listo» guarda; «Cancelar», Esc, el fondo o el botón «atrás» descartan.\nEl valor es ISO: `2026-12-24`, `18:30` o `2026-12-24T18:30`. Con `name` se envía en formularios.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "mutable": false,
+          "attr": "hint",
+          "reflectToAttr": false,
+          "docs": "Ayuda bajo el campo.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Etiqueta visible.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "maxYear",
+          "type": "number",
+          "mutable": false,
+          "attr": "max-year",
+          "reflectToAttr": false,
+          "docs": "Último año de la rueda (por defecto, dentro de 10 años).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "minYear",
+          "type": "number",
+          "mutable": false,
+          "attr": "min-year",
+          "reflectToAttr": false,
+          "docs": "Primer año de la rueda (por defecto, hace 100 años).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "minuteStep",
+          "type": "number",
+          "mutable": false,
+          "attr": "minute-step",
+          "reflectToAttr": false,
+          "docs": "Paso de los minutos (1, 5, 15…).",
+          "docsTags": [],
+          "default": "1",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "mutable": false,
+          "attr": "name",
+          "reflectToAttr": false,
+          "docs": "Nombre para formularios.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "mutable": false,
+          "attr": "placeholder",
+          "reflectToAttr": false,
+          "docs": "Texto cuando no hay valor.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "type",
+          "type": "\"date\" | \"datetime\" | \"time\"",
+          "mutable": false,
+          "attr": "type",
+          "reflectToAttr": false,
+          "docs": "Qué se elige.",
+          "docsTags": [],
+          "default": "'date'",
+          "values": [
+            {
+              "value": "date",
+              "type": "string"
+            },
+            {
+              "value": "datetime",
+              "type": "string"
+            },
+            {
+              "value": "time",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "mutable": true,
+          "attr": "value",
+          "reflectToAttr": true,
+          "docs": "Valor ISO (`YYYY-MM-DD`, `HH:MM` o `YYYY-MM-DDTHH:MM`).",
+          "docsTags": [],
+          "default": "''",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "close",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "close() => Promise<void>",
+          "parameters": [],
+          "docs": "Cierra el selector sin guardar.",
+          "docsTags": []
+        },
+        {
+          "name": "open",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "open() => Promise<void>",
+          "parameters": [],
+          "docs": "Abre el selector.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiChange",
+          "detail": "string",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al confirmar con «Listo»: el valor ISO.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon",
+        "sami-sheet",
+        "sami-wheel-picker",
+        "sami-button"
+      ],
+      "dependencyGraph": {
+        "sami-datetime-button": [
+          "sami-icon",
+          "sami-sheet",
+          "sami-wheel-picker",
+          "sami-button"
+        ],
+        "sami-sheet": [
+          "sami-icon"
+        ],
+        "sami-button": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/atoms/divider/divider.tsx",
       "encapsulation": "none",
       "tag": "sami-divider",
@@ -13102,6 +13545,10 @@
           "sami-icon"
         ],
         "sami-select": [
+          "sami-icon",
+          "sami-action-sheet"
+        ],
+        "sami-action-sheet": [
           "sami-icon"
         ],
         "sami-rich-text": [
@@ -14698,6 +15145,10 @@
           "sami-button"
         ],
         "sami-select": [
+          "sami-icon",
+          "sami-action-sheet"
+        ],
+        "sami-action-sheet": [
           "sami-icon"
         ],
         "sami-button": [
@@ -16066,6 +16517,7 @@
         "sami-auth-layout",
         "sami-badge",
         "sami-banner",
+        "sami-barcode-scanner",
         "sami-bottom-nav",
         "sami-breadcrumbs",
         "sami-button",
@@ -16094,6 +16546,7 @@
         "sami-curriculum",
         "sami-data-table",
         "sami-date-picker",
+        "sami-datetime-button",
         "sami-empty-state",
         "sami-event-card",
         "sami-event-form",
@@ -16106,6 +16559,7 @@
         "sami-filter-pill",
         "sami-guest-picker",
         "sami-image-zoom",
+        "sami-install-banner",
         "sami-item-sliding",
         "sami-itinerary",
         "sami-kanban",
@@ -16123,6 +16577,8 @@
         "sami-nav-overflow",
         "sami-navbar",
         "sami-number-field",
+        "sami-offline-banner",
+        "sami-onboarding",
         "sami-order-tracker",
         "sami-otp-input",
         "sami-pagination",
@@ -16147,6 +16603,7 @@
         "sami-segmented",
         "sami-select",
         "sami-share",
+        "sami-sheet",
         "sami-site-footer",
         "sami-sortable",
         "sami-stat",
@@ -16166,6 +16623,7 @@
         "sami-timeline",
         "sami-toaster",
         "sami-toggle-button",
+        "sami-toolbar",
         "sami-topbar",
         "sami-transfer",
         "sami-tree",
@@ -16205,6 +16663,9 @@
           "sami-icon"
         ],
         "sami-banner": [
+          "sami-icon"
+        ],
+        "sami-barcode-scanner": [
           "sami-icon"
         ],
         "sami-bottom-nav": [
@@ -16291,6 +16752,9 @@
         "sami-date-picker": [
           "sami-icon"
         ],
+        "sami-datetime-button": [
+          "sami-icon"
+        ],
         "sami-empty-state": [
           "sami-icon"
         ],
@@ -16325,6 +16789,9 @@
           "sami-icon"
         ],
         "sami-image-zoom": [
+          "sami-icon"
+        ],
+        "sami-install-banner": [
           "sami-icon"
         ],
         "sami-item-sliding": [
@@ -16376,6 +16843,12 @@
           "sami-icon"
         ],
         "sami-number-field": [
+          "sami-icon"
+        ],
+        "sami-offline-banner": [
+          "sami-icon"
+        ],
+        "sami-onboarding": [
           "sami-icon"
         ],
         "sami-order-tracker": [
@@ -16450,6 +16923,9 @@
         "sami-share": [
           "sami-icon"
         ],
+        "sami-sheet": [
+          "sami-icon"
+        ],
         "sami-site-footer": [
           "sami-icon"
         ],
@@ -16505,6 +16981,9 @@
           "sami-icon"
         ],
         "sami-toggle-button": [
+          "sami-icon"
+        ],
+        "sami-toolbar": [
           "sami-icon"
         ],
         "sami-topbar": [
@@ -17462,6 +17941,203 @@
       "dependents": [],
       "dependencies": [],
       "dependencyGraph": {}
+    },
+    {
+      "filePath": "./src/components/mobile/install-banner/install-banner.tsx",
+      "encapsulation": "none",
+      "tag": "sami-install-banner",
+      "docs": "Banner para instalar la web como app (PWA). En Chrome, Edge y Samsung Internet usa el\naviso de instalación del navegador (`beforeinstallprompt`); en iPhone y iPad, donde no\nexiste, explica cómo hacerlo: «Compartir» y «Agregar a inicio». No sale si la app ya\nestá instalada o corre dentro de Capacitor o Cordova, ni durante `snooze-days` días\ndespués de cerrarlo.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "description",
+          "type": "string",
+          "mutable": false,
+          "attr": "description",
+          "reflectToAttr": false,
+          "docs": "Texto bajo el nombre.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Nombre de la app.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "mutable": false,
+          "attr": "icon",
+          "reflectToAttr": false,
+          "docs": "Icono de la app (URL).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "position",
+          "type": "\"bottom\" | \"inline\" | \"top\"",
+          "mutable": false,
+          "attr": "position",
+          "reflectToAttr": true,
+          "docs": "Dónde se muestra.",
+          "docsTags": [],
+          "default": "'bottom'",
+          "values": [
+            {
+              "value": "bottom",
+              "type": "string"
+            },
+            {
+              "value": "inline",
+              "type": "string"
+            },
+            {
+              "value": "top",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "preview",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "preview",
+          "reflectToAttr": false,
+          "docs": "Muéstralo aunque no haya aviso del navegador (para probarlo o en la documentación).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "snoozeDays",
+          "type": "number",
+          "mutable": false,
+          "attr": "snooze-days",
+          "reflectToAttr": false,
+          "docs": "Días sin volver a mostrarlo después de cerrarlo.",
+          "docsTags": [],
+          "default": "14",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "storageKey",
+          "type": "string",
+          "mutable": false,
+          "attr": "storage-key",
+          "reflectToAttr": false,
+          "docs": "Clave en localStorage para recordar que se cerró.",
+          "docsTags": [],
+          "default": "'sami-install-banner'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "dismiss",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "dismiss() => Promise<void>",
+          "parameters": [],
+          "docs": "Cierra el banner y lo pospone `snooze-days` días.",
+          "docsTags": []
+        },
+        {
+          "name": "install",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "install() => Promise<void>",
+          "parameters": [],
+          "docs": "Abre el aviso de instalación (o las instrucciones en iOS).",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiDismiss",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al cerrar el banner.",
+          "docsTags": []
+        },
+        {
+          "event": "samiInstall",
+          "detail": "{ outcome: string; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Resultado de instalar: `{ outcome: 'accepted' | 'dismissed' | 'ios' }`.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon",
+        "sami-button"
+      ],
+      "dependencyGraph": {
+        "sami-install-banner": [
+          "sami-icon",
+          "sami-button"
+        ],
+        "sami-button": [
+          "sami-icon"
+        ]
+      }
     },
     {
       "filePath": "./src/components/organims/invoice/invoice.tsx",
@@ -19785,6 +20461,114 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "./src/components/mobile/loading/loading.tsx",
+      "encapsulation": "none",
+      "tag": "sami-loading",
+      "docs": "Carga a pantalla completa: bloquea la app mientras termina algo que no se puede\ninterrumpir (pagar, enviar, sincronizar). Muestra un indicador y un mensaje que se\nanuncia a los lectores de pantalla. No se cierra con Esc ni con el botón «atrás».\nCon `duration` se cierra sola. Desde código: `const l = sami.loading('Enviando…'); … l.dismiss()`.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "duration",
+          "type": "number",
+          "mutable": false,
+          "attr": "duration",
+          "reflectToAttr": false,
+          "docs": "Se cierra sola tras estos milisegundos (0: no).",
+          "docsTags": [],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "mutable": false,
+          "attr": "message",
+          "reflectToAttr": false,
+          "docs": "Mensaje bajo el indicador.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "open",
+          "reflectToAttr": true,
+          "docs": "Visible.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "dismiss",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "dismiss() => Promise<void>",
+          "parameters": [],
+          "docs": "Quita la carga.",
+          "docsTags": []
+        },
+        {
+          "name": "present",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "present() => Promise<void>",
+          "parameters": [],
+          "docs": "Muestra la carga.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiClose",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al cerrarse.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-spinner"
+      ],
+      "dependencyGraph": {
+        "sami-loading": [
+          "sami-spinner"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/organims/loan-calculator/loan-calculator.tsx",
       "encapsulation": "none",
       "tag": "sami-loan-calculator",
@@ -21983,7 +22767,7 @@
       "filePath": "./src/components/organims/nav/nav.tsx",
       "encapsulation": "none",
       "tag": "sami-nav",
-      "docs": "Navegación lateral agrupada: secciones, ítems con icono y contador,\nsubgrupos plegables (aria-expanded) y filtro \"Ir a una página\".\nEl grupo que contiene el ítem activo se abre solo; aria-current=\"page\" en el activo.\nPensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*);\n`variant=\"light\"` la adapta a una barra lateral clara sobre la superficie.\n`collapsed` la reduce a iconos: cada ítem muestra su nombre en un tooltip y los\nsubgrupos se abren en un menú lateral (sami-popover placement=\"right-start\").\n- `indicator=\"bar\"` marca el activo con una barra a la izquierda (sin relleno).\n- Grupos con `collapsible: true` pliegan su lista desde el título.\n- `scrollspy` marca solo el enlace a la sección visible (`href=\"#id\"`) al\n  desplazarse por la página, para sitios de una página o índices.",
+      "docs": "Navegación lateral agrupada: secciones, ítems con icono y contador,\nsubgrupos plegables (aria-expanded) y filtro \"Ir a una página\".\nEl grupo que contiene el ítem activo se abre solo; aria-current=\"page\" en el activo.\nPensada para el rail oscuro de <sami-app-shell> (tokens --sami-rail-*);\n`variant=\"light\"` la adapta a una barra lateral clara sobre la superficie.\n`collapsed` la reduce a iconos: cada ítem muestra su nombre en un tooltip y los\nsubgrupos se abren en un menú lateral (sami-popover placement=\"right-start\").\n- `indicator=\"bar\"` marca el activo con una barra a la izquierda (sin relleno).\n- Grupos con `collapsible: true` pliegan su lista desde el título.\n- `scrollspy` marca solo el enlace a la sección visible (`href=\"#id\"`) al\n  desplazarse por la página, para sitios de una página o índices.\n- `remember` conserva la barra al cambiar de página (sitios de varias páginas HTML):\n  la página nueva abre con la barra en el mismo scroll y el foco en el enlace activo.",
       "docsTags": [],
       "usage": {
         "html": "```html\n<sami-nav id=\"nav\" filterable label=\"Navegación del espacio\"></sami-nav>\n<script>\n  document.getElementById('nav').data = [\n    { items: [\n      { label: 'Inicio', icon: 'home', href: '/', active: true },\n      { label: 'Bandeja', icon: 'inbox', href: '/bandeja', badge: 12, badgeTone: 'accent' },\n    ] },\n    { heading: 'Trabajo', items: [\n      { label: 'Clientes', icon: 'users', children: [\n        { label: 'Empresas', href: '/empresas' },\n        { label: 'Contactos', href: '/contactos' },\n      ] },\n    ] },\n  ];\n</script>\n```\n\n### Sitio de una página: barra indicadora, grupos plegables y sección activa\n\n```html\n<sami-nav id=\"site-nav\" indicator=\"bar\" scrollspy spy-offset=\"96\" variant=\"light\"></sami-nav>\n<script>\n  document.getElementById('site-nav').data = [\n    { heading: 'Sobre nosotros', collapsible: true, items: [\n      { label: 'Perfil', href: '#perfil' },\n      { label: 'Servicios', href: '#servicios' },\n      { label: 'Contacto', href: '#contacto' },\n    ] },\n    { heading: 'Publicaciones', collapsible: true, collapsed: true, items: [\n      { label: 'Blog', href: '/blog' },\n    ] },\n  ];\n  document.getElementById('site-nav').addEventListener('samiSpyChange', e => {\n    history.replaceState(null, '', e.detail.href); // opcional: la URL sigue la sección\n  });\n</script>\n```\n\n- `indicator`: `fill` (fondo tintado, por defecto) o `bar` (barra a la izquierda y texto en negrita).\n- Grupo con `collapsible: true`: el título es un botón con `aria-expanded`; `collapsed: true` lo cierra al inicio salvo que contenga el ítem activo.\n- `scrollspy`: marca el enlace `#id` de la sección cuyo inicio ya pasó `spy-offset` px desde arriba (alto de tu cabecera fija + margen), la primera arriba del todo y la última al final de la página. Emite `samiSpyChange`.\n- Colores: hereda los de `sami-app-sidebar` (todas sus variantes) o usa `variant=\"rail|light\"` suelta.\n"
@@ -22072,6 +22856,22 @@
           "attr": "label",
           "reflectToAttr": false,
           "docs": "Nombre accesible del <nav>.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "remember",
+          "type": "string",
+          "mutable": false,
+          "attr": "remember",
+          "reflectToAttr": false,
+          "docs": "Conserva la barra al pasar a otra página con un enlace del menú: la página nueva abre\ncon la barra en el mismo scroll, el enlace activo a la vista y el foco en él.\nEl valor es la clave en sessionStorage (vacío: `sami-nav`). Ver `rememberNav()`.",
           "docsTags": [],
           "values": [
             {
@@ -22313,6 +23113,168 @@
           "sami-icon"
         ]
       }
+    },
+    {
+      "filePath": "./src/components/mobile/nav-stack/nav-stack.tsx",
+      "encapsulation": "none",
+      "tag": "sami-nav-stack",
+      "docs": "Navegación por pantallas, como en una app: cada hijo con `data-screen=\"id\"` es una\npantalla; `push('id')` entra con una transición y `pop()` vuelve. Se vuelve también\ndeslizando desde el borde izquierdo, con el botón «atrás» de Android, con el botón\natrás de `sami-toolbar` y, con `history`, con el atrás del navegador.\nCada pantalla conserva su scroll; el foco pasa al título de la pantalla nueva.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Pantallas: elementos con `data-screen` (y `data-title` opcional)."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "history",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "history",
+          "reflectToAttr": false,
+          "docs": "Usa el historial del navegador: el atrás del navegador vuelve de pantalla.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "root",
+          "type": "string",
+          "mutable": false,
+          "attr": "root",
+          "reflectToAttr": false,
+          "docs": "Pantalla raíz (por defecto, la primera).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "swipeBack",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "swipe-back",
+          "reflectToAttr": false,
+          "docs": "Permite volver deslizando desde el borde izquierdo.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "canGoBack",
+          "returns": {
+            "type": "Promise<boolean>",
+            "docs": ""
+          },
+          "signature": "canGoBack() => Promise<boolean>",
+          "parameters": [],
+          "docs": "Hay pantalla a la que volver.",
+          "docsTags": []
+        },
+        {
+          "name": "getStack",
+          "returns": {
+            "type": "Promise<string[]>",
+            "docs": ""
+          },
+          "signature": "getStack() => Promise<string[]>",
+          "parameters": [],
+          "docs": "Pila actual, de la raíz a la visible.",
+          "docsTags": []
+        },
+        {
+          "name": "pop",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "pop() => Promise<void>",
+          "parameters": [],
+          "docs": "Vuelve a la pantalla anterior.",
+          "docsTags": []
+        },
+        {
+          "name": "popToRoot",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "popToRoot() => Promise<void>",
+          "parameters": [],
+          "docs": "Vuelve a la pantalla raíz.",
+          "docsTags": []
+        },
+        {
+          "name": "push",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "push(id: string) => Promise<void>",
+          "parameters": [],
+          "docs": "Entra en una pantalla.",
+          "docsTags": []
+        },
+        {
+          "name": "setRoot",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "setRoot(id: string) => Promise<void>",
+          "parameters": [],
+          "docs": "Cambia la raíz y vacía la pila (pestañas de la barra inferior).",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiNavChange",
+          "detail": "NavChange",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al cambiar de pantalla.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [
+        {
+          "event": "samiBack",
+          "capture": false,
+          "passive": false
+        }
+      ],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Pantallas: elementos con `data-screen` (y `data-title` opcional)."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
     },
     {
       "filePath": "./src/components/organims/navbar/navbar.tsx",
@@ -22915,6 +23877,269 @@
         ],
         "sami-loan-calculator": [
           "sami-number-field"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/mobile/offline-banner/offline-banner.tsx",
+      "encapsulation": "none",
+      "tag": "sami-offline-banner",
+      "docs": "Aviso sin conexión: aparece cuando el dispositivo se queda sin red y, al volver,\ndice «Conexión recuperada» unos segundos. Usa el plugin `Network` de Capacitor si está\ninstalado y, si no, los eventos `online` y `offline` del navegador. Se anuncia a los\nlectores de pantalla. Con `position=\"inline\"` queda donde lo pongas.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "offlineText",
+          "type": "string",
+          "mutable": false,
+          "attr": "offline-text",
+          "reflectToAttr": false,
+          "docs": "Texto sin conexión.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "onlineDuration",
+          "type": "number",
+          "mutable": false,
+          "attr": "online-duration",
+          "reflectToAttr": false,
+          "docs": "Cuánto se ve «Conexión recuperada» (ms; 0 para no mostrarlo).",
+          "docsTags": [],
+          "default": "3000",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "onlineText",
+          "type": "string",
+          "mutable": false,
+          "attr": "online-text",
+          "reflectToAttr": false,
+          "docs": "Texto al recuperar la conexión.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "position",
+          "type": "\"bottom\" | \"inline\" | \"top\"",
+          "mutable": false,
+          "attr": "position",
+          "reflectToAttr": true,
+          "docs": "Dónde se muestra.",
+          "docsTags": [],
+          "default": "'top'",
+          "values": [
+            {
+              "value": "bottom",
+              "type": "string"
+            },
+            {
+              "value": "inline",
+              "type": "string"
+            },
+            {
+              "value": "top",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "isOnline",
+          "returns": {
+            "type": "Promise<boolean>",
+            "docs": ""
+          },
+          "signature": "isOnline() => Promise<boolean>",
+          "parameters": [],
+          "docs": "Hay conexión.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiNetworkChange",
+          "detail": "{ online: boolean; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al cambiar: `{ online }`.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-offline-banner": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/mobile/onboarding/onboarding.tsx",
+      "encapsulation": "none",
+      "tag": "sami-onboarding",
+      "docs": "Pantallas de bienvenida: diapositivas a pantalla completa que se pasan deslizando,\ncon los puntos de avance y los botones Omitir, Siguiente y Empezar. Con `storage-key`\nse recuerda que ya se vieron y no vuelven a salir (`reset()` las muestra otra vez).\nCon teclado: ← → cambian de diapositiva y Esc omite.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "doneLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "done-label",
+          "reflectToAttr": false,
+          "docs": "Texto del último botón.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "open",
+          "reflectToAttr": true,
+          "docs": "Abierta. Con `storage-key`, se abre sola la primera vez.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "slides",
+          "type": "OnboardingSlide[] | string",
+          "mutable": false,
+          "attr": "slides",
+          "reflectToAttr": false,
+          "docs": "Diapositivas: JSON o array de `{ title, text?, icon?, image?, alt? }`.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "OnboardingSlide[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "storageKey",
+          "type": "string",
+          "mutable": false,
+          "attr": "storage-key",
+          "reflectToAttr": false,
+          "docs": "Clave en localStorage para no repetir las pantallas.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "present",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "present() => Promise<void>",
+          "parameters": [],
+          "docs": "Muestra las pantallas.",
+          "docsTags": []
+        },
+        {
+          "name": "reset",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "reset() => Promise<void>",
+          "parameters": [],
+          "docs": "Olvida que se vieron (vuelven a salir con `storage-key`).",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiDone",
+          "detail": "{ skipped: boolean; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al terminar: `{ skipped }`.",
+          "docsTags": []
+        },
+        {
+          "event": "samiSlide",
+          "detail": "{ index: number; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al cambiar de diapositiva: `{ index }`.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon",
+        "sami-button"
+      ],
+      "dependencyGraph": {
+        "sami-onboarding": [
+          "sami-icon",
+          "sami-button"
+        ],
+        "sami-button": [
+          "sami-icon"
         ]
       }
     },
@@ -30958,7 +32183,7 @@
       "filePath": "./src/components/atoms/fields/select/select.tsx",
       "encapsulation": "none",
       "tag": "sami-select",
-      "docs": "Selector de una opción con lista propia (mismo estilo en todos los navegadores y temas).\nSigue el patrón «combobox de solo selección» de WAI-ARIA:\n↓ ↑ Enter o Espacio abren; dentro, ↑ ↓ Inicio Fin Re Pág Av Pág recorren,\nEnter o Espacio eligen, Esc cierra sin cambiar y escribir salta a la opción que empieza así.\nCon `native` usa el <select> del sistema (útil en formularios muy largos en móvil).",
+      "docs": "Selector de una opción con lista propia (mismo estilo en todos los navegadores y temas).\nSigue el patrón «combobox de solo selección» de WAI-ARIA:\n↓ ↑ Enter o Espacio abren; dentro, ↑ ↓ Inicio Fin Re Pág Av Pág recorren,\nEnter o Espacio eligen, Esc cierra sin cambiar y escribir salta a la opción que empieza así.\nCon `native` usa el <select> del sistema (útil en formularios muy largos en móvil).\nCon `interface=\"action-sheet\"` las opciones salen en una hoja de acciones desde abajo (apps móviles).",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -31026,6 +32251,28 @@
             }
           ],
           "optional": true,
+          "required": false
+        },
+        {
+          "name": "interface",
+          "type": "\"action-sheet\" | \"list\"",
+          "mutable": false,
+          "attr": "interface",
+          "reflectToAttr": false,
+          "docs": "Cómo se muestran las opciones: lista bajo el campo o hoja de acciones desde abajo (móvil).",
+          "docsTags": [],
+          "default": "'list'",
+          "values": [
+            {
+              "value": "action-sheet",
+              "type": "string"
+            },
+            {
+              "value": "list",
+              "type": "string"
+            }
+          ],
+          "optional": false,
           "required": false
         },
         {
@@ -31220,10 +32467,15 @@
         "sami-whiteboard"
       ],
       "dependencies": [
-        "sami-icon"
+        "sami-icon",
+        "sami-action-sheet"
       ],
       "dependencyGraph": {
         "sami-select": [
+          "sami-icon",
+          "sami-action-sheet"
+        ],
+        "sami-action-sheet": [
           "sami-icon"
         ],
         "sami-event-form": [
@@ -31410,6 +32662,247 @@
       }
     },
     {
+      "filePath": "./src/components/mobile/sheet/sheet.tsx",
+      "encapsulation": "none",
+      "tag": "sami-sheet",
+      "docs": "Hoja inferior con alturas de parada (bottom sheet): sube desde abajo y se queda en\nuna de sus alturas (`breakpoints`, fracciones de la pantalla). Se arrastra por el asa\no la cabecera; al soltar va a la altura más cercana y, si se baja del todo, se cierra.\nCon teclado, el asa es un botón: Enter cambia de altura y ↑ ↓ suben o bajan.\nSe cierra con Esc, con el fondo, con el botón «atrás» de Android o con `dismiss()`.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Contenido de la hoja (hace scroll si no cabe)."
+        },
+        {
+          "name": "slot",
+          "text": "footer - Acciones fijas al pie (Cancelar, Listo…)."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "breakpoints",
+          "type": "number[] | string",
+          "mutable": false,
+          "attr": "breakpoints",
+          "reflectToAttr": false,
+          "docs": "Alturas de parada, de 0 a 1 (fracción del alto de la pantalla): JSON o array.\n`auto`: la hoja toma el alto de su contenido y solo se arrastra hacia abajo para cerrar.",
+          "docsTags": [],
+          "default": "[0.5, 1]",
+          "values": [
+            {
+              "type": "number[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "closeButton",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "close-button",
+          "reflectToAttr": false,
+          "docs": "Muestra el botón Cerrar en la cabecera.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "dismissible",
+          "reflectToAttr": false,
+          "docs": "Se puede cerrar con el fondo, Esc o arrastrando hacia abajo.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "handle",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "handle",
+          "reflectToAttr": false,
+          "docs": "Muestra el asa para arrastrar.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título de la hoja.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "initialBreakpoint",
+          "type": "number",
+          "mutable": false,
+          "attr": "initial-breakpoint",
+          "reflectToAttr": false,
+          "docs": "Altura al abrir (una de `breakpoints`; por defecto la primera).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "open",
+          "reflectToAttr": true,
+          "docs": "Abierta.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "dismiss",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "dismiss() => Promise<void>",
+          "parameters": [],
+          "docs": "Cierra la hoja.",
+          "docsTags": []
+        },
+        {
+          "name": "getBreakpoint",
+          "returns": {
+            "type": "Promise<number>",
+            "docs": ""
+          },
+          "signature": "getBreakpoint() => Promise<number>",
+          "parameters": [],
+          "docs": "Altura actual (fracción de la pantalla).",
+          "docsTags": []
+        },
+        {
+          "name": "present",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "present() => Promise<void>",
+          "parameters": [],
+          "docs": "Abre la hoja.",
+          "docsTags": []
+        },
+        {
+          "name": "setBreakpoint",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "setBreakpoint(value: number) => Promise<void>",
+          "parameters": [],
+          "docs": "Lleva la hoja a una de sus alturas.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiBreakpoint",
+          "detail": "{ value: number; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al cambiar de altura: `{ value }`.",
+          "docsTags": []
+        },
+        {
+          "event": "samiClose",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al cerrar.",
+          "docsTags": []
+        },
+        {
+          "event": "samiOpen",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al abrir.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Contenido de la hoja (hace scroll si no cabe)."
+        },
+        {
+          "name": "footer",
+          "docs": "Acciones fijas al pie (Cancelar, Listo…)."
+        }
+      ],
+      "parts": [],
+      "dependents": [
+        "sami-datetime-button"
+      ],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-sheet": [
+          "sami-icon"
+        ],
+        "sami-datetime-button": [
+          "sami-sheet"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/organims/sidebars/sidebar/sidebar.tsx",
       "encapsulation": "none",
       "tag": "sami-sidebar",
@@ -31486,6 +32979,216 @@
       "dependents": [],
       "dependencies": [],
       "dependencyGraph": {}
+    },
+    {
+      "filePath": "./src/components/mobile/signature-pad/signature-pad.tsx",
+      "encapsulation": "none",
+      "tag": "sami-signature-pad",
+      "docs": "Firma con el dedo, el lápiz o el ratón. El trazo se suaviza y su grosor sigue la\npresión del lápiz. «Deshacer» quita el último trazo y «Limpiar» todo.\nAlternativa accesible: «Escribir mi nombre» dibuja la firma con el nombre escrito\n(para quien usa teclado o lector de pantalla). Se exporta como PNG o SVG y, con `name`,\nse envía en formularios como imagen PNG (data URL).",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "mutable": false,
+          "attr": "height",
+          "reflectToAttr": false,
+          "docs": "Alto del área de firma, en px.",
+          "docsTags": [],
+          "default": "180",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "mutable": false,
+          "attr": "hint",
+          "reflectToAttr": false,
+          "docs": "Ayuda bajo el área.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Etiqueta visible.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "mutable": false,
+          "attr": "name",
+          "reflectToAttr": false,
+          "docs": "Nombre para formularios (PNG en data URL).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "penWidth",
+          "type": "number",
+          "mutable": false,
+          "attr": "pen-width",
+          "reflectToAttr": false,
+          "docs": "Grosor base del trazo, en px.",
+          "docsTags": [],
+          "default": "2.5",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "required",
+          "reflectToAttr": false,
+          "docs": "Obligatoria.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "clear",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "clear() => Promise<void>",
+          "parameters": [],
+          "docs": "Borra la firma.",
+          "docsTags": []
+        },
+        {
+          "name": "isEmpty",
+          "returns": {
+            "type": "Promise<boolean>",
+            "docs": ""
+          },
+          "signature": "isEmpty() => Promise<boolean>",
+          "parameters": [],
+          "docs": "No hay firma.",
+          "docsTags": []
+        },
+        {
+          "name": "toDataUrl",
+          "returns": {
+            "type": "Promise<string>",
+            "docs": ""
+          },
+          "signature": "toDataUrl(type?: string) => Promise<string>",
+          "parameters": [],
+          "docs": "Imagen de la firma (PNG por defecto) en data URL, con fondo transparente.",
+          "docsTags": []
+        },
+        {
+          "name": "toSvg",
+          "returns": {
+            "type": "Promise<string>",
+            "docs": ""
+          },
+          "signature": "toSvg() => Promise<string>",
+          "parameters": [],
+          "docs": "La firma como SVG (trazos vectoriales).",
+          "docsTags": []
+        },
+        {
+          "name": "undo",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "undo() => Promise<void>",
+          "parameters": [],
+          "docs": "Quita el último trazo.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiChange",
+          "detail": "{ empty: boolean; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al terminar cada trazo, al deshacer o al limpiar: `{ empty }`.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-button"
+      ],
+      "dependencyGraph": {
+        "sami-signature-pad": [
+          "sami-button"
+        ],
+        "sami-button": [
+          "sami-icon"
+        ]
+      }
     },
     {
       "filePath": "./src/components/organims/site-footer/site-footer.tsx",
@@ -32147,6 +33850,7 @@
         "sami-file-converter",
         "sami-image-cropper",
         "sami-infinite-scroll",
+        "sami-loading",
         "sami-media-player",
         "sami-refresher",
         "sami-tree"
@@ -32163,6 +33867,9 @@
           "sami-spinner"
         ],
         "sami-infinite-scroll": [
+          "sami-spinner"
+        ],
+        "sami-loading": [
           "sami-spinner"
         ],
         "sami-media-player": [
@@ -34938,6 +36645,10 @@
           "sami-icon"
         ],
         "sami-select": [
+          "sami-icon",
+          "sami-action-sheet"
+        ],
+        "sami-action-sheet": [
           "sami-icon"
         ],
         "sami-checkbox": [
@@ -36589,6 +38300,167 @@
       ],
       "dependencyGraph": {
         "sami-toggle-button": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/mobile/toolbar/toolbar.tsx",
+      "encapsulation": "none",
+      "tag": "sami-toolbar",
+      "docs": "Barra superior de una pantalla de app: botón atrás, título y acciones.\nRespeta la muesca (`--sami-safe-top`) y usa el alto de barra del modo (56 px en\nAndroid, 44 px en iOS). El botón atrás emite `samiBack` (cancelable); dentro de\n`sami-nav-stack` vuelve a la pantalla anterior; si no, va a `back-href` o atrás en el historial.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "start - Acciones a la izquierda (si no hay botón atrás)."
+        },
+        {
+          "name": "slot",
+          "text": "end - Acciones a la derecha."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "back",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "back",
+          "reflectToAttr": false,
+          "docs": "Muestra el botón atrás.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "backHref",
+          "type": "string",
+          "mutable": false,
+          "attr": "back-href",
+          "reflectToAttr": false,
+          "docs": "Adónde lleva el botón atrás fuera de `sami-nav-stack`.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "backLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "back-label",
+          "reflectToAttr": false,
+          "docs": "Texto del botón atrás (nombre accesible y, en pantallas anchas, visible).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título de la pantalla.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "headingLevel",
+          "type": "1 | 2 | 3",
+          "mutable": false,
+          "attr": "heading-level",
+          "reflectToAttr": false,
+          "docs": "Nivel del título (1 por defecto: el título de la pantalla).",
+          "docsTags": [],
+          "default": "1",
+          "values": [
+            {
+              "value": "1",
+              "type": "number"
+            },
+            {
+              "value": "2",
+              "type": "number"
+            },
+            {
+              "value": "3",
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "sticky",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "sticky",
+          "reflectToAttr": true,
+          "docs": "Fija la barra arriba al hacer scroll.",
+          "docsTags": [],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "samiBack",
+          "detail": "void",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Pulsar atrás. Cancelable: con `preventDefault()` no se navega.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "end",
+          "docs": "Acciones a la derecha."
+        },
+        {
+          "name": "start",
+          "docs": "Acciones a la izquierda (si no hay botón atrás)."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-toolbar": [
           "sami-icon"
         ]
       }
@@ -38625,6 +40497,117 @@
       }
     },
     {
+      "filePath": "./src/components/mobile/wheel-picker/wheel-picker.tsx",
+      "encapsulation": "none",
+      "tag": "sami-wheel-picker",
+      "docs": "Selector de rueda: una o varias columnas que se deslizan con el dedo y se detienen en\nuna opción, como el selector de fecha y hora del celular. Cada columna es una lista\n(`role=\"listbox\"`): con el foco, ↑ ↓ cambian de opción, Re Pág / Av Pág saltan 5,\nInicio y Fin van a los extremos, y escribir salta a la opción que empieza así.\nUn toque en una opción la elige.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "columns",
+          "type": "WheelColumn[] | string",
+          "mutable": false,
+          "attr": "columns",
+          "reflectToAttr": false,
+          "docs": "Columnas: JSON o array de `{ name, label?, options, value? }`.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "WheelColumn[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible del conjunto.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "visibleRows",
+          "type": "number",
+          "mutable": false,
+          "attr": "visible-rows",
+          "reflectToAttr": false,
+          "docs": "Filas visibles (impar: la del centro es la elegida).",
+          "docsTags": [],
+          "default": "5",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "getValues",
+          "returns": {
+            "type": "Promise<Record<string, string>>",
+            "docs": ""
+          },
+          "signature": "getValues() => Promise<Record<string, string>>",
+          "parameters": [],
+          "docs": "Valores elegidos por columna.",
+          "docsTags": []
+        },
+        {
+          "name": "setValue",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "setValue(name: string, value: string) => Promise<void>",
+          "parameters": [],
+          "docs": "Elige un valor en una columna (sin emitir `samiChange`).",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiChange",
+          "detail": "{ name: string; value: string; values: Record<string, string>; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al detenerse en otra opción: `{ name, value, values }`.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [
+        "sami-datetime-button"
+      ],
+      "dependencies": [],
+      "dependencyGraph": {
+        "sami-datetime-button": [
+          "sami-wheel-picker"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/organims/whiteboard/whiteboard.tsx",
       "encapsulation": "none",
       "tag": "sami-whiteboard",
@@ -38999,6 +40982,10 @@
           "sami-icon"
         ],
         "sami-select": [
+          "sami-icon",
+          "sami-action-sheet"
+        ],
+        "sami-action-sheet": [
           "sami-icon"
         ]
       }

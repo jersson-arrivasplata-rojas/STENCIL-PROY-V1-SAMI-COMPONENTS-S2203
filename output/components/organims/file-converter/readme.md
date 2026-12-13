@@ -101,6 +101,8 @@ graph TD;
   sami-file-converter --> sami-switch
   sami-file-converter --> sami-button
   sami-select --> sami-icon
+  sami-select --> sami-action-sheet
+  sami-action-sheet --> sami-icon
   sami-button --> sami-icon
   style sami-file-converter fill:#f9f,stroke:#333,stroke-width:4px
 ```

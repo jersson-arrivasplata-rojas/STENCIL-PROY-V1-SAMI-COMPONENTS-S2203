@@ -1,0 +1,85 @@
+/* Selector de rueda: columnas con scroll que se detiene en cada opción */
+sami-wheel-picker {
+  display: block;
+}
+
+.sami-wheel {
+  position: relative;
+  display: flex;
+  gap: var(--sami-space-1);
+  height: calc(var(--sami-wheel-rows) * var(--sami-wheel-item));
+  user-select: none;
+}
+
+/* Franja de la opción elegida, en el centro */
+.sami-wheel__band {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: var(--sami-wheel-item);
+  transform: translateY(-50%);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface-2);
+  pointer-events: none;
+}
+
+.sami-wheel__col {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
+  border-radius: var(--sami-radius-md);
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: -2px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+.sami-wheel__opt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--sami-wheel-item);
+  padding: 0 var(--sami-space-3);
+  overflow: hidden;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-md);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  scroll-snap-align: center;
+  cursor: pointer;
+
+  &.is-selected {
+    color: var(--sami-ink);
+    font-weight: 600;
+  }
+  &.is-disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+.sami-wheel__col.is-start .sami-wheel__opt {
+  justify-content: flex-start;
+}
+.sami-wheel__col.is-end .sami-wheel__opt {
+  justify-content: flex-end;
+}
+
+@media (forced-colors: active) {
+  .sami-wheel__band {
+    border: 1px solid Highlight;
+  }
+}

@@ -120,3 +120,12 @@ export { actionSheet } from './utils/action-sheet';
 export type { ActionSheetOptions } from './utils/action-sheet';
 export type { ActionSheetButton, ActionSheetResult } from './components/mobile/action-sheet/action-sheet';
 export type { SlidingAction, SlidingSide } from './components/mobile/item-sliding/item-sliding';
+export { loading } from './utils/loading';
+// Barra lateral en sitios de varias páginas: conserva scroll y foco al cambiar de página
+export { rememberNav, scrollContainer } from './utils/nav-memory';
+export type { RememberNavOptions, NavMemory } from './utils/nav-memory';
+export type { LoadingController } from './utils/loading';
+export type { WheelColumn, WheelOption } from './components/mobile/wheel-picker/wheel-picker';
+export type { NavChange } from './components/mobile/nav-stack/nav-stack';
+export type { ScanResult } from './components/mobile/barcode-scanner/barcode-scanner';
+export type { OnboardingSlide } from './components/mobile/onboarding/onboarding';

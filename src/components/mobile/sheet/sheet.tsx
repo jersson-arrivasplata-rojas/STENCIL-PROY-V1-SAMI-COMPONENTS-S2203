@@ -27,7 +27,10 @@ export class Sheet {
   /** Título de la hoja. */
   @Prop() heading?: string;
 
-  /** Alturas de parada, de 0 a 1 (fracción del alto de la pantalla): JSON o array. */
+  /**
+   * Alturas de parada, de 0 a 1 (fracción del alto de la pantalla): JSON o array.
+   * `auto`: la hoja toma el alto de su contenido y solo se arrastra hacia abajo para cerrar.
+   */
   @Prop() breakpoints: string | number[] = [0.5, 1];
 
   /** Altura al abrir (una de `breakpoints`; por defecto la primera). */
@@ -68,7 +71,7 @@ export class Sheet {
 
   componentWillLoad() {
     this.current = this.startPoint();
-    this.hasFooter = !!this.host.querySelector(':scope > [slot="footer"]');
+    this.hasFooter = Array.prototype.some.call(this.host.children, (c: Element) => c.getAttribute('slot') === 'footer');
   }
 
   componentDidLoad() {
@@ -124,7 +127,12 @@ export class Sheet {
     return this.current;
   }
 
+  private isAuto() {
+    return this.breakpoints === 'auto';
+  }
+
   private points(): number[] {
+    if (this.isAuto()) return [1];
     const raw = parseJson<number[]>(this.breakpoints, [0.5, 1]);
     const list = (Array.isArray(raw) ? raw : [raw])
       .map(Number)
@@ -154,6 +162,12 @@ export class Sheet {
     this.samiClose.emit();
   };
 
+  // La tecla Esc dispara «cancel»; JSX de Stencil no tipa ese evento en <dialog>
+  private setDialog = (el?: HTMLElement) => {
+    if (el && el !== this.dialogEl) el.addEventListener('cancel', this.onCancel);
+    this.dialogEl = el as HTMLDialogElement;
+  };
+
   private onCancel = (ev: Event) => {
     if (!this.dismissible) ev.preventDefault();
   };
@@ -175,14 +189,15 @@ export class Sheet {
     this.lastT = ev.timeStamp;
     this.speed = 0;
     this.startH = this.panelEl ? this.panelEl.getBoundingClientRect().height : this.current * this.viewport();
-    (ev.currentTarget as HTMLElement).setPointerCapture?.(ev.pointerId);
   };
 
   private onPointerMove = (ev: PointerEvent) => {
     if (this.pointerId !== ev.pointerId) return;
     const dy = ev.clientY - this.startY;
     if (this.dragPx === null && Math.abs(dy) < 4) return;
-    const max = this.points()[this.points().length - 1] * this.viewport();
+    // Se captura al empezar a arrastrar (no al pulsar): así un toque sigue siendo un clic en el asa
+    if (this.dragPx === null) (ev.currentTarget as HTMLElement).setPointerCapture?.(ev.pointerId);
+    const max = this.isAuto() ? this.startH : this.points()[this.points().length - 1] * this.viewport();
     let h = this.startH - dy;
     // Resistencia por encima de la altura máxima
     if (h > max) h = max + (h - max) * 0.2;
@@ -197,6 +212,12 @@ export class Sheet {
     if (this.pointerId !== ev.pointerId) return;
     this.pointerId = undefined;
     if (this.dragPx === null) return;
+    if (this.isAuto()) {
+      const close = this.dismissible && (this.dragPx < this.startH * 0.65 || this.speed > 0.6);
+      this.dragPx = null;
+      if (close) this.open = false;
+      return;
+    }
     const vh = this.viewport();
     const frac = this.dragPx / vh;
     const list = this.points();
@@ -238,22 +259,21 @@ export class Sheet {
   render() {
     const list = this.points();
     const dragging = this.dragPx !== null;
-    const height = dragging ? `${Math.round(this.dragPx)}px` : `calc(${this.current} * var(--sami-sheet-vh, 100vh))`;
+    const height = dragging ? `${Math.round(this.dragPx)}px` : this.isAuto() ? undefined : `calc(${this.current} * var(--sami-sheet-vh, 100vh))`;
     const pct = Math.round(this.current * 100);
     return (
       <Host>
         <dialog
-          ref={el => (this.dialogEl = el as HTMLDialogElement)}
+          ref={this.setDialog}
           class="sami-sheet"
           aria-labelledby={this.heading ? this.titleId : undefined}
           aria-label={this.heading ? undefined : t('sheetLabel')}
           onClose={this.onNativeClose}
-          onCancel={this.onCancel}
           onClick={this.onBackdrop}
         >
-          <div ref={el => (this.panelEl = el)} class={{ 'sami-sheet__panel': true, 'has-foot': this.hasFooter, 'is-dragging': dragging, 'is-full': !dragging && this.current >= 1 }} style={{ height }}>
+          <div ref={el => (this.panelEl = el)} class={{ 'sami-sheet__panel': true, 'has-foot': this.hasFooter, 'is-dragging': dragging, 'is-full': !dragging && !this.isAuto() && this.current >= 1 }} style={{ height }}>
             <div class="sami-sheet__grip" onPointerDown={this.onPointerDown} onPointerMove={this.onPointerMove} onPointerUp={this.onPointerUp} onPointerCancel={this.onPointerUp}>
-              {this.handle && list.length > 1 ? (
+              {this.handle && list.length > 1 && !this.isAuto() ? (
                 <button type="button" class="sami-sheet__handle" aria-label={t('sheetHandle', { pct })} onClick={this.cycle} onKeyDown={this.onHandleKey}></button>
               ) : this.handle ? (
                 <span class="sami-sheet__handle is-static" aria-hidden="true"></span>

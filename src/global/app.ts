@@ -20,6 +20,8 @@ import { applyTheme, resetTheme, restoreTheme, themeCss } from '../utils/theme';
 import { registerStatus, resolveTone, statusDef, statusLabel, statusList } from '../utils/status';
 import { applyPlatform, detectMode, handleBackButton, haptic, isNativeApp, nativePlatform, nativePlugin, onBackButton, platformInfo, watchKeyboard } from '../utils/platform';
 import { actionSheet } from '../utils/action-sheet';
+import { loading } from '../utils/loading';
+import { rememberNav } from '../utils/nav-memory';
 
 /**
  * Script global de SAMI: se ejecuta una vez al cargar la librería.
@@ -152,6 +154,8 @@ export default async () => {
     handleBackButton,
     watchKeyboard,
     actionSheet,
+    loading,
+    rememberNav,
   });
 };
 

@@ -169,7 +169,7 @@ export const GALLERY_PAGES = [
     "title": "Móvil e híbridas",
     "cat": "movil",
     "icon": "smartphone",
-    "cards": 5
+    "cards": 16
   }
 ];
 
@@ -374,5 +374,17 @@ export const GALLERY_IDS = {
   "sami-gallery-title-sliding": "components-movil.html",
   "sami-gallery-title-refresher": "components-movil.html",
   "sami-gallery-title-infinite": "components-movil.html",
+  "sami-gallery-title-sheet": "components-movil.html",
+  "sami-gallery-title-wheel": "components-movil.html",
+  "sami-gallery-title-datetime": "components-movil.html",
+  "sami-gallery-title-loading": "components-movil.html",
+  "sami-gallery-title-select-sheet": "components-movil.html",
+  "sami-gallery-title-scanner": "components-movil.html",
+  "sami-gallery-title-signature": "components-movil.html",
+  "sami-gallery-title-onboarding": "components-movil.html",
+  "sami-gallery-title-offline": "components-movil.html",
+  "sami-gallery-title-install": "components-movil.html",
+  "sami-gallery-support": "components-movil.html",
+  "sami-gallery-support-h": "components-movil.html",
   "sami-gallery-cats": "components-diseno.html"
 };
