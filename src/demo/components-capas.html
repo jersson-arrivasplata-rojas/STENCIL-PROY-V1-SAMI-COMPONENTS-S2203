@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Modales y capas · SAMI</title>
+  <meta name="description" content="Modales, paneles laterales, tooltips y popovers." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="components-capas.html" />
+  <link rel="alternate" hreflang="es" href="components-capas.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="components-capas.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="components-capas.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="components-capas.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Modales y capas · SAMI" />
+  <meta property="og:description" content="Web Components accesibles, seguros y en tres idiomas, con el código de cada uno para copiar y pegar." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+  <script nomodule src="../build/sami.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Modales y capas">
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar">
+      <p class="sami-docs-crumb">Documentación</p>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+    <div class="sami-gallery-cats">
+      <section class="sami-gallery-cat" id="sami-gallery-cat-capas" data-icon="layers" aria-labelledby="sami-gallery-cat-capas-h">
+        <header class="sami-gallery-cat__head">
+          <h2 class="sami-gallery-cat__title" id="sami-gallery-cat-capas-h">Modales y capas</h2>
+          <p class="sami-gallery-cat__desc">Modales, paneles laterales, tooltips y popovers.</p>
+        </header>
+        <div class="sami-gallery-grid">
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-modals">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-modals">Modales y paneles</h3>
+          <div class="sami-gallery-row">
+            <sami-button id="m-sm" variant="secondary" label="Pequeño"></sami-button>
+            <sami-button id="m-lg" variant="secondary" label="Grande"></sami-button>
+            <sami-button id="m-2xl" variant="secondary" label="Extra grande"></sami-button>
+            <sami-button id="m-persist" variant="secondary" label="Con cambios sin guardar"></sami-button>
+            <sami-button id="m-confirm" variant="danger" icon="trash" label="Eliminar proyecto"></sami-button>
+            <sami-button id="m-alert" variant="ghost" icon="info" label="Aviso"></sami-button>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-button id="m-sm" variant="secondary" label="Pequeño"></sami-button>
+              <sami-button id="m-lg" variant="secondary" label="Grande"></sami-button>
+              <sami-button id="m-2xl" variant="secondary" label="Extra grande"></sami-button>
+              <sami-button id="m-persist" variant="secondary" label="Con cambios sin guardar"></sami-button>
+              <sami-button id="m-confirm" variant="danger" icon="trash" label="Eliminar proyecto"></sami-button>
+              <sami-button id="m-alert" variant="ghost" icon="info" label="Aviso"></sami-button>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#m-confirm').addEventListener('click', e => console.log(e.detail));
+              document.querySelector('#m-alert').addEventListener('click', e => console.log(e.detail));
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-over">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-over">Tooltips y popovers</h3>
+          <div class="sami-gallery-row">
+            <sami-tooltip text="Descarga los datos visibles en CSV">
+              <sami-button variant="secondary" icon="download" label="Exportar"></sami-button>
+            </sami-tooltip>
+            <sami-button id="open-drawer" variant="primary" label="Abrir filtros" icon="filter"></sami-button>
+            <sami-button id="open-sheet" variant="secondary" label="Hoja inferior" icon="sliders"></sami-button>
+            <sami-button id="open-full" variant="secondary" label="Modal completo" icon="maximize"></sami-button>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-tooltip text="Descarga los datos visibles en CSV">
+                <sami-button variant="secondary" icon="download" label="Exportar"></sami-button>
+              </sami-tooltip>
+              <sami-button id="open-drawer" variant="primary" label="Abrir filtros" icon="filter"></sami-button>
+              <sami-button id="open-sheet" variant="secondary" label="Hoja inferior" icon="sliders"></sami-button>
+              <sami-button id="open-full" variant="secondary" label="Modal completo" icon="maximize"></sami-button>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#open-drawer').addEventListener('click', e => console.log(e.detail));
+              document.querySelector('#open-sheet').addEventListener('click', e => console.log(e.detail));
+              document.querySelector('#open-full').addEventListener('click', e => console.log(e.detail));
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+        </div>
+      </section>
+    </div>
+
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación"></nav>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-drawer id="drawer" heading="Filtros" description="Acota los datos del informe">
+    <div class="sami-gallery-stack">
+      <sami-select label="Región" value="sur" options='[{"value":"norte","label":"Norte"},{"value":"sur","label":"Sur"},{"value":"centro","label":"Centro"}]'></sami-select>
+      <sami-checkbox label="Solo clientes activos" checked></sami-checkbox>
+      <sami-switch label="Comparar con el año anterior"></sami-switch>
+    </div>
+    <sami-button slot="footer" variant="secondary" label="Limpiar" id="drawer-clear"></sami-button>
+    <sami-button slot="footer" variant="primary" label="Aplicar" id="drawer-apply"></sami-button>
+  </sami-drawer>
+
+  <sami-drawer id="sheet" side="bottom" size="sm" heading="Acciones rápidas" description="Hoja inferior: cómoda en móvil">
+    <sami-chip-group id="sheet-chips" label="Periodo"></sami-chip-group>
+    <sami-button slot="footer" variant="primary" label="Listo" id="sheet-done"></sami-button>
+  </sami-drawer>
+
+  <sami-modal id="full" size="fullscreen" heading="Vista previa del informe" description="Modal a pantalla completa para editores y vistas previas">
+    <sami-chart id="full-chart" type="area" label="Ingresos" value-format="currency" height="360"></sami-chart>
+    <sami-button slot="footer" variant="primary" label="Cerrar" id="full-close"></sami-button>
+  </sami-modal>
+
+  <sami-modal id="modal-sm" size="sm" heading="Renombrar informe">
+    <sami-text-field label="Nombre" value="Ingresos Q3"></sami-text-field>
+    <sami-button slot="footer" variant="secondary" label="Cancelar" data-close></sami-button>
+    <sami-button slot="footer" variant="primary" label="Guardar" data-close></sami-button>
+  </sami-modal>
+
+  <sami-modal id="modal-lg" size="lg" heading="Detalle del cliente" description="Norte Labs · Lima">
+    <div class="sami-row sami-g-4">
+      <div class="sami-col-12 sami-col-md-6"><sami-chart id="modal-chart" type="bar" label="MRR por mes" value-format="currency" height="220"></sami-chart></div>
+      <div class="sami-col-12 sami-col-md-6"><sami-list-group id="modal-list" label="Últimas facturas"></sami-list-group></div>
+    </div>
+    <sami-button slot="footer" variant="primary" label="Cerrar" data-close></sami-button>
+  </sami-modal>
+
+  <sami-modal id="modal-2xl" size="2xl" fullscreen-below="md" heading="Comparar planes" description="Pantalla completa en móvil">
+    <div class="sami-tbl-wrap">
+      <table class="sami-tbl sami-tbl--bordered">
+        <thead><tr><th scope="col">Función</th><th scope="col">Básico</th><th scope="col">Pro</th><th scope="col">Empresa</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Usuarios</th><td>3</td><td>20</td><td>Ilimitados</td></tr>
+          <tr><th scope="row">Informes programados</th><td>—</td><td>Semanales</td><td>Diarios</td></tr>
+          <tr><th scope="row">Soporte</th><td>Correo</td><td>Chat</td><td>Gestor dedicado</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <sami-button slot="footer" variant="primary" label="Entendido" data-close></sami-button>
+  </sami-modal>
+
+  <sami-modal id="modal-persist" heading="Editar descripción" persistent>
+    <sami-textarea label="Descripción" value="Licencias para 40 usuarios"></sami-textarea>
+    <sami-button slot="footer" variant="secondary" label="Descartar" data-close></sami-button>
+    <sami-button slot="footer" variant="primary" label="Guardar" data-close></sami-button>
+  </sami-modal>
+
+  <sami-toaster></sami-toaster>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

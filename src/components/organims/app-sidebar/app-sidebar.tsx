@@ -121,6 +121,9 @@ export class AppSidebar {
   /** Nombre para el avatar del pie (en lugar del icono). */
   @Prop() footerAvatar?: string;
 
+  /** Foto del avatar del pie (si no carga, se ven las iniciales de `footer-avatar`). */
+  @Prop() footerAvatarSrc?: string;
+
   /** Opciones del menú del pie. */
   @Prop() footerMenu: string | SidebarMenuItem[] = [];
 
@@ -432,8 +435,8 @@ export class AppSidebar {
   private renderFooter() {
     const items = parseJson<SidebarMenuItem[]>(this.footerMenu, []);
     if (!this.footerHeading && !items.length) return null;
-    const icon = this.footerAvatar ? (
-      <sami-avatar name={this.footerAvatar} size={32} decorative></sami-avatar>
+    const icon = this.footerAvatar || this.footerAvatarSrc ? (
+      <sami-avatar name={this.footerAvatar || this.footerHeading || ''} src={safeUrl(this.footerAvatarSrc, { images: true })} size={32} decorative></sami-avatar>
     ) : (
       <span class="sami-app-sidebar__logo is-soft" aria-hidden="true">
         <sami-icon name={this.footerIcon || 'help-circle'} size={18}></sami-icon>

@@ -775,9 +775,9 @@ function navWithActive(href) {
 
 /** Páginas de referencia que pasaron a la galería: los enlaces antiguos siguen llevando a su sitio. */
 const MOVED_TO_GALLERY = {
-  '#/iconos': 'demo/components.html#sami-docs-icons',
-  '#/funciones': 'demo/components.html#sami-docs-functions',
-  '#/tema': 'demo/components.html#sami-docs-uitheme',
+  '#/iconos': 'demo/components-marca.html#sami-docs-icons',
+  '#/funciones': 'demo/components-personalizar.html#sami-docs-functions',
+  '#/tema': 'demo/components-marca.html#sami-docs-uitheme',
 };
 
 function route(moveFocus) {

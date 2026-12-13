@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Carrito, precios y pagos · SAMI</title>
+  <meta name="description" content="Opciones de producto, carrito, planes, desglose de precio, entradas, seguimiento y moneda." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="components-comercio.html" />
+  <link rel="alternate" hreflang="es" href="components-comercio.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="components-comercio.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="components-comercio.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="components-comercio.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Carrito, precios y pagos · SAMI" />
+  <meta property="og:description" content="Web Components accesibles, seguros y en tres idiomas, con el código de cada uno para copiar y pegar." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+  <script nomodule src="../build/sami.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Carrito, precios y pagos">
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar">
+      <p class="sami-docs-crumb">Documentación</p>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+    <div class="sami-gallery-cats">
+      <section class="sami-gallery-cat" id="sami-gallery-cat-comercio" data-icon="shopping-cart" aria-labelledby="sami-gallery-cat-comercio-h">
+        <header class="sami-gallery-cat__head">
+          <h2 class="sami-gallery-cat__title" id="sami-gallery-cat-comercio-h">Carrito, precios y pagos</h2>
+          <p class="sami-gallery-cat__desc">Opciones de producto, carrito, planes, desglose de precio, entradas, seguimiento y moneda.</p>
+        </header>
+        <div class="sami-gallery-grid">
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-popt">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-popt">Opciones de producto</h3>
+          <sami-product-options id="sami-gallery-popt" base-price="59.9" currency="PEN" show-notes submit-label="Agregar"></sami-product-options>
+          <p id="sami-gallery-popt-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-product-options id="sami-gallery-popt" base-price="59.9" currency="PEN" show-notes submit-label="Agregar"></sami-product-options>
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-cart">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-cart">Carrito</h3>
+          <sami-cart id="sami-gallery-cart" merchant="Sabores del Norte" currency="PEN" delivery-fee="4.9" free-delivery-from="80" service-fee="1.5" min-order="20" promo></sami-cart>
+          <p class="sami-small sami-text-muted sami-mt-2">Prueba el cupón <code>NORTE20</code>.</p>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-cart id="sami-gallery-cart" merchant="Sabores del Norte" currency="PEN" delivery-fee="4.9" free-delivery-from="80" service-fee="1.5" min-order="20" promo></sami-cart>
+              <p class="sami-small sami-text-muted sami-mt-2">Prueba el cupón <code>NORTE20</code>.</p>
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-pricing">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-pricing">Planes y precios</h3>
+          <sami-pricing id="sami-gallery-pricing" currency="USD" annual-note="Ahorra 37 %"></sami-pricing>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-pricing id="sami-gallery-pricing" currency="USD" annual-note="Ahorra 37 %"></sami-pricing>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-pricing').plans = [
+                { id: 'free', name: 'Gratis', description: 'Para empezar.', price: 0, features: ['Cursos gratuitos', 'Comunidad', { text: 'Certificados', included: false }], cta: 'Empezar gratis' },
+                { id: 'plus', name: 'Plus', description: 'Todo el catálogo, a tu ritmo.', price: { monthly: 19, annual: 144 }, highlighted: true, badge: 'Más elegido', features: ['Todo el catálogo', 'Certificados digitales', { text: 'Clases en vivo', included: true, hint: '2 por mes' }], cta: 'Suscribirme' },
+                { id: 'teams', name: 'Equipos', description: 'Para empresas y áreas.', price: { monthly: 15, annual: 120 }, unit: 'por usuario', features: ['Todo lo de Plus', 'Panel de avance', 'Facturación a la empresa'], cta: 'Cotizar', seats: { min: 3, max: 200, label: 'Usuarios' } }
+              ];
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-price">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-price">Desglose de precio y huéspedes</h3>
+          <sami-price-breakdown id="sami-gallery-pbd" currency="PEN" heading="Detalle del precio"></sami-price-breakdown>
+          <div class="sami-mt-4"><sami-guest-picker id="sami-gallery-guests" note="Las mascotas de asistencia no cuentan como huéspedes."></sami-guest-picker></div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-price-breakdown id="sami-gallery-pbd" currency="PEN" heading="Detalle del precio"></sami-price-breakdown>
+              <div class="sami-mt-4"><sami-guest-picker id="sami-gallery-guests" note="Las mascotas de asistencia no cuentan como huéspedes."></sami-guest-picker></div>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-pbd').lines = [
+                { label: 'S/ 180 × 3 noches', amount: 540 },
+                { label: 'Descuento por 3 noches o más', amount: -43, tone: 'discount', icon: 'tag' },
+                { label: 'Tarifa de servicio', amount: 32, hint: 'Ayuda a operar la plataforma' }
+              ];
+              document.querySelector('#sami-gallery-pbd').total = 529;
+              document.querySelector('#sami-gallery-guests').rows = [
+                { key: 'adults', label: 'Adultos', description: '13 años o más', min: 1, max: 8, one: 'adulto', other: 'adultos' },
+                { key: 'children', label: 'Niños', description: 'De 2 a 12 años', min: 0, max: 6, one: 'niño', other: 'niños' },
+                { key: 'pets', label: 'Mascotas', description: '¿Traerás a un animal de servicio?', min: 0, max: 2, one: 'mascota', other: 'mascotas' }
+              ];
+              document.querySelector('#sami-gallery-guests').value = { adults: 2 };
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-tsel">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-tsel">Selector de entradas</h3>
+          <sami-ticket-selector id="sami-gallery-tsel" currency="PEN" max-total="10" heading="Entradas"></sami-ticket-selector>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-ticket-selector id="sami-gallery-tsel" currency="PEN" max-total="10" heading="Entradas"></sami-ticket-selector>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-tsel').tickets = [
+                { id: 'early', name: 'Preventa', price: 90, status: 'ended', note: 'Terminó el 1 de diciembre' },
+                { id: 'general', name: 'General', description: 'Acceso a la explanada.', price: 120, fee: 12, available: 18, max: 8 },
+                { id: 'vip', name: 'VIP', description: 'Zona frente al escenario.', price: 260, fee: 26, available: 140, max: 4 }
+              ];
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-track">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-track">Seguimiento del pedido</h3>
+          <sami-order-tracker id="sami-gallery-track" heading="Pedido N-48210" current="onTheWay" eta="20:45" courier='{"name":"Carlos Mendoza","vehicle":"Moto","plate":"NX-1234","rating":4.9,"phone":"+51900000456"}'></sami-order-tracker>
+          <div class="sami-gallery-row sami-mt-3"><sami-button id="sami-gallery-track-next" size="sm" icon="arrow-right" label="Siguiente estado"></sami-button></div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-order-tracker id="sami-gallery-track" heading="Pedido N-48210" current="onTheWay" eta="20:45" courier='{"name":"Carlos Mendoza","vehicle":"Moto","plate":"NX-1234","rating":4.9,"phone":"+51900000456"}'></sami-order-tracker>
+              <sami-button id="sami-gallery-track-next" size="sm" icon="arrow-right" label="Siguiente estado"></sami-button>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-track-next').addEventListener('click', e => console.log(e.detail));
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-fx">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-fx">Conversor de moneda</h3>
+          <sami-currency-converter id="sami-gallery-fx" base="USD" quote="PEN" buy="3.712" sell="3.738" bank-buy="3.66" bank-sell="3.81" amount="1000" refresh="300" coupon action-label="Iniciar operación"></sami-currency-converter>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-currency-converter id="sami-gallery-fx" base="USD" quote="PEN" buy="3.712" sell="3.738" bank-buy="3.66" bank-sell="3.81" amount="1000" refresh="300" coupon action-label="Iniciar operación"></sami-currency-converter>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-fx').updatedAt = '2026-12-31T18:00:00Z';
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+        </div>
+      </section>
+    </div>
+
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación"></nav>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

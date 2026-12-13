@@ -201,7 +201,7 @@ export declare interface SamiAppShell extends Components.SamiAppShell {
 
 
 @ProxyCmp({
-  inputs: ['collapsed', 'collapsible', 'drawer', 'footerAvatar', 'footerDescription', 'footerHeading', 'footerIcon', 'footerMenu', 'heading', 'href', 'label', 'logo', 'logoText', 'resizable', 'storageKey', 'subheading', 'variant', 'width', 'workspace', 'workspaceActions', 'workspaces'],
+  inputs: ['collapsed', 'collapsible', 'drawer', 'footerAvatar', 'footerAvatarSrc', 'footerDescription', 'footerHeading', 'footerIcon', 'footerMenu', 'heading', 'href', 'label', 'logo', 'logoText', 'resizable', 'storageKey', 'subheading', 'variant', 'width', 'workspace', 'workspaceActions', 'workspaces'],
   methods: ['toggle', 'setWidth', 'getWidth']
 })
 @Component({
@@ -209,7 +209,7 @@ export declare interface SamiAppShell extends Components.SamiAppShell {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['collapsed', 'collapsible', 'drawer', 'footerAvatar', 'footerDescription', 'footerHeading', 'footerIcon', 'footerMenu', 'heading', 'href', 'label', 'logo', 'logoText', 'resizable', 'storageKey', 'subheading', 'variant', 'width', 'workspace', 'workspaceActions', 'workspaces'],
+  inputs: ['collapsed', 'collapsible', 'drawer', 'footerAvatar', 'footerAvatarSrc', 'footerDescription', 'footerHeading', 'footerIcon', 'footerMenu', 'heading', 'href', 'label', 'logo', 'logoText', 'resizable', 'storageKey', 'subheading', 'variant', 'width', 'workspace', 'workspaceActions', 'workspaces'],
 })
 export class SamiAppSidebar {
   protected el: HTMLElement;

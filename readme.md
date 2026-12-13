@@ -521,7 +521,7 @@ sami.formatValue(1284567.5, 'compact'); // "1,3 M"
 sami.relativeTime(pedido.fecha);        // "hace 2 días"
 ```
 
-La galería tiene una sección para probar cada una («Funciones JavaScript», `demo/components.html#sami-docs-functions`).
+La galería tiene una sección para probar cada una («Funciones JavaScript», `demo/components-personalizar.html#sami-docs-functions`).
 
 ### Utilidades del navegador
 
@@ -549,7 +549,7 @@ Referencia completa: [Utilidades del navegador](docs/utilities.md).
 
 ### Iconos
 
-`<sami-icon name="bar-chart">` incluye 277 iconos de trazo (derivados de Lucide, licencia ISC; ver [créditos](docs/credits.md)); el catálogo con buscador está en la galería (`demo/components.html#sami-docs-icons`) y `iconNames()` devuelve la lista. Para añadir más:
+`<sami-icon name="bar-chart">` incluye 277 iconos de trazo (derivados de Lucide, licencia ISC; ver [créditos](docs/credits.md)); el catálogo con buscador está en la galería (`demo/components-marca.html#sami-docs-icons`) y `iconNames()` devuelve la lista. Para añadir más:
 
 ```js
 import { registerIcons } from '@jersson-arrivasplata-rojas/sami';

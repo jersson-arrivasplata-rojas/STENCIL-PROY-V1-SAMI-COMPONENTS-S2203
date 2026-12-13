@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Formularios y campos · SAMI</title>
+  <meta name="description" content="Campos de texto, validación con pattern, selección, opciones en tarjetas, archivos y formularios por pasos." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="components-formularios.html" />
+  <link rel="alternate" hreflang="es" href="components-formularios.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="components-formularios.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="components-formularios.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="components-formularios.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Formularios y campos · SAMI" />
+  <meta property="og:description" content="Web Components accesibles, seguros y en tres idiomas, con el código de cada uno para copiar y pegar." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+  <script nomodule src="../build/sami.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Formularios y campos">
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar">
+      <p class="sami-docs-crumb">Documentación</p>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+    <div class="sami-gallery-cats">
+      <section class="sami-gallery-cat" id="sami-gallery-cat-formularios" data-icon="type" aria-labelledby="sami-gallery-cat-formularios-h">
+        <header class="sami-gallery-cat__head">
+          <h2 class="sami-gallery-cat__title" id="sami-gallery-cat-formularios-h">Formularios y campos</h2>
+          <p class="sami-gallery-cat__desc">Campos de texto, validación con pattern, selección, opciones en tarjetas, archivos y formularios por pasos.</p>
+        </header>
+        <div class="sami-gallery-grid">
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-form">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-form">Formulario</h3>
+          <div class="sami-gallery-stack">
+            <sami-text-field label="Nombre del informe" value="Ingresos Q1"></sami-text-field>
+            <sami-textarea label="Notas" hint="Visible para todo el equipo" maxlength="200" auto-resize value="Comparar con el trimestre anterior."></sami-textarea>
+            <sami-radio-group id="radios" label="Frecuencia" value="semanal" orientation="horizontal"></sami-radio-group>
+            <sami-checkbox label="Incluir gráficos" checked></sami-checkbox>
+            <sami-checkbox label="Seleccionar todo" indeterminate hint="3 de 5 secciones"></sami-checkbox>
+            <sami-checkbox id="terms" label="Acepto las condiciones" error="Debes aceptar para continuar" required></sami-checkbox>
+            <sami-switch label="Enviar por correo cada lunes" hint="A las 8:00, hora local" checked></sami-switch>
+            <sami-switch label="Modo compacto"></sami-switch>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-text-field label="Nombre del informe" value="Ingresos Q1"></sami-text-field>
+              <sami-textarea label="Notas" hint="Visible para todo el equipo" maxlength="200" auto-resize value="Comparar con el trimestre anterior."></sami-textarea>
+              <sami-radio-group id="radios" label="Frecuencia" value="semanal" orientation="horizontal"></sami-radio-group>
+              <sami-checkbox label="Incluir gráficos" checked></sami-checkbox>
+              <sami-checkbox label="Seleccionar todo" indeterminate hint="3 de 5 secciones"></sami-checkbox>
+              <sami-checkbox id="terms" label="Acepto las condiciones" error="Debes aceptar para continuar" required></sami-checkbox>
+              <sami-switch label="Enviar por correo cada lunes" hint="A las 8:00, hora local" checked></sami-switch>
+              <sami-switch label="Modo compacto"></sami-switch>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#radios').options = [
+                { value: 'diaria', label: 'Diaria' },
+                { value: 'semanal', label: 'Semanal' },
+                { value: 'mensual', label: 'Mensual' }
+              ];
+              document.querySelector('#terms').addEventListener('samiChange', e => console.log(e.detail));
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-pattern">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-pattern">Validación con pattern</h3>
+          <p class="sami-small sami-text-muted">Los campos aceptan <code>pattern</code> (expresión regular completa) y <code>pattern-message</code>. El error aparece al salir del campo; <code>checkValidity()</code> lo comprueba desde código.</p>
+          <div class="sami-gallery-stack">
+            <sami-text-field label="RUC" name="ruc" inputmode="numeric" pattern="(10|15|16|17|20)[0-9]{9}" pattern-message="11 dígitos y empieza por 10, 15, 16, 17 o 20." hint="Ejemplo: 20999000123"></sami-text-field>
+            <sami-text-field label="DNI" name="dni" inputmode="numeric" pattern="[0-9]{8}" pattern-message="El DNI tiene 8 dígitos." value="7000012"></sami-text-field>
+            <sami-text-field label="Código de producto" name="sku" pattern="[A-Z]{3}-[0-9]{4}" pattern-message="Formato AAA-0000, por ejemplo NOR-0042."></sami-text-field>
+            <sami-chips-input label="Correos de aviso" pattern="[^@\s]+@[^@\s]+\.[a-z]{2,}" pattern-message="Escribe un correo válido."></sami-chips-input>
+            <sami-button id="sami-gallery-pattern-check" icon="check" label="Validar campos"></sami-button>
+          </div>
+          <p id="sami-gallery-pattern-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <p class="sami-small sami-text-muted">Los campos aceptan <code>pattern</code> (expresión regular completa) y <code>pattern-message</code>. El error aparece al salir del campo; <code>checkValidity()</code> lo comprueba desde código.</p>
+              <sami-text-field label="RUC" name="ruc" inputmode="numeric" pattern="(10|15|16|17|20)[0-9]{9}" pattern-message="11 dígitos y empieza por 10, 15, 16, 17 o 20." hint="Ejemplo: 20999000123"></sami-text-field>
+              <sami-text-field label="DNI" name="dni" inputmode="numeric" pattern="[0-9]{8}" pattern-message="El DNI tiene 8 dígitos." value="7000012"></sami-text-field>
+              <sami-text-field label="Código de producto" name="sku" pattern="[A-Z]{3}-[0-9]{4}" pattern-message="Formato AAA-0000, por ejemplo NOR-0042."></sami-text-field>
+              <sami-chips-input label="Correos de aviso" pattern="[^@\s]+@[^@\s]+\.[a-z]{2,}" pattern-message="Escribe un correo válido."></sami-chips-input>
+              <sami-button id="sami-gallery-pattern-check" icon="check" label="Validar campos"></sami-button>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-pattern-check').addEventListener('click', e => console.log(e.detail));
+              document.querySelector('#sami-gallery-pattern-out').textContent = null /* tu valor */;
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-access">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-access">Campo de contraseña y campos con adornos</h3>
+          <div class="sami-gallery-stack">
+            <sami-password-field id="pw" label="Nueva contraseña" hint="Usa una frase larga: es más segura y fácil de recordar."></sami-password-field>
+            <sami-text-field label="Precio" prefix-text="S/" suffix-text="PEN" type="number" value="1250"></sami-text-field>
+            <sami-text-field label="Correo electrónico" floating type="email" autocomplete="email"></sami-text-field>
+            <div class="sami-input-group">
+              <sami-text-field class="sami-input-group__grow" label="Buscar cliente" hide-label placeholder="Buscar cliente…" icon="search"></sami-text-field>
+              <sami-button variant="primary" label="Buscar"></sami-button>
+            </div>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-password-field id="pw" label="Nueva contraseña" hint="Usa una frase larga: es más segura y fácil de recordar."></sami-password-field>
+              <sami-text-field label="Precio" prefix-text="S/" suffix-text="PEN" type="number" value="1250"></sami-text-field>
+              <sami-text-field label="Correo electrónico" floating type="email" autocomplete="email"></sami-text-field>
+              <div class="sami-input-group">
+                <sami-text-field class="sami-input-group__grow" label="Buscar cliente" hide-label placeholder="Buscar cliente…" icon="search"></sami-text-field>
+                <sami-button variant="primary" label="Buscar"></sami-button>
+              </div>
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-pick">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-pick">Combobox, código OTP, fecha y rango</h3>
+          <div class="sami-gallery-cols">
+            <div class="sami-gallery-stack">
+              <sami-combobox id="cbx-country" label="País" placeholder="Busca un país…" clearable hint="Escribe para filtrar"></sami-combobox>
+              <sami-combobox id="cbx-tags" label="Etiquetas" multiple placeholder="Añadir etiquetas"></sami-combobox>
+              <sami-date-picker label="Fecha de entrega" id="dp-single"></sami-date-picker>
+              <sami-date-picker label="Periodo del informe" range id="dp-range"></sami-date-picker>
+              <sami-time-picker label="Hora de envío" value="08:30" step="15" hint="Escribe la hora o elígela de la lista"></sami-time-picker>
+            </div>
+            <div class="sami-gallery-stack">
+              <sami-range label="Presupuesto mensual" min="0" max="5000" step="100" value="1800" value-format="currency"></sami-range>
+              <sami-range label="Rango de precio" dual min="0" max="500" step="10" value="[80, 320]" value-format="currency"></sami-range>
+              <sami-otp-input id="otp" label="Código de verificación" length="6" hint="Lo enviamos al ****-321"></sami-otp-input>
+              <sami-chip-group id="chips" label="Estado" show-label multiple></sami-chip-group>
+              <div class="sami-gallery-row sami-gallery-copy">
+                <sami-text-field id="api-key" label="Clave de API" value="sk_demo_7Q2f9X4m" hide-label readonly></sami-text-field>
+                <sami-copy-button target="#api-key" label="Copiar"></sami-copy-button>
+              </div>
+            </div>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-combobox id="cbx-country" label="País" placeholder="Busca un país…" clearable hint="Escribe para filtrar"></sami-combobox>
+              <sami-combobox id="cbx-tags" label="Etiquetas" multiple placeholder="Añadir etiquetas"></sami-combobox>
+              <sami-date-picker label="Fecha de entrega" id="dp-single"></sami-date-picker>
+              <sami-date-picker label="Periodo del informe" range id="dp-range"></sami-date-picker>
+              <sami-time-picker label="Hora de envío" value="08:30" step="15" hint="Escribe la hora o elígela de la lista"></sami-time-picker>
+              <sami-range label="Presupuesto mensual" min="0" max="5000" step="100" value="1800" value-format="currency"></sami-range>
+              <sami-range label="Rango de precio" dual min="0" max="500" step="10" value="[80, 320]" value-format="currency"></sami-range>
+              <sami-otp-input id="otp" label="Código de verificación" length="6" hint="Lo enviamos al ****-321"></sami-otp-input>
+              <sami-chip-group id="chips" label="Estado" show-label multiple></sami-chip-group>
+              <sami-text-field id="api-key" label="Clave de API" value="sk_demo_7Q2f9X4m" hide-label readonly></sami-text-field>
+              <sami-copy-button target="#api-key" label="Copiar"></sami-copy-button>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#cbx-country').options = [
+                { value: 'ar', label: 'Argentina', group: 'América' }, { value: 'bo', label: 'Bolivia', group: 'América' },
+                { value: 'cl', label: 'Chile', group: 'América' }, { value: 'co', label: 'Colombia', group: 'América' },
+                { value: 'ec', label: 'Ecuador', group: 'América' }, { value: 'mx', label: 'México', group: 'América' },
+                { value: 'pe', label: 'Perú', group: 'América', hint: 'Sede principal' }, { value: 'uy', label: 'Uruguay', group: 'América' },
+                { value: 'de', label: 'Alemania', group: 'Europa' }, { value: 'es', label: 'España', group: 'Europa' },
+                { value: 'fr', label: 'Francia', group: 'Europa' }, { value: 'pt', label: 'Portugal', group: 'Europa', disabled: true }
+              ];
+              document.querySelector('#cbx-tags').options = ['Prioridad', 'Renovación', 'Upsell', 'Riesgo', 'Enterprise', 'Startup', 'Partner'];
+              document.querySelector('#cbx-tags').value = ['Prioridad', 'Upsell'];
+              document.querySelector('#dp-single').value = '2026-12-31T18:00:00Z';
+              document.querySelector('#dp-single').min = '2026-12-31T18:00:00Z';
+              document.querySelector('#otp').addEventListener('samiComplete', e => console.log(e.detail));
+              document.querySelector('#chips').options = [{ value: 'open', label: 'Abiertos', count: 42 }, { value: 'won', label: 'Ganados', count: 18 }, { value: 'lost', label: 'Perdidos', count: 7 }, { value: 'paused', label: 'En pausa', count: 3 }];
+              document.querySelector('#chips').value = ['open'];
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-choice">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-choice">Opciones en tarjetas</h3>
+          <sami-radio-group label="Paquete de clases" name="paquete" variant="cards" value="8" options='[{"value":"4","label":"4 clases","description":"Una clase por semana durante un mes.","icon":"calendar","meta":"S/ 200"},{"value":"8","label":"8 clases","description":"Dos clases por semana; ideal antes de un examen.","icon":"book-open","badge":"-10 %","meta":"S/ 360"},{"value":"12","label":"12 clases","description":"Preparación completa con simulacros.","icon":"award","badge":"-15 %","meta":"S/ 510"}]'></sami-radio-group>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-radio-group label="Paquete de clases" name="paquete" variant="cards" value="8" options='[{"value":"4","label":"4 clases","description":"Una clase por semana durante un mes.","icon":"calendar","meta":"S/ 200"},{"value":"8","label":"8 clases","description":"Dos clases por semana; ideal antes de un examen.","icon":"book-open","badge":"-10 %","meta":"S/ 360"},{"value":"12","label":"12 clases","description":"Preparación completa con simulacros.","icon":"award","badge":"-15 %","meta":"S/ 510"}]'></sami-radio-group>
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-rte">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-rte">Editor de texto, valoración y color</h3>
+          <div class="sami-gallery-cols">
+            <sami-rich-text id="rte" label="Notas de la reunión" placeholder="Escribe los acuerdos… (prueba «## », «- » o «```»)" maxlength="600" word-count hint="Pega desde Word o la web: se conserva el formato básico, sin estilos ajenos."></sami-rich-text>
+            <div class="sami-gallery-stack">
+              <sami-rating id="rating" label="¿Cómo fue la atención?" value="4" show-value hint="Pulsa la estrella elegida otra vez para quitarla."></sami-rating>
+              <sami-rating id="rating-half" label="Calidad del producto" precision="0.5" value="3.5" labels="Muy malo,Malo,Correcto,Bueno,Excelente"></sami-rating>
+              <sami-rating label="¿Lo recomendarías?" icon="heart" value="4"></sami-rating>
+              <div class="sami-gallery-row">
+                <sami-rating readonly value="4.5" size="sm" show-value caption="(128 reseñas)" label="Valoración media"></sami-rating>
+              </div>
+              <sami-color-picker id="color" label="Color de la etiqueta" value="#16a34a" show-contrast hint="Elige una muestra o un color propio."></sami-color-picker>
+            </div>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-rich-text id="rte" label="Notas de la reunión" placeholder="Escribe los acuerdos… (prueba «## », «- » o «```»)" maxlength="600" word-count hint="Pega desde Word o la web: se conserva el formato básico, sin estilos ajenos."></sami-rich-text>
+              <sami-rating id="rating" label="¿Cómo fue la atención?" value="4" show-value hint="Pulsa la estrella elegida otra vez para quitarla."></sami-rating>
+              <sami-rating id="rating-half" label="Calidad del producto" precision="0.5" value="3.5" labels="Muy malo,Malo,Correcto,Bueno,Excelente"></sami-rating>
+              <sami-rating label="¿Lo recomendarías?" icon="heart" value="4"></sami-rating>
+              <sami-rating readonly value="4.5" size="sm" show-value caption="(128 reseñas)" label="Valoración media"></sami-rating>
+              <sami-color-picker id="color" label="Color de la etiqueta" value="#16a34a" show-contrast hint="Elige una muestra o un color propio."></sami-color-picker>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#rte').value = '<h2>Acuerdos</h2><p>Norte Labs <strong>renueva 40 licencias</strong> en enero.</p><ul><li>Enviar propuesta antes del viernes</li><li>Revisar la <a href="https://example.com/integracion">guía de integración</a></li></ul>';
+              document.querySelector('#rating').addEventListener('samiChange', e => console.log(e.detail));
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-upload">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-upload">Subida de archivos</h3>
+          <sami-file-upload label="Adjuntos" hint="PDF o CSV, hasta 10 MB cada uno" accept=".pdf,.csv" multiple max-size-mb="10" max-files="5"></sami-file-upload>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-file-upload label="Adjuntos" hint="PDF o CSV, hasta 10 MB cada uno" accept=".pdf,.csv" multiple max-size-mb="10" max-files="5"></sami-file-upload>
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-coupon">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-coupon">Cupón, código promocional y cantidad</h3>
+          <div class="sami-gallery-stack">
+            <sami-coupon id="sami-gallery-coupon" value="20 %" heading="En tu primer pedido" description="Tope de S/ 25 de descuento." code="NORTE20" action-label="Usar"></sami-coupon>
+            <sami-coupon value="Envío gratis" heading="Pedidos desde S/ 40" code="ENVIOGRATIS" tone="success" status="applied"></sami-coupon>
+            <sami-promo-code id="sami-gallery-promo" placeholder="Código de descuento"></sami-promo-code>
+            <sami-promo-code collapsed></sami-promo-code>
+            <div class="sami-gallery-row" style="align-items: center"><sami-quantity-stepper value="2" max="10"></sami-quantity-stepper><sami-quantity-stepper value="0" collapsible add-label="Agregar" size="sm"></sami-quantity-stepper></div>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-coupon id="sami-gallery-coupon" value="20 %" heading="En tu primer pedido" description="Tope de S/ 25 de descuento." code="NORTE20" action-label="Usar"></sami-coupon>
+              <sami-coupon value="Envío gratis" heading="Pedidos desde S/ 40" code="ENVIOGRATIS" tone="success" status="applied"></sami-coupon>
+              <sami-promo-code id="sami-gallery-promo" placeholder="Código de descuento"></sami-promo-code>
+              <sami-promo-code collapsed></sami-promo-code>
+              <sami-quantity-stepper value="2" max="10"></sami-quantity-stepper><sami-quantity-stepper value="0" collapsible add-label="Agregar" size="sm"></sami-quantity-stepper>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-coupon').expires = '2026-12-31T18:00:00Z';
+              document.querySelector('#sami-gallery-promo').validate = value => true /* tu validación */;
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-transfer">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-transfer">Lista de transferencia</h3>
+          <div class="sami-gallery-cols">
+            <div class="sami-gallery-stack">
+              <sami-transfer id="sami-gallery-transfer" label="Miembros del proyecto" target-label="En el proyecto" height="220px" hint="Marca y pulsa la flecha, o haz doble clic en un nombre."></sami-transfer>
+              <p class="sami-small sami-text-muted sami-m-0">Valor: <code id="sami-gallery-transfer-out"></code></p>
+            </div>
+            <div class="sami-gallery-stack">
+              <sami-transfer id="sami-gallery-transfer-err" label="Columnas del informe" source-label="Ocultas" target-label="Visibles" height="220px" filterable="false" error="Elige al menos tres columnas"></sami-transfer>
+            </div>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-transfer id="sami-gallery-transfer" label="Miembros del proyecto" target-label="En el proyecto" height="220px" hint="Marca y pulsa la flecha, o haz doble clic en un nombre."></sami-transfer>
+              <p class="sami-small sami-text-muted sami-m-0">Valor: </p>
+              <sami-transfer id="sami-gallery-transfer-err" label="Columnas del informe" source-label="Ocultas" target-label="Visibles" height="220px" filterable="false" error="Elige al menos tres columnas"></sami-transfer>
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-wizard">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-wizard">Formulario por pasos</h3>
+          <sami-wizard id="sami-gallery-wizard" submit-label="Solicitar cotización">
+            <div data-step="Servicio" data-description="Qué necesitas">
+              <sami-radio-group name="servicio" label="Servicio" variant="cards" orientation="horizontal" required options='[{"value":"estructuras","label":"Estructuras","description":"Naves y mezzanines","icon":"layers"},{"value":"mantenimiento","label":"Mantenimiento","description":"Preventivo y correctivo","icon":"wrench"}]'></sami-radio-group>
+            </div>
+            <div data-step="Detalles" data-description="Cantidad y moneda">
+              <div class="sami-gallery-stack">
+                <sami-quantity-stepper name="unidades" label="Unidades" value="1" min="1"></sami-quantity-stepper>
+                <sami-radio-group name="moneda" label="Moneda" orientation="horizontal" value="PEN" options='[{"value":"PEN","label":"Soles (PEN)"},{"value":"USD","label":"Dólares (USD)"}]'></sami-radio-group>
+              </div>
+            </div>
+            <div data-step="Contacto" data-description="Datos de la empresa">
+              <div class="sami-gallery-stack">
+                <sami-text-field name="ruc" label="RUC" required inputmode="numeric" pattern="(10|20)[0-9]{9}" pattern-message="11 dígitos y empieza por 10 o 20." value="20999000123"></sami-text-field>
+                <sami-text-field name="correo" label="Correo" type="email" required value="compras@norte.example"></sami-text-field>
+                <sami-checkbox name="acepto" required label="Acepto la política de privacidad"></sami-checkbox>
+              </div>
+            </div>
+          </sami-wizard>
+          <p id="sami-gallery-wizard-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-wizard id="sami-gallery-wizard" submit-label="Solicitar cotización">
+                <div data-step="Servicio" data-description="Qué necesitas">
+                  <sami-radio-group name="servicio" label="Servicio" variant="cards" orientation="horizontal" required options='[{"value":"estructuras","label":"Estructuras","description":"Naves y mezzanines","icon":"layers"},{"value":"mantenimiento","label":"Mantenimiento","description":"Preventivo y correctivo","icon":"wrench"}]'></sami-radio-group>
+                </div>
+                <div data-step="Detalles" data-description="Cantidad y moneda">
+                  <sami-quantity-stepper name="unidades" label="Unidades" value="1" min="1"></sami-quantity-stepper>
+                  <sami-radio-group name="moneda" label="Moneda" orientation="horizontal" value="PEN" options='[{"value":"PEN","label":"Soles (PEN)"},{"value":"USD","label":"Dólares (USD)"}]'></sami-radio-group>
+                </div>
+                <div data-step="Contacto" data-description="Datos de la empresa">
+                  <sami-text-field name="ruc" label="RUC" required inputmode="numeric" pattern="(10|20)[0-9]{9}" pattern-message="11 dígitos y empieza por 10 o 20." value="20999000123"></sami-text-field>
+                  <sami-text-field name="correo" label="Correo" type="email" required value="compras@norte.example"></sami-text-field>
+                  <sami-checkbox name="acepto" required label="Acepto la política de privacidad"></sami-checkbox>
+                </div>
+              </sami-wizard>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-wizard').addEventListener('samiSubmit', e => console.log(e.detail));
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+        </div>
+      </section>
+    </div>
+
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación"></nav>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

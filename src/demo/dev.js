@@ -1,6 +1,6 @@
 /*
   Referencia para desarrolladores: catálogo de iconos y funciones de la librería.
-  Viven en la galería (demo/components.html#sami-docs-icons y #sami-docs-functions):
+  Viven en la galería (demo/components-marca.html#sami-docs-icons y demo/components-personalizar.html#sami-docs-functions):
   son material de consulta, no pantallas de la app. Usan window.sami, que el script
   global de SAMI publica para HTML plano.
 */
@@ -212,7 +212,20 @@ await sami.copyText('20999000123', { toast: 'RUC copiado' });`),
           'Dispositivo · isMobile, isTouch y deviceInfo',
           'Para lo que el CSS no hace: abrir otra app, cambiar un atajo o decir «Toca» en vez de «Haz clic». Se actualiza al cambiar el tamaño de la ventana.',
           `<dl class="sami-dl sami-tabular-nums sami-my-0" id="fn-dev-out"></dl>` + code(`if (sami.isMobile()) abrirApp();
-const stop = sami.onMedia('(max-width: 768px)', narrow => …);`),
+const stop = sami.onMedia('(max-width: 768px)', narrow => …);
+sami.browserName(navigator.userAgent)   // "Chrome 131"`),
+          6,
+        ),
+        panel(
+          'Hora y fechas · zoneTime, isoWeek, periodProgress y formatDuration',
+          'Las funciones de los widgets de hora: la hora en otra zona, la semana ISO, cuánto ha pasado del día y del año, y duraciones. Se actualiza cada segundo.',
+          `<sami-select id="fn-zone" label="Zona horaria" value="Asia/Tokyo"></sami-select>
+          <dl class="sami-dl sami-tabular-nums sami-my-4" id="fn-clock-out"></dl>` +
+            code(`sami.zoneTime(new Date(), { zone: 'Asia/Tokyo' })   // "08:30"
+sami.zoneDate(new Date(), 'long')                     // "12 de diciembre de 2026"
+sami.isoWeek(new Date())                              // 50
+sami.periodProgress(new Date(), 'day').value          // 0.75
+sami.formatDuration(3723000)                          // "1:02:03"`),
           6,
         ),
         panel(
@@ -398,12 +411,40 @@ sami.registerLanguage('sql', code => [...]);`),
           ['width × height', `${d.width} × ${d.height} px`],
           ['pixelRatio', String(d.pixelRatio)],
           ['reducedMotion · dark', `${yesNo(d.reducedMotion)} · ${yesNo(d.dark)}`],
+          ['browserName() · osName()', `${s.browserName ? s.browserName(navigator.userAgent) || '—' : '—'} · ${s.osName ? s.osName(navigator.userAgent) || '—' : '—'}`],
         ]
           .map(([k, v]) => `<dt><code>${k}</code></dt><dd>${esc(v)}</dd>`)
           .join('');
       };
       stopMedia = s.onMedia('(min-width: 768px)', dev);
       window.addEventListener('resize', dev);
+
+      // Hora y fechas
+      const zone = $in(root, '#fn-zone');
+      if (zone && s.zoneTime) {
+        zone.options = ['America/Lima', 'America/Mexico_City', 'America/Sao_Paulo', 'Europe/Madrid', 'Asia/Tokyo', 'UTC'].map(z => ({ value: z, label: z }));
+        const started = Date.now();
+        const pct = v => s.formatValue(v * 100, 'percent', { maximumFractionDigits: 1 });
+        const clock = () => {
+          if (!root.isConnected) return clearInterval(timer);
+          const now = new Date();
+          const z = zone.value || 'UTC';
+          $in(root, '#fn-clock-out').innerHTML = [
+            [`zoneTime(now, { zone: '${z}' })`, s.zoneTime(now, { zone: z, seconds: true })],
+            [`zoneDate(now, 'long', { zone })`, s.zoneDate(now, 'long', { zone: z })],
+            ['localTimeZone()', s.localTimeZone()],
+            ['isoWeek(now)', String(s.isoWeek(now))],
+            [`periodProgress(now, 'day')`, pct(s.periodProgress(now, 'day').value)],
+            [`periodProgress(now, 'year')`, pct(s.periodProgress(now, 'year').value)],
+            ['formatDuration(Date.now() - start)', s.formatDuration(Date.now() - started)],
+          ]
+            .map(([k, v]) => `<dt><code>${esc(k)}</code></dt><dd>${esc(v)}</dd>`)
+            .join('');
+        };
+        const timer = setInterval(clock, 1000);
+        zone.addEventListener('samiChange', clock);
+        clock();
+      }
 
       // Filtrar
       const filter = () => {

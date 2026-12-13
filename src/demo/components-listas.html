@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Listas y árboles · SAMI</title>
+  <meta name="description" content="Grupos de lista, árbol, listas ordenables, acordeón, actividad, temario e itinerario." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="components-listas.html" />
+  <link rel="alternate" hreflang="es" href="components-listas.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="components-listas.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="components-listas.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="components-listas.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Listas y árboles · SAMI" />
+  <meta property="og:description" content="Web Components accesibles, seguros y en tres idiomas, con el código de cada uno para copiar y pegar." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+  <script nomodule src="../build/sami.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Listas y árboles">
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar">
+      <p class="sami-docs-crumb">Documentación</p>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+    <div class="sami-gallery-cats">
+      <section class="sami-gallery-cat" id="sami-gallery-cat-listas" data-icon="list" aria-labelledby="sami-gallery-cat-listas-h">
+        <header class="sami-gallery-cat__head">
+          <h2 class="sami-gallery-cat__title" id="sami-gallery-cat-listas-h">Listas y árboles</h2>
+          <p class="sami-gallery-cat__desc">Grupos de lista, árbol, listas ordenables, acordeón, actividad, temario e itinerario.</p>
+        </header>
+        <div class="sami-gallery-grid">
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-lists">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-lists">Grupos de lista</h3>
+          <div class="sami-gallery-stack">
+            <sami-list-group id="lg-action" mode="action" label="Bandeja" value="l1"></sami-list-group>
+            <sami-list-group id="lg-single" mode="single" label="Plan" show-label value="pro"></sami-list-group>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-list-group id="lg-action" mode="action" label="Bandeja" value="l1"></sami-list-group>
+              <sami-list-group id="lg-single" mode="single" label="Plan" show-label value="pro"></sami-list-group>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#lg-action').items = [
+                { id: 'l1', label: 'Lucía Ramos', description: '¿Agendamos la demo para el jueves?', avatar: 'Lucía Ramos', meta: '09:41', badge: '2', badgeTone: 'accent' },
+                { id: 'l2', label: 'Equipo de facturación', description: 'Factura F-0193 enviada', icon: 'file-text', meta: 'Ayer' },
+                { id: 'l3', label: 'Grupo Andino', description: 'Firma del contrato pendiente', avatar: 'Grupo Andino', meta: 'Lun' }
+              ];
+              document.querySelector('#lg-single').items = [
+                { id: 'basico', label: 'Básico', description: 'Hasta 3 usuarios', meta: 'S/ 0' },
+                { id: 'pro', label: 'Pro', description: 'Hasta 20 usuarios', meta: 'S/ 89 / mes' },
+                { id: 'empresa', label: 'Empresa', description: 'Usuarios ilimitados y SSO', meta: 'A medida' }
+              ];
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-tree">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-tree">Árbol</h3>
+          <sami-tree id="tree" label="Documentos" variant="files" filterable filter-placeholder="Buscar archivos…" checkable></sami-tree>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-tree id="tree" label="Documentos" variant="files" filterable filter-placeholder="Buscar archivos…" checkable></sami-tree>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#tree').items = [
+                { id: 'inf', label: 'Informes', children: [
+                  { id: 'inf-2026', label: '2026', children: [
+                    { id: 'q1', label: 'Q1 · Ingresos.pdf', meta: '1,2 MB' },
+                    { id: 'q2', label: 'Q2 · Ingresos.pdf', meta: '1,4 MB' },
+                    { id: 'q3', label: 'Q3 · Ingresos.pdf', meta: '1,1 MB' }
+                  ] },
+                  { id: 'inf-2025', label: '2025', children: [{ id: 'anual', label: 'Cierre anual.xlsx', meta: '860 KB' }] }
+                ] },
+                { id: 'con', label: 'Contratos', badge: 3, children: [
+                  { id: 'c1', label: 'Norte Labs.pdf', meta: '320 KB' },
+                  { id: 'c2', label: 'Grupo Andino.pdf', meta: '410 KB' },
+                  { id: 'c3', label: 'Borrador · Delta SAC.docx', meta: '96 KB' }
+                ] },
+                { id: 'pres', label: 'Presentaciones', children: [] },
+                { id: 'leeme', label: 'Léeme.txt', meta: '2 KB' }
+              ];
+              document.querySelector('#tree').expanded = ['inf', 'inf-2026'];
+              document.querySelector('#tree').selected = 'q3';
+              document.querySelector('#tree').addEventListener('samiSelect', e => console.log(e.detail));
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-sort">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-sort">Listas ordenables</h3>
+          <div class="sami-gallery-cols">
+            <sami-sortable id="sort-a" group="tareas" label="Pendientes" empty-text="Suelta tareas aquí"></sami-sortable>
+            <sami-sortable id="sort-b" group="tareas" label="Hechas" empty-text="Suelta tareas aquí"></sami-sortable>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-sortable id="sort-a" group="tareas" label="Pendientes" empty-text="Suelta tareas aquí"></sami-sortable>
+              <sami-sortable id="sort-b" group="tareas" label="Hechas" empty-text="Suelta tareas aquí"></sami-sortable>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sort-a').items = [
+                { id: 't1', label: 'Revisar contrato de Norte Labs', description: 'Legal', meta: 'Hoy' },
+                { id: 't2', label: 'Preparar demo para Río Café', meta: 'Mañana' },
+                { id: 't3', label: 'Actualizar precios 2025', description: 'Finanzas', meta: 'Vie' }
+              ];
+              document.querySelector('#sort-b').items = [{ id: 't4', label: 'Enviar factura F-0193', meta: 'Lun' }];
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-faq">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-faq">Acordeón</h3>
+          <sami-accordion bordered>
+            <sami-accordion-item heading="¿Cómo se calcula el MRR?" description="Ingresos recurrentes mensuales" open>
+              Suma de las suscripciones activas normalizadas a un mes. Los pagos anuales se dividen entre doce.
+            </sami-accordion-item>
+            <sami-accordion-item heading="¿Puedo programar informes?" icon="calendar">
+              Sí: activa el envío semanal en el formulario y elige el día.
+            </sami-accordion-item>
+            <sami-accordion-item heading="Exportación a Excel" disabled>
+              Disponible en el plan Empresa.
+            </sami-accordion-item>
+          </sami-accordion>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-accordion bordered>
+                <sami-accordion-item heading="¿Cómo se calcula el MRR?" description="Ingresos recurrentes mensuales" open>
+                  Suma de las suscripciones activas normalizadas a un mes. Los pagos anuales se dividen entre doce.
+                </sami-accordion-item>
+                <sami-accordion-item heading="¿Puedo programar informes?" icon="calendar">
+                  Sí: activa el envío semanal en el formulario y elige el día.
+                </sami-accordion-item>
+                <sami-accordion-item heading="Exportación a Excel" disabled>
+                  Disponible en el plan Empresa.
+                </sami-accordion-item>
+              </sami-accordion>
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-time">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-time">Línea de actividad</h3>
+          <sami-timeline id="timeline"></sami-timeline>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-timeline id="timeline"></sami-timeline>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#timeline').items = [
+                { title: 'Informe exportado a PDF', user: 'Ana Torres', time: now - 0.3 * h },
+                { title: 'Pago recibido', description: 'Factura F-0193 · 1.240,00 €', tone: 'success', icon: 'check', time: now - 5 * h },
+                { title: 'Alerta de cuota', description: '92 % del límite mensual', tone: 'warning', icon: 'alert-triangle', time: now - 30 * h },
+                { title: 'Cuenta creada', time: now - 24 * 9 * h }
+              ];
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-curr">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-curr">Temario</h3>
+          <sami-curriculum id="sami-gallery-curr" heading="Contenido del curso" current="l3" show-summary></sami-curriculum>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-curriculum id="sami-gallery-curr" heading="Contenido del curso" current="l3" show-summary></sami-curriculum>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-curr').modules = [
+                { id: 'm1', title: 'Bienvenida y fundamentos', lessons: [
+                  { id: 'l1', title: 'Presentación del curso', type: 'video', duration: 4, status: 'done', preview: true },
+                  { id: 'l2', title: 'Principios de accesibilidad', type: 'video', duration: 12, status: 'done' },
+                  { id: 'l3', title: 'Lectura: pautas esenciales', type: 'reading', duration: 8 }
+                ] },
+                { id: 'm2', title: 'Color, contraste y tipografía', lessons: [
+                  { id: 'l4', title: 'Contraste que se lee', type: 'video', duration: 15 },
+                  { id: 'l5', title: 'Cuestionario del módulo', type: 'quiz', duration: 5 }
+                ] },
+                { id: 'm3', title: 'Proyecto final', lessons: [{ id: 'l6', title: 'Entrega y revisión', type: 'project', duration: 30, status: 'locked' }] }
+              ];
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-itin">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-itin">Itinerario</h3>
+          <sami-itinerary id="sami-gallery-itin" heading="Mi itinerario" dates="14 – 16 ene 2027"></sami-itinerary>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-itinerary id="sami-gallery-itin" heading="Mi itinerario" dates="14 – 16 ene 2027"></sami-itinerary>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-itin').days = [
+                { title: 'Llegada a Cusco', date: '2027-01-14', items: [{ id: 'h', title: 'Hostal Sol de Piedra', image: 'img/viajes/habitacion.svg', time: '14:00', meta: '3 noches', kind: 'booking', status: 'confirmed' }] },
+                { title: 'Valle y terrazas', date: '2027-01-15', items: [{ id: 't', title: 'Tour Valle Escondido', image: 'img/viajes/ruinas.svg', time: '07:30', kind: 'service', status: 'pending' }, { id: 'p', title: 'Terrazas de piedra', image: 'img/viajes/montana.svg', kind: 'place' }] },
+                { title: 'Día libre', date: '2027-01-16', items: [] }
+              ];
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-amen">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-amen">Lista de servicios</h3>
+          <sami-amenities id="sami-gallery-amen" limit="6"></sami-amenities>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-amenities id="sami-gallery-amen" limit="6"></sami-amenities>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-amen').items = [
+                { label: 'Wifi', icon: 'wifi', group: 'Conectividad' }, { label: 'Desayuno incluido', icon: 'coffee', group: 'Comidas' }, { label: 'Cocina', icon: 'utensils', group: 'Comidas' },
+                { label: 'Estacionamiento gratuito', icon: 'square-parking', group: 'Servicios' }, { label: 'Agua caliente', icon: 'bath', group: 'Baño' }, { label: 'Televisor', icon: 'tv', group: 'Entretenimiento' },
+                { label: 'Calefacción', icon: 'flame', group: 'Clima' }, { label: 'Aire acondicionado', icon: 'snowflake', available: false }, { label: 'Se admiten mascotas', icon: 'paw-print', available: false }
+              ];
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+        </div>
+      </section>
+    </div>
+
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación"></nav>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

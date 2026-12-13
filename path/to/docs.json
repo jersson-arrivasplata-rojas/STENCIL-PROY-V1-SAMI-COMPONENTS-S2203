@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T02:58:36",
+  "timestamp": "2026-12-13T03:17:35",
   "compiler": {
     "name": "@stencil/core",
     "version": "2.22.3",
@@ -1380,6 +1380,22 @@
           "attr": "footer-avatar",
           "reflectToAttr": false,
           "docs": "Nombre para el avatar del pie (en lugar del icono).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "footerAvatarSrc",
+          "type": "string",
+          "mutable": false,
+          "attr": "footer-avatar-src",
+          "reflectToAttr": false,
+          "docs": "Foto del avatar del pie (si no carga, se ven las iniciales de `footer-avatar`).",
           "docsTags": [],
           "values": [
             {

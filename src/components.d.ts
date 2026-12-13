@@ -364,6 +364,10 @@ export namespace Components {
          */
         "footerAvatar"?: string;
         /**
+          * Foto del avatar del pie (si no carga, se ven las iniciales de `footer-avatar`).
+         */
+        "footerAvatarSrc"?: string;
+        /**
           * Segunda línea del pie.
          */
         "footerDescription"?: string;
@@ -11268,6 +11272,10 @@ declare namespace LocalJSX {
           * Nombre para el avatar del pie (en lugar del icono).
          */
         "footerAvatar"?: string;
+        /**
+          * Foto del avatar del pie (si no carga, se ven las iniciales de `footer-avatar`).
+         */
+        "footerAvatarSrc"?: string;
         /**
           * Segunda línea del pie.
          */

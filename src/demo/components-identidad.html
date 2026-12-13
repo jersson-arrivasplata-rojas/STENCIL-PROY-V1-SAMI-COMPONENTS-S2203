@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Avatares, insignias y marca · SAMI</title>
+  <meta name="description" content="Avatares, grupos de avatares, marca, uso del plan y cuenta." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="components-identidad.html" />
+  <link rel="alternate" hreflang="es" href="components-identidad.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="components-identidad.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="components-identidad.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="components-identidad.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Avatares, insignias y marca · SAMI" />
+  <meta property="og:description" content="Web Components accesibles, seguros y en tres idiomas, con el código de cada uno para copiar y pegar." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+  <script nomodule src="../build/sami.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Avatares, insignias y marca">
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar">
+      <p class="sami-docs-crumb">Documentación</p>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+    <div class="sami-gallery-cats">
+      <section class="sami-gallery-cat" id="sami-gallery-cat-identidad" data-icon="user" aria-labelledby="sami-gallery-cat-identidad-h">
+        <header class="sami-gallery-cat__head">
+          <h2 class="sami-gallery-cat__title" id="sami-gallery-cat-identidad-h">Avatares, insignias y marca</h2>
+          <p class="sami-gallery-cat__desc">Avatares, grupos de avatares, marca, uso del plan y cuenta.</p>
+        </header>
+        <div class="sami-gallery-grid">
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-people">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-people">Avatares</h3>
+          <div class="sami-gallery-stack">
+            <sami-avatar-group id="ag1" label="Equipo del proyecto" max="4" size="44"></sami-avatar-group>
+            <sami-avatar-group id="ag2" label="Revisores" max="3" size="48" shape="square"></sami-avatar-group>
+            <div class="sami-gallery-row">
+              <sami-avatar name="Ana Torres" status="online" size="56"></sami-avatar>
+              <sami-avatar name="Luis Pérez" status="away" size="56"></sami-avatar>
+              <sami-avatar name="Marta Gil" status="busy" size="56" shape="square"></sami-avatar>
+            </div>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-avatar-group id="ag1" label="Equipo del proyecto" max="4" size="44"></sami-avatar-group>
+              <sami-avatar-group id="ag2" label="Revisores" max="3" size="48" shape="square"></sami-avatar-group>
+              <sami-avatar name="Ana Torres" status="online" size="56"></sami-avatar>
+              <sami-avatar name="Luis Pérez" status="away" size="56"></sami-avatar>
+              <sami-avatar name="Marta Gil" status="busy" size="56" shape="square"></sami-avatar>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#ag1').items = value => true /* tu validación */;
+              document.querySelector('#ag2').items = value => true /* tu validación */;
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-shell-parts">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-shell-parts">Marca, uso del plan y cuenta</h3>
+          <p class="sami-small sami-text-muted sami-mt-0">Las mismas piezas toman los colores de la barra lateral oscura o de una superficie clara.</p>
+          <div class="sami-gallery-cols">
+            <div class="sami-sidebar sami-rounded-lg sami-p-4 sami-vstack sami-gap-5" style="width: auto">
+              <sami-brand name="SAMI Suite" description="Norte Labs · Plan Growth" href="#sami-gallery-title-shell-parts" label="SAMI Suite, inicio">
+                <svg slot="logo" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2f6bea" /><rect x="8" y="8" width="7" height="7" rx="2" fill="#fff" /><rect x="17" y="8" width="7" height="7" rx="3.5" fill="#fff" opacity=".7" /><rect x="8" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".7" /><rect x="17" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".45" /></svg>
+              </sami-brand>
+              <sami-usage-card id="sami-gallery-usage" heading="Créditos de análisis" description="Se renuevan el 1 de enero" value="6800" max="10000" label="Usados" value-text="6.800 de 10.000" href="#sami-gallery-title-shell-parts" link-label="Ampliar el plan"></sami-usage-card>
+            </div>
+            <div class="sami-gallery-stack">
+              <sami-brand name="Casa Norte" description="Tienda online · Producción"></sami-brand>
+              <sami-usage-card heading="Almacenamiento" description="Archivos y adjuntos" value="92" max="100" value-text="92 GB de 100 GB" href="#sami-gallery-title-shell-parts" link-label="Liberar espacio"></sami-usage-card>
+              <div class="sami-hstack sami-flex-wrap sami-items-center sami-gap-3">
+                <sami-popover width="220px" label="Menú de la cuenta">
+                  <sami-account-button slot="trigger" name="Ana Torres" description="Directora de Finanzas" status="online"></sami-account-button>
+                  <sami-menu-item icon="user" value="perfil">Mi perfil</sami-menu-item>
+                  <sami-menu-item icon="settings" value="ajustes">Ajustes</sami-menu-item>
+                  <div class="sami-menu-separator" role="separator"></div>
+                  <sami-menu-item icon="log-out" value="salir">Cerrar sesión</sami-menu-item>
+                </sami-popover>
+                <sami-account-button compact name="Mateo Quispe" status="away"></sami-account-button>
+              </div>
+              <sami-range id="sami-gallery-usage-range" label="Consumo (prueba el tono automático)" min="0" max="10000" step="100" value="6800"></sami-range>
+            </div>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <p class="sami-small sami-text-muted sami-mt-0">Las mismas piezas toman los colores de la barra lateral oscura o de una superficie clara.</p>
+              <div class="sami-sidebar sami-rounded-lg sami-p-4 sami-vstack sami-gap-5" style="width: auto">
+                <sami-brand name="SAMI Suite" description="Norte Labs · Plan Growth" href="#sami-gallery-title-shell-parts" label="SAMI Suite, inicio">
+                  <svg slot="logo" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2f6bea" /><rect x="8" y="8" width="7" height="7" rx="2" fill="#fff" /><rect x="17" y="8" width="7" height="7" rx="3.5" fill="#fff" opacity=".7" /><rect x="8" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".7" /><rect x="17" y="17" width="7" height="7" rx="2" fill="#fff" opacity=".45" /></svg>
+                </sami-brand>
+                <sami-usage-card id="sami-gallery-usage" heading="Créditos de análisis" description="Se renuevan el 1 de enero" value="6800" max="10000" label="Usados" value-text="6.800 de 10.000" href="#sami-gallery-title-shell-parts" link-label="Ampliar el plan"></sami-usage-card>
+              </div>
+              <sami-brand name="Casa Norte" description="Tienda online · Producción"></sami-brand>
+              <sami-usage-card heading="Almacenamiento" description="Archivos y adjuntos" value="92" max="100" value-text="92 GB de 100 GB" href="#sami-gallery-title-shell-parts" link-label="Liberar espacio"></sami-usage-card>
+              <div class="sami-hstack sami-flex-wrap sami-items-center sami-gap-3">
+                <sami-popover width="220px" label="Menú de la cuenta">
+                  <sami-account-button slot="trigger" name="Ana Torres" description="Directora de Finanzas" status="online"></sami-account-button>
+                  <sami-menu-item icon="user" value="perfil">Mi perfil</sami-menu-item>
+                  <sami-menu-item icon="settings" value="ajustes">Ajustes</sami-menu-item>
+                  <div class="sami-menu-separator" role="separator"></div>
+                  <sami-menu-item icon="log-out" value="salir">Cerrar sesión</sami-menu-item>
+                </sami-popover>
+                <sami-account-button compact name="Mateo Quispe" status="away"></sami-account-button>
+              </div>
+              <sami-range id="sami-gallery-usage-range" label="Consumo (prueba el tono automático)" min="0" max="10000" step="100" value="6800"></sami-range>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-usage-range').addEventListener('samiChange', e => console.log(e.detail));
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+        </div>
+      </section>
+    </div>
+
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación"></nav>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

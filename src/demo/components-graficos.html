@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Gráficos e indicadores · SAMI</title>
+  <meta name="description" content="Gráficos, puntuaciones y desglose de reseñas." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="components-graficos.html" />
+  <link rel="alternate" hreflang="es" href="components-graficos.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="components-graficos.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="components-graficos.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="components-graficos.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Gráficos e indicadores · SAMI" />
+  <meta property="og:description" content="Web Components accesibles, seguros y en tres idiomas, con el código de cada uno para copiar y pegar." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+  <script nomodule src="../build/sami.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Gráficos e indicadores">
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar">
+      <p class="sami-docs-crumb">Documentación</p>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+    <div class="sami-gallery-cats">
+      <section class="sami-gallery-cat" id="sami-gallery-cat-graficos" data-icon="bar-chart" aria-labelledby="sami-gallery-cat-graficos-h">
+        <header class="sami-gallery-cat__head">
+          <h2 class="sami-gallery-cat__title" id="sami-gallery-cat-graficos-h">Gráficos e indicadores</h2>
+          <p class="sami-gallery-cat__desc">Gráficos, puntuaciones y desglose de reseñas.</p>
+        </header>
+        <div class="sami-gallery-grid">
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-charts">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-charts">Gráficos</h3>
+          <div class="sami-gallery-cols">
+            <sami-chart id="ch-pie" type="pie" label="Visitas por canal" height="220"></sami-chart>
+            <sami-chart id="ch-hbar" type="bar" horizontal label="Ingresos por región" value-format="currency" height="220"></sami-chart>
+            <sami-chart id="ch-scatter" type="scatter" label="Usuarios frente a tickets" x-label="Usuarios activos" y-label="Tickets al mes" height="240"></sami-chart>
+            <sami-chart id="ch-gauge" type="gauge" label="Cuota trimestral" value-format="percent" max="100" target="85" target-label="Meta"></sami-chart>
+            <sami-chart id="ch-radar" type="radar" label="Evaluación de proveedores" height="280"></sami-chart>
+            <sami-chart id="ch-heat" type="heatmap" label="Tickets por día y hora" height="220" show-values></sami-chart>
+            <sami-chart id="ch-polar" type="polar" label="Pedidos por canal" height="240"></sami-chart>
+            <sami-chart id="ch-combo" type="bar" label="Ingresos, gastos y margen" value-format="currency" height="260"></sami-chart>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-chart id="ch-pie" type="pie" label="Visitas por canal" height="220"></sami-chart>
+              <sami-chart id="ch-hbar" type="bar" horizontal label="Ingresos por región" value-format="currency" height="220"></sami-chart>
+              <sami-chart id="ch-scatter" type="scatter" label="Usuarios frente a tickets" x-label="Usuarios activos" y-label="Tickets al mes" height="240"></sami-chart>
+              <sami-chart id="ch-gauge" type="gauge" label="Cuota trimestral" value-format="percent" max="100" target="85" target-label="Meta"></sami-chart>
+              <sami-chart id="ch-radar" type="radar" label="Evaluación de proveedores" height="280"></sami-chart>
+              <sami-chart id="ch-heat" type="heatmap" label="Tickets por día y hora" height="220" show-values></sami-chart>
+              <sami-chart id="ch-polar" type="polar" label="Pedidos por canal" height="240"></sami-chart>
+              <sami-chart id="ch-combo" type="bar" label="Ingresos, gastos y margen" value-format="currency" height="260"></sami-chart>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#ch-pie').data = { labels: ['Orgánico', 'Pago', 'Referidos', 'Correo', 'Redes'], series: [{ name: 'Visitas', values: [4200, 2600, 1500, 900, 700] }] };
+              document.querySelector('#ch-hbar').data = { labels: ['Lima Metropolitana', 'Arequipa', 'La Libertad', 'Piura', 'Cusco'], series: [{ name: 'Ingresos', values: [184000, 62000, 48000, 31000, 27000] }] };
+              document.querySelector('#ch-scatter').data = { labels: [], series: [
+                { name: 'Plan Pro', points: [[12, 4], [25, 7], [31, 6], [44, 11], [52, 9], [60, 14]] },
+                { name: 'Plan Empresa', points: [[80, 12], [96, 18], [120, 15], [140, 22], [165, 19]] }
+              ] };
+              document.querySelector('#ch-gauge').data = { labels: ['Cuota'], series: [{ name: 'Cuota', values: [72] }] };
+              document.querySelector('#ch-radar').data = { labels: ['Precio', 'Calidad', 'Plazo', 'Soporte', 'Integración', 'Seguridad'], series: [
+                { name: 'Proveedor A', values: [8, 6, 7, 9, 5, 8] },
+                { name: 'Proveedor B', values: [6, 9, 5, 6, 8, 7] }
+              ] };
+              document.querySelector('#ch-heat').data = { labels: hours, series: [
+                { name: 'Lun', values: [12, 28, 35, 30, 22, 9] },
+                { name: 'Mar', values: [10, 25, 31, 33, 20, 8] },
+                { name: 'Mié', values: [14, 30, 38, 29, 24, 11] },
+                { name: 'Jue', values: [9, 22, 27, 26, 18, 7] },
+                { name: 'Vie', values: [8, 18, 24, 21, 15, null] }
+              ] };
+              document.querySelector('#ch-polar').data = { labels: ['Web', 'App', 'Tienda física', 'Teléfono', 'Marketplace'], series: [{ name: 'Pedidos', values: [420, 310, 180, 60, 140] }] };
+              document.querySelector('#ch-combo').data = { labels: months, series: [
+                { name: 'Ingresos', values: [42000, 46500, 44800, 51200, 55900, 61000] },
+                { name: 'Gastos', values: [31000, 33800, 32100, 35400, 37900, 40200] },
+                { name: 'Margen', values: [11000, 12700, 12700, 15800, 18000, 20800], type: 'line' }
+              ] };
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-score">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-score">Puntuación y desglose de reseñas</h3>
+          <div class="sami-gallery-row sami-mb-4" style="align-items: center">
+            <sami-review-score score="9.6" scale="10" reviews="312"></sami-review-score>
+            <sami-review-score score="8.2" scale="10" reviews="1240" layout="stacked"></sami-review-score>
+            <sami-review-score score="4.7" scale="5" size="sm"></sami-review-score>
+            <sami-favorite-button label="Guardar en favoritos" show-label></sami-favorite-button>
+          </div>
+          <sami-rating-breakdown average="4.8" distribution="[243, 47, 12, 6, 4]" id="sami-gallery-rbd"></sami-rating-breakdown>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-review-score score="9.6" scale="10" reviews="312"></sami-review-score>
+              <sami-review-score score="8.2" scale="10" reviews="1240" layout="stacked"></sami-review-score>
+              <sami-review-score score="4.7" scale="5" size="sm"></sami-review-score>
+              <sami-favorite-button label="Guardar en favoritos" show-label></sami-favorite-button>
+              <sami-rating-breakdown average="4.8" distribution="[243, 47, 12, 6, 4]" id="sami-gallery-rbd"></sami-rating-breakdown>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-rbd').categories = [{ label: 'Limpieza', value: 4.9, icon: 'sparkles' }, { label: 'Ubicación', value: 4.7, icon: 'map-pin' }, { label: 'Comunicación', value: 5, icon: 'message-square' }, { label: 'Calidad-precio', value: 4.6, icon: 'tag' }];
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+        </div>
+      </section>
+    </div>
+
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación"></nav>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

@@ -120,7 +120,7 @@ fondo: de él salen el texto principal (contraste 7:1), el secundario y el apaga
 (4,5:1) y el sutil (3:1), y en modo oscuro se usa una versión clara del mismo tono.
 Sin `ink`, el texto es el del fondo elegido (`THEME_INKS[neutral]`); `inkTokens(color, neutral)`
 devuelve esos tokens. La galería lo muestra en «Tema completo de la
-interfaz» (`demo/components.html#sami-docs-uitheme`).
+interfaz» (`demo/components-marca.html#sami-docs-uitheme`).
 
 ## Botones y colores propios sin romper el diseño
 

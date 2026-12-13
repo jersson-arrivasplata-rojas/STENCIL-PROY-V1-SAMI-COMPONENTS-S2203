@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Búsqueda y filtros · SAMI</title>
+  <meta name="description" content="Buscador por segmentos, filtros en pastillas y facetas." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="components-busqueda.html" />
+  <link rel="alternate" hreflang="es" href="components-busqueda.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="components-busqueda.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="components-busqueda.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="components-busqueda.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Búsqueda y filtros · SAMI" />
+  <meta property="og:description" content="Web Components accesibles, seguros y en tres idiomas, con el código de cada uno para copiar y pegar." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+  <script nomodule src="../build/sami.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Búsqueda y filtros">
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar">
+      <p class="sami-docs-crumb">Documentación</p>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+    <div class="sami-gallery-cats">
+      <section class="sami-gallery-cat" id="sami-gallery-cat-busqueda" data-icon="search" aria-labelledby="sami-gallery-cat-busqueda-h">
+        <header class="sami-gallery-cat__head">
+          <h2 class="sami-gallery-cat__title" id="sami-gallery-cat-busqueda-h">Búsqueda y filtros</h2>
+          <p class="sami-gallery-cat__desc">Buscador por segmentos, filtros en pastillas y facetas.</p>
+        </header>
+        <div class="sami-gallery-grid">
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-cmdk">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-cmdk">Paleta de comandos y atajos</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Busca páginas y acciones con el teclado: ↑ ↓ para moverte, Enter para abrir y Esc para cerrar.</p>
+          <div class="sami-gallery-row">
+            <sami-button id="sami-gallery-cmd-open" icon="search" label="Abrir la paleta"></sami-button>
+            <span class="sami-small sami-text-muted">o pulsa <sami-kbd shortcut="mod+k"></sami-kbd></span>
+          </div>
+          <div class="sami-gallery-row sami-mt-3">
+            <span class="sami-small">Guardar <sami-kbd shortcut="mod+s"></sami-kbd></span>
+            <span class="sami-small">Enviar <sami-kbd shortcut="shift+enter"></sami-kbd></span>
+            <span class="sami-small">Cerrar <sami-kbd>Esc</sami-kbd></span>
+          </div>
+          <p id="sami-gallery-cmd-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+          <sami-command-palette id="sami-gallery-cmd" items='[{"id":"facturas","label":"Facturas","group":"Páginas","icon":"file-text","hint":"Ventas"},{"id":"clientes","label":"Clientes","group":"Páginas","icon":"users"},{"id":"nueva","label":"Nueva factura","group":"Acciones","icon":"plus","keywords":"emitir comprobante"},{"id":"exportar","label":"Exportar a Excel","group":"Acciones","icon":"download"},{"id":"tema","label":"Cambiar el tema","group":"Ajustes","icon":"palette"}]'></sami-command-palette>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <p class="sami-small sami-text-muted sami-mb-3">Busca páginas y acciones con el teclado: ↑ ↓ para moverte, Enter para abrir y Esc para cerrar.</p>
+              <sami-button id="sami-gallery-cmd-open" icon="search" label="Abrir la paleta"></sami-button>
+              <span class="sami-small sami-text-muted">o pulsa <sami-kbd shortcut="mod+k"></sami-kbd></span>
+              <span class="sami-small">Guardar <sami-kbd shortcut="mod+s"></sami-kbd></span>
+              <span class="sami-small">Enviar <sami-kbd shortcut="shift+enter"></sami-kbd></span>
+              <span class="sami-small">Cerrar <sami-kbd>Esc</sami-kbd></span>
+              <sami-command-palette id="sami-gallery-cmd" items='[{"id":"facturas","label":"Facturas","group":"Páginas","icon":"file-text","hint":"Ventas"},{"id":"clientes","label":"Clientes","group":"Páginas","icon":"users"},{"id":"nueva","label":"Nueva factura","group":"Acciones","icon":"plus","keywords":"emitir comprobante"},{"id":"exportar","label":"Exportar a Excel","group":"Acciones","icon":"download"},{"id":"tema","label":"Cambiar el tema","group":"Ajustes","icon":"palette"}]'></sami-command-palette>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-cmd-open').addEventListener('click', e => console.log(e.detail));
+              document.querySelector('#sami-gallery-cmd').addEventListener('samiSelect', e => console.log(e.detail));
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-sbar">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-sbar">Buscador por segmentos</h3>
+          <sami-search-bar id="sami-gallery-sbar" size="md" label="Buscar viajes">
+            <sami-search-field name="destino" label="Destino" icon="map-pin" type="text" placeholder="¿A dónde vas?" id="sami-gallery-sbar-dest"></sami-search-field>
+            <sami-search-field name="fechas" label="Fechas" icon="calendar" placeholder="Agrega fechas" panel-width="720px"><sami-range-calendar months="2" flexible-options="1,3,7" label="Fechas del viaje"></sami-range-calendar></sami-search-field>
+            <sami-search-field name="viajeros" label="Viajeros" icon="users" placeholder="¿Cuántos?" panel-width="340px"><sami-guest-picker></sami-guest-picker></sami-search-field>
+          </sami-search-bar>
+          <p id="sami-gallery-sbar-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-search-bar id="sami-gallery-sbar" size="md" label="Buscar viajes">
+                <sami-search-field name="destino" label="Destino" icon="map-pin" type="text" placeholder="¿A dónde vas?" id="sami-gallery-sbar-dest"></sami-search-field>
+                <sami-search-field name="fechas" label="Fechas" icon="calendar" placeholder="Agrega fechas" panel-width="720px"><sami-range-calendar months="2" flexible-options="1,3,7" label="Fechas del viaje"></sami-range-calendar></sami-search-field>
+                <sami-search-field name="viajeros" label="Viajeros" icon="users" placeholder="¿Cuántos?" panel-width="340px"><sami-guest-picker></sami-guest-picker></sami-search-field>
+              </sami-search-bar>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-sbar').addEventListener('samiSearch', e => console.log(e.detail));
+              document.querySelector('#sami-gallery-sbar-dest').suggestions = [ /* … */ ];
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-filters">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-filters">Filtros en pastillas y facetas</h3>
+          <div class="sami-gallery-row">
+            <sami-filter-pill id="sami-gallery-fp-price" label="Precio" icon="wallet" actions panel-width="320px"><sami-range id="sami-gallery-fp-range" label="Rango de precio" dual min="0" max="500" step="10" value="[0, 500]" value-format="currency" currency="PEN"></sami-range></sami-filter-pill>
+            <sami-filter-pill id="sami-gallery-fp-type" label="Tipo" icon="layout-grid" actions><sami-facet id="sami-gallery-facet-in" heading="Tipo" collapsible="false"></sami-facet></sami-filter-pill>
+            <sami-filter-pill id="sami-gallery-fp-free" label="Cancelación gratis" icon="calendar-check" toggle></sami-filter-pill>
+          </div>
+          <div class="sami-mt-4" style="max-width: 320px"><sami-facet id="sami-gallery-facet" heading="Servicios" icon="check" limit="4"></sami-facet></div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-filter-pill id="sami-gallery-fp-price" label="Precio" icon="wallet" actions panel-width="320px"><sami-range id="sami-gallery-fp-range" label="Rango de precio" dual min="0" max="500" step="10" value="[0, 500]" value-format="currency" currency="PEN"></sami-range></sami-filter-pill>
+              <sami-filter-pill id="sami-gallery-fp-type" label="Tipo" icon="layout-grid" actions><sami-facet id="sami-gallery-facet-in" heading="Tipo" collapsible="false"></sami-facet></sami-filter-pill>
+              <sami-filter-pill id="sami-gallery-fp-free" label="Cancelación gratis" icon="calendar-check" toggle></sami-filter-pill>
+              <div class="sami-mt-4" style="max-width: 320px"><sami-facet id="sami-gallery-facet" heading="Servicios" icon="check" limit="4"></sami-facet></div>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-fp-price').active = false;
+              document.querySelector('#sami-gallery-fp-price').summary = '';
+              document.querySelector('#sami-gallery-fp-price').addEventListener('samiApply', e => console.log(e.detail));
+              document.querySelector('#sami-gallery-fp-price').addEventListener('samiClear', e => console.log(e.detail));
+              document.querySelector('#sami-gallery-fp-range').value = [0, 500];
+              document.querySelector('#sami-gallery-fp-type').count = null /* tu valor */;
+              document.querySelector('#sami-gallery-fp-type').active = null /* tu valor */;
+              document.querySelector('#sami-gallery-fp-type').addEventListener('samiApply', e => console.log(e.detail));
+              document.querySelector('#sami-gallery-fp-type').addEventListener('samiClear', e => console.log(e.detail));
+              document.querySelector('#sami-gallery-facet-in').options = null /* tu valor */;
+              document.querySelector('#sami-gallery-facet').options = [{ value: 'wifi', label: 'Wifi', count: 88 }, { value: 'desayuno', label: 'Desayuno', count: 61 }, { value: 'parking', label: 'Estacionamiento', count: 40 }, { value: 'piscina', label: 'Piscina', count: 12 }, { value: 'mascotas', label: 'Mascotas', count: 7 }, { value: 'gimnasio', label: 'Gimnasio', count: 3 }];
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+        </div>
+      </section>
+    </div>
+
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación"></nav>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

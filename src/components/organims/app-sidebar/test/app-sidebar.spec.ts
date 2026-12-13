@@ -27,6 +27,21 @@ describe('sami-app-sidebar', () => {
     expect(items[1].getAttribute('href')).toBeNull();
   });
 
+  it('pie con foto: footer-avatar-src pasa a sami-avatar (y bloquea URL peligrosas)', async () => {
+    const page = await newSpecPage({
+      components: [AppSidebar],
+      html: `<sami-app-sidebar heading="SAMI" footer-heading="Ana Pérez" footer-avatar-src="img/ana.jpg"><nav>Menú</nav></sami-app-sidebar>`,
+    });
+    const avatar = page.root.querySelector('.sami-app-sidebar__footer sami-avatar');
+    expect(avatar).not.toBeNull();
+    expect(avatar.getAttribute('src')).toBe('img/ana.jpg');
+    expect(avatar.getAttribute('name')).toBe('Ana Pérez');
+
+    page.root.setAttribute('footer-avatar-src', 'javascript:alert(1)');
+    await page.waitForChanges();
+    expect(page.root.querySelector('.sami-app-sidebar__footer sami-avatar').getAttribute('src')).toBeNull();
+  });
+
   it('anchos por tamaño y en píxeles (con límites)', async () => {
     const page = await newSpecPage({ components: [AppSidebar], html: `<sami-app-sidebar width="lg"></sami-app-sidebar>` });
     expect(await page.root.getWidth()).toBe(312);

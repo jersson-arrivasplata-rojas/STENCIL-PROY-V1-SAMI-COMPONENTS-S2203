@@ -94,6 +94,7 @@ export const SamiAppSidebar = /*@__PURE__*/ defineContainer<JSX.SamiAppSidebar>(
   'footerDescription',
   'footerIcon',
   'footerAvatar',
+  'footerAvatarSrc',
   'footerMenu',
   'width',
   'resizable',

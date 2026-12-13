@@ -1,6 +1,7 @@
 /**
- * Documentación de la galería (components.html): navegación lateral con sami-nav,
- * sección activa al desplazarse, muestras de color leídas de los tokens reales,
+ * Documentación de la galería (components*.html, una página por grupo de la guía y
+ * por categoría): navegación lateral con sami-nav que enlaza las páginas, sección
+ * activa al desplazarse, anterior / siguiente al final de cada página, muestras de color leídas de los tokens reales,
  * escalas (tipografía, espacios, radios, sombras) y el laboratorio de marca
  * (applyBrand / brandCss).
  *
@@ -10,6 +11,7 @@
 import { tr } from './i18n.js';
 import { applyBrand, resetBrand, brandCss, contrastRatio } from '../build/index.esm.js';
 import { DEV_SECTIONS } from './dev.js';
+import { GALLERY_PAGES, GALLERY_IDS } from './gallery-map.js';
 
 const BRAND_KEY = 'sami-docs-brand';
 const SAMI_BLUE = '#0652dd';
@@ -51,29 +53,8 @@ const GUIDE = [
   },
 ];
 
-const CATEGORIES = [
-  ['diseno', 'Diseño y rejilla', 'layout-grid'],
-  ['botones', 'Botones', 'square'],
-  ['identidad', 'Avatares, insignias y marca', 'user'],
-  ['formularios', 'Formularios y campos', 'type'],
-  ['fechas', 'Fechas y horas', 'calendar'],
-  ['widgets', 'Widgets', 'clock'],
-  ['navegacion', 'Navegación', 'compass'],
-  ['busqueda', 'Búsqueda y filtros', 'search'],
-  ['alertas', 'Alertas y avisos', 'bell'],
-  ['capas', 'Modales y capas', 'layers'],
-  ['tablas', 'Tablas', 'table'],
-  ['listas', 'Listas y árboles', 'list'],
-  ['graficos', 'Gráficos e indicadores', 'bar-chart'],
-  ['tarjetas', 'Tarjetas', 'credit-card'],
-  ['medios', 'Medios e imágenes', 'image'],
-  ['mapas', 'Mapas', 'map'],
-  ['comercio', 'Carrito, precios y pagos', 'shopping-cart'],
-  ['documentos', 'Documentos y exportación', 'file-text'],
-  ['colaboracion', 'Colaboración', 'users'],
-  ['herramientas', 'Herramientas', 'wrench'],
-  ['sitios', 'Secciones de sitio web', 'globe'],
-];
+/** Categorías de componentes: una página cada una (de gallery-map.js). */
+const CATEGORIES = GALLERY_PAGES.filter(p => p.cat);
 
 const PROJECT = {
   heading: 'Proyecto',
@@ -114,16 +95,40 @@ function readToken(node, name) {
 
 let active = '';
 
+/** Página actual (components.html si no es una de la galería). */
+const CURRENT = (() => {
+  const name = (location.pathname.split('/').pop() || '').toLowerCase();
+  return GALLERY_PAGES.some(p => p.file === name) ? name : 'components.html';
+})();
+
+/** Enlace a una sección: «#id» si está en esta página, «pagina.html#id» si está en otra. */
+function link(href) {
+  const id = href.charAt(0) === '#' ? href.slice(1) : '';
+  const file = id && GALLERY_IDS[id];
+  return !file || file === CURRENT ? href : file + href;
+}
+
+/** Título de cada página de la guía para «anterior / siguiente». */
+function pageTitle(p) {
+  if (p.cat) return tr(p.title);
+  const group = GUIDE.concat([PROJECT]).find(g => g.items.some(i => GALLERY_IDS[i.href.slice(1)] === p.file));
+  return tr(group ? group.heading : p.title);
+}
+
 function navData() {
   const mark = items =>
-    items.map(i => ({ label: tr(i.label), href: i.href, icon: i.icon, badge: i.badge, active: i.href === '#' + active }));
-  const cats = CATEGORIES.filter(c => $('sami-gallery-cat-' + c[0])).map(c => {
-    const sec = $('sami-gallery-cat-' + c[0]);
-    const n = sec.querySelectorAll('.sami-gallery-card').length;
-    return { label: c[1], href: '#sami-gallery-cat-' + c[0], icon: c[2], badge: n };
-  });
-  return GUIDE.map(g => ({ heading: tr(g.heading), items: mark(g.items) }))
-    .concat([{ heading: tr('Componentes'), items: mark(cats) }, { heading: tr(PROJECT.heading), items: mark(PROJECT.items) }]);
+    items.map(i => ({ label: tr(i.label), href: link(i.href), icon: i.icon, badge: i.badge, active: GALLERY_IDS[i.href.slice(1)] === CURRENT && i.href === '#' + active }));
+  const cats = CATEGORIES.map(c => ({
+    label: tr(c.title),
+    href: c.file === CURRENT ? '#sami-gallery-cat-' + c.cat : c.file,
+    icon: c.icon,
+    badge: c.cards,
+    active: c.file === CURRENT,
+  }));
+  // Guía, marca, personalizar y proyecto (en el orden de las páginas) y, al final, las categorías
+  return GUIDE.concat([PROJECT])
+    .map(g => ({ heading: tr(g.heading), items: mark(g.items) }))
+    .concat([{ heading: tr('Componentes'), items: cats }]);
 }
 
 function renderNav() {
@@ -131,10 +136,46 @@ function renderNav() {
   if (nav) nav.data = navData();
 }
 
+/** «Anterior» y «Siguiente» al final de cada página, en el orden de la navegación. */
+function renderPager() {
+  const box = $('sami-docs-pager');
+  if (!box) return;
+  const i = GALLERY_PAGES.findIndex(p => p.file === CURRENT);
+  const prev = GALLERY_PAGES[i - 1];
+  const next = GALLERY_PAGES[i + 1];
+  box.textContent = '';
+  const add = (p, kind) => {
+    if (!p) {
+      box.appendChild(el('span'));
+      return;
+    }
+    const a = el('a', 'sami-docs-pager__link is-' + kind);
+    a.href = p.file;
+    a.rel = kind;
+    a.appendChild(el('span', 'sami-docs-pager__kind', tr(kind === 'prev' ? 'Anterior' : 'Siguiente')));
+    a.appendChild(el('span', 'sami-docs-pager__title', pageTitle(p)));
+    box.appendChild(a);
+  };
+  add(prev, 'prev');
+  add(next, 'next');
+}
+
+/**
+ * Los enlaces antiguos apuntaban a una sola página (components.html#sami-docs-icons…).
+ * Si la sección vive ahora en otra página, va allí. Devuelve true si redirige.
+ */
+export function redirectLegacyHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id || document.getElementById(id)) return false;
+  const file = GALLERY_IDS[id];
+  if (!file || file === CURRENT) return false;
+  location.replace(file + location.search + (id === 'sami-gallery-cats' ? '' : '#' + id));
+  return true;
+}
+
 function watchSections() {
   const ids = [];
   GUIDE.concat([PROJECT]).forEach(g => g.items.forEach(i => ids.push(i.href.slice(1))));
-  CATEGORIES.forEach(c => ids.push('sami-gallery-cat-' + c[0]));
   const targets = ids.map($).filter(Boolean);
   if (typeof IntersectionObserver === 'undefined' || !targets.length) return;
   const visible = {};
@@ -358,6 +399,7 @@ function mountDevSections() {
 
 export function initDocs() {
   renderNav();
+  renderPager();
   mountDevSections();
   watchSections();
   renderScales();
@@ -371,6 +413,7 @@ export function initDocs() {
   if (lang)
     lang.addEventListener('samiChange', () => {
       renderNav();
+      renderPager();
       renderSwatches();
       report(null);
       preview(current);

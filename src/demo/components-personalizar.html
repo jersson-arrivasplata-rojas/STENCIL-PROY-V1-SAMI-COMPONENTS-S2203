@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Personalizar y extender · SAMI</title>
+  <meta name="description" content="Tokens, validación con pattern, funciones JavaScript, idiomas, componentes propios, microfrontends y sitios web con SAMI Components." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="components-personalizar.html" />
+  <link rel="alternate" hreflang="es" href="components-personalizar.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="components-personalizar.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="components-personalizar.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="components-personalizar.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Personalizar y extender · SAMI" />
+  <meta property="og:description" content="Web Components accesibles, seguros y en tres idiomas, con el código de cada uno para copiar y pegar." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+  <script nomodule src="../build/sami.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Personalizar y extender">
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar">
+      <p class="sami-docs-crumb">Documentación</p>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+    <section class="sami-docs-section" id="sami-docs-tokens" aria-labelledby="sami-docs-tokens-h">
+      <h2 id="sami-docs-tokens-h">Estilos desde un solo lugar</h2>
+      <p>Ningún componente lleva colores, bordes ni tamaños de letra escritos a mano: todos leen variables CSS (tokens). Cambias un token en <code>:root</code> y cambia en toda la librería; lo cambias en un bloque y solo cambia ahí.</p>
+      <div class="sami-docs-cols">
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Tokens globales</h3>
+          <p>Viven en <code>src/global/tokens.scss</code>: acento, superficies, tinta, estados, radios, espacios, sombras, movimiento y tipografía.</p>
+          <ul class="sami-docs-list">
+            <li><code>--sami-font</code>, <code>--sami-font-heading</code>, <code>--sami-font-mono</code></li>
+            <li><code>--sami-text-3xs</code> … <code>--sami-text-3xl</code></li>
+            <li><code>--sami-radius-xs</code> … <code>--sami-radius-full</code></li>
+            <li><code>--sami-border-width</code>, <code>--sami-line</code>, <code>--sami-line-strong</code></li>
+          </ul>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Tokens de componente</h3>
+          <p>Viven en <code>src/global/component-tokens.scss</code>: los colores propios de algunos componentes (tarjeta de pago, código, pie de sitio, portada, mapa, reproductor, favoritos, comprobante).</p>
+          <ul class="sami-docs-list">
+            <li><code>--sami-pcard-blue-start</code> / <code>-end</code> (y green, violet, dark)</li>
+            <li><code>--sami-code-bg</code>, <code>--sami-code-keyword</code>…</li>
+            <li><code>--sami-footer-bg</code>, <code>--sami-hero-overlay</code></li>
+            <li><code>--sami-shade-rgb</code>, <code>--sami-light-rgb</code> (sombras y velos)</li>
+          </ul>
+        </div>
+      </div>
+      <sami-code-snippet heading="Cambiar bordes, colores y tipografía">
+        <script type="text/plain" data-language="css" data-label="Toda la app">
+          /* tu-tema.css: cárgalo después de sami.css */
+          :root {
+            --sami-font: "Nunito", system-ui, sans-serif;
+            --sami-font-heading: "Merriweather", Georgia, serif;
+            --sami-radius-sm: 2px;
+            --sami-radius-md: 4px;
+            --sami-radius-lg: 6px;
+            --sami-border-width: 2px;
+            --sami-text-base: 15px;
+
+            /* Tarjeta de pago azul con los colores de tu banco */
+            --sami-pcard-blue-start: #0b3d91;
+            --sami-pcard-blue-end: #3a7bd5;
+
+            /* Pie del sitio */
+            --sami-footer-bg: #1b1b2f;
+          }
+        </script>
+        <script type="text/plain" data-language="css" data-label="Solo un bloque">
+          /* Solo dentro de .zona-promo */
+          .zona-promo {
+            --sami-accent: #b45309;
+            --sami-accent-hover: #92400e;
+            --sami-accent-soft: #fef3c7;
+            --sami-radius-md: 999px;
+          }
+        </script>
+        <script type="text/plain" data-language="js" data-label="Desde JavaScript">
+          // Un color de marca genera todos los tokens de acento (claro y oscuro)
+          import { applyBrand } from '@jersson-arrivasplata-rojas/sami';
+          applyBrand('#0f766e');
+
+          // Cualquier token, en tiempo de ejecución
+          document.documentElement.style.setProperty('--sami-radius-md', '4px');
+        </script>
+      </sami-code-snippet>
+      <p class="sami-small sami-text-muted">Excepciones a propósito: el espectro de tonos del selector de color y el círculo cromático de la pizarra son colores de referencia, no de marca.</p>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-pattern" aria-labelledby="sami-docs-pattern-h">
+      <h2 id="sami-docs-pattern-h">Validación con pattern</h2>
+      <p><code>sami-text-field</code>, <code>sami-textarea</code> y <code>sami-password-field</code> aceptan <code>pattern</code> y <code>pattern-message</code>; <code>sami-chips-input</code> y <code>sami-promo-code</code> validan cada valor; <code>sami-otp-input</code> filtra cada carácter. El patrón debe coincidir con todo el valor (como en HTML) y el error aparece al salir del campo.</p>
+      <sami-code-snippet heading="Patrones">
+        <script type="text/plain" data-language="html" data-label="HTML">
+          <sami-text-field label="RUC" pattern="(10|15|16|17|20)[0-9]{9}"
+            pattern-message="11 dígitos y empieza por 10, 15, 16, 17 o 20."></sami-text-field>
+          <sami-otp-input length="6" pattern="[0-9A-F]"></sami-otp-input>
+          <sami-chips-input label="Correos" pattern="[^@\s]+@[^@\s]+\.[a-z]{2,}"></sami-chips-input>
+        </script>
+        <script type="text/plain" data-language="js" data-label="Patrones listos">
+          import { PATTERNS, matchesPattern } from '@jersson-arrivasplata-rojas/sami';
+
+          field.pattern = PATTERNS.ruc;        // también dni, phone, email, url, slug, hexColor, time24…
+          await field.checkValidity();          // true / false y muestra el mensaje
+          matchesPattern('20999000123', PATTERNS.ruc); // true, sin componentes
+        </script>
+      </sami-code-snippet>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-functions" aria-labelledby="sami-docs-functions-h">
+      <h2 id="sami-docs-functions-h">Funciones JavaScript</h2>
+      <p>Utilidades que trae la librería, listas para usar desde JavaScript o desde HTML plano con window.sami. Prueba cada una aquí mismo.</p>
+      <div id="sami-docs-functions-body" class="sami-docs-dev"></div>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-i18n" aria-labelledby="sami-docs-i18n-h">
+      <h2 id="sami-docs-i18n-h">Añadir un idioma</h2>
+      <p>SAMI trae español, inglés y portugués. Para otro idioma registra un diccionario con las claves que quieras traducir (las que falten se muestran en español) y cambia el idioma de la página.</p>
+      <ol class="sami-docs-steps">
+        <li>Copia las claves de <code>src/utils/i18n.ts</code> (objeto <code>es</code>) y tradúcelas.</li>
+        <li>Llama a <code>registerDictionary('fr', {...})</code> antes o después de cargar los componentes.</li>
+        <li>Llama a <code>setLocale('fr')</code>: pone <code>&lt;html lang="fr"&gt;</code> y vuelve a pintar los componentes.</li>
+        <li>Para que aparezca en <code>sami-language-switcher</code>, añade su código a <code>languages</code>; el nombre visible es el tercer argumento de <code>registerDictionary</code>.</li>
+      </ol>
+      <sami-code-snippet heading="Francés">
+        <script type="text/plain" data-language="js" data-label="JavaScript">
+          import { registerDictionary, setLocale, availableLocales } from '@jersson-arrivasplata-rojas/sami';
+
+          registerDictionary('fr', {
+            close: 'Fermer',
+            searchPlaceholder: 'Rechercher…',
+            wizardNext: 'Suivant',
+            wizardBack: 'Retour',
+            postReadTime: '{n} min de lecture',
+          }, 'Français'); // el nombre que verá el selector de idioma
+          setLocale('fr');
+          availableLocales(); // ['es', 'en', 'pt', 'fr']
+        </script>
+        <script type="text/plain" data-language="html" data-label="Selector">
+          <!-- Códigos de idioma; el nombre sale de registerDictionary -->
+          <sami-language-switcher languages='["es","en","pt","fr"]'></sami-language-switcher>
+        </script>
+      </sami-code-snippet>
+      <p class="sami-small sami-text-muted">También sirve para cambiar textos de un idioma existente: <code>registerDictionary('es', { wizardSubmit: 'Solicitar' })</code>. Las fechas, números y monedas usan <code>Intl</code> con el idioma de la página.</p>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-extend" aria-labelledby="sami-docs-extend-h">
+      <h2 id="sami-docs-extend-h">Extender componentes</h2>
+      <p>Sí: puedes añadir funciones sin tocar la librería. De menor a mayor esfuerzo:</p>
+      <div class="sami-docs-cols">
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">1. Configurar</h3>
+          <p>Propiedades, slots y tokens CSS cubren la mayoría de casos: contenido propio en <code>slot</code>, colores y medidas con variables.</p>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">2. Registrar</h3>
+          <p>Puntos de extensión globales: <code>registerIcons</code> (iconos propios o de marca), <code>registerDictionary</code> (textos), <code>registerConverter</code> (formatos del convertidor de archivos).</p>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">3. Componer</h3>
+          <p>Crea tu propio elemento que use componentes SAMI por dentro y escuche sus eventos (<code>samiChange</code>, <code>samiSubmit</code>…). Funciona con Stencil, Lit, Angular, React o JavaScript sin framework.</p>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">4. Aportar</h3>
+          <p>Si la función sirve a todos, propónla en un pull request: tokens, i18n en es/en/pt, accesibilidad y pruebas.</p>
+        </div>
+      </div>
+      <sami-code-snippet heading="Extender sin tocar SAMI">
+        <script type="text/plain" data-language="js" data-label="Iconos propios">
+          import { registerIcons } from '@jersson-arrivasplata-rojas/sami';
+          // Contenido de un SVG de 24×24 con trazo; respeta la licencia de los iconos de marca
+          registerIcons({ maquina: '<path d="M4 20h16"/><rect x="6" y="8" width="12" height="9" rx="1"/>' });
+          // <sami-icon name="maquina"></sami-icon>
+        </script>
+        <script type="text/plain" data-language="js" data-label="Componente propio">
+          // Un campo de RUC reutilizable construido con sami-text-field
+          import { PATTERNS } from '@jersson-arrivasplata-rojas/sami';
+
+          class NorteRuc extends HTMLElement {
+            connectedCallback() {
+              const f = document.createElement('sami-text-field');
+              f.label = 'RUC';
+              f.name = this.getAttribute('name') || 'ruc';
+              f.pattern = PATTERNS.ruc;
+              f.patternMessage = '11 dígitos y empieza por 10, 15, 16, 17 o 20.';
+              f.addEventListener('samiChange', e => this.dispatchEvent(new CustomEvent('rucChange', { detail: e.detail, bubbles: true })));
+              this.appendChild(f);
+            }
+          }
+          customElements.define('norte-ruc', NorteRuc);
+        </script>
+        <script type="text/plain" data-language="css" data-label="Variante propia">
+          /* Una variante de botón con tus colores, sin código nuevo */
+          sami-button.mi-promo {
+            --sami-accent: #be185d;
+            --sami-accent-hover: #9d174d;
+            --sami-accent-press: #831843;
+          }
+        </script>
+      </sami-code-snippet>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-mfe" aria-labelledby="sami-docs-mfe-h">
+      <h2 id="sami-docs-mfe-h">Microfrontends y eventos</h2>
+      <p>Los componentes SAMI son elementos estándar del navegador, así que varias apps (Angular, React, Vue o sin framework) pueden convivir en la misma página. Para que se comuniquen, SAMI trae <code>createBus</code>: un canal de eventos con nombre de tema.</p>
+      <div class="sami-docs-cols">
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">En la misma página</h3>
+          <p>Eventos <code>sami:bus</code> en <code>window</code>. Con <code>replay</code>, la app que llega tarde recibe el último valor de cada tema (usuario, carrito, idioma).</p>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Entre pestañas e iframes</h3>
+          <p><code>crossTab: true</code> usa BroadcastChannel. <code>connectFrame(iframe.contentWindow, origen)</code> usa postMessage y comprueba el origen (nunca acepta <code>'*'</code>).</p>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Reglas para convivir</h3>
+          <ul class="sami-docs-list">
+            <li>Carga SAMI una sola vez (el shell); las apps no lo vuelven a registrar.</li>
+            <li>Idioma y tema son globales: <code>&lt;html lang&gt;</code> y <code>data-theme</code>.</li>
+            <li>Los eventos de los componentes suben (<code>bubbles</code>): escúchalos en el contenedor de cada app.</li>
+            <li>Usa temas con prefijo: <code>ventas:pedido-creado</code>.</li>
+          </ul>
+        </div>
+      </div>
+      <sami-code-snippet heading="Bus de eventos">
+        <script type="text/plain" data-language="js" data-label="App de catálogo">
+          import { createBus } from '@jersson-arrivasplata-rojas/sami';
+          const bus = createBus('norte', { source: 'catalogo', crossTab: true });
+
+          // <sami-product-card data-sku="NOR-0042" …>
+          document.addEventListener('samiAdd', e => {
+            bus.emit('carrito:agregar', { sku: e.target.dataset.sku, cantidad: 1 });
+          });
+        </script>
+        <script type="text/plain" data-language="js" data-label="App de carrito">
+          import { createBus } from '@jersson-arrivasplata-rojas/sami';
+          const bus = createBus('norte', { source: 'carrito', crossTab: true });
+
+          const off = bus.on('carrito:agregar', item => cart.add(item), { replay: true });
+          bus.on('*', (detail, meta) => console.log(meta.topic, meta.source, detail)); // depuración
+          // al desmontar la app: off(); bus.destroy();
+        </script>
+        <script type="text/plain" data-language="js" data-label="Shell con iframe">
+          const bus = createBus('norte', { source: 'shell' });
+          const frame = document.querySelector('iframe#pagos');
+          bus.connectFrame(frame.contentWindow, 'https://pagos.norte.example');
+          bus.forward(document, 'samiChange', 'ui:cambio'); // reemite un evento DOM como tema
+        </script>
+      </sami-code-snippet>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-sites" aria-labelledby="sami-docs-sites-h">
+      <h2 id="sami-docs-sites-h">Sitios web con SAMI</h2>
+      <p>Además de paneles y apps, SAMI cubre las páginas de un sitio institucional o personal. Cada fila es una sección típica y los componentes que la resuelven.</p>
+      <div class="sami-tbl-wrap">
+        <table class="sami-tbl sami-tbl--striped">
+          <thead>
+            <tr><th scope="col">Sección del sitio</th><th scope="col">Componentes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Cabecera con submenús o megamenú, idioma y botón de cotizar</td><td><code>sami-navbar</code> (megamenú), <code>sami-language-switcher</code>, <code>sami-button</code></td></tr>
+            <tr><td>Barra lateral fija con grupos plegables, sección activa al desplazarse y botón «Menú» en móvil</td><td><code>sami-app-shell breakpoint</code>, <code>sami-app-sidebar</code> (6 colores), <code>sami-nav indicator="bar" scrollspy</code>, <code>sami-topbar mobile-only</code> · <a href="sitio.html">ver el sitio de ejemplo</a></td></tr>
+            <tr><td>Portada con foto, cifras y llamadas a la acción</td><td><code>sami-hero</code>, <code>sami-carousel</code></td></tr>
+            <tr><td>Servicios numerados, sectores y características</td><td><code>sami-section-heading</code>, <code>sami-feature-card</code></td></tr>
+            <tr><td>Proceso de trabajo y trayectoria profesional</td><td><code>sami-process</code> (steps / timeline)</td></tr>
+            <tr><td>Blog: buscador, filtros, tarjetas y cargar más</td><td><code>sami-search-field</code>, <code>sami-chip-group</code>, <code>sami-post-card</code>, <code>sami-pagination</code></td></tr>
+            <tr><td>Proyectos, certificaciones y tablas comparativas</td><td><code>sami-data-table</code>, <code>sami-card</code>, <code>sami-badge</code></td></tr>
+            <tr><td>Planes, paquetes y precios</td><td><code>sami-pricing</code>, <code>sami-radio-group variant="cards"</code></td></tr>
+            <tr><td>Cotización o reserva en varios pasos</td><td><code>sami-wizard</code>, <code>sami-quantity-stepper</code>, <code>sami-file-upload</code>, <code>sami-time-slots</code></td></tr>
+            <tr><td>Preguntas frecuentes</td><td><code>sami-accordion</code></td></tr>
+            <tr><td>Galería, videos y testimonios</td><td><code>sami-lightbox</code>, <code>sami-video-card</code>, <code>sami-media-player</code>, <code>sami-carousel</code></td></tr>
+            <tr><td>Contacto, datos de pago con copiar y compartir</td><td><code>sami-contact-card</code>, <code>sami-copy-button</code>, <code>sami-share</code>, <code>sami-fab</code></td></tr>
+            <tr><td>Tienda o productos</td><td><code>sami-product-card</code>, <code>sami-cart</code></td></tr>
+            <tr><td>Pie con columnas, redes y enlaces legales</td><td><code>sami-site-footer</code></td></tr>
+            <tr><td>Migas de pan y aviso de cookies</td><td><code>sami-breadcrumbs</code>, <code>sami-cookie-consent</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sami-small sami-text-muted">Los iconos de redes sociales con logotipo no vienen incluidos por sus licencias: regístralos con <code>registerIcons</code>. Las secciones completas están en la categoría «Secciones de sitio web».</p>
+    </section>
+
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación"></nav>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

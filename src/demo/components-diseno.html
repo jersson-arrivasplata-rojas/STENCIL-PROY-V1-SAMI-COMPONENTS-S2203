@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Diseño y rejilla · SAMI</title>
+  <meta name="description" content="Rejilla, tipografía, utilidades, divisores, variantes de color y plantillas de acceso." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="components-diseno.html" />
+  <link rel="alternate" hreflang="es" href="components-diseno.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="components-diseno.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="components-diseno.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="components-diseno.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Diseño y rejilla · SAMI" />
+  <meta property="og:description" content="Web Components accesibles, seguros y en tres idiomas, con el código de cada uno para copiar y pegar." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+  <script nomodule src="../build/sami.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Diseño y rejilla">
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar">
+      <p class="sami-docs-crumb">Documentación</p>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+    <div class="sami-gallery-cats">
+      <section class="sami-gallery-cat" id="sami-gallery-cat-diseno" data-icon="layout-grid" aria-labelledby="sami-gallery-cat-diseno-h">
+        <header class="sami-gallery-cat__head">
+          <h2 class="sami-gallery-cat__title" id="sami-gallery-cat-diseno-h">Diseño y rejilla</h2>
+          <p class="sami-gallery-cat__desc">Rejilla, tipografía, utilidades, divisores, variantes de color y plantillas de acceso.</p>
+        </header>
+        <div class="sami-gallery-grid">
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-phead">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-phead">Encabezado de página</h3>
+          <sami-page-header heading="Facturas" description="Comprobantes emitidos por Norte Labs S.A.C. en los últimos 30 días.">
+            <div slot="actions" style="display: contents">
+              <sami-button variant="secondary" icon="download" label="Exportar"></sami-button>
+              <sami-button variant="primary" icon="plus" label="Nueva factura"></sami-button>
+            </div>
+          </sami-page-header>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-page-header heading="Facturas" description="Comprobantes emitidos por Norte Labs S.A.C. en los últimos 30 días.">
+                <div slot="actions" style="display: contents">
+                  <sami-button variant="secondary" icon="download" label="Exportar"></sami-button>
+                  <sami-button variant="primary" icon="plus" label="Nueva factura"></sami-button>
+                </div>
+              </sami-page-header>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-layout">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-layout">Rejilla, tipografía y utilidades</h3>
+          <div class="sami-vstack sami-gap-6">
+            <div>
+              <p class="sami-eyebrow">Filas y columnas (12)</p>
+              <div class="sami-row sami-g-3">
+                <div class="sami-col-12 sami-col-md-8"><div class="sami-gallery-demo-box">.sami-col-12 .sami-col-md-8</div></div>
+                <div class="sami-col-6 sami-col-md-4"><div class="sami-gallery-demo-box">.sami-col-6 .sami-col-md-4</div></div>
+                <div class="sami-col-6 sami-col-md-4"><div class="sami-gallery-demo-box">.sami-col-6 .sami-col-md-4</div></div>
+                <div class="sami-col sami-d-none sami-d-md-block"><div class="sami-gallery-demo-box">.sami-col (oculta en móvil)</div></div>
+                <div class="sami-col-auto"><div class="sami-gallery-demo-box">.sami-col-auto</div></div>
+              </div>
+            </div>
+            <div>
+              <p class="sami-eyebrow">CSS Grid</p>
+              <div class="sami-grid sami-grid-cols-4 sami-gap-3">
+                <div class="sami-g-col-2 sami-gallery-demo-box">.sami-g-col-2</div>
+                <div class="sami-gallery-demo-box">1</div>
+                <div class="sami-gallery-demo-box">1</div>
+                <div class="sami-g-col-full sami-gallery-demo-box">.sami-g-col-full</div>
+              </div>
+            </div>
+            <div class="sami-row sami-g-5">
+              <div class="sami-col-12 sami-col-lg-6">
+                <p class="sami-eyebrow">Tipografía</p>
+                <p class="sami-display-4 sami-mb-2">Ingresos al alza</p>
+                <p class="sami-heading-4 sami-mb-2">Resumen trimestral</p>
+                <p class="sami-lead">Los ingresos recurrentes crecieron un <mark class="sami-mark">18 %</mark> frente al trimestre anterior.</p>
+                <blockquote class="sami-blockquote">«Pasamos de hojas de cálculo a un panel en una tarde.»<footer>Ana Torres, Norte Labs</footer></blockquote>
+                <p class="sami-small sami-text-muted">Pulsa <kbd class="sami-code">Ctrl</kbd> + <kbd class="sami-code">K</kbd> para buscar.</p>
+              </div>
+              <div class="sami-col-12 sami-col-lg-6">
+                <p class="sami-eyebrow">Tabla simple</p>
+                <div class="sami-tbl-wrap">
+                  <table class="sami-tbl sami-tbl--striped sami-tbl--hover">
+                    <caption>Facturas recientes</caption>
+                    <thead><tr><th scope="col">Factura</th><th scope="col">Cliente</th><th scope="col" class="sami-text-end">Importe</th></tr></thead>
+                    <tbody>
+                      <tr><td>F-0193</td><td>Norte Labs</td><td class="sami-text-end sami-tabular-nums">S/ 1.240,00</td></tr>
+                      <tr><td>F-0192</td><td>Delta SAC</td><td class="sami-text-end sami-tabular-nums">S/ 960,00</td></tr>
+                      <tr><td>F-0191</td><td>Río Café</td><td class="sami-text-end sami-tabular-nums">S/ 240,00</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="sami-eyebrow sami-mt-5">Utilidades</p>
+                <div class="sami-hstack sami-gap-2 sami-flex-wrap">
+                  <span class="sami-p-2 sami-rounded sami-bg-accent-soft sami-text-accent sami-fw-semibold">.sami-bg-accent-soft</span>
+                  <span class="sami-p-2 sami-rounded sami-border sami-shadow-sm">.sami-shadow-sm</span>
+                  <span class="sami-p-2 sami-rounded-pill sami-bg-success-soft">.sami-rounded-pill</span>
+                  <span class="sami-p-2 sami-truncate" style="max-width: 140px">.sami-truncate con un texto largo</span>
+                </div>
+                <div class="sami-ratio sami-ratio-21x9 sami-mt-4 sami-rounded-lg sami-overflow-hidden sami-bg-surface-2">
+                  <div class="sami-hstack sami-justify-center sami-items-center sami-text-muted">.sami-ratio-21x9</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <div class="sami-vstack sami-gap-6">
+                <div>
+                  <p class="sami-eyebrow">Filas y columnas (12)</p>
+                  <div class="sami-row sami-g-3">
+                    <div class="sami-col-12 sami-col-md-8">.sami-col-12 .sami-col-md-8</div>
+                    <div class="sami-col-6 sami-col-md-4">.sami-col-6 .sami-col-md-4</div>
+                    <div class="sami-col-6 sami-col-md-4">.sami-col-6 .sami-col-md-4</div>
+                    <div class="sami-col sami-d-none sami-d-md-block">.sami-col (oculta en móvil)</div>
+                    <div class="sami-col-auto">.sami-col-auto</div>
+                  </div>
+                </div>
+                <div>
+                  <p class="sami-eyebrow">CSS Grid</p>
+                  <div class="sami-grid sami-grid-cols-4 sami-gap-3">
+                    .sami-g-col-2
+                    1
+                    1
+                    .sami-g-col-full
+                  </div>
+                </div>
+                <div class="sami-row sami-g-5">
+                  <div class="sami-col-12 sami-col-lg-6">
+                    <p class="sami-eyebrow">Tipografía</p>
+                    <p class="sami-display-4 sami-mb-2">Ingresos al alza</p>
+                    <p class="sami-heading-4 sami-mb-2">Resumen trimestral</p>
+                    <p class="sami-lead">Los ingresos recurrentes crecieron un <mark class="sami-mark">18 %</mark> frente al trimestre anterior.</p>
+                    <blockquote class="sami-blockquote">«Pasamos de hojas de cálculo a un panel en una tarde.»<footer>Ana Torres, Norte Labs</footer></blockquote>
+                    <p class="sami-small sami-text-muted">Pulsa <kbd class="sami-code">Ctrl</kbd> + <kbd class="sami-code">K</kbd> para buscar.</p>
+                  </div>
+                  <div class="sami-col-12 sami-col-lg-6">
+                    <p class="sami-eyebrow">Tabla simple</p>
+                    <div class="sami-tbl-wrap">
+                      <table class="sami-tbl sami-tbl--striped sami-tbl--hover">
+                        <caption>Facturas recientes</caption>
+                        <thead><tr><th scope="col">Factura</th><th scope="col">Cliente</th><th scope="col" class="sami-text-end">Importe</th></tr></thead>
+                        <tbody>
+                          <tr><td>F-0193</td><td>Norte Labs</td><td class="sami-text-end sami-tabular-nums">S/ 1.240,00</td></tr>
+                          <tr><td>F-0192</td><td>Delta SAC</td><td class="sami-text-end sami-tabular-nums">S/ 960,00</td></tr>
+                          <tr><td>F-0191</td><td>Río Café</td><td class="sami-text-end sami-tabular-nums">S/ 240,00</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <p class="sami-eyebrow sami-mt-5">Utilidades</p>
+                    <div class="sami-hstack sami-gap-2 sami-flex-wrap">
+                      <span class="sami-p-2 sami-rounded sami-bg-accent-soft sami-text-accent sami-fw-semibold">.sami-bg-accent-soft</span>
+                      <span class="sami-p-2 sami-rounded sami-border sami-shadow-sm">.sami-shadow-sm</span>
+                      <span class="sami-p-2 sami-rounded-pill sami-bg-success-soft">.sami-rounded-pill</span>
+                      <span class="sami-p-2 sami-truncate" style="max-width: 140px">.sami-truncate con un texto largo</span>
+                    </div>
+                    <div class="sami-ratio sami-ratio-21x9 sami-mt-4 sami-rounded-lg sami-overflow-hidden sami-bg-surface-2">
+                      <div class="sami-hstack sami-justify-center sami-items-center sami-text-muted">.sami-ratio-21x9</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-var">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-var">Variantes de color</h3>
+          <div class="sami-gallery-stack">
+            <sami-alert tone="info" variant="outline" heading="Contorno">Aviso con borde y barra lateral.</sami-alert>
+            <sami-alert tone="danger" variant="solid" heading="Sólido">Para errores críticos de toda la página.</sami-alert>
+            <sami-alert tone="warning" variant="solid">Mantenimiento programado el domingo.</sami-alert>
+            <sami-progress label="Importación" value="64" striped animated></sami-progress>
+            <sami-progress label="Sincronizando" indeterminate size="sm"></sami-progress>
+            <sami-progress id="storage" label="Almacenamiento (GB)" max="100"></sami-progress>
+            <sami-breadcrumbs id="crumbs-slash" separator="slash"></sami-breadcrumbs>
+            <sami-breadcrumbs id="crumbs-dot" separator="dot"></sami-breadcrumbs>
+            <div class="sami-gallery-row">
+              <sami-tooltip text="Arriba" placement="top"><sami-button size="sm" label="Arriba"></sami-button></sami-tooltip>
+              <sami-tooltip text="Abajo" placement="bottom"><sami-button size="sm" label="Abajo"></sami-button></sami-tooltip>
+              <sami-tooltip text="Izquierda" placement="left"><sami-button size="sm" label="Izquierda"></sami-button></sami-tooltip>
+              <sami-tooltip text="Derecha" placement="right"><sami-button size="sm" label="Derecha"></sami-button></sami-tooltip>
+            </div>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-alert tone="info" variant="outline" heading="Contorno">Aviso con borde y barra lateral.</sami-alert>
+              <sami-alert tone="danger" variant="solid" heading="Sólido">Para errores críticos de toda la página.</sami-alert>
+              <sami-alert tone="warning" variant="solid">Mantenimiento programado el domingo.</sami-alert>
+              <sami-progress label="Importación" value="64" striped animated></sami-progress>
+              <sami-progress label="Sincronizando" indeterminate size="sm"></sami-progress>
+              <sami-progress id="storage" label="Almacenamiento (GB)" max="100"></sami-progress>
+              <sami-breadcrumbs id="crumbs-slash" separator="slash"></sami-breadcrumbs>
+              <sami-breadcrumbs id="crumbs-dot" separator="dot"></sami-breadcrumbs>
+              <sami-tooltip text="Arriba" placement="top"><sami-button size="sm" label="Arriba"></sami-button></sami-tooltip>
+              <sami-tooltip text="Abajo" placement="bottom"><sami-button size="sm" label="Abajo"></sami-button></sami-tooltip>
+              <sami-tooltip text="Izquierda" placement="left"><sami-button size="sm" label="Izquierda"></sami-button></sami-tooltip>
+              <sami-tooltip text="Derecha" placement="right"><sami-button size="sm" label="Derecha"></sami-button></sami-tooltip>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#storage').segments = [{ label: 'Documentos', value: 34 }, { label: 'Imágenes', value: 21 }, { label: 'Copias', value: 12 }];
+              document.querySelector('#crumbs-slash').items = null /* tu valor */;
+              document.querySelector('#crumbs-dot').items = null /* tu valor */;
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-divider">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-divider">Divisor</h3>
+          <div class="sami-gallery-stack">
+            <sami-divider></sami-divider>
+            <sami-divider label="o continúa con"></sami-divider>
+            <sami-divider label="Hoy" align="start"></sami-divider>
+            <div class="sami-hstack sami-gap-3" style="block-size: 32px">
+              <span>Editar</span><sami-divider orientation="vertical" spacing="none"></sami-divider><span>Duplicar</span><sami-divider orientation="vertical" spacing="none"></sami-divider><span>Archivar</span>
+            </div>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-divider></sami-divider>
+              <sami-divider label="o continúa con"></sami-divider>
+              <sami-divider label="Hoy" align="start"></sami-divider>
+              <div class="sami-hstack sami-gap-3" style="block-size: 32px">
+                <span>Editar</span><sami-divider orientation="vertical" spacing="none"></sami-divider><span>Duplicar</span><sami-divider orientation="vertical" spacing="none"></sami-divider><span>Archivar</span>
+              </div>
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-arrange">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-arrange">Área ordenable</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Cualquier bloque dentro de <code>sami-arrange</code> se mueve arrastrándolo (o con Espacio y flechas) en modo edición. Fuera de él, queda fijo. Prueba a pasar bloques de una fila a otra.</p>
+          <div class="sami-gallery-row sami-mb-3"><sami-switch id="sami-gallery-arr-edit" label="Modo edición" checked></sami-switch><sami-button id="sami-gallery-arr-reset" size="sm" variant="ghost" icon="rotate-ccw" label="Restablecer"></sami-button></div>
+          <div class="sami-gallery-stack">
+            <sami-arrange id="sami-gallery-arr-a" group="galeria" layout="row" editing label="Fila superior">
+              <sami-badge data-arrange-id="b1" tone="accent">Menú</sami-badge>
+              <sami-badge data-arrange-id="b2" tone="success">Buscador</sami-badge>
+              <sami-badge data-arrange-id="b3" tone="warning" data-arrange-lock>Marca (fija)</sami-badge>
+            </sami-arrange>
+            <sami-arrange id="sami-gallery-arr-b" group="galeria" layout="grid" min-column="200px" editing label="Cuerpo">
+              <div class="sami-panel" data-arrange-id="p1"><strong>Ventas</strong><p class="sami-small sami-text-muted sami-m-0">S/ 48 210</p></div>
+              <div class="sami-panel" data-arrange-id="p2"><strong>Pedidos</strong><p class="sami-small sami-text-muted sami-m-0">1 284</p></div>
+              <div class="sami-panel" data-arrange-id="p3"><strong>Clientes</strong><p class="sami-small sami-text-muted sami-m-0">326</p></div>
+              <div class="sami-panel" data-arrange-id="p4"><strong>Tickets</strong><p class="sami-small sami-text-muted sami-m-0">16 abiertos</p></div>
+            </sami-arrange>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <p class="sami-small sami-text-muted sami-mb-3">Cualquier bloque dentro de <code>sami-arrange</code> se mueve arrastrándolo (o con Espacio y flechas) en modo edición. Fuera de él, queda fijo. Prueba a pasar bloques de una fila a otra.</p>
+              <sami-switch id="sami-gallery-arr-edit" label="Modo edición" checked></sami-switch><sami-button id="sami-gallery-arr-reset" size="sm" variant="ghost" icon="rotate-ccw" label="Restablecer"></sami-button>
+              <sami-arrange id="sami-gallery-arr-a" group="galeria" layout="row" editing label="Fila superior">
+                <sami-badge data-arrange-id="b1" tone="accent">Menú</sami-badge>
+                <sami-badge data-arrange-id="b2" tone="success">Buscador</sami-badge>
+                <sami-badge data-arrange-id="b3" tone="warning" data-arrange-lock>Marca (fija)</sami-badge>
+              </sami-arrange>
+              <sami-arrange id="sami-gallery-arr-b" group="galeria" layout="grid" min-column="200px" editing label="Cuerpo">
+                <div class="sami-panel" data-arrange-id="p1"><strong>Ventas</strong><p class="sami-small sami-text-muted sami-m-0">S/ 48 210</p></div>
+                <div class="sami-panel" data-arrange-id="p2"><strong>Pedidos</strong><p class="sami-small sami-text-muted sami-m-0">1 284</p></div>
+                <div class="sami-panel" data-arrange-id="p3"><strong>Clientes</strong><p class="sami-small sami-text-muted sami-m-0">326</p></div>
+                <div class="sami-panel" data-arrange-id="p4"><strong>Tickets</strong><p class="sami-small sami-text-muted sami-m-0">16 abiertos</p></div>
+              </sami-arrange>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-arr-edit').addEventListener('samiChange', e => console.log(e.detail));
+              document.querySelector('#sami-gallery-arr-reset').addEventListener('click', e => console.log(e.detail));
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-auth">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-auth">Plantilla de acceso (auth-layout)</h3>
+          <div class="sami-hstack sami-flex-wrap sami-gap-3 sami-mb-4">
+            <sami-segmented id="sami-gallery-auth-variant" label="Estilo" value="card" options='[{"value":"card","label":"Tarjeta"},{"value":"split","label":"Dividida"}]'></sami-segmented>
+            <sami-segmented id="sami-gallery-auth-device" label="Vista" value="desktop" options='[{"value":"desktop","label":"Escritorio","icon":"layout-dashboard"},{"value":"mobile","label":"Móvil","icon":"phone"}]'></sami-segmented>
+          </div>
+          <sami-preview-frame id="sami-gallery-frame" url="app.samisuite.example/acceso" min-height="520">
+            <sami-auth-layout id="sami-gallery-auth" brand="SAMI Suite" heading="Te damos la bienvenida" description="Entra para seguir con tu trabajo.">
+              <svg slot="logo" width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--sami-accent)" /><rect x="8" y="16" width="4" height="8" rx="2" fill="#fff" opacity=".55" /><rect x="14" y="11" width="4" height="13" rx="2" fill="#fff" opacity=".8" /><rect x="20" y="7" width="4" height="17" rx="2" fill="#fff" /></svg>
+              <div slot="aside" class="sami-vstack sami-gap-4">
+                <blockquote class="sami-m-0 sami-fs-lg">«Cerramos el mes en dos días en vez de cinco.»</blockquote>
+                <p class="sami-m-0 sami-fs-sm">Ana Torres · Norte Labs</p>
+              </div>
+              <form class="sami-vstack sami-gap-4" novalidate onsubmit="event.preventDefault()">
+                <sami-text-field label="Correo" type="email" autocomplete="email" placeholder="tu@empresa.com"></sami-text-field>
+                <sami-password-field label="Contraseña" show-strength="false" rules="[]"></sami-password-field>
+                <sami-button block type="submit" variant="primary" label="Entrar"></sami-button>
+                <sami-divider label="o" spacing="none"></sami-divider>
+                <sami-button block variant="secondary" icon="key" label="Entrar con SSO de tu empresa"></sami-button>
+              </form>
+              <p slot="footer" class="sami-m-0 sami-fs-xs sami-text-muted sami-text-center">Términos · Privacidad</p>
+            </sami-auth-layout>
+          </sami-preview-frame>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <div class="sami-hstack sami-flex-wrap sami-gap-3 sami-mb-4">
+                <sami-segmented id="sami-gallery-auth-variant" label="Estilo" value="card" options='[{"value":"card","label":"Tarjeta"},{"value":"split","label":"Dividida"}]'></sami-segmented>
+                <sami-segmented id="sami-gallery-auth-device" label="Vista" value="desktop" options='[{"value":"desktop","label":"Escritorio","icon":"layout-dashboard"},{"value":"mobile","label":"Móvil","icon":"phone"}]'></sami-segmented>
+              </div>
+              <sami-preview-frame id="sami-gallery-frame" url="app.samisuite.example/acceso" min-height="520">
+                <sami-auth-layout id="sami-gallery-auth" brand="SAMI Suite" heading="Te damos la bienvenida" description="Entra para seguir con tu trabajo.">
+                  <svg slot="logo" width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--sami-accent)" /><rect x="8" y="16" width="4" height="8" rx="2" fill="#fff" opacity=".55" /><rect x="14" y="11" width="4" height="13" rx="2" fill="#fff" opacity=".8" /><rect x="20" y="7" width="4" height="17" rx="2" fill="#fff" /></svg>
+                  <div slot="aside" class="sami-vstack sami-gap-4">
+                    <blockquote class="sami-m-0 sami-fs-lg">«Cerramos el mes en dos días en vez de cinco.»</blockquote>
+                    <p class="sami-m-0 sami-fs-sm">Ana Torres · Norte Labs</p>
+                  </div>
+                  <form class="sami-vstack sami-gap-4" novalidate onsubmit="event.preventDefault()">
+                    <sami-text-field label="Correo" type="email" autocomplete="email" placeholder="tu@empresa.com"></sami-text-field>
+                    <sami-password-field label="Contraseña" show-strength="false" rules="[]"></sami-password-field>
+                    <sami-button block type="submit" variant="primary" label="Entrar"></sami-button>
+                    <sami-divider label="o" spacing="none"></sami-divider>
+                    <sami-button block variant="secondary" icon="key" label="Entrar con SSO de tu empresa"></sami-button>
+                  </form>
+                  <p slot="footer" class="sami-m-0 sami-fs-xs sami-text-muted sami-text-center">Términos · Privacidad</p>
+                </sami-auth-layout>
+              </sami-preview-frame>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-auth-variant').addEventListener('samiChange', e => console.log(e.detail));
+              document.querySelector('#sami-gallery-auth-device').addEventListener('samiChange', e => console.log(e.detail));
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+        </div>
+      </section>
+    </div>
+
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación"></nav>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

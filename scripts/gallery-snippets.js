@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 /**
  * Genera el cuadro «Cómo usarlo» (<sami-code-snippet>) de cada tarjeta de la galería
- * (src/demo/components.html) a partir de su propio HTML, para copiar y pegar.
+ * (src/demo/components*.html, una página por grupo de la guía y por categoría) a
+ * partir de su propio HTML, para copiar y pegar. Escribe además
+ * src/demo/gallery-map.js: el orden de las páginas, sus títulos, cuántas tarjetas
+ * tiene cada categoría y en qué página está cada sección y cada tarjeta (lo usan
+ * la navegación lateral y los enlaces antiguos a components.html#…).
  *
  * - Quita el título de la tarjeta, los textos de ayuda y las salidas de la demo.
  * - Desenvuelve los contenedores de maquetación de la galería (.sami-gallery-row…).
@@ -14,7 +18,37 @@
 const fs = require('fs');
 const path = require('path');
 
-const FILE = path.join(__dirname, '..', 'src', 'demo', 'components.html');
+const DEMO = path.join(__dirname, '..', 'src', 'demo');
+/** Páginas de la galería, en el orden de la navegación. Una categoría nueva se añade aquí. */
+const PAGES = [
+  'components.html',
+  'components-marca.html',
+  'components-personalizar.html',
+  'components-proyecto.html',
+  'components-diseno.html',
+  'components-botones.html',
+  'components-identidad.html',
+  'components-formularios.html',
+  'components-fechas.html',
+  'components-widgets.html',
+  'components-navegacion.html',
+  'components-busqueda.html',
+  'components-alertas.html',
+  'components-capas.html',
+  'components-tablas.html',
+  'components-listas.html',
+  'components-graficos.html',
+  'components-tarjetas.html',
+  'components-medios.html',
+  'components-mapas.html',
+  'components-comercio.html',
+  'components-documentos.html',
+  'components-colaboracion.html',
+  'components-herramientas.html',
+  'components-sitios.html',
+];
+/** Datos de ejemplo de las tarjetas (de ahí salen las propiedades y eventos de la pestaña JavaScript). */
+const SCRIPT = path.join(DEMO, 'gallery-demo.js');
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
 const TOKEN = /<!--[\s\S]*?-->|<\/[a-zA-Z][\w-]*\s*>|<[a-zA-Z][\w-]*(?:\s+[^\s=>/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?)*\s*\/?>|[^<]+|</g;
 
@@ -206,12 +240,11 @@ function snippetJs(ids, script) {
   return lines.join('\n');
 }
 
-function run() {
-  let src = fs.readFileSync(FILE, 'utf8');
+function runPage(file, script) {
+  let src = fs.readFileSync(file, 'utf8');
   // Quita los cuadros generados antes
   src = src.replace(/\n[ \t]*<sami-code-snippet class="sami-gallery-code"[\s\S]*?<\/sami-code-snippet>/g, '');
-  const scriptStart = src.lastIndexOf('<script>');
-  const script = src.slice(scriptStart);
+  const scriptStart = src.length;
   let count = 0;
   const OPEN = '<section class="sami-gallery-card';
   let pos = 0;
@@ -260,8 +293,49 @@ function run() {
     void depth;
   }
   result += src.slice(pos);
-  fs.writeFileSync(FILE, result);
-  console.log(`cuadros «Cómo usarlo»: ${count}`);
+  if (result !== fs.readFileSync(file, 'utf8')) fs.writeFileSync(file, result);
+  return { count, html: result };
+}
+
+/** Datos de una página para la navegación: título, icono, tarjetas e ids de secciones y tarjetas. */
+function pageInfo(file, html) {
+  const noCode = html.replace(/<script type="text\/plain"[\s\S]*?<\/script>/g, '');
+  const title = (/<body[^>]*\sdata-page-title="([^"]*)"/.exec(noCode) || [])[1] || '';
+  const cat = /<section class="sami-gallery-cat" id="sami-gallery-cat-([\w-]+)" data-icon="([^"]+)"/.exec(noCode);
+  const ids = [];
+  noCode.replace(/<(?:section|h2|h3)\b[^>]*\sid="([^"]+)"/g, (_, id) => ids.push(id));
+  const info = { file, title };
+  if (cat) Object.assign(info, { cat: cat[1], icon: cat[2], cards: (noCode.match(/<section class="sami-gallery-card[\s"]/g) || []).length });
+  return { info, ids };
+}
+
+function run() {
+  const script = fs.readFileSync(SCRIPT, 'utf8');
+  let total = 0;
+  const pages = [];
+  const where = {};
+  PAGES.forEach(name => {
+    const file = path.join(DEMO, name);
+    if (!fs.existsSync(file)) throw new Error('Falta la página ' + name + ' (o quítala de PAGES)');
+    const { count, html } = runPage(file, script);
+    total += count;
+    const { info, ids } = pageInfo(name, html);
+    pages.push(info);
+    ids.forEach(id => {
+      if (!where[id]) where[id] = name;
+    });
+  });
+  const first = pages.find(p => p.cat);
+  if (first) where['sami-gallery-cats'] = first.file;
+  const map =
+    '/* Generado por scripts/gallery-snippets.js a partir de las páginas de la galería: no lo edites a mano. */\n' +
+    '/** Páginas en el orden de la navegación (`cat`, `icon` y `cards` solo en las categorías). */\n' +
+    `export const GALLERY_PAGES = ${JSON.stringify(pages, null, 2)};\n\n` +
+    '/** En qué página está cada sección y cada tarjeta (para enlaces entre páginas y enlaces antiguos). */\n' +
+    `export const GALLERY_IDS = ${JSON.stringify(where, null, 2)};\n`;
+  const out = path.join(DEMO, 'gallery-map.js');
+  if (!fs.existsSync(out) || fs.readFileSync(out, 'utf8') !== map) fs.writeFileSync(out, map);
+  console.log(`cuadros «Cómo usarlo»: ${total} en ${pages.length} páginas`);
 }
 
 run();

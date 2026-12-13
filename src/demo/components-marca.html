@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Marca y diseño · SAMI</title>
+  <meta name="description" content="Marca, colores, tema completo de la interfaz, estados y severidad, tipografía, espacios, radios e iconos de SAMI Components." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="components-marca.html" />
+  <link rel="alternate" hreflang="es" href="components-marca.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="components-marca.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="components-marca.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="components-marca.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Marca y diseño · SAMI" />
+  <meta property="og:description" content="Web Components accesibles, seguros y en tres idiomas, con el código de cada uno para copiar y pegar." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+  <script nomodule src="../build/sami.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Marca y diseño">
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar">
+      <p class="sami-docs-crumb">Documentación</p>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+    <section class="sami-docs-section" id="sami-docs-brand" aria-labelledby="sami-docs-brand-h">
+      <h2 id="sami-docs-brand-h">Marca SAMI</h2>
+      <p>La identidad de SAMI es sobria: un solo acento azul, superficies neutras, una familia tipográfica y movimiento breve. Así los datos y las acciones importantes destacan sin ruido.</p>
+      <div class="sami-docs-brand">
+        <figure class="sami-docs-logo">
+          <img src="img/sami-mark.svg" width="72" height="72" alt="Isotipo de SAMI" />
+          <figcaption><strong>SAMI Components</strong><span>Isotipo y nombre</span></figcaption>
+        </figure>
+        <ul class="sami-docs-rules">
+          <li><strong>Espacio libre</strong><span>Deja alrededor del isotipo al menos la mitad de su ancho.</span></li>
+          <li><strong>Tamaño mínimo</strong><span>24 px en pantalla; por debajo, usa solo el nombre.</span></li>
+          <li><strong>No lo modifiques</strong><span>Sin deformar, rotar, añadir sombras ni cambiar sus colores.</span></li>
+          <li><strong>Tu marca primero</strong><span>En tus productos usa tu logo: SAMI es la base, no tiene que verse.</span></li>
+        </ul>
+      </div>
+      <h3 class="sami-docs-h3">Principios</h3>
+      <ul class="sami-docs-principles">
+        <li><strong>Claro antes que llamativo</strong><span>Un acento, el resto en grises con buen contraste.</span></li>
+        <li><strong>Accesible por defecto</strong><span>Foco visible, textos 4.5:1, objetivos táctiles amplios.</span></li>
+        <li><strong>Mismo sistema, dos temas</strong><span>El tema oscuro tiene sus propios pasos, no es una inversión.</span></li>
+        <li><strong>Datos ficticios en las demos</strong><span>Empresas «Norte …» y documentos de prueba, nunca datos reales.</span></li>
+      </ul>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-colors" aria-labelledby="sami-docs-colors-h">
+      <h2 id="sami-docs-colors-h">Colores</h2>
+      <p>Cada color es un token (variable CSS) con un valor para el tema claro y otro para el oscuro. Los componentes nunca usan colores sueltos: por eso un cambio en un token se ve en todo el sistema.</p>
+      <div id="sami-docs-swatches" class="sami-docs-swatches" aria-live="off"></div>
+      <!-- Muestras para leer los valores de cada tema -->
+      <div data-theme="light" id="sami-docs-probe-light" hidden></div>
+      <div data-theme="dark" id="sami-docs-probe-dark" hidden></div>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-theme" aria-labelledby="sami-docs-theme-h">
+      <h2 id="sami-docs-theme-h">Cambiar el color de marca</h2>
+      <p>Todo el sistema toma el acento de ocho variables: --sami-accent y sus pasos (hover, pulsado, tinta, texto, fondo suave, foco y acento de la barra lateral). applyBrand() las calcula desde un solo color, para el tema claro y el oscuro, y comprueba el contraste.</p>
+      <div class="sami-docs-theme">
+        <div class="sami-docs-theme__pick">
+          <sami-color-picker id="sami-docs-brand-pick" label="Color de marca" value="#0652dd" swatches='["#0652dd","#7c3aed","#e11d48","#0f766e","#ea580c","#111827"]'></sami-color-picker>
+          <div class="sami-gallery-row">
+            <sami-button id="sami-docs-brand-apply" variant="primary" icon="wand" label="Aplicar a toda la página"></sami-button>
+            <sami-button id="sami-docs-brand-reset" variant="ghost" icon="rotate-ccw" label="Volver al azul SAMI"></sami-button>
+          </div>
+          <p id="sami-docs-brand-out" class="sami-small sami-text-muted sami-m-0" aria-live="polite"></p>
+        </div>
+        <div class="sami-docs-theme__preview" id="sami-docs-brand-preview">
+          <p class="sami-docs-preview-label">Vista previa (solo este recuadro)</p>
+          <div class="sami-gallery-row">
+            <sami-button variant="primary" label="Guardar"></sami-button>
+            <sami-button variant="secondary" label="Cancelar"></sami-button>
+            <sami-badge tone="accent">Nuevo</sami-badge>
+          </div>
+          <div class="sami-gallery-row">
+            <sami-switch label="Notificaciones" checked></sami-switch>
+            <sami-checkbox label="Recordarme" checked></sami-checkbox>
+          </div>
+          <sami-progress value="64" label="Avance del proyecto"></sami-progress>
+          <p class="sami-m-0"><a href="#sami-docs-theme">Un enlace con el color de marca</a></p>
+        </div>
+      </div>
+      <sami-code-snippet id="sami-docs-brand-code" heading="CSS generado" language="css"></sami-code-snippet>
+      <sami-code-snippet heading="Cambiar la marca en tu proyecto">
+        <script type="text/plain" data-language="js" data-label="JavaScript">
+          import { applyBrand, brandCss } from '@jersson-arrivasplata-rojas/sami';
+
+          applyBrand('#7c3aed');          // toda la página, tema claro y oscuro
+          const css = brandCss('#7c3aed'); // o el CSS, para tu hoja de estilos
+        </script>
+        <script type="text/plain" data-language="css" data-label="Solo CSS">
+          /* Después de sami.css. Valores claros en :root y oscuros en [data-theme="dark"] */
+          :root {
+            --sami-accent: #7c3aed;
+            --sami-accent-hover: #6d33d1;
+            --sami-accent-press: #5e2cb4;
+            --sami-accent-ink: #ffffff;
+            --sami-accent-text: #7c3aed;
+            --sami-accent-soft: #f2ebfd;
+            --sami-focus: #7c3aed;
+            --sami-rail-accent: #be9df6;
+          }
+        </script>
+      </sami-code-snippet>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-uitheme" aria-labelledby="sami-docs-uitheme-h">
+      <h2 id="sami-docs-uitheme-h">Tema completo de la interfaz</h2>
+      <p>Además del color de marca puedes cambiar fondos, colores de estado, barra lateral, tipografía, tamaño de letra, interlineado, radios, bordes, sombras, densidad, animaciones y cualquier token suelto. La vista previa enseña el resultado en claro y en oscuro; además, cada cambio se ve al momento en toda la galería y en la demo, y se guarda en este navegador. Al terminar, exporta solo lo que cambiaste o el tema completo, con las instrucciones para aplicarlo.</p>
+      <sami-theme-editor id="sami-docs-theme-editor" persist="sami-demo-theme" preview></sami-theme-editor>
+      <sami-code-snippet heading="Usarlo en tu proyecto">
+        <script type="text/plain" data-language="html" data-label="Editor">
+          <!-- El mismo editor en tu app: guarda el tema y lo recupera al volver -->
+          <sami-theme-editor heading="Tema de la interfaz" persist="mi-app-tema" preview></sami-theme-editor>
+        </script>
+        <script type="text/plain" data-language="js" data-label="JavaScript">
+          import { applyTheme, themeCss, restoreTheme } from '@jersson-arrivasplata-rojas/sami';
+
+          applyTheme({ brand: '#7c3aed', neutral: 'warm', radius: 14, font: 'Georgia, serif', density: 0.9 });
+          const soloCambios = themeCss({ brand: '#7c3aed' });            // solo esos tokens
+          const completo = themeCss({ brand: '#7c3aed' }, { full: true }); // todos los tokens
+          restoreTheme('mi-app-tema');                                    // el que guardó el editor
+        </script>
+      </sami-code-snippet>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-status" aria-labelledby="sami-docs-status-h">
+      <h2 id="sami-docs-status-h">Estados y severidad</h2>
+      <p>Además de éxito, aviso, error e información, SAMI trae crítico y neutral, y estados semánticos agrupados por categoría. Cada estado usa uno de los ocho tonos del diseño, con su icono y su nombre en tres idiomas: el color nunca va solo. Los aceptan las props tone de badge, alert, banner, toast, timeline, progress, modal, alert-dialog, auth-layout, calendar, kanban y data-table.</p>
+      <div class="sami-docs-status">
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Severidad</h3>
+          <div class="sami-gallery-row">
+            <sami-badge tone="success" icon="auto"></sami-badge>
+            <sami-badge tone="warning" icon="auto"></sami-badge>
+            <sami-badge tone="danger" icon="auto"></sami-badge>
+            <sami-badge tone="info" icon="auto"></sami-badge>
+            <sami-badge tone="critical" icon="auto"></sami-badge>
+            <sami-badge tone="neutral" icon="auto"></sami-badge>
+          </div>
+          <div class="sami-gallery-row">
+            <sami-badge tone="success" variant="solid">Pagada</sami-badge>
+            <sami-badge tone="warning" variant="solid">Por vencer</sami-badge>
+            <sami-badge tone="danger" variant="solid">Vencida</sami-badge>
+            <sami-badge tone="info" variant="solid">Nueva versión</sami-badge>
+            <sami-badge tone="critical" variant="solid">Caída total</sami-badge>
+            <sami-badge tone="neutral" variant="solid">Archivada</sami-badge>
+          </div>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Estado de operación</h3>
+          <div class="sami-gallery-row">
+            <sami-badge tone="pending"></sami-badge>
+            <sami-badge tone="processing"></sami-badge>
+            <sami-badge tone="completed"></sami-badge>
+            <sami-badge tone="failed"></sami-badge>
+            <sami-badge tone="cancelled"></sami-badge>
+          </div>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Interacción</h3>
+          <div class="sami-gallery-row">
+            <sami-badge tone="confirmation"></sami-badge>
+            <sami-badge tone="loading"></sami-badge>
+            <sami-badge tone="disabled" variant="outline"></sami-badge>
+          </div>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Disponibilidad</h3>
+          <div class="sami-gallery-row">
+            <sami-badge tone="online"></sami-badge>
+            <sami-badge tone="offline"></sami-badge>
+            <sami-badge tone="maintenance"></sami-badge>
+            <sami-badge tone="degraded"></sami-badge>
+          </div>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Novedades</h3>
+          <div class="sami-gallery-row">
+            <sami-badge tone="new"></sami-badge>
+            <sami-badge tone="updated"></sami-badge>
+            <sami-badge tone="deprecated"></sami-badge>
+            <sami-badge tone="experimental"></sami-badge>
+          </div>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Seguridad</h3>
+          <div class="sami-gallery-row">
+            <sami-badge tone="secure"></sami-badge>
+            <sami-badge tone="unauthorized"></sami-badge>
+            <sami-badge tone="forbidden"></sami-badge>
+            <sami-badge tone="expired"></sami-badge>
+          </div>
+        </div>
+      </div>
+      <h3 class="sami-docs-h3">En avisos, barras y líneas de tiempo</h3>
+      <div class="sami-docs-status-stack">
+        <sami-alert tone="critical" heading="Servicio de facturación caído">No se están emitiendo comprobantes desde las 09:40. El equipo de guardia ya está trabajando.</sami-alert>
+        <sami-alert tone="maintenance" heading="Mantenimiento el domingo">De 02:00 a 04:00 no podrás emitir facturas.</sami-alert>
+        <sami-alert tone="forbidden" variant="outline">No tienes permiso para ver los reportes de Norte Labs S.A.C.</sami-alert>
+        <sami-alert tone="experimental">El asistente de conciliación está en prueba: revisa sus sugerencias antes de aceptarlas.</sami-alert>
+        <sami-banner tone="degraded" message="Pagos con tarjeta más lentos de lo normal. Estamos revisando la pasarela."></sami-banner>
+        <div class="sami-panel">
+          <sami-progress label="Importando facturas" value="64" tone="processing"></sami-progress>
+          <sami-progress label="Copia de seguridad" value="100" tone="completed"></sami-progress>
+          <sami-progress label="Sincronización con el banco" value="35" tone="failed"></sami-progress>
+        </div>
+        <div class="sami-panel">
+          <sami-timeline id="sami-docs-st-timeline" items='[{"title":"Pedido entregado","tone":"completed","time":"Hoy, 10:20"},{"title":"En reparto","tone":"processing","time":"Hoy, 08:05"},{"title":"Pago pendiente de confirmar","tone":"pending","time":"Ayer, 18:40"},{"title":"Cupón caducado","tone":"expired","time":"Ayer, 18:39"}]'></sami-timeline>
+        </div>
+      </div>
+      <h3 class="sami-docs-h3">En avisos emergentes</h3>
+      <div class="sami-gallery-row">
+        <sami-button id="sami-docs-st-import" variant="secondary" icon="upload" label="Importar (en proceso → completado)"></sami-button>
+        <sami-button id="sami-docs-st-degraded" variant="secondary" icon="trending-down" label="Servicio degradado"></sami-button>
+        <sami-button id="sami-docs-st-critical" variant="secondary" icon="octagon-alert" label="Crítico"></sami-button>
+        <sami-button id="sami-docs-st-expired" variant="secondary" icon="timer-off" label="Sesión caducada"></sami-button>
+      </div>
+      <sami-code-snippet heading="Cómo usarlo">
+        <script type="text/plain" data-language="html" data-label="HTML">
+          <!-- Un estado en cualquier prop tone: trae su icono y, si no hay texto, su nombre -->
+          <sami-badge tone="processing"></sami-badge>
+          <sami-badge tone="completed">Factura F-0193 emitida</sami-badge>
+          <sami-alert tone="forbidden">No tienes permiso para ver este reporte.</sami-alert>
+          <sami-banner tone="maintenance" message="Mantenimiento el domingo de 02:00 a 04:00."></sami-banner>
+
+          <!-- Con tu propio HTML: tokens --sami-critical, --sami-neutral, --sami-discovery… -->
+          <span class="sami-status sami-tone--critical"><span class="sami-status__dot"></span> Caída total</span>
+        </script>
+        <script type="text/plain" data-language="js" data-label="JavaScript">
+          import { toast, resolveTone, statusLabel, registerStatus } from '@jersson-arrivasplata-rojas/sami';
+
+          const id = await toast.loading('Importando 42 facturas…');   // no se cierra solo
+          toast.update(id, { title: '42 facturas importadas', tone: 'completed' });
+          toast.status('degraded', 'Pagos más lentos de lo normal');
+
+          resolveTone('forbidden');   // 'danger'
+          statusLabel('maintenance'); // 'En mantenimiento' / 'Under maintenance' / 'Em manutenção'
+
+          // Un estado propio: desde ahora lo aceptan todos los componentes
+          registerStatus('draft', { tone: 'neutral', icon: 'pencil', label: 'Borrador', category: 'operation' });
+        </script>
+      </sami-code-snippet>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-variants" aria-labelledby="sami-docs-variants-h">
+      <h2 id="sami-docs-variants-h">Botones y colores propios sin romper el diseño</h2>
+      <p>No edites los estilos de SAMI. Crea una clase tuya y redefine en ella los tokens: solo cambia lo que está dentro de esa clase, el resto del sistema sigue igual y las actualizaciones de SAMI no pisan tus cambios.</p>
+      <div class="sami-docs-cols">
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Del sistema</h3>
+          <div class="sami-gallery-row">
+            <sami-button variant="primary" icon="plus" label="Nuevo pedido"></sami-button>
+            <sami-button variant="secondary" label="Exportar"></sami-button>
+          </div>
+        </div>
+        <div class="sami-panel mi-promo">
+          <h3 class="sami-docs-h3">Con la clase .mi-promo</h3>
+          <div class="sami-gallery-row">
+            <sami-button variant="primary" icon="sparkles" label="Comprar ahora"></sami-button>
+            <sami-button variant="secondary" label="Ver oferta"></sami-button>
+            <sami-badge tone="accent">-30 %</sami-badge>
+          </div>
+        </div>
+        <div class="sami-panel mi-verde">
+          <h3 class="sami-docs-h3">Con la clase .mi-verde</h3>
+          <div class="sami-gallery-row">
+            <sami-button variant="primary" icon="check" label="Confirmar"></sami-button>
+            <sami-switch label="Envío ecológico" checked></sami-switch>
+          </div>
+        </div>
+      </div>
+      <h3 class="sami-docs-h3">Reglas para nuevos colores</h3>
+      <ol class="sami-docs-steps">
+        <li>Usa tu propio prefijo (--mi-…) para no chocar con --sami-….</li>
+        <li>Define siempre el valor del tema claro y el del oscuro.</li>
+        <li>Comprueba el contraste: 4.5:1 para texto y 3:1 para bordes, iconos y foco.</li>
+        <li>No cambies el significado de los estados: verde es éxito y rojo es error.</li>
+        <li>Para un acento nuevo, genera todos sus pasos con brandCss() en vez de cambiar solo uno.</li>
+      </ol>
+      <sami-code-snippet heading="Variantes y colores propios">
+        <script type="text/plain" data-language="css" data-label="Clase con tokens">
+          /* Solo afecta a lo que está dentro de .mi-promo */
+          .mi-promo {
+            --sami-accent: #e11d48;
+            --sami-accent-hover: #c61a3f;
+            --sami-accent-press: #ab1637;
+            --sami-accent-ink: #ffffff;
+            --sami-accent-text: #cf1b42;
+            --sami-accent-soft: #fce8ed;
+            --sami-focus: #e11d48;
+          }
+          /* Pasos propios del tema oscuro (brandCss los calcula con contraste AA) */
+          [data-theme="dark"] .mi-promo {
+            --sami-accent: #e63f63;
+            --sami-accent-hover: #e84e6f;
+            --sami-accent-press: #cf3959;
+            --sami-accent-ink: #111827;
+            --sami-accent-text: #ef839a;
+            --sami-accent-soft: rgba(239, 131, 154, 0.14);
+            --sami-focus: #ef839a;
+          }
+        </script>
+        <script type="text/plain" data-language="js" data-label="Generarla con JavaScript">
+          import { applyBrand, brandCss } from '@jersson-arrivasplata-rojas/sami';
+
+          // Crea (o reemplaza) <style id="mi-promo"> con los pasos claros y oscuros
+          applyBrand('#e11d48', { selector: '.mi-promo', id: 'mi-promo' });
+
+          // O copia el CSS a tu hoja
+          console.log(brandCss('#0f766e', { selector: '.mi-verde' }));
+        </script>
+        <script type="text/plain" data-language="css" data-label="Un color nuevo">
+          :root {
+            --mi-teal: #0f766e;
+            --mi-teal-soft: #e6f4f1;
+          }
+          [data-theme="dark"] {
+            --mi-teal: #2dd4bf;
+            --mi-teal-soft: rgba(45, 212, 191, 0.14);
+          }
+          .mi-etiqueta {
+            padding: 2px var(--sami-space-2);
+            border-radius: var(--sami-radius-full);
+            background: var(--mi-teal-soft);
+            color: var(--mi-teal);
+          }
+        </script>
+        <script type="text/plain" data-language="html" data-label="HTML">
+          <div class="mi-promo">
+            <sami-button variant="primary" label="Comprar ahora"></sami-button>
+          </div>
+          <span class="mi-etiqueta">Ecológico</span>
+        </script>
+      </sami-code-snippet>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-foundations" aria-labelledby="sami-docs-foundations-h">
+      <h2 id="sami-docs-foundations-h">Tipografía, espacios, radios e iconos</h2>
+      <p>Las mismas escalas en todos los componentes. Úsalas también en tu código para que lo tuyo se vea parte del sistema.</p>
+      <div class="sami-docs-cols">
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Tipografía</h3>
+          <p class="sami-small sami-text-muted">Inter si está instalada; si no, la fuente del sistema. No se descarga ninguna fuente.</p>
+          <ul id="sami-docs-type" class="sami-docs-scale"></ul>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Espacios (escala de 4 px)</h3>
+          <ul id="sami-docs-space" class="sami-docs-scale"></ul>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Radios y sombras</h3>
+          <div id="sami-docs-radius" class="sami-docs-radius"></div>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Iconos</h3>
+          <p class="sami-small sami-text-muted">Trazo de 2 px sobre 24 × 24, derivados de Lucide (licencia ISC). Añade los tuyos con registerIcons(). <a href="#sami-docs-icons">Ver el catálogo completo</a>.</p>
+          <div class="sami-docs-icons">
+            <sami-icon name="calculator" size="22" label="calculator"></sami-icon>
+            <sami-icon name="palette" size="22" label="palette"></sami-icon>
+            <sami-icon name="rocket" size="22" label="rocket"></sami-icon>
+            <sami-icon name="book-open" size="22" label="book-open"></sami-icon>
+            <sami-icon name="git-pull-request" size="22" label="git-pull-request"></sami-icon>
+            <sami-icon name="scale" size="22" label="scale"></sami-icon>
+            <sami-icon name="award" size="22" label="award"></sami-icon>
+            <sami-icon name="puzzle" size="22" label="puzzle"></sami-icon>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-icons" aria-labelledby="sami-docs-icons-h">
+      <h2 id="sami-docs-icons-h">Iconos</h2>
+      <p>El set de iconos de SAMI: línea de 2 px, esquinas redondeadas y el mismo tamaño óptico. Busca, cambia el tamaño o el grosor y pulsa uno para copiar su código.</p>
+      <div id="sami-docs-icons-body" class="sami-docs-dev"></div>
+    </section>
+
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación"></nav>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>
