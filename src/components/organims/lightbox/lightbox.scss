@@ -228,3 +228,48 @@ sami-lightbox {
     margin-top: 0;
   }
 }
+
+/* mosaic: filas del mismo alto; cada 7 fotos, 1.ª, 4.ª y 5.ª ocupan dos columnas */
+.sami-lightbox__grid--mosaic {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: var(--sami-lightbox-row, 140px);
+  grid-auto-flow: dense;
+  gap: var(--sami-space-2);
+  > li:nth-child(7n + 1),
+  > li:nth-child(7n + 4),
+  > li:nth-child(7n + 5) {
+    grid-column: span 2;
+  }
+  .sami-lightbox__thumb {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+@media (min-width: 768px) {
+  .sami-lightbox__grid--mosaic {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: var(--sami-lightbox-row, 180px);
+  }
+}
+
+/* Última celda con la llamada a la acción */
+.sami-lightbox__cta {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 120px;
+  padding: var(--sami-space-4);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-ink);
+  color: var(--sami-bg);
+}
+/* Más específico que el color de enlace global (.sami-body a:not([class])) */
+.sami-lightbox__grid .sami-lightbox__cta a,
+.sami-lightbox__grid .sami-lightbox__cta a[href] {
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+.sami-lightbox__grid--mosaic > .sami-lightbox__cta {
+  grid-column: span 2;
+}

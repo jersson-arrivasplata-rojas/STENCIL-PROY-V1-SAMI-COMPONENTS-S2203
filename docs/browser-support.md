@@ -4,7 +4,7 @@ Hay cientos de navegadores, pero casi todos usan uno de unos pocos **motores de 
 
 ## Cómo lo consigue
 
-1. **Dos builds.** `sami.esm.js` (ES2017, `type="module"`) para navegadores actuales y `sami.js` (ES5 con *polyfills*, `nomodule`) para los antiguos. El navegador carga solo la que entiende.
+1. **Un build moderno.** SAMI se compila con Stencil 4: un solo build en módulos ES (`sami.esm.js`, `type="module"`). El soporte oficial de Stencil 4 es **Chrome y Edge 79+, Firefox 70+ y Safari 14+** (también en iOS). Stencil 4 ya no genera la versión ES5: los navegadores anteriores no cargan los componentes y muestran el HTML de la página y el `<noscript>`.
 2. **CSS con respaldo.** Cada propiedad moderna lleva antes una alternativa que entienden los antiguos:
    - `color-mix()` → color sólido del token;
    - `inset` → `top/right/bottom/left`;
@@ -21,9 +21,9 @@ Hay cientos de navegadores, pero casi todos usan uno de unos pocos **motores de 
 |---|---|---|
 | **Blink** (Chromium) | Chrome, Edge, Opera, Brave, Vivaldi, Samsung Internet, Yandex, UC, Arc, Whale y la mayoría de navegadores Android | Completo |
 | **Gecko** | Firefox, Firefox ESR, Tor Browser, LibreWolf, Waterfox, Floorp, Mull | Completo |
-| **WebKit** | Safari (macOS, iOS y iPadOS), y **todos** los navegadores de iOS (Chrome, Firefox o Edge en iPhone usan WebKit), Orion, GNOME Web (Epiphany) | Completo desde Safari 15.4; funcional desde 10.1 con las degradaciones de abajo |
-| **Goanna** | Pale Moon, Basilisk | Funcional (build ES5); el aspecto se simplifica |
-| **EdgeHTML** | Edge 12–18 (antiguo) | Funcional desde Edge 16 (build ES5) |
+| **WebKit** | Safari (macOS, iOS y iPadOS), y **todos** los navegadores de iOS (Chrome, Firefox o Edge en iPhone usan WebKit), Orion, GNOME Web (Epiphany) | Completo desde Safari 15.4; funcional desde 14 con las degradaciones de abajo |
+| **Goanna** | Pale Moon, Basilisk | Fuera del soporte de Stencil 4: según la versión, funcional o estático |
+| **EdgeHTML** | Edge 12–18 (antiguo) | Estático: no carga los componentes |
 | **Presto** | Opera ≤ 12, Opera Mini (modo extremo) | Contenido estático y `<noscript>`; sin componentes interactivos |
 | **Trident** | Internet Explorer 11 y anteriores | **No soportado**: no tiene variables CSS. Se ve el `<noscript>` y el HTML base |
 | **KHTML** | Konqueror (antiguo) | Contenido estático |
@@ -40,20 +40,18 @@ Hay cientos de navegadores, pero casi todos usan uno de unos pocos **motores de 
 | `:has()` (Firefox < 121, Safari < 15.4) | Algunos detalles visuales que dependen del contenido (resaltar el grupo que tiene el foco, ajustes de espaciado) no se aplican; el funcionamiento no cambia. |
 | Container queries (Chrome < 105, Safari < 16) | Las cifras de `sami-stat` usan tamaño fijo. |
 | `dvh` (Safari < 15.4) | Las hojas a pantalla completa usan `vh`. En iOS antiguo pueden quedar bajo la barra del navegador. |
-| `gap` en flexbox (Safari < 14.1) | Menos separación en algunos grupos. |
-| `ResizeObserver` (Safari < 13.1) | Gráficos y barra lateral se recalculan al cambiar el tamaño de la ventana. |
-| Pointer Events (Safari < 13) | Arrastrar no funciona en `sami-sortable`, `sami-kanban` ni en el borde de `sami-app-sidebar`; el teclado sí. |
+| `gap` en flexbox (Safari 14.0) | Menos separación en algunos grupos. |
 
 ### Las demos
 
-Los componentes funcionan en las dos builds. El código propio de las demos (menú del panel, traducción de la galería, laboratorio de marca) son módulos ES2018 sin `?.` ni `??`, así que corre en todo navegador que carga `type="module"` (Chrome 61+, Firefox 60+, Safari 11.1+, Edge 79+). En los que solo cargan la build ES5, la galería muestra los componentes en español pero sin el menú lateral ni el cambio de idioma; para ir de una página a otra está el índice del paginador, al final de cada página.
+El código propio de las demos (menú del panel, traducción de la galería, laboratorio de marca) son módulos ES2018 sin `?.` ni `??`, así que corre en todos los navegadores que soporta Stencil 4. En los anteriores, la galería muestra el HTML de cada página; para ir de una a otra está el índice del paginador, al final de cada página.
 
 ## Los navegadores, uno por uno
 
 Agrupados por el motor que usan por dentro, que es lo que decide cómo se ve SAMI.
 
 - **Completo:** todos los componentes, animaciones y temas.
-- **Funcional:** la build ES5 con las simplificaciones de la tabla anterior.
+- **Funcional:** dentro del soporte de Stencil 4, con las simplificaciones de la tabla anterior.
 - **Estático:** el HTML de la página, los enlaces, el índice de páginas y el `<noscript>`, sin componentes interactivos.
 
 En iPhone y iPad **todos** los navegadores usan WebKit, así que allí cuentan como Safari.
@@ -68,14 +66,14 @@ En iPhone y iPad **todos** los navegadores usan WebKit, así que allí cuentan c
 | **Blink en la nube** | Puffin | Completo: la página se ejecuta en un Chromium del servidor y llega como imagen. |
 | **Gecko** | Mozilla Firefox, Firefox ESR, Beta, Developer Edition y Nightly, Zen Browser, Waterfox, Tor Browser, Mullvad Browser, LibreWolf, Floorp, IronFox, Mull, Ghostery Private Browser, Firefox Focus (Android), Iceraven, r3dfox, GNU IceCat, Midori (versiones actuales), Sailfish Browser, SeaMonkey | Completo; SeaMonkey e IceCat según la versión de Gecko que traigan |
 | **Gecko sin JavaScript** | Tor Browser en nivel «Más seguro» | Estático |
-| **Goanna / UXP** | Pale Moon, Basilisk, K-Meleon (actual), Arctic Fox | Funcional (build ES5); el aspecto se simplifica |
-| **WebKit** | Safari, Orion, GNOME Web (Epiphany), iCab, Luakit, Nyxt, Surf, BadWolf, Quiche Browser, Nook, Onion Browser y cualquier navegador en iOS | Completo desde Safari 15.4; funcional desde 10.1 |
+| **Goanna / UXP** | Pale Moon, Basilisk, K-Meleon (actual), Arctic Fox | Fuera del soporte de Stencil 4: según la versión, funcional o estático |
+| **WebKit** | Safari, Orion, GNOME Web (Epiphany), iCab, Luakit, Nyxt, Surf, BadWolf, Quiche Browser, Nook, Onion Browser y cualquier navegador en iOS | Completo desde Safari 15.4; funcional desde 14 |
 | **WebKit antiguo** | OmniWeb, BlackBerry Browser, Nokia Browser | Funcional o estático, según la versión |
 | **Motores nuevos** | Ladybird (LibWeb), Servo / servoshell, Flow | Siguen los estándares; en evolución |
 | **Sin JavaScript o casi** | NetSurf, Dillo, IBrowse, AWeb, NetFront (antiguo), Opera Mini y UC Mini en modo ahorro | Estático |
 | **Texto** | Lynx, Links, ELinks, w3m | Estático: encabezados, listas, enlaces y el índice de páginas se navegan con el teclado |
 | **Texto sobre Firefox** | Browsh | Completo (usa Firefox por debajo y lo dibuja en la terminal) |
-| **Históricos** | Internet Explorer, Microsoft Edge Legacy (12–15), Netscape Navigator, Mosaic, Camino, Flock, RockMelt, Mozilla Phoenix y Firebird, Opera Presto, Pocket Internet Explorer, Google Chrome Frame | Estático. Edge Legacy 16–18 es funcional. Las páginas llevan `<meta http-equiv="X-UA-Compatible" content="IE=edge">`, para que IE no use el modo de compatibilidad. |
+| **Históricos** | Internet Explorer, Microsoft Edge Legacy (12–15), Netscape Navigator, Mosaic, Camino, Flock, RockMelt, Mozilla Phoenix y Firebird, Opera Presto, Pocket Internet Explorer, Google Chrome Frame | Estático, también Edge Legacy 16–18. Las páginas llevan `<meta http-equiv="X-UA-Compatible" content="IE=edge">`, para que IE no use el modo de compatibilidad. |
 | **Sin datos públicos del motor** | Heion, Hermes Browser, Amelinium, Startpage Browser | Si siguen los estándares, como Blink, Gecko o WebKit; si no, estático |
 
 ### Lo que se ve sin JavaScript
@@ -104,11 +102,11 @@ Esta versión se verificó sobre la demo (`www/`) con:
 - **Firefox** (Gecko): capturas del panel y de la galería con los componentes cargados.
 - **Las pruebas unitarias** (`npx stencil test --spec`).
 
-Los motores minoritarios de la tabla (Goanna, Presto, KHTML, Servo, LibWeb, NetSurf) y los navegadores de texto se cubren por diseño: HTML semántico, `<noscript>` y build ES5. **No se probaron uno por uno.** Antes de comprometer soporte con un cliente concreto, haz una pasada en BrowserStack, LambdaTest o el dispositivo real.
+Los motores minoritarios de la tabla (Goanna, Presto, KHTML, Servo, LibWeb, NetSurf) y los navegadores de texto se cubren por diseño: HTML semántico y `<noscript>`. **No se probaron uno por uno.** Antes de comprometer soporte con un cliente concreto, haz una pasada en BrowserStack, LambdaTest o el dispositivo real.
 
 ## Recomendaciones para tu página
 
-- Carga siempre las dos etiquetas `<script>`, la `type="module"` y la `nomodule`, como en la [guía de inicio](getting-started.md).
+- Carga SAMI con `<script type="module">`, como en la [guía de inicio](getting-started.md). Desde Stencil 4 no hay versión `nomodule`.
 - Incluye `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`.
 - Pon un `<noscript>` con lo esencial (ver [SEO](seo.md)).
 - No dependas solo del ratón: todos los componentes de SAMI funcionan con teclado, y tu contenido también debería.

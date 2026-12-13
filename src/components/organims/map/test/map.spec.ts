@@ -159,3 +159,62 @@ describe('sami-map: tramos de viaje y coordenadas', () => {
     expect(r.duration).toBe(111);
   });
 });
+
+describe('sami-map: iconos, nombres, ficha fija y pantalla completa', () => {
+  const MK = JSON.stringify([
+    { id: 'mp', lat: -13.163, lng: -72.545, label: 'Machu Picchu', icon: 'mountain', image: 'mp.jpg', meta: 'Desde S/ 420', href: '/tour/mp', showLabel: true },
+    { id: 'vs', lat: -13.33, lng: -72.08, label: 'Valle Sagrado' },
+  ]);
+  const sized = async (html: string) => {
+    const page = await newSpecPage({ components: [SamiMap], html });
+    await new Promise(r => setTimeout(r, 30));
+    const inst = page.rootInstance as any;
+    inst.w = 600;
+    inst.h = 400;
+    await page.waitForChanges();
+    return page;
+  };
+
+  it('icono dentro del pin y nombre visible solo donde se pide', async () => {
+    const page = await sized(`<sami-map center="-13.25,-72.3" zoom="9" markers='${MK}'></sami-map>`);
+    const mk = page.root.querySelectorAll('.sami-map__marker');
+    expect(mk[0].querySelector('.sami-map__pin--icon sami-icon').getAttribute('name')).toBe('mountain');
+    expect(mk[0].querySelector('.sami-map__label').textContent).toBe('Machu Picchu');
+    expect(mk[1].querySelector('.sami-map__label')).toBeNull();
+  });
+
+  it('labels muestra el nombre de todos', async () => {
+    const page = await sized(`<sami-map labels center="-13.25,-72.3" zoom="9" markers='${MK}'></sami-map>`);
+    expect(page.root.querySelectorAll('.sami-map__label').length).toBe(2);
+  });
+
+  it('popup="dock": ficha abajo con foto, dato y enlace', async () => {
+    const page = await sized(`<sami-map popup="dock" center="-13.25,-72.3" zoom="9" markers='${MK}'></sami-map>`);
+    page.root.selected = 'mp';
+    await page.waitForChanges();
+    const dock = page.root.querySelector('.sami-map__dock');
+    expect(dock.getAttribute('role')).toBe('dialog');
+    expect(dock.querySelector('.sami-map__popup-title').textContent).toBe('Machu Picchu');
+    expect(dock.querySelector('.sami-map__popup-meta').textContent).toBe('Desde S/ 420');
+    expect(dock.querySelector('img').getAttribute('src')).toBe('mp.jpg');
+    expect(dock.querySelector('sami-button').getAttribute('href')).toBe('/tour/mp');
+    expect(page.root.querySelector('.sami-map__popup')).toBeNull();
+  });
+
+  it('expandable: botón de pantalla completa que emite samiExpand', async () => {
+    const page = await sized(`<sami-map expandable markers='${MK}'></sami-map>`);
+    const spy = jest.fn();
+    page.root.addEventListener('samiExpand', (e: CustomEvent) => spy(e.detail));
+    const btn = page.root.querySelector('.sami-map__ctl--expand') as HTMLButtonElement;
+    expect(btn.getAttribute('aria-label')).toBe('Pantalla completa');
+    btn.click();
+    await page.waitForChanges();
+    expect(page.root.querySelector('.sami-map').classList.contains('is-full')).toBe(true);
+    expect(btn.getAttribute('aria-pressed')).toBe('true');
+    expect(spy).toHaveBeenCalledWith(true);
+    await page.root.toggleExpand(false);
+    await page.waitForChanges();
+    expect(page.root.querySelector('.sami-map').classList.contains('is-full')).toBe(false);
+    expect(spy).toHaveBeenLastCalledWith(false);
+  });
+});

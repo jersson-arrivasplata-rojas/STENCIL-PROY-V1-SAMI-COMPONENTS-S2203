@@ -1,4 +1,5 @@
 import { Component, Element, Prop, State, h } from '@stencil/core';
+import { hostChildren } from '../../../../utils/slots';
 
 @Component({
 	tag: 'sami-slider',
@@ -31,7 +32,7 @@ export class Slider {
 		this.host.className = '';
 
 		//this.slides = this.host.querySelectorAll('li');
-		this.slides = Array.from(this.host.children);
+		this.slides = hostChildren(this.host);
 
 		this.slidesCount = this.slides.length;
 	}

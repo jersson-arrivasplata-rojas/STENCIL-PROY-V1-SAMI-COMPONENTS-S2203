@@ -16,13 +16,13 @@ al detenerla o al salir de la página.
 
 ## Properties
 
-| Property     | Attribute    | Description                                                             | Type                      | Default           |
-| ------------ | ------------ | ----------------------------------------------------------------------- | ------------------------- | ----------------- |
-| `continuous` | `continuous` | Sigue leyendo después de cada código (si no, se detiene en el primero). | `boolean`                 | `false`           |
-| `facing`     | `facing`     | Cámara: trasera (`environment`) o frontal (`user`).                     | `"environment" \| "user"` | `'environment'`   |
-| `formats`    | `formats`    | Formatos que se buscan: JSON o array (`qr_code`, `ean_13`…).            | `string \| string[]`      | `DEFAULT_FORMATS` |
-| `label`      | `label`      | Nombre accesible del lector.                                            | `string`                  | `undefined`       |
-| `manual`     | `manual`     | Muestra el campo para escribir el código a mano.                        | `boolean`                 | `true`            |
+| Property     | Attribute    | Description                                                             | Type                      | Default                                                                                                   |
+| ------------ | ------------ | ----------------------------------------------------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `continuous` | `continuous` | Sigue leyendo después de cada código (si no, se detiene en el primero). | `boolean`                 | `false`                                                                                                   |
+| `facing`     | `facing`     | Cámara: trasera (`environment`) o frontal (`user`).                     | `"environment" \| "user"` | `'environment'`                                                                                           |
+| `formats`    | `formats`    | Formatos que se buscan: JSON o array (`qr_code`, `ean_13`…).            | `string \| string[]`      | `['qr_code', 'ean_13', 'ean_8', 'code_128', 'code_39', 'upc_a', 'upc_e', 'itf', 'data_matrix', 'pdf417']` |
+| `label`      | `label`      | Nombre accesible del lector.                                            | `string`                  | `undefined`                                                                                               |
+| `manual`     | `manual`     | Muestra el campo para escribir el código a mano.                        | `boolean`                 | `true`                                                                                                    |
 
 
 ## Events
@@ -38,6 +38,12 @@ al detenerla o al salir de la página.
 ### `scanImage(file: Blob) => Promise<ScanResult | null>`
 
 Lee el código de una imagen (archivo o blob). Devuelve el resultado o `null`.
+
+#### Parameters
+
+| Name   | Type   | Description |
+| ------ | ------ | ----------- |
+| `file` | `Blob` |             |
 
 #### Returns
 

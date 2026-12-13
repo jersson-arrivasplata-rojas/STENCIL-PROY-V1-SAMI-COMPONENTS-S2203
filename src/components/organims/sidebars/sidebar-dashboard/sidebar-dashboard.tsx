@@ -1,5 +1,6 @@
 import { Component, Element, h, Listen, Method, State } from '@stencil/core';
-import { Devices } from '@jersson-arrivasplata-rojas/sami-utils/core/build';
+import { Devices } from '@jersson-arrivasplata-rojas/sami-utils';
+import { hostChildren } from '../../../../utils/slots';
 
 @Component({
   tag: 'sami-sidebar-dashboard',
@@ -34,7 +35,7 @@ export class SidebarDashboard {
     this.class = (className).split(' ');
     this.host.className = '';
 
-    this.children = Array.from(this.host.children);
+    this.children = hostChildren(this.host);
 
     (this.children).forEach(x => {
       const part = (x.getAttribute('part') || '').split(/\s+/);

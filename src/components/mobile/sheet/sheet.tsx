@@ -3,6 +3,7 @@ import { closeDialog, isDialogOpen, openDialog } from '../../../utils/dialog';
 import { parseJson, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { haptic, onBackButton } from '../../../utils/platform';
+import { hostChildren } from '../../../utils/slots';
 
 /**
  * Hoja inferior con alturas de parada (bottom sheet): sube desde abajo y se queda en
@@ -71,7 +72,7 @@ export class Sheet {
 
   componentWillLoad() {
     this.current = this.startPoint();
-    this.hasFooter = Array.prototype.some.call(this.host.children, (c: Element) => c.getAttribute('slot') === 'footer');
+    this.hasFooter = hostChildren(this.host).some((c: Element) => c.getAttribute('slot') === 'footer');
   }
 
   componentDidLoad() {

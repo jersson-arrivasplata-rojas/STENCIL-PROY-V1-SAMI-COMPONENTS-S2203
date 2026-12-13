@@ -47,6 +47,12 @@ Type: `Promise<void>`
 
 Abre un lado.
 
+#### Parameters
+
+| Name   | Type               | Description |
+| ------ | ------------------ | ----------- |
+| `side` | `"start" \| "end"` |             |
+
 #### Returns
 
 Type: `Promise<void>`

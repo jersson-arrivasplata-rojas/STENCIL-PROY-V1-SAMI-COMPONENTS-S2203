@@ -1,6 +1,10 @@
 import { Component, Element, Event, EventEmitter, h, Host, Listen, Method, Prop, State, Watch } from '@stencil/core';
 import { uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { hostChildren } from '../../../utils/slots';
+
+/** Punto o título que lleva a una posición (las flechas mueven el foco entre ellos). */
+const isIndicator = (el: HTMLElement | null) => !!el && (el.classList.contains('sami-carousel__dot') || el.classList.contains('sami-carousel__tab'));
 
 /**
  * Carrusel de contenido (banners, tarjetas, testimonios). Cada hijo es una
@@ -12,6 +16,9 @@ import { t } from '../../../utils/i18n';
  *   el ratón o enfocar, y no arranca si el sistema pide reducir el movimiento.
  *   El punto actual muestra el progreso hasta el siguiente pase.
  * - `peek` deja asomar parte de la siguiente diapositiva (invita a deslizar).
+ * - `indicators="labels"` cambia los puntos por el título de cada diapositiva
+ *   (su `data-label`) sobre una barra que muestra el progreso del pase automático:
+ *   útil en portadas con pocas diapositivas («Servicios · Sectores · Catálogo»).
  * - Con el foco dentro, ← / → cambian de posición e Inicio / Fin van a los extremos.
  *
  * @slot - Las diapositivas (cualquier elemento).
@@ -44,8 +51,11 @@ export class Carousel {
   /** Muestra las flechas. */
   @Prop() showArrows: boolean = true;
 
-  /** Muestra los puntos de posición. */
+  /** Muestra los indicadores de posición (puntos o títulos). */
   @Prop() showDots: boolean = true;
+
+  /** Indicadores: `dots` (puntos) o `labels` (el `data-label` de cada diapositiva, con barra de progreso). */
+  @Prop() indicators: 'dots' | 'labels' = 'dots';
 
   /** Píxeles de la siguiente diapositiva que asoman por el borde (0 = ninguno). */
   @Prop() peek: number = 0;
@@ -57,6 +67,7 @@ export class Carousel {
   @State() count = 0;
   @State() visibleCount = 1;
   @State() playing = false;
+  @State() labels: string[] = [];
 
   private id = uniqueId('sami-carousel');
   private trackEl?: HTMLElement;
@@ -72,7 +83,9 @@ export class Carousel {
 
   componentWillLoad() {
     // Recuento y pase automático antes del primer render (evita renders extra)
-    this.count = Array.from(this.host.children).filter(el => !el.hasAttribute('hidden')).length;
+    const children = hostChildren(this.host).filter(el => !el.hasAttribute('hidden'));
+    this.count = children.length;
+    this.labels = children.map((el, i) => el.getAttribute('data-label') || String(i + 1));
     const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.playing = this.autoplay > 0 && !reduce;
     this.visibleCount = this.perViewNow();
@@ -124,11 +137,14 @@ export class Carousel {
   private labelSlides() {
     const list = this.slides();
     this.count = list.length;
+    const labels = list.map((el, i) => el.getAttribute('data-label') || String(i + 1));
+    if (labels.join('\u0000') !== this.labels.join('\u0000')) this.labels = labels;
     list.forEach((el, i) => {
       el.setAttribute('role', 'group');
       el.setAttribute('aria-roledescription', t('slide'));
       if (!el.hasAttribute('aria-label') || el.getAttribute('data-sami-auto-label') === '1') {
-        el.setAttribute('aria-label', t('slideOf', { n: i + 1, total: list.length }));
+        const pos = t('slideOf', { n: i + 1, total: list.length });
+        el.setAttribute('aria-label', el.hasAttribute('data-label') ? `${el.getAttribute('data-label')} (${pos})` : pos);
         el.setAttribute('data-sami-auto-label', '1');
       }
     });
@@ -236,16 +252,16 @@ export class Carousel {
     let target: number | null = null;
     if (ev.key === 'ArrowRight') target = this.index + (rtl ? -1 : 1);
     else if (ev.key === 'ArrowLeft') target = this.index + (rtl ? 1 : -1);
-    else if (ev.key === 'Home' && el && el.classList.contains('sami-carousel__dot')) target = 0;
-    else if (ev.key === 'End' && el && el.classList.contains('sami-carousel__dot')) target = n - 1;
+    else if (ev.key === 'Home' && isIndicator(el)) target = 0;
+    else if (ev.key === 'End' && isIndicator(el)) target = n - 1;
     if (target === null) return;
     if (!this.loop) target = Math.max(0, Math.min(n - 1, target));
     ev.preventDefault();
     this.scrollTo(target);
     // En los puntos, el foco acompaña a la posición (patrón de pestañas)
-    if (el && el.classList.contains('sami-carousel__dot')) {
+    if (isIndicator(el)) {
       const k = this.loop ? (target + n) % n : target;
-      const dot = this.host.querySelectorAll<HTMLElement>('.sami-carousel__dot')[k];
+      const dot = this.host.querySelectorAll<HTMLElement>('.sami-carousel__dot, .sami-carousel__tab')[k];
       dot && dot.focus();
     }
   };
@@ -320,13 +336,28 @@ export class Carousel {
             ] : null}
           </div>
           {(this.showDots && n > 1) || hasAuto ? (
-            <div class="sami-carousel__controls">
+            <div class={{ 'sami-carousel__controls': true, 'sami-carousel__controls--labels': this.indicators === 'labels' }}>
               {hasAuto ? (
                 <button type="button" class="sami-carousel__play" aria-label={this.playing ? t('pauseSlides') : t('playSlides')} onClick={this.togglePlay}>
                   <sami-icon name={this.playing ? 'pause' : 'play'} size={14}></sami-icon>
                 </button>
               ) : null}
-              {this.showDots && n > 1 ? (
+              {this.showDots && n > 1 && this.indicators === 'labels' ? (
+                <div class="sami-carousel__labels">
+                  {Array.from({ length: n }, (_, i) => (
+                    <button
+                      type="button"
+                      class={{ 'sami-carousel__tab': true, 'is-current': i === this.index }}
+                      tabindex={i === this.index ? '0' : '-1'}
+                      aria-current={i === this.index ? 'true' : undefined}
+                      aria-controls={`${this.id}-track`}
+                      onClick={() => this.scrollTo(i)}
+                    >
+                      <span class="sami-carousel__tab-text">{this.labels[i] || String(i + 1)}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : this.showDots && n > 1 ? (
                 <div class="sami-carousel__dots">
                   {Array.from({ length: n }, (_, i) => (
                     <button

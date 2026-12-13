@@ -1,5 +1,6 @@
 import { Component, Element, h, Host, Prop } from '@stencil/core';
 import { resolveTone, statusDef, statusIcon, ToneOrStatus } from '../../../utils/status';
+import { hostChildren } from '../../../utils/slots';
 
 /**
  * Pantalla de acceso: inicio de sesión, registro, recuperación, verificación,
@@ -49,7 +50,7 @@ export class AuthLayout {
   private hasFooter = false;
 
   componentWillLoad() {
-    const kids = Array.from(this.el.children);
+    const kids = hostChildren(this.el);
     this.hasLogo = kids.some(k => k.getAttribute('slot') === 'logo');
     this.hasAside = kids.some(k => k.getAttribute('slot') === 'aside');
     this.hasFooter = kids.some(k => k.getAttribute('slot') === 'footer');

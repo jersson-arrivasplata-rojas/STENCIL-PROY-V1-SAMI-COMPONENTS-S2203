@@ -2,6 +2,69 @@
 
 ## Sin publicar
 
+### Validación proactiva y reactiva
+- Los campos validan solos lo básico: obligatorio, correo (`type="email"`), dirección (`type="url"`), longitud mínima, mínimo y máximo (números y fechas) y `pattern`, con mensajes en español, inglés y portugués y `required-message` para un texto propio. Lo hacen `sami-text-field`, `sami-textarea`, `sami-password-field`, `sami-number-field`, `sami-select` (ahora con `required`), `sami-checkbox` y `sami-radio-group` (que gana `setFocus()`); todos tienen `checkValidity()` y `resetValidation()`.
+- Dos formas de trabajo con `validation`, en el campo o heredada del contenedor:
+  - `proactive` (por defecto): tras el primer intento (salir del campo o enviar), el campo se valida mientras se escribe y el rojo desaparece en cuanto el valor es correcto;
+  - `reactive`: el campo solo se valida al pedirlo; aunque se corrija, el error se queda hasta volver a pulsar el botón.
+- `sami-form`: al enviar valida todos sus campos, marca los errores, enfoca el primero y emite `samiSubmit` (`valid`, `values`) y `samiInvalid` (`count`); métodos `validate()`, `resetValidation()` y `getValues()`. Con `action`, si todo es válido, se envía como un formulario normal.
+- Utilidades públicas: `fieldError`, `validateFields`, `invalidFields`, `validationMode` y `shouldValidate`.
+- Galería: tarjeta **Validación proactiva y reactiva** en «Formularios y campos», con los dos formularios lado a lado. Dashboard: el modal «Nuevo informe» usa `sami-form` y deja elegir «Al escribir» o «Al guardar».
+
+### Barra lateral y slots con Stencil 4
+- Con Stencil 4, `host.children` está vacío hasta el primer render, así que varios componentes no veían sus hijos al cargar. `sami-app-shell` no reconocía su `sami-app-sidebar`: la barra clara quedaba dentro de un marco azul y los textos largos del menú se cortaban. Lo mismo afectaba a la detección del pie en `sami-modal`, `sami-drawer` y `sami-sheet`, del resumen en `sami-accordion`, de la marca en `sami-navbar` y `sami-site-footer`, y de otros componentes con slots (26 archivos en total). Todos leen ahora sus hijos con `hostChildren()` (`src/utils/slots.ts`), que funciona antes y después del primer render.
+
+### Viajes y turismo
+- Componente nuevo `sami-cover-card`: destino o colección a toda foto, con el título sobre un degradado, icono, texto corto y flecha; toda la tarjeta es el enlace (`href` pasa por `safeUrl`). En tarjetas estrechas el título se achica para no pisar la flecha.
+- Componentes ampliados:
+  - `sami-itinerary`: estado por actividad (`status`: `idea`, `planned`, `verify`, `pending`, `confirmed`, `partial`, `balance`, `cancelled`, `refunded`), cada uno con su color y texto; `highlight` marca lo recién agregado (con texto para lectores de pantalla); `layout="board"` muestra los días como columnas (1, 2 o 4 según el ancho del contenedor). En columnas estrechas el estado pasa debajo del nombre en vez de cortarlo;
+  - `sami-process variant="flow"`: nodos unidos por flechas (`connector` `arrow` o `chevron`), en fila en contenedores anchos y en columna en los estrechos; cada nodo con imagen o icono, insignia (`badge`) y destacado (`emphasis`); `numbered` añade el número de paso;
+  - `sami-map`: marcadores con icono (`icon`) y nombre visible (`showLabel`, o `labels` para todos); la ficha muestra foto y metadato (`image`, `meta`); `popup="dock"` la coloca abajo a lo ancho con «Ver detalles»; `expandable` añade pantalla completa (botón, método `toggleExpand()`, evento `samiExpand`; Esc sale);
+  - `sami-category-nav`: color por categoría en mosaico (`tone`: `accent`, `success`, `warning`, `danger`, `info`, `neutral`);
+  - `sami-listing-card`: `placeholder-icon` para las fichas sin foto.
+- Iconos nuevos: `expand`, `shrink`, `leaf`, `shopping-bag`, `hourglass` y `coins`.
+- «1 seleccionado» en singular (antes «1 seleccionados») en `sami-facet`, `sami-filter-pill`, `sami-combobox`, `sami-data-table` y `sami-whiteboard`.
+- Textos nuevos en español, inglés y portugués.
+- Galería: página **Viajes y turismo** (`components-turismo.html`) con 14 tarjetas armadas solo con SAMI: portada con buscador y destinos, menú de cuenta, Mi itinerario lateral y por días, resultados con filtros y mapa, rejilla de reservables e informativos, categorías con color, ficha de un lugar, modal «Agregar al itinerario», proceso y flujo de pago, estados de reserva, reglas y modalidades de pago. Traducida al inglés y al portugués; el traductor de la galería también traduce `dates`, `image-tag`, `price-note`, `price-unit`, `due-label`, `total-label`, `alt`, el texto de ejemplo de `sami-search-field` y los `value` que son frases.
+
+### Sass sin avisos al iniciar
+- `npm start` mostraba 272 avisos de obsolescencia de Sass (`@import`, funciones globales como `map-get` o `nth`, `if()` y `red()`/`green()`/`blue()`). Los estilos globales usan ahora `@use`/`@forward`, `sass:map`, `sass:list` y `sass:color`: 0 avisos y el `sami.css` generado es idéntico.
+
+### Stencil 4
+- **Cambio incompatible:** `@stencil/core` 2.22.3 → 4.45.6 (la versión estable más reciente). Stencil 3 y 4 ya no generan la versión ES5 (`sami.js` con `nomodule`): el soporte pasa a ser el oficial de Stencil 4, **Chrome y Edge 79+, Firefox 70+ y Safari 14+** (también iOS). Los navegadores anteriores muestran el HTML de la página y el `<noscript>`.
+- Quitada la etiqueta `<script nomodule src="…/sami.js">` de las demos y de la documentación: en Stencil 4 ese archivo reemplaza la página por un aviso en los navegadores antiguos.
+- `stencil.config.ts`: sin `buildEs5` ni los ajustes de compatibilidad que Stencil 3 eliminó (`cssVarsShim`, `dynamicImportShim`, `safari10`, `shadowDomShim`, `scriptDataOpts`); se mantienen los arreglos de slots.
+- Herramientas: `@stencil/sass` 3.3.4, TypeScript 5.8 (la de Stencil 4.45), Jest 29 y Puppeteer 24.
+- `@stencil/sass` 3.3 inyecta `variables.scss` y `mixins.scss` con `@use`, que no llega a los archivos importados: los parciales globales (`tokens`, `layout`, `field`…) los cargan con su propio `@use`.
+- Pruebas: `scripts/test-globals.js` apunta `localStorage`, `sessionStorage` y `navigator` a la ventana simulada (Node 22+ trae los suyos y Jest 29 los copiaba).
+- `card-code`, `sidebar` y `sidebar-dashboard` importan `Devices` desde la entrada principal de `@jersson-arrivasplata-rojas/sami-utils` (Stencil 4 respeta su campo `exports`).
+- Guía de navegadores, README, guía de inicio y `llms.txt` actualizados.
+
+### Piezas para portafolios, estudios profesionales y sitios industriales
+- Componentes nuevos:
+  - `sami-seal`: sello circular con texto alrededor y un centro libre (iniciales, logo o icono); variantes `solid`, `accent` y `outline`, giro lento opcional (`spin`) que respeta «reducir movimiento»;
+  - `sami-blueprint`: plano de medidas con cotas, todas las piezas a la misma escala, rectangulares o redondas, con barra de escala;
+  - `sami-architecture`: diagrama de arquitectura por capas (cliente, entrada, servicios, datos…), con nodos destacados, enlaces, separadores y columnas por capa; en pantallas estrechas las capas se apilan;
+  - `sami-anatomy`: explica las partes de un nombre o código (por ejemplo, el nombre de un repositorio), cada una con su leyenda;
+  - `sami-pay-info`: datos de pago (billeteras, cuenta, CCI) con botón de copiar en cada uno, titular y nota; en tarjeta o en una fila.
+- Componentes ampliados:
+  - `sami-carousel indicators="labels"`: pestañas con el título de cada diapositiva (`data-label`) y una barra que avanza con el autoplay y se detiene con «pausa»;
+  - `sami-process variant="milestones"`: trayectoria por hitos, en fila en contenedores anchos y en columna en los estrechos; `current` marca el paso actual (`aria-current="step"`);
+  - `sami-accordion toggle-all`: botón «Expandir todo / Contraer todo», métodos `expandAll()` y `collapseAll()` y ranura `summary` para un texto al lado;
+  - `sami-code-snippet runnable`: botón «Ejecutar» que emite `samiRun` y muestra la ranura `output` en un panel que se anuncia a los lectores de pantalla; `hide-heading` quita la cabecera;
+  - `sami-fab heading` y `description`: el menú se abre como panel de contacto con título;
+  - `sami-video-card layout="short"`: video vertical 9:16 con el título sobre la imagen;
+  - `sami-scrollspy variant="compact"` y `sticky`: índice plegable que muestra la sección actual y sigue la lectura; ranura `actions`;
+  - `sami-lightbox layout="mosaic"` y ranura `cta`: galería en mosaico con una casilla final de llamada a la acción.
+- Textos nuevos en español, inglés y portugués.
+- Galería: página **Sitios de referencia** (`components-referencia.html`) con 13 tarjetas, traducida al inglés y al portugués; el traductor de la galería también traduce los atributos `text`, `holder`, `note`, `methods`, `lanes`, `segments`, `images` y `actions`.
+- Galería: la tabla «¿Y los demás componentes?» de **Móvil e híbridas** ya no ensancha la página en pantallas de 360 px.
+
+### Autoría
+- `package.json`: `author` con nombre y sitio (https://jerssonarrivasplata.com).
+- LICENSE, créditos, CONTRIBUTING, `llms.txt` y los datos estructurados del panel enlazan al sitio del autor.
+- Todas las páginas de la demo llevan `<link rel="author" href="https://jerssonarrivasplata.com">`; el generador de la galería lo mantiene.
+
 ### Barra lateral entre páginas y contadores sobre iconos
 - `sami-nav remember="clave"`: en sitios de varias páginas HTML, al pulsar un enlace de la barra, la página nueva conserva el scroll de la barra y deja el foco en el enlace activo (con anillo si se llegó con teclado; Tab sigue desde ahí). Reintenta durante ~1,5 s si el menú se pinta tarde y no quita el foco si el usuario ya lo movió.
 - `rememberNav(el, opciones)` (también `sami.rememberNav`) hace lo mismo con cualquier menú propio; `scrollContainer(el)` da el contenedor que se desplaza.

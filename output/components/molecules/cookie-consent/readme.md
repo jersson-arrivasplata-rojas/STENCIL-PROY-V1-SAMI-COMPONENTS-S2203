@@ -48,6 +48,12 @@ Type: `Promise<CookieConsentValue>`
 
 Borra la decisión y vuelve a mostrar el aviso con la configuración abierta.
 
+#### Parameters
+
+| Name        | Type      | Description |
+| ----------- | --------- | ----------- |
+| `configure` | `boolean` |             |
+
 #### Returns
 
 Type: `Promise<void>`

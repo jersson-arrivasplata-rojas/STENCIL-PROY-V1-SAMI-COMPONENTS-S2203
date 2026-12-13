@@ -39,4 +39,19 @@ describe('sami-carousel', () => {
     expect(dots.length).toBe(3);
     expect(page.root.querySelectorAll('.sami-carousel__dot[tabindex="0"]').length).toBe(1);
   });
+
+  it('indicators="labels": un título por posición desde data-label', async () => {
+    const page = await newSpecPage({
+      components: [Carousel],
+      html: `<sami-carousel label="Portada" indicators="labels" autoplay="6000"><div data-label="Servicios">A</div><div data-label="Sectores">B</div><div>C</div></sami-carousel>`,
+    });
+    const tabs = Array.from(page.root.querySelectorAll('.sami-carousel__tab'));
+    expect(tabs.map(b => b.textContent)).toEqual(['Servicios', 'Sectores', '3']);
+    expect(page.root.querySelectorAll('.sami-carousel__dot').length).toBe(0);
+    expect(tabs[0].getAttribute('aria-current')).toBe('true');
+    expect(page.root.querySelectorAll('.sami-carousel__tab[tabindex="0"]').length).toBe(1);
+    // La diapositiva se anuncia con su título y su posición
+    expect(page.root.querySelector('.sami-carousel__track > div').getAttribute('aria-label')).toBe('Servicios (1 de 3)');
+    expect(page.root.querySelector('.sami-carousel__controls--labels .sami-carousel__play')).not.toBeNull();
+  });
 });

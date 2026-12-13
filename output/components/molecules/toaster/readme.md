@@ -28,6 +28,12 @@ Contenedor de avisos temporales. Úsalo con la API `toast` / `window.samiToast`.
 
 Cierra un aviso por id.
 
+#### Parameters
+
+| Name | Type     | Description |
+| ---- | -------- | ----------- |
+| `id` | `number` |             |
+
 #### Returns
 
 Type: `Promise<void>`
@@ -38,6 +44,12 @@ Type: `Promise<void>`
 
 Muestra un aviso. Devuelve su id.
 
+#### Parameters
+
+| Name   | Type           | Description |
+| ------ | -------------- | ----------- |
+| `opts` | `ToastOptions` |             |
+
 #### Returns
 
 Type: `Promise<number>`
@@ -47,6 +59,13 @@ Type: `Promise<number>`
 ### `update(id: number, opts: Partial<ToastOptions>) => Promise<void>`
 
 Cambia un aviso abierto y reinicia su cuenta atrás (p. ej. de «Importando…» a «Importado»).
+
+#### Parameters
+
+| Name   | Type                                                                                                                               | Description |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `id`   | `number`                                                                                                                           |             |
+| `opts` | `{ title?: string; description?: string; tone?: ToastTone; duration?: number; action?: { label: string; onClick: () => void; }; }` |             |
 
 #### Returns
 

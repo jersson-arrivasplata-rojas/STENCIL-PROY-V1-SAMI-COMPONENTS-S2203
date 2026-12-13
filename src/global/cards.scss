@@ -1,3 +1,6 @@
+/* Variables y mixins: @stencil/sass 3.3 los inyecta con @use, que no llega a los archivos importados */
+@use "./variables.scss" as *;
+@use "./mixins.scss" as *;
 /* ---------------------------------------------------------------
    Tarjetas: la familia de .sami-panel (foundation.scss) para armar
    tarjetas de contenido, métrica, perfil, precio o enlace.

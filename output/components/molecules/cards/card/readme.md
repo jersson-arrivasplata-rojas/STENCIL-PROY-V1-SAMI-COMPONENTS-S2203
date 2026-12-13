@@ -16,6 +16,15 @@
 
 
 
+## Slots
+
+| Slot       | Description |
+| ---------- | ----------- |
+| `"body"`   |             |
+| `"footer"` |             |
+| `"header"` |             |
+
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

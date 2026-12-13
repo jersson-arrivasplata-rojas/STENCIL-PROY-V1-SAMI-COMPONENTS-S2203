@@ -2,6 +2,7 @@ import { Component, Element, h, Host, Prop } from '@stencil/core';
 import { parseJson } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { safeUrl } from '../../../utils/sanitize';
+import { hostChildren } from '../../../utils/slots';
 
 export interface HeroStat {
   /** Cifra destacada («+120», «15 años»). */
@@ -55,7 +56,7 @@ export class Hero {
   private hasActions = false;
 
   componentWillLoad() {
-    const kids = Array.from(this.host.children);
+    const kids = hostChildren(this.host);
     this.hasMedia = kids.some(c => c.getAttribute('slot') === 'media');
     this.hasActions = kids.some(c => c.getAttribute('slot') === 'actions');
   }

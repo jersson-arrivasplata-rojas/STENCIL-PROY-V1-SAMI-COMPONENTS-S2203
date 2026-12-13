@@ -33,4 +33,14 @@ describe('sami-checkbox', () => {
     const page = await newSpecPage({ components: [Checkbox], html: `<sami-checkbox label="Todos" indeterminate></sami-checkbox>` });
     expect(page.root.querySelector('.sami-check__mark').getAttribute('name')).toBe('minus');
   });
+
+  it('required: sin marcar no es válida; proactiva, al marcarla se quita el error', async () => {
+    const page = await newSpecPage({ components: [Checkbox], html: `<sami-checkbox label="Acepto" required></sami-checkbox>` });
+    expect(await (page.root as any).checkValidity()).toBe(false);
+    await page.waitForChanges();
+    expect(page.root.querySelector('.sami-check__error').textContent).toContain('Marca esta casilla');
+    (page.root as any).checked = true;
+    await page.waitForChanges();
+    expect(page.root.querySelector('.sami-check__error')).toBeNull();
+  });
 });

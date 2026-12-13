@@ -180,6 +180,12 @@ Type: `Promise<number>`
 
 Fija el ancho en píxeles (entre 200 y 440).
 
+#### Parameters
+
+| Name | Type     | Description |
+| ---- | -------- | ----------- |
+| `px` | `number` |             |
+
 #### Returns
 
 Type: `Promise<void>`
@@ -189,6 +195,12 @@ Type: `Promise<void>`
 ### `toggle(force?: boolean) => Promise<void>`
 
 Contrae o expande (sin argumento, alterna).
+
+#### Parameters
+
+| Name    | Type      | Description |
+| ------- | --------- | ----------- |
+| `force` | `boolean` |             |
 
 #### Returns
 

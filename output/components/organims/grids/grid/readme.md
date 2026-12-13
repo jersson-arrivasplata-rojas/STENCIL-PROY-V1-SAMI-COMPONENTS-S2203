@@ -25,6 +25,13 @@
 | `type`    | `type`    | Disposición: `card` o `slider`.         | `string` | `'card'`    |
 
 
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
+
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

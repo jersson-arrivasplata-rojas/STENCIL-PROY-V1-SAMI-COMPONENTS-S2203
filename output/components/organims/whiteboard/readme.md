@@ -66,6 +66,12 @@ Type: `Promise<void>`
 Archivo de draw.io / diagrams.net (`.drawio`, XML sin comprimir) con la pizarra o
 solo `ids`: figuras, textos, notas, marcos, imágenes, iconos y flechas enganchadas.
 
+#### Parameters
+
+| Name  | Type       | Description |
+| ----- | ---------- | ----------- |
+| `ids` | `string[]` |             |
+
 #### Returns
 
 Type: `Promise<string>`
@@ -75,6 +81,12 @@ Type: `Promise<string>`
 ### `exportHtml(ids?: string[]) => Promise<string>`
 
 Página HTML autónoma con el dibujo (SVG en línea): se abre en cualquier navegador.
+
+#### Parameters
+
+| Name  | Type       | Description |
+| ----- | ---------- | ----------- |
+| `ids` | `string[]` |             |
 
 #### Returns
 
@@ -86,6 +98,12 @@ Type: `Promise<string>`
 
 Diagrama de flujo Mermaid con las figuras y las flechas que las unen.
 
+#### Parameters
+
+| Name  | Type       | Description |
+| ----- | ---------- | ----------- |
+| `ids` | `string[]` |             |
+
 #### Returns
 
 Type: `Promise<string>`
@@ -95,6 +113,12 @@ Type: `Promise<string>`
 ### `exportPdf(ids?: string[]) => Promise<Blob>`
 
 Dibujo en PDF (A4, en vertical u horizontal según su forma), listo para imprimir.
+
+#### Parameters
+
+| Name  | Type       | Description |
+| ----- | ---------- | ----------- |
+| `ids` | `string[]` |             |
 
 #### Returns
 
@@ -107,6 +131,14 @@ Type: `Promise<Blob>`
 Dibujo en PNG (o solo `ids`, como en `exportSvg`). Con `state` (por defecto) lleva
 la pizarra dentro del archivo: al abrirlo aquí se recupera tal cual.
 
+#### Parameters
+
+| Name    | Type       | Description |
+| ------- | ---------- | ----------- |
+| `scale` | `number`   |             |
+| `ids`   | `string[]` |             |
+| `state` | `boolean`  |             |
+
 #### Returns
 
 Type: `Promise<Blob>`
@@ -118,6 +150,13 @@ Type: `Promise<Blob>`
 Dibujo en SVG (con los colores del tema ya resueltos). Con `ids`, solo esos
 elementos, lo que hay dentro de los marcos elegidos y los conectores entre ellos.
 Con `state` (por defecto) lleva dentro la pizarra: al abrirlo aquí se sigue editando.
+
+#### Parameters
+
+| Name    | Type       | Description |
+| ------- | ---------- | ----------- |
+| `ids`   | `string[]` |             |
+| `state` | `boolean`  |             |
 
 #### Returns
 
@@ -141,6 +180,13 @@ Abre o importa un archivo. Una pizarra de SAMI (JSON, o un PNG o SVG exportado
 desde aquí) sustituye a la actual; draw.io, Excalidraw y Mermaid se añaden en el
 centro de la vista; otras imágenes se insertan. Devuelve cuántos elementos entraron.
 
+#### Parameters
+
+| Name   | Type                        | Description |
+| ------ | --------------------------- | ----------- |
+| `file` | `File`                      |             |
+| `at`   | `{ x: number; y: number; }` |             |
+
 #### Returns
 
 Type: `Promise<number>`
@@ -152,6 +198,13 @@ Type: `Promise<number>`
 Importa texto: Mermaid (diagramas de flujo y de estados, también dentro de un
 bloque \`\`\`mermaid), XML de draw.io, JSON de Excalidraw o una pizarra de SAMI.
 
+#### Parameters
+
+| Name      | Type      | Description |
+| --------- | --------- | ----------- |
+| `text`    | `string`  |             |
+| `rethrow` | `boolean` |             |
+
 #### Returns
 
 Type: `Promise<number>`
@@ -161,6 +214,12 @@ Type: `Promise<number>`
 ### `insertTemplate(kind: WbTemplate) => Promise<void>`
 
 Inserta una plantilla en el centro de la vista.
+
+#### Parameters
+
+| Name   | Type                                                   | Description |
+| ------ | ------------------------------------------------------ | ----------- |
+| `kind` | `"flow" \| "retro" \| "kanban" \| "swot" \| "mindmap"` |             |
 
 #### Returns
 
@@ -172,6 +231,12 @@ Type: `Promise<void>`
 
 Sustituye el dibujo (se puede deshacer).
 
+#### Parameters
+
+| Name       | Type          | Description |
+| ---------- | ------------- | ----------- |
+| `elements` | `WbElement[]` |             |
+
 #### Returns
 
 Type: `Promise<void>`
@@ -181,6 +246,13 @@ Type: `Promise<void>`
 ### `zoomToFit(animate?: boolean, onlySelection?: boolean) => Promise<void>`
 
 Encaja todo el dibujo (o la selección) en la vista.
+
+#### Parameters
+
+| Name            | Type      | Description |
+| --------------- | --------- | ----------- |
+| `animate`       | `boolean` |             |
+| `onlySelection` | `boolean` |             |
 
 #### Returns
 

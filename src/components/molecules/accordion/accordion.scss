@@ -17,3 +17,36 @@ sami-accordion {
 .sami-accordion--bordered > sami-accordion-item:last-child .sami-acc {
   border-bottom: 0;
 }
+
+/* Barra con «Expandir todo» (toggle-all) */
+.sami-accordion__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sami-space-2) var(--sami-space-4);
+  margin-bottom: var(--sami-space-3);
+}
+.sami-accordion__summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--sami-text-sm);
+  color: var(--sami-muted);
+}
+.sami-accordion__toggle-all {
+  margin-inline-start: auto;
+  padding: var(--sami-space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--sami-ink);
+  font: inherit;
+  font-size: var(--sami-text-sm);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  @include sami-focus-ring(2px);
+  &:hover {
+    color: var(--sami-accent-text);
+  }
+}

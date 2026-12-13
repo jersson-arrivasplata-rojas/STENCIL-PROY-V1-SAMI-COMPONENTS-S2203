@@ -11,6 +11,7 @@ sami-map {
   border-radius: var(--sami-radius-lg);
   background: var(--sami-surface-3);
   isolation: isolate;
+  container-type: inline-size;
 }
 
 .sami-map__view {
@@ -714,5 +715,129 @@ sami-map {
   .sami-map__popup-card {
     transition: none;
     animation: none;
+  }
+}
+
+/* ---------- Pin con icono y nombre visible ---------- */
+.sami-map__pin--icon sami-icon {
+  transform: rotate(45deg);
+  color: var(--sami-on-solid);
+}
+
+.sami-map__label {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  padding: 2px 8px;
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-sm);
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-1);
+  color: var(--sami-ink);
+  font-size: var(--sami-text-xs);
+  font-weight: 650;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.sami-map__marker.is-selected .sami-map__label {
+  border-color: var(--sami-pin);
+}
+
+/* ---------- Ficha con foto y dato destacado ---------- */
+.sami-map__popup-img {
+  display: block;
+  width: calc(100% + var(--sami-space-4) + var(--sami-space-8));
+  height: 96px;
+  margin: calc(-1 * var(--sami-space-3)) calc(-1 * var(--sami-space-8)) var(--sami-space-2) calc(-1 * var(--sami-space-4));
+  border-radius: var(--sami-radius-md) var(--sami-radius-md) 0 0;
+  object-fit: cover;
+}
+.sami-map__popup-meta {
+  margin: 2px 0 0;
+  color: var(--sami-accent-text);
+  font-weight: 700;
+}
+
+/* Ficha fija abajo, a lo ancho */
+.sami-map__dock {
+  position: absolute;
+  right: var(--sami-space-3);
+  /* por encima de la escala y la atribución, que deben seguir visibles */
+  bottom: 36px;
+  left: var(--sami-space-3);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-3);
+  padding: var(--sami-space-2) var(--sami-space-8) var(--sami-space-2) var(--sami-space-2);
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-pop);
+  color: var(--sami-ink);
+  cursor: auto;
+  animation: sami-fade-in var(--sami-duration-2) var(--sami-ease-out);
+  user-select: text;
+
+  .sami-map__popup-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sami-map__popup-desc {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+.sami-map__dock-img {
+  flex: none;
+  width: 96px;
+  height: 72px;
+  border-radius: var(--sami-radius-md);
+  object-fit: cover;
+}
+.sami-map__dock-body {
+  flex: 1;
+  min-width: 0;
+}
+.sami-map__dock-link {
+  flex: none;
+}
+@container (max-width: 420px) {
+  .sami-map__dock {
+    flex-wrap: wrap;
+  }
+  .sami-map__dock-img {
+    width: 64px;
+    height: 56px;
+  }
+  .sami-map__dock-link {
+    width: 100%;
+  }
+}
+
+/* ---------- Pantalla completa ---------- */
+.sami-map.is-full {
+  position: fixed;
+  inset: 0;
+  z-index: var(--sami-z-modal);
+  height: auto;
+  border: 0;
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sami-map__dock {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-map__label,
+  .sami-map__dock {
+    border-color: CanvasText;
   }
 }

@@ -37,6 +37,12 @@ así se puede navegar por encabezados con un lector de pantalla.
 
 Alterna la sección (o la fija si se pasa `force`).
 
+#### Parameters
+
+| Name    | Type      | Description |
+| ------- | --------- | ----------- |
+| `force` | `boolean` |             |
+
 #### Returns
 
 Type: `Promise<void>`

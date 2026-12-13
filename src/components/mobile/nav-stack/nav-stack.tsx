@@ -1,5 +1,6 @@
 import { Component, Element, Event, EventEmitter, h, Host, Listen, Method, Prop } from '@stencil/core';
 import { haptic, onBackButton } from '../../../utils/platform';
+import { hostChildren } from '../../../utils/slots';
 
 export interface NavChange {
   /** Pantalla visible. */
@@ -135,7 +136,7 @@ export class NavStack {
   }
 
   private screens(): HTMLElement[] {
-    return Array.prototype.filter.call(this.host.children, (el: Element) => el.hasAttribute('data-screen'));
+    return hostChildren(this.host).filter((el: Element) => el.hasAttribute('data-screen')) as HTMLElement[];
   }
 
   private screen(id: string): HTMLElement | undefined {

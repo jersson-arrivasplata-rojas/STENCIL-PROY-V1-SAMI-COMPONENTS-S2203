@@ -1,0 +1,74 @@
+sami-anatomy {
+  display: block;
+}
+
+.sami-anatomy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--sami-space-2) 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--sami-ink);
+}
+
+.sami-anatomy__part {
+  display: flex;
+  align-items: flex-start;
+}
+
+.sami-anatomy__sep {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 6px;
+  color: var(--sami-muted);
+  font-family: var(--sami-font-mono);
+}
+
+.sami-anatomy__seg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.sami-anatomy__text {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: 0 10px;
+  border: var(--sami-border-width) solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-sm);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  font-family: var(--sami-font-mono);
+  font-size: var(--sami-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.sami-anatomy__part--strong .sami-anatomy__text {
+  border-color: var(--sami-ink);
+  background: var(--sami-ink);
+  color: var(--sami-bg);
+}
+.sami-anatomy__part--accent .sami-anatomy__text {
+  border-color: var(--sami-accent);
+  background: var(--sami-accent-soft);
+  color: var(--sami-accent-text);
+}
+
+.sami-anatomy__caption {
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+  line-height: 1.3;
+}
+
+@media (forced-colors: active) {
+  .sami-anatomy__part--strong .sami-anatomy__text,
+  .sami-anatomy__part--accent .sami-anatomy__text {
+    border-color: Highlight;
+  }
+}

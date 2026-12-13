@@ -1,5 +1,6 @@
-import { Component, Event, EventEmitter, h, Host, Method, Prop, Watch } from '@stencil/core';
+import { Component, Event, EventEmitter, h, Host, Method, Prop, Watch, Element, State } from '@stencil/core';
 import { uniqueId } from '../../../../utils/format';
+import { ValidationMode, fieldError, shouldValidate, validationMode } from '../../../../utils/validation';
 
 /**
  * Casilla de verificación sobre un <input type="checkbox"> nativo: funciona en
@@ -11,6 +12,53 @@ import { uniqueId } from '../../../../utils/format';
   styleUrl: 'checkbox.scss',
 })
 export class Checkbox {
+  @Element() host: HTMLElement;
+
+  /** Mensaje si el campo es obligatorio y está vacío. Por defecto: «Marca esta casilla para continuar». */
+  @Prop() requiredMessage?: string;
+
+  /**
+   * Cómo se valida. `proactive` (por defecto): tras el primer intento, el error desaparece
+   * en cuanto el valor es correcto. `reactive`: solo al pedirlo (`checkValidity()` o el envío
+   * de `sami-form`); el error se queda hasta entonces. Si se omite, se hereda del `sami-form`
+   * (o del contenedor con `validation`) más cercano.
+   */
+  @Prop() validation?: ValidationMode;
+
+  /** Error calculado (obligatorio o rango); se muestra si no hay `error`. */
+  @State() autoError?: string;
+
+  /** Ya se validó una vez: desde entonces el modo proactivo valida en cada cambio. */
+  private touched = false;
+
+  private get shownError(): string | undefined {
+    return this.error || this.autoError;
+  }
+
+  private validate(): boolean {
+    this.autoError = fieldError({ checked: this.checked, required: this.required, requiredMessage: this.requiredMessage, kind: 'check' });
+    return !this.autoError;
+  }
+
+  @Watch('checked')
+  onValidityChange() {
+    if (shouldValidate(validationMode(this.host, this.validation), 'input', this.touched)) this.validate();
+  }
+
+  /** Valida ahora y muestra el error si lo hay. Devuelve si es válido. */
+  @Method()
+  async checkValidity(): Promise<boolean> {
+    this.touched = true;
+    return this.validate();
+  }
+
+  /** Quita el error calculado y vuelve al estado inicial. */
+  @Method()
+  async resetValidation() {
+    this.touched = false;
+    this.autoError = undefined;
+  }
+
   /** Texto de la casilla. */
   @Prop() label?: string;
 
@@ -71,11 +119,11 @@ export class Checkbox {
   render() {
     const hintId = `${this.inputId}-hint`;
     const errId = `${this.inputId}-err`;
-    const describedBy = [this.error ? errId : null, this.hint ? hintId : null].filter(Boolean).join(' ') || undefined;
+    const describedBy = [this.shownError ? errId : null, this.hint ? hintId : null].filter(Boolean).join(' ') || undefined;
     const mark = this.indeterminate ? 'minus' : 'check';
     return (
       <Host>
-        <div class={{ 'sami-check': true, 'sami-check--invalid': !!this.error, 'sami-check--disabled': this.disabled, 'sami-check--bare': this.hideLabel }}>
+        <div class={{ 'sami-check': true, 'sami-check--invalid': !!this.shownError, 'sami-check--disabled': this.disabled, 'sami-check--bare': this.hideLabel }}>
           <span class="sami-check__box">
             <input
               ref={el => (this.inputEl = el)}
@@ -87,7 +135,7 @@ export class Checkbox {
               checked={this.checked}
               required={this.required}
               disabled={this.disabled}
-              aria-invalid={this.error ? 'true' : undefined}
+              aria-invalid={this.shownError ? 'true' : undefined}
               aria-describedby={describedBy}
               onChange={this.onChange}
             />
@@ -105,9 +153,9 @@ export class Checkbox {
                 {this.hint}
               </span>
             ) : null}
-            {this.error ? (
+            {this.shownError ? (
               <span class="sami-check__error" id={errId}>
-                {this.error}
+                {this.shownError}
               </span>
             ) : null}
           </span>

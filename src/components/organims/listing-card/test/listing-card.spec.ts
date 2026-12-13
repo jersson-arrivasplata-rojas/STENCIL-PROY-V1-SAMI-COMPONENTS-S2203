@@ -27,3 +27,12 @@ describe('sami-listing-card', () => {
     expect(page.root.favorite).toBe(true);
   });
 });
+
+describe('sami-listing-card: sin foto', () => {
+  it('placeholder-icon muestra el icono de la categoría', async () => {
+    const page = await newSpecPage({ components: [ListingCard], html: `<sami-listing-card heading="Qorikancha" placeholder-icon="landmark"></sami-listing-card>` });
+    const ph = page.root.querySelector('.sami-lcard__placeholder');
+    expect(ph.classList.contains('sami-lcard__placeholder--icon')).toBe(true);
+    expect(ph.querySelector('sami-icon').getAttribute('name')).toBe('landmark');
+  });
+});

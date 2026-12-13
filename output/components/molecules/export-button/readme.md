@@ -49,6 +49,12 @@ y usa `window.sami.exportDocument` o `window.sami.toXlsx`.
 
 Genera y descarga el archivo en `format`. Devuelve el Blob (o null si se canceló).
 
+#### Parameters
+
+| Name     | Type                                                             | Description |
+| -------- | ---------------------------------------------------------------- | ----------- |
+| `format` | `"html" \| "md" \| "json" \| "xlsx" \| "csv" \| "pdf" \| "docx"` |             |
+
 #### Returns
 
 Type: `Promise<Blob>`

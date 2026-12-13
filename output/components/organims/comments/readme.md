@@ -42,6 +42,13 @@ eventos para guardarlos en el servidor.
 
 Publica un comentario (también lo hace el botón).
 
+#### Parameters
+
+| Name       | Type     | Description |
+| ---------- | -------- | ----------- |
+| `text`     | `string` |             |
+| `parentId` | `string` |             |
+
 #### Returns
 
 Type: `Promise<void>`

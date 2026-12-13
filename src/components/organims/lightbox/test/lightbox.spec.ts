@@ -30,4 +30,17 @@ describe('sami-lightbox', () => {
     expect(page.root.querySelector('.sami-lightbox__img').getAttribute('alt')).toBe('Evento');
     expect(spy).toHaveBeenLastCalledWith(2);
   });
+
+  it('mosaic y celda de llamada a la acción', async () => {
+    const page = await newSpecPage({
+      components: [Lightbox],
+      html: `<sami-lightbox layout="mosaic" label="Taller" images='${IMGS}'><a slot="cta" href="#cotizar">Cotizar</a></sami-lightbox>`,
+    });
+    expect(page.root.querySelector('.sami-lightbox__grid--mosaic')).not.toBeNull();
+    const cta = page.root.querySelector('.sami-lightbox__cta a');
+    expect(cta.getAttribute('href')).toBe('#cotizar');
+    // La celda de acción va al final de la lista
+    const items = page.root.querySelectorAll('.sami-lightbox__grid > li');
+    expect(items[items.length - 1].classList.contains('sami-lightbox__cta')).toBe(true);
+  });
 });

@@ -974,6 +974,27 @@
         $('sami-gallery-pattern-out').textContent = res.every(Boolean) ? 'Todos los campos son válidos.' : 'Revisa los campos marcados.';
       });
     });
+    // Validación proactiva y reactiva: sami-form valida al enviar y avisa del resultado
+    ['pro', 'rea'].forEach(function (k) {
+      var form = $('sami-gallery-val-' + k);
+      var out = $('sami-gallery-val-' + k + '-out');
+      form.addEventListener('samiInvalid', function () { out.textContent = 'Revisa los campos marcados.'; });
+      form.addEventListener('samiSubmit', function (e) { if (e.detail.valid) out.textContent = 'Formulario válido: listo para enviar.'; });
+    });
+    // En la proactiva el aviso también se pone al día mientras se corrige
+    (function () {
+      var form = $('sami-gallery-val-pro');
+      var out = $('sami-gallery-val-pro-out');
+      function refresh() {
+        setTimeout(function () {
+          if (!out.textContent || !form.querySelector) return;
+          var bad = form.querySelectorAll('.sami-field--invalid, .sami-check--invalid').length;
+          out.textContent = bad ? 'Revisa los campos marcados.' : 'Todo correcto: ya puedes enviar.';
+        }, 0);
+      }
+      form.addEventListener('samiInput', refresh);
+      form.addEventListener('samiChange', refresh);
+    })();
     $('sami-gallery-wizard').addEventListener('samiSubmit', function (e) {
       $('sami-gallery-wizard-out').textContent = 'Datos enviados: ' + JSON.stringify(e.detail.data);
     });
@@ -1163,6 +1184,11 @@
         real.getElementById('sami-gallery-install-out').textContent = 'Banner cerrado (se pospone 14 días).';
       });
     })();
+
+    // Viajes y turismo: «Agregar a mi viaje» abre el modal; sus dos botones lo cierran
+    $('sami-gallery-tur-add-open').addEventListener('click', function () { $('sami-gallery-tur-add').show(); });
+    $('sami-gallery-tur-add-cancel').addEventListener('click', function () { $('sami-gallery-tur-add').close(); });
+    $('sami-gallery-tur-add-ok').addEventListener('click', function () { $('sami-gallery-tur-add').close(); });
 
     $('sami-gallery-cookies').addEventListener('click', function () {
       var c = document.getElementById('sami-gallery-consent');

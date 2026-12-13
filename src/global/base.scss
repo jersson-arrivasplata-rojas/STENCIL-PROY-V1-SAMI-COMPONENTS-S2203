@@ -7,15 +7,15 @@
   Los componentes ya NO importan este archivo: antes cada componente
   re-emitía ~600 líneas de utilidades y el bloque :root.
 */
-@import "./tokens.scss";
-@import "./component-tokens.scss";
-@import "./foundation.scss";
-@import "./field.scss";
-@import "./textures.scss";
-@import "./utilities.scss";
-@import "./layout.scss";
-@import "./content.scss";
-@import "./cards.scss";
-@import "./sidebar.scss";
-@import "./status.scss";
-@import "./mobile.scss";
+@use "./tokens.scss";
+@use "./component-tokens.scss";
+@use "./foundation.scss";
+@use "./field.scss";
+@use "./textures.scss";
+@use "./utilities.scss";
+@use "./layout.scss";
+@use "./content.scss";
+@use "./cards.scss";
+@use "./sidebar.scss";
+@use "./status.scss";
+@use "./mobile.scss";

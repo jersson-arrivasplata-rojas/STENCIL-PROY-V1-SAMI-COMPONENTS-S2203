@@ -18,23 +18,23 @@ línea: `# ` título, `- ` o `* ` lista, `1. ` lista numerada, `> ` cita,
 
 ## Properties
 
-| Property            | Attribute            | Description                                                           | Type      | Default           |
-| ------------------- | -------------------- | --------------------------------------------------------------------- | --------- | ----------------- |
-| `disabled`          | `disabled`           | Deshabilitado.                                                        | `boolean` | `false`           |
-| `error`             | `error`              | Mensaje de error; activa aria-invalid.                                | `string`  | `undefined`       |
-| `hideLabel`         | `hide-label`         | Oculta la etiqueta visible.                                           | `boolean` | `false`           |
-| `hint`              | `hint`               | Ayuda bajo el campo.                                                  | `string`  | `undefined`       |
-| `label`             | `label`              | Etiqueta.                                                             | `string`  | `undefined`       |
-| `markdownShortcuts` | `markdown-shortcuts` | Atajos Markdown al principio de línea (`# `, `- `, `1. `, `> `…).     | `boolean` | `true`            |
-| `maxlength`         | `maxlength`          | Máximo de caracteres (de texto, sin etiquetas). Muestra contador.     | `number`  | `undefined`       |
-| `name`              | `name`               | Nombre para formularios (se envía el HTML saneado).                   | `string`  | `undefined`       |
-| `placeholder`       | `placeholder`        | Texto cuando está vacío.                                              | `string`  | `undefined`       |
-| `readonly`          | `readonly`           | Solo lectura: muestra el contenido con formato, sin barra ni edición. | `boolean` | `false`           |
-| `required`          | `required`           | Obligatorio.                                                          | `boolean` | `false`           |
-| `rows`              | `rows`               | Altura mínima en líneas.                                              | `number`  | `6`               |
-| `toolbar`           | `toolbar`            | Herramientas, separadas por espacios; `\|` agrupa.                    | `string`  | `DEFAULT_TOOLBAR` |
-| `value`             | `value`              | Contenido HTML. Se sanea al asignarlo.                                | `string`  | `''`              |
-| `wordCount`         | `word-count`         | Muestra el número de palabras en el pie.                              | `boolean` | `false`           |
+| Property            | Attribute            | Description                                                           | Type      | Default                                                                                                                |
+| ------------------- | -------------------- | --------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `disabled`          | `disabled`           | Deshabilitado.                                                        | `boolean` | `false`                                                                                                                |
+| `error`             | `error`              | Mensaje de error; activa aria-invalid.                                | `string`  | `undefined`                                                                                                            |
+| `hideLabel`         | `hide-label`         | Oculta la etiqueta visible.                                           | `boolean` | `false`                                                                                                                |
+| `hint`              | `hint`               | Ayuda bajo el campo.                                                  | `string`  | `undefined`                                                                                                            |
+| `label`             | `label`              | Etiqueta.                                                             | `string`  | `undefined`                                                                                                            |
+| `markdownShortcuts` | `markdown-shortcuts` | Atajos Markdown al principio de línea (`# `, `- `, `1. `, `> `…).     | `boolean` | `true`                                                                                                                 |
+| `maxlength`         | `maxlength`          | Máximo de caracteres (de texto, sin etiquetas). Muestra contador.     | `number`  | `undefined`                                                                                                            |
+| `name`              | `name`               | Nombre para formularios (se envía el HTML saneado).                   | `string`  | `undefined`                                                                                                            |
+| `placeholder`       | `placeholder`        | Texto cuando está vacío.                                              | `string`  | `undefined`                                                                                                            |
+| `readonly`          | `readonly`           | Solo lectura: muestra el contenido con formato, sin barra ni edición. | `boolean` | `false`                                                                                                                |
+| `required`          | `required`           | Obligatorio.                                                          | `boolean` | `false`                                                                                                                |
+| `rows`              | `rows`               | Altura mínima en líneas.                                              | `number`  | `6`                                                                                                                    |
+| `toolbar`           | `toolbar`            | Herramientas, separadas por espacios; `\|` agrupa.                    | `string`  | `'bold italic underline strike code \| heading bulletList numberedList quote codeBlock hr \| link clear \| undo redo'` |
+| `value`             | `value`              | Contenido HTML. Se sanea al asignarlo.                                | `string`  | `''`                                                                                                                   |
+| `wordCount`         | `word-count`         | Muestra el número de palabras en el pie.                              | `boolean` | `false`                                                                                                                |
 
 
 ## Events

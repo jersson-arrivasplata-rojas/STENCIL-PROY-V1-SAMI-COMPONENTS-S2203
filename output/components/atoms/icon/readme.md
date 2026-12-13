@@ -72,6 +72,7 @@ Icono de interfaz.
  - [sami-contact-card](../../organims/contact-card)
  - [sami-coupon](../../molecules/coupon)
  - [sami-course-card](../../organims/course-card)
+ - [sami-cover-card](../../molecules/cover-card)
  - [sami-currency-converter](../../organims/currency-converter)
  - [sami-curriculum](../../organims/curriculum)
  - [sami-data-table](../../organims/data-table)
@@ -128,6 +129,7 @@ Icono de interfaz.
  - [sami-refresher](../../mobile/refresher)
  - [sami-review-score](../review-score)
  - [sami-rich-text](../../organims/rich-text)
+ - [sami-scrollspy](../../molecules/scrollspy)
  - [sami-search-field](../../organims/search-bar)
  - [sami-seat-map](../../organims/seat-map)
  - [sami-segmented](../../molecules/segmented)
@@ -201,6 +203,7 @@ graph TD;
   sami-contact-card --> sami-icon
   sami-coupon --> sami-icon
   sami-course-card --> sami-icon
+  sami-cover-card --> sami-icon
   sami-currency-converter --> sami-icon
   sami-curriculum --> sami-icon
   sami-data-table --> sami-icon
@@ -257,6 +260,7 @@ graph TD;
   sami-refresher --> sami-icon
   sami-review-score --> sami-icon
   sami-rich-text --> sami-icon
+  sami-scrollspy --> sami-icon
   sami-search-field --> sami-icon
   sami-seat-map --> sami-icon
   sami-segmented --> sami-icon

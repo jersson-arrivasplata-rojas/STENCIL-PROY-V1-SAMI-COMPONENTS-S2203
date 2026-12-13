@@ -1,6 +1,6 @@
-import { Component, Element, Event, EventEmitter, Host, Method, Prop, State, h } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, Host, Method, Prop, State, Watch, h } from '@stencil/core';
 import { uniqueId } from '../../../../utils/format';
-import { patternError } from '../../../../utils/pattern';
+import { ValidationMode, fieldError, shouldValidate, validationMode } from '../../../../utils/validation';
 
 /**
  * Campo de texto con etiqueta, ayuda y error asociados (aria-describedby).
@@ -102,24 +102,52 @@ export class TextField {
   /** Mensaje si el valor no cumple `pattern`. Por defecto: «El formato no es válido». */
   @Prop() patternMessage?: string;
 
-  /** Error de formato calculado con `pattern` (se muestra si no hay `error`). */
-  @State() patternError?: string;
+  /** Mensaje si el campo es obligatorio y está vacío. Por defecto: «Completa este campo». */
+  @Prop() requiredMessage?: string;
 
-  /** Tras el primer cambio o salida del campo se valida mientras se escribe. */
+  /**
+   * Cómo se valida. `proactive` (por defecto): tras el primer intento se valida mientras
+   * se escribe y el error desaparece en cuanto el valor es correcto. `reactive`: solo al
+   * pedirlo (`checkValidity()` o el envío de `sami-form`); el error se queda hasta entonces.
+   * Si se omite, se hereda del `sami-form` (o del contenedor con `validation`) más cercano.
+   */
+  @Prop() validation?: ValidationMode;
+
+  /** Error calculado (obligatorio, tipo, longitud, rango o `pattern`); se muestra si no hay `error`. */
+  @State() autoError?: string;
+
+  /** Ya se validó una vez (salida del campo o envío): desde entonces el modo proactivo valida al escribir. */
   private touched = false;
 
-  private validate(): boolean {
-    this.patternError = patternError(this.value, this.pattern, this.patternMessage);
-    return !this.patternError;
+  private mode(): ValidationMode {
+    return validationMode(this.host, this.validation);
   }
 
-  /** Valida el formato ahora y muestra el error si lo hay. Devuelve si es válido. */
+  private validate(): boolean {
+    this.autoError = fieldError({ value: this.value, required: this.required, requiredMessage: this.requiredMessage, type: this.type, minlength: this.minlength, min: this.min, max: this.max, pattern: this.pattern, patternMessage: this.patternMessage });
+    return !this.autoError;
+  }
+
+  /** Un cambio de `value` desde código revalida en modo proactivo si ya se había validado. */
+  @Watch('value')
+  onValueChange() {
+    if (this.touched && shouldValidate(this.mode(), 'input', true)) this.validate();
+  }
+
+  /** Valida ahora y muestra el error si lo hay. Devuelve si es válido. */
   @Method()
   async checkValidity(): Promise<boolean> {
     this.touched = true;
     const ok = this.validate();
     const el = this.inputEl as any;
     return ok && (!el || !el.checkValidity || el.checkValidity());
+  }
+
+  /** Quita el error calculado y vuelve al estado inicial (p. ej. al vaciar el formulario). */
+  @Method()
+  async resetValidation() {
+    this.touched = false;
+    this.autoError = undefined;
   }
 
   private inputId = uniqueId('sami-tf');
@@ -155,7 +183,7 @@ export class TextField {
   }
 
   render() {
-    const err = this.error || this.patternError;
+    const err = this.error || this.autoError;
     const hintId = `${this.inputId}-hint`;
     const errId = `${this.inputId}-err`;
     const describedBy = [err ? errId : null, this.hint ? hintId : null].filter(Boolean).join(' ') || undefined;
@@ -199,13 +227,15 @@ export class TextField {
               onInput={(ev: Event) => {
                 this.value = (ev.target as HTMLInputElement).value;
                 this.samiInput.emit(this.value);
-                if (this.touched) this.validate();
+                if (shouldValidate(this.mode(), 'input', this.touched)) this.validate();
               }}
               onChange={(ev: Event) => {
                 this.value = (ev.target as HTMLInputElement).value;
                 this.samiChange.emit(this.value);
-                this.touched = true;
-                this.validate();
+                if (shouldValidate(this.mode(), 'change', this.touched)) {
+                  this.touched = true;
+                  this.validate();
+                }
               }}
             />
             {this.floating && this.label ? (

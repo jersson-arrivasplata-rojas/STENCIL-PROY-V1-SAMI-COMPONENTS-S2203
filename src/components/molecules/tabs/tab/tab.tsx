@@ -1,4 +1,5 @@
 import { Component, Element, h, State } from '@stencil/core';
+import { hostChildren } from '../../../../utils/slots';
 
 @Component({
   tag: 'sami-tab',
@@ -19,7 +20,7 @@ export class Tab {
     this.class = (className).split(' ');
     this.host.className = '';
 
-    this.children = Array.from(this.host.children);
+    this.children = hostChildren(this.host);
 
     (this.children).forEach(x => {
       const part = (x.getAttribute('part') || '').split(/\s+/);

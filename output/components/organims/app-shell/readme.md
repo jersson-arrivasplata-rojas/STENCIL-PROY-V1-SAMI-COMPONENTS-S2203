@@ -51,6 +51,12 @@
 
 Contrae o expande el rail (escritorio).
 
+#### Parameters
+
+| Name    | Type      | Description |
+| ------- | --------- | ----------- |
+| `force` | `boolean` |             |
+
 #### Returns
 
 Type: `Promise<void>`
@@ -61,11 +67,27 @@ Type: `Promise<void>`
 
 Abre o cierra el rail en pantallas pequeñas.
 
+#### Parameters
+
+| Name    | Type      | Description |
+| ------- | --------- | ----------- |
+| `force` | `boolean` |             |
+
 #### Returns
 
 Type: `Promise<void>`
 
 
+
+
+## Slots
+
+| Slot        | Description      |
+| ----------- | ---------------- |
+|             | The default slot |
+| `"footer"`  |                  |
+| `"sidebar"` |                  |
+| `"topbar"`  |                  |
 
 
 ----------------------------------------------

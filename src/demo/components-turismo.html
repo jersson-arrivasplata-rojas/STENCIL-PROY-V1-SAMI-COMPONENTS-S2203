@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Viajes y turismo · SAMI</title>
+  <meta name="description" content="Piezas para buscadores de viajes y turismo: portada con buscador, destinos, filtros rápidos y avanzados, resultados con mapa, ficha de un lugar, Mi itinerario, proceso y modalidades de pago, y estados de reserva." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
+  <link rel="author" href="https://jerssonarrivasplata.com" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="components-turismo.html" />
+  <link rel="alternate" hreflang="es" href="components-turismo.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="components-turismo.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="components-turismo.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="components-turismo.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Viajes y turismo · SAMI" />
+  <meta property="og:description" content="Piezas para buscadores de viajes y turismo: portada con buscador, destinos, filtros rápidos y avanzados, resultados con mapa, ficha de un lugar, Mi itinerario, proceso y modalidades de pago, y estados de reserva." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Viajes y turismo · SAMI" />
+  <meta name="twitter:description" content="Piezas para buscadores de viajes y turismo: portada con buscador, destinos, filtros rápidos y avanzados, resultados con mapa, ficha de un lugar, Mi itinerario, proceso y modalidades de pago, y estados de reserva." />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Viajes y turismo",
+      "description": "Piezas para buscadores de viajes y turismo: portada con buscador, destinos, filtros rápidos y avanzados, resultados con mapa, ficha de un lugar, Mi itinerario, proceso y modalidades de pago, y estados de reserva.",
+      "inLanguage": "es",
+      "url": "components-turismo.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Viajes y turismo",
+          "item": "components-turismo.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Viajes y turismo">
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar">
+      <p class="sami-docs-crumb">Documentación</p>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+    <div class="sami-gallery-cats">
+      <section class="sami-gallery-cat" id="sami-gallery-cat-turismo" data-icon="compass" aria-labelledby="sami-gallery-cat-turismo-h">
+        <header class="sami-gallery-cat__head">
+          <h1 class="sami-gallery-cat__title" id="sami-gallery-cat-turismo-h">Viajes y turismo</h1>
+          <p class="sami-gallery-cat__desc">Piezas para buscadores de viajes y turismo: portada con buscador, destinos, filtros rápidos y avanzados, resultados con mapa, ficha de un lugar, Mi itinerario, proceso y modalidades de pago, y estados de reserva.</p>
+        </header>
+        <div class="sami-gallery-grid">
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-tur-home">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-tur-home">Portada de un buscador de viajes</h3>
+          <div class="sami-stack sami-gap-4">
+            <div class="sami-gallery-tur-hero">
+              <p class="sami-gallery-tur-kicker">Norte Viajes</p>
+              <h4 class="sami-gallery-ref-title">Descubre el Perú a tu manera</h4>
+              <p class="sami-text-muted sami-m-0">Encuentra tours, experiencias, guías, movilidad, alquileres y más.</p>
+              <sami-search-bar size="md" label="Buscar viajes">
+                <sami-search-field name="destino" label="¿A dónde quieres ir?" icon="map-pin" type="text" placeholder="Destino, lugar o actividad" value="Cusco"></sami-search-field>
+                <sami-search-field name="fechas" label="Fechas" icon="calendar" placeholder="Agrega fechas" value="12 may – 18 may" panel-width="720px"><sami-range-calendar months="2" label="Fechas del viaje"></sami-range-calendar></sami-search-field>
+                <sami-search-field name="viajeros" label="Viajeros" icon="users" value="2 adultos · 1 niño"><sami-guest-picker label="Viajeros"></sami-guest-picker></sami-search-field>
+              </sami-search-bar>
+              <div class="sami-cluster">
+                <sami-button variant="secondary" size="sm" icon="send">Estoy aquí</sami-button>
+                <sami-button variant="secondary" size="sm" icon="camera">Buscar con foto</sami-button>
+                <sami-button variant="secondary" size="sm" icon="map">Explorar el mapa</sami-button>
+                <sami-button variant="secondary" size="sm" icon="sparkles">Ideas de viaje</sami-button>
+              </div>
+            </div>
+            <sami-category-nav label="Servicios para reservar" min-tile="140px" items='[{"value":"tours","label":"Tours y excursiones","icon":"route","tone":"accent"},{"value":"guias","label":"Guías turísticos","icon":"users","tone":"info"},{"value":"experiencias","label":"Experiencias","icon":"sparkles","tone":"warning"},{"value":"expertos","label":"Expertos locales","icon":"camera","tone":"danger"},{"value":"movilidad","label":"Movilidad turística","icon":"bus","tone":"success"},{"value":"alquileres","label":"Alquileres turísticos","icon":"tent","tone":"neutral"}]'></sami-category-nav>
+            <div class="sami-gallery-tur-head">
+              <h4 class="sami-m-0">Destinos destacados del Perú</h4>
+              <a class="sami-icon-link" href="#sami-gallery-title-tur-home">Ver todos los destinos <sami-icon name="arrow-right" size="16"></sami-icon></a>
+            </div>
+            <div class="sami-gallery-tur-dest">
+              <sami-cover-card heading="Cusco" icon="map-pin" href="#sami-gallery-title-tur-home" image="img/viajes/ruinas.svg" description="36 servicios · 74 lugares"></sami-cover-card>
+              <sami-cover-card heading="Cajamarca" icon="map-pin" href="#sami-gallery-title-tur-home" image="img/viajes/ciudad.svg"></sami-cover-card>
+              <sami-cover-card heading="Áncash" icon="map-pin" href="#sami-gallery-title-tur-home" image="img/viajes/montana.svg"></sami-cover-card>
+              <sami-cover-card heading="Puno" icon="map-pin" href="#sami-gallery-title-tur-home" image="img/viajes/lago.svg"></sami-cover-card>
+            </div>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <div class="sami-stack sami-gap-4">
+                Norte Viajes
+                Descubre el Perú a tu manera
+                <p class="sami-text-muted sami-m-0">Encuentra tours, experiencias, guías, movilidad, alquileres y más.</p>
+                <sami-search-bar size="md" label="Buscar viajes">
+                  <sami-search-field name="destino" label="¿A dónde quieres ir?" icon="map-pin" type="text" placeholder="Destino, lugar o actividad" value="Cusco"></sami-search-field>
+                  <sami-search-field name="fechas" label="Fechas" icon="calendar" placeholder="Agrega fechas" value="12 may – 18 may" panel-width="720px"><sami-range-calendar months="2" label="Fechas del viaje"></sami-range-calendar></sami-search-field>
+                  <sami-search-field name="viajeros" label="Viajeros" icon="users" value="2 adultos · 1 niño"><sami-guest-picker label="Viajeros"></sami-guest-picker></sami-search-field>
+                </sami-search-bar>
+                <div class="sami-cluster">
+                  <sami-button variant="secondary" size="sm" icon="send">Estoy aquí</sami-button>
+                  <sami-button variant="secondary" size="sm" icon="camera">Buscar con foto</sami-button>
+                  <sami-button variant="secondary" size="sm" icon="map">Explorar el mapa</sami-button>
+                  <sami-button variant="secondary" size="sm" icon="sparkles">Ideas de viaje</sami-button>
+                </div>
+                <sami-category-nav label="Servicios para reservar" min-tile="140px" items='[{"value":"tours","label":"Tours y excursiones","icon":"route","tone":"accent"},{"value":"guias","label":"Guías turísticos","icon":"users","tone":"info"},{"value":"experiencias","label":"Experiencias","icon":"sparkles","tone":"warning"},{"value":"expertos","label":"Expertos locales","icon":"camera","tone":"danger"},{"value":"movilidad","label":"Movilidad turística","icon":"bus","tone":"success"},{"value":"alquileres","label":"Alquileres turísticos","icon":"tent","tone":"neutral"}]'></sami-category-nav>
+                <h4 class="sami-m-0">Destinos destacados del Perú</h4>
+                <a class="sami-icon-link" href="#sami-gallery-title-tur-home">Ver todos los destinos <sami-icon name="arrow-right" size="16"></sami-icon></a>
+                <sami-cover-card heading="Cusco" icon="map-pin" href="#sami-gallery-title-tur-home" image="img/viajes/ruinas.svg" description="36 servicios · 74 lugares"></sami-cover-card>
+                <sami-cover-card heading="Cajamarca" icon="map-pin" href="#sami-gallery-title-tur-home" image="img/viajes/ciudad.svg"></sami-cover-card>
+                <sami-cover-card heading="Áncash" icon="map-pin" href="#sami-gallery-title-tur-home" image="img/viajes/montana.svg"></sami-cover-card>
+                <sami-cover-card heading="Puno" icon="map-pin" href="#sami-gallery-title-tur-home" image="img/viajes/lago.svg"></sami-cover-card>
+              </div>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-tur-menu">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-tur-menu">Menú de la cuenta: país, idioma y moneda</h3>
+          <div class="sami-cluster">
+            <sami-button variant="primary" size="sm" icon="store">Sé anfitrión</sami-button>
+            <sami-button variant="secondary" size="sm" icon="user">Iniciar sesión</sami-button>
+            <sami-popover placement="bottom-end" width="300px" label="Menú">
+              <sami-button slot="trigger" variant="primary" size="sm" icon-only icon="menu" label="Menú"></sami-button>
+              <sami-menu-item icon="map-pin" hint="Perú">País</sami-menu-item>
+              <sami-menu-item icon="globe" hint="Español (ES)">Idioma</sami-menu-item>
+              <sami-menu-item icon="wallet" hint="PEN · Sol peruano">Moneda</sami-menu-item>
+              <sami-menu-item icon="store" description="Publica tours, experiencias, hospedaje, movilidad y más.">Sé anfitrión</sami-menu-item>
+              <sami-menu-item icon="calendar-check">Mis reservas</sami-menu-item>
+              <sami-menu-item icon="map">Mi itinerario</sami-menu-item>
+              <sami-menu-item icon="settings">Configuración</sami-menu-item>
+              <sami-menu-item icon="info">Centro de ayuda</sami-menu-item>
+              <sami-menu-item icon="log-in">Iniciar sesión o registrarse</sami-menu-item>
+            </sami-popover>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <div class="sami-cluster">
+                <sami-button variant="primary" size="sm" icon="store">Sé anfitrión</sami-button>
+                <sami-button variant="secondary" size="sm" icon="user">Iniciar sesión</sami-button>
+                <sami-popover placement="bottom-end" width="300px" label="Menú">
+                  <sami-button slot="trigger" variant="primary" size="sm" icon-only icon="menu" label="Menú"></sami-button>
+                  <sami-menu-item icon="map-pin" hint="Perú">País</sami-menu-item>
+                  <sami-menu-item icon="globe" hint="Español (ES)">Idioma</sami-menu-item>
+                  <sami-menu-item icon="wallet" hint="PEN · Sol peruano">Moneda</sami-menu-item>
+                  <sami-menu-item icon="store" description="Publica tours, experiencias, hospedaje, movilidad y más.">Sé anfitrión</sami-menu-item>
+                  <sami-menu-item icon="calendar-check">Mis reservas</sami-menu-item>
+                  <sami-menu-item icon="map">Mi itinerario</sami-menu-item>
+                  <sami-menu-item icon="settings">Configuración</sami-menu-item>
+                  <sami-menu-item icon="info">Centro de ayuda</sami-menu-item>
+                  <sami-menu-item icon="log-in">Iniciar sesión o registrarse</sami-menu-item>
+                </sami-popover>
+              </div>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-tur-itin">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-tur-itin">Mi itinerario en la barra lateral</h3>
+          <div class="sami-gallery-tur-side">
+            <div class="sami-gallery-tur-head">
+              <h4 class="sami-m-0"><sami-icon name="calendar" size="20"></sami-icon> Mi itinerario</h4>
+              <sami-button variant="ghost" size="sm" icon="chevron-left">Ocultar</sami-button>
+            </div>
+            <p class="sami-small sami-text-muted sami-m-0">Organiza tu viaje: agrega lugares, servicios y reservas.</p>
+            <sami-button variant="primary" block icon-end="plus">Crear mi viaje</sami-button>
+            <sami-itinerary heading="Viaje a Cusco" dates="12 may – 15 may · 4 días" days='[{"items":[{"id":"d1","title":"City tour Cusco","image":"img/viajes/ciudad.svg","kind":"service","status":"confirmed"}]},{"items":[{"id":"d2","title":"Valle Sagrado","image":"img/viajes/montana.svg","kind":"place","status":"planned"}]},{"items":[{"id":"d3","title":"Laguna andina","image":"img/viajes/lago.svg","kind":"place","status":"verify","highlight":true}]}]'>
+              <sami-button variant="primary" block icon-end="arrow-right">Ver itinerario completo</sami-button>
+            </sami-itinerary>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <h4 class="sami-m-0"><sami-icon name="calendar" size="20"></sami-icon> Mi itinerario</h4>
+              <sami-button variant="ghost" size="sm" icon="chevron-left">Ocultar</sami-button>
+              <p class="sami-small sami-text-muted sami-m-0">Organiza tu viaje: agrega lugares, servicios y reservas.</p>
+              <sami-button variant="primary" block icon-end="plus">Crear mi viaje</sami-button>
+              <sami-itinerary heading="Viaje a Cusco" dates="12 may – 15 may · 4 días" days='[{"items":[{"id":"d1","title":"City tour Cusco","image":"img/viajes/ciudad.svg","kind":"service","status":"confirmed"}]},{"items":[{"id":"d2","title":"Valle Sagrado","image":"img/viajes/montana.svg","kind":"place","status":"planned"}]},{"items":[{"id":"d3","title":"Laguna andina","image":"img/viajes/lago.svg","kind":"place","status":"verify","highlight":true}]}]'>
+                <sami-button variant="primary" block icon-end="arrow-right">Ver itinerario completo</sami-button>
+              </sami-itinerary>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-tur-results">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-tur-results">Resultados con filtros rápidos, filtros avanzados y mapa</h3>
+          <div class="sami-stack sami-gap-3">
+            <div class="sami-gallery-tur-head">
+              <sami-segmented label="¿Qué quieres encontrar?" value="servicios" options='[{"value":"servicios","label":"Reservar servicios","icon":"repeat"},{"value":"lugares","label":"Descubrir lugares","icon":"compass"}]'></sami-segmented>
+              <sami-segmented label="Vista" value="mapa" size="sm" options='[{"value":"lista","label":"Lista","icon":"list"},{"value":"mapa","label":"Mapa","icon":"map"}]'></sami-segmented>
+            </div>
+            <div class="sami-cluster">
+              <sami-filter-pill label="Categoría" icon="layout-grid" summary="Tours" active actions><sami-facet heading="Categoría" collapsible="false" value='["tours"]' options='[{"value":"tours","label":"Tours y excursiones","count":18},{"value":"guias","label":"Guías turísticos","count":7},{"value":"experiencias","label":"Experiencias","count":6}]'></sami-facet></sami-filter-pill>
+              <sami-filter-pill label="Precio" icon="wallet" actions><sami-range label="Precio por persona" dual min="0" max="500" step="10" value="[0, 500]" value-format="currency" currency="PEN"></sami-range></sami-filter-pill>
+              <sami-filter-pill label="Duración" icon="clock" actions><sami-facet heading="Duración" collapsible="false" options='[{"value":"2h","label":"Hasta 2 horas","count":6},{"value":"medio","label":"Medio día","count":14},{"value":"completo","label":"Día completo","count":12}]'></sami-facet></sami-filter-pill>
+              <sami-filter-pill label="Idioma" icon="globe" actions><sami-facet heading="Idioma" collapsible="false" options='[{"value":"es","label":"Español","count":30},{"value":"en","label":"Inglés","count":21},{"value":"qu","label":"Quechua","count":4}]'></sami-facet></sami-filter-pill>
+              <sami-filter-pill label="Calificación" icon="star" toggle></sami-filter-pill>
+            </div>
+            <div class="sami-gallery-tur-results">
+              <aside class="sami-gallery-tur-filters" aria-label="Filtros avanzados">
+                <div class="sami-gallery-tur-head">
+                  <h4 class="sami-m-0"><sami-icon name="sliders" size="18"></sami-icon> Filtros avanzados</h4>
+                </div>
+                <sami-facet heading="Tipo de servicio" value='["pagos"]' options='[{"value":"pagos","label":"Pagos / Reservables","count":36},{"value":"gratis","label":"Gratis / Informativos","count":12}]'></sami-facet>
+                <sami-facet heading="Categorías" value='["tours"]' options='[{"value":"tours","label":"Tours y excursiones","count":18},{"value":"guias","label":"Guías turísticos","count":7},{"value":"experiencias","label":"Experiencias","count":6},{"value":"movilidad","label":"Transporte y movilidad","count":4},{"value":"alquileres","label":"Alquileres turísticos","count":3}]'></sami-facet>
+                <sami-range label="Precio (por persona)" dual min="0" max="500" step="10" value="[0, 500]" value-format="currency" currency="PEN"></sami-range>
+                <sami-facet heading="Horario" icon="clock" collapsed options='[{"value":"manana","label":"Mañana"},{"value":"tarde","label":"Tarde"}]'></sami-facet>
+                <sami-facet heading="Punto de encuentro" icon="map-pin" collapsed options='[{"value":"hotel","label":"Recojo en hotel"},{"value":"plaza","label":"Plaza de Armas"}]'></sami-facet>
+                <div class="sami-cluster">
+                  <sami-button variant="ghost" size="sm" icon="rotate-ccw">Limpiar filtros</sami-button>
+                  <sami-button variant="primary" size="sm">Aplicar filtros (36)</sami-button>
+                </div>
+              </aside>
+              <div class="sami-stack sami-gap-3">
+                <div class="sami-gallery-tur-head">
+                  <h4 class="sami-m-0">36 servicios en Cusco</h4>
+                  <sami-select label="Ordenar por" size="sm" value="relevantes" options='[{"value":"relevantes","label":"Más relevantes"},{"value":"precio","label":"Menor precio"},{"value":"valoracion","label":"Mejor valorados"}]'></sami-select>
+                </div>
+                <sami-listing-card layout="horizontal" heading="Tour a la ciudadela – Full Day" href="#sami-gallery-title-tur-results" images='["img/viajes/ruinas.svg","img/viajes/montana.svg"]' eyebrow="Tours y excursiones" eyebrow-icon="route" badge="Reservable" badge-icon="calendar-check" description="Recorrido completo desde Cusco, con guía, transporte y entradas." rating="4.9" reviews="2345" price="420" price-from price-unit="por persona" currency="PEN">
+                  <sami-button slot="actions" variant="secondary" size="sm" icon-end="arrow-right">Ver detalles</sami-button>
+                  <sami-button slot="actions" variant="primary" size="sm" icon="calendar">Reservar</sami-button>
+                </sami-listing-card>
+                <sami-listing-card layout="horizontal" heading="City tour por Cusco" href="#sami-gallery-title-tur-results" images='["img/viajes/ciudad.svg"]' eyebrow="Guías turísticos" eyebrow-icon="landmark" badge="Reservable" badge-icon="calendar-check" description="Los principales atractivos de la ciudad con un guía local." rating="4.8" reviews="1280" price="80" price-from price-unit="por persona" currency="PEN">
+                  <sami-button slot="actions" variant="secondary" size="sm" icon-end="arrow-right">Ver detalles</sami-button>
+                  <sami-button slot="actions" variant="primary" size="sm" icon="calendar">Reservar</sami-button>
+                </sami-listing-card>
+                <sami-listing-card layout="horizontal" heading="Traslado Cusco – Valle Sagrado" href="#sami-gallery-title-tur-results" images='["img/viajes/desierto.svg"]' eyebrow="Transporte y movilidad" eyebrow-icon="bus" badge="Reservable" badge-icon="calendar-check" description="Traslado turístico seguro y cómodo, ida o ida y vuelta." rating="4.8" reviews="642" price="95" price-from price-unit="por persona" currency="PEN">
+                  <sami-button slot="actions" variant="secondary" size="sm" icon-end="arrow-right">Ver detalles</sami-button>
+                  <sami-button slot="actions" variant="primary" size="sm" icon="calendar">Reservar</sami-button>
+                </sami-listing-card>
+              </div>
+              <sami-map class="sami-gallery-tur-map" label="Resultados en el mapa" height="560px" center="-13.38,-72.25" zoom="9" popup="dock" locate expandable selected="mp" markers='[{"id":"mp","lat":-13.163,"lng":-72.545,"label":"Ciudadela","icon":"mountain","showLabel":true,"image":"img/viajes/ruinas.svg","meta":"Desde S/ 420 · ★ 4.9 (2 345)","href":"#sami-gallery-title-tur-results"},{"id":"vs","lat":-13.33,"lng":-72.08,"label":"Valle Sagrado","icon":"route","showLabel":true},{"id":"cu","lat":-13.532,"lng":-71.967,"label":"Cusco","icon":"landmark"},{"id":"ft","lat":-13.45,"lng":-72.3,"label":"Mirador","icon":"camera"},{"id":"bs","lat":-13.6,"lng":-72.2,"label":"Terminal","icon":"bus"}]'></sami-map>
+            </div>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <div class="sami-stack sami-gap-3">
+                <sami-segmented label="¿Qué quieres encontrar?" value="servicios" options='[{"value":"servicios","label":"Reservar servicios","icon":"repeat"},{"value":"lugares","label":"Descubrir lugares","icon":"compass"}]'></sami-segmented>
+                <sami-segmented label="Vista" value="mapa" size="sm" options='[{"value":"lista","label":"Lista","icon":"list"},{"value":"mapa","label":"Mapa","icon":"map"}]'></sami-segmented>
+                <div class="sami-cluster">
+                  <sami-filter-pill label="Categoría" icon="layout-grid" summary="Tours" active actions><sami-facet heading="Categoría" collapsible="false" value='["tours"]' options='[{"value":"tours","label":"Tours y excursiones","count":18},{"value":"guias","label":"Guías turísticos","count":7},{"value":"experiencias","label":"Experiencias","count":6}]'></sami-facet></sami-filter-pill>
+                  <sami-filter-pill label="Precio" icon="wallet" actions><sami-range label="Precio por persona" dual min="0" max="500" step="10" value="[0, 500]" value-format="currency" currency="PEN"></sami-range></sami-filter-pill>
+                  <sami-filter-pill label="Duración" icon="clock" actions><sami-facet heading="Duración" collapsible="false" options='[{"value":"2h","label":"Hasta 2 horas","count":6},{"value":"medio","label":"Medio día","count":14},{"value":"completo","label":"Día completo","count":12}]'></sami-facet></sami-filter-pill>
+                  <sami-filter-pill label="Idioma" icon="globe" actions><sami-facet heading="Idioma" collapsible="false" options='[{"value":"es","label":"Español","count":30},{"value":"en","label":"Inglés","count":21},{"value":"qu","label":"Quechua","count":4}]'></sami-facet></sami-filter-pill>
+                  <sami-filter-pill label="Calificación" icon="star" toggle></sami-filter-pill>
+                </div>
+                <h4 class="sami-m-0"><sami-icon name="sliders" size="18"></sami-icon> Filtros avanzados</h4>
+                <sami-facet heading="Tipo de servicio" value='["pagos"]' options='[{"value":"pagos","label":"Pagos / Reservables","count":36},{"value":"gratis","label":"Gratis / Informativos","count":12}]'></sami-facet>
+                <sami-facet heading="Categorías" value='["tours"]' options='[{"value":"tours","label":"Tours y excursiones","count":18},{"value":"guias","label":"Guías turísticos","count":7},{"value":"experiencias","label":"Experiencias","count":6},{"value":"movilidad","label":"Transporte y movilidad","count":4},{"value":"alquileres","label":"Alquileres turísticos","count":3}]'></sami-facet>
+                <sami-range label="Precio (por persona)" dual min="0" max="500" step="10" value="[0, 500]" value-format="currency" currency="PEN"></sami-range>
+                <sami-facet heading="Horario" icon="clock" collapsed options='[{"value":"manana","label":"Mañana"},{"value":"tarde","label":"Tarde"}]'></sami-facet>
+                <sami-facet heading="Punto de encuentro" icon="map-pin" collapsed options='[{"value":"hotel","label":"Recojo en hotel"},{"value":"plaza","label":"Plaza de Armas"}]'></sami-facet>
+                <div class="sami-cluster">
+                  <sami-button variant="ghost" size="sm" icon="rotate-ccw">Limpiar filtros</sami-button>
+                  <sami-button variant="primary" size="sm">Aplicar filtros (36)</sami-button>
+                </div>
+                <div class="sami-stack sami-gap-3">
+                  <h4 class="sami-m-0">36 servicios en Cusco</h4>
+                  <sami-select label="Ordenar por" size="sm" value="relevantes" options='[{"value":"relevantes","label":"Más relevantes"},{"value":"precio","label":"Menor precio"},{"value":"valoracion","label":"Mejor valorados"}]'></sami-select>
+                  <sami-listing-card layout="horizontal" heading="Tour a la ciudadela – Full Day" href="#sami-gallery-title-tur-results" images='["img/viajes/ruinas.svg","img/viajes/montana.svg"]' eyebrow="Tours y excursiones" eyebrow-icon="route" badge="Reservable" badge-icon="calendar-check" description="Recorrido completo desde Cusco, con guía, transporte y entradas." rating="4.9" reviews="2345" price="420" price-from price-unit="por persona" currency="PEN">
+                    <sami-button slot="actions" variant="secondary" size="sm" icon-end="arrow-right">Ver detalles</sami-button>
+                    <sami-button slot="actions" variant="primary" size="sm" icon="calendar">Reservar</sami-button>
+                  </sami-listing-card>
+                  <sami-listing-card layout="horizontal" heading="City tour por Cusco" href="#sami-gallery-title-tur-results" images='["img/viajes/ciudad.svg"]' eyebrow="Guías turísticos" eyebrow-icon="landmark" badge="Reservable" badge-icon="calendar-check" description="Los principales atractivos de la ciudad con un guía local." rating="4.8" reviews="1280" price="80" price-from price-unit="por persona" currency="PEN">
+                    <sami-button slot="actions" variant="secondary" size="sm" icon-end="arrow-right">Ver detalles</sami-button>
+                    <sami-button slot="actions" variant="primary" size="sm" icon="calendar">Reservar</sami-button>
+                  </sami-listing-card>
+                  <sami-listing-card layout="horizontal" heading="Traslado Cusco – Valle Sagrado" href="#sami-gallery-title-tur-results" images='["img/viajes/desierto.svg"]' eyebrow="Transporte y movilidad" eyebrow-icon="bus" badge="Reservable" badge-icon="calendar-check" description="Traslado turístico seguro y cómodo, ida o ida y vuelta." rating="4.8" reviews="642" price="95" price-from price-unit="por persona" currency="PEN">
+                    <sami-button slot="actions" variant="secondary" size="sm" icon-end="arrow-right">Ver detalles</sami-button>
+                    <sami-button slot="actions" variant="primary" size="sm" icon="calendar">Reservar</sami-button>
+                  </sami-listing-card>
+                </div>
+              </div>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-tur-grid">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-tur-grid">Resultados en rejilla: reservables e informativos</h3>
+          <div class="sami-gallery-tur-grid">
+            <sami-listing-card heading="Valle Sagrado en un día" href="#sami-gallery-title-tur-grid" images='["img/viajes/montana.svg"]' ratio="16 / 7" eyebrow="Servicio reservable" badge="Reservable" image-tag="Tours y excursiones" description="Recorrido completo · ejemplo." price="180" price-note="Importe ilustrativo" currency="PEN" hide-favorite>
+              <sami-button slot="actions" variant="secondary" size="sm" icon="plus">Mi viaje</sami-button>
+              <sami-button slot="actions" variant="primary" size="sm">Reservar</sami-button>
+            </sami-listing-card>
+            <sami-listing-card heading="Fotógrafo de viaje" href="#sami-gallery-title-tur-grid" images='["img/viajes/playa.svg"]' ratio="16 / 7" eyebrow="Servicio reservable" badge="Reservable" image-tag="Expertos locales" description="Sesión por horas · ejemplo." price="100" price-note="Importe ilustrativo" currency="PEN" hide-favorite>
+              <sami-button slot="actions" variant="secondary" size="sm" icon="plus">Mi viaje</sami-button>
+              <sami-button slot="actions" variant="primary" size="sm">Consultar</sami-button>
+            </sami-listing-card>
+            <sami-listing-card heading="Laguna andina" href="#sami-gallery-title-tur-grid" images='["img/viajes/lago.svg"]' ratio="16 / 7" eyebrow="Ficha informativa" badge="Informativo" badge-tone="success" image-tag="Naturaleza" description="Laguna de montaña. Consulta las condiciones antes de ir." hide-favorite>
+              <sami-button slot="actions" variant="secondary" size="sm" icon="plus">Mi viaje</sami-button>
+              <sami-button slot="actions" variant="secondary" size="sm">Ver lugar</sami-button>
+            </sami-listing-card>
+            <sami-listing-card heading="Templo del sol (ejemplo)" href="#sami-gallery-title-tur-grid" placeholder-icon="landmark" ratio="16 / 7" eyebrow="Ficha informativa" badge="Informativo" badge-tone="success" image-tag="Cultura y patrimonio" description="Patrimonio histórico. Sin foto: se muestra el icono de la categoría." hide-favorite>
+              <sami-button slot="actions" variant="secondary" size="sm" icon="plus">Mi viaje</sami-button>
+              <sami-button slot="actions" variant="secondary" size="sm">Ver lugar</sami-button>
+            </sami-listing-card>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-listing-card heading="Valle Sagrado en un día" href="#sami-gallery-title-tur-grid" images='["img/viajes/montana.svg"]' ratio="16 / 7" eyebrow="Servicio reservable" badge="Reservable" image-tag="Tours y excursiones" description="Recorrido completo · ejemplo." price="180" price-note="Importe ilustrativo" currency="PEN" hide-favorite>
+                <sami-button slot="actions" variant="secondary" size="sm" icon="plus">Mi viaje</sami-button>
+                <sami-button slot="actions" variant="primary" size="sm">Reservar</sami-button>
+              </sami-listing-card>
+              <sami-listing-card heading="Fotógrafo de viaje" href="#sami-gallery-title-tur-grid" images='["img/viajes/playa.svg"]' ratio="16 / 7" eyebrow="Servicio reservable" badge="Reservable" image-tag="Expertos locales" description="Sesión por horas · ejemplo." price="100" price-note="Importe ilustrativo" currency="PEN" hide-favorite>
+                <sami-button slot="actions" variant="secondary" size="sm" icon="plus">Mi viaje</sami-button>
+                <sami-button slot="actions" variant="primary" size="sm">Consultar</sami-button>
+              </sami-listing-card>
+              <sami-listing-card heading="Laguna andina" href="#sami-gallery-title-tur-grid" images='["img/viajes/lago.svg"]' ratio="16 / 7" eyebrow="Ficha informativa" badge="Informativo" badge-tone="success" image-tag="Naturaleza" description="Laguna de montaña. Consulta las condiciones antes de ir." hide-favorite>
+                <sami-button slot="actions" variant="secondary" size="sm" icon="plus">Mi viaje</sami-button>
+                <sami-button slot="actions" variant="secondary" size="sm">Ver lugar</sami-button>
+              </sami-listing-card>
+              <sami-listing-card heading="Templo del sol (ejemplo)" href="#sami-gallery-title-tur-grid" placeholder-icon="landmark" ratio="16 / 7" eyebrow="Ficha informativa" badge="Informativo" badge-tone="success" image-tag="Cultura y patrimonio" description="Patrimonio histórico. Sin foto: se muestra el icono de la categoría." hide-favorite>
+                <sami-button slot="actions" variant="secondary" size="sm" icon="plus">Mi viaje</sami-button>
+                <sami-button slot="actions" variant="secondary" size="sm">Ver lugar</sami-button>
+              </sami-listing-card>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-tur-explore">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-tur-explore">Explora también: categorías informativas con color</h3>
+          <sami-category-nav label="Descubrir lugares" min-tile="150px" items='[{"value":"naturaleza","label":"Naturaleza","icon":"leaf","tone":"success","count":12},{"value":"cultura","label":"Cultura y patrimonio","icon":"landmark","tone":"accent","count":9},{"value":"lugares","label":"Lugares turísticos","icon":"map-pin","tone":"info","count":14},{"value":"entretenimiento","label":"Entretenimiento","icon":"music","tone":"warning","count":6},{"value":"gastronomia","label":"Gastronomía","icon":"utensils","tone":"danger","count":11},{"value":"hospedaje","label":"Hospedaje","icon":"bed","tone":"info","count":8},{"value":"compras","label":"Compras","icon":"shopping-bag","tone":"accent","count":5},{"value":"transporte","label":"Transporte y terminales","icon":"bus","tone":"success","count":4},{"value":"eventos","label":"Eventos y festividades","icon":"calendar-check","tone":"danger","count":3},{"value":"servicios","label":"Servicios útiles","icon":"shield-check","tone":"success","count":7}]'></sami-category-nav>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-category-nav label="Descubrir lugares" min-tile="150px" items='[{"value":"naturaleza","label":"Naturaleza","icon":"leaf","tone":"success","count":12},{"value":"cultura","label":"Cultura y patrimonio","icon":"landmark","tone":"accent","count":9},{"value":"lugares","label":"Lugares turísticos","icon":"map-pin","tone":"info","count":14},{"value":"entretenimiento","label":"Entretenimiento","icon":"music","tone":"warning","count":6},{"value":"gastronomia","label":"Gastronomía","icon":"utensils","tone":"danger","count":11},{"value":"hospedaje","label":"Hospedaje","icon":"bed","tone":"info","count":8},{"value":"compras","label":"Compras","icon":"shopping-bag","tone":"accent","count":5},{"value":"transporte","label":"Transporte y terminales","icon":"bus","tone":"success","count":4},{"value":"eventos","label":"Eventos y festividades","icon":"calendar-check","tone":"danger","count":3},{"value":"servicios","label":"Servicios útiles","icon":"shield-check","tone":"success","count":7}]'></sami-category-nav>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-tur-detail">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-tur-detail">Ficha informativa de un lugar</h3>
+          <div class="sami-gallery-tur-detail">
+            <div class="sami-gallery-tur-photo">
+              <img src="img/viajes/lago.svg" alt="Laguna rodeada de montañas nevadas" />
+              <sami-favorite-button overlay label="Guardar Laguna andina"></sami-favorite-button>
+            </div>
+            <div class="sami-stack sami-gap-3">
+              <p class="sami-gallery-tur-kicker">Laguna andina</p>
+              <h4 class="sami-gallery-ref-title">Laguna andina (ejemplo)</h4>
+              <p class="sami-text-muted sami-m-0">Paisajes, senderos y alta montaña. Ficha de referencia: verifica los datos de acceso y horarios antes de publicarlos.</p>
+              <div class="sami-cluster">
+                <sami-badge tone="success" icon="check-circle">Ficha informativa</sami-badge>
+                <sami-badge tone="accent" icon="map-pin">Cusco, Perú</sami-badge>
+                <sami-badge tone="neutral">Visita natural</sami-badge>
+              </div>
+              <div class="sami-cluster">
+                <sami-button variant="primary" size="sm" icon="plus">Agregar a mi viaje</sami-button>
+                <sami-button variant="secondary" size="sm" icon="route">Cómo llegar</sami-button>
+                <sami-button variant="secondary" size="sm" icon="map">Ver en mapa</sami-button>
+              </div>
+            </div>
+          </div>
+          <div class="sami-gallery-tur-detail sami-gallery-tur-detail--info">
+            <div class="sami-stack sami-gap-3">
+              <h4 class="sami-m-0">Información que debe mostrar esta ficha</h4>
+              <sami-facts variant="list" columns="2" label="Datos de la visita" items='[{"value":"Condiciones por verificar","label":"Acceso al lugar","icon":"map-pin"},{"value":"Consultar condiciones","label":"Temporada","icon":"calendar"},{"value":"Depende del recorrido","label":"Duración","icon":"clock"},{"value":"Evaluar clima y dificultad","label":"Seguridad en la ruta","icon":"shield-check"}]'></sami-facts>
+              <sami-alert tone="warning" heading="Verifica antes de ir">Acceso, clima, altura y requisitos de visita deben confirmarse con fuentes locales.</sami-alert>
+            </div>
+            <div class="sami-stack sami-gap-3">
+              <h4 class="sami-m-0">Tu próxima acción</h4>
+              <p class="sami-small sami-text-muted sami-m-0">No necesitas comprar nada para guardar este lugar: es una idea de visita, no una reserva.</p>
+              <sami-list-group numbered dense label="Próximos pasos" items='[{"id":"n1","label":"Elegir día de visita"},{"id":"n2","label":"Marcar horario tentativo"},{"id":"n3","label":"Evaluar movilidad o guía"}]'></sami-list-group>
+              <sami-button variant="primary" block>Elegir día del itinerario</sami-button>
+            </div>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <img src="img/viajes/lago.svg" alt="Laguna rodeada de montañas nevadas" />
+              <sami-favorite-button overlay label="Guardar Laguna andina"></sami-favorite-button>
+              <div class="sami-stack sami-gap-3">
+                Laguna andina
+                Laguna andina (ejemplo)
+                <p class="sami-text-muted sami-m-0">Paisajes, senderos y alta montaña. Ficha de referencia: verifica los datos de acceso y horarios antes de publicarlos.</p>
+                <div class="sami-cluster">
+                  <sami-badge tone="success" icon="check-circle">Ficha informativa</sami-badge>
+                  <sami-badge tone="accent" icon="map-pin">Cusco, Perú</sami-badge>
+                  <sami-badge tone="neutral">Visita natural</sami-badge>
+                </div>
+                <div class="sami-cluster">
+                  <sami-button variant="primary" size="sm" icon="plus">Agregar a mi viaje</sami-button>
+                  <sami-button variant="secondary" size="sm" icon="route">Cómo llegar</sami-button>
+                  <sami-button variant="secondary" size="sm" icon="map">Ver en mapa</sami-button>
+                </div>
+              </div>
+              <div class="sami-stack sami-gap-3">
+                <h4 class="sami-m-0">Información que debe mostrar esta ficha</h4>
+                <sami-facts variant="list" columns="2" label="Datos de la visita" items='[{"value":"Condiciones por verificar","label":"Acceso al lugar","icon":"map-pin"},{"value":"Consultar condiciones","label":"Temporada","icon":"calendar"},{"value":"Depende del recorrido","label":"Duración","icon":"clock"},{"value":"Evaluar clima y dificultad","label":"Seguridad en la ruta","icon":"shield-check"}]'></sami-facts>
+                <sami-alert tone="warning" heading="Verifica antes de ir">Acceso, clima, altura y requisitos de visita deben confirmarse con fuentes locales.</sami-alert>
+              </div>
+              <div class="sami-stack sami-gap-3">
+                <h4 class="sami-m-0">Tu próxima acción</h4>
+                <p class="sami-small sami-text-muted sami-m-0">No necesitas comprar nada para guardar este lugar: es una idea de visita, no una reserva.</p>
+                <sami-list-group numbered dense label="Próximos pasos" items='[{"id":"n1","label":"Elegir día de visita"},{"id":"n2","label":"Marcar horario tentativo"},{"id":"n3","label":"Evaluar movilidad o guía"}]'></sami-list-group>
+                <sami-button variant="primary" block>Elegir día del itinerario</sami-button>
+              </div>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-tur-add">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-tur-add">Agregar un lugar al itinerario</h3>
+          <sami-button id="sami-gallery-tur-add-open" variant="primary" icon="plus">Agregar a mi viaje</sami-button>
+          <sami-modal id="sami-gallery-tur-add" heading="Laguna andina (ejemplo)" description="Se añade como idea a tu borrador. Aún no hay ninguna reserva." icon="map-pin">
+            <div class="sami-stack sami-gap-3">
+              <sami-segmented label="¿En qué día irá?" value="d2" options='[{"value":"d1","label":"Día 1 · 12 dic"},{"value":"d2","label":"Día 2"},{"value":"d3","label":"Día 3 · 14 dic"}]'></sami-segmented>
+              <div class="sami-gallery-tur-two">
+                <sami-select label="Fecha del viaje" value="13" options='[{"value":"12","label":"Sáb. 12 dic"},{"value":"13","label":"Dom. 13 dic"},{"value":"14","label":"Lun. 14 dic"}]'></sami-select>
+                <sami-select label="Hora o duración" value="nd" options='[{"value":"nd","label":"Horario por definir"},{"value":"am","label":"10:00 (tentativo)"},{"value":"dia","label":"Durante todo el día"}]'></sami-select>
+              </div>
+              <sami-alert tone="info" heading="¿Cómo se guardará?">Visita natural: se agrega como lugar, sin compra. Estado que verá el turista: acceso por verificar.</sami-alert>
+            </div>
+            <div slot="footer" class="sami-cluster">
+              <sami-button id="sami-gallery-tur-add-cancel" variant="secondary">Cancelar</sami-button>
+              <sami-button id="sami-gallery-tur-add-ok" variant="primary" icon="check">Aplicar cambios al borrador</sami-button>
+            </div>
+          </sami-modal>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-button id="sami-gallery-tur-add-open" variant="primary" icon="plus">Agregar a mi viaje</sami-button>
+              <sami-modal id="sami-gallery-tur-add" heading="Laguna andina (ejemplo)" description="Se añade como idea a tu borrador. Aún no hay ninguna reserva." icon="map-pin">
+                <div class="sami-stack sami-gap-3">
+                  <sami-segmented label="¿En qué día irá?" value="d2" options='[{"value":"d1","label":"Día 1 · 12 dic"},{"value":"d2","label":"Día 2"},{"value":"d3","label":"Día 3 · 14 dic"}]'></sami-segmented>
+                  <sami-select label="Fecha del viaje" value="13" options='[{"value":"12","label":"Sáb. 12 dic"},{"value":"13","label":"Dom. 13 dic"},{"value":"14","label":"Lun. 14 dic"}]'></sami-select>
+                  <sami-select label="Hora o duración" value="nd" options='[{"value":"nd","label":"Horario por definir"},{"value":"am","label":"10:00 (tentativo)"},{"value":"dia","label":"Durante todo el día"}]'></sami-select>
+                  <sami-alert tone="info" heading="¿Cómo se guardará?">Visita natural: se agrega como lugar, sin compra. Estado que verá el turista: acceso por verificar.</sami-alert>
+                </div>
+                <div slot="footer" class="sami-cluster">
+                  <sami-button id="sami-gallery-tur-add-cancel" variant="secondary">Cancelar</sami-button>
+                  <sami-button id="sami-gallery-tur-add-ok" variant="primary" icon="check">Aplicar cambios al borrador</sami-button>
+                </div>
+              </sami-modal>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-tur-add-open').addEventListener('click', e => console.log(e.detail));
+              document.querySelector('#sami-gallery-tur-add-cancel').addEventListener('click', e => console.log(e.detail));
+              document.querySelector('#sami-gallery-tur-add-ok').addEventListener('click', e => console.log(e.detail));
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-tur-board">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-tur-board">Itinerario completo por días</h3>
+          <div class="sami-gallery-tur-board">
+            <sami-itinerary layout="board" heading="Cusco · 12 a 15 de dic" dates="2 adultos · 1 niño" hide-stats days='[{"title":"Día 1","date":"Sáb. 12 dic","items":[{"id":"a1","title":"Qorikancha","meta":"Visita cultural","status":"idea"},{"id":"a2","title":"Barrio tradicional","meta":"Paseo","status":"planned"},{"id":"a3","title":"Mercado central","meta":"Compras"}]},{"title":"Día 2","date":"Dom. 13 dic","items":[{"id":"b1","title":"Laguna andina","meta":"Visita por verificar","status":"verify","highlight":true},{"id":"b2","title":"Almuerzo regional","meta":"Sin reserva"}]},{"title":"Día 3","date":"Lun. 14 dic","items":[{"id":"c1","title":"Centro recreativo","meta":"Horario tentativo"}]},{"title":"Día 4","date":"Mar. 15 dic","items":[{"id":"e1","title":"Terminal terrestre","meta":"Conexión sin pasaje","kind":"booking","status":"pending"}]}]'></sami-itinerary>
+            <aside class="sami-gallery-tur-side">
+              <h4 class="sami-m-0">Resumen de mi viaje</h4>
+              <sami-list-group dense label="Resumen" items='[{"id":"s1","label":"8 paradas informativas","icon":"map-pin"},{"id":"s2","label":"1 evento ilustrativo","icon":"calendar"},{"id":"s3","label":"1 punto de conexión","icon":"bus"},{"id":"s4","label":"Alojamiento sin confirmar","icon":"bed"}]'></sami-list-group>
+              <p class="sami-small sami-m-0"><strong>Estados visibles</strong></p>
+              <div class="sami-cluster">
+                <sami-badge tone="neutral" size="sm">Idea guardada</sami-badge>
+                <sami-badge tone="accent" size="sm">Planificado</sami-badge>
+                <sami-badge tone="warning" size="sm">Por verificar</sami-badge>
+                <sami-badge tone="warning" size="sm">Reserva pendiente</sami-badge>
+                <sami-badge tone="success" size="sm">Reservado</sami-badge>
+              </div>
+              <sami-button variant="primary" block icon="plus">Añadir servicio turístico</sami-button>
+            </aside>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-itinerary layout="board" heading="Cusco · 12 a 15 de dic" dates="2 adultos · 1 niño" hide-stats days='[{"title":"Día 1","date":"Sáb. 12 dic","items":[{"id":"a1","title":"Qorikancha","meta":"Visita cultural","status":"idea"},{"id":"a2","title":"Barrio tradicional","meta":"Paseo","status":"planned"},{"id":"a3","title":"Mercado central","meta":"Compras"}]},{"title":"Día 2","date":"Dom. 13 dic","items":[{"id":"b1","title":"Laguna andina","meta":"Visita por verificar","status":"verify","highlight":true},{"id":"b2","title":"Almuerzo regional","meta":"Sin reserva"}]},{"title":"Día 3","date":"Lun. 14 dic","items":[{"id":"c1","title":"Centro recreativo","meta":"Horario tentativo"}]},{"title":"Día 4","date":"Mar. 15 dic","items":[{"id":"e1","title":"Terminal terrestre","meta":"Conexión sin pasaje","kind":"booking","status":"pending"}]}]'></sami-itinerary>
+              <h4 class="sami-m-0">Resumen de mi viaje</h4>
+              <sami-list-group dense label="Resumen" items='[{"id":"s1","label":"8 paradas informativas","icon":"map-pin"},{"id":"s2","label":"1 evento ilustrativo","icon":"calendar"},{"id":"s3","label":"1 punto de conexión","icon":"bus"},{"id":"s4","label":"Alojamiento sin confirmar","icon":"bed"}]'></sami-list-group>
+              <p class="sami-small sami-m-0"><strong>Estados visibles</strong></p>
+              <div class="sami-cluster">
+                <sami-badge tone="neutral" size="sm">Idea guardada</sami-badge>
+                <sami-badge tone="accent" size="sm">Planificado</sami-badge>
+                <sami-badge tone="warning" size="sm">Por verificar</sami-badge>
+                <sami-badge tone="warning" size="sm">Reserva pendiente</sami-badge>
+                <sami-badge tone="success" size="sm">Reservado</sami-badge>
+              </div>
+              <sami-button variant="primary" block icon="plus">Añadir servicio turístico</sami-button>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-tur-steps">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-tur-steps">Proceso de pago en pasos</h3>
+          <sami-process variant="flow" numbered connector="chevron" level="4" label="Proceso de pago" items='[{"title":"El turista entra a la publicación","icon":"layout-grid"},{"title":"Configura la reserva","icon":"calendar"},{"title":"Revisa el pago","icon":"credit-card"},{"title":"Confirma la salida o servicio","icon":"check-circle"},{"title":"Se agrega a Mi itinerario y se emite comprobante","icon":"calendar-check"}]'></sami-process>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-process variant="flow" numbered connector="chevron" level="4" label="Proceso de pago" items='[{"title":"El turista entra a la publicación","icon":"layout-grid"},{"title":"Configura la reserva","icon":"calendar"},{"title":"Revisa el pago","icon":"credit-card"},{"title":"Confirma la salida o servicio","icon":"check-circle"},{"title":"Se agrega a Mi itinerario y se emite comprobante","icon":"calendar-check"}]'></sami-process>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-tur-flow">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-tur-flow">Flujo de pago e intermediación</h3>
+          <sami-process variant="flow" level="4" label="Flujo de pago" items='[{"title":"Usuario / turista","icon":"user"},{"title":"Norte Viajes","badge":"Intermediario","description":"Intermedia la reserva y el pago","icon":"compass","emphasis":true},{"title":"Pasarela de pagos","description":"Certificada PCI","icon":"credit-card"},{"title":"Proveedor final / empresa","icon":"store"}]'></sami-process>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-process variant="flow" level="4" label="Flujo de pago" items='[{"title":"Usuario / turista","icon":"user"},{"title":"Norte Viajes","badge":"Intermediario","description":"Intermedia la reserva y el pago","icon":"compass","emphasis":true},{"title":"Pasarela de pagos","description":"Certificada PCI","icon":"credit-card"},{"title":"Proveedor final / empresa","icon":"store"}]'></sami-process>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-tur-states">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-tur-states">Estados de reserva</h3>
+          <div class="sami-gallery-tur-states">
+            <sami-badge tone="neutral" icon="hourglass">Pendiente de confirmación</sami-badge>
+            <sami-badge tone="success" icon="check-circle">Confirmada</sami-badge>
+            <sami-badge tone="info" icon="credit-card">Pago parcial</sami-badge>
+            <sami-badge tone="warning" icon="coins">Saldo pendiente</sami-badge>
+            <sami-badge tone="danger" icon="x-circle">Cancelada</sami-badge>
+            <sami-badge tone="neutral" icon="rotate-ccw">Reembolsada</sami-badge>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-badge tone="neutral" icon="hourglass">Pendiente de confirmación</sami-badge>
+              <sami-badge tone="success" icon="check-circle">Confirmada</sami-badge>
+              <sami-badge tone="info" icon="credit-card">Pago parcial</sami-badge>
+              <sami-badge tone="warning" icon="coins">Saldo pendiente</sami-badge>
+              <sami-badge tone="danger" icon="x-circle">Cancelada</sami-badge>
+              <sami-badge tone="neutral" icon="rotate-ccw">Reembolsada</sami-badge>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-tur-rules">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-tur-rules">Reglas clave</h3>
+          <sami-feature-card variant="plain" level="4" icon="shield-check" heading="Reglas clave" items='["El inicio de sesión se pide al guardar, reservar o pagar.","Mi itinerario se va construyendo automáticamente.","La política de cancelación depende de la categoría y del tiempo restante.","El comprobante muestra monto, comisión y método de pago."]'></sami-feature-card>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-feature-card variant="plain" level="4" icon="shield-check" heading="Reglas clave" items='["El inicio de sesión se pide al guardar, reservar o pagar.","Mi itinerario se va construyendo automáticamente.","La política de cancelación depende de la categoría y del tiempo restante.","El comprobante muestra monto, comisión y método de pago."]'></sami-feature-card>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-tur-modes">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-tur-modes">Modalidades de pago</h3>
+          <div class="sami-gallery-tur-modes">
+            <sami-feature-card level="4" image="img/viajes/montana.svg" icon="wallet" heading="Pago total" description="Se cobra el 100 % del tour o servicio.">
+              <sami-price-breakdown heading="Ejemplo" currency="PEN" total="300" total-label="Total cobrado" lines='[{"label":"Comisión pasarela","amount":15,"icon":"credit-card","info":true,"tone":"muted"},{"label":"Proveedor final","amount":255,"icon":"store","info":true,"tone":"muted"},{"label":"Norte Viajes","amount":30,"icon":"compass","info":true,"tone":"muted"}]'></sami-price-breakdown>
+            </sami-feature-card>
+            <sami-feature-card level="4" image="img/viajes/desierto.svg" icon="coins" heading="Adelanto" description="Se cobra un adelanto y el saldo se paga directamente al proveedor.">
+              <sami-price-breakdown heading="Ejemplo (adelanto)" currency="PEN" total="90" total-label="Adelanto" due-label="Saldo por pagar al proveedor" due-amount="210" lines='[{"label":"Comisión pasarela","amount":4.5,"icon":"credit-card","info":true,"tone":"muted"},{"label":"Proveedor final","amount":55.5,"icon":"store","info":true,"tone":"muted"},{"label":"Norte Viajes","amount":30,"icon":"compass","info":true,"tone":"muted"}]'></sami-price-breakdown>
+            </sami-feature-card>
+            <sami-feature-card level="4" image="img/viajes/lago.svg" icon="calendar-check" heading="Preautorización / confirmación" items='["Se aplica a salidas planificadas o sujetas a confirmación.","Se cobra cuando la salida o el servicio queda confirmado."]'></sami-feature-card>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-feature-card level="4" image="img/viajes/montana.svg" icon="wallet" heading="Pago total" description="Se cobra el 100 % del tour o servicio.">
+                <sami-price-breakdown heading="Ejemplo" currency="PEN" total="300" total-label="Total cobrado" lines='[{"label":"Comisión pasarela","amount":15,"icon":"credit-card","info":true,"tone":"muted"},{"label":"Proveedor final","amount":255,"icon":"store","info":true,"tone":"muted"},{"label":"Norte Viajes","amount":30,"icon":"compass","info":true,"tone":"muted"}]'></sami-price-breakdown>
+              </sami-feature-card>
+              <sami-feature-card level="4" image="img/viajes/desierto.svg" icon="coins" heading="Adelanto" description="Se cobra un adelanto y el saldo se paga directamente al proveedor.">
+                <sami-price-breakdown heading="Ejemplo (adelanto)" currency="PEN" total="90" total-label="Adelanto" due-label="Saldo por pagar al proveedor" due-amount="210" lines='[{"label":"Comisión pasarela","amount":4.5,"icon":"credit-card","info":true,"tone":"muted"},{"label":"Proveedor final","amount":55.5,"icon":"store","info":true,"tone":"muted"},{"label":"Norte Viajes","amount":30,"icon":"compass","info":true,"tone":"muted"}]'></sami-price-breakdown>
+              </sami-feature-card>
+              <sami-feature-card level="4" image="img/viajes/lago.svg" icon="calendar-check" heading="Preautorización / confirmación" items='["Se aplica a salidas planificadas o sujetas a confirmación.","Se cobra cuando la salida o el servicio queda confirmado."]'></sami-feature-card>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+        </div>
+      </section>
+    </div>
+
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
+      <a class="sami-docs-pager__link is-prev" href="components-referencia.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Sitios de referencia</span></a>
+      <a class="sami-docs-pager__link is-next" href="components-movil.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Móvil e híbridas</span></a>
+      <details class="sami-docs-pager__all">
+        <summary>Todas las páginas</summary>
+        <ol>
+        <li><a href="components.html">Guía</a></li>
+        <li><a href="components-marca.html">Marca y diseño</a></li>
+        <li><a href="components-personalizar.html">Personalizar y extender</a></li>
+        <li><a href="components-proyecto.html">Proyecto</a></li>
+        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
+        <li><a href="components-botones.html">Botones</a></li>
+        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
+        <li><a href="components-formularios.html">Formularios y campos</a></li>
+        <li><a href="components-fechas.html">Fechas y horas</a></li>
+        <li><a href="components-widgets.html">Widgets</a></li>
+        <li><a href="components-navegacion.html">Navegación</a></li>
+        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
+        <li><a href="components-alertas.html">Alertas y avisos</a></li>
+        <li><a href="components-capas.html">Modales y capas</a></li>
+        <li><a href="components-tablas.html">Tablas</a></li>
+        <li><a href="components-listas.html">Listas y árboles</a></li>
+        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
+        <li><a href="components-tarjetas.html">Tarjetas</a></li>
+        <li><a href="components-medios.html">Medios e imágenes</a></li>
+        <li><a href="components-mapas.html">Mapas</a></li>
+        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
+        <li><a href="components-documentos.html">Documentos y exportación</a></li>
+        <li><a href="components-colaboracion.html">Colaboración</a></li>
+        <li><a href="components-herramientas.html">Herramientas</a></li>
+        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
+        <li><a href="components-referencia.html">Sitios de referencia</a></li>
+        <li><strong aria-current="page">Viajes y turismo</strong></li>
+        <li><a href="components-movil.html">Móvil e híbridas</a></li>
+        </ol>
+      </details>
+    </nav>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

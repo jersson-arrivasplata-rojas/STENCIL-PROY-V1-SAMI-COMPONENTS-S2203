@@ -20,23 +20,23 @@ Intro o Espacio para elegir.
 
 ## Properties
 
-| Property          | Attribute           | Description                                                                    | Type                                 | Default     |
-| ----------------- | ------------------- | ------------------------------------------------------------------------------ | ------------------------------------ | ----------- |
-| `currency`        | `currency`          | Moneda de `prices`.                                                            | `string`                             | `'PEN'`     |
-| `disabledDates`   | `disabled-dates`    | Fechas no disponibles (array o JSON de AAAA-MM-DD).                            | `string \| string[]`                 | `[]`        |
-| `firstDayOfWeek`  | `first-day-of-week` | Primer día de la semana (0 domingo, 1 lunes).                                  | `number`                             | `1`         |
-| `flexible`        | `flexible`          | Flexibilidad elegida (días).                                                   | `number`                             | `0`         |
-| `flexibleOptions` | `flexible-options`  | Opciones de flexibilidad en días: `"0,1,2,3,7"`. Vacío: sin chips.             | `string`                             | `''`        |
-| `label`           | `label`             | Nombre accesible.                                                              | `string`                             | `undefined` |
-| `max`             | `max`               | Fecha máxima.                                                                  | `string`                             | `undefined` |
-| `maxNights`       | `max-nights`        | Noches máximas (0 = sin límite).                                               | `number`                             | `0`         |
-| `min`             | `min`               | Fecha mínima (por defecto, hoy). `none` permite fechas pasadas.                | `string`                             | `undefined` |
-| `minNights`       | `min-nights`        | Noches mínimas.                                                                | `number`                             | `1`         |
-| `mode`            | `mode`              | `range` (dos fechas) o `single` (una).                                         | `"range" \| "single"`                | `'range'`   |
-| `month`           | `month`             | Primer mes visible (AAAA-MM). Por defecto, el de la fecha elegida o el actual. | `string`                             | `undefined` |
-| `months`          | `months`            | Meses visibles a la vez (1 o 2). En pantallas estrechas se apilan.             | `number`                             | `2`         |
-| `prices`          | `prices`            | Precio por día: `{ "2026-05-12": 420 }` (objeto o JSON).                       | `string \| { [x: string]: number; }` | `{}`        |
-| `value`           | `value`             | Rango: `"2026-05-12/2026-05-15"` (o solo la fecha en `single`).                | `string`                             | `''`        |
+| Property          | Attribute           | Description                                                                    | Type                  | Default     |
+| ----------------- | ------------------- | ------------------------------------------------------------------------------ | --------------------- | ----------- |
+| `currency`        | `currency`          | Moneda de `prices`.                                                            | `string`              | `'PEN'`     |
+| `disabledDates`   | `disabled-dates`    | Fechas no disponibles (array o JSON de AAAA-MM-DD).                            | `string \| string[]`  | `[]`        |
+| `firstDayOfWeek`  | `first-day-of-week` | Primer día de la semana (0 domingo, 1 lunes).                                  | `number`              | `1`         |
+| `flexible`        | `flexible`          | Flexibilidad elegida (días).                                                   | `number`              | `0`         |
+| `flexibleOptions` | `flexible-options`  | Opciones de flexibilidad en días: `"0,1,2,3,7"`. Vacío: sin chips.             | `string`              | `''`        |
+| `label`           | `label`             | Nombre accesible.                                                              | `string`              | `undefined` |
+| `max`             | `max`               | Fecha máxima.                                                                  | `string`              | `undefined` |
+| `maxNights`       | `max-nights`        | Noches máximas (0 = sin límite).                                               | `number`              | `0`         |
+| `min`             | `min`               | Fecha mínima (por defecto, hoy). `none` permite fechas pasadas.                | `string`              | `undefined` |
+| `minNights`       | `min-nights`        | Noches mínimas.                                                                | `number`              | `1`         |
+| `mode`            | `mode`              | `range` (dos fechas) o `single` (una).                                         | `"range" \| "single"` | `'range'`   |
+| `month`           | `month`             | Primer mes visible (AAAA-MM). Por defecto, el de la fecha elegida o el actual. | `string`              | `undefined` |
+| `months`          | `months`            | Meses visibles a la vez (1 o 2). En pantallas estrechas se apilan.             | `number`              | `2`         |
+| `prices`          | `prices`            | Precio por día: `{ "2026-05-12": 420 }` (objeto o JSON).                       | `number \| string`    | `{}`        |
+| `value`           | `value`             | Rango: `"2026-05-12/2026-05-15"` (o solo la fecha en `single`).                | `string`              | `''`        |
 
 
 ## Events

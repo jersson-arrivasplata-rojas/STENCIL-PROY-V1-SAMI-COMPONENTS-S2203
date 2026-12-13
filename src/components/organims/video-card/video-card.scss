@@ -183,3 +183,76 @@ sami-video-card[layout='horizontal'] {
     font-size: var(--sami-text-xs);
   }
 }
+
+/* short: vídeo vertical 9:16, título sobre la imagen con un degradado */
+sami-video-card[layout='short'] {
+  /* imagen y texto en la misma celda: el enlace sigue cubriendo toda la tarjeta */
+  .sami-vcard {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--sami-radius-md);
+  }
+  .sami-vcard__thumb,
+  .sami-vcard__body {
+    grid-area: 1 / 1;
+    min-height: 0;
+  }
+  .sami-vcard__thumb {
+    aspect-ratio: 9 / 16;
+    border-radius: 0;
+    background: var(--sami-ink);
+  }
+  .sami-vcard__badge {
+    top: var(--sami-space-2);
+    bottom: auto;
+    border-radius: var(--sami-radius-full);
+    padding: 2px 8px;
+  }
+  .sami-vcard__dur {
+    top: var(--sami-space-2);
+    bottom: auto;
+    right: 44px;
+  }
+  /* El texto ocupa toda la tarjeta (encima de la imagen) y se apoya abajo;
+     así el enlace del título cubre la tarjeta entera */
+  .sami-vcard__body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--sami-space-3);
+    background: linear-gradient(transparent 50%, rgba(var(--sami-shade-rgb), 0.85));
+    color: var(--sami-on-solid);
+    pointer-events: none;
+  }
+  .sami-vcard__link {
+    pointer-events: auto;
+  }
+  .sami-vcard__title {
+    font-size: var(--sami-text-sm);
+    color: inherit;
+  }
+  .sami-vcard__link {
+    color: inherit;
+  }
+  .sami-vcard__channel,
+  .sami-vcard__meta {
+    color: inherit;
+    opacity: 0.85;
+    font-size: var(--sami-text-xs);
+  }
+}
+.sami-vcard__play {
+  position: absolute;
+  top: var(--sami-space-2);
+  right: var(--sami-space-2);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--sami-radius-full);
+  background: var(--sami-accent);
+  color: var(--sami-accent-ink);
+}

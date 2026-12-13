@@ -2,6 +2,7 @@ import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State, 
 import { uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { CodeToken, dedent, formatHtml, tokenize } from '../../../utils/code';
+import { hostChildren } from '../../../utils/slots';
 
 export interface CodeSource {
   /** Nombre de la pestaña («HTML», «JavaScript», «React»…). */
@@ -33,6 +34,12 @@ const NAMES: Record<string, string> = { html: 'HTML', js: 'JavaScript', javascri
  * Dentro de esos `<script>`, escribe `<\/script>` para mostrar un cierre de script.
  *
  * Con `collapsible` va plegado en un `<details>` (por defecto en la galería).
+ *
+ * Como ventana de editor (portadas de portafolio, tutoriales): `hide-heading`
+ * quita la cabecera y deja las pestañas de archivo; `runnable` añade «Ejecutar»,
+ * que emite `samiRun` y muestra el panel de salida (`slot="output"`).
+ *
+ * @slot output - Resultado que aparece al pulsar «Ejecutar» (o desde el inicio con `output-open`).
  */
 @Component({
   tag: 'sami-code-snippet',
@@ -65,6 +72,24 @@ export class CodeSnippet {
   /** Números de línea. */
   @Prop() lineNumbers: boolean = false;
 
+  /** Sin cabecera: solo la barra (lenguaje o pestañas de archivo) y el código. */
+  @Prop() hideHeading: boolean = false;
+
+  /** Muestra el botón «Ejecutar» (emite `samiRun` y abre la salida). */
+  @Prop() runnable: boolean = false;
+
+  /** Texto del botón de ejecutar. Por defecto «Ejecutar». */
+  @Prop() runLabel?: string;
+
+  /** Panel de salida visible. */
+  @Prop({ mutable: true, reflect: true }) outputOpen: boolean = false;
+
+  /** Título del panel de salida. Por defecto «Salida». */
+  @Prop() outputLabel?: string;
+
+  /** Al pulsar «Ejecutar»; detalle: pestaña visible (`label`, `language`, `code`). */
+  @Event() samiRun: EventEmitter<CodeSource>;
+
   /** Al copiar; detalle: el código copiado. */
   @Event() samiCopy: EventEmitter<string>;
 
@@ -72,10 +97,18 @@ export class CodeSnippet {
   @State() active = 0;
 
   private id = uniqueId('sami-code');
+  private hasOutput = false;
 
   componentWillLoad() {
+    this.hasOutput = hostChildren(this.host).some(c => c.getAttribute('slot') === 'output');
     this.read();
   }
+
+  private run = () => {
+    const src = this.sources[this.active];
+    this.outputOpen = true;
+    if (src) this.samiRun.emit({ ...src });
+  };
 
   @Watch('code')
   @Watch('language')
@@ -170,6 +203,12 @@ export class CodeSnippet {
           ) : (
             <span class="sami-code-snippet__lang">{src.label}</span>
           )}
+          {this.runnable ? (
+            <button type="button" class="sami-code-snippet__run" aria-controls={this.hasOutput ? `${this.id}-out` : undefined} onClick={this.run}>
+              <sami-icon name="play" size={12}></sami-icon>
+              <span>{this.runLabel || t('codeRun')}</span>
+            </button>
+          ) : null}
           <sami-copy-button
             class="sami-code-snippet__copy"
             text={src.code}
@@ -195,6 +234,14 @@ export class CodeSnippet {
         >
           <code class={`sami-code-snippet__code language-${src.language}`}>{this.renderCode(src)}</code>
         </pre>
+        {this.hasOutput ? (
+          <div class="sami-code-snippet__output" id={`${this.id}-out`} role="status" aria-live="polite" hidden={!this.outputOpen}>
+            <span class="sami-code-snippet__output-label">{this.outputLabel || t('codeOutput')}</span>
+            <div class="sami-code-snippet__output-body">
+              <slot name="output"></slot>
+            </div>
+          </div>
+        ) : null}
       </div>
     );
   }
@@ -216,11 +263,13 @@ export class CodeSnippet {
             {this.renderBody()}
           </details>
         ) : (
-          <figure class="sami-code-snippet">
-            <figcaption class="sami-code-snippet__summary is-static">
-              <sami-icon name="code" size={16}></sami-icon>
-              <span>{heading}</span>
-            </figcaption>
+          <figure class={{ 'sami-code-snippet': true, 'is-bare': this.hideHeading }} aria-label={this.hideHeading ? heading : undefined}>
+            {this.hideHeading ? null : (
+              <figcaption class="sami-code-snippet__summary is-static">
+                <sami-icon name="code" size={16}></sami-icon>
+                <span>{heading}</span>
+              </figcaption>
+            )}
             {this.renderBody()}
           </figure>
         )}

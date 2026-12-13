@@ -1,3 +1,7 @@
+/* Variables y mixins: @stencil/sass 3.3 los inyecta con @use, que no llega a los archivos importados */
+@use "./variables.scss" as *;
+@use "./mixins.scss" as *;
+@use "sass:list";
 /*
   content.scss — Contenido: tipografía, prosa, tablas simples, imágenes y código.
   Clases opt-in (no tocan etiquetas sueltas fuera de .sami-prose), para no
@@ -17,9 +21,9 @@ $sami-headings: (
   .sami-heading-#{$n} {
     margin: 0;
     font-family: var(--sami-font);
-    font-size: nth($v, 1);
-    font-weight: nth($v, 2);
-    letter-spacing: nth($v, 3);
+    font-size: list.nth($v, 1);
+    font-weight: list.nth($v, 2);
+    letter-spacing: list.nth($v, 3);
     line-height: var(--sami-leading-tight);
     color: var(--sami-ink);
     text-wrap: balance;

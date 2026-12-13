@@ -23,6 +23,13 @@
 | `type`   | `type`    | Tipo de lista a la que pertenece (`unorder` u `order`). | `string` | `'unorder'` |
 
 
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
+
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

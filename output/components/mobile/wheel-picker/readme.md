@@ -45,6 +45,13 @@ Type: `Promise<Record<string, string>>`
 
 Elige un valor en una columna (sin emitir `samiChange`).
 
+#### Parameters
+
+| Name    | Type     | Description |
+| ------- | -------- | ----------- |
+| `name`  | `string` |             |
+| `value` | `string` |             |
+
 #### Returns
 
 Type: `Promise<void>`

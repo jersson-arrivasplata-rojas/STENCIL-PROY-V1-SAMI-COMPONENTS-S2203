@@ -24,6 +24,13 @@
 | `wordBreak` | `word-break` | Corte de palabras (`break-all`, `break-word`…). | `string` | `undefined` |
 
 
+## Slots
+
+| Slot     | Description |
+| -------- | ----------- |
+| `"main"` |             |
+
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

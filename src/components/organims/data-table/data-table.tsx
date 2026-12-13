@@ -732,7 +732,7 @@ export class DataTable {
               <div class="sami-table__tools">
                 {this.selectable && selKeys.length ? (
                   <span class="sami-table__selcount" role="status">
-                    {t('nSelected', { n: selKeys.length })}
+                    {t(selKeys.length === 1 ? 'nSelectedOne' : 'nSelected', { n: selKeys.length })}
                   </span>
                 ) : null}
                 <slot name="toolbar"></slot>

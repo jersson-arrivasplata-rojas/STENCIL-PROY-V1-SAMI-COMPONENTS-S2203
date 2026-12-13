@@ -17,18 +17,18 @@ extraen las fotos incrustadas. Más conversiones con `registerConverter`.
 
 ## Properties
 
-| Property      | Attribute      | Description                                                                   | Type                                                                                                  | Default          |
-| ------------- | -------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------- |
-| `accept`      | `accept`       | Tipos aceptados (atributo accept). Por defecto, todos los que sabe convertir. | `string`                                                                                              | `DEFAULT_ACCEPT` |
-| `autoConvert` | `auto-convert` | Convierte en cuanto se añaden los archivos.                                   | `boolean`                                                                                             | `false`          |
-| `description` | `description`  | Descripción bajo el título.                                                   | `string`                                                                                              | `undefined`      |
-| `heading`     | `heading`      | Título.                                                                       | `string`                                                                                              | `undefined`      |
-| `maxFiles`    | `max-files`    | Número máximo de archivos.                                                    | `number`                                                                                              | `20`             |
-| `maxSizeMb`   | `max-size-mb`  | Tamaño máximo por archivo, en MB.                                             | `number`                                                                                              | `50`             |
-| `merge`       | `merge`        | Une las imágenes que van a PDF en un solo documento.                          | `boolean`                                                                                             | `false`          |
-| `pageSize`    | `page-size`    | Tamaño de página al pasar imágenes a PDF.                                     | `"a4" \| "fit" \| "letter"`                                                                           | `'a4'`           |
-| `quality`     | `quality`      | Calidad de JPG y WebP, de 0.1 a 1.                                            | `number`                                                                                              | `0.9`            |
-| `target`      | `target`       | Formato de destino preferido; se aplica a cada archivo que lo admita.         | `"csv" \| "docx" \| "html" \| "jpg" \| "json" \| "md" \| "pdf" \| "png" \| "txt" \| "webp" \| "xlsx"` | `undefined`      |
+| Property      | Attribute      | Description                                                                   | Type                                                                                                  | Default                                                                                             |
+| ------------- | -------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `accept`      | `accept`       | Tipos aceptados (atributo accept). Por defecto, todos los que sabe convertir. | `string`                                                                                              | `'.pdf,.docx,.xlsx,.csv,.tsv,.json,.txt,.md,.html,.htm,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg,.avif'` |
+| `autoConvert` | `auto-convert` | Convierte en cuanto se añaden los archivos.                                   | `boolean`                                                                                             | `false`                                                                                             |
+| `description` | `description`  | Descripción bajo el título.                                                   | `string`                                                                                              | `undefined`                                                                                         |
+| `heading`     | `heading`      | Título.                                                                       | `string`                                                                                              | `undefined`                                                                                         |
+| `maxFiles`    | `max-files`    | Número máximo de archivos.                                                    | `number`                                                                                              | `20`                                                                                                |
+| `maxSizeMb`   | `max-size-mb`  | Tamaño máximo por archivo, en MB.                                             | `number`                                                                                              | `50`                                                                                                |
+| `merge`       | `merge`        | Une las imágenes que van a PDF en un solo documento.                          | `boolean`                                                                                             | `false`                                                                                             |
+| `pageSize`    | `page-size`    | Tamaño de página al pasar imágenes a PDF.                                     | `"a4" \| "fit" \| "letter"`                                                                           | `'a4'`                                                                                              |
+| `quality`     | `quality`      | Calidad de JPG y WebP, de 0.1 a 1.                                            | `number`                                                                                              | `0.9`                                                                                               |
+| `target`      | `target`       | Formato de destino preferido; se aplica a cada archivo que lo admita.         | `"csv" \| "docx" \| "html" \| "jpg" \| "json" \| "md" \| "pdf" \| "png" \| "txt" \| "webp" \| "xlsx"` | `undefined`                                                                                         |
 
 
 ## Events
@@ -44,6 +44,12 @@ extraen las fotos incrustadas. Más conversiones con `registerConverter`.
 ### `addFiles(files: File[] | FileList) => Promise<void>`
 
 Añade archivos como si se hubieran soltado en la zona.
+
+#### Parameters
+
+| Name    | Type                 | Description |
+| ------- | -------------------- | ----------- |
+| `files` | `FileList \| File[]` |             |
 
 #### Returns
 

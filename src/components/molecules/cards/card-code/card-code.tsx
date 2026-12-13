@@ -1,5 +1,5 @@
 import { Component, Element, h, Listen, Prop, State } from '@stencil/core';
-import { Devices } from '@jersson-arrivasplata-rojas/sami-utils/core/build';
+import { Devices } from '@jersson-arrivasplata-rojas/sami-utils';
 
 @Component({
   tag: 'sami-card-code',

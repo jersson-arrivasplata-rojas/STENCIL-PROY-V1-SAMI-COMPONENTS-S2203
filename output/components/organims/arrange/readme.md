@@ -60,6 +60,13 @@ Type: `Promise<string[]>`
 
 Mueve el elemento `id` a la posición `to`.
 
+#### Parameters
+
+| Name | Type     | Description |
+| ---- | -------- | ----------- |
+| `id` | `string` |             |
+| `to` | `number` |             |
+
 #### Returns
 
 Type: `Promise<void>`
@@ -79,6 +86,12 @@ Type: `Promise<void>`
 ### `setOrder(ids: string[]) => Promise<void>`
 
 Aplica un orden (ids desconocidos se ignoran; los que falten quedan al final).
+
+#### Parameters
+
+| Name  | Type       | Description |
+| ----- | ---------- | ----------- |
+| `ids` | `string[]` |             |
 
 #### Returns
 

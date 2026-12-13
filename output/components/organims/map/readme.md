@@ -32,17 +32,20 @@ producción con mucho tráfico usa tu propio servidor (`tile-url`).
 | `attributionHref` | `attribution-href` | Enlace de la atribución.                                                                                         | `string`                                                                | `'https://www.openstreetmap.org/copyright'`        |
 | `center`          | `center`           | Centro: `"lat,lng"` o `[lat, lng]`.                                                                              | `number[] \| string`                                                    | `'-12.0464,-77.0428'`                              |
 | `darkTiles`       | `dark-tiles`       | Atenúa e invierte las teselas en tema oscuro.                                                                    | `boolean`                                                               | `true`                                             |
+| `expandable`      | `expandable`       | Botón de pantalla completa.                                                                                      | `boolean`                                                               | `false`                                            |
 | `fitMarkers`      | `fit-markers`      | Encaja la vista para que se vean todos los marcadores al cargar.                                                 | `boolean`                                                               | `false`                                            |
 | `geocoder`        | --                 | Función que devuelve la dirección de un punto (se llama al soltar un marcador).                                  | `(lat: number, lng: number) => Promise<string>`                         | `undefined`                                        |
 | `height`          | `height`           | Alto del mapa (CSS).                                                                                             | `string`                                                                | `'360px'`                                          |
 | `interactive`     | `interactive`      | Con `false`, mapa fijo (para tarjetas): sin controles, sin arrastre y sin foco.                                  | `boolean`                                                               | `true`                                             |
 | `label`           | `label`            | Nombre accesible del mapa.                                                                                       | `string`                                                                | `undefined`                                        |
+| `labels`          | `labels`           | Muestra el nombre de todos los marcadores junto al pin.                                                          | `boolean`                                                               | `false`                                            |
 | `locate`          | `locate`           | Muestra el botón «Mi ubicación» (pide permiso de geolocalización).                                               | `boolean`                                                               | `false`                                            |
 | `mapStyle`        | `map-style`        | Estilo de las teselas: `standard` (color), `gray` (gris, deja destacar los datos) o `muted` (suave).             | `"gray" \| "muted" \| "standard"`                                       | `'standard'`                                       |
 | `markers`         | `markers`          | Marcadores: array o JSON.                                                                                        | `MapMarker[] \| string`                                                 | `[]`                                               |
 | `maxZoom`         | `max-zoom`         | Zoom máximo permitido (el servidor de teselas suele llegar a 18–19).                                             | `number`                                                                | `18`                                               |
 | `minZoom`         | `min-zoom`         | Zoom mínimo permitido.                                                                                           | `number`                                                                | `2`                                                |
 | `pinMode`         | `pin-mode`         | Modo «poner pin»: cursor de mira; cada clic en el mapa emite `samiMapClick`.                                     | `boolean`                                                               | `false`                                            |
+| `popup`           | `popup`            | Ficha del marcador: `float` sobre el pin o `dock` fija abajo, a lo ancho (con foto a la izquierda).              | `"dock" \| "float"`                                                     | `'float'`                                          |
 | `route`           | `route`            | Puntos de la ruta `[[lat, lng], …]` (JSON o array). Se actualiza al editarla.                                    | `[number, number][] \| string`                                          | `[]`                                               |
 | `routeMode`       | `route-mode`       | Modo ruta: pulsar el mapa (o Intro) añade un punto; los puntos se arrastran y el «+» de cada tramo inserta otro. | `boolean`                                                               | `false`                                            |
 | `routeSpeed`      | `route-speed`      | Velocidad en km/h para estimar el tiempo de cada tramo (0 = sin tiempo).                                         | `number`                                                                | `0`                                                |
@@ -59,6 +62,7 @@ producción con mucho tráfico usa tu propio servidor (`tile-url`).
 
 | Event             | Description                                                                                      | Type                                                       |
 | ----------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
+| `samiExpand`      | Entra (`true`) o sale (`false`) de pantalla completa.                                            | `CustomEvent<boolean>`                                     |
 | `samiMapClick`    | Clic en un hueco del mapa (sin arrastrar); detalle: coordenadas. Úsalo para poner un pin.        | `CustomEvent<{ lat: number; lng: number; }>`               |
 | `samiMarkerClick` | Clic o Intro en un marcador; detalle: el marcador.                                               | `CustomEvent<MapMarker>`                                   |
 | `samiMarkerDrag`  | Mientras se arrastra un marcador (en cada movimiento).                                           | `CustomEvent<MapMarker>`                                   |
@@ -94,6 +98,14 @@ Type: `Promise<void>`
 
 Centra en un punto (y zoom opcional).
 
+#### Parameters
+
+| Name   | Type     | Description |
+| ------ | -------- | ----------- |
+| `lat`  | `number` |             |
+| `lng`  | `number` |             |
+| `zoom` | `number` |             |
+
 #### Returns
 
 Type: `Promise<void>`
@@ -107,6 +119,22 @@ Ruta actual con tramos y distancias.
 #### Returns
 
 Type: `Promise<RouteSummary>`
+
+
+
+### `toggleExpand(force?: boolean) => Promise<void>`
+
+Entra o sale de pantalla completa (el mapa ocupa la ventana; Esc sale).
+
+#### Parameters
+
+| Name    | Type      | Description |
+| ------- | --------- | ----------- |
+| `force` | `boolean` |             |
+
+#### Returns
+
+Type: `Promise<void>`
 
 
 
@@ -147,6 +175,7 @@ Type: `Promise<void>`
 
 - [sami-icon](../../atoms/icon)
 - [sami-copy-button](../../atoms/copy-button)
+- [sami-button](../../atoms/button)
 - [sami-close-button](../../atoms/close-button)
 
 ### Graph
@@ -154,6 +183,7 @@ Type: `Promise<void>`
 graph TD;
   sami-map --> sami-icon
   sami-map --> sami-copy-button
+  sami-map --> sami-button
   sami-map --> sami-close-button
   sami-copy-button --> sami-button
   sami-button --> sami-icon

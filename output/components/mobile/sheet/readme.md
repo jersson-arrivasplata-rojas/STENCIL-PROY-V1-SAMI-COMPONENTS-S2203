@@ -71,6 +71,12 @@ Type: `Promise<void>`
 
 Lleva la hoja a una de sus alturas.
 
+#### Parameters
+
+| Name    | Type     | Description |
+| ------- | -------- | ----------- |
+| `value` | `number` |             |
+
 #### Returns
 
 Type: `Promise<void>`

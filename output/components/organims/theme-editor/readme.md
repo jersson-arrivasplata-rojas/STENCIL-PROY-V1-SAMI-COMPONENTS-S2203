@@ -83,6 +83,12 @@ Type: `Promise<ThemeConfig>`
 
 CSS del tema: solo los cambios o, con `full`, todos los tokens.
 
+#### Parameters
+
+| Name   | Type      | Description |
+| ------ | --------- | ----------- |
+| `full` | `boolean` |             |
+
 #### Returns
 
 Type: `Promise<string>`
@@ -149,8 +155,8 @@ graph TD;
   sami-badge --> sami-icon
   sami-alert --> sami-icon
   sami-alert --> sami-button
-  sami-code-snippet --> sami-copy-button
   sami-code-snippet --> sami-icon
+  sami-code-snippet --> sami-copy-button
   sami-copy-button --> sami-button
   style sami-theme-editor fill:#f9f,stroke:#333,stroke-width:4px
 ```

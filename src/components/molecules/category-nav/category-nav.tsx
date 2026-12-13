@@ -14,6 +14,8 @@ export interface CategoryItem {
   /** Número de resultados (se muestra pequeño). */
   count?: number;
   description?: string;
+  /** Color del mosaico (fondo suave e icono del tono), para distinguir categorías. */
+  tone?: 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
 }
 
 /**
@@ -116,11 +118,11 @@ export class CategoryNav {
               return (
                 <li>
                   {it.href ? (
-                    <a class={{ 'sami-catnav__item': true, 'is-on': on }} href={safeUrl(it.href)} aria-current={on ? 'page' : undefined} title={it.description}>
+                    <a class={{ 'sami-catnav__item': true, 'is-on': on, [`sami-catnav__item--${it.tone}`]: !!it.tone }} href={safeUrl(it.href)} aria-current={on ? 'page' : undefined} title={it.description}>
                       {inner}
                     </a>
                   ) : (
-                    <button type="button" class={{ 'sami-catnav__item': true, 'is-on': on }} aria-pressed={on ? 'true' : 'false'} title={it.description} onClick={() => this.pick(it)}>
+                    <button type="button" class={{ 'sami-catnav__item': true, 'is-on': on, [`sami-catnav__item--${it.tone}`]: !!it.tone }} aria-pressed={on ? 'true' : 'false'} title={it.description} onClick={() => this.pick(it)}>
                       {inner}
                     </button>
                   )}

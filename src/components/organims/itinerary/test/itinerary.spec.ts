@@ -30,3 +30,26 @@ describe('sami-itinerary', () => {
     expect(spy).toHaveBeenCalled();
   });
 });
+
+describe('sami-itinerary: vista por días, estados y recién agregado', () => {
+  const DAYS = JSON.stringify([
+    { date: 'Sáb. 12 dic', items: [{ id: 'a', title: 'Qorikancha', meta: 'Visita cultural', status: 'idea' }] },
+    { date: 'Dom. 13 dic', items: [{ id: 'b', title: 'Laguna andina', status: 'verify', highlight: true }, { id: 'c', title: 'Almuerzo regional', status: 'balance' }] },
+  ]);
+
+  it('layout="board" pone los días como tarjetas con icono', async () => {
+    const page = await newSpecPage({ components: [Itinerary], html: `<sami-itinerary layout="board" days='${DAYS}'></sami-itinerary>` });
+    expect(page.root.querySelector('.sami-itin').classList.contains('sami-itin--board')).toBe(true);
+    expect(page.root.querySelectorAll('.sami-itin__day-title sami-icon').length).toBe(2);
+  });
+
+  it('estados de idea y de pago con su texto; highlight marca la actividad', async () => {
+    const page = await newSpecPage({ components: [Itinerary], html: `<sami-itinerary days='${DAYS}'></sami-itinerary>` });
+    const badges = Array.from(page.root.querySelectorAll('.sami-itin__status')).map(b => b.textContent);
+    expect(badges).toEqual(['Idea guardada', 'Por verificar', 'Saldo pendiente']);
+    const items = page.root.querySelectorAll('.sami-itin__item');
+    expect(items[1].classList.contains('is-new')).toBe(true);
+    expect(items[1].querySelector('.sami-itin__new .sami-visually-hidden').textContent).toBe('Recién agregado');
+    expect(items[0].classList.contains('is-new')).toBe(false);
+  });
+});

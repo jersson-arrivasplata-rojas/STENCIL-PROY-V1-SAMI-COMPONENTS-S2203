@@ -44,6 +44,14 @@
 | `type`                    | `type`                       | Clase que se aplica a la imagen.                                | `string`  | `""`        |
 
 
+## Slots
+
+| Slot          | Description |
+| ------------- | ----------- |
+| `"counter"`   |             |
+| `"view-html"` |             |
+
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

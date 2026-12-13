@@ -1,6 +1,7 @@
 /*
   mixins.scss — se inyecta en cada componente. Solo mixins: no emite CSS por sí mismo.
 */
+@use "sass:list";
 
 /* Anillo de foco visible solo con teclado */
 @mixin sami-focus-ring($offset: 2px) {
@@ -90,8 +91,8 @@ $sami-tones: (
    @include sami-each-tone(critical discovery) using ($name, $text, $soft, $solid, $ink) { … } */
 @mixin sami-each-tone($only: null) {
   @each $name, $v in $sami-tones {
-    @if $only == null or index($only, $name) {
-      @content($name, nth($v, 1), nth($v, 2), nth($v, 3), nth($v, 4));
+    @if $only == null or list.index($only, $name) {
+      @content($name, list.nth($v, 1), list.nth($v, 2), list.nth($v, 3), list.nth($v, 4));
     }
   }
 }

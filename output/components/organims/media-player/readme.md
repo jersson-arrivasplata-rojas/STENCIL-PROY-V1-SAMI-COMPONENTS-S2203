@@ -74,6 +74,12 @@ Type: `Promise<void>`
 
 Salta al segundo `time`.
 
+#### Parameters
+
+| Name   | Type     | Description |
+| ------ | -------- | ----------- |
+| `time` | `number` |             |
+
 #### Returns
 
 Type: `Promise<void>`

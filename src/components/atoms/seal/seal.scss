@@ -1,0 +1,107 @@
+sami-seal {
+  display: inline-block;
+  width: var(--sami-seal-size, 112px);
+  height: var(--sami-seal-size, 112px);
+  vertical-align: middle;
+}
+
+.sami-seal {
+  --sami-seal-bg: var(--sami-ink);
+  --sami-seal-fg: var(--sami-bg);
+  --sami-seal-line: var(--sami-accent);
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--sami-radius-full);
+  color: var(--sami-seal-fg);
+  font-family: var(--sami-font-heading);
+}
+.sami-seal--accent {
+  --sami-seal-bg: var(--sami-accent);
+  --sami-seal-fg: var(--sami-accent-ink);
+  --sami-seal-line: var(--sami-accent-ink);
+}
+.sami-seal--outline {
+  --sami-seal-bg: transparent;
+  --sami-seal-fg: var(--sami-ink);
+  --sami-seal-line: var(--sami-accent);
+}
+
+.sami-seal__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sami-seal__disc {
+  fill: var(--sami-seal-bg);
+}
+.sami-seal--outline .sami-seal__disc {
+  stroke: var(--sami-line-strong);
+  stroke-width: 1;
+}
+.sami-seal__rim {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.8;
+}
+.sami-seal__inner {
+  fill: none;
+  stroke: var(--sami-seal-line);
+  stroke-width: 0.8;
+}
+.sami-seal__text {
+  fill: currentColor;
+  font-size: 7.4px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.sami-seal__label {
+  fill: currentColor;
+  font-weight: 700;
+}
+.sami-seal__center {
+  position: absolute;
+  inset: 22%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--sami-radius-full);
+  color: currentColor;
+}
+
+/* Giro lento del anillo (el centro queda quieto) */
+.sami-seal__ring {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+}
+sami-seal[spin] .sami-seal__ring {
+  animation: sami-seal-spin 24s linear infinite;
+}
+@keyframes sami-seal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@include sami-reduced-motion {
+  sami-seal[spin] .sami-seal__ring {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-seal__disc {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+  .sami-seal__rim,
+  .sami-seal__inner {
+    stroke: CanvasText;
+  }
+  .sami-seal__text,
+  .sami-seal__label {
+    fill: CanvasText;
+  }
+}

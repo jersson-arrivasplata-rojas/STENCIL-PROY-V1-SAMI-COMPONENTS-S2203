@@ -12,6 +12,8 @@ iconos, ejemplos, pruebas, documentación o reportes de errores son bienvenidos.
 5. Abre un *pull request* contando qué cambia, por qué y cómo probarlo
    (capturas si cambia algo visual).
 
+SAMI lo creó y lo mantiene [Jersson G. Arrivasplata Rojas](https://jerssonarrivasplata.com).
+
 Para errores o ideas, [abre un issue](https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/issues).
 
 ## Reglas del proyecto

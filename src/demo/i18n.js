@@ -601,8 +601,8 @@ export function tr(text) {
   return hit === undefined ? text : String(text).replace(key, hit);
 }
 
-const ATTRS = ['label', 'heading', 'subheading', 'description', 'placeholder', 'aria-label', 'title', 'footer-heading', 'footer-description', 'link-label', 'value-text', 'search-placeholder', 'meta', 'hint', 'caption', 'empty-text', 'target-label', 'delta-label', 'link-text', 'action-label', 'menu-label', 'eyebrow', 'image-alt', 'excerpt', 'category', 'badge'];
-const JSON_ATTRS = ['workspaces', 'workspace-actions', 'footer-menu', 'options', 'items'];
+const ATTRS = ['label', 'heading', 'text', 'holder', 'note', 'subheading', 'description', 'placeholder', 'aria-label', 'title', 'footer-heading', 'footer-description', 'link-label', 'value-text', 'search-placeholder', 'meta', 'hint', 'caption', 'empty-text', 'target-label', 'delta-label', 'link-text', 'action-label', 'menu-label', 'eyebrow', 'image-alt', 'excerpt', 'category', 'badge', 'dates', 'image-tag', 'price-note', 'price-unit', 'due-label', 'total-label', 'alt'];
+const JSON_ATTRS = ['workspaces', 'workspace-actions', 'footer-menu', 'options', 'items', 'methods', 'lanes', 'segments', 'images', 'actions'];
 const SKIP = /^(SCRIPT|STYLE|CODE|PRE|TEXTAREA|SAMI-CODE-SNIPPET|SAMI-ICON|SVG)$/;
 const textSrc = new WeakMap();
 const attrSrc = new WeakMap();
@@ -612,7 +612,11 @@ const KEEP_KEYS = /^(id|key|value|values|href|src|icon|type|tone|variant|color|i
 
 /** Traduce en profundidad los textos de un valor JSON (listas y objetos). */
 function translateDeep(v, key) {
-  if (typeof v === 'string') return key && KEEP_KEYS.test(key) ? v : tr(v);
+  if (typeof v === 'string') {
+    // `value` con espacios es un texto para leer («Depende del recorrido»), no un identificador
+    if (key === 'value' && /\s/.test(v.trim())) return tr(v);
+    return key && KEEP_KEYS.test(key) ? v : tr(v);
+  }
   if (Array.isArray(v)) return v.map(x => translateDeep(x, key));
   if (v && typeof v === 'object') {
     const out = {};
@@ -666,6 +670,8 @@ export function translateDom(root = document.body) {
     if (el.closest && el.closest('[translate="no"]')) return;
     let saved = attrSrc.get(el);
     const names = ATTRS.concat(JSON_ATTRS);
+    // El texto de ejemplo de un campo de búsqueda («2 adultos · 1 niño») también se traduce
+    if (el.tagName === 'SAMI-SEARCH-FIELD') names.push('value');
     // Cualquier otro atributo con JSON (tabs, rows, events, columns…) también se traduce
     for (let i = 0; i < el.attributes.length; i++) {
       const at = el.attributes[i];

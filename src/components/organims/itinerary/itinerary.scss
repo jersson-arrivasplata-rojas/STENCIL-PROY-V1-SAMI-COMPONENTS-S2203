@@ -1,6 +1,7 @@
 sami-itinerary {
   display: block;
   min-width: 0;
+  container-type: inline-size;
 }
 
 .sami-itin {
@@ -90,12 +91,34 @@ sami-itinerary {
 }
 
 .sami-itin__item {
-  display: flex;
+  /* foto · texto · marca de «agregado» · estado · menú; los que faltan no ocupan sitio */
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  grid-template-areas: "t x n s m";
   align-items: center;
-  gap: 10px;
   min-width: 0;
   padding: 4px;
   border-radius: var(--sami-radius-md);
+
+  > .sami-itin__thumb {
+    grid-area: t;
+    margin-inline-end: 10px;
+  }
+  > .sami-itin__text {
+    grid-area: x;
+  }
+  > .sami-itin__new {
+    grid-area: n;
+    margin-inline-start: 8px;
+  }
+  > .sami-itin__status {
+    grid-area: s;
+    margin-inline-start: 8px;
+  }
+  > .sami-itin__menu {
+    grid-area: m;
+    margin-inline-start: 4px;
+  }
 
   &:hover {
     background: var(--sami-surface-2);
@@ -214,4 +237,128 @@ a.sami-itin__name:hover {
 
 .sami-itin__foot:not(:empty) {
   margin-top: var(--sami-space-4);
+}
+
+/* Recién agregada: fondo de éxito y una marca */
+.sami-itin__item.is-new {
+  border: var(--sami-border-width) solid var(--sami-success);
+  background: var(--sami-success-soft);
+
+  &:hover {
+    background: var(--sami-success-soft);
+  }
+}
+
+.sami-itin__new {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--sami-radius-full);
+  background: var(--sami-success-solid);
+  color: var(--sami-surface);
+}
+
+/* Vista por días en columnas («itinerario completo») */
+.sami-itin--board {
+  .sami-itin__days {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sami-space-3);
+  }
+
+  .sami-itin__day {
+    display: flex;
+    flex-direction: column;
+    min-height: 140px;
+    padding: var(--sami-space-3);
+    border: var(--sami-border-width) solid var(--sami-line);
+    border-radius: var(--sami-radius-lg);
+    background: var(--sami-surface);
+
+    &::before {
+      content: none;
+    }
+  }
+
+  .sami-itin__dot {
+    display: none;
+  }
+
+  .sami-itin__day-title {
+    align-items: center;
+    gap: 6px;
+    margin-bottom: var(--sami-space-2);
+    font-size: var(--sami-text-sm);
+
+    sami-icon {
+      color: var(--sami-accent-text);
+    }
+  }
+
+  .sami-itin__day-date {
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+
+    &::before {
+      content: "· ";
+    }
+  }
+
+  /* Sin foto, cada actividad es una línea con una barra a la izquierda */
+  .sami-itin__thumb--empty {
+    display: none;
+  }
+
+  .sami-itin__item:not(.is-new) {
+    padding-inline-start: 10px;
+    border-inline-start: 2px solid var(--sami-line-strong);
+    border-radius: 0;
+  }
+}
+
+@container (min-width: 520px) {
+  .sami-itin--board .sami-itin__days {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 960px) {
+  .sami-itin--board .sami-itin__days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (min-width: 640px) {
+    .sami-itin--board .sami-itin__days {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-itin__item.is-new {
+    border-color: Highlight;
+  }
+}
+
+/* Contenedor estrecho (barra lateral, columna de un día): el estado baja bajo el nombre */
+.sami-itin--board .sami-itin__day {
+  container-type: inline-size;
+}
+@container (max-width: 380px) {
+  .sami-itin__item {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "t x n m"
+      "t s s m";
+
+    > .sami-itin__status {
+      justify-self: start;
+      margin: 2px 0 0;
+    }
+  }
 }

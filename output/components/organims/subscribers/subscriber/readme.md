@@ -36,6 +36,14 @@ Type: `Promise<void>`
 
 
 
+## Slots
+
+| Slot      | Description |
+| --------- | ----------- |
+| `"body"`  |             |
+| `"close"` |             |
+
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

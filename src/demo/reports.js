@@ -518,7 +518,8 @@ function openNewReport(rep) {
   const m = $('#modal-new');
   m.heading = rep ? 'Editar informe' : 'Nuevo informe';
   $('#nr-name').value = rep ? rep.heading : '';
-  $('#nr-name').error = undefined;
+  const form = $('#new-form');
+  if (form.resetValidation) form.resetValidation();
   $('#nr-metric').value = rep ? (METRIC_OPTS.some(o => o.value === rep.metric) ? rep.metric : 'mrr') : 'mrr';
   $('#nr-split').value = 'none';
   $('#nr-chart').value = rep ? rep.chartType : 'area';
@@ -529,20 +530,28 @@ function openNewReport(rep) {
 }
 
 ['#nr-metric', '#nr-split', '#nr-chart', '#nr-range'].forEach(sel => $(sel).addEventListener('samiChange', updatePreview));
-$('#nr-name').addEventListener('samiInput', () => ($('#nr-name').error = undefined));
+// Proactiva o reactiva: el formulario lo pasa a sus campos
+const VALIDATION_HINT = {
+  proactive: 'Proactiva: tras pulsar «Guardar», el rojo desaparece en cuanto el nombre es correcto.',
+  reactive: 'Reactiva: el rojo se queda aunque corrijas el nombre, hasta volver a pulsar «Guardar».',
+};
+$('#nr-validation').addEventListener('samiChange', e => {
+  const mode = e.detail === 'reactive' ? 'reactive' : 'proactive';
+  $('#new-form').validation = mode;
+  $('#nr-validation-hint').textContent = tr(VALIDATION_HINT[mode]);
+});
 $('#new-report').addEventListener('click', () => openNewReport());
 $('#nr-cancel').addEventListener('click', () => ($('#modal-new').open = false));
-$('#new-form').addEventListener('submit', e => {
-  e.preventDefault();
-  $('#nr-save').click();
+// Enter en el formulario: sami-form valida y emite samiSubmit
+$('#new-form').addEventListener('samiSubmit', e => {
+  if (e.detail.valid) saveReport();
 });
+// «Guardar»: valida todos los campos (marca en rojo y enfoca el primero con error)
 $('#nr-save').addEventListener('click', async () => {
+  if (await $('#new-form').validate()) saveReport();
+});
+async function saveReport() {
   const name = ($('#nr-name').value || '').trim();
-  if (!name) {
-    $('#nr-name').error = 'Ponle un nombre al informe para poder encontrarlo después.';
-    $('#nr-name').setFocus();
-    return;
-  }
   const btn = $('#nr-save');
   btn.loading = true;
   await new Promise(r => setTimeout(r, 450));
@@ -559,7 +568,7 @@ $('#nr-save').addEventListener('click', async () => {
   }
   $('#modal-new').open = false;
   renderReports();
-});
+}
 
 /* ------------------------------------------------------------- programar */
 const WEEKDAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];

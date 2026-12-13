@@ -1,4 +1,8 @@
 @use "sass:math";
+@use "sass:map";
+/* Variables y mixins: @stencil/sass 3.3 los inyecta con @use, que no llega a los archivos importados */
+@use "./variables.scss" as *;
+@use "./mixins.scss" as *;
 /*
   layout.scss — Sistema de maquetación y utilidades de SAMI.
   ---------------------------------------------------------------------------
@@ -77,12 +81,12 @@ $sami-spacers: (
 @each $bp, $min in $sami-grid-breakpoints {
   @media (min-width: $min) {
     .sami-container {
-      max-width: map-get($sami-container-widths, $bp);
+      max-width: map.get($sami-container-widths, $bp);
     }
     @each $bp2, $w2 in $sami-container-widths {
-      @if map-get($sami-grid-breakpoints, $bp2) <= $min {
+      @if map.get($sami-grid-breakpoints, $bp2) <= $min {
         .sami-container-#{$bp2} {
-          max-width: map-get($sami-container-widths, $bp);
+          max-width: map.get($sami-container-widths, $bp);
         }
       }
     }
@@ -162,7 +166,11 @@ $sami-spacers: (
   @for $n from 0 through ($sami-columns - 1) {
     @if not($i == "" and $n == 0) {
       .sami-offset#{$i}-#{$n} {
-        margin-left: if($n == 0, 0, math.percentage(math.div($n, $sami-columns)));
+        @if $n == 0 {
+          margin-left: 0;
+        } @else {
+          margin-left: math.percentage(math.div($n, $sami-columns));
+        }
       }
     }
   }
@@ -178,13 +186,18 @@ $sami-spacers: (
     }
   }
   @each $k, $v in $sami-spacers {
+    /* 0 sin unidad no vale dentro de calc(): se escribe 0px */
+    $gap: $v;
+    @if $v == 0 {
+      $gap: 0px;
+    }
     .sami-g#{$i}-#{$k},
     .sami-gx#{$i}-#{$k} {
-      --sami-gx: #{if($v == 0, 0px, $v)};
+      --sami-gx: #{$gap};
     }
     .sami-g#{$i}-#{$k},
     .sami-gy#{$i}-#{$k} {
-      --sami-gy: #{if($v == 0, 0px, $v)};
+      --sami-gy: #{$gap};
     }
   }
 }
@@ -534,7 +547,7 @@ $sami-displays: none, inline, inline-block, block, grid, inline-grid, flex, inli
   }
 
   /* Margen y relleno */
-  @each $k, $v in map-merge($sami-spacers, (auto: auto)) {
+  @each $k, $v in map.merge($sami-spacers, (auto: auto)) {
     .sami-m#{$i}-#{$k} {
       margin: $v !important;
     }

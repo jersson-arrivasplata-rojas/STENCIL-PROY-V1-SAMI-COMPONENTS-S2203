@@ -93,6 +93,12 @@ Type: `Promise<void>`
 
 Abre en el paso `index`.
 
+#### Parameters
+
+| Name    | Type     | Description |
+| ------- | -------- | ----------- |
+| `index` | `number` |             |
+
 #### Returns
 
 Type: `Promise<void>`

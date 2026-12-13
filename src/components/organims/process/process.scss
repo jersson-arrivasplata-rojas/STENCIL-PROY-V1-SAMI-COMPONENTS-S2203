@@ -1,5 +1,6 @@
 sami-process {
   display: block;
+  container-type: inline-size;
 }
 
 .sami-process {
@@ -130,5 +131,265 @@ sami-process {
   .sami-process__body {
     flex: 1;
     min-width: 0;
+  }
+}
+
+/* milestones: puntos sobre una línea horizontal (años, etapas). Sin espacio
+   para todos los hitos en fila, pasa a vertical como timeline. */
+.sami-process--milestones {
+  --sami-process-dot: 14px;
+  --sami-process-gap: var(--sami-space-5);
+  display: grid;
+  gap: var(--sami-space-5);
+  .sami-process__item {
+    position: relative;
+    display: flex;
+    gap: var(--sami-space-4);
+    /* tramo de línea hasta el siguiente punto (vertical en pantallas estrechas) */
+    &::before {
+      content: '';
+      position: absolute;
+      top: calc(var(--sami-process-dot) + 4px);
+      bottom: calc(-1 * var(--sami-space-5) + 4px);
+      inset-inline-start: calc(var(--sami-process-dot) / 2 - 1px);
+      width: 2px;
+      background: var(--sami-line-strong);
+    }
+    &:last-child::before {
+      display: none;
+    }
+  }
+  .sami-process__marker {
+    position: relative;
+    z-index: 1;
+    width: var(--sami-process-dot);
+    height: var(--sami-process-dot);
+    margin-top: 3px;
+    border: 2px solid var(--sami-ink-2);
+    background: var(--sami-surface);
+  }
+  .is-current > .sami-process__marker {
+    border-color: var(--sami-accent);
+    background: var(--sami-accent);
+    box-shadow: 0 0 0 4px var(--sami-accent-soft);
+  }
+  .sami-process__marker:not(:empty) {
+    width: 28px;
+    height: 28px;
+    margin-top: -4px;
+    margin-inline-start: -7px;
+    border-width: 0;
+    background: var(--sami-accent);
+  }
+  .sami-process__meta {
+    font-family: var(--sami-font-mono);
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--sami-muted);
+  }
+  .sami-process__title {
+    font-size: var(--sami-text-base);
+  }
+  .sami-process__desc {
+    margin-top: var(--sami-space-1);
+    font-size: var(--sami-text-sm);
+    line-height: 1.5;
+  }
+}
+
+@mixin sami-process-milestones-row {
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--sami-process-gap);
+  .sami-process__item {
+    flex-direction: column;
+    gap: var(--sami-space-3);
+    /* la línea une el centro de cada punto con el siguiente */
+    &::before {
+      top: calc(3px + var(--sami-process-dot) / 2 - 1px);
+      bottom: auto;
+      inset-inline-start: var(--sami-process-dot);
+      inset-inline-end: calc(-1 * var(--sami-process-gap));
+      width: auto;
+      height: 2px;
+    }
+    &:last-child::before {
+      display: block;
+      inset-inline-end: 0;
+    }
+  }
+  .sami-process__marker:not(:empty) {
+    margin-inline-start: 0;
+  }
+}
+@container (min-width: 640px) {
+  .sami-process--milestones {
+    @include sami-process-milestones-row;
+  }
+}
+@supports not (container-type: inline-size) {
+  @media (min-width: 768px) {
+    .sami-process--milestones {
+      @include sami-process-milestones-row;
+    }
+  }
+}
+/* Flujo: nodos unidos por flechas; apilados en vertical y en fila desde 720 px de contenedor */
+.sami-process--flow {
+  --sami-process-gap: 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sami-process-gap);
+
+  .sami-process__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sami-space-2);
+    min-width: 0;
+    padding: var(--sami-space-4) var(--sami-space-3);
+    border: var(--sami-border-width) solid var(--sami-line);
+    border-radius: var(--sami-radius-lg);
+    background: var(--sami-surface);
+    box-shadow: var(--sami-shadow-1);
+    text-align: center;
+  }
+  .sami-process__item.is-emphasis {
+    border-color: var(--sami-accent);
+    background: var(--sami-accent-soft);
+  }
+  .sami-process__item.is-current {
+    outline: 2px solid var(--sami-accent);
+    outline-offset: 2px;
+  }
+  .sami-process__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+  .sami-process__title {
+    margin: 0;
+    font-size: var(--sami-text-base);
+  }
+  .sami-process__desc {
+    margin: 0;
+  }
+  .sami-process__marker {
+    --sami-process-marker: 32px;
+    font-size: var(--sami-text-sm);
+  }
+  .sami-process__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--sami-radius-lg);
+    background: var(--sami-accent-soft);
+    color: var(--sami-accent-text);
+  }
+  .is-emphasis .sami-process__icon {
+    background: var(--sami-surface);
+  }
+  .sami-process__art {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: var(--sami-process-art, 96px);
+    object-fit: contain;
+  }
+  .sami-process__badge {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: var(--sami-radius-full);
+    background: var(--sami-accent);
+    color: var(--sami-accent-ink);
+    font-size: var(--sami-text-xs);
+    font-weight: 700;
+  }
+  /* Flecha entre un nodo y el anterior: arriba al apilar */
+  .sami-process__link {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    top: calc(-1 * var(--sami-process-gap));
+    display: grid;
+    place-items: center;
+    height: var(--sami-process-gap);
+    color: var(--sami-accent-text);
+
+    sami-icon {
+      transform: rotate(90deg);
+    }
+  }
+}
+/* Numerado: número a la izquierda y texto alineado al inicio */
+.sami-process--flow.sami-process--numbered {
+  .sami-process__item {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sami-space-3);
+    text-align: start;
+  }
+  .sami-process__body {
+    align-items: flex-start;
+  }
+  .sami-process__icon {
+    width: 36px;
+    height: 36px;
+    background: none;
+  }
+}
+
+@mixin sami-process-flow-row {
+  grid-template-columns: none;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  .sami-process__link {
+    top: 0;
+    bottom: 0;
+    inset-inline-start: calc(-1 * var(--sami-process-gap));
+    inset-inline-end: auto;
+    width: var(--sami-process-gap);
+    height: auto;
+
+    sami-icon {
+      transform: none;
+    }
+  }
+  [dir="rtl"] & .sami-process__link sami-icon,
+  &:dir(rtl) .sami-process__link sami-icon {
+    transform: scaleX(-1);
+  }
+}
+@container (min-width: 720px) {
+  .sami-process--flow {
+    @include sami-process-flow-row;
+  }
+}
+@supports not (container-type: inline-size) {
+  @media (min-width: 900px) {
+    .sami-process--flow {
+      @include sami-process-flow-row;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-process--milestones .sami-process__marker {
+    border-color: CanvasText;
+  }
+  .sami-process--milestones .is-current > .sami-process__marker {
+    background: Highlight;
+    border-color: Highlight;
+  }
+  .sami-process--flow .sami-process__item {
+    border-color: CanvasText;
+  }
+  .sami-process--flow .is-emphasis {
+    border-color: Highlight;
   }
 }

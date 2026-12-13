@@ -1,3 +1,6 @@
+/* Variables y mixins: @stencil/sass 3.3 los inyecta con @use, que no llega a los archivos importados */
+@use "./variables.scss" as *;
+@use "./mixins.scss" as *;
 /* ==========================================================================
    Barra lateral suelta (.sami-sidebar)
    Contenedor para <sami-nav> fuera de <sami-app-shell>: cabecera con marca,

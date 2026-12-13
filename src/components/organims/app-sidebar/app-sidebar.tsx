@@ -2,6 +2,7 @@ import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State, 
 import { parseJson, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { safeUrl } from '../../../utils/sanitize';
+import { hostChildren } from '../../../utils/slots';
 
 export type SidebarWidth = 'sm' | 'md' | 'lg' | 'xl';
 
@@ -174,7 +175,7 @@ export class AppSidebar {
   private hasFooter = false;
 
   componentWillLoad() {
-    const slots = Array.from(this.host.children).map(c => c.getAttribute('slot'));
+    const slots = hostChildren(this.host).map(c => c.getAttribute('slot'));
     this.hasExtra = slots.indexOf('extra') >= 0;
     this.hasFooter = slots.indexOf('footer') >= 0;
     if (this.storageKey) {

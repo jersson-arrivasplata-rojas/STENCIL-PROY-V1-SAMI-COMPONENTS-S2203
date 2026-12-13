@@ -295,7 +295,7 @@ export class Combobox {
             }}
           >
             {this.multiple && sel.length ? (
-              <ul class="sami-combobox__chips" aria-label={t('nSelected', { n: sel.length })}>
+              <ul class="sami-combobox__chips" aria-label={t(sel.length === 1 ? 'nSelectedOne' : 'nSelected', { n: sel.length })}>
                 {sel.map(v => (
                   <li class="sami-combobox__chip">
                     <span>{this.labelOf(v)}</span>

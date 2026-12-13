@@ -17,6 +17,8 @@ export interface FabAction {
  * de acciones que se despliega hacia arriba, o «Volver arriba»
  * (`kind="top"`, aparece tras desplazar la página). Esc cierra el menú y
  * devuelve el foco. Respeta la barra inferior de móvil y las zonas seguras.
+ * Con `heading` el menú es una tarjeta con cabecera («Norte Labs · Responde
+ * en minutos») y las acciones en filas, como un panel de contacto.
  */
 @Component({
   tag: 'sami-fab',
@@ -42,6 +44,12 @@ export class Fab {
 
   /** Acciones (con `kind="menu"`; array o JSON). */
   @Prop() actions: string | FabAction[] = [];
+
+  /** Título del panel del menú (con `kind="menu"`): lo convierte en tarjeta de contacto. */
+  @Prop() heading?: string;
+
+  /** Texto bajo el título del panel (horario, tiempo de respuesta). */
+  @Prop() description?: string;
 
   /** Muestra el texto junto al icono. */
   @Prop({ reflect: true }) extended: boolean = false;
@@ -82,6 +90,24 @@ export class Fab {
     if (this.open && !this.el.contains(ev.target as Node)) this.open = false;
   }
 
+  private renderActions(actions: FabAction[], cls: string) {
+    return (
+      <ul class={cls}>
+        {actions.map(a => (
+          <li>
+            <a class={`sami-fab__item is-${a.tone || 'neutral'}`} href={safeUrl(a.href)} target={a.external ? '_blank' : undefined} rel={a.external ? 'noopener noreferrer' : undefined} onClick={() => (this.open = false)}>
+              <span class="sami-fab__itext">{a.label}</span>
+              <span class="sami-fab__ibtn" aria-hidden="true">
+                <sami-icon name={a.icon} size={18}></sami-icon>
+              </span>
+              {a.external ? <span class="sami-visually-hidden"> {t('opensNewWindow')}</span> : null}
+            </a>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
   render() {
     const label = this.label || (this.kind === 'top' ? t('backToTop') : t('contactUs'));
     const icon = this.kind === 'top' ? 'arrow-up' : this.icon;
@@ -89,7 +115,16 @@ export class Fab {
     const actions = parseJson<FabAction[]>(this.actions, []);
     return (
       <Host class={{ 'is-hidden': !this.visible }}>
-        {this.kind === 'menu' && actions.length ? (
+        {this.kind === 'menu' && actions.length && this.heading ? (
+          <div id={`${this.id}-menu`} class={{ 'sami-fab__panel': true, 'is-open': this.open }} role="group" aria-labelledby={`${this.id}-ph`} hidden={!this.open}>
+            <p class="sami-fab__phead">
+              <strong id={`${this.id}-ph`}>{this.heading}</strong>
+              {this.description ? <span>{this.description}</span> : null}
+            </p>
+            {this.renderActions(actions, 'sami-fab__menu sami-fab__menu--panel')}
+          </div>
+        ) : null}
+        {this.kind === 'menu' && actions.length && !this.heading ? (
           <ul id={`${this.id}-menu`} class={{ 'sami-fab__menu': true, 'is-open': this.open }} hidden={!this.open}>
             {actions.map(a => (
               <li>

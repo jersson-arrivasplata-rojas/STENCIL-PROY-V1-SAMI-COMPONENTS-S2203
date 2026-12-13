@@ -70,6 +70,12 @@ Type: `Promise<void>`
 
 Abre el panel (y enfoca su primer control si `focus`).
 
+#### Parameters
+
+| Name    | Type      | Description |
+| ------- | --------- | ----------- |
+| `focus` | `boolean` |             |
+
 #### Returns
 
 Type: `Promise<void>`

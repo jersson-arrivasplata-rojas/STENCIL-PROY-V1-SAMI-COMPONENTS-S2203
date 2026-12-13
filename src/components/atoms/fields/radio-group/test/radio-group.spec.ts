@@ -48,4 +48,15 @@ describe('sami-radio-group', () => {
     await page.waitForChanges();
     expect(spy).toHaveBeenCalledWith('4');
   });
+
+  it('required: checkValidity pide elegir una opción y setFocus enfoca un radio', async () => {
+    const page = await newSpecPage({ components: [RadioGroup], html: `<sami-radio-group label="Envío" required options='["Normal","Express"]'></sami-radio-group>` });
+    expect(await (page.root as any).checkValidity()).toBe(false);
+    await page.waitForChanges();
+    expect(page.root.textContent).toContain('Elige una opción.');
+    (page.root as any).value = 'Express';
+    await page.waitForChanges();
+    expect(page.root.textContent).not.toContain('Elige una opción.');
+    await (page.root as any).setFocus();
+  });
 });

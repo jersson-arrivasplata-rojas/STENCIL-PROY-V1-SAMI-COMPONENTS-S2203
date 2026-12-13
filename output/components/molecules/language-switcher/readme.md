@@ -36,14 +36,14 @@ Solo dos idiomas: `languages="es,en"`. Con `apply="false"` solo emite el evento 
 
 ## Properties
 
-| Property     | Attribute     | Description                                                                                       | Type                 | Default     |
-| ------------ | ------------- | ------------------------------------------------------------------------------------------------- | -------------------- | ----------- |
-| `apply`      | `apply`       | Aplica el idioma a la página (`<html lang>` + repintado). Desactívalo para solo emitir el evento. | `boolean`            | `true`      |
-| `languages`  | `languages`   | Idiomas ofrecidos (códigos separados por comas o array).                                          | `string \| string[]` | `LOCALES`   |
-| `reload`     | `reload`      | Recarga la página tras cambiar (para páginas con textos propios).                                 | `boolean`            | `false`     |
-| `showName`   | `show-name`   | Muestra el nombre del idioma además del código.                                                   | `boolean`            | `false`     |
-| `storageKey` | `storage-key` | Guarda la elección en `localStorage` y la aplica al cargar.                                       | `string`             | `undefined` |
-| `value`      | `value`       | Idioma actual. Por defecto, el de `<html lang>`.                                                  | `string`             | `undefined` |
+| Property     | Attribute     | Description                                                                                       | Type                 | Default              |
+| ------------ | ------------- | ------------------------------------------------------------------------------------------------- | -------------------- | -------------------- |
+| `apply`      | `apply`       | Aplica el idioma a la página (`<html lang>` + repintado). Desactívalo para solo emitir el evento. | `boolean`            | `true`               |
+| `languages`  | `languages`   | Idiomas ofrecidos (códigos separados por comas o array).                                          | `string \| string[]` | `['es', 'en', 'pt']` |
+| `reload`     | `reload`      | Recarga la página tras cambiar (para páginas con textos propios).                                 | `boolean`            | `false`              |
+| `showName`   | `show-name`   | Muestra el nombre del idioma además del código.                                                   | `boolean`            | `false`              |
+| `storageKey` | `storage-key` | Guarda la elección en `localStorage` y la aplica al cargar.                                       | `string`             | `undefined`          |
+| `value`      | `value`       | Idioma actual. Por defecto, el de `<html lang>`.                                                  | `string`             | `undefined`          |
 
 
 ## Events

@@ -75,6 +75,12 @@ Type: `Promise<void>`
 
 Entra en una pantalla.
 
+#### Parameters
+
+| Name | Type     | Description |
+| ---- | -------- | ----------- |
+| `id` | `string` |             |
+
 #### Returns
 
 Type: `Promise<void>`
@@ -84,6 +90,12 @@ Type: `Promise<void>`
 ### `setRoot(id: string) => Promise<void>`
 
 Cambia la raíz y vacía la pila (pestañas de la barra inferior).
+
+#### Parameters
+
+| Name | Type     | Description |
+| ---- | -------- | ----------- |
+| `id` | `string` |             |
 
 #### Returns
 

@@ -2,6 +2,7 @@ import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, Watch }
 import { closeDialog, isDialogOpen, openDialog } from '../../../utils/dialog';
 import { uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { hostChildren } from '../../../utils/slots';
 
 /**
  * Panel lateral modal (offcanvas) para detalles, filtros o formularios largos
@@ -48,7 +49,7 @@ export class Drawer {
   private hasFooter = false;
 
   componentWillLoad() {
-    this.hasFooter = Array.from(this.host.children).some(c => c.getAttribute('slot') === 'footer');
+    this.hasFooter = hostChildren(this.host).some(c => c.getAttribute('slot') === 'footer');
   }
 
   componentDidLoad() {

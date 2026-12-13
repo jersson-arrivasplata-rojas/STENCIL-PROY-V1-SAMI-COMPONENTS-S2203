@@ -104,7 +104,7 @@ export class Facet {
             <button type="button" class="sami-facet__toggle" aria-expanded={this.collapsed ? 'false' : 'true'} aria-controls={bodyId} onClick={() => (this.collapsed = !this.collapsed)}>
               {this.icon ? <sami-icon name={this.icon} size={16}></sami-icon> : null}
               <span class="sami-facet__title">{this.heading}</span>
-              {n > 0 ? <span class="sami-facet__badge">{t('filterSelected', { n })}</span> : null}
+              {n > 0 ? <span class="sami-facet__badge">{t(n === 1 ? 'filterSelectedOne' : 'filterSelected', { n })}</span> : null}
               <sami-icon class="sami-facet__chev" name="chevron-down" size={16}></sami-icon>
             </button>
           ) : null}

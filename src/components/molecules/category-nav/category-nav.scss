@@ -105,6 +105,28 @@ sami-category-nav {
   }
 }
 
+/* Mosaicos con tono: fondo suave y el icono del color del tono */
+@each $tone in accent, success, warning, danger, info {
+  .sami-catnav--tiles .sami-catnav__item--#{$tone} {
+    border-color: transparent;
+    background: var(--sami-#{$tone}-soft);
+
+    .sami-catnav__art {
+      color: var(--sami-#{$tone});
+    }
+  }
+}
+.sami-catnav--tiles .sami-catnav__item--accent .sami-catnav__art {
+  color: var(--sami-accent-text);
+}
+.sami-catnav--tiles .sami-catnav__item--neutral {
+  border-color: transparent;
+  background: var(--sami-surface-2);
+}
+.sami-catnav--tiles [class*="sami-catnav__item--"].is-on {
+  border-color: var(--sami-accent);
+}
+
 /* -------------------------------------------------------------- pestañas */
 
 .sami-catnav--tabs {

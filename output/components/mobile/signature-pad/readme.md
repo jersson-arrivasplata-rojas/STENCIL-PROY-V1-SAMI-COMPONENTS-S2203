@@ -59,6 +59,12 @@ Type: `Promise<boolean>`
 
 Imagen de la firma (PNG por defecto) en data URL, con fondo transparente.
 
+#### Parameters
+
+| Name   | Type     | Description |
+| ------ | -------- | ----------- |
+| `type` | `string` |             |
+
 #### Returns
 
 Type: `Promise<string>`

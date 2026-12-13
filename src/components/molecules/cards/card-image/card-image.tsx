@@ -1,5 +1,6 @@
 import { Component, Element, h, Prop } from '@stencil/core';
 import { safeUrl } from '../../../../utils/sanitize';
+import { hostChildren } from '../../../../utils/slots';
 
 @Component({
   tag: 'sami-card-image',
@@ -23,7 +24,7 @@ export class CardImage {
     this.class = (className).split(' ');
     this.host.className = '';
     
-    this.children = Array.from(this.host.children);
+    this.children = hostChildren(this.host);
     const samTag = (this.children.find(element => (element.tagName).toLowerCase() === 'sami-span'));
     (samTag) ? samTag.setAttribute('slot', "tag") : null;
     const samImg = (this.children.find(element => (element.tagName).toLowerCase() === 'sami-img'));

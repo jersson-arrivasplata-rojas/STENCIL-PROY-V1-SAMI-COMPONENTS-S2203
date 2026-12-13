@@ -1,6 +1,7 @@
 import { Component, Element, Event, EventEmitter, h, Host, Prop, State, Watch } from '@stencil/core';
 import { parseJson } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { hostChildren } from '../../../utils/slots';
 
 export interface ScrollspyItem {
   /** Id de la sección destino. */
@@ -15,6 +16,12 @@ export interface ScrollspyItem {
  * Construye la lista a partir de los títulos con `id` del contenido
  * (`target` + `headings`) o de `items`. Clic: desplazamiento suave (salvo
  * movimiento reducido), foco en el título y hash en la URL.
+ *
+ * `variant="compact"`: una barra con «Índice · sección actual» que despliega
+ * la lista (catálogos y páginas largas en móvil); con `sticky` queda fija
+ * arriba mientras se lee.
+ *
+ * @slot actions - A la derecha de la barra compacta (p. ej. «Descargar PDF»).
  */
 @Component({
   tag: 'sami-scrollspy',
@@ -38,6 +45,12 @@ export class Scrollspy {
   /** Distancia desde arriba (px) a la que una sección pasa a ser la actual: alto de la barra fija + margen. */
   @Prop() offset: number = 96;
 
+  /** `list` (índice lateral) o `compact` (barra con la sección actual que despliega el índice). */
+  @Prop({ reflect: true }) variant: 'list' | 'compact' = 'list';
+
+  /** Fija la barra arriba al desplazarse (`top` con `--sami-spy-top`). */
+  @Prop({ reflect: true }) sticky: boolean = false;
+
   /** Id de la sección actual. */
   @Prop({ mutable: true, reflect: true }) active?: string;
 
@@ -47,11 +60,28 @@ export class Scrollspy {
   @State() list: ScrollspyItem[] = [];
 
   private raf = 0;
+  private menuEl?: HTMLDetailsElement;
+  private hasActions = false;
   private scroller?: HTMLElement | null;
 
   componentWillLoad() {
+    this.hasActions = hostChildren(this.host).some(c => c.getAttribute('slot') === 'actions');
     this.list = this.collect();
   }
+
+  private closeMenu = (focusSummary = false) => {
+    if (!this.menuEl || !this.menuEl.open) return;
+    this.menuEl.open = false;
+    if (focusSummary) (this.menuEl.querySelector('summary') as HTMLElement)?.focus();
+  };
+
+  private onDocClick = (ev: MouseEvent) => {
+    if (this.menuEl && !this.menuEl.contains(ev.target as Node)) this.closeMenu();
+  };
+
+  private onDocKey = (ev: KeyboardEvent) => {
+    if (ev.key === 'Escape' && this.menuEl && this.menuEl.open) this.closeMenu(true);
+  };
 
   componentDidLoad() {
     // Los títulos pueden llegar después (contenido hidratado): se reintenta una vez
@@ -60,12 +90,16 @@ export class Scrollspy {
     window.addEventListener('scroll', this.onScroll, { passive: true });
     if (this.scroller) this.scroller.addEventListener('scroll', this.onScroll, { passive: true });
     window.addEventListener('resize', this.onScroll);
+    document.addEventListener('click', this.onDocClick);
+    document.addEventListener('keydown', this.onDocKey);
     this.onScroll();
   }
 
   disconnectedCallback() {
     window.removeEventListener('scroll', this.onScroll);
     window.removeEventListener('resize', this.onScroll);
+    document.removeEventListener('click', this.onDocClick);
+    document.removeEventListener('keydown', this.onDocKey);
     if (this.scroller) this.scroller.removeEventListener('scroll', this.onScroll);
     cancelAnimationFrame(this.raf);
   }
@@ -153,25 +187,55 @@ export class Scrollspy {
     if (history.replaceState) history.replaceState(null, '', `#${id}`);
     this.active = id;
     this.samiActivate.emit(id);
+    this.closeMenu();
+  }
+
+  private renderList(minLevel: number) {
+    return (
+      <ol class="sami-spy__list">
+        {this.list.map(it => (
+          <li class={{ 'sami-spy__item': true, 'is-active': it.id === this.active }} style={{ '--sami-spy-indent': String(Math.max(0, (it.level || 2) - minLevel)) }}>
+            <a class="sami-spy__link" href={`#${it.id}`} aria-current={it.id === this.active ? 'location' : undefined} onClick={ev => this.go(ev, it.id)}>
+              {it.label}
+            </a>
+          </li>
+        ))}
+      </ol>
+    );
   }
 
   render() {
     const minLevel = Math.min(...this.list.map(i => i.level || 2), 6);
+    if (this.variant === 'compact') {
+      const label = this.label || t('onThisPage');
+      const current = this.list.find(i => i.id === this.active) || this.list[0];
+      return (
+        <Host>
+          <nav class="sami-spy sami-spy--compact" aria-label={label}>
+            <details class="sami-spy__menu" ref={el => (this.menuEl = el as HTMLDetailsElement)}>
+              <summary class="sami-spy__summary">
+                <span class="sami-spy__summary-label">{label}</span>
+                {current ? <span class="sami-spy__current">{current.label}</span> : null}
+                <sami-icon class="sami-spy__chevron" name="chevron-down" size={16}></sami-icon>
+              </summary>
+              <div class="sami-spy__panel">{this.renderList(minLevel)}</div>
+            </details>
+            {this.hasActions ? (
+              <div class="sami-spy__actions">
+                <slot name="actions"></slot>
+              </div>
+            ) : null}
+          </nav>
+        </Host>
+      );
+    }
     return (
       <Host>
         <nav class="sami-spy" aria-label={this.label || t('onThisPage')}>
           <p class="sami-spy__title" aria-hidden="true">
             {this.label || t('onThisPage')}
           </p>
-          <ol class="sami-spy__list">
-            {this.list.map(it => (
-              <li class={{ 'sami-spy__item': true, 'is-active': it.id === this.active }} style={{ '--sami-spy-indent': String(Math.max(0, (it.level || 2) - minLevel)) }}>
-                <a class="sami-spy__link" href={`#${it.id}`} aria-current={it.id === this.active ? 'location' : undefined} onClick={ev => this.go(ev, it.id)}>
-                  {it.label}
-                </a>
-              </li>
-            ))}
-          </ol>
+          {this.renderList(minLevel)}
         </nav>
       </Host>
     );

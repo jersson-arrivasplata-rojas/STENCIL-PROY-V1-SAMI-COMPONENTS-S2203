@@ -1,4 +1,5 @@
 import { Component, Element, h } from '@stencil/core';
+import { hostChildren } from '../../../utils/slots';
 
 @Component({
   tag: 'sami-footer',
@@ -23,7 +24,7 @@ export class Footer {
     this.class = (className).split(' ');
     this.host.className = '';
   
-    this.children = Array.from(this.host.children);
+    this.children = hostChildren(this.host);
     const samParagraph = (this.children.find(element => (element.tagName).toLowerCase() === 'sami-paragraph'));
     (samParagraph) ? samParagraph.setAttribute('slot', "footer") : null;
 

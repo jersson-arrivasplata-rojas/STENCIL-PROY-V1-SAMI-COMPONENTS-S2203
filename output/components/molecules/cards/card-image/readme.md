@@ -23,6 +23,16 @@
 | `url`    | `url`     | Destino del enlace de la tarjeta. | `string` | `'#'`   |
 
 
+## Slots
+
+| Slot           | Description |
+| -------------- | ----------- |
+| `"background"` |             |
+| `"subtitle"`   |             |
+| `"tag"`        |             |
+| `"title"`      |             |
+
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

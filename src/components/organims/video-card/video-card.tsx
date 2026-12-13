@@ -10,7 +10,9 @@ import { safeUrl } from '../../../utils/sanitize';
  * Tarjeta de vídeo para listas y recomendados: miniatura con duración,
  * barra de lo ya visto y «EN VIVO», título (2 líneas), canal con avatar y
  * verificado, vistas y fecha relativa. `layout="horizontal"` para la
- * columna de «a continuación».
+ * columna de «a continuación»; `layout="short"` para vídeos verticales 9:16
+ * (reels, shorts, TikTok): el título va sobre la imagen y la insignia arriba
+ * (la red: «Instagram», «TikTok»).
  */
 @Component({
   tag: 'sami-video-card',
@@ -53,8 +55,8 @@ export class VideoCard {
   /** Insignia («Nuevo», «4K»). */
   @Prop() badge?: string;
 
-  /** `vertical` u `horizontal`. */
-  @Prop({ reflect: true }) layout: 'vertical' | 'horizontal' = 'vertical';
+  /** `vertical`, `horizontal` o `short` (vídeo vertical 9:16 con el título encima). */
+  @Prop({ reflect: true }) layout: 'vertical' | 'horizontal' | 'short' = 'vertical';
 
   render() {
     const durN = typeof this.duration === 'number' ? this.duration : /^\d+(\.\d+)?$/.test(String(this.duration || '')) ? Number(this.duration) : NaN;
@@ -76,6 +78,11 @@ export class VideoCard {
               </span>
             ) : null}
             {this.badge ? <span class="sami-vcard__badge">{this.badge}</span> : null}
+            {this.layout === 'short' ? (
+              <span class="sami-vcard__play" aria-hidden="true">
+                <sami-icon name="play" size={12}></sami-icon>
+              </span>
+            ) : null}
             {pct ? (
               <span class="sami-vcard__seen" role="img" aria-label={t('videoSeen', { n: Math.round(pct) })}>
                 <span style={{ width: `${pct}%` }}></span>

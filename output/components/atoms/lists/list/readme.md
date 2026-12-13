@@ -26,6 +26,13 @@
 | `type`         | `type`          | `unorder` (ul) u `order` (ol).                    | `string` | `'unorder'` |
 
 
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
+
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

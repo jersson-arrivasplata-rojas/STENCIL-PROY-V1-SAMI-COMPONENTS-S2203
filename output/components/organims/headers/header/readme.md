@@ -26,6 +26,13 @@
 | `position` | `position` | Posición CSS: `fixed`, `absolute`, `relative` o `sticky`. | `string`  | `'fixed'` |
 
 
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
+
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

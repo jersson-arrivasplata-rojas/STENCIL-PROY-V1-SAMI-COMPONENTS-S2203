@@ -1151,7 +1151,7 @@ export class Whiteboard {
     if (d.kind === 'laser' || d.kind === 'pan') return;
     if (d.kind === 'marquee') {
       this.marquee = undefined;
-      if (this.selected.length) this.announce(t('wbSelected', { n: this.selected.length }));
+      if (this.selected.length) this.announce(t(this.selected.length === 1 ? 'wbSelectedOne' : 'wbSelected', { n: this.selected.length }));
       return;
     }
     if (d.kind === 'move') {
@@ -1645,7 +1645,7 @@ export class Whiteboard {
       ev.preventDefault();
       this.tool = 'select';
       this.selected = this.elements.map(e => e.id);
-      this.announce(t('wbSelected', { n: this.selected.length }));
+      this.announce(t(this.selected.length === 1 ? 'wbSelectedOne' : 'wbSelected', { n: this.selected.length }));
       return;
     }
     if (mod && k === 'd') {

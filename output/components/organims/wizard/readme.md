@@ -96,6 +96,12 @@ Type: `Promise<Record<string, string | string[]>>`
 
 Va al paso `index`. Hacia adelante, con `linear`, valida los pasos intermedios.
 
+#### Parameters
+
+| Name    | Type     | Description |
+| ------- | -------- | ----------- |
+| `index` | `number` |             |
+
 #### Returns
 
 Type: `Promise<boolean>`
@@ -125,6 +131,12 @@ Type: `Promise<boolean>`
 ### `validateStep(index?: number) => Promise<boolean>`
 
 Valida el paso indicado (por defecto el actual). Enfoca el primer campo inválido.
+
+#### Parameters
+
+| Name    | Type     | Description |
+| ------- | -------- | ----------- |
+| `index` | `number` |             |
 
 #### Returns
 

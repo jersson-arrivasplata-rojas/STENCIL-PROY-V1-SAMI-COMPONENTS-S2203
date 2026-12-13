@@ -29,6 +29,13 @@
 | `weigth`     | `weigth`     | Peso de la fuente (`bold`, `600`…).                            | `string` | `''`    |
 
 
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
+
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

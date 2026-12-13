@@ -56,4 +56,14 @@ describe('sami-number-field', () => {
     await page.waitForChanges();
     expect(page.root.querySelector('input').getAttribute('aria-valuetext')).toBe('1 h 30 min');
   });
+
+  it('required y rango: checkValidity muestra el error y resetValidation lo quita', async () => {
+    const page = await newSpecPage({ components: [NumberField], html: `<sami-number-field label="Personas" required></sami-number-field>` });
+    expect(await (page.root as any).checkValidity()).toBe(false);
+    await page.waitForChanges();
+    expect(page.root.textContent).toContain('Completa este campo.');
+    await (page.root as any).resetValidation();
+    await page.waitForChanges();
+    expect(page.root.textContent).not.toContain('Completa este campo.');
+  });
 });

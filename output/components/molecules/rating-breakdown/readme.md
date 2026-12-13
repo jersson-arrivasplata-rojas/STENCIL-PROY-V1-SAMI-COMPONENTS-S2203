@@ -13,13 +13,13 @@ relación calidad-precio…). Cada barra tiene su texto para lectores de pantall
 
 ## Properties
 
-| Property       | Attribute      | Description                                                                                                                                  | Type                                             | Default     |
-| -------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ----------- |
-| `average`      | `average`      | Media general (se calcula del reparto si falta).                                                                                             | `number`                                         | `undefined` |
-| `categories`   | `categories`   | Medias por aspecto (array o JSON).                                                                                                           | `RatingCategory[] \| string`                     | `[]`        |
-| `distribution` | `distribution` | Reparto: `{ "5": 820, "4": 120, "3": 30, "2": 8, "1": 4 }` o, como lista, de 5 a 1 estrellas: `[820, 120, 30, 8, 4]` (objeto, array o JSON). | `number[] \| string \| { [x: string]: number; }` | `{}`        |
-| `heading`      | `heading`      | Título (por defecto, «Reseñas»).                                                                                                             | `string`                                         | `undefined` |
-| `scale`        | `scale`        | Escala de las medias (5 o 10).                                                                                                               | `number`                                         | `5`         |
+| Property       | Attribute      | Description                                                                                                                                  | Type                           | Default     |
+| -------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ----------- |
+| `average`      | `average`      | Media general (se calcula del reparto si falta).                                                                                             | `number`                       | `undefined` |
+| `categories`   | `categories`   | Medias por aspecto (array o JSON).                                                                                                           | `RatingCategory[] \| string`   | `[]`        |
+| `distribution` | `distribution` | Reparto: `{ "5": 820, "4": 120, "3": 30, "2": 8, "1": 4 }` o, como lista, de 5 a 1 estrellas: `[820, 120, 30, 8, 4]` (objeto, array o JSON). | `number \| number[] \| string` | `{}`        |
+| `heading`      | `heading`      | Título (por defecto, «Reseñas»).                                                                                                             | `string`                       | `undefined` |
+| `scale`        | `scale`        | Escala de las medias (5 o 10).                                                                                                               | `number`                       | `5`         |
 
 
 ## Dependencies

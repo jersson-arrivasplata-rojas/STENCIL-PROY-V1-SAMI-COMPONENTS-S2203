@@ -1,0 +1,123 @@
+sami-architecture {
+  display: block;
+  container-type: inline-size;
+}
+
+/* Carriles en columnas (su ancho según las columnas de piezas de cada uno) */
+.sami-arch {
+  display: grid;
+  gap: var(--sami-space-5);
+  color: var(--sami-ink);
+}
+@container (min-width: 640px) {
+  .sami-arch {
+    grid-template-columns: var(--sami-arch-cols);
+    gap: var(--sami-space-6);
+  }
+}
+@supports not (container-type: inline-size) {
+  @media (min-width: 768px) {
+    .sami-arch {
+      grid-template-columns: var(--sami-arch-cols);
+      gap: var(--sami-space-6);
+    }
+  }
+}
+
+.sami-arch__lane {
+  position: relative;
+  min-width: 0;
+}
+.sami-arch__lane-label {
+  margin: 0 0 var(--sami-space-2);
+  color: var(--sami-muted);
+  font-family: var(--sami-font-mono);
+  font-size: var(--sami-text-xs);
+}
+
+.sami-arch__nodes {
+  display: grid;
+  grid-template-columns: repeat(var(--sami-arch-lane-cols, 1), minmax(0, 1fr));
+  gap: var(--sami-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sami-arch__node {
+  position: relative;
+  min-width: 0;
+}
+.sami-arch__box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--sami-space-2) var(--sami-space-3);
+  border: var(--sami-border-width) solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-sm);
+  background: var(--sami-surface-2);
+  color: inherit;
+  text-decoration: none;
+}
+a.sami-arch__box {
+  @include sami-focus-ring(2px);
+  &:hover {
+    border-color: var(--sami-accent);
+  }
+}
+.sami-arch__title {
+  font-size: var(--sami-text-sm);
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.sami-arch__meta {
+  color: var(--sami-muted);
+  font-family: var(--sami-font-mono);
+  font-size: var(--sami-text-xs);
+  overflow-wrap: anywhere;
+}
+.is-emphasis > .sami-arch__box {
+  border-color: var(--sami-ink);
+  background: var(--sami-ink);
+  color: var(--sami-bg);
+  .sami-arch__meta {
+    color: inherit;
+    opacity: 0.75;
+  }
+}
+
+.sami-arch__sep {
+  margin: var(--sami-space-3) 0;
+  border: 0;
+  border-top: var(--sami-border-width) solid var(--sami-line-strong);
+}
+
+/* Línea que une la primera pieza de cada carril con el anterior (solo en fila) */
+@mixin sami-arch-links {
+  .sami-arch__lane + .sami-arch__lane > .sami-arch__nodes:first-of-type > .sami-arch__node:first-child::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 100%;
+    width: var(--sami-space-6);
+    height: 0;
+    border-top: var(--sami-border-width) solid var(--sami-line-strong);
+  }
+}
+@container (min-width: 640px) {
+  @include sami-arch-links;
+}
+@supports not (container-type: inline-size) {
+  @media (min-width: 768px) {
+    @include sami-arch-links;
+  }
+}
+
+@media (forced-colors: active) {
+  .is-emphasis > .sami-arch__box {
+    background: Highlight;
+    color: HighlightText;
+  }
+}

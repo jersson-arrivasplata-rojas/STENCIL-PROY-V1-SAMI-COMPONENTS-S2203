@@ -44,6 +44,9 @@ export class ListingCard {
   /** Proporción de la foto en vertical. */
   @Prop() ratio: string = '4 / 3';
 
+  /** Sin fotos: icono (nombre de sami-icon) que ocupa su lugar, en el color de acento (p. ej. el de la categoría). */
+  @Prop() placeholderIcon?: string;
+
   /** `vertical` (foto arriba) u `horizontal` (foto a la izquierda). */
   @Prop({ reflect: true }) layout: 'vertical' | 'horizontal' = 'vertical';
 
@@ -183,8 +186,8 @@ export class ListingCard {
             ))}
           </div>
         ) : (
-          <div class="sami-lcard__placeholder" aria-hidden="true">
-            <sami-icon name="image" size={28}></sami-icon>
+          <div class={{ 'sami-lcard__placeholder': true, 'sami-lcard__placeholder--icon': !!this.placeholderIcon }} aria-hidden="true">
+            <sami-icon name={this.placeholderIcon || 'image'} size={this.placeholderIcon ? 44 : 28}></sami-icon>
           </div>
         )}
         {this.badge ? (

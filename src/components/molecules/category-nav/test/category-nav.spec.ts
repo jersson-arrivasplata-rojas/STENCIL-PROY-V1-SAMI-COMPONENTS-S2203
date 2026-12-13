@@ -34,3 +34,18 @@ describe('sami-category-nav', () => {
     expect(links[0].getAttribute('aria-current')).toBe('page');
   });
 });
+
+describe('sami-category-nav: tonos', () => {
+  it('cada mosaico lleva la clase de su tono', async () => {
+    const items = JSON.stringify([
+      { value: 'naturaleza', label: 'Naturaleza', icon: 'leaf', tone: 'success' },
+      { value: 'cultura', label: 'Cultura y patrimonio', icon: 'landmark', tone: 'accent' },
+      { value: 'otros', label: 'Otros' },
+    ]);
+    const page = await newSpecPage({ components: [CategoryNav], html: `<sami-category-nav items='${items}'></sami-category-nav>` });
+    const btn = page.root.querySelectorAll('.sami-catnav__item');
+    expect(btn[0].classList.contains('sami-catnav__item--success')).toBe(true);
+    expect(btn[1].classList.contains('sami-catnav__item--accent')).toBe(true);
+    expect(btn[2].className).not.toMatch(/sami-catnav__item--/);
+  });
+});

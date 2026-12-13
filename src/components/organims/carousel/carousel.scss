@@ -177,6 +177,85 @@ sami-carousel {
   }
 }
 
+/* indicators="labels": título de cada diapositiva sobre una barra; la actual se
+   rellena durante el pase automático y se congela en pausa */
+.sami-carousel__controls--labels {
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+.sami-carousel__labels {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: var(--sami-space-3);
+}
+.sami-carousel__tab {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--sami-space-2);
+  min-width: 0;
+  padding: var(--sami-space-2) 0 var(--sami-space-1);
+  border: 0;
+  background: none;
+  color: var(--sami-muted);
+  font: inherit;
+  font-size: var(--sami-text-xs);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+  @include sami-focus-ring(2px);
+  /* pista de la barra */
+  &::after {
+    content: "";
+    order: -1;
+    height: 3px;
+    border-radius: var(--sami-radius-full);
+    background: var(--sami-line-strong);
+    transition: background-color var(--sami-duration-2) var(--sami-ease-out);
+  }
+  &:hover {
+    color: var(--sami-ink);
+  }
+  &.is-current {
+    color: var(--sami-ink);
+    &::after {
+      background: var(--sami-accent);
+    }
+  }
+}
+.sami-carousel__tab-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sami-carousel.is-playing .sami-carousel__tab.is-current {
+  &::after {
+    background: var(--sami-accent-soft);
+  }
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: var(--sami-space-2);
+    right: 0;
+    left: 0;
+    height: 3px;
+    border-radius: var(--sami-radius-full);
+    background: var(--sami-accent);
+    transform-origin: left center;
+    animation: sami-carousel-progress var(--sami-carousel-interval) linear both;
+  }
+}
+.sami-carousel.is-playing.is-paused .sami-carousel__tab.is-current::before {
+  animation-play-state: paused;
+}
+[dir="rtl"] .sami-carousel.is-playing .sami-carousel__tab.is-current::before {
+  transform-origin: right center;
+}
+
 .sami-carousel__play {
   display: inline-flex;
   align-items: center;
@@ -197,10 +276,12 @@ sami-carousel {
 
 @include sami-reduced-motion {
   .sami-carousel__dot::after,
+  .sami-carousel__tab::after,
   .sami-carousel__arrow {
     transition: none;
   }
-  .sami-carousel.is-playing .sami-carousel__dot.is-current::before {
+  .sami-carousel.is-playing .sami-carousel__dot.is-current::before,
+  .sami-carousel.is-playing .sami-carousel__tab.is-current::before {
     animation: none;
     transform: none;
   }
@@ -211,6 +292,13 @@ sami-carousel {
     background: CanvasText;
   }
   .sami-carousel__dot.is-current::after {
+    background: Highlight;
+  }
+  .sami-carousel__tab::after {
+    background: CanvasText;
+  }
+  .sami-carousel__tab.is-current::after,
+  .sami-carousel.is-playing .sami-carousel__tab.is-current::before {
     background: Highlight;
   }
 }

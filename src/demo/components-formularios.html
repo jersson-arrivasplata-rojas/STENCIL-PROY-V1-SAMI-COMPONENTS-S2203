@@ -9,6 +9,7 @@
   <title>Formularios y campos · SAMI</title>
   <meta name="description" content="Campos de texto, validación con pattern, selección, opciones en tarjetas, archivos y formularios por pasos." />
   <meta name="author" content="Jersson G. Arrivasplata Rojas" />
+  <link rel="author" href="https://jerssonarrivasplata.com" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#2f6bea" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -124,7 +125,6 @@
   <link rel="stylesheet" href="../build/sami.css" />
   <link rel="stylesheet" href="gallery.css" />
   <script type="module" src="../build/sami.esm.js"></script>
-  <script nomodule src="../build/sami.js"></script>
 </head>
 
 
@@ -181,7 +181,7 @@
             <sami-switch label="Enviar por correo cada lunes" hint="A las 8:00, hora local" checked></sami-switch>
             <sami-switch label="Modo compacto"></sami-switch>
           </div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-text-field label="Nombre del informe" value="Ingresos Q1"></sami-text-field>
@@ -215,7 +215,7 @@
             <sami-button id="sami-gallery-pattern-check" icon="check" label="Validar campos"></sami-button>
           </div>
           <p id="sami-gallery-pattern-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted">Los campos aceptan <code>pattern</code> (expresión regular completa) y <code>pattern-message</code>. El error aparece al salir del campo; <code>checkValidity()</code> lo comprueba desde código.</p>
@@ -232,6 +232,52 @@
           </sami-code-snippet>
         </section>
 
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-validation">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-validation">Validación proactiva y reactiva</h3>
+          <p class="sami-small sami-text-muted">Pulsa «Enviar» con los campos vacíos y después corrígelos. En la proactiva, cada campo se pone bien solo en cuanto su valor es correcto; en la reactiva, el rojo se queda hasta volver a pulsar «Enviar».</p>
+          <div class="sami-gallery-val">
+            <sami-form id="sami-gallery-val-pro" class="sami-gallery-val__form sami-vstack sami-gap-3" validation="proactive">
+              <sami-badge tone="success" icon="zap">Proactiva · se corrige al escribir</sami-badge>
+              <sami-text-field label="Nombre" name="nombre" required minlength="3" autocomplete="name"></sami-text-field>
+              <sami-text-field label="Correo" name="correo" type="email" required placeholder="nombre@dominio.com" autocomplete="email"></sami-text-field>
+              <sami-text-field label="RUC" name="ruc" inputmode="numeric" required pattern="(10|15|16|17|20)[0-9]{9}" pattern-message="11 dígitos y empieza por 10, 15, 16, 17 o 20." hint="Ejemplo: 20999000123"></sami-text-field>
+              <sami-select label="Plan" name="plan" required placeholder="Elige un plan" options='[{"value":"basico","label":"Básico"},{"value":"equipo","label":"Equipo"},{"value":"empresa","label":"Empresa"}]'></sami-select>
+              <sami-checkbox label="Acepto los términos" name="terminos" value="si" required></sami-checkbox>
+              <sami-button type="submit" variant="primary" icon="send" label="Enviar"></sami-button>
+              <p class="sami-small sami-text-muted sami-m-0" id="sami-gallery-val-pro-out" role="status"></p>
+            </sami-form>
+            <sami-form id="sami-gallery-val-rea" class="sami-gallery-val__form sami-vstack sami-gap-3" validation="reactive">
+              <sami-badge tone="warning" icon="mouse-pointer">Reactiva · se corrige al enviar</sami-badge>
+              <sami-text-field label="Nombre" name="nombre" required minlength="3" autocomplete="name"></sami-text-field>
+              <sami-text-field label="Correo" name="correo" type="email" required placeholder="nombre@dominio.com" autocomplete="email"></sami-text-field>
+              <sami-text-field label="RUC" name="ruc" inputmode="numeric" required pattern="(10|15|16|17|20)[0-9]{9}" pattern-message="11 dígitos y empieza por 10, 15, 16, 17 o 20." hint="Ejemplo: 20999000123"></sami-text-field>
+              <sami-select label="Plan" name="plan" required placeholder="Elige un plan" options='[{"value":"basico","label":"Básico"},{"value":"equipo","label":"Equipo"},{"value":"empresa","label":"Empresa"}]'></sami-select>
+              <sami-checkbox label="Acepto los términos" name="terminos" value="si" required></sami-checkbox>
+              <sami-button type="submit" variant="primary" icon="send" label="Enviar"></sami-button>
+              <p class="sami-small sami-text-muted sami-m-0" id="sami-gallery-val-rea-out" role="status"></p>
+            </sami-form>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <p class="sami-small sami-text-muted">Pulsa «Enviar» con los campos vacíos y después corrígelos. En la proactiva, cada campo se pone bien solo en cuanto su valor es correcto; en la reactiva, el rojo se queda hasta volver a pulsar «Enviar».</p>
+              <sami-badge tone="success" icon="zap">Proactiva · se corrige al escribir</sami-badge>
+              <sami-text-field label="Nombre" name="nombre" required minlength="3" autocomplete="name"></sami-text-field>
+              <sami-text-field label="Correo" name="correo" type="email" required placeholder="nombre@dominio.com" autocomplete="email"></sami-text-field>
+              <sami-text-field label="RUC" name="ruc" inputmode="numeric" required pattern="(10|15|16|17|20)[0-9]{9}" pattern-message="11 dígitos y empieza por 10, 15, 16, 17 o 20." hint="Ejemplo: 20999000123"></sami-text-field>
+              <sami-select label="Plan" name="plan" required placeholder="Elige un plan" options='[{"value":"basico","label":"Básico"},{"value":"equipo","label":"Equipo"},{"value":"empresa","label":"Empresa"}]'></sami-select>
+              <sami-checkbox label="Acepto los términos" name="terminos" value="si" required></sami-checkbox>
+              <sami-button type="submit" variant="primary" icon="send" label="Enviar"></sami-button>
+              <sami-badge tone="warning" icon="mouse-pointer">Reactiva · se corrige al enviar</sami-badge>
+              <sami-text-field label="Nombre" name="nombre" required minlength="3" autocomplete="name"></sami-text-field>
+              <sami-text-field label="Correo" name="correo" type="email" required placeholder="nombre@dominio.com" autocomplete="email"></sami-text-field>
+              <sami-text-field label="RUC" name="ruc" inputmode="numeric" required pattern="(10|15|16|17|20)[0-9]{9}" pattern-message="11 dígitos y empieza por 10, 15, 16, 17 o 20." hint="Ejemplo: 20999000123"></sami-text-field>
+              <sami-select label="Plan" name="plan" required placeholder="Elige un plan" options='[{"value":"basico","label":"Básico"},{"value":"equipo","label":"Equipo"},{"value":"empresa","label":"Empresa"}]'></sami-select>
+              <sami-checkbox label="Acepto los términos" name="terminos" value="si" required></sami-checkbox>
+              <sami-button type="submit" variant="primary" icon="send" label="Enviar"></sami-button>
+            </script>
+          </sami-code-snippet>
+        </section>
+
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-access">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-access">Campo de contraseña y campos con adornos</h3>
           <div class="sami-gallery-stack">
@@ -243,7 +289,7 @@
               <sami-button variant="primary" label="Buscar"></sami-button>
             </div>
           </div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-password-field id="pw" label="Nueva contraseña" hint="Usa una frase larga: es más segura y fácil de recordar."></sami-password-field>
@@ -278,7 +324,7 @@
               </div>
             </div>
           </div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-combobox id="cbx-country" label="País" placeholder="Busca un país…" clearable hint="Escribe para filtrar"></sami-combobox>
@@ -316,7 +362,7 @@
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-choice">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-choice">Opciones en tarjetas</h3>
           <sami-radio-group label="Paquete de clases" name="paquete" variant="cards" value="8" options='[{"value":"4","label":"4 clases","description":"Una clase por semana durante un mes.","icon":"calendar","meta":"S/ 200"},{"value":"8","label":"8 clases","description":"Dos clases por semana; ideal antes de un examen.","icon":"book-open","badge":"-10 %","meta":"S/ 360"},{"value":"12","label":"12 clases","description":"Preparación completa con simulacros.","icon":"award","badge":"-15 %","meta":"S/ 510"}]'></sami-radio-group>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-radio-group label="Paquete de clases" name="paquete" variant="cards" value="8" options='[{"value":"4","label":"4 clases","description":"Una clase por semana durante un mes.","icon":"calendar","meta":"S/ 200"},{"value":"8","label":"8 clases","description":"Dos clases por semana; ideal antes de un examen.","icon":"book-open","badge":"-10 %","meta":"S/ 360"},{"value":"12","label":"12 clases","description":"Preparación completa con simulacros.","icon":"award","badge":"-15 %","meta":"S/ 510"}]'></sami-radio-group>
@@ -338,7 +384,7 @@
               <sami-color-picker id="color" label="Color de la etiqueta" value="#16a34a" show-contrast hint="Elige una muestra o un color propio."></sami-color-picker>
             </div>
           </div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-rich-text id="rte" label="Notas de la reunión" placeholder="Escribe los acuerdos… (prueba «## », «- » o «```»)" maxlength="600" word-count hint="Pega desde Word o la web: se conserva el formato básico, sin estilos ajenos."></sami-rich-text>
@@ -358,7 +404,7 @@
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-upload">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-upload">Subida de archivos</h3>
           <sami-file-upload label="Adjuntos" hint="PDF o CSV, hasta 10 MB cada uno" accept=".pdf,.csv" multiple max-size-mb="10" max-files="5"></sami-file-upload>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-file-upload label="Adjuntos" hint="PDF o CSV, hasta 10 MB cada uno" accept=".pdf,.csv" multiple max-size-mb="10" max-files="5"></sami-file-upload>
@@ -375,7 +421,7 @@
             <sami-promo-code collapsed></sami-promo-code>
             <div class="sami-gallery-row" style="align-items: center"><sami-quantity-stepper value="2" max="10"></sami-quantity-stepper><sami-quantity-stepper value="0" collapsible add-label="Agregar" size="sm"></sami-quantity-stepper></div>
           </div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-coupon id="sami-gallery-coupon" value="20 %" heading="En tu primer pedido" description="Tope de S/ 25 de descuento." code="NORTE20" action-label="Usar"></sami-coupon>
@@ -402,7 +448,7 @@
               <sami-transfer id="sami-gallery-transfer-err" label="Columnas del informe" source-label="Ocultas" target-label="Visibles" height="220px" filterable="false" error="Elige al menos tres columnas"></sami-transfer>
             </div>
           </div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-transfer id="sami-gallery-transfer" label="Miembros del proyecto" target-label="En el proyecto" height="220px" hint="Marca y pulsa la flecha, o haz doble clic en un nombre."></sami-transfer>
@@ -433,7 +479,7 @@
             </div>
           </sami-wizard>
           <p id="sami-gallery-wizard-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-wizard id="sami-gallery-wizard" submit-label="Solicitar cotización">
@@ -492,6 +538,8 @@
         <li><a href="components-colaboracion.html">Colaboración</a></li>
         <li><a href="components-herramientas.html">Herramientas</a></li>
         <li><a href="components-sitios.html">Secciones de sitio web</a></li>
+        <li><a href="components-referencia.html">Sitios de referencia</a></li>
+        <li><a href="components-turismo.html">Viajes y turismo</a></li>
         <li><a href="components-movil.html">Móvil e híbridas</a></li>
         </ol>
       </details>

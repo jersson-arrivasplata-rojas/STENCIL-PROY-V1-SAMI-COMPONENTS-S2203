@@ -2,6 +2,7 @@ import { Component, Element, h, Host, Prop, State } from '@stencil/core';
 import { parseJson } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { safeUrl } from '../../../utils/sanitize';
+import { hostChildren } from '../../../utils/slots';
 
 export interface NavbarLink {
   label: string;
@@ -101,7 +102,7 @@ export class Navbar {
   private hasBrandSlot = false;
 
   componentWillLoad() {
-    this.hasBrandSlot = Array.from(this.host.children).some(c => c.getAttribute('slot') === 'brand');
+    this.hasBrandSlot = hostChildren(this.host).some(c => c.getAttribute('slot') === 'brand');
   }
 
   private renderBrand() {

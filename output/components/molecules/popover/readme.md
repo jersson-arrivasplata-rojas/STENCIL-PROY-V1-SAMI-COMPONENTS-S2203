@@ -40,6 +40,12 @@ Menú desplegable o panel flotante anclado a un disparador.
 
 Cierra el panel.
 
+#### Parameters
+
+| Name          | Type      | Description |
+| ------------- | --------- | ----------- |
+| `returnFocus` | `boolean` |             |
+
 #### Returns
 
 Type: `Promise<void>`
@@ -49,6 +55,12 @@ Type: `Promise<void>`
 ### `show(focusFirst?: boolean) => Promise<void>`
 
 Abre el panel.
+
+#### Parameters
+
+| Name         | Type      | Description |
+| ------------ | --------- | ----------- |
+| `focusFirst` | `boolean` |             |
 
 #### Returns
 

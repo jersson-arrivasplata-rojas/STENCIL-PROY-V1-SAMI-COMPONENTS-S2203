@@ -1,6 +1,7 @@
 import { Component, Element, Event, EventEmitter, h, Host, Listen, Method, Prop, State, Watch } from '@stencil/core';
 import { t } from '../../../utils/i18n';
 import type { SidebarVariant } from '../app-sidebar/app-sidebar';
+import { hostChildren } from '../../../utils/slots';
 
 /**
  * Estructura del dashboard: rail lateral + barra superior + contenido + pie.
@@ -46,8 +47,8 @@ export class AppShell {
   @State() resizing = false;
 
   componentWillLoad() {
-    this.hasFooter = Array.from(this.host.children).some(c => c.getAttribute('slot') === 'footer');
-    const rail = Array.from(this.host.children).filter(c => c.getAttribute('slot') === 'sidebar');
+    this.hasFooter = hostChildren(this.host).some(c => c.getAttribute('slot') === 'footer');
+    const rail = hostChildren(this.host).filter(c => c.getAttribute('slot') === 'sidebar');
     this.appSidebar = rail.filter(c => c.tagName === 'SAMI-APP-SIDEBAR')[0] as HTMLElement;
     this.hasSidebar = !!this.appSidebar || rail.some(c => c.classList.contains('sami-sidebar'));
     this.desktop = this.isDesktop();

@@ -74,4 +74,32 @@ describe('formatHtml: atributos', () => {
     const out = formatHtml('<sami-select label="País" options="[{&quot;value&quot;:&quot;pe&quot;,&quot;label&quot;:&quot;Perú&quot;}]" required placeholder="Elige un país de la lista"></sami-select>');
     expect(out).toBe(`<sami-select\n  label="País"\n  options='[{"value":"pe","label":"Perú"}]'\n  required\n  placeholder="Elige un país de la lista"\n></sami-select>`);
   });
+
+  it('ventana de editor: sin cabecera, «Ejecutar» emite samiRun y abre la salida', async () => {
+    const page = await newSpecPage({
+      components: [CodeSnippet],
+      html: `<sami-code-snippet hide-heading runnable heading="Perfil">
+        <script type="text/plain" data-label="perfil.yaml" data-language="text">nombre: Norte</script>
+        <script type="text/plain" data-label="stack.yaml" data-language="text">java: 21</script>
+        <p slot="output">¡Hola!</p>
+      </sami-code-snippet>`,
+    });
+    expect(page.root.querySelector('figcaption')).toBeNull();
+    expect(page.root.querySelector('figure').getAttribute('aria-label')).toBe('Perfil');
+    expect(Array.from(page.root.querySelectorAll('[role="tab"]')).map(b => b.textContent)).toEqual(['perfil.yaml', 'stack.yaml']);
+    const out = page.root.querySelector('.sami-code-snippet__output') as HTMLElement;
+    expect(out.hasAttribute('hidden')).toBe(true);
+    const run = jest.fn();
+    page.root.addEventListener('samiRun', run);
+    const btn = page.root.querySelector('.sami-code-snippet__run') as HTMLButtonElement;
+    expect(btn.textContent).toBe('Ejecutar');
+    expect(btn.getAttribute('aria-controls')).toBe(out.id);
+    btn.click();
+    await page.waitForChanges();
+    expect(run).toHaveBeenCalled();
+    expect(run.mock.calls[0][0].detail.label).toBe('perfil.yaml');
+    expect(out.hasAttribute('hidden')).toBe(false);
+    expect(out.getAttribute('role')).toBe('status');
+    expect(out.textContent).toContain('¡Hola!');
+  });
 });

@@ -78,6 +78,10 @@ sami-listing-card[unavailable] .sami-lcard {
   height: 100%;
   color: var(--sami-muted);
 }
+.sami-lcard__placeholder--icon {
+  background: var(--sami-accent-soft);
+  color: var(--sami-accent-text);
+}
 
 .sami-lcard__badge {
   position: absolute;

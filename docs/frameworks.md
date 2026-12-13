@@ -30,7 +30,6 @@ defineCustomElements();
 <!-- Sin bundler: en el <head> de tu plantilla base -->
 <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
 <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"></script>
-<script nomodule src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.js"></script>
 ```
 
 Si solo usas algunos componentes, impórtalos sueltos para que tu bundler deje fuera el resto (*tree-shaking*):

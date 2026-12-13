@@ -78,6 +78,8 @@ export { createBus } from './utils/bus';
 export type { SamiBus, BusHandler, BusMeta, BusOptions, OnOptions } from './utils/bus';
 /* Validación con pattern y patrones listos */
 export { matchesPattern, patternError, PATTERNS } from './utils/pattern';
+export { fieldError, invalidFields, validateFields, validationMode, shouldValidate } from './utils/validation';
+export type { ValidationMode, FieldRules } from './utils/validation';
 /* Calculadora (motor puro, también sin el componente) */
 export { evaluate as calcEvaluate, press as calcPress } from './utils/calc';
 export type { CalcToken } from './utils/calc';

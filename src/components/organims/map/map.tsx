@@ -20,6 +20,14 @@ export interface MapMarker {
   variant?: 'pin' | 'pill';
   /** Se puede arrastrar (o mover con Alt + flechas); emite `samiMarkerMove`. */
   draggable?: boolean;
+  /** Icono (nombre de sami-icon) dentro del pin, en lugar de `text`. */
+  icon?: string;
+  /** Muestra el nombre junto al pin siempre (también con `labels` en el mapa). */
+  showLabel?: boolean;
+  /** Foto para la ficha. */
+  image?: string;
+  /** Dato destacado en la ficha («Desde S/ 420», «★ 4.9 (2 345)»). */
+  meta?: string;
 }
 
 /** Ruta (línea), zona (polígono) o radio (círculo) dibujados sobre el mapa. */
@@ -150,6 +158,18 @@ export class SamiMap {
   /** Muestra las coordenadas mientras se arrastra un marcador o un punto. */
   @Prop() showCoords: boolean = true;
 
+  /** Muestra el nombre de todos los marcadores junto al pin. */
+  @Prop() labels: boolean = false;
+
+  /** Ficha del marcador: `float` sobre el pin o `dock` fija abajo, a lo ancho (con foto a la izquierda). */
+  @Prop() popup: 'float' | 'dock' = 'float';
+
+  /** Botón de pantalla completa. */
+  @Prop() expandable: boolean = false;
+
+  /** Está en pantalla completa. */
+  @State() full: boolean = false;
+
   /** Función que devuelve la dirección de un punto (se llama al soltar un marcador). */
   @Prop() geocoder?: MapGeocoder;
 
@@ -173,6 +193,9 @@ export class SamiMap {
 
   /** Al añadir, mover o quitar un punto de la ruta. */
   @Event() samiRouteChange: EventEmitter<MapRoute>;
+
+  /** Entra (`true`) o sale (`false`) de pantalla completa. */
+  @Event() samiExpand: EventEmitter<boolean>;
 
   @State() w = 0;
   @State() h = 0;
@@ -227,10 +250,32 @@ export class SamiMap {
   }
 
   disconnectedCallback() {
+    document.removeEventListener('keydown', this.onFullKey);
     this.ro && this.ro.disconnect();
     clearTimeout(this.hintTimer);
     clearTimeout(this.wheelTimer);
   }
+
+  /** Entra o sale de pantalla completa (el mapa ocupa la ventana; Esc sale). */
+  @Method()
+  async toggleExpand(force?: boolean) {
+    const next = typeof force === 'boolean' ? force : !this.full;
+    if (next === this.full) return;
+    this.full = next;
+    if (next) document.addEventListener('keydown', this.onFullKey);
+    else document.removeEventListener('keydown', this.onFullKey);
+    this.samiExpand.emit(next);
+  }
+
+  private onFullKey = (ev: KeyboardEvent) => {
+    if (ev.key !== 'Escape' || ev.defaultPrevented) return;
+    // Primero se cierra la ficha abierta; un segundo Esc sale de pantalla completa
+    if (this.selected || this.shapeSel) return;
+    ev.preventDefault();
+    this.toggleExpand(false);
+    const b = this.host.querySelector('.sami-map__ctl--expand') as HTMLElement | null;
+    b && b.focus();
+  };
 
   @Watch('center')
   onCenter() {
@@ -598,7 +643,7 @@ export class SamiMap {
 
   private onPointerDown = (ev: PointerEvent) => {
     if (!this.interactive) return;
-    if ((ev.target as HTMLElement).closest('.sami-map__marker, .sami-map__vertex, .sami-map__popup, .sami-map__controls, .sami-map__attr')) return;
+    if ((ev.target as HTMLElement).closest('.sami-map__marker, .sami-map__vertex, .sami-map__popup, .sami-map__dock, .sami-map__controls, .sami-map__attr')) return;
     if (ev.button !== 0 && ev.pointerType === 'mouse') return;
     const target = ev.target as HTMLElement;
     this.viewEl!.setPointerCapture?.(ev.pointerId);
@@ -700,7 +745,7 @@ export class SamiMap {
   };
 
   private onDblClick = (ev: MouseEvent) => {
-    if ((ev.target as HTMLElement).closest('.sami-map__marker, .sami-map__vertex, .sami-map__popup, .sami-map__controls')) return;
+    if ((ev.target as HTMLElement).closest('.sami-map__marker, .sami-map__vertex, .sami-map__popup, .sami-map__dock, .sami-map__controls')) return;
     const pt = this.local(ev);
     this.zoomAround(Math.round(this.zoom) + (ev.shiftKey ? -1 : 1), pt.x, pt.y);
   };
@@ -980,6 +1025,26 @@ export class SamiMap {
     );
   }
 
+  /** Ficha fija abajo, a lo ancho: foto, nombre, dato destacado, descripción y enlace. */
+  private renderDock(sel: MapMarker) {
+    return (
+      <div class="sami-map__dock" role="dialog" aria-label={sel.label}>
+        {sel.image ? <img class="sami-map__dock-img" src={sel.image} alt="" loading="lazy" /> : null}
+        <div class="sami-map__dock-body">
+          <p class="sami-map__popup-title">{sel.label}</p>
+          {sel.meta ? <p class="sami-map__popup-meta">{sel.meta}</p> : null}
+          {sel.description ? <p class="sami-map__popup-desc">{sel.description}</p> : null}
+        </div>
+        {sel.href ? (
+          <sami-button class="sami-map__dock-link" variant="secondary" size="sm" href={safeUrl(sel.href)} iconEnd="arrow-right">
+            {t('viewDetails')}
+          </sami-button>
+        ) : null}
+        <sami-close-button class="sami-map__popup-close" size="sm" onClick={() => (this.selected = undefined)}></sami-close-button>
+      </div>
+    );
+  }
+
   render() {
     const markers = this.list().map(m => (this.dragPos && this.dragPos.id === m.id ? { ...m, lat: this.dragPos.lat, lng: this.dragPos.lng } : m));
     const shapes = this.shapeList();
@@ -996,8 +1061,11 @@ export class SamiMap {
             [`sami-map--${this.mapStyle}`]: this.mapStyle !== 'standard',
             'sami-map--static': !live,
             'sami-map--picking': this.pinMode || this.routeMode,
+            'sami-map--labels': this.labels,
+            'sami-map--dock': this.popup === 'dock',
+            'is-full': this.full,
           }}
-          style={{ height: this.height }}
+          style={{ height: this.full ? undefined : this.height }}
         >
           <div
             class="sami-map__view"
@@ -1035,6 +1103,7 @@ export class SamiMap {
                         'is-selected': m.id === this.selected,
                         'is-draggable': !!m.draggable && live,
                         'is-dragging': !!this.dragPos && this.dragPos.id === m.id,
+                        'has-label': !!m.showLabel || this.labels,
                       }}
                       data-marker={m.id}
                       tabIndex={live ? undefined : -1}
@@ -1053,10 +1122,15 @@ export class SamiMap {
                           {m.text || m.label}
                         </span>
                       ) : (
-                        <span class="sami-map__pin" aria-hidden="true">
-                          {m.text ? <b>{m.text}</b> : <i></i>}
+                        <span class={{ 'sami-map__pin': true, 'sami-map__pin--icon': !!m.icon }} aria-hidden="true">
+                          {m.icon ? <sami-icon name={m.icon} size={14}></sami-icon> : m.text ? <b>{m.text}</b> : <i></i>}
                         </span>
                       )}
+                      {m.variant !== 'pill' && (m.showLabel || this.labels) ? (
+                        <span class="sami-map__label" aria-hidden="true">
+                          {m.label}
+                        </span>
+                      ) : null}
                     </button>
                   );
                 })
@@ -1064,14 +1138,17 @@ export class SamiMap {
             {this.me && this.w ? (
               <span class="sami-map__me" style={{ transform: `translate(${Math.round(this.screen(this.me.lat, this.me.lng).x)}px, ${Math.round(this.screen(this.me.lat, this.me.lng).y)}px)` }} aria-hidden="true"></span>
             ) : null}
-            {sel && this.w
+            {sel && this.w && this.popup === 'dock' ? this.renderDock(sel) : null}
+            {sel && this.w && this.popup !== 'dock'
               ? (() => {
                   const p = this.screen(Number(sel.lat), Number(sel.lng));
                   const below = p.y < 150;
                   return (
                     <div class={{ 'sami-map__popup': true, 'is-below': below }} role="dialog" aria-label={sel.label} style={{ transform: `translate(${Math.round(Math.max(130, Math.min(this.w - 130, p.x)))}px, ${Math.round(p.y)}px)` }}>
                       <div class="sami-map__popup-card">
+                        {sel.image ? <img class="sami-map__popup-img" src={sel.image} alt="" loading="lazy" /> : null}
                         <p class="sami-map__popup-title">{sel.label}</p>
+                        {sel.meta ? <p class="sami-map__popup-meta">{sel.meta}</p> : null}
                         {sel.description ? <p class="sami-map__popup-desc">{sel.description}</p> : null}
                         {sel.draggable ? this.renderPointInfo(sel) : null}
                         {sel.href ? (
@@ -1131,6 +1208,18 @@ export class SamiMap {
             {this.locate ? (
               <button type="button" class="sami-map__ctl sami-map__ctl--solo" aria-label={t('mapLocate')} title={t('mapLocate')} onClick={this.locateMe}>
                 <sami-icon name="locate" size={16}></sami-icon>
+              </button>
+            ) : null}
+            {this.expandable ? (
+              <button
+                type="button"
+                class="sami-map__ctl sami-map__ctl--solo sami-map__ctl--expand"
+                aria-label={this.full ? t('mapShrink') : t('mapExpand')}
+                title={this.full ? t('mapShrink') : t('mapExpand')}
+                aria-pressed={this.full ? 'true' : 'false'}
+                onClick={() => this.toggleExpand()}
+              >
+                <sami-icon name={this.full ? 'shrink' : 'expand'} size={16}></sami-icon>
               </button>
             ) : null}
           </div>

@@ -89,4 +89,27 @@ describe('sami-select', () => {
     expect(page.root.querySelector('[role="listbox"]')).toBeNull();
     expect(sel.querySelectorAll('option').length).toBe(2);
   });
+
+  it('required: checkValidity marca «Elige una opción» y, proactiva, se quita al elegir', async () => {
+    const page = await newSpecPage({ components: [Select], html: `<sami-select label="Plan" required placeholder="Elige" options='["Básico","Equipo"]'></sami-select>` });
+    expect(page.root.querySelector('.sami-field__req')).not.toBeNull();
+    expect(await (page.root as any).checkValidity()).toBe(false);
+    await page.waitForChanges();
+    expect(page.root.querySelector('.sami-field__error').textContent).toBe('Elige una opción.');
+    (page.root as any).value = 'Equipo';
+    await page.waitForChanges();
+    expect(page.root.querySelector('.sami-field__error')).toBeNull();
+  });
+
+  it('reactiva: el error se queda al elegir hasta volver a validar', async () => {
+    const page = await newSpecPage({ components: [Select], html: `<sami-select label="Plan" required validation="reactive" options='["Básico","Equipo"]'></sami-select>` });
+    await (page.root as any).checkValidity();
+    await page.waitForChanges();
+    (page.root as any).value = 'Equipo';
+    await page.waitForChanges();
+    expect(page.root.querySelector('.sami-field__error')).not.toBeNull();
+    expect(await (page.root as any).checkValidity()).toBe(true);
+    await page.waitForChanges();
+    expect(page.root.querySelector('.sami-field__error')).toBeNull();
+  });
 });

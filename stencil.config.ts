@@ -21,22 +21,21 @@ export const config: Config = {
   globalScript: 'src/global/app.ts',
 
   /*
-   * Compatibilidad con navegadores antiguos.
-   * Los navegadores modernos cargan el build ES2017 (type="module"); los que no
-   * soportan módulos ES (Safari 10, Edge 16–18, Chrome < 61, Firefox < 60…)
-   * cargan el build ES5 (nomodule) con los polyfills que necesitan.
-   * Stencil 3+ eliminó este build, por eso el proyecto se mantiene en Stencil 2.
+   * Stencil 4: un solo build en módulos ES (type="module"), sin la versión ES5.
+   * Soporte oficial: Chrome y Edge 79+, Firefox 70+ y Safari 14+ (también iOS).
+   * Los navegadores anteriores muestran el HTML base y el <noscript>
+   * (ver docs/browser-support.md).
+   * Los arreglos de slots se mantienen: los componentes trabajan en light DOM.
    */
-  buildEs5: 'prod',
   extras: {
     appendChildSlotFix: true,
     cloneNodeFix: true,
-    cssVarsShim: true,
-    dynamicImportShim: true,
-    safari10: true,
-    scriptDataOpts: true,
-    shadowDomShim: true,
     slotChildNodesFix: true,
+  },
+
+  testing: {
+    // Node 22+ trae localStorage y navigator propios: se apuntan a la ventana simulada
+    setupFilesAfterEnv: ['<rootDir>/scripts/test-globals.js'],
   },
 
   nodeResolve: {

@@ -141,7 +141,7 @@ export class FilterPill {
           aria-haspopup={this.toggle ? undefined : 'dialog'}
           aria-expanded={this.toggle ? undefined : this.open ? 'true' : 'false'}
           aria-controls={this.toggle ? undefined : `${this.id}-p`}
-          aria-label={on && this.summary ? `${this.label}: ${this.summary}` : this.count > 0 ? `${this.label}, ${t('filterSelected', { n: this.count })}` : undefined}
+          aria-label={on && this.summary ? `${this.label}: ${this.summary}` : this.count > 0 ? `${this.label}, ${t(this.count === 1 ? 'filterSelectedOne' : 'filterSelected', { n: this.count })}` : undefined}
           onClick={this.onClick}
         >
           {this.icon ? <sami-icon name={this.icon} size={16}></sami-icon> : null}

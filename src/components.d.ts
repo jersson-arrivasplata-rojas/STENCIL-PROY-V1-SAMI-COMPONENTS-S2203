@@ -8,10 +8,13 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { ActionSheetButton, ActionSheetResult } from "./components/mobile/action-sheet/action-sheet";
 import { ToneOrStatus } from "./utils/status";
 import { Amenity } from "./components/molecules/amenities/amenities";
+import { AnatomySegment } from "./components/molecules/anatomy/anatomy";
 import { SidebarMenuItem, SidebarState, SidebarVariant, SidebarWidth, SidebarWorkspace } from "./components/organims/app-sidebar/app-sidebar";
+import { ArchitectureLane } from "./components/organims/architecture/architecture";
 import { ArrangeChange } from "./components/organims/arrange/arrange";
 import { AvatarGroupItem } from "./components/molecules/avatar-group/avatar-group";
 import { ScanResult } from "./components/mobile/barcode-scanner/barcode-scanner";
+import { BlueprintItem } from "./components/molecules/blueprint/blueprint";
 import { BottomNavItem } from "./components/organims/bottom-nav/bottom-nav";
 import { BreadcrumbItem } from "./components/molecules/breadcrumbs/breadcrumbs";
 import { ButtonSize, ButtonVariant } from "./components/atoms/button/button";
@@ -24,8 +27,10 @@ import { ChartType } from "./components/organims/chart/chart";
 import { ChartData } from "./utils/chart";
 import { ValueFormat } from "./utils/format";
 import { ChatMessage } from "./components/organims/chat/chat";
+import { ValidationMode } from "./utils/validation";
 import { ChipOption } from "./components/molecules/chip-group/chip-group";
 import { ChipsOption } from "./components/molecules/chips-input/chips-input";
+import { CodeSource } from "./components/molecules/code-snippet/code-snippet";
 import { ColorSwatch } from "./components/atoms/fields/color-picker/color-picker";
 import { ComboboxOption } from "./components/atoms/fields/combobox/combobox";
 import { CommandItem } from "./components/organims/command-palette/command-palette";
@@ -45,6 +50,7 @@ import { FabAction } from "./components/molecules/fab/fab";
 import { FacetOption } from "./components/molecules/facet/facet";
 import { FactItem } from "./components/molecules/facts/facts";
 import { ConvertResult, TargetFormat } from "./utils/convert";
+import { FormSubmitDetail } from "./components/atoms/form/form";
 import { GuestRow, GuestValue } from "./components/molecules/guest-picker/guest-picker";
 import { HeroStat } from "./components/organims/hero/hero";
 import { CropArea } from "./components/organims/image-cropper/image-cropper";
@@ -68,6 +74,7 @@ import { NavChange } from "./components/mobile/nav-stack/nav-stack";
 import { NavbarLink } from "./components/organims/navbar/navbar";
 import { OnboardingSlide } from "./components/mobile/onboarding/onboarding";
 import { Courier, TrackerStep } from "./components/organims/order-tracker/order-tracker";
+import { PayMethod } from "./components/molecules/pay-info/pay-info";
 import { PaymentCardBrand } from "./components/molecules/payment-card/payment-card";
 import { PinPadShuffle } from "./components/organims/pin-pad/pin-pad";
 import { PriceLine } from "./components/molecules/price-breakdown/price-breakdown";
@@ -110,20 +117,149 @@ import { WbElement } from "./components/organims/whiteboard/whiteboard";
 import { WbTemplate } from "./utils/whiteboard";
 import { WizardStepChange, WizardSubmit } from "./components/organims/wizard/wizard";
 import { WorldClockZone } from "./components/molecules/world-clock/world-clock";
+export { ActionSheetButton, ActionSheetResult } from "./components/mobile/action-sheet/action-sheet";
+export { ToneOrStatus } from "./utils/status";
+export { Amenity } from "./components/molecules/amenities/amenities";
+export { AnatomySegment } from "./components/molecules/anatomy/anatomy";
+export { SidebarMenuItem, SidebarState, SidebarVariant, SidebarWidth, SidebarWorkspace } from "./components/organims/app-sidebar/app-sidebar";
+export { ArchitectureLane } from "./components/organims/architecture/architecture";
+export { ArrangeChange } from "./components/organims/arrange/arrange";
+export { AvatarGroupItem } from "./components/molecules/avatar-group/avatar-group";
+export { ScanResult } from "./components/mobile/barcode-scanner/barcode-scanner";
+export { BlueprintItem } from "./components/molecules/blueprint/blueprint";
+export { BottomNavItem } from "./components/organims/bottom-nav/bottom-nav";
+export { BreadcrumbItem } from "./components/molecules/breadcrumbs/breadcrumbs";
+export { ButtonSize, ButtonVariant } from "./components/atoms/button/button";
+export { CalculatorDetail, CalculatorShuffle } from "./components/organims/calculator/calculator";
+export { CalendarChange, CalendarEvent } from "./components/organims/calendar/calendar";
+export { CartItem, CartTotals } from "./components/organims/cart/cart";
+export { PromoResult } from "./components/molecules/promo-code/promo-code";
+export { CategoryItem } from "./components/molecules/category-nav/category-nav";
+export { ChartType } from "./components/organims/chart/chart";
+export { ChartData } from "./utils/chart";
+export { ValueFormat } from "./utils/format";
+export { ChatMessage } from "./components/organims/chat/chat";
+export { ValidationMode } from "./utils/validation";
+export { ChipOption } from "./components/molecules/chip-group/chip-group";
+export { ChipsOption } from "./components/molecules/chips-input/chips-input";
+export { CodeSource } from "./components/molecules/code-snippet/code-snippet";
+export { ColorSwatch } from "./components/atoms/fields/color-picker/color-picker";
+export { ComboboxOption } from "./components/atoms/fields/combobox/combobox";
+export { CommandItem } from "./components/organims/command-palette/command-palette";
+export { CommentItem, CommentUser } from "./components/organims/comments/comments";
+export { CookieCategory, CookieConsentValue } from "./components/molecules/cookie-consent/cookie-consent";
+export { ButtonSize as ButtonSize1, ButtonVariant as ButtonVariant1 } from "./components/atoms/button/button";
+export { ConversionDetail } from "./components/organims/currency-converter/currency-converter";
+export { CurriculumModule, Lesson } from "./components/organims/curriculum/curriculum";
+export { DataTableCellEdit, DataTableColumn, DataTableRow } from "./components/organims/data-table/data-table";
+export { IListGroup } from "./components/molecules/lists/interfaces/list-group.interface";
+export { CalendarEvent as CalendarEvent1 } from "./components/organims/calendar/calendar";
+export { ChipsOption as ChipsOption1 } from "./components/molecules/chips-input/chips-input";
+export { TimeZoneOption } from "./components/organims/event-form/event-form";
+export { ExportColumn, ExportFormat } from "./utils/export";
+export { ExportRequest } from "./components/molecules/export-button/export-button";
+export { FabAction } from "./components/molecules/fab/fab";
+export { FacetOption } from "./components/molecules/facet/facet";
+export { FactItem } from "./components/molecules/facts/facts";
+export { ConvertResult, TargetFormat } from "./utils/convert";
+export { FormSubmitDetail } from "./components/atoms/form/form";
+export { GuestRow, GuestValue } from "./components/molecules/guest-picker/guest-picker";
+export { HeroStat } from "./components/organims/hero/hero";
+export { CropArea } from "./components/organims/image-cropper/image-cropper";
+export { ZoomImage } from "./components/organims/image-zoom/image-zoom";
+export { InfiniteDetail } from "./components/mobile/infinite-scroll/infinite-scroll";
+export { InvoiceItem, InvoiceParty, InvoiceTotals } from "./components/organims/invoice/invoice";
+export { SlidingAction, SlidingSide } from "./components/mobile/item-sliding/item-sliding";
+export { ItineraryAction, ItineraryDay } from "./components/organims/itinerary/itinerary";
+export { KanbanCard, KanbanColumn, KanbanMove } from "./components/organims/kanban/kanban";
+export { LightboxImage } from "./components/organims/lightbox/lightbox";
+export { ListGroupItem } from "./components/molecules/list-group/list-group";
+export { ListingImage, ListingMeta } from "./components/organims/listing-card/listing-card";
+export { LoanResult } from "./components/organims/loan-calculator/loan-calculator";
+export { LocaleOption, LocaleValue } from "./components/molecules/locale-picker/locale-picker";
+export { MapGeocoder, MapMarker, MapRoute, MapShape } from "./components/organims/map/map";
+export { RouteSummary } from "./utils/geo";
+export { MediaChapter } from "./components/organims/media-player/media-player";
+export { NavGroup, NavItem } from "./components/organims/nav/nav";
+export { NavOverflowItem } from "./components/molecules/nav-overflow/nav-overflow";
+export { NavChange } from "./components/mobile/nav-stack/nav-stack";
+export { NavbarLink } from "./components/organims/navbar/navbar";
+export { OnboardingSlide } from "./components/mobile/onboarding/onboarding";
+export { Courier, TrackerStep } from "./components/organims/order-tracker/order-tracker";
+export { PayMethod } from "./components/molecules/pay-info/pay-info";
+export { PaymentCardBrand } from "./components/molecules/payment-card/payment-card";
+export { PinPadShuffle } from "./components/organims/pin-pad/pin-pad";
+export { PriceLine } from "./components/molecules/price-breakdown/price-breakdown";
+export { PricingPlan } from "./components/organims/pricing/pricing";
+export { ProcessStep } from "./components/organims/process/process";
+export { Fulfilment } from "./components/organims/product-card/product-card";
+export { ProductOptionGroup, ProductOptionsDetail, ProductOptionsValue } from "./components/organims/product-options/product-options";
+export { PromoResult as PromoResult1 } from "./components/molecules/promo-code/promo-code";
+export { QrLevel } from "./utils/qr";
+export { QuizQuestion, QuizResult } from "./components/organims/quiz/quiz";
+export { RadioOption } from "./components/atoms/fields/radio-group/radio-group";
+export { RangeValue } from "./components/organims/range-calendar/range-calendar";
+export { RatingCategory } from "./components/molecules/rating-breakdown/rating-breakdown";
+export { RefreshDetail } from "./components/mobile/refresher/refresher";
+export { ChartType as ChartType1 } from "./components/organims/chart/chart";
+export { ReportAction } from "./components/molecules/report-card/report-card";
+export { ScrollspyItem } from "./components/molecules/scrollspy/scrollspy";
+export { SearchSuggestion } from "./components/organims/search-bar/search-field";
+export { SeatInfo, SeatRow, SeatZone } from "./components/organims/seat-map/seat-map";
+export { SegmentedOption } from "./components/molecules/segmented/segmented";
+export { SelectOption } from "./components/atoms/fields/select/select";
+export { ShareNetwork } from "./utils/links";
+export { FooterColumn, FooterLink } from "./components/organims/site-footer/site-footer";
+export { SortableChange, SortableItem } from "./components/molecules/sortable/sortable";
+export { StepItem } from "./components/molecules/stepper/stepper";
+export { StopwatchLap } from "./components/molecules/stopwatch/stopwatch";
+export { TabItem } from "./components/molecules/tabs-nav/tabs-nav";
+export { ThemeConfig } from "./utils/theme";
+export { ThemeChangeDetail } from "./components/organims/theme-editor/theme-editor";
+export { TicketLine, TicketType } from "./components/organims/ticket-selector/ticket-selector";
+export { TimelineItem } from "./components/molecules/timeline/timeline";
+export { ToastOptions } from "./utils/toast";
+export { TourStep } from "./components/organims/tour/tour";
+export { TransferOption } from "./components/molecules/transfer/transfer";
+export { TreeItem } from "./components/molecules/tree/tree";
+export { VirtualKeyboardLayout, VirtualKeyboardShuffle } from "./components/organims/virtual-keyboard/virtual-keyboard";
+export { WeeklyHoursValue } from "./components/atoms/fields/weekly-hours/weekly-hours";
+export { WheelColumn } from "./components/mobile/wheel-picker/wheel-picker";
+export { WbElement } from "./components/organims/whiteboard/whiteboard";
+export { WbTemplate } from "./utils/whiteboard";
+export { WizardStepChange, WizardSubmit } from "./components/organims/wizard/wizard";
+export { WorldClockZone } from "./components/molecules/world-clock/world-clock";
 export namespace Components {
     /**
      * Agrupa varias <sami-accordion-item>. Sin `multiple`, abrir una sección
      * cierra las demás (útil en preguntas frecuentes y ajustes largos).
+     * Con `toggle-all`, una barra encima ofrece «Expandir todo / Contraer todo»
+     * (listas largas de experiencia, cambios o requisitos que se leen completas).
      */
     interface SamiAccordion {
         /**
           * Con borde y fondo de tarjeta.
+          * @default false
          */
         "bordered": boolean;
         /**
+          * Cierra todas las secciones.
+         */
+        "collapseAll": () => Promise<void>;
+        /**
+          * Abre todas las secciones.
+         */
+        "expandAll": () => Promise<void>;
+        /**
           * Permite varias secciones abiertas a la vez.
+          * @default false
          */
         "multiple": boolean;
+        /**
+          * Muestra el botón «Expandir todo / Contraer todo». Implica `multiple`.
+          * @default false
+         */
+        "toggleAll": boolean;
     }
     /**
      * Sección plegable. Úsala sola o dentro de <sami-accordion> (que puede
@@ -138,10 +274,12 @@ export namespace Components {
         "description"?: string;
         /**
           * Deshabilitada.
+          * @default false
          */
         "disabled": boolean;
         /**
           * Título de la sección.
+          * @default ''
          */
         "heading": string;
         /**
@@ -150,10 +288,12 @@ export namespace Components {
         "icon"?: string;
         /**
           * Nivel del encabezado que envuelve al botón (2–6).
+          * @default 3
          */
         "level": number;
         /**
           * Abierta.
+          * @default false
          */
         "open": boolean;
         /**
@@ -169,6 +309,7 @@ export namespace Components {
     interface SamiAccountButton {
         /**
           * Solo el avatar, a cualquier ancho.
+          * @default false
          */
         "compact": boolean;
         /**
@@ -203,6 +344,7 @@ export namespace Components {
     interface SamiActionSheet {
         /**
           * Acciones: JSON o array de `{ label, value?, icon?, role?, disabled? }`.
+          * @default []
          */
         "buttons": string | ActionSheetButton[];
         /**
@@ -223,6 +365,7 @@ export namespace Components {
         "heading"?: string;
         /**
           * Abierta.
+          * @default false
          */
         "open": boolean;
         /**
@@ -242,6 +385,7 @@ export namespace Components {
     interface SamiAlert {
         /**
           * Muestra un botón para descartar el aviso.
+          * @default false
          */
         "dismissible": boolean;
         /**
@@ -254,10 +398,12 @@ export namespace Components {
         "icon"?: string;
         /**
           * Tono semántico o estado (`critical`, `processing`, `offline`, `deprecated`, `expired`…).
+          * @default 'info'
          */
         "tone": AlertTone | ToneOrStatus;
         /**
           * Estilo: fondo suave (por defecto), solo borde, o relleno sólido para avisos críticos de página.
+          * @default 'soft'
          */
         "variant": 'soft' | 'outline' | 'solid';
     }
@@ -276,6 +422,7 @@ export namespace Components {
     interface SamiAlertDialog {
         /**
           * Se cierra solo tras estos milisegundos (avisos de éxito). 0 = no.
+          * @default 0
          */
         "autoClose": number;
         /**
@@ -304,6 +451,7 @@ export namespace Components {
         "icon"?: string;
         /**
           * Muestra el botón principal en estado de carga (p. ej. mientras se borra).
+          * @default false
          */
         "loading": boolean;
         /**
@@ -312,10 +460,12 @@ export namespace Components {
         "message"?: string;
         /**
           * Abierto.
+          * @default false
          */
         "open": boolean;
         /**
           * No se cierra al pulsar fuera.
+          * @default false
          */
         "persistent": boolean;
         /**
@@ -324,6 +474,7 @@ export namespace Components {
         "show": () => Promise<boolean>;
         /**
           * Tono: color, icono y si se anuncia como alerta.
+          * @default 'info'
          */
         "tone": AlertDialogTone | ToneOrStatus;
     }
@@ -335,6 +486,7 @@ export namespace Components {
     interface SamiAmenities {
         /**
           * Columnas en la vista resumida.
+          * @default 2
          */
         "columns": number;
         /**
@@ -343,24 +495,52 @@ export namespace Components {
         "heading"?: string;
         /**
           * Servicios (array o JSON).
+          * @default []
          */
         "items": string | Amenity[];
         /**
           * Cuántos se ven antes de «Mostrar todos» (0 = todos).
+          * @default 8
          */
         "limit": number;
+    }
+    /**
+     * Anatomía de un nombre o código: cada parte en su caja con lo que significa
+     * debajo. Para convenciones de nombres (repositorios, SKU, números de serie,
+     * códigos de pedido, matrículas) o para explicar un formato («AAAA-MM-DD»).
+     * Es una lista ordenada: el lector de pantalla lee «ANGULAR, Framework»… y
+     * el nombre completo va en el nombre accesible.
+     */
+    interface SamiAnatomy {
+        /**
+          * Nombre accesible; por defecto, «Partes de» y el nombre completo.
+         */
+        "label"?: string;
+        /**
+          * Partes: array o JSON `[{ "text": "ANGULAR", "caption": "Framework", "tone": "strong" }]`.
+          * @default []
+         */
+        "segments": string | AnatomySegment[];
+        /**
+          * Separador que se dibuja entre las partes (vacío = ninguno).
+          * @default '-'
+         */
+        "separator": string;
     }
     interface SamiAppShell {
         /**
           * Ancho en px desde el que el rail queda fijo; por debajo es un panel deslizante.
+          * @default 1024
          */
         "breakpoint": number;
         /**
           * Rail contraído a iconos en escritorio.
+          * @default false
          */
         "collapsed": boolean;
         /**
           * Aplica la textura de grano al rail (el único efecto de la página).
+          * @default true
          */
         "railTexture": boolean;
         /**
@@ -395,14 +575,17 @@ export namespace Components {
     interface SamiAppSidebar {
         /**
           * Contraída a 64 px (solo iconos).
+          * @default false
          */
         "collapsed": boolean;
         /**
           * Muestra el botón para contraer.
+          * @default true
          */
         "collapsible": boolean;
         /**
           * La pone `sami-app-shell` en móvil: panel deslizante, siempre expandida.
+          * @default false
          */
         "drawer": boolean;
         /**
@@ -427,6 +610,7 @@ export namespace Components {
         "footerIcon"?: string;
         /**
           * Opciones del menú del pie.
+          * @default []
          */
         "footerMenu": string | SidebarMenuItem[];
         /**
@@ -455,6 +639,7 @@ export namespace Components {
         "logoText"?: string;
         /**
           * Permite cambiar el ancho arrastrando el borde o con el teclado.
+          * @default false
          */
         "resizable": boolean;
         /**
@@ -475,10 +660,12 @@ export namespace Components {
         "toggle": (force?: boolean) => Promise<void>;
         /**
           * Colores: dark (rail de marca), light (superficie), muted (gris), tinted (tinte del acento), accent (color de marca) o inverse (negro).
+          * @default 'dark'
          */
         "variant": SidebarVariant;
         /**
           * Ancho: tamaño o número de píxeles.
+          * @default 'md'
          */
         "width": SidebarWidth | string | number;
         /**
@@ -487,12 +674,33 @@ export namespace Components {
         "workspace"?: string;
         /**
           * Opciones bajo los espacios («Ajustes del espacio», «Crear espacio»).
+          * @default []
          */
         "workspaceActions": string | SidebarMenuItem[];
         /**
           * Espacios de trabajo: con más de uno, la cabecera abre un selector.
+          * @default []
          */
         "workspaces": string | SidebarWorkspace[];
+    }
+    /**
+     * Diagrama de arquitectura por carriles: de izquierda a derecha, por dónde
+     * entra una petición y qué la atiende (cliente → gateway → servicios). Cada
+     * carril es una lista con nombre y cada pieza una caja con su tecnología;
+     * una línea une cada carril con el siguiente. En pantallas estrechas los
+     * carriles se apilan.
+     * Para diagramas libres (flechas, cajas donde quieras) usa sami-whiteboard.
+     */
+    interface SamiArchitecture {
+        /**
+          * Nombre accesible del diagrama.
+         */
+        "label"?: string;
+        /**
+          * Carriles: array o JSON `[{ "label": "cliente", "nodes": [{ "title": "Web", "meta": "Angular" }] }]`.
+          * @default []
+         */
+        "lanes": string | ArchitectureLane[];
     }
     /**
      * Área ordenable: cualquier componente o bloque que pongas dentro (tarjetas,
@@ -512,10 +720,12 @@ export namespace Components {
     interface SamiArrange {
         /**
           * Modo edición: los elementos se pueden arrastrar. Sin él, el diseño queda fijo.
+          * @default false
          */
         "editing": boolean;
         /**
           * Separación entre elementos.
+          * @default 'var(--sami-space-4)'
          */
         "gap": string;
         /**
@@ -532,10 +742,12 @@ export namespace Components {
         "label"?: string;
         /**
           * Disposición: `stack` (columna), `row` (fila que se parte), `grid` (rejilla) o `none` (solo ordena).
+          * @default 'stack'
          */
         "layout": 'stack' | 'row' | 'grid' | 'none';
         /**
           * Ancho mínimo de columna en `grid`.
+          * @default '280px'
          */
         "minColumn": string;
         /**
@@ -576,6 +788,7 @@ export namespace Components {
         "heading": string;
         /**
           * Nivel del titular (1 en una página propia; 2 si va dentro de otra).
+          * @default 1
          */
         "headingLevel": 1 | 2 | 3;
         /**
@@ -584,10 +797,12 @@ export namespace Components {
         "icon"?: string;
         /**
           * Tono del icono de estado, o un estado de `utils/status`: con `expired`, `unauthorized`, `forbidden`, `secure`, `maintenance`… pone también su icono si no das uno.
+          * @default 'accent'
          */
         "tone": 'accent' | 'success' | 'warning' | 'danger' | ToneOrStatus;
         /**
           * card: tarjeta centrada. split: panel de marca a la izquierda y formulario a la derecha.
+          * @default 'card'
          */
         "variant": 'card' | 'split';
     }
@@ -597,18 +812,22 @@ export namespace Components {
     interface SamiAvatar {
         /**
           * Decorativo: cuando el nombre ya aparece al lado.
+          * @default false
          */
         "decorative": boolean;
         /**
           * Nombre de la persona: genera las iniciales y el texto alternativo.
+          * @default ''
          */
         "name": string;
         /**
           * Forma: círculo o cuadrado redondeado (organizaciones).
+          * @default 'circle'
          */
         "shape": 'circle' | 'square';
         /**
           * Tamaño en px.
+          * @default 32
          */
         "size": number;
         /**
@@ -628,6 +847,7 @@ export namespace Components {
     interface SamiAvatarGroup {
         /**
           * Personas: array o JSON `[{ "name": "Ana Torres", "src": "…" }]`.
+          * @default []
          */
         "items": string | AvatarGroupItem[];
         /**
@@ -636,14 +856,17 @@ export namespace Components {
         "label"?: string;
         /**
           * Máximo de avatares visibles antes del «+N».
+          * @default 4
          */
         "max": number;
         /**
           * Forma de los avatares.
+          * @default 'circle'
          */
         "shape": 'circle' | 'square';
         /**
           * Tamaño en px.
+          * @default 36
          */
         "size": number;
     }
@@ -658,6 +881,7 @@ export namespace Components {
     interface SamiBadge {
         /**
           * Muestra un punto de estado antes del texto.
+          * @default false
          */
         "dot": boolean;
         /**
@@ -666,18 +890,22 @@ export namespace Components {
         "icon"?: string;
         /**
           * Forma: píldora (por defecto) o esquinas rectas para etiquetas de categoría.
+          * @default 'pill'
          */
         "shape": 'pill' | 'square';
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size": 'sm' | 'md';
         /**
           * Tono semántico o estado (`success`, `critical`, `processing`, `offline`, `new`, `expired`…).
+          * @default 'neutral'
          */
         "tone": ToneOrStatus;
         /**
           * soft (fondo tenue), solid (contadores) u outline.
+          * @default 'soft'
          */
         "variant": 'soft' | 'solid' | 'outline';
     }
@@ -698,6 +926,7 @@ export namespace Components {
         "actionLabel"?: string;
         /**
           * Centra el contenido (útil a lo ancho de toda la página).
+          * @default false
          */
         "centered": boolean;
         /**
@@ -706,6 +935,7 @@ export namespace Components {
         "dismiss": () => Promise<void>;
         /**
           * Muestra la X para cerrarlo.
+          * @default false
          */
         "dismissible": boolean;
         /**
@@ -726,6 +956,7 @@ export namespace Components {
         "show": () => Promise<void>;
         /**
           * Queda fijo arriba al hacer scroll.
+          * @default false
          */
         "sticky": boolean;
         /**
@@ -734,10 +965,12 @@ export namespace Components {
         "storageKey"?: string;
         /**
           * Tono semántico o estado de `utils/status` (`maintenance`, `degraded`, `offline`, `new`, `deprecated`, `expired`…), con su icono y su nombre.
+          * @default 'info'
          */
         "tone": BannerTone | ToneOrStatus;
         /**
           * `soft` (fondo suave) o `solid` (fondo intenso).
+          * @default 'soft'
          */
         "variant": 'soft' | 'solid';
     }
@@ -752,14 +985,17 @@ export namespace Components {
     interface SamiBarcodeScanner {
         /**
           * Sigue leyendo después de cada código (si no, se detiene en el primero).
+          * @default false
          */
         "continuous": boolean;
         /**
           * Cámara: trasera (`environment`) o frontal (`user`).
+          * @default 'environment'
          */
         "facing": 'environment' | 'user';
         /**
           * Formatos que se buscan: JSON o array (`qr_code`, `ean_13`…).
+          * @default ['qr_code', 'ean_13', 'ean_8', 'code_128', 'code_39', 'upc_a', 'upc_e', 'itf', 'data_matrix', 'pdf417']
          */
         "formats": string | string[];
         /**
@@ -768,6 +1004,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Muestra el campo para escribir el código a mano.
+          * @default true
          */
         "manual": boolean;
         /**
@@ -784,6 +1021,40 @@ export namespace Components {
         "stop": () => Promise<void>;
     }
     /**
+     * Plano de medidas a escala común: dibuja cada equipo, pieza o espacio con
+     * sus cotas, todos a la misma escala, para comparar de un vistazo (mesa de
+     * corte, torno y fresa; tamaños de un local; envases de un producto).
+     * Con una barra de escala opcional («1.000 mm · escala común»).
+     * Usa los colores del tema: dentro de `data-theme="dark"` queda como un plano
+     * sobre fondo oscuro. Cada dibujo lleva su texto alternativo con las medidas.
+     */
+    interface SamiBlueprint {
+        /**
+          * Piezas: array o JSON `[{ "label": "Mesa CNC", "width": 3500, "height": 1800 }]`.
+          * @default []
+         */
+        "items": string | BlueprintItem[];
+        /**
+          * Nombre accesible del plano.
+         */
+        "label"?: string;
+        /**
+          * Largo de la barra de escala en la unidad del plano (0 = sin barra).
+          * @default 0
+         */
+        "scaleBar": number;
+        /**
+          * Píxeles que ocupa la medida más grande (fija la escala de todas).
+          * @default 320
+         */
+        "size": number;
+        /**
+          * Unidad de las medidas.
+          * @default 'mm'
+         */
+        "unit": string;
+    }
+    /**
      * Barra de navegación inferior para móvil (3–5 destinos principales).
      * Fija al pie, respeta la zona segura del iPhone y marca la página actual con
      * aria-current. Por defecto solo se ve por debajo de `breakpoint`.
@@ -795,10 +1066,12 @@ export namespace Components {
         "active"?: string;
         /**
           * Visible siempre (no solo en móvil).
+          * @default false
          */
         "always": boolean;
         /**
           * Destinos: array o JSON `[{ "label": "Inicio", "icon": "home", "href": "#/" }]`.
+          * @default []
          */
         "items": string | BottomNavItem[];
         /**
@@ -836,14 +1109,17 @@ export namespace Components {
     interface SamiBreadcrumbs {
         /**
           * Elementos: array o JSON `[{ "label": "Inicio", "href": "/" }, { "label": "Informes" }]`.
+          * @default []
          */
         "items": string | BreadcrumbItem[];
         /**
           * A partir de cuántos elementos se pliegan los intermedios.
+          * @default 4
          */
         "maxItems": number;
         /**
           * Separador entre elementos.
+          * @default 'chevron'
          */
         "separator": 'chevron' | 'slash' | 'arrow' | 'pipe' | 'dot';
     }
@@ -854,10 +1130,12 @@ export namespace Components {
     interface SamiButton {
         /**
           * Ocupa todo el ancho disponible.
+          * @default false
          */
         "block": boolean;
         /**
           * Deshabilita el botón.
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -878,6 +1156,7 @@ export namespace Components {
         "iconEnd"?: string;
         /**
           * Botón solo-icono: cuadrado. Requiere `label` para lectores de pantalla.
+          * @default false
          */
         "iconOnly": boolean;
         /**
@@ -886,6 +1165,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Muestra un indicador de carga, bloquea el botón y anuncia aria-busy.
+          * @default false
          */
         "loading": boolean;
         /**
@@ -894,10 +1174,12 @@ export namespace Components {
         "pressed"?: boolean;
         /**
           * Forma: esquinas del sistema, píldora, o círculo (para botones solo-icono).
+          * @default 'default'
          */
         "shape": 'default' | 'pill' | 'circle';
         /**
           * Tamaño: sm (30px), md (36px), lg (44px).
+          * @default 'md'
          */
         "size": ButtonSize;
         /**
@@ -906,10 +1188,12 @@ export namespace Components {
         "target"?: string;
         /**
           * Tipo nativo del botón.
+          * @default 'button'
          */
         "type": 'button' | 'submit' | 'reset';
         /**
           * Variante visual: primary (acción principal, una por zona), secondary, ghost, danger, danger-ghost.
+          * @default 'secondary'
          */
         "variant": ButtonVariant;
     }
@@ -922,6 +1206,7 @@ export namespace Components {
     interface SamiButtonGroup {
         /**
           * Separa los botones en lugar de unirlos.
+          * @default false
          */
         "detached": boolean;
         /**
@@ -930,6 +1215,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Disposición.
+          * @default 'horizontal'
          */
         "orientation": 'horizontal' | 'vertical';
     }
@@ -959,6 +1245,7 @@ export namespace Components {
         "heading"?: string;
         /**
           * Acepta el teclado físico cuando el foco está dentro.
+          * @default true
          */
         "keyboard": boolean;
         /**
@@ -967,6 +1254,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Decimales máximos del resultado.
+          * @default 10
          */
         "precision": number;
         /**
@@ -975,10 +1263,12 @@ export namespace Components {
         "reshuffle": () => Promise<void>;
         /**
           * Teclado aleatorio: `off`, `load` (al cargar) o `press` (tras cada pulsación).
+          * @default 'off'
          */
         "shuffle": CalculatorShuffle;
         /**
           * Tamaño de las teclas.
+          * @default 'md'
          */
         "size": 'sm' | 'md' | 'lg';
         /**
@@ -1000,18 +1290,22 @@ export namespace Components {
     interface SamiCalendar {
         /**
           * Permite mover y redimensionar eventos (ratón, táctil y teclado).
+          * @default false
          */
         "editable": boolean;
         /**
           * Última hora de la rejilla (1–24).
+          * @default 24
          */
         "endHour": number;
         /**
           * Eventos: array o JSON. Con `editable`, el componente asigna un array nuevo al mover un evento.
+          * @default []
          */
         "events": string | CalendarEvent[];
         /**
           * Primer día de la semana: 1 = lunes, 0 = domingo.
+          * @default 1
          */
         "firstDayOfWeek": number;
         /**
@@ -1020,6 +1314,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Eventos visibles por día en el mes antes de «+N más».
+          * @default 3
          */
         "maxPerDay": number;
         /**
@@ -1028,42 +1323,52 @@ export namespace Components {
         "month"?: string;
         /**
           * Ficha de detalle al pulsar un evento (título, hora, lugar, asistentes, «Unirse»).
+          * @default false
          */
         "peek": boolean;
         /**
           * Permite elegir un intervalo arrastrando sobre huecos libres.
+          * @default true
          */
         "selectable": boolean;
         /**
           * Muestra la zona horaria en la esquina de la rejilla.
+          * @default true
          */
         "showTimezone": boolean;
         /**
           * Muestra el selector de vista en la cabecera.
+          * @default true
          */
         "showViewToggle": boolean;
         /**
           * Paso en minutos para seleccionar, mover y redimensionar (15, 30 o 60).
+          * @default 30
          */
         "slotMinutes": number;
         /**
           * Primera hora de la rejilla (0–23). La rejilla se desplaza; al abrir se centra en el horario laboral o en «ahora».
+          * @default 0
          */
         "startHour": number;
         /**
           * Vista.
+          * @default 'month'
          */
         "view": View;
         /**
           * Vistas disponibles en el selector, separadas por comas.
+          * @default 'day,workweek,week,month,agenda'
          */
         "views": string;
         /**
           * Días laborables (0 = domingo … 6 = sábado), separados por comas. Definen la «semana laboral».
+          * @default '1,2,3,4,5'
          */
         "workDays": string;
         /**
           * Horario laboral (`HH:MM-HH:MM`): fuera de él la rejilla se sombrea. Vacío lo desactiva.
+          * @default '08:00-18:00'
          */
         "workHours": string;
     }
@@ -1072,46 +1377,57 @@ export namespace Components {
     interface SamiCardCode {
         /**
           * Nombre del autor.
+          * @default ""
          */
         "author"?: string;
         /**
           * Correo del autor, mostrado al pie.
+          * @default ""
          */
         "authorEmail"?: string;
         /**
           * Tamaño de fuente del autor (valor CSS).
+          * @default ""
          */
         "authorFontSize"?: string;
         /**
           * Color de fondo de la primera sección y del borde de la tarjeta.
+          * @default "#ffffff"
          */
         "backgroundColor"?: string;
         /**
           * URL de la imagen de la primera sección.
+          * @default ""
          */
         "backgroundImage"?: string;
         /**
           * Resalta la tarjeta con el estilo activo (borde marcado).
+          * @default false
          */
         "box"?: boolean;
         /**
           * Subtítulo del contenido.
+          * @default ""
          */
         "contentSubtitle"?: string;
         /**
           * Tamaño de fuente del subtítulo del contenido (valor CSS).
+          * @default ""
          */
         "contentSubtitleFontSize"?: string;
         /**
           * Título del contenido.
+          * @default ""
          */
         "contentTitle"?: string;
         /**
           * Tamaño de fuente del título del contenido (valor CSS).
+          * @default ""
          */
         "contentTitleFontSize"?: string;
         /**
           * Alinea la segunda sección a la derecha.
+          * @default false
          */
         "directionRight"?: boolean;
         /**
@@ -1120,6 +1436,7 @@ export namespace Components {
         "flexDirection"?: string;
         /**
           * Sufijo del id del contenedor: `sami-card-code___{identify}`.
+          * @default ""
          */
         "identify"?: string;
         /**
@@ -1136,32 +1453,39 @@ export namespace Components {
         "paddingRight"?: string;
         /**
           * Muestra el slot `view-html` dentro de un marco de vista previa.
+          * @default false
          */
         "preview"?: boolean;
         /**
           * Subtítulo que se muestra sobre la imagen.
+          * @default ""
          */
         "subtitleImage"?: string;
         /**
           * Tamaño de fuente del subtítulo de la imagen (valor CSS).
+          * @default ""
          */
         "subtitleImageFontSize"?: string;
         /**
           * Título que se muestra sobre la imagen.
+          * @default ""
          */
         "titleImage"?: string;
         /**
           * Tamaño de fuente del título de la imagen (valor CSS).
+          * @default ""
          */
         "titleImageFontSize"?: string;
         /**
           * Clase que se aplica a la imagen.
+          * @default ""
          */
         "type"?: string;
     }
     interface SamiCardImage {
         /**
           * Destino del enlace de la tarjeta.
+          * @default '#'
          */
         "url": string;
     }
@@ -1174,15 +1498,20 @@ export namespace Components {
      *   el ratón o enfocar, y no arranca si el sistema pide reducir el movimiento.
      *   El punto actual muestra el progreso hasta el siguiente pase.
      * - `peek` deja asomar parte de la siguiente diapositiva (invita a deslizar).
+     * - `indicators="labels"` cambia los puntos por el título de cada diapositiva
+     *   (su `data-label`) sobre una barra que muestra el progreso del pase automático:
+     *   útil en portadas con pocas diapositivas («Servicios · Sectores · Catálogo»).
      * - Con el foco dentro, ← / → cambian de posición e Inicio / Fin van a los extremos.
      */
     interface SamiCarousel {
         /**
           * Milisegundos entre pases automáticos (0 = desactivado).
+          * @default 0
          */
         "autoplay": number;
         /**
           * Separación entre diapositivas en px.
+          * @default 16
          */
         "gap": number;
         /**
@@ -1190,31 +1519,42 @@ export namespace Components {
          */
         "goTo": (index: number) => Promise<void>;
         /**
+          * Indicadores: `dots` (puntos) o `labels` (el `data-label` de cada diapositiva, con barra de progreso).
+          * @default 'dots'
+         */
+        "indicators": 'dots' | 'labels';
+        /**
           * Nombre accesible (p. ej. «Novedades»).
          */
         "label"?: string;
         /**
           * Al llegar al final, «siguiente» vuelve al principio.
+          * @default false
          */
         "loop": boolean;
         /**
           * Píxeles de la siguiente diapositiva que asoman por el borde (0 = ninguno).
+          * @default 0
          */
         "peek": number;
         /**
           * Diapositivas visibles a la vez (desde 640 px).
+          * @default 1
          */
         "perView": number;
         /**
           * Diapositivas visibles en móvil (menos de 640 px).
+          * @default 1
          */
         "perViewMobile": number;
         /**
           * Muestra las flechas.
+          * @default true
          */
         "showArrows": boolean;
         /**
-          * Muestra los puntos de posición.
+          * Muestra los indicadores de posición (puntos o títulos).
+          * @default true
          */
         "showDots": boolean;
     }
@@ -1231,6 +1571,7 @@ export namespace Components {
         "checkoutLabel"?: string;
         /**
           * Moneda ISO 4217.
+          * @default 'PEN'
          */
         "currency": string;
         /**
@@ -1239,6 +1580,7 @@ export namespace Components {
         "deliveryFee"?: number;
         /**
           * Descuento aplicado (positivo).
+          * @default 0
          */
         "discount": number;
         /**
@@ -1247,6 +1589,7 @@ export namespace Components {
         "discountLabel"?: string;
         /**
           * Permite cambiar cantidades y quitar productos.
+          * @default true
          */
         "editable": boolean;
         /**
@@ -1259,14 +1602,17 @@ export namespace Components {
         "heading"?: string;
         /**
           * Oculta el botón de pago (resumen de un pedido ya hecho).
+          * @default false
          */
         "hideCheckout": boolean;
         /**
           * Oculta el resumen de importes (cuando la página lo muestra aparte, p. ej. en el pago).
+          * @default false
          */
         "hideSummary": boolean;
         /**
           * Productos (array o JSON).
+          * @default []
          */
         "items": string | CartItem[];
         /**
@@ -1279,6 +1625,7 @@ export namespace Components {
         "minOrder"?: number;
         /**
           * Muestra el campo de cupón.
+          * @default false
          */
         "promo": boolean;
         /**
@@ -1302,10 +1649,12 @@ export namespace Components {
     interface SamiCategoryNav {
         /**
           * Pulsar la elegida la deselecciona.
+          * @default false
          */
         "deselectable": boolean;
         /**
           * Categorías (array o JSON).
+          * @default []
          */
         "items": string | CategoryItem[];
         /**
@@ -1314,6 +1663,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Ancho mínimo de cada mosaico.
+          * @default '120px'
          */
         "minTile": string;
         /**
@@ -1322,6 +1672,7 @@ export namespace Components {
         "value"?: string;
         /**
           * Aspecto.
+          * @default 'tiles'
          */
         "variant": 'tiles' | 'tabs';
     }
@@ -1339,10 +1690,12 @@ export namespace Components {
     interface SamiChart {
         /**
           * Vista previa sin ejes, leyenda ni interacción (tarjetas).
+          * @default false
          */
         "compact": boolean;
         /**
           * Moneda para valueFormat="currency".
+          * @default 'USD'
          */
         "currency": string;
         /**
@@ -1351,38 +1704,47 @@ export namespace Components {
         "data": string | ChartData;
         /**
           * Alto del área de dibujo en px.
+          * @default 260
          */
         "height": number;
         /**
           * Barras horizontales (etiquetas largas o rankings). Solo type="bar".
+          * @default false
          */
         "horizontal": boolean;
         /**
           * Nombre accesible del gráfico (y título de la tabla).
+          * @default ''
          */
         "label": string;
         /**
           * Leyenda: auto (≥ 2 series) o none.
+          * @default 'auto'
          */
         "legend": 'auto' | 'none';
         /**
           * Recargando: mantiene el marco anterior atenuado.
+          * @default false
          */
         "loading": boolean;
         /**
           * Máximo de la escala del indicador (type="gauge").
+          * @default 100
          */
         "max": number;
         /**
           * Mapa de calor: escribe el valor dentro de cada celda (si cabe), con tinta que contrasta con el relleno.
+          * @default false
          */
         "showValues": boolean;
         /**
           * Muestra el botón para alternar gráfico / tabla.
+          * @default true
          */
         "showViewToggle": boolean;
         /**
           * Barras apiladas en lugar de agrupadas.
+          * @default false
          */
         "stacked": boolean;
         /**
@@ -1395,22 +1757,27 @@ export namespace Components {
         "targetLabel"?: string;
         /**
           * Activa la textura de rayas (canal de accesibilidad, no decorativo).
+          * @default false
          */
         "texture": boolean;
         /**
           * Tipo de gráfico.
+          * @default 'line'
          */
         "type": ChartType;
         /**
           * Formato de los valores.
+          * @default 'number'
          */
         "valueFormat": ValueFormat;
         /**
           * Vista actual.
+          * @default 'chart'
          */
         "view": 'chart' | 'table';
         /**
           * Formato de los valores del eje X (type="scatter").
+          * @default 'number'
          */
         "xFormat": ValueFormat;
         /**
@@ -1439,6 +1806,7 @@ export namespace Components {
         "avatar"?: string;
         /**
           * Muestra el redactor.
+          * @default true
          */
         "composer": boolean;
         /**
@@ -1451,10 +1819,12 @@ export namespace Components {
         "height"?: string;
         /**
           * Tu nombre, para los mensajes enviados desde el redactor.
+          * @default ''
          */
         "me": string;
         /**
           * Mensajes: array o JSON, del más antiguo al más reciente.
+          * @default []
          */
         "messages": string | ChatMessage[];
         /**
@@ -1481,11 +1851,17 @@ export namespace Components {
      */
     interface SamiCheckbox {
         /**
+          * Valida ahora y muestra el error si lo hay. Devuelve si es válido.
+         */
+        "checkValidity": () => Promise<boolean>;
+        /**
           * Marcada.
+          * @default false
          */
         "checked": boolean;
         /**
           * Deshabilitada.
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -1494,6 +1870,7 @@ export namespace Components {
         "error"?: string;
         /**
           * Oculta el texto visualmente (sigue siendo el nombre accesible), p. ej. en tablas.
+          * @default false
          */
         "hideLabel": boolean;
         /**
@@ -1502,6 +1879,7 @@ export namespace Components {
         "hint"?: string;
         /**
           * Estado mixto (algunos hijos marcados). Se limpia al hacer clic.
+          * @default false
          */
         "indeterminate": boolean;
         /**
@@ -1514,14 +1892,28 @@ export namespace Components {
         "name"?: string;
         /**
           * Obligatoria.
+          * @default false
          */
         "required": boolean;
+        /**
+          * Mensaje si el campo es obligatorio y está vacío. Por defecto: «Marca esta casilla para continuar».
+         */
+        "requiredMessage"?: string;
+        /**
+          * Quita el error calculado y vuelve al estado inicial.
+         */
+        "resetValidation": () => Promise<void>;
         /**
           * Enfoca la casilla.
          */
         "setFocus": () => Promise<void>;
         /**
+          * Cómo se valida. `proactive` (por defecto): tras el primer intento, el error desaparece en cuanto el valor es correcto. `reactive`: solo al pedirlo (`checkValidity()` o el envío de `sami-form`); el error se queda hasta entonces. Si se omite, se hereda del `sami-form` (o del contenedor con `validation`) más cercano.
+         */
+        "validation"?: ValidationMode;
+        /**
           * value enviado con el formulario cuando está marcada.
+          * @default 'on'
          */
         "value": string;
     }
@@ -1537,22 +1929,27 @@ export namespace Components {
         "label"?: string;
         /**
           * Permite varias activas.
+          * @default false
          */
         "multiple": boolean;
         /**
           * Opciones: array o JSON `[{ "value": "a", "label": "A", "count": 12 }]`.
+          * @default []
          */
         "options": string | Array<ChipOption | string>;
         /**
           * Muestra el nombre como título visible.
+          * @default false
          */
         "showLabel": boolean;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size": 'sm' | 'md';
         /**
           * Valor: string, o array/JSON con `multiple`.
+          * @default ''
          */
         "value": string | string[];
     }
@@ -1572,6 +1969,7 @@ export namespace Components {
         "getValues": () => Promise<string[]>;
         /**
           * Oculta la etiqueta (sigue disponible para lectores de pantalla).
+          * @default false
          */
         "hideLabel": boolean;
         /**
@@ -1588,6 +1986,7 @@ export namespace Components {
         "max"?: number;
         /**
           * Sugerencias mientras se escribe (array o JSON). Con `type="person"`, el chip muestra el nombre y guarda el `value`.
+          * @default []
          */
         "options": string | ChipsOption[];
         /**
@@ -1604,10 +2003,12 @@ export namespace Components {
         "placeholder"?: string;
         /**
           * Valida cada entrada como correo (`email`), la acepta tal cual (`text`) o acepta una persona de `options` o un correo (`person`).
+          * @default 'email'
          */
         "type": 'email' | 'text' | 'person';
         /**
           * Valores (array o JSON).
+          * @default []
          */
         "value": string | string[];
     }
@@ -1626,6 +2027,7 @@ export namespace Components {
         "at"?: string | number;
         /**
           * Formato de la fecha.
+          * @default 'full'
          */
         "dateStyle": 'full' | 'long' | 'medium' | 'short';
         /**
@@ -1638,22 +2040,27 @@ export namespace Components {
         "label"?: string;
         /**
           * Sin la tarjeta: solo el reloj, para ponerlo dentro de otra cosa.
+          * @default false
          */
         "plain": boolean;
         /**
           * Muestra los segundos.
+          * @default true
          */
         "seconds": boolean;
         /**
           * Qué enseña: la hora, la fecha o las dos.
+          * @default 'time'
          */
         "show": 'time' | 'date' | 'datetime';
         /**
           * Muestra la zona horaria («GMT−5»).
+          * @default false
          */
         "showZone": boolean;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size": 'sm' | 'md' | 'lg';
         /**
@@ -1662,6 +2069,7 @@ export namespace Components {
         "timezone"?: string;
         /**
           * Aspecto: números, esfera con agujas o hoja de calendario (para la fecha).
+          * @default 'digital'
          */
         "variant": 'digital' | 'analog' | 'tile';
     }
@@ -1672,10 +2080,12 @@ export namespace Components {
     interface SamiCloseButton {
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled": boolean;
         /**
           * Para fondos oscuros o de acento.
+          * @default false
          */
         "inverse": boolean;
         /**
@@ -1684,6 +2094,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size": 'sm' | 'md' | 'lg';
     }
@@ -1703,6 +2114,9 @@ export namespace Components {
      * ```
      * Dentro de esos `<script>`, escribe `<\/script>` para mostrar un cierre de script.
      * Con `collapsible` va plegado en un `<details>` (por defecto en la galería).
+     * Como ventana de editor (portadas de portafolio, tutoriales): `hide-heading`
+     * quita la cabecera y deja las pestañas de archivo; `runnable` añade «Ejecutar»,
+     * que emite `samiRun` y muestra el panel de salida (`slot="output"`).
      */
     interface SamiCodeSnippet {
         /**
@@ -1711,10 +2125,12 @@ export namespace Components {
         "code"?: string;
         /**
           * Plegable (`<details>`).
+          * @default false
          */
         "collapsible": boolean;
         /**
           * Ordena el HTML (una etiqueta por línea): útil con HTML generado por código.
+          * @default false
          */
         "format": boolean;
         /**
@@ -1726,25 +2142,52 @@ export namespace Components {
          */
         "heading"?: string;
         /**
+          * Sin cabecera: solo la barra (lenguaje o pestañas de archivo) y el código.
+          * @default false
+         */
+        "hideHeading": boolean;
+        /**
           * Lenguaje de `code`.
+          * @default 'html'
          */
         "language": string;
         /**
           * Números de línea.
+          * @default false
          */
         "lineNumbers": boolean;
         /**
           * Alto máximo del código antes de desplazarse (CSS).
+          * @default '360px'
          */
         "maxHeight": string;
         /**
           * Abierto, si es plegable.
+          * @default false
          */
         "open": boolean;
+        /**
+          * Título del panel de salida. Por defecto «Salida».
+         */
+        "outputLabel"?: string;
+        /**
+          * Panel de salida visible.
+          * @default false
+         */
+        "outputOpen": boolean;
         /**
           * Vuelve a leer los `<script type="text/plain">` hijos (si cambian).
          */
         "refresh": () => Promise<void>;
+        /**
+          * Texto del botón de ejecutar. Por defecto «Ejecutar».
+         */
+        "runLabel"?: string;
+        /**
+          * Muestra el botón «Ejecutar» (emite `samiRun` y abre la salida).
+          * @default false
+         */
+        "runnable": boolean;
     }
     /**
      * Región que se muestra u oculta con animación de altura.
@@ -1757,6 +2200,7 @@ export namespace Components {
     interface SamiCollapse {
         /**
           * Dirección: vertical (altura) u horizontal (ancho, para paneles laterales).
+          * @default 'vertical'
          */
         "direction": 'vertical' | 'horizontal';
         /**
@@ -1773,6 +2217,7 @@ export namespace Components {
         "labelOpen"?: string;
         /**
           * Abierto.
+          * @default false
          */
         "open": boolean;
         /**
@@ -1794,14 +2239,17 @@ export namespace Components {
     interface SamiColorPicker {
         /**
           * Permite un color fuera de la paleta (selector del sistema).
+          * @default true
          */
         "allowCustom": boolean;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled": boolean;
         /**
           * Oculta la etiqueta visible.
+          * @default false
          */
         "hideLabel": boolean;
         /**
@@ -1818,18 +2266,22 @@ export namespace Components {
         "name"?: string;
         /**
           * Muestra el contraste del color con texto blanco y oscuro (AA/AAA). Útil para colores de marca y etiquetas.
+          * @default false
          */
         "showContrast": boolean;
         /**
           * Muestra el campo con el código hexadecimal.
+          * @default true
          */
         "showInput": boolean;
         /**
           * Muestras: array o JSON de códigos o `{ value, label }`.
+          * @default [   { value: '#2563eb' },   { value: '#0891b2' },   { value: '#16a34a' },   { value: '#ca8a04' },   { value: '#ea580c' },   { value: '#dc2626' },   { value: '#db2777' },   { value: '#7c3aed' },   { value: '#475569' }, ]
          */
         "swatches": string | Array<ColorSwatch | string>;
         /**
           * Color elegido (`#rrggbb`).
+          * @default ''
          */
         "value": string;
     }
@@ -1843,10 +2295,12 @@ export namespace Components {
     interface SamiCombobox {
         /**
           * Muestra un botón para vaciar la selección.
+          * @default false
          */
         "clearable": boolean;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -1855,6 +2309,7 @@ export namespace Components {
         "error"?: string;
         /**
           * Oculta la etiqueta visualmente (sigue siendo el nombre accesible).
+          * @default false
          */
         "hideLabel": boolean;
         /**
@@ -1867,10 +2322,12 @@ export namespace Components {
         "label"?: string;
         /**
           * Límite de elecciones con `multiple` (0 = sin límite).
+          * @default 0
          */
         "max": number;
         /**
           * Permite elegir varias opciones.
+          * @default false
          */
         "multiple": boolean;
         /**
@@ -1879,6 +2336,7 @@ export namespace Components {
         "name"?: string;
         /**
           * Opciones: array o JSON. Acepta strings o `{ value, label, hint, group, disabled }`.
+          * @default []
          */
         "options": string | Array<ComboboxOption | string>;
         /**
@@ -1887,14 +2345,17 @@ export namespace Components {
         "placeholder"?: string;
         /**
           * Obligatorio.
+          * @default false
          */
         "required": boolean;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size": 'sm' | 'md';
         /**
           * Valor: string, o array/JSON de strings con `multiple`.
+          * @default ''
          */
         "value": string | string[];
     }
@@ -1909,14 +2370,17 @@ export namespace Components {
         "hide": () => Promise<void>;
         /**
           * Atajo global ⌘K / Ctrl K.
+          * @default true
          */
         "hotkey": boolean;
         /**
           * Elementos buscables (array o JSON).
+          * @default []
          */
         "items": string | CommandItem[];
         /**
           * Placeholder del campo.
+          * @default 'Busca páginas, informes y acciones…'
          */
         "placeholder": string;
         /**
@@ -1938,6 +2402,7 @@ export namespace Components {
         "addComment": (text: string, parentId?: string) => Promise<void>;
         /**
           * Comentarios (array o JSON).
+          * @default []
          */
         "comments": string | CommentItem[];
         /**
@@ -1954,14 +2419,17 @@ export namespace Components {
         "heading"?: string;
         /**
           * Máximo de caracteres.
+          * @default 1000
          */
         "maxLength": number;
         /**
           * Solo lectura.
+          * @default false
          */
         "readonly": boolean;
         /**
           * Orden.
+          * @default 'top'
          */
         "sort": 'top' | 'new';
     }
@@ -1974,6 +2442,7 @@ export namespace Components {
     interface SamiCompareSlider {
         /**
           * Texto alternativo de la imagen «después».
+          * @default ''
          */
         "afterAlt": string;
         /**
@@ -1986,6 +2455,7 @@ export namespace Components {
         "afterSrc": string;
         /**
           * Texto alternativo de la imagen «antes».
+          * @default ''
          */
         "beforeAlt": string;
         /**
@@ -1998,6 +2468,7 @@ export namespace Components {
         "beforeSrc": string;
         /**
           * Oculta las etiquetas «Antes» y «Después».
+          * @default false
          */
         "hideLabels": boolean;
         /**
@@ -2006,10 +2477,12 @@ export namespace Components {
         "label"?: string;
         /**
           * Proporción del marco.
+          * @default '16 / 9'
          */
         "ratio": string;
         /**
           * Posición del divisor, 0–100.
+          * @default 50
          */
         "value": number;
     }
@@ -2022,6 +2495,7 @@ export namespace Components {
     interface SamiContactCard {
         /**
           * Icono de la acción principal.
+          * @default 'calendar'
          */
         "actionIcon": string;
         /**
@@ -2050,6 +2524,7 @@ export namespace Components {
         "hours"?: string;
         /**
           * `card` (bloque) o `inline` (fila compacta).
+          * @default 'card'
          */
         "layout": 'card' | 'inline';
         /**
@@ -2058,6 +2533,7 @@ export namespace Components {
         "logo"?: string;
         /**
           * Oculta el teléfono hasta pulsar «Ver teléfono».
+          * @default true
          */
         "maskPhone": boolean;
         /**
@@ -2078,6 +2554,7 @@ export namespace Components {
         "role"?: string;
         /**
           * Identidad verificada.
+          * @default false
          */
         "verified": boolean;
         /**
@@ -2098,6 +2575,7 @@ export namespace Components {
     interface SamiCookieConsent {
         /**
           * Categorías (array o JSON).
+          * @default []
          */
         "categories": string | CookieCategory[];
         /**
@@ -2114,6 +2592,7 @@ export namespace Components {
         "message"?: string;
         /**
           * Visible (se abre solo si no hay decisión guardada).
+          * @default false
          */
         "open": boolean;
         /**
@@ -2126,10 +2605,12 @@ export namespace Components {
         "reset": (configure?: boolean) => Promise<void>;
         /**
           * Clave en `localStorage`.
+          * @default 'sami-cookie-consent'
          */
         "storageKey": string;
         /**
           * `bar` (franja inferior) o `card` (tarjeta en la esquina).
+          * @default 'bar'
          */
         "variant": 'bar' | 'card';
     }
@@ -2146,10 +2627,12 @@ export namespace Components {
         "copiedLabel"?: string;
         /**
           * Milisegundos que dura la confirmación.
+          * @default 2000
          */
         "feedbackDuration": number;
         /**
           * Solo icono.
+          * @default false
          */
         "iconOnly": boolean;
         /**
@@ -2158,6 +2641,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size": ButtonSize1;
         /**
@@ -2170,6 +2654,7 @@ export namespace Components {
         "text"?: string;
         /**
           * Variante del botón.
+          * @default 'secondary'
          */
         "variant": ButtonVariant1;
     }
@@ -2181,10 +2666,12 @@ export namespace Components {
     interface SamiCountdown {
         /**
           * Nombre accesible («Faltan para el lanzamiento»).
+          * @default 'Tiempo restante'
          */
         "label": string;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size": 'sm' | 'md' | 'lg';
         /**
@@ -2193,6 +2680,7 @@ export namespace Components {
         "target": string | number;
         /**
           * Unidades visibles, separadas por coma.
+          * @default 'days,hours,minutes,seconds'
          */
         "units": string;
     }
@@ -2225,10 +2713,12 @@ export namespace Components {
         "heading": string;
         /**
           * Estado.
+          * @default 'available'
          */
         "status": 'available' | 'applied' | 'used' | 'expired';
         /**
           * Tono de la parte izquierda.
+          * @default 'accent'
          */
         "tone": 'accent' | 'success' | 'warning' | 'danger';
         /**
@@ -2253,10 +2743,12 @@ export namespace Components {
         "badge"?: string;
         /**
           * Incluye certificado.
+          * @default false
          */
         "certificate": boolean;
         /**
           * Moneda ISO 4217.
+          * @default 'USD'
          */
         "currency": string;
         /**
@@ -2285,6 +2777,7 @@ export namespace Components {
         "kind"?: string;
         /**
           * `vertical` u `horizontal`.
+          * @default 'vertical'
          */
         "layout": 'vertical' | 'horizontal';
         /**
@@ -2325,12 +2818,65 @@ export namespace Components {
         "reviews"?: number;
         /**
           * Habilidades (array o lista separada por comas).
+          * @default []
          */
         "skills": string | string[];
         /**
           * Portada de vídeo: muestra el botón de reproducir y `video-duration`.
          */
         "videoDuration"?: string;
+    }
+    /**
+     * Tarjeta de portada: foto a todo el ancho con el nombre encima, sobre un
+     * degradado oscuro. Para destinos («Cusco», «Puno»), ciudades, colecciones o
+     * categorías destacadas. Con `href` toda la tarjeta es un enlace y muestra una
+     * flecha; el texto sigue siendo el nombre del enlace.
+     */
+    interface SamiCoverCard {
+        /**
+          * Muestra la flecha cuando hay enlace.
+          * @default true
+         */
+        "arrow": boolean;
+        /**
+          * Línea bajo el nombre («36 servicios · 74 lugares»).
+         */
+        "description"?: string;
+        /**
+          * Línea pequeña sobre el nombre («Región sur»).
+         */
+        "eyebrow"?: string;
+        /**
+          * Nombre («Cusco»).
+         */
+        "heading": string;
+        /**
+          * Enlace de toda la tarjeta.
+         */
+        "href"?: string;
+        /**
+          * Icono antes del nombre (p. ej. `map-pin`).
+         */
+        "icon"?: string;
+        /**
+          * Foto de fondo.
+         */
+        "image"?: string;
+        /**
+          * Texto alternativo de la foto; vacía si es decorativa (por defecto).
+          * @default ''
+         */
+        "imageAlt": string;
+        /**
+          * Nivel del título.
+          * @default 3
+         */
+        "level": 2 | 3 | 4;
+        /**
+          * Proporción de la foto.
+          * @default '4 / 3'
+         */
+        "ratio": string;
     }
     /**
      * Calculadora de cambio de moneda para casas de cambio en línea: tipo de
@@ -2345,6 +2891,7 @@ export namespace Components {
         "actionLabel"?: string;
         /**
           * Monto que se envía.
+          * @default 1000
          */
         "amount": number;
         /**
@@ -2357,18 +2904,22 @@ export namespace Components {
         "bankSell"?: number;
         /**
           * Moneda base (la que se compra o vende).
+          * @default 'USD'
          */
         "base": string;
         /**
           * Ajuste del tipo de cambio con cupón (se suma a la compra y se resta a la venta).
+          * @default 0
          */
         "bonus": number;
         /**
           * Compra: lo que se paga por 1 unidad de la base cuando el cliente la vende.
+          * @default 3.712
          */
         "buy": number;
         /**
           * Muestra el campo de cupón.
+          * @default false
          */
         "coupon": boolean;
         /**
@@ -2377,6 +2928,7 @@ export namespace Components {
         "couponValidate"?: (code: string) => (PromoResult & { bonus?: number }) | Promise<PromoResult & { bonus?: number }>;
         /**
           * Operación.
+          * @default 'buy-base'
          */
         "direction": 'buy-base' | 'sell-base';
         /**
@@ -2385,14 +2937,17 @@ export namespace Components {
         "getDetail": () => Promise<ConversionDetail>;
         /**
           * Moneda cotizada (en la que se expresa el tipo de cambio).
+          * @default 'PEN'
          */
         "quote": string;
         /**
           * Segundos hasta refrescar la cotización (0: sin cuenta atrás). Al llegar a 0 emite `samiRefresh`.
+          * @default 0
          */
         "refresh": number;
         /**
           * Venta: lo que cuesta 1 unidad de la base cuando el cliente la compra.
+          * @default 3.745
          */
         "sell": number;
         /**
@@ -2413,6 +2968,7 @@ export namespace Components {
         "current"?: string;
         /**
           * Abre todos los módulos al cargar (si no, solo el de la clase actual o el primero).
+          * @default false
          */
         "expanded": boolean;
         /**
@@ -2421,10 +2977,12 @@ export namespace Components {
         "heading"?: string;
         /**
           * Módulos (array o JSON).
+          * @default []
          */
         "modules": string | CurriculumModule[];
         /**
           * Muestra totales y progreso.
+          * @default true
          */
         "showSummary": boolean;
     }
@@ -2436,6 +2994,7 @@ export namespace Components {
     interface SamiDataTable {
         /**
           * Bordes entre todas las celdas.
+          * @default false
          */
         "bordered": boolean;
         /**
@@ -2444,18 +3003,22 @@ export namespace Components {
         "caption"?: string;
         /**
           * Muestra el botón «Columnas» para ocultar o mostrar columnas.
+          * @default false
          */
         "columnToggle": boolean;
         /**
           * Columnas (array o JSON).
+          * @default []
          */
         "columns": string | DataTableColumn[];
         /**
           * Moneda de las columnas currency.
+          * @default 'USD'
          */
         "currency": string;
         /**
           * Densidad.
+          * @default 'comfortable'
          */
         "density": 'comfortable' | 'compact';
         /**
@@ -2472,18 +3035,22 @@ export namespace Components {
         "getExportData": () => Promise<{ columns: DataTableColumn[]; rows: DataTableRow[]; }>;
         /**
           * Con `infinite`: hay más filas en el servidor. Al agotarse las cargadas se emite `samiLoadMore`.
+          * @default false
          */
         "hasMore": boolean;
         /**
           * Carga continua en lugar de páginas: muestra `page-size` filas y añade más al llegar al final (o con «Cargar más»).
+          * @default false
          */
         "infinite": boolean;
         /**
           * Estado de carga (esqueleto).
+          * @default false
          */
         "loading": boolean;
         /**
           * Filas por página (0 = sin paginar).
+          * @default 8
          */
         "pageSize": number;
         /**
@@ -2492,18 +3059,22 @@ export namespace Components {
         "persistKey"?: string;
         /**
           * Permite cambiar el ancho de las columnas arrastrando el borde de la cabecera (o con ← → desde su asa). Doble clic o Enter ajustan al contenido; Inicio o Esc restablecen.
+          * @default false
          */
         "resizable": boolean;
         /**
           * Filas clicables: emiten samiRowClick y son accesibles con teclado.
+          * @default false
          */
         "rowClickable": boolean;
         /**
           * Clave única de fila.
+          * @default 'id'
          */
         "rowKey": string;
         /**
           * Filas (array o JSON).
+          * @default []
          */
         "rows": string | DataTableRow[];
         /**
@@ -2512,18 +3083,22 @@ export namespace Components {
         "searchPlaceholder"?: string;
         /**
           * Muestra el buscador.
+          * @default true
          */
         "searchable": boolean;
         /**
           * Casillas para seleccionar filas (acciones en lote). Usa `rowKey` como identificador.
+          * @default false
          */
         "selectable": boolean;
         /**
           * Claves de las filas seleccionadas: array o JSON.
+          * @default []
          */
         "selected": string | Array<string | number>;
         /**
           * Filas alternas sombreadas (tablas largas de muchas columnas).
+          * @default false
          */
         "striped": boolean;
     }
@@ -2540,6 +3115,7 @@ export namespace Components {
     interface SamiDatePicker {
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -2548,10 +3124,12 @@ export namespace Components {
         "error"?: string;
         /**
           * Primer día de la semana: 1 = lunes (por defecto), 0 = domingo.
+          * @default 1
          */
         "firstDayOfWeek": number;
         /**
           * Oculta la etiqueta visualmente.
+          * @default false
          */
         "hideLabel": boolean;
         /**
@@ -2580,10 +3158,12 @@ export namespace Components {
         "placeholder"?: string;
         /**
           * Elegir un rango de dos fechas.
+          * @default false
          */
         "range": boolean;
         /**
           * Obligatorio.
+          * @default false
          */
         "required": boolean;
         /**
@@ -2592,14 +3172,17 @@ export namespace Components {
         "setFocus": () => Promise<void>;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size": 'sm' | 'md';
         /**
           * Qué se elige: un día o un mes.
+          * @default 'date'
          */
         "type": 'date' | 'month';
         /**
           * Fecha ISO (`YYYY-MM-DD`, o `YYYY-MM` con `type="month"`) o rango `inicio/fin` con `range`.
+          * @default ''
          */
         "value": string;
     }
@@ -2614,6 +3197,9 @@ export namespace Components {
           * Cierra el selector sin guardar.
          */
         "close": () => Promise<void>;
+        /**
+          * @default false
+         */
         "disabled": boolean;
         /**
           * Ayuda bajo el campo.
@@ -2633,6 +3219,7 @@ export namespace Components {
         "minYear"?: number;
         /**
           * Paso de los minutos (1, 5, 15…).
+          * @default 1
          */
         "minuteStep": number;
         /**
@@ -2649,10 +3236,12 @@ export namespace Components {
         "placeholder"?: string;
         /**
           * Qué se elige.
+          * @default 'date'
          */
         "type": Kind;
         /**
           * Valor ISO (`YYYY-MM-DD`, `HH:MM` o `YYYY-MM-DDTHH:MM`).
+          * @default ''
          */
         "value": string;
     }
@@ -2663,6 +3252,7 @@ export namespace Components {
     interface SamiDivider {
         /**
           * Posición del texto.
+          * @default 'center'
          */
         "align": 'start' | 'center' | 'end';
         /**
@@ -2671,10 +3261,12 @@ export namespace Components {
         "label"?: string;
         /**
           * Orientación.
+          * @default 'horizontal'
          */
         "orientation": 'horizontal' | 'vertical';
         /**
           * Espacio antes y después: none, sm (8 px), md (16 px) o lg (24 px).
+          * @default 'md'
          */
         "spacing": 'none' | 'sm' | 'md' | 'lg';
     }
@@ -2695,14 +3287,17 @@ export namespace Components {
         "description"?: string;
         /**
           * Título del panel.
+          * @default ''
          */
         "heading": string;
         /**
           * Abierto.
+          * @default false
          */
         "open": boolean;
         /**
           * No se cierra con clic en el fondo (sí con Esc y con el botón cerrar).
+          * @default false
          */
         "persistent": boolean;
         /**
@@ -2711,16 +3306,19 @@ export namespace Components {
         "show": () => Promise<void>;
         /**
           * Lado desde el que entra. top/bottom: hoja horizontal (filtros rápidos, acciones en móvil).
+          * @default 'right'
          */
         "side": 'right' | 'left' | 'top' | 'bottom';
         /**
           * Ancho.
+          * @default 'md'
          */
         "size": 'sm' | 'md' | 'lg';
     }
     interface SamiDropdown {
         /**
           * Muestra un borde decorativo sobre el desplegable.
+          * @default false
          */
         "border"?: boolean;
         /**
@@ -2729,14 +3327,17 @@ export namespace Components {
         "data": string | Array<IListGroup>;
         /**
           * Desplazamiento derecho del contenido (valor CSS de `right`).
+          * @default ""
          */
         "right": string;
         /**
           * Texto del encabezado (reservado; no se renderiza actualmente).
+          * @default ""
          */
         "text": string;
         /**
           * Ancho del desplegable (reservado; no se renderiza actualmente).
+          * @default ""
          */
         "width": string;
     }
@@ -2750,14 +3351,17 @@ export namespace Components {
         "description"?: string;
         /**
           * Titular corto.
+          * @default ''
          */
         "heading": string;
         /**
           * Icono.
+          * @default 'inbox'
          */
         "icon": string;
         /**
           * compact: dentro de tablas, gráficos y paneles pequeños.
+          * @default 'md'
          */
         "size": 'md' | 'compact';
     }
@@ -2778,6 +3382,7 @@ export namespace Components {
         "city"?: string;
         /**
           * Moneda ISO 4217.
+          * @default 'PEN'
          */
         "currency": string;
         /**
@@ -2798,10 +3403,12 @@ export namespace Components {
         "image"?: string;
         /**
           * `vertical` u `horizontal`.
+          * @default 'vertical'
          */
         "layout": 'vertical' | 'horizontal';
         /**
           * Funciones adicionales («+3 fechas»).
+          * @default 0
          */
         "moreDates": number;
         /**
@@ -2810,6 +3417,7 @@ export namespace Components {
         "priceFrom"?: number;
         /**
           * Estado.
+          * @default 'available'
          */
         "status": 'available' | 'few' | 'soldout' | 'new' | 'cancelled' | 'postponed';
         /**
@@ -2828,6 +3436,7 @@ export namespace Components {
     interface SamiEventForm {
         /**
           * Duración de una reunión nueva sin hora de fin, en minutos.
+          * @default 30
          */
         "defaultDuration": number;
         /**
@@ -2836,6 +3445,7 @@ export namespace Components {
         "getValue": () => Promise<CalendarEvent1>;
         /**
           * Personas que se sugieren al escribir en «Asistentes» (array o JSON).
+          * @default []
          */
         "people": string | ChipsOption1[];
         /**
@@ -2844,6 +3454,7 @@ export namespace Components {
         "reset": () => Promise<void>;
         /**
           * Minutos entre las horas que ofrece la lista.
+          * @default 30
          */
         "step": number;
         /**
@@ -2873,16 +3484,21 @@ export namespace Components {
     interface SamiExportButton {
         /**
           * Columnas, si no hay `target`: `[{ key, label, type }]` (`type`: text, number, integer, currency, percent, date).
+          * @default []
          */
         "columns": string | ExportColumn[];
         /**
           * Moneda de las columnas `currency`.
+          * @default 'USD'
          */
         "currency": string;
         /**
           * Subtítulo del documento.
          */
         "description"?: string;
+        /**
+          * @default false
+         */
         "disabled": boolean;
         /**
           * Genera y descarga el archivo en `format`. Devuelve el Blob (o null si se canceló).
@@ -2894,6 +3510,7 @@ export namespace Components {
         "filename"?: string;
         /**
           * Formatos del menú, en orden: `xlsx,csv,pdf,docx,json,html,md`.
+          * @default 'xlsx,csv,pdf,docx'
          */
         "formats": string | ExportFormat[];
         /**
@@ -2902,6 +3519,7 @@ export namespace Components {
         "heading"?: string;
         /**
           * Solo el icono (el texto queda como nombre accesible).
+          * @default false
          */
         "iconOnly": boolean;
         /**
@@ -2910,12 +3528,17 @@ export namespace Components {
         "label"?: string;
         /**
           * Filas, si no hay `target`.
+          * @default []
          */
         "rows": string | Array<Record<string, unknown>>;
         /**
           * Separador del CSV («;» abre bien en Excel en español).
+          * @default ','
          */
         "separator": string;
+        /**
+          * @default 'md'
+         */
         "size": 'sm' | 'md';
         /**
           * Selector CSS de la tabla que se exporta (`sami-data-table` o `<table>`).
@@ -2923,8 +3546,12 @@ export namespace Components {
         "target"?: string;
         /**
           * Fila de totales en las columnas numéricas.
+          * @default false
          */
         "totals": boolean;
+        /**
+          * @default 'secondary'
+         */
         "variant": 'primary' | 'secondary' | 'ghost';
     }
     /**
@@ -2932,30 +3559,45 @@ export namespace Components {
      * de acciones que se despliega hacia arriba, o «Volver arriba»
      * (`kind="top"`, aparece tras desplazar la página). Esc cierra el menú y
      * devuelve el foco. Respeta la barra inferior de móvil y las zonas seguras.
+     * Con `heading` el menú es una tarjeta con cabecera («Norte Labs · Responde
+     * en minutos») y las acciones en filas, como un panel de contacto.
      */
     interface SamiFab {
         /**
           * Acciones (con `kind="menu"`; array o JSON).
+          * @default []
          */
         "actions": string | FabAction[];
         /**
+          * Texto bajo el título del panel (horario, tiempo de respuesta).
+         */
+        "description"?: string;
+        /**
           * Muestra el texto junto al icono.
+          * @default false
          */
         "extended": boolean;
         /**
           * Abre el enlace en otra pestaña.
+          * @default false
          */
         "external": boolean;
+        /**
+          * Título del panel del menú (con `kind="menu"`): lo convierte en tarjeta de contacto.
+         */
+        "heading"?: string;
         /**
           * Enlace (con `kind="link"`).
          */
         "href"?: string;
         /**
           * Icono.
+          * @default 'message-square'
          */
         "icon": string;
         /**
           * `link` (un enlace), `menu` (acciones) o `top` (volver arriba).
+          * @default 'link'
          */
         "kind": 'link' | 'menu' | 'top';
         /**
@@ -2964,14 +3606,17 @@ export namespace Components {
         "label"?: string;
         /**
           * Esquina.
+          * @default 'bottom-right'
          */
         "position": 'bottom-right' | 'bottom-left';
         /**
           * Desplazamiento (px) a partir del cual aparece «Volver arriba».
+          * @default 480
          */
         "threshold": number;
         /**
           * Color.
+          * @default 'accent'
          */
         "tone": 'accent' | 'success' | 'neutral';
     }
@@ -2988,10 +3633,12 @@ export namespace Components {
         "clear": () => Promise<void>;
         /**
           * Plegado.
+          * @default false
          */
         "collapsed": boolean;
         /**
           * Se puede plegar.
+          * @default true
          */
         "collapsible": boolean;
         /**
@@ -3000,6 +3647,7 @@ export namespace Components {
         "heading": string;
         /**
           * Oculta los recuentos.
+          * @default false
          */
         "hideCounts": boolean;
         /**
@@ -3008,18 +3656,22 @@ export namespace Components {
         "icon"?: string;
         /**
           * Opciones visibles antes de «Ver más» (0 = todas).
+          * @default 5
          */
         "limit": number;
         /**
           * Varias opciones (casillas) o una (radio).
+          * @default true
          */
         "multiple": boolean;
         /**
           * Opciones (array o JSON).
+          * @default []
          */
         "options": string | FacetOption[];
         /**
           * Valores elegidos (array, JSON o separados por comas).
+          * @default []
          */
         "value": string | string[];
     }
@@ -3032,10 +3684,12 @@ export namespace Components {
     interface SamiFacts {
         /**
           * Columnas en `list` (en pantallas anchas).
+          * @default 2
          */
         "columns": number;
         /**
           * Datos (array o JSON).
+          * @default []
          */
         "items": string | FactItem[];
         /**
@@ -3044,6 +3698,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Presentación.
+          * @default 'inline'
          */
         "variant": 'inline' | 'tiles' | 'list';
     }
@@ -3053,6 +3708,9 @@ export namespace Components {
      * `overlay` lo prepara para ir sobre una foto (fondo translúcido).
      */
     interface SamiFavoriteButton {
+        /**
+          * @default false
+         */
         "disabled": boolean;
         /**
           * Nombre accesible (p. ej. «Guardar Tour a Machu Picchu»). Por defecto «Guardar en favoritos».
@@ -3060,18 +3718,22 @@ export namespace Components {
         "label"?: string;
         /**
           * Estilo para ir encima de una imagen.
+          * @default false
          */
         "overlay": boolean;
         /**
           * Marcado.
+          * @default false
          */
         "pressed": boolean;
         /**
           * Muestra el texto junto al icono («Guardar» / «Guardado»).
+          * @default false
          */
         "showLabel": boolean;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size": 'sm' | 'md' | 'lg';
     }
@@ -3091,6 +3753,7 @@ export namespace Components {
         "description"?: string;
         /**
           * Título.
+          * @default ''
          */
         "heading": string;
         /**
@@ -3107,10 +3770,12 @@ export namespace Components {
         "image"?: string;
         /**
           * Viñetas: array o JSON `["Planos", "Montaje"]`.
+          * @default []
          */
         "items": string | string[];
         /**
           * Nivel del título.
+          * @default 3
          */
         "level": 2 | 3 | 4;
         /**
@@ -3123,6 +3788,7 @@ export namespace Components {
         "number"?: string;
         /**
           * Aspecto.
+          * @default 'outline'
          */
         "variant": 'outline' | 'filled' | 'plain';
     }
@@ -3137,6 +3803,7 @@ export namespace Components {
     interface SamiFileConverter {
         /**
           * Tipos aceptados (atributo accept). Por defecto, todos los que sabe convertir.
+          * @default '.pdf,.docx,.xlsx,.csv,.tsv,.json,.txt,.md,.html,.htm,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg,.avif'
          */
         "accept": string;
         /**
@@ -3145,6 +3812,7 @@ export namespace Components {
         "addFiles": (files: File[] | FileList) => Promise<void>;
         /**
           * Convierte en cuanto se añaden los archivos.
+          * @default false
          */
         "autoConvert": boolean;
         /**
@@ -3169,22 +3837,27 @@ export namespace Components {
         "heading"?: string;
         /**
           * Número máximo de archivos.
+          * @default 20
          */
         "maxFiles": number;
         /**
           * Tamaño máximo por archivo, en MB.
+          * @default 50
          */
         "maxSizeMb": number;
         /**
           * Une las imágenes que van a PDF en un solo documento.
+          * @default false
          */
         "merge": boolean;
         /**
           * Tamaño de página al pasar imágenes a PDF.
+          * @default 'a4'
          */
         "pageSize": 'a4' | 'letter' | 'fit';
         /**
           * Calidad de JPG y WebP, de 0.1 a 1.
+          * @default 0.9
          */
         "quality": number;
         /**
@@ -3210,6 +3883,7 @@ export namespace Components {
         "clear": () => Promise<void>;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -3238,6 +3912,7 @@ export namespace Components {
         "maxSizeMb"?: number;
         /**
           * Permite varios archivos.
+          * @default false
          */
         "multiple": boolean;
         /**
@@ -3256,6 +3931,7 @@ export namespace Components {
     interface SamiFilterPill {
         /**
           * Pie con «Borrar» y «Aplicar».
+          * @default false
          */
         "actions": boolean;
         /**
@@ -3264,6 +3940,7 @@ export namespace Components {
         "active"?: boolean;
         /**
           * Alineación del panel.
+          * @default 'start'
          */
         "align": 'start' | 'end';
         /**
@@ -3272,6 +3949,7 @@ export namespace Components {
         "applyLabel"?: string;
         /**
           * Número de opciones elegidas (se muestra como contador).
+          * @default 0
          */
         "count": number;
         /**
@@ -3288,10 +3966,12 @@ export namespace Components {
         "label": string;
         /**
           * Abierto.
+          * @default false
          */
         "open": boolean;
         /**
           * Ancho del panel.
+          * @default '320px'
          */
         "panelWidth": string;
         /**
@@ -3304,16 +3984,44 @@ export namespace Components {
         "summary"?: string;
         /**
           * Píldora de un toque, sin panel: alterna `active`.
+          * @default false
          */
         "toggle": boolean;
     }
     interface SamiFooter {
     }
+    /**
+     * Formulario. Al enviarlo valida sus campos SAMI (`checkValidity()`), marca en rojo
+     * los que tienen error y enfoca el primero.
+     * `validation` fija cómo se comportan sus campos tras ese primer intento:
+     * - `proactive` (por defecto): el error desaparece solo en cuanto el valor es correcto;
+     * - `reactive`: el error se queda hasta volver a enviar.
+     * Con `action`, si todo es válido se envía como un formulario normal; sin `action`
+     * solo emite `samiSubmit` (para enviarlo por código).
+     */
     interface SamiForm {
+        /**
+          * Valores del formulario por `name`.
+         */
+        "getValues": () => Promise<Record<string, string | string[]>>;
+        /**
+          * Quita los errores calculados de todos los campos (p. ej. al vaciar el formulario).
+         */
+        "resetValidation": () => Promise<void>;
+        /**
+          * Valida todos los campos, marca los errores y enfoca el primero. Devuelve si todo es válido.
+         */
+        "validate": () => Promise<boolean>;
+        /**
+          * Cómo validan sus campos tras el primer envío: `proactive` (al escribir) o `reactive` (solo al enviar).
+          * @default 'proactive'
+         */
+        "validation": ValidationMode;
     }
     interface SamiGrid {
         /**
           * Alineación de los elementos (`center`).
+          * @default 'center'
          */
         "align"?: string;
         /**
@@ -3322,6 +4030,7 @@ export namespace Components {
         "padding"?: string;
         /**
           * Disposición: `card` o `slider`.
+          * @default 'card'
          */
         "type"?: string;
     }
@@ -3334,6 +4043,7 @@ export namespace Components {
     interface SamiGuestPicker {
         /**
           * Claves que no cuentan para `max-total` (p. ej. `infants,pets,rooms`).
+          * @default 'infants,pets,rooms'
          */
         "excludeFromTotal": string;
         /**
@@ -3346,6 +4056,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Máximo de personas sumando todas las filas que cuentan (0 = sin límite).
+          * @default 0
          */
         "maxTotal": number;
         /**
@@ -3354,34 +4065,41 @@ export namespace Components {
         "note"?: string;
         /**
           * Filas (array o JSON). Por defecto: adultos, niños y bebés.
+          * @default []
          */
         "rows": string | GuestRow[];
         /**
           * Valor: `{ "adults": 2, "children": 1 }` (objeto o JSON).
+          * @default {}
          */
         "value": string | GuestValue;
     }
     interface SamiHeader {
         /**
           * Alineación vertical de los elementos (align-items).
+          * @default 'flex'
          */
         "align"?: string;
         /**
           * Aplica el estilo de escritorio.
+          * @default false
          */
         "desktop"?: boolean;
         /**
           * Valor de display (`flex`, `block`…).
+          * @default 'flex'
          */
         "display"?: string;
         /**
           * Posición CSS: `fixed`, `absolute`, `relative` o `sticky`.
+          * @default 'fixed'
          */
         "position"?: string;
     }
     interface SamiHeaderMobile {
         /**
           * Posición CSS: `fixed`, `absolute`, `relative` o `sticky`.
+          * @default 'fixed'
          */
         "position"?: string;
     }
@@ -3402,6 +4120,7 @@ export namespace Components {
         "eyebrow"?: string;
         /**
           * Título principal.
+          * @default ''
          */
         "heading": string;
         /**
@@ -3410,52 +4129,64 @@ export namespace Components {
         "image"?: string;
         /**
           * Texto alternativo de la imagen en `split` (en `cover` es decorativa).
+          * @default ''
          */
         "imageAlt": string;
         /**
           * Disposición.
+          * @default 'split'
          */
         "layout": 'split' | 'cover' | 'center';
         /**
           * Nivel del título: 1 en la portada, 2 si va dentro de una página.
+          * @default 1
          */
         "level": 1 | 2;
         /**
           * Cifras bajo las acciones: array o JSON `[{ "value": "+120", "label": "Proyectos" }]`.
+          * @default []
          */
         "stats": string | HeroStat[];
     }
     interface SamiHyperlink {
         /**
           * Color de fondo (nombre del enum de colores de SAMI).
+          * @default ''
          */
         "background"?: string;
         /**
           * Estilo de borde (`solid`, `dashed`…).
+          * @default ''
          */
         "borderStyle"?: string;
         /**
           * Grosor de borde en px (número).
+          * @default ''
          */
         "borderWidth"?: string;
         /**
           * Color del texto (nombre del enum de colores de SAMI).
+          * @default ''
          */
         "color"?: string;
         /**
           * Decoración del texto (`none`, `underline`…).
+          * @default ''
          */
         "decoration"?: string;
         /**
           * Variante: `back` u `outline-danger`.
+          * @default ''
          */
         "hyperlinkType"?: string;
         /**
           * Solo se muestra en escritorio.
+          * @default false
          */
         "onlyDesktop"?: boolean;
         /**
           * Posición CSS del enlace.
+          * @default 'relative'
          */
         "position"?: string;
     }
@@ -3467,6 +4198,7 @@ export namespace Components {
     interface SamiIcon {
         /**
           * Relleno con color actual (p. ej. estrella activa).
+          * @default false
          */
         "filled": boolean;
         /**
@@ -3479,10 +4211,12 @@ export namespace Components {
         "name"?: string;
         /**
           * Tamaño en px.
+          * @default 16
          */
         "size": number;
         /**
           * Grosor de trazo.
+          * @default 2
          */
         "strokeWidth": number;
     }
@@ -3496,14 +4230,17 @@ export namespace Components {
     interface SamiImageCropper {
         /**
           * Descripción de la imagen (nombre accesible del recortador).
+          * @default ''
          */
         "alt": string;
         /**
           * Proporción: `free`, `1:1`, `4:5`, `16:9`…
+          * @default 'free'
          */
         "aspect": string;
         /**
           * Proporciones que se ofrecen en la barra (vacío: sin selector).
+          * @default 'free,1:1,4:5,16:9'
          */
         "aspects": string;
         /**
@@ -3520,22 +4257,27 @@ export namespace Components {
         "getCropArea": () => Promise<CropArea>;
         /**
           * Alto del área de trabajo.
+          * @default '360px'
          */
         "height": string;
         /**
           * Tamaño mínimo del recorte en píxeles de la imagen.
+          * @default 32
          */
         "minSize": number;
         /**
           * Formato del resultado.
+          * @default 'image/jpeg'
          */
         "outputType": 'image/jpeg' | 'image/png' | 'image/webp';
         /**
           * Ancho del resultado en píxeles (0: el del recorte).
+          * @default 0
          */
         "outputWidth": number;
         /**
           * Calidad (0–1) para JPEG y WebP.
+          * @default 0.9
          */
         "quality": number;
         /**
@@ -3560,6 +4302,7 @@ export namespace Components {
         "toDataURL": (type?: string, quality?: number) => Promise<string>;
         /**
           * Muestra los botones de girar, voltear y restablecer.
+          * @default true
          */
         "toolbar": boolean;
     }
@@ -3572,6 +4315,7 @@ export namespace Components {
     interface SamiImageZoom {
         /**
           * Texto alternativo de la imagen única.
+          * @default ''
          */
         "alt": string;
         /**
@@ -3580,10 +4324,12 @@ export namespace Components {
         "close": () => Promise<void>;
         /**
           * Varias imágenes: array o JSON `[{src, alt, zoomSrc?, thumb?}]`.
+          * @default []
          */
         "images": string | ZoomImage[];
         /**
           * Imagen visible.
+          * @default 0
          */
         "index": number;
         /**
@@ -3592,6 +4338,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Proporción del marco principal.
+          * @default '1 / 1'
          */
         "ratio": string;
         /**
@@ -3608,10 +4355,12 @@ export namespace Components {
         "src"?: string;
         /**
           * Posición de las miniaturas.
+          * @default 'bottom'
          */
         "thumbs": 'bottom' | 'start' | 'none';
         /**
           * Aumento de la lupa al pasar el ratón (0 la desactiva).
+          * @default 2.5
          */
         "zoom": number;
         /**
@@ -3626,10 +4375,12 @@ export namespace Components {
         "alt"?: string;
         /**
           * Valor de display.
+          * @default 'block'
          */
         "display"?: string;
         /**
           * Inversión de color (0–10, según el enum de SAMI).
+          * @default '0'
          */
         "filterInvert"?: string;
         /**
@@ -3638,14 +4389,17 @@ export namespace Components {
         "height"?: string;
         /**
           * Margen (`auto`…).
+          * @default 'auto'
          */
         "margin"?: string;
         /**
           * Ajuste de la imagen: `cover` o `contain`.
+          * @default 'cover'
          */
         "objectFit"?: string;
         /**
           * Opacidad (0–10, según el enum de SAMI).
+          * @default '0'
          */
         "opacity"?: string;
         /**
@@ -3671,6 +4425,7 @@ export namespace Components {
         "complete": () => Promise<void>;
         /**
           * No pide más (se acabaron los datos o hubo un error).
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -3687,20 +4442,24 @@ export namespace Components {
         "loadingText"?: string;
         /**
           * Distancia al borde visible a la que se pide la página siguiente (CSS: `200px`, `15%`…).
+          * @default '200px'
          */
         "threshold": string;
     }
     interface SamiInput {
         /**
           * Alineación del texto (`left`, `center`, `right`).
+          * @default ''
          */
         "align"?: string;
         /**
           * Variante visual: `inline`, `subscribe` o `doc-search`.
+          * @default ''
          */
         "inputType"?: string;
         /**
           * Tipo nativo del input (también se lee del atributo `type`).
+          * @default ''
          */
         "type"?: string;
     }
@@ -3734,18 +4493,22 @@ export namespace Components {
         "install": () => Promise<void>;
         /**
           * Dónde se muestra.
+          * @default 'bottom'
          */
         "position": 'bottom' | 'top' | 'inline';
         /**
           * Muéstralo aunque no haya aviso del navegador (para probarlo o en la documentación).
+          * @default false
          */
         "preview": boolean;
         /**
           * Días sin volver a mostrarlo después de cerrarlo.
+          * @default 14
          */
         "snoozeDays": number;
         /**
           * Clave en localStorage para recordar que se cerró.
+          * @default 'sami-install-banner'
          */
         "storageKey": string;
     }
@@ -3761,26 +4524,32 @@ export namespace Components {
     interface SamiInvoice {
         /**
           * Moneda ISO 4217.
+          * @default 'PEN'
          */
         "currency": string;
         /**
           * Nombre de la moneda para el importe en letras.
+          * @default 'SOLES'
          */
         "currencyName": string;
         /**
           * Cliente: objeto o JSON `{name, idType, id, address, email}`.
+          * @default {}
          */
         "customer": string | InvoiceParty;
         /**
           * Nombre del documento: «Factura electrónica», «Boleta de venta electrónica»…
+          * @default ''
          */
         "documentTitle": string;
         /**
           * Fecha de vencimiento (AAAA-MM-DD).
+          * @default ''
          */
         "dueDate": string;
         /**
           * A4 o ticket de 80 mm.
+          * @default 'a4'
          */
         "format": 'a4' | 'ticket';
         /**
@@ -3789,66 +4558,82 @@ export namespace Components {
         "getTotals": () => Promise<InvoiceTotals>;
         /**
           * Resumen o firma del documento.
+          * @default ''
          */
         "hash": string;
         /**
           * Fecha de emisión (AAAA-MM-DD).
+          * @default ''
          */
         "issueDate": string;
         /**
           * Emisor: objeto o JSON `{name, idType, id, address, phone, email, website, logo}`.
+          * @default {}
          */
         "issuer": string | InvoiceParty;
         /**
           * Conceptos: array o JSON `[{description, quantity, unit, price, code?, exempt?}]`.
+          * @default []
          */
         "items": string | InvoiceItem[];
         /**
           * Leyenda legal al pie.
+          * @default ''
          */
         "legend": string;
         /**
           * Idioma y formato de números y fechas.
+          * @default 'es-PE'
          */
         "locale": string;
         /**
           * El detalle muestra valores sin impuesto (habitual en facturas).
+          * @default false
          */
         "netPrices": boolean;
         /**
           * Observaciones.
+          * @default ''
          */
         "notes": string;
         /**
           * Serie y número.
+          * @default ''
          */
         "number": string;
         /**
           * Forma de pago («Contado», «Crédito»…).
+          * @default ''
          */
         "paymentTerms": string;
         /**
           * Los precios de `items` llevan el impuesto dentro.
+          * @default true
          */
         "pricesIncludeTax": boolean;
         /**
           * Texto del código QR (vacío: sin QR).
+          * @default ''
          */
         "qrValue": string;
         /**
           * Estado: `void` (anulado) o `draft` (borrador) muestran una marca de agua.
+          * @default ''
          */
         "status": '' | 'void' | 'draft';
         /**
           * Nombre del impuesto: IGV, IVA, VAT…
+          * @default 'IGV'
          */
         "taxLabel": string;
         /**
           * Tasa del impuesto (0,18 = 18 %).
+          * @default 0.18
          */
         "taxRate": number;
         /**
           * Mensaje final del ticket.
+          * @default ''
          */
         "thanks": string;
     }
@@ -3866,10 +4651,12 @@ export namespace Components {
         "close": () => Promise<void>;
         /**
           * Desactiva el gesto.
+          * @default false
          */
         "disabled": boolean;
         /**
           * Acciones a la derecha (se ven al deslizar hacia la izquierda). JSON o array.
+          * @default []
          */
         "endActions": string | SlidingAction[];
         /**
@@ -3878,6 +4665,7 @@ export namespace Components {
         "open": (side?: SlidingSide) => Promise<void>;
         /**
           * Acciones a la izquierda (se ven al deslizar hacia la derecha). JSON o array.
+          * @default []
          */
         "startActions": string | SlidingAction[];
     }
@@ -3885,6 +4673,9 @@ export namespace Components {
      * Itinerario de viaje («Mi viaje»): días en una línea de tiempo, cada uno con
      * sus actividades (foto, hora, estado), un menú por actividad y «Agregar
      * actividad». Debajo, recuentos de lugares, servicios y reservas.
+     * - `layout="board"`: los días como tarjetas en columnas (la vista «itinerario
+     *   completo»); en anchos pequeños se apilan.
+     * - `highlight` en una actividad la resalta como recién agregada.
      * El componente solo muestra y avisa: la página decide qué hacer con cada
      * evento (abrir un buscador, mover o quitar la actividad…).
      */
@@ -3895,10 +4686,12 @@ export namespace Components {
         "dates"?: string;
         /**
           * Días (array o JSON).
+          * @default []
          */
         "days": string | ItineraryDay[];
         /**
           * Muestra «Agregar actividad», el menú de cada actividad y el botón de editar.
+          * @default true
          */
         "editable": boolean;
         /**
@@ -3911,8 +4704,14 @@ export namespace Components {
         "heading"?: string;
         /**
           * Oculta los recuentos.
+          * @default false
          */
         "hideStats": boolean;
+        /**
+          * `timeline`: días en una línea de tiempo (barra lateral). `board`: días en columnas.
+          * @default 'timeline'
+         */
+        "layout": 'timeline' | 'board';
     }
     /**
      * Tablero kanban: columnas con recuento y total, tarjetas que se arrastran
@@ -3923,18 +4722,22 @@ export namespace Components {
     interface SamiKanban {
         /**
           * Muestra en cada columna el botón «Añadir tarjeta» (emite samiAddCard).
+          * @default false
          */
         "addable": boolean;
         /**
           * Tarjetas: array o JSON `[{ "id": "1", "column": "nuevo", "title": "…" }]`.
+          * @default []
          */
         "cards": string | KanbanCard[];
         /**
           * Columnas: array o JSON `[{ "id": "nuevo", "title": "Nuevo" }]`.
+          * @default []
          */
         "columns": string | KanbanColumn[];
         /**
           * Moneda para valueFormat="currency".
+          * @default 'USD'
          */
         "currency": string;
         /**
@@ -3943,10 +4746,12 @@ export namespace Components {
         "label"?: string;
         /**
           * En pantallas táctiles, milisegundos de pulsación antes de levantar el elemento (120–1500).
+          * @default 300
          */
         "pressDelay": number;
         /**
           * Formato de `value` en tarjetas y totales.
+          * @default 'currency'
          */
         "valueFormat": ValueFormat;
     }
@@ -3971,18 +4776,22 @@ export namespace Components {
     interface SamiLanguageSwitcher {
         /**
           * Aplica el idioma a la página (`<html lang>` + repintado). Desactívalo para solo emitir el evento.
+          * @default true
          */
         "apply": boolean;
         /**
           * Idiomas ofrecidos (códigos separados por comas o array).
+          * @default ['es', 'en', 'pt']
          */
         "languages": string | string[];
         /**
           * Recarga la página tras cambiar (para páginas con textos propios).
+          * @default false
          */
         "reload": boolean;
         /**
           * Muestra el nombre del idioma además del código.
+          * @default false
          */
         "showName": boolean;
         /**
@@ -3998,10 +4807,14 @@ export namespace Components {
      * Galería de miniaturas que abre un visor a pantalla completa: flechas ←/→
      * (o deslizar en táctil) para pasar, Esc para cerrar. El foco queda atrapado
      * dentro y vuelve a la miniatura al cerrar.
+     * `layout="mosaic"` alterna fotos anchas y normales en filas del mismo alto
+     * (galerías de taller, obras, portafolio); `slot="cta"` añade una última
+     * celda con una llamada a la acción («¿Necesita algo parecido? Cotizar»).
      */
     interface SamiLightbox {
         /**
           * Muestra el pie de foto (o el texto alternativo) sobre cada miniatura.
+          * @default false
          */
         "captions": boolean;
         /**
@@ -4010,10 +4823,12 @@ export namespace Components {
         "close": () => Promise<void>;
         /**
           * Columnas de la galería de miniaturas (0 = automático por ancho).
+          * @default 0
          */
         "columns": number;
         /**
           * Imágenes: array o JSON `[{ "src": "…", "alt": "…", "caption": "…" }]`.
+          * @default []
          */
         "images": string | LightboxImage[];
         /**
@@ -4021,11 +4836,18 @@ export namespace Components {
          */
         "label"?: string;
         /**
+          * `grid` (miniaturas iguales) o `mosaic` (anchas y normales en filas del mismo alto).
+          * @default 'grid'
+         */
+        "layout": 'grid' | 'mosaic';
+        /**
           * Máximo de miniaturas visibles; la última muestra «+N» y abre el visor en ella.
+          * @default 0
          */
         "max": number;
         /**
           * Proporción de las miniaturas.
+          * @default 'landscape'
          */
         "ratio": 'square' | 'landscape' | 'portrait';
         /**
@@ -4034,24 +4856,29 @@ export namespace Components {
         "show": (index?: number) => Promise<void>;
         /**
           * Oculta la galería y usa solo el visor (ábrelo con `show(index)`).
+          * @default false
          */
         "viewerOnly": boolean;
     }
     interface SamiList {
         /**
           * Inversión de color (0–10, según el enum de SAMI).
+          * @default '0'
          */
         "filterInvert"?: string;
         /**
           * Estilo de viñeta (`none`, `disc`…).
+          * @default 'none'
          */
         "listStyle"?: string;
         /**
           * Opacidad (0–10, según el enum de SAMI).
+          * @default '0'
          */
         "opacity"?: string;
         /**
           * `unorder` (ul) u `order` (ol).
+          * @default 'unorder'
          */
         "type"?: string;
     }
@@ -4065,14 +4892,17 @@ export namespace Components {
     interface SamiListGroup {
         /**
           * Filas más bajas.
+          * @default false
          */
         "dense": boolean;
         /**
           * Sin borde exterior ni esquinas: para meter dentro de una tarjeta o panel.
+          * @default false
          */
         "flush": boolean;
         /**
           * Elementos: array o JSON.
+          * @default []
          */
         "items": string | ListGroupItem[];
         /**
@@ -4081,6 +4911,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Comportamiento de las filas.
+          * @default 'static'
          */
         "mode": 'static' | 'action' | 'single' | 'multiple';
         /**
@@ -4089,10 +4920,12 @@ export namespace Components {
         "name"?: string;
         /**
           * Numera las filas (lista ordenada).
+          * @default false
          */
         "numbered": boolean;
         /**
           * Muestra la leyenda en pantalla (modos de elección).
+          * @default false
          */
         "showLabel": boolean;
         /**
@@ -4103,6 +4936,7 @@ export namespace Components {
     interface SamiListItem {
         /**
           * Tipo de lista a la que pertenece (`unorder` u `order`).
+          * @default 'unorder'
          */
         "type"?: string;
     }
@@ -4127,10 +4961,12 @@ export namespace Components {
         "badgeIcon"?: string;
         /**
           * Tono de la insignia.
+          * @default 'accent'
          */
         "badgeTone": 'accent' | 'surface' | 'success' | 'warning' | 'danger' | 'dark';
         /**
           * Moneda (ISO 4217).
+          * @default 'PEN'
          */
         "currency": string;
         /**
@@ -4147,6 +4983,7 @@ export namespace Components {
         "eyebrowIcon"?: string;
         /**
           * Guardado en favoritos.
+          * @default false
          */
         "favorite": boolean;
         /**
@@ -4155,6 +4992,7 @@ export namespace Components {
         "heading": string;
         /**
           * Oculta el corazón.
+          * @default false
          */
         "hideFavorite": boolean;
         /**
@@ -4167,10 +5005,12 @@ export namespace Components {
         "imageTag"?: string;
         /**
           * Fotos (array de `{ src, alt }` o de URLs, o JSON).
+          * @default []
          */
         "images": string | Array<ListingImage | string>;
         /**
           * `vertical` (foto arriba) u `horizontal` (foto a la izquierda).
+          * @default 'vertical'
          */
         "layout": 'vertical' | 'horizontal';
         /**
@@ -4179,6 +5019,7 @@ export namespace Components {
         "location"?: string;
         /**
           * Características (array de textos o de `{ icon, label }`, JSON o separadas por «·»).
+          * @default []
          */
         "meta": string | Array<ListingMeta | string>;
         /**
@@ -4186,11 +5027,16 @@ export namespace Components {
          */
         "oldPrice"?: number;
         /**
+          * Sin fotos: icono (nombre de sami-icon) que ocupa su lugar, en el color de acento (p. ej. el de la categoría).
+         */
+        "placeholderIcon"?: string;
+        /**
           * Precio.
          */
         "price"?: number;
         /**
           * Antepone «Desde».
+          * @default false
          */
         "priceFrom": boolean;
         /**
@@ -4211,6 +5057,7 @@ export namespace Components {
         "rating"?: number;
         /**
           * Proporción de la foto en vertical.
+          * @default '4 / 3'
          */
         "ratio": string;
         /**
@@ -4219,10 +5066,12 @@ export namespace Components {
         "reviews"?: number;
         /**
           * Etiquetas destacadas bajo la descripción («Cancelación gratis»).
+          * @default []
          */
         "tags": string | string[];
         /**
           * No disponible (atenúa la tarjeta).
+          * @default false
          */
         "unavailable": boolean;
     }
@@ -4237,6 +5086,7 @@ export namespace Components {
         "show": () => Promise<void>;
         /**
           * Variante del loader: añade la clase `sami-loader___{type}`.
+          * @default ""
          */
         "type": string;
     }
@@ -4253,6 +5103,7 @@ export namespace Components {
         "dismiss": () => Promise<void>;
         /**
           * Se cierra sola tras estos milisegundos (0: no).
+          * @default 0
          */
         "duration": number;
         /**
@@ -4261,6 +5112,7 @@ export namespace Components {
         "message"?: string;
         /**
           * Visible.
+          * @default false
          */
         "open": boolean;
         /**
@@ -4278,10 +5130,12 @@ export namespace Components {
     interface SamiLoanCalculator {
         /**
           * Monedas para elegir (lista separada por comas). Vacío: sin selector.
+          * @default 'PEN,USD'
          */
         "currencies": string;
         /**
           * Moneda.
+          * @default 'PEN'
          */
         "currency": string;
         /**
@@ -4290,14 +5144,17 @@ export namespace Components {
         "disclaimer"?: string;
         /**
           * Cuota inicial máxima (%).
+          * @default 50
          */
         "downMax": number;
         /**
           * Cuota inicial mínima (%).
+          * @default 10
          */
         "downMin": number;
         /**
           * Cuota inicial (%).
+          * @default 20
          */
         "downPayment": number;
         /**
@@ -4310,30 +5167,37 @@ export namespace Components {
         "heading"?: string;
         /**
           * Incluye el seguro de desgravamen.
+          * @default true
          */
         "insurance": boolean;
         /**
           * Seguro mensual, % del saldo.
+          * @default 0.028
          */
         "insuranceRate": number;
         /**
           * Precio del inmueble o bien.
+          * @default 450000
          */
         "price": number;
         /**
           * Tasa efectiva anual (%).
+          * @default 9.5
          */
         "rate": number;
         /**
           * Plazo en años.
+          * @default 20
          */
         "years": number;
         /**
           * Plazo máximo (años).
+          * @default 30
          */
         "yearsMax": number;
         /**
           * Plazo mínimo (años).
+          * @default 5
          */
         "yearsMin": number;
     }
@@ -4346,30 +5210,37 @@ export namespace Components {
     interface SamiLocalePicker {
         /**
           * Alineación del panel.
+          * @default 'end'
          */
         "align": 'start' | 'end';
         /**
           * Botón compacto (solo icono y códigos).
+          * @default false
          */
         "compact": boolean;
         /**
           * Países (array o JSON).
+          * @default []
          */
         "countries": string | LocaleOption[];
         /**
           * Monedas (array o JSON).
+          * @default []
          */
         "currencies": string | LocaleOption[];
         /**
           * Idiomas (array o JSON).
+          * @default []
          */
         "languages": string | LocaleOption[];
         /**
           * Abierto.
+          * @default false
          */
         "open": boolean;
         /**
           * Valor: `{ "country": "PE", "language": "es", "currency": "PEN" }` (objeto o JSON).
+          * @default {}
          */
         "value": string | LocaleValue;
     }
@@ -4401,14 +5272,17 @@ export namespace Components {
     interface SamiMap {
         /**
           * Atribución obligatoria del proveedor de teselas (texto).
+          * @default '© OpenStreetMap'
          */
         "attribution": string;
         /**
           * Enlace de la atribución.
+          * @default 'https://www.openstreetmap.org/copyright'
          */
         "attributionHref": string;
         /**
           * Centro: `"lat,lng"` o `[lat, lng]`.
+          * @default '-12.0464,-77.0428'
          */
         "center": string | number[];
         /**
@@ -4417,10 +5291,17 @@ export namespace Components {
         "clearRoute": () => Promise<void>;
         /**
           * Atenúa e invierte las teselas en tema oscuro.
+          * @default true
          */
         "darkTiles": boolean;
         /**
+          * Botón de pantalla completa.
+          * @default false
+         */
+        "expandable": boolean;
+        /**
           * Encaja la vista para que se vean todos los marcadores al cargar.
+          * @default false
          */
         "fitMarkers": boolean;
         /**
@@ -4441,10 +5322,12 @@ export namespace Components {
         "getRoute": () => Promise<MapRoute>;
         /**
           * Alto del mapa (CSS).
+          * @default '360px'
          */
         "height": string;
         /**
           * Con `false`, mapa fijo (para tarjetas): sin controles, sin arrastre y sin foco.
+          * @default true
          */
         "interactive": boolean;
         /**
@@ -4452,43 +5335,63 @@ export namespace Components {
          */
         "label"?: string;
         /**
+          * Muestra el nombre de todos los marcadores junto al pin.
+          * @default false
+         */
+        "labels": boolean;
+        /**
           * Muestra el botón «Mi ubicación» (pide permiso de geolocalización).
+          * @default false
          */
         "locate": boolean;
         /**
           * Estilo de las teselas: `standard` (color), `gray` (gris, deja destacar los datos) o `muted` (suave).
+          * @default 'standard'
          */
         "mapStyle": 'standard' | 'gray' | 'muted';
         /**
           * Marcadores: array o JSON.
+          * @default []
          */
         "markers": string | MapMarker[];
         /**
           * Zoom máximo permitido (el servidor de teselas suele llegar a 18–19).
+          * @default 18
          */
         "maxZoom": number;
         /**
           * Zoom mínimo permitido.
+          * @default 2
          */
         "minZoom": number;
         /**
           * Modo «poner pin»: cursor de mira; cada clic en el mapa emite `samiMapClick`.
+          * @default false
          */
         "pinMode": boolean;
         /**
+          * Ficha del marcador: `float` sobre el pin o `dock` fija abajo, a lo ancho (con foto a la izquierda).
+          * @default 'float'
+         */
+        "popup": 'float' | 'dock';
+        /**
           * Puntos de la ruta `[[lat, lng], …]` (JSON o array). Se actualiza al editarla.
+          * @default []
          */
         "route": string | Array<[number, number]>;
         /**
           * Modo ruta: pulsar el mapa (o Intro) añade un punto; los puntos se arrastran y el «+» de cada tramo inserta otro.
+          * @default false
          */
         "routeMode": boolean;
         /**
           * Velocidad en km/h para estimar el tiempo de cada tramo (0 = sin tiempo).
+          * @default 0
          */
         "routeSpeed": number;
         /**
           * Color de la ruta.
+          * @default 'accent'
          */
         "routeTone": 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
         /**
@@ -4497,26 +5400,35 @@ export namespace Components {
         "selected"?: string;
         /**
           * Rutas, zonas y radios: array o JSON (ver `MapShape`).
+          * @default []
          */
         "shapes": string | MapShape[];
         /**
           * Muestra las coordenadas mientras se arrastra un marcador o un punto.
+          * @default true
          */
         "showCoords": boolean;
         /**
           * Escala gráfica (m/km).
+          * @default true
          */
         "showScale": boolean;
         /**
           * Plantilla de teselas: `{z}`, `{x}`, `{y}` y opcional `{s}` (a, b, c).
+          * @default 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
          */
         "tileUrl": string;
+        /**
+          * Entra o sale de pantalla completa (el mapa ocupa la ventana; Esc sale).
+         */
+        "toggleExpand": (force?: boolean) => Promise<void>;
         /**
           * Quita el último punto de la ruta.
          */
         "undoRoute": () => Promise<void>;
         /**
           * Zoom (2 = continente, 12 = ciudad, 16 = calle).
+          * @default 12
          */
         "zoom": number;
         /**
@@ -4542,6 +5454,7 @@ export namespace Components {
         "artwork"?: string;
         /**
           * Reproduce al cargar (los navegadores lo permiten solo en silencio o tras una interacción).
+          * @default false
          */
         "autoplay": boolean;
         /**
@@ -4550,10 +5463,12 @@ export namespace Components {
         "captions"?: string;
         /**
           * Idioma de los subtítulos.
+          * @default 'es'
          */
         "captionsLang": string;
         /**
           * Capítulos: `[{ "time": 0, "label": "Introducción" }]`. Se marcan en la barra.
+          * @default []
          */
         "chapters": string | MediaChapter[];
         /**
@@ -4562,10 +5477,12 @@ export namespace Components {
         "description"?: string;
         /**
           * Muestra el botón «siguiente» (emite `samiNext`).
+          * @default false
          */
         "hasNext": boolean;
         /**
           * Muestra el botón «anterior» (emite `samiPrevious`).
+          * @default false
          */
         "hasPrevious": boolean;
         /**
@@ -4574,11 +5491,16 @@ export namespace Components {
         "heading"?: string;
         /**
           * `video` o `audio`.
+          * @default 'video'
          */
         "kind": 'video' | 'audio';
+        /**
+          * @default false
+         */
         "loop": boolean;
         /**
           * Empieza en silencio.
+          * @default false
          */
         "muted": boolean;
         /**
@@ -4591,6 +5513,7 @@ export namespace Components {
         "play": () => Promise<void>;
         /**
           * Velocidades disponibles.
+          * @default '0.75,1,1.25,1.5,2'
          */
         "playbackRates": string;
         /**
@@ -4599,6 +5522,7 @@ export namespace Components {
         "poster"?: string;
         /**
           * Proporción del vídeo.
+          * @default '16 / 9'
          */
         "ratio": string;
         /**
@@ -4623,10 +5547,12 @@ export namespace Components {
     interface SamiMenuItem {
         /**
           * Estado de una opción checkbox/radio.
+          * @default false
          */
         "checked": boolean;
         /**
           * Marca el enlace de la página actual (aria-current="page").
+          * @default false
          */
         "current": boolean;
         /**
@@ -4635,6 +5561,7 @@ export namespace Components {
         "description"?: string;
         /**
           * Deshabilitado (sigue siendo legible y anunciado).
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -4663,14 +5590,17 @@ export namespace Components {
         "target"?: string;
         /**
           * danger para acciones destructivas.
+          * @default 'default'
          */
         "tone": 'default' | 'danger';
         /**
           * item: acción normal. checkbox/radio: opción marcable con su estado anunciado.
+          * @default 'item'
          */
         "type": 'item' | 'checkbox' | 'radio';
         /**
           * Marca de no leído (punto + texto accesible).
+          * @default false
          */
         "unread": boolean;
         /**
@@ -4698,10 +5628,12 @@ export namespace Components {
         "fullscreenBelow"?: 'sm' | 'md' | 'lg';
         /**
           * Título del diálogo (nombre accesible).
+          * @default ''
          */
         "heading": string;
         /**
           * Oculta la X (el diálogo debe ofrecer otra forma de cerrar en el pie).
+          * @default false
          */
         "hideClose": boolean;
         /**
@@ -4710,10 +5642,12 @@ export namespace Components {
         "icon"?: string;
         /**
           * Abierto/cerrado.
+          * @default false
          */
         "open": boolean;
         /**
           * Si true, el clic en el fondo no cierra (formularios largos con cambios); el diálogo «rebota» para indicarlo.
+          * @default false
          */
         "persistent": boolean;
         /**
@@ -4722,10 +5656,12 @@ export namespace Components {
         "show": () => Promise<void>;
         /**
           * Ancho: sm 420px, md 560px, lg 760px, xl 1040px, 2xl 1320px o pantalla completa.
+          * @default 'md'
          */
         "size": 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'fullscreen';
         /**
           * `danger` o `critical` para confirmar acciones destructivas: icono de aviso y `role="alertdialog"`. Acepta también los estados de `utils/status` (`forbidden`, `expired`, `maintenance`…), con su icono.
+          * @default 'default'
          */
         "tone": 'default' | 'danger' | 'warning' | 'critical' | ToneOrStatus;
     }
@@ -4747,18 +5683,22 @@ export namespace Components {
     interface SamiNav {
         /**
           * Solo iconos (barra lateral contraída). El contenedor decide el ancho (~64 px).
+          * @default false
          */
         "collapsed": boolean;
         /**
           * Grupos de navegación (array o JSON).
+          * @default []
          */
         "data": string | NavGroup[];
         /**
           * Muestra el filtro de páginas.
+          * @default false
          */
         "filterable": boolean;
         /**
           * Cómo se marca el ítem activo: fill (fondo tintado) o bar (barra a la izquierda y texto en negrita).
+          * @default 'fill'
          */
         "indicator": 'fill' | 'bar';
         /**
@@ -4771,14 +5711,17 @@ export namespace Components {
         "remember"?: string;
         /**
           * Marca como activo el enlace `#id` de la sección visible al desplazarse.
+          * @default false
          */
         "scrollspy": boolean;
         /**
           * Distancia en px desde arriba a la que una sección pasa a ser la actual (alto de la cabecera fija + margen).
+          * @default 120
          */
         "spyOffset": number;
         /**
           * rail: fondo oscuro de la app (por defecto). light: barra lateral clara.
+          * @default 'rail'
          */
         "variant": 'rail' | 'light';
     }
@@ -4790,6 +5733,7 @@ export namespace Components {
     interface SamiNavOverflow {
         /**
           * Elementos: array o JSON.
+          * @default []
          */
         "items": string | NavOverflowItem[];
         /**
@@ -4806,6 +5750,7 @@ export namespace Components {
         "value"?: string;
         /**
           * Estilo: subrayado (pestañas de sección) o píldora.
+          * @default 'underline'
          */
         "variant": 'underline' | 'pill';
     }
@@ -4827,6 +5772,7 @@ export namespace Components {
         "getStack": () => Promise<string[]>;
         /**
           * Usa el historial del navegador: el atrás del navegador vuelve de pantalla.
+          * @default false
          */
         "history": boolean;
         /**
@@ -4851,6 +5797,7 @@ export namespace Components {
         "setRoot": (id: string) => Promise<void>;
         /**
           * Permite volver deslizando desde el borde izquierdo.
+          * @default true
          */
         "swipeBack": boolean;
     }
@@ -4862,18 +5809,22 @@ export namespace Components {
     interface SamiNavbar {
         /**
           * Nombre de la marca (también nombre accesible del enlace de inicio).
+          * @default ''
          */
         "brand": string;
         /**
           * Destino del enlace de la marca.
+          * @default '/'
          */
         "brandHref": string;
         /**
           * Desde qué ancho se ven los enlaces en la barra (por debajo, menú en panel).
+          * @default 'md'
          */
         "expand": 'sm' | 'md' | 'lg' | 'always';
         /**
           * Enlaces: array o JSON.
+          * @default []
          */
         "items": string | NavbarLink[];
         /**
@@ -4886,14 +5837,17 @@ export namespace Components {
         "logo"?: string;
         /**
           * Queda fija arriba al desplazar.
+          * @default false
          */
         "sticky": boolean;
         /**
           * Fondo translúcido con desenfoque (sobre portadas con imagen).
+          * @default false
          */
         "translucent": boolean;
         /**
           * Superficie normal o invertida (oscura).
+          * @default 'surface'
          */
         "variant": 'surface' | 'inverse';
     }
@@ -4908,11 +5862,16 @@ export namespace Components {
      */
     interface SamiNumberField {
         /**
+          * Valida ahora y muestra el error si lo hay. Devuelve si es válido.
+         */
+        "checkValidity": () => Promise<boolean>;
+        /**
           * Moneda para `value-format="currency"`.
          */
         "currency"?: string;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -4921,6 +5880,7 @@ export namespace Components {
         "error"?: string;
         /**
           * Oculta la etiqueta (sigue siendo el nombre accesible).
+          * @default false
          */
         "hideLabel": boolean;
         /**
@@ -4949,22 +5909,34 @@ export namespace Components {
         "prefixText"?: string;
         /**
           * Solo lectura.
+          * @default false
          */
         "readonly": boolean;
         /**
           * Obligatorio.
+          * @default false
          */
         "required": boolean;
+        /**
+          * Mensaje si el campo es obligatorio y está vacío. Por defecto: «Completa este campo».
+         */
+        "requiredMessage"?: string;
+        /**
+          * Quita el error calculado y vuelve al estado inicial.
+         */
+        "resetValidation": () => Promise<void>;
         /**
           * Da el foco al campo.
          */
         "setFocus": () => Promise<void>;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size": 'sm' | 'md' | 'lg';
         /**
           * Paso de los botones y las flechas. Define también los decimales.
+          * @default 1
          */
         "step": number;
         /**
@@ -4972,11 +5944,16 @@ export namespace Components {
          */
         "suffixText"?: string;
         /**
+          * Cómo se valida. `proactive` (por defecto): tras el primer intento, el error desaparece en cuanto el valor es correcto. `reactive`: solo al pedirlo (`checkValidity()` o el envío de `sami-form`); el error se queda hasta entonces. Si se omite, se hereda del `sami-form` (o del contenedor con `validation`) más cercano.
+         */
+        "validation"?: ValidationMode;
+        /**
           * Valor. Vacío = sin valor.
          */
         "value"?: number;
         /**
           * Formato del texto que se anuncia (aria-valuetext).
+          * @default 'number'
          */
         "valueFormat": ValueFormat;
     }
@@ -4997,6 +5974,7 @@ export namespace Components {
         "offlineText"?: string;
         /**
           * Cuánto se ve «Conexión recuperada» (ms; 0 para no mostrarlo).
+          * @default 3000
          */
         "onlineDuration": number;
         /**
@@ -5005,6 +5983,7 @@ export namespace Components {
         "onlineText"?: string;
         /**
           * Dónde se muestra.
+          * @default 'top'
          */
         "position": 'top' | 'bottom' | 'inline';
     }
@@ -5021,6 +6000,7 @@ export namespace Components {
         "doneLabel"?: string;
         /**
           * Abierta. Con `storage-key`, se abre sola la primera vez.
+          * @default false
          */
         "open": boolean;
         /**
@@ -5033,6 +6013,7 @@ export namespace Components {
         "reset": () => Promise<void>;
         /**
           * Diapositivas: JSON o array de `{ title, text?, icon?, image?, alt? }`.
+          * @default []
          */
         "slides": string | OnboardingSlide[];
         /**
@@ -5053,6 +6034,7 @@ export namespace Components {
         "courier"?: string | Courier;
         /**
           * Clave del paso actual.
+          * @default 'received'
          */
         "current": string;
         /**
@@ -5073,10 +6055,12 @@ export namespace Components {
         "orderId"?: string;
         /**
           * Estado general.
+          * @default 'active'
          */
         "status": 'active' | 'cancelled';
         /**
           * Pasos (array o JSON). Por defecto: recibido, confirmado, en preparación, en camino y entregado.
+          * @default []
          */
         "steps": string | TrackerStep[];
     }
@@ -5088,6 +6072,7 @@ export namespace Components {
     interface SamiOtpInput {
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -5104,10 +6089,12 @@ export namespace Components {
         "label"?: string;
         /**
           * Número de casillas.
+          * @default 6
          */
         "length": number;
         /**
           * Oculta los caracteres (como una contraseña).
+          * @default false
          */
         "mask": boolean;
         /**
@@ -5124,10 +6111,12 @@ export namespace Components {
         "setFocus": () => Promise<void>;
         /**
           * Solo dígitos (teclado numérico en móvil) o alfanumérico.
+          * @default 'numeric'
          */
         "type": 'numeric' | 'alphanumeric';
         /**
           * Valor actual.
+          * @default ''
          */
         "value": string;
     }
@@ -5141,6 +6130,7 @@ export namespace Components {
         "description"?: string;
         /**
           * Título de la página.
+          * @default ''
          */
         "heading": string;
     }
@@ -5151,48 +6141,59 @@ export namespace Components {
     interface SamiPagination {
         /**
           * Página actual (1-based).
+          * @default 1
          */
         "page": number;
         /**
           * Elementos por página.
+          * @default 10
          */
         "pageSize": number;
         /**
           * Muestra el texto del rango.
+          * @default true
          */
         "showRange": boolean;
         /**
           * Total de elementos.
+          * @default 0
          */
         "total": number;
     }
     interface SamiParagraph {
         /**
           * Alineación del texto.
+          * @default ''
          */
         "align"?: string;
         /**
           * Color del texto (nombre del enum de colores de SAMI).
+          * @default ''
          */
         "color"?: string;
         /**
           * Decoración del texto (`none`, `underline`…).
+          * @default ''
          */
         "decoration"?: string;
         /**
           * Aplica el estilo de encabezado `sami-{heading}` (p. ej. `h1`).
+          * @default ''
          */
         "heading"?: string;
         /**
           * Transformación del texto (`uppercase`…).
+          * @default ''
          */
         "transform"?: string;
         /**
           * Variante: `title` o `subtitle`.
+          * @default ""
          */
         "type": string;
         /**
           * Peso de la fuente (`bold`, `600`…).
+          * @default ''
          */
         "weigth"?: string;
     }
@@ -5204,14 +6205,16 @@ export namespace Components {
     interface SamiPasswordField {
         /**
           * `new-password` (alta o cambio, por defecto) o `current-password` (inicio de sesión: sin medidor).
+          * @default 'new-password'
          */
         "autocomplete": 'new-password' | 'current-password';
         /**
-          * Valida el formato ahora y muestra el error si lo hay. Devuelve si es válido.
+          * Valida ahora y muestra el error si lo hay. Devuelve si es válido.
          */
         "checkValidity": () => Promise<boolean>;
         /**
           * Desactiva el campo y el botón mostrar.
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -5220,6 +6223,7 @@ export namespace Components {
         "error"?: string;
         /**
           * Oculta la etiqueta visualmente (sigue disponible para lectores de pantalla).
+          * @default false
          */
         "hideLabel": boolean;
         /**
@@ -5232,14 +6236,17 @@ export namespace Components {
         "isValid": () => Promise<boolean>;
         /**
           * Etiqueta visible (y nombre accesible).
+          * @default ''
          */
         "label": string;
         /**
           * Longitud máxima admitida (evita cargas enormes hacia el servidor).
+          * @default 128
          */
         "maxLength": number;
         /**
           * Longitud mínima (regla por defecto).
+          * @default 8
          */
         "minLength": number;
         /**
@@ -5260,8 +6267,17 @@ export namespace Components {
         "placeholder"?: string;
         /**
           * Campo obligatorio.
+          * @default false
          */
         "required": boolean;
+        /**
+          * Mensaje si el campo es obligatorio y está vacío. Por defecto: «Completa este campo».
+         */
+        "requiredMessage"?: string;
+        /**
+          * Quita el error calculado y vuelve al estado inicial (p. ej. al vaciar el formulario).
+         */
+        "resetValidation": () => Promise<void>;
         /**
           * Requisitos propios: `[{ id, label, pattern?, min? }]` (array o JSON). Por defecto: longitud mínima, mayúsculas y minúsculas, un número. `[]` los oculta.
          */
@@ -5272,12 +6288,50 @@ export namespace Components {
         "setFocus": () => Promise<void>;
         /**
           * Muestra el medidor de fuerza (solo con `new-password`).
+          * @default true
          */
         "showStrength": boolean;
         /**
+          * Cómo se valida. `proactive` (por defecto): tras el primer intento se valida mientras se escribe y el error desaparece en cuanto el valor es correcto. `reactive`: solo al pedirlo (`checkValidity()` o el envío de `sami-form`); el error se queda hasta entonces. Si se omite, se hereda del `sami-form` (o del contenedor con `validation`) más cercano.
+         */
+        "validation"?: ValidationMode;
+        /**
           * Contraseña actual.
+          * @default ''
          */
         "value": string;
+    }
+    /**
+     * Datos para pagar o donar por transferencia o billetera: número de Yape o
+     * Plin, cuenta y CCI, cada uno con su botón «Copiar», el titular y la nota
+     * de qué hacer después («Envía la captura por WhatsApp»). `layout="inline"`
+     * pone un único medio en una fila (pie de página, «Apoya mis proyectos»).
+     * No procesa pagos: solo muestra y copia los datos. Para cobrar con tarjeta
+     * usa una pasarela.
+     */
+    interface SamiPayInfo {
+        /**
+          * Título («Formas de pago»).
+         */
+        "heading"?: string;
+        /**
+          * Titular de las cuentas («A nombre de Norte Labs S.A.C.»).
+         */
+        "holder"?: string;
+        /**
+          * `card` (tarjeta con un medio por columna) o `inline` (una fila compacta).
+          * @default 'card'
+         */
+        "layout": 'card' | 'inline';
+        /**
+          * Medios: array o JSON `[{ "name": "Yape", "value": "+51 900 000 123", "brands": ["Yape", "Plin"] }]`.
+          * @default []
+         */
+        "methods": string | PayMethod[];
+        /**
+          * Indicación final (qué hacer después de pagar).
+         */
+        "note"?: string;
     }
     /**
      * Tarjeta de pago dibujada: vista previa en el formulario de pago, tarjetas
@@ -5292,6 +6346,7 @@ export namespace Components {
         "bank"?: string;
         /**
           * Marca.
+          * @default 'visa'
          */
         "brand": PaymentCardBrand;
         /**
@@ -5300,18 +6355,22 @@ export namespace Components {
         "cvc"?: string;
         /**
           * Vencimiento («MM/AA»).
+          * @default ''
          */
         "expiry": string;
         /**
           * Muestra el reverso (banda y CVC).
+          * @default false
          */
         "flipped": boolean;
         /**
           * Congelada: se ve apagada y lo dice en el nombre accesible.
+          * @default false
          */
         "frozen": boolean;
         /**
           * Titular.
+          * @default ''
          */
         "holder": string;
         /**
@@ -5320,6 +6379,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Últimas 4 cifras.
+          * @default ''
          */
         "last4": string;
         /**
@@ -5328,10 +6388,12 @@ export namespace Components {
         "number"?: string;
         /**
           * Muestra el número completo en lugar de •••• 1234.
+          * @default false
          */
         "reveal": boolean;
         /**
           * Color.
+          * @default 'blue'
          */
         "theme": 'blue' | 'dark' | 'green' | 'violet';
     }
@@ -5350,6 +6412,7 @@ export namespace Components {
     interface SamiPinPad {
         /**
           * Emite `samiComplete` al completar la clave; si es `false`, muestra «Confirmar».
+          * @default true
          */
         "autoSubmit": boolean;
         /**
@@ -5362,6 +6425,7 @@ export namespace Components {
         "description"?: string;
         /**
           * Deshabilitado (p. ej. mientras se valida).
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -5378,6 +6442,7 @@ export namespace Components {
         "heading"?: string;
         /**
           * Acepta el teclado físico cuando el foco está dentro.
+          * @default true
          */
         "keyboard": boolean;
         /**
@@ -5386,6 +6451,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Cantidad de dígitos (4 a 12).
+          * @default 4
          */
         "length": number;
         /**
@@ -5394,14 +6460,17 @@ export namespace Components {
         "reshuffle": () => Promise<void>;
         /**
           * Botón para ver u ocultar la clave.
+          * @default false
          */
         "revealable": boolean;
         /**
           * Orden de los números: `off` (ordenados), `load` (al azar al abrir) o `press` (al azar tras cada pulsación).
+          * @default 'off'
          */
         "shuffle": PinPadShuffle;
         /**
           * Tamaño de las teclas.
+          * @default 'md'
          */
         "size": 'sm' | 'md' | 'lg';
         /**
@@ -5423,6 +6492,7 @@ export namespace Components {
         "anchor"?: string;
         /**
           * Cierra al elegir un ítem.
+          * @default true
          */
         "closeOnSelect": boolean;
         /**
@@ -5431,6 +6501,7 @@ export namespace Components {
         "hide": (returnFocus?: boolean) => Promise<void>;
         /**
           * menu: lista de acciones (role=menu). dialog: panel con contenido libre (notificaciones).
+          * @default 'menu'
          */
         "kind": 'menu' | 'dialog';
         /**
@@ -5439,10 +6510,12 @@ export namespace Components {
         "label"?: string;
         /**
           * Abierto/cerrado.
+          * @default false
          */
         "open": boolean;
         /**
           * Alineación respecto al disparador. `top-*` abre hacia arriba (menú de usuario al pie de una barra lateral); `right-start` abre al lado (barra lateral contraída). Si no cabe en el lado pedido, se coloca en el opuesto.
+          * @default 'bottom-end'
          */
         "placement": 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end' | 'right-start';
         /**
@@ -5451,6 +6524,7 @@ export namespace Components {
         "show": (focusFirst?: boolean) => Promise<void>;
         /**
           * Ancho del panel (CSS).
+          * @default '220px'
          */
         "width": string;
     }
@@ -5478,6 +6552,7 @@ export namespace Components {
         "excerpt"?: string;
         /**
           * Título del artículo.
+          * @default ''
          */
         "heading": string;
         /**
@@ -5490,10 +6565,12 @@ export namespace Components {
         "image"?: string;
         /**
           * `vertical` (rejilla) u `horizontal` (lista).
+          * @default 'vertical'
          */
         "layout": 'vertical' | 'horizontal';
         /**
           * Nivel del título.
+          * @default 3
          */
         "level": 2 | 3 | 4;
         /**
@@ -5502,6 +6579,7 @@ export namespace Components {
         "readTime"?: number;
         /**
           * Etiquetas: array o JSON `["Stencil", "Accesibilidad"]`.
+          * @default []
          */
         "tags": string | string[];
     }
@@ -5513,14 +6591,17 @@ export namespace Components {
     interface SamiPreviewFrame {
         /**
           * Dispositivo.
+          * @default 'desktop'
          */
         "device": 'desktop' | 'mobile';
         /**
           * Nombre accesible de la región («Vista previa: inicio de sesión»).
+          * @default 'Vista previa'
          */
         "label": string;
         /**
           * Alto mínimo del área de la pantalla, en px.
+          * @default 560
          */
         "minHeight": number;
         /**
@@ -5537,10 +6618,12 @@ export namespace Components {
     interface SamiPriceBreakdown {
         /**
           * Las líneas se pliegan tras «Ver desglose» (el total siempre se ve).
+          * @default false
          */
         "collapsible": boolean;
         /**
           * Moneda (ISO 4217).
+          * @default 'PEN'
          */
         "currency": string;
         /**
@@ -5557,6 +6640,7 @@ export namespace Components {
         "heading"?: string;
         /**
           * Líneas (array o JSON).
+          * @default []
          */
         "lines": string | PriceLine[];
         /**
@@ -5581,14 +6665,17 @@ export namespace Components {
         "annualNote"?: string;
         /**
           * Facturación.
+          * @default 'monthly'
          */
         "billing": 'monthly' | 'annual';
         /**
           * Moneda por defecto.
+          * @default 'USD'
          */
         "currency": string;
         /**
           * Planes (array o JSON).
+          * @default []
          */
         "plans": string | PricingPlan[];
         /**
@@ -5600,13 +6687,24 @@ export namespace Components {
      * Proceso de trabajo o trayectoria. `steps`: pasos numerados en rejilla
      * («1. Diagnóstico · 2. Propuesta · 3. Ejecución»). `timeline`: línea vertical
      * con fechas (experiencia profesional, historia de la empresa, hitos).
+     * `milestones`: línea horizontal con un punto por hito (trayectoria por años,
+     * etapas de un trámite); en un espacio estrecho pasa a vertical.
+     * `flow`: nodos en fila unidos por flechas (flujo de un pago, de una reserva,
+     * de un proceso de negocio), con icono o ilustración, número opcional
+     * (`numbered`), insignia y nodo destacado; en un espacio estrecho se apilan.
      * Es una lista ordenada: los lectores de pantalla anuncian «paso n de N».
      * Para el progreso de un formulario usa sami-stepper; para actividad
      * con fechas relativas, sami-timeline.
      */
     interface SamiProcess {
         /**
+          * En `flow`, unión entre nodos: flecha o chevrón.
+          * @default 'arrow'
+         */
+        "connector": 'arrow' | 'chevron';
+        /**
           * Pasos: array o JSON `[{ "title": "Diagnóstico", "description": "…", "meta": "Semana 1" }]`.
+          * @default []
          */
         "items": string | ProcessStep[];
         /**
@@ -5615,12 +6713,19 @@ export namespace Components {
         "label"?: string;
         /**
           * Nivel de los títulos de cada paso.
+          * @default 3
          */
         "level": 3 | 4;
         /**
-          * Disposición.
+          * En `flow`, numera los nodos.
+          * @default false
          */
-        "variant": 'steps' | 'timeline';
+        "numbered": boolean;
+        /**
+          * Disposición.
+          * @default 'steps'
+         */
+        "variant": 'steps' | 'timeline' | 'milestones' | 'flow';
     }
     /**
      * Tarjeta de producto para menús, tiendas y ofertas: foto, nombre,
@@ -5632,6 +6737,7 @@ export namespace Components {
     interface SamiProductCard {
         /**
           * Acción: selector de cantidad, botón o ninguna.
+          * @default 'stepper'
          */
         "action": 'stepper' | 'button' | 'none';
         /**
@@ -5644,6 +6750,7 @@ export namespace Components {
         "badge"?: string;
         /**
           * Moneda ISO 4217.
+          * @default 'PEN'
          */
         "currency": string;
         /**
@@ -5656,6 +6763,7 @@ export namespace Components {
         "endsAt"?: string;
         /**
           * Modos de entrega: `delivery`, `pickup`, `local` (array o lista).
+          * @default []
          */
         "fulfilment": string | Fulfilment[];
         /**
@@ -5672,14 +6780,17 @@ export namespace Components {
         "image"?: string;
         /**
           * Texto alternativo de la foto (por defecto, vacío: la foto es decorativa).
+          * @default ''
          */
         "imageAlt": string;
         /**
           * `vertical` (foto arriba) u `horizontal` (texto a la izquierda y foto a la derecha, para menús).
+          * @default 'vertical'
          */
         "layout": 'vertical' | 'horizontal';
         /**
           * Máximo por pedido.
+          * @default 20
          */
         "maxQuantity": number;
         /**
@@ -5696,6 +6807,7 @@ export namespace Components {
         "oldPrice"?: number;
         /**
           * Toda la tarjeta emite `samiOpen` (p. ej. para abrir las opciones en un modal).
+          * @default false
          */
         "openable": boolean;
         /**
@@ -5704,10 +6816,12 @@ export namespace Components {
         "price"?: number;
         /**
           * Antepone «Desde» al precio.
+          * @default false
          */
         "priceFrom": boolean;
         /**
           * Cantidad en el carrito.
+          * @default 0
          */
         "quantity": number;
         /**
@@ -5724,10 +6838,12 @@ export namespace Components {
         "soldCount"?: number;
         /**
           * Agotado: atenúa la tarjeta y desactiva la acción.
+          * @default false
          */
         "soldOut": boolean;
         /**
           * Etiquetas (array o lista separada por comas).
+          * @default []
          */
         "tags": string | string[];
     }
@@ -5740,10 +6856,12 @@ export namespace Components {
     interface SamiProductOptions {
         /**
           * Precio base del producto.
+          * @default 0
          */
         "basePrice": number;
         /**
           * Moneda ISO 4217.
+          * @default 'PEN'
          */
         "currency": string;
         /**
@@ -5752,30 +6870,37 @@ export namespace Components {
         "getDetail": () => Promise<ProductOptionsDetail>;
         /**
           * Grupos (array o JSON).
+          * @default []
          */
         "groups": string | ProductOptionGroup[];
         /**
           * Máximo del producto por pedido.
+          * @default 20
          */
         "maxQuantity": number;
         /**
           * Instrucciones especiales.
+          * @default ''
          */
         "notes": string;
         /**
           * Cantidad del producto.
+          * @default 1
          */
         "quantity": number;
         /**
           * Muestra el campo de instrucciones especiales.
+          * @default true
          */
         "showNotes": boolean;
         /**
           * Muestra el selector de cantidad.
+          * @default true
          */
         "showQuantity": boolean;
         /**
           * Muestra el botón de enviar con el total.
+          * @default true
          */
         "showSubmit": boolean;
         /**
@@ -5788,6 +6913,7 @@ export namespace Components {
         "validate": () => Promise<boolean>;
         /**
           * Selección: `{ grupo: { opción: cantidad } }` (objeto o JSON).
+          * @default {}
          */
         "value": string | ProductOptionsValue;
     }
@@ -5798,10 +6924,12 @@ export namespace Components {
     interface SamiProgress {
         /**
           * Rayas en movimiento (implica `striped`; se detiene con «reducir movimiento»).
+          * @default false
          */
         "animated": boolean;
         /**
           * Progreso sin valor conocido (carga en curso).
+          * @default false
          */
         "indeterminate": boolean;
         /**
@@ -5810,6 +6938,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Valor máximo.
+          * @default 100
          */
         "max": number;
         /**
@@ -5818,22 +6947,27 @@ export namespace Components {
         "segments"?: string | Array<{ label: string; value: number }>;
         /**
           * Muestra el porcentaje a la derecha de la etiqueta.
+          * @default true
          */
         "showValue": boolean;
         /**
           * Grosor de la barra.
+          * @default 'md'
          */
         "size": 'sm' | 'md' | 'lg';
         /**
           * Relleno con rayas diagonales.
+          * @default false
          */
         "striped": boolean;
         /**
           * Tono o estado (`processing`, `completed`, `failed`, `degraded`, `critical`…). `auto` pasa a warning ≥ 80 % y a danger ≥ 95 %.
+          * @default 'accent'
          */
         "tone": 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'critical' | 'neutral' | 'discovery' | 'auto' | ToneOrStatus;
         /**
           * Valor actual.
+          * @default 0
          */
         "value": number;
         /**
@@ -5859,6 +6993,7 @@ export namespace Components {
         "clear": () => Promise<void>;
         /**
           * Oculto tras un enlace hasta que se pulsa.
+          * @default false
          */
         "collapsed": boolean;
         /**
@@ -5883,18 +7018,21 @@ export namespace Components {
         "placeholder"?: string;
         /**
           * Estado.
+          * @default 'idle'
          */
         "status": 'idle' | 'loading' | 'applied' | 'error';
         /**
           * Convierte el código a mayúsculas al escribir.
+          * @default true
          */
         "uppercase": boolean;
         /**
           * Valida el código: `(code) => ({ ok, message })` o una promesa.
          */
-        "validate"?: (code: string) => PromoResult | Promise<PromoResult>;
+        "validate"?: (code: string) => PromoResult1 | Promise<PromoResult1>;
         /**
           * Código (el aplicado, si `status="applied"`).
+          * @default ''
          */
         "value": string;
     }
@@ -5906,10 +7044,12 @@ export namespace Components {
     interface SamiQrCode {
         /**
           * Color de fondo (en tema oscuro conviene mantenerlo claro para que se pueda leer).
+          * @default '#ffffff'
          */
         "background": string;
         /**
           * Color de los módulos.
+          * @default '#111111'
          */
         "color": string;
         /**
@@ -5918,22 +7058,27 @@ export namespace Components {
         "label"?: string;
         /**
           * Nivel de corrección: L (7 %), M (15 %), Q (25 %) o H (30 %).
+          * @default 'M'
          */
         "level": QrLevel;
         /**
           * Zona de silencio en módulos (la norma pide 4).
+          * @default 4
          */
         "margin": number;
         /**
           * Muestra el texto codificado debajo (útil para enlaces y claves).
+          * @default false
          */
         "showValue": boolean;
         /**
           * Lado en píxeles.
+          * @default 160
          */
         "size": number;
         /**
           * Texto o enlace que se codifica.
+          * @default ''
          */
         "value": string;
     }
@@ -5950,18 +7095,22 @@ export namespace Components {
         "addLabel"?: string;
         /**
           * Con cantidad 0 muestra un botón «Agregar» en lugar de − 0 +.
+          * @default true
          */
         "collapsible": boolean;
         /**
           * Deshabilitado (p. ej. producto agotado).
+          * @default false
          */
         "disabled": boolean;
         /**
           * Máximo.
+          * @default 99
          */
         "max": number;
         /**
           * Mínimo (con `collapsible`, 0 muestra el botón «Agregar»).
+          * @default 0
          */
         "min": number;
         /**
@@ -5974,18 +7123,22 @@ export namespace Components {
         "setFocus": () => Promise<void>;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size": 'sm' | 'md';
         /**
           * Paso de cada pulsación.
+          * @default 1
          */
         "step": number;
         /**
           * Cantidad actual.
+          * @default 0
          */
         "value": number;
         /**
           * `solid`: botón de acento; `outline`: borde.
+          * @default 'solid'
          */
         "variant": 'solid' | 'outline';
     }
@@ -5999,10 +7152,12 @@ export namespace Components {
     interface SamiQuiz {
         /**
           * Permite repetir.
+          * @default true
          */
         "allowRetry": boolean;
         /**
           * `instant`: corrige cada pregunta. `end`: solo al final.
+          * @default 'instant'
          */
         "feedback": 'instant' | 'end';
         /**
@@ -6015,10 +7170,12 @@ export namespace Components {
         "heading"?: string;
         /**
           * Nota mínima para aprobar (%).
+          * @default 70
          */
         "passScore": number;
         /**
           * Preguntas (array o JSON).
+          * @default []
          */
         "questions": string | QuizQuestion[];
         /**
@@ -6033,7 +7190,12 @@ export namespace Components {
      */
     interface SamiRadioGroup {
         /**
+          * Valida ahora y muestra el error si lo hay. Devuelve si es válido.
+         */
+        "checkValidity": () => Promise<boolean>;
+        /**
           * Deshabilita todo el grupo.
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -6042,6 +7204,7 @@ export namespace Components {
         "error"?: string;
         /**
           * Oculta el título visualmente (sigue siendo el nombre accesible).
+          * @default false
          */
         "hideLabel": boolean;
         /**
@@ -6058,22 +7221,43 @@ export namespace Components {
         "name"?: string;
         /**
           * Opciones: array o JSON `[{ "value": "a", "label": "A", "hint": "…" }]`.
+          * @default []
          */
         "options": string | RadioOption[];
         /**
           * Disposición.
+          * @default 'vertical'
          */
         "orientation": 'vertical' | 'horizontal';
         /**
           * Obligatorio.
+          * @default false
          */
         "required": boolean;
         /**
+          * Mensaje si el campo es obligatorio y está vacío. Por defecto: «Elige una opción».
+         */
+        "requiredMessage"?: string;
+        /**
+          * Quita el error calculado y vuelve al estado inicial.
+         */
+        "resetValidation": () => Promise<void>;
+        /**
+          * Enfoca la opción elegida o, si no hay, la primera disponible.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Cómo se valida. `proactive` (por defecto): tras el primer intento, el error desaparece en cuanto el valor es correcto. `reactive`: solo al pedirlo (`checkValidity()` o el envío de `sami-form`); el error se queda hasta entonces. Si se omite, se hereda del `sami-form` (o del contenedor con `validation`) más cercano.
+         */
+        "validation"?: ValidationMode;
+        /**
           * Valor seleccionado.
+          * @default ''
          */
         "value": string;
         /**
           * Aspecto: radios clásicos o tarjetas seleccionables (planes, paquetes, tipos de servicio).
+          * @default 'default'
          */
         "variant": 'default' | 'cards';
     }
@@ -6086,18 +7270,22 @@ export namespace Components {
     interface SamiRange {
         /**
           * Moneda para valueFormat="currency".
+          * @default 'USD'
          */
         "currency": string;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled": boolean;
         /**
           * Dos tiradores para elegir un intervalo.
+          * @default false
          */
         "dual": boolean;
         /**
           * Oculta la etiqueta visualmente.
+          * @default false
          */
         "hideLabel": boolean;
         /**
@@ -6110,10 +7298,12 @@ export namespace Components {
         "label"?: string;
         /**
           * Máximo.
+          * @default 100
          */
         "max": number;
         /**
           * Mínimo.
+          * @default 0
          */
         "min": number;
         /**
@@ -6122,26 +7312,32 @@ export namespace Components {
         "name"?: string;
         /**
           * Muestra el mínimo y el máximo bajo la pista.
+          * @default true
          */
         "showLimits": boolean;
         /**
           * Muestra el valor actual junto a la etiqueta.
+          * @default true
          */
         "showValue": boolean;
         /**
           * Paso.
+          * @default 1
          */
         "step": number;
         /**
           * Sufijo tras el valor (p. ej. " GB").
+          * @default ''
          */
         "suffix": string;
         /**
           * Valor: número, o `[desde, hasta]` (array o JSON) con `dual`.
+          * @default 0
          */
         "value": number | string | number[];
         /**
           * Formato del valor mostrado.
+          * @default 'number'
          */
         "valueFormat": ValueFormat;
     }
@@ -6162,22 +7358,27 @@ export namespace Components {
         "clear": () => Promise<void>;
         /**
           * Moneda de `prices`.
+          * @default 'PEN'
          */
         "currency": string;
         /**
           * Fechas no disponibles (array o JSON de AAAA-MM-DD).
+          * @default []
          */
         "disabledDates": string | string[];
         /**
           * Primer día de la semana (0 domingo, 1 lunes).
+          * @default 1
          */
         "firstDayOfWeek": number;
         /**
           * Flexibilidad elegida (días).
+          * @default 0
          */
         "flexible": number;
         /**
           * Opciones de flexibilidad en días: `"0,1,2,3,7"`. Vacío: sin chips.
+          * @default ''
          */
         "flexibleOptions": string;
         /**
@@ -6194,6 +7395,7 @@ export namespace Components {
         "max"?: string;
         /**
           * Noches máximas (0 = sin límite).
+          * @default 0
          */
         "maxNights": number;
         /**
@@ -6202,10 +7404,12 @@ export namespace Components {
         "min"?: string;
         /**
           * Noches mínimas.
+          * @default 1
          */
         "minNights": number;
         /**
           * `range` (dos fechas) o `single` (una).
+          * @default 'range'
          */
         "mode": 'range' | 'single';
         /**
@@ -6214,14 +7418,17 @@ export namespace Components {
         "month"?: string;
         /**
           * Meses visibles a la vez (1 o 2). En pantallas estrechas se apilan.
+          * @default 2
          */
         "months": number;
         /**
           * Precio por día: `{ "2026-05-12": 420 }` (objeto o JSON).
+          * @default {}
          */
         "prices": string | Record<string, number>;
         /**
           * Rango: `"2026-05-12/2026-05-15"` (o solo la fecha en `single`).
+          * @default ''
          */
         "value": string;
     }
@@ -6241,14 +7448,17 @@ export namespace Components {
         "caption"?: string;
         /**
           * Permite quitar la valoración.
+          * @default true
          */
         "clearable": boolean;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled": boolean;
         /**
           * Oculta la etiqueta visible.
+          * @default false
          */
         "hideLabel": boolean;
         /**
@@ -6257,6 +7467,7 @@ export namespace Components {
         "hint"?: string;
         /**
           * Forma: estrella o corazón.
+          * @default 'star'
          */
         "icon": 'star' | 'heart';
         /**
@@ -6269,6 +7480,7 @@ export namespace Components {
         "labels"?: string | string[];
         /**
           * Número de estrellas.
+          * @default 5
          */
         "max": number;
         /**
@@ -6277,22 +7489,27 @@ export namespace Components {
         "name"?: string;
         /**
           * Paso al valorar: 1 (estrellas enteras) o 0.5 (medias).
+          * @default 1
          */
         "precision": 1 | 0.5;
         /**
           * Solo lectura (muestra un promedio).
+          * @default false
          */
         "readonly": boolean;
         /**
           * Muestra el número junto a las estrellas.
+          * @default false
          */
         "showValue": boolean;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size": 'sm' | 'md' | 'lg';
         /**
           * Valor (0 = sin valorar). En `readonly` admite decimales.
+          * @default 0
          */
         "value": number;
     }
@@ -6308,10 +7525,12 @@ export namespace Components {
         "average"?: number;
         /**
           * Medias por aspecto (array o JSON).
+          * @default []
          */
         "categories": string | RatingCategory[];
         /**
           * Reparto: `{ "5": 820, "4": 120, "3": 30, "2": 8, "1": 4 }` o, como lista, de 5 a 1 estrellas: `[820, 120, 30, 8, 4]` (objeto, array o JSON).
+          * @default {}
          */
         "distribution": string | Record<string, number> | number[];
         /**
@@ -6320,6 +7539,7 @@ export namespace Components {
         "heading"?: string;
         /**
           * Escala de las medias (5 o 10).
+          * @default 5
          */
         "scale": number;
     }
@@ -6338,6 +7558,7 @@ export namespace Components {
         "complete": () => Promise<void>;
         /**
           * Desactiva el gesto.
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -6358,6 +7579,7 @@ export namespace Components {
         "releaseText"?: string;
         /**
           * Distancia (px) que hay que tirar para actualizar.
+          * @default 72
          */
         "threshold": number;
     }
@@ -6373,10 +7595,12 @@ export namespace Components {
         "change"?: string;
         /**
           * Tono de la variación.
+          * @default 'neutral'
          */
         "changeTone": 'success' | 'danger' | 'neutral';
         /**
           * Tipo de la vista previa.
+          * @default 'line'
          */
         "chartType": ChartType1;
         /**
@@ -6389,6 +7613,7 @@ export namespace Components {
         "description"?: string;
         /**
           * Nombre del informe.
+          * @default ''
          */
         "heading": string;
         /**
@@ -6397,6 +7622,7 @@ export namespace Components {
         "href"?: string;
         /**
           * Cargando (esqueleto).
+          * @default false
          */
         "loading": boolean;
         /**
@@ -6413,10 +7639,12 @@ export namespace Components {
         "schedule"?: string;
         /**
           * Barras apiladas en la vista previa.
+          * @default false
          */
         "stacked": boolean;
         /**
           * Destacado.
+          * @default false
          */
         "starred": boolean;
         /**
@@ -6425,10 +7653,12 @@ export namespace Components {
         "value"?: string;
         /**
           * Formato de valores.
+          * @default 'number'
          */
         "valueFormat": ValueFormat;
         /**
           * Disposición.
+          * @default 'card'
          */
         "view": 'card' | 'list';
     }
@@ -6440,10 +7670,12 @@ export namespace Components {
     interface SamiReviewScore {
         /**
           * Oculta la valoración en palabras.
+          * @default false
          */
         "hideText": boolean;
         /**
           * `inline`: todo en una línea. `stacked`: palabra y comentarios en dos líneas junto a la cifra.
+          * @default 'stacked'
          */
         "layout": 'inline' | 'stacked';
         /**
@@ -6452,6 +7684,7 @@ export namespace Components {
         "reviews"?: number;
         /**
           * Escala: 10 (nota con recuadro) o 5 (estrella y nota).
+          * @default 10
          */
         "scale": 5 | 10;
         /**
@@ -6460,6 +7693,7 @@ export namespace Components {
         "score": number;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size": 'sm' | 'md' | 'lg';
         /**
@@ -6479,6 +7713,7 @@ export namespace Components {
     interface SamiRichText {
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -6487,6 +7722,7 @@ export namespace Components {
         "error"?: string;
         /**
           * Oculta la etiqueta visible.
+          * @default false
          */
         "hideLabel": boolean;
         /**
@@ -6499,6 +7735,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Atajos Markdown al principio de línea (`# `, `- `, `1. `, `> `…).
+          * @default true
          */
         "markdownShortcuts": boolean;
         /**
@@ -6515,26 +7752,32 @@ export namespace Components {
         "placeholder"?: string;
         /**
           * Solo lectura: muestra el contenido con formato, sin barra ni edición.
+          * @default false
          */
         "readonly": boolean;
         /**
           * Obligatorio.
+          * @default false
          */
         "required": boolean;
         /**
           * Altura mínima en líneas.
+          * @default 6
          */
         "rows": number;
         /**
           * Herramientas, separadas por espacios; `|` agrupa.
+          * @default 'bold italic underline strike code | heading bulletList numberedList quote codeBlock hr | link clear | undo redo'
          */
         "toolbar": string;
         /**
           * Contenido HTML. Se sanea al asignarlo.
+          * @default ''
          */
         "value": string;
         /**
           * Muestra el número de palabras en el pie.
+          * @default false
          */
         "wordCount": boolean;
     }
@@ -6543,6 +7786,9 @@ export namespace Components {
      * Construye la lista a partir de los títulos con `id` del contenido
      * (`target` + `headings`) o de `items`. Clic: desplazamiento suave (salvo
      * movimiento reducido), foco en el título y hash en la URL.
+     * `variant="compact"`: una barra con «Índice · sección actual» que despliega
+     * la lista (catálogos y páginas largas en móvil); con `sticky` queda fija
+     * arriba mientras se lee.
      */
     interface SamiScrollspy {
         /**
@@ -6551,6 +7797,7 @@ export namespace Components {
         "active"?: string;
         /**
           * Títulos que forman el índice (dentro de `target`).
+          * @default 'h2[id], h3[id]'
          */
         "headings": string;
         /**
@@ -6563,12 +7810,67 @@ export namespace Components {
         "label"?: string;
         /**
           * Distancia desde arriba (px) a la que una sección pasa a ser la actual: alto de la barra fija + margen.
+          * @default 96
          */
         "offset": number;
+        /**
+          * Fija la barra arriba al desplazarse (`top` con `--sami-spy-top`).
+          * @default false
+         */
+        "sticky": boolean;
         /**
           * Selector del contenedor del contenido (si tiene scroll propio, se vigila ese scroll). Por defecto, el documento.
          */
         "target"?: string;
+        /**
+          * `list` (índice lateral) o `compact` (barra con la sección actual que despliega el índice).
+          * @default 'list'
+         */
+        "variant": 'list' | 'compact';
+    }
+    /**
+     * Sello circular: una frase alrededor de un anillo y un texto corto al centro
+     * (iniciales, un año, «+18»). Para lemas de marca, certificaciones o «desde
+     * 2005» sobre una foto o una tarjeta. Es una imagen SVG con nombre accesible
+     * (la frase y el centro), o decorativo si el texto ya aparece al lado.
+     * - La frase se reparte sola por todo el anillo; termina en « · » para que el
+     *   final se una con el principio.
+     * - `spin` lo hace girar despacio; no gira si el sistema pide reducir el movimiento.
+     */
+    interface SamiSeal {
+        /**
+          * Nombre accesible; por defecto, la frase y el centro.
+         */
+        "alt"?: string;
+        /**
+          * Decorativo: oculto a los lectores de pantalla.
+          * @default false
+         */
+        "decorative": boolean;
+        /**
+          * Texto corto al centro: iniciales, año o cifra.
+         */
+        "label"?: string;
+        /**
+          * Diámetro en px.
+          * @default 112
+         */
+        "size": number;
+        /**
+          * Gira despacio (se detiene con «reducir movimiento»).
+          * @default false
+         */
+        "spin": boolean;
+        /**
+          * Frase alrededor del anillo (p. ej. «Conciliar es construir paz · Lima»).
+          * @default ''
+         */
+        "text": string;
+        /**
+          * Colores: `solid` (tinta), `accent` (color de marca) u `outline` (sin fondo).
+          * @default 'solid'
+         */
+        "variant": 'solid' | 'accent' | 'outline';
     }
     /**
      * Buscador de varios campos en una sola barra (destino · fechas · viajeros ·
@@ -6582,6 +7884,7 @@ export namespace Components {
     interface SamiSearchBar {
         /**
           * Pasa al siguiente segmento al completar uno.
+          * @default true
          */
         "autoAdvance": boolean;
         /**
@@ -6590,6 +7893,7 @@ export namespace Components {
         "getValues": () => Promise<Record<string, unknown>>;
         /**
           * Botón solo con icono (barra compacta).
+          * @default false
          */
         "iconOnly": boolean;
         /**
@@ -6598,6 +7902,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Tamaño.
+          * @default 'lg'
          */
         "size": 'md' | 'lg';
         /**
@@ -6616,10 +7921,12 @@ export namespace Components {
     interface SamiSearchField {
         /**
           * El panel se alinea con el campo (`field`) o con toda la barra (`bar`).
+          * @default 'field'
          */
         "anchor": 'field' | 'bar';
         /**
           * Botón «Borrar» cuando hay valor.
+          * @default true
          */
         "clearable": boolean;
         /**
@@ -6644,10 +7951,12 @@ export namespace Components {
         "name"?: string;
         /**
           * Abierto.
+          * @default false
          */
         "open": boolean;
         /**
           * Ancho del panel (`auto`: el del contenido; para calendarios usa un ancho fijo, p. ej. `720px`).
+          * @default '360px'
          */
         "panelWidth": string;
         /**
@@ -6664,14 +7973,17 @@ export namespace Components {
         "show": (focus?: boolean) => Promise<void>;
         /**
           * Sugerencias para `type="text"` (array o JSON).
+          * @default []
          */
         "suggestions": string | SearchSuggestion[];
         /**
           * `text` (escribir con sugerencias) o `panel` (abre un panel).
+          * @default 'panel'
          */
         "type": 'text' | 'panel';
         /**
           * Valor (texto del campo o resumen visible del panel).
+          * @default ''
          */
         "value": string;
     }
@@ -6685,10 +7997,12 @@ export namespace Components {
     interface SamiSeatMap {
         /**
           * Asientos accesibles (silla de ruedas).
+          * @default []
          */
         "accessible": string | string[];
         /**
           * Moneda ISO 4217.
+          * @default 'PEN'
          */
         "currency": string;
         /**
@@ -6697,6 +8011,7 @@ export namespace Components {
         "getSelection": () => Promise<{ value: string[]; seats: SeatInfo[]; total: number; }>;
         /**
           * Oculta el resumen de la selección.
+          * @default false
          */
         "hideSummary": boolean;
         /**
@@ -6705,10 +8020,12 @@ export namespace Components {
         "label"?: string;
         /**
           * Máximo por compra.
+          * @default 8
          */
         "max": number;
         /**
           * Filas, de la más cercana al escenario a la más lejana (array o JSON).
+          * @default []
          */
         "rows": string | SeatRow[];
         /**
@@ -6717,14 +8034,17 @@ export namespace Components {
         "stage"?: string;
         /**
           * Asientos ocupados (ids «A5», array o lista separada por comas).
+          * @default []
          */
         "taken": string | string[];
         /**
           * Asientos elegidos.
+          * @default []
          */
         "value": string[] | string;
         /**
           * Zonas (array o JSON).
+          * @default []
          */
         "zones": string | SeatZone[];
     }
@@ -6736,6 +8056,7 @@ export namespace Components {
     interface SamiSectionHeading {
         /**
           * Alineación.
+          * @default 'start'
          */
         "align": 'start' | 'center';
         /**
@@ -6748,10 +8069,12 @@ export namespace Components {
         "eyebrow"?: string;
         /**
           * Título de la sección.
+          * @default ''
          */
         "heading": string;
         /**
           * Nivel del título (2–4) para respetar la jerarquía de la página.
+          * @default 2
          */
         "level": 2 | 3 | 4;
     }
@@ -6762,10 +8085,12 @@ export namespace Components {
     interface SamiSegmented {
         /**
           * Ocupa todo el ancho con segmentos iguales.
+          * @default false
          */
         "block": boolean;
         /**
           * Solo iconos (usa `title` como nombre accesible).
+          * @default false
          */
         "iconOnly": boolean;
         /**
@@ -6774,14 +8099,17 @@ export namespace Components {
         "label"?: string;
         /**
           * Opciones (array o JSON).
+          * @default []
          */
         "options": string | SegmentedOption[];
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size": 'sm' | 'md';
         /**
           * Valor seleccionado.
+          * @default ''
          */
         "value": string;
     }
@@ -6795,7 +8123,12 @@ export namespace Components {
      */
     interface SamiSelect {
         /**
+          * Valida ahora y muestra el error si lo hay. Devuelve si es válido.
+         */
+        "checkValidity": () => Promise<boolean>;
+        /**
           * Deshabilitado.
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -6804,6 +8137,7 @@ export namespace Components {
         "error"?: string;
         /**
           * Oculta la etiqueta visualmente.
+          * @default false
          */
         "hideLabel": boolean;
         /**
@@ -6812,6 +8146,7 @@ export namespace Components {
         "hint"?: string;
         /**
           * Cómo se muestran las opciones: lista bajo el campo o hoja de acciones desde abajo (móvil).
+          * @default 'list'
          */
         "interface": 'list' | 'action-sheet';
         /**
@@ -6820,6 +8155,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Disposición de la etiqueta: arriba o a la izquierda (barras de filtros).
+          * @default 'top'
          */
         "labelPosition": 'top' | 'inline';
         /**
@@ -6828,10 +8164,12 @@ export namespace Components {
         "name"?: string;
         /**
           * Usa el <select> nativo del sistema en lugar de la lista propia.
+          * @default false
          */
         "native": boolean;
         /**
           * Opciones: array o JSON. Acepta strings o {value,label,disabled,description,icon}.
+          * @default []
          */
         "options": string | Array<SelectOption | string>;
         /**
@@ -6839,15 +8177,34 @@ export namespace Components {
          */
         "placeholder"?: string;
         /**
+          * Obligatorio: sin opción elegida, `checkValidity()` muestra el error.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Mensaje si el campo es obligatorio y está vacío. Por defecto: «Elige una opción».
+         */
+        "requiredMessage"?: string;
+        /**
+          * Quita el error calculado y vuelve al estado inicial.
+         */
+        "resetValidation": () => Promise<void>;
+        /**
           * Lleva el foco al control.
          */
         "setFocus": () => Promise<void>;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size": 'sm' | 'md';
         /**
+          * Cómo se valida. `proactive` (por defecto): tras el primer intento, el error desaparece en cuanto el valor es correcto. `reactive`: solo al pedirlo (`checkValidity()` o el envío de `sami-form`); el error se queda hasta entonces. Si se omite, se hereda del `sami-form` (o del contenedor con `validation`) más cercano.
+         */
+        "validation"?: ValidationMode;
+        /**
           * Valor seleccionado.
+          * @default ''
          */
         "value": string;
     }
@@ -6860,6 +8217,7 @@ export namespace Components {
     interface SamiShare {
         /**
           * Botón solo con icono.
+          * @default false
          */
         "iconOnly": boolean;
         /**
@@ -6868,10 +8226,12 @@ export namespace Components {
         "label"?: string;
         /**
           * Usa el menú del sistema si existe (solo `menu`).
+          * @default true
          */
         "native": boolean;
         /**
           * Redes (lista separada por comas). Acepta también las añadidas con `registerShareNetwork()`.
+          * @default 'whatsapp,facebook,x,linkedin,telegram,email,copy'
          */
         "networks": string;
         /**
@@ -6884,6 +8244,7 @@ export namespace Components {
         "url"?: string;
         /**
           * `menu` (botón con panel) o `buttons` (lista a la vista).
+          * @default 'menu'
          */
         "variant": 'menu' | 'buttons';
     }
@@ -6897,10 +8258,12 @@ export namespace Components {
     interface SamiSheet {
         /**
           * Alturas de parada, de 0 a 1 (fracción del alto de la pantalla): JSON o array. `auto`: la hoja toma el alto de su contenido y solo se arrastra hacia abajo para cerrar.
+          * @default [0.5, 1]
          */
         "breakpoints": string | number[];
         /**
           * Muestra el botón Cerrar en la cabecera.
+          * @default true
          */
         "closeButton": boolean;
         /**
@@ -6909,6 +8272,7 @@ export namespace Components {
         "dismiss": () => Promise<void>;
         /**
           * Se puede cerrar con el fondo, Esc o arrastrando hacia abajo.
+          * @default true
          */
         "dismissible": boolean;
         /**
@@ -6917,6 +8281,7 @@ export namespace Components {
         "getBreakpoint": () => Promise<number>;
         /**
           * Muestra el asa para arrastrar.
+          * @default true
          */
         "handle": boolean;
         /**
@@ -6929,6 +8294,7 @@ export namespace Components {
         "initialBreakpoint"?: number;
         /**
           * Abierta.
+          * @default false
          */
         "open": boolean;
         /**
@@ -6964,9 +8330,13 @@ export namespace Components {
           * Borra la firma.
          */
         "clear": () => Promise<void>;
+        /**
+          * @default false
+         */
         "disabled": boolean;
         /**
           * Alto del área de firma, en px.
+          * @default 180
          */
         "height": number;
         /**
@@ -6987,10 +8357,12 @@ export namespace Components {
         "name"?: string;
         /**
           * Grosor base del trazo, en px.
+          * @default 2.5
          */
         "penWidth": number;
         /**
           * Obligatoria.
+          * @default false
          */
         "required": boolean;
         /**
@@ -7015,14 +8387,17 @@ export namespace Components {
     interface SamiSiteFooter {
         /**
           * Nombre de la marca.
+          * @default ''
          */
         "brand": string;
         /**
           * Destino del enlace de la marca.
+          * @default '/'
          */
         "brandHref": string;
         /**
           * Columnas: array o JSON `[{ "heading": "Servicios", "links": [{ "label": "…", "href": "…" }] }]`.
+          * @default []
          */
         "columns": string | FooterColumn[];
         /**
@@ -7035,6 +8410,7 @@ export namespace Components {
         "description"?: string;
         /**
           * Enlaces legales (privacidad, términos, libro de reclamaciones).
+          * @default []
          */
         "legal": string | FooterLink[];
         /**
@@ -7043,10 +8419,12 @@ export namespace Components {
         "logo"?: string;
         /**
           * Redes y canales: array o JSON `[{ "label": "Correo", "href": "mailto:…", "icon": "mail" }]`.
+          * @default []
          */
         "social": string | FooterLink[];
         /**
           * Aspecto: `inverse` (fondo oscuro de --sami-footer-bg) o `surface` (como la página).
+          * @default 'inverse'
          */
         "variant": 'inverse' | 'surface';
     }
@@ -7056,24 +8434,29 @@ export namespace Components {
     interface SamiSkeleton {
         /**
           * Alto CSS (por línea).
+          * @default '12px'
          */
         "height": string;
         /**
           * Número de líneas de texto; la última es más corta.
+          * @default 1
          */
         "lines": number;
         /**
           * Radio CSS.
+          * @default '6px'
          */
         "radius": string;
         /**
           * Ancho CSS.
+          * @default '100%'
          */
         "width": string;
     }
     interface SamiSlider {
         /**
           * Muestra el indicador "Slide n/total".
+          * @default false
          */
         "showStatus": boolean;
     }
@@ -7094,10 +8477,12 @@ export namespace Components {
         "group"?: string;
         /**
           * Solo se arrastra desde el asa (deja el resto del elemento para clics y selección de texto).
+          * @default true
          */
         "handle": boolean;
         /**
           * Elementos: array o JSON `[{ "id": "1", "label": "…", "description": "…" }]`.
+          * @default []
          */
         "items": string | SortableItem[];
         /**
@@ -7106,6 +8491,7 @@ export namespace Components {
         "label"?: string;
         /**
           * En pantallas táctiles, milisegundos de pulsación antes de levantar el elemento (120–1500).
+          * @default 300
          */
         "pressDelay": number;
         /**
@@ -7130,18 +8516,22 @@ export namespace Components {
         "label"?: string;
         /**
           * Muestra `label` también en pantalla, junto al indicador.
+          * @default false
          */
         "showLabel": boolean;
         /**
           * Tamaño: sm 16px, md 24px, lg 40px o un número en píxeles.
+          * @default 'md'
          */
         "size": 'sm' | 'md' | 'lg' | number;
         /**
           * Color: acento, el del texto que lo rodea o apagado.
+          * @default 'accent'
          */
         "tone": 'accent' | 'current' | 'muted';
         /**
           * Forma: anillo que gira o tres puntos que laten.
+          * @default 'ring'
          */
         "variant": 'ring' | 'dots';
     }
@@ -7157,6 +8547,7 @@ export namespace Components {
         "delta"?: number;
         /**
           * Sufijo del delta: "%" o "pp" (puntos porcentuales).
+          * @default '%'
          */
         "deltaSuffix": string;
         /**
@@ -7165,14 +8556,17 @@ export namespace Components {
         "hint"?: string;
         /**
           * Si true, bajar es bueno (churn, tiempo de respuesta, costes).
+          * @default false
          */
         "invert": boolean;
         /**
           * Etiqueta (sin dos puntos al final).
+          * @default ''
          */
         "label": string;
         /**
           * Estado de carga: esqueleto con la forma final.
+          * @default false
          */
         "loading": boolean;
         /**
@@ -7185,10 +8579,12 @@ export namespace Components {
         "trend"?: string | number[];
         /**
           * Valor ya formateado: "$184,2 mil", "2.431", "2,4 %".
+          * @default ''
          */
         "value": string;
         /**
           * Superficie: con borde (por defecto) o plana (dentro de otro panel).
+          * @default 'panel'
          */
         "variant": 'panel' | 'plain';
     }
@@ -7201,18 +8597,22 @@ export namespace Components {
     interface SamiStepper {
         /**
           * Permite volver a pasos completados haciendo clic.
+          * @default false
          */
         "clickable": boolean;
         /**
           * Índice del paso actual (desde 0).
+          * @default 0
          */
         "current": number;
         /**
           * Disposición. En pantallas estrechas el horizontal muestra solo el paso actual.
+          * @default 'horizontal'
          */
         "orientation": 'horizontal' | 'vertical';
         /**
           * Pasos: array o JSON `[{ "label": "Cuenta", "description": "Datos básicos" }]`.
+          * @default []
          */
         "steps": string | StepItem[];
     }
@@ -7226,6 +8626,7 @@ export namespace Components {
     interface SamiStopwatch {
         /**
           * Temporizador: duración en segundos.
+          * @default 300
          */
         "duration": number;
         /**
@@ -7238,10 +8639,12 @@ export namespace Components {
         "lap": () => Promise<void>;
         /**
           * Cronómetro: permite marcar vueltas.
+          * @default true
          */
         "laps": boolean;
         /**
           * Cronómetro o temporizador.
+          * @default 'stopwatch'
          */
         "mode": 'stopwatch' | 'timer';
         /**
@@ -7250,6 +8653,7 @@ export namespace Components {
         "pause": () => Promise<void>;
         /**
           * Temporizador: tiempos rápidos, en segundos y separados por coma. Vacío para ocultarlos.
+          * @default '60,300,600,1500'
          */
         "presets": string;
         /**
@@ -7262,6 +8666,7 @@ export namespace Components {
         "start": () => Promise<void>;
         /**
           * Muestra las décimas de segundo.
+          * @default true
          */
         "tenths": boolean;
     }
@@ -7278,6 +8683,7 @@ export namespace Components {
         "cuisine"?: string;
         /**
           * Moneda ISO 4217.
+          * @default 'PEN'
          */
         "currency": string;
         /**
@@ -7294,6 +8700,7 @@ export namespace Components {
         "distance"?: string;
         /**
           * Guardado en favoritos.
+          * @default false
          */
         "favorite": boolean;
         /**
@@ -7302,6 +8709,7 @@ export namespace Components {
         "heading": string;
         /**
           * Oculta el botón de favorito.
+          * @default false
          */
         "hideFavorite": boolean;
         /**
@@ -7314,6 +8722,7 @@ export namespace Components {
         "image"?: string;
         /**
           * `vertical` (portada arriba) u `horizontal` (fila compacta para listas).
+          * @default 'vertical'
          */
         "layout": 'vertical' | 'horizontal';
         /**
@@ -7342,6 +8751,7 @@ export namespace Components {
         "ratingCount"?: number;
         /**
           * Estado del local.
+          * @default 'open'
          */
         "status": 'open' | 'closed' | 'paused' | 'busy';
     }
@@ -7364,10 +8774,12 @@ export namespace Components {
     interface SamiSwitch {
         /**
           * Activado.
+          * @default false
          */
         "checked": boolean;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -7380,6 +8792,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Coloca el interruptor después del texto (filas de ajustes).
+          * @default false
          */
         "labelFirst": boolean;
         /**
@@ -7392,6 +8805,7 @@ export namespace Components {
         "setFocus": () => Promise<void>;
         /**
           * value enviado con el formulario cuando está activado.
+          * @default 'on'
          */
         "value": string;
     }
@@ -7407,6 +8821,7 @@ export namespace Components {
         "hour12"?: boolean;
         /**
           * Datos que se muestran, en orden y separados por coma: `time`, `date`, `zone`, `language`, `connection`, `screen`, `scheme`, `battery`, `device`, `browser`. La batería solo aparece si el navegador la da a conocer.
+          * @default 'time,date,zone,language,connection,screen,scheme,battery,device'
          */
         "items": string;
         /**
@@ -7425,6 +8840,7 @@ export namespace Components {
     interface SamiTabs {
         /**
           * Pestañas: array o JSON `[{ "value": "resumen", "label": "Resumen" }]`.
+          * @default []
          */
         "items": string | TabItem[];
         /**
@@ -7433,6 +8849,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Disposición: pestañas arriba o en columna a la izquierda (ajustes, perfiles). En móvil la vertical pasa a horizontal.
+          * @default 'horizontal'
          */
         "orientation": 'horizontal' | 'vertical';
         /**
@@ -7441,68 +8858,84 @@ export namespace Components {
         "value"?: string;
         /**
           * Estilo: subrayado (`line`) o píldora (`pill`).
+          * @default 'line'
          */
         "variant": 'line' | 'pill';
     }
     interface SamiTag {
         /**
           * Alineación del texto.
+          * @default 'left'
          */
         "align"?: string;
         /**
           * Fondo (valor CSS).
+          * @default ''
          */
         "background": string;
         /**
           * Valor CSS de `border-radius`.
+          * @default ''
          */
         "borderRadius": string;
         /**
           * Valor CSS de `bottom`.
+          * @default ''
          */
         "bottom": string;
         /**
           * Color del texto (valor CSS).
+          * @default ''
          */
         "color": string;
         /**
           * Valor CSS de `font-weight`.
+          * @default ''
          */
         "fontWeight": string;
         /**
           * Alto (valor CSS).
+          * @default ''
          */
         "height": string;
         /**
           * Valor CSS de `left`.
+          * @default 'initial'
          */
         "left": string;
         /**
           * Valor CSS de `line-height`.
+          * @default ''
          */
         "lineHeight": string;
         /**
           * Posición CSS de la etiqueta.
+          * @default 'relative'
          */
         "position"?: string;
         /**
           * Valor CSS de `right`.
+          * @default ''
          */
         "right": string;
         /**
           * Valor CSS de `top`.
+          * @default ''
          */
         "top": string;
         /**
           * Transición CSS, p. ej. `filter 200ms linear, transform 200ms linear`.
+          * @default ''
          */
         "transition": string;
         /**
           * Ancho (valor CSS).
+          * @default ''
          */
         "width": string;
         /**
           * Valor CSS de `z-index`.
+          * @default ''
          */
         "zIndex": string;
     }
@@ -7513,6 +8946,7 @@ export namespace Components {
     interface SamiTextField {
         /**
           * Enfoca el campo al montarse.
+          * @default false
          */
         "autoFocus": boolean;
         /**
@@ -7524,11 +8958,12 @@ export namespace Components {
          */
         "checkSpelling"?: boolean;
         /**
-          * Valida el formato ahora y muestra el error si lo hay. Devuelve si es válido.
+          * Valida ahora y muestra el error si lo hay. Devuelve si es válido.
          */
         "checkValidity": () => Promise<boolean>;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -7537,10 +8972,12 @@ export namespace Components {
         "error"?: string;
         /**
           * Etiqueta flotante: dentro del campo y sube al escribir o enfocar.
+          * @default false
          */
         "floating": boolean;
         /**
           * Oculta la etiqueta visualmente (sigue siendo el nombre accesible).
+          * @default false
          */
         "hideLabel": boolean;
         /**
@@ -7597,12 +9034,22 @@ export namespace Components {
         "prefixText"?: string;
         /**
           * Solo lectura (p. ej. un enlace para copiar).
+          * @default false
          */
         "readonly": boolean;
         /**
           * Obligatorio.
+          * @default false
          */
         "required": boolean;
+        /**
+          * Mensaje si el campo es obligatorio y está vacío. Por defecto: «Completa este campo».
+         */
+        "requiredMessage"?: string;
+        /**
+          * Quita el error calculado y vuelve al estado inicial (p. ej. al vaciar el formulario).
+         */
+        "resetValidation": () => Promise<void>;
         /**
           * Selecciona todo el texto (útil para enlaces).
          */
@@ -7613,6 +9060,7 @@ export namespace Components {
         "setFocus": () => Promise<void>;
         /**
           * Tamaño del control.
+          * @default 'md'
          */
         "size": 'sm' | 'md';
         /**
@@ -7621,10 +9069,16 @@ export namespace Components {
         "suffixText"?: string;
         /**
           * Tipo nativo (text, email, search, month, number, password, url…).
+          * @default 'text'
          */
         "type": string;
         /**
+          * Cómo se valida. `proactive` (por defecto): tras el primer intento se valida mientras se escribe y el error desaparece en cuanto el valor es correcto. `reactive`: solo al pedirlo (`checkValidity()` o el envío de `sami-form`); el error se queda hasta entonces. Si se omite, se hereda del `sami-form` (o del contenedor con `validation`) más cercano.
+         */
+        "validation"?: ValidationMode;
+        /**
           * Valor.
+          * @default ''
          */
         "value": string;
     }
@@ -7635,14 +9089,16 @@ export namespace Components {
     interface SamiTextarea {
         /**
           * Crece con el contenido.
+          * @default false
          */
         "autoResize": boolean;
         /**
-          * Valida el formato ahora y muestra el error si lo hay. Devuelve si es válido.
+          * Valida ahora y muestra el error si lo hay. Devuelve si es válido.
          */
         "checkValidity": () => Promise<boolean>;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -7651,6 +9107,7 @@ export namespace Components {
         "error"?: string;
         /**
           * Oculta la etiqueta visualmente (sigue siendo el nombre accesible).
+          * @default false
          */
         "hideLabel": boolean;
         /**
@@ -7663,6 +9120,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Filas máximas con autoResize; después aparece scroll.
+          * @default 12
          */
         "maxRows": number;
         /**
@@ -7687,14 +9145,25 @@ export namespace Components {
         "placeholder"?: string;
         /**
           * Solo lectura.
+          * @default false
          */
         "readonly": boolean;
         /**
           * Obligatorio.
+          * @default false
          */
         "required": boolean;
         /**
+          * Mensaje si el campo es obligatorio y está vacío. Por defecto: «Completa este campo».
+         */
+        "requiredMessage"?: string;
+        /**
+          * Quita el error calculado y vuelve al estado inicial (p. ej. al vaciar el formulario).
+         */
+        "resetValidation": () => Promise<void>;
+        /**
           * Filas visibles iniciales.
+          * @default 4
          */
         "rows": number;
         /**
@@ -7702,7 +9171,12 @@ export namespace Components {
          */
         "setFocus": () => Promise<void>;
         /**
+          * Cómo se valida. `proactive` (por defecto): tras el primer intento se valida mientras se escribe y el error desaparece en cuanto el valor es correcto. `reactive`: solo al pedirlo (`checkValidity()` o el envío de `sami-form`); el error se queda hasta entonces. Si se omite, se hereda del `sami-form` (o del contenedor con `validation`) más cercano.
+         */
+        "validation"?: ValidationMode;
+        /**
           * Valor.
+          * @default ''
          */
         "value": string;
     }
@@ -7718,6 +9192,7 @@ export namespace Components {
     interface SamiThemeEditor {
         /**
           * Nombre del archivo exportado (sin extensión).
+          * @default 'sami-theme'
          */
         "fileName": string;
         /**
@@ -7734,6 +9209,7 @@ export namespace Components {
         "heading"?: string;
         /**
           * Aplica cada cambio al momento. Con `false`, solo emite `samiThemeChange` y exporta.
+          * @default true
          */
         "live": boolean;
         /**
@@ -7742,10 +9218,12 @@ export namespace Components {
         "persist"?: string;
         /**
           * Muestra los temas de partida.
+          * @default true
          */
         "presets": boolean;
         /**
           * Muestra al lado una pantalla de ejemplo (en claro u oscuro) que cambia con el tema.
+          * @default false
          */
         "preview": boolean;
         /**
@@ -7754,10 +9232,12 @@ export namespace Components {
         "reset": () => Promise<void>;
         /**
           * Dónde se aplica: `:root` (toda la página, por defecto) o un selector CSS.
+          * @default ':root'
          */
         "target": string;
         /**
           * Tema inicial: objeto `ThemeConfig` o JSON.
+          * @default {}
          */
         "value": string | ThemeConfig;
     }
@@ -7768,6 +9248,7 @@ export namespace Components {
     interface SamiThemeToggle {
         /**
           * Tamaño del botón.
+          * @default 'md'
          */
         "size": 'sm' | 'md';
     }
@@ -7807,6 +9288,7 @@ export namespace Components {
         "kind"?: string;
         /**
           * `horizontal` (talón a la derecha) o `vertical` (talón abajo, para móvil).
+          * @default 'horizontal'
          */
         "layout": 'horizontal' | 'vertical';
         /**
@@ -7823,6 +9305,7 @@ export namespace Components {
         "seat"?: string;
         /**
           * Estado.
+          * @default 'valid'
          */
         "status": 'valid' | 'used' | 'cancelled';
         /**
@@ -7847,10 +9330,12 @@ export namespace Components {
         "checkoutLabel"?: string;
         /**
           * Moneda ISO 4217.
+          * @default 'PEN'
          */
         "currency": string;
         /**
           * Muestra «Quedan N» por debajo de este número.
+          * @default 20
          */
         "fewThreshold": number;
         /**
@@ -7859,14 +9344,17 @@ export namespace Components {
         "heading"?: string;
         /**
           * Máximo de entradas por compra (todas juntas).
+          * @default 10
          */
         "maxTotal": number;
         /**
           * Tipos de entrada (array o JSON).
+          * @default []
          */
         "tickets": string | TicketType[];
         /**
           * Cantidades: `{ id: n }` (objeto o JSON).
+          * @default {}
          */
         "value": string | Record<string, number>;
     }
@@ -7880,6 +9368,7 @@ export namespace Components {
     interface SamiTimePicker {
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -7888,6 +9377,7 @@ export namespace Components {
         "error"?: string;
         /**
           * Oculta la etiqueta (sigue disponible para lectores de pantalla).
+          * @default false
          */
         "hideLabel": boolean;
         /**
@@ -7896,6 +9386,7 @@ export namespace Components {
         "hint"?: string;
         /**
           * Reloj de 12 o 24 horas; `auto` sigue el idioma de la página.
+          * @default 'auto'
          */
         "hourCycle": 'auto' | '12' | '24';
         /**
@@ -7920,18 +9411,22 @@ export namespace Components {
         "placeholder"?: string;
         /**
           * Obligatorio.
+          * @default false
          */
         "required": boolean;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size": 'sm' | 'md';
         /**
           * Minutos entre opciones de la lista.
+          * @default 30
          */
         "step": number;
         /**
           * Valor "HH:MM" (24 h).
+          * @default ''
          */
         "value": string;
     }
@@ -7946,6 +9441,7 @@ export namespace Components {
         "at"?: string | number;
         /**
           * Decimales del porcentaje.
+          * @default 1
          */
         "decimals": number;
         /**
@@ -7954,6 +9450,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Periodos, separados por coma: `day`, `week`, `month`, `quarter`, `year`.
+          * @default 'day,week,month,year'
          */
         "periods": string;
     }
@@ -7968,14 +9465,17 @@ export namespace Components {
     interface SamiTimeSlots {
         /**
           * Días cerrados de la semana (0 = domingo … 6 = sábado).
+          * @default [0]
          */
         "closedDays": string | number[];
         /**
           * Días visibles a la vez.
+          * @default 7
          */
         "days": number;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -7984,10 +9484,12 @@ export namespace Components {
         "error"?: string;
         /**
           * Primera hora del día («HH:MM»).
+          * @default '09:00'
          */
         "from": string;
         /**
           * Oculta la etiqueta visible.
+          * @default false
          */
         "hideLabel": boolean;
         /**
@@ -7996,10 +9498,12 @@ export namespace Components {
         "hint"?: string;
         /**
           * Formato de hora: el del idioma (`auto`), 24 h o 12 h (a. m. / p. m.). Igual que sami-time-picker.
+          * @default 'auto'
          */
         "hourCycle": 'auto' | '12' | '24';
         /**
           * Minutos entre huecos.
+          * @default 30
          */
         "interval": number;
         /**
@@ -8024,6 +9528,7 @@ export namespace Components {
         "taken"?: string | string[];
         /**
           * Hora de cierre («HH:MM»): el último hueco empieza antes.
+          * @default '18:00'
          */
         "to": string;
         /**
@@ -8039,6 +9544,7 @@ export namespace Components {
     interface SamiTimeline {
         /**
           * Variante compacta (menos espacio vertical).
+          * @default false
          */
         "compact": boolean;
         /**
@@ -8047,6 +9553,7 @@ export namespace Components {
         "emptyText"?: string;
         /**
           * Eventos: array o JSON, del más reciente al más antiguo.
+          * @default []
          */
         "items": string | TimelineItem[];
     }
@@ -8065,10 +9572,12 @@ export namespace Components {
         "dismiss": (id: number) => Promise<void>;
         /**
           * Máximo de avisos visibles a la vez.
+          * @default 3
          */
         "max": number;
         /**
           * Posición en pantalla.
+          * @default 'bottom-right'
          */
         "position": 'bottom-right' | 'bottom-center' | 'top-right';
         /**
@@ -8091,10 +9600,12 @@ export namespace Components {
     interface SamiToggleButton {
         /**
           * Atributo que se alterna en el destino: `class` (por defecto) u otro (`hidden`, `open`, `data-*`, `aria-*`).
+          * @default 'class'
          */
         "attribute": string;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -8103,6 +9614,7 @@ export namespace Components {
         "icon"?: string;
         /**
           * Solo icono (`label` queda como nombre accesible).
+          * @default false
          */
         "iconOnly": boolean;
         /**
@@ -8111,6 +9623,7 @@ export namespace Components {
         "iconPressed"?: string;
         /**
           * Texto (y nombre accesible).
+          * @default ''
          */
         "label": string;
         /**
@@ -8119,10 +9632,12 @@ export namespace Components {
         "labelPressed"?: string;
         /**
           * Estado.
+          * @default false
          */
         "pressed": boolean;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size": 'sm' | 'md';
         /**
@@ -8131,6 +9646,7 @@ export namespace Components {
         "target"?: string;
         /**
           * Valor: la clase que se alterna, o el valor del atributo (vacío = atributo booleano).
+          * @default ''
          */
         "value": string;
     }
@@ -8143,6 +9659,7 @@ export namespace Components {
     interface SamiToolbar {
         /**
           * Muestra el botón atrás.
+          * @default false
          */
         "back": boolean;
         /**
@@ -8159,10 +9676,12 @@ export namespace Components {
         "heading"?: string;
         /**
           * Nivel del título (1 por defecto: el título de la pantalla).
+          * @default 1
          */
         "headingLevel": 1 | 2 | 3;
         /**
           * Fija la barra arriba al hacer scroll.
+          * @default true
          */
         "sticky": boolean;
     }
@@ -8176,18 +9695,22 @@ export namespace Components {
     interface SamiTooltip {
         /**
           * Retraso antes de mostrarse con el ratón (ms). Con teclado aparece al instante.
+          * @default 400
          */
         "delay": number;
         /**
           * Enlaza la pista con aria-describedby. Desactívalo cuando la pista solo repite el nombre accesible del control (p. ej. iconos de una barra lateral contraída), para que el lector de pantalla no lo lea dos veces.
+          * @default true
          */
         "describe": boolean;
         /**
           * Posición preferida; si no cabe, se coloca en el lado opuesto.
+          * @default 'top'
          */
         "placement": 'top' | 'bottom' | 'left' | 'right';
         /**
           * Texto de la pista.
+          * @default ''
          */
         "text": string;
     }
@@ -8207,10 +9730,12 @@ export namespace Components {
         "menuLabel"?: string;
         /**
           * Lado del botón de navegación.
+          * @default 'start'
          */
         "menuPlacement": 'start' | 'end';
         /**
           * Solo en móvil: se oculta cuando la barra lateral está fija.
+          * @default false
          */
         "mobileOnly": boolean;
         /**
@@ -8231,6 +9756,7 @@ export namespace Components {
     interface SamiTour {
         /**
           * Se abre solo al cargar (si `storage-key` no indica que ya se vio).
+          * @default false
          */
         "autoStart": boolean;
         /**
@@ -8247,10 +9773,12 @@ export namespace Components {
         "doneLabel"?: string;
         /**
           * Oculta «Anterior».
+          * @default false
          */
         "hideBack": boolean;
         /**
           * Paso actual (desde 0).
+          * @default 0
          */
         "index": number;
         /**
@@ -8259,6 +9787,7 @@ export namespace Components {
         "next": () => Promise<void>;
         /**
           * Abierto.
+          * @default false
          */
         "open": boolean;
         /**
@@ -8271,6 +9800,7 @@ export namespace Components {
         "resetSeen": () => Promise<void>;
         /**
           * Oscurece la página y resalta el elemento señalado.
+          * @default false
          */
         "spotlight": boolean;
         /**
@@ -8279,6 +9809,7 @@ export namespace Components {
         "start": (index?: number) => Promise<void>;
         /**
           * Pasos (array o JSON).
+          * @default []
          */
         "steps": string | TourStep[];
         /**
@@ -8287,10 +9818,12 @@ export namespace Components {
         "storageKey"?: string;
         /**
           * `accent`: globo de color de acento (anuncio). `surface`: globo claro.
+          * @default 'accent'
          */
         "variant": 'accent' | 'surface';
         /**
           * Ancho del globo.
+          * @default '320px'
          */
         "width": string;
     }
@@ -8304,6 +9837,7 @@ export namespace Components {
     interface SamiTransfer {
         /**
           * Desactiva todo el campo.
+          * @default false
          */
         "disabled": boolean;
         /**
@@ -8312,10 +9846,12 @@ export namespace Components {
         "error"?: string;
         /**
           * Muestra un filtro encima de cada lista.
+          * @default true
          */
         "filterable": boolean;
         /**
           * Altura de cada lista (CSS).
+          * @default '280px'
          */
         "height": string;
         /**
@@ -8332,6 +9868,7 @@ export namespace Components {
         "name"?: string;
         /**
           * Opciones: array o JSON `[{ "value": "a", "label": "A", "description": "…" }]`, o textos sueltos.
+          * @default []
          */
         "options": string | Array<TransferOption | string>;
         /**
@@ -8344,6 +9881,7 @@ export namespace Components {
         "targetLabel"?: string;
         /**
           * Valores de la lista de la derecha: array o JSON.
+          * @default []
          */
         "value": string | string[];
     }
@@ -8359,14 +9897,17 @@ export namespace Components {
     interface SamiTree {
         /**
           * Casillas de verificación (selección múltiple con estado mixto).
+          * @default false
          */
         "checkable": boolean;
         /**
           * Ids de las hojas marcadas (`checkable`): array o JSON.
+          * @default []
          */
         "checked": string | string[];
         /**
           * Ids de los nodos abiertos.
+          * @default []
          */
         "expanded": string | string[];
         /**
@@ -8375,14 +9916,17 @@ export namespace Components {
         "filterPlaceholder"?: string;
         /**
           * Buscador sobre el árbol.
+          * @default false
          */
         "filterable": boolean;
         /**
           * Líneas guía de cada nivel.
+          * @default true
          */
         "guides": boolean;
         /**
           * Nodos: array o JSON `[{ "id": "a", "label": "A", "children": [...] }]`.
+          * @default []
          */
         "items": string | TreeItem[];
         /**
@@ -8391,10 +9935,12 @@ export namespace Components {
         "label"?: string;
         /**
           * Id del nodo elegido.
+          * @default ''
          */
         "selected": string;
         /**
           * `files`: iconos de carpeta y archivo cuando el nodo no trae icono.
+          * @default 'default'
          */
         "variant": 'default' | 'files';
     }
@@ -8408,6 +9954,7 @@ export namespace Components {
     interface SamiUsageCard {
         /**
           * Versión mínima: anillo con el porcentaje (p. ej. en la barra lateral contraída).
+          * @default false
          */
         "compact": boolean;
         /**
@@ -8432,14 +9979,17 @@ export namespace Components {
         "linkLabel"?: string;
         /**
           * Límite.
+          * @default 100
          */
         "max": number;
         /**
           * Tono o estado (`degraded`, `critical`…); `auto` según el porcentaje.
+          * @default 'auto'
          */
         "tone": 'accent' | 'success' | 'warning' | 'danger' | 'auto' | ToneOrStatus;
         /**
           * Consumo actual.
+          * @default 0
          */
         "value": number;
         /**
@@ -8451,7 +10001,9 @@ export namespace Components {
      * Tarjeta de vídeo para listas y recomendados: miniatura con duración,
      * barra de lo ya visto y «EN VIVO», título (2 líneas), canal con avatar y
      * verificado, vistas y fecha relativa. `layout="horizontal"` para la
-     * columna de «a continuación».
+     * columna de «a continuación»; `layout="short"` para vídeos verticales 9:16
+     * (reels, shorts, TikTok): el título va sobre la imagen y la insignia arriba
+     * (la red: «Instagram», «TikTok»).
      */
     interface SamiVideoCard {
         /**
@@ -8479,11 +10031,13 @@ export namespace Components {
          */
         "href"?: string;
         /**
-          * `vertical` u `horizontal`.
+          * `vertical`, `horizontal` o `short` (vídeo vertical 9:16 con el título encima).
+          * @default 'vertical'
          */
-        "layout": 'vertical' | 'horizontal';
+        "layout": 'vertical' | 'horizontal' | 'short';
         /**
           * En directo.
+          * @default false
          */
         "live": boolean;
         /**
@@ -8500,6 +10054,7 @@ export namespace Components {
         "thumbnail"?: string;
         /**
           * Canal verificado.
+          * @default false
          */
         "verified": boolean;
         /**
@@ -8527,14 +10082,17 @@ export namespace Components {
         "clear": () => Promise<void>;
         /**
           * Tecla de separador decimal (solo `numeric`).
+          * @default false
          */
         "decimal": boolean;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled": boolean;
         /**
           * Muestra la tecla Intro.
+          * @default true
          */
         "enterKey": boolean;
         /**
@@ -8551,10 +10109,12 @@ export namespace Components {
         "label"?: string;
         /**
           * Teclas: `text` (letras y símbolos) o `numeric` (números).
+          * @default 'text'
          */
         "layout": VirtualKeyboardLayout;
         /**
           * Sin `target`: muestra lo escrito como puntos (claves).
+          * @default false
          */
         "masked": boolean;
         /**
@@ -8567,10 +10127,12 @@ export namespace Components {
         "reshuffle": () => Promise<void>;
         /**
           * Orden de las teclas: `off` (ordenadas), `load` (al azar al abrir) o `press` (al azar tras cada pulsación).
+          * @default 'off'
          */
         "shuffle": VirtualKeyboardShuffle;
         /**
           * Tamaño de las teclas.
+          * @default 'md'
          */
         "size": 'sm' | 'md' | 'lg';
         /**
@@ -8579,6 +10141,7 @@ export namespace Components {
         "target"?: string;
         /**
           * Texto escrito (sin `target`).
+          * @default ''
          */
         "value": string;
     }
@@ -8594,14 +10157,17 @@ export namespace Components {
     interface SamiWeeklyHours {
         /**
           * Horario que se pone al abrir un día cerrado.
+          * @default '09:00-18:00'
          */
         "defaultRange": string;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled": boolean;
         /**
           * Oculta la etiqueta visible.
+          * @default false
          */
         "hideLabel": boolean;
         /**
@@ -8614,6 +10180,7 @@ export namespace Components {
         "label": string;
         /**
           * Tramos máximos por día.
+          * @default 3
          */
         "maxRanges": number;
         /**
@@ -8622,10 +10189,12 @@ export namespace Components {
         "name"?: string;
         /**
           * Minutos entre opciones de hora.
+          * @default 30
          */
         "step": number;
         /**
           * Horario: `{"mon":[["09:00","18:00"]],"sat":[]}` (JSON u objeto).
+          * @default {}
          */
         "value": string | WeeklyHoursValue;
     }
@@ -8639,6 +10208,7 @@ export namespace Components {
     interface SamiWheelPicker {
         /**
           * Columnas: JSON o array de `{ name, label?, options, value? }`.
+          * @default []
          */
         "columns": string | WheelColumn[];
         /**
@@ -8655,6 +10225,7 @@ export namespace Components {
         "setValue": (name: string, value: string) => Promise<void>;
         /**
           * Filas visibles (impar: la del centro es la elegida).
+          * @default 5
          */
         "visibleRows": number;
     }
@@ -8709,6 +10280,7 @@ export namespace Components {
         "exportSvg": (ids?: string[], state?: boolean) => Promise<string>;
         /**
           * Nombre del archivo al exportar.
+          * @default 'pizarra'
          */
         "filename": string;
         /**
@@ -8717,10 +10289,12 @@ export namespace Components {
         "getElements": () => Promise<WbElement[]>;
         /**
           * Muestra la cuadrícula de puntos.
+          * @default true
          */
         "grid": boolean;
         /**
           * Alto del área de dibujo.
+          * @default '560px'
          */
         "height": string;
         /**
@@ -8741,10 +10315,12 @@ export namespace Components {
         "label"?: string;
         /**
           * Muestra el minimapa.
+          * @default true
          */
         "minimap": boolean;
         /**
           * Solo ver (desplazar, acercar y puntero láser).
+          * @default false
          */
         "readonly": boolean;
         /**
@@ -8753,6 +10329,7 @@ export namespace Components {
         "setElements": (elements: WbElement[]) => Promise<void>;
         /**
           * Ajusta a la cuadrícula y a las guías al mover.
+          * @default true
          */
         "snap": boolean;
         /**
@@ -8761,6 +10338,7 @@ export namespace Components {
         "storageKey"?: string;
         /**
           * Elementos iniciales (array o JSON).
+          * @default []
          */
         "value": string | WbElement[];
         /**
@@ -8787,6 +10365,7 @@ export namespace Components {
         "backLabel"?: string;
         /**
           * Paso visible (desde 0).
+          * @default 0
          */
         "current": number;
         /**
@@ -8803,6 +10382,7 @@ export namespace Components {
         "label"?: string;
         /**
           * Valida cada paso antes de avanzar. Sin validación se puede saltar libremente.
+          * @default true
          */
         "linear": boolean;
         /**
@@ -8846,14 +10426,17 @@ export namespace Components {
         "label"?: string;
         /**
           * Muestra los segundos.
+          * @default false
          */
         "seconds": boolean;
         /**
           * Incluye primero la zona del sistema («Aquí»).
+          * @default true
          */
         "showLocal": boolean;
         /**
           * Zonas: «America/Lima|Lima, Europe/Madrid|Madrid» (zona y nombre opcional) o JSON (`["Asia/Tokyo"]`, `[{ "zone": "Asia/Tokyo", "label": "Oficina de Tokio" }]`).
+          * @default 'Europe/Madrid, America/New_York, Asia/Tokyo'
          */
         "zones": string | Array<string | WorldClockZone>;
     }
@@ -9037,6 +10620,10 @@ export interface SamiFileUploadCustomEvent<T> extends CustomEvent<T> {
 export interface SamiFilterPillCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiFilterPillElement;
+}
+export interface SamiFormCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiFormElement;
 }
 export interface SamiGuestPickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -9350,6 +10937,8 @@ declare global {
     /**
      * Agrupa varias <sami-accordion-item>. Sin `multiple`, abrir una sección
      * cierra las demás (útil en preguntas frecuentes y ajustes largos).
+     * Con `toggle-all`, una barra encima ofrece «Expandir todo / Contraer todo»
+     * (listas largas de experiencia, cambios o requisitos que se leen completas).
      */
     interface HTMLSamiAccordionElement extends Components.SamiAccordion, HTMLStencilElement {
     }
@@ -9357,6 +10946,9 @@ declare global {
         prototype: HTMLSamiAccordionElement;
         new (): HTMLSamiAccordionElement;
     };
+    interface HTMLSamiAccordionItemElementEventMap {
+        "samiToggle": boolean;
+    }
     /**
      * Sección plegable. Úsala sola o dentro de <sami-accordion> (que puede
      * limitar a una sección abierta a la vez).
@@ -9364,6 +10956,14 @@ declare global {
      * así se puede navegar por encabezados con un lector de pantalla.
      */
     interface HTMLSamiAccordionItemElement extends Components.SamiAccordionItem, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiAccordionItemElementEventMap>(type: K, listener: (this: HTMLSamiAccordionItemElement, ev: SamiAccordionItemCustomEvent<HTMLSamiAccordionItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiAccordionItemElementEventMap>(type: K, listener: (this: HTMLSamiAccordionItemElement, ev: SamiAccordionItemCustomEvent<HTMLSamiAccordionItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiAccordionItemElement: {
         prototype: HTMLSamiAccordionItemElement;
@@ -9380,6 +10980,10 @@ declare global {
         prototype: HTMLSamiAccountButtonElement;
         new (): HTMLSamiAccountButtonElement;
     };
+    interface HTMLSamiActionSheetElementEventMap {
+        "samiSelect": ActionSheetResult;
+        "samiClose": ActionSheetResult;
+    }
     /**
      * Hoja de acciones (action sheet): lista de opciones que sube desde abajo, con
      * Cancelar aparte. Tiene el mismo diseño de SAMI en Android, iOS y escritorio; en
@@ -9389,11 +10993,22 @@ declare global {
      * Desde código: `const { value } = await sami.actionSheet({ heading, buttons })`.
      */
     interface HTMLSamiActionSheetElement extends Components.SamiActionSheet, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiActionSheetElementEventMap>(type: K, listener: (this: HTMLSamiActionSheetElement, ev: SamiActionSheetCustomEvent<HTMLSamiActionSheetElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiActionSheetElementEventMap>(type: K, listener: (this: HTMLSamiActionSheetElement, ev: SamiActionSheetCustomEvent<HTMLSamiActionSheetElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiActionSheetElement: {
         prototype: HTMLSamiActionSheetElement;
         new (): HTMLSamiActionSheetElement;
     };
+    interface HTMLSamiAlertElementEventMap {
+        "samiDismiss": void;
+    }
     /**
      * Aviso en línea sobre el estado de la página o de una sección.
      * El color nunca va solo: lleva icono y, para lectores de pantalla, el nombre del tono.
@@ -9404,11 +11019,24 @@ declare global {
      * Para confirmaciones pasajeras de una acción, usa toast().
      */
     interface HTMLSamiAlertElement extends Components.SamiAlert, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiAlertElementEventMap>(type: K, listener: (this: HTMLSamiAlertElement, ev: SamiAlertCustomEvent<HTMLSamiAlertElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiAlertElementEventMap>(type: K, listener: (this: HTMLSamiAlertElement, ev: SamiAlertCustomEvent<HTMLSamiAlertElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiAlertElement: {
         prototype: HTMLSamiAlertElement;
         new (): HTMLSamiAlertElement;
     };
+    interface HTMLSamiAlertDialogElementEventMap {
+        "samiConfirm": void;
+        "samiCancel": void;
+        "samiClose": { confirmed: boolean };
+    }
     /**
      * Alerta modal centrada con icono grande: «Pago recibido», «¿Eliminar la
      * reserva?», «No se pudo conectar»… Para confirmar o avisar de algo que
@@ -9422,6 +11050,14 @@ declare global {
      * - `show()` devuelve una promesa: `true` si confirman, `false` si cancelan.
      */
     interface HTMLSamiAlertDialogElement extends Components.SamiAlertDialog, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiAlertDialogElementEventMap>(type: K, listener: (this: HTMLSamiAlertDialogElement, ev: SamiAlertDialogCustomEvent<HTMLSamiAlertDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiAlertDialogElementEventMap>(type: K, listener: (this: HTMLSamiAlertDialogElement, ev: SamiAlertDialogCustomEvent<HTMLSamiAlertDialogElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiAlertDialogElement: {
         prototype: HTMLSamiAlertDialogElement;
@@ -9438,12 +11074,44 @@ declare global {
         prototype: HTMLSamiAmenitiesElement;
         new (): HTMLSamiAmenitiesElement;
     };
+    /**
+     * Anatomía de un nombre o código: cada parte en su caja con lo que significa
+     * debajo. Para convenciones de nombres (repositorios, SKU, números de serie,
+     * códigos de pedido, matrículas) o para explicar un formato («AAAA-MM-DD»).
+     * Es una lista ordenada: el lector de pantalla lee «ANGULAR, Framework»… y
+     * el nombre completo va en el nombre accesible.
+     */
+    interface HTMLSamiAnatomyElement extends Components.SamiAnatomy, HTMLStencilElement {
+    }
+    var HTMLSamiAnatomyElement: {
+        prototype: HTMLSamiAnatomyElement;
+        new (): HTMLSamiAnatomyElement;
+    };
+    interface HTMLSamiAppShellElementEventMap {
+        "samiDrawerToggle": { open: boolean };
+        "samiCollapse": { collapsed: boolean };
+    }
     interface HTMLSamiAppShellElement extends Components.SamiAppShell, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiAppShellElementEventMap>(type: K, listener: (this: HTMLSamiAppShellElement, ev: SamiAppShellCustomEvent<HTMLSamiAppShellElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiAppShellElementEventMap>(type: K, listener: (this: HTMLSamiAppShellElement, ev: SamiAppShellCustomEvent<HTMLSamiAppShellElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiAppShellElement: {
         prototype: HTMLSamiAppShellElement;
         new (): HTMLSamiAppShellElement;
     };
+    interface HTMLSamiAppSidebarElementEventMap {
+        "samiCollapse": { collapsed: boolean };
+        "samiResize": { width: number };
+        "samiWorkspaceChange": { value: string };
+        "samiMenuSelect": { menu: 'workspace' | 'footer'; value?: string; href?: string };
+        "samiSidebarState": SidebarState;
+    }
     /**
      * Barra lateral de aplicación: cabecera con la marca o un selector de espacio de
      * trabajo, cuerpo con desplazamiento propio (normalmente un `sami-nav`), zona extra
@@ -9461,11 +11129,37 @@ declare global {
      *   estado; en móvil se abre como panel, siempre expandida.
      */
     interface HTMLSamiAppSidebarElement extends Components.SamiAppSidebar, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiAppSidebarElementEventMap>(type: K, listener: (this: HTMLSamiAppSidebarElement, ev: SamiAppSidebarCustomEvent<HTMLSamiAppSidebarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiAppSidebarElementEventMap>(type: K, listener: (this: HTMLSamiAppSidebarElement, ev: SamiAppSidebarCustomEvent<HTMLSamiAppSidebarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiAppSidebarElement: {
         prototype: HTMLSamiAppSidebarElement;
         new (): HTMLSamiAppSidebarElement;
     };
+    /**
+     * Diagrama de arquitectura por carriles: de izquierda a derecha, por dónde
+     * entra una petición y qué la atiende (cliente → gateway → servicios). Cada
+     * carril es una lista con nombre y cada pieza una caja con su tecnología;
+     * una línea une cada carril con el siguiente. En pantallas estrechas los
+     * carriles se apilan.
+     * Para diagramas libres (flechas, cajas donde quieras) usa sami-whiteboard.
+     */
+    interface HTMLSamiArchitectureElement extends Components.SamiArchitecture, HTMLStencilElement {
+    }
+    var HTMLSamiArchitectureElement: {
+        prototype: HTMLSamiArchitectureElement;
+        new (): HTMLSamiArchitectureElement;
+    };
+    interface HTMLSamiArrangeElementEventMap {
+        "samiChange": ArrangeChange;
+        "samiEditChange": boolean;
+    }
     /**
      * Área ordenable: cualquier componente o bloque que pongas dentro (tarjetas,
      * paneles, gráficos, menús, secciones) se puede mover arrastrándolo cuando el
@@ -9482,6 +11176,14 @@ declare global {
      * flechas para moverlo, Espacio para soltarlo y Esc para cancelar.
      */
     interface HTMLSamiArrangeElement extends Components.SamiArrange, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiArrangeElementEventMap>(type: K, listener: (this: HTMLSamiArrangeElement, ev: SamiArrangeCustomEvent<HTMLSamiArrangeElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiArrangeElementEventMap>(type: K, listener: (this: HTMLSamiArrangeElement, ev: SamiArrangeCustomEvent<HTMLSamiArrangeElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiArrangeElement: {
         prototype: HTMLSamiArrangeElement;
@@ -9533,6 +11235,10 @@ declare global {
         prototype: HTMLSamiBadgeElement;
         new (): HTMLSamiBadgeElement;
     };
+    interface HTMLSamiBannerElementEventMap {
+        "samiAction": void;
+        "samiDismiss": void;
+    }
     /**
      * Barra de aviso a lo ancho de la página o de una sección: mantenimiento
      * programado, plan a punto de vencer, novedades, problemas de conexión…
@@ -9540,11 +11246,23 @@ declare global {
      * puede quedarse fija arriba (`sticky`) y recordar que se cerró (`storage-key`).
      */
     interface HTMLSamiBannerElement extends Components.SamiBanner, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiBannerElementEventMap>(type: K, listener: (this: HTMLSamiBannerElement, ev: SamiBannerCustomEvent<HTMLSamiBannerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiBannerElementEventMap>(type: K, listener: (this: HTMLSamiBannerElement, ev: SamiBannerCustomEvent<HTMLSamiBannerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiBannerElement: {
         prototype: HTMLSamiBannerElement;
         new (): HTMLSamiBannerElement;
     };
+    interface HTMLSamiBarcodeScannerElementEventMap {
+        "samiScan": ScanResult;
+        "samiScanError": { reason: string };
+    }
     /**
      * Lector de códigos QR y de barras con la cámara.
      * Usa, por orden: el plugin nativo `BarcodeScanner` de Capacitor (ML Kit) si está instalado;
@@ -9554,17 +11272,50 @@ declare global {
      * al detenerla o al salir de la página.
      */
     interface HTMLSamiBarcodeScannerElement extends Components.SamiBarcodeScanner, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiBarcodeScannerElementEventMap>(type: K, listener: (this: HTMLSamiBarcodeScannerElement, ev: SamiBarcodeScannerCustomEvent<HTMLSamiBarcodeScannerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiBarcodeScannerElementEventMap>(type: K, listener: (this: HTMLSamiBarcodeScannerElement, ev: SamiBarcodeScannerCustomEvent<HTMLSamiBarcodeScannerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiBarcodeScannerElement: {
         prototype: HTMLSamiBarcodeScannerElement;
         new (): HTMLSamiBarcodeScannerElement;
     };
     /**
+     * Plano de medidas a escala común: dibuja cada equipo, pieza o espacio con
+     * sus cotas, todos a la misma escala, para comparar de un vistazo (mesa de
+     * corte, torno y fresa; tamaños de un local; envases de un producto).
+     * Con una barra de escala opcional («1.000 mm · escala común»).
+     * Usa los colores del tema: dentro de `data-theme="dark"` queda como un plano
+     * sobre fondo oscuro. Cada dibujo lleva su texto alternativo con las medidas.
+     */
+    interface HTMLSamiBlueprintElement extends Components.SamiBlueprint, HTMLStencilElement {
+    }
+    var HTMLSamiBlueprintElement: {
+        prototype: HTMLSamiBlueprintElement;
+        new (): HTMLSamiBlueprintElement;
+    };
+    interface HTMLSamiBottomNavElementEventMap {
+        "samiNavigate": BottomNavItem;
+    }
+    /**
      * Barra de navegación inferior para móvil (3–5 destinos principales).
      * Fija al pie, respeta la zona segura del iPhone y marca la página actual con
      * aria-current. Por defecto solo se ve por debajo de `breakpoint`.
      */
     interface HTMLSamiBottomNavElement extends Components.SamiBottomNav, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiBottomNavElementEventMap>(type: K, listener: (this: HTMLSamiBottomNavElement, ev: SamiBottomNavCustomEvent<HTMLSamiBottomNavElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiBottomNavElementEventMap>(type: K, listener: (this: HTMLSamiBottomNavElement, ev: SamiBottomNavCustomEvent<HTMLSamiBottomNavElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiBottomNavElement: {
         prototype: HTMLSamiBottomNavElement;
@@ -9581,11 +11332,22 @@ declare global {
         prototype: HTMLSamiBrandElement;
         new (): HTMLSamiBrandElement;
     };
+    interface HTMLSamiBreadcrumbsElementEventMap {
+        "samiNavigate": { item: BreadcrumbItem; originalEvent: MouseEvent };
+    }
     /**
      * Ruta de navegación. El último elemento es la página actual (aria-current="page").
      * Con más de `maxItems` elementos, los intermedios se pliegan en "…" (se despliegan al pulsar).
      */
     interface HTMLSamiBreadcrumbsElement extends Components.SamiBreadcrumbs, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiBreadcrumbsElementEventMap>(type: K, listener: (this: HTMLSamiBreadcrumbsElement, ev: SamiBreadcrumbsCustomEvent<HTMLSamiBreadcrumbsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiBreadcrumbsElementEventMap>(type: K, listener: (this: HTMLSamiBreadcrumbsElement, ev: SamiBreadcrumbsCustomEvent<HTMLSamiBreadcrumbsElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiBreadcrumbsElement: {
         prototype: HTMLSamiBreadcrumbsElement;
@@ -9613,6 +11375,10 @@ declare global {
         prototype: HTMLSamiButtonGroupElement;
         new (): HTMLSamiButtonGroupElement;
     };
+    interface HTMLSamiCalculatorElementEventMap {
+        "samiInput": CalculatorDetail;
+        "samiCalculate": CalculatorDetail;
+    }
     /**
      * Calculadora: suma, resta, multiplicación, división, porcentaje y cambio de signo,
      * con precedencia (× ÷ antes que + −), sin `eval` y sin ruido de coma flotante.
@@ -9625,11 +11391,28 @@ declare global {
      * deducir los números.
      */
     interface HTMLSamiCalculatorElement extends Components.SamiCalculator, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiCalculatorElementEventMap>(type: K, listener: (this: HTMLSamiCalculatorElement, ev: SamiCalculatorCustomEvent<HTMLSamiCalculatorElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiCalculatorElementEventMap>(type: K, listener: (this: HTMLSamiCalculatorElement, ev: SamiCalculatorCustomEvent<HTMLSamiCalculatorElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiCalculatorElement: {
         prototype: HTMLSamiCalculatorElement;
         new (): HTMLSamiCalculatorElement;
     };
+    interface HTMLSamiCalendarElementEventMap {
+        "samiEventClick": CalendarEvent;
+        "samiEventOpen": CalendarEvent;
+        "samiDateClick": string;
+        "samiRangeSelect": { start: string; end: string };
+        "samiEventChange": CalendarChange;
+        "samiMonthChange": string;
+        "samiViewChange": View;
+    }
     /**
      * Calendario con vistas de día, semana laboral, semana, mes y agenda.
      * Rejilla por horas con horario laboral sombreado, zona horaria, línea de
@@ -9642,6 +11425,14 @@ declare global {
      * No guarda datos: la app recibe los eventos y decide (p. ej. con un sami-drawer).
      */
     interface HTMLSamiCalendarElement extends Components.SamiCalendar, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiCalendarElementEventMap>(type: K, listener: (this: HTMLSamiCalendarElement, ev: SamiCalendarCustomEvent<HTMLSamiCalendarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiCalendarElementEventMap>(type: K, listener: (this: HTMLSamiCalendarElement, ev: SamiCalendarCustomEvent<HTMLSamiCalendarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiCalendarElement: {
         prototype: HTMLSamiCalendarElement;
@@ -9665,6 +11456,9 @@ declare global {
         prototype: HTMLSamiCardImageElement;
         new (): HTMLSamiCardImageElement;
     };
+    interface HTMLSamiCarouselElementEventMap {
+        "samiChange": number;
+    }
     /**
      * Carrusel de contenido (banners, tarjetas, testimonios). Cada hijo es una
      * diapositiva. Usa scroll nativo con scroll-snap: deslizar con el dedo, la
@@ -9674,14 +11468,30 @@ declare global {
      *   el ratón o enfocar, y no arranca si el sistema pide reducir el movimiento.
      *   El punto actual muestra el progreso hasta el siguiente pase.
      * - `peek` deja asomar parte de la siguiente diapositiva (invita a deslizar).
+     * - `indicators="labels"` cambia los puntos por el título de cada diapositiva
+     *   (su `data-label`) sobre una barra que muestra el progreso del pase automático:
+     *   útil en portadas con pocas diapositivas («Servicios · Sectores · Catálogo»).
      * - Con el foco dentro, ← / → cambian de posición e Inicio / Fin van a los extremos.
      */
     interface HTMLSamiCarouselElement extends Components.SamiCarousel, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiCarouselElementEventMap>(type: K, listener: (this: HTMLSamiCarouselElement, ev: SamiCarouselCustomEvent<HTMLSamiCarouselElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiCarouselElementEventMap>(type: K, listener: (this: HTMLSamiCarouselElement, ev: SamiCarouselCustomEvent<HTMLSamiCarouselElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiCarouselElement: {
         prototype: HTMLSamiCarouselElement;
         new (): HTMLSamiCarouselElement;
     };
+    interface HTMLSamiCartElementEventMap {
+        "samiChange": { items: CartItem[]; totals: CartTotals };
+        "samiRemove": { item: CartItem };
+        "samiCheckout": { items: CartItem[]; totals: CartTotals };
+    }
     /**
      * Carrito o resumen del pedido: productos con foto, opciones y cantidad,
      * subtotal, descuento, envío (gratis desde un monto, con barra de progreso),
@@ -9689,11 +11499,22 @@ declare global {
      * el pago hasta alcanzarlo. Opcionalmente incluye el campo de cupón.
      */
     interface HTMLSamiCartElement extends Components.SamiCart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiCartElementEventMap>(type: K, listener: (this: HTMLSamiCartElement, ev: SamiCartCustomEvent<HTMLSamiCartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiCartElementEventMap>(type: K, listener: (this: HTMLSamiCartElement, ev: SamiCartCustomEvent<HTMLSamiCartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiCartElement: {
         prototype: HTMLSamiCartElement;
         new (): HTMLSamiCartElement;
     };
+    interface HTMLSamiCategoryNavElementEventMap {
+        "samiChange": string;
+    }
     /**
      * Navegación por categorías con icono o ilustración: los mosaicos de
      * «Explora también» o la fila de categorías con icono de los buscadores
@@ -9704,6 +11525,14 @@ declare global {
      *   (`aria-pressed`) que emiten `samiChange`.
      */
     interface HTMLSamiCategoryNavElement extends Components.SamiCategoryNav, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiCategoryNavElementEventMap>(type: K, listener: (this: HTMLSamiCategoryNavElement, ev: SamiCategoryNavCustomEvent<HTMLSamiCategoryNavElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiCategoryNavElementEventMap>(type: K, listener: (this: HTMLSamiCategoryNavElement, ev: SamiCategoryNavCustomEvent<HTMLSamiCategoryNavElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiCategoryNavElement: {
         prototype: HTMLSamiCategoryNavElement;
@@ -9726,6 +11555,9 @@ declare global {
         prototype: HTMLSamiChartElement;
         new (): HTMLSamiChartElement;
     };
+    interface HTMLSamiChatElementEventMap {
+        "samiSend": string;
+    }
     /**
      * Conversación: burbujas agrupadas por autor y por día, desplazamiento al
      * último mensaje y redactor (Enter envía, Mayús+Enter salta de línea).
@@ -9733,39 +11565,80 @@ declare global {
      * samiSend se puede cancelar (preventDefault) si la app añade el mensaje por su cuenta.
      */
     interface HTMLSamiChatElement extends Components.SamiChat, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiChatElementEventMap>(type: K, listener: (this: HTMLSamiChatElement, ev: SamiChatCustomEvent<HTMLSamiChatElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiChatElementEventMap>(type: K, listener: (this: HTMLSamiChatElement, ev: SamiChatCustomEvent<HTMLSamiChatElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiChatElement: {
         prototype: HTMLSamiChatElement;
         new (): HTMLSamiChatElement;
     };
+    interface HTMLSamiCheckboxElementEventMap {
+        "samiChange": boolean;
+    }
     /**
      * Casilla de verificación sobre un <input type="checkbox"> nativo: funciona en
      * formularios, con teclado (Espacio) y con lectores de pantalla.
      * Admite estado indeterminado para "seleccionar todo".
      */
     interface HTMLSamiCheckboxElement extends Components.SamiCheckbox, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiCheckboxElementEventMap>(type: K, listener: (this: HTMLSamiCheckboxElement, ev: SamiCheckboxCustomEvent<HTMLSamiCheckboxElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiCheckboxElementEventMap>(type: K, listener: (this: HTMLSamiCheckboxElement, ev: SamiCheckboxCustomEvent<HTMLSamiCheckboxElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiCheckboxElement: {
         prototype: HTMLSamiCheckboxElement;
         new (): HTMLSamiCheckboxElement;
     };
+    interface HTMLSamiChipGroupElementEventMap {
+        "samiChange": string | string[];
+    }
     /**
      * Chips de filtro que se activan y desactivan (botones con aria-pressed).
      * Con `multiple` se combinan; sin él, uno a la vez (y se puede desmarcar).
      * Para valores que escribe el usuario (correos, etiquetas) usa sami-chips-input.
      */
     interface HTMLSamiChipGroupElement extends Components.SamiChipGroup, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiChipGroupElementEventMap>(type: K, listener: (this: HTMLSamiChipGroupElement, ev: SamiChipGroupCustomEvent<HTMLSamiChipGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiChipGroupElementEventMap>(type: K, listener: (this: HTMLSamiChipGroupElement, ev: SamiChipGroupCustomEvent<HTMLSamiChipGroupElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiChipGroupElement: {
         prototype: HTMLSamiChipGroupElement;
         new (): HTMLSamiChipGroupElement;
     };
+    interface HTMLSamiChipsInputElementEventMap {
+        "samiChange": string[];
+    }
     /**
      * Lista de destinatarios como chips. Enter o coma añaden, Retroceso en vacío
      * quita el último, pegar "a@x.com, b@y.com" añade varios. Valida correos
      * y explica el error junto al campo.
      */
     interface HTMLSamiChipsInputElement extends Components.SamiChipsInput, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiChipsInputElementEventMap>(type: K, listener: (this: HTMLSamiChipsInputElement, ev: SamiChipsInputCustomEvent<HTMLSamiChipsInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiChipsInputElementEventMap>(type: K, listener: (this: HTMLSamiChipsInputElement, ev: SamiChipsInputCustomEvent<HTMLSamiChipsInputElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiChipsInputElement: {
         prototype: HTMLSamiChipsInputElement;
@@ -9795,6 +11668,10 @@ declare global {
         prototype: HTMLSamiCloseButtonElement;
         new (): HTMLSamiCloseButtonElement;
     };
+    interface HTMLSamiCodeSnippetElementEventMap {
+        "samiRun": CodeSource;
+        "samiCopy": string;
+    }
     /**
      * Cuadro de código para copiar y pegar: «Cómo usarlo» en la documentación,
      * la galería y las demos. Resalta HTML, JS/TS, CSS, JSON y comandos sin usar
@@ -9811,13 +11688,27 @@ declare global {
      * ```
      * Dentro de esos `<script>`, escribe `<\/script>` para mostrar un cierre de script.
      * Con `collapsible` va plegado en un `<details>` (por defecto en la galería).
+     * Como ventana de editor (portadas de portafolio, tutoriales): `hide-heading`
+     * quita la cabecera y deja las pestañas de archivo; `runnable` añade «Ejecutar»,
+     * que emite `samiRun` y muestra el panel de salida (`slot="output"`).
      */
     interface HTMLSamiCodeSnippetElement extends Components.SamiCodeSnippet, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiCodeSnippetElementEventMap>(type: K, listener: (this: HTMLSamiCodeSnippetElement, ev: SamiCodeSnippetCustomEvent<HTMLSamiCodeSnippetElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiCodeSnippetElementEventMap>(type: K, listener: (this: HTMLSamiCodeSnippetElement, ev: SamiCodeSnippetCustomEvent<HTMLSamiCodeSnippetElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiCodeSnippetElement: {
         prototype: HTMLSamiCodeSnippetElement;
         new (): HTMLSamiCodeSnippetElement;
     };
+    interface HTMLSamiCollapseElementEventMap {
+        "samiToggle": boolean;
+    }
     /**
      * Región que se muestra u oculta con animación de altura.
      * - Con `label` dibuja su propio botón de mostrar/ocultar (patrón disclosure).
@@ -9827,11 +11718,22 @@ declare global {
      * Para varias secciones relacionadas usa sami-accordion.
      */
     interface HTMLSamiCollapseElement extends Components.SamiCollapse, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiCollapseElementEventMap>(type: K, listener: (this: HTMLSamiCollapseElement, ev: SamiCollapseCustomEvent<HTMLSamiCollapseElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiCollapseElementEventMap>(type: K, listener: (this: HTMLSamiCollapseElement, ev: SamiCollapseCustomEvent<HTMLSamiCollapseElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiCollapseElement: {
         prototype: HTMLSamiCollapseElement;
         new (): HTMLSamiCollapseElement;
     };
+    interface HTMLSamiColorPickerElementEventMap {
+        "samiChange": string;
+    }
     /**
      * Selector de color: muestras predefinidas (grupo de radios), un panel de
      * color propio (área de saturación y brillo + tono, ambos con teclado),
@@ -9840,11 +11742,22 @@ declare global {
      * El valor siempre es `#rrggbb` en minúsculas.
      */
     interface HTMLSamiColorPickerElement extends Components.SamiColorPicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiColorPickerElementEventMap>(type: K, listener: (this: HTMLSamiColorPickerElement, ev: SamiColorPickerCustomEvent<HTMLSamiColorPickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiColorPickerElementEventMap>(type: K, listener: (this: HTMLSamiColorPickerElement, ev: SamiColorPickerCustomEvent<HTMLSamiColorPickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiColorPickerElement: {
         prototype: HTMLSamiColorPickerElement;
         new (): HTMLSamiColorPickerElement;
     };
+    interface HTMLSamiComboboxElementEventMap {
+        "samiChange": string | string[];
+    }
     /**
      * Select con búsqueda (patrón combobox ARIA 1.2): se escribe para filtrar,
      * flechas para recorrer, Enter para elegir y Esc para cerrar. Con `multiple`
@@ -9853,21 +11766,46 @@ declare global {
      * listas cortas un sami-select nativo es más rápido en móvil.
      */
     interface HTMLSamiComboboxElement extends Components.SamiCombobox, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiComboboxElementEventMap>(type: K, listener: (this: HTMLSamiComboboxElement, ev: SamiComboboxCustomEvent<HTMLSamiComboboxElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiComboboxElementEventMap>(type: K, listener: (this: HTMLSamiComboboxElement, ev: SamiComboboxCustomEvent<HTMLSamiComboboxElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiComboboxElement: {
         prototype: HTMLSamiComboboxElement;
         new (): HTMLSamiComboboxElement;
     };
+    interface HTMLSamiCommandPaletteElementEventMap {
+        "samiSelect": CommandItem;
+    }
     /**
      * Paleta de comandos / buscador global (⌘K o Ctrl K, o el buscador de <sami-topbar>).
      * Patrón combobox + listbox: ↑↓ mueven, Enter abre, Esc limpia y luego cierra.
      */
     interface HTMLSamiCommandPaletteElement extends Components.SamiCommandPalette, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiCommandPaletteElementEventMap>(type: K, listener: (this: HTMLSamiCommandPaletteElement, ev: SamiCommandPaletteCustomEvent<HTMLSamiCommandPaletteElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiCommandPaletteElementEventMap>(type: K, listener: (this: HTMLSamiCommandPaletteElement, ev: SamiCommandPaletteCustomEvent<HTMLSamiCommandPaletteElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiCommandPaletteElement: {
         prototype: HTMLSamiCommandPaletteElement;
         new (): HTMLSamiCommandPaletteElement;
     };
+    interface HTMLSamiCommentsElementEventMap {
+        "samiComment": { comment: CommentItem; parentId?: string };
+        "samiLike": { id: string; liked: boolean; likes: number };
+        "samiEdit": { id: string; text: string };
+        "samiDelete": { id: string };
+    }
     /**
      * Hilo de comentarios: caja para escribir (Ctrl + Intro publica), orden por
      * relevancia o recientes, «Leer más» en textos largos, me gusta, responder
@@ -9876,11 +11814,22 @@ declare global {
      * eventos para guardarlos en el servidor.
      */
     interface HTMLSamiCommentsElement extends Components.SamiComments, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiCommentsElementEventMap>(type: K, listener: (this: HTMLSamiCommentsElement, ev: SamiCommentsCustomEvent<HTMLSamiCommentsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiCommentsElementEventMap>(type: K, listener: (this: HTMLSamiCommentsElement, ev: SamiCommentsCustomEvent<HTMLSamiCommentsElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiCommentsElement: {
         prototype: HTMLSamiCommentsElement;
         new (): HTMLSamiCommentsElement;
     };
+    interface HTMLSamiCompareSliderElementEventMap {
+        "samiChange": number;
+    }
     /**
      * Comparador «antes / después»: dos imágenes superpuestas y un divisor que se
      * arrastra (o se mueve con las flechas, Inicio y Fin) para descubrir una u otra.
@@ -9888,11 +11837,23 @@ declare global {
      * lectores de pantalla y táctil sin código extra.
      */
     interface HTMLSamiCompareSliderElement extends Components.SamiCompareSlider, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiCompareSliderElementEventMap>(type: K, listener: (this: HTMLSamiCompareSliderElement, ev: SamiCompareSliderCustomEvent<HTMLSamiCompareSliderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiCompareSliderElementEventMap>(type: K, listener: (this: HTMLSamiCompareSliderElement, ev: SamiCompareSliderCustomEvent<HTMLSamiCompareSliderElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiCompareSliderElement: {
         prototype: HTMLSamiCompareSliderElement;
         new (): HTMLSamiCompareSliderElement;
     };
+    interface HTMLSamiContactCardElementEventMap {
+        "samiReveal": { phone: string };
+        "samiContact": { channel: 'phone' | 'whatsapp' | 'email' | 'action' };
+    }
     /**
      * Tarjeta de contacto de un anunciante, agente, profesional o empresa:
      * foto o logo, nombre, cargo, verificado, tiempo de respuesta, horario,
@@ -9900,11 +11861,22 @@ declare global {
      * mensaje ya escrito, correo y una acción principal («Solicitar visita»).
      */
     interface HTMLSamiContactCardElement extends Components.SamiContactCard, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiContactCardElementEventMap>(type: K, listener: (this: HTMLSamiContactCardElement, ev: SamiContactCardCustomEvent<HTMLSamiContactCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiContactCardElementEventMap>(type: K, listener: (this: HTMLSamiContactCardElement, ev: SamiContactCardCustomEvent<HTMLSamiContactCardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiContactCardElement: {
         prototype: HTMLSamiContactCardElement;
         new (): HTMLSamiContactCardElement;
     };
+    interface HTMLSamiCookieConsentElementEventMap {
+        "samiConsent": CookieConsentValue;
+    }
     /**
      * Aviso de cookies: «Aceptar todo», «Rechazar» (con la misma importancia
      * visual) y «Configurar» con un interruptor por categoría. Guarda la
@@ -9912,11 +11884,22 @@ declare global {
      * desde un enlace «Preferencias de cookies» en el pie). No bloquea la página.
      */
     interface HTMLSamiCookieConsentElement extends Components.SamiCookieConsent, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiCookieConsentElementEventMap>(type: K, listener: (this: HTMLSamiCookieConsentElement, ev: SamiCookieConsentCustomEvent<HTMLSamiCookieConsentElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiCookieConsentElementEventMap>(type: K, listener: (this: HTMLSamiCookieConsentElement, ev: SamiCookieConsentCustomEvent<HTMLSamiCookieConsentElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiCookieConsentElement: {
         prototype: HTMLSamiCookieConsentElement;
         new (): HTMLSamiCookieConsentElement;
     };
+    interface HTMLSamiCopyButtonElementEventMap {
+        "samiCopy": string;
+    }
     /**
      * Copia texto al portapapeles y lo confirma (icono ✓ y aviso para lectores
      * de pantalla). El texto sale de `text` o de otro elemento con `target`
@@ -9924,22 +11907,44 @@ declare global {
      * Funciona sin la Clipboard API (http, navegadores antiguos): usa copyText() de utils/clipboard.
      */
     interface HTMLSamiCopyButtonElement extends Components.SamiCopyButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiCopyButtonElementEventMap>(type: K, listener: (this: HTMLSamiCopyButtonElement, ev: SamiCopyButtonCustomEvent<HTMLSamiCopyButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiCopyButtonElementEventMap>(type: K, listener: (this: HTMLSamiCopyButtonElement, ev: SamiCopyButtonCustomEvent<HTMLSamiCopyButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiCopyButtonElement: {
         prototype: HTMLSamiCopyButtonElement;
         new (): HTMLSamiCopyButtonElement;
     };
+    interface HTMLSamiCountdownElementEventMap {
+        "samiEnd": void;
+    }
     /**
      * Cuenta atrás hasta una fecha: lanzamientos, ofertas, vuelta de un mantenimiento.
      * Se actualiza cada segundo y se detiene al llegar a cero (`samiEnd`). Los lectores
      * de pantalla leen el tiempo que falta al llegar al elemento, sin anuncios cada segundo.
      */
     interface HTMLSamiCountdownElement extends Components.SamiCountdown, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiCountdownElementEventMap>(type: K, listener: (this: HTMLSamiCountdownElement, ev: SamiCountdownCustomEvent<HTMLSamiCountdownElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiCountdownElementEventMap>(type: K, listener: (this: HTMLSamiCountdownElement, ev: SamiCountdownCustomEvent<HTMLSamiCountdownElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiCountdownElement: {
         prototype: HTMLSamiCountdownElement;
         new (): HTMLSamiCountdownElement;
     };
+    interface HTMLSamiCouponElementEventMap {
+        "samiApply": { code?: string };
+    }
     /**
      * Cupón con forma de vale: a la izquierda el beneficio («-20 %», «S/ 15»,
      * «2×1»), a la derecha el título, las condiciones, el vencimiento y el código
@@ -9947,6 +11952,14 @@ declare global {
      * `samiApply`.
      */
     interface HTMLSamiCouponElement extends Components.SamiCoupon, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiCouponElementEventMap>(type: K, listener: (this: HTMLSamiCouponElement, ev: SamiCouponCustomEvent<HTMLSamiCouponElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiCouponElementEventMap>(type: K, listener: (this: HTMLSamiCouponElement, ev: SamiCouponCustomEvent<HTMLSamiCouponElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiCouponElement: {
         prototype: HTMLSamiCouponElement;
@@ -9965,17 +11978,46 @@ declare global {
         new (): HTMLSamiCourseCardElement;
     };
     /**
+     * Tarjeta de portada: foto a todo el ancho con el nombre encima, sobre un
+     * degradado oscuro. Para destinos («Cusco», «Puno»), ciudades, colecciones o
+     * categorías destacadas. Con `href` toda la tarjeta es un enlace y muestra una
+     * flecha; el texto sigue siendo el nombre del enlace.
+     */
+    interface HTMLSamiCoverCardElement extends Components.SamiCoverCard, HTMLStencilElement {
+    }
+    var HTMLSamiCoverCardElement: {
+        prototype: HTMLSamiCoverCardElement;
+        new (): HTMLSamiCoverCardElement;
+    };
+    interface HTMLSamiCurrencyConverterElementEventMap {
+        "samiChange": ConversionDetail;
+        "samiSubmit": ConversionDetail;
+        "samiRefresh": void;
+    }
+    /**
      * Calculadora de cambio de moneda para casas de cambio en línea: tipo de
      * compra y venta, «Envías» y «Recibes» (los dos se pueden escribir), botón
      * para invertir la operación, ahorro frente al banco, cupón de tipo de cambio
      * preferencial y aviso de actualización (con cuenta atrás opcional).
      */
     interface HTMLSamiCurrencyConverterElement extends Components.SamiCurrencyConverter, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiCurrencyConverterElementEventMap>(type: K, listener: (this: HTMLSamiCurrencyConverterElement, ev: SamiCurrencyConverterCustomEvent<HTMLSamiCurrencyConverterElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiCurrencyConverterElementEventMap>(type: K, listener: (this: HTMLSamiCurrencyConverterElement, ev: SamiCurrencyConverterCustomEvent<HTMLSamiCurrencyConverterElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiCurrencyConverterElement: {
         prototype: HTMLSamiCurrencyConverterElement;
         new (): HTMLSamiCurrencyConverterElement;
     };
+    interface HTMLSamiCurriculumElementEventMap {
+        "samiSelect": { lesson: Lesson; module: CurriculumModule };
+        "samiLocked": { lesson: Lesson; module: CurriculumModule };
+    }
     /**
      * Temario de un curso: módulos plegables con sus clases (vídeo, lectura,
      * cuestionario, proyecto, en vivo), duración, clases completadas, la actual
@@ -9983,22 +12025,50 @@ declare global {
      * «Expandir todo» abre o cierra todos los módulos.
      */
     interface HTMLSamiCurriculumElement extends Components.SamiCurriculum, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiCurriculumElementEventMap>(type: K, listener: (this: HTMLSamiCurriculumElement, ev: SamiCurriculumCustomEvent<HTMLSamiCurriculumElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiCurriculumElementEventMap>(type: K, listener: (this: HTMLSamiCurriculumElement, ev: SamiCurriculumCustomEvent<HTMLSamiCurriculumElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiCurriculumElement: {
         prototype: HTMLSamiCurriculumElement;
         new (): HTMLSamiCurriculumElement;
     };
+    interface HTMLSamiDataTableElementEventMap {
+        "samiRowClick": DataTableRow;
+        "samiSort": { key: string; direction: 'asc' | 'desc' };
+        "samiSelectionChange": Array<string | number>;
+        "samiColumnResize": { key: string; width: number };
+        "samiColumnsChange": string[];
+        "samiCellEdit": DataTableCellEdit;
+        "samiLoadMore": { loaded: number };
+    }
     /**
      * Tabla de datos: búsqueda, orden por columna (aria-sort), paginación,
      * esqueleto de carga, estado vacío que enseña y filas clicables opcionales.
      * Cifras con tabular-nums y alineadas a la derecha.
      */
     interface HTMLSamiDataTableElement extends Components.SamiDataTable, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiDataTableElementEventMap>(type: K, listener: (this: HTMLSamiDataTableElement, ev: SamiDataTableCustomEvent<HTMLSamiDataTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiDataTableElementEventMap>(type: K, listener: (this: HTMLSamiDataTableElement, ev: SamiDataTableCustomEvent<HTMLSamiDataTableElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiDataTableElement: {
         prototype: HTMLSamiDataTableElement;
         new (): HTMLSamiDataTableElement;
     };
+    interface HTMLSamiDatePickerElementEventMap {
+        "samiChange": string;
+    }
     /**
      * Campo de fecha con calendario desplegable. Una fecha (`2025-03-14`) o un
      * rango con `range` (`2025-03-01/2025-03-31`); el valor siempre va en ISO.
@@ -10010,11 +12080,22 @@ declare global {
      * Para la hora usa un sami-text-field type="time": el selector nativo ya es accesible.
      */
     interface HTMLSamiDatePickerElement extends Components.SamiDatePicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiDatePickerElementEventMap>(type: K, listener: (this: HTMLSamiDatePickerElement, ev: SamiDatePickerCustomEvent<HTMLSamiDatePickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiDatePickerElementEventMap>(type: K, listener: (this: HTMLSamiDatePickerElement, ev: SamiDatePickerCustomEvent<HTMLSamiDatePickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiDatePickerElement: {
         prototype: HTMLSamiDatePickerElement;
         new (): HTMLSamiDatePickerElement;
     };
+    interface HTMLSamiDatetimeButtonElementEventMap {
+        "samiChange": string;
+    }
     /**
      * Botón de fecha u hora para móvil: muestra el valor como un campo y, al tocarlo, abre
      * una hoja inferior con un selector de rueda (día, mes y año; hora y minutos).
@@ -10022,6 +12103,14 @@ declare global {
      * El valor es ISO: `2026-12-24`, `18:30` o `2026-12-24T18:30`. Con `name` se envía en formularios.
      */
     interface HTMLSamiDatetimeButtonElement extends Components.SamiDatetimeButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiDatetimeButtonElementEventMap>(type: K, listener: (this: HTMLSamiDatetimeButtonElement, ev: SamiDatetimeButtonCustomEvent<HTMLSamiDatetimeButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiDatetimeButtonElementEventMap>(type: K, listener: (this: HTMLSamiDatetimeButtonElement, ev: SamiDatetimeButtonCustomEvent<HTMLSamiDatetimeButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiDatetimeButtonElement: {
         prototype: HTMLSamiDatetimeButtonElement;
@@ -10037,6 +12126,10 @@ declare global {
         prototype: HTMLSamiDividerElement;
         new (): HTMLSamiDividerElement;
     };
+    interface HTMLSamiDrawerElementEventMap {
+        "samiOpen": void;
+        "samiClose": void;
+    }
     /**
      * Panel lateral modal (offcanvas) para detalles, filtros o formularios largos
      * sin salir de la página. Atrapa el foco, se cierra con Esc o con clic en el
@@ -10044,6 +12137,14 @@ declare global {
      * En móvil ocupa todo el ancho.
      */
     interface HTMLSamiDrawerElement extends Components.SamiDrawer, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiDrawerElementEventMap>(type: K, listener: (this: HTMLSamiDrawerElement, ev: SamiDrawerCustomEvent<HTMLSamiDrawerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiDrawerElementEventMap>(type: K, listener: (this: HTMLSamiDrawerElement, ev: SamiDrawerCustomEvent<HTMLSamiDrawerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiDrawerElement: {
         prototype: HTMLSamiDrawerElement;
@@ -10076,6 +12177,9 @@ declare global {
         prototype: HTMLSamiEventCardElement;
         new (): HTMLSamiEventCardElement;
     };
+    interface HTMLSamiEventFormElementEventMap {
+        "samiSubmit": CalendarEvent1;
+    }
     /**
      * Formulario para crear o editar un evento de `sami-calendar`: título
      * obligatorio, asistentes (personas sugeridas o correos), fecha y horas,
@@ -10085,11 +12189,23 @@ declare global {
      * página y escucha `samiSubmit`.
      */
     interface HTMLSamiEventFormElement extends Components.SamiEventForm, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiEventFormElementEventMap>(type: K, listener: (this: HTMLSamiEventFormElement, ev: SamiEventFormCustomEvent<HTMLSamiEventFormElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiEventFormElementEventMap>(type: K, listener: (this: HTMLSamiEventFormElement, ev: SamiEventFormCustomEvent<HTMLSamiEventFormElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiEventFormElement: {
         prototype: HTMLSamiEventFormElement;
         new (): HTMLSamiEventFormElement;
     };
+    interface HTMLSamiExportButtonElementEventMap {
+        "samiExport": ExportRequest;
+        "samiExported": { format: ExportFormat; filename: string; size: number; rows: number };
+    }
     /**
      * Botón «Exportar» con menú de formatos: Excel (.xlsx), CSV, PDF, Word (.docx),
      * JSON, HTML y Markdown. Exporta una `sami-data-table` (`target`, con la búsqueda,
@@ -10098,6 +12214,14 @@ declare global {
      * y usa `window.sami.exportDocument` o `window.sami.toXlsx`.
      */
     interface HTMLSamiExportButtonElement extends Components.SamiExportButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiExportButtonElementEventMap>(type: K, listener: (this: HTMLSamiExportButtonElement, ev: SamiExportButtonCustomEvent<HTMLSamiExportButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiExportButtonElementEventMap>(type: K, listener: (this: HTMLSamiExportButtonElement, ev: SamiExportButtonCustomEvent<HTMLSamiExportButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiExportButtonElement: {
         prototype: HTMLSamiExportButtonElement;
@@ -10108,6 +12232,8 @@ declare global {
      * de acciones que se despliega hacia arriba, o «Volver arriba»
      * (`kind="top"`, aparece tras desplazar la página). Esc cierra el menú y
      * devuelve el foco. Respeta la barra inferior de móvil y las zonas seguras.
+     * Con `heading` el menú es una tarjeta con cabecera («Norte Labs · Responde
+     * en minutos») y las acciones en filas, como un panel de contacto.
      */
     interface HTMLSamiFabElement extends Components.SamiFab, HTMLStencilElement {
     }
@@ -10115,6 +12241,9 @@ declare global {
         prototype: HTMLSamiFabElement;
         new (): HTMLSamiFabElement;
     };
+    interface HTMLSamiFacetElementEventMap {
+        "samiChange": string[];
+    }
     /**
      * Grupo de filtros plegable para un panel de «Filtros avanzados»: título,
      * opciones con su número de resultados («Tours y excursiones (18)») y
@@ -10122,6 +12251,14 @@ declare global {
      * Las opciones con 0 resultados se atenúan.
      */
     interface HTMLSamiFacetElement extends Components.SamiFacet, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiFacetElementEventMap>(type: K, listener: (this: HTMLSamiFacetElement, ev: SamiFacetCustomEvent<HTMLSamiFacetElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiFacetElementEventMap>(type: K, listener: (this: HTMLSamiFacetElement, ev: SamiFacetCustomEvent<HTMLSamiFacetElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiFacetElement: {
         prototype: HTMLSamiFacetElement;
@@ -10139,12 +12276,23 @@ declare global {
         prototype: HTMLSamiFactsElement;
         new (): HTMLSamiFactsElement;
     };
+    interface HTMLSamiFavoriteButtonElementEventMap {
+        "samiChange": boolean;
+    }
     /**
      * Botón «Guardar en favoritos» (corazón). Es un botón de alternar
      * (`aria-pressed`): al marcarlo, el corazón se rellena con un pequeño latido.
      * `overlay` lo prepara para ir sobre una foto (fondo translúcido).
      */
     interface HTMLSamiFavoriteButtonElement extends Components.SamiFavoriteButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiFavoriteButtonElementEventMap>(type: K, listener: (this: HTMLSamiFavoriteButtonElement, ev: SamiFavoriteButtonCustomEvent<HTMLSamiFavoriteButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiFavoriteButtonElementEventMap>(type: K, listener: (this: HTMLSamiFavoriteButtonElement, ev: SamiFavoriteButtonCustomEvent<HTMLSamiFavoriteButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiFavoriteButtonElement: {
         prototype: HTMLSamiFavoriteButtonElement;
@@ -10161,6 +12309,10 @@ declare global {
         prototype: HTMLSamiFeatureCardElement;
         new (): HTMLSamiFeatureCardElement;
     };
+    interface HTMLSamiFileConverterElementEventMap {
+        "samiConvert": { items: Array<{ name: string; to: string; results: ConvertResult[] }> };
+        "samiError": { name: string; code: string; message: string };
+    }
     /**
      * Conversor de archivos en el navegador: PDF a imagen, imágenes a PDF (una o
      * todas en un solo PDF), Word a PDF/HTML/Markdown/TXT, Excel a CSV/JSON/PDF/Word,
@@ -10170,11 +12322,22 @@ declare global {
      * extraen las fotos incrustadas. Más conversiones con `registerConverter`.
      */
     interface HTMLSamiFileConverterElement extends Components.SamiFileConverter, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiFileConverterElementEventMap>(type: K, listener: (this: HTMLSamiFileConverterElement, ev: SamiFileConverterCustomEvent<HTMLSamiFileConverterElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiFileConverterElementEventMap>(type: K, listener: (this: HTMLSamiFileConverterElement, ev: SamiFileConverterCustomEvent<HTMLSamiFileConverterElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiFileConverterElement: {
         prototype: HTMLSamiFileConverterElement;
         new (): HTMLSamiFileConverterElement;
     };
+    interface HTMLSamiFileUploadElementEventMap {
+        "samiChange": File[];
+    }
     /**
      * Subida de archivos con zona para arrastrar y soltar y un botón para elegir
      * desde el equipo (la vía principal en táctil y con teclado).
@@ -10183,11 +12346,26 @@ declare global {
      * no los envía a ningún servidor.
      */
     interface HTMLSamiFileUploadElement extends Components.SamiFileUpload, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiFileUploadElementEventMap>(type: K, listener: (this: HTMLSamiFileUploadElement, ev: SamiFileUploadCustomEvent<HTMLSamiFileUploadElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiFileUploadElementEventMap>(type: K, listener: (this: HTMLSamiFileUploadElement, ev: SamiFileUploadCustomEvent<HTMLSamiFileUploadElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiFileUploadElement: {
         prototype: HTMLSamiFileUploadElement;
         new (): HTMLSamiFileUploadElement;
     };
+    interface HTMLSamiFilterPillElementEventMap {
+        "samiOpen": void;
+        "samiClose": void;
+        "samiApply": void;
+        "samiClear": void;
+        "samiToggle": boolean;
+    }
     /**
      * Filtro rápido en forma de píldora («Precio ▾», «Duración ▾») que abre un
      * panel con cualquier control dentro (casillas, rango, radio…). Si está
@@ -10197,6 +12375,14 @@ declare global {
      * Sin panel (`toggle`), es un filtro de un toque («Wifi», «Piscina»).
      */
     interface HTMLSamiFilterPillElement extends Components.SamiFilterPill, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiFilterPillElementEventMap>(type: K, listener: (this: HTMLSamiFilterPillElement, ev: SamiFilterPillCustomEvent<HTMLSamiFilterPillElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiFilterPillElementEventMap>(type: K, listener: (this: HTMLSamiFilterPillElement, ev: SamiFilterPillCustomEvent<HTMLSamiFilterPillElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiFilterPillElement: {
         prototype: HTMLSamiFilterPillElement;
@@ -10208,7 +12394,28 @@ declare global {
         prototype: HTMLSamiFooterElement;
         new (): HTMLSamiFooterElement;
     };
+    interface HTMLSamiFormElementEventMap {
+        "samiSubmit": FormSubmitDetail;
+        "samiInvalid": { count: number };
+    }
+    /**
+     * Formulario. Al enviarlo valida sus campos SAMI (`checkValidity()`), marca en rojo
+     * los que tienen error y enfoca el primero.
+     * `validation` fija cómo se comportan sus campos tras ese primer intento:
+     * - `proactive` (por defecto): el error desaparece solo en cuanto el valor es correcto;
+     * - `reactive`: el error se queda hasta volver a enviar.
+     * Con `action`, si todo es válido se envía como un formulario normal; sin `action`
+     * solo emite `samiSubmit` (para enviarlo por código).
+     */
     interface HTMLSamiFormElement extends Components.SamiForm, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiFormElementEventMap>(type: K, listener: (this: HTMLSamiFormElement, ev: SamiFormCustomEvent<HTMLSamiFormElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiFormElementEventMap>(type: K, listener: (this: HTMLSamiFormElement, ev: SamiFormCustomEvent<HTMLSamiFormElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiFormElement: {
         prototype: HTMLSamiFormElement;
@@ -10220,6 +12427,9 @@ declare global {
         prototype: HTMLSamiGridElement;
         new (): HTMLSamiGridElement;
     };
+    interface HTMLSamiGuestPickerElementEventMap {
+        "samiChange": { value: GuestValue; summary: string };
+    }
     /**
      * Selector de viajeros, huéspedes o pasajeros: una fila por tipo (adultos,
      * niños, bebés, mascotas, habitaciones…) con botones − y +. Pensado para ir
@@ -10227,6 +12437,14 @@ declare global {
      * `getSummary()` devuelve el texto corto: «2 adultos · 1 niño».
      */
     interface HTMLSamiGuestPickerElement extends Components.SamiGuestPicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiGuestPickerElementEventMap>(type: K, listener: (this: HTMLSamiGuestPickerElement, ev: SamiGuestPickerCustomEvent<HTMLSamiGuestPickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiGuestPickerElementEventMap>(type: K, listener: (this: HTMLSamiGuestPickerElement, ev: SamiGuestPickerCustomEvent<HTMLSamiGuestPickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiGuestPickerElement: {
         prototype: HTMLSamiGuestPickerElement;
@@ -10273,6 +12491,10 @@ declare global {
         prototype: HTMLSamiIconElement;
         new (): HTMLSamiIconElement;
     };
+    interface HTMLSamiImageCropperElementEventMap {
+        "samiChange": CropArea;
+        "samiLoad": { width: number; height: number };
+    }
     /**
      * Recortador de imágenes: arrastra el marco o sus tiradores para elegir la zona,
      * con proporción fija (1:1, 4:5, 16:9…) o libre, giro de 90°, volteo y restablecer.
@@ -10281,11 +12503,24 @@ declare global {
      * `output-width` para escalarlo). Las imágenes de otro dominio necesitan CORS.
      */
     interface HTMLSamiImageCropperElement extends Components.SamiImageCropper, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiImageCropperElementEventMap>(type: K, listener: (this: HTMLSamiImageCropperElement, ev: SamiImageCropperCustomEvent<HTMLSamiImageCropperElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiImageCropperElementEventMap>(type: K, listener: (this: HTMLSamiImageCropperElement, ev: SamiImageCropperCustomEvent<HTMLSamiImageCropperElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiImageCropperElement: {
         prototype: HTMLSamiImageCropperElement;
         new (): HTMLSamiImageCropperElement;
     };
+    interface HTMLSamiImageZoomElementEventMap {
+        "samiChange": number;
+        "samiOpen": number;
+        "samiClose": void;
+    }
     /**
      * Imagen de producto con lupa: al pasar el ratón amplía la zona bajo el cursor
      * y el botón «Ampliar» (o un clic) abre un visor a pantalla completa con zoom
@@ -10293,6 +12528,14 @@ declare global {
      * cambiar de foto. Con varias imágenes muestra miniaturas debajo o al lado.
      */
     interface HTMLSamiImageZoomElement extends Components.SamiImageZoom, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiImageZoomElementEventMap>(type: K, listener: (this: HTMLSamiImageZoomElement, ev: SamiImageZoomCustomEvent<HTMLSamiImageZoomElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiImageZoomElementEventMap>(type: K, listener: (this: HTMLSamiImageZoomElement, ev: SamiImageZoomCustomEvent<HTMLSamiImageZoomElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiImageZoomElement: {
         prototype: HTMLSamiImageZoomElement;
@@ -10304,6 +12547,9 @@ declare global {
         prototype: HTMLSamiImgElement;
         new (): HTMLSamiImgElement;
     };
+    interface HTMLSamiInfiniteScrollElementEventMap {
+        "samiInfinite": InfiniteDetail;
+    }
     /**
      * Scroll infinito: ponlo al final de una lista. Cuando queda a `threshold` del borde
      * visible emite `samiInfinite`; añade la página nueva y llama a `detail.complete()`.
@@ -10312,6 +12558,14 @@ declare global {
      * navegador no tiene IntersectionObserver, para teclado y lectores de pantalla.
      */
     interface HTMLSamiInfiniteScrollElement extends Components.SamiInfiniteScroll, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiInfiniteScrollElementEventMap>(type: K, listener: (this: HTMLSamiInfiniteScrollElement, ev: SamiInfiniteScrollCustomEvent<HTMLSamiInfiniteScrollElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiInfiniteScrollElementEventMap>(type: K, listener: (this: HTMLSamiInfiniteScrollElement, ev: SamiInfiniteScrollCustomEvent<HTMLSamiInfiniteScrollElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiInfiniteScrollElement: {
         prototype: HTMLSamiInfiniteScrollElement;
@@ -10323,6 +12577,10 @@ declare global {
         prototype: HTMLSamiInputElement;
         new (): HTMLSamiInputElement;
     };
+    interface HTMLSamiInstallBannerElementEventMap {
+        "samiInstall": { outcome: string };
+        "samiDismiss": void;
+    }
     /**
      * Banner para instalar la web como app (PWA). En Chrome, Edge y Samsung Internet usa el
      * aviso de instalación del navegador (`beforeinstallprompt`); en iPhone y iPad, donde no
@@ -10331,6 +12589,14 @@ declare global {
      * después de cerrarlo.
      */
     interface HTMLSamiInstallBannerElement extends Components.SamiInstallBanner, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiInstallBannerElementEventMap>(type: K, listener: (this: HTMLSamiInstallBannerElement, ev: SamiInstallBannerCustomEvent<HTMLSamiInstallBannerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiInstallBannerElementEventMap>(type: K, listener: (this: HTMLSamiInstallBannerElement, ev: SamiInstallBannerCustomEvent<HTMLSamiInstallBannerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiInstallBannerElement: {
         prototype: HTMLSamiInstallBannerElement;
@@ -10351,6 +12617,10 @@ declare global {
         prototype: HTMLSamiInvoiceElement;
         new (): HTMLSamiInvoiceElement;
     };
+    interface HTMLSamiItemSlidingElementEventMap {
+        "samiAction": { value: string; side: SlidingSide };
+        "samiOpenChange": { side: SlidingSide | null };
+    }
     /**
      * Elemento de lista con acciones al deslizar (swipe), como en el correo del móvil:
      * hacia la izquierda muestra `end-actions` (archivar, eliminar) y hacia la derecha
@@ -10359,24 +12629,53 @@ declare global {
      * Funciona con el dedo y con el ratón. Al abrir uno, se cierran los demás.
      */
     interface HTMLSamiItemSlidingElement extends Components.SamiItemSliding, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiItemSlidingElementEventMap>(type: K, listener: (this: HTMLSamiItemSlidingElement, ev: SamiItemSlidingCustomEvent<HTMLSamiItemSlidingElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiItemSlidingElementEventMap>(type: K, listener: (this: HTMLSamiItemSlidingElement, ev: SamiItemSlidingCustomEvent<HTMLSamiItemSlidingElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiItemSlidingElement: {
         prototype: HTMLSamiItemSlidingElement;
         new (): HTMLSamiItemSlidingElement;
     };
+    interface HTMLSamiItineraryElementEventMap {
+        "samiAdd": { day: number };
+        "samiItemAction": ItineraryAction;
+        "samiEdit": void;
+    }
     /**
      * Itinerario de viaje («Mi viaje»): días en una línea de tiempo, cada uno con
      * sus actividades (foto, hora, estado), un menú por actividad y «Agregar
      * actividad». Debajo, recuentos de lugares, servicios y reservas.
+     * - `layout="board"`: los días como tarjetas en columnas (la vista «itinerario
+     *   completo»); en anchos pequeños se apilan.
+     * - `highlight` en una actividad la resalta como recién agregada.
      * El componente solo muestra y avisa: la página decide qué hacer con cada
      * evento (abrir un buscador, mover o quitar la actividad…).
      */
     interface HTMLSamiItineraryElement extends Components.SamiItinerary, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiItineraryElementEventMap>(type: K, listener: (this: HTMLSamiItineraryElement, ev: SamiItineraryCustomEvent<HTMLSamiItineraryElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiItineraryElementEventMap>(type: K, listener: (this: HTMLSamiItineraryElement, ev: SamiItineraryCustomEvent<HTMLSamiItineraryElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiItineraryElement: {
         prototype: HTMLSamiItineraryElement;
         new (): HTMLSamiItineraryElement;
     };
+    interface HTMLSamiKanbanElementEventMap {
+        "samiCardMove": KanbanMove;
+        "samiCardClick": KanbanCard;
+        "samiAddCard": string;
+    }
     /**
      * Tablero kanban: columnas con recuento y total, tarjetas que se arrastran
      * entre columnas (ratón o táctil) y movimiento con teclado desde el asa de
@@ -10384,6 +12683,14 @@ declare global {
      * columna, Espacio suelta y Esc cancela.
      */
     interface HTMLSamiKanbanElement extends Components.SamiKanban, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiKanbanElementEventMap>(type: K, listener: (this: HTMLSamiKanbanElement, ev: SamiKanbanCustomEvent<HTMLSamiKanbanElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiKanbanElementEventMap>(type: K, listener: (this: HTMLSamiKanbanElement, ev: SamiKanbanCustomEvent<HTMLSamiKanbanElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiKanbanElement: {
         prototype: HTMLSamiKanbanElement;
@@ -10398,6 +12705,9 @@ declare global {
         prototype: HTMLSamiKbdElement;
         new (): HTMLSamiKbdElement;
     };
+    interface HTMLSamiLanguageSwitcherElementEventMap {
+        "samiChange": { value: string };
+    }
     /**
      * Selector de idioma (español, inglés, portugués). Cambia `<html lang>` y vuelve
      * a pintar los componentes de SAMI al momento; con `storage-key` recuerda la
@@ -10408,17 +12718,40 @@ declare global {
      * ```
      */
     interface HTMLSamiLanguageSwitcherElement extends Components.SamiLanguageSwitcher, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiLanguageSwitcherElementEventMap>(type: K, listener: (this: HTMLSamiLanguageSwitcherElement, ev: SamiLanguageSwitcherCustomEvent<HTMLSamiLanguageSwitcherElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiLanguageSwitcherElementEventMap>(type: K, listener: (this: HTMLSamiLanguageSwitcherElement, ev: SamiLanguageSwitcherCustomEvent<HTMLSamiLanguageSwitcherElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiLanguageSwitcherElement: {
         prototype: HTMLSamiLanguageSwitcherElement;
         new (): HTMLSamiLanguageSwitcherElement;
     };
+    interface HTMLSamiLightboxElementEventMap {
+        "samiChange": number;
+        "samiClose": void;
+    }
     /**
      * Galería de miniaturas que abre un visor a pantalla completa: flechas ←/→
      * (o deslizar en táctil) para pasar, Esc para cerrar. El foco queda atrapado
      * dentro y vuelve a la miniatura al cerrar.
+     * `layout="mosaic"` alterna fotos anchas y normales en filas del mismo alto
+     * (galerías de taller, obras, portafolio); `slot="cta"` añade una última
+     * celda con una llamada a la acción («¿Necesita algo parecido? Cotizar»).
      */
     interface HTMLSamiLightboxElement extends Components.SamiLightbox, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiLightboxElementEventMap>(type: K, listener: (this: HTMLSamiLightboxElement, ev: SamiLightboxCustomEvent<HTMLSamiLightboxElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiLightboxElementEventMap>(type: K, listener: (this: HTMLSamiLightboxElement, ev: SamiLightboxCustomEvent<HTMLSamiLightboxElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiLightboxElement: {
         prototype: HTMLSamiLightboxElement;
@@ -10430,6 +12763,10 @@ declare global {
         prototype: HTMLSamiListElement;
         new (): HTMLSamiListElement;
     };
+    interface HTMLSamiListGroupElementEventMap {
+        "samiSelect": ListGroupItem;
+        "samiChange": string | string[];
+    }
     /**
      * Lista de elementos con el mismo formato: ajustes, bandejas, selección de
      * opciones con descripción. Cuatro modos:
@@ -10438,6 +12775,14 @@ declare global {
      * - `single` / `multiple`: radios o casillas nativos dentro de un `fieldset`.
      */
     interface HTMLSamiListGroupElement extends Components.SamiListGroup, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiListGroupElementEventMap>(type: K, listener: (this: HTMLSamiListGroupElement, ev: SamiListGroupCustomEvent<HTMLSamiListGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiListGroupElementEventMap>(type: K, listener: (this: HTMLSamiListGroupElement, ev: SamiListGroupCustomEvent<HTMLSamiListGroupElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiListGroupElement: {
         prototype: HTMLSamiListGroupElement;
@@ -10449,6 +12794,10 @@ declare global {
         prototype: HTMLSamiListItemElement;
         new (): HTMLSamiListItemElement;
     };
+    interface HTMLSamiListingCardElementEventMap {
+        "samiFavorite": boolean;
+        "samiSlide": number;
+    }
     /**
      * Tarjeta de resultado para catálogos de reservas: tours, alojamientos,
      * alquileres, inmuebles, autos… Foto o carrusel de fotos, favorito,
@@ -10460,6 +12809,14 @@ declare global {
      *   funcionando por separado.
      */
     interface HTMLSamiListingCardElement extends Components.SamiListingCard, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiListingCardElementEventMap>(type: K, listener: (this: HTMLSamiListingCardElement, ev: SamiListingCardCustomEvent<HTMLSamiListingCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiListingCardElementEventMap>(type: K, listener: (this: HTMLSamiListingCardElement, ev: SamiListingCardCustomEvent<HTMLSamiListingCardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiListingCardElement: {
         prototype: HTMLSamiListingCardElement;
@@ -10471,6 +12828,9 @@ declare global {
         prototype: HTMLSamiLoaderElement;
         new (): HTMLSamiLoaderElement;
     };
+    interface HTMLSamiLoadingElementEventMap {
+        "samiClose": void;
+    }
     /**
      * Carga a pantalla completa: bloquea la app mientras termina algo que no se puede
      * interrumpir (pagar, enviar, sincronizar). Muestra un indicador y un mensaje que se
@@ -10478,11 +12838,22 @@ declare global {
      * Con `duration` se cierra sola. Desde código: `const l = sami.loading('Enviando…'); … l.dismiss()`.
      */
     interface HTMLSamiLoadingElement extends Components.SamiLoading, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiLoadingElementEventMap>(type: K, listener: (this: HTMLSamiLoadingElement, ev: SamiLoadingCustomEvent<HTMLSamiLoadingElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiLoadingElementEventMap>(type: K, listener: (this: HTMLSamiLoadingElement, ev: SamiLoadingCustomEvent<HTMLSamiLoadingElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiLoadingElement: {
         prototype: HTMLSamiLoadingElement;
         new (): HTMLSamiLoadingElement;
     };
+    interface HTMLSamiLoanCalculatorElementEventMap {
+        "samiChange": LoanResult;
+    }
     /**
      * Simulador de crédito hipotecario o vehicular: precio (en una o varias
      * monedas), cuota inicial (%), plazo (años), tasa efectiva anual y seguro de
@@ -10491,11 +12862,22 @@ declare global {
      * Es un cálculo referencial (sistema francés).
      */
     interface HTMLSamiLoanCalculatorElement extends Components.SamiLoanCalculator, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiLoanCalculatorElementEventMap>(type: K, listener: (this: HTMLSamiLoanCalculatorElement, ev: SamiLoanCalculatorCustomEvent<HTMLSamiLoanCalculatorElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiLoanCalculatorElementEventMap>(type: K, listener: (this: HTMLSamiLoanCalculatorElement, ev: SamiLoanCalculatorCustomEvent<HTMLSamiLoanCalculatorElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiLoanCalculatorElement: {
         prototype: HTMLSamiLoanCalculatorElement;
         new (): HTMLSamiLoanCalculatorElement;
     };
+    interface HTMLSamiLocalePickerElementEventMap {
+        "samiChange": LocaleValue;
+    }
     /**
      * Selector de país, idioma y moneda en un solo botón («🇵🇪 ES · PEN»), como en
      * la cabecera de los sitios de viajes. Abre un panel con las tres listas; cada
@@ -10503,6 +12885,14 @@ declare global {
      * Las secciones sin opciones no se muestran.
      */
     interface HTMLSamiLocalePickerElement extends Components.SamiLocalePicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiLocalePickerElementEventMap>(type: K, listener: (this: HTMLSamiLocalePickerElement, ev: SamiLocalePickerCustomEvent<HTMLSamiLocalePickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiLocalePickerElementEventMap>(type: K, listener: (this: HTMLSamiLocalePickerElement, ev: SamiLocalePickerCustomEvent<HTMLSamiLocalePickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiLocalePickerElement: {
         prototype: HTMLSamiLocalePickerElement;
@@ -10514,6 +12904,16 @@ declare global {
         prototype: HTMLSamiMainElement;
         new (): HTMLSamiMainElement;
     };
+    interface HTMLSamiMapElementEventMap {
+        "samiMarkerClick": MapMarker;
+        "samiMove": { lat: number; lng: number; zoom: number };
+        "samiMapClick": { lat: number; lng: number };
+        "samiMarkerMove": MapMarker;
+        "samiShapeClick": MapShape;
+        "samiMarkerDrag": MapMarker;
+        "samiRouteChange": MapRoute;
+        "samiExpand": boolean;
+    }
     /**
      * Mapa de teselas (OpenStreetMap por defecto) con marcadores, ficha al
      * pulsar, zoom con botones, teclado, doble clic, pellizco y Ctrl/⌘ + rueda
@@ -10530,11 +12930,27 @@ declare global {
      * producción con mucho tráfico usa tu propio servidor (`tile-url`).
      */
     interface HTMLSamiMapElement extends Components.SamiMap, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiMapElementEventMap>(type: K, listener: (this: HTMLSamiMapElement, ev: SamiMapCustomEvent<HTMLSamiMapElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiMapElementEventMap>(type: K, listener: (this: HTMLSamiMapElement, ev: SamiMapCustomEvent<HTMLSamiMapElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiMapElement: {
         prototype: HTMLSamiMapElement;
         new (): HTMLSamiMapElement;
     };
+    interface HTMLSamiMediaPlayerElementEventMap {
+        "samiPlay": void;
+        "samiPause": void;
+        "samiEnded": void;
+        "samiTimeUpdate": { currentTime: number; duration: number };
+        "samiPrevious": void;
+        "samiNext": void;
+    }
     /**
      * Reproductor de vídeo o audio con controles propios: reproducir, saltar ±10 s,
      * barra de progreso con capítulos, volumen, velocidad, subtítulos, imagen en imagen
@@ -10543,11 +12959,22 @@ declare global {
      * ↑/↓ volumen, M silencio, F pantalla completa, C subtítulos, Inicio/Fin.
      */
     interface HTMLSamiMediaPlayerElement extends Components.SamiMediaPlayer, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiMediaPlayerElementEventMap>(type: K, listener: (this: HTMLSamiMediaPlayerElement, ev: SamiMediaPlayerCustomEvent<HTMLSamiMediaPlayerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiMediaPlayerElementEventMap>(type: K, listener: (this: HTMLSamiMediaPlayerElement, ev: SamiMediaPlayerCustomEvent<HTMLSamiMediaPlayerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiMediaPlayerElement: {
         prototype: HTMLSamiMediaPlayerElement;
         new (): HTMLSamiMediaPlayerElement;
     };
+    interface HTMLSamiMenuItemElementEventMap {
+        "samiSelect": { value?: string; checked?: boolean; type?: 'item' | 'checkbox' | 'radio' };
+    }
     /**
      * Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.
      * Variante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y slot "start".
@@ -10555,22 +12982,47 @@ declare global {
      * las casillas no cierran el menú; las opciones radio se excluyen entre hermanas del mismo `group`.
      */
     interface HTMLSamiMenuItemElement extends Components.SamiMenuItem, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiMenuItemElementEventMap>(type: K, listener: (this: HTMLSamiMenuItemElement, ev: SamiMenuItemCustomEvent<HTMLSamiMenuItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiMenuItemElementEventMap>(type: K, listener: (this: HTMLSamiMenuItemElement, ev: SamiMenuItemCustomEvent<HTMLSamiMenuItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiMenuItemElement: {
         prototype: HTMLSamiMenuItemElement;
         new (): HTMLSamiMenuItemElement;
     };
+    interface HTMLSamiModalElementEventMap {
+        "samiClose": void;
+        "samiOpen": void;
+        "samiRequestClose": 'escape' | 'backdrop' | 'close-button';
+    }
     /**
      * Diálogo modal sobre <dialog> nativo: foco atrapado, Esc, capa superior y
      * devolución del foco al cerrar. Úsalo solo cuando la tarea necesite foco
      * protegido (crear, programar, compartir); lo demás va en línea.
      */
     interface HTMLSamiModalElement extends Components.SamiModal, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiModalElementEventMap>(type: K, listener: (this: HTMLSamiModalElement, ev: SamiModalCustomEvent<HTMLSamiModalElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiModalElementEventMap>(type: K, listener: (this: HTMLSamiModalElement, ev: SamiModalCustomEvent<HTMLSamiModalElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiModalElement: {
         prototype: HTMLSamiModalElement;
         new (): HTMLSamiModalElement;
     };
+    interface HTMLSamiNavElementEventMap {
+        "samiSpyChange": { href: string; item: NavItem };
+        "samiNavigate": { item: NavItem; originalEvent: MouseEvent };
+    }
     /**
      * Navegación lateral agrupada: secciones, ítems con icono y contador,
      * subgrupos plegables (aria-expanded) y filtro "Ir a una página".
@@ -10587,22 +13039,44 @@ declare global {
      *   la página nueva abre con la barra en el mismo scroll y el foco en el enlace activo.
      */
     interface HTMLSamiNavElement extends Components.SamiNav, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiNavElementEventMap>(type: K, listener: (this: HTMLSamiNavElement, ev: SamiNavCustomEvent<HTMLSamiNavElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiNavElementEventMap>(type: K, listener: (this: HTMLSamiNavElement, ev: SamiNavCustomEvent<HTMLSamiNavElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiNavElement: {
         prototype: HTMLSamiNavElement;
         new (): HTMLSamiNavElement;
     };
+    interface HTMLSamiNavOverflowElementEventMap {
+        "samiSelect": NavOverflowItem;
+    }
     /**
      * Navegación horizontal «Prioridad+»: muestra los enlaces que caben y mueve
      * el resto a un menú «Más». Recalcula al cambiar el ancho. El elemento actual
      * (`value`) y los marcados con `keep` siempre quedan a la vista.
      */
     interface HTMLSamiNavOverflowElement extends Components.SamiNavOverflow, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiNavOverflowElementEventMap>(type: K, listener: (this: HTMLSamiNavOverflowElement, ev: SamiNavOverflowCustomEvent<HTMLSamiNavOverflowElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiNavOverflowElementEventMap>(type: K, listener: (this: HTMLSamiNavOverflowElement, ev: SamiNavOverflowCustomEvent<HTMLSamiNavOverflowElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiNavOverflowElement: {
         prototype: HTMLSamiNavOverflowElement;
         new (): HTMLSamiNavOverflowElement;
     };
+    interface HTMLSamiNavStackElementEventMap {
+        "samiNavChange": NavChange;
+    }
     /**
      * Navegación por pantallas, como en una app: cada hijo con `data-screen="id"` es una
      * pantalla; `push('id')` entra con una transición y `pop()` vuelve. Se vuelve también
@@ -10611,6 +13085,14 @@ declare global {
      * Cada pantalla conserva su scroll; el foco pasa al título de la pantalla nueva.
      */
     interface HTMLSamiNavStackElement extends Components.SamiNavStack, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiNavStackElementEventMap>(type: K, listener: (this: HTMLSamiNavStackElement, ev: SamiNavStackCustomEvent<HTMLSamiNavStackElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiNavStackElementEventMap>(type: K, listener: (this: HTMLSamiNavStackElement, ev: SamiNavStackCustomEvent<HTMLSamiNavStackElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiNavStackElement: {
         prototype: HTMLSamiNavStackElement;
@@ -10627,6 +13109,10 @@ declare global {
         prototype: HTMLSamiNavbarElement;
         new (): HTMLSamiNavbarElement;
     };
+    interface HTMLSamiNumberFieldElementEventMap {
+        "samiInput": number | null;
+        "samiChange": number | null;
+    }
     /**
      * Campo numérico con botones − / + (cantidad, plazas, minutos, importes).
      * - Es un `role="spinbutton"`: flechas ±paso, RePág/AvPág ±10 pasos, Inicio/Fin
@@ -10637,11 +13123,22 @@ declare global {
      *   (`currency`, `percent`, `duration`…), sin cambiar lo que se escribe.
      */
     interface HTMLSamiNumberFieldElement extends Components.SamiNumberField, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiNumberFieldElementEventMap>(type: K, listener: (this: HTMLSamiNumberFieldElement, ev: SamiNumberFieldCustomEvent<HTMLSamiNumberFieldElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiNumberFieldElementEventMap>(type: K, listener: (this: HTMLSamiNumberFieldElement, ev: SamiNumberFieldCustomEvent<HTMLSamiNumberFieldElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiNumberFieldElement: {
         prototype: HTMLSamiNumberFieldElement;
         new (): HTMLSamiNumberFieldElement;
     };
+    interface HTMLSamiOfflineBannerElementEventMap {
+        "samiNetworkChange": { online: boolean };
+    }
     /**
      * Aviso sin conexión: aparece cuando el dispositivo se queda sin red y, al volver,
      * dice «Conexión recuperada» unos segundos. Usa el plugin `Network` de Capacitor si está
@@ -10649,11 +13146,23 @@ declare global {
      * lectores de pantalla. Con `position="inline"` queda donde lo pongas.
      */
     interface HTMLSamiOfflineBannerElement extends Components.SamiOfflineBanner, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiOfflineBannerElementEventMap>(type: K, listener: (this: HTMLSamiOfflineBannerElement, ev: SamiOfflineBannerCustomEvent<HTMLSamiOfflineBannerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiOfflineBannerElementEventMap>(type: K, listener: (this: HTMLSamiOfflineBannerElement, ev: SamiOfflineBannerCustomEvent<HTMLSamiOfflineBannerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiOfflineBannerElement: {
         prototype: HTMLSamiOfflineBannerElement;
         new (): HTMLSamiOfflineBannerElement;
     };
+    interface HTMLSamiOnboardingElementEventMap {
+        "samiDone": { skipped: boolean };
+        "samiSlide": { index: number };
+    }
     /**
      * Pantallas de bienvenida: diapositivas a pantalla completa que se pasan deslizando,
      * con los puntos de avance y los botones Omitir, Siguiente y Empezar. Con `storage-key`
@@ -10661,11 +13170,22 @@ declare global {
      * Con teclado: ← → cambian de diapositiva y Esc omite.
      */
     interface HTMLSamiOnboardingElement extends Components.SamiOnboarding, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiOnboardingElementEventMap>(type: K, listener: (this: HTMLSamiOnboardingElement, ev: SamiOnboardingCustomEvent<HTMLSamiOnboardingElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiOnboardingElementEventMap>(type: K, listener: (this: HTMLSamiOnboardingElement, ev: SamiOnboardingCustomEvent<HTMLSamiOnboardingElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiOnboardingElement: {
         prototype: HTMLSamiOnboardingElement;
         new (): HTMLSamiOnboardingElement;
     };
+    interface HTMLSamiOrderTrackerElementEventMap {
+        "samiContact": { channel: 'call' | 'chat'; courier: Courier };
+    }
     /**
      * Seguimiento de un pedido o envío: hora estimada de llegada, barra por
      * etapas, lista de pasos con su hora y tarjeta del repartidor con llamar y
@@ -10673,17 +13193,37 @@ declare global {
      * se anuncia a los lectores de pantalla.
      */
     interface HTMLSamiOrderTrackerElement extends Components.SamiOrderTracker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiOrderTrackerElementEventMap>(type: K, listener: (this: HTMLSamiOrderTrackerElement, ev: SamiOrderTrackerCustomEvent<HTMLSamiOrderTrackerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiOrderTrackerElementEventMap>(type: K, listener: (this: HTMLSamiOrderTrackerElement, ev: SamiOrderTrackerCustomEvent<HTMLSamiOrderTrackerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiOrderTrackerElement: {
         prototype: HTMLSamiOrderTrackerElement;
         new (): HTMLSamiOrderTrackerElement;
     };
+    interface HTMLSamiOtpInputElementEventMap {
+        "samiInput": string;
+        "samiComplete": string;
+    }
     /**
      * Código de verificación (OTP) en casillas: avanza solo al escribir, Retroceso
      * vuelve atrás, flechas se mueven y pegar el código completo lo reparte.
      * Usa autocomplete="one-time-code" para que el móvil sugiera el SMS.
      */
     interface HTMLSamiOtpInputElement extends Components.SamiOtpInput, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiOtpInputElementEventMap>(type: K, listener: (this: HTMLSamiOtpInputElement, ev: SamiOtpInputCustomEvent<HTMLSamiOtpInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiOtpInputElementEventMap>(type: K, listener: (this: HTMLSamiOtpInputElement, ev: SamiOtpInputCustomEvent<HTMLSamiOtpInputElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiOtpInputElement: {
         prototype: HTMLSamiOtpInputElement;
@@ -10698,11 +13238,22 @@ declare global {
         prototype: HTMLSamiPageHeaderElement;
         new (): HTMLSamiPageHeaderElement;
     };
+    interface HTMLSamiPaginationElementEventMap {
+        "samiPageChange": number;
+    }
     /**
      * Paginación con rango legible ("Mostrando 1–8 de 42"), anterior/siguiente
      * y páginas con elipsis. aria-current marca la página actual.
      */
     interface HTMLSamiPaginationElement extends Components.SamiPagination, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiPaginationElementEventMap>(type: K, listener: (this: HTMLSamiPaginationElement, ev: SamiPaginationCustomEvent<HTMLSamiPaginationElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiPaginationElementEventMap>(type: K, listener: (this: HTMLSamiPaginationElement, ev: SamiPaginationCustomEvent<HTMLSamiPaginationElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiPaginationElement: {
         prototype: HTMLSamiPaginationElement;
@@ -10714,16 +13265,42 @@ declare global {
         prototype: HTMLSamiParagraphElement;
         new (): HTMLSamiParagraphElement;
     };
+    interface HTMLSamiPasswordFieldElementEventMap {
+        "samiInput": string;
+        "samiChange": string;
+    }
     /**
      * Contraseña con botón mostrar/ocultar, medidor de fuerza y lista de
      * requisitos que se van marcando al escribir. El medidor es orientativo:
      * valida siempre en el servidor.
      */
     interface HTMLSamiPasswordFieldElement extends Components.SamiPasswordField, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiPasswordFieldElementEventMap>(type: K, listener: (this: HTMLSamiPasswordFieldElement, ev: SamiPasswordFieldCustomEvent<HTMLSamiPasswordFieldElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiPasswordFieldElementEventMap>(type: K, listener: (this: HTMLSamiPasswordFieldElement, ev: SamiPasswordFieldCustomEvent<HTMLSamiPasswordFieldElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiPasswordFieldElement: {
         prototype: HTMLSamiPasswordFieldElement;
         new (): HTMLSamiPasswordFieldElement;
+    };
+    /**
+     * Datos para pagar o donar por transferencia o billetera: número de Yape o
+     * Plin, cuenta y CCI, cada uno con su botón «Copiar», el titular y la nota
+     * de qué hacer después («Envía la captura por WhatsApp»). `layout="inline"`
+     * pone un único medio en una fila (pie de página, «Apoya mis proyectos»).
+     * No procesa pagos: solo muestra y copia los datos. Para cobrar con tarjeta
+     * usa una pasarela.
+     */
+    interface HTMLSamiPayInfoElement extends Components.SamiPayInfo, HTMLStencilElement {
+    }
+    var HTMLSamiPayInfoElement: {
+        prototype: HTMLSamiPayInfoElement;
+        new (): HTMLSamiPayInfoElement;
     };
     /**
      * Tarjeta de pago dibujada: vista previa en el formulario de pago, tarjetas
@@ -10737,6 +13314,10 @@ declare global {
         prototype: HTMLSamiPaymentCardElement;
         new (): HTMLSamiPaymentCardElement;
     };
+    interface HTMLSamiPinPadElementEventMap {
+        "samiInput": { length: number; complete: boolean };
+        "samiComplete": { value: string };
+    }
     /**
      * Teclado para ingresar una clave numérica (PIN), como el de la banca en línea.
      * - `shuffle="off"` (por defecto): números ordenados, 1-2-3 arriba y 0 abajo.
@@ -10750,11 +13331,23 @@ declare global {
      * - Teclado físico (dígitos, Retroceso, Esc, Enter) con el foco dentro, salvo `keyboard="false"`.
      */
     interface HTMLSamiPinPadElement extends Components.SamiPinPad, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiPinPadElementEventMap>(type: K, listener: (this: HTMLSamiPinPadElement, ev: SamiPinPadCustomEvent<HTMLSamiPinPadElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiPinPadElementEventMap>(type: K, listener: (this: HTMLSamiPinPadElement, ev: SamiPinPadCustomEvent<HTMLSamiPinPadElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiPinPadElement: {
         prototype: HTMLSamiPinPadElement;
         new (): HTMLSamiPinPadElement;
     };
+    interface HTMLSamiPopoverElementEventMap {
+        "samiOpen": void;
+        "samiClose": void;
+    }
     /**
      * Menú desplegable o panel flotante anclado a un disparador.
      * - Escapa de contenedores con overflow (position: fixed, se recoloca al hacer scroll).
@@ -10763,6 +13356,14 @@ declare global {
      * - Clic fuera cierra. Seleccionar un <sami-menu-item> cierra (close-on-select).
      */
     interface HTMLSamiPopoverElement extends Components.SamiPopover, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiPopoverElementEventMap>(type: K, listener: (this: HTMLSamiPopoverElement, ev: SamiPopoverCustomEvent<HTMLSamiPopoverElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiPopoverElementEventMap>(type: K, listener: (this: HTMLSamiPopoverElement, ev: SamiPopoverCustomEvent<HTMLSamiPopoverElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiPopoverElement: {
         prototype: HTMLSamiPopoverElement;
@@ -10802,6 +13403,10 @@ declare global {
         prototype: HTMLSamiPriceBreakdownElement;
         new (): HTMLSamiPriceBreakdownElement;
     };
+    interface HTMLSamiPricingElementEventMap {
+        "samiSelect": { plan: PricingPlan; billing: 'monthly' | 'annual'; seats?: number; price: number };
+        "samiChange": 'monthly' | 'annual';
+    }
     /**
      * Tabla de planes y precios: facturación mensual o anual (con «Ahorra
      * 40 %»), plan destacado, precio tachado, características incluidas y no
@@ -10809,6 +13414,14 @@ declare global {
      * anual se muestra por mes y con el total del año debajo.
      */
     interface HTMLSamiPricingElement extends Components.SamiPricing, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiPricingElementEventMap>(type: K, listener: (this: HTMLSamiPricingElement, ev: SamiPricingCustomEvent<HTMLSamiPricingElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiPricingElementEventMap>(type: K, listener: (this: HTMLSamiPricingElement, ev: SamiPricingCustomEvent<HTMLSamiPricingElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiPricingElement: {
         prototype: HTMLSamiPricingElement;
@@ -10818,6 +13431,11 @@ declare global {
      * Proceso de trabajo o trayectoria. `steps`: pasos numerados en rejilla
      * («1. Diagnóstico · 2. Propuesta · 3. Ejecución»). `timeline`: línea vertical
      * con fechas (experiencia profesional, historia de la empresa, hitos).
+     * `milestones`: línea horizontal con un punto por hito (trayectoria por años,
+     * etapas de un trámite); en un espacio estrecho pasa a vertical.
+     * `flow`: nodos en fila unidos por flechas (flujo de un pago, de una reserva,
+     * de un proceso de negocio), con icono o ilustración, número opcional
+     * (`numbered`), insignia y nodo destacado; en un espacio estrecho se apilan.
      * Es una lista ordenada: los lectores de pantalla anuncian «paso n de N».
      * Para el progreso de un formulario usa sami-stepper; para actividad
      * con fechas relativas, sami-timeline.
@@ -10828,6 +13446,12 @@ declare global {
         prototype: HTMLSamiProcessElement;
         new (): HTMLSamiProcessElement;
     };
+    interface HTMLSamiProductCardElementEventMap {
+        "samiQuantityChange": { quantity: number };
+        "samiAdd": void;
+        "samiOpen": void;
+        "samiNotify": void;
+    }
     /**
      * Tarjeta de producto para menús, tiendas y ofertas: foto, nombre,
      * descripción, precio con precio anterior y % de descuento, etiquetas
@@ -10836,11 +13460,23 @@ declare global {
      * o ninguna. Con `openable` (o `href`) toda la tarjeta abre el detalle.
      */
     interface HTMLSamiProductCardElement extends Components.SamiProductCard, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiProductCardElementEventMap>(type: K, listener: (this: HTMLSamiProductCardElement, ev: SamiProductCardCustomEvent<HTMLSamiProductCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiProductCardElementEventMap>(type: K, listener: (this: HTMLSamiProductCardElement, ev: SamiProductCardCustomEvent<HTMLSamiProductCardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiProductCardElement: {
         prototype: HTMLSamiProductCardElement;
         new (): HTMLSamiProductCardElement;
     };
+    interface HTMLSamiProductOptionsElementEventMap {
+        "samiChange": ProductOptionsDetail;
+        "samiSubmit": ProductOptionsDetail;
+    }
     /**
      * Opciones de un producto (tamaño, acompañamientos, extras): grupos
      * obligatorios u opcionales con mínimo y máximo, precio adicional por
@@ -10848,6 +13484,14 @@ declare global {
      * grupos obligatorios y lleva el foco al primero que falte.
      */
     interface HTMLSamiProductOptionsElement extends Components.SamiProductOptions, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiProductOptionsElementEventMap>(type: K, listener: (this: HTMLSamiProductOptionsElement, ev: SamiProductOptionsCustomEvent<HTMLSamiProductOptionsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiProductOptionsElementEventMap>(type: K, listener: (this: HTMLSamiProductOptionsElement, ev: SamiProductOptionsCustomEvent<HTMLSamiProductOptionsElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiProductOptionsElement: {
         prototype: HTMLSamiProductOptionsElement;
@@ -10863,6 +13507,10 @@ declare global {
         prototype: HTMLSamiProgressElement;
         new (): HTMLSamiProgressElement;
     };
+    interface HTMLSamiPromoCodeElementEventMap {
+        "samiApply": { code: string };
+        "samiRemove": { code: string };
+    }
     /**
      * Campo de cupón o código de descuento: escribir, «Aplicar», comprobando,
      * aplicado (con quitar) o error. Con `validate` (función que devuelve
@@ -10871,6 +13519,14 @@ declare global {
      * `collapsed` lo esconde tras el enlace «¿Tienes un cupón?».
      */
     interface HTMLSamiPromoCodeElement extends Components.SamiPromoCode, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiPromoCodeElementEventMap>(type: K, listener: (this: HTMLSamiPromoCodeElement, ev: SamiPromoCodeCustomEvent<HTMLSamiPromoCodeElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiPromoCodeElementEventMap>(type: K, listener: (this: HTMLSamiPromoCodeElement, ev: SamiPromoCodeCustomEvent<HTMLSamiPromoCodeElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiPromoCodeElement: {
         prototype: HTMLSamiPromoCodeElement;
@@ -10887,6 +13543,9 @@ declare global {
         prototype: HTMLSamiQrCodeElement;
         new (): HTMLSamiQrCodeElement;
     };
+    interface HTMLSamiQuantityStepperElementEventMap {
+        "samiChange": number;
+    }
     /**
      * Cantidad con − y + para carritos, menús y entradas. Con `collapsible`
      * (por defecto) y cantidad 0 se ve como un botón «Agregar»; al pulsarlo pasa a
@@ -10894,11 +13553,23 @@ declare global {
      * aparece, para no perderse con teclado.
      */
     interface HTMLSamiQuantityStepperElement extends Components.SamiQuantityStepper, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiQuantityStepperElementEventMap>(type: K, listener: (this: HTMLSamiQuantityStepperElement, ev: SamiQuantityStepperCustomEvent<HTMLSamiQuantityStepperElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiQuantityStepperElementEventMap>(type: K, listener: (this: HTMLSamiQuantityStepperElement, ev: SamiQuantityStepperCustomEvent<HTMLSamiQuantityStepperElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiQuantityStepperElement: {
         prototype: HTMLSamiQuantityStepperElement;
         new (): HTMLSamiQuantityStepperElement;
     };
+    interface HTMLSamiQuizElementEventMap {
+        "samiAnswer": { question: QuizQuestion; answer: string[]; correct: boolean };
+        "samiFinish": QuizResult;
+    }
     /**
      * Cuestionario o examen: una pregunta por pantalla (opción única, varias o
      * verdadero/falso), «Comprobar» con la respuesta correcta y la explicación,
@@ -10907,22 +13578,45 @@ declare global {
      * final.
      */
     interface HTMLSamiQuizElement extends Components.SamiQuiz, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiQuizElementEventMap>(type: K, listener: (this: HTMLSamiQuizElement, ev: SamiQuizCustomEvent<HTMLSamiQuizElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiQuizElementEventMap>(type: K, listener: (this: HTMLSamiQuizElement, ev: SamiQuizCustomEvent<HTMLSamiQuizElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiQuizElement: {
         prototype: HTMLSamiQuizElement;
         new (): HTMLSamiQuizElement;
     };
+    interface HTMLSamiRadioGroupElementEventMap {
+        "samiChange": string;
+    }
     /**
      * Grupo de opciones excluyentes sobre radios nativos dentro de un <fieldset>:
      * flechas para moverse, envío con el formulario y anuncio correcto del grupo.
      * Para 2–4 opciones cortas en una barra de filtros, usa sami-segmented.
      */
     interface HTMLSamiRadioGroupElement extends Components.SamiRadioGroup, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiRadioGroupElementEventMap>(type: K, listener: (this: HTMLSamiRadioGroupElement, ev: SamiRadioGroupCustomEvent<HTMLSamiRadioGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiRadioGroupElementEventMap>(type: K, listener: (this: HTMLSamiRadioGroupElement, ev: SamiRadioGroupCustomEvent<HTMLSamiRadioGroupElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiRadioGroupElement: {
         prototype: HTMLSamiRadioGroupElement;
         new (): HTMLSamiRadioGroupElement;
     };
+    interface HTMLSamiRangeElementEventMap {
+        "samiInput": number | number[];
+        "samiChange": number | number[];
+    }
     /**
      * Deslizador sobre <input type="range"> nativo (teclado, táctil y lectores de
      * pantalla sin trabajo extra). Con `dual` elige un intervalo con dos tiradores.
@@ -10930,11 +13624,23 @@ declare global {
      * importa, acompáñalo de un campo numérico.
      */
     interface HTMLSamiRangeElement extends Components.SamiRange, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiRangeElementEventMap>(type: K, listener: (this: HTMLSamiRangeElement, ev: SamiRangeCustomEvent<HTMLSamiRangeElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiRangeElementEventMap>(type: K, listener: (this: HTMLSamiRangeElement, ev: SamiRangeCustomEvent<HTMLSamiRangeElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiRangeElement: {
         prototype: HTMLSamiRangeElement;
         new (): HTMLSamiRangeElement;
     };
+    interface HTMLSamiRangeCalendarElementEventMap {
+        "samiChange": RangeValue;
+        "samiComplete": RangeValue;
+    }
     /**
      * Calendario de rango en línea (uno o dos meses): ida y vuelta, entrada y
      * salida. Para buscadores de viajes, reservas y alquileres.
@@ -10946,11 +13652,22 @@ declare global {
      * Intro o Espacio para elegir.
      */
     interface HTMLSamiRangeCalendarElement extends Components.SamiRangeCalendar, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiRangeCalendarElementEventMap>(type: K, listener: (this: HTMLSamiRangeCalendarElement, ev: SamiRangeCalendarCustomEvent<HTMLSamiRangeCalendarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiRangeCalendarElementEventMap>(type: K, listener: (this: HTMLSamiRangeCalendarElement, ev: SamiRangeCalendarCustomEvent<HTMLSamiRangeCalendarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiRangeCalendarElement: {
         prototype: HTMLSamiRangeCalendarElement;
         new (): HTMLSamiRangeCalendarElement;
     };
+    interface HTMLSamiRatingElementEventMap {
+        "samiChange": number;
+    }
     /**
      * Valoración con estrellas.
      * - Editable: grupo de radios nativos (flechas para cambiar, como cualquier
@@ -10961,6 +13678,14 @@ declare global {
      *   el ratón o al elegir y lo leen los lectores de pantalla.
      */
     interface HTMLSamiRatingElement extends Components.SamiRating, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiRatingElementEventMap>(type: K, listener: (this: HTMLSamiRatingElement, ev: SamiRatingCustomEvent<HTMLSamiRatingElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiRatingElementEventMap>(type: K, listener: (this: HTMLSamiRatingElement, ev: SamiRatingCustomEvent<HTMLSamiRatingElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiRatingElement: {
         prototype: HTMLSamiRatingElement;
@@ -10977,6 +13702,10 @@ declare global {
         prototype: HTMLSamiRatingBreakdownElement;
         new (): HTMLSamiRatingBreakdownElement;
     };
+    interface HTMLSamiRefresherElementEventMap {
+        "samiRefresh": RefreshDetail;
+        "samiPull": { progress: number };
+    }
     /**
      * Deslizar para actualizar (pull to refresh). Envuelve el contenido de una lista:
      * al tirar hacia abajo estando arriba del todo aparece el indicador y, al soltar
@@ -10986,17 +13715,36 @@ declare global {
      * `refresh()`: pon un botón «Actualizar» en la barra.
      */
     interface HTMLSamiRefresherElement extends Components.SamiRefresher, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiRefresherElementEventMap>(type: K, listener: (this: HTMLSamiRefresherElement, ev: SamiRefresherCustomEvent<HTMLSamiRefresherElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiRefresherElementEventMap>(type: K, listener: (this: HTMLSamiRefresherElement, ev: SamiRefresherCustomEvent<HTMLSamiRefresherElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiRefresherElement: {
         prototype: HTMLSamiRefresherElement;
         new (): HTMLSamiRefresherElement;
     };
+    interface HTMLSamiReportCardElementEventMap {
+        "samiAction": { action: ReportAction; id?: string; heading: string };
+    }
     /**
      * Tarjeta de informe guardado: título enlazado (toda la tarjeta es clicable),
      * vista previa del gráfico, cifra principal, programación y menú de acciones.
      * Vista `card` (cuadrícula) o `list` (fila).
      */
     interface HTMLSamiReportCardElement extends Components.SamiReportCard, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiReportCardElementEventMap>(type: K, listener: (this: HTMLSamiReportCardElement, ev: SamiReportCardCustomEvent<HTMLSamiReportCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiReportCardElementEventMap>(type: K, listener: (this: HTMLSamiReportCardElement, ev: SamiReportCardCustomEvent<HTMLSamiReportCardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiReportCardElement: {
         prototype: HTMLSamiReportCardElement;
@@ -11013,6 +13761,10 @@ declare global {
         prototype: HTMLSamiReviewScoreElement;
         new (): HTMLSamiReviewScoreElement;
     };
+    interface HTMLSamiRichTextElementEventMap {
+        "samiInput": string;
+        "samiChange": string;
+    }
     /**
      * Editor de texto enriquecido ligero: negrita, cursiva, subrayado, tachado,
      * título, listas, cita y enlaces. El valor es HTML saneado (solo etiquetas
@@ -11023,23 +13775,63 @@ declare global {
      * ` ``` ` + Intro bloque de código y `---` + Intro separador.
      */
     interface HTMLSamiRichTextElement extends Components.SamiRichText, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiRichTextElementEventMap>(type: K, listener: (this: HTMLSamiRichTextElement, ev: SamiRichTextCustomEvent<HTMLSamiRichTextElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiRichTextElementEventMap>(type: K, listener: (this: HTMLSamiRichTextElement, ev: SamiRichTextCustomEvent<HTMLSamiRichTextElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiRichTextElement: {
         prototype: HTMLSamiRichTextElement;
         new (): HTMLSamiRichTextElement;
     };
+    interface HTMLSamiScrollspyElementEventMap {
+        "samiActivate": string;
+    }
     /**
      * Índice «En esta página» que marca la sección visible mientras se lee.
      * Construye la lista a partir de los títulos con `id` del contenido
      * (`target` + `headings`) o de `items`. Clic: desplazamiento suave (salvo
      * movimiento reducido), foco en el título y hash en la URL.
+     * `variant="compact"`: una barra con «Índice · sección actual» que despliega
+     * la lista (catálogos y páginas largas en móvil); con `sticky` queda fija
+     * arriba mientras se lee.
      */
     interface HTMLSamiScrollspyElement extends Components.SamiScrollspy, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiScrollspyElementEventMap>(type: K, listener: (this: HTMLSamiScrollspyElement, ev: SamiScrollspyCustomEvent<HTMLSamiScrollspyElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiScrollspyElementEventMap>(type: K, listener: (this: HTMLSamiScrollspyElement, ev: SamiScrollspyCustomEvent<HTMLSamiScrollspyElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiScrollspyElement: {
         prototype: HTMLSamiScrollspyElement;
         new (): HTMLSamiScrollspyElement;
     };
+    /**
+     * Sello circular: una frase alrededor de un anillo y un texto corto al centro
+     * (iniciales, un año, «+18»). Para lemas de marca, certificaciones o «desde
+     * 2005» sobre una foto o una tarjeta. Es una imagen SVG con nombre accesible
+     * (la frase y el centro), o decorativo si el texto ya aparece al lado.
+     * - La frase se reparte sola por todo el anillo; termina en « · » para que el
+     *   final se una con el principio.
+     * - `spin` lo hace girar despacio; no gira si el sistema pide reducir el movimiento.
+     */
+    interface HTMLSamiSealElement extends Components.SamiSeal, HTMLStencilElement {
+    }
+    var HTMLSamiSealElement: {
+        prototype: HTMLSamiSealElement;
+        new (): HTMLSamiSealElement;
+    };
+    interface HTMLSamiSearchBarElementEventMap {
+        "samiSearch": Record<string, unknown>;
+    }
     /**
      * Buscador de varios campos en una sola barra (destino · fechas · viajeros ·
      * servicio + «Buscar»), como el de los sitios de viajes, reservas o
@@ -11050,11 +13842,26 @@ declare global {
      * - Enviar (botón o Intro) emite `samiSearch` con `{ name: valor }` de cada segmento.
      */
     interface HTMLSamiSearchBarElement extends Components.SamiSearchBar, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiSearchBarElementEventMap>(type: K, listener: (this: HTMLSamiSearchBarElement, ev: SamiSearchBarCustomEvent<HTMLSamiSearchBarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiSearchBarElementEventMap>(type: K, listener: (this: HTMLSamiSearchBarElement, ev: SamiSearchBarCustomEvent<HTMLSamiSearchBarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiSearchBarElement: {
         prototype: HTMLSamiSearchBarElement;
         new (): HTMLSamiSearchBarElement;
     };
+    interface HTMLSamiSearchFieldElementEventMap {
+        "samiOpen": void;
+        "samiClose": void;
+        "samiInput": string;
+        "samiFieldChange": { value: string; data?: unknown; suggestion?: SearchSuggestion };
+        "samiAdvance": void;
+    }
     /**
      * Segmento de `sami-search-bar`: una etiqueta arriba («Destino») y el valor
      * debajo («Cusco»).
@@ -11064,11 +13871,22 @@ declare global {
      *   uno de esos dos, el resumen del valor se actualiza solo.
      */
     interface HTMLSamiSearchFieldElement extends Components.SamiSearchField, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiSearchFieldElementEventMap>(type: K, listener: (this: HTMLSamiSearchFieldElement, ev: SamiSearchFieldCustomEvent<HTMLSamiSearchFieldElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiSearchFieldElementEventMap>(type: K, listener: (this: HTMLSamiSearchFieldElement, ev: SamiSearchFieldCustomEvent<HTMLSamiSearchFieldElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiSearchFieldElement: {
         prototype: HTMLSamiSearchFieldElement;
         new (): HTMLSamiSearchFieldElement;
     };
+    interface HTMLSamiSeatMapElementEventMap {
+        "samiChange": { value: string[]; seats: SeatInfo[]; total: number };
+    }
     /**
      * Mapa de asientos para teatros, cines, conciertos y transporte: escenario,
      * filas con pasillos, zonas con precio y color, asientos ocupados y
@@ -11077,6 +13895,14 @@ declare global {
      * elegir) y cada asiento se anuncia con fila, número, zona y precio.
      */
     interface HTMLSamiSeatMapElement extends Components.SamiSeatMap, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiSeatMapElementEventMap>(type: K, listener: (this: HTMLSamiSeatMapElement, ev: SamiSeatMapCustomEvent<HTMLSamiSeatMapElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiSeatMapElementEventMap>(type: K, listener: (this: HTMLSamiSeatMapElement, ev: SamiSeatMapCustomEvent<HTMLSamiSeatMapElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiSeatMapElement: {
         prototype: HTMLSamiSeatMapElement;
@@ -11093,16 +13919,30 @@ declare global {
         prototype: HTMLSamiSectionHeadingElement;
         new (): HTMLSamiSectionHeadingElement;
     };
+    interface HTMLSamiSegmentedElementEventMap {
+        "samiChange": string;
+    }
     /**
      * Control segmentado (radiogroup): rangos de fecha, vistas, frecuencias.
      * Teclado: flechas mueven y seleccionan, Home/End van a los extremos.
      */
     interface HTMLSamiSegmentedElement extends Components.SamiSegmented, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiSegmentedElementEventMap>(type: K, listener: (this: HTMLSamiSegmentedElement, ev: SamiSegmentedCustomEvent<HTMLSamiSegmentedElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiSegmentedElementEventMap>(type: K, listener: (this: HTMLSamiSegmentedElement, ev: SamiSegmentedCustomEvent<HTMLSamiSegmentedElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiSegmentedElement: {
         prototype: HTMLSamiSegmentedElement;
         new (): HTMLSamiSegmentedElement;
     };
+    interface HTMLSamiSelectElementEventMap {
+        "samiChange": string;
+    }
     /**
      * Selector de una opción con lista propia (mismo estilo en todos los navegadores y temas).
      * Sigue el patrón «combobox de solo selección» de WAI-ARIA:
@@ -11112,11 +13952,22 @@ declare global {
      * Con `interface="action-sheet"` las opciones salen en una hoja de acciones desde abajo (apps móviles).
      */
     interface HTMLSamiSelectElement extends Components.SamiSelect, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiSelectElementEventMap>(type: K, listener: (this: HTMLSamiSelectElement, ev: SamiSelectCustomEvent<HTMLSamiSelectElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiSelectElementEventMap>(type: K, listener: (this: HTMLSamiSelectElement, ev: SamiSelectCustomEvent<HTMLSamiSelectElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiSelectElement: {
         prototype: HTMLSamiSelectElement;
         new (): HTMLSamiSelectElement;
     };
+    interface HTMLSamiShareElementEventMap {
+        "samiShare": { network: ShareNetwork | 'native' | (string & {}); url: string };
+    }
     /**
      * Compartir una página: botón «Compartir» que usa el menú del sistema
      * (`navigator.share`) cuando existe, o una lista de redes (WhatsApp,
@@ -11124,11 +13975,24 @@ declare global {
      * muestra la lista siempre a la vista.
      */
     interface HTMLSamiShareElement extends Components.SamiShare, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiShareElementEventMap>(type: K, listener: (this: HTMLSamiShareElement, ev: SamiShareCustomEvent<HTMLSamiShareElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiShareElementEventMap>(type: K, listener: (this: HTMLSamiShareElement, ev: SamiShareCustomEvent<HTMLSamiShareElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiShareElement: {
         prototype: HTMLSamiShareElement;
         new (): HTMLSamiShareElement;
     };
+    interface HTMLSamiSheetElementEventMap {
+        "samiOpen": void;
+        "samiClose": void;
+        "samiBreakpoint": { value: number };
+    }
     /**
      * Hoja inferior con alturas de parada (bottom sheet): sube desde abajo y se queda en
      * una de sus alturas (`breakpoints`, fracciones de la pantalla). Se arrastra por el asa
@@ -11137,6 +14001,14 @@ declare global {
      * Se cierra con Esc, con el fondo, con el botón «atrás» de Android o con `dismiss()`.
      */
     interface HTMLSamiSheetElement extends Components.SamiSheet, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiSheetElementEventMap>(type: K, listener: (this: HTMLSamiSheetElement, ev: SamiSheetCustomEvent<HTMLSamiSheetElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiSheetElementEventMap>(type: K, listener: (this: HTMLSamiSheetElement, ev: SamiSheetCustomEvent<HTMLSamiSheetElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiSheetElement: {
         prototype: HTMLSamiSheetElement;
@@ -11154,6 +14026,9 @@ declare global {
         prototype: HTMLSamiSidebarDashboardElement;
         new (): HTMLSamiSidebarDashboardElement;
     };
+    interface HTMLSamiSignaturePadElementEventMap {
+        "samiChange": { empty: boolean };
+    }
     /**
      * Firma con el dedo, el lápiz o el ratón. El trazo se suaviza y su grosor sigue la
      * presión del lápiz. «Deshacer» quita el último trazo y «Limpiar» todo.
@@ -11162,6 +14037,14 @@ declare global {
      * se envía en formularios como imagen PNG (data URL).
      */
     interface HTMLSamiSignaturePadElement extends Components.SamiSignaturePad, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiSignaturePadElementEventMap>(type: K, listener: (this: HTMLSamiSignaturePadElement, ev: SamiSignaturePadCustomEvent<HTMLSamiSignaturePadElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiSignaturePadElementEventMap>(type: K, listener: (this: HTMLSamiSignaturePadElement, ev: SamiSignaturePadCustomEvent<HTMLSamiSignaturePadElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiSignaturePadElement: {
         prototype: HTMLSamiSignaturePadElement;
@@ -11194,6 +14077,9 @@ declare global {
         prototype: HTMLSamiSliderElement;
         new (): HTMLSamiSliderElement;
     };
+    interface HTMLSamiSortableElementEventMap {
+        "samiChange": SortableChange;
+    }
     /**
      * Lista reordenable con arrastre (ratón, táctil) y con teclado: en el asa,
      * Espacio levanta, ↑/↓ mueven, Espacio suelta y Esc cancela.
@@ -11201,6 +14087,14 @@ declare global {
      * ←/→ pasan el elemento levantado a la lista anterior o siguiente del grupo.
      */
     interface HTMLSamiSortableElement extends Components.SamiSortable, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiSortableElementEventMap>(type: K, listener: (this: HTMLSamiSortableElement, ev: SamiSortableCustomEvent<HTMLSamiSortableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiSortableElementEventMap>(type: K, listener: (this: HTMLSamiSortableElement, ev: SamiSortableCustomEvent<HTMLSamiSortableElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiSortableElement: {
         prototype: HTMLSamiSortableElement;
@@ -11233,6 +14127,9 @@ declare global {
         prototype: HTMLSamiStatElement;
         new (): HTMLSamiStatElement;
     };
+    interface HTMLSamiStepperElementEventMap {
+        "samiStepClick": number;
+    }
     /**
      * Progreso en formularios por pasos (alta, configuración, checkout…).
      * Cada paso se anuncia con su estado (completado, actual, pendiente) y el
@@ -11240,11 +14137,26 @@ declare global {
      * permiten volver atrás.
      */
     interface HTMLSamiStepperElement extends Components.SamiStepper, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiStepperElementEventMap>(type: K, listener: (this: HTMLSamiStepperElement, ev: SamiStepperCustomEvent<HTMLSamiStepperElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiStepperElementEventMap>(type: K, listener: (this: HTMLSamiStepperElement, ev: SamiStepperCustomEvent<HTMLSamiStepperElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiStepperElement: {
         prototype: HTMLSamiStepperElement;
         new (): HTMLSamiStepperElement;
     };
+    interface HTMLSamiStopwatchElementEventMap {
+        "samiStart": { elapsed: number };
+        "samiPause": { elapsed: number };
+        "samiReset": void;
+        "samiLap": StopwatchLap;
+        "samiEnd": void;
+    }
     /**
      * Cronómetro (cuenta hacia arriba, con vueltas) o temporizador (cuenta atrás desde
      * `duration`, con tiempos rápidos). Sigue contando bien aunque la pestaña quede en
@@ -11253,11 +14165,22 @@ declare global {
      * termina (no cada segundo).
      */
     interface HTMLSamiStopwatchElement extends Components.SamiStopwatch, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiStopwatchElementEventMap>(type: K, listener: (this: HTMLSamiStopwatchElement, ev: SamiStopwatchCustomEvent<HTMLSamiStopwatchElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiStopwatchElementEventMap>(type: K, listener: (this: HTMLSamiStopwatchElement, ev: SamiStopwatchCustomEvent<HTMLSamiStopwatchElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiStopwatchElement: {
         prototype: HTMLSamiStopwatchElement;
         new (): HTMLSamiStopwatchElement;
     };
+    interface HTMLSamiStoreCardElementEventMap {
+        "samiFavorite": { favorite: boolean };
+    }
     /**
      * Tarjeta de restaurante o tienda para apps de pedidos: portada, logo,
      * nombre, tipo de cocina, valoración, tiempo de entrega, costo de envío
@@ -11265,6 +14188,14 @@ declare global {
      * marca el local cerrado («Abre a las 18:00»), en pausa u ocupado.
      */
     interface HTMLSamiStoreCardElement extends Components.SamiStoreCard, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiStoreCardElementEventMap>(type: K, listener: (this: HTMLSamiStoreCardElement, ev: SamiStoreCardCustomEvent<HTMLSamiStoreCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiStoreCardElementEventMap>(type: K, listener: (this: HTMLSamiStoreCardElement, ev: SamiStoreCardCustomEvent<HTMLSamiStoreCardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiStoreCardElement: {
         prototype: HTMLSamiStoreCardElement;
@@ -11276,6 +14207,9 @@ declare global {
         prototype: HTMLSamiSubscriberElement;
         new (): HTMLSamiSubscriberElement;
     };
+    interface HTMLSamiSwitchElementEventMap {
+        "samiChange": boolean;
+    }
     /**
      * Interruptor para ajustes que se aplican al instante (activar/desactivar).
      * Para opciones que se confirman con un botón "Guardar", usa sami-checkbox.
@@ -11283,6 +14217,14 @@ declare global {
      * los lectores de pantalla lo anuncian como "activado/desactivado".
      */
     interface HTMLSamiSwitchElement extends Components.SamiSwitch, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiSwitchElementEventMap>(type: K, listener: (this: HTMLSamiSwitchElement, ev: SamiSwitchCustomEvent<HTMLSamiSwitchElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiSwitchElementEventMap>(type: K, listener: (this: HTMLSamiSwitchElement, ev: SamiSwitchCustomEvent<HTMLSamiSwitchElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiSwitchElement: {
         prototype: HTMLSamiSwitchElement;
@@ -11305,6 +14247,9 @@ declare global {
         prototype: HTMLSamiTabElement;
         new (): HTMLSamiTabElement;
     };
+    interface HTMLSamiTabsElementEventMap {
+        "samiChange": string;
+    }
     /**
      * Pestañas accesibles (patrón WAI-ARIA Tabs).
      * Los paneles son hijos con `data-tab="<value>"`; el componente les asigna
@@ -11312,6 +14257,14 @@ declare global {
      * Teclado: ← → cambian de pestaña, Inicio/Fin van a la primera/última.
      */
     interface HTMLSamiTabsElement extends Components.SamiTabs, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiTabsElementEventMap>(type: K, listener: (this: HTMLSamiTabsElement, ev: SamiTabsCustomEvent<HTMLSamiTabsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiTabsElementEventMap>(type: K, listener: (this: HTMLSamiTabsElement, ev: SamiTabsCustomEvent<HTMLSamiTabsElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiTabsElement: {
         prototype: HTMLSamiTabsElement;
@@ -11323,26 +14276,53 @@ declare global {
         prototype: HTMLSamiTagElement;
         new (): HTMLSamiTagElement;
     };
+    interface HTMLSamiTextFieldElementEventMap {
+        "samiInput": string;
+        "samiChange": string;
+    }
     /**
      * Campo de texto con etiqueta, ayuda y error asociados (aria-describedby).
      * El error nombra el problema y cómo resolverlo; aparece junto al campo.
      */
     interface HTMLSamiTextFieldElement extends Components.SamiTextField, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiTextFieldElementEventMap>(type: K, listener: (this: HTMLSamiTextFieldElement, ev: SamiTextFieldCustomEvent<HTMLSamiTextFieldElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiTextFieldElementEventMap>(type: K, listener: (this: HTMLSamiTextFieldElement, ev: SamiTextFieldCustomEvent<HTMLSamiTextFieldElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiTextFieldElement: {
         prototype: HTMLSamiTextFieldElement;
         new (): HTMLSamiTextFieldElement;
     };
+    interface HTMLSamiTextareaElementEventMap {
+        "samiInput": string;
+        "samiChange": string;
+    }
     /**
      * Área de texto con etiqueta, ayuda, error y contador opcional de caracteres.
      * Con `autoResize` crece con el contenido hasta `maxRows`.
      */
     interface HTMLSamiTextareaElement extends Components.SamiTextarea, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiTextareaElementEventMap>(type: K, listener: (this: HTMLSamiTextareaElement, ev: SamiTextareaCustomEvent<HTMLSamiTextareaElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiTextareaElementEventMap>(type: K, listener: (this: HTMLSamiTextareaElement, ev: SamiTextareaCustomEvent<HTMLSamiTextareaElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiTextareaElement: {
         prototype: HTMLSamiTextareaElement;
         new (): HTMLSamiTextareaElement;
     };
+    interface HTMLSamiThemeEditorElementEventMap {
+        "samiThemeChange": ThemeChangeDetail;
+    }
     /**
      * Editor de tema completo (UI theme): marca, fondos, estados, barra lateral,
      * tipografía, tamaño de letra, radios, bordes, sombras, densidad, animaciones y
@@ -11353,16 +14333,35 @@ declare global {
      * Con `persist` guarda el tema en localStorage y lo recupera al volver.
      */
     interface HTMLSamiThemeEditorElement extends Components.SamiThemeEditor, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiThemeEditorElementEventMap>(type: K, listener: (this: HTMLSamiThemeEditorElement, ev: SamiThemeEditorCustomEvent<HTMLSamiThemeEditorElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiThemeEditorElementEventMap>(type: K, listener: (this: HTMLSamiThemeEditorElement, ev: SamiThemeEditorCustomEvent<HTMLSamiThemeEditorElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiThemeEditorElement: {
         prototype: HTMLSamiThemeEditorElement;
         new (): HTMLSamiThemeEditorElement;
     };
+    interface HTMLSamiThemeToggleElementEventMap {
+        "samiThemeChange": 'light' | 'dark';
+    }
     /**
      * Alterna entre tema claro y oscuro escribiendo <html data-theme>.
      * La elección se guarda en localStorage; sin elección se sigue al sistema.
      */
     interface HTMLSamiThemeToggleElement extends Components.SamiThemeToggle, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiThemeToggleElementEventMap>(type: K, listener: (this: HTMLSamiThemeToggleElement, ev: SamiThemeToggleCustomEvent<HTMLSamiThemeToggleElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiThemeToggleElementEventMap>(type: K, listener: (this: HTMLSamiThemeToggleElement, ev: SamiThemeToggleCustomEvent<HTMLSamiThemeToggleElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiThemeToggleElement: {
         prototype: HTMLSamiThemeToggleElement;
@@ -11379,6 +14378,10 @@ declare global {
         prototype: HTMLSamiTicketElement;
         new (): HTMLSamiTicketElement;
     };
+    interface HTMLSamiTicketSelectorElementEventMap {
+        "samiChange": { value: Record<string, number>; lines: TicketLine[]; total: number; count: number };
+        "samiCheckout": { value: Record<string, number>; lines: TicketLine[]; total: number; count: number };
+    }
     /**
      * Selector de entradas por tipo (general, VIP, preferencial, preventa):
      * precio, cargo por servicio, entradas restantes, agotado o próximamente,
@@ -11386,11 +14389,22 @@ declare global {
      * `samiCheckout` con las líneas elegidas.
      */
     interface HTMLSamiTicketSelectorElement extends Components.SamiTicketSelector, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiTicketSelectorElementEventMap>(type: K, listener: (this: HTMLSamiTicketSelectorElement, ev: SamiTicketSelectorCustomEvent<HTMLSamiTicketSelectorElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiTicketSelectorElementEventMap>(type: K, listener: (this: HTMLSamiTicketSelectorElement, ev: SamiTicketSelectorCustomEvent<HTMLSamiTicketSelectorElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiTicketSelectorElement: {
         prototype: HTMLSamiTicketSelectorElement;
         new (): HTMLSamiTicketSelectorElement;
     };
+    interface HTMLSamiTimePickerElementEventMap {
+        "samiChange": string;
+    }
     /**
      * Campo de hora con lista de horas propia (no el selector nativo, cuyo estilo
      * cambia en cada navegador). Se puede escribir la hora con el formato que sea
@@ -11399,6 +14413,14 @@ declare global {
      * (24 h en español, 12 h en inglés de EE. UU.) o `hour-cycle`.
      */
     interface HTMLSamiTimePickerElement extends Components.SamiTimePicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiTimePickerElementEventMap>(type: K, listener: (this: HTMLSamiTimePickerElement, ev: SamiTimePickerCustomEvent<HTMLSamiTimePickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiTimePickerElementEventMap>(type: K, listener: (this: HTMLSamiTimePickerElement, ev: SamiTimePickerCustomEvent<HTMLSamiTimePickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiTimePickerElement: {
         prototype: HTMLSamiTimePickerElement;
@@ -11414,6 +14436,10 @@ declare global {
         prototype: HTMLSamiTimeProgressElement;
         new (): HTMLSamiTimeProgressElement;
     };
+    interface HTMLSamiTimeSlotsElementEventMap {
+        "samiChange": string;
+        "samiDayChange": string;
+    }
     /**
      * Elección de día y hora entre huecos libres (citas, reservas, demos, recogidas).
      * - Dos grupos de radios nativos: días (con cuántas horas quedan) y horas.
@@ -11423,6 +14449,14 @@ declare global {
      * - Valor: «AAAA-MM-DDTHH:MM» (hora local). Con `name` viaja en el formulario.
      */
     interface HTMLSamiTimeSlotsElement extends Components.SamiTimeSlots, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiTimeSlotsElementEventMap>(type: K, listener: (this: HTMLSamiTimeSlotsElement, ev: SamiTimeSlotsCustomEvent<HTMLSamiTimeSlotsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiTimeSlotsElementEventMap>(type: K, listener: (this: HTMLSamiTimeSlotsElement, ev: SamiTimeSlotsCustomEvent<HTMLSamiTimeSlotsElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiTimeSlotsElement: {
         prototype: HTMLSamiTimeSlotsElement;
@@ -11453,6 +14487,9 @@ declare global {
         prototype: HTMLSamiToasterElement;
         new (): HTMLSamiToasterElement;
     };
+    interface HTMLSamiToggleButtonElementEventMap {
+        "samiChange": boolean;
+    }
     /**
      * Botón de dos estados (`aria-pressed`): negrita, favorito, «mostrar detalles».
      * Con `target` además alterna una clase o un atributo de otro elemento, sin
@@ -11462,11 +14499,22 @@ declare global {
      * Con `attribute="hidden"` el estado se invierte: pulsado = visible.
      */
     interface HTMLSamiToggleButtonElement extends Components.SamiToggleButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiToggleButtonElementEventMap>(type: K, listener: (this: HTMLSamiToggleButtonElement, ev: SamiToggleButtonCustomEvent<HTMLSamiToggleButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiToggleButtonElementEventMap>(type: K, listener: (this: HTMLSamiToggleButtonElement, ev: SamiToggleButtonCustomEvent<HTMLSamiToggleButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiToggleButtonElement: {
         prototype: HTMLSamiToggleButtonElement;
         new (): HTMLSamiToggleButtonElement;
     };
+    interface HTMLSamiToolbarElementEventMap {
+        "samiBack": void;
+    }
     /**
      * Barra superior de una pantalla de app: botón atrás, título y acciones.
      * Respeta la muesca (`--sami-safe-top`) y usa el alto de barra del modo (56 px en
@@ -11474,6 +14522,14 @@ declare global {
      * `sami-nav-stack` vuelve a la pantalla anterior; si no, va a `back-href` o atrás en el historial.
      */
     interface HTMLSamiToolbarElement extends Components.SamiToolbar, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiToolbarElementEventMap>(type: K, listener: (this: HTMLSamiToolbarElement, ev: SamiToolbarCustomEvent<HTMLSamiToolbarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiToolbarElementEventMap>(type: K, listener: (this: HTMLSamiToolbarElement, ev: SamiToolbarCustomEvent<HTMLSamiToolbarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiToolbarElement: {
         prototype: HTMLSamiToolbarElement;
@@ -11492,6 +14548,10 @@ declare global {
         prototype: HTMLSamiTooltipElement;
         new (): HTMLSamiTooltipElement;
     };
+    interface HTMLSamiTopbarElementEventMap {
+        "samiToggleSidebar": void;
+        "samiOpenCommand": void;
+    }
     /**
      * Barra superior del dashboard: botón de navegación (móvil), buscador que abre
      * la paleta de comandos (⌘K / Ctrl K) y acciones a la derecha.
@@ -11502,11 +14562,27 @@ declare global {
      * - Dentro de `sami-app-shell` el botón lleva `aria-expanded` y `aria-controls`.
      */
     interface HTMLSamiTopbarElement extends Components.SamiTopbar, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiTopbarElementEventMap>(type: K, listener: (this: HTMLSamiTopbarElement, ev: SamiTopbarCustomEvent<HTMLSamiTopbarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiTopbarElementEventMap>(type: K, listener: (this: HTMLSamiTopbarElement, ev: SamiTopbarCustomEvent<HTMLSamiTopbarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiTopbarElement: {
         prototype: HTMLSamiTopbarElement;
         new (): HTMLSamiTopbarElement;
     };
+    interface HTMLSamiTourElementEventMap {
+        "samiStepChange": { index: number; step: TourStep };
+        "samiFinish": void;
+        "samiDismiss": { index: number };
+        "samiAction": { index: number; step: TourStep };
+        "samiOpen": void;
+        "samiClose": void;
+    }
     /**
      * Recorrido guiado o anuncio de novedad: un globo que señala un elemento de la
      * página, con imagen opcional, título, texto y botones para avanzar.
@@ -11518,11 +14594,22 @@ declare global {
      * Esc lo cierra. Al cerrar, el foco vuelve a donde estaba.
      */
     interface HTMLSamiTourElement extends Components.SamiTour, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiTourElementEventMap>(type: K, listener: (this: HTMLSamiTourElement, ev: SamiTourCustomEvent<HTMLSamiTourElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiTourElementEventMap>(type: K, listener: (this: HTMLSamiTourElement, ev: SamiTourCustomEvent<HTMLSamiTourElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiTourElement: {
         prototype: HTMLSamiTourElement;
         new (): HTMLSamiTourElement;
     };
+    interface HTMLSamiTransferElementEventMap {
+        "samiChange": string[];
+    }
     /**
      * Lista de transferencia: dos listas y flechas para pasar elementos de una a otra
      * (permisos de un rol, miembros de un equipo, columnas visibles de un informe).
@@ -11531,11 +14618,25 @@ declare global {
      * es la lista de la derecha, en el orden en que se añadió.
      */
     interface HTMLSamiTransferElement extends Components.SamiTransfer, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiTransferElementEventMap>(type: K, listener: (this: HTMLSamiTransferElement, ev: SamiTransferCustomEvent<HTMLSamiTransferElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiTransferElementEventMap>(type: K, listener: (this: HTMLSamiTransferElement, ev: SamiTransferCustomEvent<HTMLSamiTransferElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiTransferElement: {
         prototype: HTMLSamiTransferElement;
         new (): HTMLSamiTransferElement;
     };
+    interface HTMLSamiTreeElementEventMap {
+        "samiSelect": TreeItem;
+        "samiToggle": { id: string; expanded: boolean };
+        "samiCheck": string[];
+        "samiLoad": TreeItem;
+    }
     /**
      * Árbol navegable (carpetas, categorías, organigrama). Patrón treeview de ARIA:
      * ↑↓ recorren, → abre o entra, ← cierra o sube al padre, Inicio/Fin,
@@ -11546,6 +14647,14 @@ declare global {
      * - Nodos `lazy`: al abrirlos se emite `samiLoad`; la app asigna sus hijos.
      */
     interface HTMLSamiTreeElement extends Components.SamiTree, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiTreeElementEventMap>(type: K, listener: (this: HTMLSamiTreeElement, ev: SamiTreeCustomEvent<HTMLSamiTreeElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiTreeElementEventMap>(type: K, listener: (this: HTMLSamiTreeElement, ev: SamiTreeCustomEvent<HTMLSamiTreeElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiTreeElement: {
         prototype: HTMLSamiTreeElement;
@@ -11568,7 +14677,9 @@ declare global {
      * Tarjeta de vídeo para listas y recomendados: miniatura con duración,
      * barra de lo ya visto y «EN VIVO», título (2 líneas), canal con avatar y
      * verificado, vistas y fecha relativa. `layout="horizontal"` para la
-     * columna de «a continuación».
+     * columna de «a continuación»; `layout="short"` para vídeos verticales 9:16
+     * (reels, shorts, TikTok): el título va sobre la imagen y la insignia arriba
+     * (la red: «Instagram», «TikTok»).
      */
     interface HTMLSamiVideoCardElement extends Components.SamiVideoCard, HTMLStencilElement {
     }
@@ -11576,6 +14687,11 @@ declare global {
         prototype: HTMLSamiVideoCardElement;
         new (): HTMLSamiVideoCardElement;
     };
+    interface HTMLSamiVirtualKeyboardElementEventMap {
+        "samiKey": { key: string };
+        "samiInput": { value: string };
+        "samiEnter": { value: string };
+    }
     /**
      * Teclado en pantalla, con números o con texto:
      * - `layout="text"`: letras QWERTY con ñ, mayúsculas (una pulsación: una letra;
@@ -11590,11 +14706,22 @@ declare global {
      * - Las teclas no quitan el foco al campo.
      */
     interface HTMLSamiVirtualKeyboardElement extends Components.SamiVirtualKeyboard, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiVirtualKeyboardElementEventMap>(type: K, listener: (this: HTMLSamiVirtualKeyboardElement, ev: SamiVirtualKeyboardCustomEvent<HTMLSamiVirtualKeyboardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiVirtualKeyboardElementEventMap>(type: K, listener: (this: HTMLSamiVirtualKeyboardElement, ev: SamiVirtualKeyboardCustomEvent<HTMLSamiVirtualKeyboardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiVirtualKeyboardElement: {
         prototype: HTMLSamiVirtualKeyboardElement;
         new (): HTMLSamiVirtualKeyboardElement;
     };
+    interface HTMLSamiWeeklyHoursElementEventMap {
+        "samiChange": WeeklyHoursValue;
+    }
     /**
      * Horario semanal: abierto/cerrado por día y uno o varios tramos de horas
      * (tienda, sede, atención al cliente, agenda de una persona).
@@ -11605,11 +14732,22 @@ declare global {
      *   eventos de los campos internos no salen del componente.
      */
     interface HTMLSamiWeeklyHoursElement extends Components.SamiWeeklyHours, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiWeeklyHoursElementEventMap>(type: K, listener: (this: HTMLSamiWeeklyHoursElement, ev: SamiWeeklyHoursCustomEvent<HTMLSamiWeeklyHoursElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiWeeklyHoursElementEventMap>(type: K, listener: (this: HTMLSamiWeeklyHoursElement, ev: SamiWeeklyHoursCustomEvent<HTMLSamiWeeklyHoursElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiWeeklyHoursElement: {
         prototype: HTMLSamiWeeklyHoursElement;
         new (): HTMLSamiWeeklyHoursElement;
     };
+    interface HTMLSamiWheelPickerElementEventMap {
+        "samiChange": { name: string; value: string; values: Record<string, string> };
+    }
     /**
      * Selector de rueda: una o varias columnas que se deslizan con el dedo y se detienen en
      * una opción, como el selector de fecha y hora del celular. Cada columna es una lista
@@ -11618,11 +14756,22 @@ declare global {
      * Un toque en una opción la elige.
      */
     interface HTMLSamiWheelPickerElement extends Components.SamiWheelPicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiWheelPickerElementEventMap>(type: K, listener: (this: HTMLSamiWheelPickerElement, ev: SamiWheelPickerCustomEvent<HTMLSamiWheelPickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiWheelPickerElementEventMap>(type: K, listener: (this: HTMLSamiWheelPickerElement, ev: SamiWheelPickerCustomEvent<HTMLSamiWheelPickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiWheelPickerElement: {
         prototype: HTMLSamiWheelPickerElement;
         new (): HTMLSamiWheelPickerElement;
     };
+    interface HTMLSamiWhiteboardElementEventMap {
+        "samiChange": { elements: WbElement[] };
+    }
     /**
      * Pizarra para pensar y diagramar en equipo.
      * - Herramientas: seleccionar, mano, lápiz, resaltador, puntero láser, borrador,
@@ -11644,11 +14793,23 @@ declare global {
      *   los elementos; flechas mueven; «?» muestra todos los atajos.
      */
     interface HTMLSamiWhiteboardElement extends Components.SamiWhiteboard, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiWhiteboardElementEventMap>(type: K, listener: (this: HTMLSamiWhiteboardElement, ev: SamiWhiteboardCustomEvent<HTMLSamiWhiteboardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiWhiteboardElementEventMap>(type: K, listener: (this: HTMLSamiWhiteboardElement, ev: SamiWhiteboardCustomEvent<HTMLSamiWhiteboardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiWhiteboardElement: {
         prototype: HTMLSamiWhiteboardElement;
         new (): HTMLSamiWhiteboardElement;
     };
+    interface HTMLSamiWizardElementEventMap {
+        "samiStepChange": WizardStepChange;
+        "samiSubmit": WizardSubmit;
+    }
     /**
      * Formulario por pasos (cotizaciones, reservas, altas). Cada hijo con
      * `data-step="Título"` es un paso; se muestra uno a la vez con su progreso
@@ -11658,6 +14819,14 @@ declare global {
      * recibe el foco. «Enviar» emite `samiSubmit` con los datos de todos los pasos.
      */
     interface HTMLSamiWizardElement extends Components.SamiWizard, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiWizardElementEventMap>(type: K, listener: (this: HTMLSamiWizardElement, ev: SamiWizardCustomEvent<HTMLSamiWizardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiWizardElementEventMap>(type: K, listener: (this: HTMLSamiWizardElement, ev: SamiWizardCustomEvent<HTMLSamiWizardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLSamiWizardElement: {
         prototype: HTMLSamiWizardElement;
@@ -11682,8 +14851,10 @@ declare global {
         "sami-alert": HTMLSamiAlertElement;
         "sami-alert-dialog": HTMLSamiAlertDialogElement;
         "sami-amenities": HTMLSamiAmenitiesElement;
+        "sami-anatomy": HTMLSamiAnatomyElement;
         "sami-app-shell": HTMLSamiAppShellElement;
         "sami-app-sidebar": HTMLSamiAppSidebarElement;
+        "sami-architecture": HTMLSamiArchitectureElement;
         "sami-arrange": HTMLSamiArrangeElement;
         "sami-auth-layout": HTMLSamiAuthLayoutElement;
         "sami-avatar": HTMLSamiAvatarElement;
@@ -11691,6 +14862,7 @@ declare global {
         "sami-badge": HTMLSamiBadgeElement;
         "sami-banner": HTMLSamiBannerElement;
         "sami-barcode-scanner": HTMLSamiBarcodeScannerElement;
+        "sami-blueprint": HTMLSamiBlueprintElement;
         "sami-bottom-nav": HTMLSamiBottomNavElement;
         "sami-brand": HTMLSamiBrandElement;
         "sami-breadcrumbs": HTMLSamiBreadcrumbsElement;
@@ -11724,6 +14896,7 @@ declare global {
         "sami-countdown": HTMLSamiCountdownElement;
         "sami-coupon": HTMLSamiCouponElement;
         "sami-course-card": HTMLSamiCourseCardElement;
+        "sami-cover-card": HTMLSamiCoverCardElement;
         "sami-currency-converter": HTMLSamiCurrencyConverterElement;
         "sami-curriculum": HTMLSamiCurriculumElement;
         "sami-data-table": HTMLSamiDataTableElement;
@@ -11792,6 +14965,7 @@ declare global {
         "sami-pagination": HTMLSamiPaginationElement;
         "sami-paragraph": HTMLSamiParagraphElement;
         "sami-password-field": HTMLSamiPasswordFieldElement;
+        "sami-pay-info": HTMLSamiPayInfoElement;
         "sami-payment-card": HTMLSamiPaymentCardElement;
         "sami-pin-pad": HTMLSamiPinPadElement;
         "sami-popover": HTMLSamiPopoverElement;
@@ -11817,6 +14991,7 @@ declare global {
         "sami-review-score": HTMLSamiReviewScoreElement;
         "sami-rich-text": HTMLSamiRichTextElement;
         "sami-scrollspy": HTMLSamiScrollspyElement;
+        "sami-seal": HTMLSamiSealElement;
         "sami-search-bar": HTMLSamiSearchBarElement;
         "sami-search-field": HTMLSamiSearchFieldElement;
         "sami-seat-map": HTMLSamiSeatMapElement;
@@ -11873,19 +15048,30 @@ declare global {
     }
 }
 declare namespace LocalJSX {
+    type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K]?: never };
+
     /**
      * Agrupa varias <sami-accordion-item>. Sin `multiple`, abrir una sección
      * cierra las demás (útil en preguntas frecuentes y ajustes largos).
+     * Con `toggle-all`, una barra encima ofrece «Expandir todo / Contraer todo»
+     * (listas largas de experiencia, cambios o requisitos que se leen completas).
      */
     interface SamiAccordion {
         /**
           * Con borde y fondo de tarjeta.
+          * @default false
          */
         "bordered"?: boolean;
         /**
           * Permite varias secciones abiertas a la vez.
+          * @default false
          */
         "multiple"?: boolean;
+        /**
+          * Muestra el botón «Expandir todo / Contraer todo». Implica `multiple`.
+          * @default false
+         */
+        "toggleAll"?: boolean;
     }
     /**
      * Sección plegable. Úsala sola o dentro de <sami-accordion> (que puede
@@ -11900,10 +15086,12 @@ declare namespace LocalJSX {
         "description"?: string;
         /**
           * Deshabilitada.
+          * @default false
          */
         "disabled"?: boolean;
         /**
           * Título de la sección.
+          * @default ''
          */
         "heading"?: string;
         /**
@@ -11912,6 +15100,7 @@ declare namespace LocalJSX {
         "icon"?: string;
         /**
           * Nivel del encabezado que envuelve al botón (2–6).
+          * @default 3
          */
         "level"?: number;
         /**
@@ -11920,6 +15109,7 @@ declare namespace LocalJSX {
         "onSamiToggle"?: (event: SamiAccordionItemCustomEvent<boolean>) => void;
         /**
           * Abierta.
+          * @default false
          */
         "open"?: boolean;
     }
@@ -11931,6 +15121,7 @@ declare namespace LocalJSX {
     interface SamiAccountButton {
         /**
           * Solo el avatar, a cualquier ancho.
+          * @default false
          */
         "compact"?: boolean;
         /**
@@ -11965,6 +15156,7 @@ declare namespace LocalJSX {
     interface SamiActionSheet {
         /**
           * Acciones: JSON o array de `{ label, value?, icon?, role?, disabled? }`.
+          * @default []
          */
         "buttons"?: string | ActionSheetButton[];
         /**
@@ -11989,6 +15181,7 @@ declare namespace LocalJSX {
         "onSamiSelect"?: (event: SamiActionSheetCustomEvent<ActionSheetResult>) => void;
         /**
           * Abierta.
+          * @default false
          */
         "open"?: boolean;
     }
@@ -12004,6 +15197,7 @@ declare namespace LocalJSX {
     interface SamiAlert {
         /**
           * Muestra un botón para descartar el aviso.
+          * @default false
          */
         "dismissible"?: boolean;
         /**
@@ -12020,10 +15214,12 @@ declare namespace LocalJSX {
         "onSamiDismiss"?: (event: SamiAlertCustomEvent<void>) => void;
         /**
           * Tono semántico o estado (`critical`, `processing`, `offline`, `deprecated`, `expired`…).
+          * @default 'info'
          */
         "tone"?: AlertTone | ToneOrStatus;
         /**
           * Estilo: fondo suave (por defecto), solo borde, o relleno sólido para avisos críticos de página.
+          * @default 'soft'
          */
         "variant"?: 'soft' | 'outline' | 'solid';
     }
@@ -12042,6 +15238,7 @@ declare namespace LocalJSX {
     interface SamiAlertDialog {
         /**
           * Se cierra solo tras estos milisegundos (avisos de éxito). 0 = no.
+          * @default 0
          */
         "autoClose"?: number;
         /**
@@ -12066,6 +15263,7 @@ declare namespace LocalJSX {
         "icon"?: string;
         /**
           * Muestra el botón principal en estado de carga (p. ej. mientras se borra).
+          * @default false
          */
         "loading"?: boolean;
         /**
@@ -12086,14 +15284,17 @@ declare namespace LocalJSX {
         "onSamiConfirm"?: (event: SamiAlertDialogCustomEvent<void>) => void;
         /**
           * Abierto.
+          * @default false
          */
         "open"?: boolean;
         /**
           * No se cierra al pulsar fuera.
+          * @default false
          */
         "persistent"?: boolean;
         /**
           * Tono: color, icono y si se anuncia como alerta.
+          * @default 'info'
          */
         "tone"?: AlertDialogTone | ToneOrStatus;
     }
@@ -12105,6 +15306,7 @@ declare namespace LocalJSX {
     interface SamiAmenities {
         /**
           * Columnas en la vista resumida.
+          * @default 2
          */
         "columns"?: number;
         /**
@@ -12113,20 +15315,47 @@ declare namespace LocalJSX {
         "heading"?: string;
         /**
           * Servicios (array o JSON).
+          * @default []
          */
         "items"?: string | Amenity[];
         /**
           * Cuántos se ven antes de «Mostrar todos» (0 = todos).
+          * @default 8
          */
         "limit"?: number;
+    }
+    /**
+     * Anatomía de un nombre o código: cada parte en su caja con lo que significa
+     * debajo. Para convenciones de nombres (repositorios, SKU, números de serie,
+     * códigos de pedido, matrículas) o para explicar un formato («AAAA-MM-DD»).
+     * Es una lista ordenada: el lector de pantalla lee «ANGULAR, Framework»… y
+     * el nombre completo va en el nombre accesible.
+     */
+    interface SamiAnatomy {
+        /**
+          * Nombre accesible; por defecto, «Partes de» y el nombre completo.
+         */
+        "label"?: string;
+        /**
+          * Partes: array o JSON `[{ "text": "ANGULAR", "caption": "Framework", "tone": "strong" }]`.
+          * @default []
+         */
+        "segments"?: string | AnatomySegment[];
+        /**
+          * Separador que se dibuja entre las partes (vacío = ninguno).
+          * @default '-'
+         */
+        "separator"?: string;
     }
     interface SamiAppShell {
         /**
           * Ancho en px desde el que el rail queda fijo; por debajo es un panel deslizante.
+          * @default 1024
          */
         "breakpoint"?: number;
         /**
           * Rail contraído a iconos en escritorio.
+          * @default false
          */
         "collapsed"?: boolean;
         /**
@@ -12139,6 +15368,7 @@ declare namespace LocalJSX {
         "onSamiDrawerToggle"?: (event: SamiAppShellCustomEvent<{ open: boolean }>) => void;
         /**
           * Aplica la textura de grano al rail (el único efecto de la página).
+          * @default true
          */
         "railTexture"?: boolean;
         /**
@@ -12165,14 +15395,17 @@ declare namespace LocalJSX {
     interface SamiAppSidebar {
         /**
           * Contraída a 64 px (solo iconos).
+          * @default false
          */
         "collapsed"?: boolean;
         /**
           * Muestra el botón para contraer.
+          * @default true
          */
         "collapsible"?: boolean;
         /**
           * La pone `sami-app-shell` en móvil: panel deslizante, siempre expandida.
+          * @default false
          */
         "drawer"?: boolean;
         /**
@@ -12197,6 +15430,7 @@ declare namespace LocalJSX {
         "footerIcon"?: string;
         /**
           * Opciones del menú del pie.
+          * @default []
          */
         "footerMenu"?: string | SidebarMenuItem[];
         /**
@@ -12241,6 +15475,7 @@ declare namespace LocalJSX {
         "onSamiWorkspaceChange"?: (event: SamiAppSidebarCustomEvent<{ value: string }>) => void;
         /**
           * Permite cambiar el ancho arrastrando el borde o con el teclado.
+          * @default false
          */
         "resizable"?: boolean;
         /**
@@ -12253,10 +15488,12 @@ declare namespace LocalJSX {
         "subheading"?: string;
         /**
           * Colores: dark (rail de marca), light (superficie), muted (gris), tinted (tinte del acento), accent (color de marca) o inverse (negro).
+          * @default 'dark'
          */
         "variant"?: SidebarVariant;
         /**
           * Ancho: tamaño o número de píxeles.
+          * @default 'md'
          */
         "width"?: SidebarWidth | string | number;
         /**
@@ -12265,12 +15502,33 @@ declare namespace LocalJSX {
         "workspace"?: string;
         /**
           * Opciones bajo los espacios («Ajustes del espacio», «Crear espacio»).
+          * @default []
          */
         "workspaceActions"?: string | SidebarMenuItem[];
         /**
           * Espacios de trabajo: con más de uno, la cabecera abre un selector.
+          * @default []
          */
         "workspaces"?: string | SidebarWorkspace[];
+    }
+    /**
+     * Diagrama de arquitectura por carriles: de izquierda a derecha, por dónde
+     * entra una petición y qué la atiende (cliente → gateway → servicios). Cada
+     * carril es una lista con nombre y cada pieza una caja con su tecnología;
+     * una línea une cada carril con el siguiente. En pantallas estrechas los
+     * carriles se apilan.
+     * Para diagramas libres (flechas, cajas donde quieras) usa sami-whiteboard.
+     */
+    interface SamiArchitecture {
+        /**
+          * Nombre accesible del diagrama.
+         */
+        "label"?: string;
+        /**
+          * Carriles: array o JSON `[{ "label": "cliente", "nodes": [{ "title": "Web", "meta": "Angular" }] }]`.
+          * @default []
+         */
+        "lanes"?: string | ArchitectureLane[];
     }
     /**
      * Área ordenable: cualquier componente o bloque que pongas dentro (tarjetas,
@@ -12290,10 +15548,12 @@ declare namespace LocalJSX {
     interface SamiArrange {
         /**
           * Modo edición: los elementos se pueden arrastrar. Sin él, el diseño queda fijo.
+          * @default false
          */
         "editing"?: boolean;
         /**
           * Separación entre elementos.
+          * @default 'var(--sami-space-4)'
          */
         "gap"?: string;
         /**
@@ -12306,10 +15566,12 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Disposición: `stack` (columna), `row` (fila que se parte), `grid` (rejilla) o `none` (solo ordena).
+          * @default 'stack'
          */
         "layout"?: 'stack' | 'row' | 'grid' | 'none';
         /**
           * Ancho mínimo de columna en `grid`.
+          * @default '280px'
          */
         "minColumn"?: string;
         /**
@@ -12346,6 +15608,7 @@ declare namespace LocalJSX {
         "heading": string;
         /**
           * Nivel del titular (1 en una página propia; 2 si va dentro de otra).
+          * @default 1
          */
         "headingLevel"?: 1 | 2 | 3;
         /**
@@ -12354,10 +15617,12 @@ declare namespace LocalJSX {
         "icon"?: string;
         /**
           * Tono del icono de estado, o un estado de `utils/status`: con `expired`, `unauthorized`, `forbidden`, `secure`, `maintenance`… pone también su icono si no das uno.
+          * @default 'accent'
          */
         "tone"?: 'accent' | 'success' | 'warning' | 'danger' | ToneOrStatus;
         /**
           * card: tarjeta centrada. split: panel de marca a la izquierda y formulario a la derecha.
+          * @default 'card'
          */
         "variant"?: 'card' | 'split';
     }
@@ -12367,18 +15632,22 @@ declare namespace LocalJSX {
     interface SamiAvatar {
         /**
           * Decorativo: cuando el nombre ya aparece al lado.
+          * @default false
          */
         "decorative"?: boolean;
         /**
           * Nombre de la persona: genera las iniciales y el texto alternativo.
+          * @default ''
          */
         "name"?: string;
         /**
           * Forma: círculo o cuadrado redondeado (organizaciones).
+          * @default 'circle'
          */
         "shape"?: 'circle' | 'square';
         /**
           * Tamaño en px.
+          * @default 32
          */
         "size"?: number;
         /**
@@ -12398,6 +15667,7 @@ declare namespace LocalJSX {
     interface SamiAvatarGroup {
         /**
           * Personas: array o JSON `[{ "name": "Ana Torres", "src": "…" }]`.
+          * @default []
          */
         "items"?: string | AvatarGroupItem[];
         /**
@@ -12406,14 +15676,17 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Máximo de avatares visibles antes del «+N».
+          * @default 4
          */
         "max"?: number;
         /**
           * Forma de los avatares.
+          * @default 'circle'
          */
         "shape"?: 'circle' | 'square';
         /**
           * Tamaño en px.
+          * @default 36
          */
         "size"?: number;
     }
@@ -12428,6 +15701,7 @@ declare namespace LocalJSX {
     interface SamiBadge {
         /**
           * Muestra un punto de estado antes del texto.
+          * @default false
          */
         "dot"?: boolean;
         /**
@@ -12436,18 +15710,22 @@ declare namespace LocalJSX {
         "icon"?: string;
         /**
           * Forma: píldora (por defecto) o esquinas rectas para etiquetas de categoría.
+          * @default 'pill'
          */
         "shape"?: 'pill' | 'square';
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md';
         /**
           * Tono semántico o estado (`success`, `critical`, `processing`, `offline`, `new`, `expired`…).
+          * @default 'neutral'
          */
         "tone"?: ToneOrStatus;
         /**
           * soft (fondo tenue), solid (contadores) u outline.
+          * @default 'soft'
          */
         "variant"?: 'soft' | 'solid' | 'outline';
     }
@@ -12468,10 +15746,12 @@ declare namespace LocalJSX {
         "actionLabel"?: string;
         /**
           * Centra el contenido (útil a lo ancho de toda la página).
+          * @default false
          */
         "centered"?: boolean;
         /**
           * Muestra la X para cerrarlo.
+          * @default false
          */
         "dismissible"?: boolean;
         /**
@@ -12496,6 +15776,7 @@ declare namespace LocalJSX {
         "onSamiDismiss"?: (event: SamiBannerCustomEvent<void>) => void;
         /**
           * Queda fijo arriba al hacer scroll.
+          * @default false
          */
         "sticky"?: boolean;
         /**
@@ -12504,10 +15785,12 @@ declare namespace LocalJSX {
         "storageKey"?: string;
         /**
           * Tono semántico o estado de `utils/status` (`maintenance`, `degraded`, `offline`, `new`, `deprecated`, `expired`…), con su icono y su nombre.
+          * @default 'info'
          */
         "tone"?: BannerTone | ToneOrStatus;
         /**
           * `soft` (fondo suave) o `solid` (fondo intenso).
+          * @default 'soft'
          */
         "variant"?: 'soft' | 'solid';
     }
@@ -12522,14 +15805,17 @@ declare namespace LocalJSX {
     interface SamiBarcodeScanner {
         /**
           * Sigue leyendo después de cada código (si no, se detiene en el primero).
+          * @default false
          */
         "continuous"?: boolean;
         /**
           * Cámara: trasera (`environment`) o frontal (`user`).
+          * @default 'environment'
          */
         "facing"?: 'environment' | 'user';
         /**
           * Formatos que se buscan: JSON o array (`qr_code`, `ean_13`…).
+          * @default ['qr_code', 'ean_13', 'ean_8', 'code_128', 'code_39', 'upc_a', 'upc_e', 'itf', 'data_matrix', 'pdf417']
          */
         "formats"?: string | string[];
         /**
@@ -12538,6 +15824,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Muestra el campo para escribir el código a mano.
+          * @default true
          */
         "manual"?: boolean;
         /**
@@ -12548,6 +15835,40 @@ declare namespace LocalJSX {
           * Se emite si no se pudo usar la cámara: `{ reason }`.
          */
         "onSamiScanError"?: (event: SamiBarcodeScannerCustomEvent<{ reason: string }>) => void;
+    }
+    /**
+     * Plano de medidas a escala común: dibuja cada equipo, pieza o espacio con
+     * sus cotas, todos a la misma escala, para comparar de un vistazo (mesa de
+     * corte, torno y fresa; tamaños de un local; envases de un producto).
+     * Con una barra de escala opcional («1.000 mm · escala común»).
+     * Usa los colores del tema: dentro de `data-theme="dark"` queda como un plano
+     * sobre fondo oscuro. Cada dibujo lleva su texto alternativo con las medidas.
+     */
+    interface SamiBlueprint {
+        /**
+          * Piezas: array o JSON `[{ "label": "Mesa CNC", "width": 3500, "height": 1800 }]`.
+          * @default []
+         */
+        "items"?: string | BlueprintItem[];
+        /**
+          * Nombre accesible del plano.
+         */
+        "label"?: string;
+        /**
+          * Largo de la barra de escala en la unidad del plano (0 = sin barra).
+          * @default 0
+         */
+        "scaleBar"?: number;
+        /**
+          * Píxeles que ocupa la medida más grande (fija la escala de todas).
+          * @default 320
+         */
+        "size"?: number;
+        /**
+          * Unidad de las medidas.
+          * @default 'mm'
+         */
+        "unit"?: string;
     }
     /**
      * Barra de navegación inferior para móvil (3–5 destinos principales).
@@ -12561,10 +15882,12 @@ declare namespace LocalJSX {
         "active"?: string;
         /**
           * Visible siempre (no solo en móvil).
+          * @default false
          */
         "always"?: boolean;
         /**
           * Destinos: array o JSON `[{ "label": "Inicio", "icon": "home", "href": "#/" }]`.
+          * @default []
          */
         "items"?: string | BottomNavItem[];
         /**
@@ -12606,10 +15929,12 @@ declare namespace LocalJSX {
     interface SamiBreadcrumbs {
         /**
           * Elementos: array o JSON `[{ "label": "Inicio", "href": "/" }, { "label": "Informes" }]`.
+          * @default []
          */
         "items"?: string | BreadcrumbItem[];
         /**
           * A partir de cuántos elementos se pliegan los intermedios.
+          * @default 4
          */
         "maxItems"?: number;
         /**
@@ -12618,6 +15943,7 @@ declare namespace LocalJSX {
         "onSamiNavigate"?: (event: SamiBreadcrumbsCustomEvent<{ item: BreadcrumbItem; originalEvent: MouseEvent }>) => void;
         /**
           * Separador entre elementos.
+          * @default 'chevron'
          */
         "separator"?: 'chevron' | 'slash' | 'arrow' | 'pipe' | 'dot';
     }
@@ -12628,10 +15954,12 @@ declare namespace LocalJSX {
     interface SamiButton {
         /**
           * Ocupa todo el ancho disponible.
+          * @default false
          */
         "block"?: boolean;
         /**
           * Deshabilita el botón.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -12652,6 +15980,7 @@ declare namespace LocalJSX {
         "iconEnd"?: string;
         /**
           * Botón solo-icono: cuadrado. Requiere `label` para lectores de pantalla.
+          * @default false
          */
         "iconOnly"?: boolean;
         /**
@@ -12660,6 +15989,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Muestra un indicador de carga, bloquea el botón y anuncia aria-busy.
+          * @default false
          */
         "loading"?: boolean;
         /**
@@ -12668,10 +15998,12 @@ declare namespace LocalJSX {
         "pressed"?: boolean;
         /**
           * Forma: esquinas del sistema, píldora, o círculo (para botones solo-icono).
+          * @default 'default'
          */
         "shape"?: 'default' | 'pill' | 'circle';
         /**
           * Tamaño: sm (30px), md (36px), lg (44px).
+          * @default 'md'
          */
         "size"?: ButtonSize;
         /**
@@ -12680,10 +16012,12 @@ declare namespace LocalJSX {
         "target"?: string;
         /**
           * Tipo nativo del botón.
+          * @default 'button'
          */
         "type"?: 'button' | 'submit' | 'reset';
         /**
           * Variante visual: primary (acción principal, una por zona), secondary, ghost, danger, danger-ghost.
+          * @default 'secondary'
          */
         "variant"?: ButtonVariant;
     }
@@ -12696,6 +16030,7 @@ declare namespace LocalJSX {
     interface SamiButtonGroup {
         /**
           * Separa los botones en lugar de unirlos.
+          * @default false
          */
         "detached"?: boolean;
         /**
@@ -12704,6 +16039,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Disposición.
+          * @default 'horizontal'
          */
         "orientation"?: 'horizontal' | 'vertical';
     }
@@ -12725,6 +16061,7 @@ declare namespace LocalJSX {
         "heading"?: string;
         /**
           * Acepta el teclado físico cuando el foco está dentro.
+          * @default true
          */
         "keyboard"?: boolean;
         /**
@@ -12741,14 +16078,17 @@ declare namespace LocalJSX {
         "onSamiInput"?: (event: SamiCalculatorCustomEvent<CalculatorDetail>) => void;
         /**
           * Decimales máximos del resultado.
+          * @default 10
          */
         "precision"?: number;
         /**
           * Teclado aleatorio: `off`, `load` (al cargar) o `press` (tras cada pulsación).
+          * @default 'off'
          */
         "shuffle"?: CalculatorShuffle;
         /**
           * Tamaño de las teclas.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md' | 'lg';
         /**
@@ -12770,18 +16110,22 @@ declare namespace LocalJSX {
     interface SamiCalendar {
         /**
           * Permite mover y redimensionar eventos (ratón, táctil y teclado).
+          * @default false
          */
         "editable"?: boolean;
         /**
           * Última hora de la rejilla (1–24).
+          * @default 24
          */
         "endHour"?: number;
         /**
           * Eventos: array o JSON. Con `editable`, el componente asigna un array nuevo al mover un evento.
+          * @default []
          */
         "events"?: string | CalendarEvent[];
         /**
           * Primer día de la semana: 1 = lunes, 0 = domingo.
+          * @default 1
          */
         "firstDayOfWeek"?: number;
         /**
@@ -12790,6 +16134,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Eventos visibles por día en el mes antes de «+N más».
+          * @default 3
          */
         "maxPerDay"?: number;
         /**
@@ -12826,42 +16171,52 @@ declare namespace LocalJSX {
         "onSamiViewChange"?: (event: SamiCalendarCustomEvent<View>) => void;
         /**
           * Ficha de detalle al pulsar un evento (título, hora, lugar, asistentes, «Unirse»).
+          * @default false
          */
         "peek"?: boolean;
         /**
           * Permite elegir un intervalo arrastrando sobre huecos libres.
+          * @default true
          */
         "selectable"?: boolean;
         /**
           * Muestra la zona horaria en la esquina de la rejilla.
+          * @default true
          */
         "showTimezone"?: boolean;
         /**
           * Muestra el selector de vista en la cabecera.
+          * @default true
          */
         "showViewToggle"?: boolean;
         /**
           * Paso en minutos para seleccionar, mover y redimensionar (15, 30 o 60).
+          * @default 30
          */
         "slotMinutes"?: number;
         /**
           * Primera hora de la rejilla (0–23). La rejilla se desplaza; al abrir se centra en el horario laboral o en «ahora».
+          * @default 0
          */
         "startHour"?: number;
         /**
           * Vista.
+          * @default 'month'
          */
         "view"?: View;
         /**
           * Vistas disponibles en el selector, separadas por comas.
+          * @default 'day,workweek,week,month,agenda'
          */
         "views"?: string;
         /**
           * Días laborables (0 = domingo … 6 = sábado), separados por comas. Definen la «semana laboral».
+          * @default '1,2,3,4,5'
          */
         "workDays"?: string;
         /**
           * Horario laboral (`HH:MM-HH:MM`): fuera de él la rejilla se sombrea. Vacío lo desactiva.
+          * @default '08:00-18:00'
          */
         "workHours"?: string;
     }
@@ -12870,46 +16225,57 @@ declare namespace LocalJSX {
     interface SamiCardCode {
         /**
           * Nombre del autor.
+          * @default ""
          */
         "author"?: string;
         /**
           * Correo del autor, mostrado al pie.
+          * @default ""
          */
         "authorEmail"?: string;
         /**
           * Tamaño de fuente del autor (valor CSS).
+          * @default ""
          */
         "authorFontSize"?: string;
         /**
           * Color de fondo de la primera sección y del borde de la tarjeta.
+          * @default "#ffffff"
          */
         "backgroundColor"?: string;
         /**
           * URL de la imagen de la primera sección.
+          * @default ""
          */
         "backgroundImage"?: string;
         /**
           * Resalta la tarjeta con el estilo activo (borde marcado).
+          * @default false
          */
         "box"?: boolean;
         /**
           * Subtítulo del contenido.
+          * @default ""
          */
         "contentSubtitle"?: string;
         /**
           * Tamaño de fuente del subtítulo del contenido (valor CSS).
+          * @default ""
          */
         "contentSubtitleFontSize"?: string;
         /**
           * Título del contenido.
+          * @default ""
          */
         "contentTitle"?: string;
         /**
           * Tamaño de fuente del título del contenido (valor CSS).
+          * @default ""
          */
         "contentTitleFontSize"?: string;
         /**
           * Alinea la segunda sección a la derecha.
+          * @default false
          */
         "directionRight"?: boolean;
         /**
@@ -12918,6 +16284,7 @@ declare namespace LocalJSX {
         "flexDirection"?: string;
         /**
           * Sufijo del id del contenedor: `sami-card-code___{identify}`.
+          * @default ""
          */
         "identify"?: string;
         /**
@@ -12934,32 +16301,39 @@ declare namespace LocalJSX {
         "paddingRight"?: string;
         /**
           * Muestra el slot `view-html` dentro de un marco de vista previa.
+          * @default false
          */
         "preview"?: boolean;
         /**
           * Subtítulo que se muestra sobre la imagen.
+          * @default ""
          */
         "subtitleImage"?: string;
         /**
           * Tamaño de fuente del subtítulo de la imagen (valor CSS).
+          * @default ""
          */
         "subtitleImageFontSize"?: string;
         /**
           * Título que se muestra sobre la imagen.
+          * @default ""
          */
         "titleImage"?: string;
         /**
           * Tamaño de fuente del título de la imagen (valor CSS).
+          * @default ""
          */
         "titleImageFontSize"?: string;
         /**
           * Clase que se aplica a la imagen.
+          * @default ""
          */
         "type"?: string;
     }
     interface SamiCardImage {
         /**
           * Destino del enlace de la tarjeta.
+          * @default '#'
          */
         "url"?: string;
     }
@@ -12972,23 +16346,34 @@ declare namespace LocalJSX {
      *   el ratón o enfocar, y no arranca si el sistema pide reducir el movimiento.
      *   El punto actual muestra el progreso hasta el siguiente pase.
      * - `peek` deja asomar parte de la siguiente diapositiva (invita a deslizar).
+     * - `indicators="labels"` cambia los puntos por el título de cada diapositiva
+     *   (su `data-label`) sobre una barra que muestra el progreso del pase automático:
+     *   útil en portadas con pocas diapositivas («Servicios · Sectores · Catálogo»).
      * - Con el foco dentro, ← / → cambian de posición e Inicio / Fin van a los extremos.
      */
     interface SamiCarousel {
         /**
           * Milisegundos entre pases automáticos (0 = desactivado).
+          * @default 0
          */
         "autoplay"?: number;
         /**
           * Separación entre diapositivas en px.
+          * @default 16
          */
         "gap"?: number;
+        /**
+          * Indicadores: `dots` (puntos) o `labels` (el `data-label` de cada diapositiva, con barra de progreso).
+          * @default 'dots'
+         */
+        "indicators"?: 'dots' | 'labels';
         /**
           * Nombre accesible (p. ej. «Novedades»).
          */
         "label"?: string;
         /**
           * Al llegar al final, «siguiente» vuelve al principio.
+          * @default false
          */
         "loop"?: boolean;
         /**
@@ -12997,22 +16382,27 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiCarouselCustomEvent<number>) => void;
         /**
           * Píxeles de la siguiente diapositiva que asoman por el borde (0 = ninguno).
+          * @default 0
          */
         "peek"?: number;
         /**
           * Diapositivas visibles a la vez (desde 640 px).
+          * @default 1
          */
         "perView"?: number;
         /**
           * Diapositivas visibles en móvil (menos de 640 px).
+          * @default 1
          */
         "perViewMobile"?: number;
         /**
           * Muestra las flechas.
+          * @default true
          */
         "showArrows"?: boolean;
         /**
-          * Muestra los puntos de posición.
+          * Muestra los indicadores de posición (puntos o títulos).
+          * @default true
          */
         "showDots"?: boolean;
     }
@@ -13029,6 +16419,7 @@ declare namespace LocalJSX {
         "checkoutLabel"?: string;
         /**
           * Moneda ISO 4217.
+          * @default 'PEN'
          */
         "currency"?: string;
         /**
@@ -13037,6 +16428,7 @@ declare namespace LocalJSX {
         "deliveryFee"?: number;
         /**
           * Descuento aplicado (positivo).
+          * @default 0
          */
         "discount"?: number;
         /**
@@ -13045,6 +16437,7 @@ declare namespace LocalJSX {
         "discountLabel"?: string;
         /**
           * Permite cambiar cantidades y quitar productos.
+          * @default true
          */
         "editable"?: boolean;
         /**
@@ -13057,14 +16450,17 @@ declare namespace LocalJSX {
         "heading"?: string;
         /**
           * Oculta el botón de pago (resumen de un pedido ya hecho).
+          * @default false
          */
         "hideCheckout"?: boolean;
         /**
           * Oculta el resumen de importes (cuando la página lo muestra aparte, p. ej. en el pago).
+          * @default false
          */
         "hideSummary"?: boolean;
         /**
           * Productos (array o JSON).
+          * @default []
          */
         "items"?: string | CartItem[];
         /**
@@ -13089,6 +16485,7 @@ declare namespace LocalJSX {
         "onSamiRemove"?: (event: SamiCartCustomEvent<{ item: CartItem }>) => void;
         /**
           * Muestra el campo de cupón.
+          * @default false
          */
         "promo"?: boolean;
         /**
@@ -13112,10 +16509,12 @@ declare namespace LocalJSX {
     interface SamiCategoryNav {
         /**
           * Pulsar la elegida la deselecciona.
+          * @default false
          */
         "deselectable"?: boolean;
         /**
           * Categorías (array o JSON).
+          * @default []
          */
         "items"?: string | CategoryItem[];
         /**
@@ -13124,6 +16523,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Ancho mínimo de cada mosaico.
+          * @default '120px'
          */
         "minTile"?: string;
         /**
@@ -13136,6 +16536,7 @@ declare namespace LocalJSX {
         "value"?: string;
         /**
           * Aspecto.
+          * @default 'tiles'
          */
         "variant"?: 'tiles' | 'tabs';
     }
@@ -13153,10 +16554,12 @@ declare namespace LocalJSX {
     interface SamiChart {
         /**
           * Vista previa sin ejes, leyenda ni interacción (tarjetas).
+          * @default false
          */
         "compact"?: boolean;
         /**
           * Moneda para valueFormat="currency".
+          * @default 'USD'
          */
         "currency"?: string;
         /**
@@ -13165,38 +16568,47 @@ declare namespace LocalJSX {
         "data"?: string | ChartData;
         /**
           * Alto del área de dibujo en px.
+          * @default 260
          */
         "height"?: number;
         /**
           * Barras horizontales (etiquetas largas o rankings). Solo type="bar".
+          * @default false
          */
         "horizontal"?: boolean;
         /**
           * Nombre accesible del gráfico (y título de la tabla).
+          * @default ''
          */
         "label"?: string;
         /**
           * Leyenda: auto (≥ 2 series) o none.
+          * @default 'auto'
          */
         "legend"?: 'auto' | 'none';
         /**
           * Recargando: mantiene el marco anterior atenuado.
+          * @default false
          */
         "loading"?: boolean;
         /**
           * Máximo de la escala del indicador (type="gauge").
+          * @default 100
          */
         "max"?: number;
         /**
           * Mapa de calor: escribe el valor dentro de cada celda (si cabe), con tinta que contrasta con el relleno.
+          * @default false
          */
         "showValues"?: boolean;
         /**
           * Muestra el botón para alternar gráfico / tabla.
+          * @default true
          */
         "showViewToggle"?: boolean;
         /**
           * Barras apiladas en lugar de agrupadas.
+          * @default false
          */
         "stacked"?: boolean;
         /**
@@ -13209,22 +16621,27 @@ declare namespace LocalJSX {
         "targetLabel"?: string;
         /**
           * Activa la textura de rayas (canal de accesibilidad, no decorativo).
+          * @default false
          */
         "texture"?: boolean;
         /**
           * Tipo de gráfico.
+          * @default 'line'
          */
         "type"?: ChartType;
         /**
           * Formato de los valores.
+          * @default 'number'
          */
         "valueFormat"?: ValueFormat;
         /**
           * Vista actual.
+          * @default 'chart'
          */
         "view"?: 'chart' | 'table';
         /**
           * Formato de los valores del eje X (type="scatter").
+          * @default 'number'
          */
         "xFormat"?: ValueFormat;
         /**
@@ -13249,6 +16666,7 @@ declare namespace LocalJSX {
         "avatar"?: string;
         /**
           * Muestra el redactor.
+          * @default true
          */
         "composer"?: boolean;
         /**
@@ -13261,10 +16679,12 @@ declare namespace LocalJSX {
         "height"?: string;
         /**
           * Tu nombre, para los mensajes enviados desde el redactor.
+          * @default ''
          */
         "me"?: string;
         /**
           * Mensajes: array o JSON, del más antiguo al más reciente.
+          * @default []
          */
         "messages"?: string | ChatMessage[];
         /**
@@ -13292,10 +16712,12 @@ declare namespace LocalJSX {
     interface SamiCheckbox {
         /**
           * Marcada.
+          * @default false
          */
         "checked"?: boolean;
         /**
           * Deshabilitada.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -13304,6 +16726,7 @@ declare namespace LocalJSX {
         "error"?: string;
         /**
           * Oculta el texto visualmente (sigue siendo el nombre accesible), p. ej. en tablas.
+          * @default false
          */
         "hideLabel"?: boolean;
         /**
@@ -13312,6 +16735,7 @@ declare namespace LocalJSX {
         "hint"?: string;
         /**
           * Estado mixto (algunos hijos marcados). Se limpia al hacer clic.
+          * @default false
          */
         "indeterminate"?: boolean;
         /**
@@ -13328,10 +16752,20 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiCheckboxCustomEvent<boolean>) => void;
         /**
           * Obligatoria.
+          * @default false
          */
         "required"?: boolean;
         /**
+          * Mensaje si el campo es obligatorio y está vacío. Por defecto: «Marca esta casilla para continuar».
+         */
+        "requiredMessage"?: string;
+        /**
+          * Cómo se valida. `proactive` (por defecto): tras el primer intento, el error desaparece en cuanto el valor es correcto. `reactive`: solo al pedirlo (`checkValidity()` o el envío de `sami-form`); el error se queda hasta entonces. Si se omite, se hereda del `sami-form` (o del contenedor con `validation`) más cercano.
+         */
+        "validation"?: ValidationMode;
+        /**
           * value enviado con el formulario cuando está marcada.
+          * @default 'on'
          */
         "value"?: string;
     }
@@ -13347,6 +16781,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Permite varias activas.
+          * @default false
          */
         "multiple"?: boolean;
         /**
@@ -13355,18 +16790,22 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiChipGroupCustomEvent<string | string[]>) => void;
         /**
           * Opciones: array o JSON `[{ "value": "a", "label": "A", "count": 12 }]`.
+          * @default []
          */
         "options"?: string | Array<ChipOption | string>;
         /**
           * Muestra el nombre como título visible.
+          * @default false
          */
         "showLabel"?: boolean;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md';
         /**
           * Valor: string, o array/JSON con `multiple`.
+          * @default ''
          */
         "value"?: string | string[];
     }
@@ -13382,6 +16821,7 @@ declare namespace LocalJSX {
         "error"?: string;
         /**
           * Oculta la etiqueta (sigue disponible para lectores de pantalla).
+          * @default false
          */
         "hideLabel"?: boolean;
         /**
@@ -13402,6 +16842,7 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiChipsInputCustomEvent<string[]>) => void;
         /**
           * Sugerencias mientras se escribe (array o JSON). Con `type="person"`, el chip muestra el nombre y guarda el `value`.
+          * @default []
          */
         "options"?: string | ChipsOption[];
         /**
@@ -13418,10 +16859,12 @@ declare namespace LocalJSX {
         "placeholder"?: string;
         /**
           * Valida cada entrada como correo (`email`), la acepta tal cual (`text`) o acepta una persona de `options` o un correo (`person`).
+          * @default 'email'
          */
         "type"?: 'email' | 'text' | 'person';
         /**
           * Valores (array o JSON).
+          * @default []
          */
         "value"?: string | string[];
     }
@@ -13440,6 +16883,7 @@ declare namespace LocalJSX {
         "at"?: string | number;
         /**
           * Formato de la fecha.
+          * @default 'full'
          */
         "dateStyle"?: 'full' | 'long' | 'medium' | 'short';
         /**
@@ -13452,22 +16896,27 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Sin la tarjeta: solo el reloj, para ponerlo dentro de otra cosa.
+          * @default false
          */
         "plain"?: boolean;
         /**
           * Muestra los segundos.
+          * @default true
          */
         "seconds"?: boolean;
         /**
           * Qué enseña: la hora, la fecha o las dos.
+          * @default 'time'
          */
         "show"?: 'time' | 'date' | 'datetime';
         /**
           * Muestra la zona horaria («GMT−5»).
+          * @default false
          */
         "showZone"?: boolean;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md' | 'lg';
         /**
@@ -13476,6 +16925,7 @@ declare namespace LocalJSX {
         "timezone"?: string;
         /**
           * Aspecto: números, esfera con agujas o hoja de calendario (para la fecha).
+          * @default 'digital'
          */
         "variant"?: 'digital' | 'analog' | 'tile';
     }
@@ -13486,10 +16936,12 @@ declare namespace LocalJSX {
     interface SamiCloseButton {
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled"?: boolean;
         /**
           * Para fondos oscuros o de acento.
+          * @default false
          */
         "inverse"?: boolean;
         /**
@@ -13498,6 +16950,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md' | 'lg';
     }
@@ -13517,6 +16970,9 @@ declare namespace LocalJSX {
      * ```
      * Dentro de esos `<script>`, escribe `<\/script>` para mostrar un cierre de script.
      * Con `collapsible` va plegado en un `<details>` (por defecto en la galería).
+     * Como ventana de editor (portadas de portafolio, tutoriales): `hide-heading`
+     * quita la cabecera y deja las pestañas de archivo; `runnable` añade «Ejecutar»,
+     * que emite `samiRun` y muestra el panel de salida (`slot="output"`).
      */
     interface SamiCodeSnippet {
         /**
@@ -13525,10 +16981,12 @@ declare namespace LocalJSX {
         "code"?: string;
         /**
           * Plegable (`<details>`).
+          * @default false
          */
         "collapsible"?: boolean;
         /**
           * Ordena el HTML (una etiqueta por línea): útil con HTML generado por código.
+          * @default false
          */
         "format"?: boolean;
         /**
@@ -13536,15 +16994,23 @@ declare namespace LocalJSX {
          */
         "heading"?: string;
         /**
+          * Sin cabecera: solo la barra (lenguaje o pestañas de archivo) y el código.
+          * @default false
+         */
+        "hideHeading"?: boolean;
+        /**
           * Lenguaje de `code`.
+          * @default 'html'
          */
         "language"?: string;
         /**
           * Números de línea.
+          * @default false
          */
         "lineNumbers"?: boolean;
         /**
           * Alto máximo del código antes de desplazarse (CSS).
+          * @default '360px'
          */
         "maxHeight"?: string;
         /**
@@ -13552,9 +17018,32 @@ declare namespace LocalJSX {
          */
         "onSamiCopy"?: (event: SamiCodeSnippetCustomEvent<string>) => void;
         /**
+          * Al pulsar «Ejecutar»; detalle: pestaña visible (`label`, `language`, `code`).
+         */
+        "onSamiRun"?: (event: SamiCodeSnippetCustomEvent<CodeSource>) => void;
+        /**
           * Abierto, si es plegable.
+          * @default false
          */
         "open"?: boolean;
+        /**
+          * Título del panel de salida. Por defecto «Salida».
+         */
+        "outputLabel"?: string;
+        /**
+          * Panel de salida visible.
+          * @default false
+         */
+        "outputOpen"?: boolean;
+        /**
+          * Texto del botón de ejecutar. Por defecto «Ejecutar».
+         */
+        "runLabel"?: string;
+        /**
+          * Muestra el botón «Ejecutar» (emite `samiRun` y abre la salida).
+          * @default false
+         */
+        "runnable"?: boolean;
     }
     /**
      * Región que se muestra u oculta con animación de altura.
@@ -13567,6 +17056,7 @@ declare namespace LocalJSX {
     interface SamiCollapse {
         /**
           * Dirección: vertical (altura) u horizontal (ancho, para paneles laterales).
+          * @default 'vertical'
          */
         "direction"?: 'vertical' | 'horizontal';
         /**
@@ -13583,6 +17073,7 @@ declare namespace LocalJSX {
         "onSamiToggle"?: (event: SamiCollapseCustomEvent<boolean>) => void;
         /**
           * Abierto.
+          * @default false
          */
         "open"?: boolean;
     }
@@ -13596,14 +17087,17 @@ declare namespace LocalJSX {
     interface SamiColorPicker {
         /**
           * Permite un color fuera de la paleta (selector del sistema).
+          * @default true
          */
         "allowCustom"?: boolean;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled"?: boolean;
         /**
           * Oculta la etiqueta visible.
+          * @default false
          */
         "hideLabel"?: boolean;
         /**
@@ -13624,18 +17118,22 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiColorPickerCustomEvent<string>) => void;
         /**
           * Muestra el contraste del color con texto blanco y oscuro (AA/AAA). Útil para colores de marca y etiquetas.
+          * @default false
          */
         "showContrast"?: boolean;
         /**
           * Muestra el campo con el código hexadecimal.
+          * @default true
          */
         "showInput"?: boolean;
         /**
           * Muestras: array o JSON de códigos o `{ value, label }`.
+          * @default [   { value: '#2563eb' },   { value: '#0891b2' },   { value: '#16a34a' },   { value: '#ca8a04' },   { value: '#ea580c' },   { value: '#dc2626' },   { value: '#db2777' },   { value: '#7c3aed' },   { value: '#475569' }, ]
          */
         "swatches"?: string | Array<ColorSwatch | string>;
         /**
           * Color elegido (`#rrggbb`).
+          * @default ''
          */
         "value"?: string;
     }
@@ -13649,10 +17147,12 @@ declare namespace LocalJSX {
     interface SamiCombobox {
         /**
           * Muestra un botón para vaciar la selección.
+          * @default false
          */
         "clearable"?: boolean;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -13661,6 +17161,7 @@ declare namespace LocalJSX {
         "error"?: string;
         /**
           * Oculta la etiqueta visualmente (sigue siendo el nombre accesible).
+          * @default false
          */
         "hideLabel"?: boolean;
         /**
@@ -13673,10 +17174,12 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Límite de elecciones con `multiple` (0 = sin límite).
+          * @default 0
          */
         "max"?: number;
         /**
           * Permite elegir varias opciones.
+          * @default false
          */
         "multiple"?: boolean;
         /**
@@ -13689,6 +17192,7 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiComboboxCustomEvent<string | string[]>) => void;
         /**
           * Opciones: array o JSON. Acepta strings o `{ value, label, hint, group, disabled }`.
+          * @default []
          */
         "options"?: string | Array<ComboboxOption | string>;
         /**
@@ -13697,14 +17201,17 @@ declare namespace LocalJSX {
         "placeholder"?: string;
         /**
           * Obligatorio.
+          * @default false
          */
         "required"?: boolean;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md';
         /**
           * Valor: string, o array/JSON de strings con `multiple`.
+          * @default ''
          */
         "value"?: string | string[];
     }
@@ -13715,10 +17222,12 @@ declare namespace LocalJSX {
     interface SamiCommandPalette {
         /**
           * Atajo global ⌘K / Ctrl K.
+          * @default true
          */
         "hotkey"?: boolean;
         /**
           * Elementos buscables (array o JSON).
+          * @default []
          */
         "items"?: string | CommandItem[];
         /**
@@ -13727,6 +17236,7 @@ declare namespace LocalJSX {
         "onSamiSelect"?: (event: SamiCommandPaletteCustomEvent<CommandItem>) => void;
         /**
           * Placeholder del campo.
+          * @default 'Busca páginas, informes y acciones…'
          */
         "placeholder"?: string;
     }
@@ -13740,6 +17250,7 @@ declare namespace LocalJSX {
     interface SamiComments {
         /**
           * Comentarios (array o JSON).
+          * @default []
          */
         "comments"?: string | CommentItem[];
         /**
@@ -13756,6 +17267,7 @@ declare namespace LocalJSX {
         "heading"?: string;
         /**
           * Máximo de caracteres.
+          * @default 1000
          */
         "maxLength"?: number;
         /**
@@ -13776,10 +17288,12 @@ declare namespace LocalJSX {
         "onSamiLike"?: (event: SamiCommentsCustomEvent<{ id: string; liked: boolean; likes: number }>) => void;
         /**
           * Solo lectura.
+          * @default false
          */
         "readonly"?: boolean;
         /**
           * Orden.
+          * @default 'top'
          */
         "sort"?: 'top' | 'new';
     }
@@ -13792,6 +17306,7 @@ declare namespace LocalJSX {
     interface SamiCompareSlider {
         /**
           * Texto alternativo de la imagen «después».
+          * @default ''
          */
         "afterAlt"?: string;
         /**
@@ -13804,6 +17319,7 @@ declare namespace LocalJSX {
         "afterSrc": string;
         /**
           * Texto alternativo de la imagen «antes».
+          * @default ''
          */
         "beforeAlt"?: string;
         /**
@@ -13816,6 +17332,7 @@ declare namespace LocalJSX {
         "beforeSrc": string;
         /**
           * Oculta las etiquetas «Antes» y «Después».
+          * @default false
          */
         "hideLabels"?: boolean;
         /**
@@ -13828,10 +17345,12 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiCompareSliderCustomEvent<number>) => void;
         /**
           * Proporción del marco.
+          * @default '16 / 9'
          */
         "ratio"?: string;
         /**
           * Posición del divisor, 0–100.
+          * @default 50
          */
         "value"?: number;
     }
@@ -13844,6 +17363,7 @@ declare namespace LocalJSX {
     interface SamiContactCard {
         /**
           * Icono de la acción principal.
+          * @default 'calendar'
          */
         "actionIcon"?: string;
         /**
@@ -13872,6 +17392,7 @@ declare namespace LocalJSX {
         "hours"?: string;
         /**
           * `card` (bloque) o `inline` (fila compacta).
+          * @default 'card'
          */
         "layout"?: 'card' | 'inline';
         /**
@@ -13880,6 +17401,7 @@ declare namespace LocalJSX {
         "logo"?: string;
         /**
           * Oculta el teléfono hasta pulsar «Ver teléfono».
+          * @default true
          */
         "maskPhone"?: boolean;
         /**
@@ -13908,6 +17430,7 @@ declare namespace LocalJSX {
         "role"?: string;
         /**
           * Identidad verificada.
+          * @default false
          */
         "verified"?: boolean;
         /**
@@ -13928,6 +17451,7 @@ declare namespace LocalJSX {
     interface SamiCookieConsent {
         /**
           * Categorías (array o JSON).
+          * @default []
          */
         "categories"?: string | CookieCategory[];
         /**
@@ -13944,6 +17468,7 @@ declare namespace LocalJSX {
         "onSamiConsent"?: (event: SamiCookieConsentCustomEvent<CookieConsentValue>) => void;
         /**
           * Visible (se abre solo si no hay decisión guardada).
+          * @default false
          */
         "open"?: boolean;
         /**
@@ -13952,10 +17477,12 @@ declare namespace LocalJSX {
         "policyHref"?: string;
         /**
           * Clave en `localStorage`.
+          * @default 'sami-cookie-consent'
          */
         "storageKey"?: string;
         /**
           * `bar` (franja inferior) o `card` (tarjeta en la esquina).
+          * @default 'bar'
          */
         "variant"?: 'bar' | 'card';
     }
@@ -13972,10 +17499,12 @@ declare namespace LocalJSX {
         "copiedLabel"?: string;
         /**
           * Milisegundos que dura la confirmación.
+          * @default 2000
          */
         "feedbackDuration"?: number;
         /**
           * Solo icono.
+          * @default false
          */
         "iconOnly"?: boolean;
         /**
@@ -13988,6 +17517,7 @@ declare namespace LocalJSX {
         "onSamiCopy"?: (event: SamiCopyButtonCustomEvent<string>) => void;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size"?: ButtonSize1;
         /**
@@ -14000,6 +17530,7 @@ declare namespace LocalJSX {
         "text"?: string;
         /**
           * Variante del botón.
+          * @default 'secondary'
          */
         "variant"?: ButtonVariant1;
     }
@@ -14011,6 +17542,7 @@ declare namespace LocalJSX {
     interface SamiCountdown {
         /**
           * Nombre accesible («Faltan para el lanzamiento»).
+          * @default 'Tiempo restante'
          */
         "label"?: string;
         /**
@@ -14019,6 +17551,7 @@ declare namespace LocalJSX {
         "onSamiEnd"?: (event: SamiCountdownCustomEvent<void>) => void;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md' | 'lg';
         /**
@@ -14027,6 +17560,7 @@ declare namespace LocalJSX {
         "target": string | number;
         /**
           * Unidades visibles, separadas por coma.
+          * @default 'days,hours,minutes,seconds'
          */
         "units"?: string;
     }
@@ -14063,10 +17597,12 @@ declare namespace LocalJSX {
         "onSamiApply"?: (event: SamiCouponCustomEvent<{ code?: string }>) => void;
         /**
           * Estado.
+          * @default 'available'
          */
         "status"?: 'available' | 'applied' | 'used' | 'expired';
         /**
           * Tono de la parte izquierda.
+          * @default 'accent'
          */
         "tone"?: 'accent' | 'success' | 'warning' | 'danger';
         /**
@@ -14091,10 +17627,12 @@ declare namespace LocalJSX {
         "badge"?: string;
         /**
           * Incluye certificado.
+          * @default false
          */
         "certificate"?: boolean;
         /**
           * Moneda ISO 4217.
+          * @default 'USD'
          */
         "currency"?: string;
         /**
@@ -14123,6 +17661,7 @@ declare namespace LocalJSX {
         "kind"?: string;
         /**
           * `vertical` u `horizontal`.
+          * @default 'vertical'
          */
         "layout"?: 'vertical' | 'horizontal';
         /**
@@ -14163,12 +17702,65 @@ declare namespace LocalJSX {
         "reviews"?: number;
         /**
           * Habilidades (array o lista separada por comas).
+          * @default []
          */
         "skills"?: string | string[];
         /**
           * Portada de vídeo: muestra el botón de reproducir y `video-duration`.
          */
         "videoDuration"?: string;
+    }
+    /**
+     * Tarjeta de portada: foto a todo el ancho con el nombre encima, sobre un
+     * degradado oscuro. Para destinos («Cusco», «Puno»), ciudades, colecciones o
+     * categorías destacadas. Con `href` toda la tarjeta es un enlace y muestra una
+     * flecha; el texto sigue siendo el nombre del enlace.
+     */
+    interface SamiCoverCard {
+        /**
+          * Muestra la flecha cuando hay enlace.
+          * @default true
+         */
+        "arrow"?: boolean;
+        /**
+          * Línea bajo el nombre («36 servicios · 74 lugares»).
+         */
+        "description"?: string;
+        /**
+          * Línea pequeña sobre el nombre («Región sur»).
+         */
+        "eyebrow"?: string;
+        /**
+          * Nombre («Cusco»).
+         */
+        "heading": string;
+        /**
+          * Enlace de toda la tarjeta.
+         */
+        "href"?: string;
+        /**
+          * Icono antes del nombre (p. ej. `map-pin`).
+         */
+        "icon"?: string;
+        /**
+          * Foto de fondo.
+         */
+        "image"?: string;
+        /**
+          * Texto alternativo de la foto; vacía si es decorativa (por defecto).
+          * @default ''
+         */
+        "imageAlt"?: string;
+        /**
+          * Nivel del título.
+          * @default 3
+         */
+        "level"?: 2 | 3 | 4;
+        /**
+          * Proporción de la foto.
+          * @default '4 / 3'
+         */
+        "ratio"?: string;
     }
     /**
      * Calculadora de cambio de moneda para casas de cambio en línea: tipo de
@@ -14183,6 +17775,7 @@ declare namespace LocalJSX {
         "actionLabel"?: string;
         /**
           * Monto que se envía.
+          * @default 1000
          */
         "amount"?: number;
         /**
@@ -14195,18 +17788,22 @@ declare namespace LocalJSX {
         "bankSell"?: number;
         /**
           * Moneda base (la que se compra o vende).
+          * @default 'USD'
          */
         "base"?: string;
         /**
           * Ajuste del tipo de cambio con cupón (se suma a la compra y se resta a la venta).
+          * @default 0
          */
         "bonus"?: number;
         /**
           * Compra: lo que se paga por 1 unidad de la base cuando el cliente la vende.
+          * @default 3.712
          */
         "buy"?: number;
         /**
           * Muestra el campo de cupón.
+          * @default false
          */
         "coupon"?: boolean;
         /**
@@ -14215,6 +17812,7 @@ declare namespace LocalJSX {
         "couponValidate"?: (code: string) => (PromoResult & { bonus?: number }) | Promise<PromoResult & { bonus?: number }>;
         /**
           * Operación.
+          * @default 'buy-base'
          */
         "direction"?: 'buy-base' | 'sell-base';
         /**
@@ -14231,14 +17829,17 @@ declare namespace LocalJSX {
         "onSamiSubmit"?: (event: SamiCurrencyConverterCustomEvent<ConversionDetail>) => void;
         /**
           * Moneda cotizada (en la que se expresa el tipo de cambio).
+          * @default 'PEN'
          */
         "quote"?: string;
         /**
           * Segundos hasta refrescar la cotización (0: sin cuenta atrás). Al llegar a 0 emite `samiRefresh`.
+          * @default 0
          */
         "refresh"?: number;
         /**
           * Venta: lo que cuesta 1 unidad de la base cuando el cliente la compra.
+          * @default 3.745
          */
         "sell"?: number;
         /**
@@ -14259,6 +17860,7 @@ declare namespace LocalJSX {
         "current"?: string;
         /**
           * Abre todos los módulos al cargar (si no, solo el de la clase actual o el primero).
+          * @default false
          */
         "expanded"?: boolean;
         /**
@@ -14267,6 +17869,7 @@ declare namespace LocalJSX {
         "heading"?: string;
         /**
           * Módulos (array o JSON).
+          * @default []
          */
         "modules"?: string | CurriculumModule[];
         /**
@@ -14279,6 +17882,7 @@ declare namespace LocalJSX {
         "onSamiSelect"?: (event: SamiCurriculumCustomEvent<{ lesson: Lesson; module: CurriculumModule }>) => void;
         /**
           * Muestra totales y progreso.
+          * @default true
          */
         "showSummary"?: boolean;
     }
@@ -14290,6 +17894,7 @@ declare namespace LocalJSX {
     interface SamiDataTable {
         /**
           * Bordes entre todas las celdas.
+          * @default false
          */
         "bordered"?: boolean;
         /**
@@ -14298,18 +17903,22 @@ declare namespace LocalJSX {
         "caption"?: string;
         /**
           * Muestra el botón «Columnas» para ocultar o mostrar columnas.
+          * @default false
          */
         "columnToggle"?: boolean;
         /**
           * Columnas (array o JSON).
+          * @default []
          */
         "columns"?: string | DataTableColumn[];
         /**
           * Moneda de las columnas currency.
+          * @default 'USD'
          */
         "currency"?: string;
         /**
           * Densidad.
+          * @default 'comfortable'
          */
         "density"?: 'comfortable' | 'compact';
         /**
@@ -14322,14 +17931,17 @@ declare namespace LocalJSX {
         "emptyHeading"?: string;
         /**
           * Con `infinite`: hay más filas en el servidor. Al agotarse las cargadas se emite `samiLoadMore`.
+          * @default false
          */
         "hasMore"?: boolean;
         /**
           * Carga continua en lugar de páginas: muestra `page-size` filas y añade más al llegar al final (o con «Cargar más»).
+          * @default false
          */
         "infinite"?: boolean;
         /**
           * Estado de carga (esqueleto).
+          * @default false
          */
         "loading"?: boolean;
         /**
@@ -14362,6 +17974,7 @@ declare namespace LocalJSX {
         "onSamiSort"?: (event: SamiDataTableCustomEvent<{ key: string; direction: 'asc' | 'desc' }>) => void;
         /**
           * Filas por página (0 = sin paginar).
+          * @default 8
          */
         "pageSize"?: number;
         /**
@@ -14370,18 +17983,22 @@ declare namespace LocalJSX {
         "persistKey"?: string;
         /**
           * Permite cambiar el ancho de las columnas arrastrando el borde de la cabecera (o con ← → desde su asa). Doble clic o Enter ajustan al contenido; Inicio o Esc restablecen.
+          * @default false
          */
         "resizable"?: boolean;
         /**
           * Filas clicables: emiten samiRowClick y son accesibles con teclado.
+          * @default false
          */
         "rowClickable"?: boolean;
         /**
           * Clave única de fila.
+          * @default 'id'
          */
         "rowKey"?: string;
         /**
           * Filas (array o JSON).
+          * @default []
          */
         "rows"?: string | DataTableRow[];
         /**
@@ -14390,18 +18007,22 @@ declare namespace LocalJSX {
         "searchPlaceholder"?: string;
         /**
           * Muestra el buscador.
+          * @default true
          */
         "searchable"?: boolean;
         /**
           * Casillas para seleccionar filas (acciones en lote). Usa `rowKey` como identificador.
+          * @default false
          */
         "selectable"?: boolean;
         /**
           * Claves de las filas seleccionadas: array o JSON.
+          * @default []
          */
         "selected"?: string | Array<string | number>;
         /**
           * Filas alternas sombreadas (tablas largas de muchas columnas).
+          * @default false
          */
         "striped"?: boolean;
     }
@@ -14418,6 +18039,7 @@ declare namespace LocalJSX {
     interface SamiDatePicker {
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -14426,10 +18048,12 @@ declare namespace LocalJSX {
         "error"?: string;
         /**
           * Primer día de la semana: 1 = lunes (por defecto), 0 = domingo.
+          * @default 1
          */
         "firstDayOfWeek"?: number;
         /**
           * Oculta la etiqueta visualmente.
+          * @default false
          */
         "hideLabel"?: boolean;
         /**
@@ -14462,22 +18086,27 @@ declare namespace LocalJSX {
         "placeholder"?: string;
         /**
           * Elegir un rango de dos fechas.
+          * @default false
          */
         "range"?: boolean;
         /**
           * Obligatorio.
+          * @default false
          */
         "required"?: boolean;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md';
         /**
           * Qué se elige: un día o un mes.
+          * @default 'date'
          */
         "type"?: 'date' | 'month';
         /**
           * Fecha ISO (`YYYY-MM-DD`, o `YYYY-MM` con `type="month"`) o rango `inicio/fin` con `range`.
+          * @default ''
          */
         "value"?: string;
     }
@@ -14488,6 +18117,9 @@ declare namespace LocalJSX {
      * El valor es ISO: `2026-12-24`, `18:30` o `2026-12-24T18:30`. Con `name` se envía en formularios.
      */
     interface SamiDatetimeButton {
+        /**
+          * @default false
+         */
         "disabled"?: boolean;
         /**
           * Ayuda bajo el campo.
@@ -14507,6 +18139,7 @@ declare namespace LocalJSX {
         "minYear"?: number;
         /**
           * Paso de los minutos (1, 5, 15…).
+          * @default 1
          */
         "minuteStep"?: number;
         /**
@@ -14523,10 +18156,12 @@ declare namespace LocalJSX {
         "placeholder"?: string;
         /**
           * Qué se elige.
+          * @default 'date'
          */
         "type"?: Kind;
         /**
           * Valor ISO (`YYYY-MM-DD`, `HH:MM` o `YYYY-MM-DDTHH:MM`).
+          * @default ''
          */
         "value"?: string;
     }
@@ -14537,6 +18172,7 @@ declare namespace LocalJSX {
     interface SamiDivider {
         /**
           * Posición del texto.
+          * @default 'center'
          */
         "align"?: 'start' | 'center' | 'end';
         /**
@@ -14545,10 +18181,12 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Orientación.
+          * @default 'horizontal'
          */
         "orientation"?: 'horizontal' | 'vertical';
         /**
           * Espacio antes y después: none, sm (8 px), md (16 px) o lg (24 px).
+          * @default 'md'
          */
         "spacing"?: 'none' | 'sm' | 'md' | 'lg';
     }
@@ -14565,6 +18203,7 @@ declare namespace LocalJSX {
         "description"?: string;
         /**
           * Título del panel.
+          * @default ''
          */
         "heading"?: string;
         /**
@@ -14577,24 +18216,29 @@ declare namespace LocalJSX {
         "onSamiOpen"?: (event: SamiDrawerCustomEvent<void>) => void;
         /**
           * Abierto.
+          * @default false
          */
         "open"?: boolean;
         /**
           * No se cierra con clic en el fondo (sí con Esc y con el botón cerrar).
+          * @default false
          */
         "persistent"?: boolean;
         /**
           * Lado desde el que entra. top/bottom: hoja horizontal (filtros rápidos, acciones en móvil).
+          * @default 'right'
          */
         "side"?: 'right' | 'left' | 'top' | 'bottom';
         /**
           * Ancho.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md' | 'lg';
     }
     interface SamiDropdown {
         /**
           * Muestra un borde decorativo sobre el desplegable.
+          * @default false
          */
         "border"?: boolean;
         /**
@@ -14603,14 +18247,17 @@ declare namespace LocalJSX {
         "data"?: string | Array<IListGroup>;
         /**
           * Desplazamiento derecho del contenido (valor CSS de `right`).
+          * @default ""
          */
         "right"?: string;
         /**
           * Texto del encabezado (reservado; no se renderiza actualmente).
+          * @default ""
          */
         "text"?: string;
         /**
           * Ancho del desplegable (reservado; no se renderiza actualmente).
+          * @default ""
          */
         "width"?: string;
     }
@@ -14624,14 +18271,17 @@ declare namespace LocalJSX {
         "description"?: string;
         /**
           * Titular corto.
+          * @default ''
          */
         "heading"?: string;
         /**
           * Icono.
+          * @default 'inbox'
          */
         "icon"?: string;
         /**
           * compact: dentro de tablas, gráficos y paneles pequeños.
+          * @default 'md'
          */
         "size"?: 'md' | 'compact';
     }
@@ -14652,6 +18302,7 @@ declare namespace LocalJSX {
         "city"?: string;
         /**
           * Moneda ISO 4217.
+          * @default 'PEN'
          */
         "currency"?: string;
         /**
@@ -14672,10 +18323,12 @@ declare namespace LocalJSX {
         "image"?: string;
         /**
           * `vertical` u `horizontal`.
+          * @default 'vertical'
          */
         "layout"?: 'vertical' | 'horizontal';
         /**
           * Funciones adicionales («+3 fechas»).
+          * @default 0
          */
         "moreDates"?: number;
         /**
@@ -14684,6 +18337,7 @@ declare namespace LocalJSX {
         "priceFrom"?: number;
         /**
           * Estado.
+          * @default 'available'
          */
         "status"?: 'available' | 'few' | 'soldout' | 'new' | 'cancelled' | 'postponed';
         /**
@@ -14702,6 +18356,7 @@ declare namespace LocalJSX {
     interface SamiEventForm {
         /**
           * Duración de una reunión nueva sin hora de fin, en minutos.
+          * @default 30
          */
         "defaultDuration"?: number;
         /**
@@ -14710,10 +18365,12 @@ declare namespace LocalJSX {
         "onSamiSubmit"?: (event: SamiEventFormCustomEvent<CalendarEvent1>) => void;
         /**
           * Personas que se sugieren al escribir en «Asistentes» (array o JSON).
+          * @default []
          */
         "people"?: string | ChipsOption1[];
         /**
           * Minutos entre las horas que ofrece la lista.
+          * @default 30
          */
         "step"?: number;
         /**
@@ -14735,16 +18392,21 @@ declare namespace LocalJSX {
     interface SamiExportButton {
         /**
           * Columnas, si no hay `target`: `[{ key, label, type }]` (`type`: text, number, integer, currency, percent, date).
+          * @default []
          */
         "columns"?: string | ExportColumn[];
         /**
           * Moneda de las columnas `currency`.
+          * @default 'USD'
          */
         "currency"?: string;
         /**
           * Subtítulo del documento.
          */
         "description"?: string;
+        /**
+          * @default false
+         */
         "disabled"?: boolean;
         /**
           * Nombre del archivo, sin extensión. Por defecto, el título.
@@ -14752,6 +18414,7 @@ declare namespace LocalJSX {
         "filename"?: string;
         /**
           * Formatos del menú, en orden: `xlsx,csv,pdf,docx,json,html,md`.
+          * @default 'xlsx,csv,pdf,docx'
          */
         "formats"?: string | ExportFormat[];
         /**
@@ -14760,6 +18423,7 @@ declare namespace LocalJSX {
         "heading"?: string;
         /**
           * Solo el icono (el texto queda como nombre accesible).
+          * @default false
          */
         "iconOnly"?: boolean;
         /**
@@ -14776,12 +18440,17 @@ declare namespace LocalJSX {
         "onSamiExported"?: (event: SamiExportButtonCustomEvent<{ format: ExportFormat; filename: string; size: number; rows: number }>) => void;
         /**
           * Filas, si no hay `target`.
+          * @default []
          */
         "rows"?: string | Array<Record<string, unknown>>;
         /**
           * Separador del CSV («;» abre bien en Excel en español).
+          * @default ','
          */
         "separator"?: string;
+        /**
+          * @default 'md'
+         */
         "size"?: 'sm' | 'md';
         /**
           * Selector CSS de la tabla que se exporta (`sami-data-table` o `<table>`).
@@ -14789,8 +18458,12 @@ declare namespace LocalJSX {
         "target"?: string;
         /**
           * Fila de totales en las columnas numéricas.
+          * @default false
          */
         "totals"?: boolean;
+        /**
+          * @default 'secondary'
+         */
         "variant"?: 'primary' | 'secondary' | 'ghost';
     }
     /**
@@ -14798,30 +18471,45 @@ declare namespace LocalJSX {
      * de acciones que se despliega hacia arriba, o «Volver arriba»
      * (`kind="top"`, aparece tras desplazar la página). Esc cierra el menú y
      * devuelve el foco. Respeta la barra inferior de móvil y las zonas seguras.
+     * Con `heading` el menú es una tarjeta con cabecera («Norte Labs · Responde
+     * en minutos») y las acciones en filas, como un panel de contacto.
      */
     interface SamiFab {
         /**
           * Acciones (con `kind="menu"`; array o JSON).
+          * @default []
          */
         "actions"?: string | FabAction[];
         /**
+          * Texto bajo el título del panel (horario, tiempo de respuesta).
+         */
+        "description"?: string;
+        /**
           * Muestra el texto junto al icono.
+          * @default false
          */
         "extended"?: boolean;
         /**
           * Abre el enlace en otra pestaña.
+          * @default false
          */
         "external"?: boolean;
+        /**
+          * Título del panel del menú (con `kind="menu"`): lo convierte en tarjeta de contacto.
+         */
+        "heading"?: string;
         /**
           * Enlace (con `kind="link"`).
          */
         "href"?: string;
         /**
           * Icono.
+          * @default 'message-square'
          */
         "icon"?: string;
         /**
           * `link` (un enlace), `menu` (acciones) o `top` (volver arriba).
+          * @default 'link'
          */
         "kind"?: 'link' | 'menu' | 'top';
         /**
@@ -14830,14 +18518,17 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Esquina.
+          * @default 'bottom-right'
          */
         "position"?: 'bottom-right' | 'bottom-left';
         /**
           * Desplazamiento (px) a partir del cual aparece «Volver arriba».
+          * @default 480
          */
         "threshold"?: number;
         /**
           * Color.
+          * @default 'accent'
          */
         "tone"?: 'accent' | 'success' | 'neutral';
     }
@@ -14850,10 +18541,12 @@ declare namespace LocalJSX {
     interface SamiFacet {
         /**
           * Plegado.
+          * @default false
          */
         "collapsed"?: boolean;
         /**
           * Se puede plegar.
+          * @default true
          */
         "collapsible"?: boolean;
         /**
@@ -14862,6 +18555,7 @@ declare namespace LocalJSX {
         "heading": string;
         /**
           * Oculta los recuentos.
+          * @default false
          */
         "hideCounts"?: boolean;
         /**
@@ -14870,10 +18564,12 @@ declare namespace LocalJSX {
         "icon"?: string;
         /**
           * Opciones visibles antes de «Ver más» (0 = todas).
+          * @default 5
          */
         "limit"?: number;
         /**
           * Varias opciones (casillas) o una (radio).
+          * @default true
          */
         "multiple"?: boolean;
         /**
@@ -14882,10 +18578,12 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiFacetCustomEvent<string[]>) => void;
         /**
           * Opciones (array o JSON).
+          * @default []
          */
         "options"?: string | FacetOption[];
         /**
           * Valores elegidos (array, JSON o separados por comas).
+          * @default []
          */
         "value"?: string | string[];
     }
@@ -14898,10 +18596,12 @@ declare namespace LocalJSX {
     interface SamiFacts {
         /**
           * Columnas en `list` (en pantallas anchas).
+          * @default 2
          */
         "columns"?: number;
         /**
           * Datos (array o JSON).
+          * @default []
          */
         "items"?: string | FactItem[];
         /**
@@ -14910,6 +18610,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Presentación.
+          * @default 'inline'
          */
         "variant"?: 'inline' | 'tiles' | 'list';
     }
@@ -14919,6 +18620,9 @@ declare namespace LocalJSX {
      * `overlay` lo prepara para ir sobre una foto (fondo translúcido).
      */
     interface SamiFavoriteButton {
+        /**
+          * @default false
+         */
         "disabled"?: boolean;
         /**
           * Nombre accesible (p. ej. «Guardar Tour a Machu Picchu»). Por defecto «Guardar en favoritos».
@@ -14930,18 +18634,22 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiFavoriteButtonCustomEvent<boolean>) => void;
         /**
           * Estilo para ir encima de una imagen.
+          * @default false
          */
         "overlay"?: boolean;
         /**
           * Marcado.
+          * @default false
          */
         "pressed"?: boolean;
         /**
           * Muestra el texto junto al icono («Guardar» / «Guardado»).
+          * @default false
          */
         "showLabel"?: boolean;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md' | 'lg';
     }
@@ -14961,6 +18669,7 @@ declare namespace LocalJSX {
         "description"?: string;
         /**
           * Título.
+          * @default ''
          */
         "heading"?: string;
         /**
@@ -14977,10 +18686,12 @@ declare namespace LocalJSX {
         "image"?: string;
         /**
           * Viñetas: array o JSON `["Planos", "Montaje"]`.
+          * @default []
          */
         "items"?: string | string[];
         /**
           * Nivel del título.
+          * @default 3
          */
         "level"?: 2 | 3 | 4;
         /**
@@ -14993,6 +18704,7 @@ declare namespace LocalJSX {
         "number"?: string;
         /**
           * Aspecto.
+          * @default 'outline'
          */
         "variant"?: 'outline' | 'filled' | 'plain';
     }
@@ -15007,10 +18719,12 @@ declare namespace LocalJSX {
     interface SamiFileConverter {
         /**
           * Tipos aceptados (atributo accept). Por defecto, todos los que sabe convertir.
+          * @default '.pdf,.docx,.xlsx,.csv,.tsv,.json,.txt,.md,.html,.htm,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg,.avif'
          */
         "accept"?: string;
         /**
           * Convierte en cuanto se añaden los archivos.
+          * @default false
          */
         "autoConvert"?: boolean;
         /**
@@ -15023,14 +18737,17 @@ declare namespace LocalJSX {
         "heading"?: string;
         /**
           * Número máximo de archivos.
+          * @default 20
          */
         "maxFiles"?: number;
         /**
           * Tamaño máximo por archivo, en MB.
+          * @default 50
          */
         "maxSizeMb"?: number;
         /**
           * Une las imágenes que van a PDF en un solo documento.
+          * @default false
          */
         "merge"?: boolean;
         /**
@@ -15043,10 +18760,12 @@ declare namespace LocalJSX {
         "onSamiError"?: (event: SamiFileConverterCustomEvent<{ name: string; code: string; message: string }>) => void;
         /**
           * Tamaño de página al pasar imágenes a PDF.
+          * @default 'a4'
          */
         "pageSize"?: 'a4' | 'letter' | 'fit';
         /**
           * Calidad de JPG y WebP, de 0.1 a 1.
+          * @default 0.9
          */
         "quality"?: number;
         /**
@@ -15068,6 +18787,7 @@ declare namespace LocalJSX {
         "accept"?: string;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -15092,6 +18812,7 @@ declare namespace LocalJSX {
         "maxSizeMb"?: number;
         /**
           * Permite varios archivos.
+          * @default false
          */
         "multiple"?: boolean;
         /**
@@ -15114,6 +18835,7 @@ declare namespace LocalJSX {
     interface SamiFilterPill {
         /**
           * Pie con «Borrar» y «Aplicar».
+          * @default false
          */
         "actions"?: boolean;
         /**
@@ -15122,6 +18844,7 @@ declare namespace LocalJSX {
         "active"?: boolean;
         /**
           * Alineación del panel.
+          * @default 'start'
          */
         "align"?: 'start' | 'end';
         /**
@@ -15130,6 +18853,7 @@ declare namespace LocalJSX {
         "applyLabel"?: string;
         /**
           * Número de opciones elegidas (se muestra como contador).
+          * @default 0
          */
         "count"?: number;
         /**
@@ -15159,10 +18883,12 @@ declare namespace LocalJSX {
         "onSamiToggle"?: (event: SamiFilterPillCustomEvent<boolean>) => void;
         /**
           * Abierto.
+          * @default false
          */
         "open"?: boolean;
         /**
           * Ancho del panel.
+          * @default '320px'
          */
         "panelWidth"?: string;
         /**
@@ -15171,16 +18897,40 @@ declare namespace LocalJSX {
         "summary"?: string;
         /**
           * Píldora de un toque, sin panel: alterna `active`.
+          * @default false
          */
         "toggle"?: boolean;
     }
     interface SamiFooter {
     }
+    /**
+     * Formulario. Al enviarlo valida sus campos SAMI (`checkValidity()`), marca en rojo
+     * los que tienen error y enfoca el primero.
+     * `validation` fija cómo se comportan sus campos tras ese primer intento:
+     * - `proactive` (por defecto): el error desaparece solo en cuanto el valor es correcto;
+     * - `reactive`: el error se queda hasta volver a enviar.
+     * Con `action`, si todo es válido se envía como un formulario normal; sin `action`
+     * solo emite `samiSubmit` (para enviarlo por código).
+     */
     interface SamiForm {
+        /**
+          * Al enviar con errores: cuántos campos no son válidos.
+         */
+        "onSamiInvalid"?: (event: SamiFormCustomEvent<{ count: number }>) => void;
+        /**
+          * Al enviar: si es válido y los valores por `name`.
+         */
+        "onSamiSubmit"?: (event: SamiFormCustomEvent<FormSubmitDetail>) => void;
+        /**
+          * Cómo validan sus campos tras el primer envío: `proactive` (al escribir) o `reactive` (solo al enviar).
+          * @default 'proactive'
+         */
+        "validation"?: ValidationMode;
     }
     interface SamiGrid {
         /**
           * Alineación de los elementos (`center`).
+          * @default 'center'
          */
         "align"?: string;
         /**
@@ -15189,6 +18939,7 @@ declare namespace LocalJSX {
         "padding"?: string;
         /**
           * Disposición: `card` o `slider`.
+          * @default 'card'
          */
         "type"?: string;
     }
@@ -15201,6 +18952,7 @@ declare namespace LocalJSX {
     interface SamiGuestPicker {
         /**
           * Claves que no cuentan para `max-total` (p. ej. `infants,pets,rooms`).
+          * @default 'infants,pets,rooms'
          */
         "excludeFromTotal"?: string;
         /**
@@ -15209,6 +18961,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Máximo de personas sumando todas las filas que cuentan (0 = sin límite).
+          * @default 0
          */
         "maxTotal"?: number;
         /**
@@ -15221,34 +18974,41 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiGuestPickerCustomEvent<{ value: GuestValue; summary: string }>) => void;
         /**
           * Filas (array o JSON). Por defecto: adultos, niños y bebés.
+          * @default []
          */
         "rows"?: string | GuestRow[];
         /**
           * Valor: `{ "adults": 2, "children": 1 }` (objeto o JSON).
+          * @default {}
          */
         "value"?: string | GuestValue;
     }
     interface SamiHeader {
         /**
           * Alineación vertical de los elementos (align-items).
+          * @default 'flex'
          */
         "align"?: string;
         /**
           * Aplica el estilo de escritorio.
+          * @default false
          */
         "desktop"?: boolean;
         /**
           * Valor de display (`flex`, `block`…).
+          * @default 'flex'
          */
         "display"?: string;
         /**
           * Posición CSS: `fixed`, `absolute`, `relative` o `sticky`.
+          * @default 'fixed'
          */
         "position"?: string;
     }
     interface SamiHeaderMobile {
         /**
           * Posición CSS: `fixed`, `absolute`, `relative` o `sticky`.
+          * @default 'fixed'
          */
         "position"?: string;
     }
@@ -15269,6 +19029,7 @@ declare namespace LocalJSX {
         "eyebrow"?: string;
         /**
           * Título principal.
+          * @default ''
          */
         "heading"?: string;
         /**
@@ -15277,52 +19038,64 @@ declare namespace LocalJSX {
         "image"?: string;
         /**
           * Texto alternativo de la imagen en `split` (en `cover` es decorativa).
+          * @default ''
          */
         "imageAlt"?: string;
         /**
           * Disposición.
+          * @default 'split'
          */
         "layout"?: 'split' | 'cover' | 'center';
         /**
           * Nivel del título: 1 en la portada, 2 si va dentro de una página.
+          * @default 1
          */
         "level"?: 1 | 2;
         /**
           * Cifras bajo las acciones: array o JSON `[{ "value": "+120", "label": "Proyectos" }]`.
+          * @default []
          */
         "stats"?: string | HeroStat[];
     }
     interface SamiHyperlink {
         /**
           * Color de fondo (nombre del enum de colores de SAMI).
+          * @default ''
          */
         "background"?: string;
         /**
           * Estilo de borde (`solid`, `dashed`…).
+          * @default ''
          */
         "borderStyle"?: string;
         /**
           * Grosor de borde en px (número).
+          * @default ''
          */
         "borderWidth"?: string;
         /**
           * Color del texto (nombre del enum de colores de SAMI).
+          * @default ''
          */
         "color"?: string;
         /**
           * Decoración del texto (`none`, `underline`…).
+          * @default ''
          */
         "decoration"?: string;
         /**
           * Variante: `back` u `outline-danger`.
+          * @default ''
          */
         "hyperlinkType"?: string;
         /**
           * Solo se muestra en escritorio.
+          * @default false
          */
         "onlyDesktop"?: boolean;
         /**
           * Posición CSS del enlace.
+          * @default 'relative'
          */
         "position"?: string;
     }
@@ -15334,6 +19107,7 @@ declare namespace LocalJSX {
     interface SamiIcon {
         /**
           * Relleno con color actual (p. ej. estrella activa).
+          * @default false
          */
         "filled"?: boolean;
         /**
@@ -15346,10 +19120,12 @@ declare namespace LocalJSX {
         "name"?: string;
         /**
           * Tamaño en px.
+          * @default 16
          */
         "size"?: number;
         /**
           * Grosor de trazo.
+          * @default 2
          */
         "strokeWidth"?: number;
     }
@@ -15363,22 +19139,27 @@ declare namespace LocalJSX {
     interface SamiImageCropper {
         /**
           * Descripción de la imagen (nombre accesible del recortador).
+          * @default ''
          */
         "alt"?: string;
         /**
           * Proporción: `free`, `1:1`, `4:5`, `16:9`…
+          * @default 'free'
          */
         "aspect"?: string;
         /**
           * Proporciones que se ofrecen en la barra (vacío: sin selector).
+          * @default 'free,1:1,4:5,16:9'
          */
         "aspects"?: string;
         /**
           * Alto del área de trabajo.
+          * @default '360px'
          */
         "height"?: string;
         /**
           * Tamaño mínimo del recorte en píxeles de la imagen.
+          * @default 32
          */
         "minSize"?: number;
         /**
@@ -15391,14 +19172,17 @@ declare namespace LocalJSX {
         "onSamiLoad"?: (event: SamiImageCropperCustomEvent<{ width: number; height: number }>) => void;
         /**
           * Formato del resultado.
+          * @default 'image/jpeg'
          */
         "outputType"?: 'image/jpeg' | 'image/png' | 'image/webp';
         /**
           * Ancho del resultado en píxeles (0: el del recorte).
+          * @default 0
          */
         "outputWidth"?: number;
         /**
           * Calidad (0–1) para JPEG y WebP.
+          * @default 0.9
          */
         "quality"?: number;
         /**
@@ -15407,6 +19191,7 @@ declare namespace LocalJSX {
         "src"?: string;
         /**
           * Muestra los botones de girar, voltear y restablecer.
+          * @default true
          */
         "toolbar"?: boolean;
     }
@@ -15419,14 +19204,17 @@ declare namespace LocalJSX {
     interface SamiImageZoom {
         /**
           * Texto alternativo de la imagen única.
+          * @default ''
          */
         "alt"?: string;
         /**
           * Varias imágenes: array o JSON `[{src, alt, zoomSrc?, thumb?}]`.
+          * @default []
          */
         "images"?: string | ZoomImage[];
         /**
           * Imagen visible.
+          * @default 0
          */
         "index"?: number;
         /**
@@ -15447,6 +19235,7 @@ declare namespace LocalJSX {
         "onSamiOpen"?: (event: SamiImageZoomCustomEvent<number>) => void;
         /**
           * Proporción del marco principal.
+          * @default '1 / 1'
          */
         "ratio"?: string;
         /**
@@ -15455,10 +19244,12 @@ declare namespace LocalJSX {
         "src"?: string;
         /**
           * Posición de las miniaturas.
+          * @default 'bottom'
          */
         "thumbs"?: 'bottom' | 'start' | 'none';
         /**
           * Aumento de la lupa al pasar el ratón (0 la desactiva).
+          * @default 2.5
          */
         "zoom"?: number;
         /**
@@ -15473,10 +19264,12 @@ declare namespace LocalJSX {
         "alt"?: string;
         /**
           * Valor de display.
+          * @default 'block'
          */
         "display"?: string;
         /**
           * Inversión de color (0–10, según el enum de SAMI).
+          * @default '0'
          */
         "filterInvert"?: string;
         /**
@@ -15485,14 +19278,17 @@ declare namespace LocalJSX {
         "height"?: string;
         /**
           * Margen (`auto`…).
+          * @default 'auto'
          */
         "margin"?: string;
         /**
           * Ajuste de la imagen: `cover` o `contain`.
+          * @default 'cover'
          */
         "objectFit"?: string;
         /**
           * Opacidad (0–10, según el enum de SAMI).
+          * @default '0'
          */
         "opacity"?: string;
         /**
@@ -15514,6 +19310,7 @@ declare namespace LocalJSX {
     interface SamiInfiniteScroll {
         /**
           * No pide más (se acabaron los datos o hubo un error).
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -15530,20 +19327,24 @@ declare namespace LocalJSX {
         "onSamiInfinite"?: (event: SamiInfiniteScrollCustomEvent<InfiniteDetail>) => void;
         /**
           * Distancia al borde visible a la que se pide la página siguiente (CSS: `200px`, `15%`…).
+          * @default '200px'
          */
         "threshold"?: string;
     }
     interface SamiInput {
         /**
           * Alineación del texto (`left`, `center`, `right`).
+          * @default ''
          */
         "align"?: string;
         /**
           * Variante visual: `inline`, `subscribe` o `doc-search`.
+          * @default ''
          */
         "inputType"?: string;
         /**
           * Tipo nativo del input (también se lee del atributo `type`).
+          * @default ''
          */
         "type"?: string;
     }
@@ -15577,18 +19378,22 @@ declare namespace LocalJSX {
         "onSamiInstall"?: (event: SamiInstallBannerCustomEvent<{ outcome: string }>) => void;
         /**
           * Dónde se muestra.
+          * @default 'bottom'
          */
         "position"?: 'bottom' | 'top' | 'inline';
         /**
           * Muéstralo aunque no haya aviso del navegador (para probarlo o en la documentación).
+          * @default false
          */
         "preview"?: boolean;
         /**
           * Días sin volver a mostrarlo después de cerrarlo.
+          * @default 14
          */
         "snoozeDays"?: number;
         /**
           * Clave en localStorage para recordar que se cerró.
+          * @default 'sami-install-banner'
          */
         "storageKey"?: string;
     }
@@ -15604,90 +19409,112 @@ declare namespace LocalJSX {
     interface SamiInvoice {
         /**
           * Moneda ISO 4217.
+          * @default 'PEN'
          */
         "currency"?: string;
         /**
           * Nombre de la moneda para el importe en letras.
+          * @default 'SOLES'
          */
         "currencyName"?: string;
         /**
           * Cliente: objeto o JSON `{name, idType, id, address, email}`.
+          * @default {}
          */
         "customer"?: string | InvoiceParty;
         /**
           * Nombre del documento: «Factura electrónica», «Boleta de venta electrónica»…
+          * @default ''
          */
         "documentTitle"?: string;
         /**
           * Fecha de vencimiento (AAAA-MM-DD).
+          * @default ''
          */
         "dueDate"?: string;
         /**
           * A4 o ticket de 80 mm.
+          * @default 'a4'
          */
         "format"?: 'a4' | 'ticket';
         /**
           * Resumen o firma del documento.
+          * @default ''
          */
         "hash"?: string;
         /**
           * Fecha de emisión (AAAA-MM-DD).
+          * @default ''
          */
         "issueDate"?: string;
         /**
           * Emisor: objeto o JSON `{name, idType, id, address, phone, email, website, logo}`.
+          * @default {}
          */
         "issuer"?: string | InvoiceParty;
         /**
           * Conceptos: array o JSON `[{description, quantity, unit, price, code?, exempt?}]`.
+          * @default []
          */
         "items"?: string | InvoiceItem[];
         /**
           * Leyenda legal al pie.
+          * @default ''
          */
         "legend"?: string;
         /**
           * Idioma y formato de números y fechas.
+          * @default 'es-PE'
          */
         "locale"?: string;
         /**
           * El detalle muestra valores sin impuesto (habitual en facturas).
+          * @default false
          */
         "netPrices"?: boolean;
         /**
           * Observaciones.
+          * @default ''
          */
         "notes"?: string;
         /**
           * Serie y número.
+          * @default ''
          */
         "number"?: string;
         /**
           * Forma de pago («Contado», «Crédito»…).
+          * @default ''
          */
         "paymentTerms"?: string;
         /**
           * Los precios de `items` llevan el impuesto dentro.
+          * @default true
          */
         "pricesIncludeTax"?: boolean;
         /**
           * Texto del código QR (vacío: sin QR).
+          * @default ''
          */
         "qrValue"?: string;
         /**
           * Estado: `void` (anulado) o `draft` (borrador) muestran una marca de agua.
+          * @default ''
          */
         "status"?: '' | 'void' | 'draft';
         /**
           * Nombre del impuesto: IGV, IVA, VAT…
+          * @default 'IGV'
          */
         "taxLabel"?: string;
         /**
           * Tasa del impuesto (0,18 = 18 %).
+          * @default 0.18
          */
         "taxRate"?: number;
         /**
           * Mensaje final del ticket.
+          * @default ''
          */
         "thanks"?: string;
     }
@@ -15701,10 +19528,12 @@ declare namespace LocalJSX {
     interface SamiItemSliding {
         /**
           * Desactiva el gesto.
+          * @default false
          */
         "disabled"?: boolean;
         /**
           * Acciones a la derecha (se ven al deslizar hacia la izquierda). JSON o array.
+          * @default []
          */
         "endActions"?: string | SlidingAction[];
         /**
@@ -15717,6 +19546,7 @@ declare namespace LocalJSX {
         "onSamiOpenChange"?: (event: SamiItemSlidingCustomEvent<{ side: SlidingSide | null }>) => void;
         /**
           * Acciones a la izquierda (se ven al deslizar hacia la derecha). JSON o array.
+          * @default []
          */
         "startActions"?: string | SlidingAction[];
     }
@@ -15724,6 +19554,9 @@ declare namespace LocalJSX {
      * Itinerario de viaje («Mi viaje»): días en una línea de tiempo, cada uno con
      * sus actividades (foto, hora, estado), un menú por actividad y «Agregar
      * actividad». Debajo, recuentos de lugares, servicios y reservas.
+     * - `layout="board"`: los días como tarjetas en columnas (la vista «itinerario
+     *   completo»); en anchos pequeños se apilan.
+     * - `highlight` en una actividad la resalta como recién agregada.
      * El componente solo muestra y avisa: la página decide qué hacer con cada
      * evento (abrir un buscador, mover o quitar la actividad…).
      */
@@ -15734,10 +19567,12 @@ declare namespace LocalJSX {
         "dates"?: string;
         /**
           * Días (array o JSON).
+          * @default []
          */
         "days"?: string | ItineraryDay[];
         /**
           * Muestra «Agregar actividad», el menú de cada actividad y el botón de editar.
+          * @default true
          */
         "editable"?: boolean;
         /**
@@ -15750,8 +19585,14 @@ declare namespace LocalJSX {
         "heading"?: string;
         /**
           * Oculta los recuentos.
+          * @default false
          */
         "hideStats"?: boolean;
+        /**
+          * `timeline`: días en una línea de tiempo (barra lateral). `board`: días en columnas.
+          * @default 'timeline'
+         */
+        "layout"?: 'timeline' | 'board';
         /**
           * «Agregar actividad»; detalle: índice del día.
          */
@@ -15774,18 +19615,22 @@ declare namespace LocalJSX {
     interface SamiKanban {
         /**
           * Muestra en cada columna el botón «Añadir tarjeta» (emite samiAddCard).
+          * @default false
          */
         "addable"?: boolean;
         /**
           * Tarjetas: array o JSON `[{ "id": "1", "column": "nuevo", "title": "…" }]`.
+          * @default []
          */
         "cards"?: string | KanbanCard[];
         /**
           * Columnas: array o JSON `[{ "id": "nuevo", "title": "Nuevo" }]`.
+          * @default []
          */
         "columns"?: string | KanbanColumn[];
         /**
           * Moneda para valueFormat="currency".
+          * @default 'USD'
          */
         "currency"?: string;
         /**
@@ -15806,10 +19651,12 @@ declare namespace LocalJSX {
         "onSamiCardMove"?: (event: SamiKanbanCustomEvent<KanbanMove>) => void;
         /**
           * En pantallas táctiles, milisegundos de pulsación antes de levantar el elemento (120–1500).
+          * @default 300
          */
         "pressDelay"?: number;
         /**
           * Formato de `value` en tarjetas y totales.
+          * @default 'currency'
          */
         "valueFormat"?: ValueFormat;
     }
@@ -15834,10 +19681,12 @@ declare namespace LocalJSX {
     interface SamiLanguageSwitcher {
         /**
           * Aplica el idioma a la página (`<html lang>` + repintado). Desactívalo para solo emitir el evento.
+          * @default true
          */
         "apply"?: boolean;
         /**
           * Idiomas ofrecidos (códigos separados por comas o array).
+          * @default ['es', 'en', 'pt']
          */
         "languages"?: string | string[];
         /**
@@ -15846,10 +19695,12 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiLanguageSwitcherCustomEvent<{ value: string }>) => void;
         /**
           * Recarga la página tras cambiar (para páginas con textos propios).
+          * @default false
          */
         "reload"?: boolean;
         /**
           * Muestra el nombre del idioma además del código.
+          * @default false
          */
         "showName"?: boolean;
         /**
@@ -15865,18 +19716,24 @@ declare namespace LocalJSX {
      * Galería de miniaturas que abre un visor a pantalla completa: flechas ←/→
      * (o deslizar en táctil) para pasar, Esc para cerrar. El foco queda atrapado
      * dentro y vuelve a la miniatura al cerrar.
+     * `layout="mosaic"` alterna fotos anchas y normales en filas del mismo alto
+     * (galerías de taller, obras, portafolio); `slot="cta"` añade una última
+     * celda con una llamada a la acción («¿Necesita algo parecido? Cotizar»).
      */
     interface SamiLightbox {
         /**
           * Muestra el pie de foto (o el texto alternativo) sobre cada miniatura.
+          * @default false
          */
         "captions"?: boolean;
         /**
           * Columnas de la galería de miniaturas (0 = automático por ancho).
+          * @default 0
          */
         "columns"?: number;
         /**
           * Imágenes: array o JSON `[{ "src": "…", "alt": "…", "caption": "…" }]`.
+          * @default []
          */
         "images"?: string | LightboxImage[];
         /**
@@ -15884,7 +19741,13 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * `grid` (miniaturas iguales) o `mosaic` (anchas y normales en filas del mismo alto).
+          * @default 'grid'
+         */
+        "layout"?: 'grid' | 'mosaic';
+        /**
           * Máximo de miniaturas visibles; la última muestra «+N» y abre el visor en ella.
+          * @default 0
          */
         "max"?: number;
         /**
@@ -15897,28 +19760,34 @@ declare namespace LocalJSX {
         "onSamiClose"?: (event: SamiLightboxCustomEvent<void>) => void;
         /**
           * Proporción de las miniaturas.
+          * @default 'landscape'
          */
         "ratio"?: 'square' | 'landscape' | 'portrait';
         /**
           * Oculta la galería y usa solo el visor (ábrelo con `show(index)`).
+          * @default false
          */
         "viewerOnly"?: boolean;
     }
     interface SamiList {
         /**
           * Inversión de color (0–10, según el enum de SAMI).
+          * @default '0'
          */
         "filterInvert"?: string;
         /**
           * Estilo de viñeta (`none`, `disc`…).
+          * @default 'none'
          */
         "listStyle"?: string;
         /**
           * Opacidad (0–10, según el enum de SAMI).
+          * @default '0'
          */
         "opacity"?: string;
         /**
           * `unorder` (ul) u `order` (ol).
+          * @default 'unorder'
          */
         "type"?: string;
     }
@@ -15932,14 +19801,17 @@ declare namespace LocalJSX {
     interface SamiListGroup {
         /**
           * Filas más bajas.
+          * @default false
          */
         "dense"?: boolean;
         /**
           * Sin borde exterior ni esquinas: para meter dentro de una tarjeta o panel.
+          * @default false
          */
         "flush"?: boolean;
         /**
           * Elementos: array o JSON.
+          * @default []
          */
         "items"?: string | ListGroupItem[];
         /**
@@ -15948,6 +19820,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Comportamiento de las filas.
+          * @default 'static'
          */
         "mode"?: 'static' | 'action' | 'single' | 'multiple';
         /**
@@ -15956,6 +19829,7 @@ declare namespace LocalJSX {
         "name"?: string;
         /**
           * Numera las filas (lista ordenada).
+          * @default false
          */
         "numbered"?: boolean;
         /**
@@ -15968,6 +19842,7 @@ declare namespace LocalJSX {
         "onSamiSelect"?: (event: SamiListGroupCustomEvent<ListGroupItem>) => void;
         /**
           * Muestra la leyenda en pantalla (modos de elección).
+          * @default false
          */
         "showLabel"?: boolean;
         /**
@@ -15978,6 +19853,7 @@ declare namespace LocalJSX {
     interface SamiListItem {
         /**
           * Tipo de lista a la que pertenece (`unorder` u `order`).
+          * @default 'unorder'
          */
         "type"?: string;
     }
@@ -16002,10 +19878,12 @@ declare namespace LocalJSX {
         "badgeIcon"?: string;
         /**
           * Tono de la insignia.
+          * @default 'accent'
          */
         "badgeTone"?: 'accent' | 'surface' | 'success' | 'warning' | 'danger' | 'dark';
         /**
           * Moneda (ISO 4217).
+          * @default 'PEN'
          */
         "currency"?: string;
         /**
@@ -16022,6 +19900,7 @@ declare namespace LocalJSX {
         "eyebrowIcon"?: string;
         /**
           * Guardado en favoritos.
+          * @default false
          */
         "favorite"?: boolean;
         /**
@@ -16030,6 +19909,7 @@ declare namespace LocalJSX {
         "heading": string;
         /**
           * Oculta el corazón.
+          * @default false
          */
         "hideFavorite"?: boolean;
         /**
@@ -16042,10 +19922,12 @@ declare namespace LocalJSX {
         "imageTag"?: string;
         /**
           * Fotos (array de `{ src, alt }` o de URLs, o JSON).
+          * @default []
          */
         "images"?: string | Array<ListingImage | string>;
         /**
           * `vertical` (foto arriba) u `horizontal` (foto a la izquierda).
+          * @default 'vertical'
          */
         "layout"?: 'vertical' | 'horizontal';
         /**
@@ -16054,6 +19936,7 @@ declare namespace LocalJSX {
         "location"?: string;
         /**
           * Características (array de textos o de `{ icon, label }`, JSON o separadas por «·»).
+          * @default []
          */
         "meta"?: string | Array<ListingMeta | string>;
         /**
@@ -16069,11 +19952,16 @@ declare namespace LocalJSX {
          */
         "onSamiSlide"?: (event: SamiListingCardCustomEvent<number>) => void;
         /**
+          * Sin fotos: icono (nombre de sami-icon) que ocupa su lugar, en el color de acento (p. ej. el de la categoría).
+         */
+        "placeholderIcon"?: string;
+        /**
           * Precio.
          */
         "price"?: number;
         /**
           * Antepone «Desde».
+          * @default false
          */
         "priceFrom"?: boolean;
         /**
@@ -16094,6 +19982,7 @@ declare namespace LocalJSX {
         "rating"?: number;
         /**
           * Proporción de la foto en vertical.
+          * @default '4 / 3'
          */
         "ratio"?: string;
         /**
@@ -16102,16 +19991,19 @@ declare namespace LocalJSX {
         "reviews"?: number;
         /**
           * Etiquetas destacadas bajo la descripción («Cancelación gratis»).
+          * @default []
          */
         "tags"?: string | string[];
         /**
           * No disponible (atenúa la tarjeta).
+          * @default false
          */
         "unavailable"?: boolean;
     }
     interface SamiLoader {
         /**
           * Variante del loader: añade la clase `sami-loader___{type}`.
+          * @default ""
          */
         "type"?: string;
     }
@@ -16124,6 +20016,7 @@ declare namespace LocalJSX {
     interface SamiLoading {
         /**
           * Se cierra sola tras estos milisegundos (0: no).
+          * @default 0
          */
         "duration"?: number;
         /**
@@ -16136,6 +20029,7 @@ declare namespace LocalJSX {
         "onSamiClose"?: (event: SamiLoadingCustomEvent<void>) => void;
         /**
           * Visible.
+          * @default false
          */
         "open"?: boolean;
     }
@@ -16149,10 +20043,12 @@ declare namespace LocalJSX {
     interface SamiLoanCalculator {
         /**
           * Monedas para elegir (lista separada por comas). Vacío: sin selector.
+          * @default 'PEN,USD'
          */
         "currencies"?: string;
         /**
           * Moneda.
+          * @default 'PEN'
          */
         "currency"?: string;
         /**
@@ -16161,14 +20057,17 @@ declare namespace LocalJSX {
         "disclaimer"?: string;
         /**
           * Cuota inicial máxima (%).
+          * @default 50
          */
         "downMax"?: number;
         /**
           * Cuota inicial mínima (%).
+          * @default 10
          */
         "downMin"?: number;
         /**
           * Cuota inicial (%).
+          * @default 20
          */
         "downPayment"?: number;
         /**
@@ -16177,10 +20076,12 @@ declare namespace LocalJSX {
         "heading"?: string;
         /**
           * Incluye el seguro de desgravamen.
+          * @default true
          */
         "insurance"?: boolean;
         /**
           * Seguro mensual, % del saldo.
+          * @default 0.028
          */
         "insuranceRate"?: number;
         /**
@@ -16189,22 +20090,27 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiLoanCalculatorCustomEvent<LoanResult>) => void;
         /**
           * Precio del inmueble o bien.
+          * @default 450000
          */
         "price"?: number;
         /**
           * Tasa efectiva anual (%).
+          * @default 9.5
          */
         "rate"?: number;
         /**
           * Plazo en años.
+          * @default 20
          */
         "years"?: number;
         /**
           * Plazo máximo (años).
+          * @default 30
          */
         "yearsMax"?: number;
         /**
           * Plazo mínimo (años).
+          * @default 5
          */
         "yearsMin"?: number;
     }
@@ -16217,22 +20123,27 @@ declare namespace LocalJSX {
     interface SamiLocalePicker {
         /**
           * Alineación del panel.
+          * @default 'end'
          */
         "align"?: 'start' | 'end';
         /**
           * Botón compacto (solo icono y códigos).
+          * @default false
          */
         "compact"?: boolean;
         /**
           * Países (array o JSON).
+          * @default []
          */
         "countries"?: string | LocaleOption[];
         /**
           * Monedas (array o JSON).
+          * @default []
          */
         "currencies"?: string | LocaleOption[];
         /**
           * Idiomas (array o JSON).
+          * @default []
          */
         "languages"?: string | LocaleOption[];
         /**
@@ -16241,10 +20152,12 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiLocalePickerCustomEvent<LocaleValue>) => void;
         /**
           * Abierto.
+          * @default false
          */
         "open"?: boolean;
         /**
           * Valor: `{ "country": "PE", "language": "es", "currency": "PEN" }` (objeto o JSON).
+          * @default {}
          */
         "value"?: string | LocaleValue;
     }
@@ -16276,22 +20189,32 @@ declare namespace LocalJSX {
     interface SamiMap {
         /**
           * Atribución obligatoria del proveedor de teselas (texto).
+          * @default '© OpenStreetMap'
          */
         "attribution"?: string;
         /**
           * Enlace de la atribución.
+          * @default 'https://www.openstreetmap.org/copyright'
          */
         "attributionHref"?: string;
         /**
           * Centro: `"lat,lng"` o `[lat, lng]`.
+          * @default '-12.0464,-77.0428'
          */
         "center"?: string | number[];
         /**
           * Atenúa e invierte las teselas en tema oscuro.
+          * @default true
          */
         "darkTiles"?: boolean;
         /**
+          * Botón de pantalla completa.
+          * @default false
+         */
+        "expandable"?: boolean;
+        /**
           * Encaja la vista para que se vean todos los marcadores al cargar.
+          * @default false
          */
         "fitMarkers"?: boolean;
         /**
@@ -16300,10 +20223,12 @@ declare namespace LocalJSX {
         "geocoder"?: MapGeocoder;
         /**
           * Alto del mapa (CSS).
+          * @default '360px'
          */
         "height"?: string;
         /**
           * Con `false`, mapa fijo (para tarjetas): sin controles, sin arrastre y sin foco.
+          * @default true
          */
         "interactive"?: boolean;
         /**
@@ -16311,25 +20236,39 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * Muestra el nombre de todos los marcadores junto al pin.
+          * @default false
+         */
+        "labels"?: boolean;
+        /**
           * Muestra el botón «Mi ubicación» (pide permiso de geolocalización).
+          * @default false
          */
         "locate"?: boolean;
         /**
           * Estilo de las teselas: `standard` (color), `gray` (gris, deja destacar los datos) o `muted` (suave).
+          * @default 'standard'
          */
         "mapStyle"?: 'standard' | 'gray' | 'muted';
         /**
           * Marcadores: array o JSON.
+          * @default []
          */
         "markers"?: string | MapMarker[];
         /**
           * Zoom máximo permitido (el servidor de teselas suele llegar a 18–19).
+          * @default 18
          */
         "maxZoom"?: number;
         /**
           * Zoom mínimo permitido.
+          * @default 2
          */
         "minZoom"?: number;
+        /**
+          * Entra (`true`) o sale (`false`) de pantalla completa.
+         */
+        "onSamiExpand"?: (event: SamiMapCustomEvent<boolean>) => void;
         /**
           * Clic en un hueco del mapa (sin arrastrar); detalle: coordenadas. Úsalo para poner un pin.
          */
@@ -16360,22 +20299,32 @@ declare namespace LocalJSX {
         "onSamiShapeClick"?: (event: SamiMapCustomEvent<MapShape>) => void;
         /**
           * Modo «poner pin»: cursor de mira; cada clic en el mapa emite `samiMapClick`.
+          * @default false
          */
         "pinMode"?: boolean;
         /**
+          * Ficha del marcador: `float` sobre el pin o `dock` fija abajo, a lo ancho (con foto a la izquierda).
+          * @default 'float'
+         */
+        "popup"?: 'float' | 'dock';
+        /**
           * Puntos de la ruta `[[lat, lng], …]` (JSON o array). Se actualiza al editarla.
+          * @default []
          */
         "route"?: string | Array<[number, number]>;
         /**
           * Modo ruta: pulsar el mapa (o Intro) añade un punto; los puntos se arrastran y el «+» de cada tramo inserta otro.
+          * @default false
          */
         "routeMode"?: boolean;
         /**
           * Velocidad en km/h para estimar el tiempo de cada tramo (0 = sin tiempo).
+          * @default 0
          */
         "routeSpeed"?: number;
         /**
           * Color de la ruta.
+          * @default 'accent'
          */
         "routeTone"?: 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
         /**
@@ -16384,22 +20333,27 @@ declare namespace LocalJSX {
         "selected"?: string;
         /**
           * Rutas, zonas y radios: array o JSON (ver `MapShape`).
+          * @default []
          */
         "shapes"?: string | MapShape[];
         /**
           * Muestra las coordenadas mientras se arrastra un marcador o un punto.
+          * @default true
          */
         "showCoords"?: boolean;
         /**
           * Escala gráfica (m/km).
+          * @default true
          */
         "showScale"?: boolean;
         /**
           * Plantilla de teselas: `{z}`, `{x}`, `{y}` y opcional `{s}` (a, b, c).
+          * @default 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
          */
         "tileUrl"?: string;
         /**
           * Zoom (2 = continente, 12 = ciudad, 16 = calle).
+          * @default 12
          */
         "zoom"?: number;
     }
@@ -16417,6 +20371,7 @@ declare namespace LocalJSX {
         "artwork"?: string;
         /**
           * Reproduce al cargar (los navegadores lo permiten solo en silencio o tras una interacción).
+          * @default false
          */
         "autoplay"?: boolean;
         /**
@@ -16425,10 +20380,12 @@ declare namespace LocalJSX {
         "captions"?: string;
         /**
           * Idioma de los subtítulos.
+          * @default 'es'
          */
         "captionsLang"?: string;
         /**
           * Capítulos: `[{ "time": 0, "label": "Introducción" }]`. Se marcan en la barra.
+          * @default []
          */
         "chapters"?: string | MediaChapter[];
         /**
@@ -16437,10 +20394,12 @@ declare namespace LocalJSX {
         "description"?: string;
         /**
           * Muestra el botón «siguiente» (emite `samiNext`).
+          * @default false
          */
         "hasNext"?: boolean;
         /**
           * Muestra el botón «anterior» (emite `samiPrevious`).
+          * @default false
          */
         "hasPrevious"?: boolean;
         /**
@@ -16449,11 +20408,16 @@ declare namespace LocalJSX {
         "heading"?: string;
         /**
           * `video` o `audio`.
+          * @default 'video'
          */
         "kind"?: 'video' | 'audio';
+        /**
+          * @default false
+         */
         "loop"?: boolean;
         /**
           * Empieza en silencio.
+          * @default false
          */
         "muted"?: boolean;
         "onSamiEnded"?: (event: SamiMediaPlayerCustomEvent<void>) => void;
@@ -16467,6 +20431,7 @@ declare namespace LocalJSX {
         "onSamiTimeUpdate"?: (event: SamiMediaPlayerCustomEvent<{ currentTime: number; duration: number }>) => void;
         /**
           * Velocidades disponibles.
+          * @default '0.75,1,1.25,1.5,2'
          */
         "playbackRates"?: string;
         /**
@@ -16475,6 +20440,7 @@ declare namespace LocalJSX {
         "poster"?: string;
         /**
           * Proporción del vídeo.
+          * @default '16 / 9'
          */
         "ratio"?: string;
         /**
@@ -16491,10 +20457,12 @@ declare namespace LocalJSX {
     interface SamiMenuItem {
         /**
           * Estado de una opción checkbox/radio.
+          * @default false
          */
         "checked"?: boolean;
         /**
           * Marca el enlace de la página actual (aria-current="page").
+          * @default false
          */
         "current"?: boolean;
         /**
@@ -16503,6 +20471,7 @@ declare namespace LocalJSX {
         "description"?: string;
         /**
           * Deshabilitado (sigue siendo legible y anunciado).
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -16535,14 +20504,17 @@ declare namespace LocalJSX {
         "target"?: string;
         /**
           * danger para acciones destructivas.
+          * @default 'default'
          */
         "tone"?: 'default' | 'danger';
         /**
           * item: acción normal. checkbox/radio: opción marcable con su estado anunciado.
+          * @default 'item'
          */
         "type"?: 'item' | 'checkbox' | 'radio';
         /**
           * Marca de no leído (punto + texto accesible).
+          * @default false
          */
         "unread"?: boolean;
         /**
@@ -16566,10 +20538,12 @@ declare namespace LocalJSX {
         "fullscreenBelow"?: 'sm' | 'md' | 'lg';
         /**
           * Título del diálogo (nombre accesible).
+          * @default ''
          */
         "heading"?: string;
         /**
           * Oculta la X (el diálogo debe ofrecer otra forma de cerrar en el pie).
+          * @default false
          */
         "hideClose"?: boolean;
         /**
@@ -16590,18 +20564,22 @@ declare namespace LocalJSX {
         "onSamiRequestClose"?: (event: SamiModalCustomEvent<'escape' | 'backdrop' | 'close-button'>) => void;
         /**
           * Abierto/cerrado.
+          * @default false
          */
         "open"?: boolean;
         /**
           * Si true, el clic en el fondo no cierra (formularios largos con cambios); el diálogo «rebota» para indicarlo.
+          * @default false
          */
         "persistent"?: boolean;
         /**
           * Ancho: sm 420px, md 560px, lg 760px, xl 1040px, 2xl 1320px o pantalla completa.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'fullscreen';
         /**
           * `danger` o `critical` para confirmar acciones destructivas: icono de aviso y `role="alertdialog"`. Acepta también los estados de `utils/status` (`forbidden`, `expired`, `maintenance`…), con su icono.
+          * @default 'default'
          */
         "tone"?: 'default' | 'danger' | 'warning' | 'critical' | ToneOrStatus;
     }
@@ -16623,18 +20601,22 @@ declare namespace LocalJSX {
     interface SamiNav {
         /**
           * Solo iconos (barra lateral contraída). El contenedor decide el ancho (~64 px).
+          * @default false
          */
         "collapsed"?: boolean;
         /**
           * Grupos de navegación (array o JSON).
+          * @default []
          */
         "data"?: string | NavGroup[];
         /**
           * Muestra el filtro de páginas.
+          * @default false
          */
         "filterable"?: boolean;
         /**
           * Cómo se marca el ítem activo: fill (fondo tintado) o bar (barra a la izquierda y texto en negrita).
+          * @default 'fill'
          */
         "indicator"?: 'fill' | 'bar';
         /**
@@ -16655,14 +20637,17 @@ declare namespace LocalJSX {
         "remember"?: string;
         /**
           * Marca como activo el enlace `#id` de la sección visible al desplazarse.
+          * @default false
          */
         "scrollspy"?: boolean;
         /**
           * Distancia en px desde arriba a la que una sección pasa a ser la actual (alto de la cabecera fija + margen).
+          * @default 120
          */
         "spyOffset"?: number;
         /**
           * rail: fondo oscuro de la app (por defecto). light: barra lateral clara.
+          * @default 'rail'
          */
         "variant"?: 'rail' | 'light';
     }
@@ -16674,6 +20659,7 @@ declare namespace LocalJSX {
     interface SamiNavOverflow {
         /**
           * Elementos: array o JSON.
+          * @default []
          */
         "items"?: string | NavOverflowItem[];
         /**
@@ -16694,6 +20680,7 @@ declare namespace LocalJSX {
         "value"?: string;
         /**
           * Estilo: subrayado (pestañas de sección) o píldora.
+          * @default 'underline'
          */
         "variant"?: 'underline' | 'pill';
     }
@@ -16707,6 +20694,7 @@ declare namespace LocalJSX {
     interface SamiNavStack {
         /**
           * Usa el historial del navegador: el atrás del navegador vuelve de pantalla.
+          * @default false
          */
         "history"?: boolean;
         /**
@@ -16719,6 +20707,7 @@ declare namespace LocalJSX {
         "root"?: string;
         /**
           * Permite volver deslizando desde el borde izquierdo.
+          * @default true
          */
         "swipeBack"?: boolean;
     }
@@ -16730,18 +20719,22 @@ declare namespace LocalJSX {
     interface SamiNavbar {
         /**
           * Nombre de la marca (también nombre accesible del enlace de inicio).
+          * @default ''
          */
         "brand"?: string;
         /**
           * Destino del enlace de la marca.
+          * @default '/'
          */
         "brandHref"?: string;
         /**
           * Desde qué ancho se ven los enlaces en la barra (por debajo, menú en panel).
+          * @default 'md'
          */
         "expand"?: 'sm' | 'md' | 'lg' | 'always';
         /**
           * Enlaces: array o JSON.
+          * @default []
          */
         "items"?: string | NavbarLink[];
         /**
@@ -16754,14 +20747,17 @@ declare namespace LocalJSX {
         "logo"?: string;
         /**
           * Queda fija arriba al desplazar.
+          * @default false
          */
         "sticky"?: boolean;
         /**
           * Fondo translúcido con desenfoque (sobre portadas con imagen).
+          * @default false
          */
         "translucent"?: boolean;
         /**
           * Superficie normal o invertida (oscura).
+          * @default 'surface'
          */
         "variant"?: 'surface' | 'inverse';
     }
@@ -16781,6 +20777,7 @@ declare namespace LocalJSX {
         "currency"?: string;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -16789,6 +20786,7 @@ declare namespace LocalJSX {
         "error"?: string;
         /**
           * Oculta la etiqueta (sigue siendo el nombre accesible).
+          * @default false
          */
         "hideLabel"?: boolean;
         /**
@@ -16825,18 +20823,26 @@ declare namespace LocalJSX {
         "prefixText"?: string;
         /**
           * Solo lectura.
+          * @default false
          */
         "readonly"?: boolean;
         /**
           * Obligatorio.
+          * @default false
          */
         "required"?: boolean;
         /**
+          * Mensaje si el campo es obligatorio y está vacío. Por defecto: «Completa este campo».
+         */
+        "requiredMessage"?: string;
+        /**
           * Tamaño.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md' | 'lg';
         /**
           * Paso de los botones y las flechas. Define también los decimales.
+          * @default 1
          */
         "step"?: number;
         /**
@@ -16844,11 +20850,16 @@ declare namespace LocalJSX {
          */
         "suffixText"?: string;
         /**
+          * Cómo se valida. `proactive` (por defecto): tras el primer intento, el error desaparece en cuanto el valor es correcto. `reactive`: solo al pedirlo (`checkValidity()` o el envío de `sami-form`); el error se queda hasta entonces. Si se omite, se hereda del `sami-form` (o del contenedor con `validation`) más cercano.
+         */
+        "validation"?: ValidationMode;
+        /**
           * Valor. Vacío = sin valor.
          */
         "value"?: number;
         /**
           * Formato del texto que se anuncia (aria-valuetext).
+          * @default 'number'
          */
         "valueFormat"?: ValueFormat;
     }
@@ -16869,6 +20880,7 @@ declare namespace LocalJSX {
         "onSamiNetworkChange"?: (event: SamiOfflineBannerCustomEvent<{ online: boolean }>) => void;
         /**
           * Cuánto se ve «Conexión recuperada» (ms; 0 para no mostrarlo).
+          * @default 3000
          */
         "onlineDuration"?: number;
         /**
@@ -16877,6 +20889,7 @@ declare namespace LocalJSX {
         "onlineText"?: string;
         /**
           * Dónde se muestra.
+          * @default 'top'
          */
         "position"?: 'top' | 'bottom' | 'inline';
     }
@@ -16901,10 +20914,12 @@ declare namespace LocalJSX {
         "onSamiSlide"?: (event: SamiOnboardingCustomEvent<{ index: number }>) => void;
         /**
           * Abierta. Con `storage-key`, se abre sola la primera vez.
+          * @default false
          */
         "open"?: boolean;
         /**
           * Diapositivas: JSON o array de `{ title, text?, icon?, image?, alt? }`.
+          * @default []
          */
         "slides"?: string | OnboardingSlide[];
         /**
@@ -16925,6 +20940,7 @@ declare namespace LocalJSX {
         "courier"?: string | Courier;
         /**
           * Clave del paso actual.
+          * @default 'received'
          */
         "current"?: string;
         /**
@@ -16949,10 +20965,12 @@ declare namespace LocalJSX {
         "orderId"?: string;
         /**
           * Estado general.
+          * @default 'active'
          */
         "status"?: 'active' | 'cancelled';
         /**
           * Pasos (array o JSON). Por defecto: recibido, confirmado, en preparación, en camino y entregado.
+          * @default []
          */
         "steps"?: string | TrackerStep[];
     }
@@ -16964,6 +20982,7 @@ declare namespace LocalJSX {
     interface SamiOtpInput {
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -16980,10 +20999,12 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Número de casillas.
+          * @default 6
          */
         "length"?: number;
         /**
           * Oculta los caracteres (como una contraseña).
+          * @default false
          */
         "mask"?: boolean;
         /**
@@ -17004,10 +21025,12 @@ declare namespace LocalJSX {
         "pattern"?: string;
         /**
           * Solo dígitos (teclado numérico en móvil) o alfanumérico.
+          * @default 'numeric'
          */
         "type"?: 'numeric' | 'alphanumeric';
         /**
           * Valor actual.
+          * @default ''
          */
         "value"?: string;
     }
@@ -17021,6 +21044,7 @@ declare namespace LocalJSX {
         "description"?: string;
         /**
           * Título de la página.
+          * @default ''
          */
         "heading"?: string;
     }
@@ -17035,48 +21059,59 @@ declare namespace LocalJSX {
         "onSamiPageChange"?: (event: SamiPaginationCustomEvent<number>) => void;
         /**
           * Página actual (1-based).
+          * @default 1
          */
         "page"?: number;
         /**
           * Elementos por página.
+          * @default 10
          */
         "pageSize"?: number;
         /**
           * Muestra el texto del rango.
+          * @default true
          */
         "showRange"?: boolean;
         /**
           * Total de elementos.
+          * @default 0
          */
         "total"?: number;
     }
     interface SamiParagraph {
         /**
           * Alineación del texto.
+          * @default ''
          */
         "align"?: string;
         /**
           * Color del texto (nombre del enum de colores de SAMI).
+          * @default ''
          */
         "color"?: string;
         /**
           * Decoración del texto (`none`, `underline`…).
+          * @default ''
          */
         "decoration"?: string;
         /**
           * Aplica el estilo de encabezado `sami-{heading}` (p. ej. `h1`).
+          * @default ''
          */
         "heading"?: string;
         /**
           * Transformación del texto (`uppercase`…).
+          * @default ''
          */
         "transform"?: string;
         /**
           * Variante: `title` o `subtitle`.
+          * @default ""
          */
         "type"?: string;
         /**
           * Peso de la fuente (`bold`, `600`…).
+          * @default ''
          */
         "weigth"?: string;
     }
@@ -17088,10 +21123,12 @@ declare namespace LocalJSX {
     interface SamiPasswordField {
         /**
           * `new-password` (alta o cambio, por defecto) o `current-password` (inicio de sesión: sin medidor).
+          * @default 'new-password'
          */
         "autocomplete"?: 'new-password' | 'current-password';
         /**
           * Desactiva el campo y el botón mostrar.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -17100,6 +21137,7 @@ declare namespace LocalJSX {
         "error"?: string;
         /**
           * Oculta la etiqueta visualmente (sigue disponible para lectores de pantalla).
+          * @default false
          */
         "hideLabel"?: boolean;
         /**
@@ -17108,14 +21146,17 @@ declare namespace LocalJSX {
         "hint"?: string;
         /**
           * Etiqueta visible (y nombre accesible).
+          * @default ''
          */
         "label"?: string;
         /**
           * Longitud máxima admitida (evita cargas enormes hacia el servidor).
+          * @default 128
          */
         "maxLength"?: number;
         /**
           * Longitud mínima (regla por defecto).
+          * @default 8
          */
         "minLength"?: number;
         /**
@@ -17144,20 +21185,63 @@ declare namespace LocalJSX {
         "placeholder"?: string;
         /**
           * Campo obligatorio.
+          * @default false
          */
         "required"?: boolean;
+        /**
+          * Mensaje si el campo es obligatorio y está vacío. Por defecto: «Completa este campo».
+         */
+        "requiredMessage"?: string;
         /**
           * Requisitos propios: `[{ id, label, pattern?, min? }]` (array o JSON). Por defecto: longitud mínima, mayúsculas y minúsculas, un número. `[]` los oculta.
          */
         "rules"?: string | RuleDef[];
         /**
           * Muestra el medidor de fuerza (solo con `new-password`).
+          * @default true
          */
         "showStrength"?: boolean;
         /**
+          * Cómo se valida. `proactive` (por defecto): tras el primer intento se valida mientras se escribe y el error desaparece en cuanto el valor es correcto. `reactive`: solo al pedirlo (`checkValidity()` o el envío de `sami-form`); el error se queda hasta entonces. Si se omite, se hereda del `sami-form` (o del contenedor con `validation`) más cercano.
+         */
+        "validation"?: ValidationMode;
+        /**
           * Contraseña actual.
+          * @default ''
          */
         "value"?: string;
+    }
+    /**
+     * Datos para pagar o donar por transferencia o billetera: número de Yape o
+     * Plin, cuenta y CCI, cada uno con su botón «Copiar», el titular y la nota
+     * de qué hacer después («Envía la captura por WhatsApp»). `layout="inline"`
+     * pone un único medio en una fila (pie de página, «Apoya mis proyectos»).
+     * No procesa pagos: solo muestra y copia los datos. Para cobrar con tarjeta
+     * usa una pasarela.
+     */
+    interface SamiPayInfo {
+        /**
+          * Título («Formas de pago»).
+         */
+        "heading"?: string;
+        /**
+          * Titular de las cuentas («A nombre de Norte Labs S.A.C.»).
+         */
+        "holder"?: string;
+        /**
+          * `card` (tarjeta con un medio por columna) o `inline` (una fila compacta).
+          * @default 'card'
+         */
+        "layout"?: 'card' | 'inline';
+        /**
+          * Medios: array o JSON `[{ "name": "Yape", "value": "+51 900 000 123", "brands": ["Yape", "Plin"] }]`.
+          * @default []
+         */
+        "methods"?: string | PayMethod[];
+        /**
+          * Indicación final (qué hacer después de pagar).
+         */
+        "note"?: string;
     }
     /**
      * Tarjeta de pago dibujada: vista previa en el formulario de pago, tarjetas
@@ -17172,6 +21256,7 @@ declare namespace LocalJSX {
         "bank"?: string;
         /**
           * Marca.
+          * @default 'visa'
          */
         "brand"?: PaymentCardBrand;
         /**
@@ -17180,18 +21265,22 @@ declare namespace LocalJSX {
         "cvc"?: string;
         /**
           * Vencimiento («MM/AA»).
+          * @default ''
          */
         "expiry"?: string;
         /**
           * Muestra el reverso (banda y CVC).
+          * @default false
          */
         "flipped"?: boolean;
         /**
           * Congelada: se ve apagada y lo dice en el nombre accesible.
+          * @default false
          */
         "frozen"?: boolean;
         /**
           * Titular.
+          * @default ''
          */
         "holder"?: string;
         /**
@@ -17200,6 +21289,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Últimas 4 cifras.
+          * @default ''
          */
         "last4"?: string;
         /**
@@ -17208,10 +21298,12 @@ declare namespace LocalJSX {
         "number"?: string;
         /**
           * Muestra el número completo en lugar de •••• 1234.
+          * @default false
          */
         "reveal"?: boolean;
         /**
           * Color.
+          * @default 'blue'
          */
         "theme"?: 'blue' | 'dark' | 'green' | 'violet';
     }
@@ -17230,6 +21322,7 @@ declare namespace LocalJSX {
     interface SamiPinPad {
         /**
           * Emite `samiComplete` al completar la clave; si es `false`, muestra «Confirmar».
+          * @default true
          */
         "autoSubmit"?: boolean;
         /**
@@ -17238,6 +21331,7 @@ declare namespace LocalJSX {
         "description"?: string;
         /**
           * Deshabilitado (p. ej. mientras se valida).
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -17250,6 +21344,7 @@ declare namespace LocalJSX {
         "heading"?: string;
         /**
           * Acepta el teclado físico cuando el foco está dentro.
+          * @default true
          */
         "keyboard"?: boolean;
         /**
@@ -17258,6 +21353,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Cantidad de dígitos (4 a 12).
+          * @default 4
          */
         "length"?: number;
         /**
@@ -17270,14 +21366,17 @@ declare namespace LocalJSX {
         "onSamiInput"?: (event: SamiPinPadCustomEvent<{ length: number; complete: boolean }>) => void;
         /**
           * Botón para ver u ocultar la clave.
+          * @default false
          */
         "revealable"?: boolean;
         /**
           * Orden de los números: `off` (ordenados), `load` (al azar al abrir) o `press` (al azar tras cada pulsación).
+          * @default 'off'
          */
         "shuffle"?: PinPadShuffle;
         /**
           * Tamaño de las teclas.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md' | 'lg';
         /**
@@ -17299,10 +21398,12 @@ declare namespace LocalJSX {
         "anchor"?: string;
         /**
           * Cierra al elegir un ítem.
+          * @default true
          */
         "closeOnSelect"?: boolean;
         /**
           * menu: lista de acciones (role=menu). dialog: panel con contenido libre (notificaciones).
+          * @default 'menu'
          */
         "kind"?: 'menu' | 'dialog';
         /**
@@ -17319,14 +21420,17 @@ declare namespace LocalJSX {
         "onSamiOpen"?: (event: SamiPopoverCustomEvent<void>) => void;
         /**
           * Abierto/cerrado.
+          * @default false
          */
         "open"?: boolean;
         /**
           * Alineación respecto al disparador. `top-*` abre hacia arriba (menú de usuario al pie de una barra lateral); `right-start` abre al lado (barra lateral contraída). Si no cabe en el lado pedido, se coloca en el opuesto.
+          * @default 'bottom-end'
          */
         "placement"?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end' | 'right-start';
         /**
           * Ancho del panel (CSS).
+          * @default '220px'
          */
         "width"?: string;
     }
@@ -17354,6 +21458,7 @@ declare namespace LocalJSX {
         "excerpt"?: string;
         /**
           * Título del artículo.
+          * @default ''
          */
         "heading"?: string;
         /**
@@ -17366,10 +21471,12 @@ declare namespace LocalJSX {
         "image"?: string;
         /**
           * `vertical` (rejilla) u `horizontal` (lista).
+          * @default 'vertical'
          */
         "layout"?: 'vertical' | 'horizontal';
         /**
           * Nivel del título.
+          * @default 3
          */
         "level"?: 2 | 3 | 4;
         /**
@@ -17378,6 +21485,7 @@ declare namespace LocalJSX {
         "readTime"?: number;
         /**
           * Etiquetas: array o JSON `["Stencil", "Accesibilidad"]`.
+          * @default []
          */
         "tags"?: string | string[];
     }
@@ -17389,14 +21497,17 @@ declare namespace LocalJSX {
     interface SamiPreviewFrame {
         /**
           * Dispositivo.
+          * @default 'desktop'
          */
         "device"?: 'desktop' | 'mobile';
         /**
           * Nombre accesible de la región («Vista previa: inicio de sesión»).
+          * @default 'Vista previa'
          */
         "label"?: string;
         /**
           * Alto mínimo del área de la pantalla, en px.
+          * @default 560
          */
         "minHeight"?: number;
         /**
@@ -17413,10 +21524,12 @@ declare namespace LocalJSX {
     interface SamiPriceBreakdown {
         /**
           * Las líneas se pliegan tras «Ver desglose» (el total siempre se ve).
+          * @default false
          */
         "collapsible"?: boolean;
         /**
           * Moneda (ISO 4217).
+          * @default 'PEN'
          */
         "currency"?: string;
         /**
@@ -17433,6 +21546,7 @@ declare namespace LocalJSX {
         "heading"?: string;
         /**
           * Líneas (array o JSON).
+          * @default []
          */
         "lines"?: string | PriceLine[];
         /**
@@ -17457,10 +21571,12 @@ declare namespace LocalJSX {
         "annualNote"?: string;
         /**
           * Facturación.
+          * @default 'monthly'
          */
         "billing"?: 'monthly' | 'annual';
         /**
           * Moneda por defecto.
+          * @default 'USD'
          */
         "currency"?: string;
         /**
@@ -17473,6 +21589,7 @@ declare namespace LocalJSX {
         "onSamiSelect"?: (event: SamiPricingCustomEvent<{ plan: PricingPlan; billing: 'monthly' | 'annual'; seats?: number; price: number }>) => void;
         /**
           * Planes (array o JSON).
+          * @default []
          */
         "plans"?: string | PricingPlan[];
         /**
@@ -17484,13 +21601,24 @@ declare namespace LocalJSX {
      * Proceso de trabajo o trayectoria. `steps`: pasos numerados en rejilla
      * («1. Diagnóstico · 2. Propuesta · 3. Ejecución»). `timeline`: línea vertical
      * con fechas (experiencia profesional, historia de la empresa, hitos).
+     * `milestones`: línea horizontal con un punto por hito (trayectoria por años,
+     * etapas de un trámite); en un espacio estrecho pasa a vertical.
+     * `flow`: nodos en fila unidos por flechas (flujo de un pago, de una reserva,
+     * de un proceso de negocio), con icono o ilustración, número opcional
+     * (`numbered`), insignia y nodo destacado; en un espacio estrecho se apilan.
      * Es una lista ordenada: los lectores de pantalla anuncian «paso n de N».
      * Para el progreso de un formulario usa sami-stepper; para actividad
      * con fechas relativas, sami-timeline.
      */
     interface SamiProcess {
         /**
+          * En `flow`, unión entre nodos: flecha o chevrón.
+          * @default 'arrow'
+         */
+        "connector"?: 'arrow' | 'chevron';
+        /**
           * Pasos: array o JSON `[{ "title": "Diagnóstico", "description": "…", "meta": "Semana 1" }]`.
+          * @default []
          */
         "items"?: string | ProcessStep[];
         /**
@@ -17499,12 +21627,19 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Nivel de los títulos de cada paso.
+          * @default 3
          */
         "level"?: 3 | 4;
         /**
-          * Disposición.
+          * En `flow`, numera los nodos.
+          * @default false
          */
-        "variant"?: 'steps' | 'timeline';
+        "numbered"?: boolean;
+        /**
+          * Disposición.
+          * @default 'steps'
+         */
+        "variant"?: 'steps' | 'timeline' | 'milestones' | 'flow';
     }
     /**
      * Tarjeta de producto para menús, tiendas y ofertas: foto, nombre,
@@ -17516,6 +21651,7 @@ declare namespace LocalJSX {
     interface SamiProductCard {
         /**
           * Acción: selector de cantidad, botón o ninguna.
+          * @default 'stepper'
          */
         "action"?: 'stepper' | 'button' | 'none';
         /**
@@ -17528,6 +21664,7 @@ declare namespace LocalJSX {
         "badge"?: string;
         /**
           * Moneda ISO 4217.
+          * @default 'PEN'
          */
         "currency"?: string;
         /**
@@ -17540,6 +21677,7 @@ declare namespace LocalJSX {
         "endsAt"?: string;
         /**
           * Modos de entrega: `delivery`, `pickup`, `local` (array o lista).
+          * @default []
          */
         "fulfilment"?: string | Fulfilment[];
         /**
@@ -17556,14 +21694,17 @@ declare namespace LocalJSX {
         "image"?: string;
         /**
           * Texto alternativo de la foto (por defecto, vacío: la foto es decorativa).
+          * @default ''
          */
         "imageAlt"?: string;
         /**
           * `vertical` (foto arriba) u `horizontal` (texto a la izquierda y foto a la derecha, para menús).
+          * @default 'vertical'
          */
         "layout"?: 'vertical' | 'horizontal';
         /**
           * Máximo por pedido.
+          * @default 20
          */
         "maxQuantity"?: number;
         /**
@@ -17596,6 +21737,7 @@ declare namespace LocalJSX {
         "onSamiQuantityChange"?: (event: SamiProductCardCustomEvent<{ quantity: number }>) => void;
         /**
           * Toda la tarjeta emite `samiOpen` (p. ej. para abrir las opciones en un modal).
+          * @default false
          */
         "openable"?: boolean;
         /**
@@ -17604,10 +21746,12 @@ declare namespace LocalJSX {
         "price"?: number;
         /**
           * Antepone «Desde» al precio.
+          * @default false
          */
         "priceFrom"?: boolean;
         /**
           * Cantidad en el carrito.
+          * @default 0
          */
         "quantity"?: number;
         /**
@@ -17624,10 +21768,12 @@ declare namespace LocalJSX {
         "soldCount"?: number;
         /**
           * Agotado: atenúa la tarjeta y desactiva la acción.
+          * @default false
          */
         "soldOut"?: boolean;
         /**
           * Etiquetas (array o lista separada por comas).
+          * @default []
          */
         "tags"?: string | string[];
     }
@@ -17640,22 +21786,27 @@ declare namespace LocalJSX {
     interface SamiProductOptions {
         /**
           * Precio base del producto.
+          * @default 0
          */
         "basePrice"?: number;
         /**
           * Moneda ISO 4217.
+          * @default 'PEN'
          */
         "currency"?: string;
         /**
           * Grupos (array o JSON).
+          * @default []
          */
         "groups"?: string | ProductOptionGroup[];
         /**
           * Máximo del producto por pedido.
+          * @default 20
          */
         "maxQuantity"?: number;
         /**
           * Instrucciones especiales.
+          * @default ''
          */
         "notes"?: string;
         /**
@@ -17668,18 +21819,22 @@ declare namespace LocalJSX {
         "onSamiSubmit"?: (event: SamiProductOptionsCustomEvent<ProductOptionsDetail>) => void;
         /**
           * Cantidad del producto.
+          * @default 1
          */
         "quantity"?: number;
         /**
           * Muestra el campo de instrucciones especiales.
+          * @default true
          */
         "showNotes"?: boolean;
         /**
           * Muestra el selector de cantidad.
+          * @default true
          */
         "showQuantity"?: boolean;
         /**
           * Muestra el botón de enviar con el total.
+          * @default true
          */
         "showSubmit"?: boolean;
         /**
@@ -17688,6 +21843,7 @@ declare namespace LocalJSX {
         "submitLabel"?: string;
         /**
           * Selección: `{ grupo: { opción: cantidad } }` (objeto o JSON).
+          * @default {}
          */
         "value"?: string | ProductOptionsValue;
     }
@@ -17698,10 +21854,12 @@ declare namespace LocalJSX {
     interface SamiProgress {
         /**
           * Rayas en movimiento (implica `striped`; se detiene con «reducir movimiento»).
+          * @default false
          */
         "animated"?: boolean;
         /**
           * Progreso sin valor conocido (carga en curso).
+          * @default false
          */
         "indeterminate"?: boolean;
         /**
@@ -17710,6 +21868,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Valor máximo.
+          * @default 100
          */
         "max"?: number;
         /**
@@ -17718,22 +21877,27 @@ declare namespace LocalJSX {
         "segments"?: string | Array<{ label: string; value: number }>;
         /**
           * Muestra el porcentaje a la derecha de la etiqueta.
+          * @default true
          */
         "showValue"?: boolean;
         /**
           * Grosor de la barra.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md' | 'lg';
         /**
           * Relleno con rayas diagonales.
+          * @default false
          */
         "striped"?: boolean;
         /**
           * Tono o estado (`processing`, `completed`, `failed`, `degraded`, `critical`…). `auto` pasa a warning ≥ 80 % y a danger ≥ 95 %.
+          * @default 'accent'
          */
         "tone"?: 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'critical' | 'neutral' | 'discovery' | 'auto' | ToneOrStatus;
         /**
           * Valor actual.
+          * @default 0
          */
         "value"?: number;
         /**
@@ -17755,6 +21919,7 @@ declare namespace LocalJSX {
         "applyLabel"?: string;
         /**
           * Oculto tras un enlace hasta que se pulsa.
+          * @default false
          */
         "collapsed"?: boolean;
         /**
@@ -17787,18 +21952,21 @@ declare namespace LocalJSX {
         "placeholder"?: string;
         /**
           * Estado.
+          * @default 'idle'
          */
         "status"?: 'idle' | 'loading' | 'applied' | 'error';
         /**
           * Convierte el código a mayúsculas al escribir.
+          * @default true
          */
         "uppercase"?: boolean;
         /**
           * Valida el código: `(code) => ({ ok, message })` o una promesa.
          */
-        "validate"?: (code: string) => PromoResult | Promise<PromoResult>;
+        "validate"?: (code: string) => PromoResult1 | Promise<PromoResult1>;
         /**
           * Código (el aplicado, si `status="applied"`).
+          * @default ''
          */
         "value"?: string;
     }
@@ -17810,10 +21978,12 @@ declare namespace LocalJSX {
     interface SamiQrCode {
         /**
           * Color de fondo (en tema oscuro conviene mantenerlo claro para que se pueda leer).
+          * @default '#ffffff'
          */
         "background"?: string;
         /**
           * Color de los módulos.
+          * @default '#111111'
          */
         "color"?: string;
         /**
@@ -17822,22 +21992,27 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Nivel de corrección: L (7 %), M (15 %), Q (25 %) o H (30 %).
+          * @default 'M'
          */
         "level"?: QrLevel;
         /**
           * Zona de silencio en módulos (la norma pide 4).
+          * @default 4
          */
         "margin"?: number;
         /**
           * Muestra el texto codificado debajo (útil para enlaces y claves).
+          * @default false
          */
         "showValue"?: boolean;
         /**
           * Lado en píxeles.
+          * @default 160
          */
         "size"?: number;
         /**
           * Texto o enlace que se codifica.
+          * @default ''
          */
         "value"?: string;
     }
@@ -17854,18 +22029,22 @@ declare namespace LocalJSX {
         "addLabel"?: string;
         /**
           * Con cantidad 0 muestra un botón «Agregar» en lugar de − 0 +.
+          * @default true
          */
         "collapsible"?: boolean;
         /**
           * Deshabilitado (p. ej. producto agotado).
+          * @default false
          */
         "disabled"?: boolean;
         /**
           * Máximo.
+          * @default 99
          */
         "max"?: number;
         /**
           * Mínimo (con `collapsible`, 0 muestra el botón «Agregar»).
+          * @default 0
          */
         "min"?: number;
         /**
@@ -17878,18 +22057,22 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiQuantityStepperCustomEvent<number>) => void;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md';
         /**
           * Paso de cada pulsación.
+          * @default 1
          */
         "step"?: number;
         /**
           * Cantidad actual.
+          * @default 0
          */
         "value"?: number;
         /**
           * `solid`: botón de acento; `outline`: borde.
+          * @default 'solid'
          */
         "variant"?: 'solid' | 'outline';
     }
@@ -17903,10 +22086,12 @@ declare namespace LocalJSX {
     interface SamiQuiz {
         /**
           * Permite repetir.
+          * @default true
          */
         "allowRetry"?: boolean;
         /**
           * `instant`: corrige cada pregunta. `end`: solo al final.
+          * @default 'instant'
          */
         "feedback"?: 'instant' | 'end';
         /**
@@ -17923,10 +22108,12 @@ declare namespace LocalJSX {
         "onSamiFinish"?: (event: SamiQuizCustomEvent<QuizResult>) => void;
         /**
           * Nota mínima para aprobar (%).
+          * @default 70
          */
         "passScore"?: number;
         /**
           * Preguntas (array o JSON).
+          * @default []
          */
         "questions"?: string | QuizQuestion[];
     }
@@ -17938,6 +22125,7 @@ declare namespace LocalJSX {
     interface SamiRadioGroup {
         /**
           * Deshabilita todo el grupo.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -17946,6 +22134,7 @@ declare namespace LocalJSX {
         "error"?: string;
         /**
           * Oculta el título visualmente (sigue siendo el nombre accesible).
+          * @default false
          */
         "hideLabel"?: boolean;
         /**
@@ -17966,22 +22155,35 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiRadioGroupCustomEvent<string>) => void;
         /**
           * Opciones: array o JSON `[{ "value": "a", "label": "A", "hint": "…" }]`.
+          * @default []
          */
         "options"?: string | RadioOption[];
         /**
           * Disposición.
+          * @default 'vertical'
          */
         "orientation"?: 'vertical' | 'horizontal';
         /**
           * Obligatorio.
+          * @default false
          */
         "required"?: boolean;
         /**
+          * Mensaje si el campo es obligatorio y está vacío. Por defecto: «Elige una opción».
+         */
+        "requiredMessage"?: string;
+        /**
+          * Cómo se valida. `proactive` (por defecto): tras el primer intento, el error desaparece en cuanto el valor es correcto. `reactive`: solo al pedirlo (`checkValidity()` o el envío de `sami-form`); el error se queda hasta entonces. Si se omite, se hereda del `sami-form` (o del contenedor con `validation`) más cercano.
+         */
+        "validation"?: ValidationMode;
+        /**
           * Valor seleccionado.
+          * @default ''
          */
         "value"?: string;
         /**
           * Aspecto: radios clásicos o tarjetas seleccionables (planes, paquetes, tipos de servicio).
+          * @default 'default'
          */
         "variant"?: 'default' | 'cards';
     }
@@ -17994,18 +22196,22 @@ declare namespace LocalJSX {
     interface SamiRange {
         /**
           * Moneda para valueFormat="currency".
+          * @default 'USD'
          */
         "currency"?: string;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled"?: boolean;
         /**
           * Dos tiradores para elegir un intervalo.
+          * @default false
          */
         "dual"?: boolean;
         /**
           * Oculta la etiqueta visualmente.
+          * @default false
          */
         "hideLabel"?: boolean;
         /**
@@ -18018,10 +22224,12 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Máximo.
+          * @default 100
          */
         "max"?: number;
         /**
           * Mínimo.
+          * @default 0
          */
         "min"?: number;
         /**
@@ -18038,26 +22246,32 @@ declare namespace LocalJSX {
         "onSamiInput"?: (event: SamiRangeCustomEvent<number | number[]>) => void;
         /**
           * Muestra el mínimo y el máximo bajo la pista.
+          * @default true
          */
         "showLimits"?: boolean;
         /**
           * Muestra el valor actual junto a la etiqueta.
+          * @default true
          */
         "showValue"?: boolean;
         /**
           * Paso.
+          * @default 1
          */
         "step"?: number;
         /**
           * Sufijo tras el valor (p. ej. " GB").
+          * @default ''
          */
         "suffix"?: string;
         /**
           * Valor: número, o `[desde, hasta]` (array o JSON) con `dual`.
+          * @default 0
          */
         "value"?: number | string | number[];
         /**
           * Formato del valor mostrado.
+          * @default 'number'
          */
         "valueFormat"?: ValueFormat;
     }
@@ -18074,22 +22288,27 @@ declare namespace LocalJSX {
     interface SamiRangeCalendar {
         /**
           * Moneda de `prices`.
+          * @default 'PEN'
          */
         "currency"?: string;
         /**
           * Fechas no disponibles (array o JSON de AAAA-MM-DD).
+          * @default []
          */
         "disabledDates"?: string | string[];
         /**
           * Primer día de la semana (0 domingo, 1 lunes).
+          * @default 1
          */
         "firstDayOfWeek"?: number;
         /**
           * Flexibilidad elegida (días).
+          * @default 0
          */
         "flexible"?: number;
         /**
           * Opciones de flexibilidad en días: `"0,1,2,3,7"`. Vacío: sin chips.
+          * @default ''
          */
         "flexibleOptions"?: string;
         /**
@@ -18102,6 +22321,7 @@ declare namespace LocalJSX {
         "max"?: string;
         /**
           * Noches máximas (0 = sin límite).
+          * @default 0
          */
         "maxNights"?: number;
         /**
@@ -18110,10 +22330,12 @@ declare namespace LocalJSX {
         "min"?: string;
         /**
           * Noches mínimas.
+          * @default 1
          */
         "minNights"?: number;
         /**
           * `range` (dos fechas) o `single` (una).
+          * @default 'range'
          */
         "mode"?: 'range' | 'single';
         /**
@@ -18122,6 +22344,7 @@ declare namespace LocalJSX {
         "month"?: string;
         /**
           * Meses visibles a la vez (1 o 2). En pantallas estrechas se apilan.
+          * @default 2
          */
         "months"?: number;
         /**
@@ -18134,10 +22357,12 @@ declare namespace LocalJSX {
         "onSamiComplete"?: (event: SamiRangeCalendarCustomEvent<RangeValue>) => void;
         /**
           * Precio por día: `{ "2026-05-12": 420 }` (objeto o JSON).
+          * @default {}
          */
         "prices"?: string | Record<string, number>;
         /**
           * Rango: `"2026-05-12/2026-05-15"` (o solo la fecha en `single`).
+          * @default ''
          */
         "value"?: string;
     }
@@ -18157,14 +22382,17 @@ declare namespace LocalJSX {
         "caption"?: string;
         /**
           * Permite quitar la valoración.
+          * @default true
          */
         "clearable"?: boolean;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled"?: boolean;
         /**
           * Oculta la etiqueta visible.
+          * @default false
          */
         "hideLabel"?: boolean;
         /**
@@ -18173,6 +22401,7 @@ declare namespace LocalJSX {
         "hint"?: string;
         /**
           * Forma: estrella o corazón.
+          * @default 'star'
          */
         "icon"?: 'star' | 'heart';
         /**
@@ -18185,6 +22414,7 @@ declare namespace LocalJSX {
         "labels"?: string | string[];
         /**
           * Número de estrellas.
+          * @default 5
          */
         "max"?: number;
         /**
@@ -18197,22 +22427,27 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiRatingCustomEvent<number>) => void;
         /**
           * Paso al valorar: 1 (estrellas enteras) o 0.5 (medias).
+          * @default 1
          */
         "precision"?: 1 | 0.5;
         /**
           * Solo lectura (muestra un promedio).
+          * @default false
          */
         "readonly"?: boolean;
         /**
           * Muestra el número junto a las estrellas.
+          * @default false
          */
         "showValue"?: boolean;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md' | 'lg';
         /**
           * Valor (0 = sin valorar). En `readonly` admite decimales.
+          * @default 0
          */
         "value"?: number;
     }
@@ -18228,10 +22463,12 @@ declare namespace LocalJSX {
         "average"?: number;
         /**
           * Medias por aspecto (array o JSON).
+          * @default []
          */
         "categories"?: string | RatingCategory[];
         /**
           * Reparto: `{ "5": 820, "4": 120, "3": 30, "2": 8, "1": 4 }` o, como lista, de 5 a 1 estrellas: `[820, 120, 30, 8, 4]` (objeto, array o JSON).
+          * @default {}
          */
         "distribution"?: string | Record<string, number> | number[];
         /**
@@ -18240,6 +22477,7 @@ declare namespace LocalJSX {
         "heading"?: string;
         /**
           * Escala de las medias (5 o 10).
+          * @default 5
          */
         "scale"?: number;
     }
@@ -18254,6 +22492,7 @@ declare namespace LocalJSX {
     interface SamiRefresher {
         /**
           * Desactiva el gesto.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -18278,6 +22517,7 @@ declare namespace LocalJSX {
         "releaseText"?: string;
         /**
           * Distancia (px) que hay que tirar para actualizar.
+          * @default 72
          */
         "threshold"?: number;
     }
@@ -18293,10 +22533,12 @@ declare namespace LocalJSX {
         "change"?: string;
         /**
           * Tono de la variación.
+          * @default 'neutral'
          */
         "changeTone"?: 'success' | 'danger' | 'neutral';
         /**
           * Tipo de la vista previa.
+          * @default 'line'
          */
         "chartType"?: ChartType1;
         /**
@@ -18309,6 +22551,7 @@ declare namespace LocalJSX {
         "description"?: string;
         /**
           * Nombre del informe.
+          * @default ''
          */
         "heading"?: string;
         /**
@@ -18317,6 +22560,7 @@ declare namespace LocalJSX {
         "href"?: string;
         /**
           * Cargando (esqueleto).
+          * @default false
          */
         "loading"?: boolean;
         /**
@@ -18337,10 +22581,12 @@ declare namespace LocalJSX {
         "schedule"?: string;
         /**
           * Barras apiladas en la vista previa.
+          * @default false
          */
         "stacked"?: boolean;
         /**
           * Destacado.
+          * @default false
          */
         "starred"?: boolean;
         /**
@@ -18349,10 +22595,12 @@ declare namespace LocalJSX {
         "value"?: string;
         /**
           * Formato de valores.
+          * @default 'number'
          */
         "valueFormat"?: ValueFormat;
         /**
           * Disposición.
+          * @default 'card'
          */
         "view"?: 'card' | 'list';
     }
@@ -18364,10 +22612,12 @@ declare namespace LocalJSX {
     interface SamiReviewScore {
         /**
           * Oculta la valoración en palabras.
+          * @default false
          */
         "hideText"?: boolean;
         /**
           * `inline`: todo en una línea. `stacked`: palabra y comentarios en dos líneas junto a la cifra.
+          * @default 'stacked'
          */
         "layout"?: 'inline' | 'stacked';
         /**
@@ -18376,6 +22626,7 @@ declare namespace LocalJSX {
         "reviews"?: number;
         /**
           * Escala: 10 (nota con recuadro) o 5 (estrella y nota).
+          * @default 10
          */
         "scale"?: 5 | 10;
         /**
@@ -18384,6 +22635,7 @@ declare namespace LocalJSX {
         "score": number;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md' | 'lg';
         /**
@@ -18403,6 +22655,7 @@ declare namespace LocalJSX {
     interface SamiRichText {
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -18411,6 +22664,7 @@ declare namespace LocalJSX {
         "error"?: string;
         /**
           * Oculta la etiqueta visible.
+          * @default false
          */
         "hideLabel"?: boolean;
         /**
@@ -18423,6 +22677,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Atajos Markdown al principio de línea (`# `, `- `, `1. `, `> `…).
+          * @default true
          */
         "markdownShortcuts"?: boolean;
         /**
@@ -18447,26 +22702,32 @@ declare namespace LocalJSX {
         "placeholder"?: string;
         /**
           * Solo lectura: muestra el contenido con formato, sin barra ni edición.
+          * @default false
          */
         "readonly"?: boolean;
         /**
           * Obligatorio.
+          * @default false
          */
         "required"?: boolean;
         /**
           * Altura mínima en líneas.
+          * @default 6
          */
         "rows"?: number;
         /**
           * Herramientas, separadas por espacios; `|` agrupa.
+          * @default 'bold italic underline strike code | heading bulletList numberedList quote codeBlock hr | link clear | undo redo'
          */
         "toolbar"?: string;
         /**
           * Contenido HTML. Se sanea al asignarlo.
+          * @default ''
          */
         "value"?: string;
         /**
           * Muestra el número de palabras en el pie.
+          * @default false
          */
         "wordCount"?: boolean;
     }
@@ -18475,6 +22736,9 @@ declare namespace LocalJSX {
      * Construye la lista a partir de los títulos con `id` del contenido
      * (`target` + `headings`) o de `items`. Clic: desplazamiento suave (salvo
      * movimiento reducido), foco en el título y hash en la URL.
+     * `variant="compact"`: una barra con «Índice · sección actual» que despliega
+     * la lista (catálogos y páginas largas en móvil); con `sticky` queda fija
+     * arriba mientras se lee.
      */
     interface SamiScrollspy {
         /**
@@ -18483,6 +22747,7 @@ declare namespace LocalJSX {
         "active"?: string;
         /**
           * Títulos que forman el índice (dentro de `target`).
+          * @default 'h2[id], h3[id]'
          */
         "headings"?: string;
         /**
@@ -18495,6 +22760,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Distancia desde arriba (px) a la que una sección pasa a ser la actual: alto de la barra fija + margen.
+          * @default 96
          */
         "offset"?: number;
         /**
@@ -18502,9 +22768,63 @@ declare namespace LocalJSX {
          */
         "onSamiActivate"?: (event: SamiScrollspyCustomEvent<string>) => void;
         /**
+          * Fija la barra arriba al desplazarse (`top` con `--sami-spy-top`).
+          * @default false
+         */
+        "sticky"?: boolean;
+        /**
           * Selector del contenedor del contenido (si tiene scroll propio, se vigila ese scroll). Por defecto, el documento.
          */
         "target"?: string;
+        /**
+          * `list` (índice lateral) o `compact` (barra con la sección actual que despliega el índice).
+          * @default 'list'
+         */
+        "variant"?: 'list' | 'compact';
+    }
+    /**
+     * Sello circular: una frase alrededor de un anillo y un texto corto al centro
+     * (iniciales, un año, «+18»). Para lemas de marca, certificaciones o «desde
+     * 2005» sobre una foto o una tarjeta. Es una imagen SVG con nombre accesible
+     * (la frase y el centro), o decorativo si el texto ya aparece al lado.
+     * - La frase se reparte sola por todo el anillo; termina en « · » para que el
+     *   final se una con el principio.
+     * - `spin` lo hace girar despacio; no gira si el sistema pide reducir el movimiento.
+     */
+    interface SamiSeal {
+        /**
+          * Nombre accesible; por defecto, la frase y el centro.
+         */
+        "alt"?: string;
+        /**
+          * Decorativo: oculto a los lectores de pantalla.
+          * @default false
+         */
+        "decorative"?: boolean;
+        /**
+          * Texto corto al centro: iniciales, año o cifra.
+         */
+        "label"?: string;
+        /**
+          * Diámetro en px.
+          * @default 112
+         */
+        "size"?: number;
+        /**
+          * Gira despacio (se detiene con «reducir movimiento»).
+          * @default false
+         */
+        "spin"?: boolean;
+        /**
+          * Frase alrededor del anillo (p. ej. «Conciliar es construir paz · Lima»).
+          * @default ''
+         */
+        "text"?: string;
+        /**
+          * Colores: `solid` (tinta), `accent` (color de marca) u `outline` (sin fondo).
+          * @default 'solid'
+         */
+        "variant"?: 'solid' | 'accent' | 'outline';
     }
     /**
      * Buscador de varios campos en una sola barra (destino · fechas · viajeros ·
@@ -18518,10 +22838,12 @@ declare namespace LocalJSX {
     interface SamiSearchBar {
         /**
           * Pasa al siguiente segmento al completar uno.
+          * @default true
          */
         "autoAdvance"?: boolean;
         /**
           * Botón solo con icono (barra compacta).
+          * @default false
          */
         "iconOnly"?: boolean;
         /**
@@ -18534,6 +22856,7 @@ declare namespace LocalJSX {
         "onSamiSearch"?: (event: SamiSearchBarCustomEvent<Record<string, unknown>>) => void;
         /**
           * Tamaño.
+          * @default 'lg'
          */
         "size"?: 'md' | 'lg';
         /**
@@ -18552,10 +22875,12 @@ declare namespace LocalJSX {
     interface SamiSearchField {
         /**
           * El panel se alinea con el campo (`field`) o con toda la barra (`bar`).
+          * @default 'field'
          */
         "anchor"?: 'field' | 'bar';
         /**
           * Botón «Borrar» cuando hay valor.
+          * @default true
          */
         "clearable"?: boolean;
         /**
@@ -18596,10 +22921,12 @@ declare namespace LocalJSX {
         "onSamiOpen"?: (event: SamiSearchFieldCustomEvent<void>) => void;
         /**
           * Abierto.
+          * @default false
          */
         "open"?: boolean;
         /**
           * Ancho del panel (`auto`: el del contenido; para calendarios usa un ancho fijo, p. ej. `720px`).
+          * @default '360px'
          */
         "panelWidth"?: string;
         /**
@@ -18608,14 +22935,17 @@ declare namespace LocalJSX {
         "placeholder"?: string;
         /**
           * Sugerencias para `type="text"` (array o JSON).
+          * @default []
          */
         "suggestions"?: string | SearchSuggestion[];
         /**
           * `text` (escribir con sugerencias) o `panel` (abre un panel).
+          * @default 'panel'
          */
         "type"?: 'text' | 'panel';
         /**
           * Valor (texto del campo o resumen visible del panel).
+          * @default ''
          */
         "value"?: string;
     }
@@ -18629,14 +22959,17 @@ declare namespace LocalJSX {
     interface SamiSeatMap {
         /**
           * Asientos accesibles (silla de ruedas).
+          * @default []
          */
         "accessible"?: string | string[];
         /**
           * Moneda ISO 4217.
+          * @default 'PEN'
          */
         "currency"?: string;
         /**
           * Oculta el resumen de la selección.
+          * @default false
          */
         "hideSummary"?: boolean;
         /**
@@ -18645,6 +22978,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Máximo por compra.
+          * @default 8
          */
         "max"?: number;
         /**
@@ -18653,6 +22987,7 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiSeatMapCustomEvent<{ value: string[]; seats: SeatInfo[]; total: number }>) => void;
         /**
           * Filas, de la más cercana al escenario a la más lejana (array o JSON).
+          * @default []
          */
         "rows"?: string | SeatRow[];
         /**
@@ -18661,14 +22996,17 @@ declare namespace LocalJSX {
         "stage"?: string;
         /**
           * Asientos ocupados (ids «A5», array o lista separada por comas).
+          * @default []
          */
         "taken"?: string | string[];
         /**
           * Asientos elegidos.
+          * @default []
          */
         "value"?: string[] | string;
         /**
           * Zonas (array o JSON).
+          * @default []
          */
         "zones"?: string | SeatZone[];
     }
@@ -18680,6 +23018,7 @@ declare namespace LocalJSX {
     interface SamiSectionHeading {
         /**
           * Alineación.
+          * @default 'start'
          */
         "align"?: 'start' | 'center';
         /**
@@ -18692,10 +23031,12 @@ declare namespace LocalJSX {
         "eyebrow"?: string;
         /**
           * Título de la sección.
+          * @default ''
          */
         "heading"?: string;
         /**
           * Nivel del título (2–4) para respetar la jerarquía de la página.
+          * @default 2
          */
         "level"?: 2 | 3 | 4;
     }
@@ -18706,10 +23047,12 @@ declare namespace LocalJSX {
     interface SamiSegmented {
         /**
           * Ocupa todo el ancho con segmentos iguales.
+          * @default false
          */
         "block"?: boolean;
         /**
           * Solo iconos (usa `title` como nombre accesible).
+          * @default false
          */
         "iconOnly"?: boolean;
         /**
@@ -18722,14 +23065,17 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiSegmentedCustomEvent<string>) => void;
         /**
           * Opciones (array o JSON).
+          * @default []
          */
         "options"?: string | SegmentedOption[];
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md';
         /**
           * Valor seleccionado.
+          * @default ''
          */
         "value"?: string;
     }
@@ -18744,6 +23090,7 @@ declare namespace LocalJSX {
     interface SamiSelect {
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -18752,6 +23099,7 @@ declare namespace LocalJSX {
         "error"?: string;
         /**
           * Oculta la etiqueta visualmente.
+          * @default false
          */
         "hideLabel"?: boolean;
         /**
@@ -18760,6 +23108,7 @@ declare namespace LocalJSX {
         "hint"?: string;
         /**
           * Cómo se muestran las opciones: lista bajo el campo o hoja de acciones desde abajo (móvil).
+          * @default 'list'
          */
         "interface"?: 'list' | 'action-sheet';
         /**
@@ -18768,6 +23117,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Disposición de la etiqueta: arriba o a la izquierda (barras de filtros).
+          * @default 'top'
          */
         "labelPosition"?: 'top' | 'inline';
         /**
@@ -18776,6 +23126,7 @@ declare namespace LocalJSX {
         "name"?: string;
         /**
           * Usa el <select> nativo del sistema en lugar de la lista propia.
+          * @default false
          */
         "native"?: boolean;
         /**
@@ -18784,6 +23135,7 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiSelectCustomEvent<string>) => void;
         /**
           * Opciones: array o JSON. Acepta strings o {value,label,disabled,description,icon}.
+          * @default []
          */
         "options"?: string | Array<SelectOption | string>;
         /**
@@ -18791,11 +23143,26 @@ declare namespace LocalJSX {
          */
         "placeholder"?: string;
         /**
+          * Obligatorio: sin opción elegida, `checkValidity()` muestra el error.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Mensaje si el campo es obligatorio y está vacío. Por defecto: «Elige una opción».
+         */
+        "requiredMessage"?: string;
+        /**
           * Tamaño.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md';
         /**
+          * Cómo se valida. `proactive` (por defecto): tras el primer intento, el error desaparece en cuanto el valor es correcto. `reactive`: solo al pedirlo (`checkValidity()` o el envío de `sami-form`); el error se queda hasta entonces. Si se omite, se hereda del `sami-form` (o del contenedor con `validation`) más cercano.
+         */
+        "validation"?: ValidationMode;
+        /**
           * Valor seleccionado.
+          * @default ''
          */
         "value"?: string;
     }
@@ -18808,6 +23175,7 @@ declare namespace LocalJSX {
     interface SamiShare {
         /**
           * Botón solo con icono.
+          * @default false
          */
         "iconOnly"?: boolean;
         /**
@@ -18816,10 +23184,12 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Usa el menú del sistema si existe (solo `menu`).
+          * @default true
          */
         "native"?: boolean;
         /**
           * Redes (lista separada por comas). Acepta también las añadidas con `registerShareNetwork()`.
+          * @default 'whatsapp,facebook,x,linkedin,telegram,email,copy'
          */
         "networks"?: string;
         /**
@@ -18836,6 +23206,7 @@ declare namespace LocalJSX {
         "url"?: string;
         /**
           * `menu` (botón con panel) o `buttons` (lista a la vista).
+          * @default 'menu'
          */
         "variant"?: 'menu' | 'buttons';
     }
@@ -18849,18 +23220,22 @@ declare namespace LocalJSX {
     interface SamiSheet {
         /**
           * Alturas de parada, de 0 a 1 (fracción del alto de la pantalla): JSON o array. `auto`: la hoja toma el alto de su contenido y solo se arrastra hacia abajo para cerrar.
+          * @default [0.5, 1]
          */
         "breakpoints"?: string | number[];
         /**
           * Muestra el botón Cerrar en la cabecera.
+          * @default true
          */
         "closeButton"?: boolean;
         /**
           * Se puede cerrar con el fondo, Esc o arrastrando hacia abajo.
+          * @default true
          */
         "dismissible"?: boolean;
         /**
           * Muestra el asa para arrastrar.
+          * @default true
          */
         "handle"?: boolean;
         /**
@@ -18885,6 +23260,7 @@ declare namespace LocalJSX {
         "onSamiOpen"?: (event: SamiSheetCustomEvent<void>) => void;
         /**
           * Abierta.
+          * @default false
          */
         "open"?: boolean;
     }
@@ -18900,9 +23276,13 @@ declare namespace LocalJSX {
      * se envía en formularios como imagen PNG (data URL).
      */
     interface SamiSignaturePad {
+        /**
+          * @default false
+         */
         "disabled"?: boolean;
         /**
           * Alto del área de firma, en px.
+          * @default 180
          */
         "height"?: number;
         /**
@@ -18923,10 +23303,12 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiSignaturePadCustomEvent<{ empty: boolean }>) => void;
         /**
           * Grosor base del trazo, en px.
+          * @default 2.5
          */
         "penWidth"?: number;
         /**
           * Obligatoria.
+          * @default false
          */
         "required"?: boolean;
     }
@@ -18939,14 +23321,17 @@ declare namespace LocalJSX {
     interface SamiSiteFooter {
         /**
           * Nombre de la marca.
+          * @default ''
          */
         "brand"?: string;
         /**
           * Destino del enlace de la marca.
+          * @default '/'
          */
         "brandHref"?: string;
         /**
           * Columnas: array o JSON `[{ "heading": "Servicios", "links": [{ "label": "…", "href": "…" }] }]`.
+          * @default []
          */
         "columns"?: string | FooterColumn[];
         /**
@@ -18959,6 +23344,7 @@ declare namespace LocalJSX {
         "description"?: string;
         /**
           * Enlaces legales (privacidad, términos, libro de reclamaciones).
+          * @default []
          */
         "legal"?: string | FooterLink[];
         /**
@@ -18967,10 +23353,12 @@ declare namespace LocalJSX {
         "logo"?: string;
         /**
           * Redes y canales: array o JSON `[{ "label": "Correo", "href": "mailto:…", "icon": "mail" }]`.
+          * @default []
          */
         "social"?: string | FooterLink[];
         /**
           * Aspecto: `inverse` (fondo oscuro de --sami-footer-bg) o `surface` (como la página).
+          * @default 'inverse'
          */
         "variant"?: 'inverse' | 'surface';
     }
@@ -18980,24 +23368,29 @@ declare namespace LocalJSX {
     interface SamiSkeleton {
         /**
           * Alto CSS (por línea).
+          * @default '12px'
          */
         "height"?: string;
         /**
           * Número de líneas de texto; la última es más corta.
+          * @default 1
          */
         "lines"?: number;
         /**
           * Radio CSS.
+          * @default '6px'
          */
         "radius"?: string;
         /**
           * Ancho CSS.
+          * @default '100%'
          */
         "width"?: string;
     }
     interface SamiSlider {
         /**
           * Muestra el indicador "Slide n/total".
+          * @default false
          */
         "showStatus"?: boolean;
     }
@@ -19018,10 +23411,12 @@ declare namespace LocalJSX {
         "group"?: string;
         /**
           * Solo se arrastra desde el asa (deja el resto del elemento para clics y selección de texto).
+          * @default true
          */
         "handle"?: boolean;
         /**
           * Elementos: array o JSON `[{ "id": "1", "label": "…", "description": "…" }]`.
+          * @default []
          */
         "items"?: string | SortableItem[];
         /**
@@ -19034,6 +23429,7 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiSortableCustomEvent<SortableChange>) => void;
         /**
           * En pantallas táctiles, milisegundos de pulsación antes de levantar el elemento (120–1500).
+          * @default 300
          */
         "pressDelay"?: number;
     }
@@ -19050,18 +23446,22 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Muestra `label` también en pantalla, junto al indicador.
+          * @default false
          */
         "showLabel"?: boolean;
         /**
           * Tamaño: sm 16px, md 24px, lg 40px o un número en píxeles.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md' | 'lg' | number;
         /**
           * Color: acento, el del texto que lo rodea o apagado.
+          * @default 'accent'
          */
         "tone"?: 'accent' | 'current' | 'muted';
         /**
           * Forma: anillo que gira o tres puntos que laten.
+          * @default 'ring'
          */
         "variant"?: 'ring' | 'dots';
     }
@@ -19077,6 +23477,7 @@ declare namespace LocalJSX {
         "delta"?: number;
         /**
           * Sufijo del delta: "%" o "pp" (puntos porcentuales).
+          * @default '%'
          */
         "deltaSuffix"?: string;
         /**
@@ -19085,14 +23486,17 @@ declare namespace LocalJSX {
         "hint"?: string;
         /**
           * Si true, bajar es bueno (churn, tiempo de respuesta, costes).
+          * @default false
          */
         "invert"?: boolean;
         /**
           * Etiqueta (sin dos puntos al final).
+          * @default ''
          */
         "label"?: string;
         /**
           * Estado de carga: esqueleto con la forma final.
+          * @default false
          */
         "loading"?: boolean;
         /**
@@ -19105,10 +23509,12 @@ declare namespace LocalJSX {
         "trend"?: string | number[];
         /**
           * Valor ya formateado: "$184,2 mil", "2.431", "2,4 %".
+          * @default ''
          */
         "value"?: string;
         /**
           * Superficie: con borde (por defecto) o plana (dentro de otro panel).
+          * @default 'panel'
          */
         "variant"?: 'panel' | 'plain';
     }
@@ -19121,10 +23527,12 @@ declare namespace LocalJSX {
     interface SamiStepper {
         /**
           * Permite volver a pasos completados haciendo clic.
+          * @default false
          */
         "clickable"?: boolean;
         /**
           * Índice del paso actual (desde 0).
+          * @default 0
          */
         "current"?: number;
         /**
@@ -19133,10 +23541,12 @@ declare namespace LocalJSX {
         "onSamiStepClick"?: (event: SamiStepperCustomEvent<number>) => void;
         /**
           * Disposición. En pantallas estrechas el horizontal muestra solo el paso actual.
+          * @default 'horizontal'
          */
         "orientation"?: 'horizontal' | 'vertical';
         /**
           * Pasos: array o JSON `[{ "label": "Cuenta", "description": "Datos básicos" }]`.
+          * @default []
          */
         "steps"?: string | StepItem[];
     }
@@ -19150,6 +23560,7 @@ declare namespace LocalJSX {
     interface SamiStopwatch {
         /**
           * Temporizador: duración en segundos.
+          * @default 300
          */
         "duration"?: number;
         /**
@@ -19158,10 +23569,12 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Cronómetro: permite marcar vueltas.
+          * @default true
          */
         "laps"?: boolean;
         /**
           * Cronómetro o temporizador.
+          * @default 'stopwatch'
          */
         "mode"?: 'stopwatch' | 'timer';
         /**
@@ -19186,10 +23599,12 @@ declare namespace LocalJSX {
         "onSamiStart"?: (event: SamiStopwatchCustomEvent<{ elapsed: number }>) => void;
         /**
           * Temporizador: tiempos rápidos, en segundos y separados por coma. Vacío para ocultarlos.
+          * @default '60,300,600,1500'
          */
         "presets"?: string;
         /**
           * Muestra las décimas de segundo.
+          * @default true
          */
         "tenths"?: boolean;
     }
@@ -19206,6 +23621,7 @@ declare namespace LocalJSX {
         "cuisine"?: string;
         /**
           * Moneda ISO 4217.
+          * @default 'PEN'
          */
         "currency"?: string;
         /**
@@ -19222,6 +23638,7 @@ declare namespace LocalJSX {
         "distance"?: string;
         /**
           * Guardado en favoritos.
+          * @default false
          */
         "favorite"?: boolean;
         /**
@@ -19230,6 +23647,7 @@ declare namespace LocalJSX {
         "heading": string;
         /**
           * Oculta el botón de favorito.
+          * @default false
          */
         "hideFavorite"?: boolean;
         /**
@@ -19242,6 +23660,7 @@ declare namespace LocalJSX {
         "image"?: string;
         /**
           * `vertical` (portada arriba) u `horizontal` (fila compacta para listas).
+          * @default 'vertical'
          */
         "layout"?: 'vertical' | 'horizontal';
         /**
@@ -19274,6 +23693,7 @@ declare namespace LocalJSX {
         "ratingCount"?: number;
         /**
           * Estado del local.
+          * @default 'open'
          */
         "status"?: 'open' | 'closed' | 'paused' | 'busy';
     }
@@ -19292,10 +23712,12 @@ declare namespace LocalJSX {
     interface SamiSwitch {
         /**
           * Activado.
+          * @default false
          */
         "checked"?: boolean;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -19308,6 +23730,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Coloca el interruptor después del texto (filas de ajustes).
+          * @default false
          */
         "labelFirst"?: boolean;
         /**
@@ -19320,6 +23743,7 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiSwitchCustomEvent<boolean>) => void;
         /**
           * value enviado con el formulario cuando está activado.
+          * @default 'on'
          */
         "value"?: string;
     }
@@ -19335,6 +23759,7 @@ declare namespace LocalJSX {
         "hour12"?: boolean;
         /**
           * Datos que se muestran, en orden y separados por coma: `time`, `date`, `zone`, `language`, `connection`, `screen`, `scheme`, `battery`, `device`, `browser`. La batería solo aparece si el navegador la da a conocer.
+          * @default 'time,date,zone,language,connection,screen,scheme,battery,device'
          */
         "items"?: string;
         /**
@@ -19353,6 +23778,7 @@ declare namespace LocalJSX {
     interface SamiTabs {
         /**
           * Pestañas: array o JSON `[{ "value": "resumen", "label": "Resumen" }]`.
+          * @default []
          */
         "items"?: string | TabItem[];
         /**
@@ -19365,6 +23791,7 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiTabsCustomEvent<string>) => void;
         /**
           * Disposición: pestañas arriba o en columna a la izquierda (ajustes, perfiles). En móvil la vertical pasa a horizontal.
+          * @default 'horizontal'
          */
         "orientation"?: 'horizontal' | 'vertical';
         /**
@@ -19373,68 +23800,84 @@ declare namespace LocalJSX {
         "value"?: string;
         /**
           * Estilo: subrayado (`line`) o píldora (`pill`).
+          * @default 'line'
          */
         "variant"?: 'line' | 'pill';
     }
     interface SamiTag {
         /**
           * Alineación del texto.
+          * @default 'left'
          */
         "align"?: string;
         /**
           * Fondo (valor CSS).
+          * @default ''
          */
         "background"?: string;
         /**
           * Valor CSS de `border-radius`.
+          * @default ''
          */
         "borderRadius"?: string;
         /**
           * Valor CSS de `bottom`.
+          * @default ''
          */
         "bottom"?: string;
         /**
           * Color del texto (valor CSS).
+          * @default ''
          */
         "color"?: string;
         /**
           * Valor CSS de `font-weight`.
+          * @default ''
          */
         "fontWeight"?: string;
         /**
           * Alto (valor CSS).
+          * @default ''
          */
         "height"?: string;
         /**
           * Valor CSS de `left`.
+          * @default 'initial'
          */
         "left"?: string;
         /**
           * Valor CSS de `line-height`.
+          * @default ''
          */
         "lineHeight"?: string;
         /**
           * Posición CSS de la etiqueta.
+          * @default 'relative'
          */
         "position"?: string;
         /**
           * Valor CSS de `right`.
+          * @default ''
          */
         "right"?: string;
         /**
           * Valor CSS de `top`.
+          * @default ''
          */
         "top"?: string;
         /**
           * Transición CSS, p. ej. `filter 200ms linear, transform 200ms linear`.
+          * @default ''
          */
         "transition"?: string;
         /**
           * Ancho (valor CSS).
+          * @default ''
          */
         "width"?: string;
         /**
           * Valor CSS de `z-index`.
+          * @default ''
          */
         "zIndex"?: string;
     }
@@ -19445,6 +23888,7 @@ declare namespace LocalJSX {
     interface SamiTextField {
         /**
           * Enfoca el campo al montarse.
+          * @default false
          */
         "autoFocus"?: boolean;
         /**
@@ -19457,6 +23901,7 @@ declare namespace LocalJSX {
         "checkSpelling"?: boolean;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -19465,10 +23910,12 @@ declare namespace LocalJSX {
         "error"?: string;
         /**
           * Etiqueta flotante: dentro del campo y sube al escribir o enfocar.
+          * @default false
          */
         "floating"?: boolean;
         /**
           * Oculta la etiqueta visualmente (sigue siendo el nombre accesible).
+          * @default false
          */
         "hideLabel"?: boolean;
         /**
@@ -19533,14 +23980,21 @@ declare namespace LocalJSX {
         "prefixText"?: string;
         /**
           * Solo lectura (p. ej. un enlace para copiar).
+          * @default false
          */
         "readonly"?: boolean;
         /**
           * Obligatorio.
+          * @default false
          */
         "required"?: boolean;
         /**
+          * Mensaje si el campo es obligatorio y está vacío. Por defecto: «Completa este campo».
+         */
+        "requiredMessage"?: string;
+        /**
           * Tamaño del control.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md';
         /**
@@ -19549,10 +24003,16 @@ declare namespace LocalJSX {
         "suffixText"?: string;
         /**
           * Tipo nativo (text, email, search, month, number, password, url…).
+          * @default 'text'
          */
         "type"?: string;
         /**
+          * Cómo se valida. `proactive` (por defecto): tras el primer intento se valida mientras se escribe y el error desaparece en cuanto el valor es correcto. `reactive`: solo al pedirlo (`checkValidity()` o el envío de `sami-form`); el error se queda hasta entonces. Si se omite, se hereda del `sami-form` (o del contenedor con `validation`) más cercano.
+         */
+        "validation"?: ValidationMode;
+        /**
           * Valor.
+          * @default ''
          */
         "value"?: string;
     }
@@ -19563,10 +24023,12 @@ declare namespace LocalJSX {
     interface SamiTextarea {
         /**
           * Crece con el contenido.
+          * @default false
          */
         "autoResize"?: boolean;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -19575,6 +24037,7 @@ declare namespace LocalJSX {
         "error"?: string;
         /**
           * Oculta la etiqueta visualmente (sigue siendo el nombre accesible).
+          * @default false
          */
         "hideLabel"?: boolean;
         /**
@@ -19587,6 +24050,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Filas máximas con autoResize; después aparece scroll.
+          * @default 12
          */
         "maxRows"?: number;
         /**
@@ -19619,18 +24083,30 @@ declare namespace LocalJSX {
         "placeholder"?: string;
         /**
           * Solo lectura.
+          * @default false
          */
         "readonly"?: boolean;
         /**
           * Obligatorio.
+          * @default false
          */
         "required"?: boolean;
         /**
+          * Mensaje si el campo es obligatorio y está vacío. Por defecto: «Completa este campo».
+         */
+        "requiredMessage"?: string;
+        /**
           * Filas visibles iniciales.
+          * @default 4
          */
         "rows"?: number;
         /**
+          * Cómo se valida. `proactive` (por defecto): tras el primer intento se valida mientras se escribe y el error desaparece en cuanto el valor es correcto. `reactive`: solo al pedirlo (`checkValidity()` o el envío de `sami-form`); el error se queda hasta entonces. Si se omite, se hereda del `sami-form` (o del contenedor con `validation`) más cercano.
+         */
+        "validation"?: ValidationMode;
+        /**
           * Valor.
+          * @default ''
          */
         "value"?: string;
     }
@@ -19646,6 +24122,7 @@ declare namespace LocalJSX {
     interface SamiThemeEditor {
         /**
           * Nombre del archivo exportado (sin extensión).
+          * @default 'sami-theme'
          */
         "fileName"?: string;
         /**
@@ -19654,6 +24131,7 @@ declare namespace LocalJSX {
         "heading"?: string;
         /**
           * Aplica cada cambio al momento. Con `false`, solo emite `samiThemeChange` y exporta.
+          * @default true
          */
         "live"?: boolean;
         /**
@@ -19666,18 +24144,22 @@ declare namespace LocalJSX {
         "persist"?: string;
         /**
           * Muestra los temas de partida.
+          * @default true
          */
         "presets"?: boolean;
         /**
           * Muestra al lado una pantalla de ejemplo (en claro u oscuro) que cambia con el tema.
+          * @default false
          */
         "preview"?: boolean;
         /**
           * Dónde se aplica: `:root` (toda la página, por defecto) o un selector CSS.
+          * @default ':root'
          */
         "target"?: string;
         /**
           * Tema inicial: objeto `ThemeConfig` o JSON.
+          * @default {}
          */
         "value"?: string | ThemeConfig;
     }
@@ -19692,6 +24174,7 @@ declare namespace LocalJSX {
         "onSamiThemeChange"?: (event: SamiThemeToggleCustomEvent<'light' | 'dark'>) => void;
         /**
           * Tamaño del botón.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md';
     }
@@ -19731,6 +24214,7 @@ declare namespace LocalJSX {
         "kind"?: string;
         /**
           * `horizontal` (talón a la derecha) o `vertical` (talón abajo, para móvil).
+          * @default 'horizontal'
          */
         "layout"?: 'horizontal' | 'vertical';
         /**
@@ -19747,6 +24231,7 @@ declare namespace LocalJSX {
         "seat"?: string;
         /**
           * Estado.
+          * @default 'valid'
          */
         "status"?: 'valid' | 'used' | 'cancelled';
         /**
@@ -19771,10 +24256,12 @@ declare namespace LocalJSX {
         "checkoutLabel"?: string;
         /**
           * Moneda ISO 4217.
+          * @default 'PEN'
          */
         "currency"?: string;
         /**
           * Muestra «Quedan N» por debajo de este número.
+          * @default 20
          */
         "fewThreshold"?: number;
         /**
@@ -19783,6 +24270,7 @@ declare namespace LocalJSX {
         "heading"?: string;
         /**
           * Máximo de entradas por compra (todas juntas).
+          * @default 10
          */
         "maxTotal"?: number;
         /**
@@ -19795,10 +24283,12 @@ declare namespace LocalJSX {
         "onSamiCheckout"?: (event: SamiTicketSelectorCustomEvent<{ value: Record<string, number>; lines: TicketLine[]; total: number; count: number }>) => void;
         /**
           * Tipos de entrada (array o JSON).
+          * @default []
          */
         "tickets"?: string | TicketType[];
         /**
           * Cantidades: `{ id: n }` (objeto o JSON).
+          * @default {}
          */
         "value"?: string | Record<string, number>;
     }
@@ -19812,6 +24302,7 @@ declare namespace LocalJSX {
     interface SamiTimePicker {
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -19820,6 +24311,7 @@ declare namespace LocalJSX {
         "error"?: string;
         /**
           * Oculta la etiqueta (sigue disponible para lectores de pantalla).
+          * @default false
          */
         "hideLabel"?: boolean;
         /**
@@ -19828,6 +24320,7 @@ declare namespace LocalJSX {
         "hint"?: string;
         /**
           * Reloj de 12 o 24 horas; `auto` sigue el idioma de la página.
+          * @default 'auto'
          */
         "hourCycle"?: 'auto' | '12' | '24';
         /**
@@ -19856,18 +24349,22 @@ declare namespace LocalJSX {
         "placeholder"?: string;
         /**
           * Obligatorio.
+          * @default false
          */
         "required"?: boolean;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md';
         /**
           * Minutos entre opciones de la lista.
+          * @default 30
          */
         "step"?: number;
         /**
           * Valor "HH:MM" (24 h).
+          * @default ''
          */
         "value"?: string;
     }
@@ -19882,6 +24379,7 @@ declare namespace LocalJSX {
         "at"?: string | number;
         /**
           * Decimales del porcentaje.
+          * @default 1
          */
         "decimals"?: number;
         /**
@@ -19890,6 +24388,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Periodos, separados por coma: `day`, `week`, `month`, `quarter`, `year`.
+          * @default 'day,week,month,year'
          */
         "periods"?: string;
     }
@@ -19904,14 +24403,17 @@ declare namespace LocalJSX {
     interface SamiTimeSlots {
         /**
           * Días cerrados de la semana (0 = domingo … 6 = sábado).
+          * @default [0]
          */
         "closedDays"?: string | number[];
         /**
           * Días visibles a la vez.
+          * @default 7
          */
         "days"?: number;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -19920,10 +24422,12 @@ declare namespace LocalJSX {
         "error"?: string;
         /**
           * Primera hora del día («HH:MM»).
+          * @default '09:00'
          */
         "from"?: string;
         /**
           * Oculta la etiqueta visible.
+          * @default false
          */
         "hideLabel"?: boolean;
         /**
@@ -19932,10 +24436,12 @@ declare namespace LocalJSX {
         "hint"?: string;
         /**
           * Formato de hora: el del idioma (`auto`), 24 h o 12 h (a. m. / p. m.). Igual que sami-time-picker.
+          * @default 'auto'
          */
         "hourCycle"?: 'auto' | '12' | '24';
         /**
           * Minutos entre huecos.
+          * @default 30
          */
         "interval"?: number;
         /**
@@ -19968,6 +24474,7 @@ declare namespace LocalJSX {
         "taken"?: string | string[];
         /**
           * Hora de cierre («HH:MM»): el último hueco empieza antes.
+          * @default '18:00'
          */
         "to"?: string;
         /**
@@ -19983,6 +24490,7 @@ declare namespace LocalJSX {
     interface SamiTimeline {
         /**
           * Variante compacta (menos espacio vertical).
+          * @default false
          */
         "compact"?: boolean;
         /**
@@ -19991,6 +24499,7 @@ declare namespace LocalJSX {
         "emptyText"?: string;
         /**
           * Eventos: array o JSON, del más reciente al más antiguo.
+          * @default []
          */
         "items"?: string | TimelineItem[];
     }
@@ -20005,10 +24514,12 @@ declare namespace LocalJSX {
     interface SamiToaster {
         /**
           * Máximo de avisos visibles a la vez.
+          * @default 3
          */
         "max"?: number;
         /**
           * Posición en pantalla.
+          * @default 'bottom-right'
          */
         "position"?: 'bottom-right' | 'bottom-center' | 'top-right';
     }
@@ -20023,10 +24534,12 @@ declare namespace LocalJSX {
     interface SamiToggleButton {
         /**
           * Atributo que se alterna en el destino: `class` (por defecto) u otro (`hidden`, `open`, `data-*`, `aria-*`).
+          * @default 'class'
          */
         "attribute"?: string;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -20035,6 +24548,7 @@ declare namespace LocalJSX {
         "icon"?: string;
         /**
           * Solo icono (`label` queda como nombre accesible).
+          * @default false
          */
         "iconOnly"?: boolean;
         /**
@@ -20043,6 +24557,7 @@ declare namespace LocalJSX {
         "iconPressed"?: string;
         /**
           * Texto (y nombre accesible).
+          * @default ''
          */
         "label"?: string;
         /**
@@ -20055,10 +24570,12 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiToggleButtonCustomEvent<boolean>) => void;
         /**
           * Estado.
+          * @default false
          */
         "pressed"?: boolean;
         /**
           * Tamaño.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md';
         /**
@@ -20067,6 +24584,7 @@ declare namespace LocalJSX {
         "target"?: string;
         /**
           * Valor: la clase que se alterna, o el valor del atributo (vacío = atributo booleano).
+          * @default ''
          */
         "value"?: string;
     }
@@ -20079,6 +24597,7 @@ declare namespace LocalJSX {
     interface SamiToolbar {
         /**
           * Muestra el botón atrás.
+          * @default false
          */
         "back"?: boolean;
         /**
@@ -20095,6 +24614,7 @@ declare namespace LocalJSX {
         "heading"?: string;
         /**
           * Nivel del título (1 por defecto: el título de la pantalla).
+          * @default 1
          */
         "headingLevel"?: 1 | 2 | 3;
         /**
@@ -20103,6 +24623,7 @@ declare namespace LocalJSX {
         "onSamiBack"?: (event: SamiToolbarCustomEvent<void>) => void;
         /**
           * Fija la barra arriba al hacer scroll.
+          * @default true
          */
         "sticky"?: boolean;
     }
@@ -20116,18 +24637,22 @@ declare namespace LocalJSX {
     interface SamiTooltip {
         /**
           * Retraso antes de mostrarse con el ratón (ms). Con teclado aparece al instante.
+          * @default 400
          */
         "delay"?: number;
         /**
           * Enlaza la pista con aria-describedby. Desactívalo cuando la pista solo repite el nombre accesible del control (p. ej. iconos de una barra lateral contraída), para que el lector de pantalla no lo lea dos veces.
+          * @default true
          */
         "describe"?: boolean;
         /**
           * Posición preferida; si no cabe, se coloca en el lado opuesto.
+          * @default 'top'
          */
         "placement"?: 'top' | 'bottom' | 'left' | 'right';
         /**
           * Texto de la pista.
+          * @default ''
          */
         "text"?: string;
     }
@@ -20147,10 +24672,12 @@ declare namespace LocalJSX {
         "menuLabel"?: string;
         /**
           * Lado del botón de navegación.
+          * @default 'start'
          */
         "menuPlacement"?: 'start' | 'end';
         /**
           * Solo en móvil: se oculta cuando la barra lateral está fija.
+          * @default false
          */
         "mobileOnly"?: boolean;
         /**
@@ -20179,6 +24706,7 @@ declare namespace LocalJSX {
     interface SamiTour {
         /**
           * Se abre solo al cargar (si `storage-key` no indica que ya se vio).
+          * @default false
          */
         "autoStart"?: boolean;
         /**
@@ -20191,10 +24719,12 @@ declare namespace LocalJSX {
         "doneLabel"?: string;
         /**
           * Oculta «Anterior».
+          * @default false
          */
         "hideBack"?: boolean;
         /**
           * Paso actual (desde 0).
+          * @default 0
          */
         "index"?: number;
         /**
@@ -20220,14 +24750,17 @@ declare namespace LocalJSX {
         "onSamiStepChange"?: (event: SamiTourCustomEvent<{ index: number; step: TourStep }>) => void;
         /**
           * Abierto.
+          * @default false
          */
         "open"?: boolean;
         /**
           * Oscurece la página y resalta el elemento señalado.
+          * @default false
          */
         "spotlight"?: boolean;
         /**
           * Pasos (array o JSON).
+          * @default []
          */
         "steps"?: string | TourStep[];
         /**
@@ -20236,10 +24769,12 @@ declare namespace LocalJSX {
         "storageKey"?: string;
         /**
           * `accent`: globo de color de acento (anuncio). `surface`: globo claro.
+          * @default 'accent'
          */
         "variant"?: 'accent' | 'surface';
         /**
           * Ancho del globo.
+          * @default '320px'
          */
         "width"?: string;
     }
@@ -20253,6 +24788,7 @@ declare namespace LocalJSX {
     interface SamiTransfer {
         /**
           * Desactiva todo el campo.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -20261,10 +24797,12 @@ declare namespace LocalJSX {
         "error"?: string;
         /**
           * Muestra un filtro encima de cada lista.
+          * @default true
          */
         "filterable"?: boolean;
         /**
           * Altura de cada lista (CSS).
+          * @default '280px'
          */
         "height"?: string;
         /**
@@ -20285,6 +24823,7 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiTransferCustomEvent<string[]>) => void;
         /**
           * Opciones: array o JSON `[{ "value": "a", "label": "A", "description": "…" }]`, o textos sueltos.
+          * @default []
          */
         "options"?: string | Array<TransferOption | string>;
         /**
@@ -20297,6 +24836,7 @@ declare namespace LocalJSX {
         "targetLabel"?: string;
         /**
           * Valores de la lista de la derecha: array o JSON.
+          * @default []
          */
         "value"?: string | string[];
     }
@@ -20312,14 +24852,17 @@ declare namespace LocalJSX {
     interface SamiTree {
         /**
           * Casillas de verificación (selección múltiple con estado mixto).
+          * @default false
          */
         "checkable"?: boolean;
         /**
           * Ids de las hojas marcadas (`checkable`): array o JSON.
+          * @default []
          */
         "checked"?: string | string[];
         /**
           * Ids de los nodos abiertos.
+          * @default []
          */
         "expanded"?: string | string[];
         /**
@@ -20328,14 +24871,17 @@ declare namespace LocalJSX {
         "filterPlaceholder"?: string;
         /**
           * Buscador sobre el árbol.
+          * @default false
          */
         "filterable"?: boolean;
         /**
           * Líneas guía de cada nivel.
+          * @default true
          */
         "guides"?: boolean;
         /**
           * Nodos: array o JSON `[{ "id": "a", "label": "A", "children": [...] }]`.
+          * @default []
          */
         "items"?: string | TreeItem[];
         /**
@@ -20360,10 +24906,12 @@ declare namespace LocalJSX {
         "onSamiToggle"?: (event: SamiTreeCustomEvent<{ id: string; expanded: boolean }>) => void;
         /**
           * Id del nodo elegido.
+          * @default ''
          */
         "selected"?: string;
         /**
           * `files`: iconos de carpeta y archivo cuando el nodo no trae icono.
+          * @default 'default'
          */
         "variant"?: 'default' | 'files';
     }
@@ -20377,6 +24925,7 @@ declare namespace LocalJSX {
     interface SamiUsageCard {
         /**
           * Versión mínima: anillo con el porcentaje (p. ej. en la barra lateral contraída).
+          * @default false
          */
         "compact"?: boolean;
         /**
@@ -20401,14 +24950,17 @@ declare namespace LocalJSX {
         "linkLabel"?: string;
         /**
           * Límite.
+          * @default 100
          */
         "max"?: number;
         /**
           * Tono o estado (`degraded`, `critical`…); `auto` según el porcentaje.
+          * @default 'auto'
          */
         "tone"?: 'accent' | 'success' | 'warning' | 'danger' | 'auto' | ToneOrStatus;
         /**
           * Consumo actual.
+          * @default 0
          */
         "value"?: number;
         /**
@@ -20420,7 +24972,9 @@ declare namespace LocalJSX {
      * Tarjeta de vídeo para listas y recomendados: miniatura con duración,
      * barra de lo ya visto y «EN VIVO», título (2 líneas), canal con avatar y
      * verificado, vistas y fecha relativa. `layout="horizontal"` para la
-     * columna de «a continuación».
+     * columna de «a continuación»; `layout="short"` para vídeos verticales 9:16
+     * (reels, shorts, TikTok): el título va sobre la imagen y la insignia arriba
+     * (la red: «Instagram», «TikTok»).
      */
     interface SamiVideoCard {
         /**
@@ -20448,11 +25002,13 @@ declare namespace LocalJSX {
          */
         "href"?: string;
         /**
-          * `vertical` u `horizontal`.
+          * `vertical`, `horizontal` o `short` (vídeo vertical 9:16 con el título encima).
+          * @default 'vertical'
          */
-        "layout"?: 'vertical' | 'horizontal';
+        "layout"?: 'vertical' | 'horizontal' | 'short';
         /**
           * En directo.
+          * @default false
          */
         "live"?: boolean;
         /**
@@ -20469,6 +25025,7 @@ declare namespace LocalJSX {
         "thumbnail"?: string;
         /**
           * Canal verificado.
+          * @default false
          */
         "verified"?: boolean;
         /**
@@ -20492,14 +25049,17 @@ declare namespace LocalJSX {
     interface SamiVirtualKeyboard {
         /**
           * Tecla de separador decimal (solo `numeric`).
+          * @default false
          */
         "decimal"?: boolean;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled"?: boolean;
         /**
           * Muestra la tecla Intro.
+          * @default true
          */
         "enterKey"?: boolean;
         /**
@@ -20512,10 +25072,12 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Teclas: `text` (letras y símbolos) o `numeric` (números).
+          * @default 'text'
          */
         "layout"?: VirtualKeyboardLayout;
         /**
           * Sin `target`: muestra lo escrito como puntos (claves).
+          * @default false
          */
         "masked"?: boolean;
         /**
@@ -20536,10 +25098,12 @@ declare namespace LocalJSX {
         "onSamiKey"?: (event: SamiVirtualKeyboardCustomEvent<{ key: string }>) => void;
         /**
           * Orden de las teclas: `off` (ordenadas), `load` (al azar al abrir) o `press` (al azar tras cada pulsación).
+          * @default 'off'
          */
         "shuffle"?: VirtualKeyboardShuffle;
         /**
           * Tamaño de las teclas.
+          * @default 'md'
          */
         "size"?: 'sm' | 'md' | 'lg';
         /**
@@ -20548,6 +25112,7 @@ declare namespace LocalJSX {
         "target"?: string;
         /**
           * Texto escrito (sin `target`).
+          * @default ''
          */
         "value"?: string;
     }
@@ -20563,14 +25128,17 @@ declare namespace LocalJSX {
     interface SamiWeeklyHours {
         /**
           * Horario que se pone al abrir un día cerrado.
+          * @default '09:00-18:00'
          */
         "defaultRange"?: string;
         /**
           * Deshabilitado.
+          * @default false
          */
         "disabled"?: boolean;
         /**
           * Oculta la etiqueta visible.
+          * @default false
          */
         "hideLabel"?: boolean;
         /**
@@ -20583,6 +25151,7 @@ declare namespace LocalJSX {
         "label": string;
         /**
           * Tramos máximos por día.
+          * @default 3
          */
         "maxRanges"?: number;
         /**
@@ -20595,10 +25164,12 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiWeeklyHoursCustomEvent<WeeklyHoursValue>) => void;
         /**
           * Minutos entre opciones de hora.
+          * @default 30
          */
         "step"?: number;
         /**
           * Horario: `{"mon":[["09:00","18:00"]],"sat":[]}` (JSON u objeto).
+          * @default {}
          */
         "value"?: string | WeeklyHoursValue;
     }
@@ -20612,6 +25183,7 @@ declare namespace LocalJSX {
     interface SamiWheelPicker {
         /**
           * Columnas: JSON o array de `{ name, label?, options, value? }`.
+          * @default []
          */
         "columns"?: string | WheelColumn[];
         /**
@@ -20624,6 +25196,7 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiWheelPickerCustomEvent<{ name: string; value: string; values: Record<string, string> }>) => void;
         /**
           * Filas visibles (impar: la del centro es la elegida).
+          * @default 5
          */
         "visibleRows"?: number;
     }
@@ -20650,14 +25223,17 @@ declare namespace LocalJSX {
     interface SamiWhiteboard {
         /**
           * Nombre del archivo al exportar.
+          * @default 'pizarra'
          */
         "filename"?: string;
         /**
           * Muestra la cuadrícula de puntos.
+          * @default true
          */
         "grid"?: boolean;
         /**
           * Alto del área de dibujo.
+          * @default '560px'
          */
         "height"?: string;
         /**
@@ -20666,6 +25242,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Muestra el minimapa.
+          * @default true
          */
         "minimap"?: boolean;
         /**
@@ -20674,10 +25251,12 @@ declare namespace LocalJSX {
         "onSamiChange"?: (event: SamiWhiteboardCustomEvent<{ elements: WbElement[] }>) => void;
         /**
           * Solo ver (desplazar, acercar y puntero láser).
+          * @default false
          */
         "readonly"?: boolean;
         /**
           * Ajusta a la cuadrícula y a las guías al mover.
+          * @default true
          */
         "snap"?: boolean;
         /**
@@ -20686,6 +25265,7 @@ declare namespace LocalJSX {
         "storageKey"?: string;
         /**
           * Elementos iniciales (array o JSON).
+          * @default []
          */
         "value"?: string | WbElement[];
     }
@@ -20704,6 +25284,7 @@ declare namespace LocalJSX {
         "backLabel"?: string;
         /**
           * Paso visible (desde 0).
+          * @default 0
          */
         "current"?: number;
         /**
@@ -20712,6 +25293,7 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Valida cada paso antes de avanzar. Sin validación se puede saltar libremente.
+          * @default true
          */
         "linear"?: boolean;
         /**
@@ -20751,213 +25333,2288 @@ declare namespace LocalJSX {
         "label"?: string;
         /**
           * Muestra los segundos.
+          * @default false
          */
         "seconds"?: boolean;
         /**
           * Incluye primero la zona del sistema («Aquí»).
+          * @default true
          */
         "showLocal"?: boolean;
         /**
           * Zonas: «America/Lima|Lima, Europe/Madrid|Madrid» (zona y nombre opcional) o JSON (`["Asia/Tokyo"]`, `[{ "zone": "Asia/Tokyo", "label": "Oficina de Tokio" }]`).
+          * @default 'Europe/Madrid, America/New_York, Asia/Tokyo'
          */
         "zones"?: string | Array<string | WorldClockZone>;
     }
+
+    interface SamiAccordionAttributes {
+        "multiple": boolean;
+        "bordered": boolean;
+        "toggleAll": boolean;
+    }
+    interface SamiAccordionItemAttributes {
+        "heading": string;
+        "description": string;
+        "open": boolean;
+        "disabled": boolean;
+        "level": number;
+        "icon": string;
+    }
+    interface SamiAccountButtonAttributes {
+        "name": string;
+        "description": string;
+        "src": string;
+        "status": 'online' | 'away' | 'busy' | 'offline';
+        "compact": boolean;
+        "label": string;
+    }
+    interface SamiActionSheetAttributes {
+        "heading": string;
+        "description": string;
+        "buttons": string | ActionSheetButton[];
+        "open": boolean;
+        "cancelLabel": string;
+    }
+    interface SamiAlertAttributes {
+        "tone": AlertTone | ToneOrStatus;
+        "variant": 'soft' | 'outline' | 'solid';
+        "heading": string;
+        "dismissible": boolean;
+        "icon": string;
+    }
+    interface SamiAlertDialogAttributes {
+        "open": boolean;
+        "tone": AlertDialogTone | ToneOrStatus;
+        "heading": string;
+        "message": string;
+        "icon": string;
+        "confirmLabel": string;
+        "cancelLabel": string;
+        "confirmText": string;
+        "loading": boolean;
+        "persistent": boolean;
+        "autoClose": number;
+    }
+    interface SamiAmenitiesAttributes {
+        "items": string | Amenity[];
+        "limit": number;
+        "columns": number;
+        "heading": string;
+    }
+    interface SamiAnatomyAttributes {
+        "segments": string | AnatomySegment[];
+        "separator": string;
+        "label": string;
+    }
+    interface SamiAppShellAttributes {
+        "breakpoint": number;
+        "railTexture": boolean;
+        "collapsed": boolean;
+        "storageKey": string;
+    }
+    interface SamiAppSidebarAttributes {
+        "heading": string;
+        "subheading": string;
+        "href": string;
+        "logo": string;
+        "logoText": string;
+        "workspaces": string | SidebarWorkspace[];
+        "workspace": string;
+        "workspaceActions": string | SidebarMenuItem[];
+        "footerHeading": string;
+        "footerDescription": string;
+        "footerIcon": string;
+        "footerAvatar": string;
+        "footerAvatarSrc": string;
+        "footerMenu": string | SidebarMenuItem[];
+        "width": string;
+        "resizable": boolean;
+        "collapsible": boolean;
+        "collapsed": boolean;
+        "variant": SidebarVariant;
+        "storageKey": string;
+        "label": string;
+        "drawer": boolean;
+    }
+    interface SamiArchitectureAttributes {
+        "lanes": string | ArchitectureLane[];
+        "label": string;
+    }
+    interface SamiArrangeAttributes {
+        "editing": boolean;
+        "layout": 'stack' | 'row' | 'grid' | 'none';
+        "minColumn": string;
+        "gap": string;
+        "storageKey": string;
+        "group": string;
+        "label": string;
+    }
+    interface SamiAuthLayoutAttributes {
+        "variant": 'card' | 'split';
+        "brand": string;
+        "heading": string;
+        "description": string;
+        "icon": string;
+        "tone": 'accent' | 'success' | 'warning' | 'danger' | ToneOrStatus;
+        "headingLevel": 1 | 2 | 3;
+    }
+    interface SamiAvatarAttributes {
+        "name": string;
+        "src": string;
+        "size": number;
+        "status": 'online' | 'away' | 'busy' | 'offline';
+        "shape": 'circle' | 'square';
+        "decorative": boolean;
+    }
+    interface SamiAvatarGroupAttributes {
+        "items": string | AvatarGroupItem[];
+        "max": number;
+        "size": number;
+        "shape": 'circle' | 'square';
+        "label": string;
+    }
+    interface SamiBadgeAttributes {
+        "tone": ToneOrStatus;
+        "variant": 'soft' | 'solid' | 'outline';
+        "dot": boolean;
+        "icon": string;
+        "size": 'sm' | 'md';
+        "shape": 'pill' | 'square';
+    }
+    interface SamiBannerAttributes {
+        "tone": BannerTone | ToneOrStatus;
+        "variant": 'soft' | 'solid';
+        "heading": string;
+        "message": string;
+        "icon": string;
+        "actionLabel": string;
+        "actionHref": string;
+        "dismissible": boolean;
+        "storageKey": string;
+        "sticky": boolean;
+        "centered": boolean;
+    }
+    interface SamiBarcodeScannerAttributes {
+        "label": string;
+        "formats": string | string[];
+        "facing": 'environment' | 'user';
+        "continuous": boolean;
+        "manual": boolean;
+    }
+    interface SamiBlueprintAttributes {
+        "items": string | BlueprintItem[];
+        "unit": string;
+        "size": number;
+        "scaleBar": number;
+        "label": string;
+    }
+    interface SamiBottomNavAttributes {
+        "items": string | BottomNavItem[];
+        "active": string;
+        "label": string;
+        "always": boolean;
+    }
+    interface SamiBrandAttributes {
+        "name": string;
+        "description": string;
+        "href": string;
+        "label": string;
+    }
+    interface SamiBreadcrumbsAttributes {
+        "items": string | BreadcrumbItem[];
+        "maxItems": number;
+        "separator": 'chevron' | 'slash' | 'arrow' | 'pipe' | 'dot';
+    }
+    interface SamiButtonAttributes {
+        "variant": ButtonVariant;
+        "size": ButtonSize;
+        "icon": string;
+        "iconEnd": string;
+        "iconOnly": boolean;
+        "label": string;
+        "loading": boolean;
+        "disabled": boolean;
+        "href": string;
+        "target": string;
+        "type": 'button' | 'submit' | 'reset';
+        "block": boolean;
+        "pressed": boolean;
+        "haspopup": string;
+        "shape": 'default' | 'pill' | 'circle';
+    }
+    interface SamiButtonGroupAttributes {
+        "label": string;
+        "orientation": 'horizontal' | 'vertical';
+        "detached": boolean;
+    }
+    interface SamiCalculatorAttributes {
+        "heading": string;
+        "label": string;
+        "value": number;
+        "shuffle": CalculatorShuffle;
+        "precision": number;
+        "keyboard": boolean;
+        "size": 'sm' | 'md' | 'lg';
+    }
+    interface SamiCalendarAttributes {
+        "events": string | CalendarEvent[];
+        "month": string;
+        "view": View;
+        "views": string;
+        "startHour": number;
+        "endHour": number;
+        "workHours": string;
+        "workDays": string;
+        "slotMinutes": number;
+        "editable": boolean;
+        "selectable": boolean;
+        "peek": boolean;
+        "showTimezone": boolean;
+        "showViewToggle": boolean;
+        "firstDayOfWeek": number;
+        "maxPerDay": number;
+        "label": string;
+    }
+    interface SamiCardCodeAttributes {
+        "box": boolean;
+        "preview": boolean;
+        "directionRight": boolean;
+        "flexDirection": string;
+        "identify": string;
+        "author": string;
+        "authorEmail": string;
+        "backgroundColor": string;
+        "authorFontSize": string;
+        "contentTitleFontSize": string;
+        "contentTitle": string;
+        "contentSubtitleFontSize": string;
+        "contentSubtitle": string;
+        "titleImage": string;
+        "titleImageFontSize": string;
+        "subtitleImage": string;
+        "subtitleImageFontSize": string;
+        "backgroundImage": string;
+        "paddingRight": string;
+        "paddingLeft": string;
+        "marginTop": string;
+        "type": string;
+    }
+    interface SamiCardImageAttributes {
+        "url": string;
+    }
+    interface SamiCarouselAttributes {
+        "label": string;
+        "perView": number;
+        "perViewMobile": number;
+        "gap": number;
+        "autoplay": number;
+        "loop": boolean;
+        "showArrows": boolean;
+        "showDots": boolean;
+        "indicators": 'dots' | 'labels';
+        "peek": number;
+    }
+    interface SamiCartAttributes {
+        "items": string | CartItem[];
+        "currency": string;
+        "heading": string;
+        "merchant": string;
+        "deliveryFee": number;
+        "freeDeliveryFrom": number;
+        "serviceFee": number;
+        "discount": number;
+        "discountLabel": string;
+        "minOrder": number;
+        "promo": boolean;
+        "checkoutLabel": string;
+        "hideCheckout": boolean;
+        "hideSummary": boolean;
+        "editable": boolean;
+    }
+    interface SamiCategoryNavAttributes {
+        "items": string | CategoryItem[];
+        "value": string;
+        "variant": 'tiles' | 'tabs';
+        "minTile": string;
+        "label": string;
+        "deselectable": boolean;
+    }
+    interface SamiChartAttributes {
+        "type": ChartType;
+        "data": string | ChartData;
+        "label": string;
+        "height": number;
+        "compact": boolean;
+        "valueFormat": ValueFormat;
+        "currency": string;
+        "stacked": boolean;
+        "target": number;
+        "targetLabel": string;
+        "texture": boolean;
+        "loading": boolean;
+        "legend": 'auto' | 'none';
+        "view": 'chart' | 'table';
+        "showViewToggle": boolean;
+        "horizontal": boolean;
+        "max": number;
+        "xLabel": string;
+        "yLabel": string;
+        "xFormat": ValueFormat;
+        "showValues": boolean;
+    }
+    interface SamiChatAttributes {
+        "messages": string | ChatMessage[];
+        "heading": string;
+        "subheading": string;
+        "avatar": string;
+        "status": 'online' | 'away' | 'busy' | 'offline';
+        "me": string;
+        "composer": boolean;
+        "placeholder": string;
+        "height": string;
+    }
+    interface SamiCheckboxAttributes {
+        "requiredMessage": string;
+        "validation": ValidationMode;
+        "label": string;
+        "hideLabel": boolean;
+        "hint": string;
+        "error": string;
+        "checked": boolean;
+        "indeterminate": boolean;
+        "name": string;
+        "value": string;
+        "required": boolean;
+        "disabled": boolean;
+    }
+    interface SamiChipGroupAttributes {
+        "label": string;
+        "showLabel": boolean;
+        "options": string | Array<ChipOption | string>;
+        "value": string | string[];
+        "multiple": boolean;
+        "size": 'sm' | 'md';
+    }
+    interface SamiChipsInputAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "value": string | string[];
+        "placeholder": string;
+        "type": 'email' | 'text' | 'person';
+        "options": string | ChipsOption[];
+        "hideLabel": boolean;
+        "max": number;
+        "pattern": string;
+        "patternMessage": string;
+    }
+    interface SamiClockAttributes {
+        "show": 'time' | 'date' | 'datetime';
+        "variant": 'digital' | 'analog' | 'tile';
+        "timezone": string;
+        "hour12": boolean;
+        "seconds": boolean;
+        "dateStyle": 'full' | 'long' | 'medium' | 'short';
+        "label": string;
+        "showZone": boolean;
+        "size": 'sm' | 'md' | 'lg';
+        "plain": boolean;
+        "at": string;
+    }
+    interface SamiCloseButtonAttributes {
+        "label": string;
+        "size": 'sm' | 'md' | 'lg';
+        "inverse": boolean;
+        "disabled": boolean;
+    }
+    interface SamiCodeSnippetAttributes {
+        "code": string;
+        "language": string;
+        "heading": string;
+        "collapsible": boolean;
+        "open": boolean;
+        "maxHeight": string;
+        "format": boolean;
+        "lineNumbers": boolean;
+        "hideHeading": boolean;
+        "runnable": boolean;
+        "runLabel": string;
+        "outputOpen": boolean;
+        "outputLabel": string;
+    }
+    interface SamiCollapseAttributes {
+        "label": string;
+        "labelOpen": string;
+        "open": boolean;
+        "direction": 'vertical' | 'horizontal';
+    }
+    interface SamiColorPickerAttributes {
+        "label": string;
+        "hideLabel": boolean;
+        "value": string;
+        "swatches": string | Array<ColorSwatch | string>;
+        "allowCustom": boolean;
+        "showInput": boolean;
+        "name": string;
+        "hint": string;
+        "disabled": boolean;
+        "showContrast": boolean;
+    }
+    interface SamiComboboxAttributes {
+        "label": string;
+        "hideLabel": boolean;
+        "options": string | Array<ComboboxOption | string>;
+        "value": string | string[];
+        "multiple": boolean;
+        "placeholder": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "size": 'sm' | 'md';
+        "required": boolean;
+        "disabled": boolean;
+        "clearable": boolean;
+        "max": number;
+    }
+    interface SamiCommandPaletteAttributes {
+        "items": string | CommandItem[];
+        "placeholder": string;
+        "hotkey": boolean;
+    }
+    interface SamiCommentsAttributes {
+        "comments": string | CommentItem[];
+        "count": number;
+        "currentUser": string | CommentUser;
+        "sort": 'top' | 'new';
+        "heading": string;
+        "maxLength": number;
+        "readonly": boolean;
+    }
+    interface SamiCompareSliderAttributes {
+        "beforeSrc": string;
+        "afterSrc": string;
+        "beforeAlt": string;
+        "afterAlt": string;
+        "beforeLabel": string;
+        "afterLabel": string;
+        "value": number;
+        "ratio": string;
+        "hideLabels": boolean;
+        "label": string;
+    }
+    interface SamiContactCardAttributes {
+        "name": string;
+        "avatar": string;
+        "logo": string;
+        "role": string;
+        "company": string;
+        "verified": boolean;
+        "responseTime": string;
+        "hours": string;
+        "address": string;
+        "phone": string;
+        "maskPhone": boolean;
+        "whatsapp": string;
+        "whatsappMessage": string;
+        "email": string;
+        "actionLabel": string;
+        "actionIcon": string;
+        "layout": 'card' | 'inline';
+    }
+    interface SamiCookieConsentAttributes {
+        "storageKey": string;
+        "heading": string;
+        "message": string;
+        "policyHref": string;
+        "categories": string | CookieCategory[];
+        "variant": 'bar' | 'card';
+        "open": boolean;
+    }
+    interface SamiCopyButtonAttributes {
+        "text": string;
+        "target": string;
+        "label": string;
+        "copiedLabel": string;
+        "iconOnly": boolean;
+        "variant": ButtonVariant;
+        "size": ButtonSize;
+        "feedbackDuration": number;
+    }
+    interface SamiCountdownAttributes {
+        "target": string;
+        "units": string;
+        "label": string;
+        "size": 'sm' | 'md' | 'lg';
+    }
+    interface SamiCouponAttributes {
+        "value": string;
+        "valueLabel": string;
+        "heading": string;
+        "description": string;
+        "code": string;
+        "expires": string;
+        "status": 'available' | 'applied' | 'used' | 'expired';
+        "tone": 'accent' | 'success' | 'warning' | 'danger';
+        "actionLabel": string;
+    }
+    interface SamiCourseCardAttributes {
+        "heading": string;
+        "image": string;
+        "href": string;
+        "kind": string;
+        "provider": string;
+        "providerLogo": string;
+        "instructor": string;
+        "rating": number;
+        "reviews": number;
+        "level": string;
+        "duration": string;
+        "lessons": number;
+        "skills": string | string[];
+        "certificate": boolean;
+        "badge": string;
+        "price": number;
+        "oldPrice": number;
+        "currency": string;
+        "progress": number;
+        "videoDuration": string;
+        "layout": 'vertical' | 'horizontal';
+    }
+    interface SamiCoverCardAttributes {
+        "heading": string;
+        "href": string;
+        "image": string;
+        "imageAlt": string;
+        "icon": string;
+        "eyebrow": string;
+        "description": string;
+        "ratio": string;
+        "arrow": boolean;
+        "level": 2 | 3 | 4;
+    }
+    interface SamiCurrencyConverterAttributes {
+        "base": string;
+        "quote": string;
+        "buy": number;
+        "sell": number;
+        "bankBuy": number;
+        "bankSell": number;
+        "bonus": number;
+        "direction": 'buy-base' | 'sell-base';
+        "amount": number;
+        "updatedAt": string;
+        "refresh": number;
+        "coupon": boolean;
+        "actionLabel": string;
+    }
+    interface SamiCurriculumAttributes {
+        "modules": string | CurriculumModule[];
+        "current": string;
+        "heading": string;
+        "expanded": boolean;
+        "showSummary": boolean;
+    }
+    interface SamiDataTableAttributes {
+        "columns": string | DataTableColumn[];
+        "rows": string | DataTableRow[];
+        "caption": string;
+        "searchable": boolean;
+        "searchPlaceholder": string;
+        "pageSize": number;
+        "loading": boolean;
+        "rowClickable": boolean;
+        "rowKey": string;
+        "currency": string;
+        "emptyHeading": string;
+        "emptyDescription": string;
+        "density": 'comfortable' | 'compact';
+        "striped": boolean;
+        "bordered": boolean;
+        "selectable": boolean;
+        "selected": string | Array<string | number>;
+        "resizable": boolean;
+        "columnToggle": boolean;
+        "persistKey": string;
+        "infinite": boolean;
+        "hasMore": boolean;
+    }
+    interface SamiDatePickerAttributes {
+        "label": string;
+        "hideLabel": boolean;
+        "type": 'date' | 'month';
+        "value": string;
+        "range": boolean;
+        "min": string;
+        "max": string;
+        "placeholder": string;
+        "firstDayOfWeek": number;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "size": 'sm' | 'md';
+        "required": boolean;
+        "disabled": boolean;
+    }
+    interface SamiDatetimeButtonAttributes {
+        "label": string;
+        "type": Kind;
+        "value": string;
+        "placeholder": string;
+        "minYear": number;
+        "maxYear": number;
+        "minuteStep": number;
+        "name": string;
+        "hint": string;
+        "disabled": boolean;
+    }
+    interface SamiDividerAttributes {
+        "label": string;
+        "orientation": 'horizontal' | 'vertical';
+        "spacing": 'none' | 'sm' | 'md' | 'lg';
+        "align": 'start' | 'center' | 'end';
+    }
+    interface SamiDrawerAttributes {
+        "heading": string;
+        "description": string;
+        "open": boolean;
+        "side": 'right' | 'left' | 'top' | 'bottom';
+        "size": 'sm' | 'md' | 'lg';
+        "persistent": boolean;
+    }
+    interface SamiDropdownAttributes {
+        "border": boolean;
+        "text": string;
+        "width": string;
+        "right": string;
+        "data": string | Array<IListGroup>;
+    }
+    interface SamiEmptyStateAttributes {
+        "icon": string;
+        "heading": string;
+        "description": string;
+        "size": 'md' | 'compact';
+    }
+    interface SamiEventCardAttributes {
+        "heading": string;
+        "image": string;
+        "date": string;
+        "moreDates": number;
+        "venue": string;
+        "city": string;
+        "category": string;
+        "priceFrom": number;
+        "currency": string;
+        "status": 'available' | 'few' | 'soldout' | 'new' | 'cancelled' | 'postponed';
+        "href": string;
+        "layout": 'vertical' | 'horizontal';
+    }
+    interface SamiEventFormAttributes {
+        "value": string | Partial<CalendarEvent>;
+        "people": string | ChipsOption[];
+        "timeZones": string | TimeZoneOption[];
+        "step": number;
+        "defaultDuration": number;
+    }
+    interface SamiExportButtonAttributes {
+        "formats": string | ExportFormat[];
+        "target": string;
+        "columns": string | ExportColumn[];
+        "rows": string | Array<Record<string, unknown>>;
+        "heading": string;
+        "description": string;
+        "filename": string;
+        "currency": string;
+        "totals": boolean;
+        "separator": string;
+        "label": string;
+        "variant": 'primary' | 'secondary' | 'ghost';
+        "size": 'sm' | 'md';
+        "iconOnly": boolean;
+        "disabled": boolean;
+    }
+    interface SamiFabAttributes {
+        "kind": 'link' | 'menu' | 'top';
+        "label": string;
+        "icon": string;
+        "href": string;
+        "external": boolean;
+        "actions": string | FabAction[];
+        "heading": string;
+        "description": string;
+        "extended": boolean;
+        "position": 'bottom-right' | 'bottom-left';
+        "tone": 'accent' | 'success' | 'neutral';
+        "threshold": number;
+    }
+    interface SamiFacetAttributes {
+        "heading": string;
+        "icon": string;
+        "options": string | FacetOption[];
+        "value": string | string[];
+        "multiple": boolean;
+        "limit": number;
+        "collapsed": boolean;
+        "collapsible": boolean;
+        "hideCounts": boolean;
+    }
+    interface SamiFactsAttributes {
+        "items": string | FactItem[];
+        "variant": 'inline' | 'tiles' | 'list';
+        "columns": number;
+        "label": string;
+    }
+    interface SamiFavoriteButtonAttributes {
+        "pressed": boolean;
+        "label": string;
+        "size": 'sm' | 'md' | 'lg';
+        "overlay": boolean;
+        "showLabel": boolean;
+        "disabled": boolean;
+    }
+    interface SamiFeatureCardAttributes {
+        "heading": string;
+        "description": string;
+        "number": string;
+        "icon": string;
+        "image": string;
+        "items": string | string[];
+        "badge": string;
+        "href": string;
+        "linkLabel": string;
+        "level": 2 | 3 | 4;
+        "variant": 'outline' | 'filled' | 'plain';
+    }
+    interface SamiFileConverterAttributes {
+        "heading": string;
+        "description": string;
+        "accept": string;
+        "target": TargetFormat;
+        "maxSizeMb": number;
+        "maxFiles": number;
+        "merge": boolean;
+        "quality": number;
+        "pageSize": 'a4' | 'letter' | 'fit';
+        "autoConvert": boolean;
+    }
+    interface SamiFileUploadAttributes {
+        "label": string;
+        "hint": string;
+        "accept": string;
+        "multiple": boolean;
+        "maxSizeMb": number;
+        "maxFiles": number;
+        "name": string;
+        "error": string;
+        "disabled": boolean;
+    }
+    interface SamiFilterPillAttributes {
+        "label": string;
+        "icon": string;
+        "summary": string;
+        "count": number;
+        "active": boolean;
+        "toggle": boolean;
+        "open": boolean;
+        "panelWidth": string;
+        "actions": boolean;
+        "applyLabel": string;
+        "align": 'start' | 'end';
+    }
+    interface SamiFormAttributes {
+        "validation": ValidationMode;
+    }
+    interface SamiGridAttributes {
+        "align": string;
+        "type": string;
+        "padding": string;
+    }
+    interface SamiGuestPickerAttributes {
+        "rows": string | GuestRow[];
+        "value": string | GuestValue;
+        "maxTotal": number;
+        "excludeFromTotal": string;
+        "label": string;
+        "note": string;
+    }
+    interface SamiHeaderAttributes {
+        "position": string;
+        "desktop": boolean;
+        "display": string;
+        "align": string;
+    }
+    interface SamiHeaderMobileAttributes {
+        "position": string;
+    }
+    interface SamiHeroAttributes {
+        "eyebrow": string;
+        "heading": string;
+        "description": string;
+        "image": string;
+        "imageAlt": string;
+        "layout": 'split' | 'cover' | 'center';
+        "stats": string | HeroStat[];
+        "level": 1 | 2;
+    }
+    interface SamiHyperlinkAttributes {
+        "color": string;
+        "position": string;
+        "borderStyle": string;
+        "borderWidth": string;
+        "decoration": string;
+        "background": string;
+        "hyperlinkType": string;
+        "onlyDesktop": boolean;
+    }
+    interface SamiIconAttributes {
+        "name": string;
+        "size": number;
+        "strokeWidth": number;
+        "label": string;
+        "filled": boolean;
+    }
+    interface SamiImageCropperAttributes {
+        "src": string;
+        "alt": string;
+        "aspect": string;
+        "aspects": string;
+        "toolbar": boolean;
+        "height": string;
+        "outputWidth": number;
+        "outputType": 'image/jpeg' | 'image/png' | 'image/webp';
+        "quality": number;
+        "minSize": number;
+    }
+    interface SamiImageZoomAttributes {
+        "src": string;
+        "alt": string;
+        "zoomSrc": string;
+        "images": string | ZoomImage[];
+        "zoom": number;
+        "ratio": string;
+        "thumbs": 'bottom' | 'start' | 'none';
+        "label": string;
+        "index": number;
+    }
+    interface SamiImgAttributes {
+        "src": string;
+        "alt": string;
+        "height": string;
+        "width": string;
+        "opacity": string;
+        "filterInvert": string;
+        "objectFit": string;
+        "display": string;
+        "margin": string;
+    }
+    interface SamiInfiniteScrollAttributes {
+        "threshold": string;
+        "disabled": boolean;
+        "loadingText": string;
+        "endText": string;
+    }
+    interface SamiInputAttributes {
+        "align": string;
+        "type": string;
+        "inputType": string;
+    }
+    interface SamiInstallBannerAttributes {
+        "heading": string;
+        "description": string;
+        "icon": string;
+        "storageKey": string;
+        "snoozeDays": number;
+        "position": 'bottom' | 'top' | 'inline';
+        "preview": boolean;
+    }
+    interface SamiInvoiceAttributes {
+        "documentTitle": string;
+        "number": string;
+        "issuer": string | InvoiceParty;
+        "customer": string | InvoiceParty;
+        "items": string | InvoiceItem[];
+        "currency": string;
+        "currencyName": string;
+        "locale": string;
+        "taxRate": number;
+        "taxLabel": string;
+        "pricesIncludeTax": boolean;
+        "netPrices": boolean;
+        "issueDate": string;
+        "dueDate": string;
+        "paymentTerms": string;
+        "notes": string;
+        "qrValue": string;
+        "hash": string;
+        "legend": string;
+        "thanks": string;
+        "format": 'a4' | 'ticket';
+        "status": '' | 'void' | 'draft';
+    }
+    interface SamiItemSlidingAttributes {
+        "startActions": string | SlidingAction[];
+        "endActions": string | SlidingAction[];
+        "disabled": boolean;
+    }
+    interface SamiItineraryAttributes {
+        "heading": string;
+        "dates": string;
+        "days": string | ItineraryDay[];
+        "editable": boolean;
+        "hideStats": boolean;
+        "layout": 'timeline' | 'board';
+        "emptyText": string;
+    }
+    interface SamiKanbanAttributes {
+        "columns": string | KanbanColumn[];
+        "cards": string | KanbanCard[];
+        "label": string;
+        "valueFormat": ValueFormat;
+        "currency": string;
+        "addable": boolean;
+        "pressDelay": number;
+    }
+    interface SamiKbdAttributes {
+        "shortcut": string;
+    }
+    interface SamiLanguageSwitcherAttributes {
+        "languages": string | string[];
+        "value": string;
+        "storageKey": string;
+        "apply": boolean;
+        "reload": boolean;
+        "showName": boolean;
+    }
+    interface SamiLightboxAttributes {
+        "images": string | LightboxImage[];
+        "columns": number;
+        "layout": 'grid' | 'mosaic';
+        "ratio": 'square' | 'landscape' | 'portrait';
+        "label": string;
+        "viewerOnly": boolean;
+        "captions": boolean;
+        "max": number;
+    }
+    interface SamiListAttributes {
+        "type": string;
+        "listStyle": string;
+        "opacity": string;
+        "filterInvert": string;
+    }
+    interface SamiListGroupAttributes {
+        "items": string | ListGroupItem[];
+        "mode": 'static' | 'action' | 'single' | 'multiple';
+        "value": string | string[];
+        "label": string;
+        "showLabel": boolean;
+        "flush": boolean;
+        "numbered": boolean;
+        "dense": boolean;
+        "name": string;
+    }
+    interface SamiListItemAttributes {
+        "type": string;
+    }
+    interface SamiListingCardAttributes {
+        "heading": string;
+        "href": string;
+        "images": string | Array<ListingImage | string>;
+        "ratio": string;
+        "placeholderIcon": string;
+        "layout": 'vertical' | 'horizontal';
+        "eyebrow": string;
+        "eyebrowIcon": string;
+        "description": string;
+        "location": string;
+        "badge": string;
+        "badgeIcon": string;
+        "badgeTone": 'accent' | 'surface' | 'success' | 'warning' | 'danger' | 'dark';
+        "imageTag": string;
+        "rating": number;
+        "reviews": number;
+        "meta": string | Array<ListingMeta | string>;
+        "tags": string | string[];
+        "price": number;
+        "oldPrice": number;
+        "priceFrom": boolean;
+        "priceUnit": string;
+        "priceNote": string;
+        "currency": string;
+        "priceText": string;
+        "favorite": boolean;
+        "hideFavorite": boolean;
+        "unavailable": boolean;
+    }
+    interface SamiLoaderAttributes {
+        "type": string;
+    }
+    interface SamiLoadingAttributes {
+        "open": boolean;
+        "message": string;
+        "duration": number;
+    }
+    interface SamiLoanCalculatorAttributes {
+        "price": number;
+        "currency": string;
+        "currencies": string;
+        "downPayment": number;
+        "downMin": number;
+        "downMax": number;
+        "rate": number;
+        "years": number;
+        "yearsMin": number;
+        "yearsMax": number;
+        "insurance": boolean;
+        "insuranceRate": number;
+        "heading": string;
+        "disclaimer": string;
+    }
+    interface SamiLocalePickerAttributes {
+        "countries": string | LocaleOption[];
+        "languages": string | LocaleOption[];
+        "currencies": string | LocaleOption[];
+        "value": string | LocaleValue;
+        "compact": boolean;
+        "open": boolean;
+        "align": 'start' | 'end';
+    }
+    interface SamiMainAttributes {
+        "width": string;
+        "wordBreak": string;
+    }
+    interface SamiMapAttributes {
+        "center": string | number[];
+        "zoom": number;
+        "minZoom": number;
+        "maxZoom": number;
+        "markers": string | MapMarker[];
+        "shapes": string | MapShape[];
+        "mapStyle": 'standard' | 'gray' | 'muted';
+        "interactive": boolean;
+        "pinMode": boolean;
+        "fitMarkers": boolean;
+        "tileUrl": string;
+        "attribution": string;
+        "attributionHref": string;
+        "height": string;
+        "label": string;
+        "locate": boolean;
+        "showScale": boolean;
+        "darkTiles": boolean;
+        "selected": string;
+        "routeMode": boolean;
+        "route": string | Array<[number, number]>;
+        "routeSpeed": number;
+        "routeTone": 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
+        "showCoords": boolean;
+        "labels": boolean;
+        "popup": 'float' | 'dock';
+        "expandable": boolean;
+    }
+    interface SamiMediaPlayerAttributes {
+        "src": string;
+        "kind": 'video' | 'audio';
+        "poster": string;
+        "heading": string;
+        "description": string;
+        "artwork": string;
+        "captions": string;
+        "captionsLang": string;
+        "chapters": string | MediaChapter[];
+        "playbackRates": string;
+        "ratio": string;
+        "hasPrevious": boolean;
+        "hasNext": boolean;
+        "autoplay": boolean;
+        "loop": boolean;
+        "muted": boolean;
+    }
+    interface SamiMenuItemAttributes {
+        "icon": string;
+        "href": string;
+        "target": string;
+        "tone": 'default' | 'danger';
+        "disabled": boolean;
+        "value": string;
+        "hint": string;
+        "description": string;
+        "meta": string;
+        "unread": boolean;
+        "type": 'item' | 'checkbox' | 'radio';
+        "checked": boolean;
+        "group": string;
+        "current": boolean;
+    }
+    interface SamiModalAttributes {
+        "heading": string;
+        "description": string;
+        "open": boolean;
+        "size": 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'fullscreen';
+        "fullscreenBelow": 'sm' | 'md' | 'lg';
+        "persistent": boolean;
+        "tone": 'default' | 'danger' | 'warning' | 'critical' | ToneOrStatus;
+        "icon": string;
+        "hideClose": boolean;
+    }
+    interface SamiNavAttributes {
+        "data": string | NavGroup[];
+        "filterable": boolean;
+        "label": string;
+        "variant": 'rail' | 'light';
+        "collapsed": boolean;
+        "indicator": 'fill' | 'bar';
+        "scrollspy": boolean;
+        "spyOffset": number;
+        "remember": string;
+    }
+    interface SamiNavOverflowAttributes {
+        "items": string | NavOverflowItem[];
+        "value": string;
+        "label": string;
+        "moreLabel": string;
+        "variant": 'underline' | 'pill';
+    }
+    interface SamiNavStackAttributes {
+        "root": string;
+        "history": boolean;
+        "swipeBack": boolean;
+    }
+    interface SamiNavbarAttributes {
+        "brand": string;
+        "brandHref": string;
+        "logo": string;
+        "items": string | NavbarLink[];
+        "expand": 'sm' | 'md' | 'lg' | 'always';
+        "sticky": boolean;
+        "translucent": boolean;
+        "variant": 'surface' | 'inverse';
+        "label": string;
+    }
+    interface SamiNumberFieldAttributes {
+        "requiredMessage": string;
+        "validation": ValidationMode;
+        "label": string;
+        "hideLabel": boolean;
+        "value": number;
+        "min": number;
+        "max": number;
+        "step": number;
+        "prefixText": string;
+        "suffixText": string;
+        "valueFormat": ValueFormat;
+        "currency": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "size": 'sm' | 'md' | 'lg';
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+    }
+    interface SamiOfflineBannerAttributes {
+        "position": 'top' | 'bottom' | 'inline';
+        "offlineText": string;
+        "onlineText": string;
+        "onlineDuration": number;
+    }
+    interface SamiOnboardingAttributes {
+        "slides": string | OnboardingSlide[];
+        "open": boolean;
+        "storageKey": string;
+        "doneLabel": string;
+    }
+    interface SamiOrderTrackerAttributes {
+        "steps": string | TrackerStep[];
+        "current": string;
+        "status": 'active' | 'cancelled';
+        "eta": string;
+        "etaLabel": string;
+        "orderId": string;
+        "heading": string;
+        "courier": string | Courier;
+    }
+    interface SamiOtpInputAttributes {
+        "label": string;
+        "length": number;
+        "value": string;
+        "type": 'numeric' | 'alphanumeric';
+        "pattern": string;
+        "mask": boolean;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "disabled": boolean;
+    }
+    interface SamiPageHeaderAttributes {
+        "heading": string;
+        "description": string;
+    }
+    interface SamiPaginationAttributes {
+        "page": number;
+        "total": number;
+        "pageSize": number;
+        "showRange": boolean;
+    }
+    interface SamiParagraphAttributes {
+        "type": string;
+        "decoration": string;
+        "color": string;
+        "align": string;
+        "transform": string;
+        "weigth": string;
+        "heading": string;
+    }
+    interface SamiPasswordFieldAttributes {
+        "label": string;
+        "hideLabel": boolean;
+        "value": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "placeholder": string;
+        "required": boolean;
+        "disabled": boolean;
+        "autocomplete": 'new-password' | 'current-password';
+        "showStrength": boolean;
+        "minLength": number;
+        "maxLength": number;
+        "rules": string | RuleDef[];
+        "pattern": string;
+        "patternMessage": string;
+        "requiredMessage": string;
+        "validation": ValidationMode;
+    }
+    interface SamiPayInfoAttributes {
+        "methods": string | PayMethod[];
+        "heading": string;
+        "holder": string;
+        "note": string;
+        "layout": 'card' | 'inline';
+    }
+    interface SamiPaymentCardAttributes {
+        "brand": PaymentCardBrand;
+        "last4": string;
+        "number": string;
+        "reveal": boolean;
+        "holder": string;
+        "expiry": string;
+        "bank": string;
+        "theme": 'blue' | 'dark' | 'green' | 'violet';
+        "flipped": boolean;
+        "cvc": string;
+        "frozen": boolean;
+        "label": string;
+    }
+    interface SamiPinPadAttributes {
+        "heading": string;
+        "description": string;
+        "label": string;
+        "length": number;
+        "shuffle": PinPadShuffle;
+        "autoSubmit": boolean;
+        "submitLabel": string;
+        "revealable": boolean;
+        "keyboard": boolean;
+        "error": string;
+        "disabled": boolean;
+        "size": 'sm' | 'md' | 'lg';
+    }
+    interface SamiPopoverAttributes {
+        "placement": 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end' | 'right-start';
+        "kind": 'menu' | 'dialog';
+        "label": string;
+        "anchor": string;
+        "width": string;
+        "open": boolean;
+        "closeOnSelect": boolean;
+    }
+    interface SamiPostCardAttributes {
+        "heading": string;
+        "href": string;
+        "image": string;
+        "category": string;
+        "date": string;
+        "readTime": number;
+        "excerpt": string;
+        "tags": string | string[];
+        "author": string;
+        "layout": 'vertical' | 'horizontal';
+        "level": 2 | 3 | 4;
+    }
+    interface SamiPreviewFrameAttributes {
+        "device": 'desktop' | 'mobile';
+        "url": string;
+        "label": string;
+        "minHeight": number;
+    }
+    interface SamiPriceBreakdownAttributes {
+        "lines": string | PriceLine[];
+        "total": number;
+        "totalLabel": string;
+        "currency": string;
+        "heading": string;
+        "collapsible": boolean;
+        "dueLabel": string;
+        "dueAmount": number;
+    }
+    interface SamiPricingAttributes {
+        "plans": string | PricingPlan[];
+        "billing": 'monthly' | 'annual';
+        "showToggle": boolean;
+        "annualNote": string;
+        "currency": string;
+    }
+    interface SamiProcessAttributes {
+        "items": string | ProcessStep[];
+        "variant": 'steps' | 'timeline' | 'milestones' | 'flow';
+        "numbered": boolean;
+        "connector": 'arrow' | 'chevron';
+        "label": string;
+        "level": 3 | 4;
+    }
+    interface SamiProductCardAttributes {
+        "heading": string;
+        "description": string;
+        "image": string;
+        "imageAlt": string;
+        "price": number;
+        "oldPrice": number;
+        "currency": string;
+        "priceFrom": boolean;
+        "badge": string;
+        "tags": string | string[];
+        "merchant": string;
+        "soldCount": number;
+        "endsAt": string;
+        "fulfilment": string | Fulfilment[];
+        "rating": number;
+        "ratingCount": number;
+        "layout": 'vertical' | 'horizontal';
+        "action": 'stepper' | 'button' | 'none';
+        "actionLabel": string;
+        "quantity": number;
+        "maxQuantity": number;
+        "soldOut": boolean;
+        "notifyLabel": string;
+        "href": string;
+        "openable": boolean;
+    }
+    interface SamiProductOptionsAttributes {
+        "groups": string | ProductOptionGroup[];
+        "basePrice": number;
+        "currency": string;
+        "value": string | ProductOptionsValue;
+        "quantity": number;
+        "maxQuantity": number;
+        "showQuantity": boolean;
+        "showNotes": boolean;
+        "notes": string;
+        "showSubmit": boolean;
+        "submitLabel": string;
+    }
+    interface SamiProgressAttributes {
+        "value": number;
+        "max": number;
+        "label": string;
+        "showValue": boolean;
+        "tone": 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'critical' | 'neutral' | 'discovery' | 'auto' | ToneOrStatus;
+        "valueText": string;
+        "size": 'sm' | 'md' | 'lg';
+        "striped": boolean;
+        "animated": boolean;
+        "indeterminate": boolean;
+        "segments": string | Array<{ label: string; value: number }>;
+    }
+    interface SamiPromoCodeAttributes {
+        "value": string;
+        "status": 'idle' | 'loading' | 'applied' | 'error';
+        "message": string;
+        "label": string;
+        "placeholder": string;
+        "applyLabel": string;
+        "collapsed": boolean;
+        "uppercase": boolean;
+        "pattern": string;
+        "patternMessage": string;
+    }
+    interface SamiQrCodeAttributes {
+        "value": string;
+        "level": QrLevel;
+        "size": number;
+        "margin": number;
+        "color": string;
+        "background": string;
+        "label": string;
+        "showValue": boolean;
+    }
+    interface SamiQuantityStepperAttributes {
+        "value": number;
+        "min": number;
+        "max": number;
+        "step": number;
+        "collapsible": boolean;
+        "addLabel": string;
+        "name": string;
+        "size": 'sm' | 'md';
+        "variant": 'solid' | 'outline';
+        "disabled": boolean;
+    }
+    interface SamiQuizAttributes {
+        "questions": string | QuizQuestion[];
+        "heading": string;
+        "passScore": number;
+        "feedback": 'instant' | 'end';
+        "allowRetry": boolean;
+    }
+    interface SamiRadioGroupAttributes {
+        "requiredMessage": string;
+        "validation": ValidationMode;
+        "label": string;
+        "hideLabel": boolean;
+        "options": string | RadioOption[];
+        "value": string;
+        "name": string;
+        "variant": 'default' | 'cards';
+        "orientation": 'vertical' | 'horizontal';
+        "hint": string;
+        "error": string;
+        "required": boolean;
+        "disabled": boolean;
+    }
+    interface SamiRangeAttributes {
+        "label": string;
+        "hideLabel": boolean;
+        "min": number;
+        "max": number;
+        "step": number;
+        "value": string;
+        "dual": boolean;
+        "showValue": boolean;
+        "valueFormat": ValueFormat;
+        "currency": string;
+        "suffix": string;
+        "showLimits": boolean;
+        "hint": string;
+        "name": string;
+        "disabled": boolean;
+    }
+    interface SamiRangeCalendarAttributes {
+        "value": string;
+        "mode": 'range' | 'single';
+        "months": number;
+        "month": string;
+        "min": string;
+        "max": string;
+        "disabledDates": string | string[];
+        "prices": string | Record<string, number>;
+        "currency": string;
+        "minNights": number;
+        "maxNights": number;
+        "flexibleOptions": string;
+        "flexible": number;
+        "firstDayOfWeek": number;
+        "label": string;
+    }
+    interface SamiRatingAttributes {
+        "label": string;
+        "hideLabel": boolean;
+        "value": number;
+        "max": number;
+        "readonly": boolean;
+        "disabled": boolean;
+        "clearable": boolean;
+        "showValue": boolean;
+        "caption": string;
+        "size": 'sm' | 'md' | 'lg';
+        "name": string;
+        "hint": string;
+        "precision": 1 | 0.5;
+        "labels": string | string[];
+        "icon": 'star' | 'heart';
+    }
+    interface SamiRatingBreakdownAttributes {
+        "average": number;
+        "distribution": string | Record<string, number> | number[];
+        "categories": string | RatingCategory[];
+        "scale": number;
+        "heading": string;
+    }
+    interface SamiRefresherAttributes {
+        "threshold": number;
+        "disabled": boolean;
+        "pullText": string;
+        "releaseText": string;
+        "refreshingText": string;
+    }
+    interface SamiReportCardAttributes {
+        "reportId": string;
+        "heading": string;
+        "description": string;
+        "href": string;
+        "chartType": ChartType;
+        "data": string | ChartData;
+        "stacked": boolean;
+        "valueFormat": ValueFormat;
+        "value": string;
+        "change": string;
+        "changeTone": 'success' | 'danger' | 'neutral';
+        "meta": string;
+        "schedule": string;
+        "starred": boolean;
+        "view": 'card' | 'list';
+        "loading": boolean;
+    }
+    interface SamiReviewScoreAttributes {
+        "score": number;
+        "scale": 5 | 10;
+        "reviews": number;
+        "text": string;
+        "layout": 'inline' | 'stacked';
+        "size": 'sm' | 'md' | 'lg';
+        "hideText": boolean;
+    }
+    interface SamiRichTextAttributes {
+        "label": string;
+        "hideLabel": boolean;
+        "value": string;
+        "placeholder": string;
+        "hint": string;
+        "error": string;
+        "maxlength": number;
+        "rows": number;
+        "toolbar": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "wordCount": boolean;
+        "markdownShortcuts": boolean;
+    }
+    interface SamiScrollspyAttributes {
+        "target": string;
+        "headings": string;
+        "items": string | ScrollspyItem[];
+        "label": string;
+        "offset": number;
+        "variant": 'list' | 'compact';
+        "sticky": boolean;
+        "active": string;
+    }
+    interface SamiSealAttributes {
+        "text": string;
+        "label": string;
+        "size": number;
+        "variant": 'solid' | 'accent' | 'outline';
+        "spin": boolean;
+        "alt": string;
+        "decorative": boolean;
+    }
+    interface SamiSearchBarAttributes {
+        "label": string;
+        "submitLabel": string;
+        "iconOnly": boolean;
+        "size": 'md' | 'lg';
+        "autoAdvance": boolean;
+    }
+    interface SamiSearchFieldAttributes {
+        "label": string;
+        "placeholder": string;
+        "icon": string;
+        "name": string;
+        "value": string;
+        "type": 'text' | 'panel';
+        "suggestions": string | SearchSuggestion[];
+        "panelWidth": string;
+        "anchor": 'field' | 'bar';
+        "clearable": boolean;
+        "open": boolean;
+    }
+    interface SamiSeatMapAttributes {
+        "zones": string | SeatZone[];
+        "rows": string | SeatRow[];
+        "taken": string | string[];
+        "accessible": string | string[];
+        "value": string[] | string;
+        "max": number;
+        "currency": string;
+        "stage": string;
+        "label": string;
+        "hideSummary": boolean;
+    }
+    interface SamiSectionHeadingAttributes {
+        "eyebrow": string;
+        "heading": string;
+        "description": string;
+        "level": 2 | 3 | 4;
+        "align": 'start' | 'center';
+    }
+    interface SamiSegmentedAttributes {
+        "options": string | SegmentedOption[];
+        "value": string;
+        "label": string;
+        "size": 'sm' | 'md';
+        "block": boolean;
+        "iconOnly": boolean;
+    }
+    interface SamiSelectAttributes {
+        "required": boolean;
+        "requiredMessage": string;
+        "validation": ValidationMode;
+        "label": string;
+        "hideLabel": boolean;
+        "labelPosition": 'top' | 'inline';
+        "options": string | Array<SelectOption | string>;
+        "value": string;
+        "placeholder": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "size": 'sm' | 'md';
+        "disabled": boolean;
+        "native": boolean;
+        "interface": 'list' | 'action-sheet';
+    }
+    interface SamiShareAttributes {
+        "url": string;
+        "text": string;
+        "networks": string;
+        "variant": 'menu' | 'buttons';
+        "native": boolean;
+        "label": string;
+        "iconOnly": boolean;
+    }
+    interface SamiSheetAttributes {
+        "open": boolean;
+        "heading": string;
+        "breakpoints": string | number[];
+        "initialBreakpoint": number;
+        "handle": boolean;
+        "dismissible": boolean;
+        "closeButton": boolean;
+    }
+    interface SamiSignaturePadAttributes {
+        "label": string;
+        "height": number;
+        "penWidth": number;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "hint": string;
+    }
+    interface SamiSiteFooterAttributes {
+        "brand": string;
+        "logo": string;
+        "brandHref": string;
+        "description": string;
+        "columns": string | FooterColumn[];
+        "social": string | FooterLink[];
+        "legal": string | FooterLink[];
+        "copyright": string;
+        "variant": 'inverse' | 'surface';
+    }
+    interface SamiSkeletonAttributes {
+        "width": string;
+        "height": string;
+        "lines": number;
+        "radius": string;
+    }
+    interface SamiSliderAttributes {
+        "showStatus": boolean;
+    }
+    interface SamiSortableAttributes {
+        "items": string | SortableItem[];
+        "label": string;
+        "group": string;
+        "handle": boolean;
+        "emptyText": string;
+        "pressDelay": number;
+    }
+    interface SamiSpinnerAttributes {
+        "size": string;
+        "variant": 'ring' | 'dots';
+        "tone": 'accent' | 'current' | 'muted';
+        "label": string;
+        "showLabel": boolean;
+    }
+    interface SamiStatAttributes {
+        "label": string;
+        "value": string;
+        "delta": number;
+        "deltaSuffix": string;
+        "period": string;
+        "invert": boolean;
+        "trend": string | number[];
+        "hint": string;
+        "loading": boolean;
+        "variant": 'panel' | 'plain';
+    }
+    interface SamiStepperAttributes {
+        "steps": string | StepItem[];
+        "current": number;
+        "orientation": 'horizontal' | 'vertical';
+        "clickable": boolean;
+    }
+    interface SamiStopwatchAttributes {
+        "mode": 'stopwatch' | 'timer';
+        "duration": number;
+        "presets": string;
+        "label": string;
+        "laps": boolean;
+        "tenths": boolean;
+    }
+    interface SamiStoreCardAttributes {
+        "heading": string;
+        "image": string;
+        "logo": string;
+        "cuisine": string;
+        "rating": number;
+        "ratingCount": number;
+        "deliveryTime": string;
+        "deliveryFee": number;
+        "minOrder": number;
+        "currency": string;
+        "distance": string;
+        "promo": string;
+        "status": 'open' | 'closed' | 'paused' | 'busy';
+        "opensAt": string;
+        "href": string;
+        "favorite": boolean;
+        "hideFavorite": boolean;
+        "layout": 'vertical' | 'horizontal';
+    }
+    interface SamiSwitchAttributes {
+        "label": string;
+        "hint": string;
+        "checked": boolean;
+        "name": string;
+        "value": string;
+        "disabled": boolean;
+        "labelFirst": boolean;
+    }
+    interface SamiSystemStatusAttributes {
+        "items": string;
+        "label": string;
+        "hour12": boolean;
+    }
+    interface SamiTabsAttributes {
+        "items": string | TabItem[];
+        "value": string;
+        "variant": 'line' | 'pill';
+        "label": string;
+        "orientation": 'horizontal' | 'vertical';
+    }
+    interface SamiTagAttributes {
+        "position": string;
+        "align": string;
+        "color": string;
+        "background": string;
+        "top": string;
+        "bottom": string;
+        "width": string;
+        "height": string;
+        "zIndex": string;
+        "lineHeight": string;
+        "fontWeight": string;
+        "right": string;
+        "left": string;
+        "borderRadius": string;
+        "transition": string;
+    }
+    interface SamiTextFieldAttributes {
+        "label": string;
+        "hideLabel": boolean;
+        "hint": string;
+        "error": string;
+        "value": string;
+        "type": string;
+        "placeholder": string;
+        "name": string;
+        "icon": string;
+        "prefixText": string;
+        "suffixText": string;
+        "floating": boolean;
+        "size": 'sm' | 'md';
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "autocomplete": string;
+        "min": string;
+        "max": string;
+        "autoFocus": boolean;
+        "maxlength": number;
+        "minlength": number;
+        "pattern": string;
+        "inputmode": string;
+        "checkSpelling": boolean;
+        "patternMessage": string;
+        "requiredMessage": string;
+        "validation": ValidationMode;
+    }
+    interface SamiTextareaAttributes {
+        "label": string;
+        "hideLabel": boolean;
+        "hint": string;
+        "error": string;
+        "value": string;
+        "placeholder": string;
+        "name": string;
+        "rows": number;
+        "autoResize": boolean;
+        "maxRows": number;
+        "maxlength": number;
+        "required": boolean;
+        "disabled": boolean;
+        "readonly": boolean;
+        "pattern": string;
+        "patternMessage": string;
+        "requiredMessage": string;
+        "validation": ValidationMode;
+    }
+    interface SamiThemeEditorAttributes {
+        "heading": string;
+        "value": string | ThemeConfig;
+        "target": string;
+        "persist": string;
+        "live": boolean;
+        "presets": boolean;
+        "fileName": string;
+        "preview": boolean;
+    }
+    interface SamiThemeToggleAttributes {
+        "size": 'sm' | 'md';
+    }
+    interface SamiTicketAttributes {
+        "heading": string;
+        "date": string;
+        "venue": string;
+        "zone": string;
+        "row": string;
+        "seat": string;
+        "gate": string;
+        "holder": string;
+        "kind": string;
+        "code": string;
+        "qrValue": string;
+        "image": string;
+        "status": 'valid' | 'used' | 'cancelled';
+        "layout": 'horizontal' | 'vertical';
+    }
+    interface SamiTicketSelectorAttributes {
+        "tickets": string | TicketType[];
+        "value": string | Record<string, number>;
+        "maxTotal": number;
+        "currency": string;
+        "fewThreshold": number;
+        "heading": string;
+        "checkoutLabel": string;
+    }
+    interface SamiTimePickerAttributes {
+        "label": string;
+        "hideLabel": boolean;
+        "value": string;
+        "step": number;
+        "min": string;
+        "max": string;
+        "hourCycle": 'auto' | '12' | '24';
+        "placeholder": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "size": 'sm' | 'md';
+        "required": boolean;
+        "disabled": boolean;
+    }
+    interface SamiTimeProgressAttributes {
+        "periods": string;
+        "label": string;
+        "decimals": number;
+        "at": string;
+    }
+    interface SamiTimeSlotsAttributes {
+        "label": string;
+        "hideLabel": boolean;
+        "value": string;
+        "start": string;
+        "days": number;
+        "from": string;
+        "to": string;
+        "interval": number;
+        "taken": string | string[];
+        "closedDays": string | number[];
+        "min": string;
+        "hourCycle": 'auto' | '12' | '24';
+        "hint": string;
+        "error": string;
+        "name": string;
+        "disabled": boolean;
+    }
+    interface SamiTimelineAttributes {
+        "items": string | TimelineItem[];
+        "emptyText": string;
+        "compact": boolean;
+    }
+    interface SamiToasterAttributes {
+        "position": 'bottom-right' | 'bottom-center' | 'top-right';
+        "max": number;
+    }
+    interface SamiToggleButtonAttributes {
+        "label": string;
+        "labelPressed": string;
+        "icon": string;
+        "iconPressed": string;
+        "iconOnly": boolean;
+        "pressed": boolean;
+        "size": 'sm' | 'md';
+        "disabled": boolean;
+        "target": string;
+        "attribute": string;
+        "value": string;
+    }
+    interface SamiToolbarAttributes {
+        "heading": string;
+        "headingLevel": 1 | 2 | 3;
+        "back": boolean;
+        "backLabel": string;
+        "backHref": string;
+        "sticky": boolean;
+    }
+    interface SamiTooltipAttributes {
+        "text": string;
+        "placement": 'top' | 'bottom' | 'left' | 'right';
+        "delay": number;
+        "describe": boolean;
+    }
+    interface SamiTopbarAttributes {
+        "searchLabel": string;
+        "menuLabel": string;
+        "menuPlacement": 'start' | 'end';
+        "mobileOnly": boolean;
+    }
+    interface SamiTourAttributes {
+        "steps": string | TourStep[];
+        "open": boolean;
+        "index": number;
+        "variant": 'accent' | 'surface';
+        "spotlight": boolean;
+        "width": string;
+        "storageKey": string;
+        "autoStart": boolean;
+        "dismissLabel": string;
+        "doneLabel": string;
+        "hideBack": boolean;
+    }
+    interface SamiTransferAttributes {
+        "label": string;
+        "options": string | Array<TransferOption | string>;
+        "value": string | string[];
+        "sourceLabel": string;
+        "targetLabel": string;
+        "filterable": boolean;
+        "height": string;
+        "hint": string;
+        "error": string;
+        "disabled": boolean;
+        "name": string;
+    }
+    interface SamiTreeAttributes {
+        "items": string | TreeItem[];
+        "expanded": string | string[];
+        "selected": string;
+        "label": string;
+        "variant": 'default' | 'files';
+        "guides": boolean;
+        "checkable": boolean;
+        "checked": string | string[];
+        "filterable": boolean;
+        "filterPlaceholder": string;
+    }
+    interface SamiUsageCardAttributes {
+        "heading": string;
+        "description": string;
+        "value": number;
+        "max": number;
+        "valueText": string;
+        "label": string;
+        "tone": 'accent' | 'success' | 'warning' | 'danger' | 'auto' | ToneOrStatus;
+        "href": string;
+        "linkLabel": string;
+        "compact": boolean;
+    }
+    interface SamiVideoCardAttributes {
+        "heading": string;
+        "thumbnail": string;
+        "href": string;
+        "duration": string;
+        "progress": number;
+        "channel": string;
+        "channelAvatar": string;
+        "verified": boolean;
+        "views": number;
+        "published": string;
+        "live": boolean;
+        "badge": string;
+        "layout": 'vertical' | 'horizontal' | 'short';
+    }
+    interface SamiVirtualKeyboardAttributes {
+        "layout": VirtualKeyboardLayout;
+        "target": string;
+        "value": string;
+        "shuffle": VirtualKeyboardShuffle;
+        "decimal": boolean;
+        "enterKey": boolean;
+        "maxlength": number;
+        "masked": boolean;
+        "heading": string;
+        "label": string;
+        "disabled": boolean;
+        "size": 'sm' | 'md' | 'lg';
+    }
+    interface SamiWeeklyHoursAttributes {
+        "label": string;
+        "hideLabel": boolean;
+        "value": string | WeeklyHoursValue;
+        "step": number;
+        "maxRanges": number;
+        "defaultRange": string;
+        "hint": string;
+        "name": string;
+        "disabled": boolean;
+    }
+    interface SamiWheelPickerAttributes {
+        "columns": string | WheelColumn[];
+        "label": string;
+        "visibleRows": number;
+    }
+    interface SamiWhiteboardAttributes {
+        "value": string | WbElement[];
+        "storageKey": string;
+        "height": string;
+        "readonly": boolean;
+        "grid": boolean;
+        "snap": boolean;
+        "minimap": boolean;
+        "filename": string;
+        "label": string;
+    }
+    interface SamiWizardAttributes {
+        "current": number;
+        "linear": boolean;
+        "nextLabel": string;
+        "backLabel": string;
+        "submitLabel": string;
+        "label": string;
+    }
+    interface SamiWorldClockAttributes {
+        "zones": string | Array<string | WorldClockZone>;
+        "label": string;
+        "showLocal": boolean;
+        "hour12": boolean;
+        "seconds": boolean;
+        "at": string;
+    }
+
     interface IntrinsicElements {
-        "sami-accordion": SamiAccordion;
-        "sami-accordion-item": SamiAccordionItem;
-        "sami-account-button": SamiAccountButton;
-        "sami-action-sheet": SamiActionSheet;
-        "sami-alert": SamiAlert;
-        "sami-alert-dialog": SamiAlertDialog;
-        "sami-amenities": SamiAmenities;
-        "sami-app-shell": SamiAppShell;
-        "sami-app-sidebar": SamiAppSidebar;
-        "sami-arrange": SamiArrange;
-        "sami-auth-layout": SamiAuthLayout;
-        "sami-avatar": SamiAvatar;
-        "sami-avatar-group": SamiAvatarGroup;
-        "sami-badge": SamiBadge;
-        "sami-banner": SamiBanner;
-        "sami-barcode-scanner": SamiBarcodeScanner;
-        "sami-bottom-nav": SamiBottomNav;
-        "sami-brand": SamiBrand;
-        "sami-breadcrumbs": SamiBreadcrumbs;
-        "sami-button": SamiButton;
-        "sami-button-group": SamiButtonGroup;
-        "sami-calculator": SamiCalculator;
-        "sami-calendar": SamiCalendar;
+        "sami-accordion": Omit<SamiAccordion, keyof SamiAccordionAttributes> & { [K in keyof SamiAccordion & keyof SamiAccordionAttributes]?: SamiAccordion[K] } & { [K in keyof SamiAccordion & keyof SamiAccordionAttributes as `attr:${K}`]?: SamiAccordionAttributes[K] } & { [K in keyof SamiAccordion & keyof SamiAccordionAttributes as `prop:${K}`]?: SamiAccordion[K] };
+        "sami-accordion-item": Omit<SamiAccordionItem, keyof SamiAccordionItemAttributes> & { [K in keyof SamiAccordionItem & keyof SamiAccordionItemAttributes]?: SamiAccordionItem[K] } & { [K in keyof SamiAccordionItem & keyof SamiAccordionItemAttributes as `attr:${K}`]?: SamiAccordionItemAttributes[K] } & { [K in keyof SamiAccordionItem & keyof SamiAccordionItemAttributes as `prop:${K}`]?: SamiAccordionItem[K] };
+        "sami-account-button": Omit<SamiAccountButton, keyof SamiAccountButtonAttributes> & { [K in keyof SamiAccountButton & keyof SamiAccountButtonAttributes]?: SamiAccountButton[K] } & { [K in keyof SamiAccountButton & keyof SamiAccountButtonAttributes as `attr:${K}`]?: SamiAccountButtonAttributes[K] } & { [K in keyof SamiAccountButton & keyof SamiAccountButtonAttributes as `prop:${K}`]?: SamiAccountButton[K] } & OneOf<"name", SamiAccountButton["name"], SamiAccountButtonAttributes["name"]>;
+        "sami-action-sheet": Omit<SamiActionSheet, keyof SamiActionSheetAttributes> & { [K in keyof SamiActionSheet & keyof SamiActionSheetAttributes]?: SamiActionSheet[K] } & { [K in keyof SamiActionSheet & keyof SamiActionSheetAttributes as `attr:${K}`]?: SamiActionSheetAttributes[K] } & { [K in keyof SamiActionSheet & keyof SamiActionSheetAttributes as `prop:${K}`]?: SamiActionSheet[K] };
+        "sami-alert": Omit<SamiAlert, keyof SamiAlertAttributes> & { [K in keyof SamiAlert & keyof SamiAlertAttributes]?: SamiAlert[K] } & { [K in keyof SamiAlert & keyof SamiAlertAttributes as `attr:${K}`]?: SamiAlertAttributes[K] } & { [K in keyof SamiAlert & keyof SamiAlertAttributes as `prop:${K}`]?: SamiAlert[K] };
+        "sami-alert-dialog": Omit<SamiAlertDialog, keyof SamiAlertDialogAttributes> & { [K in keyof SamiAlertDialog & keyof SamiAlertDialogAttributes]?: SamiAlertDialog[K] } & { [K in keyof SamiAlertDialog & keyof SamiAlertDialogAttributes as `attr:${K}`]?: SamiAlertDialogAttributes[K] } & { [K in keyof SamiAlertDialog & keyof SamiAlertDialogAttributes as `prop:${K}`]?: SamiAlertDialog[K] } & OneOf<"heading", SamiAlertDialog["heading"], SamiAlertDialogAttributes["heading"]>;
+        "sami-amenities": Omit<SamiAmenities, keyof SamiAmenitiesAttributes> & { [K in keyof SamiAmenities & keyof SamiAmenitiesAttributes]?: SamiAmenities[K] } & { [K in keyof SamiAmenities & keyof SamiAmenitiesAttributes as `attr:${K}`]?: SamiAmenitiesAttributes[K] } & { [K in keyof SamiAmenities & keyof SamiAmenitiesAttributes as `prop:${K}`]?: SamiAmenities[K] };
+        "sami-anatomy": Omit<SamiAnatomy, keyof SamiAnatomyAttributes> & { [K in keyof SamiAnatomy & keyof SamiAnatomyAttributes]?: SamiAnatomy[K] } & { [K in keyof SamiAnatomy & keyof SamiAnatomyAttributes as `attr:${K}`]?: SamiAnatomyAttributes[K] } & { [K in keyof SamiAnatomy & keyof SamiAnatomyAttributes as `prop:${K}`]?: SamiAnatomy[K] };
+        "sami-app-shell": Omit<SamiAppShell, keyof SamiAppShellAttributes> & { [K in keyof SamiAppShell & keyof SamiAppShellAttributes]?: SamiAppShell[K] } & { [K in keyof SamiAppShell & keyof SamiAppShellAttributes as `attr:${K}`]?: SamiAppShellAttributes[K] } & { [K in keyof SamiAppShell & keyof SamiAppShellAttributes as `prop:${K}`]?: SamiAppShell[K] };
+        "sami-app-sidebar": Omit<SamiAppSidebar, keyof SamiAppSidebarAttributes> & { [K in keyof SamiAppSidebar & keyof SamiAppSidebarAttributes]?: SamiAppSidebar[K] } & { [K in keyof SamiAppSidebar & keyof SamiAppSidebarAttributes as `attr:${K}`]?: SamiAppSidebarAttributes[K] } & { [K in keyof SamiAppSidebar & keyof SamiAppSidebarAttributes as `prop:${K}`]?: SamiAppSidebar[K] };
+        "sami-architecture": Omit<SamiArchitecture, keyof SamiArchitectureAttributes> & { [K in keyof SamiArchitecture & keyof SamiArchitectureAttributes]?: SamiArchitecture[K] } & { [K in keyof SamiArchitecture & keyof SamiArchitectureAttributes as `attr:${K}`]?: SamiArchitectureAttributes[K] } & { [K in keyof SamiArchitecture & keyof SamiArchitectureAttributes as `prop:${K}`]?: SamiArchitecture[K] };
+        "sami-arrange": Omit<SamiArrange, keyof SamiArrangeAttributes> & { [K in keyof SamiArrange & keyof SamiArrangeAttributes]?: SamiArrange[K] } & { [K in keyof SamiArrange & keyof SamiArrangeAttributes as `attr:${K}`]?: SamiArrangeAttributes[K] } & { [K in keyof SamiArrange & keyof SamiArrangeAttributes as `prop:${K}`]?: SamiArrange[K] };
+        "sami-auth-layout": Omit<SamiAuthLayout, keyof SamiAuthLayoutAttributes> & { [K in keyof SamiAuthLayout & keyof SamiAuthLayoutAttributes]?: SamiAuthLayout[K] } & { [K in keyof SamiAuthLayout & keyof SamiAuthLayoutAttributes as `attr:${K}`]?: SamiAuthLayoutAttributes[K] } & { [K in keyof SamiAuthLayout & keyof SamiAuthLayoutAttributes as `prop:${K}`]?: SamiAuthLayout[K] } & OneOf<"heading", SamiAuthLayout["heading"], SamiAuthLayoutAttributes["heading"]>;
+        "sami-avatar": Omit<SamiAvatar, keyof SamiAvatarAttributes> & { [K in keyof SamiAvatar & keyof SamiAvatarAttributes]?: SamiAvatar[K] } & { [K in keyof SamiAvatar & keyof SamiAvatarAttributes as `attr:${K}`]?: SamiAvatarAttributes[K] } & { [K in keyof SamiAvatar & keyof SamiAvatarAttributes as `prop:${K}`]?: SamiAvatar[K] };
+        "sami-avatar-group": Omit<SamiAvatarGroup, keyof SamiAvatarGroupAttributes> & { [K in keyof SamiAvatarGroup & keyof SamiAvatarGroupAttributes]?: SamiAvatarGroup[K] } & { [K in keyof SamiAvatarGroup & keyof SamiAvatarGroupAttributes as `attr:${K}`]?: SamiAvatarGroupAttributes[K] } & { [K in keyof SamiAvatarGroup & keyof SamiAvatarGroupAttributes as `prop:${K}`]?: SamiAvatarGroup[K] };
+        "sami-badge": Omit<SamiBadge, keyof SamiBadgeAttributes> & { [K in keyof SamiBadge & keyof SamiBadgeAttributes]?: SamiBadge[K] } & { [K in keyof SamiBadge & keyof SamiBadgeAttributes as `attr:${K}`]?: SamiBadgeAttributes[K] } & { [K in keyof SamiBadge & keyof SamiBadgeAttributes as `prop:${K}`]?: SamiBadge[K] };
+        "sami-banner": Omit<SamiBanner, keyof SamiBannerAttributes> & { [K in keyof SamiBanner & keyof SamiBannerAttributes]?: SamiBanner[K] } & { [K in keyof SamiBanner & keyof SamiBannerAttributes as `attr:${K}`]?: SamiBannerAttributes[K] } & { [K in keyof SamiBanner & keyof SamiBannerAttributes as `prop:${K}`]?: SamiBanner[K] };
+        "sami-barcode-scanner": Omit<SamiBarcodeScanner, keyof SamiBarcodeScannerAttributes> & { [K in keyof SamiBarcodeScanner & keyof SamiBarcodeScannerAttributes]?: SamiBarcodeScanner[K] } & { [K in keyof SamiBarcodeScanner & keyof SamiBarcodeScannerAttributes as `attr:${K}`]?: SamiBarcodeScannerAttributes[K] } & { [K in keyof SamiBarcodeScanner & keyof SamiBarcodeScannerAttributes as `prop:${K}`]?: SamiBarcodeScanner[K] };
+        "sami-blueprint": Omit<SamiBlueprint, keyof SamiBlueprintAttributes> & { [K in keyof SamiBlueprint & keyof SamiBlueprintAttributes]?: SamiBlueprint[K] } & { [K in keyof SamiBlueprint & keyof SamiBlueprintAttributes as `attr:${K}`]?: SamiBlueprintAttributes[K] } & { [K in keyof SamiBlueprint & keyof SamiBlueprintAttributes as `prop:${K}`]?: SamiBlueprint[K] };
+        "sami-bottom-nav": Omit<SamiBottomNav, keyof SamiBottomNavAttributes> & { [K in keyof SamiBottomNav & keyof SamiBottomNavAttributes]?: SamiBottomNav[K] } & { [K in keyof SamiBottomNav & keyof SamiBottomNavAttributes as `attr:${K}`]?: SamiBottomNavAttributes[K] } & { [K in keyof SamiBottomNav & keyof SamiBottomNavAttributes as `prop:${K}`]?: SamiBottomNav[K] };
+        "sami-brand": Omit<SamiBrand, keyof SamiBrandAttributes> & { [K in keyof SamiBrand & keyof SamiBrandAttributes]?: SamiBrand[K] } & { [K in keyof SamiBrand & keyof SamiBrandAttributes as `attr:${K}`]?: SamiBrandAttributes[K] } & { [K in keyof SamiBrand & keyof SamiBrandAttributes as `prop:${K}`]?: SamiBrand[K] } & OneOf<"name", SamiBrand["name"], SamiBrandAttributes["name"]>;
+        "sami-breadcrumbs": Omit<SamiBreadcrumbs, keyof SamiBreadcrumbsAttributes> & { [K in keyof SamiBreadcrumbs & keyof SamiBreadcrumbsAttributes]?: SamiBreadcrumbs[K] } & { [K in keyof SamiBreadcrumbs & keyof SamiBreadcrumbsAttributes as `attr:${K}`]?: SamiBreadcrumbsAttributes[K] } & { [K in keyof SamiBreadcrumbs & keyof SamiBreadcrumbsAttributes as `prop:${K}`]?: SamiBreadcrumbs[K] };
+        "sami-button": Omit<SamiButton, keyof SamiButtonAttributes> & { [K in keyof SamiButton & keyof SamiButtonAttributes]?: SamiButton[K] } & { [K in keyof SamiButton & keyof SamiButtonAttributes as `attr:${K}`]?: SamiButtonAttributes[K] } & { [K in keyof SamiButton & keyof SamiButtonAttributes as `prop:${K}`]?: SamiButton[K] };
+        "sami-button-group": Omit<SamiButtonGroup, keyof SamiButtonGroupAttributes> & { [K in keyof SamiButtonGroup & keyof SamiButtonGroupAttributes]?: SamiButtonGroup[K] } & { [K in keyof SamiButtonGroup & keyof SamiButtonGroupAttributes as `attr:${K}`]?: SamiButtonGroupAttributes[K] } & { [K in keyof SamiButtonGroup & keyof SamiButtonGroupAttributes as `prop:${K}`]?: SamiButtonGroup[K] };
+        "sami-calculator": Omit<SamiCalculator, keyof SamiCalculatorAttributes> & { [K in keyof SamiCalculator & keyof SamiCalculatorAttributes]?: SamiCalculator[K] } & { [K in keyof SamiCalculator & keyof SamiCalculatorAttributes as `attr:${K}`]?: SamiCalculatorAttributes[K] } & { [K in keyof SamiCalculator & keyof SamiCalculatorAttributes as `prop:${K}`]?: SamiCalculator[K] };
+        "sami-calendar": Omit<SamiCalendar, keyof SamiCalendarAttributes> & { [K in keyof SamiCalendar & keyof SamiCalendarAttributes]?: SamiCalendar[K] } & { [K in keyof SamiCalendar & keyof SamiCalendarAttributes as `attr:${K}`]?: SamiCalendarAttributes[K] } & { [K in keyof SamiCalendar & keyof SamiCalendarAttributes as `prop:${K}`]?: SamiCalendar[K] };
         "sami-card": SamiCard;
-        "sami-card-code": SamiCardCode;
-        "sami-card-image": SamiCardImage;
-        "sami-carousel": SamiCarousel;
-        "sami-cart": SamiCart;
-        "sami-category-nav": SamiCategoryNav;
-        "sami-chart": SamiChart;
-        "sami-chat": SamiChat;
-        "sami-checkbox": SamiCheckbox;
-        "sami-chip-group": SamiChipGroup;
-        "sami-chips-input": SamiChipsInput;
-        "sami-clock": SamiClock;
-        "sami-close-button": SamiCloseButton;
-        "sami-code-snippet": SamiCodeSnippet;
-        "sami-collapse": SamiCollapse;
-        "sami-color-picker": SamiColorPicker;
-        "sami-combobox": SamiCombobox;
-        "sami-command-palette": SamiCommandPalette;
-        "sami-comments": SamiComments;
-        "sami-compare-slider": SamiCompareSlider;
-        "sami-contact-card": SamiContactCard;
-        "sami-cookie-consent": SamiCookieConsent;
-        "sami-copy-button": SamiCopyButton;
-        "sami-countdown": SamiCountdown;
-        "sami-coupon": SamiCoupon;
-        "sami-course-card": SamiCourseCard;
-        "sami-currency-converter": SamiCurrencyConverter;
-        "sami-curriculum": SamiCurriculum;
-        "sami-data-table": SamiDataTable;
-        "sami-date-picker": SamiDatePicker;
-        "sami-datetime-button": SamiDatetimeButton;
-        "sami-divider": SamiDivider;
-        "sami-drawer": SamiDrawer;
-        "sami-dropdown": SamiDropdown;
-        "sami-empty-state": SamiEmptyState;
-        "sami-event-card": SamiEventCard;
-        "sami-event-form": SamiEventForm;
-        "sami-export-button": SamiExportButton;
-        "sami-fab": SamiFab;
-        "sami-facet": SamiFacet;
-        "sami-facts": SamiFacts;
-        "sami-favorite-button": SamiFavoriteButton;
-        "sami-feature-card": SamiFeatureCard;
-        "sami-file-converter": SamiFileConverter;
-        "sami-file-upload": SamiFileUpload;
-        "sami-filter-pill": SamiFilterPill;
+        "sami-card-code": Omit<SamiCardCode, keyof SamiCardCodeAttributes> & { [K in keyof SamiCardCode & keyof SamiCardCodeAttributes]?: SamiCardCode[K] } & { [K in keyof SamiCardCode & keyof SamiCardCodeAttributes as `attr:${K}`]?: SamiCardCodeAttributes[K] } & { [K in keyof SamiCardCode & keyof SamiCardCodeAttributes as `prop:${K}`]?: SamiCardCode[K] };
+        "sami-card-image": Omit<SamiCardImage, keyof SamiCardImageAttributes> & { [K in keyof SamiCardImage & keyof SamiCardImageAttributes]?: SamiCardImage[K] } & { [K in keyof SamiCardImage & keyof SamiCardImageAttributes as `attr:${K}`]?: SamiCardImageAttributes[K] } & { [K in keyof SamiCardImage & keyof SamiCardImageAttributes as `prop:${K}`]?: SamiCardImage[K] };
+        "sami-carousel": Omit<SamiCarousel, keyof SamiCarouselAttributes> & { [K in keyof SamiCarousel & keyof SamiCarouselAttributes]?: SamiCarousel[K] } & { [K in keyof SamiCarousel & keyof SamiCarouselAttributes as `attr:${K}`]?: SamiCarouselAttributes[K] } & { [K in keyof SamiCarousel & keyof SamiCarouselAttributes as `prop:${K}`]?: SamiCarousel[K] };
+        "sami-cart": Omit<SamiCart, keyof SamiCartAttributes> & { [K in keyof SamiCart & keyof SamiCartAttributes]?: SamiCart[K] } & { [K in keyof SamiCart & keyof SamiCartAttributes as `attr:${K}`]?: SamiCartAttributes[K] } & { [K in keyof SamiCart & keyof SamiCartAttributes as `prop:${K}`]?: SamiCart[K] };
+        "sami-category-nav": Omit<SamiCategoryNav, keyof SamiCategoryNavAttributes> & { [K in keyof SamiCategoryNav & keyof SamiCategoryNavAttributes]?: SamiCategoryNav[K] } & { [K in keyof SamiCategoryNav & keyof SamiCategoryNavAttributes as `attr:${K}`]?: SamiCategoryNavAttributes[K] } & { [K in keyof SamiCategoryNav & keyof SamiCategoryNavAttributes as `prop:${K}`]?: SamiCategoryNav[K] };
+        "sami-chart": Omit<SamiChart, keyof SamiChartAttributes> & { [K in keyof SamiChart & keyof SamiChartAttributes]?: SamiChart[K] } & { [K in keyof SamiChart & keyof SamiChartAttributes as `attr:${K}`]?: SamiChartAttributes[K] } & { [K in keyof SamiChart & keyof SamiChartAttributes as `prop:${K}`]?: SamiChart[K] };
+        "sami-chat": Omit<SamiChat, keyof SamiChatAttributes> & { [K in keyof SamiChat & keyof SamiChatAttributes]?: SamiChat[K] } & { [K in keyof SamiChat & keyof SamiChatAttributes as `attr:${K}`]?: SamiChatAttributes[K] } & { [K in keyof SamiChat & keyof SamiChatAttributes as `prop:${K}`]?: SamiChat[K] };
+        "sami-checkbox": Omit<SamiCheckbox, keyof SamiCheckboxAttributes> & { [K in keyof SamiCheckbox & keyof SamiCheckboxAttributes]?: SamiCheckbox[K] } & { [K in keyof SamiCheckbox & keyof SamiCheckboxAttributes as `attr:${K}`]?: SamiCheckboxAttributes[K] } & { [K in keyof SamiCheckbox & keyof SamiCheckboxAttributes as `prop:${K}`]?: SamiCheckbox[K] };
+        "sami-chip-group": Omit<SamiChipGroup, keyof SamiChipGroupAttributes> & { [K in keyof SamiChipGroup & keyof SamiChipGroupAttributes]?: SamiChipGroup[K] } & { [K in keyof SamiChipGroup & keyof SamiChipGroupAttributes as `attr:${K}`]?: SamiChipGroupAttributes[K] } & { [K in keyof SamiChipGroup & keyof SamiChipGroupAttributes as `prop:${K}`]?: SamiChipGroup[K] };
+        "sami-chips-input": Omit<SamiChipsInput, keyof SamiChipsInputAttributes> & { [K in keyof SamiChipsInput & keyof SamiChipsInputAttributes]?: SamiChipsInput[K] } & { [K in keyof SamiChipsInput & keyof SamiChipsInputAttributes as `attr:${K}`]?: SamiChipsInputAttributes[K] } & { [K in keyof SamiChipsInput & keyof SamiChipsInputAttributes as `prop:${K}`]?: SamiChipsInput[K] };
+        "sami-clock": Omit<SamiClock, keyof SamiClockAttributes> & { [K in keyof SamiClock & keyof SamiClockAttributes]?: SamiClock[K] } & { [K in keyof SamiClock & keyof SamiClockAttributes as `attr:${K}`]?: SamiClockAttributes[K] } & { [K in keyof SamiClock & keyof SamiClockAttributes as `prop:${K}`]?: SamiClock[K] };
+        "sami-close-button": Omit<SamiCloseButton, keyof SamiCloseButtonAttributes> & { [K in keyof SamiCloseButton & keyof SamiCloseButtonAttributes]?: SamiCloseButton[K] } & { [K in keyof SamiCloseButton & keyof SamiCloseButtonAttributes as `attr:${K}`]?: SamiCloseButtonAttributes[K] } & { [K in keyof SamiCloseButton & keyof SamiCloseButtonAttributes as `prop:${K}`]?: SamiCloseButton[K] };
+        "sami-code-snippet": Omit<SamiCodeSnippet, keyof SamiCodeSnippetAttributes> & { [K in keyof SamiCodeSnippet & keyof SamiCodeSnippetAttributes]?: SamiCodeSnippet[K] } & { [K in keyof SamiCodeSnippet & keyof SamiCodeSnippetAttributes as `attr:${K}`]?: SamiCodeSnippetAttributes[K] } & { [K in keyof SamiCodeSnippet & keyof SamiCodeSnippetAttributes as `prop:${K}`]?: SamiCodeSnippet[K] };
+        "sami-collapse": Omit<SamiCollapse, keyof SamiCollapseAttributes> & { [K in keyof SamiCollapse & keyof SamiCollapseAttributes]?: SamiCollapse[K] } & { [K in keyof SamiCollapse & keyof SamiCollapseAttributes as `attr:${K}`]?: SamiCollapseAttributes[K] } & { [K in keyof SamiCollapse & keyof SamiCollapseAttributes as `prop:${K}`]?: SamiCollapse[K] };
+        "sami-color-picker": Omit<SamiColorPicker, keyof SamiColorPickerAttributes> & { [K in keyof SamiColorPicker & keyof SamiColorPickerAttributes]?: SamiColorPicker[K] } & { [K in keyof SamiColorPicker & keyof SamiColorPickerAttributes as `attr:${K}`]?: SamiColorPickerAttributes[K] } & { [K in keyof SamiColorPicker & keyof SamiColorPickerAttributes as `prop:${K}`]?: SamiColorPicker[K] };
+        "sami-combobox": Omit<SamiCombobox, keyof SamiComboboxAttributes> & { [K in keyof SamiCombobox & keyof SamiComboboxAttributes]?: SamiCombobox[K] } & { [K in keyof SamiCombobox & keyof SamiComboboxAttributes as `attr:${K}`]?: SamiComboboxAttributes[K] } & { [K in keyof SamiCombobox & keyof SamiComboboxAttributes as `prop:${K}`]?: SamiCombobox[K] };
+        "sami-command-palette": Omit<SamiCommandPalette, keyof SamiCommandPaletteAttributes> & { [K in keyof SamiCommandPalette & keyof SamiCommandPaletteAttributes]?: SamiCommandPalette[K] } & { [K in keyof SamiCommandPalette & keyof SamiCommandPaletteAttributes as `attr:${K}`]?: SamiCommandPaletteAttributes[K] } & { [K in keyof SamiCommandPalette & keyof SamiCommandPaletteAttributes as `prop:${K}`]?: SamiCommandPalette[K] };
+        "sami-comments": Omit<SamiComments, keyof SamiCommentsAttributes> & { [K in keyof SamiComments & keyof SamiCommentsAttributes]?: SamiComments[K] } & { [K in keyof SamiComments & keyof SamiCommentsAttributes as `attr:${K}`]?: SamiCommentsAttributes[K] } & { [K in keyof SamiComments & keyof SamiCommentsAttributes as `prop:${K}`]?: SamiComments[K] };
+        "sami-compare-slider": Omit<SamiCompareSlider, keyof SamiCompareSliderAttributes> & { [K in keyof SamiCompareSlider & keyof SamiCompareSliderAttributes]?: SamiCompareSlider[K] } & { [K in keyof SamiCompareSlider & keyof SamiCompareSliderAttributes as `attr:${K}`]?: SamiCompareSliderAttributes[K] } & { [K in keyof SamiCompareSlider & keyof SamiCompareSliderAttributes as `prop:${K}`]?: SamiCompareSlider[K] } & OneOf<"beforeSrc", SamiCompareSlider["beforeSrc"], SamiCompareSliderAttributes["beforeSrc"]> & OneOf<"afterSrc", SamiCompareSlider["afterSrc"], SamiCompareSliderAttributes["afterSrc"]>;
+        "sami-contact-card": Omit<SamiContactCard, keyof SamiContactCardAttributes> & { [K in keyof SamiContactCard & keyof SamiContactCardAttributes]?: SamiContactCard[K] } & { [K in keyof SamiContactCard & keyof SamiContactCardAttributes as `attr:${K}`]?: SamiContactCardAttributes[K] } & { [K in keyof SamiContactCard & keyof SamiContactCardAttributes as `prop:${K}`]?: SamiContactCard[K] } & OneOf<"name", SamiContactCard["name"], SamiContactCardAttributes["name"]>;
+        "sami-cookie-consent": Omit<SamiCookieConsent, keyof SamiCookieConsentAttributes> & { [K in keyof SamiCookieConsent & keyof SamiCookieConsentAttributes]?: SamiCookieConsent[K] } & { [K in keyof SamiCookieConsent & keyof SamiCookieConsentAttributes as `attr:${K}`]?: SamiCookieConsentAttributes[K] } & { [K in keyof SamiCookieConsent & keyof SamiCookieConsentAttributes as `prop:${K}`]?: SamiCookieConsent[K] };
+        "sami-copy-button": Omit<SamiCopyButton, keyof SamiCopyButtonAttributes> & { [K in keyof SamiCopyButton & keyof SamiCopyButtonAttributes]?: SamiCopyButton[K] } & { [K in keyof SamiCopyButton & keyof SamiCopyButtonAttributes as `attr:${K}`]?: SamiCopyButtonAttributes[K] } & { [K in keyof SamiCopyButton & keyof SamiCopyButtonAttributes as `prop:${K}`]?: SamiCopyButton[K] };
+        "sami-countdown": Omit<SamiCountdown, keyof SamiCountdownAttributes> & { [K in keyof SamiCountdown & keyof SamiCountdownAttributes]?: SamiCountdown[K] } & { [K in keyof SamiCountdown & keyof SamiCountdownAttributes as `attr:${K}`]?: SamiCountdownAttributes[K] } & { [K in keyof SamiCountdown & keyof SamiCountdownAttributes as `prop:${K}`]?: SamiCountdown[K] } & OneOf<"target", SamiCountdown["target"], SamiCountdownAttributes["target"]>;
+        "sami-coupon": Omit<SamiCoupon, keyof SamiCouponAttributes> & { [K in keyof SamiCoupon & keyof SamiCouponAttributes]?: SamiCoupon[K] } & { [K in keyof SamiCoupon & keyof SamiCouponAttributes as `attr:${K}`]?: SamiCouponAttributes[K] } & { [K in keyof SamiCoupon & keyof SamiCouponAttributes as `prop:${K}`]?: SamiCoupon[K] } & OneOf<"value", SamiCoupon["value"], SamiCouponAttributes["value"]> & OneOf<"heading", SamiCoupon["heading"], SamiCouponAttributes["heading"]>;
+        "sami-course-card": Omit<SamiCourseCard, keyof SamiCourseCardAttributes> & { [K in keyof SamiCourseCard & keyof SamiCourseCardAttributes]?: SamiCourseCard[K] } & { [K in keyof SamiCourseCard & keyof SamiCourseCardAttributes as `attr:${K}`]?: SamiCourseCardAttributes[K] } & { [K in keyof SamiCourseCard & keyof SamiCourseCardAttributes as `prop:${K}`]?: SamiCourseCard[K] } & OneOf<"heading", SamiCourseCard["heading"], SamiCourseCardAttributes["heading"]>;
+        "sami-cover-card": Omit<SamiCoverCard, keyof SamiCoverCardAttributes> & { [K in keyof SamiCoverCard & keyof SamiCoverCardAttributes]?: SamiCoverCard[K] } & { [K in keyof SamiCoverCard & keyof SamiCoverCardAttributes as `attr:${K}`]?: SamiCoverCardAttributes[K] } & { [K in keyof SamiCoverCard & keyof SamiCoverCardAttributes as `prop:${K}`]?: SamiCoverCard[K] } & OneOf<"heading", SamiCoverCard["heading"], SamiCoverCardAttributes["heading"]>;
+        "sami-currency-converter": Omit<SamiCurrencyConverter, keyof SamiCurrencyConverterAttributes> & { [K in keyof SamiCurrencyConverter & keyof SamiCurrencyConverterAttributes]?: SamiCurrencyConverter[K] } & { [K in keyof SamiCurrencyConverter & keyof SamiCurrencyConverterAttributes as `attr:${K}`]?: SamiCurrencyConverterAttributes[K] } & { [K in keyof SamiCurrencyConverter & keyof SamiCurrencyConverterAttributes as `prop:${K}`]?: SamiCurrencyConverter[K] };
+        "sami-curriculum": Omit<SamiCurriculum, keyof SamiCurriculumAttributes> & { [K in keyof SamiCurriculum & keyof SamiCurriculumAttributes]?: SamiCurriculum[K] } & { [K in keyof SamiCurriculum & keyof SamiCurriculumAttributes as `attr:${K}`]?: SamiCurriculumAttributes[K] } & { [K in keyof SamiCurriculum & keyof SamiCurriculumAttributes as `prop:${K}`]?: SamiCurriculum[K] };
+        "sami-data-table": Omit<SamiDataTable, keyof SamiDataTableAttributes> & { [K in keyof SamiDataTable & keyof SamiDataTableAttributes]?: SamiDataTable[K] } & { [K in keyof SamiDataTable & keyof SamiDataTableAttributes as `attr:${K}`]?: SamiDataTableAttributes[K] } & { [K in keyof SamiDataTable & keyof SamiDataTableAttributes as `prop:${K}`]?: SamiDataTable[K] };
+        "sami-date-picker": Omit<SamiDatePicker, keyof SamiDatePickerAttributes> & { [K in keyof SamiDatePicker & keyof SamiDatePickerAttributes]?: SamiDatePicker[K] } & { [K in keyof SamiDatePicker & keyof SamiDatePickerAttributes as `attr:${K}`]?: SamiDatePickerAttributes[K] } & { [K in keyof SamiDatePicker & keyof SamiDatePickerAttributes as `prop:${K}`]?: SamiDatePicker[K] };
+        "sami-datetime-button": Omit<SamiDatetimeButton, keyof SamiDatetimeButtonAttributes> & { [K in keyof SamiDatetimeButton & keyof SamiDatetimeButtonAttributes]?: SamiDatetimeButton[K] } & { [K in keyof SamiDatetimeButton & keyof SamiDatetimeButtonAttributes as `attr:${K}`]?: SamiDatetimeButtonAttributes[K] } & { [K in keyof SamiDatetimeButton & keyof SamiDatetimeButtonAttributes as `prop:${K}`]?: SamiDatetimeButton[K] };
+        "sami-divider": Omit<SamiDivider, keyof SamiDividerAttributes> & { [K in keyof SamiDivider & keyof SamiDividerAttributes]?: SamiDivider[K] } & { [K in keyof SamiDivider & keyof SamiDividerAttributes as `attr:${K}`]?: SamiDividerAttributes[K] } & { [K in keyof SamiDivider & keyof SamiDividerAttributes as `prop:${K}`]?: SamiDivider[K] };
+        "sami-drawer": Omit<SamiDrawer, keyof SamiDrawerAttributes> & { [K in keyof SamiDrawer & keyof SamiDrawerAttributes]?: SamiDrawer[K] } & { [K in keyof SamiDrawer & keyof SamiDrawerAttributes as `attr:${K}`]?: SamiDrawerAttributes[K] } & { [K in keyof SamiDrawer & keyof SamiDrawerAttributes as `prop:${K}`]?: SamiDrawer[K] };
+        "sami-dropdown": Omit<SamiDropdown, keyof SamiDropdownAttributes> & { [K in keyof SamiDropdown & keyof SamiDropdownAttributes]?: SamiDropdown[K] } & { [K in keyof SamiDropdown & keyof SamiDropdownAttributes as `attr:${K}`]?: SamiDropdownAttributes[K] } & { [K in keyof SamiDropdown & keyof SamiDropdownAttributes as `prop:${K}`]?: SamiDropdown[K] };
+        "sami-empty-state": Omit<SamiEmptyState, keyof SamiEmptyStateAttributes> & { [K in keyof SamiEmptyState & keyof SamiEmptyStateAttributes]?: SamiEmptyState[K] } & { [K in keyof SamiEmptyState & keyof SamiEmptyStateAttributes as `attr:${K}`]?: SamiEmptyStateAttributes[K] } & { [K in keyof SamiEmptyState & keyof SamiEmptyStateAttributes as `prop:${K}`]?: SamiEmptyState[K] };
+        "sami-event-card": Omit<SamiEventCard, keyof SamiEventCardAttributes> & { [K in keyof SamiEventCard & keyof SamiEventCardAttributes]?: SamiEventCard[K] } & { [K in keyof SamiEventCard & keyof SamiEventCardAttributes as `attr:${K}`]?: SamiEventCardAttributes[K] } & { [K in keyof SamiEventCard & keyof SamiEventCardAttributes as `prop:${K}`]?: SamiEventCard[K] } & OneOf<"heading", SamiEventCard["heading"], SamiEventCardAttributes["heading"]> & OneOf<"date", SamiEventCard["date"], SamiEventCardAttributes["date"]>;
+        "sami-event-form": Omit<SamiEventForm, keyof SamiEventFormAttributes> & { [K in keyof SamiEventForm & keyof SamiEventFormAttributes]?: SamiEventForm[K] } & { [K in keyof SamiEventForm & keyof SamiEventFormAttributes as `attr:${K}`]?: SamiEventFormAttributes[K] } & { [K in keyof SamiEventForm & keyof SamiEventFormAttributes as `prop:${K}`]?: SamiEventForm[K] };
+        "sami-export-button": Omit<SamiExportButton, keyof SamiExportButtonAttributes> & { [K in keyof SamiExportButton & keyof SamiExportButtonAttributes]?: SamiExportButton[K] } & { [K in keyof SamiExportButton & keyof SamiExportButtonAttributes as `attr:${K}`]?: SamiExportButtonAttributes[K] } & { [K in keyof SamiExportButton & keyof SamiExportButtonAttributes as `prop:${K}`]?: SamiExportButton[K] };
+        "sami-fab": Omit<SamiFab, keyof SamiFabAttributes> & { [K in keyof SamiFab & keyof SamiFabAttributes]?: SamiFab[K] } & { [K in keyof SamiFab & keyof SamiFabAttributes as `attr:${K}`]?: SamiFabAttributes[K] } & { [K in keyof SamiFab & keyof SamiFabAttributes as `prop:${K}`]?: SamiFab[K] };
+        "sami-facet": Omit<SamiFacet, keyof SamiFacetAttributes> & { [K in keyof SamiFacet & keyof SamiFacetAttributes]?: SamiFacet[K] } & { [K in keyof SamiFacet & keyof SamiFacetAttributes as `attr:${K}`]?: SamiFacetAttributes[K] } & { [K in keyof SamiFacet & keyof SamiFacetAttributes as `prop:${K}`]?: SamiFacet[K] } & OneOf<"heading", SamiFacet["heading"], SamiFacetAttributes["heading"]>;
+        "sami-facts": Omit<SamiFacts, keyof SamiFactsAttributes> & { [K in keyof SamiFacts & keyof SamiFactsAttributes]?: SamiFacts[K] } & { [K in keyof SamiFacts & keyof SamiFactsAttributes as `attr:${K}`]?: SamiFactsAttributes[K] } & { [K in keyof SamiFacts & keyof SamiFactsAttributes as `prop:${K}`]?: SamiFacts[K] };
+        "sami-favorite-button": Omit<SamiFavoriteButton, keyof SamiFavoriteButtonAttributes> & { [K in keyof SamiFavoriteButton & keyof SamiFavoriteButtonAttributes]?: SamiFavoriteButton[K] } & { [K in keyof SamiFavoriteButton & keyof SamiFavoriteButtonAttributes as `attr:${K}`]?: SamiFavoriteButtonAttributes[K] } & { [K in keyof SamiFavoriteButton & keyof SamiFavoriteButtonAttributes as `prop:${K}`]?: SamiFavoriteButton[K] };
+        "sami-feature-card": Omit<SamiFeatureCard, keyof SamiFeatureCardAttributes> & { [K in keyof SamiFeatureCard & keyof SamiFeatureCardAttributes]?: SamiFeatureCard[K] } & { [K in keyof SamiFeatureCard & keyof SamiFeatureCardAttributes as `attr:${K}`]?: SamiFeatureCardAttributes[K] } & { [K in keyof SamiFeatureCard & keyof SamiFeatureCardAttributes as `prop:${K}`]?: SamiFeatureCard[K] };
+        "sami-file-converter": Omit<SamiFileConverter, keyof SamiFileConverterAttributes> & { [K in keyof SamiFileConverter & keyof SamiFileConverterAttributes]?: SamiFileConverter[K] } & { [K in keyof SamiFileConverter & keyof SamiFileConverterAttributes as `attr:${K}`]?: SamiFileConverterAttributes[K] } & { [K in keyof SamiFileConverter & keyof SamiFileConverterAttributes as `prop:${K}`]?: SamiFileConverter[K] };
+        "sami-file-upload": Omit<SamiFileUpload, keyof SamiFileUploadAttributes> & { [K in keyof SamiFileUpload & keyof SamiFileUploadAttributes]?: SamiFileUpload[K] } & { [K in keyof SamiFileUpload & keyof SamiFileUploadAttributes as `attr:${K}`]?: SamiFileUploadAttributes[K] } & { [K in keyof SamiFileUpload & keyof SamiFileUploadAttributes as `prop:${K}`]?: SamiFileUpload[K] };
+        "sami-filter-pill": Omit<SamiFilterPill, keyof SamiFilterPillAttributes> & { [K in keyof SamiFilterPill & keyof SamiFilterPillAttributes]?: SamiFilterPill[K] } & { [K in keyof SamiFilterPill & keyof SamiFilterPillAttributes as `attr:${K}`]?: SamiFilterPillAttributes[K] } & { [K in keyof SamiFilterPill & keyof SamiFilterPillAttributes as `prop:${K}`]?: SamiFilterPill[K] } & OneOf<"label", SamiFilterPill["label"], SamiFilterPillAttributes["label"]>;
         "sami-footer": SamiFooter;
-        "sami-form": SamiForm;
-        "sami-grid": SamiGrid;
-        "sami-guest-picker": SamiGuestPicker;
-        "sami-header": SamiHeader;
-        "sami-header-mobile": SamiHeaderMobile;
-        "sami-hero": SamiHero;
-        "sami-hyperlink": SamiHyperlink;
-        "sami-icon": SamiIcon;
-        "sami-image-cropper": SamiImageCropper;
-        "sami-image-zoom": SamiImageZoom;
-        "sami-img": SamiImg;
-        "sami-infinite-scroll": SamiInfiniteScroll;
-        "sami-input": SamiInput;
-        "sami-install-banner": SamiInstallBanner;
-        "sami-invoice": SamiInvoice;
-        "sami-item-sliding": SamiItemSliding;
-        "sami-itinerary": SamiItinerary;
-        "sami-kanban": SamiKanban;
-        "sami-kbd": SamiKbd;
-        "sami-language-switcher": SamiLanguageSwitcher;
-        "sami-lightbox": SamiLightbox;
-        "sami-list": SamiList;
-        "sami-list-group": SamiListGroup;
-        "sami-list-item": SamiListItem;
-        "sami-listing-card": SamiListingCard;
-        "sami-loader": SamiLoader;
-        "sami-loading": SamiLoading;
-        "sami-loan-calculator": SamiLoanCalculator;
-        "sami-locale-picker": SamiLocalePicker;
-        "sami-main": SamiMain;
-        "sami-map": SamiMap;
-        "sami-media-player": SamiMediaPlayer;
-        "sami-menu-item": SamiMenuItem;
-        "sami-modal": SamiModal;
-        "sami-nav": SamiNav;
-        "sami-nav-overflow": SamiNavOverflow;
-        "sami-nav-stack": SamiNavStack;
-        "sami-navbar": SamiNavbar;
-        "sami-number-field": SamiNumberField;
-        "sami-offline-banner": SamiOfflineBanner;
-        "sami-onboarding": SamiOnboarding;
-        "sami-order-tracker": SamiOrderTracker;
-        "sami-otp-input": SamiOtpInput;
-        "sami-page-header": SamiPageHeader;
-        "sami-pagination": SamiPagination;
-        "sami-paragraph": SamiParagraph;
-        "sami-password-field": SamiPasswordField;
-        "sami-payment-card": SamiPaymentCard;
-        "sami-pin-pad": SamiPinPad;
-        "sami-popover": SamiPopover;
-        "sami-post-card": SamiPostCard;
-        "sami-preview-frame": SamiPreviewFrame;
-        "sami-price-breakdown": SamiPriceBreakdown;
-        "sami-pricing": SamiPricing;
-        "sami-process": SamiProcess;
-        "sami-product-card": SamiProductCard;
-        "sami-product-options": SamiProductOptions;
-        "sami-progress": SamiProgress;
-        "sami-promo-code": SamiPromoCode;
-        "sami-qr-code": SamiQrCode;
-        "sami-quantity-stepper": SamiQuantityStepper;
-        "sami-quiz": SamiQuiz;
-        "sami-radio-group": SamiRadioGroup;
-        "sami-range": SamiRange;
-        "sami-range-calendar": SamiRangeCalendar;
-        "sami-rating": SamiRating;
-        "sami-rating-breakdown": SamiRatingBreakdown;
-        "sami-refresher": SamiRefresher;
-        "sami-report-card": SamiReportCard;
-        "sami-review-score": SamiReviewScore;
-        "sami-rich-text": SamiRichText;
-        "sami-scrollspy": SamiScrollspy;
-        "sami-search-bar": SamiSearchBar;
-        "sami-search-field": SamiSearchField;
-        "sami-seat-map": SamiSeatMap;
-        "sami-section-heading": SamiSectionHeading;
-        "sami-segmented": SamiSegmented;
-        "sami-select": SamiSelect;
-        "sami-share": SamiShare;
-        "sami-sheet": SamiSheet;
+        "sami-form": Omit<SamiForm, keyof SamiFormAttributes> & { [K in keyof SamiForm & keyof SamiFormAttributes]?: SamiForm[K] } & { [K in keyof SamiForm & keyof SamiFormAttributes as `attr:${K}`]?: SamiFormAttributes[K] } & { [K in keyof SamiForm & keyof SamiFormAttributes as `prop:${K}`]?: SamiForm[K] };
+        "sami-grid": Omit<SamiGrid, keyof SamiGridAttributes> & { [K in keyof SamiGrid & keyof SamiGridAttributes]?: SamiGrid[K] } & { [K in keyof SamiGrid & keyof SamiGridAttributes as `attr:${K}`]?: SamiGridAttributes[K] } & { [K in keyof SamiGrid & keyof SamiGridAttributes as `prop:${K}`]?: SamiGrid[K] };
+        "sami-guest-picker": Omit<SamiGuestPicker, keyof SamiGuestPickerAttributes> & { [K in keyof SamiGuestPicker & keyof SamiGuestPickerAttributes]?: SamiGuestPicker[K] } & { [K in keyof SamiGuestPicker & keyof SamiGuestPickerAttributes as `attr:${K}`]?: SamiGuestPickerAttributes[K] } & { [K in keyof SamiGuestPicker & keyof SamiGuestPickerAttributes as `prop:${K}`]?: SamiGuestPicker[K] };
+        "sami-header": Omit<SamiHeader, keyof SamiHeaderAttributes> & { [K in keyof SamiHeader & keyof SamiHeaderAttributes]?: SamiHeader[K] } & { [K in keyof SamiHeader & keyof SamiHeaderAttributes as `attr:${K}`]?: SamiHeaderAttributes[K] } & { [K in keyof SamiHeader & keyof SamiHeaderAttributes as `prop:${K}`]?: SamiHeader[K] };
+        "sami-header-mobile": Omit<SamiHeaderMobile, keyof SamiHeaderMobileAttributes> & { [K in keyof SamiHeaderMobile & keyof SamiHeaderMobileAttributes]?: SamiHeaderMobile[K] } & { [K in keyof SamiHeaderMobile & keyof SamiHeaderMobileAttributes as `attr:${K}`]?: SamiHeaderMobileAttributes[K] } & { [K in keyof SamiHeaderMobile & keyof SamiHeaderMobileAttributes as `prop:${K}`]?: SamiHeaderMobile[K] };
+        "sami-hero": Omit<SamiHero, keyof SamiHeroAttributes> & { [K in keyof SamiHero & keyof SamiHeroAttributes]?: SamiHero[K] } & { [K in keyof SamiHero & keyof SamiHeroAttributes as `attr:${K}`]?: SamiHeroAttributes[K] } & { [K in keyof SamiHero & keyof SamiHeroAttributes as `prop:${K}`]?: SamiHero[K] };
+        "sami-hyperlink": Omit<SamiHyperlink, keyof SamiHyperlinkAttributes> & { [K in keyof SamiHyperlink & keyof SamiHyperlinkAttributes]?: SamiHyperlink[K] } & { [K in keyof SamiHyperlink & keyof SamiHyperlinkAttributes as `attr:${K}`]?: SamiHyperlinkAttributes[K] } & { [K in keyof SamiHyperlink & keyof SamiHyperlinkAttributes as `prop:${K}`]?: SamiHyperlink[K] };
+        "sami-icon": Omit<SamiIcon, keyof SamiIconAttributes> & { [K in keyof SamiIcon & keyof SamiIconAttributes]?: SamiIcon[K] } & { [K in keyof SamiIcon & keyof SamiIconAttributes as `attr:${K}`]?: SamiIconAttributes[K] } & { [K in keyof SamiIcon & keyof SamiIconAttributes as `prop:${K}`]?: SamiIcon[K] };
+        "sami-image-cropper": Omit<SamiImageCropper, keyof SamiImageCropperAttributes> & { [K in keyof SamiImageCropper & keyof SamiImageCropperAttributes]?: SamiImageCropper[K] } & { [K in keyof SamiImageCropper & keyof SamiImageCropperAttributes as `attr:${K}`]?: SamiImageCropperAttributes[K] } & { [K in keyof SamiImageCropper & keyof SamiImageCropperAttributes as `prop:${K}`]?: SamiImageCropper[K] };
+        "sami-image-zoom": Omit<SamiImageZoom, keyof SamiImageZoomAttributes> & { [K in keyof SamiImageZoom & keyof SamiImageZoomAttributes]?: SamiImageZoom[K] } & { [K in keyof SamiImageZoom & keyof SamiImageZoomAttributes as `attr:${K}`]?: SamiImageZoomAttributes[K] } & { [K in keyof SamiImageZoom & keyof SamiImageZoomAttributes as `prop:${K}`]?: SamiImageZoom[K] };
+        "sami-img": Omit<SamiImg, keyof SamiImgAttributes> & { [K in keyof SamiImg & keyof SamiImgAttributes]?: SamiImg[K] } & { [K in keyof SamiImg & keyof SamiImgAttributes as `attr:${K}`]?: SamiImgAttributes[K] } & { [K in keyof SamiImg & keyof SamiImgAttributes as `prop:${K}`]?: SamiImg[K] };
+        "sami-infinite-scroll": Omit<SamiInfiniteScroll, keyof SamiInfiniteScrollAttributes> & { [K in keyof SamiInfiniteScroll & keyof SamiInfiniteScrollAttributes]?: SamiInfiniteScroll[K] } & { [K in keyof SamiInfiniteScroll & keyof SamiInfiniteScrollAttributes as `attr:${K}`]?: SamiInfiniteScrollAttributes[K] } & { [K in keyof SamiInfiniteScroll & keyof SamiInfiniteScrollAttributes as `prop:${K}`]?: SamiInfiniteScroll[K] };
+        "sami-input": Omit<SamiInput, keyof SamiInputAttributes> & { [K in keyof SamiInput & keyof SamiInputAttributes]?: SamiInput[K] } & { [K in keyof SamiInput & keyof SamiInputAttributes as `attr:${K}`]?: SamiInputAttributes[K] } & { [K in keyof SamiInput & keyof SamiInputAttributes as `prop:${K}`]?: SamiInput[K] };
+        "sami-install-banner": Omit<SamiInstallBanner, keyof SamiInstallBannerAttributes> & { [K in keyof SamiInstallBanner & keyof SamiInstallBannerAttributes]?: SamiInstallBanner[K] } & { [K in keyof SamiInstallBanner & keyof SamiInstallBannerAttributes as `attr:${K}`]?: SamiInstallBannerAttributes[K] } & { [K in keyof SamiInstallBanner & keyof SamiInstallBannerAttributes as `prop:${K}`]?: SamiInstallBanner[K] };
+        "sami-invoice": Omit<SamiInvoice, keyof SamiInvoiceAttributes> & { [K in keyof SamiInvoice & keyof SamiInvoiceAttributes]?: SamiInvoice[K] } & { [K in keyof SamiInvoice & keyof SamiInvoiceAttributes as `attr:${K}`]?: SamiInvoiceAttributes[K] } & { [K in keyof SamiInvoice & keyof SamiInvoiceAttributes as `prop:${K}`]?: SamiInvoice[K] };
+        "sami-item-sliding": Omit<SamiItemSliding, keyof SamiItemSlidingAttributes> & { [K in keyof SamiItemSliding & keyof SamiItemSlidingAttributes]?: SamiItemSliding[K] } & { [K in keyof SamiItemSliding & keyof SamiItemSlidingAttributes as `attr:${K}`]?: SamiItemSlidingAttributes[K] } & { [K in keyof SamiItemSliding & keyof SamiItemSlidingAttributes as `prop:${K}`]?: SamiItemSliding[K] };
+        "sami-itinerary": Omit<SamiItinerary, keyof SamiItineraryAttributes> & { [K in keyof SamiItinerary & keyof SamiItineraryAttributes]?: SamiItinerary[K] } & { [K in keyof SamiItinerary & keyof SamiItineraryAttributes as `attr:${K}`]?: SamiItineraryAttributes[K] } & { [K in keyof SamiItinerary & keyof SamiItineraryAttributes as `prop:${K}`]?: SamiItinerary[K] };
+        "sami-kanban": Omit<SamiKanban, keyof SamiKanbanAttributes> & { [K in keyof SamiKanban & keyof SamiKanbanAttributes]?: SamiKanban[K] } & { [K in keyof SamiKanban & keyof SamiKanbanAttributes as `attr:${K}`]?: SamiKanbanAttributes[K] } & { [K in keyof SamiKanban & keyof SamiKanbanAttributes as `prop:${K}`]?: SamiKanban[K] };
+        "sami-kbd": Omit<SamiKbd, keyof SamiKbdAttributes> & { [K in keyof SamiKbd & keyof SamiKbdAttributes]?: SamiKbd[K] } & { [K in keyof SamiKbd & keyof SamiKbdAttributes as `attr:${K}`]?: SamiKbdAttributes[K] } & { [K in keyof SamiKbd & keyof SamiKbdAttributes as `prop:${K}`]?: SamiKbd[K] };
+        "sami-language-switcher": Omit<SamiLanguageSwitcher, keyof SamiLanguageSwitcherAttributes> & { [K in keyof SamiLanguageSwitcher & keyof SamiLanguageSwitcherAttributes]?: SamiLanguageSwitcher[K] } & { [K in keyof SamiLanguageSwitcher & keyof SamiLanguageSwitcherAttributes as `attr:${K}`]?: SamiLanguageSwitcherAttributes[K] } & { [K in keyof SamiLanguageSwitcher & keyof SamiLanguageSwitcherAttributes as `prop:${K}`]?: SamiLanguageSwitcher[K] };
+        "sami-lightbox": Omit<SamiLightbox, keyof SamiLightboxAttributes> & { [K in keyof SamiLightbox & keyof SamiLightboxAttributes]?: SamiLightbox[K] } & { [K in keyof SamiLightbox & keyof SamiLightboxAttributes as `attr:${K}`]?: SamiLightboxAttributes[K] } & { [K in keyof SamiLightbox & keyof SamiLightboxAttributes as `prop:${K}`]?: SamiLightbox[K] };
+        "sami-list": Omit<SamiList, keyof SamiListAttributes> & { [K in keyof SamiList & keyof SamiListAttributes]?: SamiList[K] } & { [K in keyof SamiList & keyof SamiListAttributes as `attr:${K}`]?: SamiListAttributes[K] } & { [K in keyof SamiList & keyof SamiListAttributes as `prop:${K}`]?: SamiList[K] };
+        "sami-list-group": Omit<SamiListGroup, keyof SamiListGroupAttributes> & { [K in keyof SamiListGroup & keyof SamiListGroupAttributes]?: SamiListGroup[K] } & { [K in keyof SamiListGroup & keyof SamiListGroupAttributes as `attr:${K}`]?: SamiListGroupAttributes[K] } & { [K in keyof SamiListGroup & keyof SamiListGroupAttributes as `prop:${K}`]?: SamiListGroup[K] };
+        "sami-list-item": Omit<SamiListItem, keyof SamiListItemAttributes> & { [K in keyof SamiListItem & keyof SamiListItemAttributes]?: SamiListItem[K] } & { [K in keyof SamiListItem & keyof SamiListItemAttributes as `attr:${K}`]?: SamiListItemAttributes[K] } & { [K in keyof SamiListItem & keyof SamiListItemAttributes as `prop:${K}`]?: SamiListItem[K] };
+        "sami-listing-card": Omit<SamiListingCard, keyof SamiListingCardAttributes> & { [K in keyof SamiListingCard & keyof SamiListingCardAttributes]?: SamiListingCard[K] } & { [K in keyof SamiListingCard & keyof SamiListingCardAttributes as `attr:${K}`]?: SamiListingCardAttributes[K] } & { [K in keyof SamiListingCard & keyof SamiListingCardAttributes as `prop:${K}`]?: SamiListingCard[K] } & OneOf<"heading", SamiListingCard["heading"], SamiListingCardAttributes["heading"]>;
+        "sami-loader": Omit<SamiLoader, keyof SamiLoaderAttributes> & { [K in keyof SamiLoader & keyof SamiLoaderAttributes]?: SamiLoader[K] } & { [K in keyof SamiLoader & keyof SamiLoaderAttributes as `attr:${K}`]?: SamiLoaderAttributes[K] } & { [K in keyof SamiLoader & keyof SamiLoaderAttributes as `prop:${K}`]?: SamiLoader[K] };
+        "sami-loading": Omit<SamiLoading, keyof SamiLoadingAttributes> & { [K in keyof SamiLoading & keyof SamiLoadingAttributes]?: SamiLoading[K] } & { [K in keyof SamiLoading & keyof SamiLoadingAttributes as `attr:${K}`]?: SamiLoadingAttributes[K] } & { [K in keyof SamiLoading & keyof SamiLoadingAttributes as `prop:${K}`]?: SamiLoading[K] };
+        "sami-loan-calculator": Omit<SamiLoanCalculator, keyof SamiLoanCalculatorAttributes> & { [K in keyof SamiLoanCalculator & keyof SamiLoanCalculatorAttributes]?: SamiLoanCalculator[K] } & { [K in keyof SamiLoanCalculator & keyof SamiLoanCalculatorAttributes as `attr:${K}`]?: SamiLoanCalculatorAttributes[K] } & { [K in keyof SamiLoanCalculator & keyof SamiLoanCalculatorAttributes as `prop:${K}`]?: SamiLoanCalculator[K] };
+        "sami-locale-picker": Omit<SamiLocalePicker, keyof SamiLocalePickerAttributes> & { [K in keyof SamiLocalePicker & keyof SamiLocalePickerAttributes]?: SamiLocalePicker[K] } & { [K in keyof SamiLocalePicker & keyof SamiLocalePickerAttributes as `attr:${K}`]?: SamiLocalePickerAttributes[K] } & { [K in keyof SamiLocalePicker & keyof SamiLocalePickerAttributes as `prop:${K}`]?: SamiLocalePicker[K] };
+        "sami-main": Omit<SamiMain, keyof SamiMainAttributes> & { [K in keyof SamiMain & keyof SamiMainAttributes]?: SamiMain[K] } & { [K in keyof SamiMain & keyof SamiMainAttributes as `attr:${K}`]?: SamiMainAttributes[K] } & { [K in keyof SamiMain & keyof SamiMainAttributes as `prop:${K}`]?: SamiMain[K] };
+        "sami-map": Omit<SamiMap, keyof SamiMapAttributes> & { [K in keyof SamiMap & keyof SamiMapAttributes]?: SamiMap[K] } & { [K in keyof SamiMap & keyof SamiMapAttributes as `attr:${K}`]?: SamiMapAttributes[K] } & { [K in keyof SamiMap & keyof SamiMapAttributes as `prop:${K}`]?: SamiMap[K] };
+        "sami-media-player": Omit<SamiMediaPlayer, keyof SamiMediaPlayerAttributes> & { [K in keyof SamiMediaPlayer & keyof SamiMediaPlayerAttributes]?: SamiMediaPlayer[K] } & { [K in keyof SamiMediaPlayer & keyof SamiMediaPlayerAttributes as `attr:${K}`]?: SamiMediaPlayerAttributes[K] } & { [K in keyof SamiMediaPlayer & keyof SamiMediaPlayerAttributes as `prop:${K}`]?: SamiMediaPlayer[K] };
+        "sami-menu-item": Omit<SamiMenuItem, keyof SamiMenuItemAttributes> & { [K in keyof SamiMenuItem & keyof SamiMenuItemAttributes]?: SamiMenuItem[K] } & { [K in keyof SamiMenuItem & keyof SamiMenuItemAttributes as `attr:${K}`]?: SamiMenuItemAttributes[K] } & { [K in keyof SamiMenuItem & keyof SamiMenuItemAttributes as `prop:${K}`]?: SamiMenuItem[K] };
+        "sami-modal": Omit<SamiModal, keyof SamiModalAttributes> & { [K in keyof SamiModal & keyof SamiModalAttributes]?: SamiModal[K] } & { [K in keyof SamiModal & keyof SamiModalAttributes as `attr:${K}`]?: SamiModalAttributes[K] } & { [K in keyof SamiModal & keyof SamiModalAttributes as `prop:${K}`]?: SamiModal[K] };
+        "sami-nav": Omit<SamiNav, keyof SamiNavAttributes> & { [K in keyof SamiNav & keyof SamiNavAttributes]?: SamiNav[K] } & { [K in keyof SamiNav & keyof SamiNavAttributes as `attr:${K}`]?: SamiNavAttributes[K] } & { [K in keyof SamiNav & keyof SamiNavAttributes as `prop:${K}`]?: SamiNav[K] };
+        "sami-nav-overflow": Omit<SamiNavOverflow, keyof SamiNavOverflowAttributes> & { [K in keyof SamiNavOverflow & keyof SamiNavOverflowAttributes]?: SamiNavOverflow[K] } & { [K in keyof SamiNavOverflow & keyof SamiNavOverflowAttributes as `attr:${K}`]?: SamiNavOverflowAttributes[K] } & { [K in keyof SamiNavOverflow & keyof SamiNavOverflowAttributes as `prop:${K}`]?: SamiNavOverflow[K] };
+        "sami-nav-stack": Omit<SamiNavStack, keyof SamiNavStackAttributes> & { [K in keyof SamiNavStack & keyof SamiNavStackAttributes]?: SamiNavStack[K] } & { [K in keyof SamiNavStack & keyof SamiNavStackAttributes as `attr:${K}`]?: SamiNavStackAttributes[K] } & { [K in keyof SamiNavStack & keyof SamiNavStackAttributes as `prop:${K}`]?: SamiNavStack[K] };
+        "sami-navbar": Omit<SamiNavbar, keyof SamiNavbarAttributes> & { [K in keyof SamiNavbar & keyof SamiNavbarAttributes]?: SamiNavbar[K] } & { [K in keyof SamiNavbar & keyof SamiNavbarAttributes as `attr:${K}`]?: SamiNavbarAttributes[K] } & { [K in keyof SamiNavbar & keyof SamiNavbarAttributes as `prop:${K}`]?: SamiNavbar[K] };
+        "sami-number-field": Omit<SamiNumberField, keyof SamiNumberFieldAttributes> & { [K in keyof SamiNumberField & keyof SamiNumberFieldAttributes]?: SamiNumberField[K] } & { [K in keyof SamiNumberField & keyof SamiNumberFieldAttributes as `attr:${K}`]?: SamiNumberFieldAttributes[K] } & { [K in keyof SamiNumberField & keyof SamiNumberFieldAttributes as `prop:${K}`]?: SamiNumberField[K] } & OneOf<"label", SamiNumberField["label"], SamiNumberFieldAttributes["label"]>;
+        "sami-offline-banner": Omit<SamiOfflineBanner, keyof SamiOfflineBannerAttributes> & { [K in keyof SamiOfflineBanner & keyof SamiOfflineBannerAttributes]?: SamiOfflineBanner[K] } & { [K in keyof SamiOfflineBanner & keyof SamiOfflineBannerAttributes as `attr:${K}`]?: SamiOfflineBannerAttributes[K] } & { [K in keyof SamiOfflineBanner & keyof SamiOfflineBannerAttributes as `prop:${K}`]?: SamiOfflineBanner[K] };
+        "sami-onboarding": Omit<SamiOnboarding, keyof SamiOnboardingAttributes> & { [K in keyof SamiOnboarding & keyof SamiOnboardingAttributes]?: SamiOnboarding[K] } & { [K in keyof SamiOnboarding & keyof SamiOnboardingAttributes as `attr:${K}`]?: SamiOnboardingAttributes[K] } & { [K in keyof SamiOnboarding & keyof SamiOnboardingAttributes as `prop:${K}`]?: SamiOnboarding[K] };
+        "sami-order-tracker": Omit<SamiOrderTracker, keyof SamiOrderTrackerAttributes> & { [K in keyof SamiOrderTracker & keyof SamiOrderTrackerAttributes]?: SamiOrderTracker[K] } & { [K in keyof SamiOrderTracker & keyof SamiOrderTrackerAttributes as `attr:${K}`]?: SamiOrderTrackerAttributes[K] } & { [K in keyof SamiOrderTracker & keyof SamiOrderTrackerAttributes as `prop:${K}`]?: SamiOrderTracker[K] };
+        "sami-otp-input": Omit<SamiOtpInput, keyof SamiOtpInputAttributes> & { [K in keyof SamiOtpInput & keyof SamiOtpInputAttributes]?: SamiOtpInput[K] } & { [K in keyof SamiOtpInput & keyof SamiOtpInputAttributes as `attr:${K}`]?: SamiOtpInputAttributes[K] } & { [K in keyof SamiOtpInput & keyof SamiOtpInputAttributes as `prop:${K}`]?: SamiOtpInput[K] };
+        "sami-page-header": Omit<SamiPageHeader, keyof SamiPageHeaderAttributes> & { [K in keyof SamiPageHeader & keyof SamiPageHeaderAttributes]?: SamiPageHeader[K] } & { [K in keyof SamiPageHeader & keyof SamiPageHeaderAttributes as `attr:${K}`]?: SamiPageHeaderAttributes[K] } & { [K in keyof SamiPageHeader & keyof SamiPageHeaderAttributes as `prop:${K}`]?: SamiPageHeader[K] };
+        "sami-pagination": Omit<SamiPagination, keyof SamiPaginationAttributes> & { [K in keyof SamiPagination & keyof SamiPaginationAttributes]?: SamiPagination[K] } & { [K in keyof SamiPagination & keyof SamiPaginationAttributes as `attr:${K}`]?: SamiPaginationAttributes[K] } & { [K in keyof SamiPagination & keyof SamiPaginationAttributes as `prop:${K}`]?: SamiPagination[K] };
+        "sami-paragraph": Omit<SamiParagraph, keyof SamiParagraphAttributes> & { [K in keyof SamiParagraph & keyof SamiParagraphAttributes]?: SamiParagraph[K] } & { [K in keyof SamiParagraph & keyof SamiParagraphAttributes as `attr:${K}`]?: SamiParagraphAttributes[K] } & { [K in keyof SamiParagraph & keyof SamiParagraphAttributes as `prop:${K}`]?: SamiParagraph[K] };
+        "sami-password-field": Omit<SamiPasswordField, keyof SamiPasswordFieldAttributes> & { [K in keyof SamiPasswordField & keyof SamiPasswordFieldAttributes]?: SamiPasswordField[K] } & { [K in keyof SamiPasswordField & keyof SamiPasswordFieldAttributes as `attr:${K}`]?: SamiPasswordFieldAttributes[K] } & { [K in keyof SamiPasswordField & keyof SamiPasswordFieldAttributes as `prop:${K}`]?: SamiPasswordField[K] };
+        "sami-pay-info": Omit<SamiPayInfo, keyof SamiPayInfoAttributes> & { [K in keyof SamiPayInfo & keyof SamiPayInfoAttributes]?: SamiPayInfo[K] } & { [K in keyof SamiPayInfo & keyof SamiPayInfoAttributes as `attr:${K}`]?: SamiPayInfoAttributes[K] } & { [K in keyof SamiPayInfo & keyof SamiPayInfoAttributes as `prop:${K}`]?: SamiPayInfo[K] };
+        "sami-payment-card": Omit<SamiPaymentCard, keyof SamiPaymentCardAttributes> & { [K in keyof SamiPaymentCard & keyof SamiPaymentCardAttributes]?: SamiPaymentCard[K] } & { [K in keyof SamiPaymentCard & keyof SamiPaymentCardAttributes as `attr:${K}`]?: SamiPaymentCardAttributes[K] } & { [K in keyof SamiPaymentCard & keyof SamiPaymentCardAttributes as `prop:${K}`]?: SamiPaymentCard[K] };
+        "sami-pin-pad": Omit<SamiPinPad, keyof SamiPinPadAttributes> & { [K in keyof SamiPinPad & keyof SamiPinPadAttributes]?: SamiPinPad[K] } & { [K in keyof SamiPinPad & keyof SamiPinPadAttributes as `attr:${K}`]?: SamiPinPadAttributes[K] } & { [K in keyof SamiPinPad & keyof SamiPinPadAttributes as `prop:${K}`]?: SamiPinPad[K] };
+        "sami-popover": Omit<SamiPopover, keyof SamiPopoverAttributes> & { [K in keyof SamiPopover & keyof SamiPopoverAttributes]?: SamiPopover[K] } & { [K in keyof SamiPopover & keyof SamiPopoverAttributes as `attr:${K}`]?: SamiPopoverAttributes[K] } & { [K in keyof SamiPopover & keyof SamiPopoverAttributes as `prop:${K}`]?: SamiPopover[K] };
+        "sami-post-card": Omit<SamiPostCard, keyof SamiPostCardAttributes> & { [K in keyof SamiPostCard & keyof SamiPostCardAttributes]?: SamiPostCard[K] } & { [K in keyof SamiPostCard & keyof SamiPostCardAttributes as `attr:${K}`]?: SamiPostCardAttributes[K] } & { [K in keyof SamiPostCard & keyof SamiPostCardAttributes as `prop:${K}`]?: SamiPostCard[K] };
+        "sami-preview-frame": Omit<SamiPreviewFrame, keyof SamiPreviewFrameAttributes> & { [K in keyof SamiPreviewFrame & keyof SamiPreviewFrameAttributes]?: SamiPreviewFrame[K] } & { [K in keyof SamiPreviewFrame & keyof SamiPreviewFrameAttributes as `attr:${K}`]?: SamiPreviewFrameAttributes[K] } & { [K in keyof SamiPreviewFrame & keyof SamiPreviewFrameAttributes as `prop:${K}`]?: SamiPreviewFrame[K] };
+        "sami-price-breakdown": Omit<SamiPriceBreakdown, keyof SamiPriceBreakdownAttributes> & { [K in keyof SamiPriceBreakdown & keyof SamiPriceBreakdownAttributes]?: SamiPriceBreakdown[K] } & { [K in keyof SamiPriceBreakdown & keyof SamiPriceBreakdownAttributes as `attr:${K}`]?: SamiPriceBreakdownAttributes[K] } & { [K in keyof SamiPriceBreakdown & keyof SamiPriceBreakdownAttributes as `prop:${K}`]?: SamiPriceBreakdown[K] };
+        "sami-pricing": Omit<SamiPricing, keyof SamiPricingAttributes> & { [K in keyof SamiPricing & keyof SamiPricingAttributes]?: SamiPricing[K] } & { [K in keyof SamiPricing & keyof SamiPricingAttributes as `attr:${K}`]?: SamiPricingAttributes[K] } & { [K in keyof SamiPricing & keyof SamiPricingAttributes as `prop:${K}`]?: SamiPricing[K] };
+        "sami-process": Omit<SamiProcess, keyof SamiProcessAttributes> & { [K in keyof SamiProcess & keyof SamiProcessAttributes]?: SamiProcess[K] } & { [K in keyof SamiProcess & keyof SamiProcessAttributes as `attr:${K}`]?: SamiProcessAttributes[K] } & { [K in keyof SamiProcess & keyof SamiProcessAttributes as `prop:${K}`]?: SamiProcess[K] };
+        "sami-product-card": Omit<SamiProductCard, keyof SamiProductCardAttributes> & { [K in keyof SamiProductCard & keyof SamiProductCardAttributes]?: SamiProductCard[K] } & { [K in keyof SamiProductCard & keyof SamiProductCardAttributes as `attr:${K}`]?: SamiProductCardAttributes[K] } & { [K in keyof SamiProductCard & keyof SamiProductCardAttributes as `prop:${K}`]?: SamiProductCard[K] } & OneOf<"heading", SamiProductCard["heading"], SamiProductCardAttributes["heading"]>;
+        "sami-product-options": Omit<SamiProductOptions, keyof SamiProductOptionsAttributes> & { [K in keyof SamiProductOptions & keyof SamiProductOptionsAttributes]?: SamiProductOptions[K] } & { [K in keyof SamiProductOptions & keyof SamiProductOptionsAttributes as `attr:${K}`]?: SamiProductOptionsAttributes[K] } & { [K in keyof SamiProductOptions & keyof SamiProductOptionsAttributes as `prop:${K}`]?: SamiProductOptions[K] };
+        "sami-progress": Omit<SamiProgress, keyof SamiProgressAttributes> & { [K in keyof SamiProgress & keyof SamiProgressAttributes]?: SamiProgress[K] } & { [K in keyof SamiProgress & keyof SamiProgressAttributes as `attr:${K}`]?: SamiProgressAttributes[K] } & { [K in keyof SamiProgress & keyof SamiProgressAttributes as `prop:${K}`]?: SamiProgress[K] };
+        "sami-promo-code": Omit<SamiPromoCode, keyof SamiPromoCodeAttributes> & { [K in keyof SamiPromoCode & keyof SamiPromoCodeAttributes]?: SamiPromoCode[K] } & { [K in keyof SamiPromoCode & keyof SamiPromoCodeAttributes as `attr:${K}`]?: SamiPromoCodeAttributes[K] } & { [K in keyof SamiPromoCode & keyof SamiPromoCodeAttributes as `prop:${K}`]?: SamiPromoCode[K] };
+        "sami-qr-code": Omit<SamiQrCode, keyof SamiQrCodeAttributes> & { [K in keyof SamiQrCode & keyof SamiQrCodeAttributes]?: SamiQrCode[K] } & { [K in keyof SamiQrCode & keyof SamiQrCodeAttributes as `attr:${K}`]?: SamiQrCodeAttributes[K] } & { [K in keyof SamiQrCode & keyof SamiQrCodeAttributes as `prop:${K}`]?: SamiQrCode[K] };
+        "sami-quantity-stepper": Omit<SamiQuantityStepper, keyof SamiQuantityStepperAttributes> & { [K in keyof SamiQuantityStepper & keyof SamiQuantityStepperAttributes]?: SamiQuantityStepper[K] } & { [K in keyof SamiQuantityStepper & keyof SamiQuantityStepperAttributes as `attr:${K}`]?: SamiQuantityStepperAttributes[K] } & { [K in keyof SamiQuantityStepper & keyof SamiQuantityStepperAttributes as `prop:${K}`]?: SamiQuantityStepper[K] };
+        "sami-quiz": Omit<SamiQuiz, keyof SamiQuizAttributes> & { [K in keyof SamiQuiz & keyof SamiQuizAttributes]?: SamiQuiz[K] } & { [K in keyof SamiQuiz & keyof SamiQuizAttributes as `attr:${K}`]?: SamiQuizAttributes[K] } & { [K in keyof SamiQuiz & keyof SamiQuizAttributes as `prop:${K}`]?: SamiQuiz[K] };
+        "sami-radio-group": Omit<SamiRadioGroup, keyof SamiRadioGroupAttributes> & { [K in keyof SamiRadioGroup & keyof SamiRadioGroupAttributes]?: SamiRadioGroup[K] } & { [K in keyof SamiRadioGroup & keyof SamiRadioGroupAttributes as `attr:${K}`]?: SamiRadioGroupAttributes[K] } & { [K in keyof SamiRadioGroup & keyof SamiRadioGroupAttributes as `prop:${K}`]?: SamiRadioGroup[K] };
+        "sami-range": Omit<SamiRange, keyof SamiRangeAttributes> & { [K in keyof SamiRange & keyof SamiRangeAttributes]?: SamiRange[K] } & { [K in keyof SamiRange & keyof SamiRangeAttributes as `attr:${K}`]?: SamiRangeAttributes[K] } & { [K in keyof SamiRange & keyof SamiRangeAttributes as `prop:${K}`]?: SamiRange[K] };
+        "sami-range-calendar": Omit<SamiRangeCalendar, keyof SamiRangeCalendarAttributes> & { [K in keyof SamiRangeCalendar & keyof SamiRangeCalendarAttributes]?: SamiRangeCalendar[K] } & { [K in keyof SamiRangeCalendar & keyof SamiRangeCalendarAttributes as `attr:${K}`]?: SamiRangeCalendarAttributes[K] } & { [K in keyof SamiRangeCalendar & keyof SamiRangeCalendarAttributes as `prop:${K}`]?: SamiRangeCalendar[K] };
+        "sami-rating": Omit<SamiRating, keyof SamiRatingAttributes> & { [K in keyof SamiRating & keyof SamiRatingAttributes]?: SamiRating[K] } & { [K in keyof SamiRating & keyof SamiRatingAttributes as `attr:${K}`]?: SamiRatingAttributes[K] } & { [K in keyof SamiRating & keyof SamiRatingAttributes as `prop:${K}`]?: SamiRating[K] };
+        "sami-rating-breakdown": Omit<SamiRatingBreakdown, keyof SamiRatingBreakdownAttributes> & { [K in keyof SamiRatingBreakdown & keyof SamiRatingBreakdownAttributes]?: SamiRatingBreakdown[K] } & { [K in keyof SamiRatingBreakdown & keyof SamiRatingBreakdownAttributes as `attr:${K}`]?: SamiRatingBreakdownAttributes[K] } & { [K in keyof SamiRatingBreakdown & keyof SamiRatingBreakdownAttributes as `prop:${K}`]?: SamiRatingBreakdown[K] };
+        "sami-refresher": Omit<SamiRefresher, keyof SamiRefresherAttributes> & { [K in keyof SamiRefresher & keyof SamiRefresherAttributes]?: SamiRefresher[K] } & { [K in keyof SamiRefresher & keyof SamiRefresherAttributes as `attr:${K}`]?: SamiRefresherAttributes[K] } & { [K in keyof SamiRefresher & keyof SamiRefresherAttributes as `prop:${K}`]?: SamiRefresher[K] };
+        "sami-report-card": Omit<SamiReportCard, keyof SamiReportCardAttributes> & { [K in keyof SamiReportCard & keyof SamiReportCardAttributes]?: SamiReportCard[K] } & { [K in keyof SamiReportCard & keyof SamiReportCardAttributes as `attr:${K}`]?: SamiReportCardAttributes[K] } & { [K in keyof SamiReportCard & keyof SamiReportCardAttributes as `prop:${K}`]?: SamiReportCard[K] };
+        "sami-review-score": Omit<SamiReviewScore, keyof SamiReviewScoreAttributes> & { [K in keyof SamiReviewScore & keyof SamiReviewScoreAttributes]?: SamiReviewScore[K] } & { [K in keyof SamiReviewScore & keyof SamiReviewScoreAttributes as `attr:${K}`]?: SamiReviewScoreAttributes[K] } & { [K in keyof SamiReviewScore & keyof SamiReviewScoreAttributes as `prop:${K}`]?: SamiReviewScore[K] } & OneOf<"score", SamiReviewScore["score"], SamiReviewScoreAttributes["score"]>;
+        "sami-rich-text": Omit<SamiRichText, keyof SamiRichTextAttributes> & { [K in keyof SamiRichText & keyof SamiRichTextAttributes]?: SamiRichText[K] } & { [K in keyof SamiRichText & keyof SamiRichTextAttributes as `attr:${K}`]?: SamiRichTextAttributes[K] } & { [K in keyof SamiRichText & keyof SamiRichTextAttributes as `prop:${K}`]?: SamiRichText[K] };
+        "sami-scrollspy": Omit<SamiScrollspy, keyof SamiScrollspyAttributes> & { [K in keyof SamiScrollspy & keyof SamiScrollspyAttributes]?: SamiScrollspy[K] } & { [K in keyof SamiScrollspy & keyof SamiScrollspyAttributes as `attr:${K}`]?: SamiScrollspyAttributes[K] } & { [K in keyof SamiScrollspy & keyof SamiScrollspyAttributes as `prop:${K}`]?: SamiScrollspy[K] };
+        "sami-seal": Omit<SamiSeal, keyof SamiSealAttributes> & { [K in keyof SamiSeal & keyof SamiSealAttributes]?: SamiSeal[K] } & { [K in keyof SamiSeal & keyof SamiSealAttributes as `attr:${K}`]?: SamiSealAttributes[K] } & { [K in keyof SamiSeal & keyof SamiSealAttributes as `prop:${K}`]?: SamiSeal[K] };
+        "sami-search-bar": Omit<SamiSearchBar, keyof SamiSearchBarAttributes> & { [K in keyof SamiSearchBar & keyof SamiSearchBarAttributes]?: SamiSearchBar[K] } & { [K in keyof SamiSearchBar & keyof SamiSearchBarAttributes as `attr:${K}`]?: SamiSearchBarAttributes[K] } & { [K in keyof SamiSearchBar & keyof SamiSearchBarAttributes as `prop:${K}`]?: SamiSearchBar[K] };
+        "sami-search-field": Omit<SamiSearchField, keyof SamiSearchFieldAttributes> & { [K in keyof SamiSearchField & keyof SamiSearchFieldAttributes]?: SamiSearchField[K] } & { [K in keyof SamiSearchField & keyof SamiSearchFieldAttributes as `attr:${K}`]?: SamiSearchFieldAttributes[K] } & { [K in keyof SamiSearchField & keyof SamiSearchFieldAttributes as `prop:${K}`]?: SamiSearchField[K] } & OneOf<"label", SamiSearchField["label"], SamiSearchFieldAttributes["label"]>;
+        "sami-seat-map": Omit<SamiSeatMap, keyof SamiSeatMapAttributes> & { [K in keyof SamiSeatMap & keyof SamiSeatMapAttributes]?: SamiSeatMap[K] } & { [K in keyof SamiSeatMap & keyof SamiSeatMapAttributes as `attr:${K}`]?: SamiSeatMapAttributes[K] } & { [K in keyof SamiSeatMap & keyof SamiSeatMapAttributes as `prop:${K}`]?: SamiSeatMap[K] };
+        "sami-section-heading": Omit<SamiSectionHeading, keyof SamiSectionHeadingAttributes> & { [K in keyof SamiSectionHeading & keyof SamiSectionHeadingAttributes]?: SamiSectionHeading[K] } & { [K in keyof SamiSectionHeading & keyof SamiSectionHeadingAttributes as `attr:${K}`]?: SamiSectionHeadingAttributes[K] } & { [K in keyof SamiSectionHeading & keyof SamiSectionHeadingAttributes as `prop:${K}`]?: SamiSectionHeading[K] };
+        "sami-segmented": Omit<SamiSegmented, keyof SamiSegmentedAttributes> & { [K in keyof SamiSegmented & keyof SamiSegmentedAttributes]?: SamiSegmented[K] } & { [K in keyof SamiSegmented & keyof SamiSegmentedAttributes as `attr:${K}`]?: SamiSegmentedAttributes[K] } & { [K in keyof SamiSegmented & keyof SamiSegmentedAttributes as `prop:${K}`]?: SamiSegmented[K] };
+        "sami-select": Omit<SamiSelect, keyof SamiSelectAttributes> & { [K in keyof SamiSelect & keyof SamiSelectAttributes]?: SamiSelect[K] } & { [K in keyof SamiSelect & keyof SamiSelectAttributes as `attr:${K}`]?: SamiSelectAttributes[K] } & { [K in keyof SamiSelect & keyof SamiSelectAttributes as `prop:${K}`]?: SamiSelect[K] };
+        "sami-share": Omit<SamiShare, keyof SamiShareAttributes> & { [K in keyof SamiShare & keyof SamiShareAttributes]?: SamiShare[K] } & { [K in keyof SamiShare & keyof SamiShareAttributes as `attr:${K}`]?: SamiShareAttributes[K] } & { [K in keyof SamiShare & keyof SamiShareAttributes as `prop:${K}`]?: SamiShare[K] };
+        "sami-sheet": Omit<SamiSheet, keyof SamiSheetAttributes> & { [K in keyof SamiSheet & keyof SamiSheetAttributes]?: SamiSheet[K] } & { [K in keyof SamiSheet & keyof SamiSheetAttributes as `attr:${K}`]?: SamiSheetAttributes[K] } & { [K in keyof SamiSheet & keyof SamiSheetAttributes as `prop:${K}`]?: SamiSheet[K] };
         "sami-sidebar": SamiSidebar;
         "sami-sidebar-dashboard": SamiSidebarDashboard;
-        "sami-signature-pad": SamiSignaturePad;
-        "sami-site-footer": SamiSiteFooter;
-        "sami-skeleton": SamiSkeleton;
-        "sami-slider": SamiSlider;
-        "sami-sortable": SamiSortable;
+        "sami-signature-pad": Omit<SamiSignaturePad, keyof SamiSignaturePadAttributes> & { [K in keyof SamiSignaturePad & keyof SamiSignaturePadAttributes]?: SamiSignaturePad[K] } & { [K in keyof SamiSignaturePad & keyof SamiSignaturePadAttributes as `attr:${K}`]?: SamiSignaturePadAttributes[K] } & { [K in keyof SamiSignaturePad & keyof SamiSignaturePadAttributes as `prop:${K}`]?: SamiSignaturePad[K] };
+        "sami-site-footer": Omit<SamiSiteFooter, keyof SamiSiteFooterAttributes> & { [K in keyof SamiSiteFooter & keyof SamiSiteFooterAttributes]?: SamiSiteFooter[K] } & { [K in keyof SamiSiteFooter & keyof SamiSiteFooterAttributes as `attr:${K}`]?: SamiSiteFooterAttributes[K] } & { [K in keyof SamiSiteFooter & keyof SamiSiteFooterAttributes as `prop:${K}`]?: SamiSiteFooter[K] };
+        "sami-skeleton": Omit<SamiSkeleton, keyof SamiSkeletonAttributes> & { [K in keyof SamiSkeleton & keyof SamiSkeletonAttributes]?: SamiSkeleton[K] } & { [K in keyof SamiSkeleton & keyof SamiSkeletonAttributes as `attr:${K}`]?: SamiSkeletonAttributes[K] } & { [K in keyof SamiSkeleton & keyof SamiSkeletonAttributes as `prop:${K}`]?: SamiSkeleton[K] };
+        "sami-slider": Omit<SamiSlider, keyof SamiSliderAttributes> & { [K in keyof SamiSlider & keyof SamiSliderAttributes]?: SamiSlider[K] } & { [K in keyof SamiSlider & keyof SamiSliderAttributes as `attr:${K}`]?: SamiSliderAttributes[K] } & { [K in keyof SamiSlider & keyof SamiSliderAttributes as `prop:${K}`]?: SamiSlider[K] };
+        "sami-sortable": Omit<SamiSortable, keyof SamiSortableAttributes> & { [K in keyof SamiSortable & keyof SamiSortableAttributes]?: SamiSortable[K] } & { [K in keyof SamiSortable & keyof SamiSortableAttributes as `attr:${K}`]?: SamiSortableAttributes[K] } & { [K in keyof SamiSortable & keyof SamiSortableAttributes as `prop:${K}`]?: SamiSortable[K] };
         "sami-span": SamiSpan;
-        "sami-spinner": SamiSpinner;
-        "sami-stat": SamiStat;
-        "sami-stepper": SamiStepper;
-        "sami-stopwatch": SamiStopwatch;
-        "sami-store-card": SamiStoreCard;
+        "sami-spinner": Omit<SamiSpinner, keyof SamiSpinnerAttributes> & { [K in keyof SamiSpinner & keyof SamiSpinnerAttributes]?: SamiSpinner[K] } & { [K in keyof SamiSpinner & keyof SamiSpinnerAttributes as `attr:${K}`]?: SamiSpinnerAttributes[K] } & { [K in keyof SamiSpinner & keyof SamiSpinnerAttributes as `prop:${K}`]?: SamiSpinner[K] };
+        "sami-stat": Omit<SamiStat, keyof SamiStatAttributes> & { [K in keyof SamiStat & keyof SamiStatAttributes]?: SamiStat[K] } & { [K in keyof SamiStat & keyof SamiStatAttributes as `attr:${K}`]?: SamiStatAttributes[K] } & { [K in keyof SamiStat & keyof SamiStatAttributes as `prop:${K}`]?: SamiStat[K] };
+        "sami-stepper": Omit<SamiStepper, keyof SamiStepperAttributes> & { [K in keyof SamiStepper & keyof SamiStepperAttributes]?: SamiStepper[K] } & { [K in keyof SamiStepper & keyof SamiStepperAttributes as `attr:${K}`]?: SamiStepperAttributes[K] } & { [K in keyof SamiStepper & keyof SamiStepperAttributes as `prop:${K}`]?: SamiStepper[K] };
+        "sami-stopwatch": Omit<SamiStopwatch, keyof SamiStopwatchAttributes> & { [K in keyof SamiStopwatch & keyof SamiStopwatchAttributes]?: SamiStopwatch[K] } & { [K in keyof SamiStopwatch & keyof SamiStopwatchAttributes as `attr:${K}`]?: SamiStopwatchAttributes[K] } & { [K in keyof SamiStopwatch & keyof SamiStopwatchAttributes as `prop:${K}`]?: SamiStopwatch[K] };
+        "sami-store-card": Omit<SamiStoreCard, keyof SamiStoreCardAttributes> & { [K in keyof SamiStoreCard & keyof SamiStoreCardAttributes]?: SamiStoreCard[K] } & { [K in keyof SamiStoreCard & keyof SamiStoreCardAttributes as `attr:${K}`]?: SamiStoreCardAttributes[K] } & { [K in keyof SamiStoreCard & keyof SamiStoreCardAttributes as `prop:${K}`]?: SamiStoreCard[K] } & OneOf<"heading", SamiStoreCard["heading"], SamiStoreCardAttributes["heading"]>;
         "sami-subscriber": SamiSubscriber;
-        "sami-switch": SamiSwitch;
-        "sami-system-status": SamiSystemStatus;
+        "sami-switch": Omit<SamiSwitch, keyof SamiSwitchAttributes> & { [K in keyof SamiSwitch & keyof SamiSwitchAttributes]?: SamiSwitch[K] } & { [K in keyof SamiSwitch & keyof SamiSwitchAttributes as `attr:${K}`]?: SamiSwitchAttributes[K] } & { [K in keyof SamiSwitch & keyof SamiSwitchAttributes as `prop:${K}`]?: SamiSwitch[K] };
+        "sami-system-status": Omit<SamiSystemStatus, keyof SamiSystemStatusAttributes> & { [K in keyof SamiSystemStatus & keyof SamiSystemStatusAttributes]?: SamiSystemStatus[K] } & { [K in keyof SamiSystemStatus & keyof SamiSystemStatusAttributes as `attr:${K}`]?: SamiSystemStatusAttributes[K] } & { [K in keyof SamiSystemStatus & keyof SamiSystemStatusAttributes as `prop:${K}`]?: SamiSystemStatus[K] };
         "sami-tab": SamiTab;
-        "sami-tabs": SamiTabs;
-        "sami-tag": SamiTag;
-        "sami-text-field": SamiTextField;
-        "sami-textarea": SamiTextarea;
-        "sami-theme-editor": SamiThemeEditor;
-        "sami-theme-toggle": SamiThemeToggle;
-        "sami-ticket": SamiTicket;
-        "sami-ticket-selector": SamiTicketSelector;
-        "sami-time-picker": SamiTimePicker;
-        "sami-time-progress": SamiTimeProgress;
-        "sami-time-slots": SamiTimeSlots;
-        "sami-timeline": SamiTimeline;
-        "sami-toaster": SamiToaster;
-        "sami-toggle-button": SamiToggleButton;
-        "sami-toolbar": SamiToolbar;
-        "sami-tooltip": SamiTooltip;
-        "sami-topbar": SamiTopbar;
-        "sami-tour": SamiTour;
-        "sami-transfer": SamiTransfer;
-        "sami-tree": SamiTree;
-        "sami-usage-card": SamiUsageCard;
-        "sami-video-card": SamiVideoCard;
-        "sami-virtual-keyboard": SamiVirtualKeyboard;
-        "sami-weekly-hours": SamiWeeklyHours;
-        "sami-wheel-picker": SamiWheelPicker;
-        "sami-whiteboard": SamiWhiteboard;
-        "sami-wizard": SamiWizard;
-        "sami-world-clock": SamiWorldClock;
+        "sami-tabs": Omit<SamiTabs, keyof SamiTabsAttributes> & { [K in keyof SamiTabs & keyof SamiTabsAttributes]?: SamiTabs[K] } & { [K in keyof SamiTabs & keyof SamiTabsAttributes as `attr:${K}`]?: SamiTabsAttributes[K] } & { [K in keyof SamiTabs & keyof SamiTabsAttributes as `prop:${K}`]?: SamiTabs[K] };
+        "sami-tag": Omit<SamiTag, keyof SamiTagAttributes> & { [K in keyof SamiTag & keyof SamiTagAttributes]?: SamiTag[K] } & { [K in keyof SamiTag & keyof SamiTagAttributes as `attr:${K}`]?: SamiTagAttributes[K] } & { [K in keyof SamiTag & keyof SamiTagAttributes as `prop:${K}`]?: SamiTag[K] };
+        "sami-text-field": Omit<SamiTextField, keyof SamiTextFieldAttributes> & { [K in keyof SamiTextField & keyof SamiTextFieldAttributes]?: SamiTextField[K] } & { [K in keyof SamiTextField & keyof SamiTextFieldAttributes as `attr:${K}`]?: SamiTextFieldAttributes[K] } & { [K in keyof SamiTextField & keyof SamiTextFieldAttributes as `prop:${K}`]?: SamiTextField[K] };
+        "sami-textarea": Omit<SamiTextarea, keyof SamiTextareaAttributes> & { [K in keyof SamiTextarea & keyof SamiTextareaAttributes]?: SamiTextarea[K] } & { [K in keyof SamiTextarea & keyof SamiTextareaAttributes as `attr:${K}`]?: SamiTextareaAttributes[K] } & { [K in keyof SamiTextarea & keyof SamiTextareaAttributes as `prop:${K}`]?: SamiTextarea[K] };
+        "sami-theme-editor": Omit<SamiThemeEditor, keyof SamiThemeEditorAttributes> & { [K in keyof SamiThemeEditor & keyof SamiThemeEditorAttributes]?: SamiThemeEditor[K] } & { [K in keyof SamiThemeEditor & keyof SamiThemeEditorAttributes as `attr:${K}`]?: SamiThemeEditorAttributes[K] } & { [K in keyof SamiThemeEditor & keyof SamiThemeEditorAttributes as `prop:${K}`]?: SamiThemeEditor[K] };
+        "sami-theme-toggle": Omit<SamiThemeToggle, keyof SamiThemeToggleAttributes> & { [K in keyof SamiThemeToggle & keyof SamiThemeToggleAttributes]?: SamiThemeToggle[K] } & { [K in keyof SamiThemeToggle & keyof SamiThemeToggleAttributes as `attr:${K}`]?: SamiThemeToggleAttributes[K] } & { [K in keyof SamiThemeToggle & keyof SamiThemeToggleAttributes as `prop:${K}`]?: SamiThemeToggle[K] };
+        "sami-ticket": Omit<SamiTicket, keyof SamiTicketAttributes> & { [K in keyof SamiTicket & keyof SamiTicketAttributes]?: SamiTicket[K] } & { [K in keyof SamiTicket & keyof SamiTicketAttributes as `attr:${K}`]?: SamiTicketAttributes[K] } & { [K in keyof SamiTicket & keyof SamiTicketAttributes as `prop:${K}`]?: SamiTicket[K] } & OneOf<"heading", SamiTicket["heading"], SamiTicketAttributes["heading"]> & OneOf<"code", SamiTicket["code"], SamiTicketAttributes["code"]>;
+        "sami-ticket-selector": Omit<SamiTicketSelector, keyof SamiTicketSelectorAttributes> & { [K in keyof SamiTicketSelector & keyof SamiTicketSelectorAttributes]?: SamiTicketSelector[K] } & { [K in keyof SamiTicketSelector & keyof SamiTicketSelectorAttributes as `attr:${K}`]?: SamiTicketSelectorAttributes[K] } & { [K in keyof SamiTicketSelector & keyof SamiTicketSelectorAttributes as `prop:${K}`]?: SamiTicketSelector[K] };
+        "sami-time-picker": Omit<SamiTimePicker, keyof SamiTimePickerAttributes> & { [K in keyof SamiTimePicker & keyof SamiTimePickerAttributes]?: SamiTimePicker[K] } & { [K in keyof SamiTimePicker & keyof SamiTimePickerAttributes as `attr:${K}`]?: SamiTimePickerAttributes[K] } & { [K in keyof SamiTimePicker & keyof SamiTimePickerAttributes as `prop:${K}`]?: SamiTimePicker[K] };
+        "sami-time-progress": Omit<SamiTimeProgress, keyof SamiTimeProgressAttributes> & { [K in keyof SamiTimeProgress & keyof SamiTimeProgressAttributes]?: SamiTimeProgress[K] } & { [K in keyof SamiTimeProgress & keyof SamiTimeProgressAttributes as `attr:${K}`]?: SamiTimeProgressAttributes[K] } & { [K in keyof SamiTimeProgress & keyof SamiTimeProgressAttributes as `prop:${K}`]?: SamiTimeProgress[K] };
+        "sami-time-slots": Omit<SamiTimeSlots, keyof SamiTimeSlotsAttributes> & { [K in keyof SamiTimeSlots & keyof SamiTimeSlotsAttributes]?: SamiTimeSlots[K] } & { [K in keyof SamiTimeSlots & keyof SamiTimeSlotsAttributes as `attr:${K}`]?: SamiTimeSlotsAttributes[K] } & { [K in keyof SamiTimeSlots & keyof SamiTimeSlotsAttributes as `prop:${K}`]?: SamiTimeSlots[K] } & OneOf<"label", SamiTimeSlots["label"], SamiTimeSlotsAttributes["label"]>;
+        "sami-timeline": Omit<SamiTimeline, keyof SamiTimelineAttributes> & { [K in keyof SamiTimeline & keyof SamiTimelineAttributes]?: SamiTimeline[K] } & { [K in keyof SamiTimeline & keyof SamiTimelineAttributes as `attr:${K}`]?: SamiTimelineAttributes[K] } & { [K in keyof SamiTimeline & keyof SamiTimelineAttributes as `prop:${K}`]?: SamiTimeline[K] };
+        "sami-toaster": Omit<SamiToaster, keyof SamiToasterAttributes> & { [K in keyof SamiToaster & keyof SamiToasterAttributes]?: SamiToaster[K] } & { [K in keyof SamiToaster & keyof SamiToasterAttributes as `attr:${K}`]?: SamiToasterAttributes[K] } & { [K in keyof SamiToaster & keyof SamiToasterAttributes as `prop:${K}`]?: SamiToaster[K] };
+        "sami-toggle-button": Omit<SamiToggleButton, keyof SamiToggleButtonAttributes> & { [K in keyof SamiToggleButton & keyof SamiToggleButtonAttributes]?: SamiToggleButton[K] } & { [K in keyof SamiToggleButton & keyof SamiToggleButtonAttributes as `attr:${K}`]?: SamiToggleButtonAttributes[K] } & { [K in keyof SamiToggleButton & keyof SamiToggleButtonAttributes as `prop:${K}`]?: SamiToggleButton[K] };
+        "sami-toolbar": Omit<SamiToolbar, keyof SamiToolbarAttributes> & { [K in keyof SamiToolbar & keyof SamiToolbarAttributes]?: SamiToolbar[K] } & { [K in keyof SamiToolbar & keyof SamiToolbarAttributes as `attr:${K}`]?: SamiToolbarAttributes[K] } & { [K in keyof SamiToolbar & keyof SamiToolbarAttributes as `prop:${K}`]?: SamiToolbar[K] };
+        "sami-tooltip": Omit<SamiTooltip, keyof SamiTooltipAttributes> & { [K in keyof SamiTooltip & keyof SamiTooltipAttributes]?: SamiTooltip[K] } & { [K in keyof SamiTooltip & keyof SamiTooltipAttributes as `attr:${K}`]?: SamiTooltipAttributes[K] } & { [K in keyof SamiTooltip & keyof SamiTooltipAttributes as `prop:${K}`]?: SamiTooltip[K] };
+        "sami-topbar": Omit<SamiTopbar, keyof SamiTopbarAttributes> & { [K in keyof SamiTopbar & keyof SamiTopbarAttributes]?: SamiTopbar[K] } & { [K in keyof SamiTopbar & keyof SamiTopbarAttributes as `attr:${K}`]?: SamiTopbarAttributes[K] } & { [K in keyof SamiTopbar & keyof SamiTopbarAttributes as `prop:${K}`]?: SamiTopbar[K] };
+        "sami-tour": Omit<SamiTour, keyof SamiTourAttributes> & { [K in keyof SamiTour & keyof SamiTourAttributes]?: SamiTour[K] } & { [K in keyof SamiTour & keyof SamiTourAttributes as `attr:${K}`]?: SamiTourAttributes[K] } & { [K in keyof SamiTour & keyof SamiTourAttributes as `prop:${K}`]?: SamiTour[K] };
+        "sami-transfer": Omit<SamiTransfer, keyof SamiTransferAttributes> & { [K in keyof SamiTransfer & keyof SamiTransferAttributes]?: SamiTransfer[K] } & { [K in keyof SamiTransfer & keyof SamiTransferAttributes as `attr:${K}`]?: SamiTransferAttributes[K] } & { [K in keyof SamiTransfer & keyof SamiTransferAttributes as `prop:${K}`]?: SamiTransfer[K] };
+        "sami-tree": Omit<SamiTree, keyof SamiTreeAttributes> & { [K in keyof SamiTree & keyof SamiTreeAttributes]?: SamiTree[K] } & { [K in keyof SamiTree & keyof SamiTreeAttributes as `attr:${K}`]?: SamiTreeAttributes[K] } & { [K in keyof SamiTree & keyof SamiTreeAttributes as `prop:${K}`]?: SamiTree[K] };
+        "sami-usage-card": Omit<SamiUsageCard, keyof SamiUsageCardAttributes> & { [K in keyof SamiUsageCard & keyof SamiUsageCardAttributes]?: SamiUsageCard[K] } & { [K in keyof SamiUsageCard & keyof SamiUsageCardAttributes as `attr:${K}`]?: SamiUsageCardAttributes[K] } & { [K in keyof SamiUsageCard & keyof SamiUsageCardAttributes as `prop:${K}`]?: SamiUsageCard[K] } & OneOf<"heading", SamiUsageCard["heading"], SamiUsageCardAttributes["heading"]>;
+        "sami-video-card": Omit<SamiVideoCard, keyof SamiVideoCardAttributes> & { [K in keyof SamiVideoCard & keyof SamiVideoCardAttributes]?: SamiVideoCard[K] } & { [K in keyof SamiVideoCard & keyof SamiVideoCardAttributes as `attr:${K}`]?: SamiVideoCardAttributes[K] } & { [K in keyof SamiVideoCard & keyof SamiVideoCardAttributes as `prop:${K}`]?: SamiVideoCard[K] } & OneOf<"heading", SamiVideoCard["heading"], SamiVideoCardAttributes["heading"]>;
+        "sami-virtual-keyboard": Omit<SamiVirtualKeyboard, keyof SamiVirtualKeyboardAttributes> & { [K in keyof SamiVirtualKeyboard & keyof SamiVirtualKeyboardAttributes]?: SamiVirtualKeyboard[K] } & { [K in keyof SamiVirtualKeyboard & keyof SamiVirtualKeyboardAttributes as `attr:${K}`]?: SamiVirtualKeyboardAttributes[K] } & { [K in keyof SamiVirtualKeyboard & keyof SamiVirtualKeyboardAttributes as `prop:${K}`]?: SamiVirtualKeyboard[K] };
+        "sami-weekly-hours": Omit<SamiWeeklyHours, keyof SamiWeeklyHoursAttributes> & { [K in keyof SamiWeeklyHours & keyof SamiWeeklyHoursAttributes]?: SamiWeeklyHours[K] } & { [K in keyof SamiWeeklyHours & keyof SamiWeeklyHoursAttributes as `attr:${K}`]?: SamiWeeklyHoursAttributes[K] } & { [K in keyof SamiWeeklyHours & keyof SamiWeeklyHoursAttributes as `prop:${K}`]?: SamiWeeklyHours[K] } & OneOf<"label", SamiWeeklyHours["label"], SamiWeeklyHoursAttributes["label"]>;
+        "sami-wheel-picker": Omit<SamiWheelPicker, keyof SamiWheelPickerAttributes> & { [K in keyof SamiWheelPicker & keyof SamiWheelPickerAttributes]?: SamiWheelPicker[K] } & { [K in keyof SamiWheelPicker & keyof SamiWheelPickerAttributes as `attr:${K}`]?: SamiWheelPickerAttributes[K] } & { [K in keyof SamiWheelPicker & keyof SamiWheelPickerAttributes as `prop:${K}`]?: SamiWheelPicker[K] };
+        "sami-whiteboard": Omit<SamiWhiteboard, keyof SamiWhiteboardAttributes> & { [K in keyof SamiWhiteboard & keyof SamiWhiteboardAttributes]?: SamiWhiteboard[K] } & { [K in keyof SamiWhiteboard & keyof SamiWhiteboardAttributes as `attr:${K}`]?: SamiWhiteboardAttributes[K] } & { [K in keyof SamiWhiteboard & keyof SamiWhiteboardAttributes as `prop:${K}`]?: SamiWhiteboard[K] };
+        "sami-wizard": Omit<SamiWizard, keyof SamiWizardAttributes> & { [K in keyof SamiWizard & keyof SamiWizardAttributes]?: SamiWizard[K] } & { [K in keyof SamiWizard & keyof SamiWizardAttributes as `attr:${K}`]?: SamiWizardAttributes[K] } & { [K in keyof SamiWizard & keyof SamiWizardAttributes as `prop:${K}`]?: SamiWizard[K] };
+        "sami-world-clock": Omit<SamiWorldClock, keyof SamiWorldClockAttributes> & { [K in keyof SamiWorldClock & keyof SamiWorldClockAttributes]?: SamiWorldClock[K] } & { [K in keyof SamiWorldClock & keyof SamiWorldClockAttributes as `attr:${K}`]?: SamiWorldClockAttributes[K] } & { [K in keyof SamiWorldClock & keyof SamiWorldClockAttributes as `prop:${K}`]?: SamiWorldClock[K] };
     }
 }
 export { LocalJSX as JSX };
@@ -20967,21 +27624,23 @@ declare module "@stencil/core" {
             /**
              * Agrupa varias <sami-accordion-item>. Sin `multiple`, abrir una sección
              * cierra las demás (útil en preguntas frecuentes y ajustes largos).
+             * Con `toggle-all`, una barra encima ofrece «Expandir todo / Contraer todo»
+             * (listas largas de experiencia, cambios o requisitos que se leen completas).
              */
-            "sami-accordion": LocalJSX.SamiAccordion & JSXBase.HTMLAttributes<HTMLSamiAccordionElement>;
+            "sami-accordion": LocalJSX.IntrinsicElements["sami-accordion"] & JSXBase.HTMLAttributes<HTMLSamiAccordionElement>;
             /**
              * Sección plegable. Úsala sola o dentro de <sami-accordion> (que puede
              * limitar a una sección abierta a la vez).
              * El título es un botón con aria-expanded dentro de un encabezado (h2–h6),
              * así se puede navegar por encabezados con un lector de pantalla.
              */
-            "sami-accordion-item": LocalJSX.SamiAccordionItem & JSXBase.HTMLAttributes<HTMLSamiAccordionItemElement>;
+            "sami-accordion-item": LocalJSX.IntrinsicElements["sami-accordion-item"] & JSXBase.HTMLAttributes<HTMLSamiAccordionItemElement>;
             /**
              * Botón de la cuenta para la barra superior: avatar, nombre, cargo y flecha.
              * Se usa como disparador de un menú: `<sami-popover><sami-account-button slot="trigger" …>`.
              * En pantallas estrechas (o con `compact`) solo se ve el avatar.
              */
-            "sami-account-button": LocalJSX.SamiAccountButton & JSXBase.HTMLAttributes<HTMLSamiAccountButtonElement>;
+            "sami-account-button": LocalJSX.IntrinsicElements["sami-account-button"] & JSXBase.HTMLAttributes<HTMLSamiAccountButtonElement>;
             /**
              * Hoja de acciones (action sheet): lista de opciones que sube desde abajo, con
              * Cancelar aparte. Tiene el mismo diseño de SAMI en Android, iOS y escritorio; en
@@ -20990,7 +27649,7 @@ declare module "@stencil/core" {
              * y devuelve el foco al elemento que la abrió.
              * Desde código: `const { value } = await sami.actionSheet({ heading, buttons })`.
              */
-            "sami-action-sheet": LocalJSX.SamiActionSheet & JSXBase.HTMLAttributes<HTMLSamiActionSheetElement>;
+            "sami-action-sheet": LocalJSX.IntrinsicElements["sami-action-sheet"] & JSXBase.HTMLAttributes<HTMLSamiActionSheetElement>;
             /**
              * Aviso en línea sobre el estado de la página o de una sección.
              * El color nunca va solo: lleva icono y, para lectores de pantalla, el nombre del tono.
@@ -21000,7 +27659,7 @@ declare module "@stencil/core" {
              * (role="alert"); el resto, de forma educada (role="status").
              * Para confirmaciones pasajeras de una acción, usa toast().
              */
-            "sami-alert": LocalJSX.SamiAlert & JSXBase.HTMLAttributes<HTMLSamiAlertElement>;
+            "sami-alert": LocalJSX.IntrinsicElements["sami-alert"] & JSXBase.HTMLAttributes<HTMLSamiAlertElement>;
             /**
              * Alerta modal centrada con icono grande: «Pago recibido», «¿Eliminar la
              * reserva?», «No se pudo conectar»… Para confirmar o avisar de algo que
@@ -21013,14 +27672,22 @@ declare module "@stencil/core" {
              *   irreversibles.
              * - `show()` devuelve una promesa: `true` si confirman, `false` si cancelan.
              */
-            "sami-alert-dialog": LocalJSX.SamiAlertDialog & JSXBase.HTMLAttributes<HTMLSamiAlertDialogElement>;
+            "sami-alert-dialog": LocalJSX.IntrinsicElements["sami-alert-dialog"] & JSXBase.HTMLAttributes<HTMLSamiAlertDialogElement>;
             /**
              * Lista de servicios o comodidades con icono: «Wifi», «Cocina», «Estacionamiento
              * gratuito»… Muestra unos pocos y «Mostrar los 24 servicios» abre la lista
              * completa por grupos en un diálogo. Los no disponibles salen tachados y al final.
              */
-            "sami-amenities": LocalJSX.SamiAmenities & JSXBase.HTMLAttributes<HTMLSamiAmenitiesElement>;
-            "sami-app-shell": LocalJSX.SamiAppShell & JSXBase.HTMLAttributes<HTMLSamiAppShellElement>;
+            "sami-amenities": LocalJSX.IntrinsicElements["sami-amenities"] & JSXBase.HTMLAttributes<HTMLSamiAmenitiesElement>;
+            /**
+             * Anatomía de un nombre o código: cada parte en su caja con lo que significa
+             * debajo. Para convenciones de nombres (repositorios, SKU, números de serie,
+             * códigos de pedido, matrículas) o para explicar un formato («AAAA-MM-DD»).
+             * Es una lista ordenada: el lector de pantalla lee «ANGULAR, Framework»… y
+             * el nombre completo va en el nombre accesible.
+             */
+            "sami-anatomy": LocalJSX.IntrinsicElements["sami-anatomy"] & JSXBase.HTMLAttributes<HTMLSamiAnatomyElement>;
+            "sami-app-shell": LocalJSX.IntrinsicElements["sami-app-shell"] & JSXBase.HTMLAttributes<HTMLSamiAppShellElement>;
             /**
              * Barra lateral de aplicación: cabecera con la marca o un selector de espacio de
              * trabajo, cuerpo con desplazamiento propio (normalmente un `sami-nav`), zona extra
@@ -21037,7 +27704,16 @@ declare module "@stencil/core" {
              * - Dentro de `sami-app-shell` (con `slot="sidebar"`) el shell sigue su ancho y su
              *   estado; en móvil se abre como panel, siempre expandida.
              */
-            "sami-app-sidebar": LocalJSX.SamiAppSidebar & JSXBase.HTMLAttributes<HTMLSamiAppSidebarElement>;
+            "sami-app-sidebar": LocalJSX.IntrinsicElements["sami-app-sidebar"] & JSXBase.HTMLAttributes<HTMLSamiAppSidebarElement>;
+            /**
+             * Diagrama de arquitectura por carriles: de izquierda a derecha, por dónde
+             * entra una petición y qué la atiende (cliente → gateway → servicios). Cada
+             * carril es una lista con nombre y cada pieza una caja con su tecnología;
+             * una línea une cada carril con el siguiente. En pantallas estrechas los
+             * carriles se apilan.
+             * Para diagramas libres (flechas, cajas donde quieras) usa sami-whiteboard.
+             */
+            "sami-architecture": LocalJSX.IntrinsicElements["sami-architecture"] & JSXBase.HTMLAttributes<HTMLSamiArchitectureElement>;
             /**
              * Área ordenable: cualquier componente o bloque que pongas dentro (tarjetas,
              * paneles, gráficos, menús, secciones) se puede mover arrastrándolo cuando el
@@ -21053,24 +27729,24 @@ declare module "@stencil/core" {
              * Teclado (en edición): Tab hasta el elemento, Espacio para levantarlo,
              * flechas para moverlo, Espacio para soltarlo y Esc para cancelar.
              */
-            "sami-arrange": LocalJSX.SamiArrange & JSXBase.HTMLAttributes<HTMLSamiArrangeElement>;
+            "sami-arrange": LocalJSX.IntrinsicElements["sami-arrange"] & JSXBase.HTMLAttributes<HTMLSamiArrangeElement>;
             /**
              * Pantalla de acceso: inicio de sesión, registro, recuperación, verificación,
              * bloqueo o estados de cuenta. Centra el formulario en una tarjeta (`card`) o
              * lo pone junto a un panel de marca (`split`), que se oculta en anchos estrechos.
              * Se adapta al ancho de su contenedor, no solo al de la ventana.
              */
-            "sami-auth-layout": LocalJSX.SamiAuthLayout & JSXBase.HTMLAttributes<HTMLSamiAuthLayoutElement>;
+            "sami-auth-layout": LocalJSX.IntrinsicElements["sami-auth-layout"] & JSXBase.HTMLAttributes<HTMLSamiAuthLayoutElement>;
             /**
              * Avatar con imagen o iniciales. Si la imagen falla, cae a las iniciales.
              */
-            "sami-avatar": LocalJSX.SamiAvatar & JSXBase.HTMLAttributes<HTMLSamiAvatarElement>;
+            "sami-avatar": LocalJSX.IntrinsicElements["sami-avatar"] & JSXBase.HTMLAttributes<HTMLSamiAvatarElement>;
             /**
              * Avatares apilados con un contador «+N» para el resto (equipo de un
              * proyecto, participantes). El contador lista los nombres ocultos en su
              * nombre accesible y en el tooltip nativo.
              */
-            "sami-avatar-group": LocalJSX.SamiAvatarGroup & JSXBase.HTMLAttributes<HTMLSamiAvatarGroupElement>;
+            "sami-avatar-group": LocalJSX.IntrinsicElements["sami-avatar-group"] & JSXBase.HTMLAttributes<HTMLSamiAvatarGroupElement>;
             /**
              * Etiqueta de estado o contador. El color nunca va solo: el texto (y opcionalmente
              * el punto o el icono) nombra el estado.
@@ -21079,14 +27755,14 @@ declare module "@stencil/core" {
              * trae su icono (uno que gira si está en curso) y, si la etiqueta está vacía,
              * su nombre traducido.
              */
-            "sami-badge": LocalJSX.SamiBadge & JSXBase.HTMLAttributes<HTMLSamiBadgeElement>;
+            "sami-badge": LocalJSX.IntrinsicElements["sami-badge"] & JSXBase.HTMLAttributes<HTMLSamiBadgeElement>;
             /**
              * Barra de aviso a lo ancho de la página o de una sección: mantenimiento
              * programado, plan a punto de vencer, novedades, problemas de conexión…
              * A diferencia de `sami-alert` (aviso dentro del contenido), ocupa todo el ancho,
              * puede quedarse fija arriba (`sticky`) y recordar que se cerró (`storage-key`).
              */
-            "sami-banner": LocalJSX.SamiBanner & JSXBase.HTMLAttributes<HTMLSamiBannerElement>;
+            "sami-banner": LocalJSX.IntrinsicElements["sami-banner"] & JSXBase.HTMLAttributes<HTMLSamiBannerElement>;
             /**
              * Lector de códigos QR y de barras con la cámara.
              * Usa, por orden: el plugin nativo `BarcodeScanner` de Capacitor (ML Kit) si está instalado;
@@ -21095,36 +27771,45 @@ declare module "@stencil/core" {
              * escribirlo a mano. Pide permiso de cámara solo al pulsar «Activar cámara» y la apaga al leer,
              * al detenerla o al salir de la página.
              */
-            "sami-barcode-scanner": LocalJSX.SamiBarcodeScanner & JSXBase.HTMLAttributes<HTMLSamiBarcodeScannerElement>;
+            "sami-barcode-scanner": LocalJSX.IntrinsicElements["sami-barcode-scanner"] & JSXBase.HTMLAttributes<HTMLSamiBarcodeScannerElement>;
+            /**
+             * Plano de medidas a escala común: dibuja cada equipo, pieza o espacio con
+             * sus cotas, todos a la misma escala, para comparar de un vistazo (mesa de
+             * corte, torno y fresa; tamaños de un local; envases de un producto).
+             * Con una barra de escala opcional («1.000 mm · escala común»).
+             * Usa los colores del tema: dentro de `data-theme="dark"` queda como un plano
+             * sobre fondo oscuro. Cada dibujo lleva su texto alternativo con las medidas.
+             */
+            "sami-blueprint": LocalJSX.IntrinsicElements["sami-blueprint"] & JSXBase.HTMLAttributes<HTMLSamiBlueprintElement>;
             /**
              * Barra de navegación inferior para móvil (3–5 destinos principales).
              * Fija al pie, respeta la zona segura del iPhone y marca la página actual con
              * aria-current. Por defecto solo se ve por debajo de `breakpoint`.
              */
-            "sami-bottom-nav": LocalJSX.SamiBottomNav & JSXBase.HTMLAttributes<HTMLSamiBottomNavElement>;
+            "sami-bottom-nav": LocalJSX.IntrinsicElements["sami-bottom-nav"] & JSXBase.HTMLAttributes<HTMLSamiBottomNavElement>;
             /**
              * Marca de la aplicación: logotipo, nombre y una segunda línea (espacio de
              * trabajo, plan). Va en la barra lateral de `sami-app-shell`, en `.sami-sidebar`
              * o en cualquier cabecera; dentro de la barra lateral toma sus colores.
              */
-            "sami-brand": LocalJSX.SamiBrand & JSXBase.HTMLAttributes<HTMLSamiBrandElement>;
+            "sami-brand": LocalJSX.IntrinsicElements["sami-brand"] & JSXBase.HTMLAttributes<HTMLSamiBrandElement>;
             /**
              * Ruta de navegación. El último elemento es la página actual (aria-current="page").
              * Con más de `maxItems` elementos, los intermedios se pliegan en "…" (se despliegan al pulsar).
              */
-            "sami-breadcrumbs": LocalJSX.SamiBreadcrumbs & JSXBase.HTMLAttributes<HTMLSamiBreadcrumbsElement>;
+            "sami-breadcrumbs": LocalJSX.IntrinsicElements["sami-breadcrumbs"] & JSXBase.HTMLAttributes<HTMLSamiBreadcrumbsElement>;
             /**
              * Botón del sistema. Renderiza <button> o, con `href`, un <a>.
              * Estados: hover, active (scale .97), focus-visible, disabled y loading.
              */
-            "sami-button": LocalJSX.SamiButton & JSXBase.HTMLAttributes<HTMLSamiButtonElement>;
+            "sami-button": LocalJSX.IntrinsicElements["sami-button"] & JSXBase.HTMLAttributes<HTMLSamiButtonElement>;
             /**
              * Agrupa botones relacionados en una sola pieza (bordes unidos) con
              * role="group". Admite sami-button, sami-copy-button y sami-popover con un
              * botón dentro (botón dividido con menú).
              * Para elegir una opción entre varias usa sami-segmented: este grupo es para acciones.
              */
-            "sami-button-group": LocalJSX.SamiButtonGroup & JSXBase.HTMLAttributes<HTMLSamiButtonGroupElement>;
+            "sami-button-group": LocalJSX.IntrinsicElements["sami-button-group"] & JSXBase.HTMLAttributes<HTMLSamiButtonGroupElement>;
             /**
              * Calculadora: suma, resta, multiplicación, división, porcentaje y cambio de signo,
              * con precedencia (× ÷ antes que + −), sin `eval` y sin ruido de coma flotante.
@@ -21136,7 +27821,7 @@ declare module "@stencil/core" {
              * segura. Así, quien mire la pantalla o registre dónde se hace clic no puede
              * deducir los números.
              */
-            "sami-calculator": LocalJSX.SamiCalculator & JSXBase.HTMLAttributes<HTMLSamiCalculatorElement>;
+            "sami-calculator": LocalJSX.IntrinsicElements["sami-calculator"] & JSXBase.HTMLAttributes<HTMLSamiCalculatorElement>;
             /**
              * Calendario con vistas de día, semana laboral, semana, mes y agenda.
              * Rejilla por horas con horario laboral sombreado, zona horaria, línea de
@@ -21148,10 +27833,10 @@ declare module "@stencil/core" {
              * (cancelable). `peek` abre una ficha con detalles y «Unirse».
              * No guarda datos: la app recibe los eventos y decide (p. ej. con un sami-drawer).
              */
-            "sami-calendar": LocalJSX.SamiCalendar & JSXBase.HTMLAttributes<HTMLSamiCalendarElement>;
-            "sami-card": LocalJSX.SamiCard & JSXBase.HTMLAttributes<HTMLSamiCardElement>;
-            "sami-card-code": LocalJSX.SamiCardCode & JSXBase.HTMLAttributes<HTMLSamiCardCodeElement>;
-            "sami-card-image": LocalJSX.SamiCardImage & JSXBase.HTMLAttributes<HTMLSamiCardImageElement>;
+            "sami-calendar": LocalJSX.IntrinsicElements["sami-calendar"] & JSXBase.HTMLAttributes<HTMLSamiCalendarElement>;
+            "sami-card": LocalJSX.IntrinsicElements["sami-card"] & JSXBase.HTMLAttributes<HTMLSamiCardElement>;
+            "sami-card-code": LocalJSX.IntrinsicElements["sami-card-code"] & JSXBase.HTMLAttributes<HTMLSamiCardCodeElement>;
+            "sami-card-image": LocalJSX.IntrinsicElements["sami-card-image"] & JSXBase.HTMLAttributes<HTMLSamiCardImageElement>;
             /**
              * Carrusel de contenido (banners, tarjetas, testimonios). Cada hijo es una
              * diapositiva. Usa scroll nativo con scroll-snap: deslizar con el dedo, la
@@ -21161,16 +27846,19 @@ declare module "@stencil/core" {
              *   el ratón o enfocar, y no arranca si el sistema pide reducir el movimiento.
              *   El punto actual muestra el progreso hasta el siguiente pase.
              * - `peek` deja asomar parte de la siguiente diapositiva (invita a deslizar).
+             * - `indicators="labels"` cambia los puntos por el título de cada diapositiva
+             *   (su `data-label`) sobre una barra que muestra el progreso del pase automático:
+             *   útil en portadas con pocas diapositivas («Servicios · Sectores · Catálogo»).
              * - Con el foco dentro, ← / → cambian de posición e Inicio / Fin van a los extremos.
              */
-            "sami-carousel": LocalJSX.SamiCarousel & JSXBase.HTMLAttributes<HTMLSamiCarouselElement>;
+            "sami-carousel": LocalJSX.IntrinsicElements["sami-carousel"] & JSXBase.HTMLAttributes<HTMLSamiCarouselElement>;
             /**
              * Carrito o resumen del pedido: productos con foto, opciones y cantidad,
              * subtotal, descuento, envío (gratis desde un monto, con barra de progreso),
              * tarifa de servicio y total. Avisa si falta para el pedido mínimo y bloquea
              * el pago hasta alcanzarlo. Opcionalmente incluye el campo de cupón.
              */
-            "sami-cart": LocalJSX.SamiCart & JSXBase.HTMLAttributes<HTMLSamiCartElement>;
+            "sami-cart": LocalJSX.IntrinsicElements["sami-cart"] & JSXBase.HTMLAttributes<HTMLSamiCartElement>;
             /**
              * Navegación por categorías con icono o ilustración: los mosaicos de
              * «Explora también» o la fila de categorías con icono de los buscadores
@@ -21180,7 +27868,7 @@ declare module "@stencil/core" {
              * - Con `href` en los ítems son enlaces; sin él, botones de una sola opción
              *   (`aria-pressed`) que emiten `samiChange`.
              */
-            "sami-category-nav": LocalJSX.SamiCategoryNav & JSXBase.HTMLAttributes<HTMLSamiCategoryNavElement>;
+            "sami-category-nav": LocalJSX.IntrinsicElements["sami-category-nav"] & JSXBase.HTMLAttributes<HTMLSamiCategoryNavElement>;
             /**
              * Gráfico SVG sin dependencias, con las reglas de dataviz:
              * - Colores categóricos en orden fijo (--sami-series-1…8), validados para daltonismo.
@@ -21192,32 +27880,32 @@ declare module "@stencil/core" {
              * Tipos: line, area, bar (vertical u `horizontal`, agrupadas o `stacked`), donut, pie,
              * scatter (series con `points: [[x, y], …]`) y gauge (un valor sobre `max`).
              */
-            "sami-chart": LocalJSX.SamiChart & JSXBase.HTMLAttributes<HTMLSamiChartElement>;
+            "sami-chart": LocalJSX.IntrinsicElements["sami-chart"] & JSXBase.HTMLAttributes<HTMLSamiChartElement>;
             /**
              * Conversación: burbujas agrupadas por autor y por día, desplazamiento al
              * último mensaje y redactor (Enter envía, Mayús+Enter salta de línea).
              * El hilo es un role="log": los lectores de pantalla anuncian lo nuevo.
              * samiSend se puede cancelar (preventDefault) si la app añade el mensaje por su cuenta.
              */
-            "sami-chat": LocalJSX.SamiChat & JSXBase.HTMLAttributes<HTMLSamiChatElement>;
+            "sami-chat": LocalJSX.IntrinsicElements["sami-chat"] & JSXBase.HTMLAttributes<HTMLSamiChatElement>;
             /**
              * Casilla de verificación sobre un <input type="checkbox"> nativo: funciona en
              * formularios, con teclado (Espacio) y con lectores de pantalla.
              * Admite estado indeterminado para "seleccionar todo".
              */
-            "sami-checkbox": LocalJSX.SamiCheckbox & JSXBase.HTMLAttributes<HTMLSamiCheckboxElement>;
+            "sami-checkbox": LocalJSX.IntrinsicElements["sami-checkbox"] & JSXBase.HTMLAttributes<HTMLSamiCheckboxElement>;
             /**
              * Chips de filtro que se activan y desactivan (botones con aria-pressed).
              * Con `multiple` se combinan; sin él, uno a la vez (y se puede desmarcar).
              * Para valores que escribe el usuario (correos, etiquetas) usa sami-chips-input.
              */
-            "sami-chip-group": LocalJSX.SamiChipGroup & JSXBase.HTMLAttributes<HTMLSamiChipGroupElement>;
+            "sami-chip-group": LocalJSX.IntrinsicElements["sami-chip-group"] & JSXBase.HTMLAttributes<HTMLSamiChipGroupElement>;
             /**
              * Lista de destinatarios como chips. Enter o coma añaden, Retroceso en vacío
              * quita el último, pegar "a@x.com, b@y.com" añade varios. Valida correos
              * y explica el error junto al campo.
              */
-            "sami-chips-input": LocalJSX.SamiChipsInput & JSXBase.HTMLAttributes<HTMLSamiChipsInputElement>;
+            "sami-chips-input": LocalJSX.IntrinsicElements["sami-chips-input"] & JSXBase.HTMLAttributes<HTMLSamiChipsInputElement>;
             /**
              * Reloj con la hora del sistema, la fecha actual o las dos: digital, analógico o en
              * hoja de calendario (`tile`, para la fecha). Sigue el idioma de la página (formato
@@ -21226,12 +27914,12 @@ declare module "@stencil/core" {
              * pausa con la pestaña oculta. Los lectores de pantalla leen la hora al llegar al
              * reloj, sin anuncios cada segundo.
              */
-            "sami-clock": LocalJSX.SamiClock & JSXBase.HTMLAttributes<HTMLSamiClockElement>;
+            "sami-clock": LocalJSX.IntrinsicElements["sami-clock"] & JSXBase.HTMLAttributes<HTMLSamiClockElement>;
             /**
              * Botón de cerrar (×) para paneles, avisos o chips propios. Solo icono, con
              * nombre accesible y área táctil de 32px como mínimo. El clic es el nativo.
              */
-            "sami-close-button": LocalJSX.SamiCloseButton & JSXBase.HTMLAttributes<HTMLSamiCloseButtonElement>;
+            "sami-close-button": LocalJSX.IntrinsicElements["sami-close-button"] & JSXBase.HTMLAttributes<HTMLSamiCloseButtonElement>;
             /**
              * Cuadro de código para copiar y pegar: «Cómo usarlo» en la documentación,
              * la galería y las demos. Resalta HTML, JS/TS, CSS, JSON y comandos sin usar
@@ -21248,8 +27936,11 @@ declare module "@stencil/core" {
              * ```
              * Dentro de esos `<script>`, escribe `<\/script>` para mostrar un cierre de script.
              * Con `collapsible` va plegado en un `<details>` (por defecto en la galería).
+             * Como ventana de editor (portadas de portafolio, tutoriales): `hide-heading`
+             * quita la cabecera y deja las pestañas de archivo; `runnable` añade «Ejecutar»,
+             * que emite `samiRun` y muestra el panel de salida (`slot="output"`).
              */
-            "sami-code-snippet": LocalJSX.SamiCodeSnippet & JSXBase.HTMLAttributes<HTMLSamiCodeSnippetElement>;
+            "sami-code-snippet": LocalJSX.IntrinsicElements["sami-code-snippet"] & JSXBase.HTMLAttributes<HTMLSamiCodeSnippetElement>;
             /**
              * Región que se muestra u oculta con animación de altura.
              * - Con `label` dibuja su propio botón de mostrar/ocultar (patrón disclosure).
@@ -21258,7 +27949,7 @@ declare module "@stencil/core" {
              *   `aria-expanded` al día.
              * Para varias secciones relacionadas usa sami-accordion.
              */
-            "sami-collapse": LocalJSX.SamiCollapse & JSXBase.HTMLAttributes<HTMLSamiCollapseElement>;
+            "sami-collapse": LocalJSX.IntrinsicElements["sami-collapse"] & JSXBase.HTMLAttributes<HTMLSamiCollapseElement>;
             /**
              * Selector de color: muestras predefinidas (grupo de radios), un panel de
              * color propio (área de saturación y brillo + tono, ambos con teclado),
@@ -21266,7 +27957,7 @@ declare module "@stencil/core" {
              * el contraste WCAG del color con texto blanco y oscuro.
              * El valor siempre es `#rrggbb` en minúsculas.
              */
-            "sami-color-picker": LocalJSX.SamiColorPicker & JSXBase.HTMLAttributes<HTMLSamiColorPickerElement>;
+            "sami-color-picker": LocalJSX.IntrinsicElements["sami-color-picker"] & JSXBase.HTMLAttributes<HTMLSamiColorPickerElement>;
             /**
              * Select con búsqueda (patrón combobox ARIA 1.2): se escribe para filtrar,
              * flechas para recorrer, Enter para elegir y Esc para cerrar. Con `multiple`
@@ -21274,12 +27965,12 @@ declare module "@stencil/core" {
              * Úsalo cuando la lista pasa de ~10 opciones o se elige más de una; para
              * listas cortas un sami-select nativo es más rápido en móvil.
              */
-            "sami-combobox": LocalJSX.SamiCombobox & JSXBase.HTMLAttributes<HTMLSamiComboboxElement>;
+            "sami-combobox": LocalJSX.IntrinsicElements["sami-combobox"] & JSXBase.HTMLAttributes<HTMLSamiComboboxElement>;
             /**
              * Paleta de comandos / buscador global (⌘K o Ctrl K, o el buscador de <sami-topbar>).
              * Patrón combobox + listbox: ↑↓ mueven, Enter abre, Esc limpia y luego cierra.
              */
-            "sami-command-palette": LocalJSX.SamiCommandPalette & JSXBase.HTMLAttributes<HTMLSamiCommandPaletteElement>;
+            "sami-command-palette": LocalJSX.IntrinsicElements["sami-command-palette"] & JSXBase.HTMLAttributes<HTMLSamiCommandPaletteElement>;
             /**
              * Hilo de comentarios: caja para escribir (Ctrl + Intro publica), orden por
              * relevancia o recientes, «Leer más» en textos largos, me gusta, responder
@@ -21287,75 +27978,82 @@ declare module "@stencil/core" {
              * eliminar los propios. Los cambios se ven al momento y se avisan con
              * eventos para guardarlos en el servidor.
              */
-            "sami-comments": LocalJSX.SamiComments & JSXBase.HTMLAttributes<HTMLSamiCommentsElement>;
+            "sami-comments": LocalJSX.IntrinsicElements["sami-comments"] & JSXBase.HTMLAttributes<HTMLSamiCommentsElement>;
             /**
              * Comparador «antes / después»: dos imágenes superpuestas y un divisor que se
              * arrastra (o se mueve con las flechas, Inicio y Fin) para descubrir una u otra.
              * El divisor es un `input type="range"` nativo, así que funciona con teclado,
              * lectores de pantalla y táctil sin código extra.
              */
-            "sami-compare-slider": LocalJSX.SamiCompareSlider & JSXBase.HTMLAttributes<HTMLSamiCompareSliderElement>;
+            "sami-compare-slider": LocalJSX.IntrinsicElements["sami-compare-slider"] & JSXBase.HTMLAttributes<HTMLSamiCompareSliderElement>;
             /**
              * Tarjeta de contacto de un anunciante, agente, profesional o empresa:
              * foto o logo, nombre, cargo, verificado, tiempo de respuesta, horario,
              * dirección, teléfono oculto hasta pulsar «Ver teléfono», WhatsApp con el
              * mensaje ya escrito, correo y una acción principal («Solicitar visita»).
              */
-            "sami-contact-card": LocalJSX.SamiContactCard & JSXBase.HTMLAttributes<HTMLSamiContactCardElement>;
+            "sami-contact-card": LocalJSX.IntrinsicElements["sami-contact-card"] & JSXBase.HTMLAttributes<HTMLSamiContactCardElement>;
             /**
              * Aviso de cookies: «Aceptar todo», «Rechazar» (con la misma importancia
              * visual) y «Configurar» con un interruptor por categoría. Guarda la
              * decisión en `localStorage` y no vuelve a salir; `reset()` lo reabre (p. ej.
              * desde un enlace «Preferencias de cookies» en el pie). No bloquea la página.
              */
-            "sami-cookie-consent": LocalJSX.SamiCookieConsent & JSXBase.HTMLAttributes<HTMLSamiCookieConsentElement>;
+            "sami-cookie-consent": LocalJSX.IntrinsicElements["sami-cookie-consent"] & JSXBase.HTMLAttributes<HTMLSamiCookieConsentElement>;
             /**
              * Copia texto al portapapeles y lo confirma (icono ✓ y aviso para lectores
              * de pantalla). El texto sale de `text` o de otro elemento con `target`
              * (su value si es un campo; si no, su texto visible).
              * Funciona sin la Clipboard API (http, navegadores antiguos): usa copyText() de utils/clipboard.
              */
-            "sami-copy-button": LocalJSX.SamiCopyButton & JSXBase.HTMLAttributes<HTMLSamiCopyButtonElement>;
+            "sami-copy-button": LocalJSX.IntrinsicElements["sami-copy-button"] & JSXBase.HTMLAttributes<HTMLSamiCopyButtonElement>;
             /**
              * Cuenta atrás hasta una fecha: lanzamientos, ofertas, vuelta de un mantenimiento.
              * Se actualiza cada segundo y se detiene al llegar a cero (`samiEnd`). Los lectores
              * de pantalla leen el tiempo que falta al llegar al elemento, sin anuncios cada segundo.
              */
-            "sami-countdown": LocalJSX.SamiCountdown & JSXBase.HTMLAttributes<HTMLSamiCountdownElement>;
+            "sami-countdown": LocalJSX.IntrinsicElements["sami-countdown"] & JSXBase.HTMLAttributes<HTMLSamiCountdownElement>;
             /**
              * Cupón con forma de vale: a la izquierda el beneficio («-20 %», «S/ 15»,
              * «2×1»), a la derecha el título, las condiciones, el vencimiento y el código
              * para copiar. `status` lo marca aplicado, usado o vencido; la acción emite
              * `samiApply`.
              */
-            "sami-coupon": LocalJSX.SamiCoupon & JSXBase.HTMLAttributes<HTMLSamiCouponElement>;
+            "sami-coupon": LocalJSX.IntrinsicElements["sami-coupon"] & JSXBase.HTMLAttributes<HTMLSamiCouponElement>;
             /**
              * Tarjeta de curso, ruta o programa: portada (con duración y botón de
              * reproducir si es un vídeo), tipo, institución, título, docente,
              * valoración, nivel, duración, habilidades, certificado, precio y progreso
              * («Continuar» con barra) cuando el alumno ya está inscrito.
              */
-            "sami-course-card": LocalJSX.SamiCourseCard & JSXBase.HTMLAttributes<HTMLSamiCourseCardElement>;
+            "sami-course-card": LocalJSX.IntrinsicElements["sami-course-card"] & JSXBase.HTMLAttributes<HTMLSamiCourseCardElement>;
+            /**
+             * Tarjeta de portada: foto a todo el ancho con el nombre encima, sobre un
+             * degradado oscuro. Para destinos («Cusco», «Puno»), ciudades, colecciones o
+             * categorías destacadas. Con `href` toda la tarjeta es un enlace y muestra una
+             * flecha; el texto sigue siendo el nombre del enlace.
+             */
+            "sami-cover-card": LocalJSX.IntrinsicElements["sami-cover-card"] & JSXBase.HTMLAttributes<HTMLSamiCoverCardElement>;
             /**
              * Calculadora de cambio de moneda para casas de cambio en línea: tipo de
              * compra y venta, «Envías» y «Recibes» (los dos se pueden escribir), botón
              * para invertir la operación, ahorro frente al banco, cupón de tipo de cambio
              * preferencial y aviso de actualización (con cuenta atrás opcional).
              */
-            "sami-currency-converter": LocalJSX.SamiCurrencyConverter & JSXBase.HTMLAttributes<HTMLSamiCurrencyConverterElement>;
+            "sami-currency-converter": LocalJSX.IntrinsicElements["sami-currency-converter"] & JSXBase.HTMLAttributes<HTMLSamiCurrencyConverterElement>;
             /**
              * Temario de un curso: módulos plegables con sus clases (vídeo, lectura,
              * cuestionario, proyecto, en vivo), duración, clases completadas, la actual
              * («Viendo ahora»), bloqueadas y de muestra. Arriba, totales y progreso;
              * «Expandir todo» abre o cierra todos los módulos.
              */
-            "sami-curriculum": LocalJSX.SamiCurriculum & JSXBase.HTMLAttributes<HTMLSamiCurriculumElement>;
+            "sami-curriculum": LocalJSX.IntrinsicElements["sami-curriculum"] & JSXBase.HTMLAttributes<HTMLSamiCurriculumElement>;
             /**
              * Tabla de datos: búsqueda, orden por columna (aria-sort), paginación,
              * esqueleto de carga, estado vacío que enseña y filas clicables opcionales.
              * Cifras con tabular-nums y alineadas a la derecha.
              */
-            "sami-data-table": LocalJSX.SamiDataTable & JSXBase.HTMLAttributes<HTMLSamiDataTableElement>;
+            "sami-data-table": LocalJSX.IntrinsicElements["sami-data-table"] & JSXBase.HTMLAttributes<HTMLSamiDataTableElement>;
             /**
              * Campo de fecha con calendario desplegable. Una fecha (`2025-03-14`) o un
              * rango con `range` (`2025-03-01/2025-03-31`); el valor siempre va en ISO.
@@ -21366,38 +28064,38 @@ declare module "@stencil/core" {
              * En meses: flechas mes/fila, Re Pág/Av Pág año, Inicio/Fin fila.
              * Para la hora usa un sami-text-field type="time": el selector nativo ya es accesible.
              */
-            "sami-date-picker": LocalJSX.SamiDatePicker & JSXBase.HTMLAttributes<HTMLSamiDatePickerElement>;
+            "sami-date-picker": LocalJSX.IntrinsicElements["sami-date-picker"] & JSXBase.HTMLAttributes<HTMLSamiDatePickerElement>;
             /**
              * Botón de fecha u hora para móvil: muestra el valor como un campo y, al tocarlo, abre
              * una hoja inferior con un selector de rueda (día, mes y año; hora y minutos).
              * «Listo» guarda; «Cancelar», Esc, el fondo o el botón «atrás» descartan.
              * El valor es ISO: `2026-12-24`, `18:30` o `2026-12-24T18:30`. Con `name` se envía en formularios.
              */
-            "sami-datetime-button": LocalJSX.SamiDatetimeButton & JSXBase.HTMLAttributes<HTMLSamiDatetimeButtonElement>;
+            "sami-datetime-button": LocalJSX.IntrinsicElements["sami-datetime-button"] & JSXBase.HTMLAttributes<HTMLSamiDatetimeButtonElement>;
             /**
              * Separador entre bloques: una línea, o una línea con texto en medio
              * («o», «Hoy», «Mensajes nuevos»). En vertical separa elementos de una fila.
              */
-            "sami-divider": LocalJSX.SamiDivider & JSXBase.HTMLAttributes<HTMLSamiDividerElement>;
+            "sami-divider": LocalJSX.IntrinsicElements["sami-divider"] & JSXBase.HTMLAttributes<HTMLSamiDividerElement>;
             /**
              * Panel lateral modal (offcanvas) para detalles, filtros o formularios largos
              * sin salir de la página. Atrapa el foco, se cierra con Esc o con clic en el
              * fondo y devuelve el foco al elemento que lo abrió.
              * En móvil ocupa todo el ancho.
              */
-            "sami-drawer": LocalJSX.SamiDrawer & JSXBase.HTMLAttributes<HTMLSamiDrawerElement>;
-            "sami-dropdown": LocalJSX.SamiDropdown & JSXBase.HTMLAttributes<HTMLSamiDropdownElement>;
+            "sami-drawer": LocalJSX.IntrinsicElements["sami-drawer"] & JSXBase.HTMLAttributes<HTMLSamiDrawerElement>;
+            "sami-dropdown": LocalJSX.IntrinsicElements["sami-dropdown"] & JSXBase.HTMLAttributes<HTMLSamiDropdownElement>;
             /**
              * Estado vacío que enseña la interfaz: dice qué pasó y cuál es el siguiente paso.
              */
-            "sami-empty-state": LocalJSX.SamiEmptyState & JSXBase.HTMLAttributes<HTMLSamiEmptyStateElement>;
+            "sami-empty-state": LocalJSX.IntrinsicElements["sami-empty-state"] & JSXBase.HTMLAttributes<HTMLSamiEmptyStateElement>;
             /**
              * Tarjeta de evento (concierto, teatro, deporte, taller): foto con el bloque
              * de fecha, categoría, título, lugar y ciudad, hora, «+N fechas», precio
              * desde y estado (agotado, últimas entradas, nuevo, cancelado,
              * reprogramado).
              */
-            "sami-event-card": LocalJSX.SamiEventCard & JSXBase.HTMLAttributes<HTMLSamiEventCardElement>;
+            "sami-event-card": LocalJSX.IntrinsicElements["sami-event-card"] & JSXBase.HTMLAttributes<HTMLSamiEventCardElement>;
             /**
              * Formulario para crear o editar un evento de `sami-calendar`: título
              * obligatorio, asistentes (personas sugeridas o correos), fecha y horas,
@@ -21406,7 +28104,7 @@ declare module "@stencil/core" {
              * formato. No trae botones: llama a `submit()` desde los del modal o la
              * página y escucha `samiSubmit`.
              */
-            "sami-event-form": LocalJSX.SamiEventForm & JSXBase.HTMLAttributes<HTMLSamiEventFormElement>;
+            "sami-event-form": LocalJSX.IntrinsicElements["sami-event-form"] & JSXBase.HTMLAttributes<HTMLSamiEventFormElement>;
             /**
              * Botón «Exportar» con menú de formatos: Excel (.xlsx), CSV, PDF, Word (.docx),
              * JSON, HTML y Markdown. Exporta una `sami-data-table` (`target`, con la búsqueda,
@@ -21414,40 +28112,42 @@ declare module "@stencil/core" {
              * Para generar el archivo por tu cuenta, cancela `samiExport` (`preventDefault()`)
              * y usa `window.sami.exportDocument` o `window.sami.toXlsx`.
              */
-            "sami-export-button": LocalJSX.SamiExportButton & JSXBase.HTMLAttributes<HTMLSamiExportButtonElement>;
+            "sami-export-button": LocalJSX.IntrinsicElements["sami-export-button"] & JSXBase.HTMLAttributes<HTMLSamiExportButtonElement>;
             /**
              * Botón flotante en una esquina: contacto directo (WhatsApp, llamada), menú
              * de acciones que se despliega hacia arriba, o «Volver arriba»
              * (`kind="top"`, aparece tras desplazar la página). Esc cierra el menú y
              * devuelve el foco. Respeta la barra inferior de móvil y las zonas seguras.
+             * Con `heading` el menú es una tarjeta con cabecera («Norte Labs · Responde
+             * en minutos») y las acciones en filas, como un panel de contacto.
              */
-            "sami-fab": LocalJSX.SamiFab & JSXBase.HTMLAttributes<HTMLSamiFabElement>;
+            "sami-fab": LocalJSX.IntrinsicElements["sami-fab"] & JSXBase.HTMLAttributes<HTMLSamiFabElement>;
             /**
              * Grupo de filtros plegable para un panel de «Filtros avanzados»: título,
              * opciones con su número de resultados («Tours y excursiones (18)») y
              * «Ver más» cuando hay muchas. Casillas (`multiple`) o una sola opción.
              * Las opciones con 0 resultados se atenúan.
              */
-            "sami-facet": LocalJSX.SamiFacet & JSXBase.HTMLAttributes<HTMLSamiFacetElement>;
+            "sami-facet": LocalJSX.IntrinsicElements["sami-facet"] & JSXBase.HTMLAttributes<HTMLSamiFacetElement>;
             /**
              * Datos clave de un inmueble, producto, curso o evento: «120 m² · 3 dorm. ·
              * 2 baños · 1 estac.». `inline` los pone en una línea, `tiles` en casillas
              * con icono y `list` como lista de características (clave: valor) en
              * columnas. Usa `<dl>` para que se lean como pares.
              */
-            "sami-facts": LocalJSX.SamiFacts & JSXBase.HTMLAttributes<HTMLSamiFactsElement>;
+            "sami-facts": LocalJSX.IntrinsicElements["sami-facts"] & JSXBase.HTMLAttributes<HTMLSamiFactsElement>;
             /**
              * Botón «Guardar en favoritos» (corazón). Es un botón de alternar
              * (`aria-pressed`): al marcarlo, el corazón se rellena con un pequeño latido.
              * `overlay` lo prepara para ir sobre una foto (fondo translúcido).
              */
-            "sami-favorite-button": LocalJSX.SamiFavoriteButton & JSXBase.HTMLAttributes<HTMLSamiFavoriteButtonElement>;
+            "sami-favorite-button": LocalJSX.IntrinsicElements["sami-favorite-button"] & JSXBase.HTMLAttributes<HTMLSamiFavoriteButtonElement>;
             /**
              * Tarjeta de servicio, característica o sector: número de orden («01»),
              * icono o imagen, título, descripción, viñetas, insignia y un enlace.
              * Con `href`, toda la tarjeta es clicable (un solo enlace, en el título).
              */
-            "sami-feature-card": LocalJSX.SamiFeatureCard & JSXBase.HTMLAttributes<HTMLSamiFeatureCardElement>;
+            "sami-feature-card": LocalJSX.IntrinsicElements["sami-feature-card"] & JSXBase.HTMLAttributes<HTMLSamiFeatureCardElement>;
             /**
              * Conversor de archivos en el navegador: PDF a imagen, imágenes a PDF (una o
              * todas en un solo PDF), Word a PDF/HTML/Markdown/TXT, Excel a CSV/JSON/PDF/Word,
@@ -21456,7 +28156,7 @@ declare module "@stencil/core" {
              * pdf.js en la página (`window.pdfjsLib` o `registerPdfEngine`); sin él se
              * extraen las fotos incrustadas. Más conversiones con `registerConverter`.
              */
-            "sami-file-converter": LocalJSX.SamiFileConverter & JSXBase.HTMLAttributes<HTMLSamiFileConverterElement>;
+            "sami-file-converter": LocalJSX.IntrinsicElements["sami-file-converter"] & JSXBase.HTMLAttributes<HTMLSamiFileConverterElement>;
             /**
              * Subida de archivos con zona para arrastrar y soltar y un botón para elegir
              * desde el equipo (la vía principal en táctil y con teclado).
@@ -21464,7 +28164,7 @@ declare module "@stencil/core" {
              * Los archivos se leen con getFiles() o con el evento samiChange; el componente
              * no los envía a ningún servidor.
              */
-            "sami-file-upload": LocalJSX.SamiFileUpload & JSXBase.HTMLAttributes<HTMLSamiFileUploadElement>;
+            "sami-file-upload": LocalJSX.IntrinsicElements["sami-file-upload"] & JSXBase.HTMLAttributes<HTMLSamiFileUploadElement>;
             /**
              * Filtro rápido en forma de píldora («Precio ▾», «Duración ▾») que abre un
              * panel con cualquier control dentro (casillas, rango, radio…). Si está
@@ -21473,33 +28173,42 @@ declare module "@stencil/core" {
              * filtros «rápidos + avanzados» de los buscadores de viajes o inmuebles.
              * Sin panel (`toggle`), es un filtro de un toque («Wifi», «Piscina»).
              */
-            "sami-filter-pill": LocalJSX.SamiFilterPill & JSXBase.HTMLAttributes<HTMLSamiFilterPillElement>;
-            "sami-footer": LocalJSX.SamiFooter & JSXBase.HTMLAttributes<HTMLSamiFooterElement>;
-            "sami-form": LocalJSX.SamiForm & JSXBase.HTMLAttributes<HTMLSamiFormElement>;
-            "sami-grid": LocalJSX.SamiGrid & JSXBase.HTMLAttributes<HTMLSamiGridElement>;
+            "sami-filter-pill": LocalJSX.IntrinsicElements["sami-filter-pill"] & JSXBase.HTMLAttributes<HTMLSamiFilterPillElement>;
+            "sami-footer": LocalJSX.IntrinsicElements["sami-footer"] & JSXBase.HTMLAttributes<HTMLSamiFooterElement>;
+            /**
+             * Formulario. Al enviarlo valida sus campos SAMI (`checkValidity()`), marca en rojo
+             * los que tienen error y enfoca el primero.
+             * `validation` fija cómo se comportan sus campos tras ese primer intento:
+             * - `proactive` (por defecto): el error desaparece solo en cuanto el valor es correcto;
+             * - `reactive`: el error se queda hasta volver a enviar.
+             * Con `action`, si todo es válido se envía como un formulario normal; sin `action`
+             * solo emite `samiSubmit` (para enviarlo por código).
+             */
+            "sami-form": LocalJSX.IntrinsicElements["sami-form"] & JSXBase.HTMLAttributes<HTMLSamiFormElement>;
+            "sami-grid": LocalJSX.IntrinsicElements["sami-grid"] & JSXBase.HTMLAttributes<HTMLSamiGridElement>;
             /**
              * Selector de viajeros, huéspedes o pasajeros: una fila por tipo (adultos,
              * niños, bebés, mascotas, habitaciones…) con botones − y +. Pensado para ir
              * dentro de un buscador (`sami-search-bar`) o de un panel, pero funciona solo.
              * `getSummary()` devuelve el texto corto: «2 adultos · 1 niño».
              */
-            "sami-guest-picker": LocalJSX.SamiGuestPicker & JSXBase.HTMLAttributes<HTMLSamiGuestPickerElement>;
-            "sami-header": LocalJSX.SamiHeader & JSXBase.HTMLAttributes<HTMLSamiHeaderElement>;
-            "sami-header-mobile": LocalJSX.SamiHeaderMobile & JSXBase.HTMLAttributes<HTMLSamiHeaderMobileElement>;
+            "sami-guest-picker": LocalJSX.IntrinsicElements["sami-guest-picker"] & JSXBase.HTMLAttributes<HTMLSamiGuestPickerElement>;
+            "sami-header": LocalJSX.IntrinsicElements["sami-header"] & JSXBase.HTMLAttributes<HTMLSamiHeaderElement>;
+            "sami-header-mobile": LocalJSX.IntrinsicElements["sami-header-mobile"] & JSXBase.HTMLAttributes<HTMLSamiHeaderMobileElement>;
             /**
              * Portada de un sitio o de una página de servicio: antetítulo, título (h1),
              * descripción, acciones, cifras y una imagen. Tres disposiciones: `split`
              * (texto e imagen lado a lado), `cover` (imagen de fondo con velo) y `center`.
              * Colores y medidas en tokens: --sami-hero-overlay, --sami-hero-min-height.
              */
-            "sami-hero": LocalJSX.SamiHero & JSXBase.HTMLAttributes<HTMLSamiHeroElement>;
-            "sami-hyperlink": LocalJSX.SamiHyperlink & JSXBase.HTMLAttributes<HTMLSamiHyperlinkElement>;
+            "sami-hero": LocalJSX.IntrinsicElements["sami-hero"] & JSXBase.HTMLAttributes<HTMLSamiHeroElement>;
+            "sami-hyperlink": LocalJSX.IntrinsicElements["sami-hyperlink"] & JSXBase.HTMLAttributes<HTMLSamiHyperlinkElement>;
             /**
              * Icono de interfaz.
              * - Con `name`: dibuja un SVG del registro (un solo set de línea, ver utils/icons.ts).
              * - Sin `name`: modo legacy, renderiza <i class="..."> para fuentes de iconos.
              */
-            "sami-icon": LocalJSX.SamiIcon & JSXBase.HTMLAttributes<HTMLSamiIconElement>;
+            "sami-icon": LocalJSX.IntrinsicElements["sami-icon"] & JSXBase.HTMLAttributes<HTMLSamiIconElement>;
             /**
              * Recortador de imágenes: arrastra el marco o sus tiradores para elegir la zona,
              * con proporción fija (1:1, 4:5, 16:9…) o libre, giro de 90°, volteo y restablecer.
@@ -21507,15 +28216,15 @@ declare module "@stencil/core" {
              * El resultado se obtiene con `toBlob()`, `toDataURL()` o `getCanvas()` (con
              * `output-width` para escalarlo). Las imágenes de otro dominio necesitan CORS.
              */
-            "sami-image-cropper": LocalJSX.SamiImageCropper & JSXBase.HTMLAttributes<HTMLSamiImageCropperElement>;
+            "sami-image-cropper": LocalJSX.IntrinsicElements["sami-image-cropper"] & JSXBase.HTMLAttributes<HTMLSamiImageCropperElement>;
             /**
              * Imagen de producto con lupa: al pasar el ratón amplía la zona bajo el cursor
              * y el botón «Ampliar» (o un clic) abre un visor a pantalla completa con zoom
              * (rueda, botones, doble clic, + / −), arrastre para moverse y flechas para
              * cambiar de foto. Con varias imágenes muestra miniaturas debajo o al lado.
              */
-            "sami-image-zoom": LocalJSX.SamiImageZoom & JSXBase.HTMLAttributes<HTMLSamiImageZoomElement>;
-            "sami-img": LocalJSX.SamiImg & JSXBase.HTMLAttributes<HTMLSamiImgElement>;
+            "sami-image-zoom": LocalJSX.IntrinsicElements["sami-image-zoom"] & JSXBase.HTMLAttributes<HTMLSamiImageZoomElement>;
+            "sami-img": LocalJSX.IntrinsicElements["sami-img"] & JSXBase.HTMLAttributes<HTMLSamiImgElement>;
             /**
              * Scroll infinito: ponlo al final de una lista. Cuando queda a `threshold` del borde
              * visible emite `samiInfinite`; añade la página nueva y llama a `detail.complete()`.
@@ -21523,8 +28232,8 @@ declare module "@stencil/core" {
              * Accesible: siempre ofrece un botón «Cargar más», visible al recibir el foco o si el
              * navegador no tiene IntersectionObserver, para teclado y lectores de pantalla.
              */
-            "sami-infinite-scroll": LocalJSX.SamiInfiniteScroll & JSXBase.HTMLAttributes<HTMLSamiInfiniteScrollElement>;
-            "sami-input": LocalJSX.SamiInput & JSXBase.HTMLAttributes<HTMLSamiInputElement>;
+            "sami-infinite-scroll": LocalJSX.IntrinsicElements["sami-infinite-scroll"] & JSXBase.HTMLAttributes<HTMLSamiInfiniteScrollElement>;
+            "sami-input": LocalJSX.IntrinsicElements["sami-input"] & JSXBase.HTMLAttributes<HTMLSamiInputElement>;
             /**
              * Banner para instalar la web como app (PWA). En Chrome, Edge y Samsung Internet usa el
              * aviso de instalación del navegador (`beforeinstallprompt`); en iPhone y iPad, donde no
@@ -21532,7 +28241,7 @@ declare module "@stencil/core" {
              * está instalada o corre dentro de Capacitor o Cordova, ni durante `snooze-days` días
              * después de cerrarlo.
              */
-            "sami-install-banner": LocalJSX.SamiInstallBanner & JSXBase.HTMLAttributes<HTMLSamiInstallBannerElement>;
+            "sami-install-banner": LocalJSX.IntrinsicElements["sami-install-banner"] & JSXBase.HTMLAttributes<HTMLSamiInstallBannerElement>;
             /**
              * Comprobante de pago listo para ver, imprimir o enviar: boleta, factura, nota
              * de crédito, proforma… En formato A4 (cabecera con el recuadro del documento,
@@ -21542,7 +28251,7 @@ declare module "@stencil/core" {
              * impuesto dentro (`prices-include-tax`) o no. Con `status="void"` muestra la
              * marca de agua «ANULADO». La hoja de estilos de impresión deja solo el documento.
              */
-            "sami-invoice": LocalJSX.SamiInvoice & JSXBase.HTMLAttributes<HTMLSamiInvoiceElement>;
+            "sami-invoice": LocalJSX.IntrinsicElements["sami-invoice"] & JSXBase.HTMLAttributes<HTMLSamiInvoiceElement>;
             /**
              * Elemento de lista con acciones al deslizar (swipe), como en el correo del móvil:
              * hacia la izquierda muestra `end-actions` (archivar, eliminar) y hacia la derecha
@@ -21550,26 +28259,29 @@ declare module "@stencil/core" {
              * Con teclado: Tab llega a las acciones y el elemento se abre solo; Esc lo cierra.
              * Funciona con el dedo y con el ratón. Al abrir uno, se cierran los demás.
              */
-            "sami-item-sliding": LocalJSX.SamiItemSliding & JSXBase.HTMLAttributes<HTMLSamiItemSlidingElement>;
+            "sami-item-sliding": LocalJSX.IntrinsicElements["sami-item-sliding"] & JSXBase.HTMLAttributes<HTMLSamiItemSlidingElement>;
             /**
              * Itinerario de viaje («Mi viaje»): días en una línea de tiempo, cada uno con
              * sus actividades (foto, hora, estado), un menú por actividad y «Agregar
              * actividad». Debajo, recuentos de lugares, servicios y reservas.
+             * - `layout="board"`: los días como tarjetas en columnas (la vista «itinerario
+             *   completo»); en anchos pequeños se apilan.
+             * - `highlight` en una actividad la resalta como recién agregada.
              * El componente solo muestra y avisa: la página decide qué hacer con cada
              * evento (abrir un buscador, mover o quitar la actividad…).
              */
-            "sami-itinerary": LocalJSX.SamiItinerary & JSXBase.HTMLAttributes<HTMLSamiItineraryElement>;
+            "sami-itinerary": LocalJSX.IntrinsicElements["sami-itinerary"] & JSXBase.HTMLAttributes<HTMLSamiItineraryElement>;
             /**
              * Tablero kanban: columnas con recuento y total, tarjetas que se arrastran
              * entre columnas (ratón o táctil) y movimiento con teclado desde el asa de
              * cada tarjeta: Espacio levanta, ↑/↓ cambian el orden, ←/→ cambian de
              * columna, Espacio suelta y Esc cancela.
              */
-            "sami-kanban": LocalJSX.SamiKanban & JSXBase.HTMLAttributes<HTMLSamiKanbanElement>;
+            "sami-kanban": LocalJSX.IntrinsicElements["sami-kanban"] & JSXBase.HTMLAttributes<HTMLSamiKanbanElement>;
             /**
              * Atajo de teclado. Con `shortcut="mod+k"` muestra ⌘K en Mac y Ctrl K en el resto.
              */
-            "sami-kbd": LocalJSX.SamiKbd & JSXBase.HTMLAttributes<HTMLSamiKbdElement>;
+            "sami-kbd": LocalJSX.IntrinsicElements["sami-kbd"] & JSXBase.HTMLAttributes<HTMLSamiKbdElement>;
             /**
              * Selector de idioma (español, inglés, portugués). Cambia `<html lang>` y vuelve
              * a pintar los componentes de SAMI al momento; con `storage-key` recuerda la
@@ -21579,14 +28291,17 @@ declare module "@stencil/core" {
              * <sami-language-switcher storage-key="sami-lang"></sami-language-switcher>
              * ```
              */
-            "sami-language-switcher": LocalJSX.SamiLanguageSwitcher & JSXBase.HTMLAttributes<HTMLSamiLanguageSwitcherElement>;
+            "sami-language-switcher": LocalJSX.IntrinsicElements["sami-language-switcher"] & JSXBase.HTMLAttributes<HTMLSamiLanguageSwitcherElement>;
             /**
              * Galería de miniaturas que abre un visor a pantalla completa: flechas ←/→
              * (o deslizar en táctil) para pasar, Esc para cerrar. El foco queda atrapado
              * dentro y vuelve a la miniatura al cerrar.
+             * `layout="mosaic"` alterna fotos anchas y normales en filas del mismo alto
+             * (galerías de taller, obras, portafolio); `slot="cta"` añade una última
+             * celda con una llamada a la acción («¿Necesita algo parecido? Cotizar»).
              */
-            "sami-lightbox": LocalJSX.SamiLightbox & JSXBase.HTMLAttributes<HTMLSamiLightboxElement>;
-            "sami-list": LocalJSX.SamiList & JSXBase.HTMLAttributes<HTMLSamiListElement>;
+            "sami-lightbox": LocalJSX.IntrinsicElements["sami-lightbox"] & JSXBase.HTMLAttributes<HTMLSamiLightboxElement>;
+            "sami-list": LocalJSX.IntrinsicElements["sami-list"] & JSXBase.HTMLAttributes<HTMLSamiListElement>;
             /**
              * Lista de elementos con el mismo formato: ajustes, bandejas, selección de
              * opciones con descripción. Cuatro modos:
@@ -21594,8 +28309,8 @@ declare module "@stencil/core" {
              * - `action`: cada fila es un botón o enlace; `value` marca la actual.
              * - `single` / `multiple`: radios o casillas nativos dentro de un `fieldset`.
              */
-            "sami-list-group": LocalJSX.SamiListGroup & JSXBase.HTMLAttributes<HTMLSamiListGroupElement>;
-            "sami-list-item": LocalJSX.SamiListItem & JSXBase.HTMLAttributes<HTMLSamiListItemElement>;
+            "sami-list-group": LocalJSX.IntrinsicElements["sami-list-group"] & JSXBase.HTMLAttributes<HTMLSamiListGroupElement>;
+            "sami-list-item": LocalJSX.IntrinsicElements["sami-list-item"] & JSXBase.HTMLAttributes<HTMLSamiListItemElement>;
             /**
              * Tarjeta de resultado para catálogos de reservas: tours, alojamientos,
              * alquileres, inmuebles, autos… Foto o carrusel de fotos, favorito,
@@ -21606,15 +28321,15 @@ declare module "@stencil/core" {
              * - Toda la tarjeta lleva al `href` del título; los botones de dentro siguen
              *   funcionando por separado.
              */
-            "sami-listing-card": LocalJSX.SamiListingCard & JSXBase.HTMLAttributes<HTMLSamiListingCardElement>;
-            "sami-loader": LocalJSX.SamiLoader & JSXBase.HTMLAttributes<HTMLSamiLoaderElement>;
+            "sami-listing-card": LocalJSX.IntrinsicElements["sami-listing-card"] & JSXBase.HTMLAttributes<HTMLSamiListingCardElement>;
+            "sami-loader": LocalJSX.IntrinsicElements["sami-loader"] & JSXBase.HTMLAttributes<HTMLSamiLoaderElement>;
             /**
              * Carga a pantalla completa: bloquea la app mientras termina algo que no se puede
              * interrumpir (pagar, enviar, sincronizar). Muestra un indicador y un mensaje que se
              * anuncia a los lectores de pantalla. No se cierra con Esc ni con el botón «atrás».
              * Con `duration` se cierra sola. Desde código: `const l = sami.loading('Enviando…'); … l.dismiss()`.
              */
-            "sami-loading": LocalJSX.SamiLoading & JSXBase.HTMLAttributes<HTMLSamiLoadingElement>;
+            "sami-loading": LocalJSX.IntrinsicElements["sami-loading"] & JSXBase.HTMLAttributes<HTMLSamiLoadingElement>;
             /**
              * Simulador de crédito hipotecario o vehicular: precio (en una o varias
              * monedas), cuota inicial (%), plazo (años), tasa efectiva anual y seguro de
@@ -21622,15 +28337,15 @@ declare module "@stencil/core" {
              * intereses, la proporción capital/intereses y el cronograma por año.
              * Es un cálculo referencial (sistema francés).
              */
-            "sami-loan-calculator": LocalJSX.SamiLoanCalculator & JSXBase.HTMLAttributes<HTMLSamiLoanCalculatorElement>;
+            "sami-loan-calculator": LocalJSX.IntrinsicElements["sami-loan-calculator"] & JSXBase.HTMLAttributes<HTMLSamiLoanCalculatorElement>;
             /**
              * Selector de país, idioma y moneda en un solo botón («🇵🇪 ES · PEN»), como en
              * la cabecera de los sitios de viajes. Abre un panel con las tres listas; cada
              * cambio se aplica al momento y emite `samiChange`.
              * Las secciones sin opciones no se muestran.
              */
-            "sami-locale-picker": LocalJSX.SamiLocalePicker & JSXBase.HTMLAttributes<HTMLSamiLocalePickerElement>;
-            "sami-main": LocalJSX.SamiMain & JSXBase.HTMLAttributes<HTMLSamiMainElement>;
+            "sami-locale-picker": LocalJSX.IntrinsicElements["sami-locale-picker"] & JSXBase.HTMLAttributes<HTMLSamiLocalePickerElement>;
+            "sami-main": LocalJSX.IntrinsicElements["sami-main"] & JSXBase.HTMLAttributes<HTMLSamiMainElement>;
             /**
              * Mapa de teselas (OpenStreetMap por defecto) con marcadores, ficha al
              * pulsar, zoom con botones, teclado, doble clic, pellizco y Ctrl/⌘ + rueda
@@ -21646,7 +28361,7 @@ declare module "@stencil/core" {
              * Las teselas de OpenStreetMap exigen atribución y un uso moderado; para
              * producción con mucho tráfico usa tu propio servidor (`tile-url`).
              */
-            "sami-map": LocalJSX.SamiMap & JSXBase.HTMLAttributes<HTMLSamiMapElement>;
+            "sami-map": LocalJSX.IntrinsicElements["sami-map"] & JSXBase.HTMLAttributes<HTMLSamiMapElement>;
             /**
              * Reproductor de vídeo o audio con controles propios: reproducir, saltar ±10 s,
              * barra de progreso con capítulos, volumen, velocidad, subtítulos, imagen en imagen
@@ -21654,20 +28369,20 @@ declare module "@stencil/core" {
              * Teclado (con el foco dentro): Espacio o K reproduce/pausa, J/L ±10 s, ←/→ ±5 s,
              * ↑/↓ volumen, M silencio, F pantalla completa, C subtítulos, Inicio/Fin.
              */
-            "sami-media-player": LocalJSX.SamiMediaPlayer & JSXBase.HTMLAttributes<HTMLSamiMediaPlayerElement>;
+            "sami-media-player": LocalJSX.IntrinsicElements["sami-media-player"] & JSXBase.HTMLAttributes<HTMLSamiMediaPlayerElement>;
             /**
              * Ítem de menú dentro de <sami-popover>. Con `href` es un enlace; si no, un botón.
              * Variante rica (notificaciones, mensajes) con `description`, `meta`, `unread` y slot "start".
              * Con `type="checkbox"` o `type="radio"` es una opción marcable (menuitemcheckbox / menuitemradio):
              * las casillas no cierran el menú; las opciones radio se excluyen entre hermanas del mismo `group`.
              */
-            "sami-menu-item": LocalJSX.SamiMenuItem & JSXBase.HTMLAttributes<HTMLSamiMenuItemElement>;
+            "sami-menu-item": LocalJSX.IntrinsicElements["sami-menu-item"] & JSXBase.HTMLAttributes<HTMLSamiMenuItemElement>;
             /**
              * Diálogo modal sobre <dialog> nativo: foco atrapado, Esc, capa superior y
              * devolución del foco al cerrar. Úsalo solo cuando la tarea necesite foco
              * protegido (crear, programar, compartir); lo demás va en línea.
              */
-            "sami-modal": LocalJSX.SamiModal & JSXBase.HTMLAttributes<HTMLSamiModalElement>;
+            "sami-modal": LocalJSX.IntrinsicElements["sami-modal"] & JSXBase.HTMLAttributes<HTMLSamiModalElement>;
             /**
              * Navegación lateral agrupada: secciones, ítems con icono y contador,
              * subgrupos plegables (aria-expanded) y filtro "Ir a una página".
@@ -21683,13 +28398,13 @@ declare module "@stencil/core" {
              * - `remember` conserva la barra al cambiar de página (sitios de varias páginas HTML):
              *   la página nueva abre con la barra en el mismo scroll y el foco en el enlace activo.
              */
-            "sami-nav": LocalJSX.SamiNav & JSXBase.HTMLAttributes<HTMLSamiNavElement>;
+            "sami-nav": LocalJSX.IntrinsicElements["sami-nav"] & JSXBase.HTMLAttributes<HTMLSamiNavElement>;
             /**
              * Navegación horizontal «Prioridad+»: muestra los enlaces que caben y mueve
              * el resto a un menú «Más». Recalcula al cambiar el ancho. El elemento actual
              * (`value`) y los marcados con `keep` siempre quedan a la vista.
              */
-            "sami-nav-overflow": LocalJSX.SamiNavOverflow & JSXBase.HTMLAttributes<HTMLSamiNavOverflowElement>;
+            "sami-nav-overflow": LocalJSX.IntrinsicElements["sami-nav-overflow"] & JSXBase.HTMLAttributes<HTMLSamiNavOverflowElement>;
             /**
              * Navegación por pantallas, como en una app: cada hijo con `data-screen="id"` es una
              * pantalla; `push('id')` entra con una transición y `pop()` vuelve. Se vuelve también
@@ -21697,13 +28412,13 @@ declare module "@stencil/core" {
              * atrás de `sami-toolbar` y, con `history`, con el atrás del navegador.
              * Cada pantalla conserva su scroll; el foco pasa al título de la pantalla nueva.
              */
-            "sami-nav-stack": LocalJSX.SamiNavStack & JSXBase.HTMLAttributes<HTMLSamiNavStackElement>;
+            "sami-nav-stack": LocalJSX.IntrinsicElements["sami-nav-stack"] & JSXBase.HTMLAttributes<HTMLSamiNavStackElement>;
             /**
              * Barra de navegación para sitios y portales (para la app con rail lateral
              * usa sami-app-shell + sami-topbar). Marca, enlaces con submenús y acciones;
              * por debajo de `expand` los enlaces pasan a un panel lateral con su botón.
              */
-            "sami-navbar": LocalJSX.SamiNavbar & JSXBase.HTMLAttributes<HTMLSamiNavbarElement>;
+            "sami-navbar": LocalJSX.IntrinsicElements["sami-navbar"] & JSXBase.HTMLAttributes<HTMLSamiNavbarElement>;
             /**
              * Campo numérico con botones − / + (cantidad, plazas, minutos, importes).
              * - Es un `role="spinbutton"`: flechas ±paso, RePág/AvPág ±10 pasos, Inicio/Fin
@@ -21713,57 +28428,66 @@ declare module "@stencil/core" {
              * - `value-format` da formato al texto que leen los lectores de pantalla
              *   (`currency`, `percent`, `duration`…), sin cambiar lo que se escribe.
              */
-            "sami-number-field": LocalJSX.SamiNumberField & JSXBase.HTMLAttributes<HTMLSamiNumberFieldElement>;
+            "sami-number-field": LocalJSX.IntrinsicElements["sami-number-field"] & JSXBase.HTMLAttributes<HTMLSamiNumberFieldElement>;
             /**
              * Aviso sin conexión: aparece cuando el dispositivo se queda sin red y, al volver,
              * dice «Conexión recuperada» unos segundos. Usa el plugin `Network` de Capacitor si está
              * instalado y, si no, los eventos `online` y `offline` del navegador. Se anuncia a los
              * lectores de pantalla. Con `position="inline"` queda donde lo pongas.
              */
-            "sami-offline-banner": LocalJSX.SamiOfflineBanner & JSXBase.HTMLAttributes<HTMLSamiOfflineBannerElement>;
+            "sami-offline-banner": LocalJSX.IntrinsicElements["sami-offline-banner"] & JSXBase.HTMLAttributes<HTMLSamiOfflineBannerElement>;
             /**
              * Pantallas de bienvenida: diapositivas a pantalla completa que se pasan deslizando,
              * con los puntos de avance y los botones Omitir, Siguiente y Empezar. Con `storage-key`
              * se recuerda que ya se vieron y no vuelven a salir (`reset()` las muestra otra vez).
              * Con teclado: ← → cambian de diapositiva y Esc omite.
              */
-            "sami-onboarding": LocalJSX.SamiOnboarding & JSXBase.HTMLAttributes<HTMLSamiOnboardingElement>;
+            "sami-onboarding": LocalJSX.IntrinsicElements["sami-onboarding"] & JSXBase.HTMLAttributes<HTMLSamiOnboardingElement>;
             /**
              * Seguimiento de un pedido o envío: hora estimada de llegada, barra por
              * etapas, lista de pasos con su hora y tarjeta del repartidor con llamar y
              * escribir. `status="cancelled"` lo marca como cancelado. Cada cambio de paso
              * se anuncia a los lectores de pantalla.
              */
-            "sami-order-tracker": LocalJSX.SamiOrderTracker & JSXBase.HTMLAttributes<HTMLSamiOrderTrackerElement>;
+            "sami-order-tracker": LocalJSX.IntrinsicElements["sami-order-tracker"] & JSXBase.HTMLAttributes<HTMLSamiOrderTrackerElement>;
             /**
              * Código de verificación (OTP) en casillas: avanza solo al escribir, Retroceso
              * vuelve atrás, flechas se mueven y pegar el código completo lo reparte.
              * Usa autocomplete="one-time-code" para que el móvil sugiera el SMS.
              */
-            "sami-otp-input": LocalJSX.SamiOtpInput & JSXBase.HTMLAttributes<HTMLSamiOtpInputElement>;
+            "sami-otp-input": LocalJSX.IntrinsicElements["sami-otp-input"] & JSXBase.HTMLAttributes<HTMLSamiOtpInputElement>;
             /**
              * Encabezado de página: título (h1), descripción y acciones a la derecha.
              */
-            "sami-page-header": LocalJSX.SamiPageHeader & JSXBase.HTMLAttributes<HTMLSamiPageHeaderElement>;
+            "sami-page-header": LocalJSX.IntrinsicElements["sami-page-header"] & JSXBase.HTMLAttributes<HTMLSamiPageHeaderElement>;
             /**
              * Paginación con rango legible ("Mostrando 1–8 de 42"), anterior/siguiente
              * y páginas con elipsis. aria-current marca la página actual.
              */
-            "sami-pagination": LocalJSX.SamiPagination & JSXBase.HTMLAttributes<HTMLSamiPaginationElement>;
-            "sami-paragraph": LocalJSX.SamiParagraph & JSXBase.HTMLAttributes<HTMLSamiParagraphElement>;
+            "sami-pagination": LocalJSX.IntrinsicElements["sami-pagination"] & JSXBase.HTMLAttributes<HTMLSamiPaginationElement>;
+            "sami-paragraph": LocalJSX.IntrinsicElements["sami-paragraph"] & JSXBase.HTMLAttributes<HTMLSamiParagraphElement>;
             /**
              * Contraseña con botón mostrar/ocultar, medidor de fuerza y lista de
              * requisitos que se van marcando al escribir. El medidor es orientativo:
              * valida siempre en el servidor.
              */
-            "sami-password-field": LocalJSX.SamiPasswordField & JSXBase.HTMLAttributes<HTMLSamiPasswordFieldElement>;
+            "sami-password-field": LocalJSX.IntrinsicElements["sami-password-field"] & JSXBase.HTMLAttributes<HTMLSamiPasswordFieldElement>;
+            /**
+             * Datos para pagar o donar por transferencia o billetera: número de Yape o
+             * Plin, cuenta y CCI, cada uno con su botón «Copiar», el titular y la nota
+             * de qué hacer después («Envía la captura por WhatsApp»). `layout="inline"`
+             * pone un único medio en una fila (pie de página, «Apoya mis proyectos»).
+             * No procesa pagos: solo muestra y copia los datos. Para cobrar con tarjeta
+             * usa una pasarela.
+             */
+            "sami-pay-info": LocalJSX.IntrinsicElements["sami-pay-info"] & JSXBase.HTMLAttributes<HTMLSamiPayInfoElement>;
             /**
              * Tarjeta de pago dibujada: vista previa en el formulario de pago, tarjetas
              * guardadas o virtuales. Es una imagen (role="img") con un nombre que dice
              * marca, últimas cifras, titular y vencimiento; no muestra el número completo
              * salvo con `reveal`. `flipped` gira la tarjeta para enseñar el CVC.
              */
-            "sami-payment-card": LocalJSX.SamiPaymentCard & JSXBase.HTMLAttributes<HTMLSamiPaymentCardElement>;
+            "sami-payment-card": LocalJSX.IntrinsicElements["sami-payment-card"] & JSXBase.HTMLAttributes<HTMLSamiPaymentCardElement>;
             /**
              * Teclado para ingresar una clave numérica (PIN), como el de la banca en línea.
              * - `shuffle="off"` (por defecto): números ordenados, 1-2-3 arriba y 0 abajo.
@@ -21776,7 +28500,7 @@ declare module "@stencil/core" {
              *   dígitos; sin él muestra el botón «Confirmar».
              * - Teclado físico (dígitos, Retroceso, Esc, Enter) con el foco dentro, salvo `keyboard="false"`.
              */
-            "sami-pin-pad": LocalJSX.SamiPinPad & JSXBase.HTMLAttributes<HTMLSamiPinPadElement>;
+            "sami-pin-pad": LocalJSX.IntrinsicElements["sami-pin-pad"] & JSXBase.HTMLAttributes<HTMLSamiPinPadElement>;
             /**
              * Menú desplegable o panel flotante anclado a un disparador.
              * - Escapa de contenedores con overflow (position: fixed, se recoloca al hacer scroll).
@@ -21784,42 +28508,47 @@ declare module "@stencil/core" {
              * - Teclado: Enter/Espacio/↓ abre, ↑↓ Home End recorren, Esc cierra y devuelve el foco, Tab cierra.
              * - Clic fuera cierra. Seleccionar un <sami-menu-item> cierra (close-on-select).
              */
-            "sami-popover": LocalJSX.SamiPopover & JSXBase.HTMLAttributes<HTMLSamiPopoverElement>;
+            "sami-popover": LocalJSX.IntrinsicElements["sami-popover"] & JSXBase.HTMLAttributes<HTMLSamiPopoverElement>;
             /**
              * Tarjeta de artículo, noticia o entrada de blog: imagen, categoría, fecha
              * (formateada con Intl en el idioma de la página), tiempo de lectura, extracto,
              * etiquetas y autor. Un único enlace (en el título) cubre toda la tarjeta.
              */
-            "sami-post-card": LocalJSX.SamiPostCard & JSXBase.HTMLAttributes<HTMLSamiPostCardElement>;
+            "sami-post-card": LocalJSX.IntrinsicElements["sami-post-card"] & JSXBase.HTMLAttributes<HTMLSamiPostCardElement>;
             /**
              * Marco de vista previa: muestra una pantalla como se vería en un navegador
              * de escritorio o en un móvil. Lo de dentro se adapta al ancho del marco
              * (container queries), así que sirve para enseñar diseños responsive.
              */
-            "sami-preview-frame": LocalJSX.SamiPreviewFrame & JSXBase.HTMLAttributes<HTMLSamiPreviewFrameElement>;
+            "sami-preview-frame": LocalJSX.IntrinsicElements["sami-preview-frame"] & JSXBase.HTMLAttributes<HTMLSamiPreviewFrameElement>;
             /**
              * Desglose de precio: líneas (precio × noches, tasas, descuentos, comisiones)
              * y total. Para la columna de reserva, el resumen del pago o el detalle de
              * cómo se reparte un cobro (adelanto, saldo pendiente…).
              * El total se calcula sumando las líneas que no son `info` (o se fija con `total`).
              */
-            "sami-price-breakdown": LocalJSX.SamiPriceBreakdown & JSXBase.HTMLAttributes<HTMLSamiPriceBreakdownElement>;
+            "sami-price-breakdown": LocalJSX.IntrinsicElements["sami-price-breakdown"] & JSXBase.HTMLAttributes<HTMLSamiPriceBreakdownElement>;
             /**
              * Tabla de planes y precios: facturación mensual o anual (con «Ahorra
              * 40 %»), plan destacado, precio tachado, características incluidas y no
              * incluidas, nota, plazas para planes de equipo y botón por plan. El precio
              * anual se muestra por mes y con el total del año debajo.
              */
-            "sami-pricing": LocalJSX.SamiPricing & JSXBase.HTMLAttributes<HTMLSamiPricingElement>;
+            "sami-pricing": LocalJSX.IntrinsicElements["sami-pricing"] & JSXBase.HTMLAttributes<HTMLSamiPricingElement>;
             /**
              * Proceso de trabajo o trayectoria. `steps`: pasos numerados en rejilla
              * («1. Diagnóstico · 2. Propuesta · 3. Ejecución»). `timeline`: línea vertical
              * con fechas (experiencia profesional, historia de la empresa, hitos).
+             * `milestones`: línea horizontal con un punto por hito (trayectoria por años,
+             * etapas de un trámite); en un espacio estrecho pasa a vertical.
+             * `flow`: nodos en fila unidos por flechas (flujo de un pago, de una reserva,
+             * de un proceso de negocio), con icono o ilustración, número opcional
+             * (`numbered`), insignia y nodo destacado; en un espacio estrecho se apilan.
              * Es una lista ordenada: los lectores de pantalla anuncian «paso n de N».
              * Para el progreso de un formulario usa sami-stepper; para actividad
              * con fechas relativas, sami-timeline.
              */
-            "sami-process": LocalJSX.SamiProcess & JSXBase.HTMLAttributes<HTMLSamiProcessElement>;
+            "sami-process": LocalJSX.IntrinsicElements["sami-process"] & JSXBase.HTMLAttributes<HTMLSamiProcessElement>;
             /**
              * Tarjeta de producto para menús, tiendas y ofertas: foto, nombre,
              * descripción, precio con precio anterior y % de descuento, etiquetas
@@ -21827,19 +28556,19 @@ declare module "@stencil/core" {
              * La acción puede ser un selector de cantidad (`action="stepper"`), un botón
              * o ninguna. Con `openable` (o `href`) toda la tarjeta abre el detalle.
              */
-            "sami-product-card": LocalJSX.SamiProductCard & JSXBase.HTMLAttributes<HTMLSamiProductCardElement>;
+            "sami-product-card": LocalJSX.IntrinsicElements["sami-product-card"] & JSXBase.HTMLAttributes<HTMLSamiProductCardElement>;
             /**
              * Opciones de un producto (tamaño, acompañamientos, extras): grupos
              * obligatorios u opcionales con mínimo y máximo, precio adicional por
              * opción, cantidad, instrucciones especiales y total. Al enviar comprueba los
              * grupos obligatorios y lleva el foco al primero que falte.
              */
-            "sami-product-options": LocalJSX.SamiProductOptions & JSXBase.HTMLAttributes<HTMLSamiProductOptionsElement>;
+            "sami-product-options": LocalJSX.IntrinsicElements["sami-product-options"] & JSXBase.HTMLAttributes<HTMLSamiProductOptionsElement>;
             /**
              * Medidor: el relleno lleva la severidad y la pista es un paso más claro
              * de la misma rampa, así el estado se lee en toda la barra.
              */
-            "sami-progress": LocalJSX.SamiProgress & JSXBase.HTMLAttributes<HTMLSamiProgressElement>;
+            "sami-progress": LocalJSX.IntrinsicElements["sami-progress"] & JSXBase.HTMLAttributes<HTMLSamiProgressElement>;
             /**
              * Campo de cupón o código de descuento: escribir, «Aplicar», comprobando,
              * aplicado (con quitar) o error. Con `validate` (función que devuelve
@@ -21847,20 +28576,20 @@ declare module "@stencil/core" {
              * el código se acepta y la página escucha `samiApply`.
              * `collapsed` lo esconde tras el enlace «¿Tienes un cupón?».
              */
-            "sami-promo-code": LocalJSX.SamiPromoCode & JSXBase.HTMLAttributes<HTMLSamiPromoCodeElement>;
+            "sami-promo-code": LocalJSX.IntrinsicElements["sami-promo-code"] & JSXBase.HTMLAttributes<HTMLSamiPromoCodeElement>;
             /**
              * Código QR real (se puede escanear), dibujado en SVG sin librerías externas:
              * enlaces, pagos, comprobantes electrónicos, segundo factor, Wi-Fi…
              * Texto UTF-8, corrección de errores L/M/Q/H y zona de silencio configurable.
              */
-            "sami-qr-code": LocalJSX.SamiQrCode & JSXBase.HTMLAttributes<HTMLSamiQrCodeElement>;
+            "sami-qr-code": LocalJSX.IntrinsicElements["sami-qr-code"] & JSXBase.HTMLAttributes<HTMLSamiQrCodeElement>;
             /**
              * Cantidad con − y + para carritos, menús y entradas. Con `collapsible`
              * (por defecto) y cantidad 0 se ve como un botón «Agregar»; al pulsarlo pasa a
              * − 1 +, y en 1 el − se convierte en papelera. El foco sigue al control que
              * aparece, para no perderse con teclado.
              */
-            "sami-quantity-stepper": LocalJSX.SamiQuantityStepper & JSXBase.HTMLAttributes<HTMLSamiQuantityStepperElement>;
+            "sami-quantity-stepper": LocalJSX.IntrinsicElements["sami-quantity-stepper"] & JSXBase.HTMLAttributes<HTMLSamiQuantityStepperElement>;
             /**
              * Cuestionario o examen: una pregunta por pantalla (opción única, varias o
              * verdadero/falso), «Comprobar» con la respuesta correcta y la explicación,
@@ -21868,20 +28597,20 @@ declare module "@stencil/core" {
              * respuestas y «Intentar de nuevo». Con `feedback="end"` no corrige hasta el
              * final.
              */
-            "sami-quiz": LocalJSX.SamiQuiz & JSXBase.HTMLAttributes<HTMLSamiQuizElement>;
+            "sami-quiz": LocalJSX.IntrinsicElements["sami-quiz"] & JSXBase.HTMLAttributes<HTMLSamiQuizElement>;
             /**
              * Grupo de opciones excluyentes sobre radios nativos dentro de un <fieldset>:
              * flechas para moverse, envío con el formulario y anuncio correcto del grupo.
              * Para 2–4 opciones cortas en una barra de filtros, usa sami-segmented.
              */
-            "sami-radio-group": LocalJSX.SamiRadioGroup & JSXBase.HTMLAttributes<HTMLSamiRadioGroupElement>;
+            "sami-radio-group": LocalJSX.IntrinsicElements["sami-radio-group"] & JSXBase.HTMLAttributes<HTMLSamiRadioGroupElement>;
             /**
              * Deslizador sobre <input type="range"> nativo (teclado, táctil y lectores de
              * pantalla sin trabajo extra). Con `dual` elige un intervalo con dos tiradores.
              * Úsalo para valores aproximados (presupuesto, umbral); si el número exacto
              * importa, acompáñalo de un campo numérico.
              */
-            "sami-range": LocalJSX.SamiRange & JSXBase.HTMLAttributes<HTMLSamiRangeElement>;
+            "sami-range": LocalJSX.IntrinsicElements["sami-range"] & JSXBase.HTMLAttributes<HTMLSamiRangeElement>;
             /**
              * Calendario de rango en línea (uno o dos meses): ida y vuelta, entrada y
              * salida. Para buscadores de viajes, reservas y alquileres.
@@ -21892,7 +28621,7 @@ declare module "@stencil/core" {
              * Teclado: flechas por días, Re Pág / Av Pág por meses, Inicio / Fin de semana,
              * Intro o Espacio para elegir.
              */
-            "sami-range-calendar": LocalJSX.SamiRangeCalendar & JSXBase.HTMLAttributes<HTMLSamiRangeCalendarElement>;
+            "sami-range-calendar": LocalJSX.IntrinsicElements["sami-range-calendar"] & JSXBase.HTMLAttributes<HTMLSamiRangeCalendarElement>;
             /**
              * Valoración con estrellas.
              * - Editable: grupo de radios nativos (flechas para cambiar, como cualquier
@@ -21902,13 +28631,13 @@ declare module "@stencil/core" {
              * - `labels` pone nombre a cada nivel («Malo … Excelente»): se ve al pasar
              *   el ratón o al elegir y lo leen los lectores de pantalla.
              */
-            "sami-rating": LocalJSX.SamiRating & JSXBase.HTMLAttributes<HTMLSamiRatingElement>;
+            "sami-rating": LocalJSX.IntrinsicElements["sami-rating"] & JSXBase.HTMLAttributes<HTMLSamiRatingElement>;
             /**
              * Resumen de reseñas: la media grande, cuántas hay, el reparto por
              * estrellas (barras 5 → 1) y la media de cada aspecto (limpieza, ubicación,
              * relación calidad-precio…). Cada barra tiene su texto para lectores de pantalla.
              */
-            "sami-rating-breakdown": LocalJSX.SamiRatingBreakdown & JSXBase.HTMLAttributes<HTMLSamiRatingBreakdownElement>;
+            "sami-rating-breakdown": LocalJSX.IntrinsicElements["sami-rating-breakdown"] & JSXBase.HTMLAttributes<HTMLSamiRatingBreakdownElement>;
             /**
              * Deslizar para actualizar (pull to refresh). Envuelve el contenido de una lista:
              * al tirar hacia abajo estando arriba del todo aparece el indicador y, al soltar
@@ -21917,19 +28646,19 @@ declare module "@stencil/core" {
              * Sin gestos (teclado o lector de pantalla), ofrece la misma acción con el método
              * `refresh()`: pon un botón «Actualizar» en la barra.
              */
-            "sami-refresher": LocalJSX.SamiRefresher & JSXBase.HTMLAttributes<HTMLSamiRefresherElement>;
+            "sami-refresher": LocalJSX.IntrinsicElements["sami-refresher"] & JSXBase.HTMLAttributes<HTMLSamiRefresherElement>;
             /**
              * Tarjeta de informe guardado: título enlazado (toda la tarjeta es clicable),
              * vista previa del gráfico, cifra principal, programación y menú de acciones.
              * Vista `card` (cuadrícula) o `list` (fila).
              */
-            "sami-report-card": LocalJSX.SamiReportCard & JSXBase.HTMLAttributes<HTMLSamiReportCardElement>;
+            "sami-report-card": LocalJSX.IntrinsicElements["sami-report-card"] & JSXBase.HTMLAttributes<HTMLSamiReportCardElement>;
             /**
              * Nota de reseñas: una cifra destacada (sobre 10 o sobre 5) con su valoración
              * en palabras y el número de comentarios. «9,1 · Fantástico · 1.284 comentarios».
              * La palabra sale sola según la nota (o se fija con `text`).
              */
-            "sami-review-score": LocalJSX.SamiReviewScore & JSXBase.HTMLAttributes<HTMLSamiReviewScoreElement>;
+            "sami-review-score": LocalJSX.IntrinsicElements["sami-review-score"] & JSXBase.HTMLAttributes<HTMLSamiReviewScoreElement>;
             /**
              * Editor de texto enriquecido ligero: negrita, cursiva, subrayado, tachado,
              * título, listas, cita y enlaces. El valor es HTML saneado (solo etiquetas
@@ -21939,14 +28668,27 @@ declare module "@stencil/core" {
              * línea: `# ` título, `- ` o `* ` lista, `1. ` lista numerada, `> ` cita,
              * ` ``` ` + Intro bloque de código y `---` + Intro separador.
              */
-            "sami-rich-text": LocalJSX.SamiRichText & JSXBase.HTMLAttributes<HTMLSamiRichTextElement>;
+            "sami-rich-text": LocalJSX.IntrinsicElements["sami-rich-text"] & JSXBase.HTMLAttributes<HTMLSamiRichTextElement>;
             /**
              * Índice «En esta página» que marca la sección visible mientras se lee.
              * Construye la lista a partir de los títulos con `id` del contenido
              * (`target` + `headings`) o de `items`. Clic: desplazamiento suave (salvo
              * movimiento reducido), foco en el título y hash en la URL.
+             * `variant="compact"`: una barra con «Índice · sección actual» que despliega
+             * la lista (catálogos y páginas largas en móvil); con `sticky` queda fija
+             * arriba mientras se lee.
              */
-            "sami-scrollspy": LocalJSX.SamiScrollspy & JSXBase.HTMLAttributes<HTMLSamiScrollspyElement>;
+            "sami-scrollspy": LocalJSX.IntrinsicElements["sami-scrollspy"] & JSXBase.HTMLAttributes<HTMLSamiScrollspyElement>;
+            /**
+             * Sello circular: una frase alrededor de un anillo y un texto corto al centro
+             * (iniciales, un año, «+18»). Para lemas de marca, certificaciones o «desde
+             * 2005» sobre una foto o una tarjeta. Es una imagen SVG con nombre accesible
+             * (la frase y el centro), o decorativo si el texto ya aparece al lado.
+             * - La frase se reparte sola por todo el anillo; termina en « · » para que el
+             *   final se una con el principio.
+             * - `spin` lo hace girar despacio; no gira si el sistema pide reducir el movimiento.
+             */
+            "sami-seal": LocalJSX.IntrinsicElements["sami-seal"] & JSXBase.HTMLAttributes<HTMLSamiSealElement>;
             /**
              * Buscador de varios campos en una sola barra (destino · fechas · viajeros ·
              * servicio + «Buscar»), como el de los sitios de viajes, reservas o
@@ -21956,7 +28698,7 @@ declare module "@stencil/core" {
              * - En pantallas estrechas los segmentos se apilan.
              * - Enviar (botón o Intro) emite `samiSearch` con `{ name: valor }` de cada segmento.
              */
-            "sami-search-bar": LocalJSX.SamiSearchBar & JSXBase.HTMLAttributes<HTMLSamiSearchBarElement>;
+            "sami-search-bar": LocalJSX.IntrinsicElements["sami-search-bar"] & JSXBase.HTMLAttributes<HTMLSamiSearchBarElement>;
             /**
              * Segmento de `sami-search-bar`: una etiqueta arriba («Destino») y el valor
              * debajo («Cusco»).
@@ -21965,7 +28707,7 @@ declare module "@stencil/core" {
              *   (`sami-range-calendar`, `sami-guest-picker`, una lista…). Si dentro hay
              *   uno de esos dos, el resumen del valor se actualiza solo.
              */
-            "sami-search-field": LocalJSX.SamiSearchField & JSXBase.HTMLAttributes<HTMLSamiSearchFieldElement>;
+            "sami-search-field": LocalJSX.IntrinsicElements["sami-search-field"] & JSXBase.HTMLAttributes<HTMLSamiSearchFieldElement>;
             /**
              * Mapa de asientos para teatros, cines, conciertos y transporte: escenario,
              * filas con pasillos, zonas con precio y color, asientos ocupados y
@@ -21973,18 +28715,18 @@ declare module "@stencil/core" {
              * ratón, táctil y teclado (flechas entre asientos, Intro o Espacio para
              * elegir) y cada asiento se anuncia con fila, número, zona y precio.
              */
-            "sami-seat-map": LocalJSX.SamiSeatMap & JSXBase.HTMLAttributes<HTMLSamiSeatMapElement>;
+            "sami-seat-map": LocalJSX.IntrinsicElements["sami-seat-map"] & JSXBase.HTMLAttributes<HTMLSamiSeatMapElement>;
             /**
              * Encabezado de una sección de sitio web: antetítulo, título (h2 por defecto),
              * descripción y acciones. Para el título de la página de una app usa
              * sami-page-header; para la portada, sami-hero.
              */
-            "sami-section-heading": LocalJSX.SamiSectionHeading & JSXBase.HTMLAttributes<HTMLSamiSectionHeadingElement>;
+            "sami-section-heading": LocalJSX.IntrinsicElements["sami-section-heading"] & JSXBase.HTMLAttributes<HTMLSamiSectionHeadingElement>;
             /**
              * Control segmentado (radiogroup): rangos de fecha, vistas, frecuencias.
              * Teclado: flechas mueven y seleccionan, Home/End van a los extremos.
              */
-            "sami-segmented": LocalJSX.SamiSegmented & JSXBase.HTMLAttributes<HTMLSamiSegmentedElement>;
+            "sami-segmented": LocalJSX.IntrinsicElements["sami-segmented"] & JSXBase.HTMLAttributes<HTMLSamiSegmentedElement>;
             /**
              * Selector de una opción con lista propia (mismo estilo en todos los navegadores y temas).
              * Sigue el patrón «combobox de solo selección» de WAI-ARIA:
@@ -21993,14 +28735,14 @@ declare module "@stencil/core" {
              * Con `native` usa el <select> del sistema (útil en formularios muy largos en móvil).
              * Con `interface="action-sheet"` las opciones salen en una hoja de acciones desde abajo (apps móviles).
              */
-            "sami-select": LocalJSX.SamiSelect & JSXBase.HTMLAttributes<HTMLSamiSelectElement>;
+            "sami-select": LocalJSX.IntrinsicElements["sami-select"] & JSXBase.HTMLAttributes<HTMLSamiSelectElement>;
             /**
              * Compartir una página: botón «Compartir» que usa el menú del sistema
              * (`navigator.share`) cuando existe, o una lista de redes (WhatsApp,
              * Facebook, X, LinkedIn, Telegram, correo) y «Copiar enlace». `variant="buttons"`
              * muestra la lista siempre a la vista.
              */
-            "sami-share": LocalJSX.SamiShare & JSXBase.HTMLAttributes<HTMLSamiShareElement>;
+            "sami-share": LocalJSX.IntrinsicElements["sami-share"] & JSXBase.HTMLAttributes<HTMLSamiShareElement>;
             /**
              * Hoja inferior con alturas de parada (bottom sheet): sube desde abajo y se queda en
              * una de sus alturas (`breakpoints`, fracciones de la pantalla). Se arrastra por el asa
@@ -22008,9 +28750,9 @@ declare module "@stencil/core" {
              * Con teclado, el asa es un botón: Enter cambia de altura y ↑ ↓ suben o bajan.
              * Se cierra con Esc, con el fondo, con el botón «atrás» de Android o con `dismiss()`.
              */
-            "sami-sheet": LocalJSX.SamiSheet & JSXBase.HTMLAttributes<HTMLSamiSheetElement>;
-            "sami-sidebar": LocalJSX.SamiSidebar & JSXBase.HTMLAttributes<HTMLSamiSidebarElement>;
-            "sami-sidebar-dashboard": LocalJSX.SamiSidebarDashboard & JSXBase.HTMLAttributes<HTMLSamiSidebarDashboardElement>;
+            "sami-sheet": LocalJSX.IntrinsicElements["sami-sheet"] & JSXBase.HTMLAttributes<HTMLSamiSheetElement>;
+            "sami-sidebar": LocalJSX.IntrinsicElements["sami-sidebar"] & JSXBase.HTMLAttributes<HTMLSamiSidebarElement>;
+            "sami-sidebar-dashboard": LocalJSX.IntrinsicElements["sami-sidebar-dashboard"] & JSXBase.HTMLAttributes<HTMLSamiSidebarDashboardElement>;
             /**
              * Firma con el dedo, el lápiz o el ratón. El trazo se suaviza y su grosor sigue la
              * presión del lápiz. «Deshacer» quita el último trazo y «Limpiar» todo.
@@ -22018,45 +28760,45 @@ declare module "@stencil/core" {
              * (para quien usa teclado o lector de pantalla). Se exporta como PNG o SVG y, con `name`,
              * se envía en formularios como imagen PNG (data URL).
              */
-            "sami-signature-pad": LocalJSX.SamiSignaturePad & JSXBase.HTMLAttributes<HTMLSamiSignaturePadElement>;
+            "sami-signature-pad": LocalJSX.IntrinsicElements["sami-signature-pad"] & JSXBase.HTMLAttributes<HTMLSamiSignaturePadElement>;
             /**
              * Pie de un sitio web: marca y descripción, columnas de enlaces, redes y
              * contacto, enlaces legales y copyright. Colores en tokens propios
              * (--sami-footer-bg, -ink, -muted, -line, -link-hover) para que el pie pueda
              * ser oscuro aunque la página sea clara.
              */
-            "sami-site-footer": LocalJSX.SamiSiteFooter & JSXBase.HTMLAttributes<HTMLSamiSiteFooterElement>;
+            "sami-site-footer": LocalJSX.IntrinsicElements["sami-site-footer"] & JSXBase.HTMLAttributes<HTMLSamiSiteFooterElement>;
             /**
              * Marcador de carga con la forma del contenido final (evita saltos de layout).
              */
-            "sami-skeleton": LocalJSX.SamiSkeleton & JSXBase.HTMLAttributes<HTMLSamiSkeletonElement>;
-            "sami-slider": LocalJSX.SamiSlider & JSXBase.HTMLAttributes<HTMLSamiSliderElement>;
+            "sami-skeleton": LocalJSX.IntrinsicElements["sami-skeleton"] & JSXBase.HTMLAttributes<HTMLSamiSkeletonElement>;
+            "sami-slider": LocalJSX.IntrinsicElements["sami-slider"] & JSXBase.HTMLAttributes<HTMLSamiSliderElement>;
             /**
              * Lista reordenable con arrastre (ratón, táctil) y con teclado: en el asa,
              * Espacio levanta, ↑/↓ mueven, Espacio suelta y Esc cancela.
              * Listas con el mismo `group` intercambian elementos; con teclado,
              * ←/→ pasan el elemento levantado a la lista anterior o siguiente del grupo.
              */
-            "sami-sortable": LocalJSX.SamiSortable & JSXBase.HTMLAttributes<HTMLSamiSortableElement>;
-            "sami-span": LocalJSX.SamiSpan & JSXBase.HTMLAttributes<HTMLSamiSpanElement>;
+            "sami-sortable": LocalJSX.IntrinsicElements["sami-sortable"] & JSXBase.HTMLAttributes<HTMLSamiSortableElement>;
+            "sami-span": LocalJSX.IntrinsicElements["sami-span"] & JSXBase.HTMLAttributes<HTMLSamiSpanElement>;
             /**
              * Indicador de carga para esperas cortas sin forma conocida (para contenido
              * con forma conocida usa sami-skeleton). Anuncia `label` a lectores de pantalla.
              */
-            "sami-spinner": LocalJSX.SamiSpinner & JSXBase.HTMLAttributes<HTMLSamiSpinnerElement>;
+            "sami-spinner": LocalJSX.IntrinsicElements["sami-spinner"] & JSXBase.HTMLAttributes<HTMLSamiSpinnerElement>;
             /**
              * Cifra clave (stat tile): etiqueta · valor · delta firmado vs. un periodo nombrado
              * · tendencia opcional (12 puntos, tono de baja énfasis, el punto actual en acento).
              * El color del delta = dirección × si subir es bueno; nunca va sin flecha y texto.
              */
-            "sami-stat": LocalJSX.SamiStat & JSXBase.HTMLAttributes<HTMLSamiStatElement>;
+            "sami-stat": LocalJSX.IntrinsicElements["sami-stat"] & JSXBase.HTMLAttributes<HTMLSamiStatElement>;
             /**
              * Progreso en formularios por pasos (alta, configuración, checkout…).
              * Cada paso se anuncia con su estado (completado, actual, pendiente) y el
              * actual lleva aria-current="step". Con `clickable`, los pasos completados
              * permiten volver atrás.
              */
-            "sami-stepper": LocalJSX.SamiStepper & JSXBase.HTMLAttributes<HTMLSamiStepperElement>;
+            "sami-stepper": LocalJSX.IntrinsicElements["sami-stepper"] & JSXBase.HTMLAttributes<HTMLSamiStepperElement>;
             /**
              * Cronómetro (cuenta hacia arriba, con vueltas) o temporizador (cuenta atrás desde
              * `duration`, con tiempos rápidos). Sigue contando bien aunque la pestaña quede en
@@ -22064,47 +28806,47 @@ declare module "@stencil/core" {
              * Anuncia a los lectores de pantalla cuando empieza, se pausa, marca una vuelta o
              * termina (no cada segundo).
              */
-            "sami-stopwatch": LocalJSX.SamiStopwatch & JSXBase.HTMLAttributes<HTMLSamiStopwatchElement>;
+            "sami-stopwatch": LocalJSX.IntrinsicElements["sami-stopwatch"] & JSXBase.HTMLAttributes<HTMLSamiStopwatchElement>;
             /**
              * Tarjeta de restaurante o tienda para apps de pedidos: portada, logo,
              * nombre, tipo de cocina, valoración, tiempo de entrega, costo de envío
              * (o «Envío gratis»), pedido mínimo, distancia y promoción. `status`
              * marca el local cerrado («Abre a las 18:00»), en pausa u ocupado.
              */
-            "sami-store-card": LocalJSX.SamiStoreCard & JSXBase.HTMLAttributes<HTMLSamiStoreCardElement>;
-            "sami-subscriber": LocalJSX.SamiSubscriber & JSXBase.HTMLAttributes<HTMLSamiSubscriberElement>;
+            "sami-store-card": LocalJSX.IntrinsicElements["sami-store-card"] & JSXBase.HTMLAttributes<HTMLSamiStoreCardElement>;
+            "sami-subscriber": LocalJSX.IntrinsicElements["sami-subscriber"] & JSXBase.HTMLAttributes<HTMLSamiSubscriberElement>;
             /**
              * Interruptor para ajustes que se aplican al instante (activar/desactivar).
              * Para opciones que se confirman con un botón "Guardar", usa sami-checkbox.
              * Es un <input type="checkbox" role="switch">: se envía con el formulario y
              * los lectores de pantalla lo anuncian como "activado/desactivado".
              */
-            "sami-switch": LocalJSX.SamiSwitch & JSXBase.HTMLAttributes<HTMLSamiSwitchElement>;
+            "sami-switch": LocalJSX.IntrinsicElements["sami-switch"] & JSXBase.HTMLAttributes<HTMLSamiSwitchElement>;
             /**
              * Estado del equipo de un vistazo: hora del sistema, zona horaria, idioma,
              * conexión, pantalla, tema claro u oscuro, batería, dispositivo y navegador. Se
              * actualiza solo (cada segundo la hora; el resto cuando cambia).
              */
-            "sami-system-status": LocalJSX.SamiSystemStatus & JSXBase.HTMLAttributes<HTMLSamiSystemStatusElement>;
-            "sami-tab": LocalJSX.SamiTab & JSXBase.HTMLAttributes<HTMLSamiTabElement>;
+            "sami-system-status": LocalJSX.IntrinsicElements["sami-system-status"] & JSXBase.HTMLAttributes<HTMLSamiSystemStatusElement>;
+            "sami-tab": LocalJSX.IntrinsicElements["sami-tab"] & JSXBase.HTMLAttributes<HTMLSamiTabElement>;
             /**
              * Pestañas accesibles (patrón WAI-ARIA Tabs).
              * Los paneles son hijos con `data-tab="<value>"`; el componente les asigna
              * role="tabpanel", los enlaza con su pestaña y oculta los inactivos.
              * Teclado: ← → cambian de pestaña, Inicio/Fin van a la primera/última.
              */
-            "sami-tabs": LocalJSX.SamiTabs & JSXBase.HTMLAttributes<HTMLSamiTabsElement>;
-            "sami-tag": LocalJSX.SamiTag & JSXBase.HTMLAttributes<HTMLSamiTagElement>;
+            "sami-tabs": LocalJSX.IntrinsicElements["sami-tabs"] & JSXBase.HTMLAttributes<HTMLSamiTabsElement>;
+            "sami-tag": LocalJSX.IntrinsicElements["sami-tag"] & JSXBase.HTMLAttributes<HTMLSamiTagElement>;
             /**
              * Campo de texto con etiqueta, ayuda y error asociados (aria-describedby).
              * El error nombra el problema y cómo resolverlo; aparece junto al campo.
              */
-            "sami-text-field": LocalJSX.SamiTextField & JSXBase.HTMLAttributes<HTMLSamiTextFieldElement>;
+            "sami-text-field": LocalJSX.IntrinsicElements["sami-text-field"] & JSXBase.HTMLAttributes<HTMLSamiTextFieldElement>;
             /**
              * Área de texto con etiqueta, ayuda, error y contador opcional de caracteres.
              * Con `autoResize` crece con el contenido hasta `maxRows`.
              */
-            "sami-textarea": LocalJSX.SamiTextarea & JSXBase.HTMLAttributes<HTMLSamiTextareaElement>;
+            "sami-textarea": LocalJSX.IntrinsicElements["sami-textarea"] & JSXBase.HTMLAttributes<HTMLSamiTextareaElement>;
             /**
              * Editor de tema completo (UI theme): marca, fondos, estados, barra lateral,
              * tipografía, tamaño de letra, radios, bordes, sombras, densidad, animaciones y
@@ -22114,25 +28856,25 @@ declare module "@stencil/core" {
              * con las instrucciones para aplicarlo.
              * Con `persist` guarda el tema en localStorage y lo recupera al volver.
              */
-            "sami-theme-editor": LocalJSX.SamiThemeEditor & JSXBase.HTMLAttributes<HTMLSamiThemeEditorElement>;
+            "sami-theme-editor": LocalJSX.IntrinsicElements["sami-theme-editor"] & JSXBase.HTMLAttributes<HTMLSamiThemeEditorElement>;
             /**
              * Alterna entre tema claro y oscuro escribiendo <html data-theme>.
              * La elección se guarda en localStorage; sin elección se sigue al sistema.
              */
-            "sami-theme-toggle": LocalJSX.SamiThemeToggle & JSXBase.HTMLAttributes<HTMLSamiThemeToggleElement>;
+            "sami-theme-toggle": LocalJSX.IntrinsicElements["sami-theme-toggle"] & JSXBase.HTMLAttributes<HTMLSamiThemeToggleElement>;
             /**
              * Entrada electrónica: evento, fecha y hora, lugar, zona, fila y asiento,
              * puerta, titular, código y QR en un talón con línea perforada. `status`
              * la marca usada o anulada. Se imprime en una página sin cortarse.
              */
-            "sami-ticket": LocalJSX.SamiTicket & JSXBase.HTMLAttributes<HTMLSamiTicketElement>;
+            "sami-ticket": LocalJSX.IntrinsicElements["sami-ticket"] & JSXBase.HTMLAttributes<HTMLSamiTicketElement>;
             /**
              * Selector de entradas por tipo (general, VIP, preferencial, preventa):
              * precio, cargo por servicio, entradas restantes, agotado o próximamente,
              * cantidad con − y +, máximo por compra y total con cargos. El botón emite
              * `samiCheckout` con las líneas elegidas.
              */
-            "sami-ticket-selector": LocalJSX.SamiTicketSelector & JSXBase.HTMLAttributes<HTMLSamiTicketSelectorElement>;
+            "sami-ticket-selector": LocalJSX.IntrinsicElements["sami-ticket-selector"] & JSXBase.HTMLAttributes<HTMLSamiTicketSelectorElement>;
             /**
              * Campo de hora con lista de horas propia (no el selector nativo, cuyo estilo
              * cambia en cada navegador). Se puede escribir la hora con el formato que sea
@@ -22140,12 +28882,12 @@ declare module "@stencil/core" {
              * El valor siempre es "HH:MM" en 24 h; lo que se muestra sigue el idioma
              * (24 h en español, 12 h en inglés de EE. UU.) o `hour-cycle`.
              */
-            "sami-time-picker": LocalJSX.SamiTimePicker & JSXBase.HTMLAttributes<HTMLSamiTimePickerElement>;
+            "sami-time-picker": LocalJSX.IntrinsicElements["sami-time-picker"] & JSXBase.HTMLAttributes<HTMLSamiTimePickerElement>;
             /**
              * Cuánto ha pasado del día, la semana, el mes, el trimestre y el año, con lo que
              * queda: «Día 346 de 365 · semana 50». Se actualiza cada minuto.
              */
-            "sami-time-progress": LocalJSX.SamiTimeProgress & JSXBase.HTMLAttributes<HTMLSamiTimeProgressElement>;
+            "sami-time-progress": LocalJSX.IntrinsicElements["sami-time-progress"] & JSXBase.HTMLAttributes<HTMLSamiTimeProgressElement>;
             /**
              * Elección de día y hora entre huecos libres (citas, reservas, demos, recogidas).
              * - Dos grupos de radios nativos: días (con cuántas horas quedan) y horas.
@@ -22154,13 +28896,13 @@ declare module "@stencil/core" {
              *   salen deshabilitadas y se anuncian como «ocupada».
              * - Valor: «AAAA-MM-DDTHH:MM» (hora local). Con `name` viaja en el formulario.
              */
-            "sami-time-slots": LocalJSX.SamiTimeSlots & JSXBase.HTMLAttributes<HTMLSamiTimeSlotsElement>;
+            "sami-time-slots": LocalJSX.IntrinsicElements["sami-time-slots"] & JSXBase.HTMLAttributes<HTMLSamiTimeSlotsElement>;
             /**
              * Línea de tiempo de actividad (historial de un pedido, auditoría, feed del equipo).
              * Las fechas recientes se muestran en relativo ("hace 3 horas") y, pasada una
              * semana, en absoluto; la fecha exacta queda en un <time datetime>.
              */
-            "sami-timeline": LocalJSX.SamiTimeline & JSXBase.HTMLAttributes<HTMLSamiTimelineElement>;
+            "sami-timeline": LocalJSX.IntrinsicElements["sami-timeline"] & JSXBase.HTMLAttributes<HTMLSamiTimelineElement>;
             /**
              * Contenedor de avisos temporales. Úsalo con la API `toast` / `window.samiToast`.
              * - Avisos breves para resultados de acciones; los errores de campo van junto al campo.
@@ -22169,7 +28911,7 @@ declare module "@stencil/core" {
              * - `tone` acepta cualquier estado de utils/status; los que están en curso
              *   (processing, loading) no se cierran solos hasta que se actualizan.
              */
-            "sami-toaster": LocalJSX.SamiToaster & JSXBase.HTMLAttributes<HTMLSamiToasterElement>;
+            "sami-toaster": LocalJSX.IntrinsicElements["sami-toaster"] & JSXBase.HTMLAttributes<HTMLSamiToasterElement>;
             /**
              * Botón de dos estados (`aria-pressed`): negrita, favorito, «mostrar detalles».
              * Con `target` además alterna una clase o un atributo de otro elemento, sin
@@ -22178,14 +28920,14 @@ declare module "@stencil/core" {
              *   <sami-toggle-button label="Ver filtros" target="#filtros" attribute="hidden" pressed></sami-toggle-button>
              * Con `attribute="hidden"` el estado se invierte: pulsado = visible.
              */
-            "sami-toggle-button": LocalJSX.SamiToggleButton & JSXBase.HTMLAttributes<HTMLSamiToggleButtonElement>;
+            "sami-toggle-button": LocalJSX.IntrinsicElements["sami-toggle-button"] & JSXBase.HTMLAttributes<HTMLSamiToggleButtonElement>;
             /**
              * Barra superior de una pantalla de app: botón atrás, título y acciones.
              * Respeta la muesca (`--sami-safe-top`) y usa el alto de barra del modo (56 px en
              * Android, 44 px en iOS). El botón atrás emite `samiBack` (cancelable); dentro de
              * `sami-nav-stack` vuelve a la pantalla anterior; si no, va a `back-href` o atrás en el historial.
              */
-            "sami-toolbar": LocalJSX.SamiToolbar & JSXBase.HTMLAttributes<HTMLSamiToolbarElement>;
+            "sami-toolbar": LocalJSX.IntrinsicElements["sami-toolbar"] & JSXBase.HTMLAttributes<HTMLSamiToolbarElement>;
             /**
              * Pista breve sobre un control: aparece al pasar el ratón (tras `delay` ms) o al
              * enfocarlo con teclado, y se cierra con Esc. Queda enlazada con aria-describedby.
@@ -22193,7 +28935,7 @@ declare module "@stencil/core" {
              * así que nada imprescindible debe vivir únicamente en un tooltip.
              * Un botón solo-icono ya muestra su `label` como tooltip nativo.
              */
-            "sami-tooltip": LocalJSX.SamiTooltip & JSXBase.HTMLAttributes<HTMLSamiTooltipElement>;
+            "sami-tooltip": LocalJSX.IntrinsicElements["sami-tooltip"] & JSXBase.HTMLAttributes<HTMLSamiTooltipElement>;
             /**
              * Barra superior del dashboard: botón de navegación (móvil), buscador que abre
              * la paleta de comandos (⌘K / Ctrl K) y acciones a la derecha.
@@ -22203,7 +28945,7 @@ declare module "@stencil/core" {
              *   `sami-app-shell` sigue su `breakpoint`; sola, se oculta desde 1024 px.
              * - Dentro de `sami-app-shell` el botón lleva `aria-expanded` y `aria-controls`.
              */
-            "sami-topbar": LocalJSX.SamiTopbar & JSXBase.HTMLAttributes<HTMLSamiTopbarElement>;
+            "sami-topbar": LocalJSX.IntrinsicElements["sami-topbar"] & JSXBase.HTMLAttributes<HTMLSamiTopbarElement>;
             /**
              * Recorrido guiado o anuncio de novedad: un globo que señala un elemento de la
              * página, con imagen opcional, título, texto y botones para avanzar.
@@ -22214,7 +28956,7 @@ declare module "@stencil/core" {
              * Teclado: el foco pasa al globo; flechas izquierda/derecha cambian de paso y
              * Esc lo cierra. Al cerrar, el foco vuelve a donde estaba.
              */
-            "sami-tour": LocalJSX.SamiTour & JSXBase.HTMLAttributes<HTMLSamiTourElement>;
+            "sami-tour": LocalJSX.IntrinsicElements["sami-tour"] & JSXBase.HTMLAttributes<HTMLSamiTourElement>;
             /**
              * Lista de transferencia: dos listas y flechas para pasar elementos de una a otra
              * (permisos de un rol, miembros de un equipo, columnas visibles de un informe).
@@ -22222,7 +28964,7 @@ declare module "@stencil/core" {
              * Cada lista tiene «seleccionar todo», contador y filtro sin acentos. El valor
              * es la lista de la derecha, en el orden en que se añadió.
              */
-            "sami-transfer": LocalJSX.SamiTransfer & JSXBase.HTMLAttributes<HTMLSamiTransferElement>;
+            "sami-transfer": LocalJSX.IntrinsicElements["sami-transfer"] & JSXBase.HTMLAttributes<HTMLSamiTransferElement>;
             /**
              * Árbol navegable (carpetas, categorías, organigrama). Patrón treeview de ARIA:
              * ↑↓ recorren, → abre o entra, ← cierra o sube al padre, Inicio/Fin,
@@ -22232,7 +28974,7 @@ declare module "@stencil/core" {
              * - `filterable`: buscador que deja los nodos que coinciden y sus padres.
              * - Nodos `lazy`: al abrirlos se emite `samiLoad`; la app asigna sus hijos.
              */
-            "sami-tree": LocalJSX.SamiTree & JSXBase.HTMLAttributes<HTMLSamiTreeElement>;
+            "sami-tree": LocalJSX.IntrinsicElements["sami-tree"] & JSXBase.HTMLAttributes<HTMLSamiTreeElement>;
             /**
              * Bloque de consumo de un plan o una cuota: créditos, almacenamiento, usuarios.
              * Título, segunda línea, barra de progreso y un enlace para ampliar. Pensado
@@ -22240,14 +28982,16 @@ declare module "@stencil/core" {
              * `compact` lo reduce a un anillo con el porcentaje (barra lateral contraída):
              * el nombre y la cifra quedan en el texto accesible y en el tooltip.
              */
-            "sami-usage-card": LocalJSX.SamiUsageCard & JSXBase.HTMLAttributes<HTMLSamiUsageCardElement>;
+            "sami-usage-card": LocalJSX.IntrinsicElements["sami-usage-card"] & JSXBase.HTMLAttributes<HTMLSamiUsageCardElement>;
             /**
              * Tarjeta de vídeo para listas y recomendados: miniatura con duración,
              * barra de lo ya visto y «EN VIVO», título (2 líneas), canal con avatar y
              * verificado, vistas y fecha relativa. `layout="horizontal"` para la
-             * columna de «a continuación».
+             * columna de «a continuación»; `layout="short"` para vídeos verticales 9:16
+             * (reels, shorts, TikTok): el título va sobre la imagen y la insignia arriba
+             * (la red: «Instagram», «TikTok»).
              */
-            "sami-video-card": LocalJSX.SamiVideoCard & JSXBase.HTMLAttributes<HTMLSamiVideoCardElement>;
+            "sami-video-card": LocalJSX.IntrinsicElements["sami-video-card"] & JSXBase.HTMLAttributes<HTMLSamiVideoCardElement>;
             /**
              * Teclado en pantalla, con números o con texto:
              * - `layout="text"`: letras QWERTY con ñ, mayúsculas (una pulsación: una letra;
@@ -22261,7 +29005,7 @@ declare module "@stencil/core" {
              *   escrito (con puntos si `masked`).
              * - Las teclas no quitan el foco al campo.
              */
-            "sami-virtual-keyboard": LocalJSX.SamiVirtualKeyboard & JSXBase.HTMLAttributes<HTMLSamiVirtualKeyboardElement>;
+            "sami-virtual-keyboard": LocalJSX.IntrinsicElements["sami-virtual-keyboard"] & JSXBase.HTMLAttributes<HTMLSamiVirtualKeyboardElement>;
             /**
              * Horario semanal: abierto/cerrado por día y uno o varios tramos de horas
              * (tienda, sede, atención al cliente, agenda de una persona).
@@ -22271,7 +29015,7 @@ declare module "@stencil/core" {
              * - Solo emite su propio `samiChange` (con el horario completo): los
              *   eventos de los campos internos no salen del componente.
              */
-            "sami-weekly-hours": LocalJSX.SamiWeeklyHours & JSXBase.HTMLAttributes<HTMLSamiWeeklyHoursElement>;
+            "sami-weekly-hours": LocalJSX.IntrinsicElements["sami-weekly-hours"] & JSXBase.HTMLAttributes<HTMLSamiWeeklyHoursElement>;
             /**
              * Selector de rueda: una o varias columnas que se deslizan con el dedo y se detienen en
              * una opción, como el selector de fecha y hora del celular. Cada columna es una lista
@@ -22279,7 +29023,7 @@ declare module "@stencil/core" {
              * Inicio y Fin van a los extremos, y escribir salta a la opción que empieza así.
              * Un toque en una opción la elige.
              */
-            "sami-wheel-picker": LocalJSX.SamiWheelPicker & JSXBase.HTMLAttributes<HTMLSamiWheelPickerElement>;
+            "sami-wheel-picker": LocalJSX.IntrinsicElements["sami-wheel-picker"] & JSXBase.HTMLAttributes<HTMLSamiWheelPickerElement>;
             /**
              * Pizarra para pensar y diagramar en equipo.
              * - Herramientas: seleccionar, mano, lápiz, resaltador, puntero láser, borrador,
@@ -22300,7 +29044,7 @@ declare module "@stencil/core" {
              * - Teclado: la letra de cada herramienta; Intro inserta en el centro; Tab recorre
              *   los elementos; flechas mueven; «?» muestra todos los atajos.
              */
-            "sami-whiteboard": LocalJSX.SamiWhiteboard & JSXBase.HTMLAttributes<HTMLSamiWhiteboardElement>;
+            "sami-whiteboard": LocalJSX.IntrinsicElements["sami-whiteboard"] & JSXBase.HTMLAttributes<HTMLSamiWhiteboardElement>;
             /**
              * Formulario por pasos (cotizaciones, reservas, altas). Cada hijo con
              * `data-step="Título"` es un paso; se muestra uno a la vez con su progreso
@@ -22309,13 +29053,13 @@ declare module "@stencil/core" {
              * (required, pattern, min, type…) de los demás; el primer campo inválido
              * recibe el foco. «Enviar» emite `samiSubmit` con los datos de todos los pasos.
              */
-            "sami-wizard": LocalJSX.SamiWizard & JSXBase.HTMLAttributes<HTMLSamiWizardElement>;
+            "sami-wizard": LocalJSX.IntrinsicElements["sami-wizard"] & JSXBase.HTMLAttributes<HTMLSamiWizardElement>;
             /**
              * La hora en varias ciudades a la vez: hora, si es de día o de noche, si allí ya es
              * mañana (o aún ayer) y la diferencia con la hora local. Útil para equipos repartidos,
              * soporte en varios países o viajes.
              */
-            "sami-world-clock": LocalJSX.SamiWorldClock & JSXBase.HTMLAttributes<HTMLSamiWorldClockElement>;
+            "sami-world-clock": LocalJSX.IntrinsicElements["sami-world-clock"] & JSXBase.HTMLAttributes<HTMLSamiWorldClockElement>;
         }
     }
 }

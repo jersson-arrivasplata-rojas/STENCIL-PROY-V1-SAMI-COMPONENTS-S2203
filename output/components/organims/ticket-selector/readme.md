@@ -14,15 +14,15 @@ cantidad con − y +, máximo por compra y total con cargos. El botón emite
 
 ## Properties
 
-| Property        | Attribute        | Description                                   | Type                                 | Default     |
-| --------------- | ---------------- | --------------------------------------------- | ------------------------------------ | ----------- |
-| `checkoutLabel` | `checkout-label` | Texto del botón (vacío: sin botón).           | `string`                             | `undefined` |
-| `currency`      | `currency`       | Moneda ISO 4217.                              | `string`                             | `'PEN'`     |
-| `fewThreshold`  | `few-threshold`  | Muestra «Quedan N» por debajo de este número. | `number`                             | `20`        |
-| `heading`       | `heading`        | Título.                                       | `string`                             | `undefined` |
-| `maxTotal`      | `max-total`      | Máximo de entradas por compra (todas juntas). | `number`                             | `10`        |
-| `tickets`       | `tickets`        | Tipos de entrada (array o JSON).              | `TicketType[] \| string`             | `[]`        |
-| `value`         | `value`          | Cantidades: `{ id: n }` (objeto o JSON).      | `string \| { [x: string]: number; }` | `{}`        |
+| Property        | Attribute        | Description                                   | Type                     | Default     |
+| --------------- | ---------------- | --------------------------------------------- | ------------------------ | ----------- |
+| `checkoutLabel` | `checkout-label` | Texto del botón (vacío: sin botón).           | `string`                 | `undefined` |
+| `currency`      | `currency`       | Moneda ISO 4217.                              | `string`                 | `'PEN'`     |
+| `fewThreshold`  | `few-threshold`  | Muestra «Quedan N» por debajo de este número. | `number`                 | `20`        |
+| `heading`       | `heading`        | Título.                                       | `string`                 | `undefined` |
+| `maxTotal`      | `max-total`      | Máximo de entradas por compra (todas juntas). | `number`                 | `10`        |
+| `tickets`       | `tickets`        | Tipos de entrada (array o JSON).              | `TicketType[] \| string` | `[]`        |
+| `value`         | `value`          | Cantidades: `{ id: n }` (objeto o JSON).      | `number \| string`       | `{}`        |
 
 
 ## Events

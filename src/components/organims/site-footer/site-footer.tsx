@@ -2,6 +2,7 @@ import { Component, Element, h, Host, Prop } from '@stencil/core';
 import { parseJson } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { relFor, safeUrl } from '../../../utils/sanitize';
+import { hostChildren } from '../../../utils/slots';
 
 export interface FooterLink {
   label: string;
@@ -63,7 +64,7 @@ export class SiteFooter {
   private hasBrand = false;
 
   componentWillLoad() {
-    this.hasBrand = Array.from(this.host.children).some(c => c.getAttribute('slot') === 'brand');
+    this.hasBrand = hostChildren(this.host).some(c => c.getAttribute('slot') === 'brand');
   }
 
   private link(l: FooterLink, cls: string, iconOnly = false) {

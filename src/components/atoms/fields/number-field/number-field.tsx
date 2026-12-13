@@ -1,6 +1,7 @@
-import { Component, Event, EventEmitter, h, Host, Method, Prop, State, Watch } from '@stencil/core';
+import { Component, Event, EventEmitter, h, Host, Method, Prop, State, Watch, Element } from '@stencil/core';
 import { formatValue, uniqueId, ValueFormat } from '../../../../utils/format';
 import { getLocale, t } from '../../../../utils/i18n';
+import { ValidationMode, fieldError, shouldValidate, validationMode } from '../../../../utils/validation';
 
 /**
  * Campo numérico con botones − / + (cantidad, plazas, minutos, importes).
@@ -16,6 +17,53 @@ import { getLocale, t } from '../../../../utils/i18n';
   styleUrl: 'number-field.scss',
 })
 export class NumberField {
+  @Element() host: HTMLElement;
+
+  /** Mensaje si el campo es obligatorio y está vacío. Por defecto: «Completa este campo». */
+  @Prop() requiredMessage?: string;
+
+  /**
+   * Cómo se valida. `proactive` (por defecto): tras el primer intento, el error desaparece
+   * en cuanto el valor es correcto. `reactive`: solo al pedirlo (`checkValidity()` o el envío
+   * de `sami-form`); el error se queda hasta entonces. Si se omite, se hereda del `sami-form`
+   * (o del contenedor con `validation`) más cercano.
+   */
+  @Prop() validation?: ValidationMode;
+
+  /** Error calculado (obligatorio o rango); se muestra si no hay `error`. */
+  @State() autoError?: string;
+
+  /** Ya se validó una vez: desde entonces el modo proactivo valida en cada cambio. */
+  private touched = false;
+
+  private get shownError(): string | undefined {
+    return this.error || this.autoError;
+  }
+
+  private validate(): boolean {
+    this.autoError = fieldError({ value: this.value === undefined || this.value === null ? '' : this.value, required: this.required, requiredMessage: this.requiredMessage, type: 'number', min: this.min, max: this.max });
+    return !this.autoError;
+  }
+
+  @Watch('value')
+  onValidityChange() {
+    if (shouldValidate(validationMode(this.host, this.validation), 'input', this.touched)) this.validate();
+  }
+
+  /** Valida ahora y muestra el error si lo hay. Devuelve si es válido. */
+  @Method()
+  async checkValidity(): Promise<boolean> {
+    this.touched = true;
+    return this.validate();
+  }
+
+  /** Quita el error calculado y vuelve al estado inicial. */
+  @Method()
+  async resetValidation() {
+    this.touched = false;
+    this.autoError = undefined;
+  }
+
   /** Etiqueta visible (y nombre accesible). */
   @Prop() label!: string;
 
@@ -185,7 +233,7 @@ export class NumberField {
     const v = this.value === undefined || this.value === null || (this.value as any) === '' ? undefined : Number(this.value);
     const hintId = `${this.id}-hint`;
     const errId = `${this.id}-err`;
-    const describedBy = [this.error ? errId : null, this.hint ? hintId : null].filter(Boolean).join(' ') || undefined;
+    const describedBy = [this.shownError ? errId : null, this.hint ? hintId : null].filter(Boolean).join(' ') || undefined;
     const atMin = v !== undefined && this.min !== undefined && this.min !== null && v <= Number(this.min);
     const atMax = v !== undefined && this.max !== undefined && this.max !== null && v >= Number(this.max);
     const text = v === undefined ? undefined : formatValue(v, this.valueFormat, { currency: this.currency, maximumFractionDigits: this.decimals() || undefined }) + (this.suffixText && this.valueFormat === 'number' ? ` ${this.suffixText}` : '');
@@ -217,7 +265,7 @@ export class NumberField {
     );
     return (
       <Host>
-        <div class={{ 'sami-field': true, 'sami-number': true, 'sami-field--invalid': !!this.error, 'sami-field--disabled': this.disabled }}>
+        <div class={{ 'sami-field': true, 'sami-number': true, 'sami-field--invalid': !!this.shownError, 'sami-field--disabled': this.disabled }}>
           <label class={{ 'sami-field__label': true, 'sami-visually-hidden': this.hideLabel }} htmlFor={this.id}>
             {this.label}
             {this.required ? <span class="sami-field__req" aria-hidden="true"> *</span> : null}
@@ -246,7 +294,7 @@ export class NumberField {
               aria-valuemin={this.min}
               aria-valuemax={this.max}
               aria-valuetext={text}
-              aria-invalid={this.error ? 'true' : undefined}
+              aria-invalid={this.shownError ? 'true' : undefined}
               aria-describedby={describedBy}
               onKeyDown={this.onKey}
               onInput={(ev: Event) => {
@@ -264,10 +312,10 @@ export class NumberField {
             ) : null}
             {btn(1, 'plus', atMax)}
           </div>
-          {this.error ? (
+          {this.shownError ? (
             <p class="sami-field__error" id={errId}>
               <sami-icon name="alert-triangle" size={14}></sami-icon>
-              <span>{this.error}</span>
+              <span>{this.shownError}</span>
             </p>
           ) : null}
           {this.hint ? (

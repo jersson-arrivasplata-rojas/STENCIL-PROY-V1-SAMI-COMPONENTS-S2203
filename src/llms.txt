@@ -2,8 +2,9 @@
 
 > Librería de Web Components (Stencil) accesible, segura y en tres idiomas —español, inglés y portugués— para paneles de negocio, sitios web (portada, servicios, blog, pie, megamenú, cotización por pasos), tiendas online, reservas, cursos, formularios, documentos, calculadora, clave (PIN) bancaria y teclado en pantalla. Funciona en HTML puro, React, Angular y Vue.
 
+- Autor: Jersson G. Arrivasplata Rojas — https://jerssonarrivasplata.com (licencia MIT).
 - Instalación: `npm install @jersson-arrivasplata-rojas/sami`
-- Uso: carga `dist/sami/sami.css` y `dist/sami/sami.esm.js` (más `sami.js` con `nomodule` para navegadores antiguos) y escribe etiquetas `<sami-…>`.
+- Uso: carga `dist/sami/sami.css` y `dist/sami/sami.esm.js` (`type="module"`; Stencil 4, sin versión ES5) y escribe etiquetas `<sami-…>`.
 - Idioma: los textos internos siguen `<html lang="es|en|pt">`; `<sami-language-switcher>` lo cambia en vivo.
 
 ## Documentación

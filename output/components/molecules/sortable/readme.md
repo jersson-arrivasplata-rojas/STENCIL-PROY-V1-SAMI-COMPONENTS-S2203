@@ -37,6 +37,15 @@ Listas con el mismo `group` intercambian elementos; con teclado,
 
 Inserta un elemento llegado desde otra lista del grupo (uso interno).
 
+#### Parameters
+
+| Name       | Type           | Description |
+| ---------- | -------------- | ----------- |
+| `item`     | `SortableItem` |             |
+| `index`    | `number`       |             |
+| `fromList` | `string`       |             |
+| `focus`    | `boolean`      |             |
+
 #### Returns
 
 Type: `Promise<void>`
@@ -46,6 +55,12 @@ Type: `Promise<void>`
 ### `release(id: string) => Promise<void>`
 
 Quita un elemento sin emitir (uso interno al moverlo a otra lista).
+
+#### Parameters
+
+| Name | Type     | Description |
+| ---- | -------- | ----------- |
+| `id` | `string` |             |
 
 #### Returns
 

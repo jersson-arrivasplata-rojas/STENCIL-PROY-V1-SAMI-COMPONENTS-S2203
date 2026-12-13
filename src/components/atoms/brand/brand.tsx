@@ -1,6 +1,7 @@
 import { Component, Element, h, Host, Prop } from '@stencil/core';
 import { initials } from '../../../utils/format';
 import { safeUrl } from '../../../utils/sanitize';
+import { hostChildren } from '../../../utils/slots';
 
 /**
  * Marca de la aplicación: logotipo, nombre y una segunda línea (espacio de
@@ -31,7 +32,7 @@ export class Brand {
   private hasLogo = false;
 
   componentWillLoad() {
-    this.hasLogo = Array.from(this.el.children).some(k => k.getAttribute('slot') === 'logo');
+    this.hasLogo = hostChildren(this.el).some(k => k.getAttribute('slot') === 'logo');
   }
 
   render() {

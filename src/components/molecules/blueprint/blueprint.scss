@@ -1,0 +1,86 @@
+sami-blueprint {
+  display: block;
+}
+
+.sami-blueprint {
+  padding: var(--sami-space-5);
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+}
+
+.sami-blueprint__items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--sami-space-5) var(--sami-space-6);
+}
+
+.sami-blueprint__item {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+
+.sami-blueprint__label {
+  margin-bottom: var(--sami-space-2);
+  font-size: var(--sami-text-sm);
+  font-weight: 600;
+}
+
+.sami-blueprint__svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sami-blueprint__shape {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.sami-blueprint__axis {
+  fill: none;
+  stroke: var(--sami-muted);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+.sami-blueprint__dim {
+  fill: none;
+  stroke: var(--sami-accent-text);
+  stroke-width: 1.2;
+}
+.sami-blueprint__value {
+  fill: currentColor;
+  font-family: var(--sami-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sami-blueprint__scale {
+  display: flex;
+  align-items: center;
+  gap: var(--sami-space-3);
+  margin: var(--sami-space-5) 0 0;
+  color: var(--sami-muted);
+  font-family: var(--sami-font-mono);
+  font-size: var(--sami-text-xs);
+}
+.sami-blueprint__bar {
+  flex: none;
+  height: 8px;
+  border: 1.5px solid var(--sami-accent-text);
+  border-top: 0;
+}
+
+@media (forced-colors: active) {
+  .sami-blueprint__dim,
+  .sami-blueprint__axis {
+    stroke: CanvasText;
+  }
+  .sami-blueprint__bar {
+    border-color: CanvasText;
+  }
+}

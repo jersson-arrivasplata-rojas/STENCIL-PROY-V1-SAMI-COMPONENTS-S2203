@@ -41,6 +41,12 @@ samiSend se puede cancelar (preventDefault) si la app añade el mensaje por su c
 
 Añade un mensaje al final (p. ej. la respuesta recibida por websocket).
 
+#### Parameters
+
+| Name  | Type          | Description |
+| ----- | ------------- | ----------- |
+| `msg` | `ChatMessage` |             |
+
 #### Returns
 
 Type: `Promise<void>`
@@ -56,6 +62,14 @@ Enfoca el redactor.
 Type: `Promise<void>`
 
 
+
+
+## Slots
+
+| Slot               | Description |
+| ------------------ | ----------- |
+| `"actions"`        |             |
+| `"composer-start"` |             |
 
 
 ## Dependencies

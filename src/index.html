@@ -9,6 +9,7 @@
   <title>Informes · SAMI</title>
   <meta name="description" content="SAMI Components: librería de Web Components accesible y en tres idiomas (español, inglés y portugués) para paneles, tiendas, reservas y formularios. Demo de SAMI Suite." />
   <meta name="author" content="Jersson G. Arrivasplata Rojas" />
+  <link rel="author" href="https://jerssonarrivasplata.com" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#2f6bea" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -54,7 +55,8 @@
       "codeRepository": "https://www.npmjs.com/package/@jersson-arrivasplata-rojas/sami",
       "inLanguage": ["es", "en", "pt"],
       "license": "https://opensource.org/licenses/MIT",
-      "isAccessibleForFree": true
+      "isAccessibleForFree": true,
+      "author": { "@type": "Person", "name": "Jersson G. Arrivasplata Rojas", "url": "https://jerssonarrivasplata.com" }
     }
   </script>
 
@@ -92,9 +94,8 @@
   </script>
 
   <link rel="stylesheet" href="build/sami.css" />
-  <!-- Rutas relativas: evitan la reescritura del entry de Stencil 2.15 en el build www (bug: apuntaba a chunks de dist/esm) -->
+  <!-- Rutas relativas (build/…): funcionan igual en el servidor de desarrollo y en cualquier subcarpeta -->
   <script type="module" src="build/sami.esm.js"></script>
-  <script nomodule src="build/sami.js"></script>
 
   <style>
     [data-view][hidden] { display: none !important; }
@@ -354,8 +355,9 @@
   <!-- ============================ DIÁLOGOS ============================ -->
   <sami-modal id="modal-new" heading="Nuevo informe" description="Elige una métrica, cómo dividirla y cómo dibujarla. La vista previa se actualiza mientras editas." size="lg">
     <div class="sami-grid sami-gap-6">
-      <form class="sami-g-col-12 sami-g-col-md-5 sami-vstack sami-gap-4 sami-min-w-0" id="new-form" novalidate>
-        <sami-text-field id="nr-name" label="Nombre" required placeholder="Por ejemplo: MRR de clientes Enterprise" hint="Así aparecerá en tus informes y en los envíos." auto-focus></sami-text-field>
+      <div class="sami-g-col-12 sami-g-col-md-5 sami-min-w-0">
+      <sami-form class="sami-vstack sami-gap-4" id="new-form" validation="proactive">
+        <sami-text-field id="nr-name" label="Nombre" required minlength="3" required-message="Ponle un nombre al informe para poder encontrarlo después." placeholder="Por ejemplo: MRR de clientes Enterprise" hint="Así aparecerá en tus informes y en los envíos." auto-focus></sami-text-field>
         <div class="sami-grid sami-grid-cols-2 sami-gap-4">
           <sami-select id="nr-metric" label="Métrica" value="mrr"></sami-select>
           <sami-select id="nr-split" label="Dividir por" value="none"></sami-select>
@@ -365,7 +367,13 @@
           <sami-segmented id="nr-chart" label="Tipo de gráfico" value="area" block></sami-segmented>
         </div>
         <sami-select id="nr-range" label="Rango de fechas" value="page"></sami-select>
-      </form>
+        <div class="sami-border-top sami-pt-3">
+          <span class="sami-field__label sami-d-block sami-mb-2" id="nr-validation-label">Cuándo se corrigen los errores</span>
+          <sami-segmented id="nr-validation" label="Cuándo se corrigen los errores" value="proactive" size="sm" block options='[{"value":"proactive","label":"Al escribir","icon":"zap"},{"value":"reactive","label":"Al guardar","icon":"mouse-pointer"}]'></sami-segmented>
+          <p class="sami-fs-sm sami-text-muted sami-mt-2 sami-mb-0" id="nr-validation-hint">Proactiva: tras pulsar «Guardar», el rojo desaparece en cuanto el nombre es correcto.</p>
+        </div>
+      </sami-form>
+      </div>
       <div class="sami-g-col-12 sami-g-col-md-7 sami-border sami-rounded-md sami-p-4 sami-min-w-0" style="background: var(--sami-bg)">
         <p class="sami-mt-0 sami-mb-3 sami-fs-sm sami-text-muted">Vista previa</p>
         <sami-chart id="nr-preview" type="area" label="Vista previa del informe" height="220" show-view-toggle="false"></sami-chart>

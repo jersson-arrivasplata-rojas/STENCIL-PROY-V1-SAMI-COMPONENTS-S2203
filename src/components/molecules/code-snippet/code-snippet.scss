@@ -206,9 +206,71 @@ figure.sami-code-snippet > .sami-code-snippet__summary {
   color: var(--sami-code-muted);
 }
 
+/* Ventana de editor: sin cabecera, la barra hace de pestañas de archivo */
+.sami-code-snippet.is-bare {
+  box-shadow: var(--sami-shadow-2);
+}
+
+/* «Ejecutar»: botón de acento en la barra, junto a copiar */
+.sami-code-snippet__run {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  margin-inline-start: auto;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: var(--sami-radius-sm);
+  background: var(--sami-accent);
+  color: var(--sami-accent-ink);
+  font: inherit;
+  font-size: var(--sami-text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  &:hover {
+    background: var(--sami-accent-hover, var(--sami-accent));
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-code-tag);
+    outline-offset: 2px;
+  }
+}
+.sami-code-snippet__run + .sami-code-snippet__copy {
+  margin-inline-start: 0;
+}
+
+/* Salida tras ejecutar: panel de terminal bajo el código */
+.sami-code-snippet__output {
+  padding: var(--sami-space-3) var(--sami-space-4) var(--sami-space-4);
+  border-top: 1px solid var(--sami-code-line);
+  background: var(--sami-code-bar);
+  color: var(--sami-code-ink);
+  &[hidden] {
+    display: none;
+  }
+}
+.sami-code-snippet__output-label {
+  display: block;
+  margin-bottom: var(--sami-space-2);
+  color: var(--sami-code-muted);
+  font-family: var(--sami-font-mono);
+  font-size: var(--sami-text-xs);
+}
+.sami-code-snippet__output-body {
+  font-size: var(--sami-text-sm);
+  line-height: 1.5;
+  > :first-child {
+    margin-top: 0;
+  }
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
 @media (forced-colors: active) {
   .sami-code-snippet__body,
-  .sami-code-snippet__bar {
+  .sami-code-snippet__bar,
+  .sami-code-snippet__output {
     background: Canvas;
     color: CanvasText;
   }

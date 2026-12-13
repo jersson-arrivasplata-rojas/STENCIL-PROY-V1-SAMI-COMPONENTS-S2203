@@ -51,6 +51,8 @@ const PAGES = [
   'components-colaboracion.html',
   'components-herramientas.html',
   'components-sitios.html',
+  'components-referencia.html',
+  'components-turismo.html',
   'components-movil.html',
 ];
 /** Datos de ejemplo de las tarjetas (de ahí salen las propiedades y eventos de la pestaña JavaScript). */
@@ -345,6 +347,7 @@ function staticPage(name, pages) {
   html = ensureHead(html, /http-equiv="X-UA-Compatible"/, /<meta charset="utf-8" \/>/, '<meta http-equiv="X-UA-Compatible" content="IE=edge" />');
   html = ensureHead(html, /name="renderer"/, /<meta http-equiv="X-UA-Compatible"[^>]*>/, '<meta name="renderer" content="webkit" />');
   html = ensureHead(html, /name="author"/, /<meta name="description"[^>]*>/, `<meta name="author" content="${AUTHOR}" />`);
+  html = ensureHead(html, /rel="author"/, /<meta name="author"[^>]*>/, '<link rel="author" href="https://jerssonarrivasplata.com" />');
   html = ensureHead(html, /rel="apple-touch-icon"/, /<link rel="icon"[^>]*>/, '<link rel="apple-touch-icon" href="img/sami-mark-180.png" />');
   // Redes sociales y buscadores con IA: el título y la descripción de esta página
   html = html.replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${escAttr(desc)}$2`);

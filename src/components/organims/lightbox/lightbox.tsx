@@ -2,6 +2,7 @@ import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, State, 
 import { closeDialog, isDialogOpen, openDialog } from '../../../utils/dialog';
 import { parseJson, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { hostChildren } from '../../../utils/slots';
 
 export interface LightboxImage {
   src: string;
@@ -17,6 +18,12 @@ export interface LightboxImage {
  * Galería de miniaturas que abre un visor a pantalla completa: flechas ←/→
  * (o deslizar en táctil) para pasar, Esc para cerrar. El foco queda atrapado
  * dentro y vuelve a la miniatura al cerrar.
+ *
+ * `layout="mosaic"` alterna fotos anchas y normales en filas del mismo alto
+ * (galerías de taller, obras, portafolio); `slot="cta"` añade una última
+ * celda con una llamada a la acción («¿Necesita algo parecido? Cotizar»).
+ *
+ * @slot cta - Última celda de la galería: un enlace o botón de acción.
  */
 @Component({
   tag: 'sami-lightbox',
@@ -30,6 +37,9 @@ export class Lightbox {
 
   /** Columnas de la galería de miniaturas (0 = automático por ancho). */
   @Prop() columns: number = 0;
+
+  /** `grid` (miniaturas iguales) o `mosaic` (anchas y normales en filas del mismo alto). */
+  @Prop({ reflect: true }) layout: 'grid' | 'mosaic' = 'grid';
 
   /** Proporción de las miniaturas. */
   @Prop() ratio: 'square' | 'landscape' | 'portrait' = 'landscape';
@@ -56,6 +66,11 @@ export class Lightbox {
   @Event() samiClose: EventEmitter<void>;
 
   private dialogEl?: HTMLDialogElement;
+  private hasCta = false;
+
+  componentWillLoad() {
+    this.hasCta = hostChildren(this.host).some(c => c.getAttribute('slot') === 'cta');
+  }
   private id = uniqueId('sami-lb');
   private touchX = 0;
 
@@ -126,7 +141,7 @@ export class Lightbox {
       <Host>
         {!this.viewerOnly ? (
           <ul
-            class={{ 'sami-lightbox__grid': true, [`sami-lightbox__grid--${this.ratio}`]: true }}
+            class={{ 'sami-lightbox__grid': true, [`sami-lightbox__grid--${this.ratio}`]: true, 'sami-lightbox__grid--mosaic': this.layout === 'mosaic' }}
             aria-label={this.label}
             style={this.columns > 0 ? { gridTemplateColumns: `repeat(${this.columns}, minmax(0, 1fr))` } : undefined}
           >
@@ -157,6 +172,11 @@ export class Lightbox {
                 </li>
               );
             })}
+            {this.hasCta ? (
+              <li class="sami-lightbox__cta">
+                <slot name="cta"></slot>
+              </li>
+            ) : null}
           </ul>
         ) : null}
         <dialog

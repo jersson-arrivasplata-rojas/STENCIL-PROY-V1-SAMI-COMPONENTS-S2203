@@ -2,6 +2,7 @@ import { Component, Element, Event, EventEmitter, h, Host, Listen, Method, Prop,
 import { parseJson, uniqueId } from '../../../../utils/format';
 import { onOutsidePointer } from '../../../../utils/position';
 import { actionSheet } from '../../../../utils/action-sheet';
+import { ValidationMode, fieldError, shouldValidate, validationMode } from '../../../../utils/validation';
 
 export interface SelectOption {
   value: string;
@@ -27,6 +28,55 @@ export interface SelectOption {
 })
 export class Select {
   @Element() host: HTMLElement;
+
+  /** Obligatorio: sin opción elegida, `checkValidity()` muestra el error. */
+  @Prop() required: boolean = false;
+
+  /** Mensaje si el campo es obligatorio y está vacío. Por defecto: «Elige una opción». */
+  @Prop() requiredMessage?: string;
+
+  /**
+   * Cómo se valida. `proactive` (por defecto): tras el primer intento, el error desaparece
+   * en cuanto el valor es correcto. `reactive`: solo al pedirlo (`checkValidity()` o el envío
+   * de `sami-form`); el error se queda hasta entonces. Si se omite, se hereda del `sami-form`
+   * (o del contenedor con `validation`) más cercano.
+   */
+  @Prop() validation?: ValidationMode;
+
+  /** Error calculado (obligatorio o rango); se muestra si no hay `error`. */
+  @State() autoError?: string;
+
+  /** Ya se validó una vez: desde entonces el modo proactivo valida en cada cambio. */
+  private touched = false;
+
+  private get shownError(): string | undefined {
+    return this.error || this.autoError;
+  }
+
+  private validate(): boolean {
+    this.autoError = fieldError({ value: this.value, required: this.required, requiredMessage: this.requiredMessage, kind: 'choice' });
+    return !this.autoError;
+  }
+
+  @Watch('value')
+  onValidityChange() {
+    if (shouldValidate(validationMode(this.host, this.validation), 'input', this.touched)) this.validate();
+  }
+
+  /** Valida ahora y muestra el error si lo hay. Devuelve si es válido. */
+  @Method()
+  async checkValidity(): Promise<boolean> {
+    this.touched = true;
+    return this.validate();
+  }
+
+  /** Quita el error calculado y vuelve al estado inicial. */
+  @Method()
+  async resetValidation() {
+    this.touched = false;
+    this.autoError = undefined;
+  }
+
 
   /** Etiqueta visible. */
   @Prop() label?: string;
@@ -346,7 +396,8 @@ export class Select {
         class="sami-field__input sami-select__native"
         name={this.name}
         disabled={this.disabled}
-        aria-invalid={this.error ? 'true' : undefined}
+        required={this.required}
+        aria-invalid={this.shownError ? 'true' : undefined}
         aria-describedby={describedBy}
         ref={el => (this.triggerEl = el)}
         onChange={(ev: Event) => {
@@ -382,9 +433,10 @@ export class Select {
         aria-expanded={this.open || this.sheetOpen ? 'true' : 'false'}
         aria-controls={listId}
         aria-activedescendant={this.open && this.active >= 0 ? optId(this.active) : undefined}
-        aria-invalid={this.error ? 'true' : undefined}
+        aria-invalid={this.shownError ? 'true' : undefined}
         aria-describedby={describedBy}
         aria-label={this.label ? undefined : this.placeholder}
+        aria-required={this.required ? 'true' : undefined}
         disabled={this.disabled}
         onClick={() => (this.open ? this.close() : this.show())}
         onKeyDown={this.onKey}
@@ -444,7 +496,7 @@ export class Select {
   render() {
     const hintId = `${this.selectId}-hint`;
     const errId = `${this.selectId}-err`;
-    const describedBy = [this.error ? errId : null, this.hint ? hintId : null].filter(Boolean).join(' ') || undefined;
+    const describedBy = [this.shownError ? errId : null, this.hint ? hintId : null].filter(Boolean).join(' ') || undefined;
     return (
       <Host>
         <div
@@ -455,7 +507,7 @@ export class Select {
             'sami-select--inline': this.labelPosition === 'inline',
             'sami-select--sm': this.size === 'sm',
             'sami-select--open': this.open,
-            'sami-field--invalid': !!this.error,
+            'sami-field--invalid': !!this.shownError,
             'sami-field--disabled': this.disabled,
           }}
         >
@@ -475,12 +527,13 @@ export class Select {
               }}
             >
               {this.label}
+              {this.required ? <span class="sami-field__req" aria-hidden="true"> *</span> : null}
             </label>
           ) : null}
           <div class={`sami-field__control sami-field__control--${this.size}`}>{this.native ? this.renderNative(describedBy) : this.renderCustom(describedBy)}</div>
-          {this.error ? (
+          {this.shownError ? (
             <p class="sami-field__error" id={errId}>
-              {this.error}
+              {this.shownError}
             </p>
           ) : null}
           {this.hint ? (

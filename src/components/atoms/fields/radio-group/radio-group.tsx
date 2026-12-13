@@ -1,5 +1,6 @@
-import { Component, Event, EventEmitter, h, Host, Prop } from '@stencil/core';
+import { Component, Event, EventEmitter, h, Host, Prop, Element, Method, State, Watch } from '@stencil/core';
 import { parseJson, uniqueId } from '../../../../utils/format';
+import { ValidationMode, fieldError, shouldValidate, validationMode } from '../../../../utils/validation';
 
 export interface RadioOption {
   value: string;
@@ -27,6 +28,60 @@ export interface RadioOption {
   styleUrl: 'radio-group.scss',
 })
 export class RadioGroup {
+  @Element() host: HTMLElement;
+
+  /** Mensaje si el campo es obligatorio y está vacío. Por defecto: «Elige una opción». */
+  @Prop() requiredMessage?: string;
+
+  /**
+   * Cómo se valida. `proactive` (por defecto): tras el primer intento, el error desaparece
+   * en cuanto el valor es correcto. `reactive`: solo al pedirlo (`checkValidity()` o el envío
+   * de `sami-form`); el error se queda hasta entonces. Si se omite, se hereda del `sami-form`
+   * (o del contenedor con `validation`) más cercano.
+   */
+  @Prop() validation?: ValidationMode;
+
+  /** Error calculado (obligatorio o rango); se muestra si no hay `error`. */
+  @State() autoError?: string;
+
+  /** Ya se validó una vez: desde entonces el modo proactivo valida en cada cambio. */
+  private touched = false;
+
+  private get shownError(): string | undefined {
+    return this.error || this.autoError;
+  }
+
+  private validate(): boolean {
+    this.autoError = fieldError({ value: this.value, required: this.required, requiredMessage: this.requiredMessage, kind: 'choice' });
+    return !this.autoError;
+  }
+
+  @Watch('value')
+  onValidityChange() {
+    if (shouldValidate(validationMode(this.host, this.validation), 'input', this.touched)) this.validate();
+  }
+
+  /** Valida ahora y muestra el error si lo hay. Devuelve si es válido. */
+  @Method()
+  async checkValidity(): Promise<boolean> {
+    this.touched = true;
+    return this.validate();
+  }
+
+  /** Quita el error calculado y vuelve al estado inicial. */
+  @Method()
+  async resetValidation() {
+    this.touched = false;
+    this.autoError = undefined;
+  }
+
+  /** Enfoca la opción elegida o, si no hay, la primera disponible. */
+  @Method()
+  async setFocus() {
+    const el = (this.host.querySelector('input[type="radio"]:checked') || this.host.querySelector('input[type="radio"]:not(:disabled)')) as HTMLInputElement | null;
+    el?.focus();
+  }
+
   /** Título del grupo (legend). */
   @Prop() label?: string;
 
@@ -118,14 +173,14 @@ export class RadioGroup {
     const name = this.name || this.id;
     const hintId = `${this.id}-hint`;
     const errId = `${this.id}-err`;
-    const describedBy = [this.error ? errId : null, this.hint ? hintId : null].filter(Boolean).join(' ') || undefined;
+    const describedBy = [this.shownError ? errId : null, this.hint ? hintId : null].filter(Boolean).join(' ') || undefined;
     return (
       <Host>
         <fieldset
-          class={{ 'sami-radio-group': true, [`sami-radio-group--${this.orientation}`]: true, 'sami-radio-group--cards': this.variant === 'cards', 'sami-radio-group--invalid': !!this.error }}
+          class={{ 'sami-radio-group': true, [`sami-radio-group--${this.orientation}`]: true, 'sami-radio-group--cards': this.variant === 'cards', 'sami-radio-group--invalid': !!this.shownError }}
           disabled={this.disabled}
           aria-describedby={describedBy}
-          aria-invalid={this.error ? 'true' : undefined}
+          aria-invalid={this.shownError ? 'true' : undefined}
           aria-required={this.required ? 'true' : undefined}
         >
           {this.label ? (
@@ -171,10 +226,10 @@ export class RadioGroup {
               );
             })}
           </div>
-          {this.error ? (
+          {this.shownError ? (
             <p class="sami-field__error" id={errId}>
               <sami-icon name="alert-triangle" size={14}></sami-icon>
-              <span>{this.error}</span>
+              <span>{this.shownError}</span>
             </p>
           ) : null}
           {this.hint ? (

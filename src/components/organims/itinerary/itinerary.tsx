@@ -13,10 +13,18 @@ export interface ItineraryItem {
   meta?: string;
   /** Para los recuentos: lugar, servicio o reserva. */
   kind?: 'place' | 'service' | 'booking';
-  /** Estado de una reserva. */
-  status?: 'pending' | 'confirmed' | 'partial' | 'cancelled';
+  /**
+   * Estado: de una idea (`idea` guardada, `planned` planificada, `verify` por
+   * verificar) o de una reserva (`pending`, `confirmed`, `partial` pago parcial,
+   * `balance` saldo pendiente, `cancelled`, `refunded` reembolsada).
+   */
+  status?: ItineraryStatus;
+  /** Recién agregada: se resalta y lleva una marca de «agregado». */
+  highlight?: boolean;
   href?: string;
 }
+
+export type ItineraryStatus = 'idea' | 'planned' | 'verify' | 'pending' | 'confirmed' | 'partial' | 'balance' | 'cancelled' | 'refunded';
 
 export interface ItineraryDay {
   id?: string;
@@ -33,12 +41,26 @@ export interface ItineraryAction {
   item: ItineraryItem;
 }
 
-const STATUS_TONE: Record<string, string> = { pending: 'warning', confirmed: 'success', partial: 'info', cancelled: 'danger' };
+const STATUS_TONE: Record<ItineraryStatus, string> = {
+  idea: 'neutral',
+  planned: 'accent',
+  verify: 'warning',
+  pending: 'warning',
+  confirmed: 'success',
+  partial: 'info',
+  balance: 'warning',
+  cancelled: 'danger',
+  refunded: 'neutral',
+};
 
 /**
  * Itinerario de viaje («Mi viaje»): días en una línea de tiempo, cada uno con
  * sus actividades (foto, hora, estado), un menú por actividad y «Agregar
  * actividad». Debajo, recuentos de lugares, servicios y reservas.
+ *
+ * - `layout="board"`: los días como tarjetas en columnas (la vista «itinerario
+ *   completo»); en anchos pequeños se apilan.
+ * - `highlight` en una actividad la resalta como recién agregada.
  * El componente solo muestra y avisa: la página decide qué hacer con cada
  * evento (abrir un buscador, mover o quitar la actividad…).
  *
@@ -63,6 +85,9 @@ export class Itinerary {
 
   /** Oculta los recuentos. */
   @Prop() hideStats: boolean = false;
+
+  /** `timeline`: días en una línea de tiempo (barra lateral). `board`: días en columnas. */
+  @Prop({ reflect: true }) layout: 'timeline' | 'board' = 'timeline';
 
   /** Texto cuando no hay días. */
   @Prop() emptyText?: string;
@@ -103,7 +128,7 @@ export class Itinerary {
     ];
     return (
       <Host>
-        <section class="sami-itin" aria-label={this.heading || t('itinerary')}>
+        <section class={{ 'sami-itin': true, 'sami-itin--board': this.layout === 'board' }} aria-label={this.heading || t('itinerary')}>
           {this.heading || this.dates ? (
             <header class="sami-itin__head">
               <div class="sami-itin__titles">
@@ -124,13 +149,14 @@ export class Itinerary {
                 <li class="sami-itin__day">
                   <span class="sami-itin__dot" aria-hidden="true"></span>
                   <h4 class="sami-itin__day-title">
+                    {this.layout === 'board' ? <sami-icon name="calendar" size={16}></sami-icon> : null}
                     {d.title || t('itinDay', { n: di + 1 })}
                     {d.date ? <time class="sami-itin__day-date" dateTime={d.date}>{this.fmtDate(d.date)}</time> : null}
                   </h4>
                   {(d.items || []).length ? (
                     <ul class="sami-itin__items">
                       {d.items.map((it, ii) => (
-                        <li class="sami-itin__item">
+                        <li class={{ 'sami-itin__item': true, 'is-new': !!it.highlight }}>
                           {it.image ? <img class="sami-itin__thumb" src={it.image} alt="" loading="lazy" /> : <span class="sami-itin__thumb sami-itin__thumb--empty" aria-hidden="true"><sami-icon name={it.kind === 'booking' ? 'ticket' : it.kind === 'service' ? 'calendar' : 'map-pin'} size={16}></sami-icon></span>}
                           <span class="sami-itin__text">
                             {it.href ? (
@@ -142,6 +168,12 @@ export class Itinerary {
                             )}
                             {it.time || it.meta ? <span class="sami-itin__meta">{[it.time, it.meta].filter(Boolean).join(' · ')}</span> : null}
                           </span>
+                          {it.highlight ? (
+                            <span class="sami-itin__new">
+                              <sami-icon name="check" size={14}></sami-icon>
+                              <span class="sami-visually-hidden">{t('itinAdded')}</span>
+                            </span>
+                          ) : null}
                           {it.status ? <sami-badge class="sami-itin__status" size="sm" tone={STATUS_TONE[it.status] as any}>{t(`itinStatus_${it.status}`)}</sami-badge> : null}
                           {this.editable ? (
                             <sami-popover class="sami-itin__menu" placement="bottom-end" width="200px" label={t('itinActionsFor', { name: it.title })}>

@@ -68,6 +68,7 @@ Estados: hover, active (scale .97), focus-visible, disabled y loading.
  - [sami-image-zoom](../../organims/image-zoom)
  - [sami-install-banner](../../mobile/install-banner)
  - [sami-itinerary](../../organims/itinerary)
+ - [sami-map](../../organims/map)
  - [sami-modal](../../molecules/modal)
  - [sami-onboarding](../../mobile/onboarding)
  - [sami-order-tracker](../../organims/order-tracker)
@@ -128,6 +129,7 @@ graph TD;
   sami-image-zoom --> sami-button
   sami-install-banner --> sami-button
   sami-itinerary --> sami-button
+  sami-map --> sami-button
   sami-modal --> sami-button
   sami-onboarding --> sami-button
   sami-order-tracker --> sami-button

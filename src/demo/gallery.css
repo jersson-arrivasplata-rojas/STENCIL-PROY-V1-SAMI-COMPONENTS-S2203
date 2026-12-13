@@ -9,7 +9,7 @@
 .sami-gallery-card--wide { grid-column: 1 / -1; }
 .sami-gallery-card__title { margin: 0 0 var(--sami-space-4); font-size: var(--sami-text-sm); font-weight: 600; color: var(--sami-muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .sami-gallery-cats { display: grid; gap: var(--sami-space-8, 48px); }
-.sami-gallery-cat { scroll-margin-top: 72px; }
+.sami-gallery-cat { scroll-margin-top: 72px; min-width: 0; }
 .sami-gallery-cat__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--sami-space-3); margin-bottom: var(--sami-space-4); padding-bottom: var(--sami-space-3); border-bottom: 1px solid var(--sami-line); }
 .sami-gallery-cat__title { margin: 0; font-size: var(--sami-text-xl); letter-spacing: -0.01em; }
 .sami-gallery-cat__desc { margin: 0; color: var(--sami-muted); font-size: var(--sami-text-sm); }
@@ -192,3 +192,43 @@ sami-app-shell .sami-gallery-cat { scroll-margin-top: 80px; }
 .sami-gallery-support .sami-tbl-wrap { max-height: 70vh; overflow: auto; }
 .sami-gallery-support thead th { position: sticky; top: 0; z-index: 1; background: var(--sami-surface); }
 .sami-gallery-support td:first-child { white-space: nowrap; }
+
+/* Sitios de referencia */
+.sami-gallery-ref-title { margin: 0; font-family: var(--sami-font-heading); font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.15; }
+.sami-gallery-ref-photo { position: relative; }
+.sami-gallery-ref-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--sami-radius-md); }
+.sami-gallery-ref-photo sami-seal { position: absolute; top: 12px; right: 12px; }
+/* Un bloque con data-theme toma la tinta de su tema */
+.sami-gallery-card [data-theme] { color: var(--sami-ink); }
+.sami-gallery-ref-fab { position: relative; min-height: 300px; border: 1px dashed var(--sami-line-strong); border-radius: var(--sami-radius-md); }
+.sami-gallery-ref-fab sami-fab { position: absolute; right: var(--sami-space-4); bottom: var(--sami-space-4); }
+
+/* ---- Viajes y turismo (components-turismo.html) ---- */
+.sami-gallery-tur-hero { display: flex; flex-direction: column; gap: var(--sami-space-3); padding: var(--sami-space-5); border-radius: var(--sami-radius-lg); background: linear-gradient(160deg, var(--sami-accent-soft), var(--sami-surface) 70%); }
+.sami-gallery-tur-kicker { margin: 0; color: var(--sami-accent-text); font-size: var(--sami-text-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.sami-gallery-tur-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sami-space-2); }
+.sami-gallery-tur-head h4 { display: flex; align-items: center; gap: 6px; }
+.sami-gallery-tur-head h4 sami-icon { color: var(--sami-accent-text); }
+.sami-gallery-tur-dest { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sami-space-3); }
+.sami-gallery-tur-side { display: flex; flex-direction: column; gap: var(--sami-space-3); min-width: 0; padding: var(--sami-space-4); border: var(--sami-border-width) solid var(--sami-line); border-radius: var(--sami-radius-lg); background: var(--sami-surface); }
+.sami-gallery-tur-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sami-space-4); align-items: start; }
+.sami-gallery-tur-filters { display: flex; flex-direction: column; gap: var(--sami-space-3); min-width: 0; padding: var(--sami-space-4); border: var(--sami-border-width) solid var(--sami-line); border-radius: var(--sami-radius-lg); background: var(--sami-surface); }
+.sami-gallery-tur-map { min-width: 0; }
+@media (min-width: 900px) { .sami-gallery-tur-results { grid-template-columns: 240px minmax(0, 1fr); } .sami-gallery-tur-map { grid-column: 1 / -1; } }
+@media (min-width: 1700px) { .sami-gallery-tur-results { grid-template-columns: 240px minmax(0, 1.3fr) minmax(0, 1fr); } .sami-gallery-tur-map { grid-column: auto; position: sticky; top: 72px; } }
+.sami-gallery-tur-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--sami-space-4); }
+.sami-gallery-tur-detail { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sami-space-5); align-items: start; }
+.sami-gallery-tur-detail--info { margin-top: var(--sami-space-5); }
+@media (min-width: 900px) { .sami-gallery-tur-detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .sami-gallery-tur-detail--info { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
+.sami-gallery-tur-photo { position: relative; }
+.sami-gallery-tur-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--sami-radius-lg); }
+.sami-gallery-tur-photo sami-favorite-button { position: absolute; top: 12px; right: 12px; }
+.sami-gallery-tur-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--sami-space-3); }
+.sami-gallery-tur-board { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sami-space-4); align-items: start; }
+@media (min-width: 1100px) { .sami-gallery-tur-board { grid-template-columns: minmax(0, 1fr) 280px; } }
+.sami-gallery-tur-states { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--sami-space-2); }
+.sami-gallery-tur-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--sami-space-4); align-items: start; }
+.sami-gallery-val { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--sami-space-4); align-items: start; }
+.sami-gallery-val__form { padding: var(--sami-space-4); border: var(--sami-border-width) solid var(--sami-line); border-radius: var(--sami-radius-lg); background: var(--sami-surface); }
+.sami-gallery-val__form > sami-badge { align-self: flex-start; }
+.sami-gallery-val__form > sami-button { align-self: flex-start; }

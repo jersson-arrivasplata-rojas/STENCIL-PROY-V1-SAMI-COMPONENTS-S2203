@@ -3,6 +3,7 @@ import { closeDialog, isDialogOpen, openDialog } from '../../../utils/dialog';
 import { t } from '../../../utils/i18n';
 import { uniqueId } from '../../../utils/format';
 import { resolveTone, statusIcon, ToneOrStatus } from '../../../utils/status';
+import { hostChildren } from '../../../utils/slots';
 
 /**
  * Diálogo modal sobre <dialog> nativo: foco atrapado, Esc, capa superior y
@@ -23,7 +24,7 @@ export class Modal {
   private hasFooter = false;
 
   componentWillLoad() {
-    this.hasFooter = Array.from(this.host.children).some(c => c.getAttribute('slot') === 'footer');
+    this.hasFooter = hostChildren(this.host).some(c => c.getAttribute('slot') === 'footer');
   }
 
   /** Título del diálogo (nombre accesible). */
@@ -87,7 +88,7 @@ export class Modal {
   }
 
   componentDidLoad() {
-    // `cancel` (Esc) no está en los tipos JSX de Stencil 2: se escucha a mano
+    // `cancel` (Esc) no está en los tipos JSX de Stencil: se escucha a mano
     this.dialogEl?.addEventListener('cancel', this.onCancel);
     if (this.open) this.onOpen(true);
   }

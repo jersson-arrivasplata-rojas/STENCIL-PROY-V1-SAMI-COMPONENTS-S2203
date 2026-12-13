@@ -1,0 +1,174 @@
+sami-cover-card {
+  display: block;
+  min-width: 0;
+  /* El título se ajusta al ancho de la tarjeta, no al de la pantalla */
+  container-type: inline-size;
+}
+
+.sami-cover {
+  @include sami-type(var(--sami-text-base));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  aspect-ratio: var(--sami-cover-ratio, 4 / 3);
+  min-height: 140px;
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface-3);
+  box-shadow: var(--sami-shadow-1);
+  color: var(--sami-on-solid);
+  isolation: isolate;
+
+  /* Degradado para leer el texto sobre cualquier foto */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgba(var(--sami-shade-rgb), 0.78), rgba(var(--sami-shade-rgb), 0.08) 55%, transparent);
+    pointer-events: none;
+  }
+}
+
+.sami-cover__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--sami-duration-3, 320ms) var(--sami-ease-out);
+}
+
+.sami-cover__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: var(--sami-space-3);
+}
+.sami-cover__top:empty {
+  padding: 0;
+}
+
+.sami-cover__body {
+  padding: var(--sami-space-4);
+  padding-inline-end: calc(var(--sami-space-4) + 44px);
+}
+
+.sami-cover__eyebrow {
+  margin: 0 0 2px;
+  font-size: var(--sami-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.sami-cover__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--sami-text-xl);
+  font-weight: 750;
+  line-height: var(--sami-leading-tight);
+
+  sami-icon {
+    flex: none;
+  }
+
+  /* Un nombre largo en una tarjeta estrecha nunca pisa la flecha */
+  > a,
+  > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@container (max-width: 260px) {
+  .sami-cover__title {
+    font-size: var(--sami-text-lg);
+  }
+  .sami-cover__body {
+    padding: var(--sami-space-3);
+    padding-inline-end: calc(var(--sami-space-3) + 44px);
+  }
+  .sami-cover__arrow {
+    right: var(--sami-space-3);
+    bottom: var(--sami-space-3);
+  }
+  [dir="rtl"] .sami-cover__arrow {
+    right: auto;
+    left: var(--sami-space-3);
+  }
+}
+
+/* El enlace cubre toda la tarjeta */
+.sami-cover__link {
+  color: inherit;
+  text-decoration: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+  &:focus-visible {
+    outline: none;
+  }
+  &:focus-visible::after {
+    outline: 3px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: -3px;
+  }
+}
+
+.sami-cover__desc {
+  margin: 4px 0 0;
+  font-size: var(--sami-text-sm);
+  opacity: 0.92;
+}
+
+.sami-cover__arrow {
+  position: absolute;
+  right: var(--sami-space-4);
+  bottom: var(--sami-space-4);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--sami-radius-full);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  box-shadow: var(--sami-shadow-1);
+  transition: transform var(--sami-duration-2) var(--sami-ease-out);
+}
+
+[dir="rtl"] .sami-cover__arrow {
+  right: auto;
+  left: var(--sami-space-4);
+
+  sami-icon {
+    transform: scaleX(-1);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sami-cover.is-link:hover .sami-cover__img {
+    transform: scale(1.04);
+  }
+  .sami-cover.is-link:hover .sami-cover__arrow {
+    transform: translateX(3px);
+  }
+}
+
+@media (forced-colors: active) {
+  .sami-cover {
+    border: 1px solid CanvasText;
+  }
+  .sami-cover__arrow {
+    border: 1px solid CanvasText;
+  }
+}

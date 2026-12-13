@@ -52,6 +52,12 @@ Type: `Promise<void>`
 
 Fija el zoom del visor (1–6).
 
+#### Parameters
+
+| Name    | Type     | Description |
+| ------- | -------- | ----------- |
+| `scale` | `number` |             |
+
 #### Returns
 
 Type: `Promise<void>`
@@ -61,6 +67,12 @@ Type: `Promise<void>`
 ### `show(index?: number) => Promise<void>`
 
 Abre el visor a pantalla completa (opcionalmente en otra imagen).
+
+#### Parameters
+
+| Name    | Type     | Description |
+| ------- | -------- | ----------- |
+| `index` | `number` |             |
 
 #### Returns
 

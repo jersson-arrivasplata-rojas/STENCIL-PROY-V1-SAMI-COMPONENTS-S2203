@@ -183,3 +183,53 @@ sami-fab[position='bottom-left'] .sami-fab__menu {
     display: none;
   }
 }
+
+/* Menú como tarjeta de contacto (con heading) */
+.sami-fab__panel {
+  box-sizing: border-box;
+  width: min(300px, calc(100vw - 2 * var(--sami-fab-offset)));
+  padding: var(--sami-space-4);
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+  color: var(--sami-ink);
+  box-shadow: var(--sami-shadow-pop);
+}
+.sami-fab__phead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 var(--sami-space-3);
+  strong {
+    font-family: var(--sami-font-heading);
+    font-size: var(--sami-text-md);
+  }
+  span {
+    color: var(--sami-muted);
+    font-size: var(--sami-text-sm);
+  }
+}
+.sami-fab__menu--panel {
+  align-items: stretch;
+  gap: var(--sami-space-1);
+  .sami-fab__item {
+    display: flex;
+    gap: var(--sami-space-3);
+    padding: var(--sami-space-2);
+    border-radius: var(--sami-radius-md);
+    &:hover {
+      background: var(--sami-surface-2);
+    }
+  }
+  .sami-fab__ibtn {
+    order: -1;
+    width: 36px;
+    height: 36px;
+    box-shadow: none;
+  }
+  .sami-fab__itext {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+}

@@ -1,3 +1,6 @@
+/* Variables y mixins: @stencil/sass 3.3 los inyecta con @use, que no llega a los archivos importados */
+@use "./variables.scss" as *;
+@use "./mixins.scss" as *;
 /*
   status.scss — Tonos y estados para tu propio HTML (los componentes de SAMI
   ya los traen). Los estados semánticos (pending, forbidden, degraded…) se

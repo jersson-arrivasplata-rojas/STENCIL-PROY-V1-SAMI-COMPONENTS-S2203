@@ -84,6 +84,12 @@ Type: `Promise<void>`
 
 Gira 90° (o −90°).
 
+#### Parameters
+
+| Name  | Type     | Description |
+| ----- | -------- | ----------- |
+| `deg` | `number` |             |
+
 #### Returns
 
 Type: `Promise<void>`
@@ -94,6 +100,13 @@ Type: `Promise<void>`
 
 Recorte como Blob.
 
+#### Parameters
+
+| Name      | Type     | Description |
+| --------- | -------- | ----------- |
+| `type`    | `string` |             |
+| `quality` | `number` |             |
+
 #### Returns
 
 Type: `Promise<Blob>`
@@ -103,6 +116,13 @@ Type: `Promise<Blob>`
 ### `toDataURL(type?: string, quality?: number) => Promise<string>`
 
 Recorte como data URL.
+
+#### Parameters
+
+| Name      | Type     | Description |
+| --------- | -------- | ----------- |
+| `type`    | `string` |             |
+| `quality` | `number` |             |
 
 #### Returns
 

@@ -1,4 +1,5 @@
 import { Component, Element, h, Host, Prop } from '@stencil/core';
+import { hostChildren } from '../../../utils/slots';
 
 /**
  * Encabezado de una sección de sitio web: antetítulo, título (h2 por defecto),
@@ -33,7 +34,7 @@ export class SectionHeading {
   private hasActions = false;
 
   componentWillLoad() {
-    this.hasActions = Array.from(this.host.children).some(c => c.getAttribute('slot') === 'actions');
+    this.hasActions = hostChildren(this.host).some(c => c.getAttribute('slot') === 'actions');
   }
 
   render() {

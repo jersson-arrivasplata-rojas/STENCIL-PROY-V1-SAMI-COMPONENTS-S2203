@@ -30,6 +30,13 @@
 | `position`      | `position`       | Posición CSS del enlace.                              | `string`  | `'relative'` |
 
 
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
+
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

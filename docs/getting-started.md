@@ -19,14 +19,12 @@ Sin bundler (CDN, una vez publicado el paquete):
 ```html
 <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
 <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"></script>
-<script nomodule src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.js"></script>
 ```
 
-Las tres etiquetas van **una sola vez** por página:
+Las dos etiquetas van **una sola vez** por página:
 
 - `sami.css` trae los tokens, la tipografía, los campos y la rejilla.
 - `sami.esm.js` carga cada componente cuando aparece en la página.
-- `sami.js` es la versión ES5 para navegadores antiguos.
 
 ## 2. Primer uso
 
@@ -39,7 +37,6 @@ Las tres etiquetas van **una sola vez** por página:
     <title>Mi panel</title>
     <link rel="stylesheet" href="node_modules/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
     <script type="module" src="node_modules/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"></script>
-    <script nomodule src="node_modules/@jersson-arrivasplata-rojas/sami/dist/sami/sami.js"></script>
   </head>
   <body class="sami-body">
     <sami-text-field label="Correo" type="email" autocomplete="email" required></sami-text-field>
