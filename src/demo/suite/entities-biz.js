@@ -287,7 +287,7 @@ entity({
   status: 'state', search: 'Buscar número o cliente',
   cols: [C('id', 'Número', 'text', { form: false }), C('client', 'Cliente', 'user', { rel: 'companies' }), C('amount', 'Importe', 'currency'), C('issued', 'Emitida', 'date', { hide: 900 }), C('due', 'Vence', 'date'), C('state', 'Estado', 'badge', { tones: INV })],
   titleOf: row => `Factura ${row.id}`,
-  gen: (i, r) => ({ id: `F001-${String(2480 - i).padStart(6, '0')}`, client: u(company(r), r.pick(['RUC 20512345678', 'RUC 20601234561', 'RUC 20487654321'])), amount: r.money(120, 9800), issued: daysAgo(r.int(1, 60)), due: daysAgo(r.int(-20, 20)), state: r.pick(Object.keys(INV)) }),
+  gen: (i, r) => ({ id: `F001-${String(2480 - i).padStart(6, '0')}`, client: u(company(r), r.pick(['RUC 20999000456', 'RUC 20999000781', 'RUC 20999000315'])), amount: r.money(120, 9800), issued: daysAgo(r.int(1, 60)), due: daysAgo(r.int(-20, 20)), state: r.pick(Object.keys(INV)) }),
   subtitle: row => row.client.name,
   lines: row => {
     const rows = lineItems(require0(row), 3, 40, 1200);

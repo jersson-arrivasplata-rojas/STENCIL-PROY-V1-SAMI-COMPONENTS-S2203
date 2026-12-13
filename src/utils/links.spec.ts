@@ -12,6 +12,6 @@ describe('links', () => {
   });
 
   it('oculta los últimos dígitos del teléfono', () => {
-    expect(maskPhone('+51 987 654 321')).toBe('+51 987 6•• •••');
+    expect(maskPhone('+51 900 000 123')).toBe('+51 900 0•• •••');
   });
 });

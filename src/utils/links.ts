@@ -140,7 +140,7 @@ export function whatsappUrl(phone: string, message = ''): string {
   return `https://wa.me/${digits}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
 }
 
-/** Oculta los últimos dígitos: «+51 987 654 321» → «+51 987 ••• •••». */
+/** Oculta los últimos dígitos: «+51 900 000 123» → «+51 900 0•• •••». */
 export function maskPhone(phone: string, visible = 6): string {
   let seen = 0;
   const total = (phone.match(/\d/g) || []).length;

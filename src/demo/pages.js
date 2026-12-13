@@ -1432,7 +1432,7 @@ function ajustes(param) {
           'Se muestra en informes y facturas.',
           `<div class="sami-grid-fit sami-mb-4">
             <sami-text-field label="Nombre de la empresa" value="Norte Labs S.A.C."></sami-text-field>
-            <sami-text-field label="RUC" value="20601234567"></sami-text-field>
+            <sami-text-field label="RUC" value="20999000123"></sami-text-field>
             <sami-select label="Zona horaria" value="America/Lima" options="${j([
               { value: 'America/Lima', label: '(GMT-5) Lima' },
               { value: 'America/Bogota', label: '(GMT-5) Bogotá' },
