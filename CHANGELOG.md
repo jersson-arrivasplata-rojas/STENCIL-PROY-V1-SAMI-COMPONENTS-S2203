@@ -1,6 +1,6 @@
 # Cambios
 
-## 1.0.0 (sin publicar)
+## 1.0.0 (2026-12-13)
 
 Primera versión estable. La 0.1.0 queda **deprecada**: no llegó a publicarse en npm (la última publicada es la 0.0.9) y sus cambios, incluido el cambio incompatible de `sami.css`, llegan con esta versión.
 
