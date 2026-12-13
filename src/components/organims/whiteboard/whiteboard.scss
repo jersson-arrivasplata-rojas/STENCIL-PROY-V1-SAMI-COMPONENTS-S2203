@@ -590,11 +590,13 @@ sami-whiteboard {
   margin: -4px -4px -6px 0;
 }
 
-/* A la derecha cuando a la izquierda taparía lo elegido; deja libre el zoom de abajo */
+/* A la derecha cuando a la izquierda taparía lo elegido: debajo de la barra de arriba
+   (Exportar, Más, pantalla completa) y dejando libre el zoom de abajo */
 .sami-wb__panel.is-right {
+  top: calc(var(--sami-space-3) + 52px);
   right: var(--sami-space-3);
   left: auto;
-  max-height: calc(100% - 72px);
+  max-height: calc(100% - 124px);
 }
 
 .sami-wb__group {
@@ -949,6 +951,7 @@ sami-whiteboard:fullscreen {
     max-height: 45%;
   }
   .sami-wb__panel.is-right {
+    top: auto;
     left: calc(var(--sami-space-2) + var(--sami-wb-dock) + var(--sami-space-2));
     max-height: 45%;
   }
@@ -996,5 +999,64 @@ sami-whiteboard:fullscreen {
 
   > :first-child {
     margin-inline-end: auto;
+  }
+}
+
+/* Tamaño de texto libre: − [ 18 px ] + */
+.sami-wb__stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 188px;
+
+  .sami-wb__opt {
+    width: 28px;
+    flex: 0 0 auto;
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+  }
+}
+
+.sami-wb__num {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  height: 28px;
+  padding: 0 var(--sami-space-2);
+  border: var(--sami-border-width) solid var(--sami-line-strong);
+  border-radius: var(--sami-radius-sm);
+  background: var(--sami-surface);
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+
+  input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--sami-ink);
+    font: inherit;
+    font-size: var(--sami-text-sm);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    outline: none;
+    -moz-appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      margin: 0;
+      -webkit-appearance: none;
+    }
+  }
+
+  &:focus-within {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: 1px;
   }
 }

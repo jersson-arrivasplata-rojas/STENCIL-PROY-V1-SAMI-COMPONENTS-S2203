@@ -3,9 +3,12 @@
 
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Medios e imágenes · SAMI</title>
   <meta name="description" content="Carrusel, galería, reproductor, comparador antes y después, recorte y zoom." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#2f6bea" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -18,11 +21,12 @@
   <link rel="alternate" hreflang="pt" href="components-medios.html?lang=pt" />
   <link rel="alternate" hreflang="x-default" href="components-medios.html" />
   <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
   <link rel="manifest" href="../manifest.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SAMI Components" />
   <meta property="og:title" content="Medios e imágenes · SAMI" />
-  <meta property="og:description" content="Web Components accesibles, seguros y en tres idiomas, con el código de cada uno para copiar y pegar." />
+  <meta property="og:description" content="Carrusel, galería, reproductor, comparador antes y después, recorte y zoom." />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="pt_BR" />
@@ -32,7 +36,60 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Medios e imágenes · SAMI" />
+  <meta name="twitter:description" content="Carrusel, galería, reproductor, comparador antes y después, recorte y zoom." />
   <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Medios e imágenes",
+      "description": "Carrusel, galería, reproductor, comparador antes y después, recorte y zoom.",
+      "inLanguage": "es",
+      "url": "components-medios.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Medios e imágenes",
+          "item": "components-medios.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <script>
     try {
       var t = localStorage.getItem('sami-theme');
@@ -108,7 +165,7 @@
     <div class="sami-gallery-cats">
       <section class="sami-gallery-cat" id="sami-gallery-cat-medios" data-icon="image" aria-labelledby="sami-gallery-cat-medios-h">
         <header class="sami-gallery-cat__head">
-          <h2 class="sami-gallery-cat__title" id="sami-gallery-cat-medios-h">Medios e imágenes</h2>
+          <h1 class="sami-gallery-cat__title" id="sami-gallery-cat-medios-h">Medios e imágenes</h1>
           <p class="sami-gallery-cat__desc">Carrusel, galería, reproductor, comparador antes y después, recorte y zoom.</p>
         </header>
         <div class="sami-gallery-grid">
@@ -120,7 +177,8 @@
             <figure class="sami-gallery-slide"><img src="img/evento.svg" alt="" /><figcaption><strong>Encuentro anual</strong><span>Inscripciones abiertas hasta el 20.</span></figcaption></figure>
             <figure class="sami-gallery-slide"><img src="img/producto.svg" alt="" /><figcaption><strong>Informes programados</strong><span>Envía PDF cada lunes a tu equipo.</span></figcaption></figure>
             <figure class="sami-gallery-slide"><img src="img/almacen.svg" alt="" /><figcaption><strong>Inventario en vivo</strong><span>Stock sincronizado cada 5 minutos.</span></figcaption></figure>
-          </sami-carousel>
+          </sami-carousel>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-carousel label="Novedades" per-view="3" per-view-mobile="1" peek="56" autoplay="6000">
@@ -132,7 +190,6 @@
               </sami-carousel>
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-lb">
@@ -146,7 +203,8 @@
               <p class="sami-eyebrow sami-mb-3">Álbum compacto (máx. 4)</p>
               <sami-lightbox id="lightbox-album" label="Álbum del evento" ratio="square" columns="2" max="4"></sami-lightbox>
             </div>
-          </div>
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-row sami-g-5">
@@ -172,7 +230,6 @@
               document.querySelector('#lightbox-album').images = [ /* … */ ];
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-player">
@@ -187,7 +244,8 @@
               <sami-media-player id="sami-gallery-audio" kind="audio" heading="Mañana tranquila" description="Colectivo Norte · Demo SAMI" has-previous has-next></sami-media-player>
               <p class="sami-small sami-text-muted sami-mt-3">El audio se sintetiza en el navegador. Con el foco en el reproductor: espacio, flechas para avanzar 5 s y M para silenciar.</p>
             </div>
-          </div>
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-row sami-g-5">
@@ -207,13 +265,13 @@
               document.querySelector('#sami-gallery-audio').src = null /* tu valor */;
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-compare">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-compare">Comparador antes y después</h3>
           <sami-compare-slider id="sami-gallery-compare" before-src="img/tienda.svg" before-alt="Escaparate, foto original" after-alt="Escaparate, foto retocada" before-label="Original" after-label="Retocada" ratio="3 / 2" label="Comparar la foto original con la retocada"></sami-compare-slider>
-          <p class="sami-small sami-text-muted sami-mt-3">Arrastra el divisor o usa las flechas con el foco en él.</p>
+          <p class="sami-small sami-text-muted sami-mt-3">Arrastra el divisor o usa las flechas con el foco en él.</p>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-compare-slider id="sami-gallery-compare" before-src="img/tienda.svg" before-alt="Escaparate, foto original" after-alt="Escaparate, foto retocada" before-label="Original" after-label="Retocada" ratio="3 / 2" label="Comparar la foto original con la retocada"></sami-compare-slider>
@@ -223,7 +281,6 @@
               document.querySelector('#sami-gallery-compare').afterSrc = null /* tu valor */;
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-crop">
@@ -241,7 +298,8 @@
               <p class="sami-eyebrow sami-mb-3">Zoom de producto</p>
               <sami-image-zoom id="sami-gallery-zoom" label="Fotos del producto" ratio="3 / 2"></sami-image-zoom>
             </div>
-          </div>
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-row sami-g-5">
@@ -262,14 +320,46 @@
               document.querySelector('#sami-gallery-zoom').images = null /* tu valor */;
             </script>
           </sami-code-snippet>
-
         </section>
 
         </div>
       </section>
     </div>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación"></nav>
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
+      <a class="sami-docs-pager__link is-prev" href="components-tarjetas.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Tarjetas</span></a>
+      <a class="sami-docs-pager__link is-next" href="components-mapas.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Mapas</span></a>
+      <details class="sami-docs-pager__all">
+        <summary>Todas las páginas</summary>
+        <ol>
+        <li><a href="components.html">Guía</a></li>
+        <li><a href="components-marca.html">Marca y diseño</a></li>
+        <li><a href="components-personalizar.html">Personalizar y extender</a></li>
+        <li><a href="components-proyecto.html">Proyecto</a></li>
+        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
+        <li><a href="components-botones.html">Botones</a></li>
+        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
+        <li><a href="components-formularios.html">Formularios y campos</a></li>
+        <li><a href="components-fechas.html">Fechas y horas</a></li>
+        <li><a href="components-widgets.html">Widgets</a></li>
+        <li><a href="components-navegacion.html">Navegación</a></li>
+        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
+        <li><a href="components-alertas.html">Alertas y avisos</a></li>
+        <li><a href="components-capas.html">Modales y capas</a></li>
+        <li><a href="components-tablas.html">Tablas</a></li>
+        <li><a href="components-listas.html">Listas y árboles</a></li>
+        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
+        <li><a href="components-tarjetas.html">Tarjetas</a></li>
+        <li><strong aria-current="page">Medios e imágenes</strong></li>
+        <li><a href="components-mapas.html">Mapas</a></li>
+        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
+        <li><a href="components-documentos.html">Documentos y exportación</a></li>
+        <li><a href="components-colaboracion.html">Colaboración</a></li>
+        <li><a href="components-herramientas.html">Herramientas</a></li>
+        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
+        </ol>
+      </details>
+    </nav>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

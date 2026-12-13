@@ -110,7 +110,72 @@ El comando:
 
 - escribe `www/sitemap.xml`;
 - añade la línea `Sitemap:` a `robots.txt`;
-- convierte en absolutas las URL de `canonical`, `hreflang`, `og:url` y `og:image`, porque los buscadores y las redes no aceptan URL relativas en esas etiquetas.
+- convierte en absolutas las URL de `canonical`, `hreflang`, `og:url`, `og:image` y del JSON-LD, porque los buscadores y las redes no aceptan URL relativas en esas etiquetas;
+- incluye en el sitemap todas las páginas de `demo/` (la galería entera y el sitio de ejemplo).
+
+## Cada buscador y qué necesita
+
+Los buscadores se diferencian en una cosa importante: **si ejecutan JavaScript o solo leen el HTML**. Las páginas de SAMI cubren los dos casos:
+
+- el contenido, los títulos, el `<h1>` y los enlaces están en el HTML;
+- los componentes se activan después.
+
+Con `npx stencil build --prerender`, además, cada página sale ya hidratada.
+
+| Grupo | Buscadores | Cómo leen la página | Qué hace SAMI |
+|---|---|---|---|
+| **Ejecutan JavaScript** | Google Search, Google AI Mode, Google Images, Lens, News, Videos, Shopping, Flights y Hotels; Microsoft Bing (Images, Videos, News, Visual Search) y Copilot Search; Apple (Applebot) | Renderizan la página como un navegador | Light DOM: el texto de los componentes queda en el DOM; JSON-LD, `hreflang`, `canonical` |
+| **Usan el índice de Bing o de Google** | Yahoo! Search, DuckDuckGo, Ecosia, Startpage, Qwant (en parte), Swisscows, MetaGer, Lilo, Goodsearch, GiveWater, OceanHero, Ekoru, Search for Trees, Yahoo! Japan, BIGLOBE, Goo, Whoogle, Kiddle, KidRex, Safe Search Kids | Heredan lo que indexó Bing o Google | Lo mismo: envía el sitemap a Bing Webmaster Tools y a Google Search Console |
+| **Índice propio, sobre todo HTML** | Yandex, Baidu, Naver, Daum, Nate, Seznam, Sogou, 360 Search, Shenma, Cốc Cốc, Petal, Mail.ru, Rambler, Brave Search, Mojeek, Kagi, Yep, Stract, Right Dao, Marginalia, Wiby, Million Short, Presearch, Gibiru, Search.ch, SAPO, Najdi.si, Egerin, Fireball, Leit.is, Walla!, Rediff, Qmamu, Qwant Junior, Kidtopia | Leen el HTML; algunos ejecutan poco o nada de JavaScript | `<h1>`, descripción, textos y enlaces en el HTML; paginador con índice de todas las páginas; `<noscript>`; prerender recomendado |
+| **Metabuscadores y autoalojados** | SearXNG, Searx, YaCy, Dogpile, MetaCrawler, WebCrawler, Info.com, Excite, Lycos, HotBot, eTools.ch, All the Internet, Search Encrypt, LibreY, LibreX, 4get, Fagan Finder, Search All, Gopher (Veronica-2) | Muestran resultados de los buscadores de arriba (YaCy tiene rastreador propio, solo HTML) | Nada extra: si estás en Google, Bing y los índices propios, apareces aquí |
+| **Respuestas con IA** | ChatGPT Search, Perplexity, You.com, Microsoft Copilot, Genspark, Komo, Phind, Andi, iAsk, Felo, Grok, Gemini, Claude, Mistral Le Chat, DeepSeek, Qwen, Kagi Assistant, Brave Answer with AI, Consensus, Elicit | Sus rastreadores leen sobre todo el HTML; algunos usan el índice de Bing, de Google o de Brave | `robots.txt` abierto a todos, `llms.txt`, HTML semántico, JSON-LD y descripciones claras por página |
+| **APIs de búsqueda para agentes** | Exa, Tavily, Linkup, Firecrawl Search | Descargan el HTML; algunos renderizan | Igual que el grupo anterior |
+| **Imágenes, vídeo y audio** | Google Images y Lens, Bing Images, Yandex Images, Baidu Images, TinEye, Pinterest Lens, Openverse, YouTube, Vimeo, Dailymotion… | Leen `alt`, el texto cercano y `og:image` | `alt` en las imágenes de los componentes; `og:image` de 1200×630 |
+| **Código y paquetes** | npm Search, Libraries.io, GitHub Code Search, GitLab, Sourcegraph, grep.app, searchcode, Stack Overflow, MDN, DevDocs, Docker Hub, Artifact Hub, Maven Central, PyPI, crates.io, NuGet, RubyGems, Packagist, pkg.go.dev | Leen el repositorio y el `package.json` | `keywords`, `description` y `README` en el paquete; JSON-LD `SoftwareSourceCode` |
+| **Especializados** | Académicos (Google Scholar, Semantic Scholar, PubMed…), datos (Google Dataset Search, Kaggle, Zenodo…), noticias, patentes y leyes, empleo, mapas, viajes, compras e inmuebles, redes sociales | Indexan un tipo de contenido concreto | Depende de tu página: añade el tipo de schema.org que corresponda (abajo) |
+| **Históricos** | AltaVista, Ask Jeeves, Archie, Infoseek, Inktomi, AlltheWeb, Teoma, Cuil, Blekko, Neeva, Gigablast y los demás ya cerrados | Ya no rastrean | Nada que hacer |
+
+### Datos estructurados según lo que muestres
+
+Los buscadores especializados y los resultados enriquecidos de Google y Bing usan [schema.org](https://schema.org). Combínalos con los componentes de SAMI:
+
+| Si tu página tiene… | Componentes de SAMI | Tipo de schema.org |
+|---|---|---|
+| Productos y precios | `sami-product-card`, `sami-price-breakdown`, `sami-cart` | `Product`, `Offer` |
+| Cursos | `sami-course-card`, `sami-progress` | `Course` |
+| Eventos y reservas | `sami-calendar`, `sami-range-calendar`, `sami-event-form` | `Event` |
+| Ofertas de empleo | formularios y listas | `JobPosting` (Google for Jobs, Indeed, LinkedIn) |
+| Un negocio con dirección | `sami-map` | `LocalBusiness` |
+| Preguntas frecuentes | `sami-accordion` | `FAQPage` |
+| Artículos o documentación | secciones de sitio | `Article` / `TechArticle` + `BreadcrumbList` (como las páginas de la galería) |
+| Conjuntos de datos | `sami-data-table`, gráficos | `Dataset` (Google Dataset Search) |
+| Publicaciones científicas | — | metadatos `citation_*` (Google Scholar) |
+
+### Herramientas de cada buscador
+
+- Envía el sitemap y revisa los errores en:
+  - [Google Search Console](https://search.google.com/search-console);
+  - [Bing Webmaster Tools](https://www.bing.com/webmasters), que alimenta a Yahoo, DuckDuckGo, Ecosia y Copilot;
+  - [Yandex Webmaster](https://webmaster.yandex.com);
+  - [Baidu](https://ziyuan.baidu.com);
+  - [Naver Search Advisor](https://searchadvisor.naver.com);
+  - [Seznam Webmaster](https://search.seznam.cz/wmt).
+- [IndexNow](https://www.indexnow.org) avisa al momento de los cambios a Bing, Yandex, Seznam, Naver y Yep.
+
+### Lo que lleva cada página de la galería
+
+- `title`, `description`, `author`, `canonical`, `hreflang` (es, en, pt y x-default) y `robots`.
+- Open Graph y Twitter con el título y la descripción de esa página.
+- Icono SVG, `apple-touch-icon` PNG de 180 px y `manifest` con iconos PNG de 192 y 512 px.
+- JSON-LD `TechArticle` + `BreadcrumbList`; la portada lleva el suyo.
+- Un `<h1>`.
+- Compatibilidad:
+  - `X-UA-Compatible` para Internet Explorer;
+  - `renderer` para los navegadores chinos de doble motor;
+  - `color-scheme` y `theme-color`.
+- Paginador e índice de páginas en el HTML, y `<noscript>`.
+
+`scripts/gallery-snippets.js` lo mantiene al día: al añadir una página, se generan solos su paginador, su índice, su JSON-LD y sus metadatos sociales. `npm run seo -- --site https://tu-dominio.com` incluye todas las páginas en el sitemap y vuelve absolutas las URL, también las del JSON-LD.
 
 ## Lista de comprobación
 

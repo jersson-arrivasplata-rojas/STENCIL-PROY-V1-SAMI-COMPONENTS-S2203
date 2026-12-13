@@ -3,9 +3,12 @@
 
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Herramientas · SAMI</title>
   <meta name="description" content="Calculadora, simulador de crédito y cuestionario." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#2f6bea" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -18,11 +21,12 @@
   <link rel="alternate" hreflang="pt" href="components-herramientas.html?lang=pt" />
   <link rel="alternate" hreflang="x-default" href="components-herramientas.html" />
   <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
   <link rel="manifest" href="../manifest.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SAMI Components" />
   <meta property="og:title" content="Herramientas · SAMI" />
-  <meta property="og:description" content="Web Components accesibles, seguros y en tres idiomas, con el código de cada uno para copiar y pegar." />
+  <meta property="og:description" content="Calculadora, simulador de crédito y cuestionario." />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="pt_BR" />
@@ -32,7 +36,60 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Herramientas · SAMI" />
+  <meta name="twitter:description" content="Calculadora, simulador de crédito y cuestionario." />
   <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Herramientas",
+      "description": "Calculadora, simulador de crédito y cuestionario.",
+      "inLanguage": "es",
+      "url": "components-herramientas.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Herramientas",
+          "item": "components-herramientas.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <script>
     try {
       var t = localStorage.getItem('sami-theme');
@@ -108,7 +165,7 @@
     <div class="sami-gallery-cats">
       <section class="sami-gallery-cat" id="sami-gallery-cat-herramientas" data-icon="wrench" aria-labelledby="sami-gallery-cat-herramientas-h">
         <header class="sami-gallery-cat__head">
-          <h2 class="sami-gallery-cat__title" id="sami-gallery-cat-herramientas-h">Herramientas</h2>
+          <h1 class="sami-gallery-cat__title" id="sami-gallery-cat-herramientas-h">Herramientas</h1>
           <p class="sami-gallery-cat__desc">Calculadora, simulador de crédito y cuestionario.</p>
         </header>
         <div class="sami-gallery-grid">
@@ -119,7 +176,8 @@
             <sami-calculator id="sami-gallery-calc" heading="Calculadora"></sami-calculator>
             <sami-calculator id="sami-gallery-calc-rnd" heading="Teclado aleatorio" shuffle="press"></sami-calculator>
           </div>
-          <p class="sami-gallery-menu-out sami-text-muted" aria-live="polite"><span>Último cálculo</span>: <span id="sami-gallery-calc-out">—</span></p>
+          <p class="sami-gallery-menu-out sami-text-muted" aria-live="polite"><span>Último cálculo</span>: <span id="sami-gallery-calc-out">—</span></p>
+
         <sami-code-snippet class="sami-gallery-code" collapsible>
           <script type="text/plain" data-language="html">
             <p class="sami-small sami-text-muted sami-mb-3">Normal y con teclado aleatorio. En la segunda, los números cambian de lugar tras cada pulsación: quien mira la pantalla no puede deducir qué se escribió. Funciona con ratón, táctil y teclado.</p>
@@ -131,7 +189,6 @@
             document.querySelector('#sami-gallery-calc-rnd').addEventListener('samiCalculate', e => console.log(e.detail));
           </script>
         </sami-code-snippet>
-
       </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-pin">
@@ -156,7 +213,7 @@
               <sami-virtual-keyboard id="sami-gallery-vk-pass" heading="Clave alfanumérica (teclas al azar)" shuffle="press" masked maxlength="12"></sami-virtual-keyboard>
             </div>
           </div>
-          <p class="sami-gallery-menu-out sami-text-muted" aria-live="polite" id="sami-gallery-vk-out">Pulsa Intro en cualquier teclado.</p>
+          <p class="sami-gallery-menu-out sami-text-muted" aria-live="polite" id="sami-gallery-vk-out">Pulsa Intro en cualquier teclado.</p>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Como en la banca en línea: con los números en orden o mezclados. Con <code>shuffle="load"</code> se mezclan al abrir y con <code>shuffle="press"</code> tras cada pulsación, así nadie puede deducir la clave mirando dónde se toca. La clave nunca queda en el HTML: se recibe en <code>samiComplete</code>.</p>
@@ -187,7 +244,8 @@
               <sami-facts variant="inline" label="Datos del curso" items='[{"value":"6 h 20 min","label":"Duración","icon":"clock"},{"value":"32","label":"Clases","icon":"play"},{"value":"Intermedio","label":"Nivel","icon":"bar-chart"},{"value":"Sí","label":"Certificado","icon":"shield-check"}]'></sami-facts>
               <sami-facts variant="list" columns="2" label="Características" items='[{"value":"Piso 8","label":"Ubicación"},{"value":"2019","label":"Año"},{"value":"S/ 450","label":"Mantenimiento"},{"value":"Sí","label":"Ascensor"}]'></sami-facts>
             </div>
-          </div>
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-loan-calculator price="520000" currency="PEN" currencies='["PEN","USD"]' down-payment="20" rate="9.5" years="20" insurance></sami-loan-calculator>
@@ -196,12 +254,12 @@
               <sami-facts variant="list" columns="2" label="Características" items='[{"value":"Piso 8","label":"Ubicación"},{"value":"2019","label":"Año"},{"value":"S/ 450","label":"Mantenimiento"},{"value":"Sí","label":"Ascensor"}]'></sami-facts>
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-quiz">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-quiz">Cuestionario</h3>
-          <sami-quiz id="sami-gallery-quiz" heading="Repaso de la clase" pass-score="70" allow-retry></sami-quiz>
+          <sami-quiz id="sami-gallery-quiz" heading="Repaso de la clase" pass-score="70" allow-retry></sami-quiz>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-quiz id="sami-gallery-quiz" heading="Repaso de la clase" pass-score="70" allow-retry></sami-quiz>
@@ -214,14 +272,46 @@
               ];
             </script>
           </sami-code-snippet>
-
         </section>
 
         </div>
       </section>
     </div>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación"></nav>
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
+      <a class="sami-docs-pager__link is-prev" href="components-colaboracion.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Colaboración</span></a>
+      <a class="sami-docs-pager__link is-next" href="components-sitios.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Secciones de sitio web</span></a>
+      <details class="sami-docs-pager__all">
+        <summary>Todas las páginas</summary>
+        <ol>
+        <li><a href="components.html">Guía</a></li>
+        <li><a href="components-marca.html">Marca y diseño</a></li>
+        <li><a href="components-personalizar.html">Personalizar y extender</a></li>
+        <li><a href="components-proyecto.html">Proyecto</a></li>
+        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
+        <li><a href="components-botones.html">Botones</a></li>
+        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
+        <li><a href="components-formularios.html">Formularios y campos</a></li>
+        <li><a href="components-fechas.html">Fechas y horas</a></li>
+        <li><a href="components-widgets.html">Widgets</a></li>
+        <li><a href="components-navegacion.html">Navegación</a></li>
+        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
+        <li><a href="components-alertas.html">Alertas y avisos</a></li>
+        <li><a href="components-capas.html">Modales y capas</a></li>
+        <li><a href="components-tablas.html">Tablas</a></li>
+        <li><a href="components-listas.html">Listas y árboles</a></li>
+        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
+        <li><a href="components-tarjetas.html">Tarjetas</a></li>
+        <li><a href="components-medios.html">Medios e imágenes</a></li>
+        <li><a href="components-mapas.html">Mapas</a></li>
+        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
+        <li><a href="components-documentos.html">Documentos y exportación</a></li>
+        <li><a href="components-colaboracion.html">Colaboración</a></li>
+        <li><strong aria-current="page">Herramientas</strong></li>
+        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
+        </ol>
+      </details>
+    </nav>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

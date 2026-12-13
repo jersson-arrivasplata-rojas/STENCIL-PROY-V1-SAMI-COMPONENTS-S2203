@@ -3,9 +3,12 @@
 
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Alertas y avisos · SAMI</title>
   <meta name="description" content="Alertas, banners, alertas modales y recorridos guiados." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#2f6bea" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -18,11 +21,12 @@
   <link rel="alternate" hreflang="pt" href="components-alertas.html?lang=pt" />
   <link rel="alternate" hreflang="x-default" href="components-alertas.html" />
   <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
   <link rel="manifest" href="../manifest.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SAMI Components" />
   <meta property="og:title" content="Alertas y avisos · SAMI" />
-  <meta property="og:description" content="Web Components accesibles, seguros y en tres idiomas, con el código de cada uno para copiar y pegar." />
+  <meta property="og:description" content="Alertas, banners, alertas modales y recorridos guiados." />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="pt_BR" />
@@ -32,7 +36,60 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Alertas y avisos · SAMI" />
+  <meta name="twitter:description" content="Alertas, banners, alertas modales y recorridos guiados." />
   <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Alertas y avisos",
+      "description": "Alertas, banners, alertas modales y recorridos guiados.",
+      "inLanguage": "es",
+      "url": "components-alertas.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Alertas y avisos",
+          "item": "components-alertas.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <script>
     try {
       var t = localStorage.getItem('sami-theme');
@@ -108,7 +165,7 @@
     <div class="sami-gallery-cats">
       <section class="sami-gallery-cat" id="sami-gallery-cat-alertas" data-icon="bell" aria-labelledby="sami-gallery-cat-alertas-h">
         <header class="sami-gallery-cat__head">
-          <h2 class="sami-gallery-cat__title" id="sami-gallery-cat-alertas-h">Alertas y avisos</h2>
+          <h1 class="sami-gallery-cat__title" id="sami-gallery-cat-alertas-h">Alertas y avisos</h1>
           <p class="sami-gallery-cat__desc">Alertas, banners, alertas modales y recorridos guiados.</p>
         </header>
         <div class="sami-gallery-grid">
@@ -119,7 +176,7 @@
               <sami-button variant="primary" icon="plus" label="Nueva factura"></sami-button>
             </sami-empty-state>
             <sami-empty-state size="compact" icon="search" heading="Sin resultados" description="Prueba con otra palabra o quita algún filtro."></sami-empty-state>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-empty-state icon="file-text" heading="Aún no hay facturas" description="Emite la primera y aparecerá aquí con su estado de pago.">
@@ -139,7 +196,8 @@
               <sami-button slot="actions" size="sm" variant="secondary" label="Ampliar plan"></sami-button>
             </sami-alert>
             <sami-alert tone="danger" heading="No se pudo sincronizar">Norte Labs rechazó la conexión. Reintenta en unos minutos.</sami-alert>
-          </div>
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-alert tone="info" heading="Nueva versión del informe">Los datos de febrero se recalcularon con la tarifa corregida.</sami-alert>
@@ -150,7 +208,6 @@
               <sami-alert tone="danger" heading="No se pudo sincronizar">Norte Labs rechazó la conexión. Reintenta en unos minutos.</sami-alert>
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-banner">
@@ -161,7 +218,8 @@
             <sami-banner tone="warning" heading="Tu certificado vence en 5 días" message="Renuévalo para seguir emitiendo comprobantes." action-label="Renovar"></sami-banner>
             <sami-banner tone="danger" variant="solid" message="No se pudo sincronizar. Reintentaremos en 1 minuto." dismissible></sami-banner>
             <sami-banner tone="accent" variant="solid" icon="sparkles" heading="Nuevo" message="Arma tu viaje día a día con Mi viaje." action-label="Probar"></sami-banner>
-          </div>
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-banner tone="info" heading="Mantenimiento programado" message="El domingo de 02:00 a 04:00 algunas funciones no estarán disponibles." action-label="Ver detalle" dismissible></sami-banner>
@@ -171,7 +229,6 @@
               <sami-banner tone="accent" variant="solid" icon="sparkles" heading="Nuevo" message="Arma tu viaje día a día con Mi viaje." action-label="Probar"></sami-banner>
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-adlg">
@@ -185,7 +242,8 @@
           <p id="sami-gallery-ad-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
           <sami-alert-dialog id="sami-gallery-ad-ok-d" tone="success" heading="Pedido enviado" message="Te avisaremos cuando salga del almacén." auto-close="4000"></sami-alert-dialog>
           <sami-alert-dialog id="sami-gallery-ad-ask-d" tone="question" heading="¿Enviar la factura al cliente?" message="Se enviará F001-00004821 por correo." confirm-label="Enviar" cancel-label="No enviar"></sami-alert-dialog>
-          <sami-alert-dialog id="sami-gallery-ad-del-d" tone="danger" heading="¿Eliminar el proyecto?" message="Se borrarán 48 tareas. No se puede deshacer." confirm-label="Eliminar" cancel-label="Cancelar" confirm-text="ELIMINAR"></sami-alert-dialog>
+          <sami-alert-dialog id="sami-gallery-ad-del-d" tone="danger" heading="¿Eliminar el proyecto?" message="Se borrarán 48 tareas. No se puede deshacer." confirm-label="Eliminar" cancel-label="Cancelar" confirm-text="ELIMINAR"></sami-alert-dialog>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Icono grande por tono; <code>show()</code> devuelve una promesa con la respuesta.</p>
@@ -200,7 +258,6 @@
               document.querySelector('#sami-gallery-ad-out').textContent = null /* tu valor */;
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-tour">
@@ -211,7 +268,8 @@
             <sami-button id="sami-gallery-tour-steps" variant="ghost" icon="compass" label="Recorrido de 3 pasos"></sami-button>
           </div>
           <sami-tour id="sami-gallery-tour-a"></sami-tour>
-          <sami-tour id="sami-gallery-tour-b" variant="surface" spotlight></sami-tour>
+          <sami-tour id="sami-gallery-tour-b" variant="surface" spotlight></sami-tour>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Popover navegable con flecha, imagen y acciones (← → y Esc).</p>
@@ -231,14 +289,46 @@
               ];
             </script>
           </sami-code-snippet>
-
         </section>
 
         </div>
       </section>
     </div>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación"></nav>
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
+      <a class="sami-docs-pager__link is-prev" href="components-busqueda.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Búsqueda y filtros</span></a>
+      <a class="sami-docs-pager__link is-next" href="components-capas.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Modales y capas</span></a>
+      <details class="sami-docs-pager__all">
+        <summary>Todas las páginas</summary>
+        <ol>
+        <li><a href="components.html">Guía</a></li>
+        <li><a href="components-marca.html">Marca y diseño</a></li>
+        <li><a href="components-personalizar.html">Personalizar y extender</a></li>
+        <li><a href="components-proyecto.html">Proyecto</a></li>
+        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
+        <li><a href="components-botones.html">Botones</a></li>
+        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
+        <li><a href="components-formularios.html">Formularios y campos</a></li>
+        <li><a href="components-fechas.html">Fechas y horas</a></li>
+        <li><a href="components-widgets.html">Widgets</a></li>
+        <li><a href="components-navegacion.html">Navegación</a></li>
+        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
+        <li><strong aria-current="page">Alertas y avisos</strong></li>
+        <li><a href="components-capas.html">Modales y capas</a></li>
+        <li><a href="components-tablas.html">Tablas</a></li>
+        <li><a href="components-listas.html">Listas y árboles</a></li>
+        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
+        <li><a href="components-tarjetas.html">Tarjetas</a></li>
+        <li><a href="components-medios.html">Medios e imágenes</a></li>
+        <li><a href="components-mapas.html">Mapas</a></li>
+        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
+        <li><a href="components-documentos.html">Documentos y exportación</a></li>
+        <li><a href="components-colaboracion.html">Colaboración</a></li>
+        <li><a href="components-herramientas.html">Herramientas</a></li>
+        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
+        </ol>
+      </details>
+    </nav>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

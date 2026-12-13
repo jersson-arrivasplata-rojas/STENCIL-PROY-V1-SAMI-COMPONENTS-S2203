@@ -20,6 +20,47 @@ describe('sami-whiteboard', () => {
     expect(page.root.querySelectorAll('.sami-wb__empty-tpls sami-button').length).toBe(5);
   });
 
+  it('tamaño de texto libre: campo en px, − y +, con límites y cada texto desde el suyo', async () => {
+    const page = await newSpecPage({ components: [Whiteboard], html: `<sami-whiteboard></sami-whiteboard>` });
+    const wb: any = page.rootInstance;
+    await page.root.setElements([
+      { id: 't1', type: 'text', x: 0, y: 0, w: 40, h: 20, text: 'Hola', fontSize: 18, fill: 'none', stroke: 'ink', width: 2 },
+      { id: 't2', type: 'text', x: 0, y: 40, w: 40, h: 20, text: 'Chau', fontSize: 24, fill: 'none', stroke: 'ink', width: 2 },
+    ] as any);
+    wb.selected = ['t1'];
+    wb.panelOpen = true;
+    await page.waitForChanges();
+    const input = page.root.querySelector('.sami-wb__num input') as HTMLInputElement;
+    expect(input).not.toBeNull();
+    expect(input.getAttribute('min')).toBe('6');
+    expect(input.getAttribute('max')).toBe('200');
+
+    wb.setFontSize(11);
+    await page.waitForChanges();
+    let els: any[] = await page.root.getElements();
+    expect(els.find(e => e.id === 't1').fontSize).toBe(11);
+    expect(els.find(e => e.id === 't2').fontSize).toBe(24);
+    wb.setFontSize(12.4);
+    wb.setFontSize(500);
+    els = await page.root.getElements();
+    expect(els.find(e => e.id === 't1').fontSize).toBe(200);
+    wb.setFontSize(1);
+    els = await page.root.getElements();
+    expect(els.find(e => e.id === 't1').fontSize).toBe(6);
+
+    // − y + cambian cada texto desde su propio tamaño
+    wb.selected = ['t1', 't2'];
+    wb.stepFont(1);
+    els = await page.root.getElements();
+    expect(els.find(e => e.id === 't1').fontSize).toBe(7);
+    expect(els.find(e => e.id === 't2').fontSize).toBe(25);
+    wb.stepFont(-1);
+    wb.stepFont(-1);
+    els = await page.root.getElements();
+    expect(els.find(e => e.id === 't1').fontSize).toBe(6);
+    expect(els.find(e => e.id === 't2').fontSize).toBe(23);
+  });
+
   it('en solo lectura deja solo la mano y el puntero láser', async () => {
     const page = await newSpecPage({ components: [Whiteboard], html: `<sami-whiteboard readonly></sami-whiteboard>` });
     expect(page.root.querySelectorAll('.sami-wb__dock button').length).toBe(2);

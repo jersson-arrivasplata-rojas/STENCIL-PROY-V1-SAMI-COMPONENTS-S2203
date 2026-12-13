@@ -1419,6 +1419,9 @@ const es: Dict = {
   wgMobile: 'Móvil',
   wgDesktop: 'Ordenador',
   wgTouch: 'táctil',
+  wbFontSmaller: 'Texto más chico',
+  wbFontBigger: 'Texto más grande',
+  wbFontSizePx: 'Tamaño de texto en píxeles',
 };
 
 const en: Dict = {
@@ -2826,6 +2829,9 @@ const en: Dict = {
   wgMobile: 'Mobile',
   wgDesktop: 'Computer',
   wgTouch: 'touch',
+  wbFontSmaller: 'Smaller text',
+  wbFontBigger: 'Bigger text',
+  wbFontSizePx: 'Text size in pixels',
 };
 
 const pt: Dict = {
@@ -4233,6 +4239,9 @@ const pt: Dict = {
   wgMobile: 'Celular',
   wgDesktop: 'Computador',
   wgTouch: 'touch',
+  wbFontSmaller: 'Texto menor',
+  wbFontBigger: 'Texto maior',
+  wbFontSizePx: 'Tamanho do texto em pixels',
 };
 
 const dictionaries: Record<string, Dict> = { es, en, pt };

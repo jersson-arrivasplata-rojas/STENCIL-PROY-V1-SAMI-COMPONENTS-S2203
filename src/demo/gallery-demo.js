@@ -4,6 +4,9 @@
   tarjetas, así que lo que no está en la página se ignora en silencio.
 */
 (function () {
+  // Navegadores sin Proxy (Internet Explorer y otros muy antiguos): el contenido y los
+  // componentes se ven igual; solo se omiten los datos de ejemplo de las tarjetas
+  if (typeof Proxy === 'undefined') return;
   // Elemento que no existe en esta página: acepta propiedades, métodos y eventos sin hacer nada
   var STUB = new Proxy(function () {}, {
     get: function (t, k) {

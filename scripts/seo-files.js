@@ -16,10 +16,13 @@ if (!/^https:\/\/[^\s/]+/.test(site)) {
   process.exit(1);
 }
 const WWW = path.join(__dirname, '..', 'www');
-const PAGES = [
-  { loc: '/', priority: '1.0' },
-  { loc: '/demo/components.html', priority: '0.9' },
-];
+// Todas las páginas del sitio: la demo, la portada de la galería y cada página de la guía y de categoría
+const demoPages = fs.existsSync(path.join(WWW, 'demo'))
+  ? fs.readdirSync(path.join(WWW, 'demo')).filter(f => /\.html$/.test(f)).sort()
+  : [];
+const PAGES = [{ loc: '/', priority: '1.0' }].concat(
+  demoPages.map(f => ({ loc: '/demo/' + f, priority: f === 'components.html' ? '0.9' : '0.8' })),
+);
 const LANGS = ['es', 'en', 'pt'];
 const today = new Date().toISOString().slice(0, 10);
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -48,6 +51,10 @@ PAGES.forEach(p => {
   let html = fs.readFileSync(file, 'utf8');
   html = html.replace(/(<link\b[^>]*\brel="(?:canonical|alternate)"[^>]*\bhref=")([^"]*)(")/g, (m, a, href, b) => a + esc(abs(href.replace(/&amp;/g, '&'))) + b);
   html = html.replace(/(<meta\b[^>]*\b(?:property|name)="(?:og:image|twitter:image)"[^>]*\bcontent=")([^"]*)(")/g, (m, a, href, b) => a + esc(abs(href)) + b);
+  // JSON-LD: url, item, logo e image también absolutas (lo piden Google y los buscadores con IA)
+  html = html.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (m, a, json, b) =>
+    a + json.replace(/("(?:url|item|logo|image|@id)":\s*")([^"]+)(")/g, (mm, x, href, y) => (/^(https?:|mailto:|data:)/.test(href) ? mm : x + abs(href) + y)) + b,
+  );
   if (/property="og:url"/.test(html)) {
     html = html.replace(/(<meta\b[^>]*\bproperty="og:url"[^>]*\bcontent=")([^"]*)(")/, (m, a, href, b) => a + esc(abs(href || './')) + b);
   } else {

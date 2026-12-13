@@ -3,9 +3,12 @@
 
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Personalizar y extender · SAMI</title>
   <meta name="description" content="Tokens, validación con pattern, funciones JavaScript, idiomas, componentes propios, microfrontends y sitios web con SAMI Components." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#2f6bea" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -18,11 +21,12 @@
   <link rel="alternate" hreflang="pt" href="components-personalizar.html?lang=pt" />
   <link rel="alternate" hreflang="x-default" href="components-personalizar.html" />
   <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
   <link rel="manifest" href="../manifest.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SAMI Components" />
   <meta property="og:title" content="Personalizar y extender · SAMI" />
-  <meta property="og:description" content="Web Components accesibles, seguros y en tres idiomas, con el código de cada uno para copiar y pegar." />
+  <meta property="og:description" content="Tokens, validación con pattern, funciones JavaScript, idiomas, componentes propios, microfrontends y sitios web con SAMI Components." />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="pt_BR" />
@@ -32,7 +36,60 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Personalizar y extender · SAMI" />
+  <meta name="twitter:description" content="Tokens, validación con pattern, funciones JavaScript, idiomas, componentes propios, microfrontends y sitios web con SAMI Components." />
   <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Personalizar y extender",
+      "description": "Tokens, validación con pattern, funciones JavaScript, idiomas, componentes propios, microfrontends y sitios web con SAMI Components.",
+      "inLanguage": "es",
+      "url": "components-personalizar.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Personalizar y extender",
+          "item": "components-personalizar.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <script>
     try {
       var t = localStorage.getItem('sami-theme');
@@ -105,6 +162,10 @@
     </sami-topbar>
 
   <div class="sami-gallery-wrap">
+    <header class="sami-docs-page-head">
+      <h1 class="sami-docs-page-title">Personalizar y extender</h1>
+      <p class="sami-docs-page-lead">Tokens, validación con pattern, funciones JavaScript, idiomas, componentes propios, microfrontends y sitios web con SAMI Components.</p>
+    </header>
     <section class="sami-docs-section" id="sami-docs-tokens" aria-labelledby="sami-docs-tokens-h">
       <h2 id="sami-docs-tokens-h">Estilos desde un solo lugar</h2>
       <p>Ningún componente lleva colores, bordes ni tamaños de letra escritos a mano: todos leen variables CSS (tokens). Cambias un token en <code>:root</code> y cambia en toda la librería; lo cambias en un bloque y solo cambia ahí.</p>
@@ -363,7 +424,40 @@
       <p class="sami-small sami-text-muted">Los iconos de redes sociales con logotipo no vienen incluidos por sus licencias: regístralos con <code>registerIcons</code>. Las secciones completas están en la categoría «Secciones de sitio web».</p>
     </section>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación"></nav>
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
+      <a class="sami-docs-pager__link is-prev" href="components-marca.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Marca y diseño</span></a>
+      <a class="sami-docs-pager__link is-next" href="components-proyecto.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Proyecto</span></a>
+      <details class="sami-docs-pager__all">
+        <summary>Todas las páginas</summary>
+        <ol>
+        <li><a href="components.html">Guía</a></li>
+        <li><a href="components-marca.html">Marca y diseño</a></li>
+        <li><strong aria-current="page">Personalizar y extender</strong></li>
+        <li><a href="components-proyecto.html">Proyecto</a></li>
+        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
+        <li><a href="components-botones.html">Botones</a></li>
+        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
+        <li><a href="components-formularios.html">Formularios y campos</a></li>
+        <li><a href="components-fechas.html">Fechas y horas</a></li>
+        <li><a href="components-widgets.html">Widgets</a></li>
+        <li><a href="components-navegacion.html">Navegación</a></li>
+        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
+        <li><a href="components-alertas.html">Alertas y avisos</a></li>
+        <li><a href="components-capas.html">Modales y capas</a></li>
+        <li><a href="components-tablas.html">Tablas</a></li>
+        <li><a href="components-listas.html">Listas y árboles</a></li>
+        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
+        <li><a href="components-tarjetas.html">Tarjetas</a></li>
+        <li><a href="components-medios.html">Medios e imágenes</a></li>
+        <li><a href="components-mapas.html">Mapas</a></li>
+        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
+        <li><a href="components-documentos.html">Documentos y exportación</a></li>
+        <li><a href="components-colaboracion.html">Colaboración</a></li>
+        <li><a href="components-herramientas.html">Herramientas</a></li>
+        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
+        </ol>
+      </details>
+    </nav>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

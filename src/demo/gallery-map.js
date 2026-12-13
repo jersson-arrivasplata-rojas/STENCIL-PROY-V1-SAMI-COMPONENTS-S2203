@@ -169,6 +169,7 @@ export const GALLERY_PAGES = [
 /** En qué página está cada sección y cada tarjeta (para enlaces entre páginas y enlaces antiguos). */
 export const GALLERY_IDS = {
   "sami-docs-intro": "components.html",
+  "sami-docs-intro-h": "components.html",
   "sami-docs-install": "components.html",
   "sami-gallery-start-h": "components.html",
   "sami-docs-partial": "components.html",

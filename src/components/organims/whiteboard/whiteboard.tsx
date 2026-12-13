@@ -171,6 +171,9 @@ const FONTS: Record<WbFont, string> = {
 };
 const WIDTHS = [2, 4, 8];
 const SIZES = [14, 18, 24, 36];
+/** Límites del tamaño de texto libre (px). */
+const FONT_MIN = 6;
+const FONT_MAX = 200;
 const HEADS: WbHead[] = ['none', 'arrow', 'triangle', 'dot', 'bar'];
 const RESIZE_HANDLES = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
 
@@ -860,6 +863,7 @@ export class Whiteboard {
 
   private onDown = (ev: PointerEvent) => {
     if (this.ctx) this.ctx = undefined;
+    const wasEditing = !!this.editing;
     if (this.editing) this.finishEdit();
     if (ev.button === 2) return;
     const p = this.world(ev);
@@ -950,9 +954,17 @@ export class Whiteboard {
     }
 
     if (this.tool === 'text') {
+      // Un clic fuera mientras se escribe solo termina el texto: no crea otro
+      if (wasEditing) {
+        this.setTool('select');
+        return;
+      }
       const sp = this.snapPoint(p, ev);
       const e = this.defaultsFor('text', sp.x, sp.y - this.fontSize * 0.65);
       this.commit([...this.elements, e]);
+      // Como en otras pizarras: tras colocar el texto se vuelve a seleccionar (T para otro)
+      this.setTool('select');
+      this.selected = [e.id];
       this.startEdit(e.id);
       return;
     }
@@ -1545,6 +1557,11 @@ export class Whiteboard {
 
   private onKey = (ev: KeyboardEvent) => {
     if (this.editing) {
+      if ((ev.ctrlKey || ev.metaKey) && ev.shiftKey && ['<', '>', ',', '.'].indexOf(ev.key) >= 0) {
+        ev.preventDefault();
+        this.stepFont(ev.key === '>' || ev.key === '.' ? 1 : -1);
+        return;
+      }
       // El editor aún no tiene el foco (se dibuja en el siguiente fotograma): no perder lo que se escribe
       const ta = this.el.querySelector('.sami-wb__editor') as HTMLTextAreaElement | null;
       if (ev.target !== ta && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !ev.isComposing && ev.key.length === 1) {
@@ -1655,6 +1672,12 @@ export class Whiteboard {
     if (mod && ev.shiftKey && k === 'l') {
       ev.preventDefault();
       this.toggleLock();
+      return;
+    }
+    // Ctrl+Shift+< / > (también , y .): texto más chico o más grande
+    if (mod && ev.shiftKey && ['<', '>', ',', '.'].indexOf(k) >= 0) {
+      ev.preventDefault();
+      this.stepFont(k === '>' || k === '.' ? 1 : -1);
       return;
     }
     if (mod && (k === ']' || k === '[')) {
@@ -1798,13 +1821,33 @@ export class Whiteboard {
     this.announce(t('wbUnlockedMsg'));
   }
 
-  private applyStyle(patch: Partial<WbElement>) {
+  /** Tamaño de texto libre (6–200 px) para lo elegido y para lo próximo que se cree. */
+  private setFontSize(v: number) {
+    if (!isFinite(v)) return;
+    const fs = Math.round(Math.min(FONT_MAX, Math.max(FONT_MIN, v)));
+    this.fontSize = fs;
+    this.applyStyle({ fontSize: fs });
+  }
+
+  /** Agranda o achica el texto paso a paso; con tamaños distintos, cada uno cambia desde el suyo. */
+  private stepFont(delta: number) {
+    const fs = (e: WbElement) => Math.round(Math.min(FONT_MAX, Math.max(FONT_MIN, (e.fontSize || (e.type === 'text' ? 18 : 16)) + delta)));
+    if (!this.selected.length) {
+      this.fontSize = Math.round(Math.min(FONT_MAX, Math.max(FONT_MIN, this.fontSize + delta)));
+      return;
+    }
+    const first = this.byId(this.selected[0]);
+    if (first) this.fontSize = fs(first);
+    this.applyStyle(e => ({ fontSize: fs(e) }));
+  }
+
+  private applyStyle(patchOrFn: Partial<WbElement> | ((e: WbElement) => Partial<WbElement>)) {
     if (!this.selected.length) return;
     this.commit(
       relink(
         this.elements.map(e => {
           if (this.selected.indexOf(e.id) < 0) return e;
-          const p: Partial<WbElement> = { ...patch };
+          const p: Partial<WbElement> = { ...(typeof patchOrFn === 'function' ? patchOrFn(e) : patchOrFn) };
           if ((isConnector(e) || e.type === 'path' || e.type === 'text' || e.type === 'image') && 'fill' in p) delete p.fill;
           // Elegir otro recorrido quita la curvatura hecha a mano
           if ('route' in p && isConnector(e) && e.bend) return { ...e, ...p, bend: undefined };
@@ -2328,6 +2371,11 @@ export class Whiteboard {
         }}
         onKeyDown={(ev: KeyboardEvent) => {
           ev.stopPropagation();
+          if ((ev.ctrlKey || ev.metaKey) && ev.shiftKey && ['<', '>', ',', '.'].indexOf(ev.key) >= 0) {
+            ev.preventDefault();
+            this.stepFont(ev.key === '>' || ev.key === '.' ? 1 : -1);
+            return;
+          }
           if (ev.key === 'Escape' || (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey || e.type === 'frame'))) {
             ev.preventDefault();
             this.finishEdit();
@@ -2417,6 +2465,48 @@ export class Whiteboard {
             }}
           />
         </label>
+      </div>
+    );
+  }
+
+  /** Tamaño de texto: atajos S/M/L/XL y cualquier valor en px con − y +. */
+  private fontSizeGroup(current: number) {
+    const label = t('wbFontSize');
+    return (
+      <div class="sami-wb__group">
+        <span class="sami-wb__glabel">{label}</span>
+        <div class="sami-wb__opts" role="radiogroup" aria-label={label}>
+          {SIZES.map((v, i) => (
+            <button type="button" role="radio" aria-checked={current === v ? 'true' : 'false'} class="sami-wb__opt" title={`${v} px`} aria-label={`${v} px`} onClick={() => this.setFontSize(v)}>
+              {['S', 'M', 'L', 'XL'][i]}
+            </button>
+          ))}
+        </div>
+        <div class="sami-wb__stepper">
+          <button type="button" class="sami-wb__opt" title={`${t('wbFontSmaller')} (Ctrl+Shift+<)`} aria-label={t('wbFontSmaller')} disabled={current <= FONT_MIN} onClick={() => this.stepFont(-1)}>
+            <sami-icon name="minus" size={14}></sami-icon>
+          </button>
+          <label class="sami-wb__num">
+            <input
+              type="number"
+              inputMode="numeric"
+              min={FONT_MIN}
+              max={FONT_MAX}
+              step={1}
+              value={current}
+              aria-label={t('wbFontSizePx')}
+              onKeyDown={(ev: KeyboardEvent) => {
+                ev.stopPropagation();
+                if (ev.key === 'Enter') this.setFontSize(+(ev.target as HTMLInputElement).value);
+              }}
+              onChange={(ev: Event) => this.setFontSize(+(ev.target as HTMLInputElement).value)}
+            />
+            <span aria-hidden="true">px</span>
+          </label>
+          <button type="button" class="sami-wb__opt" title={`${t('wbFontBigger')} (Ctrl+Shift+>)`} aria-label={t('wbFontBigger')} disabled={current >= FONT_MAX} onClick={() => this.stepFont(1)}>
+            <sami-icon name="plus" size={14}></sami-icon>
+          </button>
+        </div>
       </div>
     );
   }
@@ -2657,19 +2747,7 @@ export class Whiteboard {
               },
             )
           : null}
-        {hasText
-          ? this.opts<number>(
-              t('wbFontSize'),
-              SIZES,
-              cur('fontSize', this.fontSize),
-              v => ['S', 'M', 'L', 'XL'][SIZES.indexOf(v)],
-              v => `${v} px`,
-              v => {
-                this.fontSize = v;
-                this.applyStyle({ fontSize: v });
-              },
-            )
-          : null}
+        {hasText ? this.fontSizeGroup(cur('fontSize', this.fontSize)) : null}
         {hasText && sel.length
           ? this.opts<WbTextAlign>(
               t('wbTextAlign'),
@@ -2855,6 +2933,7 @@ export class Whiteboard {
       [`Ctrl+G / Ctrl+${t('keyShift')}+G`, `${t('wbGroup')} / ${t('wbUngroup')}`],
       [`Ctrl+${t('keyShift')}+L`, `${t('wbLock')} / ${t('wbUnlock')}`],
       ['Ctrl+] / Ctrl+[', `${t('wbOrder_forward')} / ${t('wbOrder_backward')}`],
+      [`Ctrl+${t('keyShift')}+< / >`, `${t('wbFontSmaller')} / ${t('wbFontBigger')}`],
       ['Ctrl + ' + t('wbKeyWheel'), t('wbZoom')],
       [`${t('keyShift')}+1 / ${t('keyShift')}+2`, `${t('wbFit')} / ${t('wbZoomSelection')}`],
       ['Alt', t('wbKeyNoSnap')],

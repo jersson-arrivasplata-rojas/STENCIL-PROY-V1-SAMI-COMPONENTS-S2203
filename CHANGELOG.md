@@ -2,6 +2,36 @@
 
 ## Sin publicar
 
+### Pizarra: texto
+- La herramienta Texto vuelve a «Seleccionar» después de colocar un texto: un clic fuera solo termina el texto y ya no crea otro (T para escribir otro).
+- Tamaño de texto libre de 6 a 200 px: además de S, M, L y XL, un campo en px con − y +, y los atajos Ctrl+Shift+< y Ctrl+Shift+> (también mientras se escribe). Con varios textos elegidos, − y + cambian cada uno desde su tamaño.
+- El panel de estilo, cuando se abre a la derecha, queda debajo de la barra de Exportar en lugar de quedar tapado.
+
+### Navegadores y buscadores
+- Todas las páginas: `X-UA-Compatible` (Internet Explorer y Edge antiguo), `renderer` (360, QQ y Sogou usan su motor moderno), `author`, `apple-touch-icon` PNG y `og`/`twitter` con el título y la descripción de cada página.
+- Un `<h1>` por página (las categorías y una cabecera en las páginas de la guía) y JSON-LD `TechArticle` + `BreadcrumbList`.
+- Paginador e índice de todas las páginas en el propio HTML: se navega sin JavaScript, en navegadores de texto o solo ES5, y los rastreadores que no ejecutan scripts encuentran todas las páginas.
+- `gallery-demo.js` no falla en navegadores sin `Proxy`.
+- `sitio.html` ahora es indexable, con todos los metadatos y `<noscript>`.
+- Iconos PNG de 180, 192 y 512 px en el `manifest`.
+- `npm run seo` incluye todas las páginas en el sitemap y vuelve absolutas las URL del JSON-LD; `--prerender` parte de todas las páginas.
+- `keywords` en `package.json` (npm Search, Libraries.io).
+- `docs/browser-support.md`: cada navegador por motor y nivel. `docs/seo.md`: cada buscador, cómo lee la página y qué datos estructurados usar.
+
+### SAMI en cualquier framework
+- `docs/frameworks.md`: más de 90 tecnologías en cinco recetas (etiquetas y script, frameworks con componentes, metaframeworks con SSR, frameworks de servidor y sitios estáticos), y junto a frameworks de CSS y kits de componentes.
+- Pestañas Svelte, Next.js, Nuxt, Astro, HTMX · Alpine.js y Blazor · Phoenix · Livewire en «Instalación» de la galería, con enlace a la guía.
+
+### Galería repartida en páginas
+- La galería pasa de una sola página (unos 39 000 nodos y 3 500 componentes a la vez) a 25 páginas: guía, «Marca y diseño», «Personalizar y extender», «Proyecto» y una por categoría. Cada una carga solo lo suyo (entre 800 y 5 400 nodos).
+- Estilos y lógica compartidos en `gallery.css`, `gallery-demo.js` y `gallery-page.js`; `scripts/gallery-snippets.js` genera los «Cómo usarlo» de todas y el mapa `gallery-map.js`.
+- Los enlaces antiguos (`components.html#sami-docs-icons`, `#sami-gallery-title-chat`…) llevan a la página nueva.
+- «Anterior» y «Siguiente» al final de cada página; en la barra lateral, «Proyecto» va después de «Personalizar y extender».
+- La tarjeta del chat lo enmarca con borde y radio, y «Cómo usarlo» queda separado debajo.
+- Foto del creador en «Creador» y en el pie de la barra lateral.
+- `sami-app-sidebar`: `footer-avatar-src` para poner una foto en el pie (con las iniciales si no carga).
+- Panel «Hora y fechas» en «Funciones JavaScript» (`zoneTime`, `isoWeek`, `periodProgress`, `formatDuration`) y navegador y sistema en «Dispositivo».
+
 ### Widgets de hora y fecha
 - `sami-clock`: hora del sistema, fecha actual o fecha y hora, en digital, analógico u hoja de calendario; otra zona horaria, 12 o 24 horas, con o sin segundos.
 - `sami-world-clock`: relojes del mundo con día o noche, «mañana» o «ayer» y la diferencia con la hora local.

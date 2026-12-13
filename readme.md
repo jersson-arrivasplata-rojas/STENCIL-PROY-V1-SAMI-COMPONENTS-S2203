@@ -25,6 +25,7 @@ Funciona con o sin framework, en navegadores actuales y antiguos.
 
 | Guía | Contenido |
 |---|---|
+| [SAMI en cualquier framework](docs/frameworks.md) | Más de 90 tecnologías en cinco recetas: React, Vue, Angular, Svelte, Solid, Qwik, Lit, Next.js, Nuxt, Astro, HTMX, Alpine, Hotwire, Blazor, Vaadin, Phoenix, Livewire, Rust, Python, Hugo, Docusaurus… y junto a Tailwind, Bootstrap o Material UI. |
 | [Guía de inicio](docs/getting-started.md) | Instalar, primer uso, frameworks, aplicación completa con `sami-app-sidebar` y mostrar código con `sami-code-snippet`. |
 | [Idiomas](docs/i18n.md) | es / en / pt, `setLocale()`, `sami-language-switcher` y `registerDictionary()` para añadir idiomas. |
 | [Seguridad](docs/security.md) | Qué protege SAMI por su cuenta, CSP recomendada y lista de lo que te toca a ti. |
@@ -37,12 +38,12 @@ Funciona con o sin framework, en navegadores actuales y antiguos.
 | [Estados y severidad](docs/status.md) | Ocho tonos (con `critical`, `neutral` y `discovery`) y 27 estados por categoría (operación, interacción, disponibilidad, novedades, seguridad) que aceptan las props `tone` de los componentes. |
 | [Créditos y licencias](docs/credits.md) | Lucide, Stencil, OpenStreetMap, Inter y las referencias de diseño, con su licencia. |
 | [Cómo aportar](CONTRIBUTING.md) | Pasos para enviar un *pull request* y reglas del proyecto. |
-| Galería (`demo/components.html`) | Documentación con barra lateral (instalación, carga parcial, solo CSS, marca, colores, créditos) y todos los componentes en vivo, cada uno con su bloque «Cómo usarlo». |
+| Galería (`demo/components.html`) | Documentación con barra lateral (instalación, carga parcial, solo CSS, marca, colores, créditos) y todos los componentes en vivo, cada uno con su bloque «Cómo usarlo». Cada grupo y cada categoría es una página propia (`demo/components-marca.html`, `demo/components-widgets.html`…), con «Anterior» y «Siguiente» al final. |
 
 Hay dos demos:
 
 - `src/index.html`: un panel de **Informes** completo, hecho solo con estos componentes.
-- `src/demo/components.html` (en el build: `www/demo/components.html`): galería de formularios, navegación, avisos y paneles.
+- `src/demo/components.html` (en el build: `www/demo/components.html`): galería de formularios, navegación, avisos y paneles. Se reparte en 25 páginas (`components-*.html`) que comparten `gallery.css`, `gallery-demo.js` y `gallery-page.js`; los enlaces antiguos `components.html#sección` llevan a la página nueva.
 
 ## Empezar
 
@@ -201,7 +202,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | Componente | Para qué |
 |---|---|
 | `sami-app-shell` | Layout: rail lateral (slot `sidebar`), `topbar`, contenido y `footer`. Enlace "saltar al contenido", rail en panel deslizante por debajo de 1024 px y `collapsed` (64 px, recordado con `storage-key`). |
-| `sami-app-sidebar` | Barra lateral completa: espacio de trabajo, `sami-nav`, slot `extra`, menú del pie, `width` `sm`/`md`/`lg`/`xl` o px, `resizable`, `collapsible`, `variant` `dark`/`light` y `storage-key`. Métodos `toggle()`, `setWidth()`, `getWidth()`; eventos `samiCollapse`, `samiResize`, `samiWorkspaceChange`, `samiMenuSelect`. |
+| `sami-app-sidebar` | Barra lateral completa: espacio de trabajo, `sami-nav`, slot `extra`, menú del pie (con foto: `footer-avatar-src`), `width` `sm`/`md`/`lg`/`xl` o px, `resizable`, `collapsible`, `variant` `dark`/`light` y `storage-key`. Métodos `toggle()`, `setWidth()`, `getWidth()`; eventos `samiCollapse`, `samiResize`, `samiWorkspaceChange`, `samiMenuSelect`. |
 | `sami-language-switcher` | Selector de idioma (Español, English, Português): cambia `<html lang>`, vuelve a pintar los componentes y lo recuerda con `storage-key`. |
 | `sami-code-snippet` | Bloque de código con resaltado (HTML, JS/TS, CSS, JSON, shell), pestañas, botón de copiar, `collapsible` y `format`. Nunca ejecuta el código. |
 | `sami-nav` | Navegación por grupos, con submenús, contadores y filtro "Ir a una página". `variant="light"` para barras claras; `collapsed` la deja en iconos con su nombre en un tooltip, y los submenús se abren en un menú lateral (también con →). |

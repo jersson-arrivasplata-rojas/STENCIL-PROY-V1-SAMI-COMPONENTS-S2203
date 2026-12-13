@@ -3,15 +3,82 @@
 
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Sitio con barra lateral · SAMI</title>
   <meta name="description" content="Ejemplo de sitio de una página hecho solo con SAMI: barra lateral fija con grupos plegables y sección activa al desplazarse, y en móvil una barra superior con botón Menú que abre la barra como panel." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#2f6bea" />
-  <meta name="robots" content="noindex" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="canonical" href="sitio.html" />
+  <link rel="alternate" hreflang="es" href="sitio.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="sitio.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="sitio.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="sitio.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Sitio con barra lateral · SAMI" />
+  <meta property="og:description" content="Ejemplo de sitio de una página hecho solo con SAMI: barra lateral fija con grupos plegables y sección activa al desplazarse, y en móvil una barra superior con botón Menú que abre la barra como panel." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sitio con barra lateral · SAMI" />
+  <meta name="twitter:description" content="Ejemplo de sitio de una página hecho solo con SAMI: barra lateral fija con grupos plegables y sección activa al desplazarse, y en móvil una barra superior con botón Menú que abre la barra como panel." />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Sitio con barra lateral",
+      "description": "Ejemplo de sitio de una página hecho solo con SAMI: barra lateral fija con grupos plegables y sección activa al desplazarse, y en móvil una barra superior con botón Menú que abre la barra como panel.",
+      "inLanguage": "es",
+      "url": "sitio.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sitio con barra lateral",
+          "item": "sitio.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <script>
     try {
       var t = localStorage.getItem('sami-theme');
@@ -227,6 +294,18 @@
       translateDom(document.body);
     });
   </script>
+  <noscript>
+    <div class="sami-noscript">
+      <h1>Sitio con barra lateral · SAMI</h1>
+      <p>Ejemplo de sitio de una página hecho solo con SAMI Components: barra lateral fija con grupos plegables, sección activa al desplazarse y, en móvil, una barra superior con botón Menú. Norte Labs es una empresa ficticia.</p>
+      <p>Las secciones (servicios, proceso, proyectos y contacto) son componentes interactivos y necesitan JavaScript.</p>
+      <ul>
+        <li><a href="components.html">Documentación y componentes</a></li>
+        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
+        <li><a href="../index.html">Demo SAMI Suite</a></li>
+      </ul>
+    </div>
+  </noscript>
 </body>
 
 </html>

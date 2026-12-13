@@ -3,9 +3,12 @@
 
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Navegación · SAMI</title>
   <meta name="description" content="Barras de navegación, megamenú, barras laterales, pestañas, migas y navegación inferior." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#2f6bea" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -18,11 +21,12 @@
   <link rel="alternate" hreflang="pt" href="components-navegacion.html?lang=pt" />
   <link rel="alternate" hreflang="x-default" href="components-navegacion.html" />
   <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
   <link rel="manifest" href="../manifest.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SAMI Components" />
   <meta property="og:title" content="Navegación · SAMI" />
-  <meta property="og:description" content="Web Components accesibles, seguros y en tres idiomas, con el código de cada uno para copiar y pegar." />
+  <meta property="og:description" content="Barras de navegación, megamenú, barras laterales, pestañas, migas y navegación inferior." />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="pt_BR" />
@@ -32,7 +36,60 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Navegación · SAMI" />
+  <meta name="twitter:description" content="Barras de navegación, megamenú, barras laterales, pestañas, migas y navegación inferior." />
   <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Navegación",
+      "description": "Barras de navegación, megamenú, barras laterales, pestañas, migas y navegación inferior.",
+      "inLanguage": "es",
+      "url": "components-navegacion.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Navegación",
+          "item": "components-navegacion.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <script>
     try {
       var t = localStorage.getItem('sami-theme');
@@ -108,7 +165,7 @@
     <div class="sami-gallery-cats">
       <section class="sami-gallery-cat" id="sami-gallery-cat-navegacion" data-icon="compass" aria-labelledby="sami-gallery-cat-navegacion-h">
         <header class="sami-gallery-cat__head">
-          <h2 class="sami-gallery-cat__title" id="sami-gallery-cat-navegacion-h">Navegación</h2>
+          <h1 class="sami-gallery-cat__title" id="sami-gallery-cat-navegacion-h">Navegación</h1>
           <p class="sami-gallery-cat__desc">Barras de navegación, megamenú, barras laterales, pestañas, migas y navegación inferior.</p>
         </header>
         <div class="sami-gallery-grid">
@@ -122,7 +179,8 @@
             <p class="sami-small sami-text-muted">«Más» agrupa las pestañas que no caben (cambia el ancho de la ventana):</p>
             <sami-nav-overflow id="navo" label="Secciones del proyecto" value="resumen"></sami-nav-overflow>
             <sami-nav-overflow id="navo-pill" variant="pill" label="Filtros rápidos" value="todos"></sami-nav-overflow>
-          </div>
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-navbar id="navbar" brand="SAMI Analytics" brand-href="#" expand="md" label="Sitio">
@@ -157,7 +215,6 @@
               document.querySelector('#navo-pill').items = [ /* … */ ];
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-mega">
@@ -165,7 +222,8 @@
           <p class="sami-small sami-text-muted">Si los subenlaces tienen <code>group</code> (o el enlace lleva <code>mega: true</code>), el submenú se abre como panel ancho en columnas, con icono o miniatura. En móvil los grupos se ven en el panel lateral.</p>
           <sami-navbar brand="Norte Industrial" expand="md" items='[{"label":"Inicio","href":"#","current":true},{"label":"Servicios","children":[{"label":"Estructuras metálicas","href":"#","group":"Fabricación","description":"Naves, mezzanines y escaleras","icon":"layers"},{"label":"Calderería","href":"#","group":"Fabricación","description":"Tanques y tolvas","icon":"package"},{"label":"Mantenimiento","href":"#","group":"Servicio en planta","description":"Preventivo y correctivo","icon":"wrench"},{"label":"Montaje","href":"#","group":"Servicio en planta","description":"Grúas y equipos propios","icon":"truck"}]},{"label":"Sectores","mega":true,"children":[{"label":"Minería","href":"#","image":"img/almacen.svg","description":"Plantas concentradoras"},{"label":"Energía","href":"#","image":"img/oficina.svg","description":"Subestaciones"},{"label":"Industria","href":"#","image":"img/tienda.svg","description":"Alimentos y bebidas"},{"label":"Construcción","href":"#","image":"img/equipo.svg","description":"Obras civiles"}]},{"label":"Nosotros","href":"#"}]'>
             <sami-button slot="actions" variant="primary" size="sm" label="Cotizar"></sami-button>
-          </sami-navbar>
+          </sami-navbar>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted">Si los subenlaces tienen <code>group</code> (o el enlace lleva <code>mega: true</code>), el submenú se abre como panel ancho en columnas, con icono o miniatura. En móvil los grupos se ven en el panel lateral.</p>
@@ -174,7 +232,6 @@
               </sami-navbar>
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-side">
@@ -267,7 +324,8 @@
               <sami-menu-item icon="link" value="enlace">Copiar enlace</sami-menu-item>
             </sami-popover>
           </div>
-          <p class="sami-gallery-panel sami-gallery-menu-out" id="menu-out" aria-live="polite">Elige una opción de cualquier menú.</p>
+          <p class="sami-gallery-panel sami-gallery-menu-out" id="menu-out" aria-live="polite">Elige una opción de cualquier menú.</p>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-app-sidebar id="side-dark" label="Barra lateral oscura" logo-text="SA" workspace="analytics" workspaces='[{"value": "analytics", "label": "SAMI Analytics", "description": "Plan Pro · 12 usuarios"}, {"value": "norte", "label": "Norte Labs", "description": "Plan Growth · 24 usuarios"}, {"value": "delta", "label": "Norte Delta", "description": "Plan Starter · 3 usuarios"}]' workspace-actions='[{"separator": true}, {"label": "Crear espacio", "icon": "plus", "value": "new"}]' footer-avatar="Ana Torres" footer-heading="Ana Torres" footer-description="ana@sami-analytics.example" footer-menu='[{"label": "Mi perfil", "icon": "user", "value": "perfil"}, {"label": "Preferencias", "icon": "settings", "value": "prefs", "hint": "Ctrl+,"}, {"label": "Facturación", "icon": "credit-card", "value": "billing"}, {"separator": true}, {"heading": "Tema"}, {"label": "Claro", "type": "radio", "group": "tema", "value": "light"}, {"label": "Oscuro", "type": "radio", "group": "tema", "value": "dark"}, {"label": "Según el sistema", "type": "radio", "group": "tema", "value": "system", "checked": true}, {"separator": true}, {"label": "Cerrar sesión", "icon": "log-out", "tone": "danger", "value": "logout"}]' width="sm" resizable>
@@ -340,7 +398,6 @@
               document.querySelector('#open-side-drawer').addEventListener('click', e => console.log(e.detail));
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-sbcolors">
@@ -392,7 +449,8 @@
               <sami-button variant="primary" href="sitio.html" target="_blank" icon-end="external-link">Abrir el sitio de ejemplo</sami-button>
               <p class="sami-gallery-panel">El marco muestra la vista móvil: pulsa <strong>Menú</strong>. En una ventana de 1100 px o más la barra queda fija a la izquierda y la barra superior desaparece.</p>
             </div>
-          </div>
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-app-sidebar variant="dark" collapsible="false" heading="Oscuro" subheading="variant=&quot;dark&quot;" logo-text="NL" label="Barra lateral oscura">
@@ -420,7 +478,6 @@
               <sami-button variant="primary" href="sitio.html" target="_blank" icon-end="external-link">Abrir el sitio de ejemplo</sami-button>
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-nav">
@@ -435,7 +492,8 @@
             <sami-tabs id="tabs-pill" variant="pill" label="Periodo">
             </sami-tabs>
             <sami-stepper id="stepper" clickable current="1"></sami-stepper>
-          </div>
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-breadcrumbs id="crumbs" max-items="4"></sami-breadcrumbs>
@@ -473,7 +531,6 @@
               ];
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-vtabs">
@@ -483,7 +540,8 @@
             <div data-tab="seguridad" class="sami-gallery-panel">Contraseña, verificación en dos pasos y sesiones abiertas.</div>
             <div data-tab="avisos" class="sami-gallery-panel">Qué notificaciones recibes por correo y en la app.</div>
             <div data-tab="facturacion" class="sami-gallery-panel">Plan actual, método de pago y facturas.</div>
-          </sami-tabs>
+          </sami-tabs>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-tabs id="tabs-v" orientation="vertical" label="Ajustes de la cuenta">
@@ -498,7 +556,6 @@
               ];
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-spy">
@@ -516,7 +573,8 @@
               <p>Invita a tu equipo o envía un PDF cada lunes. Los permisos se gestionan por espacio de trabajo.</p>
               <p>Los enlaces públicos caducan a los 30 días.</p>
             </div>
-          </div>
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-grid sami-grid-cols-3 sami-gap-4">
@@ -535,14 +593,14 @@
               </div>
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-catnav">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-catnav">Navegación por categorías y selector de región</h3>
           <div class="sami-gallery-row sami-mb-4"><sami-locale-picker id="sami-gallery-locale"></sami-locale-picker><sami-locale-picker id="sami-gallery-locale-c" compact></sami-locale-picker></div>
           <sami-category-nav id="sami-gallery-catnav" label="Categorías"></sami-category-nav>
-          <div class="sami-mt-4"><sami-category-nav id="sami-gallery-catnav-tabs" variant="tabs" deselectable label="Categorías en pestañas"></sami-category-nav></div>
+          <div class="sami-mt-4"><sami-category-nav id="sami-gallery-catnav-tabs" variant="tabs" deselectable label="Categorías en pestañas"></sami-category-nav></div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-locale-picker id="sami-gallery-locale"></sami-locale-picker><sami-locale-picker id="sami-gallery-locale-c" compact></sami-locale-picker>
@@ -554,12 +612,12 @@
               document.querySelector('#sami-gallery-catnav-tabs').items = null /* tu valor */;
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-bn">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-bn">Navegación inferior (móvil)</h3>
-          <sami-bottom-nav id="bnav" always active="#/inicio" label="Navegación de la app"></sami-bottom-nav>
+          <sami-bottom-nav id="bnav" always active="#/inicio" label="Navegación de la app"></sami-bottom-nav>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-bottom-nav id="bnav" always active="#/inicio" label="Navegación de la app"></sami-bottom-nav>
@@ -574,14 +632,46 @@
               document.querySelector('#bnav').addEventListener('samiNavigate', e => console.log(e.detail));
             </script>
           </sami-code-snippet>
-
         </section>
 
         </div>
       </section>
     </div>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación"></nav>
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
+      <a class="sami-docs-pager__link is-prev" href="components-widgets.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Widgets</span></a>
+      <a class="sami-docs-pager__link is-next" href="components-busqueda.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Búsqueda y filtros</span></a>
+      <details class="sami-docs-pager__all">
+        <summary>Todas las páginas</summary>
+        <ol>
+        <li><a href="components.html">Guía</a></li>
+        <li><a href="components-marca.html">Marca y diseño</a></li>
+        <li><a href="components-personalizar.html">Personalizar y extender</a></li>
+        <li><a href="components-proyecto.html">Proyecto</a></li>
+        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
+        <li><a href="components-botones.html">Botones</a></li>
+        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
+        <li><a href="components-formularios.html">Formularios y campos</a></li>
+        <li><a href="components-fechas.html">Fechas y horas</a></li>
+        <li><a href="components-widgets.html">Widgets</a></li>
+        <li><strong aria-current="page">Navegación</strong></li>
+        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
+        <li><a href="components-alertas.html">Alertas y avisos</a></li>
+        <li><a href="components-capas.html">Modales y capas</a></li>
+        <li><a href="components-tablas.html">Tablas</a></li>
+        <li><a href="components-listas.html">Listas y árboles</a></li>
+        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
+        <li><a href="components-tarjetas.html">Tarjetas</a></li>
+        <li><a href="components-medios.html">Medios e imágenes</a></li>
+        <li><a href="components-mapas.html">Mapas</a></li>
+        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
+        <li><a href="components-documentos.html">Documentos y exportación</a></li>
+        <li><a href="components-colaboracion.html">Colaboración</a></li>
+        <li><a href="components-herramientas.html">Herramientas</a></li>
+        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
+        </ol>
+      </details>
+    </nav>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

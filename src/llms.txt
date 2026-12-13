@@ -12,6 +12,8 @@
 - [Demo SAMI Suite](index.html)
 - [Sitio de ejemplo: barra lateral fija, scrollspy y menú móvil](demo/sitio.html)
 - [Guía de inicio](docs/getting-started.md)
+- [SAMI en cualquier framework: React, Vue, Angular, Svelte, Solid, Qwik, Lit, Next.js, Nuxt, Astro, HTMX, Alpine, Hotwire, Blazor, Vaadin, Phoenix, Livewire, Rust, Python y sitios estáticos](docs/frameworks.md)
+- [Galería: una página por grupo y por categoría (components-marca.html, components-widgets.html…)](demo/components.html)
 - [Seguridad](docs/security.md)
 - [SEO](docs/seo.md)
 - [Compatibilidad con navegadores](docs/browser-support.md)

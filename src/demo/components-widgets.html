@@ -3,9 +3,12 @@
 
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Widgets · SAMI</title>
   <meta name="description" content="Hora del sistema, fecha actual, fecha y hora, relojes analógicos y del mundo, cuenta atrás, cronómetro, temporizador, avance del tiempo y estado del sistema. Se actualizan solos." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#2f6bea" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -18,11 +21,12 @@
   <link rel="alternate" hreflang="pt" href="components-widgets.html?lang=pt" />
   <link rel="alternate" hreflang="x-default" href="components-widgets.html" />
   <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
   <link rel="manifest" href="../manifest.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SAMI Components" />
   <meta property="og:title" content="Widgets · SAMI" />
-  <meta property="og:description" content="Web Components accesibles, seguros y en tres idiomas, con el código de cada uno para copiar y pegar." />
+  <meta property="og:description" content="Hora del sistema, fecha actual, fecha y hora, relojes analógicos y del mundo, cuenta atrás, cronómetro, temporizador, avance del tiempo y estado del sistema. Se actualizan solos." />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="pt_BR" />
@@ -32,7 +36,60 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Widgets · SAMI" />
+  <meta name="twitter:description" content="Hora del sistema, fecha actual, fecha y hora, relojes analógicos y del mundo, cuenta atrás, cronómetro, temporizador, avance del tiempo y estado del sistema. Se actualizan solos." />
   <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Widgets",
+      "description": "Hora del sistema, fecha actual, fecha y hora, relojes analógicos y del mundo, cuenta atrás, cronómetro, temporizador, avance del tiempo y estado del sistema. Se actualizan solos.",
+      "inLanguage": "es",
+      "url": "components-widgets.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Widgets",
+          "item": "components-widgets.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <script>
     try {
       var t = localStorage.getItem('sami-theme');
@@ -108,7 +165,7 @@
     <div class="sami-gallery-cats">
       <section class="sami-gallery-cat" id="sami-gallery-cat-widgets" data-icon="clock" aria-labelledby="sami-gallery-cat-widgets-h">
         <header class="sami-gallery-cat__head">
-          <h2 class="sami-gallery-cat__title" id="sami-gallery-cat-widgets-h">Widgets</h2>
+          <h1 class="sami-gallery-cat__title" id="sami-gallery-cat-widgets-h">Widgets</h1>
           <p class="sami-gallery-cat__desc">Hora del sistema, fecha actual, fecha y hora, relojes analógicos y del mundo, cuenta atrás, cronómetro, temporizador, avance del tiempo y estado del sistema. Se actualizan solos.</p>
         </header>
         <div class="sami-gallery-grid">
@@ -117,7 +174,7 @@
           <div class="sami-gallery-stack">
             <sami-clock show="time" size="lg" label="Hora del sistema"></sami-clock>
             <sami-clock show="time" hour12 seconds="false" show-zone label="Formato de 12 horas"></sami-clock>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-clock show="time" size="lg" label="Hora del sistema"></sami-clock>
@@ -131,7 +188,7 @@
           <div class="sami-gallery-row">
             <sami-clock show="date" variant="tile" label="Hoy"></sami-clock>
             <sami-clock show="date" date-style="long" label="Fecha"></sami-clock>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-clock show="date" variant="tile" label="Hoy"></sami-clock>
@@ -145,7 +202,7 @@
           <div class="sami-gallery-stack">
             <sami-clock show="datetime" show-zone label="Fecha y hora"></sami-clock>
             <sami-clock show="datetime" date-style="medium" seconds="false" size="sm" plain></sami-clock>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-clock show="datetime" show-zone label="Fecha y hora"></sami-clock>
@@ -159,7 +216,7 @@
           <div class="sami-gallery-row">
             <sami-clock variant="analog" label="Aquí"></sami-clock>
             <sami-clock variant="analog" timezone="Asia/Tokyo" label="Tokio" show-zone size="sm"></sami-clock>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-clock variant="analog" label="Aquí"></sami-clock>
@@ -170,7 +227,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-wg-world">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-wg-world">Relojes del mundo</h3>
-          <sami-world-clock label="Equipo de Norte Labs" zones="America/Mexico_City|Ciudad de México, America/Sao_Paulo|São Paulo, Europe/Madrid|Madrid, Asia/Tokyo|Tokio"></sami-world-clock>
+          <sami-world-clock label="Equipo de Norte Labs" zones="America/Mexico_City|Ciudad de México, America/Sao_Paulo|São Paulo, Europe/Madrid|Madrid, Asia/Tokyo|Tokio"></sami-world-clock>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-world-clock label="Equipo de Norte Labs" zones="America/Mexico_City|Ciudad de México, America/Sao_Paulo|São Paulo, Europe/Madrid|Madrid, Asia/Tokyo|Tokio"></sami-world-clock>
@@ -183,7 +240,8 @@
           <div class="sami-gallery-stack">
             <sami-countdown id="sami-gallery-countdown" label="Lanzamiento" size="lg"></sami-countdown>
             <sami-countdown id="sami-gallery-countdown-sm" label="Oferta" units="hours,minutes,seconds" size="sm"></sami-countdown>
-          </div>
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-countdown id="sami-gallery-countdown" label="Lanzamiento" size="lg"></sami-countdown>
@@ -194,12 +252,11 @@
               document.querySelector('#sami-gallery-countdown-sm').target = '2026-12-31T18:00:00Z';
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-wg-stopwatch">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-wg-stopwatch">Cronómetro</h3>
-          <sami-stopwatch id="sami-gallery-stopwatch" label="Cronómetro"></sami-stopwatch>
+          <sami-stopwatch id="sami-gallery-stopwatch" label="Cronómetro"></sami-stopwatch>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-stopwatch id="sami-gallery-stopwatch" label="Cronómetro"></sami-stopwatch>
@@ -209,7 +266,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-wg-timer">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-wg-timer">Temporizador</h3>
-          <sami-stopwatch mode="timer" duration="300" presets="60,300,900,1500" label="Pausa activa"></sami-stopwatch>
+          <sami-stopwatch mode="timer" duration="300" presets="60,300,900,1500" label="Pausa activa"></sami-stopwatch>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-stopwatch mode="timer" duration="300" presets="60,300,900,1500" label="Pausa activa"></sami-stopwatch>
@@ -219,7 +276,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-wg-progress">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-wg-progress">Avance del tiempo</h3>
-          <sami-time-progress periods="day,week,month,quarter,year"></sami-time-progress>
+          <sami-time-progress periods="day,week,month,quarter,year"></sami-time-progress>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-time-progress periods="day,week,month,quarter,year"></sami-time-progress>
@@ -229,7 +286,7 @@
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-wg-system">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-wg-system">Estado del sistema</h3>
-          <sami-system-status items="time,date,zone,language,connection,screen,scheme,battery,device,browser"></sami-system-status>
+          <sami-system-status items="time,date,zone,language,connection,screen,scheme,battery,device,browser"></sami-system-status>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-system-status items="time,date,zone,language,connection,screen,scheme,battery,device,browser"></sami-system-status>
@@ -241,7 +298,40 @@
       </section>
     </div>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación"></nav>
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
+      <a class="sami-docs-pager__link is-prev" href="components-fechas.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Fechas y horas</span></a>
+      <a class="sami-docs-pager__link is-next" href="components-navegacion.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Navegación</span></a>
+      <details class="sami-docs-pager__all">
+        <summary>Todas las páginas</summary>
+        <ol>
+        <li><a href="components.html">Guía</a></li>
+        <li><a href="components-marca.html">Marca y diseño</a></li>
+        <li><a href="components-personalizar.html">Personalizar y extender</a></li>
+        <li><a href="components-proyecto.html">Proyecto</a></li>
+        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
+        <li><a href="components-botones.html">Botones</a></li>
+        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
+        <li><a href="components-formularios.html">Formularios y campos</a></li>
+        <li><a href="components-fechas.html">Fechas y horas</a></li>
+        <li><strong aria-current="page">Widgets</strong></li>
+        <li><a href="components-navegacion.html">Navegación</a></li>
+        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
+        <li><a href="components-alertas.html">Alertas y avisos</a></li>
+        <li><a href="components-capas.html">Modales y capas</a></li>
+        <li><a href="components-tablas.html">Tablas</a></li>
+        <li><a href="components-listas.html">Listas y árboles</a></li>
+        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
+        <li><a href="components-tarjetas.html">Tarjetas</a></li>
+        <li><a href="components-medios.html">Medios e imágenes</a></li>
+        <li><a href="components-mapas.html">Mapas</a></li>
+        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
+        <li><a href="components-documentos.html">Documentos y exportación</a></li>
+        <li><a href="components-colaboracion.html">Colaboración</a></li>
+        <li><a href="components-herramientas.html">Herramientas</a></li>
+        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
+        </ol>
+      </details>
+    </nav>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

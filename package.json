@@ -2,6 +2,7 @@
   "name": "@jersson-arrivasplata-rojas/sami",
   "version": "0.1.0",
   "description": "Web Components (Stencil) para paneles de operación y analítica: shell, navegación, cifras, gráficos, tablas, informes, diálogos y notificaciones.",
+  "keywords": ["web-components", "custom-elements", "stencil", "design-system", "ui-components", "accessibility", "a11y", "i18n", "spanish", "portuguese", "react", "angular", "vue", "svelte", "nextjs", "nuxt", "htmx", "dashboard", "whiteboard", "calendar", "forms", "datatable"],
   "main": "dist/index.cjs.js",
   "module": "dist/index.js",
   "es2015": "dist/esm/index.mjs",

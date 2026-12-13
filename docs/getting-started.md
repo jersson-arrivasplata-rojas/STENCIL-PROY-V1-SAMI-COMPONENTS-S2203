@@ -78,6 +78,8 @@ document.querySelector('sami-text-field').addEventListener('samiChange', e => co
 | Angular | `frameworks/angular` (directivas y `ngModel`) o `CUSTOM_ELEMENTS_SCHEMA` + `defineCustomElements()`. |
 | Vue 3 | `frameworks/vue` (con `v-model`) o `app.config.compilerOptions.isCustomElement = t => t.startsWith('sami-')`. |
 
+Svelte, Solid, Qwik, Lit, Next.js, Nuxt, SvelteKit, Astro, HTMX, Alpine.js, Hotwire, Blazor, Phoenix LiveView, Rust, Python, generadores de sitios estáticos y más: [SAMI en cualquier framework](frameworks.md).
+
 Con un bundler (Vite, webpack…):
 
 ```js

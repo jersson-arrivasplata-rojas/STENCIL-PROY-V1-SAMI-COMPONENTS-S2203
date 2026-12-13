@@ -157,3 +157,15 @@ sami-app-shell .sami-gallery-cat { scroll-margin-top: 80px; }
 .sami-docs-pager__kind { font-size: var(--sami-text-xs); color: var(--sami-muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .sami-docs-pager__title { font-weight: 600; color: var(--sami-accent-text); }
 @media (max-width: 560px) { .sami-docs-pager { grid-template-columns: 1fr; } .sami-docs-pager__link.is-next { grid-column: auto; } }
+
+/* Cabecera de las páginas de la guía (un solo h1 por página) */
+.sami-docs-page-head { display: grid; gap: var(--sami-space-2); margin: 0 0 var(--sami-space-6); }
+.sami-docs-page-title { margin: 0; font-size: var(--sami-text-2xl); line-height: var(--sami-leading-tight); letter-spacing: -0.02em; }
+.sami-docs-page-lead { max-width: 72ch; margin: 0; color: var(--sami-muted); font-size: var(--sami-text-md); }
+
+/* Índice de páginas del paginador estático (sin JavaScript o en navegadores antiguos) */
+.sami-docs-pager__all { grid-column: 1 / -1; padding: var(--sami-space-3) var(--sami-space-4); border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); background: var(--sami-surface); }
+.sami-docs-pager__all summary { cursor: pointer; font-weight: 600; }
+.sami-docs-pager__all ol { margin: var(--sami-space-3) 0 0; padding-left: var(--sami-space-5); -webkit-columns: 14rem; columns: 14rem; }
+.sami-docs-pager__all li { margin: 2px 0; }
+.sami-docs-note { max-width: 72ch; margin: var(--sami-space-3) 0 0; color: var(--sami-muted); font-size: var(--sami-text-sm); }

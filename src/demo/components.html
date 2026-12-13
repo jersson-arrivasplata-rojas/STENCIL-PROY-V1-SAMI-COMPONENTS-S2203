@@ -3,9 +3,12 @@
 
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Componentes · SAMI</title>
   <meta name="description" content="Galería de SAMI Components: más de 150 Web Components accesibles y en español, inglés y portugués (formularios, navegación, tablas, gráficos, comercio, reservas), cada uno con su código para copiar y pegar." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#2f6bea" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -18,11 +21,12 @@
   <link rel="alternate" hreflang="pt" href="components.html?lang=pt" />
   <link rel="alternate" hreflang="x-default" href="components.html" />
   <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
   <link rel="manifest" href="../manifest.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SAMI Components" />
   <meta property="og:title" content="Galería de componentes · SAMI" />
-  <meta property="og:description" content="Web Components accesibles, seguros y en tres idiomas, con el código de cada uno para copiar y pegar." />
+  <meta property="og:description" content="Galería de SAMI Components: más de 150 Web Components accesibles y en español, inglés y portugués (formularios, navegación, tablas, gráficos, comercio, reservas), cada uno con su código para copiar y pegar." />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="pt_BR" />
@@ -32,6 +36,8 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Componentes · SAMI" />
+  <meta name="twitter:description" content="Galería de SAMI Components: más de 150 Web Components accesibles y en español, inglés y portugués (formularios, navegación, tablas, gráficos, comercio, reservas), cada uno con su código para copiar y pegar." />
   <meta name="twitter:image" content="img/sami-og.png" />
   <script type="application/ld+json">
     {
@@ -180,11 +186,77 @@
 
           // vite.config.js: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } })
         </script>
+        <script type="text/plain" data-language="html" data-label="Svelte">
+          <script>
+            import { onMount } from 'svelte';
+            import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+            import { defineCustomElements } from '@jersson-arrivasplata-rojas/sami/loader';
+            onMount(() => defineCustomElements());
+            let correo = '';
+          <\/script>
+
+          <!-- Svelte 5: onsamiChange · Svelte 4: on:samiChange -->
+          <sami-text-field label="Correo" onsamiChange={e => (correo = e.detail)}></sami-text-field>
+        </script>
+        <script type="text/plain" data-language="tsx" data-label="Next.js">
+          // app/sami-client.tsx
+          'use client';
+          import { useEffect } from 'react';
+          import { defineCustomElements } from '@jersson-arrivasplata-rojas/sami/loader';
+
+          export function SamiClient() {
+            useEffect(() => void defineCustomElements(), []);
+            return null;
+          }
+          // app/layout.tsx: import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css'; y <SamiClient /> en el <body>
+        </script>
+        <script type="text/plain" data-language="ts" data-label="Nuxt">
+          // nuxt.config.ts
+          export default defineNuxtConfig({
+            css: ['@jersson-arrivasplata-rojas/sami/dist/sami/sami.css'],
+            vue: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } },
+          });
+
+          // plugins/sami.client.ts
+          import { defineCustomElements } from '@jersson-arrivasplata-rojas/sami/loader';
+          export default defineNuxtPlugin(() => defineCustomElements());
+        </script>
+        <script type="text/plain" data-language="html" data-label="Astro">
+          ---
+          import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+          ---
+          <sami-button variant="primary" label="Reservar"></sami-button>
+
+          <script>
+            import { defineCustomElements } from '@jersson-arrivasplata-rojas/sami/loader';
+            defineCustomElements();
+          <\/script>
+        </script>
+        <script type="text/plain" data-language="html" data-label="HTMX · Alpine.js">
+          <!-- HTMX: los fragmentos que llegan del servidor se activan solos -->
+          <sami-text-field name="correo" label="Correo"
+            hx-post="/perfil" hx-trigger="samiChange delay:400ms" hx-target="#estado"></sami-text-field>
+
+          <!-- Alpine.js: .camel convierte sami-change en samiChange -->
+          <div x-data="{ correo: '' }">
+            <sami-text-field label="Correo" x-on:sami-change.camel="correo = $event.detail"></sami-text-field>
+          </div>
+        </script>
+        <script type="text/plain" data-language="html" data-label="Blazor · Phoenix · Livewire">
+          <!-- En la plantilla base del servidor (App.razor, root.html.heex, layouts/app.blade.php…) -->
+          <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
+          <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
+          <script nomodule src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.js"><\/script>
+
+          <!-- Y en las vistas, las etiquetas como cualquier HTML -->
+          <sami-button variant="primary" label="Guardar"></sami-button>
+        </script>
         <script type="text/plain" data-language="html" data-label="Idioma">
           <!-- es (por defecto), en o pt: SAMI toma el idioma de <html lang> -->
           <html lang="pt">
         </script>
       </sami-code-snippet>
+      <p class="sami-docs-note">¿Usas otro? SAMI son Web Components estándar: funcionan en cualquier tecnología que pinte HTML. La <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía de frameworks</a> explica más de 90: React, Preact, Solid, Qwik, Lit, Ember, Angular, Vue, Remix, SvelteKit, Gatsby, Fresh, Hotwire, jQuery, Blazor, Vaadin, Phoenix LiveView, Leptos, Streamlit, Elm, Hugo, Docusaurus, VitePress y más, y cómo convive con Tailwind, Bootstrap o Material UI.</p>
     </section>
 
     <section class="sami-docs-section" id="sami-docs-partial" aria-labelledby="sami-docs-partial-h">
@@ -282,7 +354,40 @@
       </sami-code-snippet>
     </section>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación"></nav>
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
+      <span></span>
+      <a class="sami-docs-pager__link is-next" href="components-marca.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Marca y diseño</span></a>
+      <details class="sami-docs-pager__all">
+        <summary>Todas las páginas</summary>
+        <ol>
+        <li><strong aria-current="page">Guía</strong></li>
+        <li><a href="components-marca.html">Marca y diseño</a></li>
+        <li><a href="components-personalizar.html">Personalizar y extender</a></li>
+        <li><a href="components-proyecto.html">Proyecto</a></li>
+        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
+        <li><a href="components-botones.html">Botones</a></li>
+        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
+        <li><a href="components-formularios.html">Formularios y campos</a></li>
+        <li><a href="components-fechas.html">Fechas y horas</a></li>
+        <li><a href="components-widgets.html">Widgets</a></li>
+        <li><a href="components-navegacion.html">Navegación</a></li>
+        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
+        <li><a href="components-alertas.html">Alertas y avisos</a></li>
+        <li><a href="components-capas.html">Modales y capas</a></li>
+        <li><a href="components-tablas.html">Tablas</a></li>
+        <li><a href="components-listas.html">Listas y árboles</a></li>
+        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
+        <li><a href="components-tarjetas.html">Tarjetas</a></li>
+        <li><a href="components-medios.html">Medios e imágenes</a></li>
+        <li><a href="components-mapas.html">Mapas</a></li>
+        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
+        <li><a href="components-documentos.html">Documentos y exportación</a></li>
+        <li><a href="components-colaboracion.html">Colaboración</a></li>
+        <li><a href="components-herramientas.html">Herramientas</a></li>
+        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
+        </ol>
+      </details>
+    </nav>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

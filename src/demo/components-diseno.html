@@ -3,9 +3,12 @@
 
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Diseño y rejilla · SAMI</title>
   <meta name="description" content="Rejilla, tipografía, utilidades, divisores, variantes de color y plantillas de acceso." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#2f6bea" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -18,11 +21,12 @@
   <link rel="alternate" hreflang="pt" href="components-diseno.html?lang=pt" />
   <link rel="alternate" hreflang="x-default" href="components-diseno.html" />
   <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
   <link rel="manifest" href="../manifest.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SAMI Components" />
   <meta property="og:title" content="Diseño y rejilla · SAMI" />
-  <meta property="og:description" content="Web Components accesibles, seguros y en tres idiomas, con el código de cada uno para copiar y pegar." />
+  <meta property="og:description" content="Rejilla, tipografía, utilidades, divisores, variantes de color y plantillas de acceso." />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="pt_BR" />
@@ -32,7 +36,60 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Diseño y rejilla · SAMI" />
+  <meta name="twitter:description" content="Rejilla, tipografía, utilidades, divisores, variantes de color y plantillas de acceso." />
   <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Diseño y rejilla",
+      "description": "Rejilla, tipografía, utilidades, divisores, variantes de color y plantillas de acceso.",
+      "inLanguage": "es",
+      "url": "components-diseno.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Diseño y rejilla",
+          "item": "components-diseno.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <script>
     try {
       var t = localStorage.getItem('sami-theme');
@@ -108,7 +165,7 @@
     <div class="sami-gallery-cats">
       <section class="sami-gallery-cat" id="sami-gallery-cat-diseno" data-icon="layout-grid" aria-labelledby="sami-gallery-cat-diseno-h">
         <header class="sami-gallery-cat__head">
-          <h2 class="sami-gallery-cat__title" id="sami-gallery-cat-diseno-h">Diseño y rejilla</h2>
+          <h1 class="sami-gallery-cat__title" id="sami-gallery-cat-diseno-h">Diseño y rejilla</h1>
           <p class="sami-gallery-cat__desc">Rejilla, tipografía, utilidades, divisores, variantes de color y plantillas de acceso.</p>
         </header>
         <div class="sami-gallery-grid">
@@ -119,7 +176,7 @@
               <sami-button variant="secondary" icon="download" label="Exportar"></sami-button>
               <sami-button variant="primary" icon="plus" label="Nueva factura"></sami-button>
             </div>
-          </sami-page-header>
+          </sami-page-header>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-page-header heading="Facturas" description="Comprobantes emitidos por Norte Labs S.A.C. en los últimos 30 días.">
@@ -188,7 +245,8 @@
                 </div>
               </div>
             </div>
-          </div>
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-vstack sami-gap-6">
@@ -248,7 +306,6 @@
               </div>
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-var">
@@ -268,7 +325,8 @@
               <sami-tooltip text="Izquierda" placement="left"><sami-button size="sm" label="Izquierda"></sami-button></sami-tooltip>
               <sami-tooltip text="Derecha" placement="right"><sami-button size="sm" label="Derecha"></sami-button></sami-tooltip>
             </div>
-          </div>
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-alert tone="info" variant="outline" heading="Contorno">Aviso con borde y barra lateral.</sami-alert>
@@ -290,7 +348,6 @@
               document.querySelector('#crumbs-dot').items = null /* tu valor */;
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-divider">
@@ -302,7 +359,8 @@
             <div class="sami-hstack sami-gap-3" style="block-size: 32px">
               <span>Editar</span><sami-divider orientation="vertical" spacing="none"></sami-divider><span>Duplicar</span><sami-divider orientation="vertical" spacing="none"></sami-divider><span>Archivar</span>
             </div>
-          </div>
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-divider></sami-divider>
@@ -313,7 +371,6 @@
               </div>
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-arrange">
@@ -332,7 +389,8 @@
               <div class="sami-panel" data-arrange-id="p3"><strong>Clientes</strong><p class="sami-small sami-text-muted sami-m-0">326</p></div>
               <div class="sami-panel" data-arrange-id="p4"><strong>Tickets</strong><p class="sami-small sami-text-muted sami-m-0">16 abiertos</p></div>
             </sami-arrange>
-          </div>
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Cualquier bloque dentro de <code>sami-arrange</code> se mueve arrastrándolo (o con Espacio y flechas) en modo edición. Fuera de él, queda fijo. Prueba a pasar bloques de una fila a otra.</p>
@@ -354,7 +412,6 @@
               document.querySelector('#sami-gallery-arr-reset').addEventListener('click', e => console.log(e.detail));
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-auth">
@@ -379,7 +436,8 @@
               </form>
               <p slot="footer" class="sami-m-0 sami-fs-xs sami-text-muted sami-text-center">Términos · Privacidad</p>
             </sami-auth-layout>
-          </sami-preview-frame>
+          </sami-preview-frame>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-hstack sami-flex-wrap sami-gap-3 sami-mb-4">
@@ -409,14 +467,46 @@
               document.querySelector('#sami-gallery-auth-device').addEventListener('samiChange', e => console.log(e.detail));
             </script>
           </sami-code-snippet>
-
         </section>
 
         </div>
       </section>
     </div>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación"></nav>
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
+      <a class="sami-docs-pager__link is-prev" href="components-proyecto.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Proyecto</span></a>
+      <a class="sami-docs-pager__link is-next" href="components-botones.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Botones</span></a>
+      <details class="sami-docs-pager__all">
+        <summary>Todas las páginas</summary>
+        <ol>
+        <li><a href="components.html">Guía</a></li>
+        <li><a href="components-marca.html">Marca y diseño</a></li>
+        <li><a href="components-personalizar.html">Personalizar y extender</a></li>
+        <li><a href="components-proyecto.html">Proyecto</a></li>
+        <li><strong aria-current="page">Diseño y rejilla</strong></li>
+        <li><a href="components-botones.html">Botones</a></li>
+        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
+        <li><a href="components-formularios.html">Formularios y campos</a></li>
+        <li><a href="components-fechas.html">Fechas y horas</a></li>
+        <li><a href="components-widgets.html">Widgets</a></li>
+        <li><a href="components-navegacion.html">Navegación</a></li>
+        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
+        <li><a href="components-alertas.html">Alertas y avisos</a></li>
+        <li><a href="components-capas.html">Modales y capas</a></li>
+        <li><a href="components-tablas.html">Tablas</a></li>
+        <li><a href="components-listas.html">Listas y árboles</a></li>
+        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
+        <li><a href="components-tarjetas.html">Tarjetas</a></li>
+        <li><a href="components-medios.html">Medios e imágenes</a></li>
+        <li><a href="components-mapas.html">Mapas</a></li>
+        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
+        <li><a href="components-documentos.html">Documentos y exportación</a></li>
+        <li><a href="components-colaboracion.html">Colaboración</a></li>
+        <li><a href="components-herramientas.html">Herramientas</a></li>
+        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
+        </ol>
+      </details>
+    </nav>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

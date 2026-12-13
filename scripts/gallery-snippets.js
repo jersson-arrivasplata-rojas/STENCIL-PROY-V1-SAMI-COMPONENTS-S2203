@@ -12,6 +12,11 @@
  * - Añade una pestaña JavaScript con las propiedades que la galería asigna por
  *   código (listas, fechas, funciones) y los eventos que escucha.
  *
+ * Mantiene también lo que cada página necesita sin JavaScript (navegadores antiguos o
+ * de texto y buscadores que no ejecutan scripts): metadatos de compatibilidad,
+ * og/twitter con el título y la descripción de la página, datos estructurados
+ * (JSON-LD con migas) y un paginador estático con el índice de todas las páginas.
+ *
  * Es idempotente: vuelve a generar los cuadros cada vez.
  *   node scripts/gallery-snippets.js
  */
@@ -303,10 +308,97 @@ function pageInfo(file, html) {
   const title = (/<body[^>]*\sdata-page-title="([^"]*)"/.exec(noCode) || [])[1] || '';
   const cat = /<section class="sami-gallery-cat" id="sami-gallery-cat-([\w-]+)" data-icon="([^"]+)"/.exec(noCode);
   const ids = [];
-  noCode.replace(/<(?:section|h2|h3)\b[^>]*\sid="([^"]+)"/g, (_, id) => ids.push(id));
+  noCode.replace(/<(?:section|h1|h2|h3)\b[^>]*\sid="([^"]+)"/g, (_, id) => ids.push(id));
   const info = { file, title };
   if (cat) Object.assign(info, { cat: cat[1], icon: cat[2], cards: (noCode.match(/<section class="sami-gallery-card[\s"]/g) || []).length });
   return { info, ids };
+}
+
+const AUTHOR = 'Jersson G. Arrivasplata Rojas';
+const escAttr = v => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const escText = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const metaContent = (html, re) => {
+  const m = re.exec(html);
+  return m ? m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&') : '';
+};
+
+/** Inserta `line` después de la etiqueta que casa con `after` si `has` no está ya en la página. */
+function ensureHead(html, has, after, line) {
+  if (has.test(html)) return html;
+  return html.replace(after, m => `${m}\n  ${line}`);
+}
+
+/** Nombre de la página en el paginador y en las migas. */
+const navTitle = p => (p.file === 'components.html' ? 'Guía' : p.title);
+
+/** Lo que la página necesita sin JavaScript: metadatos, JSON-LD y paginador estático. */
+function staticPage(name, pages) {
+  const file = path.join(DEMO, name);
+  let html = fs.readFileSync(file, 'utf8');
+  const i = pages.findIndex(p => p.file === name);
+  const page = pages[i];
+  const desc = metaContent(html, /<meta name="description" content="([^"]*)"/);
+  const title = metaContent(html, /<title>([^<]*)<\/title>/);
+
+  // Compatibilidad: modo estándar en IE/Edge antiguo y motor WebKit/Blink en los navegadores de doble motor (360, QQ, Sogou…)
+  html = ensureHead(html, /http-equiv="X-UA-Compatible"/, /<meta charset="utf-8" \/>/, '<meta http-equiv="X-UA-Compatible" content="IE=edge" />');
+  html = ensureHead(html, /name="renderer"/, /<meta http-equiv="X-UA-Compatible"[^>]*>/, '<meta name="renderer" content="webkit" />');
+  html = ensureHead(html, /name="author"/, /<meta name="description"[^>]*>/, `<meta name="author" content="${AUTHOR}" />`);
+  html = ensureHead(html, /rel="apple-touch-icon"/, /<link rel="icon"[^>]*>/, '<link rel="apple-touch-icon" href="img/sami-mark-180.png" />');
+  // Redes sociales y buscadores con IA: el título y la descripción de esta página
+  html = html.replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${escAttr(desc)}$2`);
+  html = ensureHead(html, /name="twitter:title"/, /<meta name="twitter:card"[^>]*>/, '<meta name="twitter:title" content="" />');
+  html = ensureHead(html, /name="twitter:description"/, /<meta name="twitter:title"[^>]*>/, '<meta name="twitter:description" content="" />');
+  html = html.replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${escAttr(title)}$2`);
+  html = html.replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${escAttr(desc)}$2`);
+
+  // Datos estructurados (la portada tiene los suyos): artículo técnico + migas
+  if (name !== 'components.html') {
+    const ld = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'TechArticle',
+          headline: page.title,
+          description: desc,
+          inLanguage: 'es',
+          url: name,
+          isPartOf: { '@type': 'WebSite', name: 'SAMI Components', url: 'components.html' },
+          author: { '@type': 'Person', name: AUTHOR, url: 'https://jerssonarrivasplata.com' },
+          about: { '@type': 'SoftwareSourceCode', name: 'SAMI Components', programmingLanguage: ['TypeScript', 'HTML', 'CSS'], license: 'https://opensource.org/licenses/MIT' },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'SAMI Components', item: 'components.html' },
+            { '@type': 'ListItem', position: 2, name: page.title, item: name },
+          ],
+        },
+      ],
+    };
+    const block = `<script type="application/ld+json" data-sami-page>\n${JSON.stringify(ld, null, 2).replace(/<\//g, '<\\/')}\n  </script>`;
+    if (/<script type="application\/ld\+json" data-sami-page>[\s\S]*?<\/script>/.test(html)) {
+      html = html.replace(/<script type="application\/ld\+json" data-sami-page>[\s\S]*?<\/script>/, () => block);
+    } else {
+      html = html.replace(/(<meta name="twitter:image"[^>]*>)/, m => `${m}\n  ${block}`);
+    }
+  }
+
+  // Paginador estático: anterior / siguiente y el índice completo. Con JavaScript, docs.js lo
+  // cambia por el suyo (traducido); sin él, sirve para navegar y a los rastreadores.
+  const link = (p, kind) =>
+    p
+      ? `<a class="sami-docs-pager__link is-${kind}" href="${p.file}" rel="${kind}"><span class="sami-docs-pager__kind">${kind === 'prev' ? 'Anterior' : 'Siguiente'}</span><span class="sami-docs-pager__title">${escText(navTitle(p))}</span></a>`
+      : '<span></span>';
+  const list = pages
+    .map(p => `<li>${p.file === name ? `<strong aria-current="page">${escText(navTitle(p))}</strong>` : `<a href="${p.file}">${escText(navTitle(p))}</a>`}</li>`)
+    .join('\n        ');
+  const pager =
+    `\n      ${link(pages[i - 1], 'prev')}\n      ${link(pages[i + 1], 'next')}` +
+    `\n      <details class="sami-docs-pager__all">\n        <summary>Todas las páginas</summary>\n        <ol>\n        ${list}\n        </ol>\n      </details>\n    `;
+  html = html.replace(/(<nav class="sami-docs-pager" id="sami-docs-pager"[^>]*>)[\s\S]*?(<\/nav>)/, (m, a, b) => a + pager + b);
+
+  if (html !== fs.readFileSync(file, 'utf8')) fs.writeFileSync(file, html);
 }
 
 function run() {
@@ -333,6 +425,7 @@ function run() {
     `export const GALLERY_PAGES = ${JSON.stringify(pages, null, 2)};\n\n` +
     '/** En qué página está cada sección y cada tarjeta (para enlaces entre páginas y enlaces antiguos). */\n' +
     `export const GALLERY_IDS = ${JSON.stringify(where, null, 2)};\n`;
+  PAGES.forEach(name => staticPage(name, pages));
   const out = path.join(DEMO, 'gallery-map.js');
   if (!fs.existsSync(out) || fs.readFileSync(out, 'utf8') !== map) fs.writeFileSync(out, map);
   console.log(`cuadros «Cómo usarlo»: ${total} en ${pages.length} páginas`);
