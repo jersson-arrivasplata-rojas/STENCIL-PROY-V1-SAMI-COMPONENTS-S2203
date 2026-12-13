@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Librerías y recursos · SAMI</title>
+  <meta name="description" content="Ejemplo de sección «Librerías y recursos» hecha solo con SAMI: filtros con recuento, tarjeta destacada en oscuro con cifras y código, tarjetas disponibles y en preparación." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="robots" content="index, follow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="canonical" href="recursos.html" />
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      var l = (/[?&]lang=(es|en|pt)\b/.exec(location.search) || [])[1] || localStorage.getItem('sami-lang');
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+  <style>
+    /* Solo el layout del ejemplo y la decoración de marca: los colores salen de los tokens */
+    body { margin: 0; background: var(--sami-bg); color: var(--sami-ink); }
+    .rec { max-width: 1200px; margin-inline: auto; padding: var(--sami-space-6) var(--sami-space-5) var(--sami-space-10); }
+    .rec-demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sami-space-3); margin-bottom: var(--sami-space-8); padding: var(--sami-space-3) var(--sami-space-4); border: var(--sami-border-width) dashed var(--sami-line-strong); border-radius: var(--sami-radius-lg); font-size: var(--sami-text-sm); color: var(--sami-muted); }
+    .rec-demo strong { color: var(--sami-ink); }
+    .rec-demo a { color: var(--sami-accent-text); }
+    .rec-filter { margin-block: var(--sami-space-8) var(--sami-space-4); }
+    .rec-grid { --sami-min: 300px; }
+
+    /* Tarjetas normales: sami-panel; «En preparación» con sami-panel--dashed, pero alineada a la izquierda */
+    .rec-card { display: flex; flex-direction: column; gap: var(--sami-space-2); }
+    .rec-card.sami-panel--dashed { align-items: stretch; justify-content: flex-start; text-align: start; color: var(--sami-ink); }
+    .rec-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sami-space-2); }
+    .rec-card .sami-panel__title { margin: var(--sami-space-2) 0 0; }
+    .rec-card .sami-panel__actions { margin-top: auto; padding-top: var(--sami-space-4); }
+    .rec-card sami-alert ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--sami-space-1); }
+    .rec-card sami-alert p { margin: var(--sami-space-2) 0 0; }
+
+    /* Tarjeta destacada: un bloque siempre oscuro (data-theme="dark") que ocupa toda la fila */
+    .rec-feat { grid-column: 1 / -1; position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--sami-space-6) var(--sami-space-8); padding: var(--sami-space-8); border-radius: var(--sami-radius-lg); background: var(--sami-surface); color: var(--sami-ink); }
+
+    /* La franja de degradado de 3 px: es CSS propio, no un atributo ni un componente.
+       Se define como variable para cambiarla sin tocar la regla. Los tres colores son tokens,
+       así siguen a tu marca (applyTheme) y al tema oscuro. */
+    .rec-feat { --rec-stripe: linear-gradient(90deg, var(--sami-accent), var(--sami-discovery-solid), var(--sami-series-2)); }
+    .rec-feat::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--rec-stripe); }
+
+    .rec-feat__main, .rec-feat__side { display: flex; flex-direction: column; gap: var(--sami-space-4); min-width: 0; }
+    .rec-feat__title { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; letter-spacing: -0.02em; }
+    .rec-feat__title em { font-style: normal; color: var(--sami-accent-text); }
+    .rec-feat__text { margin: 0; max-width: 52ch; color: var(--sami-ink-2); line-height: var(--sami-leading); }
+    .rec-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sami-space-2); }
+    .rec-tour { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sami-space-2); }
+    .rec-tour .sami-panel { padding: var(--sami-space-4); background: var(--sami-surface-2); }
+    .rec-tour .sami-panel__title { margin: 0; font-size: var(--sami-text-md, 1rem); }
+    .rec-links a { color: var(--sami-ink-2); }
+    .rec-links a:hover { color: var(--sami-ink); }
+
+    .rec-how { margin-top: var(--sami-space-10); }
+    @media (max-width: 900px) { .rec-feat { grid-template-columns: minmax(0, 1fr); padding: var(--sami-space-6); } }
+    @media (max-width: 480px) { .rec-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+
+<body class="sami-body">
+  <main class="rec">
+    <div class="rec-demo" role="group" aria-label="Opciones del ejemplo">
+      <strong>Ejemplo:</strong>
+      <span>la sección «Librerías y recursos» rehecha solo con SAMI.</span>
+      <sami-theme-toggle></sami-theme-toggle>
+      <sami-language-switcher id="rec-lang" storage-key="sami-lang"></sami-language-switcher>
+      <a href="components.html">Volver a la documentación</a>
+    </div>
+
+    <section aria-labelledby="rec-h">
+      <sami-section-heading id="rec-head" heading-id="rec-h" heading="Librerías y recursos"></sami-section-heading>
+      <sami-chip-group id="rec-filter" class="rec-filter" value="all"></sami-chip-group>
+      <div class="sami-grid-auto rec-grid" id="rec-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="rec-how" aria-labelledby="rec-how-h">
+      <sami-section-heading heading-id="rec-how-h" heading="Cómo se hace la franja de degradado"
+        description="SAMI trae la franja de un color (clase sami-panel--accent). El degradado es decoración de marca: un ::before con tokens."></sami-section-heading>
+      <sami-code-snippet heading="Franja superior">
+        <script type="text/plain" data-label="Un color (SAMI)" data-language="html">
+<article class="sami-panel sami-panel--accent">…</article>
+        </script>
+        <script type="text/plain" data-label="Degradado (CSS propio)" data-language="css">
+/* Tu clase en el contenedor + ::before */
+.destacada {
+  position: relative;
+  overflow: hidden;
+  --franja: linear-gradient(90deg, var(--sami-accent), var(--sami-discovery-solid), var(--sami-series-2));
+}
+.destacada::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--franja);
+}
+        </script>
+      </sami-code-snippet>
+    </section>
+  </main>
+
+  <script type="module">
+    // Textos en tres idiomas; los componentes SAMI traducen los suyos con <html lang>
+    const T = {
+      es: { h: 'Librerías y recursos', lede: 'Librerías, plantillas y guías abiertas para la comunidad que ya puedes usar, y dos paquetes de IA en preparación que también serán públicos.', filter: 'Filtrar recursos', all: 'Todo', on: 'Disponible', soon: 'En preparación', baseH: 'Lo que ya construí y uso', baseN: 'Hecho en contexto bancario: el código no es público.', baseL: 'Ver cómo funciona →' },
+      en: { h: 'Libraries and resources', lede: 'Open libraries, templates and guides for the community that you can use today, and two AI packs in preparation that will also be public.', filter: 'Filter resources', all: 'All', on: 'Available', soon: 'In preparation', baseH: 'What I have already built and use', baseN: 'Built in a banking context: the code is not public.', baseL: 'See how it works →' },
+      pt: { h: 'Bibliotecas e recursos', lede: 'Bibliotecas, templates e guias abertos à comunidade que você já pode usar, e dois pacotes de IA em preparação que também serão públicos.', filter: 'Filtrar recursos', all: 'Tudo', on: 'Disponível', soon: 'Em preparação', baseH: 'O que já construí e uso', baseN: 'Feito em contexto bancário: o código não é público.', baseL: 'Ver como funciona →' },
+    };
+    const SITE = 'https://jerssonarrivasplata.com/';
+    const PROD = [
+      { id: 'sami', st: 'on', feat: true,
+        k: { es: 'Librería de UI · Código abierto', en: 'UI library · Open source', pt: 'Biblioteca de UI · Código aberto' },
+        h: 'SAMI', hs: 'Components',
+        p: { es: 'Escribes una etiqueta y obtienes un componente accesible, en tu idioma y con tu marca. Son Web Components estándar: funcionan igual en HTML puro, React, Angular, Vue o el framework que uses. Pruébalos en vivo antes de instalar nada.', en: 'Write one tag and you get an accessible component, in your language and with your brand. They are standard Web Components: they work the same in plain HTML, React, Angular, Vue or whatever framework you use. Try them live before you install anything.', pt: 'Escreva uma tag e você tem um componente acessível, no seu idioma e com a sua marca. São Web Components padrão: funcionam igual em HTML puro, React, Angular, Vue ou no framework que você usar. Experimente ao vivo antes de instalar qualquer coisa.' },
+        codeL: { es: 'Guardar', en: 'Save', pt: 'Salvar' },
+        chips: [{ es: 'Accesible', en: 'Accessible', pt: 'Acessível' }, { es: 'Español, inglés y portugués', en: 'English, Spanish and Portuguese', pt: 'Português, espanhol e inglês' }, { es: 'Tu marca con un solo color', en: 'Your brand from one colour', pt: 'Sua marca com uma só cor' }, 'Microfrontends', { es: 'CSP estricta', en: 'Strict CSP', pt: 'CSP estrita' }, { es: 'Licencia MIT', en: 'MIT licence', pt: 'Licença MIT' }],
+        stats: [['208', { es: 'componentes', en: 'components', pt: 'componentes' }], ['24', { es: 'categorías', en: 'categories', pt: 'categorias' }], ['285', { es: 'iconos', en: 'icons', pt: 'ícones' }], ['3', { es: 'idiomas', en: 'languages', pt: 'idiomas' }]],
+        tourH: { es: 'Míralo funcionando', en: 'See it working', pt: 'Veja funcionando' },
+        tour: [
+          [{ es: 'Catálogo de componentes', en: 'Component catalogue', pt: 'Catálogo de componentes' }, { es: 'Cada componente con ejemplos en vivo y su API completa.', en: 'Every component with live examples and its full API.', pt: 'Cada componente com exemplos ao vivo e sua API completa.' }, 'componentes.html'],
+          [{ es: 'SAMI Suite: un dashboard real', en: 'SAMI Suite: a real dashboard', pt: 'SAMI Suite: um dashboard real' }, { es: 'Más de cien pantallas de gestión hechas solo con SAMI.', en: 'Over a hundred management screens built only with SAMI.', pt: 'Mais de cem telas de gestão feitas só com SAMI.' }, 'ejemplos.html'],
+          [{ es: 'App móvil', en: 'Mobile app', pt: 'App móvel' }, { es: 'Hojas, gestos y zonas seguras para Android e iOS.', en: 'Sheets, gestures and safe areas for Android and iOS.', pt: 'Folhas, gestos e áreas seguras para Android e iOS.' }, 'movil.html'],
+          [{ es: 'SAMI Skills para IA', en: 'SAMI Skills for AI', pt: 'SAMI Skills para IA' }, { es: 'Claude, Copilot, Cursor o Codex construyen pantallas con SAMI sin inventar componentes.', en: 'Claude, Copilot, Cursor or Codex build screens with SAMI without inventing components.', pt: 'Claude, Copilot, Cursor ou Codex constroem telas com SAMI sem inventar componentes.' }, 'components-skills.html'],
+        ],
+        cta: [{ es: 'Explorar SAMI en vivo', en: 'Explore SAMI live', pt: 'Explorar o SAMI ao vivo' }, 'components.html'],
+        links: [[{ es: 'Código', en: 'Code', pt: 'Código' }, 'https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203'], ['npm', 'https://www.npmjs.com/package/@jersson-arrivasplata-rojas/sami'], [{ es: 'Leer la presentación', en: 'Read the overview', pt: 'Ler a apresentação' }, SITE + 'blog/sami-componentes-web-stenciljs.html']] },
+      { id: 'solid', st: 'on',
+        k: { es: 'Recurso de arquitectura', en: 'Architecture resource', pt: 'Recurso de arquitetura' },
+        h: { es: 'Plantillas SOLID en TypeScript', en: 'SOLID templates in TypeScript', pt: 'Templates SOLID em TypeScript' },
+        p: { es: 'Cinco repositorios, uno por principio, para estudiar o enseñar diseño.', en: 'Five repositories, one per principle, to study or teach design.', pt: 'Cinco repositórios, um por princípio, para estudar ou ensinar design.' },
+        links: [[{ es: 'Ver recurso', en: 'View resource', pt: 'Ver recurso' }, SITE + 'blog/plantillas-solid-en-typescript.html']] },
+      { id: 'owasp', st: 'on',
+        k: { es: 'Guía técnica', en: 'Technical guide', pt: 'Guia técnico' },
+        h: { es: 'OWASP Top 10 en Node.js', en: 'OWASP Top 10 in Node.js', pt: 'OWASP Top 10 em Node.js' },
+        p: { es: 'Cada categoría del Top 10 con los ejemplos de código que la mitigan.', en: 'Each Top 10 category with the code examples that mitigate it.', pt: 'Cada categoria do Top 10 com os exemplos de código que a mitigam.' },
+        links: [[{ es: 'Leer guía', en: 'Read guide', pt: 'Ler guia' }, SITE + 'blog/owasp-top-10-2021-en-nodejs.html']] },
+      { id: 'ai-agents', st: 'soon',
+        k: { es: 'Agentes de IA', en: 'AI agents', pt: 'Agentes de IA' },
+        h: { es: 'Agentes de IA para ingeniería de software', en: 'AI agents for software engineering', pt: 'Agentes de IA para engenharia de software' },
+        p: { es: 'Agentes especializados para tareas del ciclo de desarrollo, listos para adaptar a tu equipo.', en: 'Specialised agents for development-cycle tasks, ready to adapt to your team.', pt: 'Agentes especializados para tarefas do ciclo de desenvolvimento, prontos para adaptar à sua equipe.' },
+        x: [{ es: 'Fábrica que genera agentes según la necesidad, desde especificaciones y plantillas', en: 'A factory that generates agents on demand from specs and templates', pt: 'Fábrica que gera agentes conforme a necessidade, a partir de especificações e templates' }, { es: 'Agente que analiza microservicios y escribe su README como memoria reutilizable', en: 'An agent that analyses microservices and writes their README as reusable memory', pt: 'Agente que analisa microsserviços e escreve o README como memória reutilizável' }, { es: 'Uso de esa memoria para consultas, diagramas y nuevos proyectos', en: 'Using that memory for queries, diagrams and new projects', pt: 'Uso dessa memória para consultas, diagramas e novos projetos' }, { es: 'Agente que genera el changelog a partir de los commits', en: 'An agent that generates the changelog from commits', pt: 'Agente que gera o changelog a partir dos commits' }] },
+      { id: 'skills', st: 'soon',
+        k: { es: 'Skills, prompts y plantillas', en: 'Skills, prompts and templates', pt: 'Skills, prompts e templates' },
+        h: { es: 'Paquetes de skills y prompts', en: 'Skill and prompt packs', pt: 'Pacotes de skills e prompts' },
+        p: { es: 'Skills, prompts y plantillas especializadas para trabajar con Claude, Claude Code y GitHub Copilot.', en: 'Specialised skills, prompts and templates for Claude, Claude Code and GitHub Copilot.', pt: 'Skills, prompts e templates especializados para trabalhar com Claude, Claude Code e GitHub Copilot.' },
+        x: [{ es: 'Skills y prompts por dominio, con comandos de chat para crear, validar y actualizar', en: 'Domain skills and prompts, with chat commands to create, validate and update', pt: 'Skills e prompts por domínio, com comandos de chat para criar, validar e atualizar' }, { es: 'Plantillas de agente, skill, feature, memoria y evaluación', en: 'Templates for agent, skill, feature, memory and evaluation', pt: 'Templates de agente, skill, feature, memória e avaliação' }, { es: 'Instrucciones de proyecto por capas para GitHub Copilot', en: 'Layered project instructions for GitHub Copilot', pt: 'Instruções de projeto em camadas para o GitHub Copilot' }, { es: 'Mi skill design-engineering, aplicada en este sitio', en: 'My design-engineering skill, applied to this site', pt: 'Minha skill design-engineering, aplicada neste site' }] },
+    ];
+
+    const lang = () => (['es', 'en', 'pt'].includes(document.documentElement.lang) ? document.documentElement.lang : 'es');
+    const tr = v => (typeof v === 'string' ? v : v[lang()]);
+
+    /** Crea un elemento: atributos (con «.prop» asigna propiedad) e hijos (texto o nodos). Sin innerHTML. */
+    function el(tag, attrs = {}, ...kids) {
+      const n = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v === false || v == null) continue;
+        if (k.startsWith('.')) n[k.slice(1)] = v;
+        else n.setAttribute(k, v === true ? '' : v);
+      }
+      n.append(...kids.flat().filter(k => k != null && k !== false));
+      return n;
+    }
+    const ext = href => (href.startsWith('http') ? { rel: 'noopener', target: '_blank' } : {});
+    const status = st => el('sami-badge', st === 'on' ? { tone: 'success', dot: true } : { tone: 'pending', variant: 'outline', dot: true }, T[lang()][st]);
+
+    function featCard(p) {
+      const L = T[lang()];
+      return el('article', { class: 'rec-feat', 'data-theme': 'dark' },
+        el('div', { class: 'rec-feat__main' },
+          el('div', { class: 'rec-meta' }, el('p', { class: 'sami-panel__eyebrow' }, tr(p.k)), status(p.st)),
+          el('h3', { class: 'rec-feat__title' }, p.h + ' ', el('em', {}, p.hs)),
+          el('p', { class: 'rec-feat__text' }, tr(p.p)),
+          el('sami-code-snippet', { 'hide-heading': true, language: 'html', code: `<sami-button variant="primary" label="${tr(p.codeL)}"></sami-button>` }),
+          el('div', { class: 'sami-cluster', style: '--sami-gap: var(--sami-space-2)' },
+            p.chips.map(c => el('sami-badge', { variant: 'outline', tone: 'neutral' }, tr(c)))),
+          el('div', { class: 'sami-cluster rec-links' },
+            el('sami-button', { variant: 'primary', href: p.cta[1], 'icon-end': 'arrow-up-right', label: tr(p.cta[0]) }),
+            p.links.map(([n, href]) => el('a', { href, ...ext(href) }, tr(n))))),
+        el('div', { class: 'rec-feat__side' },
+          el('div', { class: 'rec-stats' }, p.stats.map(([v, l]) => el('sami-stat', { value: v, label: tr(l) }))),
+          el('p', { class: 'sami-panel__eyebrow' }, tr(p.tourH)),
+          el('ul', { class: 'rec-tour' }, p.tour.map(([h, d, href]) => el('li', {},
+            el('article', { class: 'sami-panel sami-panel--interactive' },
+              el('h4', { class: 'sami-panel__title' }, el('a', { class: 'sami-stretched-link', href }, tr(h))),
+              el('p', { class: 'sami-panel__text' }, tr(d))))))));
+    }
+
+    function card(p) {
+      const L = T[lang()];
+      return el('article', { class: 'sami-panel rec-card' + (p.st === 'soon' ? ' sami-panel--dashed' : '') },
+        el('div', { class: 'rec-meta' }, el('p', { class: 'sami-panel__eyebrow' }, tr(p.k)), status(p.st)),
+        el('h3', { class: 'sami-panel__title' }, tr(p.h)),
+        el('p', { class: 'sami-panel__text' }, tr(p.p)),
+        p.x && el('sami-alert', { tone: 'info', heading: L.baseH },
+          el('ul', {}, p.x.map(i => el('li', {}, tr(i)))),
+          el('p', {}, L.baseN + ' ', el('a', { href: SITE + 'blog/fabrica-de-agentes-en-banca.html', ...ext(SITE) }, L.baseL))),
+        p.st === 'on' && el('div', { class: 'sami-panel__actions' },
+          (p.links || []).map(([n, href]) => el('a', { href, ...ext(href) }, tr(n)))));
+    }
+
+    const head = document.getElementById('rec-head');
+    const filter = document.getElementById('rec-filter');
+    const grid = document.getElementById('rec-grid');
+    let current = 'all';
+
+    function draw() {
+      const L = T[lang()];
+      const count = k => PROD.filter(p => k === 'all' || p.st === k).length;
+      head.heading = L.h;
+      head.description = L.lede;
+      filter.label = L.filter;
+      filter.options = ['all', 'on', 'soon'].map(k => ({ value: k, label: L[k], count: count(k) }));
+      filter.value = current;
+      grid.replaceChildren(...PROD.filter(p => current === 'all' || p.st === current).map(p => (p.feat ? featCard(p) : card(p))));
+    }
+
+    filter.addEventListener('samiChange', e => { current = e.detail || 'all'; draw(); });
+    document.getElementById('rec-lang').addEventListener('samiChange', () => requestAnimationFrame(draw));
+    customElements.whenDefined('sami-chip-group').then(draw);
+  </script>
+</body>
+
+</html>

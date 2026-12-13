@@ -85,6 +85,7 @@ const GUIDE = [
     heading: 'Personalizar y extender',
     items: [
       { label: 'Estilos desde un solo lugar', href: '#sami-docs-tokens', icon: 'settings' },
+      { label: 'CSS de cualquier componente', href: '#sami-docs-override', icon: 'paintbrush' },
       { label: 'Validación con pattern', href: '#sami-docs-pattern', icon: 'check' },
       { label: 'Funciones JavaScript', href: '#sami-docs-functions', icon: 'square-code' },
       { label: 'Añadir un idioma', href: '#sami-docs-i18n', icon: 'globe' },

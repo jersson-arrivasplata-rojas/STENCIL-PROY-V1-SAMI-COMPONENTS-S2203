@@ -247,6 +247,8 @@ export const GALLERY_IDS = {
   "sami-docs-own-check": "components-marca.html",
   "sami-docs-tokens": "components-personalizar.html",
   "sami-docs-tokens-h": "components-personalizar.html",
+  "sami-docs-override": "components-personalizar.html",
+  "sami-docs-override-h": "components-personalizar.html",
   "sami-docs-pattern": "components-personalizar.html",
   "sami-docs-pattern-h": "components-personalizar.html",
   "sami-docs-functions": "components-personalizar.html",

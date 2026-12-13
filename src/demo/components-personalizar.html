@@ -7,7 +7,7 @@
   <meta name="renderer" content="webkit" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Personalizar y extender · SAMI</title>
-  <meta name="description" content="Tokens, validación con pattern, funciones JavaScript, idiomas, componentes propios, microfrontends y sitios web con SAMI Components." />
+  <meta name="description" content="Tokens, CSS de cualquier componente, validación con pattern, funciones JavaScript, idiomas, componentes propios, microfrontends y sitios web con SAMI Components." />
   <meta name="author" content="Jersson G. Arrivasplata Rojas" />
   <link rel="author" href="https://jerssonarrivasplata.com" />
   <meta name="color-scheme" content="light dark" />
@@ -27,7 +27,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SAMI Components" />
   <meta property="og:title" content="Personalizar y extender · SAMI" />
-  <meta property="og:description" content="Tokens, validación con pattern, funciones JavaScript, idiomas, componentes propios, microfrontends y sitios web con SAMI Components." />
+  <meta property="og:description" content="Tokens, CSS de cualquier componente, validación con pattern, funciones JavaScript, idiomas, componentes propios, microfrontends y sitios web con SAMI Components." />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="pt_BR" />
@@ -38,7 +38,7 @@
   <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Personalizar y extender · SAMI" />
-  <meta name="twitter:description" content="Tokens, validación con pattern, funciones JavaScript, idiomas, componentes propios, microfrontends y sitios web con SAMI Components." />
+  <meta name="twitter:description" content="Tokens, CSS de cualquier componente, validación con pattern, funciones JavaScript, idiomas, componentes propios, microfrontends y sitios web con SAMI Components." />
   <meta name="twitter:image" content="img/sami-og.png" />
   <script type="application/ld+json" data-sami-page>
 {
@@ -47,7 +47,7 @@
     {
       "@type": "TechArticle",
       "headline": "Personalizar y extender",
-      "description": "Tokens, validación con pattern, funciones JavaScript, idiomas, componentes propios, microfrontends y sitios web con SAMI Components.",
+      "description": "Tokens, CSS de cualquier componente, validación con pattern, funciones JavaScript, idiomas, componentes propios, microfrontends y sitios web con SAMI Components.",
       "inLanguage": "es",
       "url": "components-personalizar.html",
       "isPartOf": {
@@ -163,7 +163,7 @@
     </sami-topbar>
 
   <div class="sami-gallery-wrap">
-    <sami-page-header class="sami-docs-head" size="md" heading="Personalizar y extender" description="Tokens, validación con pattern, funciones JavaScript, idiomas, componentes propios, microfrontends y sitios web con SAMI Components.">
+    <sami-page-header class="sami-docs-head" size="md" heading="Personalizar y extender" description="Tokens, CSS de cualquier componente, validación con pattern, funciones JavaScript, idiomas, componentes propios, microfrontends y sitios web con SAMI Components.">
       <div slot="actions" class="sami-docs-head-actions"></div>
     </sami-page-header>
     <section class="sami-docs-section" id="sami-docs-tokens" aria-labelledby="sami-docs-tokens-h">
@@ -230,6 +230,98 @@
         </script>
       </sami-code-snippet>
       <p class="sami-small sami-text-muted">Excepciones a propósito: el espectro de tonos del selector de color y el círculo cromático de la pizarra son colores de referencia, no de marca.</p>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-override" aria-labelledby="sami-docs-override-h">
+      <h2 id="sami-docs-override-h">Cambiar el CSS de cualquier componente</h2>
+      <p>Los componentes SAMI no usan Shadow DOM: pintan HTML normal con clases <code>sami-…</code>, así que tu CSS llega a cualquier parte de cualquier componente. Si un token no cubre lo que buscas, ponle tu clase y sobrescribe lo que quieras.</p>
+      <ol class="sami-docs-steps">
+        <li>Pon tu clase en la etiqueta: <code>&lt;sami-button class="mi-boton"&gt;</code>.</li>
+        <li>Inspecciona el componente en el navegador (clic derecho › Inspeccionar) y busca la parte que quieres cambiar. Las clases siguen el patrón <code>sami-componente__parte</code> y <code>sami-componente--variante</code>.</li>
+        <li>Escribe la regla con tu clase delante: <code>.mi-boton .sami-btn { … }</code>. Al sumar tu clase a la de SAMI tu regla pesa más y gana, cargues tu hoja antes o después.</li>
+        <li>Si aun así no gana (un estado como <code>:hover</code> o un estilo en línea), añade otra clase o usa <code>!important</code>, como último recurso.</li>
+      </ol>
+      <div class="sami-docs-cols">
+        <div class="sami-panel">
+          <p class="sami-docs-preview-label">Como viene</p>
+          <div class="sami-gallery-row">
+            <sami-button variant="primary" label="Guardar"></sami-button>
+            <sami-badge tone="accent">Nuevo</sami-badge>
+          </div>
+          <sami-text-field label="Correo" placeholder="tu@correo.com"></sami-text-field>
+        </div>
+        <div class="sami-panel">
+          <p class="sami-docs-preview-label">Con tu clase</p>
+          <div class="sami-gallery-row">
+            <sami-button class="mi-boton" variant="primary" label="Guardar"></sami-button>
+            <sami-badge class="mi-etiqueta" tone="accent">Nuevo</sami-badge>
+          </div>
+          <sami-text-field class="mi-campo" label="Correo" placeholder="tu@correo.com"></sami-text-field>
+        </div>
+      </div>
+      <sami-code-snippet heading="Sobrescribir el CSS de un componente">
+        <script type="text/plain" data-language="css" data-label="Con tu clase">
+          /* tu-app.css: tu clase + la clase interna de SAMI */
+          .mi-boton .sami-btn {
+            border-radius: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            box-shadow: 4px 4px 0 var(--sami-ink);
+          }
+          .mi-boton .sami-btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--sami-ink);
+          }
+
+          .mi-campo .sami-field__label {
+            font-size: var(--sami-text-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+          }
+          .mi-campo .sami-field__control {
+            border-width: 0 0 2px;
+            border-radius: 0;
+            background: transparent;
+          }
+
+          .mi-etiqueta .sami-badge {
+            border-radius: 0;
+            font-family: var(--sami-font-mono);
+          }
+        </script>
+        <script type="text/plain" data-language="html" data-label="HTML">
+          <sami-button class="mi-boton" variant="primary" label="Guardar"></sami-button>
+          <sami-badge class="mi-etiqueta" tone="accent">Nuevo</sami-badge>
+          <sami-text-field class="mi-campo" label="Correo"></sami-text-field>
+        </script>
+        <script type="text/plain" data-language="css" data-label="A la fuerza">
+          /* Cuando otra regla sigue ganando: !important, solo en lo necesario */
+          .mi-boton .sami-btn {
+            background: #111827 !important;
+            color: #fff !important;
+          }
+
+          /* Todos los botones de la app, sin poner clase a cada uno */
+          sami-button .sami-btn {
+            font-weight: 700;
+          }
+        </script>
+        <script type="text/plain" data-language="html" data-label="Solo uno">
+          <!-- Tokens en línea: cambian solo este componente -->
+          <sami-button variant="primary" label="Pagar"
+            style="--sami-accent: #be185d; --sami-accent-hover: #9d174d; --sami-radius-md: 999px"></sami-button>
+        </script>
+        <script type="text/plain" data-language="js" data-label="Desde JavaScript">
+          // Espera a que el componente pinte y cambia su parte interna
+          const el = document.querySelector('sami-button.mi-boton');
+          await el.componentOnReady();
+          el.querySelector('.sami-btn').style.setProperty('border-radius', '0', 'important');
+
+          // O añade tu clase en tiempo de ejecución
+          el.classList.add('mi-boton');
+        </script>
+      </sami-code-snippet>
+      <sami-alert tone="info" heading="Primero tokens, luego clases">Los tokens y las propiedades son la parte estable: no cambian entre versiones. Las clases internas (<code>sami-btn</code>, <code>sami-field__control</code>…) también se respetan dentro de una versión mayor, pero podrían cambiar en la siguiente. Si cambias lo mismo en muchos sitios, conviértelo en una variante propia (abajo, en Extender componentes).</sami-alert>
     </section>
 
     <section class="sami-docs-section" id="sami-docs-pattern" aria-labelledby="sami-docs-pattern-h">
