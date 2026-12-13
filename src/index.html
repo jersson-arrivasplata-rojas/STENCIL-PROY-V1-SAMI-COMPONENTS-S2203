@@ -183,30 +183,126 @@
       </ul>
     </section>
 
-    <section class="sami-landing__section sami-landing__split" aria-labelledby="sami-landing-start">
-      <div>
-        <h2 id="sami-landing-start">Empieza en un minuto</h2>
-        <p>Carga el CSS y el script de SAMI y usa cualquier etiqueta. Con un empaquetador, importa solo los componentes que necesites.</p>
+    <section class="sami-landing__section sami-landing__start" aria-labelledby="sami-landing-start">
+      <h2 id="sami-landing-start">Empieza en un minuto</h2>
+      <p>Instala SAMI, carga sus estilos y usa cualquier etiqueta: en HTML, con un empaquetador o en tu framework. Elige el tuyo en las pestañas.</p>
+      <div class="sami-landing__ctas">
         <sami-button variant="ghost" icon="arrow-right" href="demo/components.html#sami-docs-install" label="Guía de instalación"></sami-button>
+        <sami-button variant="ghost" icon="package" href="demo/components.html#sami-docs-partial" label="Cargar solo algunos componentes"></sami-button>
       </div>
-      <sami-code-snippet heading="Instalar SAMI">
-        <script type="text/plain" data-language="html" data-label="HTML">
-<link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
-<script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
-
-<sami-text-field label="Correo" type="email" required></sami-text-field>
-<sami-button variant="primary" label="Crear cuenta"></sami-button>
+      <!-- instalacion: copiado de demo/components.html#sami-docs-install por npm run docs:site; no lo edites aquí -->
+      <sami-code-snippet heading="Instalación y uso">
+        <script type="text/plain" data-language="shell" data-label="npm">
+          npm install @jersson-arrivasplata-rojas/sami
         </script>
-        <script type="text/plain" data-language="bash" data-label="npm">
-npm install @jersson-arrivasplata-rojas/sami
-        </script>
-        <script type="text/plain" data-language="js" data-label="Solo algunos">
-import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
-import { defineCustomElement } from '@jersson-arrivasplata-rojas/sami/dist/components/sami-button';
+        <script type="text/plain" data-language="html" data-label="HTML (CDN)">
+          <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
+          <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
 
-defineCustomElement();
+          <sami-button variant="primary" icon="plus" label="Nuevo informe"></sami-button>
+        </script>
+        <script type="text/plain" data-language="js" data-label="JavaScript (bundler)">
+          import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+          import { defineCustomElements } from '@jersson-arrivasplata-rojas/sami/loader';
+
+          defineCustomElements();
+        </script>
+        <script type="text/plain" data-language="jsx" data-label="React 19">
+          import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+          import { defineCustomElements } from '@jersson-arrivasplata-rojas/sami/loader';
+
+          defineCustomElements();
+
+          export const Guardar = () => <sami-button variant="primary" label="Guardar"></sami-button>;
+        </script>
+        <script type="text/plain" data-language="ts" data-label="Angular">
+          // main.ts
+          import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+          import { defineCustomElements } from '@jersson-arrivasplata-rojas/sami/loader';
+          defineCustomElements();
+
+          // app.module.ts: schemas: [CUSTOM_ELEMENTS_SCHEMA]
+          // o las directivas con ngModel de frameworks/angular
+        </script>
+        <script type="text/plain" data-language="js" data-label="Vue 3">
+          // main.js
+          import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+          import { defineCustomElements } from '@jersson-arrivasplata-rojas/sami/loader';
+          defineCustomElements();
+
+          // vite.config.js: vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } } })
+        </script>
+        <script type="text/plain" data-language="html" data-label="Svelte">
+          <script>
+            import { onMount } from 'svelte';
+            import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+            import { defineCustomElements } from '@jersson-arrivasplata-rojas/sami/loader';
+            onMount(() => defineCustomElements());
+            let correo = '';
+          <\/script>
+
+          <!-- Svelte 5: onsamiChange · Svelte 4: on:samiChange -->
+          <sami-text-field label="Correo" onsamiChange={e => (correo = e.detail)}></sami-text-field>
+        </script>
+        <script type="text/plain" data-language="tsx" data-label="Next.js">
+          // app/sami-client.tsx
+          'use client';
+          import { useEffect } from 'react';
+          import { defineCustomElements } from '@jersson-arrivasplata-rojas/sami/loader';
+
+          export function SamiClient() {
+            useEffect(() => void defineCustomElements(), []);
+            return null;
+          }
+          // app/layout.tsx: import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css'; y <SamiClient /> en el <body>
+        </script>
+        <script type="text/plain" data-language="ts" data-label="Nuxt">
+          // nuxt.config.ts
+          export default defineNuxtConfig({
+            css: ['@jersson-arrivasplata-rojas/sami/dist/sami/sami.css'],
+            vue: { compilerOptions: { isCustomElement: tag => tag.startsWith('sami-') } },
+          });
+
+          // plugins/sami.client.ts
+          import { defineCustomElements } from '@jersson-arrivasplata-rojas/sami/loader';
+          export default defineNuxtPlugin(() => defineCustomElements());
+        </script>
+        <script type="text/plain" data-language="html" data-label="Astro">
+          ---
+          import '@jersson-arrivasplata-rojas/sami/dist/sami/sami.css';
+          ---
+          <sami-button variant="primary" label="Reservar"></sami-button>
+
+          <script>
+            import { defineCustomElements } from '@jersson-arrivasplata-rojas/sami/loader';
+            defineCustomElements();
+          <\/script>
+        </script>
+        <script type="text/plain" data-language="html" data-label="HTMX · Alpine.js">
+          <!-- HTMX: los fragmentos que llegan del servidor se activan solos -->
+          <sami-text-field name="correo" label="Correo"
+            hx-post="/perfil" hx-trigger="samiChange delay:400ms" hx-target="#estado"></sami-text-field>
+
+          <!-- Alpine.js: .camel convierte sami-change en samiChange -->
+          <div x-data="{ correo: '' }">
+            <sami-text-field label="Correo" x-on:sami-change.camel="correo = $event.detail"></sami-text-field>
+          </div>
+        </script>
+        <script type="text/plain" data-language="html" data-label="Blazor · Phoenix · Livewire">
+          <!-- En la plantilla base del servidor (App.razor, root.html.heex, layouts/app.blade.php…) -->
+          <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
+          <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
+
+          <!-- Y en las vistas, las etiquetas como cualquier HTML -->
+          <sami-button variant="primary" label="Guardar"></sami-button>
+        </script>
+        <script type="text/plain" data-language="html" data-label="Idioma">
+          <!-- es (por defecto), en o pt: SAMI toma el idioma de <html lang> -->
+          <html lang="pt">
         </script>
       </sami-code-snippet>
+      <sami-alert class="sami-docs-note-alert" tone="info"><span>¿Usas otro? SAMI son Web Components estándar: funcionan en cualquier tecnología que pinte HTML. La <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía de frameworks</a> explica más de 90: React, Preact, Solid, Qwik, Lit, Ember, Angular, Vue, Remix, SvelteKit, Gatsby, Fresh, Hotwire, jQuery, Blazor, Vaadin, Phoenix LiveView, Leptos, Streamlit, Elm, Hugo, Docusaurus, VitePress y más, y cómo convive con Tailwind, Bootstrap o Material UI.</span></sami-alert>
+      <!-- /instalacion -->
     </section>
 
     <section class="sami-landing__section sami-landing__split" aria-labelledby="sami-landing-ai">

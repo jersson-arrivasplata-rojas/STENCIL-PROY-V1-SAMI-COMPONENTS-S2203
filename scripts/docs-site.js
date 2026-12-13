@@ -1278,7 +1278,7 @@ const CHROME = [
   ['Un dashboard completo, una app móvil, un sitio web, plantillas por sector y fragmentos.', 'A complete dashboard, a mobile app, a website, industry templates and snippets.', 'Um dashboard completo, um app mobile, um site, modelos por setor e fragmentos.'],
   ['Catálogo con búsqueda y categorías, listo para copiar en HTML, JSX, botones y campos.', 'A searchable catalog with categories, ready to copy into HTML, JSX, buttons and fields.', 'Catálogo com busca e categorias, pronto para copiar em HTML, JSX, botões e campos.'],
   ['Empieza en un minuto', 'Start in a minute', 'Comece em um minuto'],
-  ['Carga el CSS y el script de SAMI y usa cualquier etiqueta. Con un empaquetador, importa solo los componentes que necesites.', 'Load the SAMI CSS and script and use any tag. With a bundler, import only the components you need.', 'Carregue o CSS e o script do SAMI e use qualquer tag. Com um empacotador, importe só os componentes de que precisa.'],
+  ['Instala SAMI, carga sus estilos y usa cualquier etiqueta: en HTML, con un empaquetador o en tu framework. Elige el tuyo en las pestañas.', 'Install SAMI, load its styles and use any tag: in HTML, with a bundler or in your framework. Pick yours in the tabs.', 'Instale o SAMI, carregue os estilos e use qualquer tag: em HTML, com um empacotador ou no seu framework. Escolha o seu nas abas.'],
   ['Guía de instalación', 'Installation guide', 'Guia de instalação'],
   ['Instalar SAMI', 'Install SAMI', 'Instalar o SAMI'],
   ['Solo algunos', 'Only some', 'Só alguns'],
@@ -1395,7 +1395,15 @@ async function run() {
   const home = path.join(ROOT, 'src', 'index.html');
   const html = fs.readFileSync(home, 'utf8');
   const next = html.replace(/(data-landing-count="(\w+)">)\d+/g, (m, a, k) => a + (counts[k] != null ? counts[k] : m.slice(a.length)));
-  if (next !== html) fs.writeFileSync(home, next);
+  // «Empieza en un minuto» de la portada: el mismo cuadro «Instalación y uso» (y su aviso) de la Guía,
+  // copiado entre las marcas <!-- instalacion --> … <!-- /instalacion -->. Una sola fuente: components.html.
+  const install = /<section[^>]*id="sami-docs-install"[\s\S]*?(<sami-code-snippet heading="Instalación y uso">[\s\S]*?<\/sami-code-snippet>\s*<sami-alert[\s\S]*?<\/sami-alert>)/.exec(readText(path.join(DEMO, 'components.html')));
+  if (!install) throw new Error('components.html: no encuentro el cuadro «Instalación y uso» de #sami-docs-install');
+  const block = install[1].replace(/^ {6}/gm, '      ');
+  const MARKS = /(<!-- instalacion:[^>]*-->)[\s\S]*?(<!-- \/instalacion -->)/;
+  if (!MARKS.test(next)) throw new Error('index.html: faltan las marcas <!-- instalacion --> … <!-- /instalacion -->');
+  const homed = next.replace(MARKS, (m, a, z) => `${a}\n      ${block.trim()}\n      ${z}`);
+  if (homed !== html) fs.writeFileSync(home, homed);
 
   // Las mismas cifras en «SAMI en cifras» de la introducción (sami-facts de components.html)
   const guide = path.join(DEMO, 'components.html');

@@ -37,6 +37,10 @@
 .sami-landing__split h2 { margin-bottom: var(--sami-space-3); }
 .sami-landing__split p { margin: 0 0 var(--sami-space-3); }
 .sami-landing__split .sami-landing__ctas { justify-content: flex-start; }
+/* Empieza en un minuto: texto arriba y, debajo, el cuadro de instalación de la Guía a todo el ancho */
+.sami-landing__start > p { margin: 0 0 var(--sami-space-3); }
+.sami-landing__start .sami-landing__ctas { justify-content: flex-start; margin-bottom: var(--sami-space-5); }
+.sami-landing__start .sami-docs-note-alert { display: block; margin-top: var(--sami-space-4); }
 .sami-landing__features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--sami-space-5) var(--sami-space-6); margin: 0; padding: 0; list-style: none; }
 .sami-landing__features li { display: grid; grid-template-columns: auto 1fr; gap: 4px var(--sami-space-3); }
 .sami-landing__features sami-icon { grid-row: span 2; color: var(--sami-accent-text); }
