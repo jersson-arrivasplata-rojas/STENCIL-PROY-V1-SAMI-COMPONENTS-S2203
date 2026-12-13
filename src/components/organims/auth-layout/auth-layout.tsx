@@ -1,4 +1,5 @@
 import { Component, Element, h, Host, Prop } from '@stencil/core';
+import { resolveTone, statusDef, statusIcon, ToneOrStatus } from '../../../utils/status';
 
 /**
  * Pantalla de acceso: inicio de sesión, registro, recuperación, verificación,
@@ -33,8 +34,12 @@ export class AuthLayout {
   /** Icono de estado en lugar del logotipo (p. ej. `mail`, `lock`, `alert-triangle`). */
   @Prop() icon?: string;
 
-  /** Tono del icono de estado. */
-  @Prop() tone: 'accent' | 'success' | 'warning' | 'danger' = 'accent';
+  /**
+   * Tono del icono de estado, o un estado de `utils/status`: con `expired`,
+   * `unauthorized`, `forbidden`, `secure`, `maintenance`… pone también su icono
+   * si no das uno.
+   */
+  @Prop() tone: 'accent' | 'success' | 'warning' | 'danger' | ToneOrStatus = 'accent';
 
   /** Nivel del titular (1 en una página propia; 2 si va dentro de otra). */
   @Prop() headingLevel: 1 | 2 | 3 = 1;
@@ -68,6 +73,8 @@ export class AuthLayout {
   }
 
   render() {
+    const def = statusDef(this.tone);
+    const statusIconName = this.icon || (def && def.category !== 'severity' ? statusIcon(this.tone) : undefined);
     const Heading = `h${this.headingLevel}`;
     const split = this.variant === 'split';
     return (
@@ -86,12 +93,12 @@ export class AuthLayout {
           <div class="sami-auth__main">
             <div class="sami-auth__card">
               <div class="sami-auth__head">
-                {this.icon ? (
-                  <span class={`sami-auth__icon sami-auth__icon--${this.tone}`} aria-hidden="true">
-                    <sami-icon name={this.icon} size={26}></sami-icon>
+                {statusIconName ? (
+                  <span class={`sami-auth__icon sami-auth__icon--${resolveTone(this.tone, 'accent')}`} aria-hidden="true">
+                    <sami-icon name={statusIconName} size={26}></sami-icon>
                   </span>
                 ) : null}
-                <span class="sami-auth__logo" hidden={!this.hasLogo || !!this.icon}>
+                <span class="sami-auth__logo" hidden={!this.hasLogo || !!statusIconName}>
                   <slot name="logo"></slot>
                 </span>
                 {!this.icon && !this.hasLogo && !split && this.brand ? this.initialsMark() : null}

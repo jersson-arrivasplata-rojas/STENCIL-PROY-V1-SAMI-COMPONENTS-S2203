@@ -1,5 +1,6 @@
 import { Component, h, Host, Prop } from '@stencil/core';
 import { formatValue, parseJson } from '../../../utils/format';
+import { resolveTone, ToneOrStatus } from '../../../utils/status';
 
 /**
  * Medidor: el relleno lleva la severidad y la pista es un paso más claro
@@ -22,8 +23,11 @@ export class Progress {
   /** Muestra el porcentaje a la derecha de la etiqueta. */
   @Prop() showValue: boolean = true;
 
-  /** Tono. `auto` pasa a warning ≥ 80 % y a danger ≥ 95 %. */
-  @Prop() tone: 'accent' | 'success' | 'warning' | 'danger' | 'auto' = 'accent';
+  /**
+   * Tono o estado (`processing`, `completed`, `failed`, `degraded`, `critical`…).
+   * `auto` pasa a warning ≥ 80 % y a danger ≥ 95 %.
+   */
+  @Prop() tone: 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'critical' | 'neutral' | 'discovery' | 'auto' | ToneOrStatus = 'accent';
 
   /** Texto alternativo del valor (p. ej. "6.800 de 10.000 créditos"). */
   @Prop() valueText?: string;
@@ -52,7 +56,7 @@ export class Progress {
   }
 
   private resolvedTone(): string {
-    if (this.tone !== 'auto') return this.tone;
+    if (this.tone !== 'auto') return resolveTone(this.tone, 'accent');
     const p = this.pct();
     return p >= 95 ? 'danger' : p >= 80 ? 'warning' : 'accent';
   }

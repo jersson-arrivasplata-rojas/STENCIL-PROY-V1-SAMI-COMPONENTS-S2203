@@ -1,17 +1,9 @@
 import { Component, Event, EventEmitter, h, Host, Method, Prop, State } from '@stencil/core';
 import { t } from '../../../utils/i18n';
+import { resolveTone, statusBusy, statusDef, statusIcon, statusLabel, statusUrgent, ToneOrStatus } from '../../../utils/status';
 import { safeUrl } from '../../../utils/sanitize';
 
-type BannerTone = 'info' | 'success' | 'warning' | 'danger' | 'neutral' | 'accent';
-
-const ICONS: Record<BannerTone, string> = {
-  info: 'info',
-  success: 'check-circle',
-  warning: 'alert-triangle',
-  danger: 'x-circle',
-  neutral: 'bell',
-  accent: 'sparkles',
-};
+type BannerTone = 'info' | 'success' | 'warning' | 'danger' | 'neutral' | 'accent' | 'critical' | 'discovery';
 
 const STORE_PREFIX = 'sami-banner:';
 
@@ -29,8 +21,11 @@ const STORE_PREFIX = 'sami-banner:';
   styleUrl: 'banner.scss',
 })
 export class Banner {
-  /** Tono semántico. */
-  @Prop({ reflect: true }) tone: BannerTone = 'info';
+  /**
+   * Tono semántico o estado de `utils/status` (`maintenance`, `degraded`,
+   * `offline`, `new`, `deprecated`, `expired`…), con su icono y su nombre.
+   */
+  @Prop({ reflect: true }) tone: BannerTone | ToneOrStatus = 'info';
 
   /** `soft` (fondo suave) o `solid` (fondo intenso). */
   @Prop({ reflect: true }) variant: 'soft' | 'solid' = 'soft';
@@ -107,15 +102,17 @@ export class Banner {
 
   render() {
     if (this.closed) return <Host hidden></Host>;
-    const tone = ICONS[this.tone] ? this.tone : 'info';
-    const icon = this.icon === 'none' ? null : this.icon || ICONS[tone];
-    const urgent = tone === 'danger' || tone === 'warning';
-    const toneName = tone === 'danger' ? t('error') : tone === 'neutral' || tone === 'accent' ? null : t(tone);
+    const def = statusDef(this.tone);
+    const tone = def || this.tone === 'accent' ? resolveTone(this.tone) : 'info';
+    const icon = this.icon === 'none' ? null : this.icon || (this.tone === 'neutral' ? 'bell' : statusIcon(this.tone)) || (tone === 'accent' ? 'sparkles' : 'info');
+    const busy = !this.icon && statusBusy(this.tone);
+    const urgent = statusUrgent(this.tone) || tone === 'warning';
+    const toneName = def && tone !== 'neutral' ? statusLabel(this.tone) : null;
     return (
       <Host>
-        <div class={{ 'sami-banner': true, [`sami-banner--${tone}`]: true, [`sami-banner--${this.variant}`]: true, 'is-centered': this.centered }} role={urgent ? 'alert' : 'status'}>
+        <div class={{ 'sami-banner': true, [`sami-banner--${tone}`]: true, [`sami-banner--${this.variant}`]: true, 'is-centered': this.centered }} role={urgent ? 'alert' : 'status'} aria-busy={busy ? 'true' : null}>
           <div class="sami-banner__inner">
-            {icon ? <sami-icon class="sami-banner__icon" name={icon} size={18}></sami-icon> : null}
+            {icon ? <sami-icon class={{ 'sami-banner__icon': true, 'sami-spin': busy }} name={icon} size={18}></sami-icon> : null}
             <div class="sami-banner__text">
               {toneName ? <span class="sami-visually-hidden">{toneName}: </span> : null}
               {this.heading ? <strong class="sami-banner__title">{this.heading}</strong> : null}

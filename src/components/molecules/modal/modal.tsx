@@ -2,6 +2,7 @@ import { Component, Element, Event, EventEmitter, h, Host, Method, Prop, Watch }
 import { closeDialog, isDialogOpen, openDialog } from '../../../utils/dialog';
 import { t } from '../../../utils/i18n';
 import { uniqueId } from '../../../utils/format';
+import { resolveTone, statusIcon, ToneOrStatus } from '../../../utils/status';
 
 /**
  * Diálogo modal sobre <dialog> nativo: foco atrapado, Esc, capa superior y
@@ -43,8 +44,12 @@ export class Modal {
   /** Si true, el clic en el fondo no cierra (formularios largos con cambios); el diálogo «rebota» para indicarlo. */
   @Prop() persistent: boolean = false;
 
-  /** `danger` para confirmar acciones destructivas: icono de aviso y `role="alertdialog"`. */
-  @Prop() tone: 'default' | 'danger' | 'warning' = 'default';
+  /**
+   * `danger` o `critical` para confirmar acciones destructivas: icono de aviso y
+   * `role="alertdialog"`. Acepta también los estados de `utils/status`
+   * (`forbidden`, `expired`, `maintenance`…), con su icono.
+   */
+  @Prop() tone: 'default' | 'danger' | 'warning' | 'critical' | ToneOrStatus = 'default';
 
   /** Icono junto al título. */
   @Prop() icon?: string;
@@ -140,12 +145,15 @@ export class Modal {
   };
 
   render() {
+    const toned = !!this.tone && this.tone !== 'default';
+    const tone = toned ? resolveTone(this.tone, 'accent') : 'default';
+    const icon = this.icon || (toned ? (this.tone === 'danger' || this.tone === 'warning' ? 'alert-triangle' : statusIcon(this.tone) || 'alert-triangle') : undefined);
     return (
       <Host>
         <dialog
           ref={el => (this.dialogEl = el as HTMLDialogElement)}
-          class={{ 'sami-modal': true, [`sami-modal--${this.size}`]: true, [`sami-modal--fs-${this.fullscreenBelow}`]: !!this.fullscreenBelow, [`sami-modal--${this.tone}`]: this.tone !== 'default' }}
-          role={this.tone === 'danger' ? 'alertdialog' : undefined}
+          class={{ 'sami-modal': true, [`sami-modal--${this.size}`]: true, [`sami-modal--fs-${this.fullscreenBelow}`]: !!this.fullscreenBelow, [`sami-modal--${tone}`]: toned }}
+          role={tone === 'danger' || tone === 'critical' ? 'alertdialog' : undefined}
           aria-labelledby={this.titleId}
           aria-describedby={this.description ? this.descId : undefined}
           onClose={this.handleNativeClose}
@@ -154,9 +162,9 @@ export class Modal {
         >
           <div class="sami-modal__box">
             <header class="sami-modal__head">
-              {this.icon || this.tone !== 'default' ? (
-                <span class={`sami-modal__icon sami-modal__icon--${this.tone}`} aria-hidden="true">
-                  <sami-icon name={this.icon || 'alert-triangle'} size={18}></sami-icon>
+              {icon ? (
+                <span class={`sami-modal__icon sami-modal__icon--${tone}`} aria-hidden="true">
+                  <sami-icon name={icon} size={18}></sami-icon>
                 </span>
               ) : null}
               <div class="sami-modal__titles">

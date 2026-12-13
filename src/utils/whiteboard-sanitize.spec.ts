@@ -61,4 +61,22 @@ describe('sanitizeElements', () => {
     expect(sanitizeElements(many, img).length).toBe(WB_MAX_ELEMENTS);
     expect(sanitizeElements({ elements: [] }, img)).toEqual([]);
   });
+
+  it('acepta puntos fijos, curvatura e iconos válidos y descarta los demás', () => {
+    const out = sanitizeElements(
+      [
+        { id: 'a', type: 'arrow', x: 0, y: 0, w: 10, h: 0, start: 's', startAt: [1.5, 0.5], end: 't', endAt: ['x', 1], bend: 30 },
+        { id: 'b', type: 'arrow', x: 0, y: 0, w: 10, h: 0, startAt: [0, 0] },
+        { id: 'i', type: 'icon', x: 0, y: 0, w: 64, h: 64, icon: 'qr-code' },
+        { id: 'j', type: 'icon', x: 0, y: 0, w: 64, h: 64, icon: '<script>' },
+      ],
+      s => s,
+    );
+    expect(out.map(e => e.id)).toEqual(['a', 'b', 'i']);
+    expect(out[0].startAt).toEqual([1, 0.5]);
+    expect(out[0].endAt).toBeUndefined();
+    expect(out[0].bend).toBe(30);
+    expect(out[1].startAt).toBeUndefined(); // sin figura no hay punto fijo
+    expect(out[2].icon).toBe('qr-code');
+  });
 });

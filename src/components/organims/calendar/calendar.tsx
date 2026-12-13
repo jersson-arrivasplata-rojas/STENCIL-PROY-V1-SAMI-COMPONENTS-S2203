@@ -1,4 +1,5 @@
 import { Component, Element, Event, EventEmitter, h, Host, Prop, State, Watch } from '@stencil/core';
+import { resolveTone } from '../../../utils/status';
 import { parseJson, uniqueId } from '../../../utils/format';
 import { getLocale, t } from '../../../utils/i18n';
 import { addDays, addMonths, formatDate, monthGrid, monthLabel, parseISODate, sameDay, sameMonth, toISODate, today, weekdayNames } from '../../../utils/date';
@@ -13,7 +14,8 @@ export interface CalendarEvent {
   start: string;
   /** Fin: hora de fin el mismo día, o fecha (inclusive) para eventos de varios días. */
   end?: string;
-  tone?: 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'neutral';
+  /** Tono o estado (`pending`, `cancelled`, `completed`…). */
+  tone?: string;
   /** Texto secundario (cliente, notas cortas). */
   description?: string;
   /** Lugar (sala, dirección). */
@@ -404,7 +406,7 @@ export class Calendar {
 
   private eventClasses(e: CalendarEvent) {
     return {
-      [`sami-cal__event--${e.tone || 'accent'}`]: true,
+      [`sami-cal__event--${resolveTone(e.tone, 'accent')}`]: true,
       [`is-${e.showAs}`]: !!e.showAs && e.showAs !== 'busy',
       'is-cancelled': !!e.cancelled,
     };
@@ -1034,7 +1036,7 @@ export class Calendar {
                         {open ? t('close') : t('moreEvents', { n: rest })}
                       </button>
                     ) : null}
-                    {list.length ? <span class="sami-cal__dots" aria-hidden="true">{list.slice(0, 3).map(e => <i class={`sami-cal__dot sami-cal__dot--${e.tone || 'accent'}`}></i>)}</span> : null}
+                    {list.length ? <span class="sami-cal__dots" aria-hidden="true">{list.slice(0, 3).map(e => <i class={`sami-cal__dot sami-cal__dot--${resolveTone(e.tone, 'accent')}`}></i>)}</span> : null}
                   </td>
                 );
               })}

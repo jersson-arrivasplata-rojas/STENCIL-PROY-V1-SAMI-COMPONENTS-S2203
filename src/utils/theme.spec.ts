@@ -89,4 +89,11 @@ describe('theme', () => {
     expect(normalizeTheme({ font: 'humanist', fontHeading: 'serif' })).toEqual({ font: THEME_FONTS.humanist, fontHeading: THEME_FONTS.serif });
     expect(themeCss({ font: 'sami' })).toBe(themeCss({}));
   });
+
+  it('velocidad de las animaciones', () => {
+    expect(themeCss({ motion: 'none' })).toContain('--sami-duration-1: 1ms');
+    expect(themeCss({ motion: 'fast' })).toContain('--sami-duration-2: 120ms');
+    expect(themeCss({ motion: 'default' })).toBe('');
+    expect(normalizeTheme({ motion: 'rapidisimo' as any })).toEqual({});
+  });
 });

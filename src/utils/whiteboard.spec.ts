@@ -2,12 +2,16 @@ import { WbElement } from '../components/organims/whiteboard/whiteboard';
 import {
   alignElements,
   anchor,
+  anchorAt,
+  bendThrough,
   bounds,
   connectorGeometry,
   distribute,
+  exportSet,
   frameChildren,
   headPath,
   relink,
+  relAnchor,
   reorder,
   resizeBox,
   scaleInto,
@@ -112,5 +116,52 @@ describe('utils/whiteboard', () => {
         expect(ids).toContain(a.end);
       });
     }
+  });
+
+  it('relAnchor(): en el centro flota; en el borde queda fijo en ese punto', () => {
+    const r = el('r', 0, 0, { w: 100, h: 50 });
+    expect(relAnchor(r, { x: 50, y: 25 })).toBeUndefined();
+    expect(relAnchor(r, { x: 20, y: 0 })).toEqual([0.2, 0]);
+    expect(relAnchor(r, { x: 140, y: 25 })).toEqual([1, 0.5]);
+    expect(anchorAt(r, [0.2, 0], 0)).toEqual({ x: 20, y: 0 });
+  });
+
+  it('relink() respeta los puntos fijos aunque la figura se mueva', () => {
+    const a = el('a', 0, 0);
+    const b = el('b', 300, 0);
+    const c: WbElement = { id: 'c', type: 'arrow', x: 0, y: 0, w: 10, h: 0, stroke: 'ink', fill: 'none', width: 2, start: 'a', end: 'b', startAt: [0.5, 1], endAt: [0, 0.5] };
+    let out = relink([a, b, c]).find(e => e.id === 'c')!;
+    expect(out.x).toBe(50);
+    expect(out.y).toBe(54); // borde inferior + separación
+    expect(out.x + out.w).toBe(296);
+    out = relink([a, { ...b, y: 100 }, c]).find(e => e.id === 'c')!;
+    expect(out.y + out.h).toBe(125); // sigue en el medio del lado izquierdo
+    // Sin figura, el punto fijo se descarta
+    const loose = relink([a, { ...c, end: undefined, start: undefined }]).find(e => e.id === 'c')!;
+    expect(loose.startAt).toBeUndefined();
+    expect(loose.endAt).toBeUndefined();
+  });
+
+  it('bend curva el conector y pasa por el punto arrastrado', () => {
+    const c: WbElement = { id: 'c', type: 'arrow', x: 0, y: 0, w: 200, h: 0, stroke: 'ink', fill: 'none', width: 2 };
+    const bend = bendThrough(c, { x: 100, y: 40 });
+    expect(bend).toBe(40);
+    const g = connectorGeometry({ ...c, bend });
+    expect(g.d).toBe('M0 0Q100 80 200 0');
+    expect(g.mid).toEqual({ x: 100, y: 40 });
+    // En ángulo no se curva
+    expect(connectorGeometry({ ...c, h: 50, bend, route: 'elbow' }).d).not.toContain('Q');
+  });
+
+  it('exportSet() incluye lo de dentro del marco y los conectores entre lo exportado', () => {
+    const f: WbElement = { id: 'f', type: 'frame', x: 0, y: 0, w: 400, h: 200, stroke: 'muted', fill: 'none', width: 1 };
+    const a = el('a', 10, 10);
+    const b = el('b', 200, 10);
+    const out = el('out', 600, 10);
+    const ab: WbElement = { id: 'ab', type: 'arrow', x: 0, y: 0, w: 0, h: 0, stroke: 'ink', fill: 'none', width: 2, start: 'a', end: 'b' };
+    const aOut: WbElement = { ...ab, id: 'ao', end: 'out' };
+    const els = relink([f, a, b, out, ab, aOut]);
+    expect(exportSet(els, ['f']).map(e => e.id)).toEqual(['f', 'a', 'b', 'ab']);
+    expect(exportSet(els, ['a', 'out']).map(e => e.id)).toEqual(['a', 'out', 'ao']);
   });
 });

@@ -18,6 +18,7 @@ import { normalizeHex, readableInk } from './color';
 export type TokenMap = Record<string, string>;
 export type ThemeNeutral = 'cool' | 'neutral' | 'warm';
 export type ThemeShadow = 'none' | 'soft' | 'default' | 'strong';
+export type ThemeMotion = 'none' | 'fast' | 'default' | 'slow';
 
 export interface ThemeConfig {
   /** Color de marca (acento). */
@@ -29,6 +30,10 @@ export interface ThemeConfig {
   warning?: string;
   danger?: string;
   info?: string;
+  /** Crítico: más grave que error. */
+  critical?: string;
+  /** Descubrimiento: experimental o beta. */
+  discovery?: string;
   /** Fondo de la barra lateral oscura (rail). */
   rail?: string;
   /** Letra del texto: pila CSS o clave de THEME_FONTS ('humanist', 'serif'…). */
@@ -47,6 +52,8 @@ export interface ThemeConfig {
   shadow?: ThemeShadow;
   /** Densidad: multiplica espacios y alto de controles (SAMI: 1). */
   density?: number;
+  /** Velocidad de las animaciones: `none` (sin movimiento), `fast`, `default` (SAMI) o `slow`. */
+  motion?: ThemeMotion;
   /** Tokens sueltos (`{ '--sami-topbar-height': '64px' }`), en claro y oscuro. */
   tokens?: TokenMap;
 }
@@ -94,6 +101,8 @@ export const THEME_DEFAULTS = {
   warning: '#f2a600',
   danger: '#dc3c3d',
   info: '#1d8fd6',
+  critical: '#be123c',
+  discovery: '#6a4ce2',
   rail: '#0b1631',
   font: SAMI_FONT,
   fontHeading: '',
@@ -103,6 +112,7 @@ export const THEME_DEFAULTS = {
   border: 1,
   shadow: 'default' as ThemeShadow,
   density: 1,
+  motion: 'default' as ThemeMotion,
 };
 
 /** Temas de ejemplo para empezar. */
@@ -139,6 +149,8 @@ const STATUS_DEFAULTS: Record<string, { light: [string, string, string]; dark: [
   warning: { light: ['#9a5b00', '#fdf3e1', '#f2a600'], dark: ['#f0b54a', 'rgba(240, 181, 74, 0.14)', '#d28e05'] },
   danger: { light: ['#c0262d', '#fdeceb', '#dc3c3d'], dark: ['#ff7d75', 'rgba(255, 125, 117, 0.14)', '#e5484d'] },
   info: { light: ['#0b6aa8', '#e5f2fb', '#1d8fd6'], dark: ['#5cb8f0', 'rgba(92, 184, 240, 0.14)', '#1d8fd6'] },
+  critical: { light: ['#9f1239', '#fdecf1', '#be123c'], dark: ['#ff8fab', 'rgba(255, 143, 171, 0.14)', '#e11d48'] },
+  discovery: { light: ['#5b3fd1', '#f0ecfd', '#6a4ce2'], dark: ['#b3a6f5', 'rgba(152, 135, 239, 0.16)', '#6b50e0'] },
 };
 
 const RAIL_DEFAULTS = {
@@ -162,6 +174,14 @@ const SHADOWS: Record<ThemeShadow, { light: string[]; dark: string[] }> = {
   },
 };
 const SHADOW_NAMES = ['--sami-shadow-1', '--sami-shadow-2', '--sami-shadow-pop', '--sami-shadow-modal'];
+
+/** Duraciones --sami-duration-1/2/3 por velocidad. `none` deja 1 ms para que los eventos de fin de transición sigan llegando. */
+const MOTIONS: Record<ThemeMotion, [string, string, string]> = {
+  none: ['1ms', '1ms', '1ms'],
+  fast: ['80ms', '120ms', '160ms'],
+  default: ['120ms', '180ms', '240ms'],
+  slow: ['180ms', '270ms', '360ms'],
+};
 
 const TEXT_SIZES: Array<[string, number]> = [
   ['3xs', 10],
@@ -230,7 +250,7 @@ export function normalizeTheme(config: ThemeConfig = {}): ThemeConfig {
     const v = normalizeHex((config as any)[k]);
     if (v) (c as any)[k] = v;
   };
-  ['brand', 'success', 'warning', 'danger', 'info', 'rail'].forEach(k => color(k as keyof ThemeConfig));
+  ['brand', 'success', 'warning', 'danger', 'info', 'critical', 'discovery', 'rail'].forEach(k => color(k as keyof ThemeConfig));
   if (config.neutral && NEUTRALS[config.neutral]) c.neutral = config.neutral;
   // Acepta la pila completa o la clave de THEME_FONTS ('humanist', 'serif'…).
   const font = (v: string) => safeValue(THEME_FONTS[v] || v);
@@ -242,6 +262,7 @@ export function normalizeTheme(config: ThemeConfig = {}): ThemeConfig {
   if (config.border !== undefined) c.border = Math.round(clamp(config.border, 0, 4, 1) * 2) / 2;
   if (config.shadow && SHADOWS[config.shadow]) c.shadow = config.shadow;
   if (config.density !== undefined) c.density = Math.round(clamp(config.density, 0.7, 1.4, 1) * 100) / 100;
+  if (config.motion && MOTIONS[config.motion]) c.motion = config.motion;
   if (config.tokens && typeof config.tokens === 'object') {
     const t: TokenMap = {};
     Object.keys(config.tokens).forEach(k => {
@@ -328,7 +349,7 @@ export function themeTokens(config: ThemeConfig = {}, opts: { full?: boolean } =
       Object.assign(dark, { '--sami-accent': '#2f6bea', '--sami-accent-hover': '#3d78f2', '--sami-accent-press': '#285fd4', '--sami-accent-ink': '#ffffff', '--sami-accent-text': '#82adff', '--sami-accent-soft': 'rgba(91, 147, 255, 0.14)', '--sami-focus': '#82adff', '--sami-rail-accent': '#8fb3ff' });
     }
   }
-  ['success', 'warning', 'danger', 'info'].forEach(name => {
+  ['success', 'warning', 'danger', 'info', 'critical', 'discovery'].forEach(name => {
     if (!has(name as keyof ThemeConfig)) return;
     if ((diff as any)[name]) {
       const s = statusTokens(name, (v as any)[name]);
@@ -385,6 +406,7 @@ export function themeTokens(config: ThemeConfig = {}, opts: { full?: boolean } =
     SPACES.forEach(([n, size]) => (root[`--sami-space-${n}`] = px(Math.round(size * v.density))));
     CONTROLS.forEach(([n, size]) => (root[`--sami-control-${n}`] = px(Math.round(size * v.density))));
   }
+  if (has('motion')) MOTIONS[v.motion].forEach((d, i) => (root[`--sami-duration-${i + 1}`] = d));
   const raw = normalizeTheme(config).tokens;
   if (raw) Object.assign(root, raw);
   return { root, light, dark };

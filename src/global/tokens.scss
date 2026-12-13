@@ -55,6 +55,18 @@
   --sami-info: #0b6aa8;
   --sami-info-soft: #e5f2fb;
   --sami-info-solid: #1d8fd6;
+  /* Crítico: más grave que error (caída total, pérdida de datos) */
+  --sami-critical: #9f1239;
+  --sami-critical-soft: #fdecf1;
+  --sami-critical-solid: #be123c;
+  /* Neutro: sin juicio (cancelado, sin conexión, caducado) */
+  --sami-neutral: var(--sami-ink-2);
+  --sami-neutral-soft: var(--sami-surface-2);
+  --sami-neutral-solid: var(--sami-muted);
+  /* Descubrimiento: experimental, beta (violeta de la serie 7) */
+  --sami-discovery: #5b3fd1;
+  --sami-discovery-soft: #f0ecfd;
+  --sami-discovery-solid: #6a4ce2;
 
   /* Rail (sidebar): la segunda capa del shell, en el tono más profundo de la marca */
   --sami-rail-bg: #0b1631;
@@ -127,6 +139,15 @@
   --sami-info: #5cb8f0;
   --sami-info-soft: rgba(92, 184, 240, 0.14);
   --sami-info-solid: #1d8fd6;
+  --sami-critical: #ff8fab;
+  --sami-critical-soft: rgba(255, 143, 171, 0.14);
+  --sami-critical-solid: #e11d48;
+  --sami-neutral: var(--sami-ink-2);
+  --sami-neutral-soft: rgba(151, 161, 179, 0.14);
+  --sami-neutral-solid: #5b667a;
+  --sami-discovery: #b3a6f5;
+  --sami-discovery-soft: rgba(152, 135, 239, 0.16);
+  --sami-discovery-solid: #6b50e0;
 
   --sami-rail-bg: #070b13;
   --sami-rail-ink: #e6ebf5;

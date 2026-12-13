@@ -29,7 +29,7 @@ export function isShape(e: WbElement): boolean {
 
 /** Se le puede enganchar un conector. */
 export function isBindable(e: WbElement): boolean {
-  return isShape(e) || e.type === 'note' || e.type === 'text' || e.type === 'image';
+  return isShape(e) || e.type === 'note' || e.type === 'text' || e.type === 'image' || e.type === 'icon';
 }
 
 /** Punta por defecto de cada extremo. */
@@ -255,26 +255,97 @@ export function anchor(s: WbElement, toward: WbPoint, route: WbRoute = 'straight
   return { x: round(c.x + dx * (t + g)), y: round(c.y + dy * (t + g)) };
 }
 
+/** Punto fijo dentro de la caja de `s` (`rel` en 0–1). */
+export function relPoint(s: WbElement, rel: [number, number]): WbPoint {
+  const b = bounds(s);
+  return { x: b.x + rel[0] * b.w, y: b.y + rel[1] * b.h };
+}
+
+/**
+ * Punto del contorno de `s` para un extremo enganchado en un sitio concreto
+ * (`rel`, posición relativa en la caja). Sigue en el mismo sitio aunque la figura
+ * se mueva o cambie de tamaño.
+ */
+export function anchorAt(s: WbElement, rel: [number, number], gap = 4): WbPoint {
+  return anchor(s, relPoint(s, rel), 'straight', gap);
+}
+
+/**
+ * Dónde se engancha un extremo soltado en `p` sobre `s`: en el centro de la figura
+ * queda «flotante» (`undefined`: busca el lado más cercano a la otra punta); en
+ * cualquier otro sitio queda fijo en ese punto del contorno.
+ */
+export function relAnchor(s: WbElement, p: WbPoint, floatZone = 0.34): [number, number] | undefined {
+  const b = bounds(s);
+  if (!b.w || !b.h) return undefined;
+  const rx = Math.max(0, Math.min(1, (p.x - b.x) / b.w));
+  const ry = Math.max(0, Math.min(1, (p.y - b.y) / b.h));
+  if (Math.abs(rx - 0.5) < floatZone / 2 && Math.abs(ry - 0.5) < floatZone / 2) return undefined;
+  return [Math.round(rx * 1000) / 1000, Math.round(ry * 1000) / 1000];
+}
+
+/** Lado (punto medio) de una figura en coordenadas relativas: para los «+» de conectar. */
+export const SIDE_ANCHORS: Record<string, [number, number]> = { n: [0.5, 0], e: [1, 0.5], s: [0.5, 1], w: [0, 0.5] };
+
 /** Recalcula los extremos de los conectores enganchados a figuras. */
 export function relink(els: WbElement[]): WbElement[] {
   const byId: Record<string, WbElement> = {};
   els.forEach(e => (byId[e.id] = e));
   return els.map(e => {
-    if (!isConnector(e) || (!e.start && !e.end)) return e;
+    if (!isConnector(e)) return e;
+    if (!e.start && !e.end) {
+      if (!e.startAt && !e.endAt) return e;
+      const n = { ...e };
+      delete n.startAt;
+      delete n.endAt;
+      return n;
+    }
     const s = e.start ? byId[e.start] : undefined;
     const t = e.end ? byId[e.end] : undefined;
     let p1 = { x: e.x, y: e.y };
     let p2 = { x: e.x + e.w, y: e.y + e.h };
     const route = e.route || 'straight';
-    const c1 = s ? center(s) : p1;
-    const c2 = t ? center(t) : p2;
-    if (s) p1 = anchor(s, c2, route);
-    if (t) p2 = anchor(t, c1, route);
+    // Un extremo fijo apunta a su punto; uno flotante, al centro de la figura
+    const c1 = s ? (e.startAt ? relPoint(s, e.startAt) : center(s)) : p1;
+    const c2 = t ? (e.endAt ? relPoint(t, e.endAt) : center(t)) : p2;
+    if (s) p1 = e.startAt ? anchorAt(s, e.startAt) : anchor(s, c2, route);
+    if (t) p2 = e.endAt ? anchorAt(t, e.endAt) : anchor(t, c1, route);
     const n: WbElement = { ...e, x: p1.x, y: p1.y, w: round(p2.x - p1.x), h: round(p2.y - p1.y) };
-    if (!s) delete n.start;
-    if (!t) delete n.end;
+    if (!s) {
+      delete n.start;
+      delete n.startAt;
+    }
+    if (!t) {
+      delete n.end;
+      delete n.endAt;
+    }
     return n;
   });
+}
+
+/** Curvatura que hace pasar el conector por `p` (distancia con signo a la recta entre sus extremos). */
+export function bendThrough(e: WbElement, p: WbPoint): number {
+  const len = Math.hypot(e.w, e.h) || 1;
+  const nx = -e.h / len;
+  const ny = e.w / len;
+  return round((p.x - (e.x + e.w / 2)) * nx + (p.y - (e.y + e.h / 2)) * ny);
+}
+
+/**
+ * Elementos que salen al exportar `ids`: los elegidos, lo que hay dentro de los
+ * marcos elegidos y los conectores entre ellos (o sueltos por un extremo).
+ */
+export function exportSet(els: WbElement[], ids: string[]): WbElement[] {
+  const set = new Set<string>(ids);
+  els.forEach(e => {
+    if (set.has(e.id) && e.type === 'frame') frameChildren(els, e).forEach(id => set.add(id));
+  });
+  els.forEach(e => {
+    if (!isConnector(e) || set.has(e.id) || (!e.start && !e.end)) return;
+    const ok = (id?: string) => !id || set.has(id);
+    if (ok(e.start) && ok(e.end)) set.add(e.id);
+  });
+  return els.filter(e => set.has(e.id));
 }
 
 export interface ConnectorGeometry {
@@ -294,6 +365,22 @@ export function connectorGeometry(e: WbElement): ConnectorGeometry {
   const y2 = e.y + e.h;
   const route = e.route || 'straight';
   const horiz = Math.abs(e.w) >= Math.abs(e.h);
+  // Curvatura a mano (arrastrando el centro): curva que pasa por el punto medio desplazado
+  if (e.bend && route !== 'elbow' && (e.w || e.h)) {
+    const len = Math.hypot(e.w, e.h) || 1;
+    const nx = -e.h / len;
+    const ny = e.w / len;
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2;
+    const qx = round(mx + nx * e.bend * 2);
+    const qy = round(my + ny * e.bend * 2);
+    return {
+      d: `M${x1} ${y1}Q${qx} ${qy} ${x2} ${y2}`,
+      startAngle: Math.atan2(y1 - qy, x1 - qx),
+      endAngle: Math.atan2(y2 - qy, x2 - qx),
+      mid: { x: round(mx + nx * e.bend), y: round(my + ny * e.bend) },
+    };
+  }
   if (route === 'elbow' && e.w && e.h) {
     if (horiz) {
       const mx = round((x1 + x2) / 2);
@@ -563,7 +650,7 @@ function round(n: number): number {
 
 /* ---------- Importación segura ---------- */
 
-const WB_TYPES: WbType[] = [...WB_SHAPES, 'line', 'arrow', 'path', 'text', 'note', 'frame', 'image'];
+const WB_TYPES: WbType[] = [...WB_SHAPES, 'line', 'arrow', 'path', 'text', 'note', 'frame', 'image', 'icon'];
 const WB_HEADS = ['none', 'arrow', 'triangle', 'dot', 'bar'];
 const WB_ROUTES = ['straight', 'elbow', 'curve'];
 const WB_DASHES = ['solid', 'dashed', 'dotted'];
@@ -649,6 +736,16 @@ export function sanitizeElements(input: unknown, safeImage: (src: string) => str
     if (start) el.start = start;
     const end = str(r.end, 64);
     if (end) el.end = end;
+    const rel = (v: unknown): [number, number] | undefined =>
+      Array.isArray(v) && v.length === 2 && v.every(n => typeof n === 'number' && isFinite(n)) ? [num(v[0], 0.5, 0, 1), num(v[1], 0.5, 0, 1)] : undefined;
+    const startAt = el.start ? rel(r.startAt) : undefined;
+    if (startAt) el.startAt = startAt;
+    const endAt = el.end ? rel(r.endAt) : undefined;
+    if (endAt) el.endAt = endAt;
+    if (r.bend !== undefined && isConnector(el)) {
+      const bend = num(r.bend, 0);
+      if (bend) el.bend = bend;
+    }
     const route = pick<WbRoute>(r.route, WB_ROUTES);
     if (route) el.route = route;
     const hs = pick<WbHead>(r.headStart, WB_HEADS);
@@ -662,6 +759,11 @@ export function sanitizeElements(input: unknown, safeImage: (src: string) => str
       const src = typeof r.src === 'string' ? safeImage(r.src) : undefined;
       if (!src) continue;
       el.src = src;
+    }
+    if (type === 'icon') {
+      const icon = typeof r.icon === 'string' && /^[a-z0-9-]{1,48}$/.test(r.icon) ? r.icon : undefined;
+      if (!icon) continue;
+      el.icon = icon;
     }
     out.push(el);
   }

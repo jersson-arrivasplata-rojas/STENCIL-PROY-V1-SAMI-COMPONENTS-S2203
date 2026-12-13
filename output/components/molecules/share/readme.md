@@ -29,7 +29,7 @@ muestra la lista siempre a la vista.
 
 | Event       | Description            | Type                                                                                |
 | ----------- | ---------------------- | ----------------------------------------------------------------------------------- |
-| `samiShare` | Al compartir o copiar. | `CustomEvent<{ network: "native" \| ShareNetwork \| (string & {}); url: string; }>` |
+| `samiShare` | Al compartir o copiar. | `CustomEvent<{ network: (string & {}) \| "native" \| ShareNetwork; url: string; }>` |
 
 
 ## Dependencies

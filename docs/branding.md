@@ -108,7 +108,7 @@ applyTheme(THEME_PRESETS.forest);               // un tema de partida
 resetTheme();                                   // vuelve a SAMI
 ```
 
-Los colores de estado y de marca pasan por el mismo cálculo que `applyBrand()`
+Los colores de estado (éxito, aviso, error, información, crítico y experimental) y de marca pasan por el mismo cálculo que `applyBrand()`
 (pasos claros y oscuros con contraste comprobado). Con CSP estricta usa
 `themeCss()` en tu hoja o `applyTheme(tema, { nonce })`. La demo lo muestra en
 `#/tema` y en la galería, en «Tema completo de la interfaz».

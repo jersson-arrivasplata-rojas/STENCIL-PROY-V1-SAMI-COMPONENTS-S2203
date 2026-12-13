@@ -92,6 +92,16 @@ export class LoanCalculator {
 
   private id = uniqueId('sami-loan');
 
+  /** Símbolo de la moneda (S/, US$…) para el campo del precio. */
+  private symbol(): string {
+    try {
+      const part = (moneyFormat(this.currency) as any).formatToParts(0).find((x: any) => x.type === 'currency');
+      return part ? part.value : this.currency;
+    } catch (e) {
+      return this.currency;
+    }
+  }
+
   private money(n: number, dec = 0) {
     return moneyFormat(this.currency, { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(n);
   }
@@ -195,7 +205,8 @@ export class LoanCalculator {
             <sami-number-field
               label={t('loanPrice')}
               currency={this.currency}
-              value-format="currency"
+              prefixText={this.symbol()}
+              valueFormat="currency"
               min={0}
               step={1000}
               value={this.price}
@@ -208,7 +219,7 @@ export class LoanCalculator {
             ></sami-number-field>
             <sami-number-field
               label={t('loanRate')}
-              suffix-text="%"
+              suffixText="%"
               min={0}
               max={40}
               step={0.1}

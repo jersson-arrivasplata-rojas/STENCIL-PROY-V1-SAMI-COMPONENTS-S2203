@@ -1,10 +1,13 @@
 sami-whiteboard {
   --sami-wb-height: 560px;
+  /* Ancho de la barra de herramientas vertical (botón + relleno + borde) */
+  --sami-wb-dock: 46px;
   display: block;
   min-width: 0;
 }
 
 .sami-wb {
+  position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -13,42 +16,71 @@ sami-whiteboard {
   background: var(--sami-surface);
 }
 
-/* ---------------------------------------------------------- barra superior */
+/* ------------------------------------- barra de herramientas (como Miro) */
 
-.sami-wb__toolbar {
+/* Vertical, flotando sobre el lienzo a la izquierda; si no cabe en alto, se desplaza */
+.sami-wb__dock {
+  position: absolute;
+  top: var(--sami-space-3);
+  left: var(--sami-space-3);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  max-height: calc(100% - 2 * var(--sami-space-3));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 4px;
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-2);
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  > sami-popover {
+    display: block;
+  }
+}
+
+/* Deshacer y rehacer: abajo, junto a la barra de herramientas */
+.sami-wb__history {
+  position: absolute;
+  bottom: var(--sami-space-3);
+  left: calc(var(--sami-space-3) + var(--sami-wb-dock) + var(--sami-space-2));
+  z-index: 4;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-1);
+
+  .sami-wb__btn {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* Exportar, más opciones y pantalla completa: arriba a la derecha */
+.sami-wb__top {
+  position: absolute;
+  top: var(--sami-space-3);
+  right: var(--sami-space-3);
+  z-index: 4;
   display: flex;
   align-items: center;
-  gap: var(--sami-space-1);
-  flex-wrap: wrap;
-  row-gap: var(--sami-space-1);
-  padding: var(--sami-space-2);
-  border-bottom: var(--sami-border-width) solid var(--sami-line);
-  background: var(--sami-surface);
-}
-
-/* En anchos chicos la barra pasa a varias filas: ninguna herramienta queda escondida */
-.sami-wb__tools {
-  display: flex;
-  flex-wrap: wrap;
   gap: 2px;
-}
-
-.sami-wb__sep {
-  flex: none;
-  width: 1px;
-  height: 24px;
-  margin: 0 var(--sami-space-1);
-  background: var(--sami-line);
-}
-
-.sami-wb__spacer {
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-.sami-wb__btn-text {
-  font-size: var(--sami-text-sm);
-  font-weight: 600;
+  padding: 4px;
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-lg);
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-1);
 }
 
 .sami-wb__btn {
@@ -80,24 +112,149 @@ sami-whiteboard {
     opacity: 0.35;
     cursor: default;
   }
-  &.is-narrow {
-    width: 20px;
-    margin-left: -2px;
-  }
-  &.is-wide {
-    display: inline-flex;
-    gap: var(--sami-space-2);
-    width: auto;
-    padding: 0 var(--sami-space-3) 0 var(--sami-space-2);
+  /* Abre más opciones: triangulito en la esquina, como en Miro */
+  &.has-more {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      border: 3px solid transparent;
+      border-right-color: currentColor;
+      border-bottom-color: currentColor;
+      opacity: 0.55;
+    }
   }
 }
 
-/* Selector de figuras */
+/* Selector de figuras, líneas y lápices */
+.sami-wb__pop-title {
+  padding: var(--sami-space-2) var(--sami-space-3) 0;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+  font-weight: 600;
+}
+
 .sami-wb__shapes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2px;
   padding: var(--sami-space-1);
+
+  &.is-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sami-wb__kbd {
+  margin-left: auto;
+  padding: 0 5px;
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-xs);
+  color: var(--sami-muted);
+  font: inherit;
+  font-size: var(--sami-text-2xs);
+}
+
+/* Selector de iconos */
+.sami-wb__icons-head {
+  padding: var(--sami-space-2) var(--sami-space-2) var(--sami-space-1);
+}
+
+.sami-wb__icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  gap: 2px;
+  max-height: 248px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--sami-space-1) var(--sami-space-2) var(--sami-space-2);
+}
+
+.sami-wb__icon-btn {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sami-radius-md);
+  background: transparent;
+  color: var(--sami-ink-2);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--sami-accent-soft);
+    color: var(--sami-accent-text);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: -2px;
+  }
+}
+
+.sami-wb__icons-empty {
+  margin: var(--sami-space-2) var(--sami-space-3) var(--sami-space-3);
+  color: var(--sami-muted);
+  font-size: var(--sami-text-sm);
+}
+
+/* Exportar */
+.sami-wb__exp {
+  display: grid;
+  gap: var(--sami-space-2);
+  padding: var(--sami-space-3);
+}
+
+.sami-wb__fmts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sami-space-1);
+}
+
+.sami-wb__fmt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 var(--sami-space-2);
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  color: var(--sami-ink-2);
+  font: inherit;
+  font-size: var(--sami-text-xs);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--sami-surface-2);
+  }
+  &[aria-checked='true'] {
+    border-color: var(--sami-accent);
+    background: var(--sami-accent-soft);
+    color: var(--sami-accent-text);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-focus, var(--sami-accent));
+    outline-offset: 1px;
+  }
+}
+
+.sami-wb__exp-hint {
+  min-height: 2.6em;
+  margin: 0;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+  line-height: 1.3;
+}
+
+.sami-wb__exp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sami-space-2);
 }
 
 .sami-wb__shape {
@@ -231,6 +388,36 @@ sami-whiteboard {
   }
 }
 
+/* Puntos de conexión de la figura bajo el puntero */
+.sami-wb__port {
+  cursor: crosshair;
+
+  circle {
+    fill: var(--sami-surface);
+    stroke: var(--sami-accent);
+  }
+  .sami-wb__port-hit {
+    fill: transparent;
+    stroke: none;
+  }
+  &:hover circle:not(.sami-wb__port-hit) {
+    fill: var(--sami-accent);
+  }
+}
+
+/* Punto exacto donde se engancha la flecha que se arrastra */
+.sami-wb__anchor {
+  fill: var(--sami-accent);
+  stroke: var(--sami-surface);
+  pointer-events: none;
+}
+
+.sami-wb__handle.is-bend {
+  fill: var(--sami-accent);
+  stroke: var(--sami-surface);
+  cursor: grab;
+}
+
 .sami-wb__hint {
   fill: var(--sami-accent-soft);
   fill-opacity: 0.35;
@@ -347,7 +534,7 @@ sami-whiteboard {
 .sami-wb__panel {
   position: absolute;
   top: var(--sami-space-3);
-  left: var(--sami-space-3);
+  left: calc(var(--sami-space-3) + var(--sami-wb-dock) + var(--sami-space-2));
   z-index: 2;
   display: flex;
   flex-direction: column;
@@ -361,6 +548,44 @@ sami-whiteboard {
   border-radius: var(--sami-radius-lg);
   background: var(--sami-surface);
   box-shadow: var(--sami-shadow-2);
+}
+/* Barra contextual sobre la selección */
+.sami-wb__quick {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100% - 16px);
+  padding: 4px;
+  border: var(--sami-border-width) solid var(--sami-line);
+  border-radius: var(--sami-radius-md);
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-2);
+  animation: sami-fade-in var(--sami-duration-1) var(--sami-ease-out);
+  @include sami-reduced-motion {
+    animation: none;
+  }
+}
+.sami-wb__qsep {
+  width: 1px;
+  height: 20px;
+  margin: 0 3px;
+  background: var(--sami-line);
+}
+.sami-wb__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -4px -4px -6px 0;
+}
+
+/* A la derecha cuando a la izquierda taparía lo elegido; deja libre el zoom de abajo */
+.sami-wb__panel.is-right {
+  right: var(--sami-space-3);
+  left: auto;
+  max-height: calc(100% - 72px);
 }
 
 .sami-wb__group {
@@ -704,23 +929,38 @@ sami-whiteboard:fullscreen {
 }
 
 @media (max-width: 600px) {
-  .sami-wb__btn-text {
-    display: none;
-  }
-  .sami-wb__btn.is-wide {
-    width: 36px;
-    padding: 0;
-  }
   .sami-wb__panel {
     top: auto;
     right: var(--sami-space-2);
     bottom: 56px;
-    left: var(--sami-space-2);
+    left: calc(var(--sami-space-2) + var(--sami-wb-dock) + var(--sami-space-2));
     flex-direction: row;
     flex-wrap: wrap;
     width: auto;
     max-height: 45%;
   }
+  .sami-wb__panel.is-right {
+    left: calc(var(--sami-space-2) + var(--sami-wb-dock) + var(--sami-space-2));
+    max-height: 45%;
+  }
+  .sami-wb__dock {
+    top: var(--sami-space-2);
+    left: var(--sami-space-2);
+    max-height: calc(100% - 16px);
+  }
+  .sami-wb__history {
+    bottom: var(--sami-space-2);
+    left: calc(var(--sami-space-2) + var(--sami-wb-dock) + var(--sami-space-2));
+  }
+  /* En pantallas táctiles no hay teclado: el botón de atajos sobra y deja sitio */
+  .sami-wb__zoom .is-keys {
+    display: none;
+  }
+  .sami-wb__top {
+    top: var(--sami-space-2);
+    right: var(--sami-space-2);
+  }
+
   .sami-wb__swatches,
   .sami-wb__opts {
     max-width: none;

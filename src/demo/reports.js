@@ -773,8 +773,19 @@ function navWithActive(href) {
   }));
 }
 
+/** Páginas de referencia que pasaron a la galería: los enlaces antiguos siguen llevando a su sitio. */
+const MOVED_TO_GALLERY = {
+  '#/iconos': 'demo/components.html#sami-docs-icons',
+  '#/funciones': 'demo/components.html#sami-docs-functions',
+  '#/tema': 'demo/components.html#sami-docs-uitheme',
+};
+
 function route(moveFocus) {
   const hash = location.hash.indexOf('#/') === 0 ? location.hash : DEFAULT_ROUTE;
+  if (MOVED_TO_GALLERY[hash]) {
+    location.replace(MOVED_TO_GALLERY[hash]);
+    return;
+  }
   const { found, param } = resolve(hash);
   const href = found.item.href;
   const isReports = href === DEFAULT_ROUTE;

@@ -169,6 +169,15 @@ sami-calendar {
   --cal-tone: var(--sami-muted);
   --cal-soft: var(--sami-surface-2);
 }
+@include sami-each-tone(critical discovery) using ($name, $text, $soft, $solid, $ink) {
+  .sami-cal__event--#{$name} {
+    --cal-tone: #{$text};
+    --cal-soft: #{$soft};
+  }
+  .sami-cal__dot--#{$name} {
+    --cal-tone: #{$text};
+  }
+}
 
 .sami-cal__more {
   margin-top: 2px;

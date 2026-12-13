@@ -49,25 +49,20 @@ sami-timeline {
   background: currentColor;
 }
 
-.sami-timeline__item--accent .sami-timeline__marker {
-  background: var(--sami-accent-soft);
-  color: var(--sami-accent-text);
+@include sami-each-tone(accent success warning danger info critical discovery) using ($name, $text, $soft, $solid, $ink) {
+  .sami-timeline__item--#{$name} .sami-timeline__marker {
+    background: #{$soft};
+    color: #{$text};
+  }
 }
-.sami-timeline__item--success .sami-timeline__marker {
-  background: var(--sami-success-soft);
-  color: var(--sami-success);
+.sami-timeline__item--critical .sami-timeline__marker {
+  box-shadow: 0 0 0 2px var(--sami-critical-solid);
 }
-.sami-timeline__item--warning .sami-timeline__marker {
-  background: var(--sami-warning-soft);
-  color: var(--sami-warning);
-}
-.sami-timeline__item--danger .sami-timeline__marker {
-  background: var(--sami-danger-soft);
-  color: var(--sami-danger);
-}
-.sami-timeline__item--info .sami-timeline__marker {
-  background: var(--sami-info-soft);
-  color: var(--sami-info);
+.sami-timeline .sami-spin {
+  animation: sami-spin 0.9s linear infinite;
+  @include sami-reduced-motion {
+    animation: none;
+  }
 }
 
 .sami-timeline__body {

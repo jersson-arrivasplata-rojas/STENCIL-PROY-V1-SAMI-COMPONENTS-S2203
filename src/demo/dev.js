@@ -1,8 +1,10 @@
 /*
-  Páginas para desarrolladores: catálogo de iconos y funciones de la librería.
-  Usan window.sami, que el script global de SAMI publica para HTML plano.
+  Referencia para desarrolladores: catálogo de iconos y funciones de la librería.
+  Viven en la galería (demo/components.html#sami-docs-icons y #sami-docs-functions):
+  son material de consulta, no pantallas de la app. Usan window.sami, que el script
+  global de SAMI publica para HTML plano.
 */
-import { esc, ok, info, header, panel, grid, $in } from './kit.js';
+import { esc, ok, info, panel, grid, $in } from './kit.js';
 import { tr } from './i18n.js';
 
 const code = s => `<pre class="sami-pre sami-pre"><code>${esc(s.trim())}</code></pre>`;
@@ -11,21 +13,17 @@ const code = s => `<pre class="sami-pre sami-pre"><code>${esc(s.trim())}</code><
 function iconos() {
   return {
     html:
-      header(
-        'Iconos',
-        'El set de iconos de SAMI: línea de 2 px, esquinas redondeadas y el mismo tamaño óptico. Pulsa uno para copiar su código.',
-        `<sami-button icon="download" id="ic-copy-all" label="Copiar la lista"></sami-button>`,
-      ) +
       `<section class="sami-panel sami-hstack sami-flex-wrap sami-justify-between sami-gap-3" aria-label="Opciones de la vista">
         <sami-text-field id="ic-q" type="search" icon="search" label="Buscar un icono" hide-label placeholder="Buscar: flecha, usuario, carrito…"></sami-text-field>
         <div class="sami-hstack sami-flex-wrap sami-row-gap-2">
           ${'<span class="sami-small sami-fw-medium sami-m-0 sami-text-muted">Tamaño</span>'}<sami-segmented id="ic-size" label="Tamaño" value="24"></sami-segmented>
           <sami-range id="ic-stroke" label="Grosor" min="1" max="3" step="0.25" value="2" show-limits="false"></sami-range>
           <sami-select id="ic-copy" label="Copiar como" label-position="inline" value="html"></sami-select>
+          <sami-button icon="download" id="ic-copy-all" label="Copiar la lista"></sami-button>
         </div>
       </section>
       <p class="sami-text-muted" id="ic-count" aria-live="polite"></p>
-      <ul class="sami-list-unstyled sami-m-0 sami-grid-fit" style="--sami-min: 118px; --sami-gap: var(--sami-space-2)" id="ic-grid" aria-label="Iconos"></ul>
+      <ul class="sami-list-unstyled sami-m-0" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: var(--sami-space-2)" id="ic-grid" aria-label="Iconos"></ul>
       <div id="ic-empty" hidden><sami-empty-state icon="search" heading="Ningún icono se llama así" description="Prueba con otra palabra o en inglés: los nombres siguen a Lucide."></sami-empty-state></div>` +
       grid(
         panel(
@@ -44,7 +42,7 @@ function iconos() {
           code(`
 window.sami.registerIcons({
   llama: '<path d="M12 3c-3 4-6 6-6 10a6 6 0 0 0 12 0c0-4-3-6-6-10Z"/>'
-});`) + `<div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-mt-4"><sami-button id="ic-register" icon="plus" label="Registrar «llama»"></sami-button><span id="ic-registered" class="sami-hstack sami-flex-wrap sami-row-gap-2" hidden><sami-icon name="llama" size="28"></sami-icon> ¡Ya está en el catálogo!</span></div>`,
+});`) + `<div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-mt-4"><sami-button id="ic-register" icon="plus" label="Registrar «llama»"></sami-button><span id="ic-registered" hidden><span class="sami-hstack sami-flex-wrap sami-row-gap-2"><sami-icon name="llama" size="28"></sami-icon> ¡Ya está en el catálogo!</span></span></div>`,
           6,
         ),
       ),
@@ -111,11 +109,6 @@ window.sami.registerIcons({
 function funciones() {
   return {
     html:
-      header(
-        'Funciones',
-        'Utilidades que trae la librería, listas para usar desde JavaScript o desde HTML plano con window.sami. Prueba cada una aquí mismo.',
-        `<sami-button icon="layers" href="demo/components.html" label="Galería de componentes"></sami-button>`,
-      ) +
       `<sami-alert tone="info" heading="Dos formas de usarlas">Con un bundler: <code>import { toast, formatValue } from '@jersson-arrivasplata-rojas/sami'</code>. En HTML plano, tras cargar SAMI: <code>window.sami.toast('Hola')</code>.</sami-alert>` +
       grid(
         panel(
@@ -480,79 +473,8 @@ sami.registerLanguage('sql', code => [...]);`),
 }
 
 /* Tema de la interfaz: el editor cambia los tokens de toda la demo; a la derecha, una pantalla de ejemplo */
-function tema() {
-  const rows = [
-    { id: 'F-0193', cliente: 'Rumbo Logística', total: 18400, estado: 'Pagada' },
-    { id: 'F-0194', cliente: 'Norte Labs S.A.C.', total: 7250, estado: 'Pendiente' },
-    { id: 'F-0195', cliente: 'Delta SAC', total: 2310, estado: 'Vencida' },
-  ];
-  const tone = { Pagada: 'success', Pendiente: 'warning', Vencida: 'danger' };
-  return {
-    html:
-      header(
-        'Tema de la interfaz',
-        'Cambia colores, tipografía, radios, bordes, sombras y densidad: toda la demo se actualiza al momento y el tema se guarda en este navegador. Al terminar, expórtalo.',
-        `<sami-button icon="layers" variant="secondary" href="demo/components.html#sami-docs-uitheme" label="Ver en la galería"></sami-button>`,
-      ) +
-      `<div class="sami-grid sami-items-start sami-mt-4">
-        <div class="sami-g-col-12 sami-g-col-xl-5 sami-min-w-0">
-          <sami-theme-editor id="tema-editor" persist="sami-demo-theme"></sami-theme-editor>
-        </div>
-        <div class="sami-g-col-12 sami-g-col-xl-7 sami-min-w-0">
-          <div class="sami-vstack sami-gap-4" style="position: sticky; top: calc(var(--sami-topbar-height) + 16px)">
-            <p class="sami-small sami-text-muted sami-m-0">Vista de ejemplo: se ve igual que el resto de la demo con el tema actual.</p>
-            <div class="sami-grid sami-grid-cols-1 sami-grid-cols-sm-3">
-              <sami-stat label="Ventas del mes" value="S/ 84 200" delta="12.4" period="vs. mes anterior"></sami-stat>
-              <sami-stat label="Pedidos" value="1 284" delta="-3.1" period="vs. mes anterior"></sami-stat>
-              <sami-stat label="Clientes nuevos" value="96" delta="8" period="vs. mes anterior"></sami-stat>
-            </div>
-            <article class="sami-panel">
-              <header class="sami-panel__head"><div><h3 class="sami-panel__title">Nueva factura</h3><p class="sami-panel__sub">Norte Labs S.A.C. · RUC 20999000123</p></div><sami-badge tone="accent">Borrador</sami-badge></header>
-              <div class="sami-grid sami-grid-cols-1 sami-grid-cols-sm-2">
-                <sami-text-field label="Cliente" value="Rumbo Logística"></sami-text-field>
-                <sami-select label="Moneda" value="PEN" options='[{"value":"PEN","label":"Sol (PEN)"},{"value":"USD","label":"Dólar (USD)"}]'></sami-select>
-              </div>
-              <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-mt-4">
-                <sami-switch label="Enviar por correo" checked></sami-switch>
-                <sami-checkbox label="Recordar cliente" checked></sami-checkbox>
-              </div>
-              <div class="sami-mt-4"><sami-progress label="Límite de crédito usado" value="64"></sami-progress></div>
-              <div class="sami-hstack sami-flex-wrap sami-row-gap-2 sami-mt-4">
-                <sami-button variant="primary" icon="check" label="Emitir factura"></sami-button>
-                <sami-button variant="secondary" label="Guardar borrador"></sami-button>
-                <sami-button variant="ghost" label="Cancelar"></sami-button>
-              </div>
-            </article>
-            <div class="sami-grid sami-grid-cols-1 sami-grid-cols-sm-2">
-              <sami-alert tone="success" heading="Pago recibido">F-0193 · S/ 18 400</sami-alert>
-              <sami-alert tone="warning" heading="Stock bajo">Quedan 5 unidades.</sami-alert>
-              <sami-alert tone="danger" heading="Factura vencida">F-0195 venció hace 3 días.</sami-alert>
-              <sami-alert tone="info" heading="Mantenimiento">Domingo de 02:00 a 04:00.</sami-alert>
-            </div>
-            <article class="sami-panel">
-              <header class="sami-panel__head"><div><h3 class="sami-panel__title">Últimas facturas</h3></div></header>
-              <ul class="sami-list-unstyled sami-vstack sami-gap-2 sami-m-0">
-                ${rows
-                  .map(
-                    r => `<li class="sami-hstack sami-justify-between sami-gap-3 sami-p-3 sami-rounded-md sami-bg-surface-2"><span><strong>${esc(r.id)}</strong> · ${esc(r.cliente)}</span><span class="sami-hstack sami-gap-3"><span class="sami-tabular-nums">S/ ${r.total.toLocaleString('es-PE')}</span><sami-badge tone="${tone[r.estado]}" dot>${esc(r.estado)}</sami-badge></span></li>`,
-                  )
-                  .join('')}
-              </ul>
-            </article>
-          </div>
-        </div>
-      </div>`,
-    init(root) {
-      $in(root, '#tema-editor').addEventListener('samiThemeChange', ev => {
-        const n = Object.keys(ev.detail.changes).length;
-        root.querySelector('#tema-editor').dataset.changes = String(n);
-      });
-    },
-  };
-}
-
-export const DEV_PAGES = {
-  '#/iconos': iconos,
-  '#/funciones': funciones,
-  '#/tema': tema,
+/** Secciones de referencia que monta la galería (docs.js). */
+export const DEV_SECTIONS = {
+  'sami-docs-icons-body': iconos,
+  'sami-docs-functions-body': funciones,
 };

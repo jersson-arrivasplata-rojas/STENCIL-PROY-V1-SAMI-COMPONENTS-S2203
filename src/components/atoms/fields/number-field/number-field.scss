@@ -13,13 +13,15 @@ sami-number-field {
   font-variant-numeric: tabular-nums;
 }
 
-/* Botones − / + dentro del control: cuadrados, del alto interior */
+/* Botones − / + dentro del control: cuadrados, del alto interior.
+   Ancho explícito: aspect-ratio no da ancho a un hijo flex estirado. */
 .sami-number__btn {
   display: inline-grid;
   place-items: center;
   flex: none;
   align-self: stretch;
-  aspect-ratio: 1;
+  width: calc(var(--sami-control-md) - 6px);
+  min-height: calc(var(--sami-control-md) - 6px);
   padding: 0;
   border: 0;
   border-radius: calc(var(--sami-radius-md) - 3px);
@@ -51,6 +53,22 @@ sami-number-field {
 
 .sami-field__control--sm.sami-number__control {
   padding: 2px;
+}
+.sami-field__control--sm .sami-number__btn {
+  width: calc(var(--sami-control-sm) - 4px);
+  min-height: calc(var(--sami-control-sm) - 4px);
+}
+.sami-field__control--lg .sami-number__btn {
+  width: calc(var(--sami-control-lg) - 6px);
+  min-height: calc(var(--sami-control-lg) - 6px);
+}
+/* Dedo: objetivo táctil de al menos 40 px */
+@media (pointer: coarse) {
+  .sami-number__btn,
+  .sami-field__control--sm .sami-number__btn {
+    width: 40px;
+    min-height: 40px;
+  }
 }
 
 /* Afijos (los mismos que sami-text-field; se repiten para que lleguen con este componente) */

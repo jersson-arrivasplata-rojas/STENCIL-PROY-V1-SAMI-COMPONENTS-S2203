@@ -2,9 +2,16 @@ import { Component, Element, Event, EventEmitter, h, Host, Listen, Method, Prop,
 import { confirmDialog } from '../../../utils/dialogs';
 import { parseJson, uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { imagesToPdf } from '../../../utils/convert';
+import { getIcon, iconNames } from '../../../utils/icons';
 import { safeUrl } from '../../../utils/sanitize';
 import {
   alignElements,
+  anchorAt,
+  bendThrough,
+  exportSet,
+  relAnchor,
+  SIDE_ANCHORS,
   bounds,
   center,
   connectorGeometry,
@@ -57,12 +64,14 @@ export type WbType =
   | 'text'
   | 'note'
   | 'frame'
-  | 'image';
+  | 'image'
+  | 'icon';
 export type WbHead = 'none' | 'arrow' | 'triangle' | 'dot' | 'bar';
 export type WbRoute = 'straight' | 'elbow' | 'curve';
 export type WbDash = 'solid' | 'dashed' | 'dotted';
 export type WbFont = 'sans' | 'hand' | 'mono';
 export type WbTextAlign = 'left' | 'center' | 'right';
+export type WbExportFormat = 'png' | 'jpg' | 'svg' | 'pdf' | 'html' | 'json';
 
 export interface WbElement {
   id: string;
@@ -95,6 +104,14 @@ export interface WbElement {
   /** Conectores: id del elemento enganchado en cada extremo. */
   start?: string;
   end?: string;
+  /**
+   * Conectores: punto fijo donde se engancha cada extremo (posición relativa 0–1 en
+   * la caja de la figura). Sin él, el extremo es «flotante» y busca el lado más cercano.
+   */
+  startAt?: [number, number];
+  endAt?: [number, number];
+  /** Conectores: curvatura (desplazamiento del centro en px; se arrastra desde el centro). */
+  bend?: number;
   route?: WbRoute;
   headStart?: WbHead;
   headEnd?: WbHead;
@@ -104,6 +121,8 @@ export interface WbElement {
   locked?: boolean;
   /** Imágenes: dirección (data URL o URL). */
   src?: string;
+  /** Iconos: nombre de un icono de SAMI (relleno = fondo del icono, trazo = color del dibujo). */
+  icon?: string;
 }
 
 /** Paleta: claves → tokens de SAMI (siguen el tema claro u oscuro). */
@@ -170,6 +189,20 @@ const TOOL_GROUPS: ToolDef[][] = [
     { tool: 'frame', icon: 'frame', key: 'F' },
   ],
 ];
+const DRAW_TOOLS: WbTool[] = ['pen', 'marker', 'laser', 'eraser'];
+const EXPORT_FORMATS: Array<[WbExportFormat, string]> = [
+  ['png', 'image'],
+  ['jpg', 'image'],
+  ['svg', 'code'],
+  ['pdf', 'file-text'],
+  ['html', 'globe'],
+  ['json', 'file-json'],
+];
+const OPPOSITE: Record<string, string> = { n: 's', s: 'n', e: 'w', w: 'e' };
+/** Vista inicial: el origen queda a la derecha de la barra de herramientas. */
+const HOME = { x: 72, y: 0, z: 1 };
+/** Espacio que ocupa la barra de herramientas a la izquierda al encuadrar. */
+const DOCK_INSET = 64;
 const KEYMAP: Record<string, WbTool> = {};
 TOOL_GROUPS.forEach(g => g.forEach(x => (KEYMAP[x.key.toLowerCase()] = x.tool)));
 const SHAPE_KEYS: Record<string, WbType> = { r: 'rect', o: 'ellipse', d: 'diamond' };
@@ -254,7 +287,7 @@ export class Whiteboard {
   @State() selected: string[] = [];
   @State() tool: WbTool = 'select';
   @State() shapeKind: WbType = 'rect';
-  @State() view = { x: 0, y: 0, z: 1 };
+  @State() view = { ...HOME };
   @State() strokeKey = 'ink';
   @State() fillKey = 'none';
   @State() strokeWidth = 2;
@@ -276,11 +309,25 @@ export class Whiteboard {
   @State() fullscreen = false;
   @State() dropping = false;
   @State() stageSize = { w: 0, h: 0 };
+  /** Panel de estilo abierto para la selección (al dibujar se muestra siempre). */
+  @State() panelOpen = false;
+  /** Figura bajo el puntero: muestra sus puntos de conexión. */
+  @State() hoverId?: string;
+  /** Punto del contorno donde se enganchará el extremo que se arrastra. */
+  @State() anchorHint?: { x: number; y: number };
+  @State() drawTool: WbTool = 'pen';
+  @State() iconQuery = '';
+  @State() exportScope = 'all';
+  @State() exportFormat: WbExportFormat = 'png';
 
   private id = uniqueId('sami-wb');
   private svg?: SVGSVGElement;
   private stage?: HTMLElement;
   private drag: any = null;
+  /** Elemento bajo el último pointerdown (el doble clic llega al <svg> por la captura del puntero). */
+  private downHit?: string;
+  /** El panel de estilo se dibujó a la derecha (el minimapa se oculta para no taparlo). */
+  private panelRight = false;
   private saveTimer?: number;
   private laserTimer?: number;
   private clip: WbElement[] = [];
@@ -289,6 +336,8 @@ export class Whiteboard {
   private resizeObs?: ResizeObserver;
   private warnedStorage = false;
   private probe?: HTMLElement;
+  /** Ya se conectaron la rueda y el observador de tamaño (tras la primera carga). */
+  private wired = false;
 
   @Watch('value')
   onValue() {
@@ -309,13 +358,42 @@ export class Whiteboard {
   }
 
   componentDidLoad() {
+    this.observe();
+    if (this.elements.length) requestAnimationFrame(() => this.zoomToFit(false));
+  }
+
+  /** Si la página mueve la pizarra a otro sitio, vuelve a escuchar la rueda y los cambios de tamaño. */
+  connectedCallback() {
+    if (this.stage) this.observe();
+  }
+
+  private observe() {
+    this.wired = true;
+    this.svg?.removeEventListener('wheel', this.onWheel);
     this.svg?.addEventListener('wheel', this.onWheel, { passive: false });
+    this.resizeObs?.disconnect();
     if (this.stage && typeof ResizeObserver !== 'undefined') {
       this.resizeObs = new ResizeObserver(() => this.measure());
       this.resizeObs.observe(this.stage);
     }
     this.measure();
-    if (this.elements.length) requestAnimationFrame(() => this.zoomToFit(false));
+  }
+
+  // Si el lienzo se vuelve a crear (p. ej. al pasar a pantalla estrecha), los oyentes siguen al elemento nuevo
+  private setStage(el: HTMLElement | null) {
+    if (!el || el === this.stage) return;
+    this.stage = el;
+    if (this.resizeObs) {
+      this.resizeObs.disconnect();
+      this.resizeObs.observe(el);
+    }
+  }
+
+  private setSvg(el: SVGSVGElement | null) {
+    if (!el || el === this.svg) return;
+    this.svg?.removeEventListener('wheel', this.onWheel);
+    this.svg = el;
+    if (this.wired) el.addEventListener('wheel', this.onWheel, { passive: false });
   }
 
   disconnectedCallback() {
@@ -365,12 +443,14 @@ export class Whiteboard {
     const r = this.stage?.getBoundingClientRect();
     const els = onlySelection ? this.elements.filter(e => this.selected.indexOf(e.id) >= 0) : this.elements;
     if (!r || !els.length) {
-      this.view = { x: 0, y: 0, z: 1 };
+      this.view = { ...HOME };
       return;
     }
     const b = unionBounds(els);
-    const z = Math.min(2, Math.max(0.1, Math.min((r.width - 80) / Math.max(1, b.w), (r.height - 80) / Math.max(1, b.h))));
-    this.view = { z, x: r.width / 2 - (b.x + b.w / 2) * z, y: r.height / 2 - (b.y + b.h / 2) * z };
+    // Sin tapar nada con la barra de herramientas de la izquierda
+    const inset = r.width >= 360 ? DOCK_INSET : 0;
+    const z = Math.min(2, Math.max(0.1, Math.min((r.width - 80 - inset) / Math.max(1, b.w), (r.height - 80) / Math.max(1, b.h))));
+    this.view = { z, x: inset + (r.width - inset) / 2 - (b.x + b.w / 2) * z, y: r.height / 2 - (b.y + b.h / 2) * z };
   }
 
   /** Inserta una plantilla en el centro de la vista. */
@@ -386,14 +466,21 @@ export class Whiteboard {
   }
 
   /** Dibujo en SVG (colores ya resueltos). */
+  /**
+   * Dibujo en SVG (con los colores del tema ya resueltos). Con `ids`, solo esos
+   * elementos, lo que hay dentro de los marcos elegidos y los conectores entre ellos.
+   */
   @Method()
-  async exportSvg(): Promise<string> {
+  async exportSvg(ids?: string[]): Promise<string> {
     const world = this.el.querySelector('.sami-wb__world') as SVGGElement;
-    const b = unionBounds(this.elements);
+    const list = ids && ids.length ? exportSet(this.elements, ids) : this.elements;
+    const keep = new Set(list.map(e => e.id));
+    const b = unionBounds(list.length ? list : this.elements);
     const pad = 24;
     const css = getComputedStyle(this.el);
     const clone = world.cloneNode(true) as SVGGElement;
     clone.querySelectorAll('[data-ui]').forEach(n => n.remove());
+    clone.querySelectorAll('[data-id]').forEach(n => !keep.has(n.getAttribute('data-id') || '') && n.remove());
     clone.removeAttribute('transform');
     clone.querySelectorAll('[style]').forEach(n => {
       const s = (n as SVGElement).style;
@@ -409,10 +496,36 @@ export class Whiteboard {
     return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${b.x - pad} ${b.y - pad} ${b.w + pad * 2} ${b.h + pad * 2}" width="${Math.ceil(b.w + pad * 2)}" height="${Math.ceil(b.h + pad * 2)}" font-family="${font}"><rect x="${b.x - pad}" y="${b.y - pad}" width="${b.w + pad * 2}" height="${b.h + pad * 2}" fill="${bg}"/>${clone.innerHTML}</svg>`;
   }
 
-  /** Dibujo en PNG. */
+  /** Dibujo en PNG (o solo `ids`, como en `exportSvg`). */
   @Method()
-  async exportPng(scale = 2): Promise<Blob> {
-    const svg = await this.exportSvg();
+  async exportPng(scale = 2, ids?: string[]): Promise<Blob> {
+    return (await this.raster(scale, ids, 'image/png')).blob;
+  }
+
+  /** Dibujo en PDF (A4, en vertical u horizontal según su forma), listo para imprimir. */
+  @Method()
+  async exportPdf(ids?: string[]): Promise<Blob> {
+    const r = await this.raster(2, ids, 'image/jpeg');
+    const jpeg = new Uint8Array(await r.blob.arrayBuffer());
+    const pdf = imagesToPdf([{ jpeg, w: r.w, h: r.h }], { pageSize: 'a4', margin: 10 });
+    return new Blob([pdf], { type: 'application/pdf' });
+  }
+
+  /** Página HTML autónoma con el dibujo (SVG en línea): se abre en cualquier navegador. */
+  @Method()
+  async exportHtml(ids?: string[]): Promise<string> {
+    const svg = await this.exportSvg(ids);
+    const bg = this.resolveColor('var(--sami-surface)') || '#ffffff';
+    const esc = (v: string) => v.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const lang = esc((document.documentElement.lang || 'es').slice(0, 12));
+    return `<!DOCTYPE html>\n<html lang="${lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${esc(
+      this.label || this.filename,
+    )}</title>\n<style>html,body{margin:0;background:${bg}}main{display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}svg{max-width:100%;height:auto}</style>\n</head>\n<body>\n<main>${svg}</main>\n</body>\n</html>\n`;
+  }
+
+  /** El SVG pasado a un lienzo: PNG o JPG (el JPG con fondo opaco). */
+  private async raster(scale: number, ids: string[] | undefined, type: 'image/png' | 'image/jpeg'): Promise<{ blob: Blob; w: number; h: number }> {
+    const svg = await this.exportSvg(ids);
     const img = new Image();
     const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
     await new Promise<void>((res, rej) => {
@@ -424,10 +537,15 @@ export class Whiteboard {
     c.width = Math.ceil(img.width * scale);
     c.height = Math.ceil(img.height * scale);
     const g = c.getContext('2d')!;
+    if (type === 'image/jpeg') {
+      g.fillStyle = this.resolveColor('var(--sami-surface)') || '#ffffff';
+      g.fillRect(0, 0, c.width, c.height);
+    }
     g.scale(scale, scale);
     g.drawImage(img, 0, 0);
     URL.revokeObjectURL(url);
-    return new Promise(res => c.toBlob(b => res(b!), 'image/png'));
+    const blob = await new Promise<Blob>(res => c.toBlob(b => res(b!), type, 0.92));
+    return { blob, w: c.width, h: c.height };
   }
 
   // ---------------------------------------------------------------- estado
@@ -505,6 +623,8 @@ export class Whiteboard {
 
   private setTool(tool: WbTool) {
     this.tool = tool;
+    if (DRAW_TOOLS.indexOf(tool) >= 0) this.drawTool = tool;
+    this.hoverId = undefined;
     if (tool !== 'select') this.selected = [];
     this.announce(tool === 'shape' ? t('wbType_' + this.shapeKind) : t('wbTool_' + tool));
   }
@@ -590,6 +710,7 @@ export class Whiteboard {
     const p = this.world(ev);
     const handle = (ev.target as Element)?.closest?.('[data-handle]')?.getAttribute('data-handle');
     const hit = this.hitId(ev);
+    this.downHit = hit;
     this.svg!.setPointerCapture(ev.pointerId);
     this.stage?.focus({ preventScroll: true });
 
@@ -604,14 +725,24 @@ export class Whiteboard {
       return;
     }
 
+    // Puntos de conexión («+» de lo elegido o puntos de la figura bajo el puntero): sale una flecha de ese lado
+    if ((this.tool === 'select' || this.tool === 'arrow') && handle && handle.indexOf('link-') === 0) {
+      const srcId = (ev.target as Element).closest('[data-src]')?.getAttribute('data-src') || this.selected[0];
+      const src = this.byId(srcId);
+      if (!src) return;
+      const side = handle.slice(5);
+      this.snapshot();
+      const e: WbElement = { ...this.defaultsFor('arrow', p.x, p.y), start: src.id, startAt: SIDE_ANCHORS[side], stroke: src.stroke && STROKES[src.stroke] ? src.stroke : 'ink', width: 2 };
+      this.hoverId = undefined;
+      this.elements = relink([...this.elements, e]);
+      this.drag = { kind: 'create', id: e.id, start: p, linkFrom: src.id, side, moved: false };
+      return;
+    }
+
     if (this.tool === 'select') {
-      if (handle && handle.indexOf('link-') === 0) {
-        const src = this.byId(this.selected[0]);
-        if (!src) return;
+      if (handle === 'bend') {
         this.snapshot();
-        const e: WbElement = { ...this.defaultsFor('arrow', p.x, p.y), start: src.id, stroke: src.stroke && STROKES[src.stroke] ? src.stroke : 'ink', width: 2 };
-        this.elements = [...this.elements, e];
-        this.drag = { kind: 'create', id: e.id, start: p, linkFrom: src.id, side: handle.slice(5), moved: false };
+        this.drag = { kind: 'bend', id: this.selected[0] };
         return;
       }
       if (handle === 'start' || handle === 'end') {
@@ -630,6 +761,8 @@ export class Whiteboard {
       }
       if (hit) {
         const ids = this.groupOf(hit);
+        // Clic sobre la única figura ya elegida: al soltar sin mover se edita su texto (como en Miro)
+        const editOnClick = !ev.shiftKey && this.selected.length === 1 && this.selected[0] === hit && this.clickEditable(hit);
         if (ev.shiftKey) {
           const on = this.selected.indexOf(hit) >= 0;
           this.selected = on ? this.selected.filter(i => ids.indexOf(i) < 0) : Array.from(new Set([...this.selected, ...ids]));
@@ -644,7 +777,7 @@ export class Whiteboard {
         const orig = this.elements.filter(e => moving.has(e.id)).map(e => ({ ...e, points: e.points ? [...e.points] : undefined }));
         const others = this.elements.filter(e => !moving.has(e.id) && !isConnector(e) && e.type !== 'path').map(e => bounds(e));
         this.snapshot();
-        this.drag = { kind: 'move', start: p, orig, ids: Array.from(moving), box0: unionBounds(orig.filter(e => !isConnector(e) || (!e.start && !e.end))), others, moved: false };
+        this.drag = { kind: 'move', start: p, orig, ids: Array.from(moving), box0: unionBounds(orig.filter(e => !isConnector(e) || (!e.start && !e.end))), others, moved: false, hit, editOnClick };
         return;
       }
       if (!ev.shiftKey) this.selected = [];
@@ -674,7 +807,12 @@ export class Whiteboard {
     const e = this.defaultsFor(type, sp.x, sp.y);
     if (isConnector(e)) {
       const target = shapeAt(this.elements, p, undefined, 4 / this.view.z);
-      if (target) e.start = target.id;
+      if (target) {
+        e.start = target.id;
+        // Donde se pulsa: en el centro queda flotante; en cualquier otro sitio, fijo en ese punto del borde
+        const at = relAnchor(target, p);
+        if (at) e.startAt = at;
+      }
     }
     this.snapshot();
     this.elements = relink([...this.elements, e]);
@@ -683,7 +821,10 @@ export class Whiteboard {
 
   private onMove = (ev: PointerEvent) => {
     const d = this.drag;
-    if (!d) return;
+    if (!d) {
+      this.trackHover(ev);
+      return;
+    }
     if (d.kind === 'pan') {
       this.view = { ...this.view, x: d.vx + ev.clientX - d.sx, y: d.vy + ev.clientY - d.sy };
       return;
@@ -729,13 +870,30 @@ export class Whiteboard {
       this.elements = relink(this.elements.map(e => scaled[e.id] || e));
       return;
     }
+    if (d.kind === 'bend') {
+      this.elements = this.elements.map(e => {
+        if (e.id !== d.id) return e;
+        const n = { ...e };
+        const bend = bendThrough(e, p);
+        // Cerca de la recta vuelve a ser recta
+        if (Math.abs(bend) < 6 / this.view.z) delete n.bend;
+        else n.bend = bend;
+        return n;
+      });
+      return;
+    }
     if (d.kind === 'endpoint') {
       const target = shapeAt(this.elements, p, d.id, 4 / this.view.z);
+      const at = target ? relAnchor(target, p) : undefined;
       this.bindHint = target?.id;
+      this.anchorHint = target && at ? anchorAt(target, at) : undefined;
       this.elements = relink(
         this.elements.map(e => {
           if (e.id !== d.id) return e;
           const n = { ...e };
+          const key = d.which === 'start' ? 'startAt' : 'endAt';
+          if (target && at) n[key] = at;
+          else delete n[key];
           if (d.which === 'start') {
             const ex = e.x + e.w;
             const ey = e.y + e.h;
@@ -773,8 +931,11 @@ export class Whiteboard {
       d.moved = d.moved || Math.hypot(p.x - d.start.x, p.y - d.start.y) > 4;
       const cur = this.byId(d.id);
       if (cur && isConnector(cur)) {
-        const target = shapeAt(this.elements, p, cur.start, 4 / this.view.z);
-        this.bindHint = target && target.id !== cur.id ? target.id : undefined;
+        const found = shapeAt(this.elements, p, cur.start, 4 / this.view.z);
+        const target = found && found.id !== cur.id ? found : undefined;
+        d.endAt = target ? relAnchor(target, p) : undefined;
+        this.bindHint = target?.id;
+        this.anchorHint = target && d.endAt ? anchorAt(target, d.endAt) : undefined;
       }
       const sp = cur && cur.type === 'path' ? p : this.snapPoint(p, ev);
       this.elements = relink(
@@ -828,6 +989,7 @@ export class Whiteboard {
     if (d.kind === 'move') {
       if (!d.moved) {
         this.past = this.past.slice(0, -1);
+        if (d.editOnClick && ev.pointerType !== 'touch') this.startEdit(d.hit);
         return;
       }
       // Un conector que se mueve sin su figura se suelta de ella
@@ -844,9 +1006,14 @@ export class Whiteboard {
       this.changed();
       return;
     }
+    if (d.kind === 'bend') {
+      this.changed();
+      return;
+    }
     if (d.kind === 'endpoint') {
       const hint = this.bindHint;
       this.bindHint = undefined;
+      this.anchorHint = undefined;
       if (hint) this.announce(t('wbConnected', { type: t('wbType_' + this.byId(hint)!.type) }));
       this.changed();
       return;
@@ -858,6 +1025,7 @@ export class Whiteboard {
     if (d.kind === 'create') {
       const hint = this.bindHint;
       this.bindHint = undefined;
+      this.anchorHint = undefined;
       const cur = this.byId(d.id);
       if (!cur) return;
       // «+» sin arrastrar: crea una figura igual al lado y la conecta
@@ -873,7 +1041,11 @@ export class Whiteboard {
         else if (cur.type === 'frame') n = { ...cur, x: cur.x - 160, y: cur.y - 120, w: 320, h: 240 };
         else n = { ...cur, x: cur.x - 60, y: cur.y - 40, w: 120, h: 80 };
       }
-      if (isConnector(n) && hint && hint !== n.start) n = { ...n, end: hint };
+      if (isConnector(n) && hint && hint !== n.start) {
+        n = { ...n, end: hint };
+        if (d.endAt) n.endAt = d.endAt;
+        else delete n.endAt;
+      }
       if (cur.type === 'path' && cur.points) {
         const b = bounds(cur);
         n = { ...cur, x: b.x, y: b.y, w: b.w, h: b.h };
@@ -899,13 +1071,49 @@ export class Whiteboard {
     const dy = side === 's' ? b.h + gap : side === 'n' ? -(b.h + gap) : 0;
     const copy: WbElement = { ...src, id: this.newId(), x: src.x + dx, y: src.y + dy, text: '', locked: undefined, groupId: undefined };
     if (copy.points) copy.points = copy.points.map((v, i) => v + (i % 2 ? dy : dx));
-    const els = this.elements.map(e => (e.id === connId ? { ...e, end: copy.id } : e));
+    const els = this.elements.map(e => (e.id === connId ? { ...e, end: copy.id, endAt: SIDE_ANCHORS[OPPOSITE[side]] } : e));
     this.elements = relink([...els, copy]);
     this.changed();
     this.selected = [copy.id];
     this.tool = 'select';
     this.announce(t('wbCreated', { type: t('wbType_' + copy.type) }));
     if (copy.type !== 'image') this.startEdit(copy.id);
+  }
+
+  /** Figura bajo el puntero (con «Seleccionar» o «Flecha»): enseña sus puntos de conexión. */
+  private trackHover(ev: PointerEvent) {
+    if (this.readonly || ev.pointerType === 'touch' || (this.tool !== 'select' && this.tool !== 'arrow')) {
+      if (this.hoverId) this.hoverId = undefined;
+      return;
+    }
+    const tgt = ev.target as Element;
+    if (tgt && tgt.closest && tgt.closest('[data-handle]')) return;
+    const id = this.hitId(ev);
+    const e = this.byId(id);
+    const next = e && isBindable(e) && e.type !== 'text' && !e.locked ? e.id : undefined;
+    if (next !== this.hoverId) this.hoverId = next;
+  }
+
+  /** Inserta un icono de SAMI en el centro de la vista (con fondo suave, como en Miro). */
+  private insertIcon(name: string) {
+    if (this.readonly || !getIcon(name)) return;
+    const c = this.viewCenter();
+    const e: WbElement = {
+      id: this.newId(),
+      type: 'icon',
+      icon: name,
+      x: Math.round(c.x - 32),
+      y: Math.round(c.y - 32),
+      w: 64,
+      h: 64,
+      stroke: this.strokeKey === 'ink' ? 'accent' : this.strokeKey,
+      fill: this.fillKey === 'none' ? 'accent-soft' : this.fillKey,
+      width: 2,
+    };
+    this.commit([...this.elements, e]);
+    this.tool = 'select';
+    this.selected = [e.id];
+    this.announce(t('wbCreated', { type: t('wbType_icon') }));
   }
 
   private erase(id: string) {
@@ -931,16 +1139,56 @@ export class Whiteboard {
 
   // ----------------------------------------------------------------- texto
 
-  private startEdit(id: string) {
+  /** ¿Se puede escribir en él? (todo menos trazos a mano e imágenes). */
+  private canEdit(id?: string): boolean {
     const e = this.byId(id);
-    if (!e || e.type === 'path' || e.type === 'image' || e.locked || this.readonly) return;
+    return !!e && e.type !== 'path' && e.type !== 'image' && e.type !== 'icon' && !e.locked && !this.readonly;
+  }
+
+  /** Figuras, notas y textos: un clic sobre ellos ya elegidos abre la edición. */
+  private clickEditable(id?: string): boolean {
+    const e = this.byId(id);
+    return this.canEdit(id) && !!e && !isConnector(e) && e.type !== 'frame';
+  }
+
+  /**
+   * Abre el editor de texto del elemento. Con `typed`, empieza con esa tecla
+   * añadida (escribir con una figura elegida la edita directamente).
+   */
+  private startEdit(id?: string, typed?: string) {
+    if (!id || !this.canEdit(id)) return;
+    const e = this.byId(id)!;
+    if (this.editing === id && !typed) return;
+    if (this.editing && this.editing !== id) this.finishEdit();
     this.editing = id;
-    this.editText = e.text || '';
+    this.selected = [id];
+    this.editText = (e.text || '') + (typed || '');
+    // Marco con su título por defecto: se selecciona para reemplazarlo
+    const selectAll = !typed && (e.type === 'frame' ? e.text === t('wbType_frame') : false);
     requestAnimationFrame(() => {
       const ta = this.el.querySelector('.sami-wb__editor') as HTMLTextAreaElement;
-      ta?.focus();
-      ta?.select();
+      if (!ta) return;
+      ta.focus();
+      if (selectAll) ta.select();
+      else ta.setSelectionRange(ta.value.length, ta.value.length);
     });
+  }
+
+  /** Alto que necesita el texto dentro de una figura o nota (para que no se salga). */
+  private fitHeight(e: WbElement, text: string): number {
+    if (!text || isConnector(e) || e.type === 'text' || e.type === 'frame') return e.h;
+    const fs = e.fontSize || 16;
+    if (e.type === 'note') {
+      const lines = wrapText(text, e.w - 24, fs, e.font).length;
+      return Math.max(e.h, Math.ceil(24 + fs * 0.4 + lines * fs * 1.3));
+    }
+    const la = labelArea(e);
+    const lines = wrapText(text, Math.max(10, la.w), fs, e.font).length;
+    const need = lines * fs * 1.3 + 12;
+    const FRAC: Record<string, number> = { ellipse: 0.72, hexagon: 0.8, diamond: 0.55, triangle: 0.45, star: 0.4, parallelogram: 0.85, callout: 0.6, cylinder: 0.65 };
+    const frac = FRAC[e.type] || 1;
+    const avail = e.h * frac - (frac === 1 ? 8 : 0);
+    return need > avail ? Math.ceil((need + (frac === 1 ? 8 : 0)) / frac) : e.h;
   }
 
   private textSize(text: string, fs: number, font?: WbFont) {
@@ -962,11 +1210,13 @@ export class Whiteboard {
     }
     if ((e.text || '') === text) return;
     this.commit(
-      this.elements.map(x => {
-        if (x.id !== id) return x;
-        if (x.type !== 'text') return { ...x, text };
-        return { ...x, text, ...this.textSize(text, x.fontSize || 18, x.font) };
-      }),
+      relink(
+        this.elements.map(x => {
+          if (x.id !== id) return x;
+          if (x.type !== 'text') return { ...x, text, h: this.fitHeight(x, text) };
+          return { ...x, text, ...this.textSize(text, x.fontSize || 18, x.font) };
+        }),
+      ),
     );
     this.stage?.focus({ preventScroll: true });
   }
@@ -1136,9 +1386,28 @@ export class Whiteboard {
   }
 
   private onKey = (ev: KeyboardEvent) => {
-    if (this.editing) return;
+    if (this.editing) {
+      // El editor aún no tiene el foco (se dibuja en el siguiente fotograma): no perder lo que se escribe
+      const ta = this.el.querySelector('.sami-wb__editor') as HTMLTextAreaElement | null;
+      if (ev.target !== ta && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !ev.isComposing && ev.key.length === 1) {
+        ev.preventDefault();
+        this.editText += ev.key;
+        if (ta) {
+          ta.value = this.editText;
+          ta.focus();
+          ta.setSelectionRange(ta.value.length, ta.value.length);
+        }
+      }
+      return;
+    }
     const mod = ev.ctrlKey || ev.metaKey;
     const k = ev.key.toLowerCase();
+    // Con un solo elemento con texto elegido, escribir lo edita (las letras no cambian de herramienta)
+    if (!mod && !ev.altKey && !ev.isComposing && ev.key.length === 1 && ev.key !== ' ' && this.tool === 'select' && this.selected.length === 1 && this.canEdit(this.selected[0])) {
+      ev.preventDefault();
+      this.startEdit(this.selected[0], ev.key);
+      return;
+    }
     if (k === 'escape') {
       if (this.ctx) this.ctx = undefined;
       else {
@@ -1169,7 +1438,7 @@ export class Whiteboard {
     }
     if (mod && k === '0') {
       ev.preventDefault();
-      this.view = { x: 0, y: 0, z: 1 };
+      this.view = { ...HOME };
       return;
     }
     if (ev.shiftKey && (ev.code === 'Digit1' || k === '!')) {
@@ -1379,6 +1648,8 @@ export class Whiteboard {
           if (this.selected.indexOf(e.id) < 0) return e;
           const p: Partial<WbElement> = { ...patch };
           if ((isConnector(e) || e.type === 'path' || e.type === 'text' || e.type === 'image') && 'fill' in p) delete p.fill;
+          // Elegir otro recorrido quita la curvatura hecha a mano
+          if ('route' in p && isConnector(e) && e.bend) return { ...e, ...p, bend: undefined };
           if (e.type === 'image' && ('stroke' in p || 'width' in p)) {
             delete p.stroke;
             delete p.width;
@@ -1393,23 +1664,58 @@ export class Whiteboard {
     );
   }
 
-  private async download(kind: 'png' | 'svg' | 'json') {
+  /** Qué exporta el menú: todo, lo elegido o un marco. */
+  private exportIds(): string[] | undefined {
+    const sc = this.exportScope;
+    if (sc === 'selection') return this.selected.length ? [...this.selected] : undefined;
+    if (sc !== 'all' && this.byId(sc)) return [sc];
+    return undefined;
+  }
+
+  private exportName(): string {
+    const sc = this.exportScope;
+    if (sc === 'selection' && this.selected.length) return `${this.filename}-${t('wbExportSlugSelection')}`;
+    const f = sc !== 'all' ? this.byId(sc) : undefined;
+    if (!f) return this.filename;
+    let slug = String(f.text || t('wbType_frame')).toLowerCase();
+    if (slug.normalize) slug = slug.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    slug = slug.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+    return slug ? `${this.filename}-${slug}` : this.filename;
+  }
+
+  private async download(kind: WbExportFormat, ids?: string[]) {
     let blob: Blob;
-    if (kind === 'png') blob = await this.exportPng(2);
-    else if (kind === 'svg') blob = new Blob([await this.exportSvg()], { type: 'image/svg+xml' });
-    else blob = new Blob([JSON.stringify({ type: 'sami-whiteboard', version: 2, elements: this.elements }, null, 2)], { type: 'application/json' });
+    if (kind === 'png') blob = await this.exportPng(2, ids);
+    else if (kind === 'jpg') blob = (await this.raster(2, ids, 'image/jpeg')).blob;
+    else if (kind === 'svg') blob = new Blob([await this.exportSvg(ids)], { type: 'image/svg+xml' });
+    else if (kind === 'pdf') blob = await this.exportPdf(ids);
+    else if (kind === 'html') blob = new Blob([await this.exportHtml(ids)], { type: 'text/html;charset=utf-8' });
+    else {
+      const els = ids && ids.length ? exportSet(this.elements, ids) : this.elements;
+      blob = new Blob([JSON.stringify({ type: 'sami-whiteboard', version: 2, elements: els }, null, 2)], { type: 'application/json' });
+    }
+    const file = `${ids ? this.exportName() : this.filename}.${kind}`;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `${this.filename}.${kind}`;
+    a.download = file;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    this.announce(t('wbExported', { file }));
   }
 
-  private async copyImage() {
+  /** Abre el menú de exportar con lo elegido (o el marco elegido) ya marcado. */
+  private openExport() {
+    const sel = this.selectedEls();
+    this.exportScope = sel.length === 1 && sel[0].type === 'frame' ? sel[0].id : sel.length ? 'selection' : 'all';
+    const pop = this.el.querySelector('.sami-wb__export') as any;
+    if (pop && pop.show) pop.show(true);
+  }
+
+  private async copyImage(ids?: string[]) {
     try {
-      const blob = await this.exportPng(2);
+      const blob = await this.exportPng(2, ids);
       const Item = (window as any).ClipboardItem;
       if (!Item || !navigator.clipboard || !(navigator.clipboard as any).write) throw new Error('clipboard');
       await (navigator.clipboard as any).write([new Item({ 'image/png': blob })]);
@@ -1613,6 +1919,32 @@ export class Whiteboard {
           </text>,
         ];
       }
+      case 'icon': {
+        const b = bounds(e);
+        const size = Math.max(1, Math.min(b.w, b.h));
+        const tile = !!e.fill && e.fill !== 'none';
+        const inner = tile ? size * 0.62 : size;
+        const k = inner / 24;
+        const name = e.icon || '';
+        return [
+          <rect x={b.x} y={b.y} width={Math.max(1, b.w)} height={Math.max(1, b.h)} rx={tile ? size * 0.24 : 0} style={{ fill: tile ? st.fill : 'transparent' }} pointer-events="all" />,
+          <g
+            transform={`translate(${b.x + (b.w - inner) / 2} ${b.y + (b.h - inner) / 2}) scale(${k})`}
+            style={{ stroke: st.stroke, fill: 'none' }}
+            stroke-width={e.width || 2}
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            ref={(g: SVGGElement) => {
+              // Trazos del registro de iconos de SAMI (nombre validado; nunca texto del usuario).
+              // Stencil no asigna innerHTML en SVG: se pone a mano y solo cuando cambia el icono.
+              if (g && g.getAttribute('data-icon') !== name) {
+                g.innerHTML = getIcon(name) || '';
+                g.setAttribute('data-icon', name);
+              }
+            }}
+          ></g>,
+        ];
+      }
       case 'image': {
         const b = bounds(e);
         return [
@@ -1638,6 +1970,15 @@ export class Whiteboard {
     const single = sel.length === 1 ? sel[0] : undefined;
     if (single && isConnector(single)) {
       if (!single.locked) {
+        // Centro: arrastrar curva la flecha (no en recorridos en ángulo)
+        if (single.route !== 'elbow' && Math.hypot(single.w, single.h) * z > 40) {
+          const g = connectorGeometry(single);
+          out.push(
+            <circle data-ui="h" data-handle="bend" class="sami-wb__handle is-bend" cx={g.mid.x} cy={g.mid.y} r={r} stroke-width={1.5 / z}>
+              <title>{t('wbBend')}</title>
+            </circle>,
+          );
+        }
         out.push(<circle data-ui="h" data-handle="start" class={{ 'sami-wb__handle': true, 'is-bound': !!single.start }} cx={single.x} cy={single.y} r={r * 1.2} stroke-width={1.5 / z} />);
         out.push(<circle data-ui="h" data-handle="end" class={{ 'sami-wb__handle': true, 'is-bound': !!single.end }} cx={single.x + single.w} cy={single.y + single.h} r={r * 1.2} stroke-width={1.5 / z} />);
       }
@@ -1666,7 +2007,7 @@ export class Whiteboard {
       Object.keys(pts).forEach(side => {
         const [px, py] = pts[side];
         out.push(
-          <g data-ui="h" data-handle={`link-${side}`} class="sami-wb__link">
+          <g data-ui="h" data-handle={`link-${side}`} data-src={single.id} class="sami-wb__link">
             <title>{t('wbLinkAdd')}</title>
             <circle cx={px} cy={py} r={9 / z} stroke-width={1.5 / z} />
             <path d={`M${px - 4 / z} ${py}H${px + 4 / z}M${px} ${py - 4 / z}V${py + 4 / z}`} stroke-width={1.6 / z} />
@@ -1682,7 +2023,30 @@ export class Whiteboard {
     if (!e) return null;
     const z = this.view.z;
     const b = bounds(e);
-    return <rect data-ui="hint" class="sami-wb__hint" x={b.x - 6 / z} y={b.y - 6 / z} width={b.w + 12 / z} height={b.h + 12 / z} rx={8 / z} stroke-width={2 / z} />;
+    const a = this.anchorHint;
+    return [
+      <rect data-ui="hint" class="sami-wb__hint" x={b.x - 6 / z} y={b.y - 6 / z} width={b.w + 12 / z} height={b.h + 12 / z} rx={8 / z} stroke-width={2 / z} />,
+      a ? <circle data-ui="hint" class="sami-wb__anchor" cx={a.x} cy={a.y} r={5 / z} stroke-width={2 / z} /> : null,
+    ];
+  }
+
+  /** Puntos de conexión de la figura bajo el puntero: se arrastran para sacar una flecha de ese lado. */
+  private renderHover() {
+    const e = this.byId(this.hoverId);
+    if (!e || this.readonly || this.drag || this.editing || (this.selected.length === 1 && this.selected[0] === e.id)) return null;
+    const z = this.view.z;
+    const b = bounds(e);
+    if (b.w * z < 24 || b.h * z < 24) return null;
+    // El área sensible de cada punto toca el borde de la figura: al ir hacia él no desaparece
+    const off = 10 / z;
+    const pts: Record<string, [number, number]> = { n: [b.x + b.w / 2, b.y - off], e: [b.x + b.w + off, b.y + b.h / 2], s: [b.x + b.w / 2, b.y + b.h + off], w: [b.x - off, b.y + b.h / 2] };
+    return Object.keys(pts).map(side => (
+      <g data-ui="h" data-handle={`link-${side}`} data-src={e.id} class="sami-wb__port">
+        <title>{t('wbConnectFrom')}</title>
+        <circle cx={pts[side][0]} cy={pts[side][1]} r={12 / z} class="sami-wb__port-hit" />
+        <circle cx={pts[side][0]} cy={pts[side][1]} r={4.5 / z} stroke-width={1.5 / z} />
+      </g>
+    ));
   }
 
   private renderGuides() {
@@ -1770,7 +2134,7 @@ export class Whiteboard {
   }
 
   private renderMinimap() {
-    if (!this.minimap || !this.elements.length || this.stageSize.w < 480) return null;
+    if (!this.minimap || !this.elements.length || this.stageSize.w < 480 || this.panelRight) return null;
     const W = 168;
     const H = 108;
     const z = this.view.z;
@@ -1893,12 +2257,72 @@ export class Whiteboard {
     );
   }
 
+  /** Barra flotante sobre la selección (como en Miro): editar texto, estilo, duplicar, bloquear y borrar. */
+  private renderQuickBar() {
+    if (this.readonly || this.editing || this.tool !== 'select' || (this.drag && this.drag.moved) || this.marquee) return null;
+    const sel = this.selectedEls();
+    if (!sel.length || !this.stageSize.w) return null;
+    const single = sel.length === 1 ? sel[0] : undefined;
+    const locked = sel.every(e => e.locked);
+    const editable = !!single && this.canEdit(single.id);
+    const z = this.view.z;
+    const sb = unionBounds(sel);
+    const l = this.view.x + sb.x * z;
+    const r = l + sb.w * z;
+    const top = this.view.y + sb.y * z;
+    const bottom = top + sb.h * z;
+    const multi = sel.length > 1;
+    const grouped = sel.some(e => e.groupId);
+    const btns: any[] = [];
+    let nBtn = 0;
+    const add = (node: any) => {
+      btns.push(node);
+      nBtn += 1;
+    };
+    const sep = () => btns.push(<span class="sami-wb__qsep" aria-hidden="true"></span>);
+    if (editable) add(this.actionBtn('type', t('wbEditText'), () => this.startEdit(single!.id), { keys: 'Enter' }));
+    add(this.actionBtn('palette', t('wbStyle'), () => (this.panelOpen = !this.panelOpen), { pressed: this.panelOpen }));
+    if (multi) {
+      sep();
+      add(this.actionBtn('align-start-vertical', t('wbAlign_left'), () => this.align('left')));
+      add(this.actionBtn('align-center-vertical', t('wbAlign_hcenter'), () => this.align('hcenter')));
+      add(this.actionBtn('align-end-vertical', t('wbAlign_right'), () => this.align('right')));
+      add(this.actionBtn('align-start-horizontal', t('wbAlign_top'), () => this.align('top')));
+      add(this.actionBtn('align-center-horizontal', t('wbAlign_vcenter'), () => this.align('vcenter')));
+      add(this.actionBtn('align-end-horizontal', t('wbAlign_bottom'), () => this.align('bottom')));
+      if (sel.length > 2) {
+        add(this.actionBtn('distribute-horizontal', t('wbDistribute_h'), () => this.spread('h')));
+        add(this.actionBtn('distribute-vertical', t('wbDistribute_v'), () => this.spread('v')));
+      }
+      add(grouped ? this.actionBtn('ungroup', t('wbUngroup'), () => this.ungroup(), { keys: `Ctrl+${t('keyShift')}+G` }) : this.actionBtn('group', t('wbGroup'), () => this.group(), { keys: 'Ctrl+G' }));
+    }
+    sep();
+    add(this.actionBtn('download', single && single.type === 'frame' ? t('wbExportFrameBtn') : t('wbExportSel'), () => this.openExport()));
+    add(this.actionBtn('copy', t('wbDuplicate'), () => this.duplicate(), { keys: 'Ctrl+D' }));
+    add(this.actionBtn(locked ? 'lock-open' : 'lock', locked ? t('wbUnlock') : t('wbLock'), () => this.toggleLock(), { pressed: locked }));
+    add(this.actionBtn('trash', t('delete'), () => this.removeSelected(), { keys: 'Supr', disabled: locked }));
+    const W = Math.min(this.stageSize.w - 16, nBtn * 34 + 30);
+    // Por encima del «+» de conectar si lo hay; si no cabe, debajo
+    const gap = single && isBindable(single) && single.type !== 'text' && !single.locked ? 84 : 52;
+    let y = top - gap;
+    if (y < 8) y = bottom + gap - 40;
+    y = Math.max(8, Math.min(this.stageSize.h - 52, y));
+    const x = Math.max(8, Math.min(this.stageSize.w - W - 8, (l + r) / 2 - W / 2));
+    return (
+      <div class="sami-wb__quick" role="toolbar" aria-label={t('wbQuickActions')} style={{ left: `${x}px`, top: `${y}px` }} onPointerDown={(ev: PointerEvent) => ev.stopPropagation()}>
+        {btns}
+      </div>
+    );
+  }
+
   private renderPanel() {
+    this.panelRight = false;
     const sel = this.selectedEls();
     const types = new Set<string>(sel.map(e => e.type));
     const drawing = ['select', 'hand', 'eraser', 'laser'].indexOf(this.tool) < 0;
     if (drawing) types.add(this.tool === 'pen' || this.tool === 'marker' ? 'path' : this.tool === 'shape' ? this.shapeKind : this.tool);
     if (!types.size || this.readonly || this.editing) return null;
+    if (!drawing && !this.panelOpen) return null;
     const has = (...xs: string[]) => xs.some(x => types.has(x));
     const shapeTypes = WB_SHAPES as string[];
     const hasShape = shapeTypes.some(x => types.has(x));
@@ -1911,8 +2335,29 @@ export class Whiteboard {
     const cur = <K extends keyof WbElement>(k: K, fallback: any) => (first && first[k] !== undefined ? first[k] : fallback);
     const locked = sel.length > 0 && sel.every(e => e.locked);
     const grouped = sel.some(e => e.groupId);
+    // El panel va a la izquierda; si taparía la selección y a la derecha hay sitio, cambia de lado
+    let right = false;
+    if (sel.length && this.stageSize.w >= 640) {
+      const sb = unionBounds(sel);
+      const z = this.view.z;
+      const l = this.view.x + sb.x * z;
+      const r = l + sb.w * z;
+      // Ancho del panel más el hueco de la barra de herramientas que tiene a su izquierda
+      const PANEL = 236 + DOCK_INSET + 4;
+      right = l < PANEL && r < this.stageSize.w - 236;
+    }
+    this.panelRight = right;
     return (
-      <div class="sami-wb__panel" role="group" aria-label={t('wbStyle')}>
+      <div class={{ 'sami-wb__panel': true, 'is-right': right }} role="group" aria-label={t('wbStyle')}>
+        {!drawing ? (
+          <div class="sami-wb__panel-head">
+            <span class="sami-wb__glabel">{t('wbStyle')}</span>
+            {this.actionBtn('x', t('close'), () => {
+              this.panelOpen = false;
+              this.stage?.focus({ preventScroll: true });
+            })}
+          </div>
+        ) : null}
         {hasStroke ? (
           <div class="sami-wb__group">
             <span class="sami-wb__glabel">{t('wbStroke')}</span>
@@ -2196,6 +2641,7 @@ export class Whiteboard {
       ['T / N / F', `${t('wbTool_text')} / ${t('wbTool_note')} / ${t('wbTool_frame')}`],
       ['I', t('wbInsertImage')],
       ['Enter', t('wbKeyInsert')],
+      [t('wbKeyTypeKeys'), t('wbKeyType')],
       [`Tab / ${t('keyShift')}+Tab`, t('wbKeyCycle')],
       ['← ↑ → ↓', t('wbKeyNudge')],
       ['Ctrl+Z / Ctrl+Y', `${t('wbUndo')} / ${t('wbRedo')}`],
@@ -2224,6 +2670,7 @@ export class Whiteboard {
     const cursor =
       this.spaceHand || this.tool === 'hand' ? (this.drag?.kind === 'pan' ? 'grabbing' : 'grab') : this.tool === 'select' ? 'default' : this.tool === 'text' ? 'text' : this.tool === 'laser' ? 'none' : 'crosshair';
     const ordered = [...this.elements.filter(e => e.type === 'frame'), ...this.elements.filter(e => e.type !== 'frame')];
+    const def = (tool: WbTool) => TOOL_GROUPS.reduce((f: ToolDef | undefined, g) => f || g.find(x => x.tool === tool), undefined)!;
     const toolBtn = (x: ToolDef) => (
       <button
         type="button"
@@ -2234,38 +2681,59 @@ export class Whiteboard {
         aria-keyshortcuts={x.key}
         onClick={() => this.setTool(x.tool)}
       >
-        <sami-icon name={x.icon} size={18}></sami-icon>
+        <sami-icon name={x.icon} size={20}></sami-icon>
       </button>
     );
-    const sep = () => <span class="sami-wb__sep" aria-hidden="true"></span>;
+    const closePop = (ev: Event) => ((ev.currentTarget as Element).closest('sami-popover') as any)?.hide?.(true);
+    const drawDef = def(this.drawTool);
+    const frames = this.elements.filter(e => e.type === 'frame');
+    const scope = this.exportScope === 'selection' ? (this.selected.length ? 'selection' : 'all') : this.exportScope !== 'all' && !this.byId(this.exportScope) ? 'all' : this.exportScope;
+    // Pizarra estrecha (móvil): deshacer y rehacer suben a la barra de arriba y no chocan con el zoom
+    const narrow = this.stageSize.w > 0 && this.stageSize.w < 480;
+    const history = [
+      <button type="button" class="sami-wb__btn" disabled={!this.past.length} title={`${t('wbUndo')} (Ctrl+Z)`} aria-label={t('wbUndo')} aria-keyshortcuts="Control+Z" onClick={() => this.undo()}>
+        <sami-icon name="undo" size={18}></sami-icon>
+      </button>,
+      <button type="button" class="sami-wb__btn" disabled={!this.future.length} title={`${t('wbRedo')} (Ctrl+Y)`} aria-label={t('wbRedo')} aria-keyshortcuts="Control+Y" onClick={() => this.redo()}>
+        <sami-icon name="redo" size={18}></sami-icon>
+      </button>,
+    ];
+    const q = this.iconQuery.trim().toLowerCase();
+    const icons = iconNames().filter(n => !q || n.indexOf(q) >= 0);
     return (
       <Host style={{ '--sami-wb-height': this.height }} class={{ 'is-fullscreen': this.fullscreen }}>
-        <div class={{ 'sami-wb': true, 'is-fullscreen': this.fullscreen }}>
-          <div class="sami-wb__toolbar" role="toolbar" aria-label={t('wbTools')}>
-            {this.readonly ? (
-              <div class="sami-wb__tools">{[toolBtn(TOOL_GROUPS[0][1]), toolBtn(TOOL_GROUPS[1][2])]}</div>
-            ) : (
-              [
-                <div class="sami-wb__tools">{TOOL_GROUPS[0].map(toolBtn)}</div>,
-                sep(),
-                <div class="sami-wb__tools">{TOOL_GROUPS[1].map(toolBtn)}</div>,
-                sep(),
-                <div class="sami-wb__tools">
-                  <button
-                    type="button"
-                    class="sami-wb__btn"
-                    aria-pressed={this.tool === 'shape' ? 'true' : 'false'}
-                    title={`${t('wbType_' + this.shapeKind)} (S)`}
-                    aria-label={t('wbType_' + this.shapeKind)}
-                    aria-keyshortcuts="S"
-                    onClick={() => this.setShape(this.shapeKind)}
-                  >
-                    {this.shapeIcon(this.shapeKind)}
-                  </button>
-                  <sami-popover class="sami-wb__shapes-pop" kind="dialog" label={t('wbShapes')} placement="bottom-start" width="232px">
-                    <button slot="trigger" type="button" class="sami-wb__btn is-narrow" title={t('wbShapes')} aria-label={t('wbShapes')}>
-                      <sami-icon name="chevron-down" size={14}></sami-icon>
+        <div class={{ 'sami-wb': true, 'is-fullscreen': this.fullscreen, 'is-readonly': this.readonly }}>
+          <div key="dock" class="sami-wb__dock" role="toolbar" aria-orientation="vertical" aria-label={t('wbTools')}>
+            {this.readonly
+              ? [toolBtn(def('hand')), toolBtn(def('laser'))]
+              : [
+                  toolBtn(def('select')),
+                  <sami-popover kind="menu" label={t('wbTemplates')} placement="right-start" width="232px">
+                    <button slot="trigger" type="button" class="sami-wb__btn" title={t('wbTemplates')} aria-label={t('wbTemplates')}>
+                      <sami-icon name="layout-template" size={20}></sami-icon>
                     </button>
+                    {TEMPLATES.map(k => (
+                      <sami-menu-item icon={TEMPLATE_ICONS[k]} onSamiSelect={() => this.insertTemplate(k)}>
+                        {t('wbTpl_' + k)}
+                      </sami-menu-item>
+                    ))}
+                  </sami-popover>,
+                  toolBtn(def('text')),
+                  toolBtn(def('note')),
+                  <sami-popover class="sami-wb__shapes-pop" kind="dialog" label={t('wbShapes')} placement="right-start" width="248px">
+                    <button
+                      slot="trigger"
+                      type="button"
+                      class="sami-wb__btn has-more"
+                      aria-pressed={this.tool === 'shape' || this.tool === 'line' ? 'true' : 'false'}
+                      title={`${t('wbShapes')} (S)`}
+                      aria-label={t('wbShapes')}
+                      aria-keyshortcuts="S"
+                      onClick={() => this.tool !== 'shape' && this.setShape(this.shapeKind)}
+                    >
+                      {this.shapeIcon(this.shapeKind)}
+                    </button>
+                    <div class="sami-wb__pop-title">{t('wbShapes')}</div>
                     <div class="sami-wb__shapes" role="group" aria-label={t('wbShapes')}>
                       {WB_SHAPES.map(k => (
                         <button
@@ -2276,7 +2744,7 @@ export class Whiteboard {
                           aria-label={t('wbType_' + k)}
                           onClick={(ev: MouseEvent) => {
                             this.setShape(k);
-                            ((ev.currentTarget as Element).closest('sami-popover') as any)?.hide?.(true);
+                            closePop(ev);
                           }}
                         >
                           {this.shapeIcon(k)}
@@ -2284,62 +2752,178 @@ export class Whiteboard {
                         </button>
                       ))}
                     </div>
-                  </sami-popover>
-                  {TOOL_GROUPS[2].map(toolBtn)}
-                </div>,
-                sep(),
-                <div class="sami-wb__tools">
-                  {TOOL_GROUPS[3].map(toolBtn)}
+                    <div class="sami-wb__pop-title">{t('wbLines')}</div>
+                    <div class="sami-wb__shapes" role="group" aria-label={t('wbLines')}>
+                      {(['arrow', 'line'] as WbTool[]).map(k => (
+                        <button
+                          type="button"
+                          class="sami-wb__shape"
+                          aria-pressed={this.tool === k ? 'true' : 'false'}
+                          onClick={(ev: MouseEvent) => {
+                            this.setTool(k);
+                            closePop(ev);
+                          }}
+                        >
+                          <sami-icon name={def(k).icon} size={18}></sami-icon>
+                          <span>{t('wbTool_' + k)}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </sami-popover>,
+                  toolBtn(def('arrow')),
+                  <sami-popover kind="dialog" label={t('wbDraw')} placement="right-start" width="200px">
+                    <button
+                      slot="trigger"
+                      type="button"
+                      class="sami-wb__btn has-more"
+                      aria-pressed={DRAW_TOOLS.indexOf(this.tool) >= 0 ? 'true' : 'false'}
+                      title={`${t('wbDraw')} (P)`}
+                      aria-label={t('wbDraw')}
+                      onClick={() => DRAW_TOOLS.indexOf(this.tool) < 0 && this.setTool(this.drawTool)}
+                    >
+                      <sami-icon name={drawDef.icon} size={20}></sami-icon>
+                    </button>
+                    <div class="sami-wb__shapes is-list" role="group" aria-label={t('wbDraw')}>
+                      {DRAW_TOOLS.map(k => (
+                        <button
+                          type="button"
+                          class="sami-wb__shape"
+                          aria-pressed={this.tool === k ? 'true' : 'false'}
+                          onClick={(ev: MouseEvent) => {
+                            this.setTool(k);
+                            closePop(ev);
+                          }}
+                        >
+                          <sami-icon name={def(k).icon} size={18}></sami-icon>
+                          <span>{t('wbTool_' + k)}</span>
+                          <kbd class="sami-wb__kbd">{def(k).key}</kbd>
+                        </button>
+                      ))}
+                    </div>
+                  </sami-popover>,
+                  toolBtn(def('frame')),
+                  <sami-popover class="sami-wb__icons-pop" kind="dialog" label={t('wbIcons')} placement="right-start" width="296px">
+                    <button slot="trigger" type="button" class="sami-wb__btn" title={t('wbIcons')} aria-label={t('wbIcons')}>
+                      <sami-icon name="smile" size={20}></sami-icon>
+                    </button>
+                    <div class="sami-wb__icons-head" onKeyDown={(ev: KeyboardEvent) => ev.stopPropagation()}>
+                      <sami-text-field
+                        type="search"
+                        size="sm"
+                        icon="search"
+                        label={t('wbIconSearch')}
+                        hideLabel
+                        placeholder={t('wbIconSearch')}
+                        value={this.iconQuery}
+                        onSamiInput={(ev: CustomEvent<string>) => (this.iconQuery = ev.detail || '')}
+                      ></sami-text-field>
+                    </div>
+                    {icons.length ? (
+                      <div class="sami-wb__icons" role="group" aria-label={t('wbIcons')}>
+                        {icons.map(n => (
+                          <button
+                            type="button"
+                            class="sami-wb__icon-btn"
+                            title={n}
+                            aria-label={n}
+                            onClick={(ev: MouseEvent) => {
+                              this.insertIcon(n);
+                              closePop(ev);
+                            }}
+                          >
+                            <sami-icon name={n} size={20}></sami-icon>
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <p class="sami-wb__icons-empty">{t('wbIconNone')}</p>
+                    )}
+                  </sami-popover>,
                   <button type="button" class="sami-wb__btn" title={`${t('wbInsertImage')} (I)`} aria-label={t('wbInsertImage')} aria-keyshortcuts="I" onClick={() => (this.el.querySelector('.sami-wb__img-file') as HTMLInputElement)?.click()}>
-                    <sami-icon name="image" size={18}></sami-icon>
-                  </button>
-                </div>,
-                sep(),
-                <sami-popover kind="menu" label={t('wbTemplates')} placement="bottom-start" width="232px">
-                  <button slot="trigger" type="button" class="sami-wb__btn is-wide" title={t('wbTemplates')}>
-                    <sami-icon name="layout-template" size={18}></sami-icon>
-                    <span class="sami-wb__btn-text">{t('wbTemplates')}</span>
-                  </button>
-                  {TEMPLATES.map(k => (
-                    <sami-menu-item icon={TEMPLATE_ICONS[k]} onSamiSelect={() => this.insertTemplate(k)}>
-                      {t('wbTpl_' + k)}
-                    </sami-menu-item>
-                  ))}
-                </sami-popover>,
-              ]
-            )}
-            <span class="sami-wb__spacer"></span>
-            {this.readonly
-              ? null
-              : [
-                  <button type="button" class="sami-wb__btn" disabled={!this.past.length} title={`${t('wbUndo')} (Ctrl+Z)`} aria-label={t('wbUndo')} aria-keyshortcuts="Control+Z" onClick={() => this.undo()}>
-                    <sami-icon name="undo" size={18}></sami-icon>
+                    <sami-icon name="image" size={20}></sami-icon>
                   </button>,
-                  <button type="button" class="sami-wb__btn" disabled={!this.future.length} title={`${t('wbRedo')} (Ctrl+Y)`} aria-label={t('wbRedo')} aria-keyshortcuts="Control+Y" onClick={() => this.redo()}>
-                    <sami-icon name="redo" size={18}></sami-icon>
-                  </button>,
-                  sep(),
                 ]}
+          </div>
+
+          {this.readonly || narrow ? null : (
+            <div key="history" class="sami-wb__history" role="group" aria-label={t('wbHistory')}>
+              {history}
+            </div>
+          )}
+
+          <div key="top" class="sami-wb__top" role="toolbar" aria-label={t('wbMore')}>
+            {narrow && !this.readonly ? history : null}
+            <sami-popover
+              class="sami-wb__export"
+              kind="dialog"
+              label={t('wbExport')}
+              placement="bottom-end"
+              width="300px"
+              onSamiOpen={() => {
+                if (this.exportScope === 'all' && this.selected.length) {
+                  const sel = this.selectedEls();
+                  this.exportScope = sel.length === 1 && sel[0].type === 'frame' ? sel[0].id : 'selection';
+                }
+              }}
+            >
+              <sami-button slot="trigger" variant="secondary" size="sm" icon="download" label={t('wbExport')} iconOnly={narrow}></sami-button>
+              <div class="sami-wb__exp" onKeyDown={(ev: KeyboardEvent) => ev.stopPropagation()}>
+                <sami-select
+                  label={t('wbExportWhat')}
+                  size="sm"
+                  value={scope}
+                  options={JSON.stringify([
+                    { value: 'all', label: t('wbExportAll'), icon: 'layout-grid' },
+                    { value: 'selection', label: t('wbExportSelection', { n: this.selected.length }), icon: 'mouse-pointer', disabled: !this.selected.length },
+                    ...frames.map(f => ({ value: f.id, label: t('wbExportFrame', { name: f.text || t('wbType_frame') }), icon: 'frame' })),
+                  ])}
+                  onSamiChange={(ev: CustomEvent<string>) => (this.exportScope = ev.detail)}
+                ></sami-select>
+                <span class="sami-wb__glabel">{t('wbExportFormat')}</span>
+                <div class="sami-wb__fmts" role="radiogroup" aria-label={t('wbExportFormat')}>
+                  {EXPORT_FORMATS.map(([f, icon]) => (
+                    <button type="button" role="radio" class="sami-wb__fmt" aria-checked={this.exportFormat === f ? 'true' : 'false'} onClick={() => (this.exportFormat = f)}>
+                      <sami-icon name={icon} size={16}></sami-icon>
+                      <span>{f.toUpperCase()}</span>
+                    </button>
+                  ))}
+                </div>
+                <p class="sami-wb__exp-hint">{t('wbFmtHint_' + this.exportFormat)}</p>
+                <div class="sami-wb__exp-actions">
+                  <sami-button
+                    variant="primary"
+                    size="sm"
+                    icon="download"
+                    label={t('wbDownload')}
+                    onClick={(ev: MouseEvent) => {
+                      this.exportScope = scope;
+                      this.download(this.exportFormat, this.exportIds());
+                      closePop(ev);
+                    }}
+                  ></sami-button>
+                  <sami-button
+                    variant="ghost"
+                    size="sm"
+                    icon="clipboard"
+                    label={t('wbCopyImage')}
+                    onClick={(ev: MouseEvent) => {
+                      this.exportScope = scope;
+                      this.copyImage(this.exportIds());
+                      closePop(ev);
+                    }}
+                  ></sami-button>
+                </div>
+              </div>
+            </sami-popover>
             <sami-popover kind="menu" label={t('wbMore')} placement="bottom-end" width="260px">
-              <sami-button slot="trigger" variant="ghost" size="sm" icon="download" label={t('wbExport')}></sami-button>
-              <sami-menu-item icon="image" onSamiSelect={() => this.download('png')}>
-                {t('wbExportPng')}
-              </sami-menu-item>
-              <sami-menu-item icon="code" onSamiSelect={() => this.download('svg')}>
-                {t('wbExportSvg')}
-              </sami-menu-item>
-              <sami-menu-item icon="file-json" onSamiSelect={() => this.download('json')}>
-                {t('wbExportJson')}
-              </sami-menu-item>
-              <sami-menu-item icon="clipboard" onSamiSelect={() => this.copyImage()}>
-                {t('wbCopyImage')}
-              </sami-menu-item>
+              <button slot="trigger" type="button" class="sami-wb__btn" title={t('wbMore')} aria-label={t('wbMore')}>
+                <sami-icon name="more-horizontal" size={20}></sami-icon>
+              </button>
               {this.readonly ? null : (
                 <sami-menu-item icon="upload" onSamiSelect={() => (this.el.querySelector('.sami-wb__file') as HTMLInputElement)?.click()}>
                   {t('wbImport')}
                 </sami-menu-item>
               )}
-              <div class="sami-menu-separator" role="separator"></div>
               <sami-menu-item type="checkbox" checked={this.grid} onSamiSelect={() => (this.grid = !this.grid)}>
                 {t('wbGrid')}
               </sami-menu-item>
@@ -2368,7 +2952,7 @@ export class Whiteboard {
               )}
             </sami-popover>
             <button type="button" class="sami-wb__btn" aria-pressed={this.fullscreen ? 'true' : 'false'} title={this.fullscreen ? t('wbExitFullscreen') : t('wbFullscreen')} aria-label={t('wbFullscreen')} onClick={() => this.toggleFullscreen()}>
-              <sami-icon name={this.fullscreen ? 'minimize' : 'maximize'} size={18}></sami-icon>
+              <sami-icon name={this.fullscreen ? 'minimize' : 'maximize'} size={20}></sami-icon>
             </button>
             <input
               type="file"
@@ -2398,8 +2982,9 @@ export class Whiteboard {
           </div>
 
           <div
+            key="stage"
             class={{ 'sami-wb__stage': true, 'is-dropping': this.dropping }}
-            ref={el => (this.stage = el as HTMLElement)}
+            ref={el => this.setStage(el as HTMLElement)}
             tabindex={0}
             role="application"
             aria-roledescription={t('wbRole')}
@@ -2418,16 +3003,17 @@ export class Whiteboard {
           >
             <svg
               class="sami-wb__svg"
-              ref={el => (this.svg = el as SVGSVGElement)}
+              ref={el => this.setSvg(el as SVGSVGElement)}
               style={{ cursor }}
               onPointerDown={this.onDown}
               onPointerMove={this.onMove}
               onPointerUp={this.onUp}
               onPointerCancel={this.onUp}
+              onPointerLeave={() => !this.drag && this.hoverId && (this.hoverId = undefined)}
               onContextMenu={this.openContext}
               onDblClick={(ev: MouseEvent) => {
                 if (this.readonly) return;
-                const id = this.hitId(ev);
+                const id = this.hitId(ev) || this.downHit;
                 if (id) this.startEdit(id);
                 else if (this.tool === 'select') {
                   const p = this.world(ev);
@@ -2451,12 +3037,14 @@ export class Whiteboard {
                 ))}
                 {this.renderHint()}
                 {this.renderSelection()}
+                {this.renderHover()}
                 {this.renderGuides()}
                 {this.renderLaser()}
                 {this.marquee ? <rect data-ui="marquee" class="sami-wb__marquee" x={this.marquee.x} y={this.marquee.y} width={this.marquee.w} height={this.marquee.h} stroke-width={1 / z} /> : null}
               </g>
             </svg>
             {this.renderEditor()}
+            {this.renderQuickBar()}
             {this.renderPanel()}
             {this.renderContext()}
             {this.elements.length || this.readonly ? null : (
@@ -2476,10 +3064,22 @@ export class Whiteboard {
             ) : null}
             {this.renderMinimap()}
             <div class="sami-wb__zoom" role="group" aria-label={t('wbZoom')}>
+              {this.readonly ? null : (
+                <button
+                  type="button"
+                  class="sami-wb__btn"
+                  aria-pressed={this.tool === 'hand' ? 'true' : 'false'}
+                  aria-label={t('wbTool_hand')}
+                  title={`${t('wbTool_hand')} (H · ${t('wbKeySpaceDrag')})`}
+                  onClick={() => this.setTool(this.tool === 'hand' ? 'select' : 'hand')}
+                >
+                  <sami-icon name="hand" size={16}></sami-icon>
+                </button>
+              )}
               <button type="button" class="sami-wb__btn" aria-label={t('wbZoomOut')} title={`${t('wbZoomOut')} (Ctrl −)`} onClick={() => this.zoomAt(1 / 1.2)}>
                 <sami-icon name="zoom-out" size={16}></sami-icon>
               </button>
-              <button type="button" class="sami-wb__zval" title={t('wbZoomReset')} aria-label={`${t('wbZoomReset')}: ${Math.round(z * 100)} %`} onClick={() => (this.view = { x: 0, y: 0, z: 1 })}>
+              <button type="button" class="sami-wb__zval" title={t('wbZoomReset')} aria-label={`${t('wbZoomReset')}: ${Math.round(z * 100)} %`} onClick={() => (this.view = { ...HOME })}>
                 {Math.round(z * 100)} %
               </button>
               <button type="button" class="sami-wb__btn" aria-label={t('wbZoomIn')} title={`${t('wbZoomIn')} (Ctrl +)`} onClick={() => this.zoomAt(1.2)}>
@@ -2488,7 +3088,7 @@ export class Whiteboard {
               <button type="button" class="sami-wb__btn" aria-label={t('wbFit')} title={`${t('wbFit')} (${t('keyShift')}+1)`} onClick={() => this.zoomToFit()}>
                 <sami-icon name="maximize" size={16}></sami-icon>
               </button>
-              <button type="button" class="sami-wb__btn" aria-label={t('wbShortcuts')} title={`${t('wbShortcuts')} (?)`} onClick={() => this.openShortcuts()}>
+              <button type="button" class="sami-wb__btn is-keys" aria-label={t('wbShortcuts')} title={`${t('wbShortcuts')} (?)`} onClick={() => this.openShortcuts()}>
                 <sami-icon name="keyboard" size={16}></sami-icon>
               </button>
             </div>

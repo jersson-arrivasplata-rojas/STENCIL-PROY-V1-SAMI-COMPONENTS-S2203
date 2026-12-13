@@ -2,15 +2,17 @@ import { Component, Event, EventEmitter, h, Host, Method, Prop, State, Watch } f
 import { closeDialog, isDialogOpen, openDialog } from '../../../utils/dialog';
 import { uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
+import { resolveTone, statusDef, statusIcon, ToneOrStatus } from '../../../utils/status';
 
-type AlertDialogTone = 'success' | 'info' | 'warning' | 'danger' | 'question';
+type AlertDialogTone = 'success' | 'info' | 'warning' | 'danger' | 'question' | 'critical';
 
-const ICONS: Record<AlertDialogTone, string> = {
+const ICONS: Record<string, string> = {
   success: 'check',
   info: 'info',
   warning: 'alert-triangle',
   danger: 'x',
   question: 'help-circle',
+  critical: 'octagon-alert',
 };
 
 /**
@@ -18,7 +20,9 @@ const ICONS: Record<AlertDialogTone, string> = {
  * reserva?», «No se pudo conectar»… Para confirmar o avisar de algo que
  * merece interrumpir.
  *
- * - `tone` decide color e icono (éxito, información, aviso, error, pregunta).
+ * - `tone` decide color e icono (éxito, información, aviso, error, pregunta,
+ *   crítico) y acepta cualquier estado de `utils/status` (`failed`,
+ *   `forbidden`, `expired`, `confirmation`…).
  * - `cancel-label` añade el botón de cancelar (si no, es solo un aviso).
  * - `confirm-text` obliga a escribir una palabra antes de confirmar acciones
  *   irreversibles.
@@ -35,7 +39,7 @@ export class AlertDialog {
   @Prop({ mutable: true, reflect: true }) open: boolean = false;
 
   /** Tono: color, icono y si se anuncia como alerta. */
-  @Prop({ reflect: true }) tone: AlertDialogTone = 'info';
+  @Prop({ reflect: true }) tone: AlertDialogTone | ToneOrStatus = 'info';
 
   /** Título. */
   @Prop() heading!: string;
@@ -123,7 +127,8 @@ export class AlertDialog {
 
   private focusDefault() {
     if (!this.dlg) return;
-    const sel = this.confirmText ? 'input' : this.tone === 'danger' && this.cancelLabel ? '.sami-adlg__cancel button' : '.sami-adlg__confirm button';
+    const tone = this.toneClass();
+    const sel = this.confirmText ? 'input' : (tone === 'danger' || tone === 'critical') && this.cancelLabel ? '.sami-adlg__cancel button' : '.sami-adlg__confirm button';
     const el = this.dlg.querySelector<HTMLElement>(sel);
     if (el) el.focus();
   }
@@ -173,10 +178,20 @@ export class AlertDialog {
     return !this.confirmText || this.typed.trim().toLowerCase() === this.confirmText.trim().toLowerCase();
   }
 
+  /** Tono visual: los propios del diálogo o el tono base del estado. */
+  private toneClass(): string {
+    const v = String(this.tone || 'info').toLowerCase();
+    if (v === 'confirmation') return 'question';
+    if (ICONS[v]) return v;
+    return statusDef(v) || v === 'accent' ? resolveTone(v) : 'info';
+  }
+
   render() {
-    const tone = ICONS[this.tone] ? this.tone : 'info';
-    const urgent = tone === 'danger' || tone === 'warning' || tone === 'question';
-    const confirmVariant = tone === 'danger' ? 'danger' : 'primary';
+    const tone = this.toneClass();
+    const v = String(this.tone || '').toLowerCase();
+    const icon = this.icon || (ICONS[v] ? ICONS[v] : statusIcon(v)) || ICONS[tone] || 'info';
+    const urgent = tone === 'danger' || tone === 'critical' || tone === 'warning' || tone === 'question';
+    const confirmVariant = tone === 'danger' || tone === 'critical' ? 'danger' : 'primary';
     const confirm = this.confirmLabel || (this.cancelLabel ? t('confirm') : t('accept'));
     return (
       <Host>
@@ -192,7 +207,7 @@ export class AlertDialog {
         >
           <div class="sami-adlg__box">
             <span class="sami-adlg__icon" aria-hidden="true">
-              <sami-icon name={this.icon || ICONS[tone]} size={30}></sami-icon>
+              <sami-icon name={icon} size={30}></sami-icon>
             </span>
             <h2 class="sami-adlg__title" id={`${this.id}-t`}>
               {this.heading}

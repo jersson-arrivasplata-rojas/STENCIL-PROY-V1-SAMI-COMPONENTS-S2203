@@ -49,36 +49,17 @@ sami-alert {
   margin: -4px -6px -4px 0;
 }
 
-.sami-alert--info {
-  background: var(--sami-info-soft);
-  border-color: var(--sami-info-soft);
+@include sami-tone-vars('.sami-alert');
+
+/* soft: fondo suave del tono e icono en su color */
+.sami-alert--soft {
+  background: var(--tone-soft);
+  border-color: var(--tone-soft);
   .sami-alert__icon {
-    color: var(--sami-info);
+    color: var(--tone-text);
   }
 }
-.sami-alert--success {
-  background: var(--sami-success-soft);
-  border-color: var(--sami-success-soft);
-  .sami-alert__icon {
-    color: var(--sami-success);
-  }
-}
-.sami-alert--warning {
-  background: var(--sami-warning-soft);
-  border-color: var(--sami-warning-soft);
-  .sami-alert__icon {
-    color: var(--sami-warning);
-  }
-}
-.sami-alert--danger {
-  background: var(--sami-danger-soft);
-  border-color: var(--sami-danger-soft);
-  .sami-alert__icon {
-    color: var(--sami-danger);
-  }
-}
-.sami-alert--neutral {
-  background: var(--sami-surface-2);
+.sami-alert--soft.sami-alert--neutral {
   border-color: var(--sami-line);
   .sami-alert__icon {
     color: var(--sami-muted);
@@ -89,18 +70,10 @@ sami-alert {
 .sami-alert--outline {
   background: var(--sami-surface);
   border-left-width: 3px;
-}
-.sami-alert--outline.sami-alert--info {
-  border-color: var(--sami-info);
-}
-.sami-alert--outline.sami-alert--success {
-  border-color: var(--sami-success);
-}
-.sami-alert--outline.sami-alert--warning {
-  border-color: var(--sami-warning);
-}
-.sami-alert--outline.sami-alert--danger {
-  border-color: var(--sami-danger);
+  border-color: var(--tone-text);
+  .sami-alert__icon {
+    color: var(--tone-text);
+  }
 }
 .sami-alert--outline.sami-alert--neutral {
   border-color: var(--sami-line-strong);
@@ -108,7 +81,9 @@ sami-alert {
 
 /* solid: relleno del tono; el texto pasa a blanco (oscuro sobre el ámbar, por contraste) */
 .sami-alert--solid {
-  --sami-alert-ink: var(--sami-on-solid);
+  --sami-alert-ink: var(--tone-ink);
+  background: var(--tone-solid);
+  border-color: var(--tone-solid);
   color: var(--sami-alert-ink);
   .sami-alert__text,
   .sami-alert__icon {
@@ -121,30 +96,25 @@ sami-alert {
     }
   }
 }
-.sami-alert--solid.sami-alert--info {
-  background: var(--sami-info-solid);
-  border-color: var(--sami-info-solid);
-}
-.sami-alert--solid.sami-alert--success {
-  background: var(--sami-success-solid);
-  border-color: var(--sami-success-solid);
-}
-.sami-alert--solid.sami-alert--warning {
-  --sami-alert-ink: var(--sami-on-warning);
-  background: var(--sami-warning-solid);
-  border-color: var(--sami-warning-solid);
-  .sami-alert__close .sami-btn:hover {
-    background: rgba(var(--sami-shade-rgb), 0.08);
-  }
-}
-.sami-alert--solid.sami-alert--danger {
-  background: var(--sami-danger-solid);
-  border-color: var(--sami-danger-solid);
+.sami-alert--solid.sami-alert--warning .sami-alert__close .sami-btn:hover {
+  background: rgba(var(--sami-shade-rgb), 0.08);
 }
 .sami-alert--solid.sami-alert--neutral {
   background: var(--sami-ink);
   border-color: var(--sami-ink);
   --sami-alert-ink: var(--sami-surface);
+}
+
+/* Crítico: siempre con la barra lateral marcada, también en soft */
+.sami-alert--soft.sami-alert--critical {
+  border-left: 3px solid var(--tone-solid);
+}
+
+.sami-alert .sami-spin {
+  animation: sami-spin 0.9s linear infinite;
+  @include sami-reduced-motion {
+    animation: none;
+  }
 }
 
 @media (forced-colors: active) {

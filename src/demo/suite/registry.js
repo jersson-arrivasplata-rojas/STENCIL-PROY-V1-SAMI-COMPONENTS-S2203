@@ -309,9 +309,8 @@ export const NAV = [
       G('Gráficos', 'pie-chart', SHOWCASE.charts.map(x => ({ label: x.title, href: `#/graficos/${x.key}` }))),
       I('Organizar página', '#/diseno/organizar', 'move'),
       I('Alertas y recorridos', '#/alertas', 'bell'),
-      I('Iconos', '#/iconos', 'sparkles'),
-      I('Funciones', '#/funciones', 'square-code'),
-      I('Tema de la interfaz', '#/tema', 'palette'),
+      // Iconos, funciones y tema de la interfaz son material de consulta: viven en la galería
+      // (los enlaces antiguos redirigen: MOVED_TO_GALLERY en reports.js)
       I('Galería de componentes', 'demo/components.html', 'layout-grid'),
     ],
   },

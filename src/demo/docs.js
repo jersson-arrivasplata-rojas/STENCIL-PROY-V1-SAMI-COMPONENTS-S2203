@@ -9,6 +9,7 @@
  */
 import { tr } from './i18n.js';
 import { applyBrand, resetBrand, brandCss, contrastRatio } from '../build/index.esm.js';
+import { DEV_SECTIONS } from './dev.js';
 
 const BRAND_KEY = 'sami-docs-brand';
 const SAMI_BLUE = '#0652dd';
@@ -30,8 +31,10 @@ const GUIDE = [
       { label: 'Colores', href: '#sami-docs-colors', icon: 'palette' },
       { label: 'Cambiar el color de marca', href: '#sami-docs-theme', icon: 'wand' },
       { label: 'Tema completo de la interfaz', href: '#sami-docs-uitheme', icon: 'palette' },
+      { label: 'Estados y severidad', href: '#sami-docs-status', icon: 'activity' },
       { label: 'Botones y colores propios', href: '#sami-docs-variants', icon: 'puzzle' },
       { label: 'Tipografía y espacios', href: '#sami-docs-foundations', icon: 'type' },
+      { label: 'Iconos', href: '#sami-docs-icons', icon: 'sparkles' },
     ],
   },
   {
@@ -39,6 +42,7 @@ const GUIDE = [
     items: [
       { label: 'Estilos desde un solo lugar', href: '#sami-docs-tokens', icon: 'settings' },
       { label: 'Validación con pattern', href: '#sami-docs-pattern', icon: 'check' },
+      { label: 'Funciones', href: '#sami-docs-functions', icon: 'square-code' },
       { label: 'Añadir un idioma', href: '#sami-docs-i18n', icon: 'globe' },
       { label: 'Extender componentes', href: '#sami-docs-extend', icon: 'puzzle' },
       { label: 'Microfrontends y eventos', href: '#sami-docs-mfe', icon: 'share' },
@@ -83,7 +87,7 @@ const SWATCHES = [
   ['Acento (marca)', ['--sami-accent', '--sami-accent-hover', '--sami-accent-press', '--sami-accent-ink', '--sami-accent-text', '--sami-accent-soft', '--sami-focus']],
   ['Superficies', ['--sami-bg', '--sami-surface', '--sami-surface-2', '--sami-surface-3', '--sami-overlay']],
   ['Tinta y líneas', ['--sami-ink', '--sami-ink-2', '--sami-muted', '--sami-subtle', '--sami-line', '--sami-line-strong']],
-  ['Estados', ['--sami-success', '--sami-success-soft', '--sami-success-solid', '--sami-warning', '--sami-warning-soft', '--sami-warning-solid', '--sami-danger', '--sami-danger-soft', '--sami-danger-solid', '--sami-info', '--sami-info-soft', '--sami-info-solid']],
+  ['Estados', ['--sami-success', '--sami-success-soft', '--sami-success-solid', '--sami-warning', '--sami-warning-soft', '--sami-warning-solid', '--sami-danger', '--sami-danger-soft', '--sami-danger-solid', '--sami-info', '--sami-info-soft', '--sami-info-solid', '--sami-critical', '--sami-critical-soft', '--sami-critical-solid', '--sami-neutral', '--sami-neutral-soft', '--sami-neutral-solid', '--sami-discovery', '--sami-discovery-soft', '--sami-discovery-solid']],
   ['Barra lateral', ['--sami-rail-bg', '--sami-rail-ink', '--sami-rail-muted', '--sami-rail-accent']],
   ['Series de gráficos', ['--sami-series-1', '--sami-series-2', '--sami-series-3', '--sami-series-4', '--sami-series-5', '--sami-series-6', '--sami-series-7', '--sami-series-8']],
 ];
@@ -313,11 +317,51 @@ function setupBrandLab() {
 
 /* ------------------------------------------------------------------ inicio */
 
+/* ----------------------------------------------------------- estados */
+
+function setupStatusDemo() {
+  const T = () => window.samiToast;
+  const on = (id, fn) => {
+    const b = $(id);
+    if (b) b.addEventListener('click', fn);
+  };
+  on('sami-docs-st-import', async () => {
+    const id = await T().loading(tr('Importando 42 facturas…'), { description: tr('Puedes seguir trabajando.') });
+    setTimeout(() => T().update(id, { title: tr('42 facturas importadas'), description: tr('Norte Labs S.A.C. · enero'), tone: 'completed' }), 1800);
+  });
+  on('sami-docs-st-degraded', () => T().status('degraded', tr('Pagos más lentos de lo normal'), { description: tr('Estamos revisando la pasarela.') }));
+  on('sami-docs-st-critical', () => T().critical(tr('Servicio de facturación caído'), { description: tr('No se están emitiendo comprobantes.') }));
+  on('sami-docs-st-expired', () => T().status('expired', tr('Tu sesión caducó'), { description: tr('Vuelve a iniciar sesión para continuar.') }));
+}
+
+/** Catálogo de iconos y funciones (dev.js): se montan cuando SAMI ya publicó window.sami. */
+function mountDevSections() {
+  const run = () =>
+    Object.keys(DEV_SECTIONS).forEach(id => {
+      const host = $(id);
+      if (!host || host.childElementCount) return;
+      const page = DEV_SECTIONS[id]();
+      host.innerHTML = page.html;
+      page.init(host);
+    });
+  const ready = () => window.sami && typeof window.sami.iconNames === 'function';
+  if (ready()) return run();
+  let tries = 0;
+  const timer = setInterval(() => {
+    if (ready() || ++tries > 100) {
+      clearInterval(timer);
+      if (ready()) run();
+    }
+  }, 100);
+}
+
 export function initDocs() {
   renderNav();
+  mountDevSections();
   watchSections();
   renderScales();
   setupBrandLab();
+  setupStatusDemo();
   // Los tokens están listos cuando sami.css cargó; las muestras se pintan al final
   if (document.readyState === 'complete') renderSwatches();
   else window.addEventListener('load', renderSwatches);

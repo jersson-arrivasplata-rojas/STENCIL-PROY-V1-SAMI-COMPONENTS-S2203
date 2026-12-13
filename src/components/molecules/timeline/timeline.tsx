@@ -1,8 +1,7 @@
 import { Component, h, Host, Prop } from '@stencil/core';
 import { parseJson, relativeTime } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
-
-type Tone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
+import { resolveTone, statusBusy, statusDef, statusIcon, statusLabel, ToneOrStatus } from '../../../utils/status';
 
 export interface TimelineItem {
   title: string;
@@ -10,7 +9,8 @@ export interface TimelineItem {
   /** Fecha ISO, timestamp o texto ya formateado. */
   time?: string | number;
   icon?: string;
-  tone?: Tone;
+  /** Tono o estado (`completed`, `failed`, `processing`, `cancelled`, `expired`…). Un estado pone su icono si no das uno. */
+  tone?: ToneOrStatus;
   /** Persona que hizo la acción: muestra su avatar en lugar del icono. */
   user?: string;
 }
@@ -54,19 +54,25 @@ export class Timeline {
         <ol class={{ 'sami-timeline': true, 'sami-timeline--compact': this.compact }}>
           {items.map(item => {
             const time = item.time !== undefined && item.time !== null && item.time !== '' ? this.formatTime(item.time) : null;
+            const def = statusDef(item.tone);
+            const icon = item.icon || (def && def.category !== 'severity' ? statusIcon(item.tone) : undefined);
+            const busy = !item.icon && statusBusy(item.tone);
             return (
-              <li class={`sami-timeline__item sami-timeline__item--${item.tone || 'neutral'}`}>
+              <li class={`sami-timeline__item sami-timeline__item--${resolveTone(item.tone)}`}>
                 <span class="sami-timeline__marker" aria-hidden="true">
                   {item.user ? (
                     <sami-avatar name={item.user} size={28} decorative></sami-avatar>
-                  ) : item.icon ? (
-                    <sami-icon name={item.icon} size={14}></sami-icon>
+                  ) : icon ? (
+                    <sami-icon class={busy ? 'sami-spin' : undefined} name={icon} size={14}></sami-icon>
                   ) : (
                     <span class="sami-timeline__dot"></span>
                   )}
                 </span>
                 <div class="sami-timeline__body">
-                  <p class="sami-timeline__title">{item.title}</p>
+                  <p class="sami-timeline__title">
+                    {def && def.category !== 'severity' ? <span class="sami-visually-hidden">{statusLabel(item.tone)}: </span> : null}
+                    {item.title}
+                  </p>
                   {item.description ? <p class="sami-timeline__desc">{item.description}</p> : null}
                   {time ? (
                     <time class="sami-timeline__time" dateTime={time.iso}>

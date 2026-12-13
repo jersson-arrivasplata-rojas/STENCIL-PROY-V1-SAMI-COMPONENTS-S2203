@@ -163,6 +163,14 @@
     .sami-docs-h3 { margin: 0 0 var(--sami-space-2); font-size: var(--sami-text-md); }
     .sami-docs-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--sami-space-4); align-items: start; }
     .sami-docs-cols .sami-panel p { margin: 0; color: var(--sami-ink-2); }
+    .sami-docs-status { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--sami-space-4); align-items: start; }
+    .sami-docs-status .sami-gallery-row + .sami-gallery-row { margin-top: var(--sami-space-3); }
+    /* La vista previa del editor de tema queda bajo la barra superior fija */
+    #sami-docs-theme-editor { --sami-theme-editor-sticky: calc(var(--sami-topbar-height, 60px) + var(--sami-space-4)); }
+    .sami-docs-dev > .sami-panel:first-child { margin-bottom: var(--sami-space-3); }
+    .sami-docs-status-stack { display: grid; gap: var(--sami-space-3); }
+    #sami-docs-status > .sami-docs-h3 { margin-top: var(--sami-space-6); }
+    .sami-docs-status-stack sami-progress + sami-progress { margin-top: var(--sami-space-3); }
     .sami-docs-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--sami-space-2) var(--sami-space-4); margin: 0; padding: 0; list-style: none; }
     .sami-docs-facts li { display: flex; align-items: center; gap: var(--sami-space-2); color: var(--sami-ink-2); }
     .sami-docs-facts sami-icon { color: var(--sami-accent-text); flex: none; }
@@ -508,13 +516,12 @@
 
     <section class="sami-docs-section" id="sami-docs-uitheme" aria-labelledby="sami-docs-uitheme-h">
       <h2 id="sami-docs-uitheme-h">Tema completo de la interfaz</h2>
-      <p>Además del color de marca puedes cambiar fondos, colores de estado, barra lateral, tipografía, tamaño de letra, interlineado, radios, bordes, sombras y densidad. Cada cambio reescribe los tokens de SAMI y se ve al momento en toda la galería y en la demo; se guarda en este navegador. Al terminar, exporta solo lo que cambiaste o el tema completo, con las instrucciones para aplicarlo.</p>
-      <p><a href="../index.html#/tema">Abrir el editor junto a una pantalla de ejemplo</a></p>
-      <sami-theme-editor id="sami-docs-theme-editor" persist="sami-demo-theme"></sami-theme-editor>
+      <p>Además del color de marca puedes cambiar fondos, colores de estado, barra lateral, tipografía, tamaño de letra, interlineado, radios, bordes, sombras, densidad, animaciones y cualquier token suelto. La vista previa enseña el resultado en claro y en oscuro; además, cada cambio se ve al momento en toda la galería y en la demo, y se guarda en este navegador. Al terminar, exporta solo lo que cambiaste o el tema completo, con las instrucciones para aplicarlo.</p>
+      <sami-theme-editor id="sami-docs-theme-editor" persist="sami-demo-theme" preview></sami-theme-editor>
       <sami-code-snippet heading="Usarlo en tu proyecto">
         <script type="text/plain" data-language="html" data-label="Editor">
           <!-- El mismo editor en tu app: guarda el tema y lo recupera al volver -->
-          <sami-theme-editor heading="Tema de la interfaz" persist="mi-app-tema"></sami-theme-editor>
+          <sami-theme-editor heading="Tema de la interfaz" persist="mi-app-tema" preview></sami-theme-editor>
         </script>
         <script type="text/plain" data-language="js" data-label="JavaScript">
           import { applyTheme, themeCss, restoreTheme } from '@jersson-arrivasplata-rojas/sami';
@@ -523,6 +530,125 @@
           const soloCambios = themeCss({ brand: '#7c3aed' });            // solo esos tokens
           const completo = themeCss({ brand: '#7c3aed' }, { full: true }); // todos los tokens
           restoreTheme('mi-app-tema');                                    // el que guardó el editor
+        </script>
+      </sami-code-snippet>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-status" aria-labelledby="sami-docs-status-h">
+      <h2 id="sami-docs-status-h">Estados y severidad</h2>
+      <p>Además de éxito, aviso, error e información, SAMI trae crítico y neutral, y estados semánticos agrupados por categoría. Cada estado usa uno de los ocho tonos del diseño, con su icono y su nombre en tres idiomas: el color nunca va solo. Los aceptan las props tone de badge, alert, banner, toast, timeline, progress, modal, alert-dialog, auth-layout, calendar, kanban y data-table.</p>
+      <div class="sami-docs-status">
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Severidad</h3>
+          <div class="sami-gallery-row">
+            <sami-badge tone="success" icon="auto"></sami-badge>
+            <sami-badge tone="warning" icon="auto"></sami-badge>
+            <sami-badge tone="danger" icon="auto"></sami-badge>
+            <sami-badge tone="info" icon="auto"></sami-badge>
+            <sami-badge tone="critical" icon="auto"></sami-badge>
+            <sami-badge tone="neutral" icon="auto"></sami-badge>
+          </div>
+          <div class="sami-gallery-row">
+            <sami-badge tone="success" variant="solid">Pagada</sami-badge>
+            <sami-badge tone="warning" variant="solid">Por vencer</sami-badge>
+            <sami-badge tone="danger" variant="solid">Vencida</sami-badge>
+            <sami-badge tone="info" variant="solid">Nueva versión</sami-badge>
+            <sami-badge tone="critical" variant="solid">Caída total</sami-badge>
+            <sami-badge tone="neutral" variant="solid">Archivada</sami-badge>
+          </div>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Estado de operación</h3>
+          <div class="sami-gallery-row">
+            <sami-badge tone="pending"></sami-badge>
+            <sami-badge tone="processing"></sami-badge>
+            <sami-badge tone="completed"></sami-badge>
+            <sami-badge tone="failed"></sami-badge>
+            <sami-badge tone="cancelled"></sami-badge>
+          </div>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Interacción</h3>
+          <div class="sami-gallery-row">
+            <sami-badge tone="confirmation"></sami-badge>
+            <sami-badge tone="loading"></sami-badge>
+            <sami-badge tone="disabled" variant="outline"></sami-badge>
+          </div>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Disponibilidad</h3>
+          <div class="sami-gallery-row">
+            <sami-badge tone="online"></sami-badge>
+            <sami-badge tone="offline"></sami-badge>
+            <sami-badge tone="maintenance"></sami-badge>
+            <sami-badge tone="degraded"></sami-badge>
+          </div>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Novedades</h3>
+          <div class="sami-gallery-row">
+            <sami-badge tone="new"></sami-badge>
+            <sami-badge tone="updated"></sami-badge>
+            <sami-badge tone="deprecated"></sami-badge>
+            <sami-badge tone="experimental"></sami-badge>
+          </div>
+        </div>
+        <div class="sami-panel">
+          <h3 class="sami-docs-h3">Seguridad</h3>
+          <div class="sami-gallery-row">
+            <sami-badge tone="secure"></sami-badge>
+            <sami-badge tone="unauthorized"></sami-badge>
+            <sami-badge tone="forbidden"></sami-badge>
+            <sami-badge tone="expired"></sami-badge>
+          </div>
+        </div>
+      </div>
+      <h3 class="sami-docs-h3">En avisos, barras y líneas de tiempo</h3>
+      <div class="sami-docs-status-stack">
+        <sami-alert tone="critical" heading="Servicio de facturación caído">No se están emitiendo comprobantes desde las 09:40. El equipo de guardia ya está trabajando.</sami-alert>
+        <sami-alert tone="maintenance" heading="Mantenimiento el domingo">De 02:00 a 04:00 no podrás emitir facturas.</sami-alert>
+        <sami-alert tone="forbidden" variant="outline">No tienes permiso para ver los reportes de Norte Labs S.A.C.</sami-alert>
+        <sami-alert tone="experimental">El asistente de conciliación está en prueba: revisa sus sugerencias antes de aceptarlas.</sami-alert>
+        <sami-banner tone="degraded" message="Pagos con tarjeta más lentos de lo normal. Estamos revisando la pasarela."></sami-banner>
+        <div class="sami-panel">
+          <sami-progress label="Importando facturas" value="64" tone="processing"></sami-progress>
+          <sami-progress label="Copia de seguridad" value="100" tone="completed"></sami-progress>
+          <sami-progress label="Sincronización con el banco" value="35" tone="failed"></sami-progress>
+        </div>
+        <div class="sami-panel">
+          <sami-timeline id="sami-docs-st-timeline" items='[{"title":"Pedido entregado","tone":"completed","time":"Hoy, 10:20"},{"title":"En reparto","tone":"processing","time":"Hoy, 08:05"},{"title":"Pago pendiente de confirmar","tone":"pending","time":"Ayer, 18:40"},{"title":"Cupón caducado","tone":"expired","time":"Ayer, 18:39"}]'></sami-timeline>
+        </div>
+      </div>
+      <h3 class="sami-docs-h3">En avisos emergentes</h3>
+      <div class="sami-gallery-row">
+        <sami-button id="sami-docs-st-import" variant="secondary" icon="upload" label="Importar (en proceso → completado)"></sami-button>
+        <sami-button id="sami-docs-st-degraded" variant="secondary" icon="trending-down" label="Servicio degradado"></sami-button>
+        <sami-button id="sami-docs-st-critical" variant="secondary" icon="octagon-alert" label="Crítico"></sami-button>
+        <sami-button id="sami-docs-st-expired" variant="secondary" icon="timer-off" label="Sesión caducada"></sami-button>
+      </div>
+      <sami-code-snippet heading="Cómo usarlo">
+        <script type="text/plain" data-language="html" data-label="HTML">
+          <!-- Un estado en cualquier prop tone: trae su icono y, si no hay texto, su nombre -->
+          <sami-badge tone="processing"></sami-badge>
+          <sami-badge tone="completed">Factura F-0193 emitida</sami-badge>
+          <sami-alert tone="forbidden">No tienes permiso para ver este reporte.</sami-alert>
+          <sami-banner tone="maintenance" message="Mantenimiento el domingo de 02:00 a 04:00."></sami-banner>
+
+          <!-- Con tu propio HTML: tokens --sami-critical, --sami-neutral, --sami-discovery… -->
+          <span class="sami-status sami-tone--critical"><span class="sami-status__dot"></span> Caída total</span>
+        </script>
+        <script type="text/plain" data-language="js" data-label="JavaScript">
+          import { toast, resolveTone, statusLabel, registerStatus } from '@jersson-arrivasplata-rojas/sami';
+
+          const id = await toast.loading('Importando 42 facturas…');   // no se cierra solo
+          toast.update(id, { title: '42 facturas importadas', tone: 'completed' });
+          toast.status('degraded', 'Pagos más lentos de lo normal');
+
+          resolveTone('forbidden');   // 'danger'
+          statusLabel('maintenance'); // 'En mantenimiento' / 'Under maintenance' / 'Em manutenção'
+
+          // Un estado propio: desde ahora lo aceptan todos los componentes
+          registerStatus('draft', { tone: 'neutral', icon: 'pencil', label: 'Borrador', category: 'operation' });
         </script>
       </sami-code-snippet>
     </section>
@@ -638,7 +764,7 @@
         </div>
         <div class="sami-panel">
           <h3 class="sami-docs-h3">Iconos</h3>
-          <p class="sami-small sami-text-muted">Trazo de 2 px sobre 24 × 24, derivados de Lucide (licencia ISC). Añade los tuyos con registerIcons().</p>
+          <p class="sami-small sami-text-muted">Trazo de 2 px sobre 24 × 24, derivados de Lucide (licencia ISC). Añade los tuyos con registerIcons(). <a href="#sami-docs-icons">Ver el catálogo completo</a>.</p>
           <div class="sami-docs-icons">
             <sami-icon name="calculator" size="22" label="calculator"></sami-icon>
             <sami-icon name="palette" size="22" label="palette"></sami-icon>
@@ -651,6 +777,12 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-icons" aria-labelledby="sami-docs-icons-h">
+      <h2 id="sami-docs-icons-h">Iconos</h2>
+      <p>El set de iconos de SAMI: línea de 2 px, esquinas redondeadas y el mismo tamaño óptico. Busca, cambia el tamaño o el grosor y pulsa uno para copiar su código.</p>
+      <div id="sami-docs-icons-body" class="sami-docs-dev"></div>
     </section>
 
     <section class="sami-docs-section" id="sami-docs-tokens" aria-labelledby="sami-docs-tokens-h">
@@ -737,6 +869,12 @@
           matchesPattern('20999000123', PATTERNS.ruc); // true, sin componentes
         </script>
       </sami-code-snippet>
+    </section>
+
+    <section class="sami-docs-section" id="sami-docs-functions" aria-labelledby="sami-docs-functions-h">
+      <h2 id="sami-docs-functions-h">Funciones</h2>
+      <p>Utilidades que trae la librería, listas para usar desde JavaScript o desde HTML plano con window.sami. Prueba cada una aquí mismo.</p>
+      <div id="sami-docs-functions-body" class="sami-docs-dev"></div>
     </section>
 
     <section class="sami-docs-section" id="sami-docs-i18n" aria-labelledby="sami-docs-i18n-h">
@@ -1000,6 +1138,26 @@
           <p class="sami-gallery-cat__desc">Rejilla, tipografía, utilidades, divisores, variantes de color y plantillas de acceso.</p>
         </header>
         <div class="sami-gallery-grid">
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-phead">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-phead">Encabezado de página</h3>
+          <sami-page-header heading="Facturas" description="Comprobantes emitidos por Norte Labs S.A.C. en los últimos 30 días.">
+            <div slot="actions" style="display: contents">
+              <sami-button variant="secondary" icon="download" label="Exportar"></sami-button>
+              <sami-button variant="primary" icon="plus" label="Nueva factura"></sami-button>
+            </div>
+          </sami-page-header>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-page-header heading="Facturas" description="Comprobantes emitidos por Norte Labs S.A.C. en los últimos 30 días.">
+                <div slot="actions" style="display: contents">
+                  <sami-button variant="secondary" icon="download" label="Exportar"></sami-button>
+                  <sami-button variant="primary" icon="plus" label="Nueva factura"></sami-button>
+                </div>
+              </sami-page-header>
+            </script>
+          </sami-code-snippet>
+        </section>
+
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-layout">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-layout">Rejilla, tipografía y utilidades</h3>
           <div class="sami-vstack sami-gap-6">
@@ -2397,6 +2555,37 @@
           <p class="sami-gallery-cat__desc">Buscador por segmentos, filtros en pastillas y facetas.</p>
         </header>
         <div class="sami-gallery-grid">
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-cmdk">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-cmdk">Paleta de comandos y atajos</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Busca páginas y acciones con el teclado: ↑ ↓ para moverte, Enter para abrir y Esc para cerrar.</p>
+          <div class="sami-gallery-row">
+            <sami-button id="sami-gallery-cmd-open" icon="search" label="Abrir la paleta"></sami-button>
+            <span class="sami-small sami-text-muted">o pulsa <sami-kbd shortcut="mod+k"></sami-kbd></span>
+          </div>
+          <div class="sami-gallery-row sami-mt-3">
+            <span class="sami-small">Guardar <sami-kbd shortcut="mod+s"></sami-kbd></span>
+            <span class="sami-small">Enviar <sami-kbd shortcut="shift+enter"></sami-kbd></span>
+            <span class="sami-small">Cerrar <sami-kbd>Esc</sami-kbd></span>
+          </div>
+          <p id="sami-gallery-cmd-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+          <sami-command-palette id="sami-gallery-cmd" items='[{"id":"facturas","label":"Facturas","group":"Páginas","icon":"file-text","hint":"Ventas"},{"id":"clientes","label":"Clientes","group":"Páginas","icon":"users"},{"id":"nueva","label":"Nueva factura","group":"Acciones","icon":"plus","keywords":"emitir comprobante"},{"id":"exportar","label":"Exportar a Excel","group":"Acciones","icon":"download"},{"id":"tema","label":"Cambiar el tema","group":"Ajustes","icon":"palette"}]'></sami-command-palette>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <p class="sami-small sami-text-muted sami-mb-3">Busca páginas y acciones con el teclado: ↑ ↓ para moverte, Enter para abrir y Esc para cerrar.</p>
+              <sami-button id="sami-gallery-cmd-open" icon="search" label="Abrir la paleta"></sami-button>
+              <span class="sami-small sami-text-muted">o pulsa <sami-kbd shortcut="mod+k"></sami-kbd></span>
+              <span class="sami-small">Guardar <sami-kbd shortcut="mod+s"></sami-kbd></span>
+              <span class="sami-small">Enviar <sami-kbd shortcut="shift+enter"></sami-kbd></span>
+              <span class="sami-small">Cerrar <sami-kbd>Esc</sami-kbd></span>
+              <sami-command-palette id="sami-gallery-cmd" items='[{"id":"facturas","label":"Facturas","group":"Páginas","icon":"file-text","hint":"Ventas"},{"id":"clientes","label":"Clientes","group":"Páginas","icon":"users"},{"id":"nueva","label":"Nueva factura","group":"Acciones","icon":"plus","keywords":"emitir comprobante"},{"id":"exportar","label":"Exportar a Excel","group":"Acciones","icon":"download"},{"id":"tema","label":"Cambiar el tema","group":"Ajustes","icon":"palette"}]'></sami-command-palette>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-cmd-open').addEventListener('click', e => console.log(e.detail));
+              document.querySelector('#sami-gallery-cmd').addEventListener('samiSelect', e => console.log(e.detail));
+            </script>
+          </sami-code-snippet>
+        </section>
+
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-sbar">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-sbar">Buscador por segmentos</h3>
           <sami-search-bar id="sami-gallery-sbar" size="md" label="Buscar viajes">
@@ -2462,6 +2651,24 @@
           <p class="sami-gallery-cat__desc">Alertas, banners, alertas modales y recorridos guiados.</p>
         </header>
         <div class="sami-gallery-grid">
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-empty">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-empty">Estados vacíos</h3>
+          <div class="sami-gallery-cols">
+            <sami-empty-state icon="file-text" heading="Aún no hay facturas" description="Emite la primera y aparecerá aquí con su estado de pago.">
+              <sami-button variant="primary" icon="plus" label="Nueva factura"></sami-button>
+            </sami-empty-state>
+            <sami-empty-state size="compact" icon="search" heading="Sin resultados" description="Prueba con otra palabra o quita algún filtro."></sami-empty-state>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-empty-state icon="file-text" heading="Aún no hay facturas" description="Emite la primera y aparecerá aquí con su estado de pago.">
+                <sami-button variant="primary" icon="plus" label="Nueva factura"></sami-button>
+              </sami-empty-state>
+              <sami-empty-state size="compact" icon="search" heading="Sin resultados" description="Prueba con otra palabra o quita algún filtro."></sami-empty-state>
+            </script>
+          </sami-code-snippet>
+        </section>
+
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-alerts">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-alerts">Alertas</h3>
           <div class="sami-gallery-stack">
@@ -2998,6 +3205,20 @@
           <p class="sami-gallery-cat__desc">Tarjetas de estadística, servicio, artículo, producto, alojamiento, curso, video, evento, contacto y pago.</p>
         </header>
         <div class="sami-gallery-grid">
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-rcard">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-rcard">Tarjeta de informe</h3>
+          <sami-report-card id="sami-gallery-rcard" report-id="ventas-mes" heading="Ventas del mes" description="Ingresos por semana, todas las sedes" value="S/ 84 200" change="+12,4 %" change-tone="success" meta="Actualizado hace 2 h" schedule="Lunes 8:00" chart-type="area" data='{"labels":["S1","S2","S3","S4"],"series":[{"name":"Ventas","values":[18200,20500,21900,23600]}]}'></sami-report-card>
+          <p id="sami-gallery-rcard-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <sami-report-card id="sami-gallery-rcard" report-id="ventas-mes" heading="Ventas del mes" description="Ingresos por semana, todas las sedes" value="S/ 84 200" change="+12,4 %" change-tone="success" meta="Actualizado hace 2 h" schedule="Lunes 8:00" chart-type="area" data='{"labels":["S1","S2","S3","S4"],"series":[{"name":"Ventas","values":[18200,20500,21900,23600]}]}'></sami-report-card>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-rcard').addEventListener('samiAction', e => console.log(e.detail));
+            </script>
+          </sami-code-snippet>
+        </section>
+
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-cards">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-cards">Tarjetas y estadísticas</h3>
           <div class="sami-grid sami-grid-fit sami-gap-5" style="--sami-min: 260px">
@@ -5285,6 +5506,10 @@
       $('sami-gallery-wizard').addEventListener('samiSubmit', function (e) {
         $('sami-gallery-wizard-out').textContent = 'Datos enviados: ' + JSON.stringify(e.detail.data);
       });
+
+      $('sami-gallery-cmd-open').addEventListener('click', function () { $('sami-gallery-cmd').show(); });
+      $('sami-gallery-cmd').addEventListener('samiSelect', function (e) { $('sami-gallery-cmd-out').textContent = 'Elegiste: ' + e.detail.label; });
+      $('sami-gallery-rcard').addEventListener('samiAction', function (e) { $('sami-gallery-rcard-out').textContent = 'Acción: ' + e.detail.action + ' · ' + e.detail.heading; });
 
       $('sami-gallery-cookies').addEventListener('click', function () {
         var c = document.getElementById('sami-gallery-consent');

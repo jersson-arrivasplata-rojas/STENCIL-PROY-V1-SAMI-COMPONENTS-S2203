@@ -46,20 +46,10 @@ sami-kanban {
   }
 }
 
-.sami-kanban__head--accent::before {
-  background: var(--sami-accent);
-}
-.sami-kanban__head--success::before {
-  background: var(--sami-success);
-}
-.sami-kanban__head--warning::before {
-  background: var(--sami-warning);
-}
-.sami-kanban__head--danger::before {
-  background: var(--sami-danger);
-}
-.sami-kanban__head--info::before {
-  background: var(--sami-info);
+@include sami-each-tone(accent success warning danger info critical discovery) using ($name, $text, $soft, $solid, $ink) {
+  .sami-kanban__head--#{$name}::before {
+    background: #{$text};
+  }
 }
 
 .sami-kanban__col-title {

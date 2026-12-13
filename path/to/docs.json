@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T23:52:59",
+  "timestamp": "2026-12-13T00:35:04",
   "compiler": {
     "name": "@stencil/core",
     "version": "2.22.3",
@@ -381,7 +381,7 @@
       "filePath": "./src/components/molecules/alert/alert.tsx",
       "encapsulation": "none",
       "tag": "sami-alert",
-      "docs": "Aviso en línea sobre el estado de la página o de una sección.\nEl color nunca va solo: lleva icono y, para lectores de pantalla, el nombre del tono.\n`danger` se anuncia de inmediato (role=\"alert\"); el resto, de forma educada (role=\"status\").\nPara confirmaciones pasajeras de una acción, usa toast().",
+      "docs": "Aviso en línea sobre el estado de la página o de una sección.\nEl color nunca va solo: lleva icono y, para lectores de pantalla, el nombre del tono.\n`tone` acepta los tonos base y cualquier estado de `utils/status` (`failed`,\n`maintenance`, `forbidden`, `experimental`…), con su icono y su nombre.\n`danger`, `critical`, `failed` y `forbidden` se anuncian de inmediato\n(role=\"alert\"); el resto, de forma educada (role=\"status\").\nPara confirmaciones pasajeras de una acción, usa toast().",
       "docsTags": [
         {
           "name": "slot",
@@ -445,24 +445,20 @@
         },
         {
           "name": "tone",
-          "type": "\"danger\" | \"info\" | \"neutral\" | \"success\" | \"warning\"",
+          "type": "\"loading\" | \"info\" | \"success\" | \"warning\" | \"error\" | \"completed\" | \"pending\" | \"neutral\" | \"accent\" | \"danger\" | \"critical\" | \"discovery\" | \"processing\" | \"failed\" | \"cancelled\" | \"confirmation\" | \"disabled\" | \"online\" | \"offline\" | \"maintenance\" | \"degraded\" | \"new\" | \"updated\" | \"deprecated\" | \"experimental\" | \"secure\" | \"unauthorized\" | \"forbidden\" | \"expired\" | (string & {})",
           "mutable": false,
           "attr": "tone",
           "reflectToAttr": true,
-          "docs": "Tono semántico.",
+          "docs": "Tono semántico o estado (`critical`, `processing`, `offline`, `deprecated`, `expired`…).",
           "docsTags": [],
           "default": "'info'",
           "values": [
             {
-              "value": "danger",
+              "value": "loading",
               "type": "string"
             },
             {
               "value": "info",
-              "type": "string"
-            },
-            {
-              "value": "neutral",
               "type": "string"
             },
             {
@@ -472,6 +468,109 @@
             {
               "value": "warning",
               "type": "string"
+            },
+            {
+              "value": "error",
+              "type": "string"
+            },
+            {
+              "value": "completed",
+              "type": "string"
+            },
+            {
+              "value": "pending",
+              "type": "string"
+            },
+            {
+              "value": "neutral",
+              "type": "string"
+            },
+            {
+              "value": "accent",
+              "type": "string"
+            },
+            {
+              "value": "danger",
+              "type": "string"
+            },
+            {
+              "value": "critical",
+              "type": "string"
+            },
+            {
+              "value": "discovery",
+              "type": "string"
+            },
+            {
+              "value": "processing",
+              "type": "string"
+            },
+            {
+              "value": "failed",
+              "type": "string"
+            },
+            {
+              "value": "cancelled",
+              "type": "string"
+            },
+            {
+              "value": "confirmation",
+              "type": "string"
+            },
+            {
+              "value": "disabled",
+              "type": "string"
+            },
+            {
+              "value": "online",
+              "type": "string"
+            },
+            {
+              "value": "offline",
+              "type": "string"
+            },
+            {
+              "value": "maintenance",
+              "type": "string"
+            },
+            {
+              "value": "degraded",
+              "type": "string"
+            },
+            {
+              "value": "new",
+              "type": "string"
+            },
+            {
+              "value": "updated",
+              "type": "string"
+            },
+            {
+              "value": "deprecated",
+              "type": "string"
+            },
+            {
+              "value": "experimental",
+              "type": "string"
+            },
+            {
+              "value": "secure",
+              "type": "string"
+            },
+            {
+              "value": "unauthorized",
+              "type": "string"
+            },
+            {
+              "value": "forbidden",
+              "type": "string"
+            },
+            {
+              "value": "expired",
+              "type": "string"
+            },
+            {
+              "type": "(string & {})"
             }
           ],
           "optional": false,
@@ -548,7 +647,7 @@
       "filePath": "./src/components/organims/alert-dialog/alert-dialog.tsx",
       "encapsulation": "none",
       "tag": "sami-alert-dialog",
-      "docs": "Alerta modal centrada con icono grande: «Pago recibido», «¿Eliminar la\nreserva?», «No se pudo conectar»… Para confirmar o avisar de algo que\nmerece interrumpir.\n\n- `tone` decide color e icono (éxito, información, aviso, error, pregunta).\n- `cancel-label` añade el botón de cancelar (si no, es solo un aviso).\n- `confirm-text` obliga a escribir una palabra antes de confirmar acciones\n  irreversibles.\n- `show()` devuelve una promesa: `true` si confirman, `false` si cancelan.",
+      "docs": "Alerta modal centrada con icono grande: «Pago recibido», «¿Eliminar la\nreserva?», «No se pudo conectar»… Para confirmar o avisar de algo que\nmerece interrumpir.\n\n- `tone` decide color e icono (éxito, información, aviso, error, pregunta,\n  crítico) y acepta cualquier estado de `utils/status` (`failed`,\n  `forbidden`, `expired`, `confirmation`…).\n- `cancel-label` añade el botón de cancelar (si no, es solo un aviso).\n- `confirm-text` obliga a escribir una palabra antes de confirmar acciones\n  irreversibles.\n- `show()` devuelve una promesa: `true` si confirman, `false` si cancelan.",
       "docsTags": [
         {
           "name": "slot",
@@ -723,7 +822,7 @@
         },
         {
           "name": "tone",
-          "type": "\"danger\" | \"info\" | \"question\" | \"success\" | \"warning\"",
+          "type": "\"loading\" | \"info\" | \"success\" | \"warning\" | \"error\" | \"completed\" | \"pending\" | \"neutral\" | \"accent\" | \"danger\" | \"critical\" | \"discovery\" | \"processing\" | \"failed\" | \"cancelled\" | \"confirmation\" | \"disabled\" | \"online\" | \"offline\" | \"maintenance\" | \"degraded\" | \"new\" | \"updated\" | \"deprecated\" | \"experimental\" | \"secure\" | \"unauthorized\" | \"forbidden\" | \"expired\" | (string & {}) | \"question\"",
           "mutable": false,
           "attr": "tone",
           "reflectToAttr": true,
@@ -732,15 +831,11 @@
           "default": "'info'",
           "values": [
             {
-              "value": "danger",
+              "value": "loading",
               "type": "string"
             },
             {
               "value": "info",
-              "type": "string"
-            },
-            {
-              "value": "question",
               "type": "string"
             },
             {
@@ -749,6 +844,113 @@
             },
             {
               "value": "warning",
+              "type": "string"
+            },
+            {
+              "value": "error",
+              "type": "string"
+            },
+            {
+              "value": "completed",
+              "type": "string"
+            },
+            {
+              "value": "pending",
+              "type": "string"
+            },
+            {
+              "value": "neutral",
+              "type": "string"
+            },
+            {
+              "value": "accent",
+              "type": "string"
+            },
+            {
+              "value": "danger",
+              "type": "string"
+            },
+            {
+              "value": "critical",
+              "type": "string"
+            },
+            {
+              "value": "discovery",
+              "type": "string"
+            },
+            {
+              "value": "processing",
+              "type": "string"
+            },
+            {
+              "value": "failed",
+              "type": "string"
+            },
+            {
+              "value": "cancelled",
+              "type": "string"
+            },
+            {
+              "value": "confirmation",
+              "type": "string"
+            },
+            {
+              "value": "disabled",
+              "type": "string"
+            },
+            {
+              "value": "online",
+              "type": "string"
+            },
+            {
+              "value": "offline",
+              "type": "string"
+            },
+            {
+              "value": "maintenance",
+              "type": "string"
+            },
+            {
+              "value": "degraded",
+              "type": "string"
+            },
+            {
+              "value": "new",
+              "type": "string"
+            },
+            {
+              "value": "updated",
+              "type": "string"
+            },
+            {
+              "value": "deprecated",
+              "type": "string"
+            },
+            {
+              "value": "experimental",
+              "type": "string"
+            },
+            {
+              "value": "secure",
+              "type": "string"
+            },
+            {
+              "value": "unauthorized",
+              "type": "string"
+            },
+            {
+              "value": "forbidden",
+              "type": "string"
+            },
+            {
+              "value": "expired",
+              "type": "string"
+            },
+            {
+              "type": "(string & {})"
+            },
+            {
+              "value": "question",
               "type": "string"
             }
           ],
@@ -1952,20 +2154,20 @@
         },
         {
           "name": "tone",
-          "type": "\"accent\" | \"danger\" | \"success\" | \"warning\"",
+          "type": "\"loading\" | \"info\" | \"success\" | \"warning\" | \"error\" | \"completed\" | \"pending\" | \"neutral\" | \"accent\" | \"danger\" | \"critical\" | \"discovery\" | \"processing\" | \"failed\" | \"cancelled\" | \"confirmation\" | \"disabled\" | \"online\" | \"offline\" | \"maintenance\" | \"degraded\" | \"new\" | \"updated\" | \"deprecated\" | \"experimental\" | \"secure\" | \"unauthorized\" | \"forbidden\" | \"expired\" | (string & {})",
           "mutable": false,
           "attr": "tone",
           "reflectToAttr": false,
-          "docs": "Tono del icono de estado.",
+          "docs": "Tono del icono de estado, o un estado de `utils/status`: con `expired`,\n`unauthorized`, `forbidden`, `secure`, `maintenance`… pone también su icono\nsi no das uno.",
           "docsTags": [],
           "default": "'accent'",
           "values": [
             {
-              "value": "accent",
+              "value": "loading",
               "type": "string"
             },
             {
-              "value": "danger",
+              "value": "info",
               "type": "string"
             },
             {
@@ -1975,6 +2177,109 @@
             {
               "value": "warning",
               "type": "string"
+            },
+            {
+              "value": "error",
+              "type": "string"
+            },
+            {
+              "value": "completed",
+              "type": "string"
+            },
+            {
+              "value": "pending",
+              "type": "string"
+            },
+            {
+              "value": "neutral",
+              "type": "string"
+            },
+            {
+              "value": "accent",
+              "type": "string"
+            },
+            {
+              "value": "danger",
+              "type": "string"
+            },
+            {
+              "value": "critical",
+              "type": "string"
+            },
+            {
+              "value": "discovery",
+              "type": "string"
+            },
+            {
+              "value": "processing",
+              "type": "string"
+            },
+            {
+              "value": "failed",
+              "type": "string"
+            },
+            {
+              "value": "cancelled",
+              "type": "string"
+            },
+            {
+              "value": "confirmation",
+              "type": "string"
+            },
+            {
+              "value": "disabled",
+              "type": "string"
+            },
+            {
+              "value": "online",
+              "type": "string"
+            },
+            {
+              "value": "offline",
+              "type": "string"
+            },
+            {
+              "value": "maintenance",
+              "type": "string"
+            },
+            {
+              "value": "degraded",
+              "type": "string"
+            },
+            {
+              "value": "new",
+              "type": "string"
+            },
+            {
+              "value": "updated",
+              "type": "string"
+            },
+            {
+              "value": "deprecated",
+              "type": "string"
+            },
+            {
+              "value": "experimental",
+              "type": "string"
+            },
+            {
+              "value": "secure",
+              "type": "string"
+            },
+            {
+              "value": "unauthorized",
+              "type": "string"
+            },
+            {
+              "value": "forbidden",
+              "type": "string"
+            },
+            {
+              "value": "expired",
+              "type": "string"
+            },
+            {
+              "type": "(string & {})"
             }
           ],
           "optional": false,
@@ -2337,7 +2642,7 @@
       "filePath": "./src/components/atoms/badge/badge.tsx",
       "encapsulation": "none",
       "tag": "sami-badge",
-      "docs": "Etiqueta de estado o contador. El color nunca va solo: el texto (y opcionalmente\nel punto o el icono) nombra el estado.",
+      "docs": "Etiqueta de estado o contador. El color nunca va solo: el texto (y opcionalmente\nel punto o el icono) nombra el estado.\n\n`tone` acepta los ocho tonos base y cualquier estado de `utils/status`\n(`pending`, `processing`, `online`, `deprecated`, `forbidden`…). Un estado\ntrae su icono (uno que gira si está en curso) y, si la etiqueta está vacía,\nsu nombre traducido.",
       "docsTags": [
         {
           "name": "slot",
@@ -2369,7 +2674,7 @@
           "mutable": false,
           "attr": "icon",
           "reflectToAttr": false,
-          "docs": "Icono opcional antes del texto.",
+          "docs": "Icono antes del texto. Con un estado se pone solo el suyo (salvo en los\nde severidad); `auto` lo fuerza también en ellos y `none` lo quita.",
           "docsTags": [],
           "values": [
             {
@@ -2425,28 +2730,20 @@
         },
         {
           "name": "tone",
-          "type": "\"accent\" | \"danger\" | \"info\" | \"neutral\" | \"success\" | \"warning\"",
+          "type": "\"loading\" | \"info\" | \"success\" | \"warning\" | \"error\" | \"completed\" | \"pending\" | \"neutral\" | \"accent\" | \"danger\" | \"critical\" | \"discovery\" | \"processing\" | \"failed\" | \"cancelled\" | \"confirmation\" | \"disabled\" | \"online\" | \"offline\" | \"maintenance\" | \"degraded\" | \"new\" | \"updated\" | \"deprecated\" | \"experimental\" | \"secure\" | \"unauthorized\" | \"forbidden\" | \"expired\" | (string & {})",
           "mutable": false,
           "attr": "tone",
           "reflectToAttr": true,
-          "docs": "Tono semántico.",
+          "docs": "Tono semántico o estado (`success`, `critical`, `processing`, `offline`, `new`, `expired`…).",
           "docsTags": [],
           "default": "'neutral'",
           "values": [
             {
-              "value": "accent",
-              "type": "string"
-            },
-            {
-              "value": "danger",
+              "value": "loading",
               "type": "string"
             },
             {
               "value": "info",
-              "type": "string"
-            },
-            {
-              "value": "neutral",
               "type": "string"
             },
             {
@@ -2456,6 +2753,109 @@
             {
               "value": "warning",
               "type": "string"
+            },
+            {
+              "value": "error",
+              "type": "string"
+            },
+            {
+              "value": "completed",
+              "type": "string"
+            },
+            {
+              "value": "pending",
+              "type": "string"
+            },
+            {
+              "value": "neutral",
+              "type": "string"
+            },
+            {
+              "value": "accent",
+              "type": "string"
+            },
+            {
+              "value": "danger",
+              "type": "string"
+            },
+            {
+              "value": "critical",
+              "type": "string"
+            },
+            {
+              "value": "discovery",
+              "type": "string"
+            },
+            {
+              "value": "processing",
+              "type": "string"
+            },
+            {
+              "value": "failed",
+              "type": "string"
+            },
+            {
+              "value": "cancelled",
+              "type": "string"
+            },
+            {
+              "value": "confirmation",
+              "type": "string"
+            },
+            {
+              "value": "disabled",
+              "type": "string"
+            },
+            {
+              "value": "online",
+              "type": "string"
+            },
+            {
+              "value": "offline",
+              "type": "string"
+            },
+            {
+              "value": "maintenance",
+              "type": "string"
+            },
+            {
+              "value": "degraded",
+              "type": "string"
+            },
+            {
+              "value": "new",
+              "type": "string"
+            },
+            {
+              "value": "updated",
+              "type": "string"
+            },
+            {
+              "value": "deprecated",
+              "type": "string"
+            },
+            {
+              "value": "experimental",
+              "type": "string"
+            },
+            {
+              "value": "secure",
+              "type": "string"
+            },
+            {
+              "value": "unauthorized",
+              "type": "string"
+            },
+            {
+              "value": "forbidden",
+              "type": "string"
+            },
+            {
+              "value": "expired",
+              "type": "string"
+            },
+            {
+              "type": "(string & {})"
             }
           ],
           "optional": false,
@@ -2696,28 +3096,20 @@
         },
         {
           "name": "tone",
-          "type": "\"accent\" | \"danger\" | \"info\" | \"neutral\" | \"success\" | \"warning\"",
+          "type": "\"loading\" | \"info\" | \"success\" | \"warning\" | \"error\" | \"completed\" | \"pending\" | \"neutral\" | \"accent\" | \"danger\" | \"critical\" | \"discovery\" | \"processing\" | \"failed\" | \"cancelled\" | \"confirmation\" | \"disabled\" | \"online\" | \"offline\" | \"maintenance\" | \"degraded\" | \"new\" | \"updated\" | \"deprecated\" | \"experimental\" | \"secure\" | \"unauthorized\" | \"forbidden\" | \"expired\" | (string & {})",
           "mutable": false,
           "attr": "tone",
           "reflectToAttr": true,
-          "docs": "Tono semántico.",
+          "docs": "Tono semántico o estado de `utils/status` (`maintenance`, `degraded`,\n`offline`, `new`, `deprecated`, `expired`…), con su icono y su nombre.",
           "docsTags": [],
           "default": "'info'",
           "values": [
             {
-              "value": "accent",
-              "type": "string"
-            },
-            {
-              "value": "danger",
+              "value": "loading",
               "type": "string"
             },
             {
               "value": "info",
-              "type": "string"
-            },
-            {
-              "value": "neutral",
               "type": "string"
             },
             {
@@ -2727,6 +3119,109 @@
             {
               "value": "warning",
               "type": "string"
+            },
+            {
+              "value": "error",
+              "type": "string"
+            },
+            {
+              "value": "completed",
+              "type": "string"
+            },
+            {
+              "value": "pending",
+              "type": "string"
+            },
+            {
+              "value": "neutral",
+              "type": "string"
+            },
+            {
+              "value": "accent",
+              "type": "string"
+            },
+            {
+              "value": "danger",
+              "type": "string"
+            },
+            {
+              "value": "critical",
+              "type": "string"
+            },
+            {
+              "value": "discovery",
+              "type": "string"
+            },
+            {
+              "value": "processing",
+              "type": "string"
+            },
+            {
+              "value": "failed",
+              "type": "string"
+            },
+            {
+              "value": "cancelled",
+              "type": "string"
+            },
+            {
+              "value": "confirmation",
+              "type": "string"
+            },
+            {
+              "value": "disabled",
+              "type": "string"
+            },
+            {
+              "value": "online",
+              "type": "string"
+            },
+            {
+              "value": "offline",
+              "type": "string"
+            },
+            {
+              "value": "maintenance",
+              "type": "string"
+            },
+            {
+              "value": "degraded",
+              "type": "string"
+            },
+            {
+              "value": "new",
+              "type": "string"
+            },
+            {
+              "value": "updated",
+              "type": "string"
+            },
+            {
+              "value": "deprecated",
+              "type": "string"
+            },
+            {
+              "value": "experimental",
+              "type": "string"
+            },
+            {
+              "value": "secure",
+              "type": "string"
+            },
+            {
+              "value": "unauthorized",
+              "type": "string"
+            },
+            {
+              "value": "forbidden",
+              "type": "string"
+            },
+            {
+              "value": "expired",
+              "type": "string"
+            },
+            {
+              "type": "(string & {})"
             }
           ],
           "optional": false,
@@ -12031,7 +12526,7 @@
         },
         {
           "name": "value",
-          "type": "string | { id?: string; title?: string; start?: string; end?: string; tone?: \"info\" | \"success\" | \"warning\" | \"accent\" | \"danger\" | \"neutral\"; description?: string; location?: string; joinUrl?: string; organizer?: string; attendees?: string[]; showAs?: \"free\" | \"busy\" | \"tentative\" | \"oof\" | \"elsewhere\"; recurring?: boolean; cancelled?: boolean; private?: boolean; category?: string; locked?: boolean; recurrence?: Recurrence; recurrenceEnd?: string; seriesId?: string; online?: boolean; timeZone?: string; reminder?: number; body?: string; }",
+          "type": "string | { id?: string; title?: string; start?: string; end?: string; tone?: string; description?: string; location?: string; joinUrl?: string; organizer?: string; attendees?: string[]; showAs?: \"free\" | \"busy\" | \"tentative\" | \"oof\" | \"elsewhere\"; recurring?: boolean; cancelled?: boolean; private?: boolean; category?: string; locked?: boolean; recurrence?: Recurrence; recurrenceEnd?: string; seriesId?: string; online?: boolean; timeZone?: string; reminder?: number; body?: string; }",
           "mutable": false,
           "attr": "value",
           "reflectToAttr": false,
@@ -12042,27 +12537,7 @@
               "type": "string"
             },
             {
-              "type": "{ id?: string; title?: string; start?: string; end?: string; tone?: \"info\""
-            },
-            {
-              "value": "success",
-              "type": "string"
-            },
-            {
-              "value": "warning",
-              "type": "string"
-            },
-            {
-              "value": "accent",
-              "type": "string"
-            },
-            {
-              "value": "danger",
-              "type": "string"
-            },
-            {
-              "value": "neutral\"; description?: string; location?: string; joinUrl?: string; organizer?: string; attendees?: string[]; showAs?: \"free",
-              "type": "string"
+              "type": "{ id?: string; title?: string; start?: string; end?: string; tone?: string; description?: string; location?: string; joinUrl?: string; organizer?: string; attendees?: string[]; showAs?: \"free\""
             },
             {
               "value": "busy",
@@ -17011,7 +17486,7 @@
       "filePath": "./src/components/organims/kanban/kanban.tsx",
       "encapsulation": "none",
       "tag": "sami-kanban",
-      "docs": "Tablero kanban: columnas con recuento y total, tarjetas que se arrastran\r\nentre columnas (ratón o táctil) y movimiento con teclado desde el asa de\r\ncada tarjeta: Espacio levanta, ↑/↓ cambian el orden, ←/→ cambian de\r\ncolumna, Espacio suelta y Esc cancela.",
+      "docs": "Tablero kanban: columnas con recuento y total, tarjetas que se arrastran\nentre columnas (ratón o táctil) y movimiento con teclado desde el asa de\ncada tarjeta: Espacio levanta, ↑/↓ cambian el orden, ←/→ cambian de\ncolumna, Espacio suelta y Esc cancela.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -20482,7 +20957,7 @@
       "filePath": "./src/components/molecules/modal/modal.tsx",
       "encapsulation": "none",
       "tag": "sami-modal",
-      "docs": "Diálogo modal sobre <dialog> nativo: foco atrapado, Esc, capa superior y\r\ndevolución del foco al cerrar. Úsalo solo cuando la tarea necesite foco\r\nprotegido (crear, programar, compartir); lo demás va en línea.",
+      "docs": "Diálogo modal sobre <dialog> nativo: foco atrapado, Esc, capa superior y\ndevolución del foco al cerrar. Úsalo solo cuando la tarea necesite foco\nprotegido (crear, programar, compartir); lo demás va en línea.",
       "docsTags": [
         {
           "name": "slot",
@@ -20660,24 +21135,19 @@
         },
         {
           "name": "tone",
-          "type": "\"danger\" | \"default\" | \"warning\"",
+          "type": "ToneOrStatus | \"default\"",
           "mutable": false,
           "attr": "tone",
           "reflectToAttr": false,
-          "docs": "`danger` para confirmar acciones destructivas: icono de aviso y `role=\"alertdialog\"`.",
+          "docs": "`danger` o `critical` para confirmar acciones destructivas: icono de aviso y\n`role=\"alertdialog\"`. Acepta también los estados de `utils/status`\n(`forbidden`, `expired`, `maintenance`…), con su icono.",
           "docsTags": [],
           "default": "'default'",
           "values": [
             {
-              "value": "danger",
-              "type": "string"
+              "type": "ToneOrStatus"
             },
             {
               "value": "default",
-              "type": "string"
-            },
-            {
-              "value": "warning",
               "type": "string"
             }
           ],
@@ -20734,7 +21204,7 @@
           "bubbles": true,
           "cancelable": true,
           "composed": true,
-          "docs": "Antes de cerrar por Esc, fondo o X; detalle: el motivo. Cancelable: con\r\n`preventDefault()` el diálogo sigue abierto (p. ej. «¿Descartar cambios?»).",
+          "docs": "Antes de cerrar por Esc, fondo o X; detalle: el motivo. Cancelable: con\n`preventDefault()` el diálogo sigue abierto (p. ej. «¿Descartar cambios?»).",
           "docsTags": []
         }
       ],
@@ -25314,32 +25784,19 @@
         },
         {
           "name": "tone",
-          "type": "\"accent\" | \"auto\" | \"danger\" | \"success\" | \"warning\"",
+          "type": "ToneOrStatus | \"auto\"",
           "mutable": false,
           "attr": "tone",
           "reflectToAttr": false,
-          "docs": "Tono. `auto` pasa a warning ≥ 80 % y a danger ≥ 95 %.",
+          "docs": "Tono o estado (`processing`, `completed`, `failed`, `degraded`, `critical`…).\n`auto` pasa a warning ≥ 80 % y a danger ≥ 95 %.",
           "docsTags": [],
           "default": "'accent'",
           "values": [
             {
-              "value": "accent",
-              "type": "string"
+              "type": "ToneOrStatus"
             },
             {
               "value": "auto",
-              "type": "string"
-            },
-            {
-              "value": "danger",
-              "type": "string"
-            },
-            {
-              "value": "success",
-              "type": "string"
-            },
-            {
-              "value": "warning",
               "type": "string"
             }
           ],
@@ -30014,7 +30471,7 @@
       "events": [
         {
           "event": "samiShare",
-          "detail": "{ network: \"native\" | ShareNetwork | (string & {}); url: string; }",
+          "detail": "{ network: (string & {}) | \"native\" | ShareNetwork; url: string; }",
           "bubbles": true,
           "cancelable": true,
           "composed": true,
@@ -33008,7 +33465,7 @@
       "filePath": "./src/components/organims/theme-editor/theme-editor.tsx",
       "encapsulation": "none",
       "tag": "sami-theme-editor",
-      "docs": "Editor de tema completo (UI theme): marca, fondos, estados, barra lateral,\r\ntipografía, tamaño de letra, radios, bordes, sombras y densidad. Cada cambio\r\nreescribe los tokens de SAMI y se ve al momento en toda la página (o solo en\r\n`target`). Exporta solo lo cambiado o el tema completo, en CSS, JavaScript o JSON,\r\ncon las instrucciones para aplicarlo.\r\n\r\nCon `persist` guarda el tema en localStorage y lo recupera al volver.",
+      "docs": "Editor de tema completo (UI theme): marca, fondos, estados, barra lateral,\ntipografía, tamaño de letra, radios, bordes, sombras y densidad. Cada cambio\nreescribe los tokens de SAMI y se ve al momento en toda la página (o solo en\n`target`). Exporta solo lo cambiado o el tema completo, en CSS, JavaScript o JSON,\ncon las instrucciones para aplicarlo.\n\nCon `persist` guarda el tema en localStorage y lo recupera al volver.",
       "docsTags": [],
       "usage": {
         "html": "```html\n<!-- Toda la página; guarda el tema en localStorage y lo recupera al volver -->\n<sami-theme-editor heading=\"Tema de la interfaz\" persist=\"mi-app-tema\"></sami-theme-editor>\n\n<!-- Solo un bloque, partiendo de un tema -->\n<sami-theme-editor target=\".vista-previa\" value='{\"brand\":\"#0f766e\",\"radius\":14}'></sami-theme-editor>\n\n<script>\n  document.querySelector('sami-theme-editor').addEventListener('samiThemeChange', e => {\n    console.log(e.detail.changes, e.detail.css);\n  });\n</script>\n```\n\nSin el editor, con JavaScript:\n\n```js\nimport { applyTheme, themeCss, restoreTheme } from '@jersson-arrivasplata-rojas/sami';\n\napplyTheme({ brand: '#7c3aed', neutral: 'warm', radius: 14, font: 'Georgia, serif', density: 0.9 });\nconst css = themeCss({ brand: '#7c3aed' }, { full: true }); // todos los tokens\nrestoreTheme('mi-app-tema');                                 // el que guardó el editor\n```\n"
@@ -34437,7 +34894,7 @@
       "filePath": "./src/components/molecules/toaster/toaster.tsx",
       "encapsulation": "none",
       "tag": "sami-toaster",
-      "docs": "Contenedor de avisos temporales. Úsalo con la API `toast` / `window.samiToast`.\n- Avisos breves para resultados de acciones; los errores de campo van junto al campo.\n- Pausa al pasar el puntero o enfocar; Esc no los cierra (no roban foco).\n- Región aria-live: polite (danger usa assertive).",
+      "docs": "Contenedor de avisos temporales. Úsalo con la API `toast` / `window.samiToast`.\n- Avisos breves para resultados de acciones; los errores de campo van junto al campo.\n- Pausa al pasar el puntero o enfocar; Esc no los cierra (no roban foco).\n- Región aria-live: polite (danger, critical, failed y forbidden usan assertive).\n- `tone` acepta cualquier estado de utils/status; los que están en curso\n  (processing, loading) no se cierran solos hasta que se actualizan.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -34506,6 +34963,17 @@
           "signature": "present(opts: ToastOptions) => Promise<number>",
           "parameters": [],
           "docs": "Muestra un aviso. Devuelve su id.",
+          "docsTags": []
+        },
+        {
+          "name": "update",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "update(id: number, opts: Partial<ToastOptions>) => Promise<void>",
+          "parameters": [],
+          "docs": "Cambia un aviso abierto y reinicia su cuenta atrás (p. ej. de «Importando…» a «Importado»).",
           "docsTags": []
         }
       ],
@@ -35963,32 +36431,19 @@
         },
         {
           "name": "tone",
-          "type": "\"accent\" | \"auto\" | \"danger\" | \"success\" | \"warning\"",
+          "type": "ToneOrStatus | \"auto\"",
           "mutable": false,
           "attr": "tone",
           "reflectToAttr": false,
-          "docs": "Color de la barra; `auto` pasa a ámbar y rojo al acercarse al límite.",
+          "docs": "Tono o estado (`degraded`, `critical`…); `auto` según el porcentaje.",
           "docsTags": [],
           "default": "'auto'",
           "values": [
             {
-              "value": "accent",
-              "type": "string"
+              "type": "ToneOrStatus"
             },
             {
               "value": "auto",
-              "type": "string"
-            },
-            {
-              "value": "danger",
-              "type": "string"
-            },
-            {
-              "value": "success",
-              "type": "string"
-            },
-            {
-              "value": "warning",
               "type": "string"
             }
           ],

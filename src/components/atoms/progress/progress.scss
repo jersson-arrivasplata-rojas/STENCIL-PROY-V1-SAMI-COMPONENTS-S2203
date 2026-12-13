@@ -7,32 +7,23 @@ sami-progress {
   --fill: var(--sami-accent);
   --track: var(--sami-accent-soft);
 }
-.sami-progress--success {
-  --fill: var(--sami-success-solid);
-  --track: var(--sami-success-soft);
-}
-.sami-progress--warning {
-  --fill: var(--sami-warning-solid);
-  --track: var(--sami-warning-soft);
-}
-.sami-progress--danger {
-  --fill: var(--sami-danger-solid);
-  --track: var(--sami-danger-soft);
+@include sami-each-tone(success warning danger info critical neutral discovery) using ($name, $text, $soft, $solid, $ink) {
+  .sami-progress--#{$name} {
+    --fill: #{$solid};
+    --track: #{$soft};
+  }
 }
 
 /* Pista más fiel al color de relleno donde hay color-mix() (Safari 16.2+, Chrome 111+) */
 @supports (color: color-mix(in oklab, red, red)) {
   .sami-progress {
+    --track: color-mix(in oklab, var(--fill) 18%, transparent);
+  }
+  .sami-progress--accent {
     --track: color-mix(in oklab, var(--sami-accent) 16%, transparent);
   }
-  .sami-progress--success {
-    --track: color-mix(in oklab, var(--sami-success-solid) 18%, transparent);
-  }
   .sami-progress--warning {
-    --track: color-mix(in oklab, var(--sami-warning-solid) 20%, transparent);
-  }
-  .sami-progress--danger {
-    --track: color-mix(in oklab, var(--sami-danger-solid) 18%, transparent);
+    --track: color-mix(in oklab, var(--fill) 20%, transparent);
   }
 }
 

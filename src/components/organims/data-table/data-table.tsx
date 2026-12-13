@@ -1,7 +1,7 @@
 import { Component, Event, EventEmitter, h, Method, Host, Prop, State, Watch } from '@stencil/core';
 import { formatDelta, formatValue, parseJson, relativeTime } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
-import type { Tone } from '../../atoms/badge/badge';
+import { isStatus, statusLabel, ToneOrStatus } from '../../../utils/status';
 
 export type ColumnType = 'text' | 'number' | 'currency' | 'percent' | 'delta' | 'date' | 'badge' | 'user';
 
@@ -12,8 +12,12 @@ export interface DataTableColumn {
   sortable?: boolean;
   /** Alineación; por defecto los números van a la derecha. */
   align?: 'start' | 'end' | 'center';
-  /** badge: valor -> tono. */
-  tones?: Record<string, Tone>;
+  /**
+   * badge: valor → tono o estado (`{ "Pagada": "completed", "Vencida": "failed" }`).
+   * Sin mapa, si el valor ya es un estado (`pending`, `online`…) se usa tal cual
+   * y se muestra su nombre traducido.
+   */
+  tones?: Record<string, ToneOrStatus>;
   /** delta: true si bajar es bueno. */
   invert?: boolean;
   /** Ancho CSS opcional. */
@@ -624,8 +628,8 @@ export class DataTable {
       }
       case 'badge':
         return (
-          <sami-badge tone={(c.tones && c.tones[v]) || 'neutral'} dot>
-            {String(v)}
+          <sami-badge tone={(c.tones && c.tones[v]) || (isStatus(v) ? v : 'neutral')} dot>
+            {!(c.tones && c.tones[v]) && isStatus(v) ? statusLabel(v) : String(v)}
           </sami-badge>
         );
       case 'user': {

@@ -1,5 +1,6 @@
 import { Component, h, Host, Method, Prop, State } from '@stencil/core';
 import { t } from '../../../utils/i18n';
+import { resolveTone, statusBusy, statusDef, statusIcon, statusLabel, statusUrgent } from '../../../utils/status';
 import type { ToastOptions } from '../../../utils/toast';
 
 interface ToastItem extends ToastOptions {
@@ -13,7 +14,9 @@ let seq = 0;
  * Contenedor de avisos temporales. Úsalo con la API `toast` / `window.samiToast`.
  * - Avisos breves para resultados de acciones; los errores de campo van junto al campo.
  * - Pausa al pasar el puntero o enfocar; Esc no los cierra (no roban foco).
- * - Región aria-live: polite (danger usa assertive).
+ * - Región aria-live: polite (danger, critical, failed y forbidden usan assertive).
+ * - `tone` acepta cualquier estado de utils/status; los que están en curso
+ *   (processing, loading) no se cierran solos hasta que se actualizan.
  */
 @Component({
   tag: 'sami-toaster',
@@ -42,9 +45,28 @@ export class Toaster {
     // descarta los más antiguos por encima del máximo (con su animación de salida)
     const overflow = active.length + 1 - this.max;
     if (overflow > 0) active.slice(0, overflow).forEach(x => this.dismiss(x.id));
-    const duration = opts.duration ?? (opts.tone === 'danger' ? 6000 : 4000);
+    const duration = this.duration(opts);
     if (duration > 0) this.startTimer(id, duration);
     return id;
+  }
+
+  /** Cambia un aviso abierto y reinicia su cuenta atrás (p. ej. de «Importando…» a «Importado»). */
+  @Method()
+  async update(id: number, opts: Partial<ToastOptions>): Promise<void> {
+    let found: ToastItem | undefined;
+    this.toasts = this.toasts.map(x => (x.id === id && !x.leaving ? (found = { ...x, ...opts, id }) : x));
+    if (!found) return;
+    const tm = this.timers.get(id);
+    if (tm?.handle) clearTimeout(tm.handle);
+    this.timers.delete(id);
+    const duration = this.duration(found);
+    if (duration > 0) this.startTimer(id, duration);
+  }
+
+  private duration(opts: Partial<ToastOptions>): number {
+    if (opts.duration !== undefined && opts.duration !== null) return opts.duration;
+    if (statusBusy(opts.tone)) return 0;
+    return statusUrgent(opts.tone) ? 6000 : 4000;
   }
 
   /** Cierra un aviso por id. */
@@ -85,29 +107,22 @@ export class Toaster {
   };
 
   private icon(tone?: string) {
-    switch (tone) {
-      case 'success':
-        return 'check-circle';
-      case 'danger':
-        return 'x-circle';
-      case 'warning':
-        return 'alert-triangle';
-      case 'info':
-        return 'info';
-      default:
-        return null;
-    }
+    if (!tone || tone === 'neutral' || !statusDef(tone)) return null;
+    return statusIcon(tone) || null;
   }
 
   render() {
-    const polite = this.toasts.filter(x => x.tone !== 'danger');
-    const assertive = this.toasts.filter(x => x.tone === 'danger');
+    const polite = this.toasts.filter(x => !statusUrgent(x.tone));
+    const assertive = this.toasts.filter(x => statusUrgent(x.tone));
     const renderToast = (x: ToastItem) => {
       const icon = this.icon(x.tone);
+      const busy = statusBusy(x.tone);
+      const def = statusDef(x.tone);
       return (
-        <li class={{ 'sami-toast': true, [`sami-toast--${x.tone}`]: true, 'sami-toast--leaving': !!x.leaving }} key={x.id}>
-          {icon ? <sami-icon class="sami-toast__icon" name={icon} size={18}></sami-icon> : null}
+        <li class={{ 'sami-toast': true, [`sami-toast--${resolveTone(x.tone)}`]: true, 'sami-toast--leaving': !!x.leaving }} key={x.id} aria-busy={busy ? 'true' : null}>
+          {icon ? <sami-icon class={{ 'sami-toast__icon': true, 'sami-spin': busy }} name={icon} size={18}></sami-icon> : null}
           <div class="sami-toast__body">
+            {def && x.tone !== 'neutral' ? <span class="sami-visually-hidden">{statusLabel(x.tone)}: </span> : null}
             <p class="sami-toast__title">{x.title}</p>
             {x.description ? <p class="sami-toast__desc">{x.description}</p> : null}
           </div>

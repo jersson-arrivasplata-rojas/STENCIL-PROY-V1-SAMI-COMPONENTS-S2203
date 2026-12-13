@@ -16,6 +16,7 @@ import { canvasToBlob, captureElement, downloadBlob, downloadCanvas, downloadDat
 import { nativeShare, openShare, registerShareNetwork, shareUrl } from '../utils/links';
 import { highlight, highlightAll, registerLanguage } from '../utils/code';
 import { applyTheme, resetTheme, restoreTheme, themeCss } from '../utils/theme';
+import { registerStatus, resolveTone, statusDef, statusLabel, statusList } from '../utils/status';
 
 /**
  * Script global de SAMI: se ejecuta una vez al cargar la librería.
@@ -109,6 +110,11 @@ export default async () => {
     registerLanguage,
     // Tema completo
     applyTheme,
+    registerStatus,
+    resolveTone,
+    statusDef,
+    statusLabel,
+    statusList,
     resetTheme,
     restoreTheme,
     themeCss,

@@ -26,37 +26,34 @@ sami-banner[sticky] {
   font-size: var(--sami-text-sm);
 }
 
-.sami-banner--success {
-  --sami-banner-bg: var(--sami-success-soft);
-  --sami-banner-icon: var(--sami-success);
-  --sami-banner-solid: var(--sami-success-solid);
-}
-.sami-banner--warning {
-  --sami-banner-bg: var(--sami-warning-soft);
-  --sami-banner-icon: var(--sami-warning);
-  --sami-banner-solid: var(--sami-warning-solid);
-}
-.sami-banner--danger {
-  --sami-banner-bg: var(--sami-danger-soft);
-  --sami-banner-icon: var(--sami-danger);
-  --sami-banner-solid: var(--sami-danger-solid);
+@include sami-tone-vars('.sami-banner');
+@include sami-each-tone using ($name, $text, $soft, $solid, $ink) {
+  .sami-banner--#{$name} {
+    --sami-banner-bg: #{$soft};
+    --sami-banner-icon: #{$text};
+    --sami-banner-solid: #{$solid};
+  }
 }
 .sami-banner--neutral {
-  --sami-banner-bg: var(--sami-surface-2);
   --sami-banner-icon: var(--sami-ink-2);
   --sami-banner-solid: var(--sami-ink);
-}
-.sami-banner--accent {
-  --sami-banner-bg: var(--sami-accent-soft);
-  --sami-banner-icon: var(--sami-accent-text);
-  --sami-banner-solid: var(--sami-accent);
 }
 
 .sami-banner--solid {
   --sami-banner-bg: var(--sami-banner-solid);
-  --sami-banner-ink: var(--sami-on-solid);
-  --sami-banner-icon: var(--sami-on-solid);
+  --sami-banner-ink: var(--tone-ink, var(--sami-on-solid));
+  --sami-banner-icon: var(--tone-ink, var(--sami-on-solid));
   border-bottom-color: transparent;
+}
+.sami-banner--solid.sami-banner--neutral {
+  --sami-banner-ink: var(--sami-surface);
+  --sami-banner-icon: var(--sami-surface);
+}
+.sami-banner .sami-spin {
+  animation: sami-spin 0.9s linear infinite;
+  @include sami-reduced-motion {
+    animation: none;
+  }
 }
 /* El amarillo intenso necesita texto oscuro */
 .sami-banner--solid.sami-banner--warning {

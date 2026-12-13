@@ -1,4 +1,5 @@
 import { Component, Element, Event, EventEmitter, h, Host, Prop, State } from '@stencil/core';
+import { resolveTone } from '../../../utils/status';
 import { formatValue, parseJson, uniqueId, ValueFormat } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { beginPointerDrag } from '../../../utils/drag';
@@ -8,7 +9,8 @@ export interface KanbanColumn {
   id: string;
   title: string;
   /** Color del indicador de la columna. */
-  tone?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
+  /** Tono o estado de la columna (`pending`, `processing`, `completed`…). */
+  tone?: string;
   /** Límite de trabajo en curso: el recuento se marca al superarlo. */
   limit?: number;
 }
@@ -300,7 +302,7 @@ export class Kanban {
             const headId = `${this.id}-${col.id}`;
             return (
               <section class="sami-kanban__column" aria-labelledby={headId}>
-                <header class={{ 'sami-kanban__head': true, [`sami-kanban__head--${col.tone || 'neutral'}`]: true }}>
+                <header class={{ 'sami-kanban__head': true, [`sami-kanban__head--${resolveTone(col.tone)}`]: true }}>
                   <h3 class="sami-kanban__col-title" id={headId}>
                     {col.title}
                   </h3>

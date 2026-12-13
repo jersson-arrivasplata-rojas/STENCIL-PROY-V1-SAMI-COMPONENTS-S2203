@@ -2,6 +2,55 @@
 
 ## Sin publicar
 
+### Estados y severidad
+- Tres tonos nuevos con sus tokens para claro y oscuro (texto, fondo suave y sólido, contraste comprobado):
+  - `critical`, más grave que un error;
+  - `neutral`, que sigue a los grises del tema;
+  - `discovery`, para lo experimental.
+- `utils/status` reúne 27 estados por categoría, cada uno con su tono, su icono y su nombre en es/en/pt:
+  - **severidad:** `success`, `warning`, `danger`, `info`, `critical` y `neutral`;
+  - **operación:** `pending`, `processing`, `completed`, `failed` y `cancelled`;
+  - **interacción:** `confirmation`, `loading` y `disabled`;
+  - **disponibilidad:** `online`, `offline`, `maintenance` y `degraded`;
+  - **novedades:** `new`, `updated`, `deprecated` y `experimental`;
+  - **seguridad:** `secure`, `unauthorized`, `forbidden` y `expired`.
+- Funciones `resolveTone`, `statusDef`, `statusLabel`, `statusIcon`, `statusList`, `isStatus` y `registerStatus` (para añadir estados propios).
+- Las props `tone` aceptan estos estados en:
+  - `sami-badge`: pone el icono y, si está vacía, el nombre del estado;
+  - `sami-alert` y `sami-banner`: ponen el icono y, para lectores de pantalla, el nombre;
+  - `sami-timeline`, `sami-progress`, `sami-usage-card`, `sami-modal`, `sami-alert-dialog`, `sami-auth-layout`, `sami-calendar`, `sami-kanban`, `sami-data-table` y `confirmDialog`.
+- Avisos emergentes:
+  - `toast.status()`, `toast.critical()` y `toast.loading()`;
+  - `toast.update()` y `toast.dismiss()`;
+  - los avisos en curso no se cierran solos;
+  - `showToast` devuelve el id.
+- Clases globales:
+  - `sami-tone--*`, `sami-tone-bg`, `sami-tone-solid`, `sami-status` (punto y texto) y `sami-spin`;
+  - mixins `sami-tone-vars` y `sami-each-tone` para los estilos propios.
+- Iconos nuevos: `octagon-alert`, `ban`, `circle-minus`, `circle-slash`, `wifi-off`, `shield-x`, `shield-alert` y `timer-off`.
+- Editor de tema: colores para «Crítico» y «Experimental».
+- Galería: sección «Estados y severidad». Referencia: `docs/status.md`.
+
+### Pizarra: escribir dentro de las figuras
+- Se puede escribir dentro de figuras, notas y conectores:
+  - con doble clic, que antes creaba un texto suelto por la captura del puntero;
+  - con un clic más sobre la figura elegida, como en Miro;
+  - tecleando directamente con la figura elegida.
+- Las teclas pulsadas mientras aparece el editor no se pierden.
+- Si el texto no cabe, la figura o la nota crece; los conectores enganchados la siguen.
+- Barra contextual sobre la selección:
+  - editar texto, estilo, duplicar, bloquear y borrar;
+  - con varios elementos, también alinear, distribuir y agrupar.
+- El panel de estilo:
+  - ya no se abre solo ni tapa el lienzo;
+  - se abre con «Estilo», tiene botón de cerrar y se coloca en el lado contrario a la selección;
+  - al dibujar con una herramienta se sigue mostrando.
+
+### Campo numérico
+- `sami-number-field`: los botones − y + medían 16 px de ancho (`aspect-ratio` no se aplicaba). Ahora son cuadrados, del alto del control (30 px en `md`) y de al menos 40 px en pantallas táctiles.
+- `sami-loan-calculator`: el precio muestra el símbolo de la moneda (S/, US$).
+- 37 claves de idioma nuevas (1273 por idioma).
+
 ### Tema completo de la interfaz
 - `sami-theme-editor`: edita el tema entero y lo aplica en vivo a toda la página.
   - Colores de marca, grises (fríos, neutros o cálidos), barra lateral y los cuatro estados.
@@ -21,7 +70,7 @@
   - distancia de cada tramo y total con tiempo estimado (`route-speed`, `route-tone`); `route`, `samiRouteChange`, `getRoute()`, `undoRoute()` y `clearRoute()`.
 - `utils/geo`: `toDms` y `routeSummary`.
 - Galería: «Tramos de viaje» (a pie, bicicleta o auto, deshacer, borrar y descargar en GeoJSON) y el pin con su dirección.
-- 86 claves de idioma nuevas (1246 por idioma).
+- 86 claves de idioma nuevas (1236 por idioma).
 
 ### Utilidades del navegador
 - Funciones públicas para no reescribir lo de siempre (en `import { … }` y en `window.sami`). Referencia: `docs/utilities.md`; para probarlas, `#/funciones` en la demo.

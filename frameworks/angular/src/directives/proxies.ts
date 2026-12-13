@@ -4620,7 +4620,7 @@ export declare interface SamiTimeline extends Components.SamiTimeline {}
 
 @ProxyCmp({
   inputs: ['max', 'position'],
-  methods: ['present', 'dismiss']
+  methods: ['present', 'update', 'dismiss']
 })
 @Component({
   selector: 'sami-toaster',

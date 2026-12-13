@@ -70,6 +70,8 @@ export { normalizeHex, contrastRatio, readableInk } from './utils/color';
 /* Tema completo (UI theme): marca, neutros, estados, tipografía, radios, bordes, sombras y densidad; lo edita sami-theme-editor */
 export { applyTheme, resetTheme, themeCss, themeJs, themeTokens, diffTheme, normalizeTheme, saveTheme, loadTheme, restoreTheme, THEME_DEFAULTS, THEME_PRESETS, THEME_FONTS } from './utils/theme';
 export type { ThemeConfig, ThemeTokens, ThemeCssOptions, ApplyThemeOptions, ThemeNeutral, ThemeShadow, TokenMap } from './utils/theme';
+export { BASE_TONES, STATUS_CATEGORIES, statusDef, isStatus, resolveTone, statusIcon, statusLabel, statusUrgent, statusBusy, statusList, registerStatus } from './utils/status';
+export type { BaseTone, SamiStatus, SeverityStatus, OperationStatus, InteractionStatus, AvailabilityStatus, NoveltyStatus, SecurityStatus, StatusCategory, StatusDef, ToneOrStatus } from './utils/status';
 export type { ThemeChangeDetail, ThemeExportScope, ThemeExportFormat } from './components/organims/theme-editor/theme-editor';
 /* Microfrontends: bus de eventos entre apps, pestañas e iframes */
 export { createBus } from './utils/bus';

@@ -10,7 +10,9 @@
 Contenedor de avisos temporales. Úsalo con la API `toast` / `window.samiToast`.
 - Avisos breves para resultados de acciones; los errores de campo van junto al campo.
 - Pausa al pasar el puntero o enfocar; Esc no los cierra (no roban foco).
-- Región aria-live: polite (danger usa assertive).
+- Región aria-live: polite (danger, critical, failed y forbidden usan assertive).
+- `tone` acepta cualquier estado de utils/status; los que están en curso
+  (processing, loading) no se cierran solos hasta que se actualizan.
 
 ## Properties
 
@@ -39,6 +41,16 @@ Muestra un aviso. Devuelve su id.
 #### Returns
 
 Type: `Promise<number>`
+
+
+
+### `update(id: number, opts: Partial<ToastOptions>) => Promise<void>`
+
+Cambia un aviso abierto y reinicia su cuenta atrás (p. ej. de «Importando…» a «Importado»).
+
+#### Returns
+
+Type: `Promise<void>`
 
 
 

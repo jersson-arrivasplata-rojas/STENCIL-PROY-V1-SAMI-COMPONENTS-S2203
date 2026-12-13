@@ -34,6 +34,7 @@ Funciona con o sin framework, en navegadores actuales y antiguos.
 | [Microfrontends y eventos](docs/microfrontends.md) | Varias apps en una página: `createBus()` (misma página, pestañas e iframes), idioma y tema compartidos y reglas para cargar SAMI una sola vez. |
 | [Utilidades del navegador](docs/utilities.md) | `copyText`, `isMobile`, `deviceInfo`, `filterElements`, `downloadCanvas`, `openShare`, `nativeShare`, `highlightAll`… y cómo ampliarlas con `register…`. |
 | [Marca y tokens](docs/branding.md) | Logo, colores claro/oscuro, `applyBrand()` para cambiar la marca con un color, variantes y colores propios sin romper el sistema. |
+| [Estados y severidad](docs/status.md) | Ocho tonos (con `critical`, `neutral` y `discovery`) y 27 estados por categoría (operación, interacción, disponibilidad, novedades, seguridad) que aceptan las props `tone` de los componentes. |
 | [Créditos y licencias](docs/credits.md) | Lucide, Stencil, OpenStreetMap, Inter y las referencias de diseño, con su licencia. |
 | [Cómo aportar](CONTRIBUTING.md) | Pasos para enviar un *pull request* y reglas del proyecto. |
 | Galería (`demo/components.html`) | Documentación con barra lateral (instalación, carga parcial, solo CSS, marca, colores, créditos) y todos los componentes en vivo, cada uno con su bloque «Cómo usarlo». |
@@ -79,7 +80,8 @@ Todo el estilo sale de variables CSS `--sami-*` (`src/global/tokens.scss`): colo
 - **Marca:** `applyBrand('#6d28d9')` calcula los ocho tokens del acento (claro y oscuro, con contraste comprobado); `brandCss()` te da el CSS. Con `{ selector: '.mi-promo' }` solo cambia ese bloque. Ver [Marca y tokens](docs/branding.md).
 - **Tema completo:** `<sami-theme-editor>` o `applyTheme({ brand, neutral, font, radius, density, … })` cambian tipografía, colores, bordes, sombras y densidad a la vez; `themeCss(tema)` exporta solo lo cambiado y `themeCss(tema, { full: true })` el tema entero. Ver [Tema completo](docs/branding.md#tema-completo-de-la-interfaz).
 - **Desde un solo lugar:** bordes (`--sami-border-width`, `--sami-radius-*`), tipografía (`--sami-font`, `--sami-font-heading`, `--sami-text-*`) y los colores propios de algunos componentes (tarjeta de pago, código, pie de sitio, portada…) en `src/global/component-tokens.scss`. Ningún componente lleva colores fijos. Ver [Personalizar y extender](docs/customization.md).
-- **Estado reservado:** `success`, `warning`, `danger` e `info` solo comunican estado. No los uses como colores de serie.
+- **Estado reservado:** `success`, `warning`, `danger`, `info`, `critical`, `neutral` y `discovery` solo comunican estado. No los uses como colores de serie.
+- **Estados semánticos:** las props `tone` aceptan también `pending`, `processing`, `completed`, `failed`, `cancelled`, `confirmation`, `loading`, `disabled`, `online`, `offline`, `maintenance`, `degraded`, `new`, `updated`, `deprecated`, `experimental`, `secure`, `unauthorized`, `forbidden` y `expired`, con su icono y su nombre traducido. `registerStatus()` añade los tuyos. Ver [Estados y severidad](docs/status.md).
 
 ## Texturas
 
@@ -365,7 +367,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-video-card` | Miniatura de video con duración, avance y «en vivo». |
 | `sami-event-card`, `sami-ticket` | Evento con fecha, lugar y estado; entrada con QR. |
 | `sami-seat-map`, `sami-ticket-selector` | Elegir asientos en un mapa o cantidades por tipo de entrada. |
-| `sami-whiteboard` | Pizarra: 10 figuras, conectores que siguen a las figuras, marcos, notas, imágenes, resaltador y láser; plantillas, guías, agrupar, bloquear, minimapa; exporta a PNG, SVG o JSON. |
+| `sami-whiteboard` | Pizarra: 10 figuras, conectores que siguen a las figuras, marcos, notas, imágenes, resaltador y láser; plantillas, guías, agrupar, bloquear, minimapa; exporta a PNG, SVG o JSON. Se escribe dentro de cualquier figura, nota o conector con doble clic, con un clic más sobre la figura elegida o tecleando directamente; la figura crece si el texto no cabe. Barra contextual sobre la selección (editar texto, estilo, alinear, agrupar, duplicar, bloquear, borrar) y panel de estilo a demanda que no tapa lo elegido. |
 | `sami-file-converter` | Convierte PDF, imágenes, Word, Excel, CSV, JSON, Markdown, HTML y TXT en el navegador. También está la función `convertFile()`. |
 | `sami-fab`, `sami-cookie-consent` | Botón flotante con acciones y aviso de cookies. |
 
@@ -474,7 +476,16 @@ toast.success('Informe guardado', { description: '«MRR Enterprise» ya está en
 toast('Informe duplicado', { action: { label: 'Deshacer', onClick: undo } });
 ```
 
-Sin bundler: `window.samiToast.success(...)`. Como máximo se muestran 3 a la vez; se pausan con el ratón o el foco encima, y los errores se anuncian como `assertive`.
+`tone` acepta cualquier [estado](docs/status.md). Un aviso en curso no se cierra solo; actualízalo al terminar:
+
+```js
+const id = await toast.loading('Importando 42 facturas…');
+toast.update(id, { title: '42 facturas importadas', tone: 'completed' });
+toast.status('degraded', 'Pagos más lentos de lo normal');
+toast.critical('Servicio de facturación caído');
+```
+
+Sin bundler: `window.samiToast.success(...)`. Como máximo se muestran 3 a la vez; se pausan con el ratón o el foco encima, y los errores y los estados críticos se anuncian como `assertive`.
 
 ### Confirmaciones
 
@@ -497,6 +508,7 @@ Al cargar SAMI, `window.sami` reúne las utilidades:
 - formato: `formatValue`, `formatDelta`, `relativeTime`, `plural`, `initials`;
 - `passwordStrength`, `sanitizeHtml`, `parseTime`, `contrastRatio`, `readableInk`, `getLocale`;
 - iconos: `registerIcons`, `iconNames`;
+- estados: `resolveTone`, `statusDef`, `statusLabel`, `statusList`, `registerStatus`;
 - las [utilidades del navegador](docs/utilities.md): `copyText`, `isMobile`, `deviceInfo`, `filterElements`, `downloadCanvas`, `openShare`, `highlightAll`…
 
 ```js
@@ -704,7 +716,7 @@ Se tomó como referencia el menú de una plantilla de administración comercial 
 - **Stencil 2.22:** es la última versión 2. Stencil 3 y 4 ya no generan la versión ES5, así que actualizar quitaría el soporte de navegadores antiguos de la tabla de arriba.
 - **Teselas del mapa:** `sami-map` usa por defecto los servidores de OpenStreetMap, pensados para uso moderado. Para producción con tráfico, apunta `tile-url` a un proveedor propio o de pago y respeta su atribución (`attribution`).
 - **Calendario:** desde esta versión `start-hour` y `end-hour` valen 0 y 24 por defecto (antes 7 y 21) y la vista abre en el horario laboral. Si dependías de la rejilla corta, pásalos de forma explícita.
-- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 177 suites, 605 pruebas.
+- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 178 suites, 610 pruebas.
 
 ## Creador
 

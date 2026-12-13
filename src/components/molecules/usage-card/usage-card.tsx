@@ -1,4 +1,5 @@
 import { Component, h, Host, Prop } from '@stencil/core';
+import { resolveTone, ToneOrStatus } from '../../../utils/status';
 import { uniqueId } from '../../../utils/format';
 import { t } from '../../../utils/i18n';
 import { safeUrl } from '../../../utils/sanitize';
@@ -36,7 +37,8 @@ export class UsageCard {
   @Prop() label?: string;
 
   /** Color de la barra; `auto` pasa a ámbar y rojo al acercarse al límite. */
-  @Prop() tone: 'accent' | 'success' | 'warning' | 'danger' | 'auto' = 'auto';
+  /** Tono o estado (`degraded`, `critical`…); `auto` según el porcentaje. */
+  @Prop() tone: 'accent' | 'success' | 'warning' | 'danger' | 'auto' | ToneOrStatus = 'auto';
 
   /** Enlace para ampliar o gestionar el plan. */
   @Prop() href?: string;
@@ -53,7 +55,7 @@ export class UsageCard {
   }
 
   private toneOf(pct: number) {
-    if (this.tone !== 'auto') return this.tone;
+    if (this.tone !== 'auto') return resolveTone(this.tone, 'accent', ['accent', 'success', 'warning', 'danger']);
     return pct >= 95 ? 'danger' : pct >= 80 ? 'warning' : 'accent';
   }
 

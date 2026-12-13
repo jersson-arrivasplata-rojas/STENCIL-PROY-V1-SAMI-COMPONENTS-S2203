@@ -70,3 +70,40 @@
     @content;
   }
 }
+
+/* ---------------------------------------------------------------
+   Tonos base de estado (ver utils/status.ts).
+   Cada uno: [texto, fondo suave, sólido, tinta sobre el sólido].
+   --------------------------------------------------------------- */
+$sami-tones: (
+  neutral: (var(--sami-neutral), var(--sami-neutral-soft), var(--sami-neutral-solid), var(--sami-on-solid)),
+  accent: (var(--sami-accent-text), var(--sami-accent-soft), var(--sami-accent), var(--sami-accent-ink)),
+  success: (var(--sami-success), var(--sami-success-soft), var(--sami-success-solid), var(--sami-on-solid)),
+  warning: (var(--sami-warning), var(--sami-warning-soft), var(--sami-warning-solid), var(--sami-on-warning)),
+  danger: (var(--sami-danger), var(--sami-danger-soft), var(--sami-danger-solid), var(--sami-on-solid)),
+  info: (var(--sami-info), var(--sami-info-soft), var(--sami-info-solid), var(--sami-on-solid)),
+  critical: (var(--sami-critical), var(--sami-critical-soft), var(--sami-critical-solid), var(--sami-on-solid)),
+  discovery: (var(--sami-discovery), var(--sami-discovery-soft), var(--sami-discovery-solid), var(--sami-on-solid)),
+);
+
+/* Recorre los tonos (todos o los de $only):
+   @include sami-each-tone(critical discovery) using ($name, $text, $soft, $solid, $ink) { … } */
+@mixin sami-each-tone($only: null) {
+  @each $name, $v in $sami-tones {
+    @if $only == null or index($only, $name) {
+      @content($name, nth($v, 1), nth($v, 2), nth($v, 3), nth($v, 4));
+    }
+  }
+}
+
+/* Define --tone-text, --tone-soft, --tone-solid y --tone-ink en «$block--<tono>». */
+@mixin sami-tone-vars($block, $only: null) {
+  @include sami-each-tone($only) using ($name, $text, $soft, $solid, $ink) {
+    #{$block}--#{$name} {
+      --tone-text: #{$text};
+      --tone-soft: #{$soft};
+      --tone-solid: #{$solid};
+      --tone-ink: #{$ink};
+    }
+  }
+}

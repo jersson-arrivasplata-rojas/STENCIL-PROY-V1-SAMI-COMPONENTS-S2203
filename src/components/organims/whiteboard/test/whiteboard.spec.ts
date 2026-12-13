@@ -4,10 +4,16 @@ import { Whiteboard } from '../whiteboard';
 const box = (id: string, x: number, y: number, extra: any = {}) => ({ id, type: 'rect', x, y, w: 100, h: 60, stroke: 'ink', fill: 'none', width: 2, ...extra });
 
 describe('sami-whiteboard', () => {
-  it('pinta la barra de herramientas, el selector de figuras y el lienzo', async () => {
+  it('pinta la barra vertical (como Miro), los selectores y el lienzo', async () => {
     const page = await newSpecPage({ components: [Whiteboard], html: `<sami-whiteboard></sami-whiteboard>` });
-    expect(page.root.querySelectorAll('.sami-wb__tools button').length).toBeGreaterThanOrEqual(14);
-    expect(page.root.querySelectorAll('.sami-wb__shape').length).toBe(10);
+    // Seleccionar, plantillas, texto, nota, figuras, flecha, dibujar, marco, iconos e imagen
+    expect(page.root.querySelectorAll('.sami-wb__dock .sami-wb__btn').length).toBe(10);
+    expect(page.root.querySelector('.sami-wb__dock').getAttribute('aria-orientation')).toBe('vertical');
+    // 10 figuras + flecha y línea; lápiz, resaltador, láser y borrador
+    expect(page.root.querySelectorAll('.sami-wb__shapes-pop .sami-wb__shape').length).toBe(12);
+    expect(page.root.querySelectorAll('.sami-wb__shapes.is-list .sami-wb__shape').length).toBe(4);
+    expect(page.root.querySelectorAll('.sami-wb__icon-btn').length).toBeGreaterThan(200);
+    expect(page.root.querySelectorAll('.sami-wb__history button').length + page.root.querySelectorAll('.sami-wb__top [aria-keyshortcuts="Control+Z"]').length).toBeGreaterThanOrEqual(1);
     expect(page.root.querySelector('svg.sami-wb__svg')).not.toBeNull();
     expect(page.root.querySelector('.sami-wb__empty')).not.toBeNull();
     // Plantillas en el estado vacío
@@ -16,7 +22,8 @@ describe('sami-whiteboard', () => {
 
   it('en solo lectura deja solo la mano y el puntero láser', async () => {
     const page = await newSpecPage({ components: [Whiteboard], html: `<sami-whiteboard readonly></sami-whiteboard>` });
-    expect(page.root.querySelectorAll('.sami-wb__tools button').length).toBe(2);
+    expect(page.root.querySelectorAll('.sami-wb__dock button').length).toBe(2);
+    expect(page.root.querySelector('.sami-wb__history')).toBeNull();
     expect(page.root.querySelector('.sami-wb__empty')).toBeNull();
   });
 
@@ -65,12 +72,39 @@ describe('sami-whiteboard', () => {
     expect(svg).not.toContain('sami-wb__handle');
   });
 
-  it('el menú Más incluye copiar como imagen, minimapa y atajos', async () => {
+  it('el menú Más incluye minimapa y atajos; Exportar, formatos y copiar como imagen', async () => {
     const page = await newSpecPage({ components: [Whiteboard], html: `<sami-whiteboard></sami-whiteboard>` });
     const text = Array.from(page.root.querySelectorAll('sami-menu-item')).map(m => m.textContent);
-    expect(text).toContain('Copiar como imagen');
+    expect(Array.from(page.root.querySelectorAll('.sami-wb__fmt')).map(b => b.textContent)).toEqual(['PNG', 'JPG', 'SVG', 'PDF', 'HTML', 'JSON']);
+    expect(Array.from(page.root.querySelectorAll('.sami-wb__exp-actions sami-button')).map(b => b.getAttribute('label'))).toContain('Copiar como imagen');
     expect(text).toContain('Minimapa');
     expect(text).toContain('Atajos de teclado');
     expect(page.root.querySelector('sami-modal.sami-wb__keys')).not.toBeNull();
+  });
+
+  it('exportSvg(ids) saca solo el marco elegido y lo que tiene dentro', async () => {
+    const page = await newSpecPage({ components: [Whiteboard], html: `<sami-whiteboard></sami-whiteboard>` });
+    await page.root.setElements([
+      { id: 'f', type: 'frame', x: 0, y: 0, w: 300, h: 200, stroke: 'muted', fill: 'none', width: 1, text: 'Marco' },
+      box('dentro', 20, 40, { text: 'Dentro' }),
+      box('fuera', 500, 40, { text: 'Fuera' }),
+    ]);
+    await page.waitForChanges();
+    const svg = await page.root.exportSvg(['f']);
+    expect(svg).toContain('Dentro');
+    expect(svg).not.toContain('Fuera');
+    expect(svg).toContain('viewBox="-24 -24 348 248"');
+  });
+
+  it('dibuja los iconos con los trazos del registro y los exporta en HTML', async () => {
+    const page = await newSpecPage({ components: [Whiteboard], html: `<sami-whiteboard></sami-whiteboard>` });
+    await page.root.setElements([{ id: 'i', type: 'icon', icon: 'map', x: 0, y: 0, w: 64, h: 64, stroke: 'accent', fill: 'accent-soft', width: 2 }]);
+    await page.waitForChanges();
+    const g = page.root.querySelector('[data-id="i"] g[data-icon]');
+    expect(g.getAttribute('data-icon')).toBe('map');
+    expect(g.innerHTML).toContain('<path');
+    const html = await page.root.exportHtml();
+    expect(html.indexOf('<!DOCTYPE html>')).toBe(0);
+    expect(html).toContain('<svg');
   });
 });

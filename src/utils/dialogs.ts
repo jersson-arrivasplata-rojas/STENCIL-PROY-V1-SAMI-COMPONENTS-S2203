@@ -16,7 +16,8 @@ export interface ConfirmOptions {
   confirmLabel?: string;
   cancelLabel?: string;
   /** `danger`: botón rojo, icono de aviso y role="alertdialog". */
-  tone?: 'default' | 'danger' | 'warning';
+  /** `danger` o `critical` para acciones destructivas; acepta también los estados de utils/status. */
+  tone?: 'default' | 'danger' | 'warning' | 'critical' | (string & {});
   /** Icono propio junto al título. */
   icon?: string;
 }
@@ -55,7 +56,7 @@ function build(opts: ConfirmOptions, withCancel: boolean): Promise<boolean> {
       return b;
     };
     if (withCancel) modal.appendChild(mk(opts.cancelLabel || t('cancel'), 'secondary', false));
-    const ok = mk(opts.confirmLabel || (withCancel ? t('confirm') : t('understood')), opts.tone === 'danger' ? 'danger' : 'primary', true);
+    const ok = mk(opts.confirmLabel || (withCancel ? t('confirm') : t('understood')), opts.tone === 'danger' || opts.tone === 'critical' ? 'danger' : 'primary', true);
     modal.appendChild(ok);
 
     modal.addEventListener('samiClose', () => {
@@ -72,7 +73,7 @@ function build(opts: ConfirmOptions, withCancel: boolean): Promise<boolean> {
       // Foco en la acción segura (cancelar) en diálogos destructivos; si no, en la principal
       requestAnimationFrame(() => {
         const btns = modal.querySelectorAll('[slot="footer"] button, [slot="footer"] .sami-btn');
-        const target = (opts.tone === 'danger' && withCancel ? btns[0] : btns[btns.length - 1]) as HTMLElement | undefined;
+        const target = ((opts.tone === 'danger' || opts.tone === 'critical') && withCancel ? btns[0] : btns[btns.length - 1]) as HTMLElement | undefined;
         if (target) target.focus();
       });
     };

@@ -90,17 +90,23 @@ sami-toaster {
 .sami-toast__icon {
   margin-top: 1px;
 }
-.sami-toast--success .sami-toast__icon {
-  color: var(--sami-success);
+@include sami-each-tone using ($name, $text, $soft, $solid, $ink) {
+  .sami-toast--#{$name} .sami-toast__icon {
+    color: #{$text};
+  }
 }
-.sami-toast--danger .sami-toast__icon {
-  color: var(--sami-danger);
+.sami-toast--neutral .sami-toast__icon {
+  color: var(--sami-muted);
 }
-.sami-toast--warning .sami-toast__icon {
-  color: var(--sami-warning);
+/* Crítico: barra lateral para distinguirlo de un error común */
+.sami-toast--critical {
+  box-shadow: inset 3px 0 0 var(--sami-critical-solid), var(--sami-shadow-pop);
 }
-.sami-toast--info .sami-toast__icon {
-  color: var(--sami-info);
+.sami-toast .sami-spin {
+  animation: sami-spin 0.9s linear infinite;
+  @include sami-reduced-motion {
+    animation: none;
+  }
 }
 
 .sami-toast__body {

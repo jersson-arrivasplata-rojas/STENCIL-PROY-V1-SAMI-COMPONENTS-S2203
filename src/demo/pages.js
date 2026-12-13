@@ -6,7 +6,7 @@
 
 import { esc, j, H, NOW, ago, inH, MONTHS, wave, pick, money, num, dateLong, ok, info, fail, COMPANIES, PEOPLE, mail, header, stat, stats, panel, grid, chart, table, drawer, dl, labeled, badge, $in, valueOf, tone } from './kit.js';
 import { STORE_PAGES } from './store.js';
-import { DEV_PAGES } from './dev.js';
+
 import { PAYMENT_PAGES } from './payments.js';
 import { SUITE_PAGES, SUITE_TITLES } from './suite/registry.js';
 import { tr } from './i18n.js';
@@ -2749,7 +2749,6 @@ export const PAGES = {
   '#/terminos': () => legal('terminos'),
   '#/acceso': acceso,
   ...STORE_PAGES,
-  ...DEV_PAGES,
   ...PAYMENT_PAGES,
   ...SUITE_PAGES,
 };

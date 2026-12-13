@@ -18,6 +18,7 @@ sami-badge {
   --tone-text: var(--sami-ink-2);
   --tone-soft: var(--sami-surface-2);
   --tone-solid: var(--sami-ink-2);
+  --tone-ink: var(--sami-on-solid);
 }
 
 .sami-badge--sm {
@@ -26,31 +27,7 @@ sami-badge {
   font-size: var(--sami-text-2xs);
 }
 
-.sami-badge--accent {
-  --tone-text: var(--sami-accent-text);
-  --tone-soft: var(--sami-accent-soft);
-  --tone-solid: var(--sami-accent);
-}
-.sami-badge--success {
-  --tone-text: var(--sami-success);
-  --tone-soft: var(--sami-success-soft);
-  --tone-solid: var(--sami-success-solid);
-}
-.sami-badge--warning {
-  --tone-text: var(--sami-warning);
-  --tone-soft: var(--sami-warning-soft);
-  --tone-solid: var(--sami-warning-solid);
-}
-.sami-badge--danger {
-  --tone-text: var(--sami-danger);
-  --tone-soft: var(--sami-danger-soft);
-  --tone-solid: var(--sami-danger-solid);
-}
-.sami-badge--info {
-  --tone-text: var(--sami-info);
-  --tone-soft: var(--sami-info-soft);
-  --tone-solid: var(--sami-info-solid);
-}
+@include sami-tone-vars('.sami-badge');
 
 .sami-badge--soft {
   background: var(--tone-soft);
@@ -65,11 +42,24 @@ sami-badge {
 
 .sami-badge--solid {
   background: var(--tone-solid);
-  color: var(--sami-on-solid);
+  color: var(--tone-ink);
   font-weight: 600;
 }
-.sami-badge--solid.sami-badge--warning {
-  color: var(--sami-on-warning);
+
+/* Cancelado, desactivado: atenuado */
+.sami-badge--muted {
+  opacity: 0.85;
+}
+.sami-badge--muted.sami-badge--outline {
+  border-style: dashed;
+}
+
+/* Estado en curso */
+.sami-badge .sami-spin {
+  animation: sami-spin 0.9s linear infinite;
+  @include sami-reduced-motion {
+    animation: none;
+  }
 }
 
 .sami-badge__dot {

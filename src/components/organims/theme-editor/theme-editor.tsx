@@ -15,8 +15,6 @@ import {
   THEME_FONTS,
   THEME_PRESETS,
   ThemeConfig,
-  ThemeNeutral,
-  ThemeShadow,
 } from '../../../utils/theme';
 
 export type ThemeExportScope = 'changes' | 'full';
@@ -40,6 +38,8 @@ const SETTINGS: Array<[keyof ThemeConfig, string]> = [
   ['warning', 'teWarning'],
   ['danger', 'teDanger'],
   ['info', 'teInfo'],
+  ['critical', 'teCritical'],
+  ['discovery', 'teDiscovery'],
   ['font', 'teFont'],
   ['fontHeading', 'teFontHeading'],
   ['fontSize', 'teFontSize'],
@@ -48,6 +48,7 @@ const SETTINGS: Array<[keyof ThemeConfig, string]> = [
   ['border', 'teBorder'],
   ['shadow', 'teShadow'],
   ['density', 'teDensity'],
+  ['motion', 'teMotion'],
   ['tokens', 'teTokens'],
 ];
 
@@ -57,7 +58,27 @@ const STATUS_SWATCHES: Record<string, string[]> = {
   warning: ['#f2a600', '#d97706', '#ca8a04'],
   danger: ['#dc3c3d', '#e11d48', '#b91c1c'],
   info: ['#1d8fd6', '#0284c7', '#6366f1'],
+  critical: ['#be123c', '#9d174d', '#991b1b'],
+  discovery: ['#6a4ce2', '#7c3aed', '#c026d3'],
 };
+
+/** Tonos que enseña la vista previa (con su icono y nombre: el color nunca va solo). */
+const PREVIEW_TONES = ['success', 'warning', 'danger', 'info', 'critical', 'neutral', 'experimental'];
+
+/** `--token: valor` por línea ⇄ objeto. Las líneas que no son un token se ignoran. */
+function tokensToText(map?: Record<string, string>): string {
+  return map ? Object.keys(map).map(k => `${k}: ${map[k]};`).join('\n') : '';
+}
+function textToTokens(text: string): Record<string, string> | undefined {
+  const out: Record<string, string> = {};
+  String(text || '')
+    .split(/\n|;(?=\s*--)/)
+    .forEach(line => {
+      const m = /^\s*(--[\w-]+)\s*:\s*(.+?)\s*;?\s*$/.exec(line);
+      if (m && m[2]) out[m[1]] = m[2];
+    });
+  return Object.keys(out).length ? out : undefined;
+}
 
 function fontKey(stack?: string): string {
   if (!stack) return '';
@@ -67,7 +88,8 @@ function fontKey(stack?: string): string {
 
 /**
  * Editor de tema completo (UI theme): marca, fondos, estados, barra lateral,
- * tipografía, tamaño de letra, radios, bordes, sombras y densidad. Cada cambio
+ * tipografía, tamaño de letra, radios, bordes, sombras, densidad, animaciones y
+ * tokens sueltos. Con `preview`, una pantalla de ejemplo en claro u oscuro. Cada cambio
  * reescribe los tokens de SAMI y se ve al momento en toda la página (o solo en
  * `target`). Exporta solo lo cambiado o el tema completo, en CSS, JavaScript o JSON,
  * con las instrucciones para aplicarlo.
@@ -100,6 +122,9 @@ export class ThemeEditor {
   /** Nombre del archivo exportado (sin extensión). */
   @Prop() fileName: string = 'sami-theme';
 
+  /** Muestra al lado una pantalla de ejemplo (en claro u oscuro) que cambia con el tema. */
+  @Prop() preview: boolean = false;
+
   /** Cada vez que cambia el tema. */
   @Event() samiThemeChange: EventEmitter<ThemeChangeDetail>;
 
@@ -108,6 +133,7 @@ export class ThemeEditor {
   @State() format: ThemeExportFormat = 'css';
   @State() status = '';
   @State() customFont = false;
+  @State() previewMode: 'light' | 'dark' = 'light';
 
   private uid = uniqueId('sami-te');
 
@@ -116,7 +142,16 @@ export class ThemeEditor {
     const stored = this.persist ? loadTheme(this.persist) : null;
     this.cfg = Object.keys(initial).length ? initial : stored || {};
     this.customFont = fontKey(this.cfg.font) === 'custom';
+    this.previewMode = this.pageIsDark() ? 'dark' : 'light';
     if (this.live && Object.keys(diffTheme(this.cfg)).length) this.applyNow();
+  }
+
+  /** La vista previa empieza en el modo que ya usa la página. */
+  private pageIsDark(): boolean {
+    if (typeof document === 'undefined') return false;
+    const forced = document.documentElement.getAttribute('data-theme');
+    if (forced) return forced === 'dark';
+    return typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
 
   @Watch('value')
@@ -192,7 +227,7 @@ export class ThemeEditor {
 
   /* ---------- Controles ---------- */
 
-  private color(key: 'brand' | 'rail' | 'success' | 'warning' | 'danger' | 'info', label: string, swatches: string[]) {
+  private color(key: 'brand' | 'rail' | 'success' | 'warning' | 'danger' | 'info' | 'critical' | 'discovery', label: string, swatches: string[]) {
     return (
       <sami-color-picker
         class="sami-theme-editor__color"
@@ -225,6 +260,125 @@ export class ThemeEditor {
   private fontOptions(withSame: boolean) {
     const opts = Object.keys(THEME_FONTS).map(k => ({ value: k, label: t(`teFont_${k}`) }));
     return withSame ? [{ value: '', label: t('teFontSame') }, ...opts] : [...opts, { value: 'custom', label: t('teFont_custom') }];
+  }
+
+  private segmented<K extends 'neutral' | 'shadow' | 'motion'>(key: K, label: string, options: Array<[string, string]>) {
+    const c = { ...THEME_DEFAULTS, ...this.cfg };
+    return (
+      <div class="sami-theme-editor__field">
+        <span class="sami-field__label" aria-hidden="true">
+          {label}
+        </span>
+        <sami-segmented
+          block
+          label={label}
+          value={c[key] as string}
+          options={JSON.stringify(options.map(([value, k]) => ({ value, label: t(k) })))}
+          onSamiChange={(e: CustomEvent<string>) => this.set(key, e.detail as ThemeConfig[K])}
+        ></sami-segmented>
+      </div>
+    );
+  }
+
+  private renderTokens() {
+    const n = this.cfg.tokens ? Object.keys(this.cfg.tokens).length : 0;
+    return (
+      <fieldset class="sami-theme-editor__group">
+        <legend class="sami-theme-editor__legend">{t('teAdvanced')}</legend>
+        <sami-textarea
+          class="sami-theme-editor__tokens"
+          label={t('teTokens')}
+          rows={4}
+          autoResize
+          maxRows={10}
+          placeholder={'--sami-topbar-height: 64px;\n--sami-radius-full: 12px;'}
+          hint={n ? t('teTokensCount', { n }) : t('teTokensHint')}
+          value={tokensToText(this.cfg.tokens)}
+          onSamiChange={(e: CustomEvent<string>) => this.set('tokens', textToTokens(e.detail))}
+        ></sami-textarea>
+      </fieldset>
+    );
+  }
+
+  private renderPreview() {
+    if (!this.preview) return null;
+    const id = `${this.uid}-pv`;
+    const mode = this.previewMode;
+    return (
+      <section class="sami-theme-editor__preview" aria-labelledby={id}>
+        <div class="sami-theme-editor__preview-head">
+          <h3 class="sami-theme-editor__title" id={id}>
+            {t('tePreview')}
+          </h3>
+          <sami-segmented
+            size="sm"
+            label={t('tePreviewMode')}
+            value={mode}
+            options={JSON.stringify([
+              { value: 'light', label: t('tePreviewLight'), icon: 'sun' },
+              { value: 'dark', label: t('tePreviewDark'), icon: 'moon' },
+            ])}
+            onSamiChange={(e: CustomEvent<string>) => (this.previewMode = e.detail === 'dark' ? 'dark' : 'light')}
+          ></sami-segmented>
+        </div>
+        <div class="sami-theme-editor__stage" data-theme={mode}>
+          <div class="sami-theme-editor__rail" aria-hidden="true">
+            <span class="sami-theme-editor__rail-item is-active">
+              <sami-icon name="home" size={16}></sami-icon>
+              {t('tePvHome')}
+            </span>
+            <span class="sami-theme-editor__rail-item">
+              <sami-icon name="file-text" size={16}></sami-icon>
+              {t('tePvSales')}
+            </span>
+            <span class="sami-theme-editor__rail-item">
+              <sami-icon name="users" size={16}></sami-icon>
+              {t('tePvClients')}
+            </span>
+          </div>
+          <div class="sami-theme-editor__sample">
+            <div>
+              <h4 class="sami-theme-editor__sample-title">{t('tePvTitle')}</h4>
+              <p class="sami-theme-editor__sample-text">{t('tePvText')}</p>
+            </div>
+            <div class="sami-theme-editor__sample-fields">
+              <sami-text-field label={t('tePvClient')} value="Norte Labs S.A.C." size="sm"></sami-text-field>
+              <sami-select
+                label={t('tePvCurrency')}
+                size="sm"
+                value="PEN"
+                options={JSON.stringify([
+                  { value: 'PEN', label: 'PEN' },
+                  { value: 'USD', label: 'USD' },
+                ])}
+              ></sami-select>
+            </div>
+            <div class="sami-theme-editor__sample-row">
+              <sami-switch label={t('tePvSend')} checked></sami-switch>
+              <sami-checkbox label={t('tePvRemember')} checked></sami-checkbox>
+            </div>
+            <sami-progress label={t('tePvCredit')} value={64} size="sm"></sami-progress>
+            <div class="sami-theme-editor__sample-row">
+              {PREVIEW_TONES.map(tone => (
+                <sami-badge tone={tone} icon="auto"></sami-badge>
+              ))}
+            </div>
+            <sami-alert tone="info" heading={t('tePvAlertTitle')}>
+              {t('tePvAlert')}
+            </sami-alert>
+            <div class="sami-theme-editor__sample-card">
+              <span>{t('tePvCard')}</span>
+              <strong>S/ 84 200</strong>
+            </div>
+            <div class="sami-theme-editor__sample-row">
+              <sami-button size="sm" variant="primary" icon="check" label={t('tePvIssue')}></sami-button>
+              <sami-button size="sm" variant="secondary" label={t('tePvSave')}></sami-button>
+              <sami-button size="sm" variant="ghost" label={t('tePvCancel')}></sami-button>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
   }
 
   private renderPresets() {
@@ -316,95 +470,91 @@ export class ThemeEditor {
     const hk = this.cfg.fontHeading ? fontKey(this.cfg.fontHeading) : '';
     return (
       <Host>
-        <div class="sami-theme-editor">
+        <div class={{ 'sami-theme-editor': true, 'sami-theme-editor--preview': this.preview }}>
           {this.heading ? <h2 class="sami-theme-editor__heading">{this.heading}</h2> : null}
           <p class="sami-theme-editor__intro">{this.target === ':root' ? t('teLivePage') : t('teLiveBlock')}</p>
-          <div class="sami-theme-editor__groups">
-            {this.renderPresets()}
+          {this.renderPresets()}
+          <div class="sami-theme-editor__body">
+            <div class="sami-theme-editor__controls">
+              <div class="sami-theme-editor__groups">
+                <fieldset class="sami-theme-editor__group">
+                  <legend class="sami-theme-editor__legend">{t('teColors')}</legend>
+                  {this.color('brand', t('teBrand'), SWATCHES)}
+                  {this.segmented('neutral', t('teNeutral'), [
+                    ['cool', 'teNeutralCool'],
+                    ['neutral', 'teNeutralNeutral'],
+                    ['warm', 'teNeutralWarm'],
+                  ])}
+                  {this.color('rail', t('teRail'), ['#0b1631', '#111111', '#0b2b27', '#2e1065', '#3b0a14', '#f1f4f8'])}
+                </fieldset>
 
-            <fieldset class="sami-theme-editor__group">
-              <legend class="sami-theme-editor__legend">{t('teColors')}</legend>
-              {this.color('brand', t('teBrand'), SWATCHES)}
-              <div class="sami-theme-editor__field">
-                <span class="sami-field__label" aria-hidden="true">{t('teNeutral')}</span>
-<sami-segmented
-                block
-                label={t('teNeutral')}
-                value={c.neutral}
-                options={JSON.stringify([
-                  { value: 'cool', label: t('teNeutralCool') },
-                  { value: 'neutral', label: t('teNeutralNeutral') },
-                  { value: 'warm', label: t('teNeutralWarm') },
-                ])}
-                onSamiChange={(e: CustomEvent<string>) => this.set('neutral', e.detail as ThemeNeutral)}
-              ></sami-segmented>
+                <fieldset class="sami-theme-editor__group">
+                  <legend class="sami-theme-editor__legend">{t('teStatus')}</legend>
+                  {this.color('success', t('teSuccess'), STATUS_SWATCHES.success)}
+                  {this.color('warning', t('teWarning'), STATUS_SWATCHES.warning)}
+                  {this.color('danger', t('teDanger'), STATUS_SWATCHES.danger)}
+                  {this.color('info', t('teInfo'), STATUS_SWATCHES.info)}
+                  {this.color('critical', t('teCritical'), STATUS_SWATCHES.critical)}
+                  {this.color('discovery', t('teDiscovery'), STATUS_SWATCHES.discovery)}
+                </fieldset>
+
+                <fieldset class="sami-theme-editor__group">
+                  <legend class="sami-theme-editor__legend">{t('teType')}</legend>
+                  <sami-select
+                    label={t('teFont')}
+                    value={fk}
+                    options={JSON.stringify(this.fontOptions(false))}
+                    onSamiChange={(e: CustomEvent<string>) => {
+                      if (e.detail === 'custom') {
+                        this.customFont = true;
+                        return;
+                      }
+                      this.customFont = false;
+                      this.set('font', THEME_FONTS[e.detail]);
+                    }}
+                  ></sami-select>
+                  {this.customFont ? (
+                    <sami-text-field
+                      label={t('teFontCustom')}
+                      placeholder='"Mi Fuente", sans-serif'
+                      value={fontKey(this.cfg.font) === 'custom' ? this.cfg.font : ''}
+                      hint={t('teFontCustomHint')}
+                      onSamiChange={(e: CustomEvent<string>) => this.set('font', e.detail)}
+                    ></sami-text-field>
+                  ) : null}
+                  <sami-select
+                    label={t('teFontHeading')}
+                    value={hk === 'custom' ? '' : hk}
+                    options={JSON.stringify(this.fontOptions(true))}
+                    onSamiChange={(e: CustomEvent<string>) => this.set('fontHeading', e.detail ? THEME_FONTS[e.detail] : '')}
+                  ></sami-select>
+                  {this.range('fontSize', t('teFontSize'), 12, 18, 1, ' px')}
+                  {this.range('leading', t('teLeading'), 1.2, 1.8, 0.05, '')}
+                </fieldset>
+
+                <fieldset class="sami-theme-editor__group">
+                  <legend class="sami-theme-editor__legend">{t('teShape')}</legend>
+                  {this.range('radius', t('teRadius'), 0, 24, 1, ' px')}
+                  {this.range('border', t('teBorder'), 0, 3, 0.5, ' px')}
+                  {this.segmented('shadow', t('teShadow'), [
+                    ['none', 'teShadowNone'],
+                    ['soft', 'teShadowSoft'],
+                    ['default', 'teShadowDefault'],
+                    ['strong', 'teShadowStrong'],
+                  ])}
+                  {this.range('density', t('teDensity'), 80, 125, 5, ' %', 100, t('teDensityHint'))}
+                  {this.segmented('motion', t('teMotion'), [
+                    ['none', 'teMotionNone'],
+                    ['fast', 'teMotionFast'],
+                    ['default', 'teMotionDefault'],
+                    ['slow', 'teMotionSlow'],
+                  ])}
+                </fieldset>
+
+                {this.renderTokens()}
               </div>
-              {this.color('rail', t('teRail'), ['#0b1631', '#111111', '#0b2b27', '#2e1065', '#3b0a14', '#f1f4f8'])}
-            </fieldset>
-
-            <fieldset class="sami-theme-editor__group">
-              <legend class="sami-theme-editor__legend">{t('teStatus')}</legend>
-              {this.color('success', t('teSuccess'), STATUS_SWATCHES.success)}
-              {this.color('warning', t('teWarning'), STATUS_SWATCHES.warning)}
-              {this.color('danger', t('teDanger'), STATUS_SWATCHES.danger)}
-              {this.color('info', t('teInfo'), STATUS_SWATCHES.info)}
-            </fieldset>
-
-            <fieldset class="sami-theme-editor__group">
-              <legend class="sami-theme-editor__legend">{t('teType')}</legend>
-              <sami-select
-                label={t('teFont')}
-                value={fk}
-                options={JSON.stringify(this.fontOptions(false))}
-                onSamiChange={(e: CustomEvent<string>) => {
-                  if (e.detail === 'custom') {
-                    this.customFont = true;
-                    return;
-                  }
-                  this.customFont = false;
-                  this.set('font', THEME_FONTS[e.detail]);
-                }}
-              ></sami-select>
-              {this.customFont ? (
-                <sami-text-field
-                  label={t('teFontCustom')}
-                  placeholder='"Mi Fuente", sans-serif'
-                  value={fontKey(this.cfg.font) === 'custom' ? this.cfg.font : ''}
-                  hint={t('teFontCustomHint')}
-                  onSamiChange={(e: CustomEvent<string>) => this.set('font', e.detail)}
-                ></sami-text-field>
-              ) : null}
-              <sami-select
-                label={t('teFontHeading')}
-                value={hk === 'custom' ? '' : hk}
-                options={JSON.stringify(this.fontOptions(true))}
-                onSamiChange={(e: CustomEvent<string>) => this.set('fontHeading', e.detail ? THEME_FONTS[e.detail] : '')}
-              ></sami-select>
-              {this.range('fontSize', t('teFontSize'), 12, 18, 1, ' px')}
-              {this.range('leading', t('teLeading'), 1.2, 1.8, 0.05, '')}
-            </fieldset>
-
-            <fieldset class="sami-theme-editor__group">
-              <legend class="sami-theme-editor__legend">{t('teShape')}</legend>
-              {this.range('radius', t('teRadius'), 0, 24, 1, ' px')}
-              {this.range('border', t('teBorder'), 0, 3, 0.5, ' px')}
-              <div class="sami-theme-editor__field">
-                <span class="sami-field__label" aria-hidden="true">{t('teShadow')}</span>
-<sami-segmented
-                block
-                label={t('teShadow')}
-                value={c.shadow}
-                options={JSON.stringify([
-                  { value: 'none', label: t('teShadowNone') },
-                  { value: 'soft', label: t('teShadowSoft') },
-                  { value: 'default', label: t('teShadowDefault') },
-                  { value: 'strong', label: t('teShadowStrong') },
-                ])}
-                onSamiChange={(e: CustomEvent<string>) => this.set('shadow', e.detail as ThemeShadow)}
-              ></sami-segmented>
-              </div>
-              {this.range('density', t('teDensity'), 80, 125, 5, ' %', 100, t('teDensityHint'))}
-            </fieldset>
+            </div>
+            {this.renderPreview()}
           </div>
 
           {this.renderExport()}

@@ -5,11 +5,11 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { ToneOrStatus } from "./utils/status";
 import { Amenity } from "./components/molecules/amenities/amenities";
 import { SidebarMenuItem, SidebarState, SidebarVariant, SidebarWidth, SidebarWorkspace } from "./components/organims/app-sidebar/app-sidebar";
 import { ArrangeChange } from "./components/organims/arrange/arrange";
 import { AvatarGroupItem } from "./components/molecules/avatar-group/avatar-group";
-import { Tone } from "./components/atoms/badge/badge";
 import { BottomNavItem } from "./components/organims/bottom-nav/bottom-nav";
 import { BreadcrumbItem } from "./components/molecules/breadcrumbs/breadcrumbs";
 import { ButtonSize, ButtonVariant } from "./components/atoms/button/button";
@@ -185,7 +185,10 @@ export namespace Components {
     /**
      * Aviso en línea sobre el estado de la página o de una sección.
      * El color nunca va solo: lleva icono y, para lectores de pantalla, el nombre del tono.
-     * `danger` se anuncia de inmediato (role="alert"); el resto, de forma educada (role="status").
+     * `tone` acepta los tonos base y cualquier estado de `utils/status` (`failed`,
+     * `maintenance`, `forbidden`, `experimental`…), con su icono y su nombre.
+     * `danger`, `critical`, `failed` y `forbidden` se anuncian de inmediato
+     * (role="alert"); el resto, de forma educada (role="status").
      * Para confirmaciones pasajeras de una acción, usa toast().
      */
     interface SamiAlert {
@@ -202,9 +205,9 @@ export namespace Components {
          */
         "icon"?: string;
         /**
-          * Tono semántico.
+          * Tono semántico o estado (`critical`, `processing`, `offline`, `deprecated`, `expired`…).
          */
-        "tone": AlertTone;
+        "tone": AlertTone | ToneOrStatus;
         /**
           * Estilo: fondo suave (por defecto), solo borde, o relleno sólido para avisos críticos de página.
          */
@@ -214,7 +217,9 @@ export namespace Components {
      * Alerta modal centrada con icono grande: «Pago recibido», «¿Eliminar la
      * reserva?», «No se pudo conectar»… Para confirmar o avisar de algo que
      * merece interrumpir.
-     * - `tone` decide color e icono (éxito, información, aviso, error, pregunta).
+     * - `tone` decide color e icono (éxito, información, aviso, error, pregunta,
+     *   crítico) y acepta cualquier estado de `utils/status` (`failed`,
+     *   `forbidden`, `expired`, `confirmation`…).
      * - `cancel-label` añade el botón de cancelar (si no, es solo un aviso).
      * - `confirm-text` obliga a escribir una palabra antes de confirmar acciones
      *   irreversibles.
@@ -272,7 +277,7 @@ export namespace Components {
         /**
           * Tono: color, icono y si se anuncia como alerta.
          */
-        "tone": AlertDialogTone;
+        "tone": AlertDialogTone | ToneOrStatus;
     }
     /**
      * Lista de servicios o comodidades con icono: «Wifi», «Cocina», «Estacionamiento
@@ -526,9 +531,9 @@ export namespace Components {
          */
         "icon"?: string;
         /**
-          * Tono del icono de estado.
+          * Tono del icono de estado, o un estado de `utils/status`: con `expired`, `unauthorized`, `forbidden`, `secure`, `maintenance`… pone también su icono si no das uno.
          */
-        "tone": 'accent' | 'success' | 'warning' | 'danger';
+        "tone": 'accent' | 'success' | 'warning' | 'danger' | ToneOrStatus;
         /**
           * card: tarjeta centrada. split: panel de marca a la izquierda y formulario a la derecha.
          */
@@ -593,6 +598,10 @@ export namespace Components {
     /**
      * Etiqueta de estado o contador. El color nunca va solo: el texto (y opcionalmente
      * el punto o el icono) nombra el estado.
+     * `tone` acepta los ocho tonos base y cualquier estado de `utils/status`
+     * (`pending`, `processing`, `online`, `deprecated`, `forbidden`…). Un estado
+     * trae su icono (uno que gira si está en curso) y, si la etiqueta está vacía,
+     * su nombre traducido.
      */
     interface SamiBadge {
         /**
@@ -600,7 +609,7 @@ export namespace Components {
          */
         "dot": boolean;
         /**
-          * Icono opcional antes del texto.
+          * Icono antes del texto. Con un estado se pone solo el suyo (salvo en los de severidad); `auto` lo fuerza también en ellos y `none` lo quita.
          */
         "icon"?: string;
         /**
@@ -612,9 +621,9 @@ export namespace Components {
          */
         "size": 'sm' | 'md';
         /**
-          * Tono semántico.
+          * Tono semántico o estado (`success`, `critical`, `processing`, `offline`, `new`, `expired`…).
          */
-        "tone": Tone;
+        "tone": ToneOrStatus;
         /**
           * soft (fondo tenue), solid (contadores) u outline.
          */
@@ -672,9 +681,9 @@ export namespace Components {
          */
         "storageKey"?: string;
         /**
-          * Tono semántico.
+          * Tono semántico o estado de `utils/status` (`maintenance`, `degraded`, `offline`, `new`, `deprecated`, `expired`…), con su icono y su nombre.
          */
-        "tone": BannerTone;
+        "tone": BannerTone | ToneOrStatus;
         /**
           * `soft` (fondo suave) o `solid` (fondo intenso).
          */
@@ -4380,9 +4389,9 @@ export namespace Components {
          */
         "size": 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'fullscreen';
         /**
-          * `danger` para confirmar acciones destructivas: icono de aviso y `role="alertdialog"`.
+          * `danger` o `critical` para confirmar acciones destructivas: icono de aviso y `role="alertdialog"`. Acepta también los estados de `utils/status` (`forbidden`, `expired`, `maintenance`…), con su icono.
          */
-        "tone": 'default' | 'danger' | 'warning';
+        "tone": 'default' | 'danger' | 'warning' | 'critical' | ToneOrStatus;
     }
     /**
      * Navegación lateral agrupada: secciones, ítems con icono y contador,
@@ -5373,9 +5382,9 @@ export namespace Components {
          */
         "striped": boolean;
         /**
-          * Tono. `auto` pasa a warning ≥ 80 % y a danger ≥ 95 %.
+          * Tono o estado (`processing`, `completed`, `failed`, `degraded`, `critical`…). `auto` pasa a warning ≥ 80 % y a danger ≥ 95 %.
          */
-        "tone": 'accent' | 'success' | 'warning' | 'danger' | 'auto';
+        "tone": 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'critical' | 'neutral' | 'discovery' | 'auto' | ToneOrStatus;
         /**
           * Valor actual.
          */
@@ -7034,7 +7043,8 @@ export namespace Components {
     }
     /**
      * Editor de tema completo (UI theme): marca, fondos, estados, barra lateral,
-     * tipografía, tamaño de letra, radios, bordes, sombras y densidad. Cada cambio
+     * tipografía, tamaño de letra, radios, bordes, sombras, densidad, animaciones y
+     * tokens sueltos. Con `preview`, una pantalla de ejemplo en claro u oscuro. Cada cambio
      * reescribe los tokens de SAMI y se ve al momento en toda la página (o solo en
      * `target`). Exporta solo lo cambiado o el tema completo, en CSS, JavaScript o JSON,
      * con las instrucciones para aplicarlo.
@@ -7069,6 +7079,10 @@ export namespace Components {
           * Muestra los temas de partida.
          */
         "presets": boolean;
+        /**
+          * Muestra al lado una pantalla de ejemplo (en claro u oscuro) que cambia con el tema.
+         */
+        "preview": boolean;
         /**
           * Vuelve al tema de SAMI.
          */
@@ -7353,7 +7367,9 @@ export namespace Components {
      * Contenedor de avisos temporales. Úsalo con la API `toast` / `window.samiToast`.
      * - Avisos breves para resultados de acciones; los errores de campo van junto al campo.
      * - Pausa al pasar el puntero o enfocar; Esc no los cierra (no roban foco).
-     * - Región aria-live: polite (danger usa assertive).
+     * - Región aria-live: polite (danger, critical, failed y forbidden usan assertive).
+     * - `tone` acepta cualquier estado de utils/status; los que están en curso
+     *   (processing, loading) no se cierran solos hasta que se actualizan.
      */
     interface SamiToaster {
         /**
@@ -7372,6 +7388,10 @@ export namespace Components {
           * Muestra un aviso. Devuelve su id.
          */
         "present": (opts: ToastOptions) => Promise<number>;
+        /**
+          * Cambia un aviso abierto y reinicia su cuenta atrás (p. ej. de «Importando…» a «Importado»).
+         */
+        "update": (id: number, opts: Partial<ToastOptions>) => Promise<void>;
     }
     /**
      * Botón de dos estados (`aria-pressed`): negrita, favorito, «mostrar detalles».
@@ -7696,9 +7716,9 @@ export namespace Components {
          */
         "max": number;
         /**
-          * Color de la barra; `auto` pasa a ámbar y rojo al acercarse al límite.
+          * Tono o estado (`degraded`, `critical`…); `auto` según el porcentaje.
          */
-        "tone": 'accent' | 'success' | 'warning' | 'danger' | 'auto';
+        "tone": 'accent' | 'success' | 'warning' | 'danger' | 'auto' | ToneOrStatus;
         /**
           * Consumo actual.
          */
@@ -7916,13 +7936,21 @@ export namespace Components {
          */
         "clear": () => Promise<void>;
         /**
-          * Dibujo en PNG.
+          * Página HTML autónoma con el dibujo (SVG en línea): se abre en cualquier navegador.
          */
-        "exportPng": (scale?: number) => Promise<Blob>;
+        "exportHtml": (ids?: string[]) => Promise<string>;
         /**
-          * Dibujo en SVG (colores ya resueltos).
+          * Dibujo en PDF (A4, en vertical u horizontal según su forma), listo para imprimir.
          */
-        "exportSvg": () => Promise<string>;
+        "exportPdf": (ids?: string[]) => Promise<Blob>;
+        /**
+          * Dibujo en PNG (o solo `ids`, como en `exportSvg`).
+         */
+        "exportPng": (scale?: number, ids?: string[]) => Promise<Blob>;
+        /**
+          * Dibujo en SVG (con los colores del tema ya resueltos). Con `ids`, solo esos elementos, lo que hay dentro de los marcos elegidos y los conectores entre ellos.
+         */
+        "exportSvg": (ids?: string[]) => Promise<string>;
         /**
           * Nombre del archivo al exportar.
          */
@@ -8496,7 +8524,10 @@ declare global {
     /**
      * Aviso en línea sobre el estado de la página o de una sección.
      * El color nunca va solo: lleva icono y, para lectores de pantalla, el nombre del tono.
-     * `danger` se anuncia de inmediato (role="alert"); el resto, de forma educada (role="status").
+     * `tone` acepta los tonos base y cualquier estado de `utils/status` (`failed`,
+     * `maintenance`, `forbidden`, `experimental`…), con su icono y su nombre.
+     * `danger`, `critical`, `failed` y `forbidden` se anuncian de inmediato
+     * (role="alert"); el resto, de forma educada (role="status").
      * Para confirmaciones pasajeras de una acción, usa toast().
      */
     interface HTMLSamiAlertElement extends Components.SamiAlert, HTMLStencilElement {
@@ -8509,7 +8540,9 @@ declare global {
      * Alerta modal centrada con icono grande: «Pago recibido», «¿Eliminar la
      * reserva?», «No se pudo conectar»… Para confirmar o avisar de algo que
      * merece interrumpir.
-     * - `tone` decide color e icono (éxito, información, aviso, error, pregunta).
+     * - `tone` decide color e icono (éxito, información, aviso, error, pregunta,
+     *   crítico) y acepta cualquier estado de `utils/status` (`failed`,
+     *   `forbidden`, `expired`, `confirmation`…).
      * - `cancel-label` añade el botón de cancelar (si no, es solo un aviso).
      * - `confirm-text` obliga a escribir una palabra antes de confirmar acciones
      *   irreversibles.
@@ -8616,6 +8649,10 @@ declare global {
     /**
      * Etiqueta de estado o contador. El color nunca va solo: el texto (y opcionalmente
      * el punto o el icono) nombra el estado.
+     * `tone` acepta los ocho tonos base y cualquier estado de `utils/status`
+     * (`pending`, `processing`, `online`, `deprecated`, `forbidden`…). Un estado
+     * trae su icono (uno que gira si está en curso) y, si la etiqueta está vacía,
+     * su nombre traducido.
      */
     interface HTMLSamiBadgeElement extends Components.SamiBadge, HTMLStencilElement {
     }
@@ -10240,7 +10277,8 @@ declare global {
     };
     /**
      * Editor de tema completo (UI theme): marca, fondos, estados, barra lateral,
-     * tipografía, tamaño de letra, radios, bordes, sombras y densidad. Cada cambio
+     * tipografía, tamaño de letra, radios, bordes, sombras, densidad, animaciones y
+     * tokens sueltos. Con `preview`, una pantalla de ejemplo en claro u oscuro. Cada cambio
      * reescribe los tokens de SAMI y se ve al momento en toda la página (o solo en
      * `target`). Exporta solo lo cambiado o el tema completo, en CSS, JavaScript o JSON,
      * con las instrucciones para aplicarlo.
@@ -10327,7 +10365,9 @@ declare global {
      * Contenedor de avisos temporales. Úsalo con la API `toast` / `window.samiToast`.
      * - Avisos breves para resultados de acciones; los errores de campo van junto al campo.
      * - Pausa al pasar el puntero o enfocar; Esc no los cierra (no roban foco).
-     * - Región aria-live: polite (danger usa assertive).
+     * - Región aria-live: polite (danger, critical, failed y forbidden usan assertive).
+     * - `tone` acepta cualquier estado de utils/status; los que están en curso
+     *   (processing, loading) no se cierran solos hasta que se actualizan.
      */
     interface HTMLSamiToasterElement extends Components.SamiToaster, HTMLStencilElement {
     }
@@ -10783,7 +10823,10 @@ declare namespace LocalJSX {
     /**
      * Aviso en línea sobre el estado de la página o de una sección.
      * El color nunca va solo: lleva icono y, para lectores de pantalla, el nombre del tono.
-     * `danger` se anuncia de inmediato (role="alert"); el resto, de forma educada (role="status").
+     * `tone` acepta los tonos base y cualquier estado de `utils/status` (`failed`,
+     * `maintenance`, `forbidden`, `experimental`…), con su icono y su nombre.
+     * `danger`, `critical`, `failed` y `forbidden` se anuncian de inmediato
+     * (role="alert"); el resto, de forma educada (role="status").
      * Para confirmaciones pasajeras de una acción, usa toast().
      */
     interface SamiAlert {
@@ -10804,9 +10847,9 @@ declare namespace LocalJSX {
          */
         "onSamiDismiss"?: (event: SamiAlertCustomEvent<void>) => void;
         /**
-          * Tono semántico.
+          * Tono semántico o estado (`critical`, `processing`, `offline`, `deprecated`, `expired`…).
          */
-        "tone"?: AlertTone;
+        "tone"?: AlertTone | ToneOrStatus;
         /**
           * Estilo: fondo suave (por defecto), solo borde, o relleno sólido para avisos críticos de página.
          */
@@ -10816,7 +10859,9 @@ declare namespace LocalJSX {
      * Alerta modal centrada con icono grande: «Pago recibido», «¿Eliminar la
      * reserva?», «No se pudo conectar»… Para confirmar o avisar de algo que
      * merece interrumpir.
-     * - `tone` decide color e icono (éxito, información, aviso, error, pregunta).
+     * - `tone` decide color e icono (éxito, información, aviso, error, pregunta,
+     *   crítico) y acepta cualquier estado de `utils/status` (`failed`,
+     *   `forbidden`, `expired`, `confirmation`…).
      * - `cancel-label` añade el botón de cancelar (si no, es solo un aviso).
      * - `confirm-text` obliga a escribir una palabra antes de confirmar acciones
      *   irreversibles.
@@ -10878,7 +10923,7 @@ declare namespace LocalJSX {
         /**
           * Tono: color, icono y si se anuncia como alerta.
          */
-        "tone"?: AlertDialogTone;
+        "tone"?: AlertDialogTone | ToneOrStatus;
     }
     /**
      * Lista de servicios o comodidades con icono: «Wifi», «Cocina», «Estacionamiento
@@ -11132,9 +11177,9 @@ declare namespace LocalJSX {
          */
         "icon"?: string;
         /**
-          * Tono del icono de estado.
+          * Tono del icono de estado, o un estado de `utils/status`: con `expired`, `unauthorized`, `forbidden`, `secure`, `maintenance`… pone también su icono si no das uno.
          */
-        "tone"?: 'accent' | 'success' | 'warning' | 'danger';
+        "tone"?: 'accent' | 'success' | 'warning' | 'danger' | ToneOrStatus;
         /**
           * card: tarjeta centrada. split: panel de marca a la izquierda y formulario a la derecha.
          */
@@ -11199,6 +11244,10 @@ declare namespace LocalJSX {
     /**
      * Etiqueta de estado o contador. El color nunca va solo: el texto (y opcionalmente
      * el punto o el icono) nombra el estado.
+     * `tone` acepta los ocho tonos base y cualquier estado de `utils/status`
+     * (`pending`, `processing`, `online`, `deprecated`, `forbidden`…). Un estado
+     * trae su icono (uno que gira si está en curso) y, si la etiqueta está vacía,
+     * su nombre traducido.
      */
     interface SamiBadge {
         /**
@@ -11206,7 +11255,7 @@ declare namespace LocalJSX {
          */
         "dot"?: boolean;
         /**
-          * Icono opcional antes del texto.
+          * Icono antes del texto. Con un estado se pone solo el suyo (salvo en los de severidad); `auto` lo fuerza también en ellos y `none` lo quita.
          */
         "icon"?: string;
         /**
@@ -11218,9 +11267,9 @@ declare namespace LocalJSX {
          */
         "size"?: 'sm' | 'md';
         /**
-          * Tono semántico.
+          * Tono semántico o estado (`success`, `critical`, `processing`, `offline`, `new`, `expired`…).
          */
-        "tone"?: Tone;
+        "tone"?: ToneOrStatus;
         /**
           * soft (fondo tenue), solid (contadores) u outline.
          */
@@ -11278,9 +11327,9 @@ declare namespace LocalJSX {
          */
         "storageKey"?: string;
         /**
-          * Tono semántico.
+          * Tono semántico o estado de `utils/status` (`maintenance`, `degraded`, `offline`, `new`, `deprecated`, `expired`…), con su icono y su nombre.
          */
-        "tone"?: BannerTone;
+        "tone"?: BannerTone | ToneOrStatus;
         /**
           * `soft` (fondo suave) o `solid` (fondo intenso).
          */
@@ -15108,9 +15157,9 @@ declare namespace LocalJSX {
          */
         "size"?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'fullscreen';
         /**
-          * `danger` para confirmar acciones destructivas: icono de aviso y `role="alertdialog"`.
+          * `danger` o `critical` para confirmar acciones destructivas: icono de aviso y `role="alertdialog"`. Acepta también los estados de `utils/status` (`forbidden`, `expired`, `maintenance`…), con su icono.
          */
-        "tone"?: 'default' | 'danger' | 'warning';
+        "tone"?: 'default' | 'danger' | 'warning' | 'critical' | ToneOrStatus;
     }
     /**
      * Navegación lateral agrupada: secciones, ítems con icono y contador,
@@ -16145,9 +16194,9 @@ declare namespace LocalJSX {
          */
         "striped"?: boolean;
         /**
-          * Tono. `auto` pasa a warning ≥ 80 % y a danger ≥ 95 %.
+          * Tono o estado (`processing`, `completed`, `failed`, `degraded`, `critical`…). `auto` pasa a warning ≥ 80 % y a danger ≥ 95 %.
          */
-        "tone"?: 'accent' | 'success' | 'warning' | 'danger' | 'auto';
+        "tone"?: 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'critical' | 'neutral' | 'discovery' | 'auto' | ToneOrStatus;
         /**
           * Valor actual.
          */
@@ -17850,7 +17899,8 @@ declare namespace LocalJSX {
     }
     /**
      * Editor de tema completo (UI theme): marca, fondos, estados, barra lateral,
-     * tipografía, tamaño de letra, radios, bordes, sombras y densidad. Cada cambio
+     * tipografía, tamaño de letra, radios, bordes, sombras, densidad, animaciones y
+     * tokens sueltos. Con `preview`, una pantalla de ejemplo en claro u oscuro. Cada cambio
      * reescribe los tokens de SAMI y se ve al momento en toda la página (o solo en
      * `target`). Exporta solo lo cambiado o el tema completo, en CSS, JavaScript o JSON,
      * con las instrucciones para aplicarlo.
@@ -17881,6 +17931,10 @@ declare namespace LocalJSX {
           * Muestra los temas de partida.
          */
         "presets"?: boolean;
+        /**
+          * Muestra al lado una pantalla de ejemplo (en claro u oscuro) que cambia con el tema.
+         */
+        "preview"?: boolean;
         /**
           * Dónde se aplica: `:root` (toda la página, por defecto) o un selector CSS.
          */
@@ -18185,7 +18239,9 @@ declare namespace LocalJSX {
      * Contenedor de avisos temporales. Úsalo con la API `toast` / `window.samiToast`.
      * - Avisos breves para resultados de acciones; los errores de campo van junto al campo.
      * - Pausa al pasar el puntero o enfocar; Esc no los cierra (no roban foco).
-     * - Región aria-live: polite (danger usa assertive).
+     * - Región aria-live: polite (danger, critical, failed y forbidden usan assertive).
+     * - `tone` acepta cualquier estado de utils/status; los que están en curso
+     *   (processing, loading) no se cierran solos hasta que se actualizan.
      */
     interface SamiToaster {
         /**
@@ -18553,9 +18609,9 @@ declare namespace LocalJSX {
          */
         "max"?: number;
         /**
-          * Color de la barra; `auto` pasa a ámbar y rojo al acercarse al límite.
+          * Tono o estado (`degraded`, `critical`…); `auto` según el porcentaje.
          */
-        "tone"?: 'accent' | 'success' | 'warning' | 'danger' | 'auto';
+        "tone"?: 'accent' | 'success' | 'warning' | 'danger' | 'auto' | ToneOrStatus;
         /**
           * Consumo actual.
          */
@@ -19058,7 +19114,10 @@ declare module "@stencil/core" {
             /**
              * Aviso en línea sobre el estado de la página o de una sección.
              * El color nunca va solo: lleva icono y, para lectores de pantalla, el nombre del tono.
-             * `danger` se anuncia de inmediato (role="alert"); el resto, de forma educada (role="status").
+             * `tone` acepta los tonos base y cualquier estado de `utils/status` (`failed`,
+             * `maintenance`, `forbidden`, `experimental`…), con su icono y su nombre.
+             * `danger`, `critical`, `failed` y `forbidden` se anuncian de inmediato
+             * (role="alert"); el resto, de forma educada (role="status").
              * Para confirmaciones pasajeras de una acción, usa toast().
              */
             "sami-alert": LocalJSX.SamiAlert & JSXBase.HTMLAttributes<HTMLSamiAlertElement>;
@@ -19066,7 +19125,9 @@ declare module "@stencil/core" {
              * Alerta modal centrada con icono grande: «Pago recibido», «¿Eliminar la
              * reserva?», «No se pudo conectar»… Para confirmar o avisar de algo que
              * merece interrumpir.
-             * - `tone` decide color e icono (éxito, información, aviso, error, pregunta).
+             * - `tone` decide color e icono (éxito, información, aviso, error, pregunta,
+             *   crítico) y acepta cualquier estado de `utils/status` (`failed`,
+             *   `forbidden`, `expired`, `confirmation`…).
              * - `cancel-label` añade el botón de cancelar (si no, es solo un aviso).
              * - `confirm-text` obliga a escribir una palabra antes de confirmar acciones
              *   irreversibles.
@@ -19133,6 +19194,10 @@ declare module "@stencil/core" {
             /**
              * Etiqueta de estado o contador. El color nunca va solo: el texto (y opcionalmente
              * el punto o el icono) nombra el estado.
+             * `tone` acepta los ocho tonos base y cualquier estado de `utils/status`
+             * (`pending`, `processing`, `online`, `deprecated`, `forbidden`…). Un estado
+             * trae su icono (uno que gira si está en curso) y, si la etiqueta está vacía,
+             * su nombre traducido.
              */
             "sami-badge": LocalJSX.SamiBadge & JSXBase.HTMLAttributes<HTMLSamiBadgeElement>;
             /**
@@ -20042,7 +20107,8 @@ declare module "@stencil/core" {
             "sami-textarea": LocalJSX.SamiTextarea & JSXBase.HTMLAttributes<HTMLSamiTextareaElement>;
             /**
              * Editor de tema completo (UI theme): marca, fondos, estados, barra lateral,
-             * tipografía, tamaño de letra, radios, bordes, sombras y densidad. Cada cambio
+             * tipografía, tamaño de letra, radios, bordes, sombras, densidad, animaciones y
+             * tokens sueltos. Con `preview`, una pantalla de ejemplo en claro u oscuro. Cada cambio
              * reescribe los tokens de SAMI y se ve al momento en toda la página (o solo en
              * `target`). Exporta solo lo cambiado o el tema completo, en CSS, JavaScript o JSON,
              * con las instrucciones para aplicarlo.
@@ -20094,7 +20160,9 @@ declare module "@stencil/core" {
              * Contenedor de avisos temporales. Úsalo con la API `toast` / `window.samiToast`.
              * - Avisos breves para resultados de acciones; los errores de campo van junto al campo.
              * - Pausa al pasar el puntero o enfocar; Esc no los cierra (no roban foco).
-             * - Región aria-live: polite (danger usa assertive).
+             * - Región aria-live: polite (danger, critical, failed y forbidden usan assertive).
+             * - `tone` acepta cualquier estado de utils/status; los que están en curso
+             *   (processing, loading) no se cierran solos hasta que se actualizan.
              */
             "sami-toaster": LocalJSX.SamiToaster & JSXBase.HTMLAttributes<HTMLSamiToasterElement>;
             /**

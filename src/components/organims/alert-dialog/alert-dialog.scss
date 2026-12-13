@@ -45,6 +45,12 @@ sami-alert-dialog {
   --sami-adlg-tone: var(--sami-accent-text);
   --sami-adlg-soft: var(--sami-accent-soft);
 }
+@include sami-each-tone(accent critical neutral discovery) using ($name, $text, $soft, $solid, $ink) {
+  .sami-adlg--#{$name} {
+    --sami-adlg-tone: #{$text};
+    --sami-adlg-soft: #{$soft};
+  }
+}
 
 .sami-adlg__box {
   position: relative;

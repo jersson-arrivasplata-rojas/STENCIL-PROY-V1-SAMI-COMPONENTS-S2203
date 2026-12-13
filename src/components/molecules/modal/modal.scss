@@ -208,13 +208,11 @@ html.sami-modal-open {
   background: var(--sami-accent-soft);
   color: var(--sami-accent-text);
 }
-.sami-modal__icon--danger {
-  background: var(--sami-danger-soft);
-  color: var(--sami-danger);
-}
-.sami-modal__icon--warning {
-  background: var(--sami-warning-soft);
-  color: var(--sami-warning);
+@include sami-each-tone using ($name, $text, $soft, $solid, $ink) {
+  .sami-modal__icon--#{$name} {
+    background: #{$soft};
+    color: #{$text};
+  }
 }
 .sami-modal__head .sami-modal__titles {
   flex: 1;
