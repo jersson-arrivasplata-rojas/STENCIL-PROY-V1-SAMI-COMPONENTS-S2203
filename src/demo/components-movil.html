@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Móvil e híbridas · SAMI</title>
+  <meta name="description" content="Componentes para apps de Android e iOS con Capacitor, Cordova o PWA: hoja de acciones, deslizar para actualizar, acciones al deslizar y carga al final, con el diseño de SAMI y el área táctil de cada sistema." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="canonical" href="components-movil.html" />
+  <link rel="alternate" hreflang="es" href="components-movil.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="components-movil.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="components-movil.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="components-movil.html" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="Móvil e híbridas · SAMI" />
+  <meta property="og:description" content="Componentes para apps de Android e iOS con Capacitor, Cordova o PWA: hoja de acciones, deslizar para actualizar, acciones al deslizar y carga al final, con el diseño de SAMI y el área táctil de cada sistema." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Móvil e híbridas · SAMI" />
+  <meta name="twitter:description" content="Componentes para apps de Android e iOS con Capacitor, Cordova o PWA: hoja de acciones, deslizar para actualizar, acciones al deslizar y carga al final, con el diseño de SAMI y el área táctil de cada sistema." />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json" data-sami-page>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Móvil e híbridas",
+      "description": "Componentes para apps de Android e iOS con Capacitor, Cordova o PWA: hoja de acciones, deslizar para actualizar, acciones al deslizar y carga al final, con el diseño de SAMI y el área táctil de cada sistema.",
+      "inLanguage": "es",
+      "url": "components-movil.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      },
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": "SAMI Components",
+        "programmingLanguage": [
+          "TypeScript",
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Móvil e híbridas",
+          "item": "components-movil.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        // Después de sami.css, para ganarle con la misma especificidad
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+  <script nomodule src="../build/sami.js"></script>
+</head>
+
+
+<body class="sami-body" data-page-title="Móvil e híbridas">
+  <sami-app-shell storage-key="sami-docs-shell">
+    <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
+    <sami-app-sidebar
+      slot="sidebar"
+      id="sami-docs-sidebar"
+      variant="light"
+      label="Documentación"
+      heading="SAMI Components"
+      subheading="Documentación · v0.1.0"
+      logo="img/sami-mark.svg"
+      href="components.html#sami-docs-intro"
+      footer-heading="Jersson G. Arrivasplata Rojas"
+      footer-description="Creador de SAMI"
+      footer-avatar="Jersson G. Arrivasplata Rojas"
+      footer-avatar-src="img/jersson-arrivasplata.jpg"
+      footer-menu='[{"heading":"Creador"},{"label":"Sitio personal","icon":"globe","href":"https://jerssonarrivasplata.com","target":"_blank"},{"label":"GitHub","icon":"code","href":"https://github.com/jersson-arrivasplata-rojas","target":"_blank"},{"label":"Sitio de SAMI","icon":"external-link","href":"https://sami.jerssonarrivasplata.com/","target":"_blank"},{"separator":true},{"label":"Enviar un pull request","icon":"git-pull-request","href":"https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/pulls","target":"_blank"},{"label":"Cómo aportar","icon":"heart","href":"components-proyecto.html#sami-docs-contribute"}]'
+      width="md"
+      resizable
+      storage-key="sami-docs-sidebar"
+    >
+      <sami-nav id="sami-docs-nav" variant="light" filterable label="Secciones de la documentación"></sami-nav>
+    </sami-app-sidebar>
+
+    <sami-topbar slot="topbar">
+      <p class="sami-docs-crumb">Documentación</p>
+      <div slot="actions" class="sami-docs-actions">
+        <sami-button variant="secondary" size="sm" icon="layout-dashboard" href="../index.html" label="Ver dashboard"></sami-button>
+        <sami-language-switcher id="sami-gallery-lang" storage-key="sami-lang"></sami-language-switcher>
+        <sami-theme-toggle></sami-theme-toggle>
+      </div>
+    </sami-topbar>
+
+  <div class="sami-gallery-wrap">
+    <div class="sami-gallery-cats">
+      <section class="sami-gallery-cat" id="sami-gallery-cat-movil" data-icon="smartphone" aria-labelledby="sami-gallery-cat-movil-h">
+        <header class="sami-gallery-cat__head">
+          <h1 class="sami-gallery-cat__title" id="sami-gallery-cat-movil-h">Móvil e híbridas</h1>
+          <p class="sami-gallery-cat__desc">Componentes para apps de Android e iOS con Capacitor, Cordova o PWA: hoja de acciones, deslizar para actualizar, acciones al deslizar y carga al final, con el diseño de SAMI y el área táctil de cada sistema.</p>
+        </header>
+        <div class="sami-gallery-grid">
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-mobile-mode">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-mobile-mode">Android e iOS</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Los componentes tienen el diseño de SAMI en los dos sistemas. El modo solo cambia el área táctil y el alto de la barra a lo que recomienda cada uno: 44 px en iPhone y iPad, 48 px en Android. Cambia el modo para comparar. Se activa con <code>&lt;html data-mode="auto"&gt;</code> o con <code>sami.applyPlatform()</code>.</p>
+          <div class="sami-gallery-row">
+            <sami-segmented id="sami-gallery-mobile-mode" size="sm" label="Modo"></sami-segmented>
+            <sami-button size="sm" variant="secondary" icon="smartphone" href="movil.html" label="Abrir la app de ejemplo"></sami-button>
+            <sami-button size="sm" variant="secondary" icon="layout-dashboard" href="../index.html#/movil" label="Ver en el dashboard"></sami-button>
+          </div>
+          <p class="sami-small sami-text-muted sami-mt-3 sami-mb-0" id="sami-gallery-mobile-mode-out" aria-live="polite"></p>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <p class="sami-small sami-text-muted sami-mb-3">Los componentes tienen el diseño de SAMI en los dos sistemas. El modo solo cambia el área táctil y el alto de la barra a lo que recomienda cada uno: 44 px en iPhone y iPad, 48 px en Android. Cambia el modo para comparar. Se activa con <code>&lt;html data-mode="auto"&gt;</code> o con <code>sami.applyPlatform()</code>.</p>
+              <sami-segmented id="sami-gallery-mobile-mode" size="sm" label="Modo"></sami-segmented>
+              <sami-button size="sm" variant="secondary" icon="smartphone" href="movil.html" label="Abrir la app de ejemplo"></sami-button>
+              <sami-button size="sm" variant="secondary" icon="layout-dashboard" href="../index.html#/movil" label="Ver en el dashboard"></sami-button>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-mobile-mode').options = [{ value: 'ios', label: 'iOS', icon: 'smartphone' }, { value: 'md', label: 'Android', icon: 'smartphone' }];
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-action-sheet">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-action-sheet">Hoja de acciones</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Opciones que suben desde abajo, con Cancelar aparte. Se cierra con Esc, tocando el fondo o con el botón «atrás» de Android. Desde código: <code>await sami.actionSheet({ heading, buttons })</code>.</p>
+          <div class="sami-gallery-row">
+            <sami-button id="sami-gallery-as-open" size="sm" variant="primary" icon="more-horizontal" label="Opciones del pedido"></sami-button>
+            <sami-button id="sami-gallery-as-code" size="sm" variant="secondary" label="Con sami.actionSheet()"></sami-button>
+          </div>
+          <sami-action-sheet id="sami-gallery-as" heading="Pedido 0042" description="Norte Café · S/ 86,50"></sami-action-sheet>
+          <p class="sami-small sami-text-muted sami-mt-3 sami-mb-0" id="sami-gallery-as-out" aria-live="polite"></p>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <p class="sami-small sami-text-muted sami-mb-3">Opciones que suben desde abajo, con Cancelar aparte. Se cierra con Esc, tocando el fondo o con el botón «atrás» de Android. Desde código: <code>await sami.actionSheet({ heading, buttons })</code>.</p>
+              <sami-button id="sami-gallery-as-open" size="sm" variant="primary" icon="more-horizontal" label="Opciones del pedido"></sami-button>
+              <sami-button id="sami-gallery-as-code" size="sm" variant="secondary" label="Con sami.actionSheet()"></sami-button>
+              <sami-action-sheet id="sami-gallery-as" heading="Pedido 0042" description="Norte Café · S/ 86,50"></sami-action-sheet>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-as').buttons = [
+                { label: 'Compartir', value: 'share', icon: 'share' },
+                { label: 'Descargar comprobante', value: 'pdf', icon: 'download' },
+                { label: 'Repetir pedido', value: 'repeat', icon: 'rotate-cw' },
+                { label: 'Cancelar pedido', value: 'cancel-order', icon: 'trash', role: 'destructive' }
+              ];
+              document.querySelector('#sami-gallery-as').addEventListener('samiSelect', e => console.log(e.detail));
+              document.querySelector('#sami-gallery-as').addEventListener('samiClose', e => console.log(e.detail));
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-sliding">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-sliding">Acciones al deslizar</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Desliza un mensaje a la izquierda o a la derecha (con el ratón, arrastra). Deslizar hasta el fondo ejecuta la acción marcada como <code>expandable</code>. Con teclado: Tab llega a las acciones y Esc las cierra.</p>
+          <div class="sami-gallery-phone">
+              <ul class="sami-gallery-mlist" aria-label="Mensajes">
+                <li><sami-item-sliding id="sami-gallery-slide-1"><div class="sami-gallery-mrow"><sami-avatar name="Norte Café" size="40" decorative></sami-avatar><span><strong>Norte Café</strong><span>Tu pedido 0042 salió del almacén.</span></span></div></sami-item-sliding></li>
+                <li><sami-item-sliding id="sami-gallery-slide-2"><div class="sami-gallery-mrow"><sami-avatar name="Norte Logística" size="40" decorative></sami-avatar><span><strong>Norte Logística</strong><span>Factura F001-245 lista para descargar.</span></span></div></sami-item-sliding></li>
+                <li><sami-item-sliding id="sami-gallery-slide-3"><div class="sami-gallery-mrow"><sami-avatar name="Norte Seguros" size="40" decorative></sami-avatar><span><strong>Norte Seguros</strong><span>La póliza se renueva el lunes.</span></span></div></sami-item-sliding></li>
+              </ul>
+          </div>
+          <p class="sami-small sami-text-muted sami-mt-3 sami-mb-0" id="sami-gallery-sliding-out" aria-live="polite"></p>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <p class="sami-small sami-text-muted sami-mb-3">Desliza un mensaje a la izquierda o a la derecha (con el ratón, arrastra). Deslizar hasta el fondo ejecuta la acción marcada como <code>expandable</code>. Con teclado: Tab llega a las acciones y Esc las cierra.</p>
+              <li><sami-item-sliding id="sami-gallery-slide-1"><sami-avatar name="Norte Café" size="40" decorative></sami-avatar><span><strong>Norte Café</strong><span>Tu pedido 0042 salió del almacén.</span></span></sami-item-sliding></li>
+              <li><sami-item-sliding id="sami-gallery-slide-2"><sami-avatar name="Norte Logística" size="40" decorative></sami-avatar><span><strong>Norte Logística</strong><span>Factura F001-245 lista para descargar.</span></span></sami-item-sliding></li>
+              <li><sami-item-sliding id="sami-gallery-slide-3"><sami-avatar name="Norte Seguros" size="40" decorative></sami-avatar><span><strong>Norte Seguros</strong><span>La póliza se renueva el lunes.</span></span></sami-item-sliding></li>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-slide-1').startActions = [{ label: 'Leído', value: 'read', icon: 'check', tone: 'success' }];
+              document.querySelector('#sami-gallery-slide-1').endActions = [{ label: 'Archivar', value: 'archive', icon: 'archive', tone: 'accent' }, { label: 'Eliminar', value: 'delete', icon: 'trash', tone: 'danger', expandable: true }];
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-refresher">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-refresher">Deslizar para actualizar</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Con la lista arriba del todo, tira hacia abajo y suelta (con el ratón, arrastra). Llama a <code>detail.complete()</code> cuando lleguen los datos. Sin gesto: <code>refresh()</code>.</p>
+          <div class="sami-gallery-phone">
+            <sami-refresher id="sami-gallery-refresher">
+              <ul class="sami-gallery-mlist" id="sami-gallery-refresher-list" aria-label="Novedades">
+                <li><div class="sami-gallery-mrow"><sami-avatar name="Norte Market" size="40" decorative></sami-avatar><span><strong>Norte Market</strong><span>Cupón de 10 % por tu primera compra.</span></span></div></li>
+                <li><div class="sami-gallery-mrow"><sami-avatar name="Norte Viajes" size="40" decorative></sami-avatar><span><strong>Norte Viajes</strong><span>Tu reserva quedó confirmada.</span></span></div></li>
+              </ul>
+            </sami-refresher>
+          </div>
+          <div class="sami-gallery-row sami-mt-3">
+            <sami-button id="sami-gallery-refresher-btn" size="sm" variant="secondary" icon="rotate-cw" label="Actualizar"></sami-button>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <p class="sami-small sami-text-muted sami-mb-3">Con la lista arriba del todo, tira hacia abajo y suelta (con el ratón, arrastra). Llama a <code>detail.complete()</code> cuando lleguen los datos. Sin gesto: <code>refresh()</code>.</p>
+              <sami-refresher id="sami-gallery-refresher">
+                <li><sami-avatar name="Norte Market" size="40" decorative></sami-avatar><span><strong>Norte Market</strong><span>Cupón de 10 % por tu primera compra.</span></span></li>
+                <li><sami-avatar name="Norte Viajes" size="40" decorative></sami-avatar><span><strong>Norte Viajes</strong><span>Tu reserva quedó confirmada.</span></span></li>
+              </sami-refresher>
+              <sami-button id="sami-gallery-refresher-btn" size="sm" variant="secondary" icon="rotate-cw" label="Actualizar"></sami-button>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-refresher').addEventListener('samiRefresh', e => console.log(e.detail));
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-infinite">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-infinite">Carga al llegar al final</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Baja por la lista: al acercarse al final pide la página siguiente. Ponle <code>disabled</code> cuando no queden más.</p>
+          <div class="sami-gallery-phone">
+            <ul class="sami-gallery-mlist" id="sami-gallery-infinite-list" aria-label="Movimientos"></ul>
+            <sami-infinite-scroll id="sami-gallery-infinite" end-text="No hay más movimientos"></sami-infinite-scroll>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <p class="sami-small sami-text-muted sami-mb-3">Baja por la lista: al acercarse al final pide la página siguiente. Ponle <code>disabled</code> cuando no queden más.</p>
+              <sami-infinite-scroll id="sami-gallery-infinite" end-text="No hay más movimientos"></sami-infinite-scroll>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-infinite').addEventListener('samiInfinite', e => console.log(e.detail));
+            </script>
+          </sami-code-snippet>
+
+        </section>
+
+        </div>
+      </section>
+    </div>
+
+    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
+      <a class="sami-docs-pager__link is-prev" href="components-sitios.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Secciones de sitio web</span></a>
+      <span></span>
+      <details class="sami-docs-pager__all">
+        <summary>Todas las páginas</summary>
+        <ol>
+        <li><a href="components.html">Guía</a></li>
+        <li><a href="components-marca.html">Marca y diseño</a></li>
+        <li><a href="components-personalizar.html">Personalizar y extender</a></li>
+        <li><a href="components-proyecto.html">Proyecto</a></li>
+        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
+        <li><a href="components-botones.html">Botones</a></li>
+        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
+        <li><a href="components-formularios.html">Formularios y campos</a></li>
+        <li><a href="components-fechas.html">Fechas y horas</a></li>
+        <li><a href="components-widgets.html">Widgets</a></li>
+        <li><a href="components-navegacion.html">Navegación</a></li>
+        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
+        <li><a href="components-alertas.html">Alertas y avisos</a></li>
+        <li><a href="components-capas.html">Modales y capas</a></li>
+        <li><a href="components-tablas.html">Tablas</a></li>
+        <li><a href="components-listas.html">Listas y árboles</a></li>
+        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
+        <li><a href="components-tarjetas.html">Tarjetas</a></li>
+        <li><a href="components-medios.html">Medios e imágenes</a></li>
+        <li><a href="components-mapas.html">Mapas</a></li>
+        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
+        <li><a href="components-documentos.html">Documentos y exportación</a></li>
+        <li><a href="components-colaboracion.html">Colaboración</a></li>
+        <li><a href="components-herramientas.html">Herramientas</a></li>
+        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
+        <li><strong aria-current="page">Móvil e híbridas</strong></li>
+        </ol>
+      </details>
+    </nav>
+    <sami-fab kind="top" label="Volver arriba"></sami-fab>
+  </div>
+  </sami-app-shell>
+
+  <sami-toaster></sami-toaster>
+
+  <!-- Datos de ejemplo de las tarjetas (compartido por todas las páginas de la galería) -->
+  <script src="gallery-demo.js"></script>
+  <!-- Navegación, idioma y SEO de la galería -->
+  <script type="module" src="gallery-page.js"></script>
+  <noscript><p class="sami-noscript">La galería muestra componentes interactivos y necesita JavaScript. Instala SAMI con <code>npm install @jersson-arrivasplata-rojas/sami</code>.</p></noscript>
+</body>
+
+</html>

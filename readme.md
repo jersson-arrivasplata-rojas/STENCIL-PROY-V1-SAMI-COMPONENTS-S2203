@@ -26,6 +26,7 @@ Funciona con o sin framework, en navegadores actuales y antiguos.
 | Guía | Contenido |
 |---|---|
 | [SAMI en cualquier framework](docs/frameworks.md) | Más de 90 tecnologías en cinco recetas: React, Vue, Angular, Svelte, Solid, Qwik, Lit, Next.js, Nuxt, Astro, HTMX, Alpine, Hotwire, Blazor, Vaadin, Phoenix, Livewire, Rust, Python, Hugo, Docusaurus… y junto a Tailwind, Bootstrap o Material UI. |
+| [Apps móviles e híbridas](docs/mobile.md) | Android e iOS con Capacitor, Cordova o PWA: diseño de SAMI con el área táctil de cada sistema, áreas seguras, hápticos, botón «atrás», hoja de acciones, deslizar para actualizar, acciones al deslizar y carga al final. Equivalencias con cada componente de Ionic y plan por fases. |
 | [Guía de inicio](docs/getting-started.md) | Instalar, primer uso, frameworks, aplicación completa con `sami-app-sidebar` y mostrar código con `sami-code-snippet`. |
 | [Idiomas](docs/i18n.md) | es / en / pt, `setLocale()`, `sami-language-switcher` y `registerDictionary()` para añadir idiomas. |
 | [Seguridad](docs/security.md) | Qué protege SAMI por su cuenta, CSP recomendada y lista de lo que te toca a ti. |

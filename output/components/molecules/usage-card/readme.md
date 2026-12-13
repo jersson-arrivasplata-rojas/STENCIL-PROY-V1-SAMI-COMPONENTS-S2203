@@ -24,7 +24,7 @@ el nombre y la cifra quedan en el texto accesible y en el tooltip.
 | `label`                | `label`       | Etiqueta de la barra. Por defecto «Usado».                                       | `string`                 | `undefined` |
 | `linkLabel`            | `link-label`  | Texto del enlace. Por defecto «Ampliar el plan».                                 | `string`                 | `undefined` |
 | `max`                  | `max`         | Límite.                                                                          | `number`                 | `100`       |
-| `tone`                 | `tone`        | Tono o estado (`degraded`, `critical`…); `auto` según el porcentaje.             | `ToneOrStatus \| "auto"` | `'auto'`    |
+| `tone`                 | `tone`        | Tono o estado (`degraded`, `critical`…); `auto` según el porcentaje.             | `"auto" \| ToneOrStatus` | `'auto'`    |
 | `value`                | `value`       | Consumo actual.                                                                  | `number`                 | `0`         |
 | `valueText`            | `value-text`  | Texto de la cifra («6.800 de 10.000»). Por defecto, el porcentaje.               | `string`                 | `undefined` |
 

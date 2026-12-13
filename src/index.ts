@@ -113,3 +113,10 @@ export { MermaidError, extractMermaid, looksLikeMermaid, parseMermaid, mermaidTo
 export type { MermaidDirection, MermaidOptions } from './utils/mermaid';
 export { wbDocument, embedInSvg, readSvgState, embedInPng, readPngState, toDrawio, fromDrawio, parseDrawioStyle, looksLikeDrawio, looksLikeExcalidraw, fromExcalidraw, toMermaid } from './utils/diagram-io';
 export type { WbDocument, DrawioExportOptions } from './utils/diagram-io';
+// Móvil e híbridas: modo iOS/Material, áreas seguras, hápticos, botón atrás y teclado (Capacitor, Cordova, PWA)
+export { applyPlatform, platformInfo, detectMode, nativePlatform, isNativeApp, nativePlugin, haptic, onBackButton, handleBackButton, watchKeyboard, resetPlatform } from './utils/platform';
+export type { SamiMode, SamiPlatform, HapticKind, PlatformInfo } from './utils/platform';
+export { actionSheet } from './utils/action-sheet';
+export type { ActionSheetOptions } from './utils/action-sheet';
+export type { ActionSheetButton, ActionSheetResult } from './components/mobile/action-sheet/action-sheet';
+export type { SlidingAction, SlidingSide } from './components/mobile/item-sliding/item-sliding';

@@ -51,6 +51,7 @@ const PAGES = [
   'components-colaboracion.html',
   'components-herramientas.html',
   'components-sitios.html',
+  'components-movil.html',
 ];
 /** Datos de ejemplo de las tarjetas (de ahí salen las propiedades y eventos de la pestaña JavaScript). */
 const SCRIPT = path.join(DEMO, 'gallery-demo.js');

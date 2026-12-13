@@ -1,0 +1,89 @@
+/* Elemento deslizable: las acciones quedan detrás y se descubren al mover el elemento */
+sami-item-sliding {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--sami-surface);
+}
+
+.sami-sliding__item {
+  position: relative;
+  z-index: 1;
+  background: var(--sami-surface);
+  /* El scroll vertical sigue siendo del navegador; el horizontal es el gesto */
+  touch-action: pan-y;
+  transition: transform var(--sami-duration-3) var(--sami-mobile-ease);
+  outline: none;
+
+  sami-item-sliding.is-dragging & {
+    transition: none;
+    user-select: none;
+  }
+}
+
+.sami-sliding__actions {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  overflow: hidden;
+  transition: width var(--sami-duration-3) var(--sami-mobile-ease);
+
+  sami-item-sliding.is-dragging & {
+    transition: none;
+  }
+  &.is-start {
+    left: 0;
+  }
+  &.is-end {
+    right: 0;
+    justify-content: flex-end;
+  }
+}
+
+.sami-sliding__action {
+  display: flex;
+  flex: 1 0 76px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 76px;
+  padding: 0 var(--sami-space-2);
+  border: 0;
+  background: var(--sami-neutral-solid, var(--sami-ink-2));
+  color: var(--sami-accent-ink);
+  font: inherit;
+  font-size: var(--sami-text-xs);
+  font-weight: 600;
+  cursor: pointer;
+
+  &.is-accent {
+    background: var(--sami-accent);
+  }
+  &.is-danger {
+    background: var(--sami-danger-solid, var(--sami-danger));
+  }
+  &.is-success {
+    background: var(--sami-success-solid, var(--sami-success));
+  }
+  &.is-warning {
+    background: var(--sami-warning-solid, var(--sami-warning));
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sami-surface);
+    outline-offset: -4px;
+  }
+}
+
+/* Deslizado del todo: la acción ocupa todo el hueco */
+.sami-sliding__actions.is-armed .sami-sliding__action {
+  flex-basis: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sami-sliding__item,
+  .sami-sliding__actions {
+    transition: none;
+  }
+}

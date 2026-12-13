@@ -13,6 +13,7 @@ import { AI_PAGES } from './apps-ai.js';
 import { COMPROBANTE_PAGES } from './comprobantes.js';
 import { MEDIA_PAGES } from './multimedia.js';
 import { EXPORT_PAGES } from './exportar.js';
+import { MOBILE_PAGES } from './movil.js';
 import { TRAVEL_PAGES } from './viajes.js';
 import { COMMERCE_PAGES } from './comercio.js';
 import { LEARN_PAGES } from './aprendizaje.js';
@@ -309,6 +310,7 @@ export const NAV = [
       G('Gráficos', 'pie-chart', SHOWCASE.charts.map(x => ({ label: x.title, href: `#/graficos/${x.key}` }))),
       I('Organizar página', '#/diseno/organizar', 'move'),
       I('Alertas y recorridos', '#/alertas', 'bell'),
+      I('App móvil (Android · iOS)', '#/movil', 'smartphone'),
       // Iconos, funciones y tema de la interfaz son material de consulta: viven en la galería
       // (los enlaces antiguos redirigen: MOVED_TO_GALLERY en reports.js)
       I('Galería de componentes', 'demo/components.html', 'layout-grid'),
@@ -332,6 +334,7 @@ export const SUITE_PAGES = {
   ...LEARN_PAGES,
   ...TOOL_PAGES,
   ...DESIGN_PAGES,
+  ...MOBILE_PAGES,
 };
 
 /** Rutas de detalle: no están en el menú, pero el router y el buscador las conocen. */

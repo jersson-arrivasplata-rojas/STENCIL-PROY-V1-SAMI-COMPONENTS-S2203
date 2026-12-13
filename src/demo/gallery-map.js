@@ -163,6 +163,13 @@ export const GALLERY_PAGES = [
     "cat": "sitios",
     "icon": "globe",
     "cards": 4
+  },
+  {
+    "file": "components-movil.html",
+    "title": "Móvil e híbridas",
+    "cat": "movil",
+    "icon": "smartphone",
+    "cards": 5
   }
 ];
 
@@ -360,5 +367,12 @@ export const GALLERY_IDS = {
   "sami-gallery-title-shead": "components-sitios.html",
   "sami-gallery-title-process": "components-sitios.html",
   "sami-gallery-title-sfooter": "components-sitios.html",
+  "sami-gallery-cat-movil": "components-movil.html",
+  "sami-gallery-cat-movil-h": "components-movil.html",
+  "sami-gallery-title-mobile-mode": "components-movil.html",
+  "sami-gallery-title-action-sheet": "components-movil.html",
+  "sami-gallery-title-sliding": "components-movil.html",
+  "sami-gallery-title-refresher": "components-movil.html",
+  "sami-gallery-title-infinite": "components-movil.html",
   "sami-gallery-cats": "components-diseno.html"
 };

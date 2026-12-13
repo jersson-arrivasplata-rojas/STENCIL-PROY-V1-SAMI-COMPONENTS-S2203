@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es" data-mode="auto">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="renderer" content="webkit" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>App móvil de ejemplo · SAMI</title>
+  <meta name="description" content="App híbrida de ejemplo hecha con SAMI para Android e iOS: barra superior, deslizar para actualizar, acciones al deslizar un elemento, carga al llegar al final, hoja de acciones y barra de navegación inferior, con el diseño de SAMI." />
+  <meta name="author" content="Jersson G. Arrivasplata Rojas" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#2f6bea" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="icon" href="img/sami-mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/sami-mark-180.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="canonical" href="movil.html" />
+  <link rel="alternate" hreflang="es" href="movil.html?lang=es" />
+  <link rel="alternate" hreflang="en" href="movil.html?lang=en" />
+  <link rel="alternate" hreflang="pt" href="movil.html?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="movil.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SAMI Components" />
+  <meta property="og:title" content="App móvil de ejemplo · SAMI" />
+  <meta property="og:description" content="App híbrida de ejemplo hecha con SAMI para Android e iOS: deslizar para actualizar, acciones al deslizar, carga al final, hoja de acciones y navegación inferior." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:image" content="img/sami-og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="App móvil de ejemplo · SAMI" />
+  <meta name="twitter:description" content="App híbrida de ejemplo hecha con SAMI para Android e iOS: deslizar para actualizar, acciones al deslizar, carga al final, hoja de acciones y navegación inferior." />
+  <meta name="twitter:image" content="img/sami-og.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "App móvil de ejemplo",
+      "description": "App híbrida de ejemplo hecha con SAMI para Android e iOS: barra superior, deslizar para actualizar, acciones al deslizar un elemento, carga al llegar al final, hoja de acciones y barra de navegación inferior.",
+      "inLanguage": "es",
+      "url": "movil.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SAMI Components",
+        "url": "components.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Jersson G. Arrivasplata Rojas",
+        "url": "https://jerssonarrivasplata.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SAMI Components",
+          "item": "components.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "App móvil de ejemplo",
+          "item": "movil.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+    try {
+      var t = localStorage.getItem('sami-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    (function () {
+      var m = /[?&]lang=(es|en|pt)\b/.exec(location.search);
+      var l = m && m[1];
+      try {
+        if (l) localStorage.setItem('sami-lang', l);
+        else l = localStorage.getItem('sami-lang');
+      } catch (e) {}
+      if (l === 'es' || l === 'en' || l === 'pt') document.documentElement.setAttribute('lang', l);
+      // ?mode=ios|md: el estilo se fija antes de pintar (lo usa el marco de teléfono del dashboard)
+      var mode = /[?&]mode=(ios|md)\b/.exec(location.search);
+      if (mode) document.documentElement.setAttribute('data-mode', mode[1]);
+      if (/[?&]frame=1\b/.test(location.search)) document.documentElement.className += ' in-frame';
+    })();
+    (function () {
+      // Tema de la interfaz guardado por sami-theme-editor (persist="sami-demo-theme"): se aplica en toda la demo
+      try {
+        var raw = localStorage.getItem('sami-demo-theme');
+        var css = raw && JSON.parse(raw).css;
+        if (!css) return;
+        var st = document.createElement('style');
+        st.id = 'sami-theme';
+        st.textContent = css;
+        document.head.appendChild(st);
+        document.addEventListener('DOMContentLoaded', function () {
+          if (st.parentNode) document.head.appendChild(st);
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../build/sami.css" />
+  <script type="module" src="../build/sami.esm.js"></script>
+  <script nomodule src="../build/sami.js"></script>
+  <style>
+    /* Solo el layout de la app de ejemplo: el aspecto sale del design system de SAMI; el modo iOS/Android solo cambia áreas táctiles y el alto de la barra */
+    html, body { height: 100%; }
+    body { margin: 0; background: var(--sami-bg); overflow: hidden; }
+    .app { display: flex; flex-direction: column; height: 100%; max-width: 560px; margin-inline: auto; background: var(--sami-surface); }
+    html:not(.in-frame) .app { border-inline: var(--sami-border-width) solid var(--sami-line); }
+    .app-bar { display: flex; align-items: center; gap: var(--sami-space-1); min-height: var(--sami-toolbar-height); padding: var(--sami-safe-top) calc(var(--sami-space-2) + var(--sami-safe-right)) 0 calc(var(--sami-space-2) + var(--sami-safe-left)); border-bottom: var(--sami-border-width) solid var(--sami-line); background: var(--sami-surface); }
+    .app-bar h1 { flex: 1; min-width: 0; margin: 0; padding-inline: var(--sami-space-2); overflow: hidden; color: var(--sami-ink); font-size: 1.125rem; font-weight: 600; text-align: var(--sami-toolbar-title-align); text-overflow: ellipsis; white-space: nowrap; }
+    .app-icon-btn { display: inline-grid; place-items: center; width: var(--sami-touch-target); height: var(--sami-touch-target); padding: 0; border: 0; border-radius: var(--sami-radius-full); background: none; color: var(--sami-accent-text, var(--sami-accent)); cursor: pointer; }
+    .app-icon-btn:hover { background: var(--sami-surface-2); }
+    .app-icon-btn:focus-visible { outline: 2px solid var(--sami-focus, var(--sami-accent)); outline-offset: -2px; }
+    .app-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sami-space-2); padding: var(--sami-space-2) var(--sami-space-4); border-bottom: var(--sami-border-width) solid var(--sami-line); color: var(--sami-muted); font-size: var(--sami-text-xs); }
+    .app-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+    .app-list { margin: 0; padding: 0; list-style: none; }
+    .app-list > li + li { border-top: var(--sami-border-width) solid var(--sami-line); }
+    .app-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sami-space-3); width: 100%; min-height: 72px; padding: var(--sami-space-3) var(--sami-space-4); border: 0; background: var(--sami-surface); color: var(--sami-ink); font: inherit; text-align: start; cursor: pointer; }
+    .app-row:hover { background: var(--sami-surface-2); }
+    .app-row:focus-visible { outline: 2px solid var(--sami-focus, var(--sami-accent)); outline-offset: -2px; }
+    .app-row__main { display: grid; gap: 2px; min-width: 0; }
+    .app-row__from { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+    .app-row__text { overflow: hidden; color: var(--sami-muted); font-size: var(--sami-text-sm); text-overflow: ellipsis; white-space: nowrap; }
+    .app-row__meta { display: grid; justify-items: end; gap: var(--sami-space-1); color: var(--sami-muted); font-size: var(--sami-text-xs); }
+    .app-row.is-read .app-row__from { font-weight: 400; }
+    .app-row:not(.is-read) .app-row__meta time { color: var(--sami-accent-text, var(--sami-accent)); font-weight: 600; }
+    .app-empty { padding: var(--sami-space-8) var(--sami-space-4); color: var(--sami-muted); text-align: center; }
+    .app-hint { margin: 0; padding: var(--sami-space-2) var(--sami-space-4); color: var(--sami-muted); font-size: var(--sami-text-xs); }
+    .app-nav { flex: none; }
+  </style>
+</head>
+
+<body class="sami-body">
+  <div class="app">
+    <header class="app-bar">
+      <button type="button" class="app-icon-btn" id="app-search" aria-label="Buscar"><sami-icon name="search" size="22"></sami-icon></button>
+      <h1>Bandeja</h1>
+      <button type="button" class="app-icon-btn" id="app-more" aria-label="Más opciones"><sami-icon name="more-vertical" size="22"></sami-icon></button>
+    </header>
+    <div class="app-tools">
+      <sami-segmented id="app-mode" size="sm" label="Modo"></sami-segmented>
+      <span id="app-platform"></span>
+    </div>
+    <main class="app-content" id="app-content">
+      <sami-refresher id="app-refresher">
+        <p class="app-hint">Desliza hacia abajo para actualizar; desliza un mensaje a los lados para ver sus acciones.</p>
+        <ul class="app-list" id="app-list" aria-label="Mensajes"></ul>
+        <sami-infinite-scroll id="app-infinite" end-text="No hay más mensajes"></sami-infinite-scroll>
+      </sami-refresher>
+    </main>
+    <sami-bottom-nav class="app-nav" id="app-nav" always label="Secciones"></sami-bottom-nav>
+  </div>
+  <script type="module">
+    import { autoTranslate, tr } from './i18n.js';
+
+    var SENDERS = ['Norte Café', 'Norte Logística', 'Norte Seguros', 'Norte Market', 'Norte Viajes', 'Soporte Norte Labs', 'Norte Banca', 'Norte Salud'];
+    var TEXTS = [
+      'Tu pedido 0042 salió del almacén.',
+      'Factura F001-245 lista para descargar.',
+      'La póliza se renueva el lunes.',
+      'Cupón de 10 % por tu primera compra.',
+      'Tu reserva quedó confirmada.',
+      'Respondimos tu consulta sobre el RUC 20999000456.',
+      'Se registró un pago de S/ 1 250,00.',
+      'Recordatorio: cita el jueves a las 9:00.',
+    ];
+    var list = document.getElementById('app-list');
+    var content = document.getElementById('app-content');
+    var refresher = document.getElementById('app-refresher');
+    var infinite = document.getElementById('app-infinite');
+    var counter = 0;
+    var pages = 0;
+
+    var END = [
+      { label: tr('Archivar'), value: 'archive', icon: 'archive', tone: 'accent' },
+      { label: tr('Eliminar'), value: 'delete', icon: 'trash', tone: 'danger', expandable: true },
+    ];
+    var START = [{ label: tr('Leído'), value: 'read', icon: 'check', tone: 'success', expandable: true }];
+
+    function message(minutesAgo) {
+      var i = counter++;
+      return { id: i, from: SENDERS[i % SENDERS.length], text: TEXTS[(i * 3) % TEXTS.length], minutes: minutesAgo, read: i % 3 === 2 };
+    }
+
+    function when(m) {
+      if (m < 1) return tr('Ahora');
+      if (m < 60) return m + ' min';
+      return Math.floor(m / 60) + ' h';
+    }
+
+    function row(msg) {
+      var li = document.createElement('li');
+      var sliding = document.createElement('sami-item-sliding');
+      sliding.startActions = START;
+      sliding.endActions = END;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'app-row' + (msg.read ? ' is-read' : '');
+      var avatar = document.createElement('sami-avatar');
+      avatar.name = msg.from;
+      avatar.size = 44;
+      avatar.decorative = true;
+      var main = document.createElement('span');
+      main.className = 'app-row__main';
+      var from = document.createElement('span');
+      from.className = 'app-row__from';
+      from.textContent = msg.from;
+      var text = document.createElement('span');
+      text.className = 'app-row__text';
+      text.textContent = tr(msg.text);
+      main.append(from, text);
+      var meta = document.createElement('span');
+      meta.className = 'app-row__meta';
+      var time = document.createElement('time');
+      time.textContent = when(msg.minutes);
+      meta.append(time);
+      btn.append(avatar, main, meta);
+      btn.addEventListener('click', function () {
+        openActions(msg, li, btn);
+      });
+      sliding.addEventListener('samiAction', function (e) {
+        act(e.detail.value, msg, li, btn);
+      });
+      sliding.append(btn);
+      li.append(sliding);
+      return li;
+    }
+
+    function act(value, msg, li, btn) {
+      if (value === 'read') {
+        msg.read = !msg.read;
+        btn.classList.toggle('is-read', msg.read);
+        sami.toast(msg.read ? tr('Marcado como leído') : tr('Marcado como no leído'));
+        return;
+      }
+      if (value === 'archive' || value === 'delete') {
+        var next = li.nextSibling;
+        li.remove();
+        sami.toast(value === 'archive' ? tr('Mensaje archivado') : tr('Mensaje eliminado'), {
+          action: { label: tr('Deshacer'), onClick: function () { list.insertBefore(li, next && next.parentNode === list ? next : null); } },
+        });
+        if (!list.children.length) empty();
+      }
+    }
+
+    function openActions(msg, li, btn) {
+      sami
+        .actionSheet({
+          heading: msg.from,
+          description: tr(msg.text),
+          buttons: [
+            { label: tr('Responder'), value: 'reply', icon: 'send' },
+            { label: msg.read ? tr('Marcar como no leído') : tr('Marcar como leído'), value: 'read', icon: 'check' },
+            { label: tr('Archivar'), value: 'archive', icon: 'archive' },
+            { label: tr('Eliminar'), value: 'delete', icon: 'trash', role: 'destructive' },
+          ],
+        })
+        .then(function (r) {
+          if (r.role === 'cancel') return;
+          if (r.value === 'reply') sami.toast(tr('Borrador creado'), { description: msg.from });
+          else act(r.value, msg, li, btn);
+        });
+    }
+
+    function empty() {
+      var li = document.createElement('li');
+      li.className = 'app-empty';
+      li.textContent = tr('No tienes mensajes. Desliza hacia abajo para buscar nuevos.');
+      list.append(li);
+    }
+
+    function addPage() {
+      var frag = document.createDocumentFragment();
+      for (var k = 0; k < 10; k++) frag.append(row(message(5 + counter * 17)));
+      list.append(frag);
+      pages++;
+    }
+
+    refresher.addEventListener('samiRefresh', function (e) {
+      // Simula la red: en una app real aquí va el fetch
+      setTimeout(function () {
+        var emptyRow = list.querySelector('.app-empty');
+        if (emptyRow) emptyRow.remove();
+        list.insertBefore(row(message(0)), list.firstChild);
+        e.detail.complete();
+        sami.toast(tr('1 mensaje nuevo'));
+      }, 900);
+    });
+
+    infinite.addEventListener('samiInfinite', function (e) {
+      setTimeout(function () {
+        addPage();
+        if (pages >= 4) infinite.disabled = true;
+        e.detail.complete();
+      }, 700);
+    });
+
+    // Modo iOS / Android (área táctil y alto de barra): se cambia en vivo con sami.applyPlatform
+    var modeSwitch = document.getElementById('app-mode');
+    var platformOut = document.getElementById('app-platform');
+    modeSwitch.options = [
+      { value: 'ios', label: 'iOS' },
+      { value: 'md', label: 'Android' },
+    ];
+    function showMode() {
+      var info = window.sami && sami.platformInfo ? sami.platformInfo() : { mode: document.documentElement.getAttribute('data-mode'), native: false };
+      modeSwitch.value = info.mode;
+      platformOut.textContent = info.native ? tr('App nativa') : tr('Navegador');
+    }
+    modeSwitch.addEventListener('samiChange', function (e) {
+      sami.applyPlatform({ mode: e.detail });
+      sami.haptic('selection');
+    });
+
+    var nav = document.getElementById('app-nav');
+    nav.items = [
+      { label: tr('Bandeja'), icon: 'inbox', href: '#bandeja', badge: 3 },
+      { label: tr('Agenda'), icon: 'calendar', href: '#agenda' },
+      { label: tr('Alertas'), icon: 'bell', href: '#alertas' },
+      { label: tr('Ajustes'), icon: 'settings', href: '#ajustes' },
+    ];
+    nav.active = '#bandeja';
+    nav.addEventListener('samiNavigate', function (e) {
+      e.preventDefault();
+      nav.active = e.detail.href;
+      content.scrollTop = 0;
+      document.querySelector('.app-bar h1').textContent = e.detail.label;
+    });
+
+    document.getElementById('app-more').addEventListener('click', function () {
+      sami
+        .actionSheet({
+          buttons: [
+            { label: tr('Actualizar'), value: 'refresh', icon: 'rotate-cw' },
+            { label: tr('Marcar todo como leído'), value: 'all', icon: 'check-check' },
+            { label: tr('Compartir la app'), value: 'share', icon: 'share' },
+          ],
+        })
+        .then(function (r) {
+          if (r.value === 'refresh') {
+            content.scrollTop = 0;
+            refresher.refresh();
+          } else if (r.value === 'all') {
+            Array.prototype.forEach.call(list.querySelectorAll('.app-row'), function (b) { b.classList.add('is-read'); });
+          } else if (r.value === 'share') {
+            sami.nativeShare({ title: 'SAMI', url: location.href.split('?')[0] }).catch(function () {});
+          }
+        });
+    });
+    document.getElementById('app-search').addEventListener('click', function () {
+      sami.toast(tr('La búsqueda llega en la fase 2 (barra de búsqueda en la barra superior).'));
+    });
+
+    customElements.whenDefined('sami-item-sliding').then(function () {
+      addPage();
+      showMode();
+    });
+    window.addEventListener('message', function (e) {
+      // El marco del dashboard cambia el estilo sin recargar: { sami: 'mode', mode: 'ios' | 'md' }
+      if (e.origin !== location.origin || !e.data || e.data.sami !== 'mode') return;
+      if (e.data.mode === 'ios' || e.data.mode === 'md') {
+        sami.applyPlatform({ mode: e.data.mode });
+        showMode();
+      }
+    });
+    autoTranslate(document.body);
+  </script>
+  <noscript>
+    <div class="sami-noscript">
+      <h2>App móvil de ejemplo · SAMI</h2>
+      <p>App híbrida de ejemplo hecha con SAMI Components para Android e iOS: deslizar para actualizar, acciones al deslizar un mensaje, carga al llegar al final, hoja de acciones y barra de navegación inferior. Las marcas «Norte» son ficticias.</p>
+      <p>La app necesita JavaScript.</p>
+      <ul>
+        <li><a href="components-movil.html">Componentes móviles e híbridos</a></li>
+        <li><a href="components.html">Documentación y componentes</a></li>
+        <li><a href="../index.html#/movil">Demo SAMI Suite: vista móvil</a></li>
+      </ul>
+    </div>
+  </noscript>
+</body>
+
+</html>

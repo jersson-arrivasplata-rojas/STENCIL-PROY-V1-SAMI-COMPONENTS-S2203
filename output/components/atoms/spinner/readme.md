@@ -28,7 +28,9 @@ con forma conocida usa sami-skeleton). Anuncia `label` a lectores de pantalla.
  - [sami-data-table](../../organims/data-table)
  - [sami-file-converter](../../organims/file-converter)
  - [sami-image-cropper](../../organims/image-cropper)
+ - [sami-infinite-scroll](../../mobile/infinite-scroll)
  - [sami-media-player](../../organims/media-player)
+ - [sami-refresher](../../mobile/refresher)
  - [sami-tree](../../molecules/tree)
 
 ### Graph
@@ -37,7 +39,9 @@ graph TD;
   sami-data-table --> sami-spinner
   sami-file-converter --> sami-spinner
   sami-image-cropper --> sami-spinner
+  sami-infinite-scroll --> sami-spinner
   sami-media-player --> sami-spinner
+  sami-refresher --> sami-spinner
   sami-tree --> sami-spinner
   style sami-spinner fill:#f9f,stroke:#333,stroke-width:4px
 ```

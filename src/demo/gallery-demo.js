@@ -982,6 +982,99 @@
     $('sami-gallery-cmd').addEventListener('samiSelect', function (e) { $('sami-gallery-cmd-out').textContent = 'Elegiste: ' + e.detail.label; });
     $('sami-gallery-rcard').addEventListener('samiAction', function (e) { $('sami-gallery-rcard-out').textContent = 'Acción: ' + e.detail.action + ' · ' + e.detail.heading; });
 
+    // ---- Móvil e híbridas (components-movil.html) ----
+    (function () {
+      var modeSwitch = document.getElementById('sami-gallery-mobile-mode');
+      if (!real.getElementById('sami-gallery-mobile-mode')) return;
+      document.getElementById('sami-gallery-mobile-mode').options = [{ value: 'ios', label: 'iOS', icon: 'smartphone' }, { value: 'md', label: 'Android', icon: 'smartphone' }];
+      function showMode() {
+        var mode = real.documentElement.getAttribute('data-mode') || (window.sami && window.sami.detectMode ? window.sami.detectMode() : 'md');
+        modeSwitch.value = mode;
+        var out = document.getElementById('sami-gallery-mobile-mode-out');
+        out.textContent = 'Modo actual: ' + (mode === 'ios' ? 'iOS (44 px)' : 'Android (48 px)') + '.';
+      }
+      modeSwitch.addEventListener('samiChange', function (e) {
+        if (window.sami && window.sami.applyPlatform) window.sami.applyPlatform({ mode: e.detail, keyboard: false });
+        showMode();
+      });
+      customElements.whenDefined('sami-segmented').then(showMode);
+
+      var sheet = document.getElementById('sami-gallery-as');
+      document.getElementById('sami-gallery-as').buttons = [
+        { label: 'Compartir', value: 'share', icon: 'share' },
+        { label: 'Descargar comprobante', value: 'pdf', icon: 'download' },
+        { label: 'Repetir pedido', value: 'repeat', icon: 'rotate-cw' },
+        { label: 'Cancelar pedido', value: 'cancel-order', icon: 'trash', role: 'destructive' }
+      ];
+      var asOut = document.getElementById('sami-gallery-as-out');
+      document.getElementById('sami-gallery-as').addEventListener('samiSelect', function (e) { asOut.textContent = 'Elegiste: ' + e.detail.value; });
+      document.getElementById('sami-gallery-as').addEventListener('samiClose', function (e) { if (e.detail.role === 'cancel') asOut.textContent = 'Sin elegir (cancelado).'; });
+      var asOpen = document.getElementById('sami-gallery-as-open');
+      var asCode = document.getElementById('sami-gallery-as-code');
+      asOpen.addEventListener('click', function () { sheet.present(); });
+      asCode.addEventListener('click', function () {
+        window.sami.actionSheet({
+          heading: 'Factura F001-245',
+          buttons: [{ label: 'Enviar por correo', value: 'mail', icon: 'mail' }, { label: 'Copiar enlace', value: 'link', icon: 'copy' }]
+        }).then(function (r) { asOut.textContent = r.role === 'cancel' ? 'Sin elegir (cancelado).' : 'sami.actionSheet() devolvió: ' + r.value; });
+      });
+
+      ['sami-gallery-slide-1', 'sami-gallery-slide-2', 'sami-gallery-slide-3'].forEach(function (id) {
+        var item = real.getElementById(id);
+        if (!item) return;
+        item.startActions = [{ label: 'Leído', value: 'read', icon: 'check', tone: 'success' }];
+        item.endActions = [{ label: 'Archivar', value: 'archive', icon: 'archive', tone: 'accent' }, { label: 'Eliminar', value: 'delete', icon: 'trash', tone: 'danger', expandable: true }];
+        item.addEventListener('samiAction', function (e) {
+          var who = item.querySelector('strong').textContent;
+          document.getElementById('sami-gallery-sliding-out').textContent = who + ': ' + e.detail.value + ' (' + (e.detail.side === 'end' ? 'derecha' : 'izquierda') + ')';
+        });
+      });
+      // Lo mismo escrito para el primero: de aquí sale la pestaña JavaScript de «Cómo usarlo»
+      document.getElementById('sami-gallery-slide-1').startActions = [{ label: 'Leído', value: 'read', icon: 'check', tone: 'success' }];
+      document.getElementById('sami-gallery-slide-1').endActions = [{ label: 'Archivar', value: 'archive', icon: 'archive', tone: 'accent' }, { label: 'Eliminar', value: 'delete', icon: 'trash', tone: 'danger', expandable: true }];
+
+      var news = ['Norte Banca', 'Norte Salud', 'Soporte Norte Labs', 'Norte Café'];
+      var refresher = document.getElementById('sami-gallery-refresher');
+      document.getElementById('sami-gallery-refresher').addEventListener('samiRefresh', function (e) {
+        setTimeout(function () {
+          var who = news.shift() || 'Norte Labs';
+          news.push(who);
+          var li = real.createElement('li');
+          li.innerHTML = '<div class="sami-gallery-mrow"><sami-avatar size="40" decorative></sami-avatar><span><strong></strong><span></span></span></div>';
+          li.querySelector('sami-avatar').name = who;
+          li.querySelector('strong').textContent = who;
+          li.querySelector('span span').textContent = 'Nuevo mensaje · ahora';
+          var list = real.getElementById('sami-gallery-refresher-list');
+          list.insertBefore(li, list.firstChild);
+          e.detail.complete();
+        }, 900);
+      });
+      var refreshBtn = document.getElementById('sami-gallery-refresher-btn');
+      refreshBtn.addEventListener('click', function () { refresher.refresh(); });
+
+      var infinite = document.getElementById('sami-gallery-infinite');
+      var moves = 0;
+      function addMoves() {
+        var list = real.getElementById('sami-gallery-infinite-list');
+        for (var k = 0; k < 8; k++) {
+          moves++;
+          var li = real.createElement('li');
+          li.innerHTML = '<div class="sami-gallery-mrow"><span><strong></strong><span></span></span></div>';
+          li.querySelector('strong').textContent = 'Movimiento ' + moves;
+          li.querySelector('span span').textContent = (moves % 3 ? 'Pago con tarjeta' : 'Transferencia recibida') + ' · S/ ' + (moves * 37.5).toFixed(2);
+          list.appendChild(li);
+        }
+      }
+      addMoves();
+      document.getElementById('sami-gallery-infinite').addEventListener('samiInfinite', function (e) {
+        setTimeout(function () {
+          addMoves();
+          if (moves >= 40) infinite.disabled = true;
+          e.detail.complete();
+        }, 600);
+      });
+    })();
+
     $('sami-gallery-cookies').addEventListener('click', function () {
       var c = document.getElementById('sami-gallery-consent');
       if (!c) {

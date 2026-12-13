@@ -1,0 +1,95 @@
+/*
+  mobile.scss — Apps móviles e híbridas (Capacitor, Cordova, PWA, navegador móvil).
+
+  Tokens que usan los componentes móviles (barras, hojas, deslizar para actualizar…):
+  - Zonas seguras (muesca, isla y barra de gestos): --sami-safe-top/right/bottom/left.
+  - Teclado en pantalla: --sami-keyboard-height (lo actualiza watchKeyboard()).
+  - Modo de la plataforma en <html data-mode="ios|md">: solo el área táctil mínima y el alto
+    de la barra; el diseño es el mismo en los dos. applyPlatform() o <html data-mode="auto">.
+*/
+:root {
+  --sami-safe-top: env(safe-area-inset-top, 0px);
+  --sami-safe-right: env(safe-area-inset-right, 0px);
+  --sami-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --sami-safe-left: env(safe-area-inset-left, 0px);
+  --sami-keyboard-height: 0px;
+
+  /* Tamaños táctiles para móvil. El aspecto es siempre el de SAMI (colores, radios, sombras y
+     tipografía del tema): el modo iOS/Android solo ajusta el área táctil y el alto de la barra
+     a lo que cada sistema recomienda (44 px en iOS, 48 px en Android). */
+  --sami-touch-target: 48px;
+  --sami-toolbar-height: 56px;
+  --sami-toolbar-title-align: left;
+  --sami-sheet-radius: var(--sami-radius-lg);
+  --sami-sheet-handle: 32px;
+  --sami-action-height: var(--sami-touch-target);
+  --sami-action-align: flex-start;
+  --sami-mobile-ease: var(--sami-ease-out);
+}
+
+/* iOS: área táctil de 44 px y barra superior de 44 px (Human Interface Guidelines) */
+html[data-mode='ios'] {
+  --sami-touch-target: 44px;
+  --sami-toolbar-height: 44px;
+}
+
+/* Dentro de una app nativa o instalada: sin resaltado gris al tocar ni rebote de toda la página */
+html.sami-native,
+html.sami-standalone {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html.sami-native body {
+  overscroll-behavior-y: none;
+}
+
+/* Utilidades: respetan la muesca y la barra de gestos */
+.sami-safe-top {
+  padding-top: var(--sami-safe-top);
+}
+.sami-safe-bottom {
+  padding-bottom: var(--sami-safe-bottom);
+}
+.sami-safe-x {
+  padding-right: var(--sami-safe-right);
+  padding-left: var(--sami-safe-left);
+}
+/* Pie que sube con el teclado (formularios con botón fijo abajo) */
+.sami-above-keyboard {
+  margin-bottom: var(--sami-keyboard-height);
+}
+
+/*
+  Pantallas táctiles (celulares y tabletas, también fuera de una app): los controles pequeños
+  de los componentes conservan su tamaño visual, pero su zona para tocar crece hasta
+  --sami-touch-target con un ::after invisible (WCAG 2.5.8 y guías de iOS y Android).
+*/
+@media (pointer: coarse) {
+  .sami-combobox__chip-x,
+  .sami-combobox__clear,
+  .sami-crumbs__gap,
+  .sami-hours__icon {
+    position: relative;
+  }
+  .sami-combobox__chip-x,
+  .sami-combobox__clear,
+  .sami-crumbs__gap,
+  .sami-hours__icon,
+  .sami-kanban__handle,
+  .sami-map__vertex {
+    &::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, var(--sami-touch-target));
+      height: max(100%, var(--sami-touch-target));
+      transform: translate(-50%, -50%);
+      content: '';
+    }
+  }
+  /* Barras de progreso de audio y vídeo: más fáciles de arrastrar con el dedo */
+  .sami-player__seek {
+    min-height: 32px;
+  }
+}

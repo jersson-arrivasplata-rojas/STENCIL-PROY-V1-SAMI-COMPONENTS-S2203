@@ -228,10 +228,87 @@ La idea es la misma en todos:
 | **Laravel Livewire** (PHP) | `wire:ignore` en el contenedor; eventos con Alpine: `x-on:sami-change.camel="$wire.set('correo', $event.detail)"`. |
 | **Leptos, Yew, Dioxus, Sycamore** (Rust) | Las etiquetas con atributos en `view!`, `html!` o `rsx!`. Objetos con `js_sys::Reflect::set` sobre el elemento, y eventos con `web_sys` (`add_event_listener_with_callback("samiChange", …)`). |
 | **NiceGUI** (Python) | `ui.add_head_html(...)` con el CSS y el script; `ui.element('sami-button').props('variant=primary').on('samiChange', manejar, ['detail'])`. |
-| **Streamlit** (Python) | `st.components.v1.html(html, height=…)` con el CSS, el script y las etiquetas (se muestra en un *iframe*). Para recibir valores en Python, un *custom component* bidireccional. |
+| **Streamlit** (Python) | Componentes v2 (`st.components.v2.component`): se montan en la propia página, **sin iframe**. Con `isolate_styles=False` reciben los estilos de SAMI, y los valores vuelven a Python con `setStateValue` / `setTriggerValue`. Ver el ejemplo de abajo. Para HTML sin JavaScript basta `st.html`. |
 | **Reflex** (Python) | Un componente propio que envuelva la etiqueta, o `rx.html(...)` para contenido estático; el script en `head_components`. |
 | **Flutter Web** (Dart) | `HtmlElementView` (*platform view*) con el elemento creado desde `package:web`; el script en `web/index.html`. |
-| **Flet** (Python) | Flet dibuja con Flutter, sin HTML: solo dentro de una vista web (`WebView`) que cargue una página con SAMI. |
+| **Flet** (Python) | Una **extensión de Flet** (`flet create --template extension`) que en web pinta la etiqueta real con `HtmlElementView.fromTagName` y en Android, iOS y macOS usa `flet-webview` con una página de SAMI. Las propiedades van del control de Python al de Dart, y los eventos `sami…` vuelven con `control.triggerEvent`. Ver el esquema de abajo. |
+
+### Streamlit: componentes v2, sin iframe
+
+```python
+import streamlit as st
+
+CDN = "https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami"
+
+JS = """
+export default function (component) {
+  const { parentElement, data, setStateValue } = component;
+  // SAMI se carga una sola vez en la página de Streamlit
+  if (!document.querySelector('script[data-sami]')) {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = data.cdn + '/sami.css';
+    const js = document.createElement('script');
+    js.type = 'module';
+    js.src = data.cdn + '/sami.esm.js';
+    js.dataset.sami = '';
+    document.head.append(css, js);
+  }
+  const field = document.createElement('sami-text-field');
+  field.setAttribute('label', data.label);
+  field.addEventListener('samiChange', e => setStateValue('value', e.detail));
+  parentElement.appendChild(field);
+  return () => field.remove();
+}
+"""
+
+# isolate_styles=False: el componente vive en el DOM de la página (sin Shadow DOM), como SAMI espera
+sami_text_field = st.components.v2.component("sami_text_field", js=JS, isolate_styles=False)
+
+resultado = sami_text_field(
+    data={"label": "Correo", "cdn": CDN},
+    default={"value": ""},
+    on_value_change=lambda: None,
+    key="correo",
+)
+st.write("Escribiste:", resultado.value)
+```
+
+- `setStateValue` guarda un valor que se mantiene entre ejecuciones, como el texto de un campo.
+- `setTriggerValue` envía un evento de un solo uso, como un clic en un botón.
+- En una app grande, empaqueta el JS con el [componente por paquete](https://docs.streamlit.io/develop/concepts/custom-components/components-v2/package-based) e importa `@jersson-arrivasplata-rojas/sami/loader` en lugar de la CDN.
+
+### Flet: una extensión que envuelve los componentes
+
+Flet dibuja con Flutter, así que SAMI entra como una vista nativa de cada plataforma, dentro de una extensión propia:
+
+```bash
+flet create --template extension --project-name flet-sami
+```
+
+```python
+# src/flet_sami/sami_element.py: el control que se usa desde Python
+from typing import Optional
+import flet as ft
+
+@ft.control("SamiElement")
+class SamiElement(ft.LayoutControl):
+    tag: str = "sami-button"            # la etiqueta de SAMI
+    attrs: Optional[dict] = None        # atributos: {"label": "Guardar", "variant": "primary"}
+    on_sami_event: Optional[ft.EventHandler[ft.Event]] = None  # samiChange, samiClick…
+
+# En la app
+page.add(SamiElement(tag="sami-text-field", attrs={"label": "Correo"}, on_sami_event=lambda e: print(e.data)))
+```
+
+En el lado de Dart (`lib/src/sami_element.dart`):
+
+- **Web:** `HtmlElementView.fromTagName(tagName: tag, onElementCreated: …)` crea el elemento real en la página. En `onElementCreated` se ponen los atributos y se escucha `sami…`, que se reenvía con `control.triggerEvent("sami_event", {"type": e.type, "detail": …})`. La página web de Flet carga `sami.css` y `sami.esm.js` en `web/index.html`.
+- **Android, iOS y macOS:** el mismo control devuelve la vista web de [`flet-webview`](https://pypi.org/project/flet-webview/) (o `webview_flutter`) con una página que carga SAMI. Los eventos llegan por el canal de JavaScript de la vista web.
+- Cada propiedad se lee con `control.getString(...)` y se envuelve en `LayoutControl(control: control, child: …)`, como en la plantilla.
+- `flet-webview` no funciona en Windows ni en Linux. Allí SAMI solo se puede usar abriendo la app web en el navegador.
+
+Para pantallas enteras hechas con SAMI dentro de una app de Flet, lo más simple es cargar la página completa en `flet-webview`. Para un control suelto dentro de una pantalla de Flet, usa la extensión.
 
 ## E. Sitios estáticos y documentación
 

@@ -1,0 +1,54 @@
+/* Deslizar para actualizar: el indicador aparece en el hueco que deja el contenido al bajar */
+sami-refresher {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  /* Que el navegador no haga su propio «tirar para recargar» */
+  overscroll-behavior-y: contain;
+}
+
+.sami-refresher__indicator {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 0;
+  overflow: hidden;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-xs);
+  transition: height var(--sami-duration-3) var(--sami-mobile-ease);
+}
+
+.sami-refresher__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sami-surface);
+  box-shadow: var(--sami-shadow-1);
+  color: var(--sami-accent);
+
+  sami-icon {
+    transition: transform var(--sami-duration-2) var(--sami-ease-out);
+  }
+}
+
+.sami-refresher__content {
+  transition: transform var(--sami-duration-3) var(--sami-mobile-ease);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sami-refresher__indicator,
+  .sami-refresher__content,
+  .sami-refresher__icon sami-icon {
+    transition: none;
+  }
+}

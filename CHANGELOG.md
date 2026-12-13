@@ -2,6 +2,32 @@
 
 ## Sin publicar
 
+### Apps móviles e híbridas (fase 1)
+- Capa de plataforma opcional (`src/utils/platform.ts`, también en `window.sami`):
+  - `applyPlatform()` o `<html data-mode="auto">` ponen `data-mode="ios|md"` y `data-platform`;
+  - `platformInfo`, `detectMode`, `isNativeApp` y `nativePlugin`;
+  - `haptic()` usa Haptics de Capacitor o `navigator.vibrate`;
+  - `onBackButton()` y `handleBackButton()` atienden el botón «atrás» de Android con prioridades;
+  - `watchKeyboard()` publica `--sami-keyboard-height`.
+- El aspecto es el del design system de SAMI en Android y en iOS; no se imita el estilo de cada sistema. El modo solo ajusta el área táctil (48 o 44 px) y el alto de la barra superior (56 o 44 px).
+- En pantallas táctiles, los controles pequeños amplían su zona para tocar sin cambiar de tamaño: chips, migas de pan, asa del kanban, vértices del mapa e iconos del horario semanal. Las 26 páginas de la galería se revisaron a 360 px de ancho.
+- `src/global/mobile.scss` añade:
+  - tokens móviles (área táctil, barra superior, radio de hoja y curva de animación), tomados de los de SAMI;
+  - áreas seguras (`--sami-safe-*`);
+  - las clases `.sami-safe-top`, `.sami-safe-bottom`, `.sami-safe-x` y `.sami-above-keyboard`.
+- Componentes nuevos:
+  - `sami-action-sheet`, también desde código con `sami.actionSheet()`;
+  - `sami-refresher` (deslizar para actualizar);
+  - `sami-infinite-scroll` (carga al final);
+  - `sami-item-sliding` (acciones al deslizar, con deslizamiento completo).
+- App de ejemplo `demo/movil.html`. En el dashboard, **Componentes › App móvil (Android · iOS)** (`#/movil`) la muestra en un marco de teléfono, con cambio iOS/Android, un QR y los pasos de Capacitor.
+- Nueva categoría de la galería: **Móvil e híbridas**.
+- `docs/mobile.md` explica cómo trabajar, cómo empaquetar con Capacitor, Cordova o PWA, la equivalencia con cada componente de Ionic y las fases 2 y 3.
+
+### SAMI en cualquier framework: Streamlit y Flet
+- Streamlit: ahora con componentes v2 (`st.components.v2.component`, `isolate_styles=False`). SAMI vive en el DOM de la app, sin iframe, y devuelve valores con `setStateValue` o `setTriggerValue`. Antes la guía usaba un iframe.
+- Flet: se usa como extensión propia (`flet create --template extension`), con `HtmlElementView` en la web y `flet-webview` en Android, iOS y macOS. Antes la guía decía que solo entraba con una vista web.
+
 ### Pizarra: texto
 - La herramienta Texto vuelve a «Seleccionar» después de colocar un texto: un clic fuera solo termina el texto y ya no crea otro (T para escribir otro).
 - Tamaño de texto libre de 6 a 200 px: además de S, M, L y XL, un campo en px con − y +, y los atajos Ctrl+Shift+< y Ctrl+Shift+> (también mientras se escribe). Con varios textos elegidos, − y + cambian cada uno desde su tamaño.

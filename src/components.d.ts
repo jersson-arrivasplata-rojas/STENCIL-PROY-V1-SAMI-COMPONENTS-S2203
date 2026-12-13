@@ -5,6 +5,7 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { ActionSheetButton, ActionSheetResult } from "./components/mobile/action-sheet/action-sheet";
 import { ToneOrStatus } from "./utils/status";
 import { Amenity } from "./components/molecules/amenities/amenities";
 import { SidebarMenuItem, SidebarState, SidebarVariant, SidebarWidth, SidebarWorkspace } from "./components/organims/app-sidebar/app-sidebar";
@@ -47,7 +48,9 @@ import { GuestRow, GuestValue } from "./components/molecules/guest-picker/guest-
 import { HeroStat } from "./components/organims/hero/hero";
 import { CropArea } from "./components/organims/image-cropper/image-cropper";
 import { ZoomImage } from "./components/organims/image-zoom/image-zoom";
+import { InfiniteDetail } from "./components/mobile/infinite-scroll/infinite-scroll";
 import { InvoiceItem, InvoiceParty, InvoiceTotals } from "./components/organims/invoice/invoice";
+import { SlidingAction, SlidingSide } from "./components/mobile/item-sliding/item-sliding";
 import { ItineraryAction, ItineraryDay } from "./components/organims/itinerary/itinerary";
 import { KanbanCard, KanbanColumn, KanbanMove } from "./components/organims/kanban/kanban";
 import { LightboxImage } from "./components/organims/lightbox/lightbox";
@@ -75,6 +78,7 @@ import { QuizQuestion, QuizResult } from "./components/organims/quiz/quiz";
 import { RadioOption } from "./components/atoms/fields/radio-group/radio-group";
 import { RangeValue } from "./components/organims/range-calendar/range-calendar";
 import { RatingCategory } from "./components/molecules/rating-breakdown/rating-breakdown";
+import { RefreshDetail } from "./components/mobile/refresher/refresher";
 import { ChartType as ChartType1 } from "./components/organims/chart/chart";
 import { ReportAction } from "./components/molecules/report-card/report-card";
 import { ScrollspyItem } from "./components/molecules/scrollspy/scrollspy";
@@ -183,6 +187,44 @@ export namespace Components {
           * Estado de presencia del avatar.
          */
         "status"?: 'online' | 'away' | 'busy' | 'offline';
+    }
+    /**
+     * Hoja de acciones (action sheet): lista de opciones que sube desde abajo, con
+     * Cancelar aparte. Tiene el mismo diseño de SAMI en Android, iOS y escritorio; en
+     * pantallas anchas no pasa de 640 px y queda centrada.
+     * Atrapa el foco, se cierra con Esc, con el fondo o con el botón «atrás» de Android,
+     * y devuelve el foco al elemento que la abrió.
+     * Desde código: `const { value } = await sami.actionSheet({ heading, buttons })`.
+     */
+    interface SamiActionSheet {
+        /**
+          * Acciones: JSON o array de `{ label, value?, icon?, role?, disabled? }`.
+         */
+        "buttons": string | ActionSheetButton[];
+        /**
+          * Texto del botón Cancelar si `buttons` no trae uno con `role: 'cancel'`. Vacío para quitarlo.
+         */
+        "cancelLabel"?: string;
+        /**
+          * Texto bajo el título.
+         */
+        "description"?: string;
+        /**
+          * Cierra la hoja (como cancelar).
+         */
+        "dismiss": () => Promise<void>;
+        /**
+          * Título (opcional) sobre las acciones.
+         */
+        "heading"?: string;
+        /**
+          * Abierta.
+         */
+        "open": boolean;
+        /**
+          * Abre la hoja.
+         */
+        "present": () => Promise<void>;
     }
     /**
      * Aviso en línea sobre el estado de la página o de una sección.
@@ -3516,6 +3558,39 @@ export namespace Components {
          */
         "width"?: string;
     }
+    /**
+     * Scroll infinito: ponlo al final de una lista. Cuando queda a `threshold` del borde
+     * visible emite `samiInfinite`; añade la página nueva y llama a `detail.complete()`.
+     * Con `disabled` deja de pedir (no hay más datos) y muestra `end-text` si lo tiene.
+     * Accesible: siempre ofrece un botón «Cargar más», visible al recibir el foco o si el
+     * navegador no tiene IntersectionObserver, para teclado y lectores de pantalla.
+     */
+    interface SamiInfiniteScroll {
+        /**
+          * Termina la carga en curso; si el final sigue a la vista, pide la siguiente.
+         */
+        "complete": () => Promise<void>;
+        /**
+          * No pide más (se acabaron los datos o hubo un error).
+         */
+        "disabled": boolean;
+        /**
+          * Texto al final, con `disabled` (por ejemplo «No hay más mensajes»).
+         */
+        "endText"?: string;
+        /**
+          * Pide la página siguiente sin esperar al scroll.
+         */
+        "loadMore": () => Promise<void>;
+        /**
+          * Texto mientras carga.
+         */
+        "loadingText"?: string;
+        /**
+          * Distancia al borde visible a la que se pide la página siguiente (CSS: `200px`, `15%`…).
+         */
+        "threshold": string;
+    }
     interface SamiInput {
         /**
           * Alineación del texto (`left`, `center`, `right`).
@@ -3632,6 +3707,35 @@ export namespace Components {
           * Mensaje final del ticket.
          */
         "thanks": string;
+    }
+    /**
+     * Elemento de lista con acciones al deslizar (swipe), como en el correo del móvil:
+     * hacia la izquierda muestra `end-actions` (archivar, eliminar) y hacia la derecha
+     * `start-actions` (marcar, fijar). Deslizar del todo ejecuta la acción `expandable`.
+     * Con teclado: Tab llega a las acciones y el elemento se abre solo; Esc lo cierra.
+     * Funciona con el dedo y con el ratón. Al abrir uno, se cierran los demás.
+     */
+    interface SamiItemSliding {
+        /**
+          * Cierra el elemento.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Desactiva el gesto.
+         */
+        "disabled": boolean;
+        /**
+          * Acciones a la derecha (se ven al deslizar hacia la izquierda). JSON o array.
+         */
+        "endActions": string | SlidingAction[];
+        /**
+          * Abre un lado.
+         */
+        "open": (side?: SlidingSide) => Promise<void>;
+        /**
+          * Acciones a la izquierda (se ven al deslizar hacia la derecha). JSON o array.
+         */
+        "startActions": string | SlidingAction[];
     }
     /**
      * Itinerario de viaje («Mi viaje»): días en una línea de tiempo, cada uno con
@@ -5937,6 +6041,44 @@ export namespace Components {
         "scale": number;
     }
     /**
+     * Deslizar para actualizar (pull to refresh). Envuelve el contenido de una lista:
+     * al tirar hacia abajo estando arriba del todo aparece el indicador y, al soltar
+     * pasado el umbral, emite `samiRefresh`. Llama a `detail.complete()` (o al método
+     * `complete()`) cuando lleguen los datos. Funciona con el dedo y con el ratón.
+     * Sin gestos (teclado o lector de pantalla), ofrece la misma acción con el método
+     * `refresh()`: pon un botón «Actualizar» en la barra.
+     */
+    interface SamiRefresher {
+        /**
+          * Termina la actualización y oculta el indicador.
+         */
+        "complete": () => Promise<void>;
+        /**
+          * Desactiva el gesto.
+         */
+        "disabled": boolean;
+        /**
+          * Texto mientras se tira.
+         */
+        "pullText"?: string;
+        /**
+          * Actualiza sin gesto (botón «Actualizar», teclado).
+         */
+        "refresh": () => Promise<void>;
+        /**
+          * Texto mientras se actualiza.
+         */
+        "refreshingText"?: string;
+        /**
+          * Texto cuando ya se puede soltar.
+         */
+        "releaseText"?: string;
+        /**
+          * Distancia (px) que hay que tirar para actualizar.
+         */
+        "threshold": number;
+    }
+    /**
      * Tarjeta de informe guardado: título enlazado (toda la tarjeta es clicable),
      * vista previa del gráfico, cifra principal, programación y menú de acciones.
      * Vista `card` (cuadrícula) o `list` (fila).
@@ -6456,6 +6598,59 @@ export namespace Components {
           * `menu` (botón con panel) o `buttons` (lista a la vista).
          */
         "variant": 'menu' | 'buttons';
+    }
+    /**
+     * Hoja inferior con alturas de parada (bottom sheet): sube desde abajo y se queda en
+     * una de sus alturas (`breakpoints`, fracciones de la pantalla). Se arrastra por el asa
+     * o la cabecera; al soltar va a la altura más cercana y, si se baja del todo, se cierra.
+     * Con teclado, el asa es un botón: Enter cambia de altura y ↑ ↓ suben o bajan.
+     * Se cierra con Esc, con el fondo, con el botón «atrás» de Android o con `dismiss()`.
+     */
+    interface SamiSheet {
+        /**
+          * Alturas de parada, de 0 a 1 (fracción del alto de la pantalla): JSON o array.
+         */
+        "breakpoints": string | number[];
+        /**
+          * Muestra el botón Cerrar en la cabecera.
+         */
+        "closeButton": boolean;
+        /**
+          * Cierra la hoja.
+         */
+        "dismiss": () => Promise<void>;
+        /**
+          * Se puede cerrar con el fondo, Esc o arrastrando hacia abajo.
+         */
+        "dismissible": boolean;
+        /**
+          * Altura actual (fracción de la pantalla).
+         */
+        "getBreakpoint": () => Promise<number>;
+        /**
+          * Muestra el asa para arrastrar.
+         */
+        "handle": boolean;
+        /**
+          * Título de la hoja.
+         */
+        "heading"?: string;
+        /**
+          * Altura al abrir (una de `breakpoints`; por defecto la primera).
+         */
+        "initialBreakpoint"?: number;
+        /**
+          * Abierta.
+         */
+        "open": boolean;
+        /**
+          * Abre la hoja.
+         */
+        "present": () => Promise<void>;
+        /**
+          * Lleva la hoja a una de sus alturas.
+         */
+        "setBreakpoint": (value: number) => Promise<void>;
     }
     interface SamiSidebar {
         /**
@@ -8264,6 +8459,10 @@ export interface SamiAccordionItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiAccordionItemElement;
 }
+export interface SamiActionSheetCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiActionSheetElement;
+}
 export interface SamiAlertCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiAlertElement;
@@ -8440,6 +8639,14 @@ export interface SamiImageZoomCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiImageZoomElement;
 }
+export interface SamiInfiniteScrollCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiInfiniteScrollElement;
+}
+export interface SamiItemSlidingCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiItemSlidingElement;
+}
 export interface SamiItineraryCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiItineraryElement;
@@ -8564,6 +8771,10 @@ export interface SamiRatingCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiRatingElement;
 }
+export interface SamiRefresherCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiRefresherElement;
+}
 export interface SamiReportCardCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiReportCardElement;
@@ -8599,6 +8810,10 @@ export interface SamiSelectCustomEvent<T> extends CustomEvent<T> {
 export interface SamiShareCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiShareElement;
+}
+export interface SamiSheetCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiSheetElement;
 }
 export interface SamiSortableCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -8721,6 +8936,20 @@ declare global {
     var HTMLSamiAccountButtonElement: {
         prototype: HTMLSamiAccountButtonElement;
         new (): HTMLSamiAccountButtonElement;
+    };
+    /**
+     * Hoja de acciones (action sheet): lista de opciones que sube desde abajo, con
+     * Cancelar aparte. Tiene el mismo diseño de SAMI en Android, iOS y escritorio; en
+     * pantallas anchas no pasa de 640 px y queda centrada.
+     * Atrapa el foco, se cierra con Esc, con el fondo o con el botón «atrás» de Android,
+     * y devuelve el foco al elemento que la abrió.
+     * Desde código: `const { value } = await sami.actionSheet({ heading, buttons })`.
+     */
+    interface HTMLSamiActionSheetElement extends Components.SamiActionSheet, HTMLStencilElement {
+    }
+    var HTMLSamiActionSheetElement: {
+        prototype: HTMLSamiActionSheetElement;
+        new (): HTMLSamiActionSheetElement;
     };
     /**
      * Aviso en línea sobre el estado de la página o de una sección.
@@ -9606,6 +9835,19 @@ declare global {
         prototype: HTMLSamiImgElement;
         new (): HTMLSamiImgElement;
     };
+    /**
+     * Scroll infinito: ponlo al final de una lista. Cuando queda a `threshold` del borde
+     * visible emite `samiInfinite`; añade la página nueva y llama a `detail.complete()`.
+     * Con `disabled` deja de pedir (no hay más datos) y muestra `end-text` si lo tiene.
+     * Accesible: siempre ofrece un botón «Cargar más», visible al recibir el foco o si el
+     * navegador no tiene IntersectionObserver, para teclado y lectores de pantalla.
+     */
+    interface HTMLSamiInfiniteScrollElement extends Components.SamiInfiniteScroll, HTMLStencilElement {
+    }
+    var HTMLSamiInfiniteScrollElement: {
+        prototype: HTMLSamiInfiniteScrollElement;
+        new (): HTMLSamiInfiniteScrollElement;
+    };
     interface HTMLSamiInputElement extends Components.SamiInput, HTMLStencilElement {
     }
     var HTMLSamiInputElement: {
@@ -9626,6 +9868,19 @@ declare global {
     var HTMLSamiInvoiceElement: {
         prototype: HTMLSamiInvoiceElement;
         new (): HTMLSamiInvoiceElement;
+    };
+    /**
+     * Elemento de lista con acciones al deslizar (swipe), como en el correo del móvil:
+     * hacia la izquierda muestra `end-actions` (archivar, eliminar) y hacia la derecha
+     * `start-actions` (marcar, fijar). Deslizar del todo ejecuta la acción `expandable`.
+     * Con teclado: Tab llega a las acciones y el elemento se abre solo; Esc lo cierra.
+     * Funciona con el dedo y con el ratón. Al abrir uno, se cierran los demás.
+     */
+    interface HTMLSamiItemSlidingElement extends Components.SamiItemSliding, HTMLStencilElement {
+    }
+    var HTMLSamiItemSlidingElement: {
+        prototype: HTMLSamiItemSlidingElement;
+        new (): HTMLSamiItemSlidingElement;
     };
     /**
      * Itinerario de viaje («Mi viaje»): días en una línea de tiempo, cada uno con
@@ -10190,6 +10445,20 @@ declare global {
         new (): HTMLSamiRatingBreakdownElement;
     };
     /**
+     * Deslizar para actualizar (pull to refresh). Envuelve el contenido de una lista:
+     * al tirar hacia abajo estando arriba del todo aparece el indicador y, al soltar
+     * pasado el umbral, emite `samiRefresh`. Llama a `detail.complete()` (o al método
+     * `complete()`) cuando lleguen los datos. Funciona con el dedo y con el ratón.
+     * Sin gestos (teclado o lector de pantalla), ofrece la misma acción con el método
+     * `refresh()`: pon un botón «Actualizar» en la barra.
+     */
+    interface HTMLSamiRefresherElement extends Components.SamiRefresher, HTMLStencilElement {
+    }
+    var HTMLSamiRefresherElement: {
+        prototype: HTMLSamiRefresherElement;
+        new (): HTMLSamiRefresherElement;
+    };
+    /**
      * Tarjeta de informe guardado: título enlazado (toda la tarjeta es clicable),
      * vista previa del gráfico, cifra principal, programación y menú de acciones.
      * Vista `card` (cuadrícula) o `list` (fila).
@@ -10325,6 +10594,19 @@ declare global {
     var HTMLSamiShareElement: {
         prototype: HTMLSamiShareElement;
         new (): HTMLSamiShareElement;
+    };
+    /**
+     * Hoja inferior con alturas de parada (bottom sheet): sube desde abajo y se queda en
+     * una de sus alturas (`breakpoints`, fracciones de la pantalla). Se arrastra por el asa
+     * o la cabecera; al soltar va a la altura más cercana y, si se baja del todo, se cierra.
+     * Con teclado, el asa es un botón: Enter cambia de altura y ↑ ↓ suben o bajan.
+     * Se cierra con Esc, con el fondo, con el botón «atrás» de Android o con `dismiss()`.
+     */
+    interface HTMLSamiSheetElement extends Components.SamiSheet, HTMLStencilElement {
+    }
+    var HTMLSamiSheetElement: {
+        prototype: HTMLSamiSheetElement;
+        new (): HTMLSamiSheetElement;
     };
     interface HTMLSamiSidebarElement extends Components.SamiSidebar, HTMLStencilElement {
     }
@@ -10824,6 +11106,7 @@ declare global {
         "sami-accordion": HTMLSamiAccordionElement;
         "sami-accordion-item": HTMLSamiAccordionItemElement;
         "sami-account-button": HTMLSamiAccountButtonElement;
+        "sami-action-sheet": HTMLSamiActionSheetElement;
         "sami-alert": HTMLSamiAlertElement;
         "sami-alert-dialog": HTMLSamiAlertDialogElement;
         "sami-amenities": HTMLSamiAmenitiesElement;
@@ -10899,8 +11182,10 @@ declare global {
         "sami-image-cropper": HTMLSamiImageCropperElement;
         "sami-image-zoom": HTMLSamiImageZoomElement;
         "sami-img": HTMLSamiImgElement;
+        "sami-infinite-scroll": HTMLSamiInfiniteScrollElement;
         "sami-input": HTMLSamiInputElement;
         "sami-invoice": HTMLSamiInvoiceElement;
+        "sami-item-sliding": HTMLSamiItemSlidingElement;
         "sami-itinerary": HTMLSamiItineraryElement;
         "sami-kanban": HTMLSamiKanbanElement;
         "sami-kbd": HTMLSamiKbdElement;
@@ -10948,6 +11233,7 @@ declare global {
         "sami-range-calendar": HTMLSamiRangeCalendarElement;
         "sami-rating": HTMLSamiRatingElement;
         "sami-rating-breakdown": HTMLSamiRatingBreakdownElement;
+        "sami-refresher": HTMLSamiRefresherElement;
         "sami-report-card": HTMLSamiReportCardElement;
         "sami-review-score": HTMLSamiReviewScoreElement;
         "sami-rich-text": HTMLSamiRichTextElement;
@@ -10959,6 +11245,7 @@ declare global {
         "sami-segmented": HTMLSamiSegmentedElement;
         "sami-select": HTMLSamiSelectElement;
         "sami-share": HTMLSamiShareElement;
+        "sami-sheet": HTMLSamiSheetElement;
         "sami-sidebar": HTMLSamiSidebarElement;
         "sami-sidebar-dashboard": HTMLSamiSidebarDashboardElement;
         "sami-site-footer": HTMLSamiSiteFooterElement;
@@ -11084,6 +11371,44 @@ declare namespace LocalJSX {
           * Estado de presencia del avatar.
          */
         "status"?: 'online' | 'away' | 'busy' | 'offline';
+    }
+    /**
+     * Hoja de acciones (action sheet): lista de opciones que sube desde abajo, con
+     * Cancelar aparte. Tiene el mismo diseño de SAMI en Android, iOS y escritorio; en
+     * pantallas anchas no pasa de 640 px y queda centrada.
+     * Atrapa el foco, se cierra con Esc, con el fondo o con el botón «atrás» de Android,
+     * y devuelve el foco al elemento que la abrió.
+     * Desde código: `const { value } = await sami.actionSheet({ heading, buttons })`.
+     */
+    interface SamiActionSheet {
+        /**
+          * Acciones: JSON o array de `{ label, value?, icon?, role?, disabled? }`.
+         */
+        "buttons"?: string | ActionSheetButton[];
+        /**
+          * Texto del botón Cancelar si `buttons` no trae uno con `role: 'cancel'`. Vacío para quitarlo.
+         */
+        "cancelLabel"?: string;
+        /**
+          * Texto bajo el título.
+         */
+        "description"?: string;
+        /**
+          * Título (opcional) sobre las acciones.
+         */
+        "heading"?: string;
+        /**
+          * Se emite al cerrar, con lo elegido o `{ role: 'cancel' }`.
+         */
+        "onSamiClose"?: (event: SamiActionSheetCustomEvent<ActionSheetResult>) => void;
+        /**
+          * Se emite al elegir una acción: `{ value, role, index }`.
+         */
+        "onSamiSelect"?: (event: SamiActionSheetCustomEvent<ActionSheetResult>) => void;
+        /**
+          * Abierta.
+         */
+        "open"?: boolean;
     }
     /**
      * Aviso en línea sobre el estado de la página o de una sección.
@@ -14510,6 +14835,35 @@ declare namespace LocalJSX {
          */
         "width"?: string;
     }
+    /**
+     * Scroll infinito: ponlo al final de una lista. Cuando queda a `threshold` del borde
+     * visible emite `samiInfinite`; añade la página nueva y llama a `detail.complete()`.
+     * Con `disabled` deja de pedir (no hay más datos) y muestra `end-text` si lo tiene.
+     * Accesible: siempre ofrece un botón «Cargar más», visible al recibir el foco o si el
+     * navegador no tiene IntersectionObserver, para teclado y lectores de pantalla.
+     */
+    interface SamiInfiniteScroll {
+        /**
+          * No pide más (se acabaron los datos o hubo un error).
+         */
+        "disabled"?: boolean;
+        /**
+          * Texto al final, con `disabled` (por ejemplo «No hay más mensajes»).
+         */
+        "endText"?: string;
+        /**
+          * Texto mientras carga.
+         */
+        "loadingText"?: string;
+        /**
+          * Se emite al acercarse al final. Llama a `detail.complete()` cuando la página nueva esté añadida.
+         */
+        "onSamiInfinite"?: (event: SamiInfiniteScrollCustomEvent<InfiniteDetail>) => void;
+        /**
+          * Distancia al borde visible a la que se pide la página siguiente (CSS: `200px`, `15%`…).
+         */
+        "threshold"?: string;
+    }
     interface SamiInput {
         /**
           * Alineación del texto (`left`, `center`, `right`).
@@ -14622,6 +14976,35 @@ declare namespace LocalJSX {
           * Mensaje final del ticket.
          */
         "thanks"?: string;
+    }
+    /**
+     * Elemento de lista con acciones al deslizar (swipe), como en el correo del móvil:
+     * hacia la izquierda muestra `end-actions` (archivar, eliminar) y hacia la derecha
+     * `start-actions` (marcar, fijar). Deslizar del todo ejecuta la acción `expandable`.
+     * Con teclado: Tab llega a las acciones y el elemento se abre solo; Esc lo cierra.
+     * Funciona con el dedo y con el ratón. Al abrir uno, se cierran los demás.
+     */
+    interface SamiItemSliding {
+        /**
+          * Desactiva el gesto.
+         */
+        "disabled"?: boolean;
+        /**
+          * Acciones a la derecha (se ven al deslizar hacia la izquierda). JSON o array.
+         */
+        "endActions"?: string | SlidingAction[];
+        /**
+          * Se emite al usar una acción: `{ value, side }`. El elemento se cierra solo.
+         */
+        "onSamiAction"?: (event: SamiItemSlidingCustomEvent<{ value: string; side: SlidingSide }>) => void;
+        /**
+          * Se emite al abrir (`side`) o cerrar (`side: null`).
+         */
+        "onSamiOpenChange"?: (event: SamiItemSlidingCustomEvent<{ side: SlidingSide | null }>) => void;
+        /**
+          * Acciones a la izquierda (se ven al deslizar hacia la derecha). JSON o array.
+         */
+        "startActions"?: string | SlidingAction[];
     }
     /**
      * Itinerario de viaje («Mi viaje»): días en una línea de tiempo, cada uno con
@@ -17032,6 +17415,44 @@ declare namespace LocalJSX {
         "scale"?: number;
     }
     /**
+     * Deslizar para actualizar (pull to refresh). Envuelve el contenido de una lista:
+     * al tirar hacia abajo estando arriba del todo aparece el indicador y, al soltar
+     * pasado el umbral, emite `samiRefresh`. Llama a `detail.complete()` (o al método
+     * `complete()`) cuando lleguen los datos. Funciona con el dedo y con el ratón.
+     * Sin gestos (teclado o lector de pantalla), ofrece la misma acción con el método
+     * `refresh()`: pon un botón «Actualizar» en la barra.
+     */
+    interface SamiRefresher {
+        /**
+          * Desactiva el gesto.
+         */
+        "disabled"?: boolean;
+        /**
+          * Avance del gesto, de 0 a 1 (para animaciones propias).
+         */
+        "onSamiPull"?: (event: SamiRefresherCustomEvent<{ progress: number }>) => void;
+        /**
+          * Se emite al soltar pasado el umbral (o con `refresh()`). Llama a `detail.complete()` al terminar.
+         */
+        "onSamiRefresh"?: (event: SamiRefresherCustomEvent<RefreshDetail>) => void;
+        /**
+          * Texto mientras se tira.
+         */
+        "pullText"?: string;
+        /**
+          * Texto mientras se actualiza.
+         */
+        "refreshingText"?: string;
+        /**
+          * Texto cuando ya se puede soltar.
+         */
+        "releaseText"?: string;
+        /**
+          * Distancia (px) que hay que tirar para actualizar.
+         */
+        "threshold"?: number;
+    }
+    /**
      * Tarjeta de informe guardado: título enlazado (toda la tarjeta es clicable),
      * vista previa del gráfico, cifra principal, programación y menú de acciones.
      * Vista `card` (cuadrícula) o `list` (fila).
@@ -17583,6 +18004,55 @@ declare namespace LocalJSX {
           * `menu` (botón con panel) o `buttons` (lista a la vista).
          */
         "variant"?: 'menu' | 'buttons';
+    }
+    /**
+     * Hoja inferior con alturas de parada (bottom sheet): sube desde abajo y se queda en
+     * una de sus alturas (`breakpoints`, fracciones de la pantalla). Se arrastra por el asa
+     * o la cabecera; al soltar va a la altura más cercana y, si se baja del todo, se cierra.
+     * Con teclado, el asa es un botón: Enter cambia de altura y ↑ ↓ suben o bajan.
+     * Se cierra con Esc, con el fondo, con el botón «atrás» de Android o con `dismiss()`.
+     */
+    interface SamiSheet {
+        /**
+          * Alturas de parada, de 0 a 1 (fracción del alto de la pantalla): JSON o array.
+         */
+        "breakpoints"?: string | number[];
+        /**
+          * Muestra el botón Cerrar en la cabecera.
+         */
+        "closeButton"?: boolean;
+        /**
+          * Se puede cerrar con el fondo, Esc o arrastrando hacia abajo.
+         */
+        "dismissible"?: boolean;
+        /**
+          * Muestra el asa para arrastrar.
+         */
+        "handle"?: boolean;
+        /**
+          * Título de la hoja.
+         */
+        "heading"?: string;
+        /**
+          * Altura al abrir (una de `breakpoints`; por defecto la primera).
+         */
+        "initialBreakpoint"?: number;
+        /**
+          * Se emite al cambiar de altura: `{ value }`.
+         */
+        "onSamiBreakpoint"?: (event: SamiSheetCustomEvent<{ value: number }>) => void;
+        /**
+          * Se emite al cerrar.
+         */
+        "onSamiClose"?: (event: SamiSheetCustomEvent<void>) => void;
+        /**
+          * Se emite al abrir.
+         */
+        "onSamiOpen"?: (event: SamiSheetCustomEvent<void>) => void;
+        /**
+          * Abierta.
+         */
+        "open"?: boolean;
     }
     interface SamiSidebar {
     }
@@ -19363,6 +19833,7 @@ declare namespace LocalJSX {
         "sami-accordion": SamiAccordion;
         "sami-accordion-item": SamiAccordionItem;
         "sami-account-button": SamiAccountButton;
+        "sami-action-sheet": SamiActionSheet;
         "sami-alert": SamiAlert;
         "sami-alert-dialog": SamiAlertDialog;
         "sami-amenities": SamiAmenities;
@@ -19438,8 +19909,10 @@ declare namespace LocalJSX {
         "sami-image-cropper": SamiImageCropper;
         "sami-image-zoom": SamiImageZoom;
         "sami-img": SamiImg;
+        "sami-infinite-scroll": SamiInfiniteScroll;
         "sami-input": SamiInput;
         "sami-invoice": SamiInvoice;
+        "sami-item-sliding": SamiItemSliding;
         "sami-itinerary": SamiItinerary;
         "sami-kanban": SamiKanban;
         "sami-kbd": SamiKbd;
@@ -19487,6 +19960,7 @@ declare namespace LocalJSX {
         "sami-range-calendar": SamiRangeCalendar;
         "sami-rating": SamiRating;
         "sami-rating-breakdown": SamiRatingBreakdown;
+        "sami-refresher": SamiRefresher;
         "sami-report-card": SamiReportCard;
         "sami-review-score": SamiReviewScore;
         "sami-rich-text": SamiRichText;
@@ -19498,6 +19972,7 @@ declare namespace LocalJSX {
         "sami-segmented": SamiSegmented;
         "sami-select": SamiSelect;
         "sami-share": SamiShare;
+        "sami-sheet": SamiSheet;
         "sami-sidebar": SamiSidebar;
         "sami-sidebar-dashboard": SamiSidebarDashboard;
         "sami-site-footer": SamiSiteFooter;
@@ -19564,6 +20039,15 @@ declare module "@stencil/core" {
              * En pantallas estrechas (o con `compact`) solo se ve el avatar.
              */
             "sami-account-button": LocalJSX.SamiAccountButton & JSXBase.HTMLAttributes<HTMLSamiAccountButtonElement>;
+            /**
+             * Hoja de acciones (action sheet): lista de opciones que sube desde abajo, con
+             * Cancelar aparte. Tiene el mismo diseño de SAMI en Android, iOS y escritorio; en
+             * pantallas anchas no pasa de 640 px y queda centrada.
+             * Atrapa el foco, se cierra con Esc, con el fondo o con el botón «atrás» de Android,
+             * y devuelve el foco al elemento que la abrió.
+             * Desde código: `const { value } = await sami.actionSheet({ heading, buttons })`.
+             */
+            "sami-action-sheet": LocalJSX.SamiActionSheet & JSXBase.HTMLAttributes<HTMLSamiActionSheetElement>;
             /**
              * Aviso en línea sobre el estado de la página o de una sección.
              * El color nunca va solo: lleva icono y, para lectores de pantalla, el nombre del tono.
@@ -20073,6 +20557,14 @@ declare module "@stencil/core" {
              */
             "sami-image-zoom": LocalJSX.SamiImageZoom & JSXBase.HTMLAttributes<HTMLSamiImageZoomElement>;
             "sami-img": LocalJSX.SamiImg & JSXBase.HTMLAttributes<HTMLSamiImgElement>;
+            /**
+             * Scroll infinito: ponlo al final de una lista. Cuando queda a `threshold` del borde
+             * visible emite `samiInfinite`; añade la página nueva y llama a `detail.complete()`.
+             * Con `disabled` deja de pedir (no hay más datos) y muestra `end-text` si lo tiene.
+             * Accesible: siempre ofrece un botón «Cargar más», visible al recibir el foco o si el
+             * navegador no tiene IntersectionObserver, para teclado y lectores de pantalla.
+             */
+            "sami-infinite-scroll": LocalJSX.SamiInfiniteScroll & JSXBase.HTMLAttributes<HTMLSamiInfiniteScrollElement>;
             "sami-input": LocalJSX.SamiInput & JSXBase.HTMLAttributes<HTMLSamiInputElement>;
             /**
              * Comprobante de pago listo para ver, imprimir o enviar: boleta, factura, nota
@@ -20084,6 +20576,14 @@ declare module "@stencil/core" {
              * marca de agua «ANULADO». La hoja de estilos de impresión deja solo el documento.
              */
             "sami-invoice": LocalJSX.SamiInvoice & JSXBase.HTMLAttributes<HTMLSamiInvoiceElement>;
+            /**
+             * Elemento de lista con acciones al deslizar (swipe), como en el correo del móvil:
+             * hacia la izquierda muestra `end-actions` (archivar, eliminar) y hacia la derecha
+             * `start-actions` (marcar, fijar). Deslizar del todo ejecuta la acción `expandable`.
+             * Con teclado: Tab llega a las acciones y el elemento se abre solo; Esc lo cierra.
+             * Funciona con el dedo y con el ratón. Al abrir uno, se cierran los demás.
+             */
+            "sami-item-sliding": LocalJSX.SamiItemSliding & JSXBase.HTMLAttributes<HTMLSamiItemSlidingElement>;
             /**
              * Itinerario de viaje («Mi viaje»): días en una línea de tiempo, cada uno con
              * sus actividades (foto, hora, estado), un menú por actividad y «Agregar
@@ -20412,6 +20912,15 @@ declare module "@stencil/core" {
              */
             "sami-rating-breakdown": LocalJSX.SamiRatingBreakdown & JSXBase.HTMLAttributes<HTMLSamiRatingBreakdownElement>;
             /**
+             * Deslizar para actualizar (pull to refresh). Envuelve el contenido de una lista:
+             * al tirar hacia abajo estando arriba del todo aparece el indicador y, al soltar
+             * pasado el umbral, emite `samiRefresh`. Llama a `detail.complete()` (o al método
+             * `complete()`) cuando lleguen los datos. Funciona con el dedo y con el ratón.
+             * Sin gestos (teclado o lector de pantalla), ofrece la misma acción con el método
+             * `refresh()`: pon un botón «Actualizar» en la barra.
+             */
+            "sami-refresher": LocalJSX.SamiRefresher & JSXBase.HTMLAttributes<HTMLSamiRefresherElement>;
+            /**
              * Tarjeta de informe guardado: título enlazado (toda la tarjeta es clicable),
              * vista previa del gráfico, cifra principal, programación y menú de acciones.
              * Vista `card` (cuadrícula) o `list` (fila).
@@ -20493,6 +21002,14 @@ declare module "@stencil/core" {
              * muestra la lista siempre a la vista.
              */
             "sami-share": LocalJSX.SamiShare & JSXBase.HTMLAttributes<HTMLSamiShareElement>;
+            /**
+             * Hoja inferior con alturas de parada (bottom sheet): sube desde abajo y se queda en
+             * una de sus alturas (`breakpoints`, fracciones de la pantalla). Se arrastra por el asa
+             * o la cabecera; al soltar va a la altura más cercana y, si se baja del todo, se cierra.
+             * Con teclado, el asa es un botón: Enter cambia de altura y ↑ ↓ suben o bajan.
+             * Se cierra con Esc, con el fondo, con el botón «atrás» de Android o con `dismiss()`.
+             */
+            "sami-sheet": LocalJSX.SamiSheet & JSXBase.HTMLAttributes<HTMLSamiSheetElement>;
             "sami-sidebar": LocalJSX.SamiSidebar & JSXBase.HTMLAttributes<HTMLSamiSidebarElement>;
             "sami-sidebar-dashboard": LocalJSX.SamiSidebarDashboard & JSXBase.HTMLAttributes<HTMLSamiSidebarDashboardElement>;
             /**

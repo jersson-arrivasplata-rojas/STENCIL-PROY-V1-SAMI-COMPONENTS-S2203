@@ -35,6 +35,17 @@ export const SamiAccountButton = /*@__PURE__*/ defineContainer<JSX.SamiAccountBu
 ]);
 
 
+export const SamiActionSheet = /*@__PURE__*/ defineContainer<JSX.SamiActionSheet>('sami-action-sheet', undefined, [
+  'heading',
+  'description',
+  'buttons',
+  'open',
+  'cancelLabel',
+  'samiSelect',
+  'samiClose'
+]);
+
+
 export const SamiAlert = /*@__PURE__*/ defineContainer<JSX.SamiAlert>('sami-alert', undefined, [
   'tone',
   'variant',
@@ -1053,6 +1064,15 @@ export const SamiImg = /*@__PURE__*/ defineContainer<JSX.SamiImg>('sami-img', un
 ]);
 
 
+export const SamiInfiniteScroll = /*@__PURE__*/ defineContainer<JSX.SamiInfiniteScroll>('sami-infinite-scroll', undefined, [
+  'threshold',
+  'disabled',
+  'loadingText',
+  'endText',
+  'samiInfinite'
+]);
+
+
 export const SamiInput = /*@__PURE__*/ defineContainer<JSX.SamiInput>('sami-input', undefined, [
   'align',
   'type',
@@ -1083,6 +1103,15 @@ export const SamiInvoice = /*@__PURE__*/ defineContainer<JSX.SamiInvoice>('sami-
   'thanks',
   'format',
   'status'
+]);
+
+
+export const SamiItemSliding = /*@__PURE__*/ defineContainer<JSX.SamiItemSliding>('sami-item-sliding', undefined, [
+  'startActions',
+  'endActions',
+  'disabled',
+  'samiAction',
+  'samiOpenChange'
 ]);
 
 
@@ -1793,6 +1822,17 @@ export const SamiRatingBreakdown = /*@__PURE__*/ defineContainer<JSX.SamiRatingB
   'categories',
   'scale',
   'heading'
+]);
+
+
+export const SamiRefresher = /*@__PURE__*/ defineContainer<JSX.SamiRefresher>('sami-refresher', undefined, [
+  'threshold',
+  'disabled',
+  'pullText',
+  'releaseText',
+  'refreshingText',
+  'samiRefresh',
+  'samiPull'
 ]);
 
 

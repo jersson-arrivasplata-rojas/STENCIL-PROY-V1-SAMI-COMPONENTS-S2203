@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T03:17:35",
+  "timestamp": "2026-12-13T04:31:41",
   "compiler": {
     "name": "@stencil/core",
     "version": "2.22.3",
@@ -378,6 +378,158 @@
       }
     },
     {
+      "filePath": "./src/components/mobile/action-sheet/action-sheet.tsx",
+      "encapsulation": "none",
+      "tag": "sami-action-sheet",
+      "docs": "Hoja de acciones (action sheet): lista de opciones que sube desde abajo, con\nCancelar aparte. Tiene el mismo diseño de SAMI en Android, iOS y escritorio; en\npantallas anchas no pasa de 640 px y queda centrada.\nAtrapa el foco, se cierra con Esc, con el fondo o con el botón «atrás» de Android,\ny devuelve el foco al elemento que la abrió.\n\nDesde código: `const { value } = await sami.actionSheet({ heading, buttons })`.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "buttons",
+          "type": "ActionSheetButton[] | string",
+          "mutable": false,
+          "attr": "buttons",
+          "reflectToAttr": false,
+          "docs": "Acciones: JSON o array de `{ label, value?, icon?, role?, disabled? }`.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "ActionSheetButton[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "mutable": false,
+          "attr": "cancel-label",
+          "reflectToAttr": false,
+          "docs": "Texto del botón Cancelar si `buttons` no trae uno con `role: 'cancel'`. Vacío para quitarlo.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "mutable": false,
+          "attr": "description",
+          "reflectToAttr": false,
+          "docs": "Texto bajo el título.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "mutable": false,
+          "attr": "heading",
+          "reflectToAttr": false,
+          "docs": "Título (opcional) sobre las acciones.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "mutable": true,
+          "attr": "open",
+          "reflectToAttr": true,
+          "docs": "Abierta.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "dismiss",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "dismiss() => Promise<void>",
+          "parameters": [],
+          "docs": "Cierra la hoja (como cancelar).",
+          "docsTags": []
+        },
+        {
+          "name": "present",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "present() => Promise<void>",
+          "parameters": [],
+          "docs": "Abre la hoja.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiClose",
+          "detail": "ActionSheetResult",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al cerrar, con lo elegido o `{ role: 'cancel' }`.",
+          "docsTags": []
+        },
+        {
+          "event": "samiSelect",
+          "detail": "ActionSheetResult",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al elegir una acción: `{ value, role, index }`.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-action-sheet": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/molecules/alert/alert.tsx",
       "encapsulation": "none",
       "tag": "sami-alert",
@@ -445,7 +597,7 @@
         },
         {
           "name": "tone",
-          "type": "\"loading\" | \"info\" | \"success\" | \"warning\" | \"error\" | \"completed\" | \"pending\" | \"neutral\" | \"accent\" | \"danger\" | \"critical\" | \"discovery\" | \"processing\" | \"failed\" | \"cancelled\" | \"confirmation\" | \"disabled\" | \"online\" | \"offline\" | \"maintenance\" | \"degraded\" | \"new\" | \"updated\" | \"deprecated\" | \"experimental\" | \"secure\" | \"unauthorized\" | \"forbidden\" | \"expired\" | (string & {})",
+          "type": "\"disabled\" | \"error\" | \"loading\" | \"info\" | \"success\" | \"warning\" | \"completed\" | \"pending\" | \"online\" | \"neutral\" | \"accent\" | \"danger\" | \"critical\" | \"discovery\" | \"processing\" | \"failed\" | \"cancelled\" | \"confirmation\" | \"offline\" | \"maintenance\" | \"degraded\" | \"new\" | \"updated\" | \"deprecated\" | \"experimental\" | \"secure\" | \"unauthorized\" | \"forbidden\" | \"expired\" | (string & {})",
           "mutable": false,
           "attr": "tone",
           "reflectToAttr": true,
@@ -453,6 +605,14 @@
           "docsTags": [],
           "default": "'info'",
           "values": [
+            {
+              "value": "disabled",
+              "type": "string"
+            },
+            {
+              "value": "error",
+              "type": "string"
+            },
             {
               "value": "loading",
               "type": "string"
@@ -470,15 +630,15 @@
               "type": "string"
             },
             {
-              "value": "error",
-              "type": "string"
-            },
-            {
               "value": "completed",
               "type": "string"
             },
             {
               "value": "pending",
+              "type": "string"
+            },
+            {
+              "value": "online",
               "type": "string"
             },
             {
@@ -515,14 +675,6 @@
             },
             {
               "value": "confirmation",
-              "type": "string"
-            },
-            {
-              "value": "disabled",
-              "type": "string"
-            },
-            {
-              "value": "online",
               "type": "string"
             },
             {
@@ -827,7 +979,7 @@
         },
         {
           "name": "tone",
-          "type": "\"loading\" | \"info\" | \"success\" | \"warning\" | \"error\" | \"completed\" | \"pending\" | \"neutral\" | \"accent\" | \"danger\" | \"critical\" | \"discovery\" | \"processing\" | \"failed\" | \"cancelled\" | \"confirmation\" | \"disabled\" | \"online\" | \"offline\" | \"maintenance\" | \"degraded\" | \"new\" | \"updated\" | \"deprecated\" | \"experimental\" | \"secure\" | \"unauthorized\" | \"forbidden\" | \"expired\" | (string & {}) | \"question\"",
+          "type": "\"disabled\" | \"error\" | \"loading\" | \"info\" | \"success\" | \"warning\" | \"completed\" | \"pending\" | \"online\" | \"neutral\" | \"accent\" | \"danger\" | \"critical\" | \"discovery\" | \"processing\" | \"failed\" | \"cancelled\" | \"confirmation\" | \"offline\" | \"maintenance\" | \"degraded\" | \"new\" | \"updated\" | \"deprecated\" | \"experimental\" | \"secure\" | \"unauthorized\" | \"forbidden\" | \"expired\" | (string & {}) | \"question\"",
           "mutable": false,
           "attr": "tone",
           "reflectToAttr": true,
@@ -835,6 +987,14 @@
           "docsTags": [],
           "default": "'info'",
           "values": [
+            {
+              "value": "disabled",
+              "type": "string"
+            },
+            {
+              "value": "error",
+              "type": "string"
+            },
             {
               "value": "loading",
               "type": "string"
@@ -852,15 +1012,15 @@
               "type": "string"
             },
             {
-              "value": "error",
-              "type": "string"
-            },
-            {
               "value": "completed",
               "type": "string"
             },
             {
               "value": "pending",
+              "type": "string"
+            },
+            {
+              "value": "online",
               "type": "string"
             },
             {
@@ -897,14 +1057,6 @@
             },
             {
               "value": "confirmation",
-              "type": "string"
-            },
-            {
-              "value": "disabled",
-              "type": "string"
-            },
-            {
-              "value": "online",
               "type": "string"
             },
             {
@@ -2175,7 +2327,7 @@
         },
         {
           "name": "tone",
-          "type": "\"loading\" | \"info\" | \"success\" | \"warning\" | \"error\" | \"completed\" | \"pending\" | \"neutral\" | \"accent\" | \"danger\" | \"critical\" | \"discovery\" | \"processing\" | \"failed\" | \"cancelled\" | \"confirmation\" | \"disabled\" | \"online\" | \"offline\" | \"maintenance\" | \"degraded\" | \"new\" | \"updated\" | \"deprecated\" | \"experimental\" | \"secure\" | \"unauthorized\" | \"forbidden\" | \"expired\" | (string & {})",
+          "type": "\"disabled\" | \"error\" | \"loading\" | \"info\" | \"success\" | \"warning\" | \"completed\" | \"pending\" | \"online\" | \"neutral\" | \"accent\" | \"danger\" | \"critical\" | \"discovery\" | \"processing\" | \"failed\" | \"cancelled\" | \"confirmation\" | \"offline\" | \"maintenance\" | \"degraded\" | \"new\" | \"updated\" | \"deprecated\" | \"experimental\" | \"secure\" | \"unauthorized\" | \"forbidden\" | \"expired\" | (string & {})",
           "mutable": false,
           "attr": "tone",
           "reflectToAttr": false,
@@ -2183,6 +2335,14 @@
           "docsTags": [],
           "default": "'accent'",
           "values": [
+            {
+              "value": "disabled",
+              "type": "string"
+            },
+            {
+              "value": "error",
+              "type": "string"
+            },
             {
               "value": "loading",
               "type": "string"
@@ -2200,15 +2360,15 @@
               "type": "string"
             },
             {
-              "value": "error",
-              "type": "string"
-            },
-            {
               "value": "completed",
               "type": "string"
             },
             {
               "value": "pending",
+              "type": "string"
+            },
+            {
+              "value": "online",
               "type": "string"
             },
             {
@@ -2245,14 +2405,6 @@
             },
             {
               "value": "confirmation",
-              "type": "string"
-            },
-            {
-              "value": "disabled",
-              "type": "string"
-            },
-            {
-              "value": "online",
               "type": "string"
             },
             {
@@ -2751,7 +2903,7 @@
         },
         {
           "name": "tone",
-          "type": "\"loading\" | \"info\" | \"success\" | \"warning\" | \"error\" | \"completed\" | \"pending\" | \"neutral\" | \"accent\" | \"danger\" | \"critical\" | \"discovery\" | \"processing\" | \"failed\" | \"cancelled\" | \"confirmation\" | \"disabled\" | \"online\" | \"offline\" | \"maintenance\" | \"degraded\" | \"new\" | \"updated\" | \"deprecated\" | \"experimental\" | \"secure\" | \"unauthorized\" | \"forbidden\" | \"expired\" | (string & {})",
+          "type": "\"disabled\" | \"error\" | \"loading\" | \"info\" | \"success\" | \"warning\" | \"completed\" | \"pending\" | \"online\" | \"neutral\" | \"accent\" | \"danger\" | \"critical\" | \"discovery\" | \"processing\" | \"failed\" | \"cancelled\" | \"confirmation\" | \"offline\" | \"maintenance\" | \"degraded\" | \"new\" | \"updated\" | \"deprecated\" | \"experimental\" | \"secure\" | \"unauthorized\" | \"forbidden\" | \"expired\" | (string & {})",
           "mutable": false,
           "attr": "tone",
           "reflectToAttr": true,
@@ -2759,6 +2911,14 @@
           "docsTags": [],
           "default": "'neutral'",
           "values": [
+            {
+              "value": "disabled",
+              "type": "string"
+            },
+            {
+              "value": "error",
+              "type": "string"
+            },
             {
               "value": "loading",
               "type": "string"
@@ -2776,15 +2936,15 @@
               "type": "string"
             },
             {
-              "value": "error",
-              "type": "string"
-            },
-            {
               "value": "completed",
               "type": "string"
             },
             {
               "value": "pending",
+              "type": "string"
+            },
+            {
+              "value": "online",
               "type": "string"
             },
             {
@@ -2821,14 +2981,6 @@
             },
             {
               "value": "confirmation",
-              "type": "string"
-            },
-            {
-              "value": "disabled",
-              "type": "string"
-            },
-            {
-              "value": "online",
               "type": "string"
             },
             {
@@ -3121,7 +3273,7 @@
         },
         {
           "name": "tone",
-          "type": "\"loading\" | \"info\" | \"success\" | \"warning\" | \"error\" | \"completed\" | \"pending\" | \"neutral\" | \"accent\" | \"danger\" | \"critical\" | \"discovery\" | \"processing\" | \"failed\" | \"cancelled\" | \"confirmation\" | \"disabled\" | \"online\" | \"offline\" | \"maintenance\" | \"degraded\" | \"new\" | \"updated\" | \"deprecated\" | \"experimental\" | \"secure\" | \"unauthorized\" | \"forbidden\" | \"expired\" | (string & {})",
+          "type": "\"disabled\" | \"error\" | \"loading\" | \"info\" | \"success\" | \"warning\" | \"completed\" | \"pending\" | \"online\" | \"neutral\" | \"accent\" | \"danger\" | \"critical\" | \"discovery\" | \"processing\" | \"failed\" | \"cancelled\" | \"confirmation\" | \"offline\" | \"maintenance\" | \"degraded\" | \"new\" | \"updated\" | \"deprecated\" | \"experimental\" | \"secure\" | \"unauthorized\" | \"forbidden\" | \"expired\" | (string & {})",
           "mutable": false,
           "attr": "tone",
           "reflectToAttr": true,
@@ -3129,6 +3281,14 @@
           "docsTags": [],
           "default": "'info'",
           "values": [
+            {
+              "value": "disabled",
+              "type": "string"
+            },
+            {
+              "value": "error",
+              "type": "string"
+            },
             {
               "value": "loading",
               "type": "string"
@@ -3146,15 +3306,15 @@
               "type": "string"
             },
             {
-              "value": "error",
-              "type": "string"
-            },
-            {
               "value": "completed",
               "type": "string"
             },
             {
               "value": "pending",
+              "type": "string"
+            },
+            {
+              "value": "online",
               "type": "string"
             },
             {
@@ -3191,14 +3351,6 @@
             },
             {
               "value": "confirmation",
-              "type": "string"
-            },
-            {
-              "value": "disabled",
-              "type": "string"
-            },
-            {
-              "value": "online",
               "type": "string"
             },
             {
@@ -15906,6 +16058,7 @@
       "dependents": [
         "sami-accordion-item",
         "sami-account-button",
+        "sami-action-sheet",
         "sami-alert",
         "sami-alert-dialog",
         "sami-amenities",
@@ -15953,6 +16106,7 @@
         "sami-filter-pill",
         "sami-guest-picker",
         "sami-image-zoom",
+        "sami-item-sliding",
         "sami-itinerary",
         "sami-kanban",
         "sami-language-switcher",
@@ -15985,6 +16139,7 @@
         "sami-quiz",
         "sami-radio-group",
         "sami-rating-breakdown",
+        "sami-refresher",
         "sami-review-score",
         "sami-rich-text",
         "sami-search-field",
@@ -16026,6 +16181,9 @@
           "sami-icon"
         ],
         "sami-account-button": [
+          "sami-icon"
+        ],
+        "sami-action-sheet": [
           "sami-icon"
         ],
         "sami-alert": [
@@ -16169,6 +16327,9 @@
         "sami-image-zoom": [
           "sami-icon"
         ],
+        "sami-item-sliding": [
+          "sami-icon"
+        ],
         "sami-itinerary": [
           "sami-icon"
         ],
@@ -16263,6 +16424,9 @@
           "sami-icon"
         ],
         "sami-rating-breakdown": [
+          "sami-icon"
+        ],
+        "sami-refresher": [
           "sami-icon"
         ],
         "sami-review-score": [
@@ -17104,6 +17268,130 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "./src/components/mobile/infinite-scroll/infinite-scroll.tsx",
+      "encapsulation": "none",
+      "tag": "sami-infinite-scroll",
+      "docs": "Scroll infinito: ponlo al final de una lista. Cuando queda a `threshold` del borde\r\nvisible emite `samiInfinite`; añade la página nueva y llama a `detail.complete()`.\r\nCon `disabled` deja de pedir (no hay más datos) y muestra `end-text` si lo tiene.\r\n\r\nAccesible: siempre ofrece un botón «Cargar más», visible al recibir el foco o si el\r\nnavegador no tiene IntersectionObserver, para teclado y lectores de pantalla.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": true,
+          "docs": "No pide más (se acabaron los datos o hubo un error).",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "endText",
+          "type": "string",
+          "mutable": false,
+          "attr": "end-text",
+          "reflectToAttr": false,
+          "docs": "Texto al final, con `disabled` (por ejemplo «No hay más mensajes»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "loadingText",
+          "type": "string",
+          "mutable": false,
+          "attr": "loading-text",
+          "reflectToAttr": false,
+          "docs": "Texto mientras carga.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "threshold",
+          "type": "string",
+          "mutable": false,
+          "attr": "threshold",
+          "reflectToAttr": false,
+          "docs": "Distancia al borde visible a la que se pide la página siguiente (CSS: `200px`, `15%`…).",
+          "docsTags": [],
+          "default": "'200px'",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "complete",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "complete() => Promise<void>",
+          "parameters": [],
+          "docs": "Termina la carga en curso; si el final sigue a la vista, pide la siguiente.",
+          "docsTags": []
+        },
+        {
+          "name": "loadMore",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "loadMore() => Promise<void>",
+          "parameters": [],
+          "docs": "Pide la página siguiente sin esperar al scroll.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiInfinite",
+          "detail": "InfiniteDetail",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al acercarse al final. Llama a `detail.complete()` cuando la página nueva esté añadida.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-spinner"
+      ],
+      "dependencyGraph": {
+        "sami-infinite-scroll": [
+          "sami-spinner"
+        ]
+      }
+    },
+    {
       "filePath": "./src/components/atoms/inputs/input/input.tsx",
       "encapsulation": "none",
       "tag": "sami-input",
@@ -17605,6 +17893,140 @@
       "dependencyGraph": {
         "sami-invoice": [
           "sami-qr-code"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/mobile/item-sliding/item-sliding.tsx",
+      "encapsulation": "none",
+      "tag": "sami-item-sliding",
+      "docs": "Elemento de lista con acciones al deslizar (swipe), como en el correo del móvil:\r\nhacia la izquierda muestra `end-actions` (archivar, eliminar) y hacia la derecha\r\n`start-actions` (marcar, fijar). Deslizar del todo ejecuta la acción `expandable`.\r\n\r\nCon teclado: Tab llega a las acciones y el elemento se abre solo; Esc lo cierra.\r\nFunciona con el dedo y con el ratón. Al abrir uno, se cierran los demás.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- El contenido del elemento (texto, avatar, `sami-list-item`…)."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "Desactiva el gesto.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "endActions",
+          "type": "SlidingAction[] | string",
+          "mutable": false,
+          "attr": "end-actions",
+          "reflectToAttr": false,
+          "docs": "Acciones a la derecha (se ven al deslizar hacia la izquierda). JSON o array.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "SlidingAction[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "startActions",
+          "type": "SlidingAction[] | string",
+          "mutable": false,
+          "attr": "start-actions",
+          "reflectToAttr": false,
+          "docs": "Acciones a la izquierda (se ven al deslizar hacia la derecha). JSON o array.",
+          "docsTags": [],
+          "default": "[]",
+          "values": [
+            {
+              "type": "SlidingAction[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "close",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "close() => Promise<void>",
+          "parameters": [],
+          "docs": "Cierra el elemento.",
+          "docsTags": []
+        },
+        {
+          "name": "open",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "open(side?: SlidingSide) => Promise<void>",
+          "parameters": [],
+          "docs": "Abre un lado.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiAction",
+          "detail": "{ value: string; side: SlidingSide; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al usar una acción: `{ value, side }`. El elemento se cierra solo.",
+          "docsTags": []
+        },
+        {
+          "event": "samiOpenChange",
+          "detail": "{ side: SlidingSide; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al abrir (`side`) o cerrar (`side: null`).",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "El contenido del elemento (texto, avatar, `sami-list-item`…)."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-item-sliding": [
+          "sami-icon"
         ]
       }
     },
@@ -26092,7 +26514,7 @@
         },
         {
           "name": "tone",
-          "type": "ToneOrStatus | \"auto\"",
+          "type": "\"auto\" | ToneOrStatus",
           "mutable": false,
           "attr": "tone",
           "reflectToAttr": false,
@@ -26101,11 +26523,11 @@
           "default": "'accent'",
           "values": [
             {
-              "type": "ToneOrStatus"
-            },
-            {
               "value": "auto",
               "type": "string"
+            },
+            {
+              "type": "ToneOrStatus"
             }
           ],
           "optional": false,
@@ -28329,6 +28751,167 @@
       ],
       "dependencyGraph": {
         "sami-rating-breakdown": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
+      "filePath": "./src/components/mobile/refresher/refresher.tsx",
+      "encapsulation": "none",
+      "tag": "sami-refresher",
+      "docs": "Deslizar para actualizar (pull to refresh). Envuelve el contenido de una lista:\nal tirar hacia abajo estando arriba del todo aparece el indicador y, al soltar\npasado el umbral, emite `samiRefresh`. Llama a `detail.complete()` (o al método\n`complete()`) cuando lleguen los datos. Funciona con el dedo y con el ratón.\n\nSin gestos (teclado o lector de pantalla), ofrece la misma acción con el método\n`refresh()`: pon un botón «Actualizar» en la barra.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- El contenido que se actualiza (lista, tarjetas…)."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "Desactiva el gesto.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false
+        },
+        {
+          "name": "pullText",
+          "type": "string",
+          "mutable": false,
+          "attr": "pull-text",
+          "reflectToAttr": false,
+          "docs": "Texto mientras se tira.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "refreshingText",
+          "type": "string",
+          "mutable": false,
+          "attr": "refreshing-text",
+          "reflectToAttr": false,
+          "docs": "Texto mientras se actualiza.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "releaseText",
+          "type": "string",
+          "mutable": false,
+          "attr": "release-text",
+          "reflectToAttr": false,
+          "docs": "Texto cuando ya se puede soltar.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false
+        },
+        {
+          "name": "threshold",
+          "type": "number",
+          "mutable": false,
+          "attr": "threshold",
+          "reflectToAttr": false,
+          "docs": "Distancia (px) que hay que tirar para actualizar.",
+          "docsTags": [],
+          "default": "72",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "complete",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "complete() => Promise<void>",
+          "parameters": [],
+          "docs": "Termina la actualización y oculta el indicador.",
+          "docsTags": []
+        },
+        {
+          "name": "refresh",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "signature": "refresh() => Promise<void>",
+          "parameters": [],
+          "docs": "Actualiza sin gesto (botón «Actualizar», teclado).",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiPull",
+          "detail": "{ progress: number; }",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Avance del gesto, de 0 a 1 (para animaciones propias).",
+          "docsTags": []
+        },
+        {
+          "event": "samiRefresh",
+          "detail": "RefreshDetail",
+          "bubbles": true,
+          "cancelable": true,
+          "composed": true,
+          "docs": "Se emite al soltar pasado el umbral (o con `refresh()`). Llama a `detail.complete()` al terminar.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "El contenido que se actualiza (lista, tarjetas…)."
+        }
+      ],
+      "parts": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-spinner",
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-refresher": [
+          "sami-spinner",
           "sami-icon"
         ]
       }
@@ -31563,7 +32146,9 @@
         "sami-data-table",
         "sami-file-converter",
         "sami-image-cropper",
+        "sami-infinite-scroll",
         "sami-media-player",
+        "sami-refresher",
         "sami-tree"
       ],
       "dependencies": [],
@@ -31577,7 +32162,13 @@
         "sami-image-cropper": [
           "sami-spinner"
         ],
+        "sami-infinite-scroll": [
+          "sami-spinner"
+        ],
         "sami-media-player": [
+          "sami-spinner"
+        ],
+        "sami-refresher": [
           "sami-spinner"
         ],
         "sami-tree": [
@@ -37208,7 +37799,7 @@
         },
         {
           "name": "tone",
-          "type": "ToneOrStatus | \"auto\"",
+          "type": "\"auto\" | ToneOrStatus",
           "mutable": false,
           "attr": "tone",
           "reflectToAttr": false,
@@ -37217,11 +37808,11 @@
           "default": "'auto'",
           "values": [
             {
-              "type": "ToneOrStatus"
-            },
-            {
               "value": "auto",
               "type": "string"
+            },
+            {
+              "type": "ToneOrStatus"
             }
           ],
           "optional": false,
@@ -38037,7 +38628,7 @@
       "filePath": "./src/components/organims/whiteboard/whiteboard.tsx",
       "encapsulation": "none",
       "tag": "sami-whiteboard",
-      "docs": "Pizarra para pensar y diagramar en equipo.\n\n- Herramientas: seleccionar, mano, lápiz, resaltador, puntero láser, borrador,\n  10 figuras (rectángulo, píldora, elipse, rombo, triángulo, hexágono,\n  paralelogramo, cilindro, estrella y globo), flecha, línea, texto, notas\n  adhesivas, marcos e imágenes (botón, pegar o soltar).\n- Conectores enganchados a las figuras: siguen a la figura al moverla; recorrido\n  recto, en ángulo o curvo; puntas en cada extremo; etiqueta con doble clic.\n  Los «+» alrededor de una figura crean otra conectada con un clic.\n- Estilo: 11 colores de trazo y de relleno (o uno propio), grosor, tipo de línea,\n  opacidad, esquinas, fuente, tamaño y alineación del texto.\n- Organizar: traer al frente o al fondo, alinear, repartir, agrupar y bloquear;\n  guías inteligentes y ajuste a la cuadrícula al mover; menú contextual.\n- Plantillas: diagrama de flujo, mapa mental, kanban, retrospectiva y FODA.\n- Navegación: zoom, ajustar a la vista o a la selección, minimapa y pantalla completa.\n- Deshacer y rehacer, copiar y pegar (también entre pizarras), guardado automático\n  (`storage-key`) y exportación a PNG, SVG o JSON (o copiar como imagen).\n- Teclado: la letra de cada herramienta; Intro inserta en el centro; Tab recorre\n  los elementos; flechas mueven; «?» muestra todos los atajos.",
+      "docs": "Pizarra para pensar y diagramar en equipo.\r\n\r\n- Herramientas: seleccionar, mano, lápiz, resaltador, puntero láser, borrador,\r\n  10 figuras (rectángulo, píldora, elipse, rombo, triángulo, hexágono,\r\n  paralelogramo, cilindro, estrella y globo), flecha, línea, texto, notas\r\n  adhesivas, marcos e imágenes (botón, pegar o soltar).\r\n- Conectores enganchados a las figuras: siguen a la figura al moverla; recorrido\r\n  recto, en ángulo o curvo; puntas en cada extremo; etiqueta con doble clic.\r\n  Los «+» alrededor de una figura crean otra conectada con un clic.\r\n- Estilo: 11 colores de trazo y de relleno (o uno propio), grosor, tipo de línea,\r\n  opacidad, esquinas, fuente, tamaño y alineación del texto.\r\n- Organizar: traer al frente o al fondo, alinear, repartir, agrupar y bloquear;\r\n  guías inteligentes y ajuste a la cuadrícula al mover; menú contextual.\r\n- Plantillas: diagrama de flujo, mapa mental, kanban, retrospectiva y FODA.\r\n- Navegación: zoom, ajustar a la vista o a la selección, minimapa y pantalla completa.\r\n- Deshacer y rehacer, copiar y pegar (también entre pizarras), guardado automático\r\n  (`storage-key`) y exportación a PNG, SVG o JSON (o copiar como imagen).\r\n- Teclado: la letra de cada herramienta; Intro inserta en el centro; Tab recorre\r\n  los elementos; flechas mueven; «?» muestra todos los atajos.",
       "docsTags": [],
       "usage": {},
       "props": [
@@ -38216,7 +38807,7 @@
           },
           "signature": "exportDrawio(ids?: string[]) => Promise<string>",
           "parameters": [],
-          "docs": "Archivo de draw.io / diagrams.net (`.drawio`, XML sin comprimir) con la pizarra o\nsolo `ids`: figuras, textos, notas, marcos, imágenes, iconos y flechas enganchadas.",
+          "docs": "Archivo de draw.io / diagrams.net (`.drawio`, XML sin comprimir) con la pizarra o\r\nsolo `ids`: figuras, textos, notas, marcos, imágenes, iconos y flechas enganchadas.",
           "docsTags": []
         },
         {
@@ -38260,7 +38851,7 @@
           },
           "signature": "exportPng(scale?: number, ids?: string[], state?: boolean) => Promise<Blob>",
           "parameters": [],
-          "docs": "Dibujo en PNG (o solo `ids`, como en `exportSvg`). Con `state` (por defecto) lleva\nla pizarra dentro del archivo: al abrirlo aquí se recupera tal cual.",
+          "docs": "Dibujo en PNG (o solo `ids`, como en `exportSvg`). Con `state` (por defecto) lleva\r\nla pizarra dentro del archivo: al abrirlo aquí se recupera tal cual.",
           "docsTags": []
         },
         {
@@ -38271,7 +38862,7 @@
           },
           "signature": "exportSvg(ids?: string[], state?: boolean) => Promise<string>",
           "parameters": [],
-          "docs": "Dibujo en SVG (con los colores del tema ya resueltos). Con `ids`, solo esos\nelementos, lo que hay dentro de los marcos elegidos y los conectores entre ellos.\nCon `state` (por defecto) lleva dentro la pizarra: al abrirlo aquí se sigue editando.",
+          "docs": "Dibujo en SVG (con los colores del tema ya resueltos). Con `ids`, solo esos\r\nelementos, lo que hay dentro de los marcos elegidos y los conectores entre ellos.\r\nCon `state` (por defecto) lleva dentro la pizarra: al abrirlo aquí se sigue editando.",
           "docsTags": []
         },
         {
@@ -38293,7 +38884,7 @@
           },
           "signature": "importFile(file: File, at?: { x: number; y: number; }) => Promise<number>",
           "parameters": [],
-          "docs": "Abre o importa un archivo. Una pizarra de SAMI (JSON, o un PNG o SVG exportado\ndesde aquí) sustituye a la actual; draw.io, Excalidraw y Mermaid se añaden en el\ncentro de la vista; otras imágenes se insertan. Devuelve cuántos elementos entraron.",
+          "docs": "Abre o importa un archivo. Una pizarra de SAMI (JSON, o un PNG o SVG exportado\r\ndesde aquí) sustituye a la actual; draw.io, Excalidraw y Mermaid se añaden en el\r\ncentro de la vista; otras imágenes se insertan. Devuelve cuántos elementos entraron.",
           "docsTags": []
         },
         {
@@ -38304,7 +38895,7 @@
           },
           "signature": "importText(text: string, rethrow?: boolean) => Promise<number>",
           "parameters": [],
-          "docs": "Importa texto: Mermaid (diagramas de flujo y de estados, también dentro de un\nbloque \\`\\`\\`mermaid), XML de draw.io, JSON de Excalidraw o una pizarra de SAMI.",
+          "docs": "Importa texto: Mermaid (diagramas de flujo y de estados, también dentro de un\r\nbloque \\`\\`\\`mermaid), XML de draw.io, JSON de Excalidraw o una pizarra de SAMI.",
           "docsTags": []
         },
         {

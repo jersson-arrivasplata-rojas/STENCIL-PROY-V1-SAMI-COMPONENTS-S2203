@@ -18,6 +18,8 @@ import { nativeShare, openShare, registerShareNetwork, shareUrl } from '../utils
 import { highlight, highlightAll, registerLanguage } from '../utils/code';
 import { applyTheme, resetTheme, restoreTheme, themeCss } from '../utils/theme';
 import { registerStatus, resolveTone, statusDef, statusLabel, statusList } from '../utils/status';
+import { applyPlatform, detectMode, handleBackButton, haptic, isNativeApp, nativePlatform, nativePlugin, onBackButton, platformInfo, watchKeyboard } from '../utils/platform';
+import { actionSheet } from '../utils/action-sheet';
 
 /**
  * Script global de SAMI: se ejecuta una vez al cargar la librería.
@@ -41,6 +43,16 @@ export default async () => {
   }
 
   markCompat(document.documentElement);
+
+  // Modo móvil opt-in: <html data-mode="auto"> elige iOS o Material (Android) según el dispositivo
+  // y prepara áreas seguras, teclado y botón atrás nativo. Sin el atributo no cambia nada.
+  if (document.documentElement.getAttribute('data-mode') === 'auto') {
+    try {
+      applyPlatform();
+    } catch (e) {
+      /* entorno sin APIs del navegador */
+    }
+  }
 
   const w = window as any;
   w.samiToast = toast;
@@ -128,6 +140,18 @@ export default async () => {
     resetTheme,
     restoreTheme,
     themeCss,
+    // Móvil e híbridas (Capacitor, Cordova, PWA)
+    applyPlatform,
+    platformInfo,
+    detectMode,
+    nativePlatform,
+    isNativeApp,
+    nativePlugin,
+    haptic,
+    onBackButton,
+    handleBackButton,
+    watchKeyboard,
+    actionSheet,
   });
 };
 

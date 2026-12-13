@@ -81,6 +81,41 @@ export declare interface SamiAccountButton extends Components.SamiAccountButton 
 
 
 @ProxyCmp({
+  inputs: ['buttons', 'cancelLabel', 'description', 'heading', 'open'],
+  methods: ['present', 'dismiss']
+})
+@Component({
+  selector: 'sami-action-sheet',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['buttons', 'cancelLabel', 'description', 'heading', 'open'],
+})
+export class SamiActionSheet {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiSelect', 'samiClose']);
+  }
+}
+
+
+import type { ActionSheetResult as ISamiActionSheetActionSheetResult } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiActionSheet extends Components.SamiActionSheet {
+  /**
+   * Se emite al elegir una acción: `{ value, role, index }`.
+   */
+  samiSelect: EventEmitter<CustomEvent<ISamiActionSheetActionSheetResult>>;
+  /**
+   * Se emite al cerrar, con lo elegido o `{ role: 'cancel' }`.
+   */
+  samiClose: EventEmitter<CustomEvent<ISamiActionSheetActionSheetResult>>;
+}
+
+
+@ProxyCmp({
   inputs: ['dismissible', 'heading', 'icon', 'tone', 'variant']
 })
 @Component({
@@ -2223,6 +2258,37 @@ export declare interface SamiImg extends Components.SamiImg {}
 
 
 @ProxyCmp({
+  inputs: ['disabled', 'endText', 'loadingText', 'threshold'],
+  methods: ['complete', 'loadMore']
+})
+@Component({
+  selector: 'sami-infinite-scroll',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['disabled', 'endText', 'loadingText', 'threshold'],
+})
+export class SamiInfiniteScroll {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiInfinite']);
+  }
+}
+
+
+import type { InfiniteDetail as ISamiInfiniteScrollInfiniteDetail } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiInfiniteScroll extends Components.SamiInfiniteScroll {
+  /**
+   * Se emite al acercarse al final. Llama a `detail.complete()` cuando la página nueva esté añadida.
+   */
+  samiInfinite: EventEmitter<CustomEvent<ISamiInfiniteScrollInfiniteDetail>>;
+}
+
+
+@ProxyCmp({
   inputs: ['align', 'inputType', 'type']
 })
 @Component({
@@ -2265,6 +2331,41 @@ export class SamiInvoice {
 
 
 export declare interface SamiInvoice extends Components.SamiInvoice {}
+
+
+@ProxyCmp({
+  inputs: ['disabled', 'endActions', 'startActions'],
+  methods: ['open', 'close']
+})
+@Component({
+  selector: 'sami-item-sliding',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['disabled', 'endActions', 'startActions'],
+})
+export class SamiItemSliding {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiAction', 'samiOpenChange']);
+  }
+}
+
+
+import type { SlidingSide as ISamiItemSlidingSlidingSide } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiItemSliding extends Components.SamiItemSliding {
+  /**
+   * Se emite al usar una acción: `{ value, side }`. El elemento se cierra solo.
+   */
+  samiAction: EventEmitter<CustomEvent<{ value: string; side: [object Object] }>>;
+  /**
+   * Se emite al abrir (`side`) o cerrar (`side: null`).
+   */
+  samiOpenChange: EventEmitter<CustomEvent<{ side: [object Object] | null }>>;
+}
 
 
 @ProxyCmp({
@@ -3662,6 +3763,41 @@ export class SamiRatingBreakdown {
 
 
 export declare interface SamiRatingBreakdown extends Components.SamiRatingBreakdown {}
+
+
+@ProxyCmp({
+  inputs: ['disabled', 'pullText', 'refreshingText', 'releaseText', 'threshold'],
+  methods: ['refresh', 'complete']
+})
+@Component({
+  selector: 'sami-refresher',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['disabled', 'pullText', 'refreshingText', 'releaseText', 'threshold'],
+})
+export class SamiRefresher {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiRefresh', 'samiPull']);
+  }
+}
+
+
+import type { RefreshDetail as ISamiRefresherRefreshDetail } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiRefresher extends Components.SamiRefresher {
+  /**
+   * Se emite al soltar pasado el umbral (o con `refresh()`). Llama a `detail.complete()` al terminar.
+   */
+  samiRefresh: EventEmitter<CustomEvent<ISamiRefresherRefreshDetail>>;
+  /**
+   * Avance del gesto, de 0 a 1 (para animaciones propias).
+   */
+  samiPull: EventEmitter<CustomEvent<{ progress: number }>>;
+}
 
 
 @ProxyCmp({

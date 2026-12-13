@@ -39,6 +39,7 @@ Icono de interfaz.
 
  - [sami-accordion-item](../../molecules/accordion-item)
  - [sami-account-button](../account-button)
+ - [sami-action-sheet](../../mobile/action-sheet)
  - [sami-alert](../../molecules/alert)
  - [sami-alert-dialog](../../organims/alert-dialog)
  - [sami-amenities](../../molecules/amenities)
@@ -86,6 +87,7 @@ Icono de interfaz.
  - [sami-filter-pill](../../molecules/filter-pill)
  - [sami-guest-picker](../../molecules/guest-picker)
  - [sami-image-zoom](../../organims/image-zoom)
+ - [sami-item-sliding](../../mobile/item-sliding)
  - [sami-itinerary](../../organims/itinerary)
  - [sami-kanban](../../organims/kanban)
  - [sami-language-switcher](../../molecules/language-switcher)
@@ -118,6 +120,7 @@ Icono de interfaz.
  - [sami-quiz](../../organims/quiz)
  - [sami-radio-group](../fields/radio-group)
  - [sami-rating-breakdown](../../molecules/rating-breakdown)
+ - [sami-refresher](../../mobile/refresher)
  - [sami-review-score](../review-score)
  - [sami-rich-text](../../organims/rich-text)
  - [sami-search-field](../../organims/search-bar)
@@ -158,6 +161,7 @@ Icono de interfaz.
 graph TD;
   sami-accordion-item --> sami-icon
   sami-account-button --> sami-icon
+  sami-action-sheet --> sami-icon
   sami-alert --> sami-icon
   sami-alert-dialog --> sami-icon
   sami-amenities --> sami-icon
@@ -205,6 +209,7 @@ graph TD;
   sami-filter-pill --> sami-icon
   sami-guest-picker --> sami-icon
   sami-image-zoom --> sami-icon
+  sami-item-sliding --> sami-icon
   sami-itinerary --> sami-icon
   sami-kanban --> sami-icon
   sami-language-switcher --> sami-icon
@@ -237,6 +242,7 @@ graph TD;
   sami-quiz --> sami-icon
   sami-radio-group --> sami-icon
   sami-rating-breakdown --> sami-icon
+  sami-refresher --> sami-icon
   sami-review-score --> sami-icon
   sami-rich-text --> sami-icon
   sami-search-field --> sami-icon

@@ -169,3 +169,11 @@ sami-app-shell .sami-gallery-cat { scroll-margin-top: 80px; }
 .sami-docs-pager__all ol { margin: var(--sami-space-3) 0 0; padding-left: var(--sami-space-5); -webkit-columns: 14rem; columns: 14rem; }
 .sami-docs-pager__all li { margin: 2px 0; }
 .sami-docs-note { max-width: 72ch; margin: var(--sami-space-3) 0 0; color: var(--sami-muted); font-size: var(--sami-text-sm); }
+
+/* Móvil e híbridas: una «pantalla» con scroll propio para probar los gestos */
+.sami-gallery-phone { position: relative; height: 320px; overflow-y: auto; overscroll-behavior-y: contain; border: 1px solid var(--sami-line); border-radius: var(--sami-radius-lg); background: var(--sami-surface); }
+.sami-gallery-mlist { margin: 0; padding: 0; list-style: none; }
+.sami-gallery-mlist > li + li { border-top: 1px solid var(--sami-line); }
+.sami-gallery-mrow { display: flex; align-items: center; gap: var(--sami-space-3); min-height: 64px; padding: var(--sami-space-2) var(--sami-space-4); background: var(--sami-surface); }
+.sami-gallery-mrow > span { display: grid; gap: 2px; min-width: 0; }
+.sami-gallery-mrow > span > span { overflow: hidden; color: var(--sami-muted); font-size: var(--sami-text-sm); text-overflow: ellipsis; white-space: nowrap; }

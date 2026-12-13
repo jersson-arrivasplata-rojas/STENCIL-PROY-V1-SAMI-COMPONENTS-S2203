@@ -1422,6 +1422,13 @@ const es: Dict = {
   wbFontSmaller: 'Texto más chico',
   wbFontBigger: 'Texto más grande',
   wbFontSizePx: 'Tamaño de texto en píxeles',
+  asLabel: 'Acciones',
+  refPull: 'Desliza para actualizar',
+  refRelease: 'Suelta para actualizar',
+  refRefreshing: 'Actualizando…',
+  infLoading: 'Cargando más…',
+  infMore: 'Cargar más',
+  slideActions: 'Acciones del elemento',
 };
 
 const en: Dict = {
@@ -2832,6 +2839,13 @@ const en: Dict = {
   wbFontSmaller: 'Smaller text',
   wbFontBigger: 'Bigger text',
   wbFontSizePx: 'Text size in pixels',
+  asLabel: 'Actions',
+  refPull: 'Pull to refresh',
+  refRelease: 'Release to refresh',
+  refRefreshing: 'Refreshing…',
+  infLoading: 'Loading more…',
+  infMore: 'Load more',
+  slideActions: 'Item actions',
 };
 
 const pt: Dict = {
@@ -4242,6 +4256,13 @@ const pt: Dict = {
   wbFontSmaller: 'Texto menor',
   wbFontBigger: 'Texto maior',
   wbFontSizePx: 'Tamanho do texto em pixels',
+  asLabel: 'Ações',
+  refPull: 'Puxe para atualizar',
+  refRelease: 'Solte para atualizar',
+  refRefreshing: 'Atualizando…',
+  infLoading: 'Carregando mais…',
+  infMore: 'Carregar mais',
+  slideActions: 'Ações do item',
 };
 
 const dictionaries: Record<string, Dict> = { es, en, pt };
