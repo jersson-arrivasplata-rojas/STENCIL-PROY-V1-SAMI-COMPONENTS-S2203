@@ -165,10 +165,7 @@
   <div class="sami-gallery-wrap">
     <div class="sami-gallery-cats">
       <section class="sami-gallery-cat" id="sami-gallery-cat-capas" data-icon="layers" aria-labelledby="sami-gallery-cat-capas-h">
-        <header class="sami-gallery-cat__head">
-          <h1 class="sami-gallery-cat__title" id="sami-gallery-cat-capas-h">Modales y capas</h1>
-          <p class="sami-gallery-cat__desc">Modales, paneles laterales, tooltips y popovers.</p>
-        </header>
+        <sami-page-header class="sami-gallery-cat__head" size="md" heading="Modales y capas" heading-id="sami-gallery-cat-capas-h" description="Modales, paneles laterales, tooltips y popovers."></sami-page-header>
         <div class="sami-gallery-grid">
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-modals">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-modals">Modales y paneles</h3>
@@ -180,7 +177,7 @@
             <sami-button id="m-confirm" variant="danger" icon="trash" label="Eliminar proyecto"></sami-button>
             <sami-button id="m-alert" variant="ghost" icon="info" label="Aviso"></sami-button>
           </div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-button id="m-sm" variant="secondary" label="Pequeño"></sami-button>
@@ -207,7 +204,7 @@
             <sami-button id="open-sheet" variant="secondary" label="Hoja inferior" icon="sliders"></sami-button>
             <sami-button id="open-full" variant="secondary" label="Modal completo" icon="maximize"></sami-button>
           </div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-tooltip text="Descarga los datos visibles en CSV">
@@ -229,39 +226,7 @@
       </section>
     </div>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
-      <a class="sami-docs-pager__link is-prev" href="components-alertas.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Alertas y avisos</span></a>
-      <a class="sami-docs-pager__link is-next" href="components-tablas.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Tablas</span></a>
-      <details class="sami-docs-pager__all">
-        <summary>Todas las categorías</summary>
-        <ol>
-        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
-        <li><a href="components-botones.html">Botones</a></li>
-        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
-        <li><a href="components-formularios.html">Formularios y campos</a></li>
-        <li><a href="components-fechas.html">Fechas y horas</a></li>
-        <li><a href="components-widgets.html">Widgets</a></li>
-        <li><a href="components-navegacion.html">Navegación</a></li>
-        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
-        <li><a href="components-alertas.html">Alertas y avisos</a></li>
-        <li><strong aria-current="page">Modales y capas</strong></li>
-        <li><a href="components-tablas.html">Tablas</a></li>
-        <li><a href="components-listas.html">Listas y árboles</a></li>
-        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
-        <li><a href="components-tarjetas.html">Tarjetas</a></li>
-        <li><a href="components-medios.html">Medios e imágenes</a></li>
-        <li><a href="components-mapas.html">Mapas</a></li>
-        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
-        <li><a href="components-documentos.html">Documentos y exportación</a></li>
-        <li><a href="components-colaboracion.html">Colaboración</a></li>
-        <li><a href="components-herramientas.html">Herramientas</a></li>
-        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
-        <li><a href="components-referencia.html">Sitios de referencia</a></li>
-        <li><a href="components-turismo.html">Viajes y turismo</a></li>
-        <li><a href="components-movil.html">Móvil e híbridas</a></li>
-        </ol>
-      </details>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Páginas de la documentación" prev='{"title":"Alertas y avisos","href":"components-alertas.html"}' next='{"title":"Tablas","href":"components-tablas.html"}' pages-label="Todas las categorías" pages='[{"label":"Diseño y rejilla","href":"components-diseno.html"},{"label":"Botones","href":"components-botones.html"},{"label":"Avatares, insignias y marca","href":"components-identidad.html"},{"label":"Formularios y campos","href":"components-formularios.html"},{"label":"Fechas y horas","href":"components-fechas.html"},{"label":"Widgets","href":"components-widgets.html"},{"label":"Navegación","href":"components-navegacion.html"},{"label":"Búsqueda y filtros","href":"components-busqueda.html"},{"label":"Alertas y avisos","href":"components-alertas.html"},{"label":"Modales y capas","href":"components-capas.html","current":true},{"label":"Tablas","href":"components-tablas.html"},{"label":"Listas y árboles","href":"components-listas.html"},{"label":"Gráficos e indicadores","href":"components-graficos.html"},{"label":"Tarjetas","href":"components-tarjetas.html"},{"label":"Medios e imágenes","href":"components-medios.html"},{"label":"Mapas","href":"components-mapas.html"},{"label":"Carrito, precios y pagos","href":"components-comercio.html"},{"label":"Documentos y exportación","href":"components-documentos.html"},{"label":"Colaboración","href":"components-colaboracion.html"},{"label":"Herramientas","href":"components-herramientas.html"},{"label":"Secciones de sitio web","href":"components-sitios.html"},{"label":"Sitios de referencia","href":"components-referencia.html"},{"label":"Viajes y turismo","href":"components-turismo.html"},{"label":"Móvil e híbridas","href":"components-movil.html"}]'></sami-pager>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

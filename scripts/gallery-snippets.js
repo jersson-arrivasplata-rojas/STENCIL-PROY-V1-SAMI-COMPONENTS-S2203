@@ -398,19 +398,15 @@ function staticPage(name, pages) {
     }
   }
 
-  // Paginador estático: anterior / siguiente y el índice completo. Con JavaScript, docs.js lo
-  // cambia por el suyo (traducido); sin él, sirve para navegar y a los rastreadores.
-  const link = (p, kind) =>
-    p
-      ? `<a class="sami-docs-pager__link is-${kind}" href="${p.file}" rel="${kind}"><span class="sami-docs-pager__kind">${kind === 'prev' ? 'Anterior' : 'Siguiente'}</span><span class="sami-docs-pager__title">${escText(navTitle(p))}</span></a>`
-      : '<span></span>';
-  const list = group
-    .map(p => `<li>${p.file === name ? `<strong aria-current="page">${escText(navTitle(p))}</strong>` : `<a href="${p.file}">${escText(navTitle(p))}</a>`}</li>`)
-    .join('\n        ');
+  // Paginador (sami-pager): anterior / siguiente y el índice completo, en atributos JSON.
+  // docs.js traduce los títulos al cambiar de idioma; sin JavaScript, el prerender lo deja pintado.
+  const jsonAttr = v => JSON.stringify(v).replace(/&/g, '&amp;').replace(/'/g, '&#39;');
+  const end = p => (p ? ` ${p === group[i - 1] ? 'prev' : 'next'}='${jsonAttr({ title: navTitle(p), href: p.file })}'` : '');
+  const all = group.map(p => (p.file === name ? { label: navTitle(p), href: p.file, current: true } : { label: navTitle(p), href: p.file }));
   const pager =
-    `\n      ${link(group[i - 1], 'prev')}\n      ${link(group[i + 1], 'next')}` +
-    `\n      <details class="sami-docs-pager__all">\n        <summary>${inGuide ? 'Todas las páginas de la guía' : 'Todas las categorías'}</summary>\n        <ol>\n        ${list}\n        </ol>\n      </details>\n    `;
-  html = html.replace(/(<nav class="sami-docs-pager" id="sami-docs-pager"[^>]*>)[\s\S]*?(<\/nav>)/, (m, a, b) => a + pager + b);
+    `<sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Páginas de la documentación"${end(group[i - 1])}${end(group[i + 1])}` +
+    ` pages-label="${inGuide ? 'Todas las páginas de la guía' : 'Todas las categorías'}" pages='${jsonAttr(all)}'></sami-pager>`;
+  html = html.replace(/<nav class="sami-docs-pager" id="sami-docs-pager"[^>]*>[\s\S]*?<\/nav>|<sami-pager id="sami-docs-pager"[^>]*><\/sami-pager>/, () => pager);
 
   // Barra superior y sección de la página: de src/demo/site.js (una sola definición)
   const section = page.cat ? 'componentes' : SITE_MOD.sectionOf(name);

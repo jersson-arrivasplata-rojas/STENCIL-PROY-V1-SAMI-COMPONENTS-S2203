@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T17:19:31",
+  "timestamp": "2026-12-13T18:22:54",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.6",
@@ -1195,6 +1195,7 @@
       "parts": [],
       "states": [],
       "dependents": [
+        "sami-feedback-form",
         "sami-theme-editor"
       ],
       "dependencies": [
@@ -1208,6 +1209,9 @@
         ],
         "sami-button": [
           "sami-icon"
+        ],
+        "sami-feedback-form": [
+          "sami-alert"
         ],
         "sami-theme-editor": [
           "sami-alert"
@@ -6789,6 +6793,7 @@
         "sami-datetime-button",
         "sami-drawer",
         "sami-export-button",
+        "sami-feedback-form",
         "sami-file-converter",
         "sami-file-upload",
         "sami-filter-pill",
@@ -6885,6 +6890,9 @@
           "sami-button"
         ],
         "sami-export-button": [
+          "sami-button"
+        ],
+        "sami-feedback-form": [
           "sami-button"
         ],
         "sami-file-converter": [
@@ -8151,8 +8159,13 @@
       "filePath": "src/components/molecules/cards/card/card.tsx",
       "encapsulation": "none",
       "tag": "sami-card",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa `sami-feature-card`."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -8179,14 +8192,20 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa `sami-feature-card`."
     },
     {
       "filePath": "src/components/molecules/cards/card-code/card-code.tsx",
       "encapsulation": "none",
       "tag": "sami-card-code",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa `sami-code-snippet`."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -8831,14 +8850,20 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa `sami-code-snippet`."
     },
     {
       "filePath": "src/components/molecules/cards/card-image/card-image.tsx",
       "encapsulation": "none",
       "tag": "sami-card-image",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa `sami-post-card`."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -8899,7 +8924,8 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa `sami-post-card`."
     },
     {
       "filePath": "src/components/organims/carousel/carousel.tsx",
@@ -14616,13 +14642,18 @@
       "slots": [],
       "parts": [],
       "states": [],
-      "dependents": [],
+      "dependents": [
+        "sami-feedback-form"
+      ],
       "dependencies": [
         "sami-icon"
       ],
       "dependencyGraph": {
         "sami-combobox": [
           "sami-icon"
+        ],
+        "sami-feedback-form": [
+          "sami-combobox"
         ]
       }
     },
@@ -16573,6 +16604,7 @@
         "sami-calculator",
         "sami-code-snippet",
         "sami-coupon",
+        "sami-feedback-form",
         "sami-map",
         "sami-pay-info"
       ],
@@ -16593,6 +16625,9 @@
           "sami-copy-button"
         ],
         "sami-coupon": [
+          "sami-copy-button"
+        ],
+        "sami-feedback-form": [
           "sami-copy-button"
         ],
         "sami-map": [
@@ -20821,8 +20856,13 @@
       "filePath": "src/components/molecules/dropdowns/dropdown/dropdown.tsx",
       "encapsulation": "none",
       "tag": "sami-dropdown",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa `sami-popover`."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -21004,7 +21044,8 @@
         "sami-badge": [
           "sami-icon"
         ]
-      }
+      },
+      "deprecation": "Se retirará en la próxima versión mayor. Usa `sami-popover`."
     },
     {
       "filePath": "src/components/molecules/empty-state/empty-state.tsx",
@@ -23910,6 +23951,352 @@
       }
     },
     {
+      "filePath": "src/components/organims/feedback-form/feedback-form.tsx",
+      "encapsulation": "none",
+      "tag": "sami-feedback-form",
+      "docs": "Formulario para pedir mejoras, componentes nuevos o informar de errores.\nValida al enviar (título y descripción obligatorios), arma la solicitud en Markdown y emite\n`samiSubmit` (cancelable). Con `issue-url` (p. ej. `https://github.com/tu-org/tu-repo/issues/new`)\nabre además la incidencia ya rellenada en una pestaña nueva: el sitio no envía nada por su cuenta.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "issueUrl",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "issue-url",
+          "reflectToAttr": false,
+          "docs": "Dirección de «nueva incidencia» (GitHub, GitLab…). Si existe, al enviar se abre con el título y el texto.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "kind",
+          "reflectToAttr": false,
+          "docs": "Tipo elegido al empezar.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "kinds",
+          "type": "FeedbackKind[] | string",
+          "complexType": {
+            "original": "string | FeedbackKind[]",
+            "resolved": "FeedbackKind[] | string",
+            "references": {
+              "FeedbackKind": {
+                "location": "local",
+                "path": "E:/Ketty/Jersson Arrivasplata/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/src/components/organims/feedback-form/feedback-form.tsx",
+                "id": "src/components/organims/feedback-form/feedback-form.tsx::FeedbackKind"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "kinds",
+          "reflectToAttr": false,
+          "docs": "Tipos de solicitud. Por defecto: componente nuevo, mejora, error y documentación.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "FeedbackKind[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "submit-label",
+          "reflectToAttr": false,
+          "docs": "Texto del botón de enviar. Por defecto «Enviar solicitud».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "topics",
+          "type": "(string | ComboboxOption)[] | string",
+          "complexType": {
+            "original": "string | Array<ComboboxOption | string>",
+            "resolved": "(string | ComboboxOption)[] | string",
+            "references": {
+              "Array": {
+                "location": "global",
+                "id": "global::Array"
+              },
+              "ComboboxOption": {
+                "location": "import",
+                "path": "../../atoms/fields/combobox/combobox",
+                "id": "src/components/atoms/fields/combobox/combobox.tsx::ComboboxOption",
+                "referenceLocation": "ComboboxOption"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "topics",
+          "reflectToAttr": false,
+          "docs": "Componentes o páginas para «¿Sobre qué?» (con buscador). Sin lista, es un campo de texto.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "(string"
+            },
+            {
+              "type": "ComboboxOption)[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "getValue",
+          "returns": {
+            "type": "Promise<FeedbackRequest>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<FeedbackRequest>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              },
+              "FeedbackRequest": {
+                "location": "local",
+                "path": "E:/Ketty/Jersson Arrivasplata/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/src/components/organims/feedback-form/feedback-form.tsx",
+                "id": "src/components/organims/feedback-form/feedback-form.tsx::FeedbackRequest"
+              }
+            },
+            "return": "Promise<FeedbackRequest>"
+          },
+          "signature": "getValue() => Promise<FeedbackRequest>",
+          "parameters": [],
+          "docs": "La solicitud con los valores actuales (sin validar).",
+          "docsTags": []
+        },
+        {
+          "name": "reset",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "reset() => Promise<void>",
+          "parameters": [],
+          "docs": "Vacía el formulario.",
+          "docsTags": []
+        },
+        {
+          "name": "submit",
+          "returns": {
+            "type": "Promise<FeedbackRequest>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<FeedbackRequest | null>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              },
+              "FeedbackRequest": {
+                "location": "local",
+                "path": "E:/Ketty/Jersson Arrivasplata/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/src/components/organims/feedback-form/feedback-form.tsx",
+                "id": "src/components/organims/feedback-form/feedback-form.tsx::FeedbackRequest"
+              }
+            },
+            "return": "Promise<FeedbackRequest>"
+          },
+          "signature": "submit() => Promise<FeedbackRequest | null>",
+          "parameters": [],
+          "docs": "Valida y envía. Devuelve la solicitud o `null` si hay errores.",
+          "docsTags": []
+        },
+        {
+          "name": "validate",
+          "returns": {
+            "type": "Promise<boolean>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<boolean>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              },
+              "HTMLElement": {
+                "location": "global",
+                "id": "global::HTMLElement"
+              }
+            },
+            "return": "Promise<boolean>"
+          },
+          "signature": "validate() => Promise<boolean>",
+          "parameters": [],
+          "docs": "Comprueba los campos, muestra los errores y enfoca el primero.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "samiSubmit",
+          "detail": "FeedbackRequest",
+          "bubbles": true,
+          "complexType": {
+            "original": "FeedbackRequest",
+            "resolved": "FeedbackRequest",
+            "references": {
+              "FeedbackRequest": {
+                "location": "local",
+                "path": "E:/Ketty/Jersson Arrivasplata/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/src/components/organims/feedback-form/feedback-form.tsx",
+                "id": "src/components/organims/feedback-form/feedback-form.tsx::FeedbackRequest"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al enviar sin errores. Cancelable: `preventDefault()` para no abrir `issue-url` y enviarla tú.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-alert",
+        "sami-button",
+        "sami-copy-button",
+        "sami-radio-group",
+        "sami-combobox",
+        "sami-text-field",
+        "sami-select",
+        "sami-textarea"
+      ],
+      "dependencyGraph": {
+        "sami-feedback-form": [
+          "sami-alert",
+          "sami-button",
+          "sami-copy-button",
+          "sami-radio-group",
+          "sami-combobox",
+          "sami-text-field",
+          "sami-select",
+          "sami-textarea"
+        ],
+        "sami-alert": [
+          "sami-icon",
+          "sami-button"
+        ],
+        "sami-button": [
+          "sami-icon"
+        ],
+        "sami-copy-button": [
+          "sami-button"
+        ],
+        "sami-radio-group": [
+          "sami-icon"
+        ],
+        "sami-combobox": [
+          "sami-icon"
+        ],
+        "sami-text-field": [
+          "sami-icon"
+        ],
+        "sami-select": [
+          "sami-icon",
+          "sami-action-sheet"
+        ],
+        "sami-action-sheet": [
+          "sami-icon"
+        ],
+        "sami-textarea": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/organims/file-converter/file-converter.tsx",
       "encapsulation": "none",
       "tag": "sami-file-converter",
@@ -25211,8 +25598,13 @@
       "filePath": "src/components/atoms/footer/footer.tsx",
       "encapsulation": "none",
       "tag": "sami-footer",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa `sami-site-footer`."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -25231,7 +25623,8 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa `sami-site-footer`."
     },
     {
       "filePath": "src/components/atoms/form/form.tsx",
@@ -25411,8 +25804,13 @@
       "filePath": "src/components/organims/grids/grid/grid.tsx",
       "encapsulation": "none",
       "tag": "sami-grid",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -25513,7 +25911,8 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI."
     },
     {
       "filePath": "src/components/molecules/guest-picker/guest-picker.tsx",
@@ -25769,8 +26168,13 @@
       "filePath": "src/components/organims/headers/header/header.tsx",
       "encapsulation": "none",
       "tag": "sami-header",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa `sami-topbar`."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -25906,14 +26310,20 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa `sami-topbar`."
     },
     {
       "filePath": "src/components/organims/headers/header-mobile/header-mobile.tsx",
       "encapsulation": "none",
       "tag": "sami-header-mobile",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa `sami-topbar`."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -25962,7 +26372,8 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa `sami-topbar`."
     },
     {
       "filePath": "src/components/organims/hero/hero.tsx",
@@ -26253,8 +26664,13 @@
       "filePath": "src/components/atoms/hyperlinks/hyperlink/hyperlink.tsx",
       "encapsulation": "none",
       "tag": "sami-hyperlink",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -26506,7 +26922,8 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI."
     },
     {
       "filePath": "src/components/atoms/icon/icon.tsx",
@@ -26736,6 +27153,8 @@
         "sami-onboarding",
         "sami-order-tracker",
         "sami-otp-input",
+        "sami-page-header",
+        "sami-pager",
         "sami-pagination",
         "sami-password-field",
         "sami-payment-card",
@@ -27017,6 +27436,12 @@
           "sami-icon"
         ],
         "sami-otp-input": [
+          "sami-icon"
+        ],
+        "sami-page-header": [
+          "sami-icon"
+        ],
+        "sami-pager": [
           "sami-icon"
         ],
         "sami-pagination": [
@@ -28195,8 +28620,13 @@
       "filePath": "src/components/atoms/img/img.tsx",
       "encapsulation": "none",
       "tag": "sami-img",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -28448,7 +28878,8 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI."
     },
     {
       "filePath": "src/components/mobile/infinite-scroll/infinite-scroll.tsx",
@@ -28650,8 +29081,13 @@
       "filePath": "src/components/atoms/inputs/input/input.tsx",
       "encapsulation": "none",
       "tag": "sami-input",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa `sami-text-field`."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -28753,7 +29189,8 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa `sami-text-field`."
     },
     {
       "filePath": "src/components/mobile/install-banner/install-banner.tsx",
@@ -31322,8 +31759,13 @@
       "filePath": "src/components/atoms/lists/list/list.tsx",
       "encapsulation": "none",
       "tag": "sami-list",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa `sami-list-group`."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -31459,7 +31901,8 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa `sami-list-group`."
     },
     {
       "filePath": "src/components/molecules/list-group/list-group.tsx",
@@ -31806,8 +32249,13 @@
       "filePath": "src/components/atoms/lists/list-item/list-item.tsx",
       "encapsulation": "none",
       "tag": "sami-list-item",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa `sami-list-group`."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -31856,7 +32304,8 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa `sami-list-group`."
     },
     {
       "filePath": "src/components/organims/listing-card/listing-card.tsx",
@@ -32708,8 +33157,13 @@
       "filePath": "src/components/atoms/loaders/loader/loader.tsx",
       "encapsulation": "none",
       "tag": "sami-loader",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa `sami-spinner`."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -32803,7 +33257,8 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa `sami-spinner`."
     },
     {
       "filePath": "src/components/mobile/loading/loading.tsx",
@@ -33750,8 +34205,13 @@
       "filePath": "src/components/organims/mains/main/main.tsx",
       "encapsulation": "none",
       "tag": "sami-main",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa `sami-app-shell`."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -33817,7 +34277,8 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa `sami-app-shell`."
     },
     {
       "filePath": "src/components/organims/map/map.tsx",
@@ -39728,15 +40189,19 @@
       "filePath": "src/components/molecules/page-header/page-header.tsx",
       "encapsulation": "none",
       "tag": "sami-page-header",
-      "docs": "Encabezado de página: título (h1), descripción y acciones a la derecha.",
+      "docs": "Encabezado de página: migas, antetítulo, título (h1), descripción y acciones a la derecha.\r\nÚsalo una vez por página, al principio del contenido.",
       "docsTags": [
+        {
+          "name": "slot",
+          "text": "breadcrumbs - Migas de pan sobre el título (`sami-breadcrumbs`)."
+        },
         {
           "name": "slot",
           "text": "actions - Botones de la página (la acción principal al final)."
         },
         {
           "name": "slot",
-          "text": "- Contenido bajo la descripción (metadatos, contadores)."
+          "text": "- Contenido bajo la descripción: una descripción con enlaces o código, metadatos, contadores, botones."
         }
       ],
       "usage": {},
@@ -39752,7 +40217,53 @@
           "mutable": false,
           "attr": "description",
           "reflectToAttr": false,
-          "docs": "Descripción (máx. ~65 caracteres por línea).",
+          "docs": "Descripción (máx. ~65 caracteres por línea). Si lleva enlaces o código, ponla en el slot.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "eyebrow",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "eyebrow",
+          "reflectToAttr": false,
+          "docs": "Antetítulo sobre el título: sección, categoría o versión («Componentes · Formularios»).",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "eyebrowIcon",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "eyebrow-icon",
+          "reflectToAttr": false,
+          "docs": "Icono del antetítulo (nombre de sami-icon).",
           "docsTags": [],
           "values": [
             {
@@ -39792,6 +40303,63 @@
           "required": false,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "headingId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "heading-id",
+          "reflectToAttr": false,
+          "docs": "id del título, para enlazarlo (`#…`) o para `aria-labelledby` de la sección que lo contiene.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "size",
+          "type": "\"lg\" | \"md\"",
+          "complexType": {
+            "original": "'md' | 'lg'",
+            "resolved": "\"lg\" | \"md\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "size",
+          "reflectToAttr": true,
+          "docs": "Tamaño del título: `lg` (por defecto) o `md`, más contenido, para páginas de una guía.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "'lg'"
+            }
+          ],
+          "default": "'lg'",
+          "values": [
+            {
+              "value": "lg",
+              "type": "string"
+            },
+            {
+              "value": "md",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "methods": [],
@@ -39801,18 +40369,28 @@
       "slots": [
         {
           "name": "",
-          "docs": "Contenido bajo la descripción (metadatos, contadores)."
+          "docs": "Contenido bajo la descripción: una descripción con enlaces o código, metadatos, contadores, botones."
         },
         {
           "name": "actions",
           "docs": "Botones de la página (la acción principal al final)."
+        },
+        {
+          "name": "breadcrumbs",
+          "docs": "Migas de pan sobre el título (`sami-breadcrumbs`)."
         }
       ],
       "parts": [],
       "states": [],
       "dependents": [],
-      "dependencies": [],
-      "dependencyGraph": {}
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-page-header": [
+          "sami-icon"
+        ]
+      }
     },
     {
       "filePath": "src/components/molecules/page-loader/page-loader.tsx",
@@ -40085,6 +40663,246 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/molecules/pager/pager.tsx",
+      "encapsulation": "none",
+      "tag": "sami-pager",
+      "docs": "«Anterior» y «Siguiente» al final de una página de una guía, una documentación o un curso,\ncon el título de cada destino. Con `pages`, añade un desplegable con todas las páginas.\nSon enlaces normales (`rel=\"prev\"` y `rel=\"next\"`); con un router de SPA, cancela `samiNavigate`.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Nombre accesible de la navegación. Por defecto «Páginas».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "next",
+          "type": "PagerLink | string",
+          "complexType": {
+            "original": "string | PagerLink",
+            "resolved": "PagerLink | string",
+            "references": {
+              "PagerLink": {
+                "location": "local",
+                "path": "E:/Ketty/Jersson Arrivasplata/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/src/components/molecules/pager/pager.tsx",
+                "id": "src/components/molecules/pager/pager.tsx::PagerLink"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "next",
+          "reflectToAttr": false,
+          "docs": "Página siguiente: `{ \"title\": \"…\", \"href\": \"…\" }`.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "PagerLink"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "next-label",
+          "reflectToAttr": false,
+          "docs": "Texto sobre el enlace siguiente. Por defecto «Siguiente».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pages",
+          "type": "PagerPage[] | string",
+          "complexType": {
+            "original": "string | PagerPage[]",
+            "resolved": "PagerPage[] | string",
+            "references": {
+              "PagerPage": {
+                "location": "local",
+                "path": "E:/Ketty/Jersson Arrivasplata/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/src/components/molecules/pager/pager.tsx",
+                "id": "src/components/molecules/pager/pager.tsx::PagerPage"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "pages",
+          "reflectToAttr": false,
+          "docs": "Todas las páginas, para el desplegable (opcional).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "PagerPage[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pagesLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "pages-label",
+          "reflectToAttr": false,
+          "docs": "Texto del desplegable. Por defecto «Todas las páginas».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "prev",
+          "type": "PagerLink | string",
+          "complexType": {
+            "original": "string | PagerLink",
+            "resolved": "PagerLink | string",
+            "references": {
+              "PagerLink": {
+                "location": "local",
+                "path": "E:/Ketty/Jersson Arrivasplata/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/src/components/molecules/pager/pager.tsx",
+                "id": "src/components/molecules/pager/pager.tsx::PagerLink"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "prev",
+          "reflectToAttr": false,
+          "docs": "Página anterior: `{ \"title\": \"…\", \"href\": \"…\" }`.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "PagerLink"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "prevLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "prev-label",
+          "reflectToAttr": false,
+          "docs": "Texto sobre el enlace anterior. Por defecto «Anterior».",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "samiNavigate",
+          "detail": "{ href: string; kind: \"next\" | \"page\" | \"prev\"; originalEvent: MouseEvent; }",
+          "bubbles": true,
+          "complexType": {
+            "original": "{ href: string; kind: 'prev' | 'next' | 'page'; originalEvent: MouseEvent }",
+            "resolved": "{ href: string; kind: \"next\" | \"page\" | \"prev\"; originalEvent: MouseEvent; }",
+            "references": {
+              "MouseEvent": {
+                "location": "global",
+                "id": "global::MouseEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Al elegir un enlace. Cancelable: `preventDefault()` para navegar con tu router.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "sami-icon"
+      ],
+      "dependencyGraph": {
+        "sami-pager": [
+          "sami-icon"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/molecules/pagination/pagination.tsx",
       "encapsulation": "none",
       "tag": "sami-pagination",
@@ -40250,8 +41068,13 @@
       "filePath": "src/components/atoms/paragraph/paragraph.tsx",
       "encapsulation": "none",
       "tag": "sami-paragraph",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -40474,7 +41297,8 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI."
     },
     {
       "filePath": "src/components/atoms/fields/password-field/password-field.tsx",
@@ -47242,13 +48066,18 @@
       "slots": [],
       "parts": [],
       "states": [],
-      "dependents": [],
+      "dependents": [
+        "sami-feedback-form"
+      ],
       "dependencies": [
         "sami-icon"
       ],
       "dependencyGraph": {
         "sami-radio-group": [
           "sami-icon"
+        ],
+        "sami-feedback-form": [
+          "sami-radio-group"
         ]
       }
     },
@@ -52278,7 +53107,7 @@
       "filePath": "src/components/molecules/section-heading/section-heading.tsx",
       "encapsulation": "none",
       "tag": "sami-section-heading",
-      "docs": "Encabezado de una sección de sitio web: antetítulo, título (h2 por defecto),\ndescripción y acciones. Para el título de la página de una app usa\nsami-page-header; para la portada, sami-hero.",
+      "docs": "Encabezado de una sección de sitio web: antetítulo, título (h2 por defecto),\r\ndescripción y acciones. Para el título de la página de una app usa\r\nsami-page-header; para la portada, sami-hero.",
       "docsTags": [
         {
           "name": "slot",
@@ -52398,6 +53227,29 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "headingId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "heading-id",
+          "reflectToAttr": false,
+          "docs": "id del título, para enlazarlo (`#…`) o para `aria-labelledby` de la sección que lo contiene.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -53285,6 +54137,7 @@
       "states": [],
       "dependents": [
         "sami-event-form",
+        "sami-feedback-form",
         "sami-file-converter",
         "sami-theme-editor",
         "sami-whiteboard"
@@ -53302,6 +54155,9 @@
           "sami-icon"
         ],
         "sami-event-form": [
+          "sami-select"
+        ],
+        "sami-feedback-form": [
           "sami-select"
         ],
         "sami-file-converter": [
@@ -53957,8 +54813,13 @@
       "filePath": "src/components/organims/sidebars/sidebar/sidebar.tsx",
       "encapsulation": "none",
       "tag": "sami-sidebar",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa `sami-app-sidebar`."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -54019,14 +54880,20 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa `sami-app-sidebar`."
     },
     {
       "filePath": "src/components/organims/sidebars/sidebar-dashboard/sidebar-dashboard.tsx",
       "encapsulation": "none",
       "tag": "sami-sidebar-dashboard",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa `sami-app-sidebar`."
+        }
+      ],
       "usage": {
         "sidebar-dashboard": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -54083,7 +54950,8 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa `sami-app-sidebar`."
     },
     {
       "filePath": "src/components/mobile/signature-pad/signature-pad.tsx",
@@ -54916,8 +55784,13 @@
       "filePath": "src/components/organims/sliders/slider/slider.tsx",
       "encapsulation": "none",
       "tag": "sami-slider",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa `sami-carousel`."
+        }
+      ],
       "usage": {},
       "props": [
         {
@@ -54964,7 +55837,8 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa `sami-carousel`."
     },
     {
       "filePath": "src/components/molecules/sortable/sortable.tsx",
@@ -55286,8 +56160,13 @@
       "filePath": "src/components/atoms/span/span.tsx",
       "encapsulation": "none",
       "tag": "sami-span",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -55306,7 +56185,8 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI."
     },
     {
       "filePath": "src/components/atoms/spinner/spinner.tsx",
@@ -56912,8 +57792,13 @@
       "filePath": "src/components/organims/subscribers/subscriber/subscriber.tsx",
       "encapsulation": "none",
       "tag": "sami-subscriber",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa `sami-form`."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -56987,7 +57872,8 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa `sami-form`."
     },
     {
       "filePath": "src/components/atoms/fields/switch/switch.tsx",
@@ -57363,8 +58249,13 @@
       "filePath": "src/components/molecules/tabs/tab/tab.tsx",
       "encapsulation": "none",
       "tag": "sami-tab",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa `sami-tabs`."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -57391,7 +58282,8 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa `sami-tabs`."
     },
     {
       "filePath": "src/components/molecules/tabs-nav/tabs-nav.tsx",
@@ -57600,8 +58492,13 @@
       "filePath": "src/components/atoms/tag/tag.tsx",
       "encapsulation": "none",
       "tag": "sami-tag",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Componente de la primera versión (v0).",
+      "docsTags": [
+        {
+          "name": "deprecated",
+          "text": "Se retirará en la próxima versión mayor. Usa `sami-badge`."
+        }
+      ],
       "usage": {
         "angular": "```html\r\n<!-- Tag Card With Number -->\r\n<sami-card-tag text=\"1\"></sami-card-tag>\r\n```\r\n"
       },
@@ -58056,7 +58953,8 @@
       "states": [],
       "dependents": [],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {},
+      "deprecation": "Se retirará en la próxima versión mayor. Usa `sami-badge`."
     },
     {
       "filePath": "src/components/atoms/fields/text-field/text-field.tsx",
@@ -58920,6 +59818,7 @@
       "dependents": [
         "sami-data-table",
         "sami-event-form",
+        "sami-feedback-form",
         "sami-theme-editor",
         "sami-whiteboard"
       ],
@@ -58934,6 +59833,9 @@
           "sami-text-field"
         ],
         "sami-event-form": [
+          "sami-text-field"
+        ],
+        "sami-feedback-form": [
           "sami-text-field"
         ],
         "sami-theme-editor": [
@@ -59531,6 +60433,7 @@
       "parts": [],
       "states": [],
       "dependents": [
+        "sami-feedback-form",
         "sami-product-options",
         "sami-theme-editor",
         "sami-whiteboard"
@@ -59541,6 +60444,9 @@
       "dependencyGraph": {
         "sami-textarea": [
           "sami-icon"
+        ],
+        "sami-feedback-form": [
+          "sami-textarea"
         ],
         "sami-product-options": [
           "sami-textarea"
@@ -68267,6 +69173,16 @@
       "docstring": "",
       "path": "src/components/molecules/facts/facts.tsx"
     },
+    "src/components/organims/feedback-form/feedback-form.tsx::FeedbackKind": {
+      "declaration": "export interface FeedbackKind {\n  value: string;\n  label: string;\n  /** Texto de ayuda bajo la opción. */\n  description?: string;\n}",
+      "docstring": "",
+      "path": "src/components/organims/feedback-form/feedback-form.tsx"
+    },
+    "src/components/organims/feedback-form/feedback-form.tsx::FeedbackRequest": {
+      "declaration": "export interface FeedbackRequest {\n  kind: string;\n  /** Texto visible del tipo («Mejora de un componente»). */\n  kindLabel: string;\n  /** Componente o página a la que se refiere (puede ir vacío). */\n  topic: string;\n  title: string;\n  description: string;\n  impact: 'low' | 'medium' | 'high';\n  link: string;\n  /** La solicitud en Markdown (para una incidencia, un correo o un chat). */\n  markdown: string;\n}",
+      "docstring": "",
+      "path": "src/components/organims/feedback-form/feedback-form.tsx"
+    },
     "src/utils/validation.ts::ValidationMode": {
       "declaration": "export type ValidationMode = 'proactive' | 'reactive';",
       "docstring": "",
@@ -68466,6 +69382,16 @@
       "declaration": "export interface Courier {\n  name: string;\n  avatar?: string;\n  /** Vehículo («Moto»). */\n  vehicle?: string;\n  /** Placa. */\n  plate?: string;\n  rating?: number;\n  phone?: string;\n}",
       "docstring": "",
       "path": "src/components/organims/order-tracker/order-tracker.tsx"
+    },
+    "src/components/molecules/pager/pager.tsx::PagerLink": {
+      "declaration": "export interface PagerLink {\n  /** Título de la página de destino. */\n  title: string;\n  href: string;\n}",
+      "docstring": "",
+      "path": "src/components/molecules/pager/pager.tsx"
+    },
+    "src/components/molecules/pager/pager.tsx::PagerPage": {
+      "declaration": "export interface PagerPage {\n  label: string;\n  href: string;\n  /** La página en la que estás (se muestra sin enlace, con aria-current=\"page\"). */\n  current?: boolean;\n}",
+      "docstring": "",
+      "path": "src/components/molecules/pager/pager.tsx"
     },
     "src/components/molecules/pay-info/pay-info.tsx::PayMethod": {
       "declaration": "export interface PayMethod {\r\n  /** Nombre del medio («Yape», «Transferencia · Banco Norte»). */\r\n  name: string;\r\n  /** Dato para pagar: número de celular, cuenta, CCI, alias. */\r\n  value: string;\r\n  /** Detalle bajo el dato («Cuenta de ahorros en soles»). */\r\n  detail?: string;\r\n  /** Marcas que aceptan ese dato, como insignias («Yape», «Plin»). */\r\n  brands?: string[];\r\n  /** Texto que se copia (por defecto `value`; p. ej. sin espacios). */\r\n  copyValue?: string;\r\n  /** Sin botón de copiar. */\r\n  noCopy?: boolean;\r\n}",

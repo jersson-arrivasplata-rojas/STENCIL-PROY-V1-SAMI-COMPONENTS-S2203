@@ -43,6 +43,10 @@ listas cortas un sami-select nativo es más rápido en móvil.
 
 ## Dependencies
 
+### Used by
+
+ - [sami-feedback-form](../../../organims/feedback-form)
+
 ### Depends on
 
 - [sami-icon](../../icon)
@@ -51,6 +55,7 @@ listas cortas un sami-select nativo es más rápido en móvil.
 ```mermaid
 graph TD;
   sami-combobox --> sami-icon
+  sami-feedback-form --> sami-combobox
   style sami-combobox fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

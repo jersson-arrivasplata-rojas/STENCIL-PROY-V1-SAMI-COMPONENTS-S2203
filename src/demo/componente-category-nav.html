@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Viajes y turismo","href":"components-turismo.html"},{"label":"Navegación por categorías"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="compass" size="14"></sami-icon> Viajes y turismo</p>
-      <h1 class="sami-docs-page-title">Navegación por categorías</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Navegación por categorías" eyebrow="Viajes y turismo" eyebrow-icon="compass">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Viajes y turismo","href":"components-turismo.html"},{"label":"Navegación por categorías"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Navegación por categorías con icono o ilustración: los mosaicos de «Explora también» o la fila de categorías con icono de los buscadores (Tours · Guías · Experiencias · Movilidad…).</p>
       <div class="sami-docs-comp-more" lang="es">
         <ul class="sami-docs-list"><li><code>variant="tiles"</code>: rejilla de mosaicos.</li><li><code>variant="tabs"</code>: fila desplazable con flechas; el elegido se subraya.</li><li>Con <code>href</code> en los ítems son enlaces; sin él, botones de una sola opción (<code>aria-pressed</code>) que emiten <code>samiChange</code>.</li></ul>
@@ -184,7 +182,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-category-nav&gt;&lt;/sami-category-nav&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-turismo.html#sami-gallery-title-tur-explore" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/category-nav/category-nav.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/category-nav/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-scroll" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="warning" icon="more-horizontal" heading="Se desplaza en horizontal"><span>Si no cabe, se desplaza en horizontal.</span></sami-alert>
@@ -389,10 +387,7 @@ export interface CategoryItem {
       <h3 class="sami-docs-h3">En Viajes y turismo</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-cover-card.html"><span>Tarjeta de portada</span><code translate="no">sami-cover-card</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-seal.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Sello</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-cover-card.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Tarjeta de portada</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Sello","href":"componente-seal.html"}' next='{"title":"Tarjeta de portada","href":"componente-cover-card.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

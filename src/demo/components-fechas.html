@@ -165,10 +165,7 @@
   <div class="sami-gallery-wrap">
     <div class="sami-gallery-cats">
       <section class="sami-gallery-cat" id="sami-gallery-cat-fechas" data-icon="calendar" aria-labelledby="sami-gallery-cat-fechas-h">
-        <header class="sami-gallery-cat__head">
-          <h1 class="sami-gallery-cat__title" id="sami-gallery-cat-fechas-h">Fechas y horas</h1>
-          <p class="sami-gallery-cat__desc">Calendarios, rangos con tarifas, horas y horarios.</p>
-        </header>
+        <sami-page-header class="sami-gallery-cat__head" size="md" heading="Fechas y horas" heading-id="sami-gallery-cat-fechas-h" description="Calendarios, rangos con tarifas, horas y horarios."></sami-page-header>
         <div class="sami-gallery-grid">
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-cal">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-cal">Calendario</h3>
@@ -176,7 +173,7 @@
           <sami-calendar id="calendar" label="Agenda del equipo" view="workweek" peek editable start-hour="7" end-hour="21" show-timezone>
             <sami-button slot="actions" size="sm" variant="primary" icon="calendar-plus" label="Nueva reunión" id="cal-new"></sami-button>
           </sami-calendar>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Como en Teams: día, semana laboral, semana, mes y agenda. Pulsa «Nueva reunión» o arrastra en la rejilla para abrir el formulario completo (asistentes, repetición, ubicación, opciones y descripción). Mueve o estira eventos (o Alt + flechas); pulsa uno para ver su ficha y «Abrir» para editarlo.</p>
@@ -210,7 +207,7 @@
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-rcal">Calendario de rango con tarifas</h3>
           <sami-range-calendar id="sami-gallery-rcal" months="2" currency="PEN" min-nights="2" label="Calendario de tarifas"></sami-range-calendar>
           <p id="sami-gallery-rcal-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-range-calendar id="sami-gallery-rcal" months="2" currency="PEN" min-nights="2" label="Calendario de tarifas"></sami-range-calendar>
@@ -237,7 +234,7 @@
             </div>
           </div>
           <sami-weekly-hours id="sami-gallery-hours" label="Horario de atención" hint="Puedes partir el día en tramos (p. ej. cierre a mediodía)." value='{"mon":[["09:00","13:00"],["14:00","18:00"]],"tue":[["09:00","18:00"]],"wed":[["09:00","18:00"]],"thu":[["09:00","18:00"]],"fri":[["09:00","17:00"]],"sat":[["10:00","14:00"]],"sun":[]}'></sami-weekly-hours>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-number-field label="Personas" value="2" min="1" max="12" suffix-text="personas" hint="Flechas ↑ ↓ o mantén pulsado − / +"></sami-number-field>
@@ -256,39 +253,7 @@
       </section>
     </div>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
-      <a class="sami-docs-pager__link is-prev" href="components-formularios.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Formularios y campos</span></a>
-      <a class="sami-docs-pager__link is-next" href="components-widgets.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Widgets</span></a>
-      <details class="sami-docs-pager__all">
-        <summary>Todas las categorías</summary>
-        <ol>
-        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
-        <li><a href="components-botones.html">Botones</a></li>
-        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
-        <li><a href="components-formularios.html">Formularios y campos</a></li>
-        <li><strong aria-current="page">Fechas y horas</strong></li>
-        <li><a href="components-widgets.html">Widgets</a></li>
-        <li><a href="components-navegacion.html">Navegación</a></li>
-        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
-        <li><a href="components-alertas.html">Alertas y avisos</a></li>
-        <li><a href="components-capas.html">Modales y capas</a></li>
-        <li><a href="components-tablas.html">Tablas</a></li>
-        <li><a href="components-listas.html">Listas y árboles</a></li>
-        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
-        <li><a href="components-tarjetas.html">Tarjetas</a></li>
-        <li><a href="components-medios.html">Medios e imágenes</a></li>
-        <li><a href="components-mapas.html">Mapas</a></li>
-        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
-        <li><a href="components-documentos.html">Documentos y exportación</a></li>
-        <li><a href="components-colaboracion.html">Colaboración</a></li>
-        <li><a href="components-herramientas.html">Herramientas</a></li>
-        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
-        <li><a href="components-referencia.html">Sitios de referencia</a></li>
-        <li><a href="components-turismo.html">Viajes y turismo</a></li>
-        <li><a href="components-movil.html">Móvil e híbridas</a></li>
-        </ol>
-      </details>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Páginas de la documentación" prev='{"title":"Formularios y campos","href":"components-formularios.html"}' next='{"title":"Widgets","href":"components-widgets.html"}' pages-label="Todas las categorías" pages='[{"label":"Diseño y rejilla","href":"components-diseno.html"},{"label":"Botones","href":"components-botones.html"},{"label":"Avatares, insignias y marca","href":"components-identidad.html"},{"label":"Formularios y campos","href":"components-formularios.html"},{"label":"Fechas y horas","href":"components-fechas.html","current":true},{"label":"Widgets","href":"components-widgets.html"},{"label":"Navegación","href":"components-navegacion.html"},{"label":"Búsqueda y filtros","href":"components-busqueda.html"},{"label":"Alertas y avisos","href":"components-alertas.html"},{"label":"Modales y capas","href":"components-capas.html"},{"label":"Tablas","href":"components-tablas.html"},{"label":"Listas y árboles","href":"components-listas.html"},{"label":"Gráficos e indicadores","href":"components-graficos.html"},{"label":"Tarjetas","href":"components-tarjetas.html"},{"label":"Medios e imágenes","href":"components-medios.html"},{"label":"Mapas","href":"components-mapas.html"},{"label":"Carrito, precios y pagos","href":"components-comercio.html"},{"label":"Documentos y exportación","href":"components-documentos.html"},{"label":"Colaboración","href":"components-colaboracion.html"},{"label":"Herramientas","href":"components-herramientas.html"},{"label":"Secciones de sitio web","href":"components-sitios.html"},{"label":"Sitios de referencia","href":"components-referencia.html"},{"label":"Viajes y turismo","href":"components-turismo.html"},{"label":"Móvil e híbridas","href":"components-movil.html"}]'></sami-pager>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

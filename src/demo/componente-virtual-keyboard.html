@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Herramientas","href":"components-herramientas.html"},{"label":"Teclado en pantalla"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="wrench" size="14"></sami-icon> Herramientas</p>
-      <h1 class="sami-docs-page-title">Teclado en pantalla</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Teclado en pantalla" eyebrow="Herramientas" eyebrow-icon="wrench">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Herramientas","href":"components-herramientas.html"},{"label":"Teclado en pantalla"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Teclado en pantalla, con números o con texto:</p>
       <div class="sami-docs-comp-more" lang="es">
         <ul class="sami-docs-list"><li><code>layout="text"</code>: letras QWERTY con ñ, mayúsculas (una pulsación: una letra; dos: bloqueo), página de números y símbolos, espacio e Intro.</li><li><code>layout="numeric"</code>: 1-2-3 arriba y 0 abajo, con separador decimal si <code>decimal</code>.</li><li><code>shuffle="load"</code> o <code>"press"</code> cambia las teclas de lugar (al abrir o tras cada pulsación), como en la banca en línea; <code>off</code> (por defecto) las deja ordenadas.</li><li>Con <code>target="id"</code> escribe en ese campo (<code>input</code>, <code>textarea</code> o un campo de SAMI) donde está el cursor y lanza su evento <code>input</code>. Para que el teléfono no abra su propio teclado, pon <code>inputmode="none"</code> en el campo. Sin <code>target</code>, muestra lo escrito (con puntos si <code>masked</code>).</li><li>Las teclas no quitan el foco al campo.</li></ul>
@@ -184,7 +182,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-virtual-keyboard&gt;&lt;/sami-virtual-keyboard&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-herramientas.html#sami-gallery-title-pin" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/virtual-keyboard/virtual-keyboard.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/virtual-keyboard/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-desktop" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="danger" icon="monitor" heading="No lo uses en teléfonos"><span>El teléfono ya tiene su teclado: dos teclados a la vez confunden y tapan la pantalla.</span> <strong>Alternativa:</strong> <span>Úsalo en quioscos, cajas y tabletas. En el teléfono usa sami-text-field con inputmode o sami-pin-pad para claves.</span></sami-alert>
@@ -586,10 +584,7 @@ export type VirtualKeyboardShuffle = 'off' | 'load' | 'press';
       <h3 class="sami-docs-h3">En Herramientas</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-calculator.html"><span>Calculadora</span><code translate="no">sami-calculator</code></a></li><li><a class="sami-docs-chip" href="componente-quiz.html"><span>Cuestionario</span><code translate="no">sami-quiz</code></a></li><li><a class="sami-docs-chip" href="componente-facts.html"><span>Datos clave</span><code translate="no">sami-facts</code></a></li><li><a class="sami-docs-chip" href="componente-theme-editor.html"><span>Editor de tema</span><code translate="no">sami-theme-editor</code></a></li><li><a class="sami-docs-chip" href="componente-loan-calculator.html"><span>Simulador de crédito</span><code translate="no">sami-loan-calculator</code></a></li><li><a class="sami-docs-chip" href="componente-pin-pad.html"><span>Teclado de PIN</span><code translate="no">sami-pin-pad</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-pin-pad.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Teclado de PIN</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-section-heading.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Encabezado de sección</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Teclado de PIN","href":"componente-pin-pad.html"}' next='{"title":"Encabezado de sección","href":"componente-section-heading.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-v-size","label":"Tamaños","level":3},{"id":"sami-docs-c-v-layout","label":"Disposición","level":3},{"id":"sami-docs-c-states","label":"Estados","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-notes-html","label":"Notas de uso","level":3},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

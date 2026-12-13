@@ -76,11 +76,12 @@ function pages() {
   const list = /const PAGES = \[([\s\S]*?)\];/.exec(gs)[1].match(/'[^']+'/g).map(s => s.slice(1, -1));
   return list.map(file => {
     const html = read(path.join(DEMO, file));
-    const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html);
+    // Título: el heading de sami-page-header (o el primer h1 escrito a mano)
+    const h1 = /<sami-page-header\b[^>]*\sheading="([^"]*)"/.exec(html) || /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html);
     const title = h1 ? h1[1].replace(/<[^>]+>/g, '').trim() : file;
     // Sin el marco común de la galería (barra superior y lateral, paginador, «volver arriba»,
     // avisos), sin los cuadros «Cómo usarlo» y sin los scripts: solo lo que enseña la página
-    const CHROME = [/<sami-topbar[\s\S]*?<\/sami-topbar>/, /<sami-app-sidebar[\s\S]*?<\/sami-app-sidebar>/, /<nav class="sami-docs-pager"[\s\S]*?<\/nav>/, /<sami-fab kind="top"[^>]*>/, /<sami-toaster[^>]*>/, /<sami-app-shell[^>]*>/];
+    const CHROME = [/<sami-topbar[\s\S]*?<\/sami-topbar>/, /<sami-app-sidebar[\s\S]*?<\/sami-app-sidebar>/, /<nav class="sami-docs-pager"[\s\S]*?<\/nav>/, /<sami-pager id="sami-docs-pager"[^>]*><\/sami-pager>/, /<sami-page-loader\b[^>]*><\/sami-page-loader>/, /<sami-fab kind="top"[^>]*>/, /<sami-toaster[^>]*>/, /<sami-app-shell[^>]*>/];
     let main = html.slice(html.indexOf('<body'));
     const chrome = new Set();
     for (const re of CHROME) {

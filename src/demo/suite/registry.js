@@ -19,6 +19,9 @@ import { COMMERCE_PAGES } from './comercio.js';
 import { LEARN_PAGES } from './aprendizaje.js';
 import { TOOL_PAGES } from './herramientas.js';
 import { DESIGN_PAGES } from './diseno.js';
+import { SUBSCRIPTION_PAGES } from './suscripciones.js';
+import { LANDING_PAGES } from './landings.js';
+import { SECTOR_PAGES } from './sectores.js';
 import { homePage } from './inicio.js';
 
 /** Enlace del menú a la lista de una entidad. */
@@ -344,6 +347,43 @@ export const NAV = [
     ],
   },
   {
+    heading: 'Suscripciones',
+    kind: 'sector',
+    icon: 'repeat',
+    desc: 'Norte Café Club: planes con precio mensual o anual, alta con código promocional, pausar, cambiar o cancelar, y entregas.',
+    items: [
+      G('Norte Café Club', 'coffee', [
+        { label: 'Planes y alta', href: '#/suscripciones-app' },
+        { label: 'Mi suscripción', href: '#/suscripciones-app/cuenta' },
+        { label: 'Entregas', href: '#/suscripciones-app/entregas' },
+      ]),
+    ],
+  },
+  {
+    heading: 'Más sectores',
+    kind: 'sector',
+    icon: 'briefcase',
+    desc: 'Gimnasio con reservas y pase QR, bolsa de empleo con filtros y postulación, y campaña de donaciones.',
+    items: [
+      I('Gimnasio (Norte Fit)', '#/gimnasio', 'activity'),
+      I('Bolsa de empleo (Norte Empleos)', '#/empleo', 'briefcase'),
+      I('Donaciones (Fundación Norte)', '#/donaciones', 'heart'),
+    ],
+  },
+  {
+    heading: 'Landing pages',
+    kind: 'templates',
+    icon: 'layout-template',
+    desc: 'Páginas de presentación completas: software, app móvil, evento, curso con inscripción y restaurante con reservas.',
+    items: [
+      I('Software (Norte Analytics)', '#/landing/software', 'bar-chart'),
+      I('App móvil (Norte Wallet)', '#/landing/app', 'smartphone'),
+      I('Evento (Norte Summit 2027)', '#/landing/evento', 'ticket'),
+      I('Curso e inscripción (Norte Academia)', '#/landing/curso', 'presentation'),
+      I('Restaurante (Sabores del Norte)', '#/landing/restaurante', 'utensils'),
+    ],
+  },
+  {
     heading: 'Plantillas de pantallas',
     kind: 'templates',
     icon: 'file',
@@ -407,6 +447,9 @@ export const SUITE_PAGES = {
   ...TOOL_PAGES,
   ...DESIGN_PAGES,
   ...MOBILE_PAGES,
+  ...SUBSCRIPTION_PAGES,
+  ...LANDING_PAGES,
+  ...SECTOR_PAGES,
   '#/inicio': () => homePage(NAV, NAV_KINDS),
 };
 

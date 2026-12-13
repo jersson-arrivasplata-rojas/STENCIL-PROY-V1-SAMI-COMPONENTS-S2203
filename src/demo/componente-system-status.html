@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Widgets","href":"components-widgets.html"},{"label":"Estado del sistema"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="clock" size="14"></sami-icon> Widgets</p>
-      <h1 class="sami-docs-page-title">Estado del sistema</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Estado del sistema" eyebrow="Widgets" eyebrow-icon="clock">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Widgets","href":"components-widgets.html"},{"label":"Estado del sistema"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Estado del equipo de un vistazo: hora del sistema, zona horaria, idioma, conexión, pantalla, tema claro u oscuro, batería, dispositivo y navegador. Se actualiza solo (cada segundo la hora; el resto cuando cambia).</p>
       
       <div class="sami-docs-comp-meta">
@@ -182,7 +180,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-system-status&gt;&lt;/sami-system-status&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-widgets.html#sami-gallery-title-wg-system" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/system-status/system-status.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/system-status/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -288,10 +286,7 @@ export function Ejemplo() {
       <h3 class="sami-docs-h3">En Widgets</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-stopwatch.html"><span>Cronómetro</span><code translate="no">sami-stopwatch</code></a></li><li><a class="sami-docs-chip" href="componente-countdown.html"><span>Cuenta atrás</span><code translate="no">sami-countdown</code></a></li><li><a class="sami-docs-chip" href="componente-time-progress.html"><span>Progreso del tiempo</span><code translate="no">sami-time-progress</code></a></li><li><a class="sami-docs-chip" href="componente-clock.html"><span>Reloj</span><code translate="no">sami-clock</code></a></li><li><a class="sami-docs-chip" href="componente-world-clock.html"><span>Reloj mundial</span><code translate="no">sami-world-clock</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-countdown.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Cuenta atrás</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-time-progress.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Progreso del tiempo</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Cuenta atrás","href":"componente-countdown.html"}' next='{"title":"Progreso del tiempo","href":"componente-time-progress.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

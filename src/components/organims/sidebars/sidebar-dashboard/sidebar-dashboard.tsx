@@ -1,7 +1,13 @@
 import { Component, Element, h, Listen, Method, State } from '@stencil/core';
+import { warnDeprecated } from '../../../../utils/deprecated';
 import { Devices } from '@jersson-arrivasplata-rojas/sami-utils';
 import { hostChildren } from '../../../../utils/slots';
 
+/**
+ * Componente de la primera versión (v0).
+ *
+ * @deprecated Se retirará en la próxima versión mayor. Usa `sami-app-sidebar`.
+ */
 @Component({
   tag: 'sami-sidebar-dashboard',
   styleUrl: 'sidebar-dashboard.scss'
@@ -31,6 +37,7 @@ export class SidebarDashboard {
   }
 
   componentWillLoad() {
+    warnDeprecated('sami-sidebar-dashboard', 'sami-app-sidebar');
     const className: string = this.host.className;
     this.class = (className).split(' ');
     this.host.className = '';

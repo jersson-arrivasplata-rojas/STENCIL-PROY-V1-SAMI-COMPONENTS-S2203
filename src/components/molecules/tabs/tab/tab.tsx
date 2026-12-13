@@ -1,6 +1,12 @@
 import { Component, Element, h, State } from '@stencil/core';
+import { warnDeprecated } from '../../../../utils/deprecated';
 import { hostChildren } from '../../../../utils/slots';
 
+/**
+ * Componente de la primera versión (v0).
+ *
+ * @deprecated Se retirará en la próxima versión mayor. Usa `sami-tabs`.
+ */
 @Component({
   tag: 'sami-tab',
   styleUrl: 'tab.scss'
@@ -16,6 +22,7 @@ export class Tab {
   constructor() {
   }
   componentWillLoad() {
+    warnDeprecated('sami-tab', 'sami-tabs');
     const className: string = this.host.className;
     this.class = (className).split(' ');
     this.host.className = '';

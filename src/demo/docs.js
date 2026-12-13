@@ -31,6 +31,7 @@ const GUIDE = [
       { label: 'Instalación', href: '#sami-docs-install', icon: 'rocket' },
       { label: 'Cargar solo algunos componentes', href: '#sami-docs-partial', icon: 'package' },
       { label: 'Apps móviles e híbridas', href: '#sami-gallery-cat-movil', icon: 'smartphone' },
+      { label: 'Solicitar una mejora', href: '#sami-docs-request', icon: 'message-square' },
     ],
   },
   {
@@ -62,6 +63,7 @@ const GUIDE = [
       { label: 'Estados y severidad', href: '#sami-docs-status', icon: 'activity' },
       { label: 'Botones y colores propios', href: '#sami-docs-variants', icon: 'puzzle' },
       { label: 'Tipografía y espacios', href: '#sami-docs-foundations', icon: 'type' },
+      { label: 'Tus propios componentes', href: '#sami-docs-own', icon: 'shapes' },
       { label: 'Catálogo de iconos', href: 'iconos.html', icon: 'sparkles' },
     ],
   },
@@ -124,13 +126,6 @@ function link(href) {
   const id = href.charAt(0) === '#' ? href.slice(1) : '';
   const file = id && GALLERY_IDS[id];
   return !file || file === CURRENT ? href : file + href;
-}
-
-/** Título de cada página de la guía para «anterior / siguiente». */
-function pageTitle(p) {
-  if (p.cat) return tr(p.title);
-  const group = DOC_GROUPS().find(g => g.items.some(i => GALLERY_IDS[i.href.slice(1)] === p.file));
-  return tr(group ? group.heading : p.title);
 }
 
 /** Grupos de la guía, en el orden de las páginas (todas las secciones). */
@@ -258,34 +253,6 @@ function renderNav() {
   // Al pasar a otra página de la galería, la barra conserva su scroll y el foco vuelve al enlace activo
   nav.remember = 'sami-docs-nav';
   nav.data = navData();
-}
-
-/** «Anterior» y «Siguiente» al final de cada página, en el orden de la navegación. */
-function renderPager() {
-  const box = $('sami-docs-pager');
-  const page = GALLERY_PAGES.find(p => p.file === CURRENT);
-  // Las páginas de componentes traen su propio anterior / siguiente (se traduce como el resto)
-  if (!box || !page) return;
-  // Solo dentro de su grupo: de la guía a la guía, de una categoría a otra
-  const group = GALLERY_PAGES.filter(p => !p.cat === !page.cat);
-  const i = group.indexOf(page);
-  const prev = group[i - 1];
-  const next = group[i + 1];
-  box.textContent = '';
-  const add = (p, kind) => {
-    if (!p) {
-      box.appendChild(el('span'));
-      return;
-    }
-    const a = el('a', 'sami-docs-pager__link is-' + kind);
-    a.href = p.file;
-    a.rel = kind;
-    a.appendChild(el('span', 'sami-docs-pager__kind', tr(kind === 'prev' ? 'Anterior' : 'Siguiente')));
-    a.appendChild(el('span', 'sami-docs-pager__title', pageTitle(p)));
-    box.appendChild(a);
-  };
-  add(prev, 'prev');
-  add(next, 'next');
 }
 
 /**
@@ -503,7 +470,7 @@ function setupMethods() {
 
 export function initDocs() {
   renderNav();
-  renderPager();
+  // «Anterior / Siguiente» es un sami-pager que dejan hecho los generadores (i18n.js traduce sus títulos)
   // Pestañas que caben y el resto en «Más» (sami-nav-overflow)
   markTopnav();
   renderSearch();
@@ -520,13 +487,17 @@ export function initDocs() {
   setupStatusDemo();
   setupPhonePreview();
   setupMethods();
+  // Guía → «Solicitar una mejora»: los componentes del índice como opciones de «¿Sobre qué?»
+  const fb = $('sami-docs-request-form');
+  if (fb) fb.topics = DOC_COMPONENTS.map(x => ({ value: x.tag, label: tr(x.name) + ' · ' + x.tag }));
+  // Diseño → «Tus propios componentes»: los ejemplos en vivo (norte-*) solo se cargan en esa página
+  if ($('sami-docs-own-demo')) import('./own-components.js').then(m => m.setupOwnDemo());
   // Al cambiar de idioma: menú, muestras y textos del laboratorio
   const lang = $('sami-gallery-lang');
   if (lang)
     lang.addEventListener('samiChange', () => {
       markTopnav();
       renderNav();
-      renderPager();
       renderSearch();
       if (refreshIndex) refreshIndex();
       report(null);

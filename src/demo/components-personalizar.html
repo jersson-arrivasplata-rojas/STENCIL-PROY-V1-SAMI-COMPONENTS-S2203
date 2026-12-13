@@ -163,10 +163,9 @@
     </sami-topbar>
 
   <div class="sami-gallery-wrap">
-    <header class="sami-docs-page-head">
-      <h1 class="sami-docs-page-title">Personalizar y extender</h1>
-      <p class="sami-docs-page-lead">Tokens, validación con pattern, funciones JavaScript, idiomas, componentes propios, microfrontends y sitios web con SAMI Components.</p>
-    </header>
+    <sami-page-header class="sami-docs-head" size="md" heading="Personalizar y extender" description="Tokens, validación con pattern, funciones JavaScript, idiomas, componentes propios, microfrontends y sitios web con SAMI Components.">
+      <div slot="actions" class="sami-docs-head-actions"></div>
+    </sami-page-header>
     <section class="sami-docs-section" id="sami-docs-tokens" aria-labelledby="sami-docs-tokens-h">
       <h2 id="sami-docs-tokens-h">Estilos desde un solo lugar</h2>
       <p>Ningún componente lleva colores, bordes ni tamaños de letra escritos a mano: todos leen variables CSS (tokens). Cambias un token en <code>:root</code> y cambia en toda la librería; lo cambias en un bloque y solo cambia ahí.</p>
@@ -304,7 +303,7 @@
         </div>
         <div class="sami-panel">
           <h3 class="sami-docs-h3">3. Componer</h3>
-          <p>Crea tu propio elemento que use componentes SAMI por dentro y escuche sus eventos (<code>samiChange</code>, <code>samiSubmit</code>…). Funciona con Stencil, Lit, Angular, React o JavaScript sin framework.</p>
+          <p>Crea tu propio elemento que use componentes SAMI por dentro y escuche sus eventos (<code>samiChange</code>, <code>samiSubmit</code>…). Funciona con Stencil, Lit, Angular, React o JavaScript sin framework. Guía completa, con ejemplos en vivo: <a href="components-marca.html#sami-docs-own">Tus propios componentes</a>.</p>
         </div>
         <div class="sami-panel">
           <h3 class="sami-docs-h3">4. Aportar</h3>
@@ -545,20 +544,7 @@
       <p class="sami-small sami-text-muted">Los iconos de redes sociales con logotipo no vienen incluidos por sus licencias: regístralos con <code>registerIcons</code>. Las secciones completas están en la categoría «Secciones de sitio web».</p>
     </section>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
-      <a class="sami-docs-pager__link is-prev" href="components-marca.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Marca y diseño</span></a>
-      <a class="sami-docs-pager__link is-next" href="components-proyecto.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Proyecto</span></a>
-      <details class="sami-docs-pager__all">
-        <summary>Todas las páginas de la guía</summary>
-        <ol>
-        <li><a href="components.html">Guía</a></li>
-        <li><a href="components-css.html">Usar solo el CSS</a></li>
-        <li><a href="components-marca.html">Marca y diseño</a></li>
-        <li><strong aria-current="page">Personalizar y extender</strong></li>
-        <li><a href="components-proyecto.html">Proyecto</a></li>
-        </ol>
-      </details>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Páginas de la documentación" prev='{"title":"Marca y diseño","href":"components-marca.html"}' next='{"title":"Proyecto","href":"components-proyecto.html"}' pages-label="Todas las páginas de la guía" pages='[{"label":"Guía","href":"components.html"},{"label":"Usar solo el CSS","href":"components-css.html"},{"label":"Marca y diseño","href":"components-marca.html"},{"label":"Personalizar y extender","href":"components-personalizar.html","current":true},{"label":"Proyecto","href":"components-proyecto.html"}]'></sami-pager>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

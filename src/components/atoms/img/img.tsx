@@ -1,6 +1,12 @@
 import { Component, Element, h, Prop } from '@stencil/core';
+import { warnDeprecated } from '../../../utils/deprecated';
 import { display, filterInvert, margin, objectFit, opacity } from '../../../functions/class.function';
 
+/**
+ * Componente de la primera versión (v0).
+ *
+ * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+ */
 @Component({
   tag: 'sami-img',
   styleUrl: 'img.scss'
@@ -38,6 +44,8 @@ export class Img {
   }
   
   componentWillLoad(){
+  
+    warnDeprecated('sami-img');
     const className: string = this.host.className;
     this.class = (className).split(' ');
     this.host.className = '';

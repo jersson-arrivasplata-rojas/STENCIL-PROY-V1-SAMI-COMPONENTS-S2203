@@ -1,6 +1,12 @@
 import { Component, Element, h, Prop } from '@stencil/core';
+import { warnDeprecated } from '../../../../utils/deprecated';
 import { wordBreak } from '../../../../functions/class.function';
 
+/**
+ * Componente de la primera versión (v0).
+ *
+ * @deprecated Se retirará en la próxima versión mayor. Usa `sami-app-shell`.
+ */
 @Component({
   tag: 'sami-main',
   styleUrl: 'main.scss',
@@ -17,6 +23,7 @@ export class Main {
   constructor() {
   }
   componentWillLoad(){
+    warnDeprecated('sami-main', 'sami-app-shell');
     const className: string = this.host.className;
     this.class = (className).split(' ');
     this.host.className = '';

@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Sitios de referencia","href":"components-referencia.html"},{"label":"Anatomía de un nombre"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="columns" size="14"></sami-icon> Sitios de referencia</p>
-      <h1 class="sami-docs-page-title">Anatomía de un nombre</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Anatomía de un nombre" eyebrow="Sitios de referencia" eyebrow-icon="columns">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Sitios de referencia","href":"components-referencia.html"},{"label":"Anatomía de un nombre"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Anatomía de un nombre o código: cada parte en su caja con lo que significa debajo. Para convenciones de nombres (repositorios, SKU, números de serie, códigos de pedido, matrículas) o para explicar un formato («AAAA-MM-DD»).</p>
       <div class="sami-docs-comp-more" lang="es">
         <p>Es una lista ordenada: el lector de pantalla lee «ANGULAR, Framework»… y el nombre completo va en el nombre accesible.</p>
@@ -184,7 +182,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-anatomy&gt;&lt;/sami-anatomy&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-referencia.html#sami-gallery-title-ref-anatomy" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/anatomy/anatomy.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/anatomy/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -367,10 +365,7 @@ export interface AnatomySegment {
       <h3 class="sami-docs-h3">En Sitios de referencia</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-pay-info.html"><span>Datos de pago</span><code translate="no">sami-pay-info</code></a></li><li><a class="sami-docs-chip" href="componente-architecture.html"><span>Diagrama de arquitectura</span><code translate="no">sami-architecture</code></a></li><li><a class="sami-docs-chip" href="componente-blueprint.html"><span>Plano a escala</span><code translate="no">sami-blueprint</code></a></li><li><a class="sami-docs-chip" href="componente-seal.html"><span>Sello</span><code translate="no">sami-seal</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-process.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Proceso</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-pay-info.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Datos de pago</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Proceso","href":"componente-process.html"}' next='{"title":"Datos de pago","href":"componente-pay-info.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

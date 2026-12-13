@@ -7,6 +7,19 @@
  * Lo usa scripts/docs-examples.js.
  */
 module.exports = {
+  'sami-feedback-form': {
+    examples: [
+      {
+        title: 'Abre una incidencia en tu repositorio (issue-url)',
+        html: `<sami-feedback-form issue-url="https://github.com/norte-labs/portal/issues/new" topics='["Facturación","Inventario","Informes","App móvil"]' kind="improvement"></sami-feedback-form>`,
+        note: 'Al enviar se abre la incidencia ya rellenada (título y texto en Markdown) en una pestaña nueva; el usuario la revisa y la publica. Para enviarla tú (tu API, un correo), cancela <code>samiSubmit</code> con <code>preventDefault()</code> y usa <code>e.detail.markdown</code>.',
+      },
+      {
+        title: 'Tus propios tipos de solicitud',
+        html: `<sami-feedback-form kinds='[{"value":"idea","label":"Idea"},{"value":"queja","label":"Queja"},{"value":"felicitacion","label":"Felicitación"}]' submit-label="Enviar comentario"></sami-feedback-form>`,
+      },
+    ],
+  },
   'sami-copy-button': {
     basic: `<sami-copy-button text="20999000123" label="Copiar RUC"></sami-copy-button>`,
     examples: [

@@ -79,6 +79,7 @@ Type: `Promise<void>`
 
 ### Used by
 
+ - [sami-feedback-form](../../../organims/feedback-form)
  - [sami-product-options](../../../organims/product-options)
  - [sami-theme-editor](../../../organims/theme-editor)
  - [sami-whiteboard](../../../organims/whiteboard)
@@ -91,6 +92,7 @@ Type: `Promise<void>`
 ```mermaid
 graph TD;
   sami-textarea --> sami-icon
+  sami-feedback-form --> sami-textarea
   sami-product-options --> sami-textarea
   sami-theme-editor --> sami-textarea
   sami-whiteboard --> sami-textarea

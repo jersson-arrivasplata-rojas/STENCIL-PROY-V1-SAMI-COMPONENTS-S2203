@@ -91,6 +91,18 @@ export const labeled = (label, control) => `<div class="sami-vstack sami-items-s
 export const badge = (text, tone) => `<sami-badge tone="${tone}" dot>${esc(text)}</sami-badge>`;
 
 export const $in = (root, sel) => root.querySelector(sel);
+/**
+ * Enlaces a secciones de la misma página (href="#id", no "#/ruta") dentro de una página de la
+ * suite: desplaza hasta la sección sin cambiar el hash, que es la ruta de la demo.
+ */
+export const sectionLinks = root =>
+  root.addEventListener('click', ev => {
+    const a = ev.composedPath().find(n => n.tagName === 'A' && /^#[^/]/.test(n.getAttribute('href') || ''));
+    const target = a && root.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    ev.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 export const valueOf = el => (el ? el.value : '');
 
 

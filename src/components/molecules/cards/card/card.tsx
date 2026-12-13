@@ -1,6 +1,12 @@
 import { Component, Element, h } from '@stencil/core';
+import { warnDeprecated } from '../../../../utils/deprecated';
 import { hostChildren } from '../../../../utils/slots';
 
+/**
+ * Componente de la primera versión (v0).
+ *
+ * @deprecated Se retirará en la próxima versión mayor. Usa `sami-feature-card`.
+ */
 @Component({
   tag: 'sami-card',
   styleUrl: 'card.scss'
@@ -13,6 +19,7 @@ export class Card {
   constructor() {
   }
   componentWillLoad(){
+    warnDeprecated('sami-card', 'sami-feature-card');
     const className: string = this.host.className;
     this.class = (className).split(' ');
     this.host.className = '';

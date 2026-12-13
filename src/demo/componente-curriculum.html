@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Listas y árboles","href":"components-listas.html"},{"label":"Temario"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="list" size="14"></sami-icon> Listas y árboles</p>
-      <h1 class="sami-docs-page-title">Temario</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Temario" eyebrow="Listas y árboles" eyebrow-icon="list">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Listas y árboles","href":"components-listas.html"},{"label":"Temario"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Temario de un curso: módulos plegables con sus clases (vídeo, lectura, cuestionario, proyecto, en vivo), duración, clases completadas, la actual («Viendo ahora»), bloqueadas y de muestra. Arriba, totales y progreso; «Expandir todo» abre o cierra todos los módulos.</p>
       
       <div class="sami-docs-comp-meta">
@@ -182,7 +180,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-curriculum&gt;&lt;/sami-curriculum&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-listas.html#sami-gallery-title-curr" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/curriculum/curriculum.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/curriculum/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -368,10 +366,7 @@ export interface Lesson {
       <h3 class="sami-docs-h3">En Listas y árboles</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-accordion.html"><span>Acordeón</span><code translate="no">sami-accordion</code></a></li><li><a class="sami-docs-chip" href="componente-tree.html"><span>Árbol</span><code translate="no">sami-tree</code></a></li><li><a class="sami-docs-chip" href="componente-list-group.html"><span>Grupo de lista</span><code translate="no">sami-list-group</code></a></li><li><a class="sami-docs-chip" href="componente-itinerary.html"><span>Itinerario</span><code translate="no">sami-itinerary</code></a></li><li><a class="sami-docs-chip" href="componente-timeline.html"><span>Línea de tiempo</span><code translate="no">sami-timeline</code></a></li><li><a class="sami-docs-chip" href="componente-sortable.html"><span>Lista ordenable</span><code translate="no">sami-sortable</code></a></li><li><a class="sami-docs-chip" href="componente-accordion-item.html"><span>Sección de acordeón</span><code translate="no">sami-accordion-item</code></a></li><li><a class="sami-docs-chip" href="componente-amenities.html"><span>Servicios y comodidades</span><code translate="no">sami-amenities</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-amenities.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Servicios y comodidades</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-progress.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Barra de progreso</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Servicios y comodidades","href":"componente-amenities.html"}' next='{"title":"Barra de progreso","href":"componente-progress.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

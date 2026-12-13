@@ -1,5 +1,11 @@
 import { Component, Element, h, Prop } from '@stencil/core';
+import { warnDeprecated } from '../../../../utils/deprecated';
 
+/**
+ * Componente de la primera versión (v0).
+ *
+ * @deprecated Se retirará en la próxima versión mayor. Usa `sami-list-group`.
+ */
 @Component({
   tag: 'sami-list-item',
   styleUrl: 'list-item.scss'
@@ -29,6 +35,7 @@ export class ListItem {
   }
 
   componentWillLoad(){
+    warnDeprecated('sami-list-item', 'sami-list-group');
     const className: string = this.host.className;
     this.class = (className).split(' ');
     this.host.className = '';

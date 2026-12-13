@@ -68,6 +68,7 @@ const NAMES = {
   'empty-state': 'Estado vacío',
   'event-card': 'Tarjeta de evento',
   'event-form': 'Formulario de evento',
+  'feedback-form': 'Formulario de sugerencias',
   'export-button': 'Botón de exportar',
   fab: 'Botón flotante',
   facet: 'Grupo de filtros',
@@ -123,6 +124,7 @@ const NAMES = {
   'order-tracker': 'Seguimiento de pedido',
   'otp-input': 'Código de verificación',
   'page-loader': 'Carga de la página',
+  pager: 'Anterior y siguiente',
   'page-header': 'Encabezado de página',
   pagination: 'Paginación',
   paragraph: 'Párrafo (v0)',
@@ -278,6 +280,7 @@ const NAMES_I18N = {
   'empty-state': ['Empty state', 'Estado vazio'],
   'event-card': ['Event card', 'Cartão de evento'],
   'event-form': ['Event form', 'Formulário de evento'],
+  'feedback-form': ['Feedback form', 'Formulário de sugestões'],
   'export-button': ['Export button', 'Botão de exportar'],
   fab: ['Floating action button', 'Botão flutuante'],
   facet: ['Filter group', 'Grupo de filtros'],
@@ -364,6 +367,7 @@ const NAMES_I18N = {
   scrollspy: ['Page index', 'Índice da página'],
   seal: ['Seal', 'Selo de garantia'],
   'page-loader': ['Page loader', 'Carregamento da página'],
+  pager: ['Previous and next', 'Anterior e próximo'],
   'search-bar': ['Search bar', 'Barra de busca'],
   'search-button': ['Search button', 'Botão de busca'],
   'search-field': ['Search segment', 'Segmento de busca'],
@@ -448,6 +452,7 @@ const CATEGORY = {
   topbar: 'navegacion',
   'search-button': 'busqueda',
   'page-loader': 'alertas',
+  pager: 'navegacion',
   'token-swatches': 'diseno',
   'token-scale': 'diseno',
   drawer: 'capas',
@@ -459,11 +464,9 @@ const CATEGORY = {
   'theme-editor': 'herramientas',
   'code-snippet': 'documentos',
   'event-form': 'fechas',
+  'feedback-form': 'formularios',
   icon: 'identidad',
   'category-menu': 'navegacion',
 };
 
-/** Componentes de la primera versión (v0): se mantienen por compatibilidad. */
-const LEGACY = ['card', 'card-code', 'card-image', 'dropdown', 'footer', 'grid', 'header', 'header-mobile', 'hyperlink', 'img', 'input', 'list', 'list-item', 'loader', 'main', 'paragraph', 'sidebar', 'sidebar-dashboard', 'slider', 'span', 'subscriber', 'tab', 'tag'];
-
-module.exports = { NAMES, NAMES_I18N, CATEGORY, LEGACY };
+module.exports = { NAMES, NAMES_I18N, CATEGORY };

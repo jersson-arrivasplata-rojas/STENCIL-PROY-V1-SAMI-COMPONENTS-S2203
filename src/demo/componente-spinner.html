@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Botones","href":"components-botones.html"},{"label":"Spinner"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="square" size="14"></sami-icon> Botones</p>
-      <h1 class="sami-docs-page-title">Spinner</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Spinner" eyebrow="Botones" eyebrow-icon="square">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Botones","href":"components-botones.html"},{"label":"Spinner"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Indicador de carga para esperas cortas sin forma conocida (para contenido con forma conocida usa sami-skeleton). Anuncia <code>label</code> a lectores de pantalla.</p>
       
       <div class="sami-docs-comp-meta">
@@ -182,7 +180,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-spinner&gt;&lt;/sami-spinner&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-botones.html#sami-gallery-title-small" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/spinner/spinner.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/spinner/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -462,10 +460,7 @@ export function Ejemplo() {
       <h3 class="sami-docs-h3">En Botones</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-button.html"><span>Botón</span><code translate="no">sami-button</code></a></li><li><a class="sami-docs-chip" href="componente-toggle-button.html"><span>Botón de alternar</span><code translate="no">sami-toggle-button</code></a></li><li><a class="sami-docs-chip" href="componente-close-button.html"><span>Botón de cerrar</span><code translate="no">sami-close-button</code></a></li><li><a class="sami-docs-chip" href="componente-copy-button.html"><span>Botón de copiar</span><code translate="no">sami-copy-button</code></a></li><li><a class="sami-docs-chip" href="componente-favorite-button.html"><span>Botón de favorito</span><code translate="no">sami-favorite-button</code></a></li><li><a class="sami-docs-chip" href="componente-fab.html"><span>Botón flotante</span><code translate="no">sami-fab</code></a></li><li><a class="sami-docs-chip" href="componente-theme-toggle.html"><span>Cambio de tema</span><code translate="no">sami-theme-toggle</code></a></li><li><a class="sami-docs-chip" href="componente-collapse.html"><span>Colapsable</span><code translate="no">sami-collapse</code></a></li><li><a class="sami-docs-chip" href="componente-button-group.html"><span>Grupo de botones</span><code translate="no">sami-button-group</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-button-group.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Grupo de botones</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-avatar.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Avatar</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Grupo de botones","href":"componente-button-group.html"}' next='{"title":"Avatar","href":"componente-avatar.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-v-variant","label":"Variantes","level":3},{"id":"sami-docs-c-v-size","label":"Tamaños","level":3},{"id":"sami-docs-c-v-tone","label":"Tonos","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

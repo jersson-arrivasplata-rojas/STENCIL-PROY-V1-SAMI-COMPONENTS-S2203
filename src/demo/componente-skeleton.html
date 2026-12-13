@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Tarjetas","href":"components-tarjetas.html"},{"label":"Esqueleto de carga"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="credit-card" size="14"></sami-icon> Tarjetas</p>
-      <h1 class="sami-docs-page-title">Esqueleto de carga</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Esqueleto de carga" eyebrow="Tarjetas" eyebrow-icon="credit-card">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Tarjetas","href":"components-tarjetas.html"},{"label":"Esqueleto de carga"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Marcador de carga con la forma del contenido final (evita saltos de layout).</p>
       
       <div class="sami-docs-comp-meta">
@@ -182,7 +180,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-skeleton&gt;&lt;/sami-skeleton&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-tarjetas.html#sami-gallery-title-cards" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/skeleton/skeleton.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/skeleton/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -318,10 +316,7 @@ export function Ejemplo() {
       <h3 class="sami-docs-h3">En Tarjetas</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-stat.html"><span>Cifra clave</span><code translate="no">sami-stat</code></a></li><li><a class="sami-docs-chip" href="componente-share.html"><span>Compartir</span><code translate="no">sami-share</code></a></li><li><a class="sami-docs-chip" href="componente-ticket.html"><span>Entrada</span><code translate="no">sami-ticket</code></a></li><li><a class="sami-docs-chip" href="componente-post-card.html"><span>Tarjeta de artículo</span><code translate="no">sami-post-card</code></a></li><li><a class="sami-docs-chip" href="componente-feature-card.html"><span>Tarjeta de característica</span><code translate="no">sami-feature-card</code></a></li><li><a class="sami-docs-chip" href="componente-contact-card.html"><span>Tarjeta de contacto</span><code translate="no">sami-contact-card</code></a></li><li><a class="sami-docs-chip" href="componente-course-card.html"><span>Tarjeta de curso</span><code translate="no">sami-course-card</code></a></li><li><a class="sami-docs-chip" href="componente-event-card.html"><span>Tarjeta de evento</span><code translate="no">sami-event-card</code></a></li><li><a class="sami-docs-chip" href="componente-report-card.html"><span>Tarjeta de informe</span><code translate="no">sami-report-card</code></a></li><li><a class="sami-docs-chip" href="componente-payment-card.html"><span>Tarjeta de pago</span><code translate="no">sami-payment-card</code></a></li><li><a class="sami-docs-chip" href="componente-product-card.html"><span>Tarjeta de producto</span><code translate="no">sami-product-card</code></a></li><li><a class="sami-docs-chip" href="componente-listing-card.html"><span>Tarjeta de resultado</span><code translate="no">sami-listing-card</code></a></li><li><a class="sami-docs-chip" href="componente-store-card.html"><span>Tarjeta de tienda</span><code translate="no">sami-store-card</code></a></li><li><a class="sami-docs-chip" href="componente-video-card.html"><span>Tarjeta de vídeo</span><code translate="no">sami-video-card</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-ticket.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Entrada</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-post-card.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Tarjeta de artículo</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Entrada","href":"componente-ticket.html"}' next='{"title":"Tarjeta de artículo","href":"componente-post-card.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

@@ -41,6 +41,7 @@ Funciona sin la Clipboard API (http, navegadores antiguos): usa copyText() de ut
  - [sami-calculator](../../organims/calculator)
  - [sami-code-snippet](../../molecules/code-snippet)
  - [sami-coupon](../../molecules/coupon)
+ - [sami-feedback-form](../../organims/feedback-form)
  - [sami-map](../../organims/map)
  - [sami-pay-info](../../molecules/pay-info)
 
@@ -56,6 +57,7 @@ graph TD;
   sami-calculator --> sami-copy-button
   sami-code-snippet --> sami-copy-button
   sami-coupon --> sami-copy-button
+  sami-feedback-form --> sami-copy-button
   sami-map --> sami-copy-button
   sami-pay-info --> sami-copy-button
   style sami-copy-button fill:#f9f,stroke:#333,stroke-width:4px

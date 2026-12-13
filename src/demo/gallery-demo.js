@@ -94,6 +94,9 @@
     $('#dp-single').min = iso(today);
     $('#chips').options = [{ value: 'open', label: 'Abiertos', count: 42 }, { value: 'won', label: 'Ganados', count: 18 }, { value: 'lost', label: 'Perdidos', count: 7 }, { value: 'paused', label: 'En pausa', count: 3 }];
     $('#chips').value = ['open'];
+    // Formulario de sugerencias: en la demo no abre ninguna incidencia, solo avisa
+    $('#fb-demo').topics = ['Facturación', 'Inventario', 'Informes', 'Clientes', 'App móvil'];
+    $('#fb-demo').addEventListener('samiSubmit', function (e) { if (window.samiToast) window.samiToast.success('Sugerencia recibida: «' + e.detail.title + '»'); });
     $('#otp').addEventListener('samiComplete', function (e) { if (window.samiToast) window.samiToast.success('Código ' + e.detail + ' verificado'); });
 
     $('#ag1').items = PEOPLE.map(function (n, i) { return { name: n, status: i === 0 ? 'online' : undefined }; });

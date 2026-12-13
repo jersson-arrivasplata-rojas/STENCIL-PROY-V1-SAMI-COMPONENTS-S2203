@@ -1,0 +1,35 @@
+sami-feedback-form {
+  display: block;
+}
+
+.sami-fb {
+  @include sami-type;
+  display: grid;
+  gap: var(--sami-space-4);
+  max-width: 720px;
+}
+
+.sami-fb__row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--sami-space-4);
+}
+
+.sami-fb__note {
+  margin: 0;
+  color: var(--sami-muted);
+  font-size: var(--sami-text-sm);
+}
+
+.sami-fb__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sami-space-2);
+}
+
+@media (max-width: 639.98px) {
+  .sami-fb__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

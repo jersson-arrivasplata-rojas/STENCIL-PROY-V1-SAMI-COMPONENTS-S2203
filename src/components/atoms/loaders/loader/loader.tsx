@@ -1,10 +1,20 @@
 import { Component, h, Method, Prop, State } from '@stencil/core';
+import { warnDeprecated } from '../../../../utils/deprecated';
 
+/**
+ * Componente de la primera versión (v0).
+ *
+ * @deprecated Se retirará en la próxima versión mayor. Usa `sami-spinner`.
+ */
 @Component({
   tag: 'sami-loader',
   styleUrl: 'loader.scss'
 })
 export class Loader {
+  componentWillLoad() {
+    warnDeprecated('sami-loader', 'sami-spinner');
+  }
+
 
   @State() isOpen: boolean = false;
   /** Variante del loader: añade la clase `sami-loader___{type}`. */

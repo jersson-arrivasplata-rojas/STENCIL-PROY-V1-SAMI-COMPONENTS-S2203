@@ -1,9 +1,15 @@
 import { Component, Element, h, Prop } from '@stencil/core';
+import { warnDeprecated } from '../../../utils/deprecated';
 import { fontWeigth, textAlign, textColor, textDecoration, textTransform } from '../../../functions/class.function';
 
 interface SamiHtmlDivElement extends HTMLDivElement {
   class:string;
 }
+/**
+ * Componente de la primera versión (v0).
+ *
+ * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+ */
 @Component({
   tag: 'sami-paragraph',
   styleUrl: 'paragraph.scss'
@@ -38,6 +44,7 @@ export class Paragraph {
   }
 
   componentWillLoad(){
+    warnDeprecated('sami-paragraph');
     const className: string = this.host.className;
     this.class = (className).split(' ');
     this.host.className = '';

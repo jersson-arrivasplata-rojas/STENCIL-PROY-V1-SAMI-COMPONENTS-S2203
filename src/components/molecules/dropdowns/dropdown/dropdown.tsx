@@ -1,11 +1,21 @@
 import { Component, h, Prop, Watch } from '@stencil/core';
+import { warnDeprecated } from '../../../../utils/deprecated';
 import { IListGroup } from '../../lists/interfaces/list-group.interface';
 
+/**
+ * Componente de la primera versión (v0).
+ *
+ * @deprecated Se retirará en la próxima versión mayor. Usa `sami-popover`.
+ */
 @Component({
   tag: 'sami-dropdown',
   styleUrl: 'dropdown.scss'
 })
 export class Dropdown {
+  componentWillLoad() {
+    warnDeprecated('sami-dropdown', 'sami-popover');
+  }
+
   /** Muestra un borde decorativo sobre el desplegable. */
   @Prop() border?: boolean = false;
 

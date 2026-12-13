@@ -7,7 +7,7 @@
   <meta name="renderer" content="webkit" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Tarjeta de código (v0) · SAMI</title>
-  <meta name="description" content="Tarjeta de código (v0) (sami-card-code): ejemplos, uso y API." />
+  <meta name="description" content="Componente de la primera versión (v0)." />
   <meta name="author" content="Jersson G. Arrivasplata Rojas" />
   <link rel="author" href="https://jerssonarrivasplata.com" />
   <meta name="color-scheme" content="light dark" />
@@ -27,7 +27,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SAMI Components" />
   <meta property="og:title" content="Tarjeta de código (v0) · SAMI" />
-  <meta property="og:description" content="Tarjeta de código (v0) (sami-card-code): ejemplos, uso y API." />
+  <meta property="og:description" content="Componente de la primera versión (v0)." />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="pt_BR" />
@@ -38,7 +38,7 @@
   <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tarjeta de código (v0) · SAMI" />
-  <meta name="twitter:description" content="Tarjeta de código (v0) (sami-card-code): ejemplos, uso y API." />
+  <meta name="twitter:description" content="Componente de la primera versión (v0)." />
   <meta name="twitter:image" content="img/sami-og.png" />
   <script type="application/ld+json" data-sami-page>
 {
@@ -47,7 +47,7 @@
     {
       "@type": "TechArticle",
       "headline": "Tarjeta de código (v0)",
-      "description": "Tarjeta de código (v0) (sami-card-code): ejemplos, uso y API.",
+      "description": "Componente de la primera versión (v0).",
       "inLanguage": "es",
       "url": "componente-card-code.html",
       "isPartOf": {
@@ -171,23 +171,21 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Heredados (v0)","href":"componentes.html#sami-docs-idx-heredados"},{"label":"Tarjeta de código (v0)"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="archive" size="14"></sami-icon> Heredados (v0)</p>
-      <h1 class="sami-docs-page-title">Tarjeta de código (v0)</h1>
-      
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Tarjeta de código (v0)" eyebrow="Deprecados (v0)" eyebrow-icon="ban">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Deprecados (v0)","href":"componentes.html#sami-docs-idx-heredados"},{"label":"Tarjeta de código (v0)"}]'></sami-breadcrumbs>
+      <p class="sami-docs-page-lead" lang="es">Componente de la primera versión (v0).</p>
       
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-card-code&gt;</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-card-code&gt;&lt;/sami-card-code&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/cards/card-code/card-code.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/cards/card-code/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-      <sami-alert tone="warning" heading="Componente heredado (v0)"><span>Se mantiene por compatibilidad con proyectos antiguos.</span> <span>Para proyectos nuevos usa</span> <a href="componente-code-snippet.html">Bloque de código</a>.</sami-alert>
-    </header>
+      <sami-alert tone="danger" heading="Componente deprecado (v0)"><span>No lo uses en proyectos nuevos: se mantiene solo por compatibilidad, avisa en la consola y se retirará en la próxima versión mayor.</span> <span>Usa en su lugar</span> <a href="componente-code-snippet.html">Bloque de código</a>.</sami-alert>
+    </sami-page-header>
     <section class="sami-docs-block" aria-labelledby="sami-docs-c-examples">
       <h2 id="sami-docs-c-examples">Ejemplos</h2>
       <div class="sami-docs-examples">
-      <p class="sami-docs-note">Sin ejemplo en vivo: es un componente de la primera versión. Mira su uso más abajo.</p>
+      <p class="sami-docs-note">Sin ejemplo en vivo: es un componente deprecado de la primera versión. Su uso queda abajo solo como referencia para proyectos antiguos.</p>
       </div>
     </section>
     <section class="sami-docs-block" aria-labelledby="sami-docs-c-usage">
@@ -283,13 +281,10 @@ export function Ejemplo() {
     </section>
     <section class="sami-docs-block" aria-labelledby="sami-docs-c-related">
       <h2 id="sami-docs-c-related">Relacionados</h2>
-      <h3 class="sami-docs-h3">En Heredados (v0)</h3>
+      <h3 class="sami-docs-h3">En Deprecados (v0)</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-sidebar.html"><span>Barra lateral (v0)</span><code translate="no">sami-sidebar</code></a></li><li><a class="sami-docs-chip" href="componente-sidebar-dashboard.html"><span>Barra lateral de dashboard (v0)</span><code translate="no">sami-sidebar-dashboard</code></a></li><li><a class="sami-docs-chip" href="componente-header.html"><span>Cabecera (v0)</span><code translate="no">sami-header</code></a></li><li><a class="sami-docs-chip" href="componente-header-mobile.html"><span>Cabecera móvil (v0)</span><code translate="no">sami-header-mobile</code></a></li><li><a class="sami-docs-chip" href="componente-loader.html"><span>Cargador (v0)</span><code translate="no">sami-loader</code></a></li><li><a class="sami-docs-chip" href="componente-main.html"><span>Contenido principal (v0)</span><code translate="no">sami-main</code></a></li><li><a class="sami-docs-chip" href="componente-dropdown.html"><span>Desplegable (v0)</span><code translate="no">sami-dropdown</code></a></li><li><a class="sami-docs-chip" href="componente-list-item.html"><span>Elemento de lista (v0)</span><code translate="no">sami-list-item</code></a></li><li><a class="sami-docs-chip" href="componente-tag.html"><span>Etiqueta (v0)</span><code translate="no">sami-tag</code></a></li><li><a class="sami-docs-chip" href="componente-hyperlink.html"><span>Hipervínculo (v0)</span><code translate="no">sami-hyperlink</code></a></li><li><a class="sami-docs-chip" href="componente-img.html"><span>Imagen (v0)</span><code translate="no">sami-img</code></a></li><li><a class="sami-docs-chip" href="componente-input.html"><span>Input (v0)</span><code translate="no">sami-input</code></a></li><li><a class="sami-docs-chip" href="componente-list.html"><span>Lista (v0)</span><code translate="no">sami-list</code></a></li><li><a class="sami-docs-chip" href="componente-paragraph.html"><span>Párrafo (v0)</span><code translate="no">sami-paragraph</code></a></li><li><a class="sami-docs-chip" href="componente-tab.html"><span>Pestaña (v0)</span><code translate="no">sami-tab</code></a></li><li><a class="sami-docs-chip" href="componente-footer.html"><span>Pie (v0)</span><code translate="no">sami-footer</code></a></li><li><a class="sami-docs-chip" href="componente-grid.html"><span>Rejilla (v0)</span><code translate="no">sami-grid</code></a></li><li><a class="sami-docs-chip" href="componente-slider.html"><span>Slider (v0)</span><code translate="no">sami-slider</code></a></li><li><a class="sami-docs-chip" href="componente-span.html"><span>Span (v0)</span><code translate="no">sami-span</code></a></li><li><a class="sami-docs-chip" href="componente-subscriber.html"><span>Suscripción (v0)</span><code translate="no">sami-subscriber</code></a></li><li><a class="sami-docs-chip" href="componente-card.html"><span>Tarjeta (v0)</span><code translate="no">sami-card</code></a></li><li><a class="sami-docs-chip" href="componente-card-image.html"><span>Tarjeta con imagen (v0)</span><code translate="no">sami-card-image</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-card-image.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Tarjeta con imagen (v0)</span></a>
-      <span></span>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Tarjeta con imagen (v0)","href":"componente-card-image.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-notes-angular","label":"Uso (angular)","level":3},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

@@ -1,6 +1,12 @@
 import { Component, Element, h, Prop } from '@stencil/core';
+import { warnDeprecated } from '../../../../utils/deprecated';
 import { filterInvert, listStyle, opacity } from '../../../../functions/class.function';
 
+/**
+ * Componente de la primera versión (v0).
+ *
+ * @deprecated Se retirará en la próxima versión mayor. Usa `sami-list-group`.
+ */
 @Component({
   tag: 'sami-list',
   styleUrl: 'list.scss'
@@ -26,6 +32,7 @@ export class List {
   }
 
   componentWillLoad(){
+    warnDeprecated('sami-list', 'sami-list-group');
     const className: string = this.host.className;
     this.class = (className).split(' ');
     this.host.className = '';

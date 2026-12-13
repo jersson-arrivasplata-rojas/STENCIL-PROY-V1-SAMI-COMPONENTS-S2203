@@ -87,4 +87,24 @@ describe('sami-nav', () => {
     await page.waitForChanges();
     expect(nav.querySelector('[aria-current]').getAttribute('href')).toBe('#perfil');
   });
+
+  it('«Ir a una página» filtra los enlaces al escribir y muestra un aviso si no hay resultados', async () => {
+    const page = await render('filterable');
+    const input = page.root.querySelector('.sami-nav__filter-input') as HTMLInputElement;
+    input.value = 'blo';
+    input.dispatchEvent(new Event('input'));
+    await page.waitForChanges();
+    const links = Array.from(page.root.querySelectorAll('a')).map(a => a.textContent.trim());
+    expect(links).toEqual(['Blog']);
+    // Intro abre el primer resultado
+    const first = page.root.querySelector('.sami-nav__list a') as HTMLAnchorElement;
+    const click = jest.fn(ev => ev.preventDefault());
+    first.addEventListener('click', click);
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    expect(click).toHaveBeenCalled();
+    input.value = 'zzz';
+    input.dispatchEvent(new Event('input'));
+    await page.waitForChanges();
+    expect(page.root.querySelector('.sami-nav__empty')).not.toBeNull();
+  });
 });

@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Alertas y avisos","href":"components-alertas.html"},{"label":"Banner"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="bell" size="14"></sami-icon> Alertas y avisos</p>
-      <h1 class="sami-docs-page-title">Banner</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Banner" eyebrow="Alertas y avisos" eyebrow-icon="bell">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Alertas y avisos","href":"components-alertas.html"},{"label":"Banner"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Barra de aviso a lo ancho de la página o de una sección: mantenimiento programado, plan a punto de vencer, novedades, problemas de conexión… A diferencia de <code>sami-alert</code> (aviso dentro del contenido), ocupa todo el ancho, puede quedarse fija arriba (<code>sticky</code>) y recordar que se cerró (<code>storage-key</code>).</p>
       
       <div class="sami-docs-comp-meta">
@@ -182,7 +180,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-banner&gt;&lt;/sami-banner&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-alertas.html#sami-gallery-title-banner" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/banner/banner.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/banner/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -477,10 +475,7 @@ export type ToneOrStatus = BaseTone | SamiStatus | (string & {});
       <h3 class="sami-docs-h3">En Alertas y avisos</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-alert.html"><span>Alerta</span><code translate="no">sami-alert</code></a></li><li><a class="sami-docs-chip" href="componente-cookie-consent.html"><span>Aviso de cookies</span><code translate="no">sami-cookie-consent</code></a></li><li><a class="sami-docs-chip" href="componente-toaster.html"><span>Avisos (toast)</span><code translate="no">sami-toaster</code></a></li><li><a class="sami-docs-chip" href="componente-page-loader.html"><span>Carga de la página</span><code translate="no">sami-page-loader</code></a></li><li><a class="sami-docs-chip" href="componente-alert-dialog.html"><span>Diálogo de alerta</span><code translate="no">sami-alert-dialog</code></a></li><li><a class="sami-docs-chip" href="componente-empty-state.html"><span>Estado vacío</span><code translate="no">sami-empty-state</code></a></li><li><a class="sami-docs-chip" href="componente-tour.html"><span>Recorrido guiado</span><code translate="no">sami-tour</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-toaster.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Avisos (toast)</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-page-loader.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Carga de la página</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Avisos (toast)","href":"componente-toaster.html"}' next='{"title":"Carga de la página","href":"componente-page-loader.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-v-variant","label":"Variantes","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

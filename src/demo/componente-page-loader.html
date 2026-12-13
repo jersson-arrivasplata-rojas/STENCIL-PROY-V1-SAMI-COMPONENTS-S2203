@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Alertas y avisos","href":"components-alertas.html"},{"label":"Carga de la página"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="bell" size="14"></sami-icon> Alertas y avisos</p>
-      <h1 class="sami-docs-page-title">Carga de la página</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Carga de la página" eyebrow="Alertas y avisos" eyebrow-icon="bell">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Alertas y avisos","href":"components-alertas.html"},{"label":"Carga de la página"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Se ve desde el primer pintado y se apaga sola cuando la página terminó de cargar (evento <code>load</code>). Ponlo como primer hijo de <code>&lt;body&gt;</code>.</p>
       <div class="sami-docs-comp-more" lang="es">
         <ul class="sami-docs-list"><li>Antes de que llegue JavaScript ya se ve: su aspecto está en sami.css (no espera al componente). Si JavaScript fallara, sami.css lo quita a los 12 s para no bloquear la página.</li><li><code>variant="overlay"</code> (por defecto): cubre la página con el indicador y un mensaje, y evita ver los componentes a medio pintar. <code>variant="bar"</code>: una barra fina arriba que no tapa nada.</li><li><code>wait-for="sami-app-shell, sami-chart"</code>: además espera a que esos componentes estén listos.</li><li>En apps de una página: <code>show()</code> al cambiar de ruta y <code>hide()</code> al terminar.</li><li>Mientras carga, <code>&lt;html&gt;</code> lleva <code>aria-busy="true"</code> y el mensaje se anuncia (role="status").</li></ul>
@@ -184,7 +182,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-page-loader&gt;&lt;/sami-page-loader&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-alertas.html#sami-gallery-title-pageloader" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/page-loader/page-loader.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/page-loader/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -201,12 +199,12 @@
           <sami-button id="sami-gallery-pl-bar-open" variant="secondary" label="Barra arriba (2 s)"></sami-button>
         </div>
         <sami-page-loader id="sami-gallery-pl-bar" variant="bar" open="false"></sami-page-loader>
+
         <sami-code-snippet class="sami-gallery-code" collapsible>
           <script type="text/plain" data-language="html">
             <p class="sami-small sami-text-muted sami-mb-3">Se ve desde el primer pintado, antes de que llegue JavaScript, y se apaga sola cuando la página terminó de cargar. Esta documentación lo usa en cada página. En una app de una página, <code>show()</code> al cambiar de ruta y <code>hide()</code> al terminar.</p>
             <sami-button id="sami-gallery-pl-open" icon="hourglass" label="Pantalla completa (2 s)"></sami-button>
             <sami-button id="sami-gallery-pl-bar-open" variant="secondary" label="Barra arriba (2 s)"></sami-button>
-            <sami-page-loader id="sami-gallery-pl" open="false" logo="img/sami-mark.svg" message="Cargando Norte Labs…"></sami-page-loader>
             <sami-page-loader id="sami-gallery-pl-bar" variant="bar" open="false"></sami-page-loader>
           </script>
         </sami-code-snippet>
@@ -240,7 +238,7 @@ await el.show();
 <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
 <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
 
-<sami-page-loader open="false" logo="img/sami-mark.svg" message="Cargando Norte Labs…"></sami-page-loader>
+<sami-page-loader variant="bar" open="false"></sami-page-loader>
         </script>
         <script type="text/plain" data-language="js" data-label="JavaScript">
 const el = document.querySelector('sami-page-loader');
@@ -271,9 +269,8 @@ export function Ejemplo() {
   return (
     <sami-page-loader
       onsamiLoaded={e => console.log(e.detail)}
+      variant="bar"
       open="false"
-      logo="img/sami-mark.svg"
-      message="Cargando Norte Labs…"
     />
   );
 }
@@ -283,9 +280,8 @@ export function Ejemplo() {
 <template>
   <sami-page-loader
     @samiLoaded="onChange"
+    variant="bar"
     open="false"
-    logo="img/sami-mark.svg"
-    message="Cargando Norte Labs…"
   ></sami-page-loader>
 </template>
 
@@ -297,9 +293,8 @@ const onChange = event => console.log(event.detail);
 <!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
 <sami-page-loader
   (samiLoaded)="onChange($event.detail)"
+  variant="bar"
   open="false"
-  logo="img/sami-mark.svg"
-  message="Cargando Norte Labs…"
 ></sami-page-loader>
         </script>
       </sami-code-snippet>
@@ -350,10 +345,7 @@ const onChange = event => console.log(event.detail);
       <h3 class="sami-docs-h3">En Alertas y avisos</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-alert.html"><span>Alerta</span><code translate="no">sami-alert</code></a></li><li><a class="sami-docs-chip" href="componente-cookie-consent.html"><span>Aviso de cookies</span><code translate="no">sami-cookie-consent</code></a></li><li><a class="sami-docs-chip" href="componente-toaster.html"><span>Avisos (toast)</span><code translate="no">sami-toaster</code></a></li><li><a class="sami-docs-chip" href="componente-banner.html"><span>Banner</span><code translate="no">sami-banner</code></a></li><li><a class="sami-docs-chip" href="componente-alert-dialog.html"><span>Diálogo de alerta</span><code translate="no">sami-alert-dialog</code></a></li><li><a class="sami-docs-chip" href="componente-empty-state.html"><span>Estado vacío</span><code translate="no">sami-empty-state</code></a></li><li><a class="sami-docs-chip" href="componente-tour.html"><span>Recorrido guiado</span><code translate="no">sami-tour</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-banner.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Banner</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-alert-dialog.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Diálogo de alerta</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Banner","href":"componente-banner.html"}' next='{"title":"Diálogo de alerta","href":"componente-alert-dialog.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-gallery-title-pageloader","label":"Carga de la página","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

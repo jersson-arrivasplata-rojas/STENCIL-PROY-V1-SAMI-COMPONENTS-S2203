@@ -165,10 +165,7 @@
   <div class="sami-gallery-wrap">
     <div class="sami-gallery-cats">
       <section class="sami-gallery-cat" id="sami-gallery-cat-listas" data-icon="list" aria-labelledby="sami-gallery-cat-listas-h">
-        <header class="sami-gallery-cat__head">
-          <h1 class="sami-gallery-cat__title" id="sami-gallery-cat-listas-h">Listas y árboles</h1>
-          <p class="sami-gallery-cat__desc">Grupos de lista, árbol, listas ordenables, acordeón, actividad, temario e itinerario.</p>
-        </header>
+        <sami-page-header class="sami-gallery-cat__head" size="md" heading="Listas y árboles" heading-id="sami-gallery-cat-listas-h" description="Grupos de lista, árbol, listas ordenables, acordeón, actividad, temario e itinerario."></sami-page-header>
         <div class="sami-gallery-grid">
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-lists">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-lists">Grupos de lista</h3>
@@ -176,7 +173,7 @@
             <sami-list-group id="lg-action" mode="action" label="Bandeja" value="l1"></sami-list-group>
             <sami-list-group id="lg-single" mode="single" label="Plan" show-label value="pro"></sami-list-group>
           </div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-list-group id="lg-action" mode="action" label="Bandeja" value="l1"></sami-list-group>
@@ -200,7 +197,7 @@
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-tree">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-tree">Árbol</h3>
           <sami-tree id="tree" label="Documentos" variant="files" filterable filter-placeholder="Buscar archivos…" checkable></sami-tree>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-tree id="tree" label="Documentos" variant="files" filterable filter-placeholder="Buscar archivos…" checkable></sami-tree>
@@ -236,7 +233,7 @@
             <sami-sortable id="sort-a" group="tareas" label="Pendientes" empty-text="Suelta tareas aquí"></sami-sortable>
             <sami-sortable id="sort-b" group="tareas" label="Hechas" empty-text="Suelta tareas aquí"></sami-sortable>
           </div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-sortable id="sort-a" group="tareas" label="Pendientes" empty-text="Suelta tareas aquí"></sami-sortable>
@@ -266,7 +263,7 @@
               Disponible en el plan Empresa.
             </sami-accordion-item>
           </sami-accordion>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-accordion bordered>
@@ -287,7 +284,7 @@
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-time">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-time">Línea de actividad</h3>
           <sami-timeline id="timeline"></sami-timeline>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-timeline id="timeline"></sami-timeline>
@@ -306,7 +303,7 @@
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-curr">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-curr">Temario</h3>
           <sami-curriculum id="sami-gallery-curr" heading="Contenido del curso" current="l3" show-summary></sami-curriculum>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-curriculum id="sami-gallery-curr" heading="Contenido del curso" current="l3" show-summary></sami-curriculum>
@@ -331,7 +328,7 @@
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-itin">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-itin">Itinerario</h3>
           <sami-itinerary id="sami-gallery-itin" heading="Mi itinerario" dates="14 – 16 ene 2027"></sami-itinerary>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-itinerary id="sami-gallery-itin" heading="Mi itinerario" dates="14 – 16 ene 2027"></sami-itinerary>
@@ -349,7 +346,7 @@
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-amen">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-amen">Lista de servicios</h3>
           <sami-amenities id="sami-gallery-amen" limit="6"></sami-amenities>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-amenities id="sami-gallery-amen" limit="6"></sami-amenities>
@@ -368,39 +365,7 @@
       </section>
     </div>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
-      <a class="sami-docs-pager__link is-prev" href="components-tablas.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Tablas</span></a>
-      <a class="sami-docs-pager__link is-next" href="components-graficos.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Gráficos e indicadores</span></a>
-      <details class="sami-docs-pager__all">
-        <summary>Todas las categorías</summary>
-        <ol>
-        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
-        <li><a href="components-botones.html">Botones</a></li>
-        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
-        <li><a href="components-formularios.html">Formularios y campos</a></li>
-        <li><a href="components-fechas.html">Fechas y horas</a></li>
-        <li><a href="components-widgets.html">Widgets</a></li>
-        <li><a href="components-navegacion.html">Navegación</a></li>
-        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
-        <li><a href="components-alertas.html">Alertas y avisos</a></li>
-        <li><a href="components-capas.html">Modales y capas</a></li>
-        <li><a href="components-tablas.html">Tablas</a></li>
-        <li><strong aria-current="page">Listas y árboles</strong></li>
-        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
-        <li><a href="components-tarjetas.html">Tarjetas</a></li>
-        <li><a href="components-medios.html">Medios e imágenes</a></li>
-        <li><a href="components-mapas.html">Mapas</a></li>
-        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
-        <li><a href="components-documentos.html">Documentos y exportación</a></li>
-        <li><a href="components-colaboracion.html">Colaboración</a></li>
-        <li><a href="components-herramientas.html">Herramientas</a></li>
-        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
-        <li><a href="components-referencia.html">Sitios de referencia</a></li>
-        <li><a href="components-turismo.html">Viajes y turismo</a></li>
-        <li><a href="components-movil.html">Móvil e híbridas</a></li>
-        </ol>
-      </details>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Páginas de la documentación" prev='{"title":"Tablas","href":"components-tablas.html"}' next='{"title":"Gráficos e indicadores","href":"components-graficos.html"}' pages-label="Todas las categorías" pages='[{"label":"Diseño y rejilla","href":"components-diseno.html"},{"label":"Botones","href":"components-botones.html"},{"label":"Avatares, insignias y marca","href":"components-identidad.html"},{"label":"Formularios y campos","href":"components-formularios.html"},{"label":"Fechas y horas","href":"components-fechas.html"},{"label":"Widgets","href":"components-widgets.html"},{"label":"Navegación","href":"components-navegacion.html"},{"label":"Búsqueda y filtros","href":"components-busqueda.html"},{"label":"Alertas y avisos","href":"components-alertas.html"},{"label":"Modales y capas","href":"components-capas.html"},{"label":"Tablas","href":"components-tablas.html"},{"label":"Listas y árboles","href":"components-listas.html","current":true},{"label":"Gráficos e indicadores","href":"components-graficos.html"},{"label":"Tarjetas","href":"components-tarjetas.html"},{"label":"Medios e imágenes","href":"components-medios.html"},{"label":"Mapas","href":"components-mapas.html"},{"label":"Carrito, precios y pagos","href":"components-comercio.html"},{"label":"Documentos y exportación","href":"components-documentos.html"},{"label":"Colaboración","href":"components-colaboracion.html"},{"label":"Herramientas","href":"components-herramientas.html"},{"label":"Secciones de sitio web","href":"components-sitios.html"},{"label":"Sitios de referencia","href":"components-referencia.html"},{"label":"Viajes y turismo","href":"components-turismo.html"},{"label":"Móvil e híbridas","href":"components-movil.html"}]'></sami-pager>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

@@ -990,6 +990,16 @@ export const SamiFeatureCard = /*@__PURE__*/ defineContainer<JSX.SamiFeatureCard
 ]);
 
 
+export const SamiFeedbackForm = /*@__PURE__*/ defineContainer<JSX.SamiFeedbackForm>('sami-feedback-form', undefined, [
+  'kinds',
+  'topics',
+  'kind',
+  'issueUrl',
+  'submitLabel',
+  'samiSubmit'
+]);
+
+
 export const SamiFileConverter = /*@__PURE__*/ defineContainer<JSX.SamiFileConverter>('sami-file-converter', undefined, [
   'heading',
   'description',
@@ -1622,7 +1632,11 @@ export const SamiOtpInput = /*@__PURE__*/ defineContainer<JSX.SamiOtpInput, JSX.
 
 export const SamiPageHeader = /*@__PURE__*/ defineContainer<JSX.SamiPageHeader>('sami-page-header', undefined, [
   'heading',
-  'description'
+  'description',
+  'eyebrow',
+  'eyebrowIcon',
+  'headingId',
+  'size'
 ]);
 
 
@@ -1634,7 +1648,20 @@ export const SamiPageLoader = /*@__PURE__*/ defineContainer<JSX.SamiPageLoader>(
   'waitFor',
   'minDuration',
   'timeout',
+  'contained',
   'samiLoaded'
+]);
+
+
+export const SamiPager = /*@__PURE__*/ defineContainer<JSX.SamiPager>('sami-pager', undefined, [
+  'prev',
+  'next',
+  'pages',
+  'pagesLabel',
+  'label',
+  'prevLabel',
+  'nextLabel',
+  'samiNavigate'
 ]);
 
 
@@ -2156,6 +2183,7 @@ export const SamiSectionHeading = /*@__PURE__*/ defineContainer<JSX.SamiSectionH
   'eyebrow',
   'heading',
   'description',
+  'headingId',
   'level',
   'align'
 ]);

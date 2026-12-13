@@ -1,7 +1,13 @@
 import { Component, Element, h, Prop } from '@stencil/core';// Event, 
+import { warnDeprecated } from '../../../../utils/deprecated';
 import { backgroundColor, borderStyle, borderWidth, position, textColor, textDecoration } from '../../../../functions/class.function';
 
 
+/**
+ * Componente de la primera versión (v0).
+ *
+ * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+ */
 @Component({
   tag: 'sami-hyperlink',
   styleUrl: 'hyperlink.scss'
@@ -44,6 +50,7 @@ export class Hyperlink {
 
 
   componentWillLoad(){
+    warnDeprecated('sami-hyperlink');
     const className: string = this.host.className;
     this.class = (className).split(' ');
     this.host.className = '';

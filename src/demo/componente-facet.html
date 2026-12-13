@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Búsqueda y filtros","href":"components-busqueda.html"},{"label":"Grupo de filtros"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="search" size="14"></sami-icon> Búsqueda y filtros</p>
-      <h1 class="sami-docs-page-title">Grupo de filtros</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Grupo de filtros" eyebrow="Búsqueda y filtros" eyebrow-icon="search">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Búsqueda y filtros","href":"components-busqueda.html"},{"label":"Grupo de filtros"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Grupo de filtros plegable para un panel de «Filtros avanzados»: título, opciones con su número de resultados («Tours y excursiones (18)») y «Ver más» cuando hay muchas. Casillas (<code>multiple</code>) o una sola opción. Las opciones con 0 resultados se atenúan.</p>
       
       <div class="sami-docs-comp-meta">
@@ -182,7 +180,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-facet&gt;&lt;/sami-facet&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-busqueda.html#sami-gallery-title-filters" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/facet/facet.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/facet/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -400,10 +398,7 @@ export interface FacetOption {
       <h3 class="sami-docs-h3">En Búsqueda y filtros</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-kbd.html"><span>Atajo de teclado</span><code translate="no">sami-kbd</code></a></li><li><a class="sami-docs-chip" href="componente-search-bar.html"><span>Barra de búsqueda</span><code translate="no">sami-search-bar</code></a></li><li><a class="sami-docs-chip" href="componente-search-button.html"><span>Botón de búsqueda</span><code translate="no">sami-search-button</code></a></li><li><a class="sami-docs-chip" href="componente-filter-pill.html"><span>Filtro en píldora</span><code translate="no">sami-filter-pill</code></a></li><li><a class="sami-docs-chip" href="componente-command-palette.html"><span>Paleta de comandos</span><code translate="no">sami-command-palette</code></a></li><li><a class="sami-docs-chip" href="componente-search-field.html"><span>Segmento de búsqueda</span><code translate="no">sami-search-field</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-filter-pill.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Filtro en píldora</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-command-palette.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Paleta de comandos</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Filtro en píldora","href":"componente-filter-pill.html"}' next='{"title":"Paleta de comandos","href":"componente-command-palette.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

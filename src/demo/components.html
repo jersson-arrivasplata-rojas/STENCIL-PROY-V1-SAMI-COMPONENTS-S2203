@@ -124,19 +124,10 @@
 
   <div class="sami-gallery-wrap">
     <section class="sami-docs-section sami-docs-hero" id="sami-docs-intro" aria-labelledby="sami-docs-intro-h">
-      <p class="sami-eyebrow">SAMI Components · v0.1.0</p>
-      <h1 id="sami-docs-intro-h">Documentación y componentes</h1>
-      <p class="sami-lead">SAMI es un sistema de diseño con más de 200 Web Components accesibles, en español, inglés y portugués. Funciona con HTML, React, Angular, Vue y todo su aspecto sale de tokens CSS: cambias un valor y cambia todo el sistema.</p>
-      <ul class="sami-docs-facts">
-        <li><sami-icon name="shield-check" size="18"></sami-icon><span>Accesible: teclado, lector de pantalla y contraste AA</span></li>
-        <li><sami-icon name="globe" size="18"></sami-icon><span>Español, inglés y portugués</span></li>
-        <li><sami-icon name="layers" size="18"></sami-icon><span>Navegadores antiguos y actuales</span></li>
-        <li><sami-icon name="package" size="18"></sami-icon><span>Carga solo lo que usas</span></li>
-        <li><sami-icon name="palette" size="18"></sami-icon><span>Un color de marca cambia todo</span></li>
-        <li><sami-icon name="scale" size="18"></sami-icon><span>Licencia MIT, libre y gratis</span></li>
-        <li><sami-icon name="smartphone" size="18"></sami-icon><span>Apps móviles e híbridas: Capacitor, Cordova y PWA</span></li>
-        <li><sami-icon name="workflow" size="18"></sami-icon><span>Microfrontends: varias apps, un solo SAMI</span></li>
-      </ul>
+      <sami-page-header class="sami-docs-head" heading="Documentación y componentes" heading-id="sami-docs-intro-h" eyebrow="SAMI Components · v0.1.0" description="SAMI es un sistema de diseño con más de 200 Web Components accesibles, en español, inglés y portugués. Funciona con HTML, React, Angular, Vue y todo su aspecto sale de tokens CSS: cambias un valor y cambia todo el sistema.">
+        <div slot="actions" class="sami-docs-head-actions"></div>
+      </sami-page-header>
+      <sami-amenities class="sami-docs-facts" limit="0" columns="2" items='[{"label": "Accesible: teclado, lector de pantalla y contraste AA", "icon": "shield-check"}, {"label": "Español, inglés y portugués", "icon": "globe"}, {"label": "Navegadores antiguos y actuales", "icon": "layers"}, {"label": "Carga solo lo que usas", "icon": "package"}, {"label": "Un color de marca cambia todo", "icon": "palette"}, {"label": "Licencia MIT, libre y gratis", "icon": "scale"}, {"label": "Apps móviles e híbridas: Capacitor, Cordova y PWA", "icon": "smartphone"}, {"label": "Microfrontends: varias apps, un solo SAMI", "icon": "workflow"}]'></sami-amenities>
       <div class="sami-gallery-row">
         <sami-button variant="primary" icon="rocket" href="#sami-docs-install" label="Empezar"></sami-button>
         <sami-button variant="secondary" icon="layout-grid" href="components-diseno.html" label="Ver componentes"></sami-button>
@@ -147,47 +138,46 @@
     </section>
 
     <section class="sami-docs-section" id="sami-docs-overview" aria-labelledby="sami-docs-overview-h">
-      <h2 id="sami-docs-overview-h">Qué es SAMI y qué incluye</h2>
-      <p>SAMI es una librería de Web Components: etiquetas HTML propias, como sami-button, sami-table o sami-chart, que el navegador entiende sin importar el framework. Detrás hay un sistema de diseño completo, así que lo que construyes combina desde el primer día: los formularios validan igual, las tablas se leen igual y todo respeta tu marca y el modo oscuro.</p>
-      <dl class="sami-docs-stats">
-        <div><dt>componentes</dt><dd>206</dd></div>
-        <div><dt>categorías</dt><dd>25</dd></div>
-        <div><dt>iconos</dt><dd>283</dd></div>
-        <div><dt>pantallas de ejemplo</dt><dd>116</dd></div>
-        <div><dt>idiomas incluidos</dt><dd>3</dd></div>
-      </dl>
-      <h3>Cómo está organizada la documentación</h3>
-      <p>La barra superior tiene cinco secciones; el menú lateral muestra solo lo de la sección en la que estás. Las apps móviles e híbridas y los microfrontends tienen su propia guía.</p>
-      <ul class="sami-docs-paths">
-        <li><a href="components.html#sami-docs-install"><sami-icon name="book-open" size="20" aria-hidden="true"></sami-icon><strong>Guía SAMI</strong><span>Instalación, carga parcial, personalización, idiomas y microfrontends. Empieza aquí.</span></a></li>
-        <li><a href="components-css.html"><sami-icon name="paintbrush" size="20" aria-hidden="true"></sami-icon><strong>Solo CSS</strong><span>Páginas sin JavaScript: rejilla, utilidades, botones, formularios y tablas solo con sami.css.</span></a></li>
-        <li><a href="components-marca.html"><sami-icon name="palette" size="20" aria-hidden="true"></sami-icon><strong>Diseño</strong><span>La marca SAMI, los colores, el editor de temas claro y oscuro, los estados, la tipografía y el catálogo de iconos, y cómo poner los tuyos.</span></a></li>
-        <li><a href="componentes.html"><sami-icon name="layout-grid" size="20" aria-hidden="true"></sami-icon><strong>Componentes</strong><span>Una ficha por componente: ejemplos en vivo, propiedades, eventos, métodos y cómo usarlo en cada framework.</span></a></li>
-        <li><a href="ejemplos.html"><sami-icon name="monitor" size="20" aria-hidden="true"></sami-icon><strong>Ejemplos</strong><span>SAMI Suite, un dashboard de gestión con más de cien pantallas, y además la app móvil, el sitio web y plantillas por sector.</span></a></li>
-        <li><a href="iconos.html"><sami-icon name="sparkles" size="20" aria-hidden="true"></sami-icon><strong>Iconos</strong><span>Dentro de Diseño: el set de iconos de trazo con buscador, categorías y el código para HTML, JSX, botones y campos.</span></a></li>
-        <li><a href="components-movil.html"><sami-icon name="smartphone" size="20" aria-hidden="true"></sami-icon><strong>Móvil e híbridas</strong><span>Apps para Android e iOS con Capacitor, Cordova o PWA: componentes móviles, áreas táctiles, zonas seguras y qué hace cada componente en el teléfono.</span></a></li>
-        <li><a href="components-personalizar.html#sami-docs-mfe"><sami-icon name="workflow" size="20" aria-hidden="true"></sami-icon><strong>Microfrontends y micro-apps</strong><span>Varias apps en una página, cada una con su framework: bus de eventos, estado, idioma y tema compartidos, y una marca por app.</span></a></li>
-      </ul>
-      <h3>Empieza en tres pasos</h3>
-      <ol class="sami-docs-steps">
-        <li><strong>Instala o enlaza</strong><p>Con npm o con dos etiquetas desde un CDN: la hoja sami.css y el cargador sami.esm.js. Los componentes se descargan solos cuando aparecen en la página.</p><div><sami-button variant="primary" icon="rocket" href="#sami-docs-install" label="Instalación" size="sm"></sami-button></div></li>
-        <li><strong>Escribe etiquetas</strong><p>Las propiedades simples van como atributos; las listas y objetos, por JavaScript. Escucha los eventos samiChange, samiClick… con addEventListener.</p><div><code>&lt;sami-button variant="primary" label="Guardar"&gt;&lt;/sami-button&gt;</code></div></li>
-        <li><strong>Ponle tu marca</strong><p>Un color con applyBrand() o la variable --sami-accent recalcula botones, enlaces, foco y gráficos. El modo oscuro es data-theme="dark" en cualquier contenedor.</p><div><sami-button variant="secondary" icon="palette" href="components-marca.html#sami-docs-theme" label="Cambiar el color de marca" size="sm"></sami-button></div></li>
-      </ol>
-      <h3>Principios</h3>
-      <ul class="sami-docs-tenets">
-        <li><sami-icon name="shield-check" size="18" aria-hidden="true"></sami-icon><div><strong>Accesible por defecto</strong><span>Roles y nombres ARIA, foco visible, teclado completo y contraste AA en claro y oscuro.</span></div></li>
-        <li><sami-icon name="code" size="18" aria-hidden="true"></sami-icon><div><strong>HTML estándar</strong><span>Son elementos del navegador: no atan tu proyecto a un framework y conviven con el que ya usas.</span></div></li>
-        <li><sami-icon name="palette" size="18" aria-hidden="true"></sami-icon><div><strong>Tokens, no colores sueltos</strong><span>Colores, espacios, radios y tipografía son variables CSS: un solo lugar para cambiar el aspecto.</span></div></li>
-        <li><sami-icon name="layers" size="18" aria-hidden="true"></sami-icon><div><strong>Sin Shadow DOM</strong><span>Los componentes pintan en el DOM normal: tus estilos y tus pruebas llegan dentro sin atravesar sombras ni usar ::part.</span></div></li>
-        <li><sami-icon name="package" size="18" aria-hidden="true"></sami-icon><div><strong>Carga diferida</strong><span>Cada componente se descarga la primera vez que aparece; también puedes registrar solo los que usas.</span></div></li>
-        <li><sami-icon name="smartphone" size="18" aria-hidden="true"></sami-icon><div><strong>Web, móvil e híbridas</strong><span>Áreas táctiles de 44 px, zonas seguras y vistas para teléfono; funciona en Capacitor, Cordova y WebViews.</span></div></li>
-      </ul>
+      <sami-section-heading class="sami-docs-sh" level="2" heading="Qué es SAMI y qué incluye" heading-id="sami-docs-overview-h" description="SAMI es una librería de Web Components: etiquetas HTML propias, como sami-button, sami-table o sami-chart, que el navegador entiende sin importar el framework. Detrás hay un sistema de diseño completo, así que lo que construyes combina desde el primer día: los formularios validan igual, las tablas se leen igual y todo respeta tu marca y el modo oscuro."></sami-section-heading>
+      <sami-facts class="sami-docs-stats" variant="tiles" label="SAMI en cifras" items='[{"value":"208","label":"componentes"},{"value":"24","label":"categorías"},{"value":"285","label":"iconos"},{"value":"116","label":"pantallas de ejemplo"},{"value":"3","label":"idiomas incluidos"}]'></sami-facts>
+      <sami-section-heading class="sami-docs-sh" level="3" heading="Cómo está organizada la documentación" description="La barra superior tiene cinco secciones; el menú lateral muestra solo lo de la sección en la que estás. Las apps móviles e híbridas y los microfrontends tienen su propia guía."></sami-section-heading>
+      <div class="sami-docs-card-grid sami-docs-paths">
+        <sami-feature-card level="4" href="components.html#sami-docs-install" icon="book-open" heading="Guía SAMI" description="Instalación, carga parcial, personalización, idiomas y microfrontends. Empieza aquí."></sami-feature-card>
+        <sami-feature-card level="4" href="components-css.html" icon="paintbrush" heading="Solo CSS" description="Páginas sin JavaScript: rejilla, utilidades, botones, formularios y tablas solo con sami.css."></sami-feature-card>
+        <sami-feature-card level="4" href="components-marca.html" icon="palette" heading="Diseño" description="La marca SAMI, los colores, el editor de temas claro y oscuro, los estados, la tipografía y el catálogo de iconos, y cómo poner los tuyos."></sami-feature-card>
+        <sami-feature-card level="4" href="componentes.html" icon="layout-grid" heading="Componentes" description="Una ficha por componente: ejemplos en vivo, propiedades, eventos, métodos y cómo usarlo en cada framework."></sami-feature-card>
+        <sami-feature-card level="4" href="ejemplos.html" icon="monitor" heading="Ejemplos" description="SAMI Suite, un dashboard de gestión con más de cien pantallas, y además la app móvil, el sitio web y plantillas por sector."></sami-feature-card>
+        <sami-feature-card level="4" href="iconos.html" icon="sparkles" heading="Iconos" description="Dentro de Diseño: el set de iconos de trazo con buscador, categorías y el código para HTML, JSX, botones y campos."></sami-feature-card>
+        <sami-feature-card level="4" href="components-movil.html" icon="smartphone" heading="Móvil e híbridas" description="Apps para Android e iOS con Capacitor, Cordova o PWA: componentes móviles, áreas táctiles, zonas seguras y qué hace cada componente en el teléfono."></sami-feature-card>
+        <sami-feature-card level="4" href="components-personalizar.html#sami-docs-mfe" icon="workflow" heading="Microfrontends y micro-apps" description="Varias apps en una página, cada una con su framework: bus de eventos, estado, idioma y tema compartidos, y una marca por app."></sami-feature-card>
+      </div>
+      <sami-section-heading class="sami-docs-sh" level="3" heading="Empieza en tres pasos"></sami-section-heading>
+      <div class="sami-docs-card-grid sami-docs-steps-grid">
+        <sami-feature-card level="4" number="1" heading="Instala o enlaza" description="Con npm o con dos etiquetas desde un CDN: la hoja sami.css y el cargador sami.esm.js. Los componentes se descargan solos cuando aparecen en la página.">
+          <div class="sami-docs-step-action"><sami-button variant="primary" icon="rocket" href="#sami-docs-install" label="Instalación" size="sm"></sami-button></div>
+        </sami-feature-card>
+        <sami-feature-card level="4" number="2" heading="Escribe etiquetas" description="Las propiedades simples van como atributos; las listas y objetos, por JavaScript. Escucha los eventos samiChange, samiClick… con addEventListener.">
+          <div class="sami-docs-step-action"><code>&lt;sami-button variant="primary" label="Guardar"&gt;&lt;/sami-button&gt;</code></div>
+        </sami-feature-card>
+        <sami-feature-card level="4" number="3" heading="Ponle tu marca" description="Un color con applyBrand() o la variable --sami-accent recalcula botones, enlaces, foco y gráficos. El modo oscuro es data-theme=&quot;dark&quot; en cualquier contenedor.">
+          <div class="sami-docs-step-action"><sami-button variant="secondary" icon="palette" href="components-marca.html#sami-docs-theme" label="Cambiar el color de marca" size="sm"></sami-button></div>
+        </sami-feature-card>
+      </div>
+      <sami-section-heading class="sami-docs-sh" level="3" heading="Principios"></sami-section-heading>
+      <div class="sami-docs-card-grid sami-docs-tenets">
+        <sami-feature-card level="4" variant="plain" icon="shield-check" heading="Accesible por defecto" description="Roles y nombres ARIA, foco visible, teclado completo y contraste AA en claro y oscuro."></sami-feature-card>
+        <sami-feature-card level="4" variant="plain" icon="code" heading="HTML estándar" description="Son elementos del navegador: no atan tu proyecto a un framework y conviven con el que ya usas."></sami-feature-card>
+        <sami-feature-card level="4" variant="plain" icon="palette" heading="Tokens, no colores sueltos" description="Colores, espacios, radios y tipografía son variables CSS: un solo lugar para cambiar el aspecto."></sami-feature-card>
+        <sami-feature-card level="4" variant="plain" icon="layers" heading="Sin Shadow DOM" description="Los componentes pintan en el DOM normal: tus estilos y tus pruebas llegan dentro sin atravesar sombras ni usar ::part."></sami-feature-card>
+        <sami-feature-card level="4" variant="plain" icon="package" heading="Carga diferida" description="Cada componente se descarga la primera vez que aparece; también puedes registrar solo los que usas."></sami-feature-card>
+        <sami-feature-card level="4" variant="plain" icon="smartphone" heading="Web, móvil e híbridas" description="Áreas táctiles de 44 px, zonas seguras y vistas para teléfono; funciona en Capacitor, Cordova y WebViews."></sami-feature-card>
+      </div>
     </section>
 
     <section class="sami-gallery-start sami-docs-section" id="sami-docs-install" aria-labelledby="sami-gallery-start-h">
-      <h2 id="sami-gallery-start-h">Instalación</h2>
-      <p>Instala SAMI, carga sus estilos y usa cualquier etiqueta <code>&lt;sami-…&gt;</code>. Cada tarjeta tiene su cuadro <strong>Cómo usarlo</strong> con el código para copiar y pegar.</p>
+      <sami-section-heading class="sami-docs-sh" level="2" heading="Instalación" heading-id="sami-gallery-start-h">
+        <p class="sami-sh__desc">Instala SAMI, carga sus estilos y usa cualquier etiqueta <code>&lt;sami-…&gt;</code>. Cada tarjeta tiene su cuadro <strong>Cómo usarlo</strong> con el código para copiar y pegar.</p>
+      </sami-section-heading>
       <sami-code-snippet heading="Instalación y uso">
         <script type="text/plain" data-language="shell" data-label="npm">
           npm install @jersson-arrivasplata-rojas/sami
@@ -298,21 +288,14 @@
           <html lang="pt">
         </script>
       </sami-code-snippet>
-      <p class="sami-docs-note">¿Usas otro? SAMI son Web Components estándar: funcionan en cualquier tecnología que pinte HTML. La <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía de frameworks</a> explica más de 90: React, Preact, Solid, Qwik, Lit, Ember, Angular, Vue, Remix, SvelteKit, Gatsby, Fresh, Hotwire, jQuery, Blazor, Vaadin, Phoenix LiveView, Leptos, Streamlit, Elm, Hugo, Docusaurus, VitePress y más, y cómo convive con Tailwind, Bootstrap o Material UI.</p>
+      <sami-alert class="sami-docs-note-alert" tone="info"><span>¿Usas otro? SAMI son Web Components estándar: funcionan en cualquier tecnología que pinte HTML. La <a href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/docs/frameworks.md" target="_blank" rel="noopener">guía de frameworks</a> explica más de 90: React, Preact, Solid, Qwik, Lit, Ember, Angular, Vue, Remix, SvelteKit, Gatsby, Fresh, Hotwire, jQuery, Blazor, Vaadin, Phoenix LiveView, Leptos, Streamlit, Elm, Hugo, Docusaurus, VitePress y más, y cómo convive con Tailwind, Bootstrap o Material UI.</span></sami-alert>
     </section>
 
     <section class="sami-docs-section" id="sami-docs-partial" aria-labelledby="sami-docs-partial-h">
-      <h2 id="sami-docs-partial-h">Cargar solo algunos componentes</h2>
-      <p>No hace falta cargar los 150 componentes. Hay dos caminos y los dos descargan solo lo que la página usa.</p>
+      <sami-section-heading class="sami-docs-sh" level="2" heading="Cargar solo algunos componentes" heading-id="sami-docs-partial-h" description="No hace falta cargar los 150 componentes. Hay dos caminos y los dos descargan solo lo que la página usa."></sami-section-heading>
       <div class="sami-docs-cols">
-        <div class="sami-panel">
-          <h3 class="sami-docs-h3">Cargador perezoso (CDN o defineCustomElements)</h3>
-          <p>El navegador baja el código de cada etiqueta la primera vez que aparece en la página. Si usas tres componentes, se descargan tres. Es la opción más simple.</p>
-        </div>
-        <div class="sami-panel">
-          <h3 class="sami-docs-h3">Componentes sueltos (tree-shaking)</h3>
-          <p>Importas cada componente que necesitas y tu empaquetador (Vite, webpack, esbuild) deja fuera el resto. Cada componente registra también los que usa por dentro.</p>
-        </div>
+        <sami-feature-card variant="filled" level="3" heading="Cargador perezoso (CDN o defineCustomElements)" description="El navegador baja el código de cada etiqueta la primera vez que aparece en la página. Si usas tres componentes, se descargan tres. Es la opción más simple."></sami-feature-card>
+        <sami-feature-card variant="filled" level="3" heading="Componentes sueltos (tree-shaking)" description="Importas cada componente que necesitas y tu empaquetador (Vite, webpack, esbuild) deja fuera el resto. Cada componente registra también los que usa por dentro."></sami-feature-card>
       </div>
       <sami-code-snippet heading="Solo algunos componentes">
         <script type="text/plain" data-language="js" data-label="Sueltos (bundler)">
@@ -343,20 +326,13 @@
       </sami-code-snippet>
     </section>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
-      <span></span>
-      <a class="sami-docs-pager__link is-next" href="components-css.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Usar solo el CSS</span></a>
-      <details class="sami-docs-pager__all">
-        <summary>Todas las páginas de la guía</summary>
-        <ol>
-        <li><strong aria-current="page">Guía</strong></li>
-        <li><a href="components-css.html">Usar solo el CSS</a></li>
-        <li><a href="components-marca.html">Marca y diseño</a></li>
-        <li><a href="components-personalizar.html">Personalizar y extender</a></li>
-        <li><a href="components-proyecto.html">Proyecto</a></li>
-        </ol>
-      </details>
-    </nav>
+    <section class="sami-docs-section" id="sami-docs-request" aria-labelledby="sami-docs-request-h">
+      <sami-section-heading class="sami-docs-sh" level="2" heading="Solicitar una mejora" heading-id="sami-docs-request-h" description="¿Te falta un componente, una opción o un ejemplo, o encontraste un error? Cuéntalo aquí. El formulario prepara la solicitud y la abre en GitHub, donde la revisas y la publicas con tu cuenta. También puedes copiarla en Markdown y enviarla por otro medio."></sami-section-heading>
+      <sami-feedback-form id="sami-docs-request-form" issue-url="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/issues/new"></sami-feedback-form>
+      <sami-alert class="sami-docs-note-alert" tone="info"><span>Este formulario es el componente</span> <a href="componente-feedback-form.html">sami-feedback-form</a><span>: úsalo en tus productos para recoger sugerencias de tus usuarios.</span></sami-alert>
+    </section>
+
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Páginas de la documentación" next='{"title":"Usar solo el CSS","href":"components-css.html"}' pages-label="Todas las páginas de la guía" pages='[{"label":"Guía","href":"components.html","current":true},{"label":"Usar solo el CSS","href":"components-css.html"},{"label":"Marca y diseño","href":"components-marca.html"},{"label":"Personalizar y extender","href":"components-personalizar.html"},{"label":"Proyecto","href":"components-proyecto.html"}]'></sami-pager>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

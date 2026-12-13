@@ -81,6 +81,7 @@ Type: `Promise<void>`
 ### Used by
 
  - [sami-event-form](../../../organims/event-form)
+ - [sami-feedback-form](../../../organims/feedback-form)
  - [sami-file-converter](../../../organims/file-converter)
  - [sami-theme-editor](../../../organims/theme-editor)
  - [sami-whiteboard](../../../organims/whiteboard)
@@ -97,6 +98,7 @@ graph TD;
   sami-select --> sami-action-sheet
   sami-action-sheet --> sami-icon
   sami-event-form --> sami-select
+  sami-feedback-form --> sami-select
   sami-file-converter --> sami-select
   sami-theme-editor --> sami-select
   sami-whiteboard --> sami-select

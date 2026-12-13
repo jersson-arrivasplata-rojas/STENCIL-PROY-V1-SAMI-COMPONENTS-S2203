@@ -61,6 +61,7 @@ Estados: hover, active (scale .97), focus-visible, disabled y loading.
  - [sami-datetime-button](../../mobile/datetime-button)
  - [sami-drawer](../../organims/drawer)
  - [sami-export-button](../../molecules/export-button)
+ - [sami-feedback-form](../../organims/feedback-form)
  - [sami-file-converter](../../organims/file-converter)
  - [sami-file-upload](../../molecules/file-upload)
  - [sami-filter-pill](../../molecules/filter-pill)
@@ -122,6 +123,7 @@ graph TD;
   sami-datetime-button --> sami-button
   sami-drawer --> sami-button
   sami-export-button --> sami-button
+  sami-feedback-form --> sami-button
   sami-file-converter --> sami-button
   sami-file-upload --> sami-button
   sami-filter-pill --> sami-button

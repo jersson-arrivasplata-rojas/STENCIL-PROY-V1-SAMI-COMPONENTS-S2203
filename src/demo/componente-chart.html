@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Gráficos e indicadores","href":"components-graficos.html"},{"label":"Gráfico"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="bar-chart" size="14"></sami-icon> Gráficos e indicadores</p>
-      <h1 class="sami-docs-page-title">Gráfico</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Gráfico" eyebrow="Gráficos e indicadores" eyebrow-icon="bar-chart">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Gráficos e indicadores","href":"components-graficos.html"},{"label":"Gráfico"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Gráfico SVG sin dependencias, con las reglas de dataviz:</p>
       <div class="sami-docs-comp-more" lang="es">
         <ul class="sami-docs-list"><li>Colores categóricos en orden fijo (--sami-series-1…8), validados para daltonismo.</li><li>Marcas finas: líneas de 2px, barras ≤ 24px con extremo de dato redondeado (4px) y esquina recta en la base, 2px de hueco entre barras/segmentos, anillo de superficie en los puntos.</li><li>Leyenda con ≥ 2 series; tooltip con crosshair (línea/área) o por banda (barras); mismo detalle con teclado.</li><li>Vista de tabla siempre disponible; textura 45°/135° opcional (CVD, impresión).</li><li>Al recargar (<code>loading</code>) conserva el render anterior con opacidad reducida: sin saltos.</li></ul>
@@ -185,7 +183,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-chart&gt;&lt;/sami-chart&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-graficos.html#sami-gallery-title-charts" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/chart/chart.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/chart/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span> <span>Toca un punto o una barra para ver su valor.</span></sami-alert>
@@ -446,10 +444,7 @@ export type ValueFormat = 'number' | 'compact' | 'currency' | 'percent' | 'decim
       <h3 class="sami-docs-h3">En Gráficos e indicadores</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-progress.html"><span>Barra de progreso</span><code translate="no">sami-progress</code></a></li><li><a class="sami-docs-chip" href="componente-review-score.html"><span>Nota de reseñas</span><code translate="no">sami-review-score</code></a></li><li><a class="sami-docs-chip" href="componente-rating-breakdown.html"><span>Resumen de reseñas</span><code translate="no">sami-rating-breakdown</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-progress.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Barra de progreso</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-review-score.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Nota de reseñas</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Barra de progreso","href":"componente-progress.html"}' next='{"title":"Nota de reseñas","href":"componente-review-score.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

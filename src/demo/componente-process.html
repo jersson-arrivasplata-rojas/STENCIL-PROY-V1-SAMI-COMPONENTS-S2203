@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Secciones de sitio web","href":"components-sitios.html"},{"label":"Proceso"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="globe" size="14"></sami-icon> Secciones de sitio web</p>
-      <h1 class="sami-docs-page-title">Proceso</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Proceso" eyebrow="Secciones de sitio web" eyebrow-icon="globe">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Secciones de sitio web","href":"components-sitios.html"},{"label":"Proceso"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Proceso de trabajo o trayectoria. <code>steps</code>: pasos numerados en rejilla («1. Diagnóstico · 2. Propuesta · 3. Ejecución»). <code>timeline</code>: línea vertical con fechas (experiencia profesional, historia de la empresa, hitos). <code>milestones</code>: línea horizontal con un punto por hito (trayectoria por años, etapas de un trámite); en un espacio estrecho pasa a vertical. <code>flow</code>: nodos en fila unidos por flechas (flujo de un pago, de una reserva, de un proceso de negocio), con icono o ilustración, número opcional (<code>numbered</code>), insignia y nodo destacado; en un espacio estrecho se apilan.</p>
       <div class="sami-docs-comp-more" lang="es">
         <p>Es una lista ordenada: los lectores de pantalla anuncian «paso n de N». Para el progreso de un formulario usa sami-stepper; para actividad con fechas relativas, sami-timeline.</p>
@@ -184,7 +182,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-process&gt;&lt;/sami-process&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-sitios.html#sami-gallery-title-process" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/process/process.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/process/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -521,10 +519,7 @@ export interface ProcessStep {
       <h3 class="sami-docs-h3">En Secciones de sitio web</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-section-heading.html"><span>Encabezado de sección</span><code translate="no">sami-section-heading</code></a></li><li><a class="sami-docs-chip" href="componente-site-footer.html"><span>Pie de sitio</span><code translate="no">sami-site-footer</code></a></li><li><a class="sami-docs-chip" href="componente-hero.html"><span>Portada (hero)</span><code translate="no">sami-hero</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-hero.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Portada (hero)</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-anatomy.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Anatomía de un nombre</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Portada (hero)","href":"componente-hero.html"}' next='{"title":"Anatomía de un nombre","href":"componente-anatomy.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-v-variant","label":"Variantes","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-notes-html","label":"Notas de uso","level":3},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

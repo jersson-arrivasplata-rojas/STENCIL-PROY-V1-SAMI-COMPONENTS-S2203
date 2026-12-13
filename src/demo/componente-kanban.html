@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Colaboración","href":"components-colaboracion.html"},{"label":"Tablero kanban"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="users" size="14"></sami-icon> Colaboración</p>
-      <h1 class="sami-docs-page-title">Tablero kanban</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Tablero kanban" eyebrow="Colaboración" eyebrow-icon="users">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Colaboración","href":"components-colaboracion.html"},{"label":"Tablero kanban"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Columnas con recuento y total, tarjetas que se arrastran entre columnas (ratón o táctil) y movimiento con teclado desde el asa de cada tarjeta: Espacio levanta, ↑/↓ cambian el orden, ←/→ cambian de columna, Espacio suelta y Esc cancela.</p>
       
       <div class="sami-docs-comp-meta">
@@ -182,7 +180,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-kanban&gt;&lt;/sami-kanban&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-colaboracion.html#sami-gallery-title-kanban" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/kanban/kanban.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/kanban/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-scroll" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="warning" icon="more-horizontal" heading="Se desplaza en horizontal"><span>Las columnas se desplazan en horizontal y se ajustan una a una. Mantén pulsado (press-delay, 300 ms) para mover tarjetas.</span></sami-alert>
@@ -387,10 +385,7 @@ export interface KanbanMove {
       <h3 class="sami-docs-h3">En Colaboración</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-chat.html"><span>Chat</span><code translate="no">sami-chat</code></a></li><li><a class="sami-docs-chip" href="componente-comments.html"><span>Comentarios</span><code translate="no">sami-comments</code></a></li><li><a class="sami-docs-chip" href="componente-whiteboard.html"><span>Pizarra</span><code translate="no">sami-whiteboard</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-whiteboard.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Pizarra</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-calculator.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Calculadora</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Pizarra","href":"componente-whiteboard.html"}' next='{"title":"Calculadora","href":"componente-calculator.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

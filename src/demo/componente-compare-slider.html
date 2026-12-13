@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Medios e imágenes","href":"components-medios.html"},{"label":"Comparador antes y después"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="image" size="14"></sami-icon> Medios e imágenes</p>
-      <h1 class="sami-docs-page-title">Comparador antes y después</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Comparador antes y después" eyebrow="Medios e imágenes" eyebrow-icon="image">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Medios e imágenes","href":"components-medios.html"},{"label":"Comparador antes y después"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Comparador «antes / después»: dos imágenes superpuestas y un divisor que se arrastra (o se mueve con las flechas, Inicio y Fin) para descubrir una u otra. El divisor es un <code>input type="range"</code> nativo, así que funciona con teclado, lectores de pantalla y táctil sin código extra.</p>
       
       <div class="sami-docs-comp-meta">
@@ -182,7 +180,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-compare-slider&gt;&lt;/sami-compare-slider&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-medios.html#sami-gallery-title-compare" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/compare-slider/compare-slider.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/compare-slider/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -353,10 +351,7 @@ const onChange = event => console.log(event.detail);
       <h3 class="sami-docs-h3">En Medios e imágenes</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-carousel.html"><span>Carrusel</span><code translate="no">sami-carousel</code></a></li><li><a class="sami-docs-chip" href="componente-lightbox.html"><span>Galería con visor</span><code translate="no">sami-lightbox</code></a></li><li><a class="sami-docs-chip" href="componente-image-zoom.html"><span>Imagen con lupa</span><code translate="no">sami-image-zoom</code></a></li><li><a class="sami-docs-chip" href="componente-image-cropper.html"><span>Recortador de imágenes</span><code translate="no">sami-image-cropper</code></a></li><li><a class="sami-docs-chip" href="componente-media-player.html"><span>Reproductor multimedia</span><code translate="no">sami-media-player</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-carousel.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Carrusel</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-lightbox.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Galería con visor</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Carrusel","href":"componente-carousel.html"}' next='{"title":"Galería con visor","href":"componente-lightbox.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

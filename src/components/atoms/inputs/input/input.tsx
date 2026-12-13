@@ -1,6 +1,12 @@
 import { Component, Element, h, Prop } from '@stencil/core';
+import { warnDeprecated } from '../../../../utils/deprecated';
 import { textAlign } from '../../../../functions/class.function';
 
+/**
+ * Componente de la primera versión (v0).
+ *
+ * @deprecated Se retirará en la próxima versión mayor. Usa `sami-text-field`.
+ */
 @Component({
   tag: 'sami-input',
   styleUrl: 'input.scss'
@@ -24,6 +30,8 @@ export class Input {
   }
   
   componentWillLoad(){
+  
+    warnDeprecated('sami-input', 'sami-text-field');
     (Array.from(this.host.attributes)).forEach(x => {
       if (x && x['name'] === 'class'){
         this.class = (x['value']).split(' ');

@@ -23,7 +23,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { NAMES, NAMES_I18N, CATEGORY, LEGACY } = require('./docs-names.js');
+const { NAMES, NAMES_I18N, CATEGORY } = require('./docs-names.js');
 const { collectInstances, focused, prettyCode } = require('./docs-examples.js');
 const { mobileInfo, I18N: MOBILE_I18N } = require('./mobile-info.js');
 const { importDemo } = require('./import-demo.js');
@@ -111,12 +111,14 @@ const MAP_SRC = readText(path.join(DEMO, 'gallery-map.js'));
 const PAGES = JSON.parse(/GALLERY_PAGES = (\[[\s\S]*?\]);/.exec(MAP_SRC)[1]);
 const CATS = PAGES.filter(p => p.cat).map(p => {
   const html = readText(path.join(DEMO, p.file));
-  const desc = (/<p class="sami-gallery-cat__desc">([\s\S]*?)<\/p>/.exec(html) || [])[1] || '';
+  // La descripción de la categoría: en sami-page-header (description) o, si lleva marcado, en su <p>
+  const desc = (/<sami-page-header class="sami-gallery-cat__head"[^>]*\sdescription="([^"]*)"/.exec(html) || /<p class="sami-gallery-cat__desc">([\s\S]*?)<\/p>/.exec(html) || [])[1] || '';
   return Object.assign({}, p, { desc: desc.replace(/\s+/g, ' ').trim() });
 });
 const CAT = {};
 CATS.forEach(c => (CAT[c.cat] = c));
-const LEGACY_CAT = { cat: 'heredados', title: 'Heredados (v0)', icon: 'archive', desc: 'Componentes de la primera versión. Siguen funcionando por compatibilidad; para proyectos nuevos usa los que se indican en cada uno.' };
+// Se conserva el id «heredados» para no romper los enlaces (componentes.html#sami-docs-idx-heredados)
+const LEGACY_CAT = { cat: 'heredados', title: 'Deprecados (v0)', icon: 'ban', desc: 'Componentes de la primera versión, deprecados: no los uses en proyectos nuevos. Siguen funcionando por compatibilidad, avisan en la consola y se retirarán en la próxima versión mayor. Cada uno indica el componente que lo sustituye.' };
 
 const TAGS = new Set(DOCS.components.map(c => c.tag));
 const DOCS_BY_TAG = {};
@@ -185,7 +187,10 @@ function buildComponents(cards) {
     const s = short(c.tag);
     const uses = cards.filter(k => k.counts[c.tag]).map(k => ({ card: k, score: k.counts[c.tag] / k.total, n: k.counts[c.tag] }));
     uses.sort((a, b) => b.score - a.score || b.n - a.n);
-    const legacy = LEGACY.indexOf(s) >= 0;
+    // Deprecados: los que llevan @deprecated en su JSDoc («Usa `sami-…`.» da el sustituto)
+    const deprecated = (c.docsTags || []).find(tg => tg.name === 'deprecated');
+    const legacy = !!deprecated;
+    const replacement = deprecated ? ((deprecated.text || '').match(/`sami-([a-z0-9-]+)`/) || [])[1] || null : null;
     const cat = legacy ? 'heredados' : CATEGORY[s] || (uses.length ? uses[0].card.cat : '');
     // Primero las tarjetas de su propia categoría
     uses.sort((a, b) => (b.card.cat === cat) - (a.card.cat === cat) || b.score - a.score || b.n - a.n);
@@ -217,9 +222,11 @@ function buildComponents(cards) {
       pt: (NAMES_I18N[s] || [])[1] || NAMES[s],
       cat,
       legacy,
+      replacement,
       lead,
       more: first.slice(cut).join('\n') + (paras.length > 1 ? '\n\n' + paras.slice(1).join('\n\n') : ''),
-      desc: plain(lead),
+      // Deprecados: en el índice, en lugar de su descripción, el componente que lo sustituye
+      desc: legacy ? (replacement && NAMES[replacement] ? `Usa en su lugar ${NAMES[replacement]} (sami-${replacement}).` : 'Usa en su lugar el elemento HTML nativo con las clases de SAMI.') : plain(lead),
       examples: best.map(u => u.card),
       uses,
       gallery: best.length ? best[0] && best[0].card : null,
@@ -291,10 +298,6 @@ const CODE = {
   'theme-editor': `<sami-theme-editor persist="mi-app-tema"></sami-theme-editor>`,
 };
 
-/** Sustituto de cada componente heredado (v0). */
-const REPLACE = {
-  card: 'feature-card', 'card-code': 'code-snippet', 'card-image': 'post-card', dropdown: 'popover', footer: 'site-footer', grid: null, header: 'topbar', 'header-mobile': 'topbar', hyperlink: null, img: null, input: 'text-field', list: 'list-group', 'list-item': 'list-group', loader: 'spinner', main: 'app-shell', paragraph: null, sidebar: 'app-sidebar', 'sidebar-dashboard': 'app-sidebar', slider: 'carousel', span: null, subscriber: 'form', tab: 'tabs', tag: 'badge',
-};
 
 /* ------------------------------------------------------------ plantilla */
 
@@ -345,7 +348,13 @@ function page(file, title, desc, crumbs, body, opts) {
   return `${head(file, title, desc, crumbs)}<body class="sami-body" data-page-title="${escAttr(title)}"${o.section ? ` data-docs-section="${o.section}"` : ''}>${chrome.slice(chrome.indexOf('>') + 1)}<div class="sami-gallery-wrap${o.wide ? ' sami-docs-wrap--wide' : ''}">\n${body}\n${tail}`;
 }
 
-const crumbsAttr = items => `<sami-breadcrumbs class="sami-docs-crumbs" items='${jsonAttr(items)}'></sami-breadcrumbs>`;
+const crumbsAttr = (items, slot) => `<sami-breadcrumbs${slot ? ` slot="${slot}"` : ''} class="sami-docs-crumbs" items='${jsonAttr(items)}'></sami-breadcrumbs>`;
+
+/** Cabecera de una página del sitio (sami-page-header), con migas y el hueco de acciones (vista móvil). */
+const pageHeader = (crumbs, heading, desc) => `    <sami-page-header class="sami-docs-head" size="md" heading="${escAttr(heading)}" description="${escAttr(desc)}">
+      ${crumbsAttr(crumbs, 'breadcrumbs')}
+      <div slot="actions" class="sami-docs-head-actions"></div>
+    </sami-page-header>`;
 
 /* ----------------------------------------------------- página de componente */
 
@@ -673,16 +682,14 @@ function componentPage(comp, i, all, byTag) {
     { label: comp.name },
   ];
   const legacyNote = comp.legacy
-    ? `\n      <sami-alert tone="warning" heading="Componente heredado (v0)"><span>Se mantiene por compatibilidad con proyectos antiguos.</span> ${
-        REPLACE[comp.slug] && byTag['sami-' + REPLACE[comp.slug]]
-          ? `<span>Para proyectos nuevos usa</span> <a href="${byTag['sami-' + REPLACE[comp.slug]].file}">${escText(byTag['sami-' + REPLACE[comp.slug]].name)}</a>.`
-          : '<span>Para proyectos nuevos usa el elemento HTML nativo con las clases de SAMI.</span>'
+    ? `\n      <sami-alert tone="danger" heading="Componente deprecado (v0)"><span>No lo uses en proyectos nuevos: se mantiene solo por compatibilidad, avisa en la consola y se retirará en la próxima versión mayor.</span> ${
+        comp.replacement && byTag['sami-' + comp.replacement]
+          ? `<span>Usa en su lugar</span> <a href="${byTag['sami-' + comp.replacement].file}">${escText(byTag['sami-' + comp.replacement].name)}</a>.`
+          : '<span>Usa en su lugar el elemento HTML nativo con las clases de SAMI.</span>'
       }</sami-alert>`
     : '';
-  parts.push(`    <header class="sami-docs-page-head sami-docs-comp-head">
-      ${crumbsAttr(crumbs)}
-      <p class="sami-docs-eyebrow"><sami-icon name="${cat.icon}" size="14"></sami-icon> ${escText(cat.title)}</p>
-      <h1 class="sami-docs-page-title">${escText(comp.name)}</h1>
+  parts.push(`    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="${escAttr(comp.name)}" eyebrow="${escAttr(cat.title)}" eyebrow-icon="${cat.icon}">
+      ${crumbsAttr(crumbs, 'breadcrumbs')}
       ${comp.lead ? `<p class="sami-docs-page-lead" lang="es">${inline(comp.lead)}</p>` : ''}
       ${plain(comp.more) ? `<div class="sami-docs-comp-more" lang="es">\n${md(comp.more, '        ')}\n      </div>` : ''}
       <div class="sami-docs-comp-meta">
@@ -690,7 +697,7 @@ function componentPage(comp, i, all, byTag) {
         <sami-copy-button size="sm" variant="ghost" icon-only text="${escAttr(`<${comp.tag}></${comp.tag}>`)}" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links">${links.join('')}</span>
       </div>${legacyNote}
-    </header>`);
+    </sami-page-header>`);
 
   // En el teléfono: qué pasa con el componente en pantallas estrechas y en apps híbridas
   const mob = mobileInfo(comp.tag);
@@ -741,7 +748,7 @@ ${safeScript(live.replace(/<div class="sami-gallery-row">\n|<div class="sami-doc
     toc.push({ id: 'sami-docs-c-live-h', label: 'Ejemplo básico', level: 3 });
   } else if (CODE_ONLY[comp.slug] || comp.legacy) {
     const code = CODE[comp.slug] || (c.usage && Object.values(c.usage)[0] ? null : `<${comp.tag}></${comp.tag}>`);
-    exHtml.push(`      <p class="sami-docs-note">${escText(CODE_ONLY[comp.slug] || 'Sin ejemplo en vivo: es un componente de la primera versión. Mira su uso más abajo.')}</p>` +
+    exHtml.push(`      <p class="sami-docs-note">${escText(CODE_ONLY[comp.slug] || 'Sin ejemplo en vivo: es un componente deprecado de la primera versión. Su uso queda abajo solo como referencia para proyectos antiguos.')}</p>` +
       (code ? `\n      <sami-code-snippet heading="Ejemplo">\n        <script type="text/plain" data-language="html">\n${safeScript(code)}\n        </script>\n      </sami-code-snippet>` : ''));
   }
   if (exHtml.length) {
@@ -825,14 +832,8 @@ ${rel.join('\n')}
   // Anterior / siguiente (en el orden del índice)
   const prev = all[i - 1];
   const next = all[i + 1];
-  const pl = (p, kind) =>
-    p
-      ? `<a class="sami-docs-pager__link is-${kind}" href="${p.file}" rel="${kind}"><span class="sami-docs-pager__kind">${kind === 'prev' ? 'Anterior' : 'Siguiente'}</span><span class="sami-docs-pager__title">${escText(p.name)}</span></a>`
-      : '<span></span>';
-  parts.push(`    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      ${pl(prev, 'prev')}
-      ${pl(next, 'next')}
-    </nav>`);
+  const pl = (p, kind) => (p ? ` ${kind}='${jsonAttr({ title: p.name, href: p.file })}'` : '');
+  parts.push(`    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes"${pl(prev, 'prev')}${pl(next, 'next')}></sami-pager>`);
 
   if (!comp.legacy) toc.unshift({ id: 'sami-docs-c-mobile', label: 'En el teléfono', level: 2 });
   const body = `  <div class="sami-docs-layout">
@@ -854,7 +855,7 @@ function indexPage(all) {
     const items = all.filter(x => x.cat === cat.cat);
     if (!items.length) return '';
     const lis = items
-      .map(x => `          <li data-q="${escAttr([x.tag, x.name, x.en, x.pt, x.desc].join(' ').toLowerCase())}"><a class="sami-docs-idx-item" href="${x.file}"><span class="sami-docs-idx-item__name">${escText(x.name)}</span><code translate="no">${x.tag}</code>${x.desc ? `<span class="sami-docs-idx-item__desc" lang="es">${escText(x.desc.length > 110 ? x.desc.slice(0, 108).replace(/\s+\S*$/, '') + '…' : x.desc)}</span>` : ''}</a></li>`)
+      .map(x => `          <li data-q="${escAttr([x.tag, x.name, x.en, x.pt, x.desc].join(' ').toLowerCase())}"><a class="sami-docs-idx-item" href="${x.file}"><span class="sami-docs-idx-item__name">${escText(x.name)}${x.legacy ? ' <sami-badge tone="danger" size="sm" icon="ban">Deprecado</sami-badge>' : ''}</span><code translate="no">${x.tag}</code>${x.desc ? `<span class="sami-docs-idx-item__desc" lang="es">${escText(x.desc.length > 110 ? x.desc.slice(0, 108).replace(/\s+\S*$/, '') + '…' : x.desc)}</span>` : ''}</a></li>`)
       .join('\n');
     return `    <section class="sami-docs-idx-group" id="sami-docs-idx-${cat.cat}" aria-labelledby="sami-docs-idx-${cat.cat}-h">
       <header class="sami-docs-idx-group__head">
@@ -870,11 +871,11 @@ ${lis}
   const pills = CATS.concat([LEGACY_CAT])
     .map(c => `<li><a class="sami-docs-pill" href="#sami-docs-idx-${c.cat}"><sami-icon name="${c.icon}" size="14"></sami-icon> ${escText(c.title)} <span>${all.filter(x => x.cat === c.cat).length}</span></a></li>`)
     .join('');
-  const body = `    <header class="sami-docs-page-head">
-      ${crumbsAttr([{ label: SITE_MOD.SITE[0].label, href: 'components.html' }, { label: 'Componentes' }])}
-      <h1 class="sami-docs-page-title">Componentes</h1>
-      <p class="sami-docs-page-lead">Los ${all.length} componentes de SAMI. Cada uno tiene su página con ejemplos en vivo, cómo usarlo y su API completa: propiedades, eventos, métodos y slots.</p>
-    </header>
+  const body = `${pageHeader(
+    [{ label: SITE_MOD.SITE[0].label, href: 'components.html' }, { label: 'Componentes' }],
+    'Componentes',
+    `Los ${all.length} componentes de SAMI. Cada uno tiene su página con ejemplos en vivo, cómo usarlo y su API completa: propiedades, eventos, métodos y slots.`,
+  )}
     <div class="sami-docs-idx-tools">
       <sami-text-field id="sami-docs-idx-q" type="search" icon="search" label="Filtrar componentes" hide-label placeholder="Filtra por nombre o etiqueta: fecha, tabla, sami-chart…"></sami-text-field>
       <p class="sami-docs-idx-status" id="sami-docs-idx-status" aria-live="polite"></p>
@@ -1027,11 +1028,11 @@ function updateExamplesPage(nav, kinds, cards) {
 /* ----------------------------------------------------------------- iconos */
 
 function iconsPage() {
-  const body = `    <header class="sami-docs-page-head">
-      ${crumbsAttr([{ label: 'Diseño', href: 'components-marca.html' }, { label: 'Iconos' }])}
-      <h1 class="sami-docs-page-title">Iconos</h1>
-      <p class="sami-docs-page-lead">Iconos de trazo incluidos en SAMI, sin peticiones externas. Busca, filtra por categoría y elige uno para ver cómo usarlo en HTML, JSX, botones y campos.</p>
-    </header>
+  const body = `${pageHeader(
+    [{ label: 'Diseño', href: 'components-marca.html' }, { label: 'Iconos' }],
+    'Iconos',
+    'Iconos de trazo incluidos en SAMI, sin peticiones externas. Busca, filtra por categoría y elige uno para ver cómo usarlo en HTML, JSX, botones y campos.',
+  )}
     <section class="sami-docs-block sami-docs-dev" id="sami-docs-icons" aria-label="Catálogo de iconos">
       <div id="sami-docs-icons-body"></div>
     </section>
@@ -1097,13 +1098,14 @@ const CHROME = [
   ['No tiene propiedades, eventos, métodos ni slots propios.', 'It has no properties, events, methods or slots of its own.', 'Não tem propriedades, eventos, métodos nem slots próprios.'],
   ['Colores, radios, espacios y tipografía salen de los tokens', 'Colors, radii, spacing and typography come from the', 'Cores, raios, espaçamentos e tipografia vêm dos tokens'],
   ['estilos desde un solo lugar', 'styles from a single place', 'estilos em um só lugar'],
-  ['Componente heredado (v0)', 'Legacy component (v0)', 'Componente legado (v0)'],
-  ['Se mantiene por compatibilidad con proyectos antiguos.', 'Kept for compatibility with older projects.', 'Mantido por compatibilidade com projetos antigos.'],
-  ['Para proyectos nuevos usa', 'For new projects use', 'Para projetos novos use'],
-  ['Para proyectos nuevos usa el elemento HTML nativo con las clases de SAMI.', 'For new projects use the native HTML element with the SAMI classes.', 'Para projetos novos use o elemento HTML nativo com as classes do SAMI.'],
-  ['Sin ejemplo en vivo: es un componente de la primera versión. Mira su uso más abajo.', 'No live example: this is a first-version component. See its usage below.', 'Sem exemplo ao vivo: é um componente da primeira versão. Veja o uso abaixo.'],
-  ['Heredados (v0)', 'Legacy (v0)', 'Legados (v0)'],
-  [LEGACY_CAT.desc, 'First-version components. They still work for compatibility; for new projects use the ones suggested on each page.', 'Componentes da primeira versão. Continuam funcionando por compatibilidade; para projetos novos use os indicados em cada um.'],
+  ['Componente deprecado (v0)', 'Deprecated component (v0)', 'Componente obsoleto (v0)'],
+  ['No lo uses en proyectos nuevos: se mantiene solo por compatibilidad, avisa en la consola y se retirará en la próxima versión mayor.', "Don't use it in new projects: it's kept only for compatibility, warns in the console and will be removed in the next major version.", 'Não o use em projetos novos: é mantido só por compatibilidade, avisa no console e será removido na próxima versão principal.'],
+  ['Usa en su lugar', 'Use instead', 'Use no lugar'],
+  ['Usa en su lugar el elemento HTML nativo con las clases de SAMI.', 'Use the native HTML element with the SAMI classes instead.', 'Use no lugar o elemento HTML nativo com as classes do SAMI.'],
+  ['Sin ejemplo en vivo: es un componente deprecado de la primera versión. Su uso queda abajo solo como referencia para proyectos antiguos.', 'No live example: this is a deprecated first-version component. Its usage is kept below only as a reference for older projects.', 'Sem exemplo ao vivo: é um componente obsoleto da primeira versão. O uso fica abaixo só como referência para projetos antigos.'],
+  ['Deprecados (v0)', 'Deprecated (v0)', 'Obsoletos (v0)'],
+  [LEGACY_CAT.desc, "First-version components, deprecated: don't use them in new projects. They still work for compatibility, warn in the console and will be removed in the next major version. Each one names the component that replaces it.", 'Componentes da primeira versão, obsoletos: não os use em projetos novos. Continuam funcionando por compatibilidade, avisam no console e serão removidos na próxima versão principal. Cada um indica o componente que o substitui.'],
+  ['Deprecado', 'Deprecated', 'Obsoleto'],
   [CODE_ONLY['app-shell'], 'It fills the whole screen: these docs are built with it (sidebar, top bar and content).', 'Ocupa a tela toda: esta documentação é feita com ele (barra lateral, barra superior e conteúdo).'],
   [CODE_ONLY.drawer, 'It opens over the page. Try it in the overlays gallery, with filters and a bottom sheet.', 'Abre sobre a página. Experimente na galeria de camadas, com filtros e uma folha inferior.'],
   [CODE_ONLY.toaster, 'This page already has one: the gallery notices (copy, save…) show up in it.', 'Esta página já tem um: os avisos da galeria (copiar, salvar…) aparecem nele.'],
@@ -1378,6 +1380,17 @@ async function run() {
   const html = fs.readFileSync(home, 'utf8');
   const next = html.replace(/(data-landing-count="(\w+)">)\d+/g, (m, a, k) => a + (counts[k] != null ? counts[k] : m.slice(a.length)));
   if (next !== html) fs.writeFileSync(home, next);
+
+  // Las mismas cifras en «SAMI en cifras» de la introducción (sami-facts de components.html)
+  const guide = path.join(DEMO, 'components.html');
+  const ghtml = fs.readFileSync(guide, 'utf8');
+  const BY_LABEL = { componentes: counts.components, 'categorías': counts.categories, iconos: counts.icons };
+  const gnext = ghtml.replace(/(<sami-facts class="sami-docs-stats"[^>]*\sitems=')([^']*)(')/, (m, a, json, z) => {
+    const items = JSON.parse(json.replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
+    items.forEach(it => BY_LABEL[it.label] != null && (it.value = String(BY_LABEL[it.label])));
+    return a + jsonAttr(items) + z;
+  });
+  if (gnext !== ghtml) fs.writeFileSync(guide, gnext);
 
   const noExample = all.filter(x => !x.examples.length && !LIVE[x.slug]).map(x => x.slug);
   console.log(`páginas de componentes: ${all.length} (con ejemplos de la galería: ${all.filter(x => x.examples.length).length}; sin ejemplo en vivo: ${noExample.length})`);

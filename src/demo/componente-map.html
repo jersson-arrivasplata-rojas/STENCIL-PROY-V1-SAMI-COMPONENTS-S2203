@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Mapas","href":"components-mapas.html"},{"label":"Mapa"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="map" size="14"></sami-icon> Mapas</p>
-      <h1 class="sami-docs-page-title">Mapa</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Mapa" eyebrow="Mapas" eyebrow-icon="map">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Mapas","href":"components-mapas.html"},{"label":"Mapa"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Mapa de teselas (OpenStreetMap por defecto) con marcadores, ficha al pulsar, zoom con botones, teclado, doble clic, pellizco y Ctrl/⌘ + rueda (la rueda sola desplaza la página, no el mapa). Sin dependencias.</p>
       <div class="sami-docs-comp-more" lang="es">
         <p>Accesible: el mapa es una región enfocable (flechas mueven, + y − acercan, Inicio vuelve a la vista inicial) y cada marcador es un botón con nombre. Para listas largas de ubicaciones ofrece también una tabla o lista.</p>
@@ -186,7 +184,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-map&gt;&lt;/sami-map&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-mapas.html#sami-gallery-title-map" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/map/map.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/map/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span> <span>Se arrastra con el dedo dentro de su área. Área táctil ampliada en pantallas táctiles.</span></sami-alert>
@@ -625,10 +623,7 @@ export interface RouteSummary {
       <h3 class="sami-docs-h3">En Mapas</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-seat-map.html"><span>Mapa de asientos</span><code translate="no">sami-seat-map</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-media-player.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Reproductor multimedia</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-seat-map.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Mapa de asientos</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Reproductor multimedia","href":"componente-media-player.html"}' next='{"title":"Mapa de asientos","href":"componente-seat-map.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

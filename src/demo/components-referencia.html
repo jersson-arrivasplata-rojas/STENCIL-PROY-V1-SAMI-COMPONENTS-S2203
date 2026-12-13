@@ -165,10 +165,7 @@
   <div class="sami-gallery-wrap">
     <div class="sami-gallery-cats">
       <section class="sami-gallery-cat" id="sami-gallery-cat-referencia" data-icon="columns" aria-labelledby="sami-gallery-cat-referencia-h">
-        <header class="sami-gallery-cat__head">
-          <h1 class="sami-gallery-cat__title" id="sami-gallery-cat-referencia-h">Sitios de referencia</h1>
-          <p class="sami-gallery-cat__desc">Piezas para armar portafolios, estudios profesionales y sitios industriales: portada con títulos de diapositiva, sello, hitos, editor con «Ejecutar», arquitectura, plano a escala, datos de pago, videos verticales y galería en mosaico.</p>
-        </header>
+        <sami-page-header class="sami-gallery-cat__head" size="md" heading="Sitios de referencia" heading-id="sami-gallery-cat-referencia-h" description="Piezas para armar portafolios, estudios profesionales y sitios industriales: portada con títulos de diapositiva, sello, hitos, editor con «Ejecutar», arquitectura, plano a escala, datos de pago, videos verticales y galería en mosaico."></sami-page-header>
         <div class="sami-gallery-grid">
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-ref-hero">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-ref-hero">Portada con títulos de diapositiva y sello</h3>
@@ -390,6 +387,14 @@
           </sami-code-snippet>
             </script>
           </sami-code-snippet>
+            </script>
+          </sami-code-snippet>
+            </script>
+          </sami-code-snippet>
+            </script>
+          </sami-code-snippet>
+            </script>
+          </sami-code-snippet>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-code-snippet hide-heading runnable line-numbers heading="Perfil profesional" output-label="stdout · exit 0">
@@ -505,39 +510,7 @@
       </section>
     </div>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
-      <a class="sami-docs-pager__link is-prev" href="components-sitios.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Secciones de sitio web</span></a>
-      <a class="sami-docs-pager__link is-next" href="components-turismo.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Viajes y turismo</span></a>
-      <details class="sami-docs-pager__all">
-        <summary>Todas las categorías</summary>
-        <ol>
-        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
-        <li><a href="components-botones.html">Botones</a></li>
-        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
-        <li><a href="components-formularios.html">Formularios y campos</a></li>
-        <li><a href="components-fechas.html">Fechas y horas</a></li>
-        <li><a href="components-widgets.html">Widgets</a></li>
-        <li><a href="components-navegacion.html">Navegación</a></li>
-        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
-        <li><a href="components-alertas.html">Alertas y avisos</a></li>
-        <li><a href="components-capas.html">Modales y capas</a></li>
-        <li><a href="components-tablas.html">Tablas</a></li>
-        <li><a href="components-listas.html">Listas y árboles</a></li>
-        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
-        <li><a href="components-tarjetas.html">Tarjetas</a></li>
-        <li><a href="components-medios.html">Medios e imágenes</a></li>
-        <li><a href="components-mapas.html">Mapas</a></li>
-        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
-        <li><a href="components-documentos.html">Documentos y exportación</a></li>
-        <li><a href="components-colaboracion.html">Colaboración</a></li>
-        <li><a href="components-herramientas.html">Herramientas</a></li>
-        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
-        <li><strong aria-current="page">Sitios de referencia</strong></li>
-        <li><a href="components-turismo.html">Viajes y turismo</a></li>
-        <li><a href="components-movil.html">Móvil e híbridas</a></li>
-        </ol>
-      </details>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Páginas de la documentación" prev='{"title":"Secciones de sitio web","href":"components-sitios.html"}' next='{"title":"Viajes y turismo","href":"components-turismo.html"}' pages-label="Todas las categorías" pages='[{"label":"Diseño y rejilla","href":"components-diseno.html"},{"label":"Botones","href":"components-botones.html"},{"label":"Avatares, insignias y marca","href":"components-identidad.html"},{"label":"Formularios y campos","href":"components-formularios.html"},{"label":"Fechas y horas","href":"components-fechas.html"},{"label":"Widgets","href":"components-widgets.html"},{"label":"Navegación","href":"components-navegacion.html"},{"label":"Búsqueda y filtros","href":"components-busqueda.html"},{"label":"Alertas y avisos","href":"components-alertas.html"},{"label":"Modales y capas","href":"components-capas.html"},{"label":"Tablas","href":"components-tablas.html"},{"label":"Listas y árboles","href":"components-listas.html"},{"label":"Gráficos e indicadores","href":"components-graficos.html"},{"label":"Tarjetas","href":"components-tarjetas.html"},{"label":"Medios e imágenes","href":"components-medios.html"},{"label":"Mapas","href":"components-mapas.html"},{"label":"Carrito, precios y pagos","href":"components-comercio.html"},{"label":"Documentos y exportación","href":"components-documentos.html"},{"label":"Colaboración","href":"components-colaboracion.html"},{"label":"Herramientas","href":"components-herramientas.html"},{"label":"Secciones de sitio web","href":"components-sitios.html"},{"label":"Sitios de referencia","href":"components-referencia.html","current":true},{"label":"Viajes y turismo","href":"components-turismo.html"},{"label":"Móvil e híbridas","href":"components-movil.html"}]'></sami-pager>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

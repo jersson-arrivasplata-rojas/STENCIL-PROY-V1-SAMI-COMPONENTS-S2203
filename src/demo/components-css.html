@@ -163,10 +163,9 @@
     </sami-topbar>
 
   <div class="sami-gallery-wrap">
-    <header class="sami-docs-page-head">
-      <h1 class="sami-docs-page-title">Usar solo el CSS</h1>
-      <p class="sami-docs-page-lead">Guía de sami.css sin JavaScript: tema y marca, rejilla, utilidades, tipografía, botones, formularios, paneles, tablas y estados.</p>
-    </header>
+    <sami-page-header class="sami-docs-head" size="md" heading="Usar solo el CSS" description="Guía de sami.css sin JavaScript: tema y marca, rejilla, utilidades, tipografía, botones, formularios, paneles, tablas y estados.">
+      <div slot="actions" class="sami-docs-head-actions"></div>
+    </sami-page-header>
 
     <section class="sami-docs-section" id="sami-docs-css" aria-labelledby="sami-docs-css-h">
       <h2 id="sami-docs-css-h">Usar solo el CSS</h2>
@@ -721,20 +720,7 @@
       <p class="sami-docs-note">¿Quieres más? Las secciones de sitio web (portada, servicios, precios, pie) también tienen su versión de solo HTML y CSS en <a href="components-personalizar.html#sami-docs-sites">Sitios web con SAMI</a>.</p>
     </section>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
-      <a class="sami-docs-pager__link is-prev" href="components.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Guía</span></a>
-      <a class="sami-docs-pager__link is-next" href="components-marca.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Marca y diseño</span></a>
-      <details class="sami-docs-pager__all">
-        <summary>Todas las páginas de la guía</summary>
-        <ol>
-        <li><a href="components.html">Guía</a></li>
-        <li><strong aria-current="page">Usar solo el CSS</strong></li>
-        <li><a href="components-marca.html">Marca y diseño</a></li>
-        <li><a href="components-personalizar.html">Personalizar y extender</a></li>
-        <li><a href="components-proyecto.html">Proyecto</a></li>
-        </ol>
-      </details>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Páginas de la documentación" prev='{"title":"Guía","href":"components.html"}' next='{"title":"Marca y diseño","href":"components-marca.html"}' pages-label="Todas las páginas de la guía" pages='[{"label":"Guía","href":"components.html"},{"label":"Usar solo el CSS","href":"components-css.html","current":true},{"label":"Marca y diseño","href":"components-marca.html"},{"label":"Personalizar y extender","href":"components-personalizar.html"},{"label":"Proyecto","href":"components-proyecto.html"}]'></sami-pager>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Carrito, precios y pagos","href":"components-comercio.html"},{"label":"Carrito"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="shopping-cart" size="14"></sami-icon> Carrito, precios y pagos</p>
-      <h1 class="sami-docs-page-title">Carrito</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Carrito" eyebrow="Carrito, precios y pagos" eyebrow-icon="shopping-cart">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Carrito, precios y pagos","href":"components-comercio.html"},{"label":"Carrito"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Carrito o resumen del pedido: productos con foto, opciones y cantidad, subtotal, descuento, envío (gratis desde un monto, con barra de progreso), tarifa de servicio y total. Avisa si falta para el pedido mínimo y bloquea el pago hasta alcanzarlo. Opcionalmente incluye el campo de cupón.</p>
       
       <div class="sami-docs-comp-meta">
@@ -182,7 +180,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-cart&gt;&lt;/sami-cart&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-comercio.html#sami-gallery-title-cart" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/cart/cart.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/cart/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -410,10 +408,7 @@ export interface CartTotals {
       <h3 class="sami-docs-h3">En Carrito, precios y pagos</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-promo-code.html"><span>Código de descuento</span><code translate="no">sami-promo-code</code></a></li><li><a class="sami-docs-chip" href="componente-currency-converter.html"><span>Conversor de moneda</span><code translate="no">sami-currency-converter</code></a></li><li><a class="sami-docs-chip" href="componente-coupon.html"><span>Cupón</span><code translate="no">sami-coupon</code></a></li><li><a class="sami-docs-chip" href="componente-price-breakdown.html"><span>Desglose de precio</span><code translate="no">sami-price-breakdown</code></a></li><li><a class="sami-docs-chip" href="componente-product-options.html"><span>Opciones de producto</span><code translate="no">sami-product-options</code></a></li><li><a class="sami-docs-chip" href="componente-pricing.html"><span>Planes y precios</span><code translate="no">sami-pricing</code></a></li><li><a class="sami-docs-chip" href="componente-order-tracker.html"><span>Seguimiento de pedido</span><code translate="no">sami-order-tracker</code></a></li><li><a class="sami-docs-chip" href="componente-ticket-selector.html"><span>Selector de entradas</span><code translate="no">sami-ticket-selector</code></a></li><li><a class="sami-docs-chip" href="componente-guest-picker.html"><span>Selector de viajeros</span><code translate="no">sami-guest-picker</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-seat-map.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Mapa de asientos</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-promo-code.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Código de descuento</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Mapa de asientos","href":"componente-seat-map.html"}' next='{"title":"Código de descuento","href":"componente-promo-code.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

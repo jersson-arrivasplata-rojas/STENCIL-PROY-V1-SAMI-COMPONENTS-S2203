@@ -1,6 +1,12 @@
 import { Component, Element, h, Host, Prop } from '@stencil/core';
+import { warnDeprecated } from '../../../../utils/deprecated';
 import { alignItems, display, position } from '../../../../functions/class.function';
 
+/**
+ * Componente de la primera versión (v0).
+ *
+ * @deprecated Se retirará en la próxima versión mayor. Usa `sami-topbar`.
+ */
 @Component({
   tag: 'sami-header',
   styleUrl: 'header.scss'
@@ -28,6 +34,7 @@ export class Header {
   constructor() {
   }
   componentWillLoad() {
+    warnDeprecated('sami-header', 'sami-topbar');
     const className: string = this.host.className;
     this.class = (className).split(' ');
     this.host.className = '';

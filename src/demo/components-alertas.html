@@ -165,10 +165,7 @@
   <div class="sami-gallery-wrap">
     <div class="sami-gallery-cats">
       <section class="sami-gallery-cat" id="sami-gallery-cat-alertas" data-icon="bell" aria-labelledby="sami-gallery-cat-alertas-h">
-        <header class="sami-gallery-cat__head">
-          <h1 class="sami-gallery-cat__title" id="sami-gallery-cat-alertas-h">Alertas y avisos</h1>
-          <p class="sami-gallery-cat__desc">Alertas, banners, alertas modales y recorridos guiados.</p>
-        </header>
+        <sami-page-header class="sami-gallery-cat__head" size="md" heading="Alertas y avisos" heading-id="sami-gallery-cat-alertas-h" description="Alertas, banners, alertas modales y recorridos guiados."></sami-page-header>
         <div class="sami-gallery-grid">
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-empty">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-empty">Estados vacíos</h3>
@@ -177,7 +174,7 @@
               <sami-button variant="primary" icon="plus" label="Nueva factura"></sami-button>
             </sami-empty-state>
             <sami-empty-state size="compact" icon="search" heading="Sin resultados" description="Prueba con otra palabra o quita algún filtro."></sami-empty-state>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-empty-state icon="file-text" heading="Aún no hay facturas" description="Emite la primera y aparecerá aquí con su estado de pago.">
@@ -195,13 +192,12 @@
             <sami-button id="sami-gallery-pl-open" icon="hourglass" label="Pantalla completa (2 s)"></sami-button>
             <sami-button id="sami-gallery-pl-bar-open" variant="secondary" label="Barra arriba (2 s)"></sami-button>
           </div>
-          <sami-page-loader id="sami-gallery-pl-bar" variant="bar" open="false"></sami-page-loader>
+          <sami-page-loader id="sami-gallery-pl-bar" variant="bar" open="false"></sami-page-loader>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Se ve desde el primer pintado, antes de que llegue JavaScript, y se apaga sola cuando la página terminó de cargar. Esta documentación lo usa en cada página. En una app de una página, <code>show()</code> al cambiar de ruta y <code>hide()</code> al terminar.</p>
               <sami-button id="sami-gallery-pl-open" icon="hourglass" label="Pantalla completa (2 s)"></sami-button>
               <sami-button id="sami-gallery-pl-bar-open" variant="secondary" label="Barra arriba (2 s)"></sami-button>
-              <sami-page-loader id="sami-gallery-pl" open="false" logo="img/sami-mark.svg" message="Cargando Norte Labs…"></sami-page-loader>
               <sami-page-loader id="sami-gallery-pl-bar" variant="bar" open="false"></sami-page-loader>
             </script>
           </sami-code-snippet>
@@ -217,7 +213,7 @@
             </sami-alert>
             <sami-alert tone="danger" heading="No se pudo sincronizar">Norte Labs rechazó la conexión. Reintenta en unos minutos.</sami-alert>
           </div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-alert tone="info" heading="Nueva versión del informe">Los datos de febrero se recalcularon con la tarifa corregida.</sami-alert>
@@ -239,7 +235,7 @@
             <sami-banner tone="danger" variant="solid" message="No se pudo sincronizar. Reintentaremos en 1 minuto." dismissible></sami-banner>
             <sami-banner tone="accent" variant="solid" icon="sparkles" heading="Nuevo" message="Arma tu viaje día a día con Mi viaje." action-label="Probar"></sami-banner>
           </div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-banner tone="info" heading="Mantenimiento programado" message="El domingo de 02:00 a 04:00 algunas funciones no estarán disponibles." action-label="Ver detalle" dismissible></sami-banner>
@@ -263,7 +259,7 @@
           <sami-alert-dialog id="sami-gallery-ad-ok-d" tone="success" heading="Pedido enviado" message="Te avisaremos cuando salga del almacén." auto-close="4000"></sami-alert-dialog>
           <sami-alert-dialog id="sami-gallery-ad-ask-d" tone="question" heading="¿Enviar la factura al cliente?" message="Se enviará F001-00004821 por correo." confirm-label="Enviar" cancel-label="No enviar"></sami-alert-dialog>
           <sami-alert-dialog id="sami-gallery-ad-del-d" tone="danger" heading="¿Eliminar el proyecto?" message="Se borrarán 48 tareas. No se puede deshacer." confirm-label="Eliminar" cancel-label="Cancelar" confirm-text="ELIMINAR"></sami-alert-dialog>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Icono grande por tono; <code>show()</code> devuelve una promesa con la respuesta.</p>
@@ -289,7 +285,7 @@
           </div>
           <sami-tour id="sami-gallery-tour-a"></sami-tour>
           <sami-tour id="sami-gallery-tour-b" variant="surface" spotlight></sami-tour>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Popover navegable con flecha, imagen y acciones (← → y Esc).</p>
@@ -315,39 +311,7 @@
       </section>
     </div>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
-      <a class="sami-docs-pager__link is-prev" href="components-busqueda.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Búsqueda y filtros</span></a>
-      <a class="sami-docs-pager__link is-next" href="components-capas.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Modales y capas</span></a>
-      <details class="sami-docs-pager__all">
-        <summary>Todas las categorías</summary>
-        <ol>
-        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
-        <li><a href="components-botones.html">Botones</a></li>
-        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
-        <li><a href="components-formularios.html">Formularios y campos</a></li>
-        <li><a href="components-fechas.html">Fechas y horas</a></li>
-        <li><a href="components-widgets.html">Widgets</a></li>
-        <li><a href="components-navegacion.html">Navegación</a></li>
-        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
-        <li><strong aria-current="page">Alertas y avisos</strong></li>
-        <li><a href="components-capas.html">Modales y capas</a></li>
-        <li><a href="components-tablas.html">Tablas</a></li>
-        <li><a href="components-listas.html">Listas y árboles</a></li>
-        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
-        <li><a href="components-tarjetas.html">Tarjetas</a></li>
-        <li><a href="components-medios.html">Medios e imágenes</a></li>
-        <li><a href="components-mapas.html">Mapas</a></li>
-        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
-        <li><a href="components-documentos.html">Documentos y exportación</a></li>
-        <li><a href="components-colaboracion.html">Colaboración</a></li>
-        <li><a href="components-herramientas.html">Herramientas</a></li>
-        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
-        <li><a href="components-referencia.html">Sitios de referencia</a></li>
-        <li><a href="components-turismo.html">Viajes y turismo</a></li>
-        <li><a href="components-movil.html">Móvil e híbridas</a></li>
-        </ol>
-      </details>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Páginas de la documentación" prev='{"title":"Búsqueda y filtros","href":"components-busqueda.html"}' next='{"title":"Modales y capas","href":"components-capas.html"}' pages-label="Todas las categorías" pages='[{"label":"Diseño y rejilla","href":"components-diseno.html"},{"label":"Botones","href":"components-botones.html"},{"label":"Avatares, insignias y marca","href":"components-identidad.html"},{"label":"Formularios y campos","href":"components-formularios.html"},{"label":"Fechas y horas","href":"components-fechas.html"},{"label":"Widgets","href":"components-widgets.html"},{"label":"Navegación","href":"components-navegacion.html"},{"label":"Búsqueda y filtros","href":"components-busqueda.html"},{"label":"Alertas y avisos","href":"components-alertas.html","current":true},{"label":"Modales y capas","href":"components-capas.html"},{"label":"Tablas","href":"components-tablas.html"},{"label":"Listas y árboles","href":"components-listas.html"},{"label":"Gráficos e indicadores","href":"components-graficos.html"},{"label":"Tarjetas","href":"components-tarjetas.html"},{"label":"Medios e imágenes","href":"components-medios.html"},{"label":"Mapas","href":"components-mapas.html"},{"label":"Carrito, precios y pagos","href":"components-comercio.html"},{"label":"Documentos y exportación","href":"components-documentos.html"},{"label":"Colaboración","href":"components-colaboracion.html"},{"label":"Herramientas","href":"components-herramientas.html"},{"label":"Secciones de sitio web","href":"components-sitios.html"},{"label":"Sitios de referencia","href":"components-referencia.html"},{"label":"Viajes y turismo","href":"components-turismo.html"},{"label":"Móvil e híbridas","href":"components-movil.html"}]'></sami-pager>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

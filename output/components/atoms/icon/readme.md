@@ -113,6 +113,8 @@ Icono de interfaz.
  - [sami-onboarding](../../mobile/onboarding)
  - [sami-order-tracker](../../organims/order-tracker)
  - [sami-otp-input](../fields/otp-input)
+ - [sami-page-header](../../molecules/page-header)
+ - [sami-pager](../../molecules/pager)
  - [sami-pagination](../../molecules/pagination)
  - [sami-password-field](../fields/password-field)
  - [sami-payment-card](../../molecules/payment-card)
@@ -245,6 +247,8 @@ graph TD;
   sami-onboarding --> sami-icon
   sami-order-tracker --> sami-icon
   sami-otp-input --> sami-icon
+  sami-page-header --> sami-icon
+  sami-pager --> sami-icon
   sami-pagination --> sami-icon
   sami-password-field --> sami-icon
   sami-payment-card --> sami-icon

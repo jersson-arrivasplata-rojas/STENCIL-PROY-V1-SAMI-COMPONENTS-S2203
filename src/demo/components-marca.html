@@ -163,10 +163,9 @@
     </sami-topbar>
 
   <div class="sami-gallery-wrap">
-    <header class="sami-docs-page-head">
-      <h1 class="sami-docs-page-title">Marca y diseño</h1>
-      <p class="sami-docs-page-lead">Marca, colores, tema completo de la interfaz, estados y severidad, tipografía, espacios, radios e iconos de SAMI Components.</p>
-    </header>
+    <sami-page-header class="sami-docs-head" size="md" heading="Marca y diseño" description="Marca, colores, tema completo de la interfaz, estados y severidad, tipografía, espacios, radios, iconos y cómo crear tus propios componentes con el estilo de SAMI.">
+      <div slot="actions" class="sami-docs-head-actions"></div>
+    </sami-page-header>
     <section class="sami-docs-section" id="sami-docs-brand" aria-labelledby="sami-docs-brand-h">
       <h2 id="sami-docs-brand-h">Marca SAMI</h2>
       <p>La identidad de SAMI es sobria: un solo acento azul, superficies neutras, una familia tipográfica y movimiento breve. Así los datos y las acciones importantes destacan sin ruido.</p>
@@ -521,20 +520,250 @@
       </div>
     </section>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
-      <a class="sami-docs-pager__link is-prev" href="components-css.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Usar solo el CSS</span></a>
-      <a class="sami-docs-pager__link is-next" href="components-personalizar.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Personalizar y extender</span></a>
-      <details class="sami-docs-pager__all">
-        <summary>Todas las páginas de la guía</summary>
-        <ol>
-        <li><a href="components.html">Guía</a></li>
-        <li><a href="components-css.html">Usar solo el CSS</a></li>
-        <li><strong aria-current="page">Marca y diseño</strong></li>
-        <li><a href="components-personalizar.html">Personalizar y extender</a></li>
-        <li><a href="components-proyecto.html">Proyecto</a></li>
-        </ol>
-      </details>
-    </nav>
+    <section class="sami-docs-section" id="sami-docs-own" aria-labelledby="sami-docs-own-h">
+      <h2 id="sami-docs-own-h">Tus propios componentes con el estilo de SAMI</h2>
+      <p>Si SAMI no tiene el componente que necesitas, créalo tú y vístelo con SAMI. Usa sus tokens, las clases de <code>sami.css</code> y los componentes <code>sami-*</code> que ya existen. Así tu componente cambia con el tema, el modo oscuro y el color de marca, igual que los de SAMI, sin copiar colores ni medidas. Funciona con JavaScript sin framework, Stencil, Lit, React, Vue y Angular.</p>
+
+      <h3 class="sami-docs-h3" id="sami-docs-own-what">Qué puedes usar</h3>
+      <div class="sami-docs-own-grid">
+        <sami-feature-card level="4" icon="palette" badge="Siempre" heading="Tokens (variables CSS)" description="Llegan a cualquier componente, también dentro de Shadow DOM, porque las variables CSS se heredan." items='["Color: --sami-accent, --sami-ink, --sami-ink-2, --sami-muted, --sami-surface, --sami-line, --sami-focus","Estados: --sami-success, --sami-warning, --sami-danger y sus versiones -soft y -solid","Medidas: --sami-space-1 … --sami-space-16, --sami-control-sm / -md / -lg","Forma: --sami-radius-xs … -lg, --sami-shadow-1, -2, -pop y -modal","Letra y movimiento: --sami-font, --sami-text-xs … -3xl, --sami-duration-1 … -3"]'></sami-feature-card>
+        <sami-feature-card level="4" icon="square-code" badge="DOM normal" heading="Clases del kit (sami.css)" description="Las mismas clases con las que se pintan los componentes. No necesitan el JavaScript de SAMI." items='["Botones: sami-btn con --primary, --secondary, --ghost, --danger, --sm, --lg, --icon-only y --loading","Insignias: sami-badge con --soft, --solid u --outline y el tono (--success, --warning…)","Avisos: sami-alert con __body, __title, __text y __actions","Campos: sami-field (__label, __control, __input, __hint, __error) y sami-check"]'></sami-feature-card>
+        <sami-feature-card level="4" icon="layout-grid" badge="DOM normal" heading="Contenedores, contenido y rejilla" description="Para la estructura de tu componente y de la página que lo contiene." items='["sami-panel (--elevated, --interactive, --accent…) con __header, __body y __foot","sami-tbl, sami-dl, sami-eyebrow, sami-lead, sami-prose, sami-status","sami-container, sami-row y sami-col-*, sami-grid, sami-hstack y sami-vstack","Espacios y ayudas: sami-p-*, sami-mt-*, sami-col-gap-*, sami-visually-hidden, sami-texture-*"]'></sami-feature-card>
+        <sami-feature-card level="4" icon="puzzle" badge="Cualquiera" heading="Componentes SAMI por dentro" description="Tu componente puede usar cualquier sami-* y escuchar sus eventos." items='["Detalles: sami-icon, sami-avatar, sami-badge, sami-tooltip, sami-spinner","Acciones: sami-button, sami-copy-button, sami-popover con sami-menu-item","Formularios: sami-text-field, sami-select, sami-switch (eventos samiChange, samiInput)","Capas: sami-modal, sami-drawer, sami-sheet, y las funciones toast() y confirmDialog()"]'></sami-feature-card>
+        <sami-feature-card level="4" icon="wand" badge="JavaScript" heading="Funciones del paquete" description="Lo que usan los componentes por dentro, exportado para los tuyos." items='["Textos en tres idiomas: t(), setLocale(), registerDictionary()","Marca y tema: applyBrand(), applyTheme(), readableInk(), contrastRatio()","Formato: formatValue(), relativeTime(), initials(), plural()","Estados y seguridad: statusDef(), resolveTone(), sanitizeHtml(), safeUrl()"]'></sami-feature-card>
+      </div>
+      <sami-alert tone="warning" heading="Qué no usar">
+        <span>No uses las clases internas de un componente (por ejemplo <code>sami-navo__link</code> o <code>sami-table__row</code>): no son públicas, cambian entre versiones y solo existen cuando ese componente ya se cargó. Tampoco copies valores sueltos (<code>#0652dd</code>, <code>8px</code>): usa el token. Los archivos SCSS de SAMI no se publican; todo lo público está en los tokens CSS, en <code>sami.css</code> y en las funciones del paquete.</span>
+      </sami-alert>
+
+      <h3 class="sami-docs-h3" id="sami-docs-own-cases">Qué usar según el componente que haces</h3>
+      <div class="sami-tbl-wrap">
+        <table class="sami-tbl sami-tbl--striped">
+          <caption class="sami-visually-hidden">Qué clases o componentes de SAMI usar según el tipo de componente propio</caption>
+          <thead><tr><th scope="col">Tu componente necesita…</th><th scope="col">Solo con clases (sin JavaScript de SAMI)</th><th scope="col">Con componentes SAMI</th></tr></thead>
+          <tbody>
+            <tr><td>Tarjeta o resumen</td><td><code>sami-panel</code>, <code>sami-panel__header</code>, <code>sami-eyebrow</code></td><td><code>sami-card</code>, <code>sami-feature-card</code>, <code>sami-stat</code></td></tr>
+            <tr><td>Botón o enlace de acción</td><td><code>sami-btn sami-btn--primary</code></td><td><code>sami-button</code>, <code>sami-button-group</code></td></tr>
+            <tr><td>Campo de formulario</td><td><code>sami-field</code>, <code>sami-field__input</code>, <code>sami-check</code></td><td><code>sami-text-field</code>, <code>sami-select</code>, <code>sami-checkbox</code></td></tr>
+            <tr><td>Estado o etiqueta</td><td><code>sami-badge sami-badge--soft sami-badge--success</code>, <code>sami-status</code></td><td><code>sami-badge</code>, <code>sami-tag</code></td></tr>
+            <tr><td>Aviso</td><td><code>sami-alert sami-alert--soft sami-alert--warning</code></td><td><code>sami-alert</code>, <code>sami-banner</code>, <code>toast()</code></td></tr>
+            <tr><td>Tabla</td><td><code>sami-tbl</code> dentro de <code>sami-tbl-wrap</code></td><td><code>sami-data-table</code></td></tr>
+            <tr><td>Lista</td><td><code>sami-list-unstyled</code>, <code>sami-dl</code></td><td><code>sami-list-group</code>, <code>sami-timeline</code></td></tr>
+            <tr><td>Icono</td><td>—</td><td><code>sami-icon</code> (y <code>registerIcons()</code> para los tuyos)</td></tr>
+            <tr><td>Carga</td><td><code>sami-btn--loading</code>, <code>sami-spin</code></td><td><code>sami-spinner</code>, <code>sami-skeleton</code>, <code>sami-page-loader</code></td></tr>
+            <tr><td>Menú, diálogo o panel</td><td>— (necesitan foco y teclado)</td><td><code>sami-popover</code>, <code>sami-modal</code>, <code>sami-drawer</code>, <code>sami-sheet</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sami-docs-h3" id="sami-docs-own-live">En vivo: cuatro componentes que no son de SAMI</h3>
+      <p>Estos cuatro elementos (<code>norte-kpi</code>, <code>norte-aviso-pago</code>, <code>norte-plan</code> y <code>norte-cliente</code>) están hechos con JavaScript sin framework. Cambia el color de marca o el tema del recuadro y mira cómo cambian con él.</p>
+      <div class="sami-gallery-row">
+        <sami-segmented id="sami-docs-own-brand" label="Color de marca del recuadro" value="sami" options='[{"value":"sami","label":"Azul SAMI"},{"value":"#7c3aed","label":"Violeta"},{"value":"#0f766e","label":"Verde"},{"value":"#be185d","label":"Magenta"}]'></sami-segmented>
+        <sami-switch id="sami-docs-own-dark" label="Tema oscuro en el recuadro"></sami-switch>
+      </div>
+      <div class="sami-docs-own-demo" id="sami-docs-own-demo">
+        <div class="sami-docs-own-row">
+          <norte-kpi label="Ventas del mes" value="S/ 48 300" delta="+12 % vs. marzo" tone="success"></norte-kpi>
+          <norte-kpi label="Clientes nuevos" value="126" delta="−4 % vs. marzo" tone="danger"></norte-kpi>
+          <norte-kpi label="Ticket medio" value="S/ 383" delta="Sin cambios" tone="neutral"></norte-kpi>
+        </div>
+        <norte-aviso-pago heading="Factura F001-000231 por vencer" text="Vence el 20 de mayo. Puedes pagarla ahora o programar un recordatorio."></norte-aviso-pago>
+        <div class="sami-docs-own-row">
+          <norte-plan heading="Básico" price="S/ 49" period="al mes" description="Hasta 3 usuarios y 500 comprobantes." action-label="Elegir Básico"></norte-plan>
+          <norte-plan heading="Pro" price="S/ 129" period="al mes" description="Usuarios ilimitados, informes y API." action-label="Elegir Pro" featured></norte-plan>
+        </div>
+        <norte-cliente name="Ana Torres" description="Norte Retail · RUC 20999000456" badge="Al día"></norte-cliente>
+        <p class="sami-small sami-text-muted sami-m-0" id="sami-docs-own-out" aria-live="polite"></p>
+      </div>
+      <ul class="sami-docs-own-legend">
+        <li><strong>norte-kpi</strong>: DOM normal, <code>sami-panel</code> y <code>sami-badge</code> del kit, y un token para la cifra.</li>
+        <li><strong>norte-aviso-pago</strong>: <code>sami-alert</code> y <code>sami-btn</code> del kit; emite su propio evento (<code>norteAction</code>).</li>
+        <li><strong>norte-plan</strong>: Shadow DOM, solo tokens (las clases de <code>sami.css</code> no entran en la sombra; las variables sí).</li>
+        <li><strong>norte-cliente</strong>: compone <code>sami-avatar</code>, <code>sami-badge</code> y <code>sami-button</code>.</li>
+      </ul>
+
+      <h3 class="sami-docs-h3" id="sami-docs-own-code">El código, según cómo trabajes</h3>
+      <sami-code-snippet heading="Componentes propios con el estilo de SAMI">
+        <script type="text/plain" data-language="js" data-label="JavaScript (DOM normal)">
+          // DOM normal: las clases de sami.css y los tokens se aplican tal cual
+          class NorteKpi extends HTMLElement {
+            static get observedAttributes() { return ['label', 'value', 'delta', 'tone']; }
+            connectedCallback() { this.render(); }
+            attributeChangedCallback() { if (this.isConnected) this.render(); }
+            render() {
+              const tone = this.getAttribute('tone') || 'neutral';
+              this.innerHTML = `
+                <article class="sami-panel norte-kpi">
+                  <p class="sami-panel__eyebrow">${this.getAttribute('label')}</p>
+                  <p class="norte-kpi__value">${this.getAttribute('value')}</p>
+                  <span class="sami-badge sami-badge--soft sami-badge--${tone}">${this.getAttribute('delta')}</span>
+                </article>`;
+            }
+          }
+          customElements.define('norte-kpi', NorteKpi);
+
+          /* Tu CSS, solo con tokens */
+          // .norte-kpi__value { margin: 0; font-size: var(--sami-text-2xl); font-weight: 650; color: var(--sami-ink); }
+        </script>
+        <script type="text/plain" data-language="js" data-label="Shadow DOM">
+          // Dentro de la sombra no llegan las clases de sami.css, pero sí los tokens (variables CSS)
+          class NortePlan extends HTMLElement {
+            constructor() {
+              super();
+              this.attachShadow({ mode: 'open' }).innerHTML = `
+                <style>
+                  .plan { padding: var(--sami-space-5); border: 1px solid var(--sami-line);
+                          border-radius: var(--sami-radius-lg); background: var(--sami-surface); color: var(--sami-ink); }
+                  button { min-height: var(--sami-control-md); border: 0; border-radius: var(--sami-radius-md);
+                           background: var(--sami-accent); color: var(--sami-accent-ink); }
+                  button:hover { background: var(--sami-accent-hover); }
+                  button:focus-visible { outline: 2px solid var(--sami-focus); outline-offset: 2px; }
+                </style>
+                <div class="plan"><slot></slot><button type="button">Elegir</button></div>`;
+            }
+          }
+          customElements.define('norte-plan', NortePlan);
+
+          // ¿Quieres también las clases del kit dentro de la sombra? Adopta sami.css:
+          // const sheet = new CSSStyleSheet();
+          // sheet.replaceSync(await (await fetch('/sami/sami.css')).text());
+          // this.shadowRoot.adoptedStyleSheets = [sheet];
+        </script>
+        <script type="text/plain" data-language="js" data-label="Componer con sami-*">
+          // Tu componente usa componentes SAMI por dentro y escucha sus eventos
+          class NorteCliente extends HTMLElement {
+            connectedCallback() {
+              this.innerHTML = `
+                <div class="sami-panel norte-cliente">
+                  <sami-avatar name="${this.getAttribute('name')}" size="40"></sami-avatar>
+                  <strong>${this.getAttribute('name')}</strong>
+                  <sami-badge tone="success">Al día</sami-badge>
+                  <sami-button variant="secondary" size="sm" icon="mail" label="Escribir"></sami-button>
+                </div>`;
+              this.querySelector('sami-button').addEventListener('samiClick', () =>
+                this.dispatchEvent(new CustomEvent('norteWrite', { bubbles: true })));
+            }
+          }
+          customElements.define('norte-cliente', NorteCliente);
+        </script>
+        <script type="text/plain" data-language="tsx" data-label="Stencil">
+          // Tu propio proyecto Stencil: sin Shadow DOM para que lleguen las clases de sami.css
+          import { Component, Prop, h } from '@stencil/core';
+
+          @Component({ tag: 'norte-kpi', styleUrl: 'norte-kpi.css', shadow: false })
+          export class NorteKpi {
+            @Prop() label = '';
+            @Prop() value = '';
+            @Prop() delta = '';
+            @Prop() tone: 'neutral' | 'success' | 'danger' = 'neutral';
+            render() {
+              return (
+                <article class="sami-panel norte-kpi">
+                  <p class="sami-panel__eyebrow">{this.label}</p>
+                  <p class="norte-kpi__value">{this.value}</p>
+                  <span class={`sami-badge sami-badge--soft sami-badge--${this.tone}`}>{this.delta}</span>
+                </article>
+              );
+            }
+          }
+          /* norte-kpi.css */
+          // .norte-kpi__value { font-size: var(--sami-text-2xl); color: var(--sami-ink); }
+        </script>
+        <script type="text/plain" data-language="ts" data-label="Lit">
+          import { LitElement, html, css } from 'lit';
+
+          // Lit usa Shadow DOM: estilos con tokens
+          export class NortePlan extends LitElement {
+            static properties = { heading: {}, price: {} };
+            static styles = css`
+              .plan { padding: var(--sami-space-5); border-radius: var(--sami-radius-lg);
+                      background: var(--sami-surface); border: 1px solid var(--sami-line); }
+              .price { font-size: var(--sami-text-3xl); color: var(--sami-ink); }
+            `;
+            render() {
+              return html`<div class="plan"><p>${this.heading}</p><p class="price">${this.price}</p>
+                <sami-button variant="primary" label="Elegir"></sami-button></div>`;
+            }
+          }
+          customElements.define('norte-plan', NortePlan);
+        </script>
+        <script type="text/plain" data-language="jsx" data-label="React">
+          // Un componente de React con las clases del kit y componentes SAMI
+          export function AvisoPago({ factura, onPagar }) {
+            return (
+              <div className="sami-alert sami-alert--soft sami-alert--warning" role="status">
+                <div className="sami-alert__body">
+                  <p className="sami-alert__title">Factura {factura} por vencer</p>
+                  <div className="sami-alert__actions">
+                    <button className="sami-btn sami-btn--primary sami-btn--sm" onClick={onPagar}>Pagar ahora</button>
+                    <sami-button variant="ghost" size="sm" label="Recordármelo mañana"></sami-button>
+                  </div>
+                </div>
+              </div>
+            );
+          }
+        </script>
+        <script type="text/plain" data-language="html" data-label="Vue">
+          <!-- NorteCliente.vue -->
+          <template>
+            <div class="sami-panel norte-cliente">
+              <sami-avatar :name="nombre" size="40"></sami-avatar>
+              <strong>{{ nombre }}</strong>
+              <span class="sami-badge sami-badge--soft sami-badge--success">Al día</span>
+              <sami-button variant="secondary" size="sm" label="Escribir" @samiClick="$emit('escribir')"></sami-button>
+            </div>
+          </template>
+          <script setup>
+          defineProps({ nombre: String });
+          <\/script>
+          <style scoped>
+          .norte-cliente { display: flex; align-items: center; gap: var(--sami-space-3); }
+          </style>
+        </script>
+        <script type="text/plain" data-language="ts" data-label="Angular">
+          // norte-kpi.component.ts (con CUSTOM_ELEMENTS_SCHEMA para los sami-*)
+          @Component({
+            selector: 'norte-kpi',
+            standalone: true,
+            schemas: [CUSTOM_ELEMENTS_SCHEMA],
+            // ViewEncapsulation.None: así las clases de sami.css llegan a la plantilla
+            encapsulation: ViewEncapsulation.None,
+            template: `
+              <article class="sami-panel norte-kpi">
+                <p class="sami-panel__eyebrow">{{ label }}</p>
+                <p class="norte-kpi__value">{{ value }}</p>
+                <sami-badge [attr.tone]="tone">{{ delta }}</sami-badge>
+              </article>`,
+            styles: [`.norte-kpi__value { font-size: var(--sami-text-2xl); color: var(--sami-ink); }`],
+          })
+          export class NorteKpiComponent {
+            @Input() label = '';
+            @Input() value = '';
+            @Input() delta = '';
+            @Input() tone: 'neutral' | 'success' | 'danger' = 'neutral';
+          }
+        </script>
+        <script type="text/plain" data-language="css" data-label="Tokens propios">
+          /* Tus tokens, con tu prefijo, a partir de los de SAMI: siguen al tema y a la marca */
+          :root {
+            --norte-kpi-value: var(--sami-text-2xl);
+            --norte-card-pad: var(--sami-space-5);
+            --norte-highlight: var(--sami-accent-soft);
+          }
+          [data-theme='dark'] {
+            /* Solo si tu token no sale de uno de SAMI: define también su valor oscuro */
+            --norte-mapa-agua: #0b2a4a;
+          }
+        </script>
+      </sami-code-snippet>
+
+      <h3 class="sami-docs-h3" id="sami-docs-own-check">Antes de publicarlo</h3>
+      <sami-list-group numbered label="Lista de comprobación de un componente propio" items='[{"id":"tokens","label":"Solo tokens, ningún color ni medida suelta","description":"Así sigue al tema, al modo oscuro y a la marca."},{"id":"temas","label":"Pruébalo en claro y en oscuro","description":"Con data-theme=\"dark\" en el contenedor y con applyBrand() de otro color."},{"id":"foco","label":"Foco visible y teclado","description":"outline con --sami-focus; Tab, Enter, Espacio y Escape donde toque."},{"id":"tactil","label":"Áreas táctiles de 44 px","description":"Usa --sami-control-md o más en lo que se pulsa en un teléfono."},{"id":"textos","label":"Textos en tus idiomas","description":"Con t() y registerDictionary(), como los componentes de SAMI."},{"id":"prefijo","label":"Tu prefijo en etiquetas, clases y tokens","description":"norte-kpi, .norte-…, --norte-…: nunca sami-, para no chocar con versiones futuras."},{"id":"publico","label":"Solo lo público","description":"Tokens, clases del kit, componentes sami-* y funciones del paquete; nada de clases internas."}]'></sami-list-group>
+      <p class="sami-docs-note">¿Quieres cambiar un componente de SAMI en vez de crear uno nuevo? Mira <a href="components-personalizar.html#sami-docs-extend">Extender componentes</a> y <a href="#sami-docs-variants">Botones y colores propios</a>.</p>
+    </section>
+
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Páginas de la documentación" prev='{"title":"Usar solo el CSS","href":"components-css.html"}' next='{"title":"Personalizar y extender","href":"components-personalizar.html"}' pages-label="Todas las páginas de la guía" pages='[{"label":"Guía","href":"components.html"},{"label":"Usar solo el CSS","href":"components-css.html"},{"label":"Marca y diseño","href":"components-marca.html","current":true},{"label":"Personalizar y extender","href":"components-personalizar.html"},{"label":"Proyecto","href":"components-proyecto.html"}]'></sami-pager>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

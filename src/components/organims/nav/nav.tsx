@@ -431,8 +431,8 @@ export class Nav {
     }
     return (
       <ul class="sami-nav__list" aria-label={t('jumpToPage')}>
-        {hits.map(h => (
-          <li>{this.renderLink(h)}</li>
+        {hits.map(hit => (
+          <li>{this.renderLink(hit)}</li>
         ))}
       </ul>
     );
@@ -464,6 +464,16 @@ export class Nav {
                 onInput={(ev: Event) => (this.query = (ev.target as HTMLInputElement).value)}
                 onKeyDown={(ev: KeyboardEvent) => {
                   if (ev.key === 'Escape') this.query = '';
+                  // Intro abre el primer resultado; ↓ pasa a la lista
+                  const first = this.host.querySelector<HTMLAnchorElement>('.sami-nav__list a.sami-nav__link');
+                  if (!this.query.trim() || !first) return;
+                  if (ev.key === 'Enter') {
+                    ev.preventDefault();
+                    first.click();
+                  } else if (ev.key === 'ArrowDown') {
+                    ev.preventDefault();
+                    first.focus();
+                  }
                 }}
               />
             </div>

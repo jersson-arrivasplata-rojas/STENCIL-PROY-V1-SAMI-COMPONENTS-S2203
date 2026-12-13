@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Modales y capas","href":"components-capas.html"},{"label":"Popover"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="layers" size="14"></sami-icon> Modales y capas</p>
-      <h1 class="sami-docs-page-title">Popover</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Popover" eyebrow="Modales y capas" eyebrow-icon="layers">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Modales y capas","href":"components-capas.html"},{"label":"Popover"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Menú desplegable o panel flotante anclado a un disparador.</p>
       <div class="sami-docs-comp-more" lang="es">
         <ul class="sami-docs-list"><li>Escapa de contenedores con overflow (position: fixed, se recoloca al hacer scroll).</li><li>Se abre hacia arriba si no cabe abajo; transform-origin en el disparador.</li><li>Teclado: Enter/Espacio/↓ abre, ↑↓ Home End recorren, Esc cierra y devuelve el foco, Tab cierra.</li><li>Clic fuera cierra. Seleccionar un &lt;sami-menu-item&gt; cierra (close-on-select).</li></ul>
@@ -184,7 +182,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-popover&gt;&lt;/sami-popover&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-navegacion.html#sami-gallery-title-side" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/popover/popover.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/popover/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -489,10 +487,7 @@ const onChange = event => console.log(event.detail);
       <h3 class="sami-docs-h3">En Modales y capas</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-modal.html"><span>Modal</span><code translate="no">sami-modal</code></a></li><li><a class="sami-docs-chip" href="componente-drawer.html"><span>Panel lateral (drawer)</span><code translate="no">sami-drawer</code></a></li><li><a class="sami-docs-chip" href="componente-tooltip.html"><span>Tooltip</span><code translate="no">sami-tooltip</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-drawer.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Panel lateral (drawer)</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-tooltip.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Tooltip</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Panel lateral (drawer)","href":"componente-drawer.html"}' next='{"title":"Tooltip","href":"componente-tooltip.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

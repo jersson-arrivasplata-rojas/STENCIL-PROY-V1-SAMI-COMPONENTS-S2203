@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Avatares, insignias y marca","href":"components-identidad.html"},{"label":"Insignia"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="user" size="14"></sami-icon> Avatares, insignias y marca</p>
-      <h1 class="sami-docs-page-title">Insignia</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Insignia" eyebrow="Avatares, insignias y marca" eyebrow-icon="user">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Avatares, insignias y marca","href":"components-identidad.html"},{"label":"Insignia"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Etiqueta de estado o contador. El color nunca va solo: el texto (y opcionalmente el punto o el icono) nombra el estado.</p>
       <div class="sami-docs-comp-more" lang="es">
         <p><code>tone</code> acepta los ocho tonos base y cualquier estado de <code>utils/status</code> (<code>pending</code>, <code>processing</code>, <code>online</code>, <code>deprecated</code>, <code>forbidden</code>…). Un estado trae su icono (uno que gira si está en curso) y, si la etiqueta está vacía, su nombre traducido.</p>
@@ -184,7 +182,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-badge&gt;&lt;/sami-badge&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-turismo.html#sami-gallery-title-tur-states" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/badge/badge.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/badge/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -487,10 +485,7 @@ export type ToneOrStatus = BaseTone | SamiStatus | (string & {});
       <h3 class="sami-docs-h3">En Avatares, insignias y marca</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-avatar.html"><span>Avatar</span><code translate="no">sami-avatar</code></a></li><li><a class="sami-docs-chip" href="componente-account-button.html"><span>Botón de cuenta</span><code translate="no">sami-account-button</code></a></li><li><a class="sami-docs-chip" href="componente-avatar-group.html"><span>Grupo de avatares</span><code translate="no">sami-avatar-group</code></a></li><li><a class="sami-docs-chip" href="componente-icon.html"><span>Icono</span><code translate="no">sami-icon</code></a></li><li><a class="sami-docs-chip" href="componente-brand.html"><span>Marca</span><code translate="no">sami-brand</code></a></li><li><a class="sami-docs-chip" href="componente-usage-card.html"><span>Tarjeta de consumo</span><code translate="no">sami-usage-card</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-icon.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Icono</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-brand.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Marca</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Icono","href":"componente-icon.html"}' next='{"title":"Marca","href":"componente-brand.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-v-variant","label":"Variantes","level":3},{"id":"sami-docs-c-v-size","label":"Tamaños","level":3},{"id":"sami-docs-c-v-shape","label":"Formas","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

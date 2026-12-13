@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Herramientas","href":"components-herramientas.html"},{"label":"Teclado de PIN"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="wrench" size="14"></sami-icon> Herramientas</p>
-      <h1 class="sami-docs-page-title">Teclado de PIN</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Teclado de PIN" eyebrow="Herramientas" eyebrow-icon="wrench">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Herramientas","href":"components-herramientas.html"},{"label":"Teclado de PIN"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Teclado para ingresar una clave numérica (PIN), como el de la banca en línea.</p>
       <div class="sami-docs-comp-more" lang="es">
         <ul class="sami-docs-list"><li><code>shuffle="off"</code> (por defecto): números ordenados, 1-2-3 arriba y 0 abajo.</li><li><code>shuffle="load"</code>: se mezclan al abrir; <code>shuffle="press"</code>: tras cada pulsación. Quien mire la pantalla o registre dónde se hace clic no puede deducir la clave. La mezcla usa <code>crypto.getRandomValues</code>.</li><li>La clave se ve como puntos. Nunca se escribe en un atributo ni en el DOM: se lee con <code>getValue()</code> o en <code>samiComplete</code>. <code>samiInput</code> solo dice cuántos dígitos hay.</li><li>Con <code>auto-submit</code> (por defecto) emite <code>samiComplete</code> al llegar a <code>length</code> dígitos; sin él muestra el botón «Confirmar».</li><li>Teclado físico (dígitos, Retroceso, Esc, Enter) con el foco dentro, salvo <code>keyboard="false"</code>.</li></ul>
@@ -184,7 +182,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-pin-pad&gt;&lt;/sami-pin-pad&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-herramientas.html#sami-gallery-title-pin" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/pin-pad/pin-pad.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/pin-pad/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span> <span>Toques rápidos, sin zoom por doble toque.</span></sami-alert>
@@ -461,10 +459,7 @@ export type PinPadShuffle = 'off' | 'load' | 'press';
       <h3 class="sami-docs-h3">En Herramientas</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-calculator.html"><span>Calculadora</span><code translate="no">sami-calculator</code></a></li><li><a class="sami-docs-chip" href="componente-quiz.html"><span>Cuestionario</span><code translate="no">sami-quiz</code></a></li><li><a class="sami-docs-chip" href="componente-facts.html"><span>Datos clave</span><code translate="no">sami-facts</code></a></li><li><a class="sami-docs-chip" href="componente-theme-editor.html"><span>Editor de tema</span><code translate="no">sami-theme-editor</code></a></li><li><a class="sami-docs-chip" href="componente-loan-calculator.html"><span>Simulador de crédito</span><code translate="no">sami-loan-calculator</code></a></li><li><a class="sami-docs-chip" href="componente-virtual-keyboard.html"><span>Teclado en pantalla</span><code translate="no">sami-virtual-keyboard</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-loan-calculator.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Simulador de crédito</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-virtual-keyboard.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Teclado en pantalla</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Simulador de crédito","href":"componente-loan-calculator.html"}' next='{"title":"Teclado en pantalla","href":"componente-virtual-keyboard.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-notes-html","label":"Notas de uso","level":3},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

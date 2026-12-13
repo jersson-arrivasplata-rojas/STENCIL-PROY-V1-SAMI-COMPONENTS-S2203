@@ -165,10 +165,7 @@
   <div class="sami-gallery-wrap">
     <div class="sami-gallery-cats">
       <section class="sami-gallery-cat" id="sami-gallery-cat-busqueda" data-icon="search" aria-labelledby="sami-gallery-cat-busqueda-h">
-        <header class="sami-gallery-cat__head">
-          <h1 class="sami-gallery-cat__title" id="sami-gallery-cat-busqueda-h">Búsqueda y filtros</h1>
-          <p class="sami-gallery-cat__desc">Buscador por segmentos, filtros en pastillas y facetas.</p>
-        </header>
+        <sami-page-header class="sami-gallery-cat__head" size="md" heading="Búsqueda y filtros" heading-id="sami-gallery-cat-busqueda-h" description="Buscador por segmentos, filtros en pastillas y facetas."></sami-page-header>
         <div class="sami-gallery-grid">
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-cmdk">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-cmdk">Paleta de comandos y atajos</h3>
@@ -184,7 +181,7 @@
             <span class="sami-small">Cerrar <sami-kbd>Esc</sami-kbd></span>
           </div>
           <p id="sami-gallery-cmd-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
-          <sami-command-palette id="sami-gallery-cmd" items='[{"id":"facturas","label":"Facturas","group":"Páginas","icon":"file-text","hint":"Ventas"},{"id":"clientes","label":"Clientes","group":"Páginas","icon":"users"},{"id":"nueva","label":"Nueva factura","group":"Acciones","icon":"plus","keywords":"emitir comprobante"},{"id":"exportar","label":"Exportar a Excel","group":"Acciones","icon":"download"},{"id":"tema","label":"Cambiar el tema","group":"Ajustes","icon":"palette"}]'></sami-command-palette>
+          <sami-command-palette id="sami-gallery-cmd" items='[{"id":"facturas","label":"Facturas","group":"Páginas","icon":"file-text","hint":"Ventas"},{"id":"clientes","label":"Clientes","group":"Páginas","icon":"users"},{"id":"nueva","label":"Nueva factura","group":"Acciones","icon":"plus","keywords":"emitir comprobante"},{"id":"exportar","label":"Exportar a Excel","group":"Acciones","icon":"download"},{"id":"tema","label":"Cambiar el tema","group":"Ajustes","icon":"palette"}]'></sami-command-palette>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Busca páginas y acciones con el teclado: ↑ ↓ para moverte, Enter para abrir y Esc para cerrar.</p>
@@ -210,7 +207,7 @@
             <sami-search-field name="viajeros" label="Viajeros" icon="users" placeholder="¿Cuántos?" panel-width="340px"><sami-guest-picker></sami-guest-picker></sami-search-field>
           </sami-search-bar>
           <p id="sami-gallery-sbar-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-search-bar id="sami-gallery-sbar" size="md" label="Buscar viajes">
@@ -234,7 +231,7 @@
             <sami-filter-pill id="sami-gallery-fp-free" label="Cancelación gratis" icon="calendar-check" toggle></sami-filter-pill>
           </div>
           <div class="sami-mt-4" style="max-width: 320px"><sami-facet id="sami-gallery-facet" heading="Servicios" icon="check" limit="4"></sami-facet></div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-filter-pill id="sami-gallery-fp-price" label="Precio" icon="wallet" actions panel-width="320px"><sami-range id="sami-gallery-fp-range" label="Rango de precio" dual min="0" max="500" step="10" value="[0, 500]" value-format="currency" currency="PEN"></sami-range></sami-filter-pill>
@@ -262,39 +259,7 @@
       </section>
     </div>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
-      <a class="sami-docs-pager__link is-prev" href="components-navegacion.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Navegación</span></a>
-      <a class="sami-docs-pager__link is-next" href="components-alertas.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Alertas y avisos</span></a>
-      <details class="sami-docs-pager__all">
-        <summary>Todas las categorías</summary>
-        <ol>
-        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
-        <li><a href="components-botones.html">Botones</a></li>
-        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
-        <li><a href="components-formularios.html">Formularios y campos</a></li>
-        <li><a href="components-fechas.html">Fechas y horas</a></li>
-        <li><a href="components-widgets.html">Widgets</a></li>
-        <li><a href="components-navegacion.html">Navegación</a></li>
-        <li><strong aria-current="page">Búsqueda y filtros</strong></li>
-        <li><a href="components-alertas.html">Alertas y avisos</a></li>
-        <li><a href="components-capas.html">Modales y capas</a></li>
-        <li><a href="components-tablas.html">Tablas</a></li>
-        <li><a href="components-listas.html">Listas y árboles</a></li>
-        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
-        <li><a href="components-tarjetas.html">Tarjetas</a></li>
-        <li><a href="components-medios.html">Medios e imágenes</a></li>
-        <li><a href="components-mapas.html">Mapas</a></li>
-        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
-        <li><a href="components-documentos.html">Documentos y exportación</a></li>
-        <li><a href="components-colaboracion.html">Colaboración</a></li>
-        <li><a href="components-herramientas.html">Herramientas</a></li>
-        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
-        <li><a href="components-referencia.html">Sitios de referencia</a></li>
-        <li><a href="components-turismo.html">Viajes y turismo</a></li>
-        <li><a href="components-movil.html">Móvil e híbridas</a></li>
-        </ol>
-      </details>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Páginas de la documentación" prev='{"title":"Navegación","href":"components-navegacion.html"}' next='{"title":"Alertas y avisos","href":"components-alertas.html"}' pages-label="Todas las categorías" pages='[{"label":"Diseño y rejilla","href":"components-diseno.html"},{"label":"Botones","href":"components-botones.html"},{"label":"Avatares, insignias y marca","href":"components-identidad.html"},{"label":"Formularios y campos","href":"components-formularios.html"},{"label":"Fechas y horas","href":"components-fechas.html"},{"label":"Widgets","href":"components-widgets.html"},{"label":"Navegación","href":"components-navegacion.html"},{"label":"Búsqueda y filtros","href":"components-busqueda.html","current":true},{"label":"Alertas y avisos","href":"components-alertas.html"},{"label":"Modales y capas","href":"components-capas.html"},{"label":"Tablas","href":"components-tablas.html"},{"label":"Listas y árboles","href":"components-listas.html"},{"label":"Gráficos e indicadores","href":"components-graficos.html"},{"label":"Tarjetas","href":"components-tarjetas.html"},{"label":"Medios e imágenes","href":"components-medios.html"},{"label":"Mapas","href":"components-mapas.html"},{"label":"Carrito, precios y pagos","href":"components-comercio.html"},{"label":"Documentos y exportación","href":"components-documentos.html"},{"label":"Colaboración","href":"components-colaboracion.html"},{"label":"Herramientas","href":"components-herramientas.html"},{"label":"Secciones de sitio web","href":"components-sitios.html"},{"label":"Sitios de referencia","href":"components-referencia.html"},{"label":"Viajes y turismo","href":"components-turismo.html"},{"label":"Móvil e híbridas","href":"components-movil.html"}]'></sami-pager>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

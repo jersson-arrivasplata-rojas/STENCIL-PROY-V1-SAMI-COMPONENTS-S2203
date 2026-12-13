@@ -23,7 +23,7 @@ sami-topbar .sami-topbar__start:has(> .sami-docs-topnav) { flex: 1 1 auto; align
 /* Selector «Escritorio | Móvil» (sami-segmented, de view-toggle.js) */
 .sami-docs-view { display: flex; width: fit-content; }
 .sami-gallery-card > .sami-docs-view { margin: 0 0 var(--sami-space-3) auto; }
-:is(.sami-docs-page-head, .sami-docs-hero) > .sami-docs-view { margin-top: var(--sami-space-4); }
+.sami-docs-head-actions > .sami-docs-view { margin: 0; }
 /* Dentro del teléfono no hay selector (la página ya se está viendo en móvil), ni en un teléfono de verdad */
 .is-phone-embed .sami-docs-view { display: none; }
 @media (max-width: 639.98px) { .sami-docs-view { display: none; } }

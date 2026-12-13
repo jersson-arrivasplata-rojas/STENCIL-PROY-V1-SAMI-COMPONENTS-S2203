@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Diseño y rejilla","href":"components-diseno.html"},{"label":"Pantalla de acceso"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="layout-grid" size="14"></sami-icon> Diseño y rejilla</p>
-      <h1 class="sami-docs-page-title">Pantalla de acceso</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Pantalla de acceso" eyebrow="Diseño y rejilla" eyebrow-icon="layout-grid">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Diseño y rejilla","href":"components-diseno.html"},{"label":"Pantalla de acceso"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Inicio de sesión, registro, recuperación, verificación, bloqueo o estados de cuenta. Centra el formulario en una tarjeta (<code>card</code>) o lo pone junto a un panel de marca (<code>split</code>), que se oculta en anchos estrechos. Se adapta al ancho de su contenedor, no solo al de la ventana.</p>
       
       <div class="sami-docs-comp-meta">
@@ -182,7 +180,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-auth-layout&gt;&lt;/sami-auth-layout&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-diseno.html#sami-gallery-title-auth" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/auth-layout/auth-layout.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/auth-layout/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -366,10 +364,7 @@ export type ToneOrStatus = BaseTone | SamiStatus | (string & {});
       <h3 class="sami-docs-h3">En Diseño y rejilla</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-arrange.html"><span>Área ordenable</span><code translate="no">sami-arrange</code></a></li><li><a class="sami-docs-chip" href="componente-page-header.html"><span>Encabezado de página</span><code translate="no">sami-page-header</code></a></li><li><a class="sami-docs-chip" href="componente-token-scale.html"><span>Escala de tokens</span><code translate="no">sami-token-scale</code></a></li><li><a class="sami-docs-chip" href="componente-preview-frame.html"><span>Marco de vista previa</span><code translate="no">sami-preview-frame</code></a></li><li><a class="sami-docs-chip" href="componente-token-swatches.html"><span>Muestras de color</span><code translate="no">sami-token-swatches</code></a></li><li><a class="sami-docs-chip" href="componente-divider.html"><span>Separador</span><code translate="no">sami-divider</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-token-swatches.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Muestras de color</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-divider.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Separador</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Muestras de color","href":"componente-token-swatches.html"}' next='{"title":"Separador","href":"componente-divider.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

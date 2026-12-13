@@ -61,12 +61,33 @@ sami-page-loader {
     }
   }
 
+  /* contained: cubre solo su contenedor (un panel, una vista previa), no toda la página.
+     Ya montado (.is-contained) no lleva el apagado de seguridad: lo maneja quien lo usa. */
+  &[contained]:not([contained='false']) {
+    position: absolute;
+    z-index: 2;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--sami-bg) 88%, transparent);
+  }
+  &.is-contained {
+    animation: none;
+  }
+  &[contained][variant='bar'] {
+    background: var(--sami-accent-soft);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     transition: none;
     &::before {
       animation: sami-page-loader-in var(--sami-duration-2) ease-out 150ms both;
     }
   }
+}
+
+/* El contenedor de un loader con contained hace de referencia (sin especificidad: tu CSS manda) */
+:where(:has(> sami-page-loader[contained]:not([contained='false']))) {
+  position: relative;
+  isolation: isolate;
 }
 
 @keyframes sami-page-loader-in {

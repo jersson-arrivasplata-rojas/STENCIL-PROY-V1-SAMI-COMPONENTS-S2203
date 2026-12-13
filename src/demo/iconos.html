@@ -163,11 +163,10 @@
     </sami-topbar>
 
   <div class="sami-gallery-wrap">
-    <header class="sami-docs-page-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Diseño","href":"components-marca.html"},{"label":"Iconos"}]'></sami-breadcrumbs>
-      <h1 class="sami-docs-page-title">Iconos</h1>
-      <p class="sami-docs-page-lead">Iconos de trazo incluidos en SAMI, sin peticiones externas. Busca, filtra por categoría y elige uno para ver cómo usarlo en HTML, JSX, botones y campos.</p>
-    </header>
+    <sami-page-header class="sami-docs-head" size="md" heading="Iconos" description="Iconos de trazo incluidos en SAMI, sin peticiones externas. Busca, filtra por categoría y elige uno para ver cómo usarlo en HTML, JSX, botones y campos.">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Diseño","href":"components-marca.html"},{"label":"Iconos"}]'></sami-breadcrumbs>
+      <div slot="actions" class="sami-docs-head-actions"></div>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-dev" id="sami-docs-icons" aria-label="Catálogo de iconos">
       <div id="sami-docs-icons-body"></div>
     </section>

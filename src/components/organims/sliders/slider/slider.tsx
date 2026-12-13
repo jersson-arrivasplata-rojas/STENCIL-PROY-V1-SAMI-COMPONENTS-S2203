@@ -1,6 +1,12 @@
 import { Component, Element, Prop, State, h } from '@stencil/core';
+import { warnDeprecated } from '../../../../utils/deprecated';
 import { hostChildren } from '../../../../utils/slots';
 
+/**
+ * Componente de la primera versión (v0).
+ *
+ * @deprecated Se retirará en la próxima versión mayor. Usa `sami-carousel`.
+ */
 @Component({
 	tag: 'sami-slider',
 	styleUrl: 'slider.scss'
@@ -26,6 +32,8 @@ export class Slider {
 	}
 	
 	componentWillLoad() {
+	
+	  warnDeprecated('sami-slider', 'sami-carousel');
 		
 		const className: string = this.host.className;
 		this.class = (className).split(' ');

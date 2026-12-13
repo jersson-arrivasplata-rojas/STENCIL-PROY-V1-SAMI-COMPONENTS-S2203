@@ -1,6 +1,12 @@
 import { Component, Element, h, Prop } from '@stencil/core';
+import { warnDeprecated } from '../../../utils/deprecated';
 import { position, textAlign } from '../../../functions/class.function';
 
+/**
+ * Componente de la primera versión (v0).
+ *
+ * @deprecated Se retirará en la próxima versión mayor. Usa `sami-badge`.
+ */
 @Component({
   tag: 'sami-tag',
   styleUrl: 'tag.scss'
@@ -47,6 +53,7 @@ export class Tag {
   constructor() {
   }
   componentWillLoad(){
+    warnDeprecated('sami-tag', 'sami-badge');
     const className: string = this.host.className;
     this.class = (className).split(' ');
     this.host.className = '';

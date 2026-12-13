@@ -72,6 +72,10 @@ Type: `Promise<void>`
 
 ## Dependencies
 
+### Used by
+
+ - [sami-feedback-form](../../../organims/feedback-form)
+
 ### Depends on
 
 - [sami-icon](../../icon)
@@ -80,6 +84,7 @@ Type: `Promise<void>`
 ```mermaid
 graph TD;
   sami-radio-group --> sami-icon
+  sami-feedback-form --> sami-radio-group
   style sami-radio-group fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

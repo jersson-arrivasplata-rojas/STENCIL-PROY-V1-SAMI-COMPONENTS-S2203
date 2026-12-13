@@ -50,7 +50,7 @@ El sitio tiene cinco secciones, las de la barra superior (definidas una sola vez
 - **Solo CSS** — `src/demo/components-css.html`: usar SAMI sin JavaScript.
 - **Diseño** — `src/demo/components-marca.html` (marca, colores, tema, estados y tipografía) e `src/demo/iconos.html` (catálogo de iconos), con un menú lateral común.
 - **Componentes** — `src/demo/componentes.html` y una página por componente (`componente-*.html`), generadas con `npm run docs:site` a partir de `path/to/docs.json` y de las tarjetas de la galería. Cada ficha termina con **Tipos de datos**: las interfaces que aceptan sus propiedades (`NavItem`, `SidebarMenuItem`…), con sus campos.
-- **Ejemplos** — `src/demo/ejemplos.html`: SAMI Suite (un panel de **Informes** y más de cien pantallas hechas solo con estos componentes; su portada `#/inicio` presenta además la app móvil, el sitio web, las plantillas y las composiciones de la galería). `src/dashboard.html` solo redirige aquí a los enlaces antiguos.
+- **Ejemplos** — `src/demo/ejemplos.html`: SAMI Suite (un panel de **Informes** y más de cien pantallas hechas solo con estos componentes; su portada `#/inicio` presenta además la app móvil, el sitio web, las plantillas y las composiciones de la galería). Incluye apps por sector (suscripciones, gimnasio, bolsa de empleo, donaciones, viajes, comercio, cursos, salud) y cinco **landing pages** completas (software, app móvil, evento, curso y restaurante). `src/dashboard.html` solo redirige aquí a los enlaces antiguos.
 - `src/demo/index.html` lleva a la Guía (`components.html`) con la misma búsqueda y el mismo ancla.
 
 ## Empezar
@@ -239,7 +239,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-nav` | Navegación por grupos, con submenús, contadores y filtro "Ir a una página". `remember` conserva el scroll y el foco al cambiar de página. `variant="light"` para barras claras; `collapsed` la deja en iconos con su nombre en un tooltip, y los submenús se abren en un menú lateral (también con →). |
 | `sami-topbar` | Barra superior: botón de menú en móvil, disparador de búsqueda (⌘K / Ctrl K) y slot `actions`. `search-placement="end"` lleva el buscador a la derecha, junto a las acciones. |
 | `sami-search-button` | Botón de búsqueda con el atajo (`sami-kbd`, ⌘K / Ctrl K, también en `aria-keyshortcuts`); `compact` lo deja en solo icono. Emite `samiSearchOpen`; lo usa `sami-topbar`. |
-| `sami-page-header` | Título, descripción y acciones de la página. |
+| `sami-page-header` | Título, descripción y acciones de la página. Antetítulo (`eyebrow`, `eyebrow-icon`), slot `breadcrumbs`, `heading-id` para enlazar el título y `size` `lg` (por defecto) o `md`. |
 | `sami-command-palette` | Paleta de comandos con búsqueda, grupos y teclado. Se abre con ⌘K / Ctrl K. |
 | `sami-auth-layout` | Pantalla de acceso (inicio de sesión, registro, recuperación…): `variant="card"` (tarjeta centrada) o `"split"` (panel de marca a la izquierda, se muestra desde 860 px de ancho del contenedor). `brand`, `heading`, `description`, `icon` + `tone` para pantallas de estado y `heading-level`. Slots: el formulario (por defecto), `logo`, `aside` y `footer`. |
 | `sami-preview-frame` | Marco de vista previa de escritorio (barra con dirección, `url`) o móvil (`device="mobile"`, 390 px). Su contenido se adapta al ancho del marco (`container-type`). |
@@ -324,6 +324,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | Componente | Para qué |
 |---|---|
 | `sami-tabs` | Pestañas accesibles (flechas, Inicio/Fin). Los paneles son hijos con `data-tab`; sin paneles sirven como filtro. Variantes `line` y `pill`; `orientation="vertical"` las pone en columna desde 768 px. |
+| `sami-pager` | «Anterior / Siguiente» al final de una guía, documentación o curso, con el título de cada destino y, con `pages`, un desplegable con todas las páginas. Son enlaces normales; con un router, cancela `samiNavigate`. |
 | `sami-breadcrumbs` | Migas de pan; las rutas largas se colapsan con "…". `separator`: `chevron`, `slash`, `arrow`, `pipe` o `dot`. `samiNavigate` es cancelable para routers. `label` cambia el nombre del `nav`. |
 | `sami-accordion` + `sami-accordion-item` | Secciones plegables (una o varias abiertas con `multiple`). `toggle-all` añade «Expandir todo / Contraer todo» (con texto al lado en `slot="summary"`) y los métodos `expandAll()` y `collapseAll()`. |
 | `sami-navbar` | Barra de navegación para sitios y portales: marca, enlaces con submenús y slot `actions`. Por debajo de `expand` (`sm`, `md`, `lg`) los enlaces pasan a un panel lateral. `sticky`, `translucent`, `variant="inverse"`. Megamenú: subenlaces con `group` (columnas), `image` (miniatura) o `mega: true`. Tiendas: `categories` (menú de categorías), slot `search` y `layout="stacked"` (enlaces en una segunda barra). |
@@ -343,6 +344,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-sortable` | Lista reordenable arrastrando (ratón, táctil o lápiz) o con teclado: Espacio levanta, flechas mueven, Esc cancela. Listas con el mismo `group` intercambian elementos. |
 | `sami-kanban` | Tablero por columnas: totales por columna (`value-format`), límite de tarjetas, prioridad, etiquetas, responsables y vencimiento. Arrastre entre columnas y teclado desde el asa; en táctil, mantener pulsada la tarjeta un momento (`press-delay`, 300 ms por defecto; un aro muestra el progreso) o arrastrar desde el asa. Cerca de los bordes el tablero y la página se desplazan solos. Emite `samiCardMove` con el nuevo orden. |
 | `sami-calendar` | Calendario al estilo de Teams. Vistas `day`, `workweek`, `week`, `month` y `agenda` (elige cuáles con `views`). La rejilla horaria tiene fila "Todo el día", horario laboral sombreado (`work-hours`, `work-days`), franjas de `slot-minutes`, zona horaria (`show-timezone`), línea de la hora actual y eventos solapados en carriles. Cada evento puede llevar `location`, `joinUrl` (botón «Unirse» desde 15 min antes), `organizer`, `attendees`, `showAs` (ocupado, provisional, libre, fuera de la oficina, en otro lugar), `recurring`, `cancelled`, `private`, `category` y `locked`. `peek` abre una ficha rápida al pulsar un evento. Arrastrar en un hueco selecciona un rango (`samiRangeSelect`); con `editable`, los eventos se mueven y estiran con el ratón o con Alt + flechas (`samiEventChange`, cancelable). El título abre un minicalendario para saltar de fecha y el slot `actions` añade botones a la cabecera. Las series (`recurrence`: diaria, días laborables, semanal, mensual, anual y sus variantes relativas, con `recurrenceEnd`) se expanden solas. |
+| `sami-feedback-form` | Formulario para pedir mejoras o informar de errores: tipo, tema (con `topics`, un buscador), título, descripción, impacto y enlace. Valida, arma la solicitud en Markdown y, con `issue-url`, la abre como issue de GitHub (cancelable con `samiSubmit`). Métodos `validate()`, `getValue()`, `submit()` y `reset()`. |
 | `sami-event-form` | Formulario de reunión: título, asistentes, fecha y horas con duración, «Todo el día», zona horaria, repetición, ubicación, reunión en línea, opciones y descripción. `submit()` valida y devuelve el evento listo para `sami-calendar` (también `samiSubmit`). |
 | `sami-lightbox` | Galería de miniaturas y visor a pantalla completa: flechas, deslizar en táctil, pie de foto y contador. `captions` muestra el pie sobre cada miniatura; `max` limita las miniaturas y la última indica «+N». `layout="mosaic"` alterna fotos anchas y normales en filas del mismo alto y `slot="cta"` añade una última celda con una llamada a la acción. |
 | `sami-chat` | Conversación agrupada por autor y día, con estado de lectura y cuadro de envío (Intro envía, Mayús+Intro salta de línea). `samiSend` es cancelable para enviar por tu API. `label` nombra el historial. |
@@ -396,7 +398,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | Componente | Para qué |
 |---|---|
 | `sami-hero` | Portada: antetítulo, título (h1), descripción, acciones, cifras e imagen. `layout` `split`, `cover` (imagen de fondo con velo) o `center`; slot `media`. |
-| `sami-section-heading` | Encabezado de sección: antetítulo, título (h2–h4), descripción, `align` y slot `actions`. |
+| `sami-section-heading` | Encabezado de sección: antetítulo, título (h2–h4), descripción, `align`, `heading-id` y slot `actions`. |
 | `sami-feature-card` | Servicio, sector o característica: número («01»), icono o imagen, viñetas, insignia y enlace que cubre la tarjeta. |
 | `sami-process` | Proceso en pasos numerados (`steps`), trayectoria con fechas (`timeline`) o hitos sobre una línea horizontal (`milestones`, que pasa a vertical en pantallas estrechas; `current` resalta el hito actual), con subtítulo, viñetas y etiquetas. `flow` dibuja nodos unidos por flechas (`connector` `arrow` o `chevron`, `numbered`), con imagen o icono, insignia y un nodo destacado (`emphasis`). |
 | `sami-seal` | Sello circular: una frase alrededor del anillo y un texto corto al centro (iniciales, año) o un icono; `variant` `solid`, `accent` u `outline` y giro lento opcional (`spin`) que respeta «reducir movimiento». |
@@ -431,7 +433,7 @@ Cada componente documenta sus props, eventos y slots en `output/components/**/re
 | `sami-alert-dialog` | Diálogo de alerta con icono y tono; `confirm-text` pide escribir una palabra para confirmar, `auto-close` cierra con cuenta atrás y `loading` muestra el proceso. |
 | `sami-tour` | Recorrido guiado o popover navegable («Novedades»): pasos anclados a un elemento o centrados, puntos, Anterior/Siguiente, ←/→, `spotlight`; `storage-key` lo muestra una sola vez. |
 
-Los componentes anteriores (`sami-card`, `sami-header`, `sami-sidebar`, `sami-grid`…) se mantienen por compatibilidad.
+**Deprecados (v0).** Los 23 componentes de la primera versión (`sami-card`, `sami-header`, `sami-sidebar`, `sami-grid`, `sami-input`, `sami-tag`…) están deprecados: no los uses en proyectos nuevos. Siguen funcionando por compatibilidad, avisan una vez en la consola con el componente que los sustituye y se retirarán en la próxima versión mayor. Llevan `@deprecated` en su JSDoc, así que tu editor los tacha (`components.d.ts`) y su readme y la documentación lo indican. La lista con su sustituto está en `componentes.html#sami-docs-idx-heredados`.
 
 ### Ejemplos
 
@@ -763,7 +765,7 @@ Se tomó como referencia el menú de una plantilla de administración comercial 
 - **Avisos de Sass:** la compilación muestra avisos de sintaxis antigua (`@import`, `red()`, `map-get`…) que Dart Sass 3 eliminará. No impiden compilar; migrar a `@use` y a los módulos `sass:color`, `sass:map` y `sass:list` queda pendiente.
 - **Teselas del mapa:** `sami-map` usa por defecto los servidores de OpenStreetMap, pensados para uso moderado. Para producción con tráfico, apunta `tile-url` a un proveedor propio o de pago y respeta su atribución (`attribution`).
 - **Calendario:** desde esta versión `start-hour` y `end-hour` valen 0 y 24 por defecto (antes 7 y 21) y la vista abre en el horario laboral. Si dependías de la rejilla corta, pásalos de forma explícita.
-- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 186 suites, 659 pruebas.
+- Todos los componentes y las utilidades tienen specs (`npm run test.spec`): 225 suites, 840 pruebas.
 
 ## Creador
 

@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Sitios de referencia","href":"components-referencia.html"},{"label":"Sello"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="columns" size="14"></sami-icon> Sitios de referencia</p>
-      <h1 class="sami-docs-page-title">Sello</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Sello" eyebrow="Sitios de referencia" eyebrow-icon="columns">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Sitios de referencia","href":"components-referencia.html"},{"label":"Sello"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Sello circular: una frase alrededor de un anillo y un texto corto al centro (iniciales, un año, «+18»). Para lemas de marca, certificaciones o «desde 2005» sobre una foto o una tarjeta. Es una imagen SVG con nombre accesible (la frase y el centro), o decorativo si el texto ya aparece al lado.</p>
       <div class="sami-docs-comp-more" lang="es">
         <ul class="sami-docs-list"><li>La frase se reparte sola por todo el anillo; termina en « · » para que el final se una con el principio.</li><li><code>spin</code> lo hace girar despacio; no gira si el sistema pide reducir el movimiento.</li></ul>
@@ -184,7 +182,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-seal&gt;&lt;/sami-seal&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-referencia.html#sami-gallery-title-ref-seal" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/seal/seal.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/seal/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -382,10 +380,7 @@ export function Ejemplo() {
       <h3 class="sami-docs-h3">En Sitios de referencia</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-anatomy.html"><span>Anatomía de un nombre</span><code translate="no">sami-anatomy</code></a></li><li><a class="sami-docs-chip" href="componente-pay-info.html"><span>Datos de pago</span><code translate="no">sami-pay-info</code></a></li><li><a class="sami-docs-chip" href="componente-architecture.html"><span>Diagrama de arquitectura</span><code translate="no">sami-architecture</code></a></li><li><a class="sami-docs-chip" href="componente-blueprint.html"><span>Plano a escala</span><code translate="no">sami-blueprint</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-blueprint.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Plano a escala</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-category-nav.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Navegación por categorías</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Plano a escala","href":"componente-blueprint.html"}' next='{"title":"Navegación por categorías","href":"componente-category-nav.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-v-variant","label":"Variantes","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

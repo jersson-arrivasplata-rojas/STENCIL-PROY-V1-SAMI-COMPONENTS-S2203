@@ -163,10 +163,9 @@
     </sami-topbar>
 
   <div class="sami-gallery-wrap">
-    <header class="sami-docs-page-head">
-      <h1 class="sami-docs-page-title">Proyecto</h1>
-      <p class="sami-docs-page-lead">Créditos y licencias, creador de SAMI Components y cómo aportar al proyecto.</p>
-    </header>
+    <sami-page-header class="sami-docs-head" size="md" heading="Proyecto" description="Créditos y licencias, creador de SAMI Components y cómo aportar al proyecto.">
+      <div slot="actions" class="sami-docs-head-actions"></div>
+    </sami-page-header>
     <section class="sami-docs-section" id="sami-docs-credits" aria-labelledby="sami-docs-credits-h">
       <h2 id="sami-docs-credits-h">Créditos y licencias</h2>
       <p>SAMI se apoya en trabajo de otras personas. Esto es lo que usamos o nos sirvió de referencia, con su licencia. Si distribuyes SAMI, mantén estos avisos.</p>
@@ -253,20 +252,7 @@
       </div>
     </section>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
-      <a class="sami-docs-pager__link is-prev" href="components-personalizar.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Personalizar y extender</span></a>
-      <span></span>
-      <details class="sami-docs-pager__all">
-        <summary>Todas las páginas de la guía</summary>
-        <ol>
-        <li><a href="components.html">Guía</a></li>
-        <li><a href="components-css.html">Usar solo el CSS</a></li>
-        <li><a href="components-marca.html">Marca y diseño</a></li>
-        <li><a href="components-personalizar.html">Personalizar y extender</a></li>
-        <li><strong aria-current="page">Proyecto</strong></li>
-        </ol>
-      </details>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Páginas de la documentación" prev='{"title":"Personalizar y extender","href":"components-personalizar.html"}' pages-label="Todas las páginas de la guía" pages='[{"label":"Guía","href":"components.html"},{"label":"Usar solo el CSS","href":"components-css.html"},{"label":"Marca y diseño","href":"components-marca.html"},{"label":"Personalizar y extender","href":"components-personalizar.html"},{"label":"Proyecto","href":"components-proyecto.html","current":true}]'></sami-pager>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

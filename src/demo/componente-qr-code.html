@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Documentos y exportación","href":"components-documentos.html"},{"label":"Código QR"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="file-text" size="14"></sami-icon> Documentos y exportación</p>
-      <h1 class="sami-docs-page-title">Código QR</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Código QR" eyebrow="Documentos y exportación" eyebrow-icon="file-text">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Documentos y exportación","href":"components-documentos.html"},{"label":"Código QR"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Código QR real (se puede escanear), dibujado en SVG sin librerías externas: enlaces, pagos, comprobantes electrónicos, segundo factor, Wi-Fi… Texto UTF-8, corrección de errores L/M/Q/H y zona de silencio configurable.</p>
       
       <div class="sami-docs-comp-meta">
@@ -182,7 +180,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-qr-code&gt;&lt;/sami-qr-code&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-documentos.html#sami-gallery-title-qr" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/qr-code/qr-code.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/qr-code/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -341,10 +339,7 @@ export type QrLevel = 'L' | 'M' | 'Q' | 'H';
       <h3 class="sami-docs-h3">En Documentos y exportación</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-code-snippet.html"><span>Bloque de código</span><code translate="no">sami-code-snippet</code></a></li><li><a class="sami-docs-chip" href="componente-export-button.html"><span>Botón de exportar</span><code translate="no">sami-export-button</code></a></li><li><a class="sami-docs-chip" href="componente-invoice.html"><span>Comprobante de pago</span><code translate="no">sami-invoice</code></a></li><li><a class="sami-docs-chip" href="componente-file-converter.html"><span>Conversor de archivos</span><code translate="no">sami-file-converter</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-export-button.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Botón de exportar</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-invoice.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Comprobante de pago</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Botón de exportar","href":"componente-export-button.html"}' next='{"title":"Comprobante de pago","href":"componente-invoice.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

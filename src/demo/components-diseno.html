@@ -165,10 +165,7 @@
   <div class="sami-gallery-wrap">
     <div class="sami-gallery-cats">
       <section class="sami-gallery-cat" id="sami-gallery-cat-diseno" data-icon="layout-grid" aria-labelledby="sami-gallery-cat-diseno-h">
-        <header class="sami-gallery-cat__head">
-          <h1 class="sami-gallery-cat__title" id="sami-gallery-cat-diseno-h">Diseño y rejilla</h1>
-          <p class="sami-gallery-cat__desc">Rejilla, tipografía, utilidades, divisores, variantes de color y plantillas de acceso.</p>
-        </header>
+        <sami-page-header class="sami-gallery-cat__head" size="md" heading="Diseño y rejilla" heading-id="sami-gallery-cat-diseno-h" description="Rejilla, tipografía, utilidades, divisores, variantes de color y plantillas de acceso."></sami-page-header>
         <div class="sami-gallery-grid">
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-phead">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-phead">Encabezado de página</h3>
@@ -177,7 +174,7 @@
               <sami-button variant="secondary" icon="download" label="Exportar"></sami-button>
               <sami-button variant="primary" icon="plus" label="Nueva factura"></sami-button>
             </div>
-          </sami-page-header>
+          </sami-page-header>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-page-header heading="Facturas" description="Comprobantes emitidos por Norte Labs S.A.C. en los últimos 30 días.">
@@ -246,7 +243,8 @@
                 </div>
               </div>
             </div>
-          </div>
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-vstack sami-gap-6">
@@ -306,7 +304,6 @@
               </div>
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-var">
@@ -326,7 +323,8 @@
               <sami-tooltip text="Izquierda" placement="left"><sami-button size="sm" label="Izquierda"></sami-button></sami-tooltip>
               <sami-tooltip text="Derecha" placement="right"><sami-button size="sm" label="Derecha"></sami-button></sami-tooltip>
             </div>
-          </div>
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-alert tone="info" variant="outline" heading="Contorno">Aviso con borde y barra lateral.</sami-alert>
@@ -348,7 +346,6 @@
               document.querySelector('#crumbs-dot').items = null /* tu valor */;
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-tokens">
@@ -360,7 +357,7 @@
             <sami-token-scale kind="space" label="Escala de espacios"></sami-token-scale>
             <sami-token-scale kind="radius" label="Radios"></sami-token-scale>
             <sami-token-scale kind="shadow" label="Sombras"></sami-token-scale>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Documenta tu tema con sus valores reales: las muestras leen cada token en claro y en oscuro, y las escalas se dibujan con sus propios tokens. Si cambias la marca (applyBrand) o el tema, se actualizan solas.</p>
@@ -382,7 +379,8 @@
             <div class="sami-hstack sami-gap-3" style="block-size: 32px">
               <span>Editar</span><sami-divider orientation="vertical" spacing="none"></sami-divider><span>Duplicar</span><sami-divider orientation="vertical" spacing="none"></sami-divider><span>Archivar</span>
             </div>
-          </div>
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-divider></sami-divider>
@@ -393,7 +391,6 @@
               </div>
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-arrange">
@@ -412,7 +409,8 @@
               <div class="sami-panel" data-arrange-id="p3"><strong>Clientes</strong><p class="sami-small sami-text-muted sami-m-0">326</p></div>
               <div class="sami-panel" data-arrange-id="p4"><strong>Tickets</strong><p class="sami-small sami-text-muted sami-m-0">16 abiertos</p></div>
             </sami-arrange>
-          </div>
+          </div>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Cualquier bloque dentro de <code>sami-arrange</code> se mueve arrastrándolo (o con Espacio y flechas) en modo edición. Fuera de él, queda fijo. Prueba a pasar bloques de una fila a otra.</p>
@@ -434,7 +432,6 @@
               document.querySelector('#sami-gallery-arr-reset').addEventListener('click', e => console.log(e.detail));
             </script>
           </sami-code-snippet>
-
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-auth">
@@ -459,7 +456,8 @@
               </form>
               <p slot="footer" class="sami-m-0 sami-fs-xs sami-text-muted sami-text-center">Términos · Privacidad</p>
             </sami-auth-layout>
-          </sami-preview-frame>
+          </sami-preview-frame>
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-hstack sami-flex-wrap sami-gap-3 sami-mb-4">
@@ -489,46 +487,13 @@
               document.querySelector('#sami-gallery-auth-device').addEventListener('samiChange', e => console.log(e.detail));
             </script>
           </sami-code-snippet>
-
         </section>
 
         </div>
       </section>
     </div>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
-      <span></span>
-      <a class="sami-docs-pager__link is-next" href="components-botones.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Botones</span></a>
-      <details class="sami-docs-pager__all">
-        <summary>Todas las categorías</summary>
-        <ol>
-        <li><strong aria-current="page">Diseño y rejilla</strong></li>
-        <li><a href="components-botones.html">Botones</a></li>
-        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
-        <li><a href="components-formularios.html">Formularios y campos</a></li>
-        <li><a href="components-fechas.html">Fechas y horas</a></li>
-        <li><a href="components-widgets.html">Widgets</a></li>
-        <li><a href="components-navegacion.html">Navegación</a></li>
-        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
-        <li><a href="components-alertas.html">Alertas y avisos</a></li>
-        <li><a href="components-capas.html">Modales y capas</a></li>
-        <li><a href="components-tablas.html">Tablas</a></li>
-        <li><a href="components-listas.html">Listas y árboles</a></li>
-        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
-        <li><a href="components-tarjetas.html">Tarjetas</a></li>
-        <li><a href="components-medios.html">Medios e imágenes</a></li>
-        <li><a href="components-mapas.html">Mapas</a></li>
-        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
-        <li><a href="components-documentos.html">Documentos y exportación</a></li>
-        <li><a href="components-colaboracion.html">Colaboración</a></li>
-        <li><a href="components-herramientas.html">Herramientas</a></li>
-        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
-        <li><a href="components-referencia.html">Sitios de referencia</a></li>
-        <li><a href="components-turismo.html">Viajes y turismo</a></li>
-        <li><a href="components-movil.html">Móvil e híbridas</a></li>
-        </ol>
-      </details>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Páginas de la documentación" next='{"title":"Botones","href":"components-botones.html"}' pages-label="Todas las categorías" pages='[{"label":"Diseño y rejilla","href":"components-diseno.html","current":true},{"label":"Botones","href":"components-botones.html"},{"label":"Avatares, insignias y marca","href":"components-identidad.html"},{"label":"Formularios y campos","href":"components-formularios.html"},{"label":"Fechas y horas","href":"components-fechas.html"},{"label":"Widgets","href":"components-widgets.html"},{"label":"Navegación","href":"components-navegacion.html"},{"label":"Búsqueda y filtros","href":"components-busqueda.html"},{"label":"Alertas y avisos","href":"components-alertas.html"},{"label":"Modales y capas","href":"components-capas.html"},{"label":"Tablas","href":"components-tablas.html"},{"label":"Listas y árboles","href":"components-listas.html"},{"label":"Gráficos e indicadores","href":"components-graficos.html"},{"label":"Tarjetas","href":"components-tarjetas.html"},{"label":"Medios e imágenes","href":"components-medios.html"},{"label":"Mapas","href":"components-mapas.html"},{"label":"Carrito, precios y pagos","href":"components-comercio.html"},{"label":"Documentos y exportación","href":"components-documentos.html"},{"label":"Colaboración","href":"components-colaboracion.html"},{"label":"Herramientas","href":"components-herramientas.html"},{"label":"Secciones de sitio web","href":"components-sitios.html"},{"label":"Sitios de referencia","href":"components-referencia.html"},{"label":"Viajes y turismo","href":"components-turismo.html"},{"label":"Móvil e híbridas","href":"components-movil.html"}]'></sami-pager>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

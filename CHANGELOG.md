@@ -2,6 +2,29 @@
 
 ## Sin publicar
 
+### Corrección: «Ir a una página» del menú lateral
+- El filtro de `sami-nav` (`filterable`) no filtraba: al escribir, el pintado de los resultados fallaba porque la variable del bucle se llamaba `h` y tapaba la función `h` de JSX. Ahora filtra en la documentación, en Ejemplos y en cualquier `sami-app-sidebar`, y muestra «Nada coincide con…» si no hay resultados.
+- Intro abre el primer resultado y ↓ pasa a la lista. Hay una prueba nueva que lo cubre.
+
+### Componentes v0 deprecados
+- Los 23 componentes de la primera versión pasan de «Heredados» a **Deprecados (v0)**: no los uses en proyectos nuevos; se retirarán en la próxima versión mayor. Cada uno lleva `@deprecated` en su JSDoc con el componente que lo sustituye (por ejemplo, `sami-card` → `sami-feature-card`, `sami-tag` → `sami-badge`), así que aparece en `docs.json`, en su readme («[DEPRECATED]») y tachado en el editor (`components.d.ts`).
+- Al usarse, avisan **una vez** en la consola con su sustituto (`utils/deprecated.ts`, `warnDeprecated`; texto en es/en/pt).
+- En `componentes.html` el grupo se llama «Deprecados (v0)», cada tarjeta lleva la insignia «Deprecado» y, en lugar de su descripción, el componente que la sustituye. La ficha de cada uno abre con un aviso rojo «Componente deprecado (v0)» y el enlace al sustituto. El ancla `#sami-docs-idx-heredados` se conserva para no romper enlaces.
+- `scripts/docs-site.js` lee qué componentes están deprecados y su sustituto del JSDoc (`docs.json`); desaparecen las listas `LEGACY` (docs-names.js) y `REPLACE` (docs-site.js), que había que mantener a mano.
+
+### Nuevos componentes y documentación hecha con SAMI
+- Nuevo **`sami-pager`**: «Anterior / Siguiente» con el título de cada destino y un desplegable con todas las páginas (`pages`), con icono, número de páginas y flecha que gira. Evento cancelable `samiNavigate` para routers. Sustituye al paginador en HTML de la documentación.
+- Nuevo **`sami-feedback-form`**: formulario de sugerencias (mejora, nueva función, error, documentación) con tema, título, descripción, impacto y enlace; valida, arma la solicitud en Markdown y, con `issue-url`, la abre como issue de GitHub. La introducción tiene la sección **Solicitar una mejora** con este formulario, y hay un ejemplo en Formularios.
+- `sami-page-header`: `eyebrow`, `eyebrow-icon`, `heading-id`, `size` (`lg` por defecto o `md`) y slot `breadcrumbs`. `sami-section-heading`: `heading-id`. Icono nuevo `arrow-left` (285 iconos).
+- Toda la documentación usa componentes: las cabeceras de todas las páginas son `sami-page-header`; el «Anterior / Siguiente», `sami-pager`; y la introducción (`components.html`) usa `sami-facts` (cifras que se actualizan solas al generar), `sami-amenities`, `sami-feature-card`, `sami-section-heading` y `sami-alert` en lugar de HTML propio.
+- Diseño gana **Tus propios componentes**: cómo crear un componente propio con el estilo de SAMI (tokens, clases del kit, contenedores, componentes SAMI por dentro y funciones del paquete), qué no usar, una tabla de casos, una demo en vivo con cambio de marca y modo oscuro, y el código en JavaScript, Shadow DOM, Stencil, Lit, React, Vue y Angular.
+
+### Ejemplos: suscripciones, landing pages y más sectores
+- **Suscripciones** («Norte Café Club»): planes mensual/anual, alta en tres pasos con código promocional y resumen de precio, «Mi suscripción» (cobros, tarjeta, RUC, pausar, cambiar de plan y cancelar con oferta para quedarse) y entregas (elegir origen, fecha, saltar un envío y valorar).
+- **Landing pages** completas: software (Norte Analytics), app móvil (Norte Wallet), evento (Norte Summit 2027, con cuenta atrás, agenda, mapa y entradas), curso con inscripción (Norte Academia) y restaurante con reservas (Sabores del Norte). Comparten una sola pieza (barra, secciones y pie) y los enlaces a secciones no rompen la ruta de la demo (`sectionLinks` en `demo/kit.js`).
+- **Más sectores**: gimnasio (reserva de clases, pase QR, membresías), bolsa de empleo (búsqueda con filtros, ficha y postulación en tres pasos con CV) y donaciones (meta, importe fijo o libre, donación mensual y certificado).
+- Todo con datos y marcas ficticias y traducido al inglés y al portugués. `demo/i18n.js` traduce además `submit-label`, `checkout-label`, `annual-note` y `message`.
+
 ### Diseño, Guía SAMI y todo el sitio hecho con componentes SAMI
 - **Barra superior**: Guía SAMI · Solo CSS · **Diseño** · Componentes · Ejemplos. «Documentación» pasa a llamarse **Guía SAMI**. «Marca y diseño» e «Iconos» se juntan en **Diseño**, con un menú lateral común (marca, principios, colores, cambiar el color de marca, tema completo, estados, botones, tipografía y el catálogo de iconos), porque por separado eran dos pestañas con muy poco cada una. Las pestañas son un `sami-nav-overflow` (lo que no cabe pasa a «Más»), el buscador va a la derecha y hay un botón «SAMI en GitHub» con el icono nuevo `github`.
 - Nuevo **`sami-search-button`**: el botón de búsqueda con su atajo (⌘K / Ctrl K, también en `aria-keyshortcuts`) y `compact` para solo icono. `sami-topbar` lo usa y gana `search-placement="end"`.

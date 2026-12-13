@@ -15,4 +15,11 @@ describe('sami-section-heading', () => {
     expect(page.root.querySelector('.sami-sh--center')).not.toBeNull();
     expect(page.root.querySelector('.sami-sh__actions a').getAttribute('href')).toBe('/blog');
   });
+
+  it('pone el id en el título para aria-labelledby', async () => {
+    const page = await newSpecPage({ components: [SectionHeading], html: `<sami-section-heading heading="Instalación" heading-id="instalacion-h"></sami-section-heading>` });
+    expect(page.root.querySelector('h2').id).toBe('instalacion-h');
+    const sin = await newSpecPage({ components: [SectionHeading], html: `<sami-section-heading heading="Otra"></sami-section-heading>` });
+    expect(sin.root.querySelector('h2').hasAttribute('id')).toBe(false);
+  });
 });

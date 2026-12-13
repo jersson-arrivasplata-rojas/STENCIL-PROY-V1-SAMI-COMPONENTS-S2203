@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Fechas y horas","href":"components-fechas.html"},{"label":"Selector de hora"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="calendar" size="14"></sami-icon> Fechas y horas</p>
-      <h1 class="sami-docs-page-title">Selector de hora</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Selector de hora" eyebrow="Fechas y horas" eyebrow-icon="calendar">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Fechas y horas","href":"components-fechas.html"},{"label":"Selector de hora"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Campo de hora con lista de horas propia (no el selector nativo, cuyo estilo cambia en cada navegador). Se puede escribir la hora con el formato que sea o elegirla de la lista con ratón o flechas. Patrón combobox de ARIA 1.2.</p>
       <div class="sami-docs-comp-more" lang="es">
         <p>El valor siempre es "HH:MM" en 24 h; lo que se muestra sigue el idioma (24 h en español, 12 h en inglés de EE. UU.) o <code>hour-cycle</code>.</p>
@@ -184,7 +182,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-time-picker&gt;&lt;/sami-time-picker&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-fechas.html#sami-gallery-title-hours" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/fields/time-picker/time-picker.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/atoms/fields/time-picker/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -501,10 +499,7 @@ const onChange = event => console.log(event.detail);
       <h3 class="sami-docs-h3">En Fechas y horas</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-calendar.html"><span>Calendario</span><code translate="no">sami-calendar</code></a></li><li><a class="sami-docs-chip" href="componente-range-calendar.html"><span>Calendario de rango</span><code translate="no">sami-range-calendar</code></a></li><li><a class="sami-docs-chip" href="componente-event-form.html"><span>Formulario de evento</span><code translate="no">sami-event-form</code></a></li><li><a class="sami-docs-chip" href="componente-weekly-hours.html"><span>Horario semanal</span><code translate="no">sami-weekly-hours</code></a></li><li><a class="sami-docs-chip" href="componente-time-slots.html"><span>Horarios disponibles</span><code translate="no">sami-time-slots</code></a></li><li><a class="sami-docs-chip" href="componente-date-picker.html"><span>Selector de fecha</span><code translate="no">sami-date-picker</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-date-picker.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Selector de fecha</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-stopwatch.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Cronómetro</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Selector de fecha","href":"componente-date-picker.html"}' next='{"title":"Cronómetro","href":"componente-stopwatch.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-v-size","label":"Tamaños","level":3},{"id":"sami-docs-c-states","label":"Estados","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

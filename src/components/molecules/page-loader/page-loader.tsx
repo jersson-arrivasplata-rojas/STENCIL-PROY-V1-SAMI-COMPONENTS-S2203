@@ -12,6 +12,9 @@ import { safeUrl } from '../../../utils/sanitize';
  * - `wait-for="sami-app-shell, sami-chart"`: además espera a que esos componentes estén listos.
  * - En apps de una página: `show()` al cambiar de ruta y `hide()` al terminar.
  * - Mientras carga, `<html>` lleva `aria-busy="true"` y el mensaje se anuncia (role="status").
+ * - `contained`: cubre solo su contenedor (un panel que recarga datos, una vista previa) en lugar
+ *   de toda la página. No se apaga solo al cargar la página: lo manejas con `open`, `show()` y
+ *   `hide()`, y `aria-busy` va en el contenedor.
  */
 @Component({
   tag: 'sami-page-loader',
@@ -41,15 +44,19 @@ export class PageLoader {
   /** Tiempo máximo en ms: pasado este tiempo se quita aunque algo siga cargando. */
   @Prop() timeout: number = 10000;
 
+  /** Cubre solo su contenedor en lugar de toda la página; se maneja con `open`, `show()` y `hide()`. */
+  @Prop({ reflect: true }) contained: boolean = false;
+
   /** Se emite al quitarse. */
   @Event() samiLoaded: EventEmitter<void>;
 
   private started = Date.now();
   private timer?: number;
+  private busyEl?: Element;
 
   componentDidLoad() {
     this.busy(this.open);
-    if (!this.open) return;
+    if (!this.open || this.contained) return;
     window.clearTimeout(this.timer);
     if (this.timeout > 0) this.timer = window.setTimeout(() => this.finish(), this.timeout);
     const ready = document.readyState === 'complete' ? Promise.resolve() : new Promise<void>(r => window.addEventListener('load', () => r(), { once: true }));
@@ -97,16 +104,23 @@ export class PageLoader {
   }
 
   private busy(on: boolean) {
-    const root = document.documentElement;
-    if (on) root.setAttribute('aria-busy', 'true');
-    else root.removeAttribute('aria-busy');
+    // Con `contained`, el ocupado es el contenedor; se recuerda para limpiarlo aunque lo quiten del DOM
+    const root = (this.contained ? this.host.parentElement : document.documentElement) || this.busyEl;
+    if (!root) return;
+    if (on) {
+      root.setAttribute('aria-busy', 'true');
+      this.busyEl = root;
+    } else {
+      root.removeAttribute('aria-busy');
+      this.busyEl = undefined;
+    }
   }
 
   render() {
     const msg = this.message || t('loading');
     const logo = this.variant === 'overlay' ? safeUrl(this.logo, { images: true }) : '';
     return (
-      <Host class={{ 'is-done': !this.open }} aria-hidden={this.open ? undefined : 'true'}>
+      <Host class={{ 'is-done': !this.open, 'is-contained': this.contained }}aria-hidden={this.open ? undefined : 'true'}>
         {logo ? <img class="sami-page-loader__logo" src={logo} alt="" width="48" height="48" /> : null}
         <p class={{ 'sami-page-loader__msg': true, 'sami-visually-hidden': this.variant === 'bar' }} role="status" aria-live="polite">
           {this.open ? msg : ''}

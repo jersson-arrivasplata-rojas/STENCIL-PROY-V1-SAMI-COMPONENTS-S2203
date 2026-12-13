@@ -67,7 +67,7 @@ La página de cada componente en la documentación repite esta información en e
 
 Recomendaciones para los responsivos dentro de una app:
 
-- Las tablas anchas (`sami-data-table`, `sami-invoice`) se desplazan en horizontal. En el teléfono muestra menos columnas o usa una lista (`sami-list`) con lo esencial.
+- Las tablas anchas (`sami-data-table`, `sami-invoice`) se desplazan en horizontal. En el teléfono muestra menos columnas o usa una lista (`sami-list-group`) con lo esencial.
 - Las pistas (`sami-tooltip`) aparecen al tocar o al enfocar. No guardes en ellas información imprescindible: en el dedo no hay «pasar el ratón».
 - Los modales grandes (`sami-modal`) funcionan, pero en el teléfono suele ser más cómodo `sami-sheet` o `sami-drawer side="bottom"`.
 - Para elegir de una lista corta, `sami-select interface="action-sheet"` queda al alcance del pulgar.
@@ -78,12 +78,12 @@ La tabla se genera con `node scripts/mobile-support.js`, que lee `src/components
 
 <!-- mobile-support:start -->
 
-206 componentes. **Todos funcionan en una app híbrida**: son Web Components y la app es una vista web con la misma página. 27 tienen ejemplo en teléfono; en la documentación, cada ejemplo tiene además el botón **Vista móvil**, que lo muestra a 390 px.
+208 componentes. **Todos funcionan en una app híbrida**: son Web Components y la app es una vista web con la misma página. 28 tienen ejemplo en teléfono; en la documentación, cada ejemplo tiene además el botón **Vista móvil**, que lo muestra a 390 px.
 
 Qué pasa en el teléfono con cada uno (columna «En el teléfono»):
 
 - **Hecho para el teléfono** (16): diseñados para la pantalla táctil.
-- **Se adapta al teléfono** (164): no hace falta nada; se revisaron a 390 px sin desbordes.
+- **Se adapta al teléfono** (166): no hace falta nada; se revisaron a 390 px sin desbordes.
 - **Cambia de forma en el teléfono** (11): en pantallas estrechas pasan a panel, pantalla completa o una columna (la nota dice cómo).
 - **Se desplaza en horizontal** (10): conservan su ancho y se desplazan dentro de su caja; la nota dice qué usar si molesta.
 - **Solo escritorio o tableta** (5): funcionan, pero **no los uses en teléfonos**; la nota da la alternativa.
@@ -173,6 +173,7 @@ Qué pasa en el teléfono con cada uno (columna «En el teléfono»):
 | `sami-facts` | [Herramientas](../src/demo/components-herramientas.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-favorite-button` | [Gráficos e indicadores](../src/demo/components-graficos.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-feature-card` | [Viajes y turismo](../src/demo/components-turismo.html) | No | Sí | Se adapta al teléfono | — |
+| `sami-feedback-form` | [Formularios y campos](../src/demo/components-formularios.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-file-converter` | [Documentos y exportación](../src/demo/components-documentos.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-file-upload` | [Formularios y campos](../src/demo/components-formularios.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-filter-pill` | [Búsqueda y filtros](../src/demo/components-busqueda.html) | No | Sí | Se adapta al teléfono | — |
@@ -220,8 +221,9 @@ Qué pasa en el teléfono con cada uno (columna «En el teléfono»):
 | **`sami-onboarding`** | [Móvil e híbridas](../src/demo/components-movil.html) | [Móvil e híbridas](../src/demo/components-movil.html) · [App de ejemplo](../src/demo/movil.html) | Sí | Hecho para el teléfono | — |
 | `sami-order-tracker` | [Carrito, precios y pagos](../src/demo/components-comercio.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-otp-input` | [Formularios y campos](../src/demo/components-formularios.html) | No | Sí | Se adapta al teléfono | — |
-| `sami-page-header` | [Diseño y rejilla](../src/demo/components-diseno.html) | No | Sí | Se adapta al teléfono | — |
-| `sami-page-loader` | [Alertas y avisos](../src/demo/components-alertas.html) | [Móvil e híbridas](../src/demo/components-movil.html) · [App de ejemplo](../src/demo/movil.html) | Sí | Se adapta al teléfono | — |
+| `sami-page-header` | [Diseño y rejilla](../src/demo/components-diseno.html) | [Móvil e híbridas](../src/demo/components-movil.html) | Sí | Se adapta al teléfono | — |
+| `sami-page-loader` | [Alertas y avisos](../src/demo/components-alertas.html) | [App de ejemplo](../src/demo/movil.html) | Sí | Se adapta al teléfono | — |
+| `sami-pager` | [Navegación](../src/demo/components-navegacion.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-pagination` | Sin demo: [su readme](../output/components/molecules/pagination/readme.md) | No | Sí | Se adapta al teléfono | — |
 | `sami-paragraph` | Sin demo: [su readme](../output/components/atoms/paragraph/readme.md) | No | Sí | Se adapta al teléfono | — |
 | `sami-password-field` | [Diseño y rejilla](../src/demo/components-diseno.html) | No | Sí | Se adapta al teléfono | — |

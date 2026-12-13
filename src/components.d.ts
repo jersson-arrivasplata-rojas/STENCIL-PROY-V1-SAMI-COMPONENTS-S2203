@@ -50,6 +50,8 @@ import { ExportRequest } from "./components/molecules/export-button/export-butto
 import { FabAction } from "./components/molecules/fab/fab";
 import { FacetOption } from "./components/molecules/facet/facet";
 import { FactItem } from "./components/molecules/facts/facts";
+import { FeedbackKind, FeedbackRequest } from "./components/organims/feedback-form/feedback-form";
+import { ComboboxOption as ComboboxOption1 } from "./components/atoms/fields/combobox/combobox";
 import { ConvertResult, TargetFormat } from "./utils/convert";
 import { FormSubmitDetail } from "./components/atoms/form/form";
 import { GuestRow, GuestValue } from "./components/molecules/guest-picker/guest-picker";
@@ -76,6 +78,7 @@ import { NavbarLink } from "./components/organims/navbar/navbar";
 import { CategoryMenuItem as CategoryMenuItem1 } from "./components/organims/category-menu/category-menu";
 import { OnboardingSlide } from "./components/mobile/onboarding/onboarding";
 import { Courier, TrackerStep } from "./components/organims/order-tracker/order-tracker";
+import { PagerLink, PagerPage } from "./components/molecules/pager/pager";
 import { PayMethod } from "./components/molecules/pay-info/pay-info";
 import { PaymentCardBrand } from "./components/molecules/payment-card/payment-card";
 import { PinPadShuffle } from "./components/organims/pin-pad/pin-pad";
@@ -164,6 +167,8 @@ export { ExportRequest } from "./components/molecules/export-button/export-butto
 export { FabAction } from "./components/molecules/fab/fab";
 export { FacetOption } from "./components/molecules/facet/facet";
 export { FactItem } from "./components/molecules/facts/facts";
+export { FeedbackKind, FeedbackRequest } from "./components/organims/feedback-form/feedback-form";
+export { ComboboxOption as ComboboxOption1 } from "./components/atoms/fields/combobox/combobox";
 export { ConvertResult, TargetFormat } from "./utils/convert";
 export { FormSubmitDetail } from "./components/atoms/form/form";
 export { GuestRow, GuestValue } from "./components/molecules/guest-picker/guest-picker";
@@ -190,6 +195,7 @@ export { NavbarLink } from "./components/organims/navbar/navbar";
 export { CategoryMenuItem as CategoryMenuItem1 } from "./components/organims/category-menu/category-menu";
 export { OnboardingSlide } from "./components/mobile/onboarding/onboarding";
 export { Courier, TrackerStep } from "./components/organims/order-tracker/order-tracker";
+export { PagerLink, PagerPage } from "./components/molecules/pager/pager";
 export { PayMethod } from "./components/molecules/pay-info/pay-info";
 export { PaymentCardBrand } from "./components/molecules/payment-card/payment-card";
 export { PinPadShuffle } from "./components/organims/pin-pad/pin-pad";
@@ -1385,8 +1391,16 @@ export namespace Components {
          */
         "workHours": string;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-feature-card`.
+     */
     interface SamiCard {
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-code-snippet`.
+     */
     interface SamiCardCode {
         /**
           * Nombre del autor.
@@ -1495,6 +1509,10 @@ export namespace Components {
          */
         "type"?: string;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-post-card`.
+     */
     interface SamiCardImage {
         /**
           * Destino del enlace de la tarjeta.
@@ -3391,6 +3409,10 @@ export namespace Components {
          */
         "size": 'sm' | 'md' | 'lg';
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-popover`.
+     */
     interface SamiDropdown {
         /**
           * Muestra un borde decorativo sobre el desplegable.
@@ -3869,6 +3891,52 @@ export namespace Components {
         "variant": 'outline' | 'filled' | 'plain';
     }
     /**
+     * Formulario para pedir mejoras, componentes nuevos o informar de errores.
+     * Valida al enviar (título y descripción obligatorios), arma la solicitud en Markdown y emite
+     * `samiSubmit` (cancelable). Con `issue-url` (p. ej. `https://github.com/tu-org/tu-repo/issues/new`)
+     * abre además la incidencia ya rellenada en una pestaña nueva: el sitio no envía nada por su cuenta.
+     */
+    interface SamiFeedbackForm {
+        /**
+          * La solicitud con los valores actuales (sin validar).
+         */
+        "getValue": () => Promise<FeedbackRequest>;
+        /**
+          * Dirección de «nueva incidencia» (GitHub, GitLab…). Si existe, al enviar se abre con el título y el texto.
+         */
+        "issueUrl"?: string;
+        /**
+          * Tipo elegido al empezar.
+         */
+        "kind"?: string;
+        /**
+          * Tipos de solicitud. Por defecto: componente nuevo, mejora, error y documentación.
+          * @default []
+         */
+        "kinds": string | FeedbackKind[];
+        /**
+          * Vacía el formulario.
+         */
+        "reset": () => Promise<void>;
+        /**
+          * Valida y envía. Devuelve la solicitud o `null` si hay errores.
+         */
+        "submit": () => Promise<FeedbackRequest | null>;
+        /**
+          * Texto del botón de enviar. Por defecto «Enviar solicitud».
+         */
+        "submitLabel"?: string;
+        /**
+          * Componentes o páginas para «¿Sobre qué?» (con buscador). Sin lista, es un campo de texto.
+          * @default []
+         */
+        "topics": string | Array<ComboboxOption1 | string>;
+        /**
+          * Comprueba los campos, muestra los errores y enfoca el primero.
+         */
+        "validate": () => Promise<boolean>;
+    }
+    /**
      * Conversor de archivos en el navegador: PDF a imagen, imágenes a PDF (una o
      * todas en un solo PDF), Word a PDF/HTML/Markdown/TXT, Excel a CSV/JSON/PDF/Word,
      * CSV y JSON a Excel/PDF/Word, Markdown/HTML/TXT a PDF y Word.
@@ -4064,6 +4132,10 @@ export namespace Components {
          */
         "toggle": boolean;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-site-footer`.
+     */
     interface SamiFooter {
     }
     /**
@@ -4094,6 +4166,10 @@ export namespace Components {
          */
         "validation": ValidationMode;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+     */
     interface SamiGrid {
         /**
           * Alineación de los elementos (`center`).
@@ -4150,6 +4226,10 @@ export namespace Components {
          */
         "value": string | GuestValue;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-topbar`.
+     */
     interface SamiHeader {
         /**
           * Alineación vertical de los elementos (align-items).
@@ -4172,6 +4252,10 @@ export namespace Components {
          */
         "position"?: string;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-topbar`.
+     */
     interface SamiHeaderMobile {
         /**
           * Posición CSS: `fixed`, `absolute`, `relative` o `sticky`.
@@ -4224,6 +4308,10 @@ export namespace Components {
          */
         "stats": string | HeroStat[];
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+     */
     interface SamiHyperlink {
         /**
           * Color de fondo (nombre del enum de colores de SAMI).
@@ -4444,6 +4532,10 @@ export namespace Components {
          */
         "zoomSrc"?: string;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+     */
     interface SamiImg {
         /**
           * Texto alternativo. Déjalo vacío solo si la imagen es decorativa.
@@ -4522,6 +4614,10 @@ export namespace Components {
          */
         "threshold": string;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-text-field`.
+     */
     interface SamiInput {
         /**
           * Alineación del texto (`left`, `center`, `right`).
@@ -4936,6 +5032,10 @@ export namespace Components {
          */
         "viewerOnly": boolean;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-list-group`.
+     */
     interface SamiList {
         /**
           * Inversión de color (0–10, según el enum de SAMI).
@@ -5009,6 +5109,10 @@ export namespace Components {
          */
         "value"?: string | string[];
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-list-group`.
+     */
     interface SamiListItem {
         /**
           * Tipo de lista a la que pertenece (`unorder` u `order`).
@@ -5151,6 +5255,10 @@ export namespace Components {
          */
         "unavailable": boolean;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-spinner`.
+     */
     interface SamiLoader {
         /**
           * Oculta el loader.
@@ -5320,6 +5428,10 @@ export namespace Components {
          */
         "value": string | LocaleValue;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-app-shell`.
+     */
     interface SamiMain {
         /**
           * Ancho del contenedor (valor CSS).
@@ -6214,18 +6326,36 @@ export namespace Components {
         "value": string;
     }
     /**
-     * Encabezado de página: título (h1), descripción y acciones a la derecha.
+     * Encabezado de página: migas, antetítulo, título (h1), descripción y acciones a la derecha.
+     * Úsalo una vez por página, al principio del contenido.
      */
     interface SamiPageHeader {
         /**
-          * Descripción (máx. ~65 caracteres por línea).
+          * Descripción (máx. ~65 caracteres por línea). Si lleva enlaces o código, ponla en el slot.
          */
         "description"?: string;
+        /**
+          * Antetítulo sobre el título: sección, categoría o versión («Componentes · Formularios»).
+         */
+        "eyebrow"?: string;
+        /**
+          * Icono del antetítulo (nombre de sami-icon).
+         */
+        "eyebrowIcon"?: string;
         /**
           * Título de la página.
           * @default ''
          */
         "heading": string;
+        /**
+          * id del título, para enlazarlo (`#…`) o para `aria-labelledby` de la sección que lo contiene.
+         */
+        "headingId"?: string;
+        /**
+          * Tamaño del título: `lg` (por defecto) o `md`, más contenido, para páginas de una guía.
+          * @default 'lg'
+         */
+        "size": 'md' | 'lg';
     }
     /**
      * Carga de la página: se ve desde el primer pintado y se apaga sola cuando la página terminó
@@ -6237,8 +6367,16 @@ export namespace Components {
      * - `wait-for="sami-app-shell, sami-chart"`: además espera a que esos componentes estén listos.
      * - En apps de una página: `show()` al cambiar de ruta y `hide()` al terminar.
      * - Mientras carga, `<html>` lleva `aria-busy="true"` y el mensaje se anuncia (role="status").
+     * - `contained`: cubre solo su contenedor (un panel que recarga datos, una vista previa) en lugar
+     *   de toda la página. No se apaga solo al cargar la página: lo manejas con `open`, `show()` y
+     *   `hide()`, y `aria-busy` va en el contenedor.
      */
     interface SamiPageLoader {
+        /**
+          * Cubre solo su contenedor en lugar de toda la página; se maneja con `open`, `show()` y `hide()`.
+          * @default false
+         */
+        "contained": boolean;
         /**
           * Lo quita (respeta `min-duration`).
          */
@@ -6281,6 +6419,42 @@ export namespace Components {
         "waitFor"?: string;
     }
     /**
+     * «Anterior» y «Siguiente» al final de una página de una guía, una documentación o un curso,
+     * con el título de cada destino. Con `pages`, añade un desplegable con todas las páginas.
+     * Son enlaces normales (`rel="prev"` y `rel="next"`); con un router de SPA, cancela `samiNavigate`.
+     */
+    interface SamiPager {
+        /**
+          * Nombre accesible de la navegación. Por defecto «Páginas».
+         */
+        "label"?: string;
+        /**
+          * Página siguiente: `{ "title": "…", "href": "…" }`.
+         */
+        "next"?: string | PagerLink;
+        /**
+          * Texto sobre el enlace siguiente. Por defecto «Siguiente».
+         */
+        "nextLabel"?: string;
+        /**
+          * Todas las páginas, para el desplegable (opcional).
+          * @default []
+         */
+        "pages": string | PagerPage[];
+        /**
+          * Texto del desplegable. Por defecto «Todas las páginas».
+         */
+        "pagesLabel"?: string;
+        /**
+          * Página anterior: `{ "title": "…", "href": "…" }`.
+         */
+        "prev"?: string | PagerLink;
+        /**
+          * Texto sobre el enlace anterior. Por defecto «Anterior».
+         */
+        "prevLabel"?: string;
+    }
+    /**
      * Paginación con rango legible ("Mostrando 1–8 de 42"), anterior/siguiente
      * y páginas con elipsis. aria-current marca la página actual.
      */
@@ -6306,6 +6480,10 @@ export namespace Components {
          */
         "total": number;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+     */
     interface SamiParagraph {
         /**
           * Alineación del texto.
@@ -8248,6 +8426,10 @@ export namespace Components {
          */
         "heading": string;
         /**
+          * id del título, para enlazarlo (`#…`) o para `aria-labelledby` de la sección que lo contiene.
+         */
+        "headingId"?: string;
+        /**
           * Nivel del título (2–4) para respetar la jerarquía de la página.
           * @default 2
          */
@@ -8481,12 +8663,20 @@ export namespace Components {
          */
         "setBreakpoint": (value: number) => Promise<void>;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-app-sidebar`.
+     */
     interface SamiSidebar {
         /**
           * Abre o cierra el menú lateral.
          */
         "show": () => Promise<void>;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-app-sidebar`.
+     */
     interface SamiSidebarDashboard {
         /**
           * Abre o cierra el menú lateral.
@@ -8628,6 +8818,10 @@ export namespace Components {
          */
         "width": string;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-carousel`.
+     */
     interface SamiSlider {
         /**
           * Muestra el indicador "Slide n/total".
@@ -8678,6 +8872,10 @@ export namespace Components {
          */
         "release": (id: string) => Promise<void>;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+     */
     interface SamiSpan {
     }
     /**
@@ -8934,6 +9132,10 @@ export namespace Components {
          */
         "status": 'open' | 'closed' | 'paused' | 'busy';
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-form`.
+     */
     interface SamiSubscriber {
         /**
           * Abre o cierra el panel de suscripción.
@@ -9008,6 +9210,10 @@ export namespace Components {
          */
         "label"?: string;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-tabs`.
+     */
     interface SamiTab {
     }
     /**
@@ -9041,6 +9247,10 @@ export namespace Components {
          */
         "variant": 'line' | 'pill';
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-badge`.
+     */
     interface SamiTag {
         /**
           * Alineación del texto.
@@ -10854,6 +11064,10 @@ export interface SamiFavoriteButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiFavoriteButtonElement;
 }
+export interface SamiFeedbackFormCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiFeedbackFormElement;
+}
 export interface SamiFileConverterCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiFileConverterElement;
@@ -10981,6 +11195,10 @@ export interface SamiOtpInputCustomEvent<T> extends CustomEvent<T> {
 export interface SamiPageLoaderCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSamiPageLoaderElement;
+}
+export interface SamiPagerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSamiPagerElement;
 }
 export interface SamiPaginationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -11691,18 +11909,30 @@ declare global {
         prototype: HTMLSamiCalendarElement;
         new (): HTMLSamiCalendarElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-feature-card`.
+     */
     interface HTMLSamiCardElement extends Components.SamiCard, HTMLStencilElement {
     }
     var HTMLSamiCardElement: {
         prototype: HTMLSamiCardElement;
         new (): HTMLSamiCardElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-code-snippet`.
+     */
     interface HTMLSamiCardCodeElement extends Components.SamiCardCode, HTMLStencilElement {
     }
     var HTMLSamiCardCodeElement: {
         prototype: HTMLSamiCardCodeElement;
         new (): HTMLSamiCardCodeElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-post-card`.
+     */
     interface HTMLSamiCardImageElement extends Components.SamiCardImage, HTMLStencilElement {
     }
     var HTMLSamiCardImageElement: {
@@ -12429,6 +12659,10 @@ declare global {
         prototype: HTMLSamiDrawerElement;
         new (): HTMLSamiDrawerElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-popover`.
+     */
     interface HTMLSamiDropdownElement extends Components.SamiDropdown, HTMLStencilElement {
     }
     var HTMLSamiDropdownElement: {
@@ -12588,6 +12822,29 @@ declare global {
         prototype: HTMLSamiFeatureCardElement;
         new (): HTMLSamiFeatureCardElement;
     };
+    interface HTMLSamiFeedbackFormElementEventMap {
+        "samiSubmit": FeedbackRequest;
+    }
+    /**
+     * Formulario para pedir mejoras, componentes nuevos o informar de errores.
+     * Valida al enviar (título y descripción obligatorios), arma la solicitud en Markdown y emite
+     * `samiSubmit` (cancelable). Con `issue-url` (p. ej. `https://github.com/tu-org/tu-repo/issues/new`)
+     * abre además la incidencia ya rellenada en una pestaña nueva: el sitio no envía nada por su cuenta.
+     */
+    interface HTMLSamiFeedbackFormElement extends Components.SamiFeedbackForm, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiFeedbackFormElementEventMap>(type: K, listener: (this: HTMLSamiFeedbackFormElement, ev: SamiFeedbackFormCustomEvent<HTMLSamiFeedbackFormElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiFeedbackFormElementEventMap>(type: K, listener: (this: HTMLSamiFeedbackFormElement, ev: SamiFeedbackFormCustomEvent<HTMLSamiFeedbackFormElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLSamiFeedbackFormElement: {
+        prototype: HTMLSamiFeedbackFormElement;
+        new (): HTMLSamiFeedbackFormElement;
+    };
     interface HTMLSamiFileConverterElementEventMap {
         "samiConvert": { items: Array<{ name: string; to: string; results: ConvertResult[] }> };
         "samiError": { name: string; code: string; message: string };
@@ -12667,6 +12924,10 @@ declare global {
         prototype: HTMLSamiFilterPillElement;
         new (): HTMLSamiFilterPillElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-site-footer`.
+     */
     interface HTMLSamiFooterElement extends Components.SamiFooter, HTMLStencilElement {
     }
     var HTMLSamiFooterElement: {
@@ -12700,6 +12961,10 @@ declare global {
         prototype: HTMLSamiFormElement;
         new (): HTMLSamiFormElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+     */
     interface HTMLSamiGridElement extends Components.SamiGrid, HTMLStencilElement {
     }
     var HTMLSamiGridElement: {
@@ -12729,12 +12994,20 @@ declare global {
         prototype: HTMLSamiGuestPickerElement;
         new (): HTMLSamiGuestPickerElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-topbar`.
+     */
     interface HTMLSamiHeaderElement extends Components.SamiHeader, HTMLStencilElement {
     }
     var HTMLSamiHeaderElement: {
         prototype: HTMLSamiHeaderElement;
         new (): HTMLSamiHeaderElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-topbar`.
+     */
     interface HTMLSamiHeaderMobileElement extends Components.SamiHeaderMobile, HTMLStencilElement {
     }
     var HTMLSamiHeaderMobileElement: {
@@ -12753,6 +13026,10 @@ declare global {
         prototype: HTMLSamiHeroElement;
         new (): HTMLSamiHeroElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+     */
     interface HTMLSamiHyperlinkElement extends Components.SamiHyperlink, HTMLStencilElement {
     }
     var HTMLSamiHyperlinkElement: {
@@ -12820,6 +13097,10 @@ declare global {
         prototype: HTMLSamiImageZoomElement;
         new (): HTMLSamiImageZoomElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+     */
     interface HTMLSamiImgElement extends Components.SamiImg, HTMLStencilElement {
     }
     var HTMLSamiImgElement: {
@@ -12850,6 +13131,10 @@ declare global {
         prototype: HTMLSamiInfiniteScrollElement;
         new (): HTMLSamiInfiniteScrollElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-text-field`.
+     */
     interface HTMLSamiInputElement extends Components.SamiInput, HTMLStencilElement {
     }
     var HTMLSamiInputElement: {
@@ -13036,6 +13321,10 @@ declare global {
         prototype: HTMLSamiLightboxElement;
         new (): HTMLSamiLightboxElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-list-group`.
+     */
     interface HTMLSamiListElement extends Components.SamiList, HTMLStencilElement {
     }
     var HTMLSamiListElement: {
@@ -13067,6 +13356,10 @@ declare global {
         prototype: HTMLSamiListGroupElement;
         new (): HTMLSamiListGroupElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-list-group`.
+     */
     interface HTMLSamiListItemElement extends Components.SamiListItem, HTMLStencilElement {
     }
     var HTMLSamiListItemElement: {
@@ -13101,6 +13394,10 @@ declare global {
         prototype: HTMLSamiListingCardElement;
         new (): HTMLSamiListingCardElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-spinner`.
+     */
     interface HTMLSamiLoaderElement extends Components.SamiLoader, HTMLStencilElement {
     }
     var HTMLSamiLoaderElement: {
@@ -13177,6 +13474,10 @@ declare global {
         prototype: HTMLSamiLocalePickerElement;
         new (): HTMLSamiLocalePickerElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-app-shell`.
+     */
     interface HTMLSamiMainElement extends Components.SamiMain, HTMLStencilElement {
     }
     var HTMLSamiMainElement: {
@@ -13513,7 +13814,8 @@ declare global {
         new (): HTMLSamiOtpInputElement;
     };
     /**
-     * Encabezado de página: título (h1), descripción y acciones a la derecha.
+     * Encabezado de página: migas, antetítulo, título (h1), descripción y acciones a la derecha.
+     * Úsalo una vez por página, al principio del contenido.
      */
     interface HTMLSamiPageHeaderElement extends Components.SamiPageHeader, HTMLStencilElement {
     }
@@ -13534,6 +13836,9 @@ declare global {
      * - `wait-for="sami-app-shell, sami-chart"`: además espera a que esos componentes estén listos.
      * - En apps de una página: `show()` al cambiar de ruta y `hide()` al terminar.
      * - Mientras carga, `<html>` lleva `aria-busy="true"` y el mensaje se anuncia (role="status").
+     * - `contained`: cubre solo su contenedor (un panel que recarga datos, una vista previa) en lugar
+     *   de toda la página. No se apaga solo al cargar la página: lo manejas con `open`, `show()` y
+     *   `hide()`, y `aria-busy` va en el contenedor.
      */
     interface HTMLSamiPageLoaderElement extends Components.SamiPageLoader, HTMLStencilElement {
         addEventListener<K extends keyof HTMLSamiPageLoaderElementEventMap>(type: K, listener: (this: HTMLSamiPageLoaderElement, ev: SamiPageLoaderCustomEvent<HTMLSamiPageLoaderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -13548,6 +13853,28 @@ declare global {
     var HTMLSamiPageLoaderElement: {
         prototype: HTMLSamiPageLoaderElement;
         new (): HTMLSamiPageLoaderElement;
+    };
+    interface HTMLSamiPagerElementEventMap {
+        "samiNavigate": { href: string; kind: 'prev' | 'next' | 'page'; originalEvent: MouseEvent };
+    }
+    /**
+     * «Anterior» y «Siguiente» al final de una página de una guía, una documentación o un curso,
+     * con el título de cada destino. Con `pages`, añade un desplegable con todas las páginas.
+     * Son enlaces normales (`rel="prev"` y `rel="next"`); con un router de SPA, cancela `samiNavigate`.
+     */
+    interface HTMLSamiPagerElement extends Components.SamiPager, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSamiPagerElementEventMap>(type: K, listener: (this: HTMLSamiPagerElement, ev: SamiPagerCustomEvent<HTMLSamiPagerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSamiPagerElementEventMap>(type: K, listener: (this: HTMLSamiPagerElement, ev: SamiPagerCustomEvent<HTMLSamiPagerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLSamiPagerElement: {
+        prototype: HTMLSamiPagerElement;
+        new (): HTMLSamiPagerElement;
     };
     interface HTMLSamiPaginationElementEventMap {
         "samiPageChange": number;
@@ -13570,6 +13897,10 @@ declare global {
         prototype: HTMLSamiPaginationElement;
         new (): HTMLSamiPaginationElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+     */
     interface HTMLSamiParagraphElement extends Components.SamiParagraph, HTMLStencilElement {
     }
     var HTMLSamiParagraphElement: {
@@ -14351,12 +14682,20 @@ declare global {
         prototype: HTMLSamiSheetElement;
         new (): HTMLSamiSheetElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-app-sidebar`.
+     */
     interface HTMLSamiSidebarElement extends Components.SamiSidebar, HTMLStencilElement {
     }
     var HTMLSamiSidebarElement: {
         prototype: HTMLSamiSidebarElement;
         new (): HTMLSamiSidebarElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-app-sidebar`.
+     */
     interface HTMLSamiSidebarDashboardElement extends Components.SamiSidebarDashboard, HTMLStencilElement {
     }
     var HTMLSamiSidebarDashboardElement: {
@@ -14408,6 +14747,10 @@ declare global {
         prototype: HTMLSamiSkeletonElement;
         new (): HTMLSamiSkeletonElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-carousel`.
+     */
     interface HTMLSamiSliderElement extends Components.SamiSlider, HTMLStencilElement {
     }
     var HTMLSamiSliderElement: {
@@ -14437,6 +14780,10 @@ declare global {
         prototype: HTMLSamiSortableElement;
         new (): HTMLSamiSortableElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+     */
     interface HTMLSamiSpanElement extends Components.SamiSpan, HTMLStencilElement {
     }
     var HTMLSamiSpanElement: {
@@ -14538,6 +14885,10 @@ declare global {
         prototype: HTMLSamiStoreCardElement;
         new (): HTMLSamiStoreCardElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-form`.
+     */
     interface HTMLSamiSubscriberElement extends Components.SamiSubscriber, HTMLStencilElement {
     }
     var HTMLSamiSubscriberElement: {
@@ -14578,6 +14929,10 @@ declare global {
         prototype: HTMLSamiSystemStatusElement;
         new (): HTMLSamiSystemStatusElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-tabs`.
+     */
     interface HTMLSamiTabElement extends Components.SamiTab, HTMLStencilElement {
     }
     var HTMLSamiTabElement: {
@@ -14607,6 +14962,10 @@ declare global {
         prototype: HTMLSamiTabsElement;
         new (): HTMLSamiTabsElement;
     };
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-badge`.
+     */
     interface HTMLSamiTagElement extends Components.SamiTag, HTMLStencilElement {
     }
     var HTMLSamiTagElement: {
@@ -15281,6 +15640,7 @@ declare global {
         "sami-facts": HTMLSamiFactsElement;
         "sami-favorite-button": HTMLSamiFavoriteButtonElement;
         "sami-feature-card": HTMLSamiFeatureCardElement;
+        "sami-feedback-form": HTMLSamiFeedbackFormElement;
         "sami-file-converter": HTMLSamiFileConverterElement;
         "sami-file-upload": HTMLSamiFileUploadElement;
         "sami-filter-pill": HTMLSamiFilterPillElement;
@@ -15330,6 +15690,7 @@ declare global {
         "sami-otp-input": HTMLSamiOtpInputElement;
         "sami-page-header": HTMLSamiPageHeaderElement;
         "sami-page-loader": HTMLSamiPageLoaderElement;
+        "sami-pager": HTMLSamiPagerElement;
         "sami-pagination": HTMLSamiPaginationElement;
         "sami-paragraph": HTMLSamiParagraphElement;
         "sami-password-field": HTMLSamiPasswordFieldElement;
@@ -16600,8 +16961,16 @@ declare namespace LocalJSX {
          */
         "workHours"?: string;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-feature-card`.
+     */
     interface SamiCard {
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-code-snippet`.
+     */
     interface SamiCardCode {
         /**
           * Nombre del autor.
@@ -16710,6 +17079,10 @@ declare namespace LocalJSX {
          */
         "type"?: string;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-post-card`.
+     */
     interface SamiCardImage {
         /**
           * Destino del enlace de la tarjeta.
@@ -18674,6 +19047,10 @@ declare namespace LocalJSX {
          */
         "size"?: 'sm' | 'md' | 'lg';
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-popover`.
+     */
     interface SamiDropdown {
         /**
           * Muestra un borde decorativo sobre el desplegable.
@@ -19148,6 +19525,40 @@ declare namespace LocalJSX {
         "variant"?: 'outline' | 'filled' | 'plain';
     }
     /**
+     * Formulario para pedir mejoras, componentes nuevos o informar de errores.
+     * Valida al enviar (título y descripción obligatorios), arma la solicitud en Markdown y emite
+     * `samiSubmit` (cancelable). Con `issue-url` (p. ej. `https://github.com/tu-org/tu-repo/issues/new`)
+     * abre además la incidencia ya rellenada en una pestaña nueva: el sitio no envía nada por su cuenta.
+     */
+    interface SamiFeedbackForm {
+        /**
+          * Dirección de «nueva incidencia» (GitHub, GitLab…). Si existe, al enviar se abre con el título y el texto.
+         */
+        "issueUrl"?: string;
+        /**
+          * Tipo elegido al empezar.
+         */
+        "kind"?: string;
+        /**
+          * Tipos de solicitud. Por defecto: componente nuevo, mejora, error y documentación.
+          * @default []
+         */
+        "kinds"?: string | FeedbackKind[];
+        /**
+          * Al enviar sin errores. Cancelable: `preventDefault()` para no abrir `issue-url` y enviarla tú.
+         */
+        "onSamiSubmit"?: (event: SamiFeedbackFormCustomEvent<FeedbackRequest>) => void;
+        /**
+          * Texto del botón de enviar. Por defecto «Enviar solicitud».
+         */
+        "submitLabel"?: string;
+        /**
+          * Componentes o páginas para «¿Sobre qué?» (con buscador). Sin lista, es un campo de texto.
+          * @default []
+         */
+        "topics"?: string | Array<ComboboxOption1 | string>;
+    }
+    /**
      * Conversor de archivos en el navegador: PDF a imagen, imágenes a PDF (una o
      * todas en un solo PDF), Word a PDF/HTML/Markdown/TXT, Excel a CSV/JSON/PDF/Word,
      * CSV y JSON a Excel/PDF/Word, Markdown/HTML/TXT a PDF y Word.
@@ -19340,6 +19751,10 @@ declare namespace LocalJSX {
          */
         "toggle"?: boolean;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-site-footer`.
+     */
     interface SamiFooter {
     }
     /**
@@ -19366,6 +19781,10 @@ declare namespace LocalJSX {
          */
         "validation"?: ValidationMode;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+     */
     interface SamiGrid {
         /**
           * Alineación de los elementos (`center`).
@@ -19422,6 +19841,10 @@ declare namespace LocalJSX {
          */
         "value"?: string | GuestValue;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-topbar`.
+     */
     interface SamiHeader {
         /**
           * Alineación vertical de los elementos (align-items).
@@ -19444,6 +19867,10 @@ declare namespace LocalJSX {
          */
         "position"?: string;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-topbar`.
+     */
     interface SamiHeaderMobile {
         /**
           * Posición CSS: `fixed`, `absolute`, `relative` o `sticky`.
@@ -19496,6 +19923,10 @@ declare namespace LocalJSX {
          */
         "stats"?: string | HeroStat[];
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+     */
     interface SamiHyperlink {
         /**
           * Color de fondo (nombre del enum de colores de SAMI).
@@ -19696,6 +20127,10 @@ declare namespace LocalJSX {
          */
         "zoomSrc"?: string;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+     */
     interface SamiImg {
         /**
           * Texto alternativo. Déjalo vacío solo si la imagen es decorativa.
@@ -19770,6 +20205,10 @@ declare namespace LocalJSX {
          */
         "threshold"?: string;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-text-field`.
+     */
     interface SamiInput {
         /**
           * Alineación del texto (`left`, `center`, `right`).
@@ -20208,6 +20647,10 @@ declare namespace LocalJSX {
          */
         "viewerOnly"?: boolean;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-list-group`.
+     */
     interface SamiList {
         /**
           * Inversión de color (0–10, según el enum de SAMI).
@@ -20289,6 +20732,10 @@ declare namespace LocalJSX {
          */
         "value"?: string | string[];
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-list-group`.
+     */
     interface SamiListItem {
         /**
           * Tipo de lista a la que pertenece (`unorder` u `order`).
@@ -20439,6 +20886,10 @@ declare namespace LocalJSX {
          */
         "unavailable"?: boolean;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-spinner`.
+     */
     interface SamiLoader {
         /**
           * Variante del loader: añade la clase `sami-loader___{type}`.
@@ -20600,6 +21051,10 @@ declare namespace LocalJSX {
          */
         "value"?: string | LocaleValue;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-app-shell`.
+     */
     interface SamiMain {
         /**
           * Ancho del contenedor (valor CSS).
@@ -21491,18 +21946,36 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * Encabezado de página: título (h1), descripción y acciones a la derecha.
+     * Encabezado de página: migas, antetítulo, título (h1), descripción y acciones a la derecha.
+     * Úsalo una vez por página, al principio del contenido.
      */
     interface SamiPageHeader {
         /**
-          * Descripción (máx. ~65 caracteres por línea).
+          * Descripción (máx. ~65 caracteres por línea). Si lleva enlaces o código, ponla en el slot.
          */
         "description"?: string;
+        /**
+          * Antetítulo sobre el título: sección, categoría o versión («Componentes · Formularios»).
+         */
+        "eyebrow"?: string;
+        /**
+          * Icono del antetítulo (nombre de sami-icon).
+         */
+        "eyebrowIcon"?: string;
         /**
           * Título de la página.
           * @default ''
          */
         "heading"?: string;
+        /**
+          * id del título, para enlazarlo (`#…`) o para `aria-labelledby` de la sección que lo contiene.
+         */
+        "headingId"?: string;
+        /**
+          * Tamaño del título: `lg` (por defecto) o `md`, más contenido, para páginas de una guía.
+          * @default 'lg'
+         */
+        "size"?: 'md' | 'lg';
     }
     /**
      * Carga de la página: se ve desde el primer pintado y se apaga sola cuando la página terminó
@@ -21514,8 +21987,16 @@ declare namespace LocalJSX {
      * - `wait-for="sami-app-shell, sami-chart"`: además espera a que esos componentes estén listos.
      * - En apps de una página: `show()` al cambiar de ruta y `hide()` al terminar.
      * - Mientras carga, `<html>` lleva `aria-busy="true"` y el mensaje se anuncia (role="status").
+     * - `contained`: cubre solo su contenedor (un panel que recarga datos, una vista previa) en lugar
+     *   de toda la página. No se apaga solo al cargar la página: lo manejas con `open`, `show()` y
+     *   `hide()`, y `aria-busy` va en el contenedor.
      */
     interface SamiPageLoader {
+        /**
+          * Cubre solo su contenedor en lugar de toda la página; se maneja con `open`, `show()` y `hide()`.
+          * @default false
+         */
+        "contained"?: boolean;
         /**
           * Logo sobre el indicador (solo `overlay`).
          */
@@ -21554,6 +22035,46 @@ declare namespace LocalJSX {
         "waitFor"?: string;
     }
     /**
+     * «Anterior» y «Siguiente» al final de una página de una guía, una documentación o un curso,
+     * con el título de cada destino. Con `pages`, añade un desplegable con todas las páginas.
+     * Son enlaces normales (`rel="prev"` y `rel="next"`); con un router de SPA, cancela `samiNavigate`.
+     */
+    interface SamiPager {
+        /**
+          * Nombre accesible de la navegación. Por defecto «Páginas».
+         */
+        "label"?: string;
+        /**
+          * Página siguiente: `{ "title": "…", "href": "…" }`.
+         */
+        "next"?: string | PagerLink;
+        /**
+          * Texto sobre el enlace siguiente. Por defecto «Siguiente».
+         */
+        "nextLabel"?: string;
+        /**
+          * Al elegir un enlace. Cancelable: `preventDefault()` para navegar con tu router.
+         */
+        "onSamiNavigate"?: (event: SamiPagerCustomEvent<{ href: string; kind: 'prev' | 'next' | 'page'; originalEvent: MouseEvent }>) => void;
+        /**
+          * Todas las páginas, para el desplegable (opcional).
+          * @default []
+         */
+        "pages"?: string | PagerPage[];
+        /**
+          * Texto del desplegable. Por defecto «Todas las páginas».
+         */
+        "pagesLabel"?: string;
+        /**
+          * Página anterior: `{ "title": "…", "href": "…" }`.
+         */
+        "prev"?: string | PagerLink;
+        /**
+          * Texto sobre el enlace anterior. Por defecto «Anterior».
+         */
+        "prevLabel"?: string;
+    }
+    /**
      * Paginación con rango legible ("Mostrando 1–8 de 42"), anterior/siguiente
      * y páginas con elipsis. aria-current marca la página actual.
      */
@@ -21583,6 +22104,10 @@ declare namespace LocalJSX {
          */
         "total"?: number;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+     */
     interface SamiParagraph {
         /**
           * Alineación del texto.
@@ -23573,6 +24098,10 @@ declare namespace LocalJSX {
          */
         "heading"?: string;
         /**
+          * id del título, para enlazarlo (`#…`) o para `aria-labelledby` de la sección que lo contiene.
+         */
+        "headingId"?: string;
+        /**
           * Nivel del título (2–4) para respetar la jerarquía de la página.
           * @default 2
          */
@@ -23802,8 +24331,16 @@ declare namespace LocalJSX {
          */
         "open"?: boolean;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-app-sidebar`.
+     */
     interface SamiSidebar {
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-app-sidebar`.
+     */
     interface SamiSidebarDashboard {
     }
     /**
@@ -23925,6 +24462,10 @@ declare namespace LocalJSX {
          */
         "width"?: string;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-carousel`.
+     */
     interface SamiSlider {
         /**
           * Muestra el indicador "Slide n/total".
@@ -23971,6 +24512,10 @@ declare namespace LocalJSX {
          */
         "pressDelay"?: number;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+     */
     interface SamiSpan {
     }
     /**
@@ -24239,6 +24784,10 @@ declare namespace LocalJSX {
          */
         "status"?: 'open' | 'closed' | 'paused' | 'busy';
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-form`.
+     */
     interface SamiSubscriber {
         /**
           * Manejador de clic opcional (reservado).
@@ -24309,6 +24858,10 @@ declare namespace LocalJSX {
          */
         "label"?: string;
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-tabs`.
+     */
     interface SamiTab {
     }
     /**
@@ -24346,6 +24899,10 @@ declare namespace LocalJSX {
          */
         "variant"?: 'line' | 'pill';
     }
+    /**
+     * Componente de la primera versión (v0).
+     * @deprecated Se retirará en la próxima versión mayor. Usa `sami-badge`.
+     */
     interface SamiTag {
         /**
           * Alineación del texto.
@@ -26698,6 +27255,13 @@ declare namespace LocalJSX {
         "level": 2 | 3 | 4;
         "variant": 'outline' | 'filled' | 'plain';
     }
+    interface SamiFeedbackFormAttributes {
+        "kinds": string | FeedbackKind[];
+        "topics": string | Array<ComboboxOption | string>;
+        "kind": string;
+        "issueUrl": string;
+        "submitLabel": string;
+    }
     interface SamiFileConverterAttributes {
         "heading": string;
         "description": string;
@@ -27164,6 +27728,10 @@ declare namespace LocalJSX {
     interface SamiPageHeaderAttributes {
         "heading": string;
         "description": string;
+        "eyebrow": string;
+        "eyebrowIcon": string;
+        "headingId": string;
+        "size": 'md' | 'lg';
     }
     interface SamiPageLoaderAttributes {
         "open": boolean;
@@ -27173,6 +27741,16 @@ declare namespace LocalJSX {
         "waitFor": string;
         "minDuration": number;
         "timeout": number;
+        "contained": boolean;
+    }
+    interface SamiPagerAttributes {
+        "prev": string | PagerLink;
+        "next": string | PagerLink;
+        "pages": string | PagerPage[];
+        "pagesLabel": string;
+        "label": string;
+        "prevLabel": string;
+        "nextLabel": string;
     }
     interface SamiPaginationAttributes {
         "page": number;
@@ -27576,6 +28154,7 @@ declare namespace LocalJSX {
         "eyebrow": string;
         "heading": string;
         "description": string;
+        "headingId": string;
         "level": 2 | 3 | 4;
         "align": 'start' | 'center';
     }
@@ -28129,6 +28708,7 @@ declare namespace LocalJSX {
         "sami-facts": Omit<SamiFacts, keyof SamiFactsAttributes> & { [K in keyof SamiFacts & keyof SamiFactsAttributes]?: SamiFacts[K] } & { [K in keyof SamiFacts & keyof SamiFactsAttributes as `attr:${K}`]?: SamiFactsAttributes[K] } & { [K in keyof SamiFacts & keyof SamiFactsAttributes as `prop:${K}`]?: SamiFacts[K] };
         "sami-favorite-button": Omit<SamiFavoriteButton, keyof SamiFavoriteButtonAttributes> & { [K in keyof SamiFavoriteButton & keyof SamiFavoriteButtonAttributes]?: SamiFavoriteButton[K] } & { [K in keyof SamiFavoriteButton & keyof SamiFavoriteButtonAttributes as `attr:${K}`]?: SamiFavoriteButtonAttributes[K] } & { [K in keyof SamiFavoriteButton & keyof SamiFavoriteButtonAttributes as `prop:${K}`]?: SamiFavoriteButton[K] };
         "sami-feature-card": Omit<SamiFeatureCard, keyof SamiFeatureCardAttributes> & { [K in keyof SamiFeatureCard & keyof SamiFeatureCardAttributes]?: SamiFeatureCard[K] } & { [K in keyof SamiFeatureCard & keyof SamiFeatureCardAttributes as `attr:${K}`]?: SamiFeatureCardAttributes[K] } & { [K in keyof SamiFeatureCard & keyof SamiFeatureCardAttributes as `prop:${K}`]?: SamiFeatureCard[K] };
+        "sami-feedback-form": Omit<SamiFeedbackForm, keyof SamiFeedbackFormAttributes> & { [K in keyof SamiFeedbackForm & keyof SamiFeedbackFormAttributes]?: SamiFeedbackForm[K] } & { [K in keyof SamiFeedbackForm & keyof SamiFeedbackFormAttributes as `attr:${K}`]?: SamiFeedbackFormAttributes[K] } & { [K in keyof SamiFeedbackForm & keyof SamiFeedbackFormAttributes as `prop:${K}`]?: SamiFeedbackForm[K] };
         "sami-file-converter": Omit<SamiFileConverter, keyof SamiFileConverterAttributes> & { [K in keyof SamiFileConverter & keyof SamiFileConverterAttributes]?: SamiFileConverter[K] } & { [K in keyof SamiFileConverter & keyof SamiFileConverterAttributes as `attr:${K}`]?: SamiFileConverterAttributes[K] } & { [K in keyof SamiFileConverter & keyof SamiFileConverterAttributes as `prop:${K}`]?: SamiFileConverter[K] };
         "sami-file-upload": Omit<SamiFileUpload, keyof SamiFileUploadAttributes> & { [K in keyof SamiFileUpload & keyof SamiFileUploadAttributes]?: SamiFileUpload[K] } & { [K in keyof SamiFileUpload & keyof SamiFileUploadAttributes as `attr:${K}`]?: SamiFileUploadAttributes[K] } & { [K in keyof SamiFileUpload & keyof SamiFileUploadAttributes as `prop:${K}`]?: SamiFileUpload[K] };
         "sami-filter-pill": Omit<SamiFilterPill, keyof SamiFilterPillAttributes> & { [K in keyof SamiFilterPill & keyof SamiFilterPillAttributes]?: SamiFilterPill[K] } & { [K in keyof SamiFilterPill & keyof SamiFilterPillAttributes as `attr:${K}`]?: SamiFilterPillAttributes[K] } & { [K in keyof SamiFilterPill & keyof SamiFilterPillAttributes as `prop:${K}`]?: SamiFilterPill[K] } & OneOf<"label", SamiFilterPill["label"], SamiFilterPillAttributes["label"]>;
@@ -28178,6 +28758,7 @@ declare namespace LocalJSX {
         "sami-otp-input": Omit<SamiOtpInput, keyof SamiOtpInputAttributes> & { [K in keyof SamiOtpInput & keyof SamiOtpInputAttributes]?: SamiOtpInput[K] } & { [K in keyof SamiOtpInput & keyof SamiOtpInputAttributes as `attr:${K}`]?: SamiOtpInputAttributes[K] } & { [K in keyof SamiOtpInput & keyof SamiOtpInputAttributes as `prop:${K}`]?: SamiOtpInput[K] };
         "sami-page-header": Omit<SamiPageHeader, keyof SamiPageHeaderAttributes> & { [K in keyof SamiPageHeader & keyof SamiPageHeaderAttributes]?: SamiPageHeader[K] } & { [K in keyof SamiPageHeader & keyof SamiPageHeaderAttributes as `attr:${K}`]?: SamiPageHeaderAttributes[K] } & { [K in keyof SamiPageHeader & keyof SamiPageHeaderAttributes as `prop:${K}`]?: SamiPageHeader[K] };
         "sami-page-loader": Omit<SamiPageLoader, keyof SamiPageLoaderAttributes> & { [K in keyof SamiPageLoader & keyof SamiPageLoaderAttributes]?: SamiPageLoader[K] } & { [K in keyof SamiPageLoader & keyof SamiPageLoaderAttributes as `attr:${K}`]?: SamiPageLoaderAttributes[K] } & { [K in keyof SamiPageLoader & keyof SamiPageLoaderAttributes as `prop:${K}`]?: SamiPageLoader[K] };
+        "sami-pager": Omit<SamiPager, keyof SamiPagerAttributes> & { [K in keyof SamiPager & keyof SamiPagerAttributes]?: SamiPager[K] } & { [K in keyof SamiPager & keyof SamiPagerAttributes as `attr:${K}`]?: SamiPagerAttributes[K] } & { [K in keyof SamiPager & keyof SamiPagerAttributes as `prop:${K}`]?: SamiPager[K] };
         "sami-pagination": Omit<SamiPagination, keyof SamiPaginationAttributes> & { [K in keyof SamiPagination & keyof SamiPaginationAttributes]?: SamiPagination[K] } & { [K in keyof SamiPagination & keyof SamiPaginationAttributes as `attr:${K}`]?: SamiPaginationAttributes[K] } & { [K in keyof SamiPagination & keyof SamiPaginationAttributes as `prop:${K}`]?: SamiPagination[K] };
         "sami-paragraph": Omit<SamiParagraph, keyof SamiParagraphAttributes> & { [K in keyof SamiParagraph & keyof SamiParagraphAttributes]?: SamiParagraph[K] } & { [K in keyof SamiParagraph & keyof SamiParagraphAttributes as `attr:${K}`]?: SamiParagraphAttributes[K] } & { [K in keyof SamiParagraph & keyof SamiParagraphAttributes as `prop:${K}`]?: SamiParagraph[K] };
         "sami-password-field": Omit<SamiPasswordField, keyof SamiPasswordFieldAttributes> & { [K in keyof SamiPasswordField & keyof SamiPasswordFieldAttributes]?: SamiPasswordField[K] } & { [K in keyof SamiPasswordField & keyof SamiPasswordFieldAttributes as `attr:${K}`]?: SamiPasswordFieldAttributes[K] } & { [K in keyof SamiPasswordField & keyof SamiPasswordFieldAttributes as `prop:${K}`]?: SamiPasswordField[K] };
@@ -28483,8 +29064,20 @@ declare module "@stencil/core" {
              * No guarda datos: la app recibe los eventos y decide (p. ej. con un sami-drawer).
              */
             "sami-calendar": LocalJSX.IntrinsicElements["sami-calendar"] & JSXBase.HTMLAttributes<HTMLSamiCalendarElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa `sami-feature-card`.
+             */
             "sami-card": LocalJSX.IntrinsicElements["sami-card"] & JSXBase.HTMLAttributes<HTMLSamiCardElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa `sami-code-snippet`.
+             */
             "sami-card-code": LocalJSX.IntrinsicElements["sami-card-code"] & JSXBase.HTMLAttributes<HTMLSamiCardCodeElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa `sami-post-card`.
+             */
             "sami-card-image": LocalJSX.IntrinsicElements["sami-card-image"] & JSXBase.HTMLAttributes<HTMLSamiCardImageElement>;
             /**
              * Carrusel de contenido (banners, tarjetas, testimonios). Cada hijo es una
@@ -28742,6 +29335,10 @@ declare module "@stencil/core" {
              * En móvil ocupa todo el ancho.
              */
             "sami-drawer": LocalJSX.IntrinsicElements["sami-drawer"] & JSXBase.HTMLAttributes<HTMLSamiDrawerElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa `sami-popover`.
+             */
             "sami-dropdown": LocalJSX.IntrinsicElements["sami-dropdown"] & JSXBase.HTMLAttributes<HTMLSamiDropdownElement>;
             /**
              * Estado vacío que enseña la interfaz: dice qué pasó y cuál es el siguiente paso.
@@ -28807,6 +29404,13 @@ declare module "@stencil/core" {
              */
             "sami-feature-card": LocalJSX.IntrinsicElements["sami-feature-card"] & JSXBase.HTMLAttributes<HTMLSamiFeatureCardElement>;
             /**
+             * Formulario para pedir mejoras, componentes nuevos o informar de errores.
+             * Valida al enviar (título y descripción obligatorios), arma la solicitud en Markdown y emite
+             * `samiSubmit` (cancelable). Con `issue-url` (p. ej. `https://github.com/tu-org/tu-repo/issues/new`)
+             * abre además la incidencia ya rellenada en una pestaña nueva: el sitio no envía nada por su cuenta.
+             */
+            "sami-feedback-form": LocalJSX.IntrinsicElements["sami-feedback-form"] & JSXBase.HTMLAttributes<HTMLSamiFeedbackFormElement>;
+            /**
              * Conversor de archivos en el navegador: PDF a imagen, imágenes a PDF (una o
              * todas en un solo PDF), Word a PDF/HTML/Markdown/TXT, Excel a CSV/JSON/PDF/Word,
              * CSV y JSON a Excel/PDF/Word, Markdown/HTML/TXT a PDF y Word.
@@ -28832,6 +29436,10 @@ declare module "@stencil/core" {
              * Sin panel (`toggle`), es un filtro de un toque («Wifi», «Piscina»).
              */
             "sami-filter-pill": LocalJSX.IntrinsicElements["sami-filter-pill"] & JSXBase.HTMLAttributes<HTMLSamiFilterPillElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa `sami-site-footer`.
+             */
             "sami-footer": LocalJSX.IntrinsicElements["sami-footer"] & JSXBase.HTMLAttributes<HTMLSamiFooterElement>;
             /**
              * Formulario. Al enviarlo valida sus campos SAMI (`checkValidity()`), marca en rojo
@@ -28843,6 +29451,10 @@ declare module "@stencil/core" {
              * solo emite `samiSubmit` (para enviarlo por código).
              */
             "sami-form": LocalJSX.IntrinsicElements["sami-form"] & JSXBase.HTMLAttributes<HTMLSamiFormElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+             */
             "sami-grid": LocalJSX.IntrinsicElements["sami-grid"] & JSXBase.HTMLAttributes<HTMLSamiGridElement>;
             /**
              * Selector de viajeros, huéspedes o pasajeros: una fila por tipo (adultos,
@@ -28851,7 +29463,15 @@ declare module "@stencil/core" {
              * `getSummary()` devuelve el texto corto: «2 adultos · 1 niño».
              */
             "sami-guest-picker": LocalJSX.IntrinsicElements["sami-guest-picker"] & JSXBase.HTMLAttributes<HTMLSamiGuestPickerElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa `sami-topbar`.
+             */
             "sami-header": LocalJSX.IntrinsicElements["sami-header"] & JSXBase.HTMLAttributes<HTMLSamiHeaderElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa `sami-topbar`.
+             */
             "sami-header-mobile": LocalJSX.IntrinsicElements["sami-header-mobile"] & JSXBase.HTMLAttributes<HTMLSamiHeaderMobileElement>;
             /**
              * Portada de un sitio o de una página de servicio: antetítulo, título (h1),
@@ -28860,6 +29480,10 @@ declare module "@stencil/core" {
              * Colores y medidas en tokens: --sami-hero-overlay, --sami-hero-min-height.
              */
             "sami-hero": LocalJSX.IntrinsicElements["sami-hero"] & JSXBase.HTMLAttributes<HTMLSamiHeroElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+             */
             "sami-hyperlink": LocalJSX.IntrinsicElements["sami-hyperlink"] & JSXBase.HTMLAttributes<HTMLSamiHyperlinkElement>;
             /**
              * Icono de interfaz.
@@ -28882,6 +29506,10 @@ declare module "@stencil/core" {
              * cambiar de foto. Con varias imágenes muestra miniaturas debajo o al lado.
              */
             "sami-image-zoom": LocalJSX.IntrinsicElements["sami-image-zoom"] & JSXBase.HTMLAttributes<HTMLSamiImageZoomElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+             */
             "sami-img": LocalJSX.IntrinsicElements["sami-img"] & JSXBase.HTMLAttributes<HTMLSamiImgElement>;
             /**
              * Scroll infinito: ponlo al final de una lista. Cuando queda a `threshold` del borde
@@ -28891,6 +29519,10 @@ declare module "@stencil/core" {
              * navegador no tiene IntersectionObserver, para teclado y lectores de pantalla.
              */
             "sami-infinite-scroll": LocalJSX.IntrinsicElements["sami-infinite-scroll"] & JSXBase.HTMLAttributes<HTMLSamiInfiniteScrollElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa `sami-text-field`.
+             */
             "sami-input": LocalJSX.IntrinsicElements["sami-input"] & JSXBase.HTMLAttributes<HTMLSamiInputElement>;
             /**
              * Banner para instalar la web como app (PWA). En Chrome, Edge y Samsung Internet usa el
@@ -28959,6 +29591,10 @@ declare module "@stencil/core" {
              * celda con una llamada a la acción («¿Necesita algo parecido? Cotizar»).
              */
             "sami-lightbox": LocalJSX.IntrinsicElements["sami-lightbox"] & JSXBase.HTMLAttributes<HTMLSamiLightboxElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa `sami-list-group`.
+             */
             "sami-list": LocalJSX.IntrinsicElements["sami-list"] & JSXBase.HTMLAttributes<HTMLSamiListElement>;
             /**
              * Lista de elementos con el mismo formato: ajustes, bandejas, selección de
@@ -28968,6 +29604,10 @@ declare module "@stencil/core" {
              * - `single` / `multiple`: radios o casillas nativos dentro de un `fieldset`.
              */
             "sami-list-group": LocalJSX.IntrinsicElements["sami-list-group"] & JSXBase.HTMLAttributes<HTMLSamiListGroupElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa `sami-list-group`.
+             */
             "sami-list-item": LocalJSX.IntrinsicElements["sami-list-item"] & JSXBase.HTMLAttributes<HTMLSamiListItemElement>;
             /**
              * Tarjeta de resultado para catálogos de reservas: tours, alojamientos,
@@ -28980,6 +29620,10 @@ declare module "@stencil/core" {
              *   funcionando por separado.
              */
             "sami-listing-card": LocalJSX.IntrinsicElements["sami-listing-card"] & JSXBase.HTMLAttributes<HTMLSamiListingCardElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa `sami-spinner`.
+             */
             "sami-loader": LocalJSX.IntrinsicElements["sami-loader"] & JSXBase.HTMLAttributes<HTMLSamiLoaderElement>;
             /**
              * Carga a pantalla completa: bloquea la app mientras termina algo que no se puede
@@ -29003,6 +29647,10 @@ declare module "@stencil/core" {
              * Las secciones sin opciones no se muestran.
              */
             "sami-locale-picker": LocalJSX.IntrinsicElements["sami-locale-picker"] & JSXBase.HTMLAttributes<HTMLSamiLocalePickerElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa `sami-app-shell`.
+             */
             "sami-main": LocalJSX.IntrinsicElements["sami-main"] & JSXBase.HTMLAttributes<HTMLSamiMainElement>;
             /**
              * Mapa de teselas (OpenStreetMap por defecto) con marcadores, ficha al
@@ -29119,7 +29767,8 @@ declare module "@stencil/core" {
              */
             "sami-otp-input": LocalJSX.IntrinsicElements["sami-otp-input"] & JSXBase.HTMLAttributes<HTMLSamiOtpInputElement>;
             /**
-             * Encabezado de página: título (h1), descripción y acciones a la derecha.
+             * Encabezado de página: migas, antetítulo, título (h1), descripción y acciones a la derecha.
+             * Úsalo una vez por página, al principio del contenido.
              */
             "sami-page-header": LocalJSX.IntrinsicElements["sami-page-header"] & JSXBase.HTMLAttributes<HTMLSamiPageHeaderElement>;
             /**
@@ -29132,13 +29781,26 @@ declare module "@stencil/core" {
              * - `wait-for="sami-app-shell, sami-chart"`: además espera a que esos componentes estén listos.
              * - En apps de una página: `show()` al cambiar de ruta y `hide()` al terminar.
              * - Mientras carga, `<html>` lleva `aria-busy="true"` y el mensaje se anuncia (role="status").
+             * - `contained`: cubre solo su contenedor (un panel que recarga datos, una vista previa) en lugar
+             *   de toda la página. No se apaga solo al cargar la página: lo manejas con `open`, `show()` y
+             *   `hide()`, y `aria-busy` va en el contenedor.
              */
             "sami-page-loader": LocalJSX.IntrinsicElements["sami-page-loader"] & JSXBase.HTMLAttributes<HTMLSamiPageLoaderElement>;
+            /**
+             * «Anterior» y «Siguiente» al final de una página de una guía, una documentación o un curso,
+             * con el título de cada destino. Con `pages`, añade un desplegable con todas las páginas.
+             * Son enlaces normales (`rel="prev"` y `rel="next"`); con un router de SPA, cancela `samiNavigate`.
+             */
+            "sami-pager": LocalJSX.IntrinsicElements["sami-pager"] & JSXBase.HTMLAttributes<HTMLSamiPagerElement>;
             /**
              * Paginación con rango legible ("Mostrando 1–8 de 42"), anterior/siguiente
              * y páginas con elipsis. aria-current marca la página actual.
              */
             "sami-pagination": LocalJSX.IntrinsicElements["sami-pagination"] & JSXBase.HTMLAttributes<HTMLSamiPaginationElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+             */
             "sami-paragraph": LocalJSX.IntrinsicElements["sami-paragraph"] & JSXBase.HTMLAttributes<HTMLSamiParagraphElement>;
             /**
              * Contraseña con botón mostrar/ocultar, medidor de fuerza y lista de
@@ -29435,7 +30097,15 @@ declare module "@stencil/core" {
              * Se cierra con Esc, con el fondo, con el botón «atrás» de Android o con `dismiss()`.
              */
             "sami-sheet": LocalJSX.IntrinsicElements["sami-sheet"] & JSXBase.HTMLAttributes<HTMLSamiSheetElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa `sami-app-sidebar`.
+             */
             "sami-sidebar": LocalJSX.IntrinsicElements["sami-sidebar"] & JSXBase.HTMLAttributes<HTMLSamiSidebarElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa `sami-app-sidebar`.
+             */
             "sami-sidebar-dashboard": LocalJSX.IntrinsicElements["sami-sidebar-dashboard"] & JSXBase.HTMLAttributes<HTMLSamiSidebarDashboardElement>;
             /**
              * Firma con el dedo, el lápiz o el ratón. El trazo se suaviza y su grosor sigue la
@@ -29456,6 +30126,10 @@ declare module "@stencil/core" {
              * Marcador de carga con la forma del contenido final (evita saltos de layout).
              */
             "sami-skeleton": LocalJSX.IntrinsicElements["sami-skeleton"] & JSXBase.HTMLAttributes<HTMLSamiSkeletonElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa `sami-carousel`.
+             */
             "sami-slider": LocalJSX.IntrinsicElements["sami-slider"] & JSXBase.HTMLAttributes<HTMLSamiSliderElement>;
             /**
              * Lista reordenable con arrastre (ratón, táctil) y con teclado: en el asa,
@@ -29464,6 +30138,10 @@ declare module "@stencil/core" {
              * ←/→ pasan el elemento levantado a la lista anterior o siguiente del grupo.
              */
             "sami-sortable": LocalJSX.IntrinsicElements["sami-sortable"] & JSXBase.HTMLAttributes<HTMLSamiSortableElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa el elemento HTML nativo con las clases de SAMI.
+             */
             "sami-span": LocalJSX.IntrinsicElements["sami-span"] & JSXBase.HTMLAttributes<HTMLSamiSpanElement>;
             /**
              * Indicador de carga para esperas cortas sin forma conocida (para contenido
@@ -29498,6 +30176,10 @@ declare module "@stencil/core" {
              * marca el local cerrado («Abre a las 18:00»), en pausa u ocupado.
              */
             "sami-store-card": LocalJSX.IntrinsicElements["sami-store-card"] & JSXBase.HTMLAttributes<HTMLSamiStoreCardElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa `sami-form`.
+             */
             "sami-subscriber": LocalJSX.IntrinsicElements["sami-subscriber"] & JSXBase.HTMLAttributes<HTMLSamiSubscriberElement>;
             /**
              * Interruptor para ajustes que se aplican al instante (activar/desactivar).
@@ -29512,6 +30194,10 @@ declare module "@stencil/core" {
              * actualiza solo (cada segundo la hora; el resto cuando cambia).
              */
             "sami-system-status": LocalJSX.IntrinsicElements["sami-system-status"] & JSXBase.HTMLAttributes<HTMLSamiSystemStatusElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa `sami-tabs`.
+             */
             "sami-tab": LocalJSX.IntrinsicElements["sami-tab"] & JSXBase.HTMLAttributes<HTMLSamiTabElement>;
             /**
              * Pestañas accesibles (patrón WAI-ARIA Tabs).
@@ -29520,6 +30206,10 @@ declare module "@stencil/core" {
              * Teclado: ← → cambian de pestaña, Inicio/Fin van a la primera/última.
              */
             "sami-tabs": LocalJSX.IntrinsicElements["sami-tabs"] & JSXBase.HTMLAttributes<HTMLSamiTabsElement>;
+            /**
+             * Componente de la primera versión (v0).
+             * @deprecated Se retirará en la próxima versión mayor. Usa `sami-badge`.
+             */
             "sami-tag": LocalJSX.IntrinsicElements["sami-tag"] & JSXBase.HTMLAttributes<HTMLSamiTagElement>;
             /**
              * Campo de texto con etiqueta, ayuda y error asociados (aria-describedby).

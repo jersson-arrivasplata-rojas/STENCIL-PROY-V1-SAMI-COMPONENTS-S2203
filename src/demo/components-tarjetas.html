@@ -165,15 +165,12 @@
   <div class="sami-gallery-wrap">
     <div class="sami-gallery-cats">
       <section class="sami-gallery-cat" id="sami-gallery-cat-tarjetas" data-icon="credit-card" aria-labelledby="sami-gallery-cat-tarjetas-h">
-        <header class="sami-gallery-cat__head">
-          <h1 class="sami-gallery-cat__title" id="sami-gallery-cat-tarjetas-h">Tarjetas</h1>
-          <p class="sami-gallery-cat__desc">Tarjetas de estadística, servicio, artículo, producto, alojamiento, curso, video, evento, contacto y pago.</p>
-        </header>
+        <sami-page-header class="sami-gallery-cat__head" size="md" heading="Tarjetas" heading-id="sami-gallery-cat-tarjetas-h" description="Tarjetas de estadística, servicio, artículo, producto, alojamiento, curso, video, evento, contacto y pago."></sami-page-header>
         <div class="sami-gallery-grid">
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-rcard">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-rcard">Tarjeta de informe</h3>
           <sami-report-card id="sami-gallery-rcard" report-id="ventas-mes" heading="Ventas del mes" description="Ingresos por semana, todas las sedes" value="S/ 84 200" change="+12,4 %" change-tone="success" meta="Actualizado hace 2 h" schedule="Lunes 8:00" chart-type="area" data='{"labels":["S1","S2","S3","S4"],"series":[{"name":"Ventas","values":[18200,20500,21900,23600]}]}'></sami-report-card>
-          <p id="sami-gallery-rcard-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
+          <p id="sami-gallery-rcard-out" class="sami-small sami-text-muted sami-mt-2" role="status"></p>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-report-card id="sami-gallery-rcard" report-id="ventas-mes" heading="Ventas del mes" description="Ingresos por semana, todas las sedes" value="S/ 84 200" change="+12,4 %" change-tone="success" meta="Actualizado hace 2 h" schedule="Lunes 8:00" chart-type="area" data='{"labels":["S1","S2","S3","S4"],"series":[{"name":"Ventas","values":[18200,20500,21900,23600]}]}'></sami-report-card>
@@ -312,7 +309,7 @@
               </div>
             </div>
           </article>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <div class="sami-grid sami-grid-fit sami-gap-5" style="--sami-min: 260px">
@@ -448,7 +445,7 @@
             <sami-feature-card icon="scale" badge="Popular" heading="Conciliación" description="Acuerdos con validez legal, sin juicio." href="#" link-label="Ver costos"></sami-feature-card>
             <sami-feature-card image="img/oficina.svg" variant="filled" heading="Consultoría" description="Arquitectura y auditoría de accesibilidad."></sami-feature-card>
           </div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-feature-card number="01" heading="Estructuras metálicas" description="Diseño, fabricación y montaje." items='["Planos de taller","Montaje en obra"]' href="#"></sami-feature-card>
@@ -465,7 +462,7 @@
             <sami-post-card heading="Microfrontends que comparten idioma y tema" href="#" image="img/cursos/datos.svg" category="Arquitectura" date="2026-02-02" read-time="8" excerpt="Un bus de eventos, un solo SAMI y atributos en html para coordinar varias apps." author="Norte Labs"></sami-post-card>
           </div>
           <sami-post-card layout="horizontal" heading="Guía rápida de tokens" href="#" image="img/cursos/diseno.svg" category="Diseño" date="2026-01-20" read-time="4" excerpt="Colores, bordes y tipografía desde un solo lugar."></sami-post-card>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-post-card heading="Formularios accesibles con pattern" href="#" image="img/cursos/programacion.svg" category="Frontend" date="2026-03-14" read-time="6" excerpt="Validación con expresiones regulares, mensajes claros y foco en el primer error." tags='["Accesibilidad","Formularios"]'></sami-post-card>
@@ -484,7 +481,7 @@
             <sami-product-card heading="Suspiro de la casa" description="Manjar y merengue al oporto." image="img/comida/postre.svg" price="12" currency="PEN" sold-out action="button" action-label="Agregar"></sami-product-card>
           </div>
           <div class="sami-mt-4"><sami-product-card layout="horizontal" heading="Ceviche clásico" description="Pescado del día con leche de tigre, camote y choclo." image="img/comida/ceviche.svg" price="36" currency="PEN" rating="4.9" rating-count="640" tags='["Picante opcional"]' action="stepper" quantity="1"></sami-product-card></div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-store-card heading="Sabores del Norte" href="#sami-gallery-title-store" image="img/comida/lomo.svg" cuisine="Criolla · Parrillas" rating="4.8" rating-count="2140" delivery-time="25-35" delivery-fee="0" min-order="20" distance="1.2" promo="20 % en tu primer pedido" currency="PEN"></sami-store-card>
@@ -509,7 +506,7 @@
           <div class="sami-mt-4"><sami-listing-card id="sami-gallery-lc-4" layout="horizontal" heading="Casa Bahía Serena" href="#sami-gallery-title-lcard" eyebrow="Servicio reservable" eyebrow-icon="bed" location="Paracas, Perú" badge="Reservable" image-tag="Alojamiento" rating="4.5" reviews="76" price="260" price-from price-unit="por noche" currency="PEN">
             <div slot="actions" class="sami-gallery-row"><sami-button size="sm" variant="ghost" icon="plus" label="Mi viaje"></sami-button><sami-button size="sm" variant="primary" label="Reservar"></sami-button></div>
           </sami-listing-card></div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-listing-card id="sami-gallery-lc-1" heading="Hostal Sol de Piedra" href="#sami-gallery-title-lcard" eyebrow="Servicio reservable" eyebrow-icon="bed" location="Cusco, Perú" badge="Reservable" badge-icon="calendar-check" image-tag="Alojamiento" rating="4.8" reviews="312" price="180" price-from price-unit="por noche" price-note="Importe ilustrativo" currency="PEN"></sami-listing-card>
@@ -533,7 +530,7 @@
             <sami-course-card heading="Análisis de datos con hojas de cálculo" href="#sami-gallery-title-course" image="img/cursos/datos.svg" provider="Norte Academia" instructor="Mateo Quispe" rating="4.7" reviews="1840" level="beginner" duration="4 h 45 min" lessons="26" certificate price="0" currency="USD"></sami-course-card>
           </div>
           <div class="sami-mt-4"><sami-course-card layout="horizontal" heading="Programación web desde cero" href="#sami-gallery-title-course" image="img/cursos/programacion.svg" provider="Norte Academia" instructor="Valeria Soto" rating="4.9" reviews="5120" level="beginner" duration="12 h" lessons="64" certificate progress="40"></sami-course-card></div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-course-card heading="Diseño de interfaces accesibles" href="#sami-gallery-title-course" image="img/cursos/diseno.svg" provider="Norte Academia" instructor="Lucía Paredes" rating="4.8" reviews="2310" level="intermediate" duration="6 h 20 min" lessons="32" skills='["Figma","Accesibilidad"]' certificate price="49" old-price="89" currency="USD" badge="Más vendido"></sami-course-card>
@@ -551,7 +548,7 @@
             <sami-video-card heading="En vivo: feria gastronómica" href="#sami-gallery-title-vcard" thumbnail="img/eventos/feria.svg" channel="Norte TV" views="3200" live></sami-video-card>
           </div>
           <div class="sami-mt-4" style="max-width: 420px"><sami-video-card layout="horizontal" heading="Concierto completo: Orquesta Juvenil" href="#sami-gallery-title-vcard" thumbnail="img/eventos/concierto.svg" channel="Norte Tickets" verified views="1300000" duration="5420"></sami-video-card></div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-video-card id="sami-gallery-vc-1" heading="Ceviche en 10 minutos" href="#sami-gallery-title-vcard" thumbnail="img/comida/ceviche.svg" channel="Cocina Norte" verified views="184000" duration="642"></sami-video-card>
@@ -572,7 +569,7 @@
             <sami-event-card id="sami-gallery-ev-2" heading="Final del torneo de clubes" href="#sami-gallery-title-event" image="img/eventos/futbol.svg" venue="Estadio Norte" city="Trujillo" category="Deportes" price-from="35" currency="PEN" status="soldout"></sami-event-card>
           </div>
           <div class="sami-mt-4"><sami-ticket id="sami-gallery-ticket" heading="Orquesta Sinfónica Juvenil" venue="Gran Teatro Norte, Lima" zone="Platea" row="C" seat="7" gate="Puerta 3" holder="Ana Pérez" kind="Adulto" code="NT-9QX2-0710" image="img/eventos/concierto.svg"></sami-ticket></div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-event-card id="sami-gallery-ev-1" heading="Festival Norte de Verano" href="#sami-gallery-title-event" image="img/eventos/festival.svg" more-dates="1" venue="Explanada Sur" city="Lima" category="Música" price-from="120" currency="PEN" status="few"></sami-event-card>
@@ -594,7 +591,7 @@
             <sami-share variant="buttons" url="https://norte.example/r/demo" text="Mira esta ficha en Norte Casa"></sami-share>
             <div class="sami-gallery-row"><sami-share variant="menu" url="https://norte.example/r/demo"></sami-share><sami-share variant="menu" icon-only url="https://norte.example/r/demo"></sami-share></div>
           </div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-contact-card name="Inmobiliaria Norte Casa" role="Agente: Rosa Villanueva" verified response-time="Responde en menos de 1 hora" hours="Lun a sáb, 9:00 a 19:00" phone="+51 900 000 315" mask-phone whatsapp="+51900000315" email="ventas@norte.example" action-label="Solicitar visita" action-icon="calendar"></sami-contact-card>
@@ -614,7 +611,7 @@
               <sami-select size="sm" id="sami-gallery-pcard-theme" label="Tema" label-position="inline" value="blue" options='[{"value":"blue","label":"Azul"},{"value":"dark","label":"Oscuro"},{"value":"green","label":"Verde"},{"value":"violet","label":"Violeta"}]'></sami-select>
             </div>
           </div>
-
+
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-payment-card id="sami-gallery-pcard" brand="visa" last4="4242" holder="ANA TORRES" expiry="08/28" bank="Banco Andino" cvc="123"></sami-payment-card>
@@ -636,39 +633,7 @@
       </section>
     </div>
 
-    <nav class="sami-docs-pager" id="sami-docs-pager" aria-label="Páginas de la documentación">
-      <a class="sami-docs-pager__link is-prev" href="components-graficos.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Gráficos e indicadores</span></a>
-      <a class="sami-docs-pager__link is-next" href="components-medios.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Medios e imágenes</span></a>
-      <details class="sami-docs-pager__all">
-        <summary>Todas las categorías</summary>
-        <ol>
-        <li><a href="components-diseno.html">Diseño y rejilla</a></li>
-        <li><a href="components-botones.html">Botones</a></li>
-        <li><a href="components-identidad.html">Avatares, insignias y marca</a></li>
-        <li><a href="components-formularios.html">Formularios y campos</a></li>
-        <li><a href="components-fechas.html">Fechas y horas</a></li>
-        <li><a href="components-widgets.html">Widgets</a></li>
-        <li><a href="components-navegacion.html">Navegación</a></li>
-        <li><a href="components-busqueda.html">Búsqueda y filtros</a></li>
-        <li><a href="components-alertas.html">Alertas y avisos</a></li>
-        <li><a href="components-capas.html">Modales y capas</a></li>
-        <li><a href="components-tablas.html">Tablas</a></li>
-        <li><a href="components-listas.html">Listas y árboles</a></li>
-        <li><a href="components-graficos.html">Gráficos e indicadores</a></li>
-        <li><strong aria-current="page">Tarjetas</strong></li>
-        <li><a href="components-medios.html">Medios e imágenes</a></li>
-        <li><a href="components-mapas.html">Mapas</a></li>
-        <li><a href="components-comercio.html">Carrito, precios y pagos</a></li>
-        <li><a href="components-documentos.html">Documentos y exportación</a></li>
-        <li><a href="components-colaboracion.html">Colaboración</a></li>
-        <li><a href="components-herramientas.html">Herramientas</a></li>
-        <li><a href="components-sitios.html">Secciones de sitio web</a></li>
-        <li><a href="components-referencia.html">Sitios de referencia</a></li>
-        <li><a href="components-turismo.html">Viajes y turismo</a></li>
-        <li><a href="components-movil.html">Móvil e híbridas</a></li>
-        </ol>
-      </details>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Páginas de la documentación" prev='{"title":"Gráficos e indicadores","href":"components-graficos.html"}' next='{"title":"Medios e imágenes","href":"components-medios.html"}' pages-label="Todas las categorías" pages='[{"label":"Diseño y rejilla","href":"components-diseno.html"},{"label":"Botones","href":"components-botones.html"},{"label":"Avatares, insignias y marca","href":"components-identidad.html"},{"label":"Formularios y campos","href":"components-formularios.html"},{"label":"Fechas y horas","href":"components-fechas.html"},{"label":"Widgets","href":"components-widgets.html"},{"label":"Navegación","href":"components-navegacion.html"},{"label":"Búsqueda y filtros","href":"components-busqueda.html"},{"label":"Alertas y avisos","href":"components-alertas.html"},{"label":"Modales y capas","href":"components-capas.html"},{"label":"Tablas","href":"components-tablas.html"},{"label":"Listas y árboles","href":"components-listas.html"},{"label":"Gráficos e indicadores","href":"components-graficos.html"},{"label":"Tarjetas","href":"components-tarjetas.html","current":true},{"label":"Medios e imágenes","href":"components-medios.html"},{"label":"Mapas","href":"components-mapas.html"},{"label":"Carrito, precios y pagos","href":"components-comercio.html"},{"label":"Documentos y exportación","href":"components-documentos.html"},{"label":"Colaboración","href":"components-colaboracion.html"},{"label":"Herramientas","href":"components-herramientas.html"},{"label":"Secciones de sitio web","href":"components-sitios.html"},{"label":"Sitios de referencia","href":"components-referencia.html"},{"label":"Viajes y turismo","href":"components-turismo.html"},{"label":"Móvil e híbridas","href":"components-movil.html"}]'></sami-pager>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

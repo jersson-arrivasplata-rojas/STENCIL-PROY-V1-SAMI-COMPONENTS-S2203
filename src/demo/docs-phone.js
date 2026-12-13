@@ -181,7 +181,8 @@ export function setupPhonePreview() {
   const cards = document.querySelectorAll('section.sami-gallery-card');
   if (!cards.length) {
     // Páginas de la guía sin tarjetas (Marca, Solo CSS, Personalizar…): la página entera en un teléfono
-    const head = document.querySelector('.sami-docs-page-head, .sami-docs-hero');
+    // El selector va en el hueco de acciones de la cabecera (sami-page-header, slot="actions")
+    const head = document.querySelector('.sami-docs-head-actions');
     if (head) setupPageView(head, { iconOnly: false });
     return;
   }

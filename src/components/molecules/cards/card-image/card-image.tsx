@@ -1,7 +1,13 @@
 import { Component, Element, h, Prop } from '@stencil/core';
+import { warnDeprecated } from '../../../../utils/deprecated';
 import { safeUrl } from '../../../../utils/sanitize';
 import { hostChildren } from '../../../../utils/slots';
 
+/**
+ * Componente de la primera versión (v0).
+ *
+ * @deprecated Se retirará en la próxima versión mayor. Usa `sami-post-card`.
+ */
 @Component({
   tag: 'sami-card-image',
   styleUrl: 'card-image.scss'
@@ -20,6 +26,7 @@ export class CardImage {
     //console.log(this.host)
   }
   componentWillLoad(){
+    warnDeprecated('sami-card-image', 'sami-post-card');
     const className: string = this.host.className;
     this.class = (className).split(' ');
     this.host.className = '';

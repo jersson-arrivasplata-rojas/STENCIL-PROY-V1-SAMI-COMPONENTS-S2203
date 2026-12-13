@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Fechas y horas","href":"components-fechas.html"},{"label":"Formulario de evento"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="calendar" size="14"></sami-icon> Fechas y horas</p>
-      <h1 class="sami-docs-page-title">Formulario de evento</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Formulario de evento" eyebrow="Fechas y horas" eyebrow-icon="calendar">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Fechas y horas","href":"components-fechas.html"},{"label":"Formulario de evento"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Formulario para crear o editar un evento de <code>sami-calendar</code>: título obligatorio, asistentes (personas sugeridas o correos), fecha y horas, todo el día, zona horaria, repetición, ubicación, reunión en línea, opciones (disponibilidad, aviso, privacidad, color) y descripción con formato. No trae botones: llama a <code>submit()</code> desde los del modal o la página y escucha <code>samiSubmit</code>.</p>
       
       <div class="sami-docs-comp-meta">
@@ -182,7 +180,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-event-form&gt;&lt;/sami-event-form&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-fechas.html" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/event-form/event-form.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/event-form/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -422,10 +420,7 @@ export interface CalendarEvent {
       <h3 class="sami-docs-h3">En Fechas y horas</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-calendar.html"><span>Calendario</span><code translate="no">sami-calendar</code></a></li><li><a class="sami-docs-chip" href="componente-range-calendar.html"><span>Calendario de rango</span><code translate="no">sami-range-calendar</code></a></li><li><a class="sami-docs-chip" href="componente-weekly-hours.html"><span>Horario semanal</span><code translate="no">sami-weekly-hours</code></a></li><li><a class="sami-docs-chip" href="componente-time-slots.html"><span>Horarios disponibles</span><code translate="no">sami-time-slots</code></a></li><li><a class="sami-docs-chip" href="componente-date-picker.html"><span>Selector de fecha</span><code translate="no">sami-date-picker</code></a></li><li><a class="sami-docs-chip" href="componente-time-picker.html"><span>Selector de hora</span><code translate="no">sami-time-picker</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-range-calendar.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Calendario de rango</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-weekly-hours.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Horario semanal</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Calendario de rango","href":"componente-range-calendar.html"}' next='{"title":"Horario semanal","href":"componente-weekly-hours.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-live-h","label":"Ejemplo básico","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

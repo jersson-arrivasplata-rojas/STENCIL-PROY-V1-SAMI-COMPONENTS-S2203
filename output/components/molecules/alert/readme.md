@@ -45,6 +45,7 @@ Para confirmaciones pasajeras de una acción, usa toast().
 
 ### Used by
 
+ - [sami-feedback-form](../../organims/feedback-form)
  - [sami-theme-editor](../../organims/theme-editor)
 
 ### Depends on
@@ -58,6 +59,7 @@ graph TD;
   sami-alert --> sami-icon
   sami-alert --> sami-button
   sami-button --> sami-icon
+  sami-feedback-form --> sami-alert
   sami-theme-editor --> sami-alert
   style sami-alert fill:#f9f,stroke:#333,stroke-width:4px
 ```

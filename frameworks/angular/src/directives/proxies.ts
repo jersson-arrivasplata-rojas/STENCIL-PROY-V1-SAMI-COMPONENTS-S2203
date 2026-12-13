@@ -2046,6 +2046,37 @@ export declare interface SamiFeatureCard extends Components.SamiFeatureCard {}
 
 
 @ProxyCmp({
+  inputs: ['issueUrl', 'kind', 'kinds', 'submitLabel', 'topics'],
+  methods: ['validate', 'getValue', 'submit', 'reset']
+})
+@Component({
+  selector: 'sami-feedback-form',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['issueUrl', 'kind', 'kinds', 'submitLabel', 'topics'],
+})
+export class SamiFeedbackForm {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiSubmit']);
+  }
+}
+
+
+import type { FeedbackRequest as ISamiFeedbackFormFeedbackRequest } from '@jersson-arrivasplata-rojas/sami';
+
+export declare interface SamiFeedbackForm extends Components.SamiFeedbackForm {
+  /**
+   * Al enviar sin errores. Cancelable: `preventDefault()` para no abrir `issue-url` y enviarla tú.
+   */
+  samiSubmit: EventEmitter<CustomEvent<ISamiFeedbackFormFeedbackRequest>>;
+}
+
+
+@ProxyCmp({
   inputs: ['accept', 'autoConvert', 'description', 'heading', 'maxFiles', 'maxSizeMb', 'merge', 'pageSize', 'quality', 'target'],
   methods: ['addFiles', 'convertAll', 'getResults', 'clear']
 })
@@ -3456,14 +3487,14 @@ export declare interface SamiOtpInput extends Components.SamiOtpInput {
 
 
 @ProxyCmp({
-  inputs: ['description', 'heading']
+  inputs: ['description', 'eyebrow', 'eyebrowIcon', 'heading', 'headingId', 'size']
 })
 @Component({
   selector: 'sami-page-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['description', 'heading'],
+  inputs: ['description', 'eyebrow', 'eyebrowIcon', 'heading', 'headingId', 'size'],
 })
 export class SamiPageHeader {
   protected el: HTMLElement;
@@ -3478,7 +3509,7 @@ export declare interface SamiPageHeader extends Components.SamiPageHeader {}
 
 
 @ProxyCmp({
-  inputs: ['logo', 'message', 'minDuration', 'open', 'timeout', 'variant', 'waitFor'],
+  inputs: ['contained', 'logo', 'message', 'minDuration', 'open', 'timeout', 'variant', 'waitFor'],
   methods: ['show', 'hide']
 })
 @Component({
@@ -3486,7 +3517,7 @@ export declare interface SamiPageHeader extends Components.SamiPageHeader {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['logo', 'message', 'minDuration', 'open', 'timeout', 'variant', 'waitFor'],
+  inputs: ['contained', 'logo', 'message', 'minDuration', 'open', 'timeout', 'variant', 'waitFor'],
 })
 export class SamiPageLoader {
   protected el: HTMLElement;
@@ -3503,6 +3534,34 @@ export declare interface SamiPageLoader extends Components.SamiPageLoader {
    * Se emite al quitarse.
    */
   samiLoaded: EventEmitter<CustomEvent<void>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['label', 'next', 'nextLabel', 'pages', 'pagesLabel', 'prev', 'prevLabel']
+})
+@Component({
+  selector: 'sami-pager',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['label', 'next', 'nextLabel', 'pages', 'pagesLabel', 'prev', 'prevLabel'],
+})
+export class SamiPager {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    proxyOutputs(this, this.el, ['samiNavigate']);
+  }
+}
+
+
+export declare interface SamiPager extends Components.SamiPager {
+  /**
+   * Al elegir un enlace. Cancelable: `preventDefault()` para navegar con tu router.
+   */
+  samiNavigate: EventEmitter<CustomEvent<{ href: string; kind: 'prev' | 'next' | 'page'; originalEvent: MouseEvent }>>;
 }
 
 
@@ -4489,14 +4548,14 @@ export declare interface SamiSeatMap extends Components.SamiSeatMap {
 
 
 @ProxyCmp({
-  inputs: ['align', 'description', 'eyebrow', 'heading', 'level']
+  inputs: ['align', 'description', 'eyebrow', 'heading', 'headingId', 'level']
 })
 @Component({
   selector: 'sami-section-heading',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['align', 'description', 'eyebrow', 'heading', 'level'],
+  inputs: ['align', 'description', 'eyebrow', 'heading', 'headingId', 'level'],
 })
 export class SamiSectionHeading {
   protected el: HTMLElement;

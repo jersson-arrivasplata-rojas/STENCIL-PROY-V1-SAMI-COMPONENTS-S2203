@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Widgets","href":"components-widgets.html"},{"label":"Cronómetro"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="clock" size="14"></sami-icon> Widgets</p>
-      <h1 class="sami-docs-page-title">Cronómetro</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Cronómetro" eyebrow="Widgets" eyebrow-icon="clock">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Widgets","href":"components-widgets.html"},{"label":"Cronómetro"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Cronómetro (cuenta hacia arriba, con vueltas) o temporizador (cuenta atrás desde <code>duration</code>, con tiempos rápidos). Sigue contando bien aunque la pestaña quede en segundo plano: mide con la hora del sistema, no sumando intervalos.</p>
       <div class="sami-docs-comp-more" lang="es">
         <p>Anuncia a los lectores de pantalla cuando empieza, se pausa, marca una vuelta o termina (no cada segundo).</p>
@@ -184,7 +182,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-stopwatch&gt;&lt;/sami-stopwatch&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-widgets.html#sami-gallery-title-wg-stopwatch" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/stopwatch/stopwatch.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/stopwatch/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -388,10 +386,7 @@ export interface StopwatchLap {
       <h3 class="sami-docs-h3">En Widgets</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-countdown.html"><span>Cuenta atrás</span><code translate="no">sami-countdown</code></a></li><li><a class="sami-docs-chip" href="componente-system-status.html"><span>Estado del sistema</span><code translate="no">sami-system-status</code></a></li><li><a class="sami-docs-chip" href="componente-time-progress.html"><span>Progreso del tiempo</span><code translate="no">sami-time-progress</code></a></li><li><a class="sami-docs-chip" href="componente-clock.html"><span>Reloj</span><code translate="no">sami-clock</code></a></li><li><a class="sami-docs-chip" href="componente-world-clock.html"><span>Reloj mundial</span><code translate="no">sami-world-clock</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-time-picker.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Selector de hora</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-countdown.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Cuenta atrás</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Selector de hora","href":"componente-time-picker.html"}' next='{"title":"Cuenta atrás","href":"componente-countdown.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

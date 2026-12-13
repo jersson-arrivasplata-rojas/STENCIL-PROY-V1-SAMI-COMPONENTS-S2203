@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Medios e imágenes","href":"components-medios.html"},{"label":"Galería con visor"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="image" size="14"></sami-icon> Medios e imágenes</p>
-      <h1 class="sami-docs-page-title">Galería con visor</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Galería con visor" eyebrow="Medios e imágenes" eyebrow-icon="image">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Medios e imágenes","href":"components-medios.html"},{"label":"Galería con visor"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Galería de miniaturas que abre un visor a pantalla completa: flechas ←/→ (o deslizar en táctil) para pasar, Esc para cerrar. El foco queda atrapado dentro y vuelve a la miniatura al cerrar.</p>
       <div class="sami-docs-comp-more" lang="es">
         <p><code>layout="mosaic"</code> alterna fotos anchas y normales en filas del mismo alto (galerías de taller, obras, portafolio); <code>slot="cta"</code> añade una última celda con una llamada a la acción («¿Necesita algo parecido? Cotizar»).</p>
@@ -184,7 +182,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-lightbox&gt;&lt;/sami-lightbox&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-medios.html#sami-gallery-title-lb" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/lightbox/lightbox.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/lightbox/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -447,10 +445,7 @@ export interface LightboxImage {
       <h3 class="sami-docs-h3">En Medios e imágenes</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-carousel.html"><span>Carrusel</span><code translate="no">sami-carousel</code></a></li><li><a class="sami-docs-chip" href="componente-compare-slider.html"><span>Comparador antes y después</span><code translate="no">sami-compare-slider</code></a></li><li><a class="sami-docs-chip" href="componente-image-zoom.html"><span>Imagen con lupa</span><code translate="no">sami-image-zoom</code></a></li><li><a class="sami-docs-chip" href="componente-image-cropper.html"><span>Recortador de imágenes</span><code translate="no">sami-image-cropper</code></a></li><li><a class="sami-docs-chip" href="componente-media-player.html"><span>Reproductor multimedia</span><code translate="no">sami-media-player</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-compare-slider.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Comparador antes y después</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-image-zoom.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Imagen con lupa</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Comparador antes y después","href":"componente-compare-slider.html"}' next='{"title":"Imagen con lupa","href":"componente-image-zoom.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

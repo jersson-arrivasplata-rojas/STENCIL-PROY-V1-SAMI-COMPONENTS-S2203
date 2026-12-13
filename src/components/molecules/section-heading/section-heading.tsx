@@ -25,6 +25,9 @@ export class SectionHeading {
   /** Texto de apoyo bajo el título. */
   @Prop() description?: string;
 
+  /** id del título, para enlazarlo (`#…`) o para `aria-labelledby` de la sección que lo contiene. */
+  @Prop() headingId?: string;
+
   /** Nivel del título (2–4) para respetar la jerarquía de la página. */
   @Prop() level: 2 | 3 | 4 = 2;
 
@@ -45,7 +48,9 @@ export class SectionHeading {
         <header class={{ 'sami-sh': true, [`sami-sh--${this.align}`]: true, 'sami-sh--actions': this.hasActions }}>
           <div class="sami-sh__text">
             {this.eyebrow ? <p class="sami-sh__eyebrow">{this.eyebrow}</p> : null}
-            <Tag class="sami-sh__title">{this.heading}</Tag>
+            <Tag class="sami-sh__title" id={this.headingId || undefined}>
+              {this.heading}
+            </Tag>
             {this.description ? <p class="sami-sh__desc">{this.description}</p> : null}
             <slot></slot>
           </div>

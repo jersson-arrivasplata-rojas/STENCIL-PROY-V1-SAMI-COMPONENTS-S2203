@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Gráficos e indicadores","href":"components-graficos.html"},{"label":"Resumen de reseñas"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="bar-chart" size="14"></sami-icon> Gráficos e indicadores</p>
-      <h1 class="sami-docs-page-title">Resumen de reseñas</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Resumen de reseñas" eyebrow="Gráficos e indicadores" eyebrow-icon="bar-chart">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Gráficos e indicadores","href":"components-graficos.html"},{"label":"Resumen de reseñas"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">La media grande, cuántas hay, el reparto por estrellas (barras 5 → 1) y la media de cada aspecto (limpieza, ubicación, relación calidad-precio…). Cada barra tiene su texto para lectores de pantalla.</p>
       
       <div class="sami-docs-comp-meta">
@@ -182,7 +180,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-rating-breakdown&gt;&lt;/sami-rating-breakdown&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-graficos.html#sami-gallery-title-score" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/rating-breakdown/rating-breakdown.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/rating-breakdown/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-adapts" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="success" icon="smartphone" heading="Se adapta al teléfono"><span>Se ajusta al ancho de la pantalla; no hace falta nada.</span></sami-alert>
@@ -301,10 +299,7 @@ export interface RatingCategory {
       <h3 class="sami-docs-h3">En Gráficos e indicadores</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-progress.html"><span>Barra de progreso</span><code translate="no">sami-progress</code></a></li><li><a class="sami-docs-chip" href="componente-chart.html"><span>Gráfico</span><code translate="no">sami-chart</code></a></li><li><a class="sami-docs-chip" href="componente-review-score.html"><span>Nota de reseñas</span><code translate="no">sami-review-score</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-review-score.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Nota de reseñas</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-stat.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Cifra clave</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Nota de reseñas","href":"componente-review-score.html"}' next='{"title":"Cifra clave","href":"componente-stat.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>

@@ -171,10 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <header class="sami-docs-page-head sami-docs-comp-head">
-      <sami-breadcrumbs class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Tablas","href":"components-tablas.html"},{"label":"Tabla de datos"}]'></sami-breadcrumbs>
-      <p class="sami-docs-eyebrow"><sami-icon name="table" size="14"></sami-icon> Tablas</p>
-      <h1 class="sami-docs-page-title">Tabla de datos</h1>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Tabla de datos" eyebrow="Tablas" eyebrow-icon="table">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Tablas","href":"components-tablas.html"},{"label":"Tabla de datos"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Búsqueda, orden por columna (aria-sort), paginación, esqueleto de carga, estado vacío que enseña y filas clicables opcionales. Cifras con tabular-nums y alineadas a la derecha.</p>
       
       <div class="sami-docs-comp-meta">
@@ -182,7 +180,7 @@
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-data-table&gt;&lt;/sami-data-table&gt;" label="Copiar la etiqueta"></sami-copy-button>
         <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-tablas.html#sami-gallery-title-edit" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/data-table/data-table.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/organims/data-table/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
-    </header>
+    </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-scroll" aria-labelledby="sami-docs-c-mobile">
       <h2 id="sami-docs-c-mobile">En el teléfono</h2>
       <sami-alert tone="warning" icon="more-horizontal" heading="Se desplaza en horizontal"><span>Las columnas se desplazan en horizontal; deja pocas columnas o usa sami-list-group en el teléfono.</span></sami-alert>
@@ -539,10 +537,7 @@ export type ToneOrStatus = BaseTone | SamiStatus | (string & {});
       <h3 class="sami-docs-h3">En Tablas</h3>
       <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-pagination.html"><span>Paginación</span><code translate="no">sami-pagination</code></a></li></ul>
     </section>
-    <nav class="sami-docs-pager" id="sami-docs-pager" data-static aria-label="Componentes">
-      <a class="sami-docs-pager__link is-prev" href="componente-pagination.html" rel="prev"><span class="sami-docs-pager__kind">Anterior</span><span class="sami-docs-pager__title">Paginación</span></a>
-      <a class="sami-docs-pager__link is-next" href="componente-accordion.html" rel="next"><span class="sami-docs-pager__kind">Siguiente</span><span class="sami-docs-pager__title">Acordeón</span></a>
-    </nav>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Paginación","href":"componente-pagination.html"}' next='{"title":"Acordeón","href":"componente-accordion.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
     <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-docs-c-basic","label":"Básico","level":3},{"id":"sami-docs-c-more","label":"Más ejemplos","level":3},{"id":"sami-docs-c-context","label":"En contexto","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-types","label":"Tipos de datos","level":3},{"id":"sami-docs-c-slots","label":"Slots","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
