@@ -79,10 +79,10 @@ export const GALLERY_PAGES = [
   },
   {
     "file": "components-alertas.html",
-    "title": "Alertas y avisos",
+    "title": "Avisos y estados",
     "cat": "alertas",
-    "icon": "bell",
-    "cards": 6
+    "icon": "message-square",
+    "cards": 9
   },
   {
     "file": "components-capas.html",
@@ -324,6 +324,9 @@ export const GALLERY_IDS = {
   "sami-gallery-cat-alertas": "components-alertas.html",
   "sami-gallery-title-empty": "components-alertas.html",
   "sami-gallery-title-pageloader": "components-alertas.html",
+  "sami-gallery-title-pl-look": "components-alertas.html",
+  "sami-gallery-title-pl-panel": "components-alertas.html",
+  "sami-gallery-title-pl-route": "components-alertas.html",
   "sami-gallery-title-alerts": "components-alertas.html",
   "sami-gallery-title-banner": "components-alertas.html",
   "sami-gallery-title-adlg": "components-alertas.html",

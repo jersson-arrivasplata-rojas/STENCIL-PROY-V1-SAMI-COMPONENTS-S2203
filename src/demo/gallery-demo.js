@@ -1200,6 +1200,49 @@
       });
     });
 
+    // Carga de un panel (contained): cubre solo la lista mientras «llega» la respuesta
+    (function () {
+      var btn = $('sami-gallery-pl-panel-btn');
+      if (!btn) return;
+      var loader = $('sami-gallery-pl-panel');
+      btn.addEventListener('click', function () {
+        btn.disabled = true;
+        loader.show();
+        setTimeout(function () { loader.hide(); }, 1200);
+      });
+      loader.addEventListener('samiLoaded', function () {
+        btn.disabled = false;
+        $('sami-gallery-pl-panel-out').textContent = 'Facturas actualizadas.';
+      });
+    })();
+
+    // Cambio de ruta: la barra se muestra al navegar y se quita cuando la vista nueva está lista
+    (function () {
+      var nav = $('sami-gallery-pl-route-nav');
+      if (!nav) return;
+      var loader = $('sami-gallery-pl-route');
+      var VIEWS = {
+        inicio: 'Resumen del mes: 128 comprobantes emitidos.',
+        facturas: '42 facturas por cobrar, 3 vencidas.',
+        clientes: '86 clientes activos; 5 nuevos esta semana.',
+      };
+      var started = 0;
+      var pending;
+      nav.addEventListener('samiChange', function (e) {
+        var next = e.detail && e.detail.value !== undefined ? e.detail.value : e.detail;
+        clearTimeout(pending);
+        started = Date.now();
+        loader.show();
+        pending = setTimeout(function () {
+          $('sami-gallery-pl-route-view').textContent = VIEWS[next] || '';
+          loader.hide();
+        }, 700 + Math.round(Math.random() * 500));
+      });
+      loader.addEventListener('samiLoaded', function () {
+        $('sami-gallery-pl-route-out').textContent = 'samiLoaded · ' + ((Date.now() - started) / 1000).toFixed(1) + ' s';
+      });
+    })();
+
     // Viajes y turismo: «Agregar a mi viaje» abre el modal; sus dos botones lo cierran
     $('sami-gallery-tur-add-open').addEventListener('click', function () { $('sami-gallery-tur-add').show(); });
     $('sami-gallery-tur-add-cancel').addEventListener('click', function () { $('sami-gallery-tur-add').close(); });

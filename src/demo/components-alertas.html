@@ -6,8 +6,8 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="renderer" content="webkit" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Alertas y avisos · SAMI</title>
-  <meta name="description" content="Alertas, banners, alertas modales y recorridos guiados." />
+  <title>Avisos y estados · SAMI</title>
+  <meta name="description" content="Alertas, banners, avisos emergentes y modales, carga de la página, estados vacíos y recorridos guiados." />
   <meta name="author" content="Jersson G. Arrivasplata Rojas" />
   <link rel="author" href="https://jerssonarrivasplata.com" />
   <meta name="color-scheme" content="light dark" />
@@ -26,8 +26,8 @@
   <link rel="manifest" href="../manifest.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SAMI Components" />
-  <meta property="og:title" content="Alertas y avisos · SAMI" />
-  <meta property="og:description" content="Alertas, banners, alertas modales y recorridos guiados." />
+  <meta property="og:title" content="Avisos y estados · SAMI" />
+  <meta property="og:description" content="Alertas, banners, avisos emergentes y modales, carga de la página, estados vacíos y recorridos guiados." />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="pt_BR" />
@@ -37,8 +37,8 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Alertas y avisos · SAMI" />
-  <meta name="twitter:description" content="Alertas, banners, alertas modales y recorridos guiados." />
+  <meta name="twitter:title" content="Avisos y estados · SAMI" />
+  <meta name="twitter:description" content="Alertas, banners, avisos emergentes y modales, carga de la página, estados vacíos y recorridos guiados." />
   <meta name="twitter:image" content="img/sami-og.png" />
   <script type="application/ld+json" data-sami-page>
 {
@@ -46,8 +46,8 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Alertas y avisos",
-      "description": "Alertas, banners, alertas modales y recorridos guiados.",
+      "headline": "Avisos y estados",
+      "description": "Alertas, banners, avisos emergentes y modales, carga de la página, estados vacíos y recorridos guiados.",
       "inLanguage": "es",
       "url": "components-alertas.html",
       "isPartOf": {
@@ -83,7 +83,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Alertas y avisos",
+          "name": "Avisos y estados",
           "item": "components-alertas.html"
         }
       ]
@@ -128,7 +128,7 @@
 </head>
 
 
-<body class="sami-body" data-docs-section="componentes" data-page-title="Alertas y avisos">
+<body class="sami-body" data-docs-section="componentes" data-page-title="Avisos y estados">
   <sami-page-loader logo="img/sami-mark.svg" wait-for="sami-app-shell"></sami-page-loader>
   <sami-app-shell storage-key="sami-docs-shell">
     <!-- Barra lateral de la documentación: secciones de la guía, marca, componentes y proyecto -->
@@ -164,8 +164,8 @@
 
   <div class="sami-gallery-wrap">
     <div class="sami-gallery-cats">
-      <section class="sami-gallery-cat" id="sami-gallery-cat-alertas" data-icon="bell" aria-labelledby="sami-gallery-cat-alertas-h">
-        <sami-page-header class="sami-gallery-cat__head" size="md" heading="Alertas y avisos" heading-id="sami-gallery-cat-alertas-h" description="Alertas, banners, alertas modales y recorridos guiados."></sami-page-header>
+      <section class="sami-gallery-cat" id="sami-gallery-cat-alertas" data-icon="message-square" aria-labelledby="sami-gallery-cat-alertas-h">
+        <sami-page-header class="sami-gallery-cat__head" size="md" heading="Avisos y estados" heading-id="sami-gallery-cat-alertas-h" description="Alertas, banners, avisos emergentes y modales, carga de la página, estados vacíos y recorridos guiados."></sami-page-header>
         <div class="sami-gallery-grid">
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-empty">
           <h3 class="sami-gallery-card__title" id="sami-gallery-title-empty">Estados vacíos</h3>
@@ -174,7 +174,7 @@
               <sami-button variant="primary" icon="plus" label="Nueva factura"></sami-button>
             </sami-empty-state>
             <sami-empty-state size="compact" icon="search" heading="Sin resultados" description="Prueba con otra palabra o quita algún filtro."></sami-empty-state>
-          </div>
+          </div>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-empty-state icon="file-text" heading="Aún no hay facturas" description="Emite la primera y aparecerá aquí con su estado de pago.">
@@ -192,13 +192,108 @@
             <sami-button id="sami-gallery-pl-open" icon="hourglass" label="Pantalla completa (2 s)"></sami-button>
             <sami-button id="sami-gallery-pl-bar-open" variant="secondary" label="Barra arriba (2 s)"></sami-button>
           </div>
-          <sami-page-loader id="sami-gallery-pl-bar" variant="bar" open="false"></sami-page-loader>
+          <sami-page-loader id="sami-gallery-pl" open="false" logo="img/sami-mark.svg" message="Preparando Norte Labs…"></sami-page-loader>
+          <sami-page-loader id="sami-gallery-pl-bar" variant="bar" open="false"></sami-page-loader>
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Se ve desde el primer pintado, antes de que llegue JavaScript, y se apaga sola cuando la página terminó de cargar. Esta documentación lo usa en cada página. En una app de una página, <code>show()</code> al cambiar de ruta y <code>hide()</code> al terminar.</p>
               <sami-button id="sami-gallery-pl-open" icon="hourglass" label="Pantalla completa (2 s)"></sami-button>
               <sami-button id="sami-gallery-pl-bar-open" variant="secondary" label="Barra arriba (2 s)"></sami-button>
+              <sami-page-loader id="sami-gallery-pl" open="false" logo="img/sami-mark.svg" message="Preparando Norte Labs…"></sami-page-loader>
               <sami-page-loader id="sami-gallery-pl-bar" variant="bar" open="false"></sami-page-loader>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-pl-look">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-pl-look">Carga de la página: variantes</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Vistas previas con <code>contained</code>: cada una cubre solo su panel. En tu página, sin <code>contained</code>, cubren toda la pantalla y se quitan solas al cargar.</p>
+          <div class="sami-gallery-cols">
+            <div class="sami-panel">
+              <sami-skeleton width="45%" height="18px"></sami-skeleton>
+              <sami-skeleton lines="5"></sami-skeleton>
+              <sami-page-loader contained></sami-page-loader>
+            </div>
+            <div class="sami-panel">
+              <sami-skeleton width="45%" height="18px"></sami-skeleton>
+              <sami-skeleton lines="5"></sami-skeleton>
+              <sami-page-loader contained logo="img/sami-mark.svg" message="Preparando el panel de Norte Labs…"></sami-page-loader>
+            </div>
+            <div class="sami-panel">
+              <sami-skeleton width="45%" height="18px"></sami-skeleton>
+              <sami-skeleton lines="5"></sami-skeleton>
+              <sami-page-loader contained variant="bar"></sami-page-loader>
+            </div>
+          </div>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <p class="sami-small sami-text-muted sami-mb-3">Vistas previas con <code>contained</code>: cada una cubre solo su panel. En tu página, sin <code>contained</code>, cubren toda la pantalla y se quitan solas al cargar.</p>
+              <div class="sami-panel">
+                <sami-skeleton width="45%" height="18px"></sami-skeleton>
+                <sami-skeleton lines="5"></sami-skeleton>
+                <sami-page-loader contained></sami-page-loader>
+              </div>
+              <div class="sami-panel">
+                <sami-skeleton width="45%" height="18px"></sami-skeleton>
+                <sami-skeleton lines="5"></sami-skeleton>
+                <sami-page-loader contained logo="img/sami-mark.svg" message="Preparando el panel de Norte Labs…"></sami-page-loader>
+              </div>
+              <div class="sami-panel">
+                <sami-skeleton width="45%" height="18px"></sami-skeleton>
+                <sami-skeleton lines="5"></sami-skeleton>
+                <sami-page-loader contained variant="bar"></sami-page-loader>
+              </div>
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-pl-panel">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-pl-panel">Carga de un panel</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">Con <code>contained</code> cubre solo el panel que se actualiza y marca ocupado (<code>aria-busy</code>) ese panel, no la página. <code>min-duration</code> evita que parpadee si la respuesta llega enseguida.</p>
+          <div class="sami-gallery-row">
+            <sami-button id="sami-gallery-pl-panel-btn" variant="secondary" icon="refresh" label="Actualizar facturas"></sami-button>
+          </div>
+          <div class="sami-panel sami-panel--flush sami-mt-3">
+            <sami-list-group flush label="Últimas facturas" items='[{"id":"f1","label":"F001-00004821","description":"Norte Café S.A.C.","meta":"S/ 1 240,00","badge":"Pagada","badgeTone":"success"},{"id":"f2","label":"F001-00004822","description":"Norte Fit E.I.R.L.","meta":"S/ 860,00","badge":"Pendiente","badgeTone":"warning"},{"id":"f3","label":"F001-00004823","description":"Norte Viajes S.A.C.","meta":"S/ 2 315,50","badge":"Vencida","badgeTone":"danger"}]'></sami-list-group>
+            <sami-page-loader id="sami-gallery-pl-panel" contained open="false" min-duration="600" message="Actualizando facturas…"></sami-page-loader>
+          </div>
+          <p id="sami-gallery-pl-panel-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <p class="sami-small sami-text-muted sami-mb-3">Con <code>contained</code> cubre solo el panel que se actualiza y marca ocupado (<code>aria-busy</code>) ese panel, no la página. <code>min-duration</code> evita que parpadee si la respuesta llega enseguida.</p>
+              <sami-button id="sami-gallery-pl-panel-btn" variant="secondary" icon="refresh" label="Actualizar facturas"></sami-button>
+              <div class="sami-panel sami-panel--flush sami-mt-3">
+                <sami-list-group flush label="Últimas facturas" items='[{"id":"f1","label":"F001-00004821","description":"Norte Café S.A.C.","meta":"S/ 1 240,00","badge":"Pagada","badgeTone":"success"},{"id":"f2","label":"F001-00004822","description":"Norte Fit E.I.R.L.","meta":"S/ 860,00","badge":"Pendiente","badgeTone":"warning"},{"id":"f3","label":"F001-00004823","description":"Norte Viajes S.A.C.","meta":"S/ 2 315,50","badge":"Vencida","badgeTone":"danger"}]'></sami-list-group>
+                <sami-page-loader id="sami-gallery-pl-panel" contained open="false" min-duration="600" message="Actualizando facturas…"></sami-page-loader>
+              </div>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-pl-panel-out').textContent = 'Facturas actualizadas.';
+            </script>
+          </sami-code-snippet>
+        </section>
+
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-pl-route">
+          <h3 class="sami-gallery-card__title" id="sami-gallery-title-pl-route">Cambio de ruta (app de una página)</h3>
+          <p class="sami-small sami-text-muted sami-mb-3">La barra fina avisa del cambio sin tapar la pantalla: <code>show()</code> al empezar la navegación y <code>hide()</code> cuando la vista nueva está lista. <code>samiLoaded</code> avisa al terminar.</p>
+          <sami-segmented id="sami-gallery-pl-route-nav" label="Sección" value="inicio" options='[{"value":"inicio","label":"Inicio","icon":"home"},{"value":"facturas","label":"Facturas","icon":"file-text"},{"value":"clientes","label":"Clientes","icon":"users"}]'></sami-segmented>
+          <div class="sami-panel sami-mt-3">
+            <p id="sami-gallery-pl-route-view" class="sami-mb-0">Resumen del mes: 128 comprobantes emitidos.</p>
+            <sami-page-loader id="sami-gallery-pl-route" contained variant="bar" open="false" message="Cargando la sección…"></sami-page-loader>
+          </div>
+          <p id="sami-gallery-pl-route-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+          <sami-code-snippet class="sami-gallery-code" collapsible>
+            <script type="text/plain" data-language="html">
+              <p class="sami-small sami-text-muted sami-mb-3">La barra fina avisa del cambio sin tapar la pantalla: <code>show()</code> al empezar la navegación y <code>hide()</code> cuando la vista nueva está lista. <code>samiLoaded</code> avisa al terminar.</p>
+              <sami-segmented id="sami-gallery-pl-route-nav" label="Sección" value="inicio" options='[{"value":"inicio","label":"Inicio","icon":"home"},{"value":"facturas","label":"Facturas","icon":"file-text"},{"value":"clientes","label":"Clientes","icon":"users"}]'></sami-segmented>
+              <div class="sami-panel sami-mt-3">
+                <p id="sami-gallery-pl-route-view" class="sami-mb-0">Resumen del mes: 128 comprobantes emitidos.</p>
+                <sami-page-loader id="sami-gallery-pl-route" contained variant="bar" open="false" message="Cargando la sección…"></sami-page-loader>
+              </div>
+            </script>
+            <script type="text/plain" data-language="js">
+              document.querySelector('#sami-gallery-pl-route-view').textContent = null /* tu valor */;
+              document.querySelector('#sami-gallery-pl-route-out').textContent = 'samiLoaded · ' + ((Date.now() - started) / 1000).toFixed(1) + ' s';
             </script>
           </sami-code-snippet>
         </section>
@@ -213,7 +308,6 @@
             </sami-alert>
             <sami-alert tone="danger" heading="No se pudo sincronizar">Norte Labs rechazó la conexión. Reintenta en unos minutos.</sami-alert>
           </div>
-
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-alert tone="info" heading="Nueva versión del informe">Los datos de febrero se recalcularon con la tarifa corregida.</sami-alert>
@@ -224,6 +318,7 @@
               <sami-alert tone="danger" heading="No se pudo sincronizar">Norte Labs rechazó la conexión. Reintenta en unos minutos.</sami-alert>
             </script>
           </sami-code-snippet>
+
         </section>
 
       <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-banner">
@@ -235,7 +330,6 @@
             <sami-banner tone="danger" variant="solid" message="No se pudo sincronizar. Reintentaremos en 1 minuto." dismissible></sami-banner>
             <sami-banner tone="accent" variant="solid" icon="sparkles" heading="Nuevo" message="Arma tu viaje día a día con Mi viaje." action-label="Probar"></sami-banner>
           </div>
-
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <sami-banner tone="info" heading="Mantenimiento programado" message="El domingo de 02:00 a 04:00 algunas funciones no estarán disponibles." action-label="Ver detalle" dismissible></sami-banner>
@@ -245,6 +339,7 @@
               <sami-banner tone="accent" variant="solid" icon="sparkles" heading="Nuevo" message="Arma tu viaje día a día con Mi viaje." action-label="Probar"></sami-banner>
             </script>
           </sami-code-snippet>
+
         </section>
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-adlg">
@@ -259,7 +354,6 @@
           <sami-alert-dialog id="sami-gallery-ad-ok-d" tone="success" heading="Pedido enviado" message="Te avisaremos cuando salga del almacén." auto-close="4000"></sami-alert-dialog>
           <sami-alert-dialog id="sami-gallery-ad-ask-d" tone="question" heading="¿Enviar la factura al cliente?" message="Se enviará F001-00004821 por correo." confirm-label="Enviar" cancel-label="No enviar"></sami-alert-dialog>
           <sami-alert-dialog id="sami-gallery-ad-del-d" tone="danger" heading="¿Eliminar el proyecto?" message="Se borrarán 48 tareas. No se puede deshacer." confirm-label="Eliminar" cancel-label="Cancelar" confirm-text="ELIMINAR"></sami-alert-dialog>
-
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Icono grande por tono; <code>show()</code> devuelve una promesa con la respuesta.</p>
@@ -274,6 +368,7 @@
               document.querySelector('#sami-gallery-ad-out').textContent = null /* tu valor */;
             </script>
           </sami-code-snippet>
+
         </section>
 
       <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-tour">
@@ -285,7 +380,6 @@
           </div>
           <sami-tour id="sami-gallery-tour-a"></sami-tour>
           <sami-tour id="sami-gallery-tour-b" variant="surface" spotlight></sami-tour>
-
           <sami-code-snippet class="sami-gallery-code" collapsible>
             <script type="text/plain" data-language="html">
               <p class="sami-small sami-text-muted sami-mb-3">Popover navegable con flecha, imagen y acciones (← → y Esc).</p>
@@ -305,13 +399,14 @@
               ];
             </script>
           </sami-code-snippet>
+
         </section>
 
         </div>
       </section>
     </div>
 
-    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Páginas de la documentación" prev='{"title":"Búsqueda y filtros","href":"components-busqueda.html"}' next='{"title":"Modales y capas","href":"components-capas.html"}' pages-label="Todas las categorías" pages='[{"label":"Diseño y rejilla","href":"components-diseno.html"},{"label":"Botones","href":"components-botones.html"},{"label":"Avatares, insignias y marca","href":"components-identidad.html"},{"label":"Formularios y campos","href":"components-formularios.html"},{"label":"Fechas y horas","href":"components-fechas.html"},{"label":"Widgets","href":"components-widgets.html"},{"label":"Navegación","href":"components-navegacion.html"},{"label":"Búsqueda y filtros","href":"components-busqueda.html"},{"label":"Alertas y avisos","href":"components-alertas.html","current":true},{"label":"Modales y capas","href":"components-capas.html"},{"label":"Tablas","href":"components-tablas.html"},{"label":"Listas y árboles","href":"components-listas.html"},{"label":"Gráficos e indicadores","href":"components-graficos.html"},{"label":"Tarjetas","href":"components-tarjetas.html"},{"label":"Medios e imágenes","href":"components-medios.html"},{"label":"Mapas","href":"components-mapas.html"},{"label":"Carrito, precios y pagos","href":"components-comercio.html"},{"label":"Documentos y exportación","href":"components-documentos.html"},{"label":"Colaboración","href":"components-colaboracion.html"},{"label":"Herramientas","href":"components-herramientas.html"},{"label":"Secciones de sitio web","href":"components-sitios.html"},{"label":"Sitios de referencia","href":"components-referencia.html"},{"label":"Viajes y turismo","href":"components-turismo.html"},{"label":"Móvil e híbridas","href":"components-movil.html"}]'></sami-pager>
+    <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Páginas de la documentación" prev='{"title":"Búsqueda y filtros","href":"components-busqueda.html"}' next='{"title":"Modales y capas","href":"components-capas.html"}' pages-label="Todas las categorías" pages='[{"label":"Diseño y rejilla","href":"components-diseno.html"},{"label":"Botones","href":"components-botones.html"},{"label":"Avatares, insignias y marca","href":"components-identidad.html"},{"label":"Formularios y campos","href":"components-formularios.html"},{"label":"Fechas y horas","href":"components-fechas.html"},{"label":"Widgets","href":"components-widgets.html"},{"label":"Navegación","href":"components-navegacion.html"},{"label":"Búsqueda y filtros","href":"components-busqueda.html"},{"label":"Avisos y estados","href":"components-alertas.html","current":true},{"label":"Modales y capas","href":"components-capas.html"},{"label":"Tablas","href":"components-tablas.html"},{"label":"Listas y árboles","href":"components-listas.html"},{"label":"Gráficos e indicadores","href":"components-graficos.html"},{"label":"Tarjetas","href":"components-tarjetas.html"},{"label":"Medios e imágenes","href":"components-medios.html"},{"label":"Mapas","href":"components-mapas.html"},{"label":"Carrito, precios y pagos","href":"components-comercio.html"},{"label":"Documentos y exportación","href":"components-documentos.html"},{"label":"Colaboración","href":"components-colaboracion.html"},{"label":"Herramientas","href":"components-herramientas.html"},{"label":"Secciones de sitio web","href":"components-sitios.html"},{"label":"Sitios de referencia","href":"components-referencia.html"},{"label":"Viajes y turismo","href":"components-turismo.html"},{"label":"Móvil e híbridas","href":"components-movil.html"}]'></sami-pager>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>
   </div>
   </sami-app-shell>

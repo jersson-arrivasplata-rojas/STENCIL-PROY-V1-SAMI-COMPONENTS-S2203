@@ -267,26 +267,27 @@
         </sami-code-snippet>
       </section>
       <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-3-h">
-        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-3-h">Con <code translate="no">flush</code> y <code translate="no">dense</code></h4>
-        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-tarjetas.html#sami-gallery-title-cards">Tarjetas y estadísticas</a></p>
+        <h4 class="sami-gallery-card__title" id="sami-docs-c-more-3-h">Con <code translate="no">flush</code> y <code translate="no">items</code></h4>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-alertas.html#sami-gallery-title-pl-panel">Carga de un panel</a></p>
         <div class="sami-docs-demo">
-          <sami-list-group id="card-invoices" flush dense label="Últimas facturas"></sami-list-group>
+          <sami-list-group flush label="Últimas facturas" items='[{"id":"f1","label":"F001-00004821","description":"Norte Café S.A.C.","meta":"S/ 1 240,00","badge":"Pagada","badgeTone":"success"},{"id":"f2","label":"F001-00004822","description":"Norte Fit E.I.R.L.","meta":"S/ 860,00","badge":"Pendiente","badgeTone":"warning"},{"id":"f3","label":"F001-00004823","description":"Norte Viajes S.A.C.","meta":"S/ 2 315,50","badge":"Vencida","badgeTone":"danger"}]'></sami-list-group>
         </div>
-        <template class="sami-docs-src" data-js="card-invoices:items">
+        <template class="sami-docs-src">
           <div class="sami-docs-demo">
-            <sami-list-group id="card-invoices" flush dense label="Últimas facturas"></sami-list-group>
+            <sami-list-group flush label="Últimas facturas" items='[{"id":"f1","label":"F001-00004821","description":"Norte Café S.A.C.","meta":"S/ 1 240,00","badge":"Pagada","badgeTone":"success"},{"id":"f2","label":"F001-00004822","description":"Norte Fit E.I.R.L.","meta":"S/ 860,00","badge":"Pendiente","badgeTone":"warning"},{"id":"f3","label":"F001-00004823","description":"Norte Viajes S.A.C.","meta":"S/ 2 315,50","badge":"Vencida","badgeTone":"danger"}]'></sami-list-group>
           </div>
         </template>
         <sami-code-snippet class="sami-gallery-code" collapsible>
           <script type="text/plain" data-language="html">
-            <sami-list-group id="card-invoices" flush dense label="Últimas facturas"></sami-list-group>
-          </script>
-          <script type="text/plain" data-language="js">
-            document.querySelector('#card-invoices').items = [
-              { id: 'i1', label: 'F-0193 · Norte Labs', meta: 'S/ 1.240', badge: 'Pagada', badgeTone: 'success' },
-              { id: 'i2', label: 'F-0192 · Delta SAC', meta: 'S/ 960', badge: 'Pendiente', badgeTone: 'warning' },
-              { id: 'i3', label: 'F-0191 · Río Café', meta: 'S/ 240', badge: 'Vencida', badgeTone: 'danger' }
-            ];
+            <sami-list-group
+              flush
+              label="Últimas facturas"
+              items='[
+                {"id":"f1","label":"F001-00004821","description":"Norte Café S.A.C.","meta":"S/ 1 240,00","badge":"Pagada","badgeTone":"success"},
+                {"id":"f2","label":"F001-00004822","description":"Norte Fit E.I.R.L.","meta":"S/ 860,00","badge":"Pendiente","badgeTone":"warning"},
+                {"id":"f3","label":"F001-00004823","description":"Norte Viajes S.A.C.","meta":"S/ 2 315,50","badge":"Vencida","badgeTone":"danger"}
+              ]'
+            ></sami-list-group>
           </script>
         </sami-code-snippet>
       </section>
@@ -294,7 +295,7 @@
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-listas.html#sami-gallery-title-lists"><span>Grupos de lista</span></a></li><li><a class="sami-docs-chip" href="components-turismo.html#sami-gallery-title-tur-board"><span>Itinerario completo por días</span></a></li><li><a class="sami-docs-chip" href="components-turismo.html#sami-gallery-title-tur-detail"><span>Ficha informativa de un lugar</span></a></li><li><a class="sami-docs-chip" href="components-tarjetas.html#sami-gallery-title-cards"><span>Tarjetas y estadísticas</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-listas.html#sami-gallery-title-lists"><span>Grupos de lista</span></a></li><li><a class="sami-docs-chip" href="components-alertas.html#sami-gallery-title-pl-panel"><span>Carga de un panel</span></a></li><li><a class="sami-docs-chip" href="components-turismo.html#sami-gallery-title-tur-board"><span>Itinerario completo por días</span></a></li><li><a class="sami-docs-chip" href="components-turismo.html#sami-gallery-title-tur-detail"><span>Ficha informativa de un lugar</span></a></li><li><a class="sami-docs-chip" href="components-tarjetas.html#sami-gallery-title-cards"><span>Tarjetas y estadísticas</span></a></li></ul>
       </div>
       </div>
     </section>

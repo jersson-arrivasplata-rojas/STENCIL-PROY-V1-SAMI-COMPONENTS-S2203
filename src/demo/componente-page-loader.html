@@ -171,8 +171,8 @@
   <div class="sami-gallery-wrap">
   <div class="sami-docs-layout">
   <article class="sami-docs-article" id="sami-docs-article">
-    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Carga de la página" eyebrow="Alertas y avisos" eyebrow-icon="bell">
-      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Alertas y avisos","href":"components-alertas.html"},{"label":"Carga de la página"}]'></sami-breadcrumbs>
+    <sami-page-header class="sami-docs-head sami-docs-comp-head" heading="Carga de la página" eyebrow="Avisos y estados" eyebrow-icon="message-square">
+      <sami-breadcrumbs slot="breadcrumbs" class="sami-docs-crumbs" items='[{"label":"Guía SAMI","href":"components.html"},{"label":"Componentes","href":"componentes.html"},{"label":"Avisos y estados","href":"components-alertas.html"},{"label":"Carga de la página"}]'></sami-breadcrumbs>
       <p class="sami-docs-page-lead" lang="es">Se ve desde el primer pintado y se apaga sola cuando la página terminó de cargar (evento <code>load</code>). Ponlo como primer hijo de <code>&lt;body&gt;</code>.</p>
       <div class="sami-docs-comp-more" lang="es">
         <ul class="sami-docs-list"><li>Antes de que llegue JavaScript ya se ve: su aspecto está en sami.css (no espera al componente). Si JavaScript fallara, sami.css lo quita a los 12 s para no bloquear la página.</li><li><code>variant="overlay"</code> (por defecto): cubre la página con el indicador y un mensaje, y evita ver los componentes a medio pintar. <code>variant="bar"</code>: una barra fina arriba que no tapa nada.</li><li><code>wait-for="sami-app-shell, sami-chart"</code>: además espera a que esos componentes estén listos.</li><li>En apps de una página: <code>show()</code> al cambiar de ruta y <code>hide()</code> al terminar.</li><li>Mientras carga, <code>&lt;html&gt;</code> lleva <code>aria-busy="true"</code> y el mensaje se anuncia (role="status").</li></ul>
@@ -198,14 +198,105 @@
           <sami-button id="sami-gallery-pl-open" icon="hourglass" label="Pantalla completa (2 s)"></sami-button>
           <sami-button id="sami-gallery-pl-bar-open" variant="secondary" label="Barra arriba (2 s)"></sami-button>
         </div>
+        <sami-page-loader id="sami-gallery-pl" open="false" logo="img/sami-mark.svg" message="Preparando Norte Labs…"></sami-page-loader>
         <sami-page-loader id="sami-gallery-pl-bar" variant="bar" open="false"></sami-page-loader>
-
         <sami-code-snippet class="sami-gallery-code" collapsible>
           <script type="text/plain" data-language="html">
             <p class="sami-small sami-text-muted sami-mb-3">Se ve desde el primer pintado, antes de que llegue JavaScript, y se apaga sola cuando la página terminó de cargar. Esta documentación lo usa en cada página. En una app de una página, <code>show()</code> al cambiar de ruta y <code>hide()</code> al terminar.</p>
             <sami-button id="sami-gallery-pl-open" icon="hourglass" label="Pantalla completa (2 s)"></sami-button>
             <sami-button id="sami-gallery-pl-bar-open" variant="secondary" label="Barra arriba (2 s)"></sami-button>
+            <sami-page-loader id="sami-gallery-pl" open="false" logo="img/sami-mark.svg" message="Preparando Norte Labs…"></sami-page-loader>
             <sami-page-loader id="sami-gallery-pl-bar" variant="bar" open="false"></sami-page-loader>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card sami-gallery-card--wide" aria-labelledby="sami-gallery-title-pl-look">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-pl-look">Carga de la página: variantes</h3>
+        <p class="sami-small sami-text-muted sami-mb-3">Vistas previas con <code>contained</code>: cada una cubre solo su panel. En tu página, sin <code>contained</code>, cubren toda la pantalla y se quitan solas al cargar.</p>
+        <div class="sami-gallery-cols">
+          <div class="sami-panel">
+            <sami-skeleton width="45%" height="18px"></sami-skeleton>
+            <sami-skeleton lines="5"></sami-skeleton>
+            <sami-page-loader contained></sami-page-loader>
+          </div>
+          <div class="sami-panel">
+            <sami-skeleton width="45%" height="18px"></sami-skeleton>
+            <sami-skeleton lines="5"></sami-skeleton>
+            <sami-page-loader contained logo="img/sami-mark.svg" message="Preparando el panel de Norte Labs…"></sami-page-loader>
+          </div>
+          <div class="sami-panel">
+            <sami-skeleton width="45%" height="18px"></sami-skeleton>
+            <sami-skeleton lines="5"></sami-skeleton>
+            <sami-page-loader contained variant="bar"></sami-page-loader>
+          </div>
+        </div>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <p class="sami-small sami-text-muted sami-mb-3">Vistas previas con <code>contained</code>: cada una cubre solo su panel. En tu página, sin <code>contained</code>, cubren toda la pantalla y se quitan solas al cargar.</p>
+            <div class="sami-panel">
+              <sami-skeleton width="45%" height="18px"></sami-skeleton>
+              <sami-skeleton lines="5"></sami-skeleton>
+              <sami-page-loader contained></sami-page-loader>
+            </div>
+            <div class="sami-panel">
+              <sami-skeleton width="45%" height="18px"></sami-skeleton>
+              <sami-skeleton lines="5"></sami-skeleton>
+              <sami-page-loader contained logo="img/sami-mark.svg" message="Preparando el panel de Norte Labs…"></sami-page-loader>
+            </div>
+            <div class="sami-panel">
+              <sami-skeleton width="45%" height="18px"></sami-skeleton>
+              <sami-skeleton lines="5"></sami-skeleton>
+              <sami-page-loader contained variant="bar"></sami-page-loader>
+            </div>
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-pl-panel">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-pl-panel">Carga de un panel</h3>
+        <p class="sami-small sami-text-muted sami-mb-3">Con <code>contained</code> cubre solo el panel que se actualiza y marca ocupado (<code>aria-busy</code>) ese panel, no la página. <code>min-duration</code> evita que parpadee si la respuesta llega enseguida.</p>
+        <div class="sami-gallery-row">
+          <sami-button id="sami-gallery-pl-panel-btn" variant="secondary" icon="refresh" label="Actualizar facturas"></sami-button>
+        </div>
+        <div class="sami-panel sami-panel--flush sami-mt-3">
+          <sami-list-group flush label="Últimas facturas" items='[{"id":"f1","label":"F001-00004821","description":"Norte Café S.A.C.","meta":"S/ 1 240,00","badge":"Pagada","badgeTone":"success"},{"id":"f2","label":"F001-00004822","description":"Norte Fit E.I.R.L.","meta":"S/ 860,00","badge":"Pendiente","badgeTone":"warning"},{"id":"f3","label":"F001-00004823","description":"Norte Viajes S.A.C.","meta":"S/ 2 315,50","badge":"Vencida","badgeTone":"danger"}]'></sami-list-group>
+          <sami-page-loader id="sami-gallery-pl-panel" contained open="false" min-duration="600" message="Actualizando facturas…"></sami-page-loader>
+        </div>
+        <p id="sami-gallery-pl-panel-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <p class="sami-small sami-text-muted sami-mb-3">Con <code>contained</code> cubre solo el panel que se actualiza y marca ocupado (<code>aria-busy</code>) ese panel, no la página. <code>min-duration</code> evita que parpadee si la respuesta llega enseguida.</p>
+            <sami-button id="sami-gallery-pl-panel-btn" variant="secondary" icon="refresh" label="Actualizar facturas"></sami-button>
+            <div class="sami-panel sami-panel--flush sami-mt-3">
+              <sami-list-group flush label="Últimas facturas" items='[{"id":"f1","label":"F001-00004821","description":"Norte Café S.A.C.","meta":"S/ 1 240,00","badge":"Pagada","badgeTone":"success"},{"id":"f2","label":"F001-00004822","description":"Norte Fit E.I.R.L.","meta":"S/ 860,00","badge":"Pendiente","badgeTone":"warning"},{"id":"f3","label":"F001-00004823","description":"Norte Viajes S.A.C.","meta":"S/ 2 315,50","badge":"Vencida","badgeTone":"danger"}]'></sami-list-group>
+              <sami-page-loader id="sami-gallery-pl-panel" contained open="false" min-duration="600" message="Actualizando facturas…"></sami-page-loader>
+            </div>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('#sami-gallery-pl-panel-out').textContent = 'Facturas actualizadas.';
+          </script>
+        </sami-code-snippet>
+      </section>
+      <section class="sami-gallery-card" aria-labelledby="sami-gallery-title-pl-route">
+        <h3 class="sami-gallery-card__title" id="sami-gallery-title-pl-route">Cambio de ruta (app de una página)</h3>
+        <p class="sami-small sami-text-muted sami-mb-3">La barra fina avisa del cambio sin tapar la pantalla: <code>show()</code> al empezar la navegación y <code>hide()</code> cuando la vista nueva está lista. <code>samiLoaded</code> avisa al terminar.</p>
+        <sami-segmented id="sami-gallery-pl-route-nav" label="Sección" value="inicio" options='[{"value":"inicio","label":"Inicio","icon":"home"},{"value":"facturas","label":"Facturas","icon":"file-text"},{"value":"clientes","label":"Clientes","icon":"users"}]'></sami-segmented>
+        <div class="sami-panel sami-mt-3">
+          <p id="sami-gallery-pl-route-view" class="sami-mb-0">Resumen del mes: 128 comprobantes emitidos.</p>
+          <sami-page-loader id="sami-gallery-pl-route" contained variant="bar" open="false" message="Cargando la sección…"></sami-page-loader>
+        </div>
+        <p id="sami-gallery-pl-route-out" class="sami-small sami-text-muted sami-mt-3" role="status"></p>
+        <sami-code-snippet class="sami-gallery-code" collapsible>
+          <script type="text/plain" data-language="html">
+            <p class="sami-small sami-text-muted sami-mb-3">La barra fina avisa del cambio sin tapar la pantalla: <code>show()</code> al empezar la navegación y <code>hide()</code> cuando la vista nueva está lista. <code>samiLoaded</code> avisa al terminar.</p>
+            <sami-segmented id="sami-gallery-pl-route-nav" label="Sección" value="inicio" options='[{"value":"inicio","label":"Inicio","icon":"home"},{"value":"facturas","label":"Facturas","icon":"file-text"},{"value":"clientes","label":"Clientes","icon":"users"}]'></sami-segmented>
+            <div class="sami-panel sami-mt-3">
+              <p id="sami-gallery-pl-route-view" class="sami-mb-0">Resumen del mes: 128 comprobantes emitidos.</p>
+              <sami-page-loader id="sami-gallery-pl-route" contained variant="bar" open="false" message="Cargando la sección…"></sami-page-loader>
+            </div>
+          </script>
+          <script type="text/plain" data-language="js">
+            document.querySelector('#sami-gallery-pl-route-view').textContent = null /* tu valor */;
+            document.querySelector('#sami-gallery-pl-route-out').textContent = 'samiLoaded · ' + ((Date.now() - started) / 1000).toFixed(1) + ' s';
           </script>
         </sami-code-snippet>
       </section>
@@ -238,7 +329,7 @@ await el.show();
 <link rel="stylesheet" href="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.css" />
 <script type="module" src="https://unpkg.com/@jersson-arrivasplata-rojas/sami/dist/sami/sami.esm.js"><\/script>
 
-<sami-page-loader variant="bar" open="false"></sami-page-loader>
+<sami-page-loader open="false" logo="img/sami-mark.svg" message="Preparando Norte Labs…"></sami-page-loader>
         </script>
         <script type="text/plain" data-language="js" data-label="JavaScript">
 const el = document.querySelector('sami-page-loader');
@@ -269,8 +360,9 @@ export function Ejemplo() {
   return (
     <sami-page-loader
       onsamiLoaded={e => console.log(e.detail)}
-      variant="bar"
       open="false"
+      logo="img/sami-mark.svg"
+      message="Preparando Norte Labs…"
     />
   );
 }
@@ -280,8 +372,9 @@ export function Ejemplo() {
 <template>
   <sami-page-loader
     @samiLoaded="onChange"
-    variant="bar"
     open="false"
+    logo="img/sami-mark.svg"
+    message="Preparando Norte Labs…"
   ></sami-page-loader>
 </template>
 
@@ -293,8 +386,9 @@ const onChange = event => console.log(event.detail);
 <!-- En el componente: schemas: [CUSTOM_ELEMENTS_SCHEMA] -->
 <sami-page-loader
   (samiLoaded)="onChange($event.detail)"
-  variant="bar"
   open="false"
+  logo="img/sami-mark.svg"
+  message="Preparando Norte Labs…"
 ></sami-page-loader>
         </script>
       </sami-code-snippet>
@@ -342,13 +436,13 @@ const onChange = event => console.log(event.detail);
     </section>
     <section class="sami-docs-block" aria-labelledby="sami-docs-c-related">
       <h2 id="sami-docs-c-related">Relacionados</h2>
-      <h3 class="sami-docs-h3">En Alertas y avisos</h3>
-      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-alert.html"><span>Alerta</span><code translate="no">sami-alert</code></a></li><li><a class="sami-docs-chip" href="componente-cookie-consent.html"><span>Aviso de cookies</span><code translate="no">sami-cookie-consent</code></a></li><li><a class="sami-docs-chip" href="componente-toaster.html"><span>Avisos (toast)</span><code translate="no">sami-toaster</code></a></li><li><a class="sami-docs-chip" href="componente-banner.html"><span>Banner</span><code translate="no">sami-banner</code></a></li><li><a class="sami-docs-chip" href="componente-alert-dialog.html"><span>Diálogo de alerta</span><code translate="no">sami-alert-dialog</code></a></li><li><a class="sami-docs-chip" href="componente-empty-state.html"><span>Estado vacío</span><code translate="no">sami-empty-state</code></a></li><li><a class="sami-docs-chip" href="componente-tour.html"><span>Recorrido guiado</span><code translate="no">sami-tour</code></a></li></ul>
+      <h3 class="sami-docs-h3">En Avisos y estados</h3>
+      <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="componente-alert.html"><span>Alerta</span><code translate="no">sami-alert</code></a></li><li><a class="sami-docs-chip" href="componente-cookie-consent.html"><span>Aviso de cookies</span><code translate="no">sami-cookie-consent</code></a></li><li><a class="sami-docs-chip" href="componente-toaster.html"><span>Avisos (toast)</span><code translate="no">sami-toaster</code></a></li><li><a class="sami-docs-chip" href="componente-banner.html"><span>Banner</span><code translate="no">sami-banner</code></a></li><li><a class="sami-docs-chip" href="componente-alert-dialog.html"><span>Diálogo de alerta</span><code translate="no">sami-alert-dialog</code></a></li><li><a class="sami-docs-chip" href="componente-skeleton.html"><span>Esqueleto de carga</span><code translate="no">sami-skeleton</code></a></li><li><a class="sami-docs-chip" href="componente-empty-state.html"><span>Estado vacío</span><code translate="no">sami-empty-state</code></a></li><li><a class="sami-docs-chip" href="componente-tour.html"><span>Recorrido guiado</span><code translate="no">sami-tour</code></a></li></ul>
     </section>
     <sami-pager id="sami-docs-pager" class="sami-docs-pager" label="Componentes" prev='{"title":"Banner","href":"componente-banner.html"}' next='{"title":"Diálogo de alerta","href":"componente-alert-dialog.html"}'></sami-pager>
   </article>
   <aside class="sami-docs-toc" aria-label="En esta página">
-    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-gallery-title-pageloader","label":"Carga de la página","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
+    <sami-scrollspy label="En esta página" sticky offset="88" items='[{"id":"sami-docs-c-mobile","label":"En el teléfono","level":2},{"id":"sami-docs-c-examples","label":"Ejemplos","level":2},{"id":"sami-gallery-title-pageloader","label":"Carga de la página","level":3},{"id":"sami-gallery-title-pl-look","label":"Carga de la página: variantes","level":3},{"id":"sami-gallery-title-pl-panel","label":"Carga de un panel","level":3},{"id":"sami-gallery-title-pl-route","label":"Cambio de ruta (app de una página)","level":3},{"id":"sami-docs-c-try","label":"Probar sus métodos","level":2},{"id":"sami-docs-c-usage","label":"Uso","level":2},{"id":"sami-docs-c-api","label":"API","level":2},{"id":"sami-docs-c-props","label":"Propiedades","level":3},{"id":"sami-docs-c-events","label":"Eventos","level":3},{"id":"sami-docs-c-methods","label":"Métodos","level":3},{"id":"sami-docs-c-related","label":"Relacionados","level":2}]'></sami-scrollspy>
   </aside>
   </div>
     <sami-fab kind="top" label="Volver arriba"></sami-fab>

@@ -46,6 +46,8 @@ const PREFER = {
   modal: ['sami-gallery-title-modals', 'sami-gallery-title-tur-add'],
   drawer: ['sami-gallery-title-modals'],
   badge: ['sami-gallery-title-tur-states', 'sami-gallery-title-btn', 'sami-gallery-title-cards'],
+  // La carga de la página tiene varias tarjetas propias: todas en su ficha (pasan de MAX_EXAMPLES)
+  'page-loader': ['sami-gallery-title-pageloader', 'sami-gallery-title-pl-look', 'sami-gallery-title-pl-panel', 'sami-gallery-title-pl-route'],
 };
 
 /* ------------------------------------------------------------- utilidades */
@@ -201,7 +203,7 @@ function buildComponents(cards) {
       const pref = PREFER[s].map(id => cards.find(k => k.id === id)).filter(Boolean).map(card => ({ card }));
       best = pref.concat(best.filter(u => PREFER[s].indexOf(u.card.id) < 0));
     }
-    best = best.slice(0, MAX_EXAMPLES);
+    best = best.slice(0, Math.max(MAX_EXAMPLES, PREFER[s] ? PREFER[s].length : 0));
     // Primer párrafo (el JSDoc llega partido en líneas): la entradilla; el resto, debajo
     const paras = String(c.docs || '').split(/\n\s*\n/);
     const first = paras[0].split('\n');

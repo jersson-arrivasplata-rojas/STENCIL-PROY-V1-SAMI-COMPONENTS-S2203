@@ -180,7 +180,7 @@
       <div class="sami-docs-comp-meta">
         <code class="sami-docs-tag" translate="no">&lt;sami-segmented&gt;</code>
         <sami-copy-button size="sm" variant="ghost" icon-only text="&lt;sami-segmented&gt;&lt;/sami-segmented&gt;" label="Copiar la etiqueta"></sami-copy-button>
-        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-documentos.html#sami-gallery-title-invoice" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/segmented/segmented.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/segmented/readme.md" target="_blank" label="Readme"></sami-button></span>
+        <span class="sami-docs-comp-links"><sami-button size="sm" variant="secondary" icon="layout-grid" href="components-alertas.html#sami-gallery-title-pl-route" label="Ver en la galería"></sami-button><sami-button size="sm" variant="ghost" icon="code" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/segmented/segmented.tsx" target="_blank" label="Código fuente"></sami-button><sami-button size="sm" variant="ghost" icon="file-text" href="https://github.com/jersson-arrivasplata-rojas/STENCIL-PROY-V1-SAMI-COMPONENTS-S2203/blob/master/src/components/molecules/segmented/readme.md" target="_blank" label="Readme"></sami-button></span>
       </div>
     </sami-page-header>
     <section class="sami-docs-block sami-docs-mobile is-scroll" aria-labelledby="sami-docs-c-mobile">
@@ -216,29 +216,26 @@
       <div class="sami-docs-more-grid">
       <section class="sami-gallery-card sami-docs-ex-card" aria-labelledby="sami-docs-c-more-1-h">
         <h4 class="sami-gallery-card__title" id="sami-docs-c-more-1-h">Con <code translate="no">options</code></h4>
-        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-diseno.html#sami-gallery-title-auth">Plantilla de acceso (auth-layout)</a></p>
+        <p class="sami-small sami-text-muted"><span>De la tarjeta</span> <a class="sami-docs-from" href="components-alertas.html#sami-gallery-title-pl-route">Cambio de ruta (app de una página)</a></p>
         <div class="sami-docs-demo">
-          <sami-segmented id="sami-gallery-auth-variant" label="Estilo" value="card" options='[{"value":"card","label":"Tarjeta"},{"value":"split","label":"Dividida"}]'></sami-segmented>
+          <sami-segmented label="Sección" value="inicio" options='[{"value":"inicio","label":"Inicio","icon":"home"},{"value":"facturas","label":"Facturas","icon":"file-text"},{"value":"clientes","label":"Clientes","icon":"users"}]'></sami-segmented>
         </div>
         <template class="sami-docs-src">
           <div class="sami-docs-demo">
-            <sami-segmented id="sami-gallery-auth-variant" label="Estilo" value="card" options='[{"value":"card","label":"Tarjeta"},{"value":"split","label":"Dividida"}]'></sami-segmented>
+            <sami-segmented label="Sección" value="inicio" options='[{"value":"inicio","label":"Inicio","icon":"home"},{"value":"facturas","label":"Facturas","icon":"file-text"},{"value":"clientes","label":"Clientes","icon":"users"}]'></sami-segmented>
           </div>
         </template>
         <sami-code-snippet class="sami-gallery-code" collapsible>
           <script type="text/plain" data-language="html">
             <sami-segmented
-              id="sami-gallery-auth-variant"
-              label="Estilo"
-              value="card"
+              label="Sección"
+              value="inicio"
               options='[
-                {"value":"card","label":"Tarjeta"},
-                {"value":"split","label":"Dividida"}
+                {"value":"inicio","label":"Inicio","icon":"home"},
+                {"value":"facturas","label":"Facturas","icon":"file-text"},
+                {"value":"clientes","label":"Clientes","icon":"users"}
               ]'
             ></sami-segmented>
-          </script>
-          <script type="text/plain" data-language="js">
-            document.querySelector('#sami-gallery-auth-variant').addEventListener('samiChange', e => console.log(e.detail));
           </script>
         </sami-code-snippet>
       </section>
@@ -263,7 +260,7 @@
       <div id="sami-docs-c-context">
         <h3 class="sami-docs-h3">En contexto</h3>
         <p class="sami-docs-note">Composiciones de la galería que lo combinan con otros componentes.</p>
-        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-documentos.html#sami-gallery-title-invoice"><span>Comprobante</span></a></li><li><a class="sami-docs-chip" href="components-movil.html#sami-gallery-title-mobile-mode"><span>Android e iOS</span></a></li><li><a class="sami-docs-chip" href="components-diseno.html#sami-gallery-title-auth"><span>Plantilla de acceso (auth-layout)</span></a></li><li><a class="sami-docs-chip" href="components-mapas.html#sami-gallery-title-map"><span>Mapas</span></a></li><li><a class="sami-docs-chip" href="components-turismo.html#sami-gallery-title-tur-add"><span>Agregar un lugar al itinerario</span></a></li><li><a class="sami-docs-chip" href="components-turismo.html#sami-gallery-title-tur-results"><span>Resultados con filtros rápidos, filtros avanzados y mapa</span></a></li><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-side"><span>Barras laterales y menús</span></a></li></ul>
+        <ul class="sami-docs-chips"><li><a class="sami-docs-chip" href="components-alertas.html#sami-gallery-title-pl-route"><span>Cambio de ruta (app de una página)</span></a></li><li><a class="sami-docs-chip" href="components-documentos.html#sami-gallery-title-invoice"><span>Comprobante</span></a></li><li><a class="sami-docs-chip" href="components-movil.html#sami-gallery-title-mobile-mode"><span>Android e iOS</span></a></li><li><a class="sami-docs-chip" href="components-diseno.html#sami-gallery-title-auth"><span>Plantilla de acceso (auth-layout)</span></a></li><li><a class="sami-docs-chip" href="components-mapas.html#sami-gallery-title-map"><span>Mapas</span></a></li><li><a class="sami-docs-chip" href="components-turismo.html#sami-gallery-title-tur-add"><span>Agregar un lugar al itinerario</span></a></li><li><a class="sami-docs-chip" href="components-turismo.html#sami-gallery-title-tur-results"><span>Resultados con filtros rápidos, filtros avanzados y mapa</span></a></li><li><a class="sami-docs-chip" href="components-navegacion.html#sami-gallery-title-side"><span>Barras laterales y menús</span></a></li></ul>
       </div>
       </div>
     </section>

@@ -107,7 +107,7 @@ Qué pasa en el teléfono con cada uno (columna «En el teléfono»):
 | `sami-account-button` | [Avatares, insignias y marca](../src/demo/components-identidad.html) | No | Sí | Se adapta al teléfono | — |
 | **`sami-action-sheet`** | [Móvil e híbridas](../src/demo/components-movil.html) | [Móvil e híbridas](../src/demo/components-movil.html) | Sí | Hecho para el teléfono | — |
 | `sami-alert` | [Viajes y turismo](../src/demo/components-turismo.html) | No | Sí | Se adapta al teléfono | — |
-| `sami-alert-dialog` | [Alertas y avisos](../src/demo/components-alertas.html) | No | Sí | Se adapta al teléfono | — |
+| `sami-alert-dialog` | [Avisos y estados](../src/demo/components-alertas.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-amenities` | [Listas y árboles](../src/demo/components-listas.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-anatomy` | [Sitios de referencia](../src/demo/components-referencia.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-app-shell` | [Documentación y componentes](../src/demo/components.html) | No | Sí | Cambia de forma en el teléfono | Por debajo de `breakpoint` (1024 px) el rail lateral pasa a un panel que se abre con el botón de menú de sami-topbar. |
@@ -118,7 +118,7 @@ Qué pasa en el teléfono con cada uno (columna «En el teléfono»):
 | `sami-avatar` | [Avatares, insignias y marca](../src/demo/components-identidad.html) | [Móvil e híbridas](../src/demo/components-movil.html) · [App de ejemplo](../src/demo/movil.html) | Sí | Se adapta al teléfono | — |
 | `sami-avatar-group` | [Avatares, insignias y marca](../src/demo/components-identidad.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-badge` | [Viajes y turismo](../src/demo/components-turismo.html) | No | Sí | Se adapta al teléfono | — |
-| `sami-banner` | [Alertas y avisos](../src/demo/components-alertas.html) | No | Sí | Se adapta al teléfono | — |
+| `sami-banner` | [Avisos y estados](../src/demo/components-alertas.html) | No | Sí | Se adapta al teléfono | — |
 | **`sami-barcode-scanner`** | [Móvil e híbridas](../src/demo/components-movil.html) | [Móvil e híbridas](../src/demo/components-movil.html) · [App de ejemplo](../src/demo/movil.html) | Sí | Hecho para el teléfono | — |
 | `sami-blueprint` | [Sitios de referencia](../src/demo/components-referencia.html) | No | Sí | Se adapta al teléfono | — |
 | **`sami-bottom-nav`** | [Navegación](../src/demo/components-navegacion.html) | [App de ejemplo](../src/demo/movil.html) | Sí | Hecho para el teléfono | Barra inferior pensada para el teléfono; respeta la barra de gestos. |
@@ -164,7 +164,7 @@ Qué pasa en el teléfono con cada uno (columna «En el teléfono»):
 | `sami-divider` | [Diseño y rejilla](../src/demo/components-diseno.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-drawer` | [Modales y capas](../src/demo/components-capas.html) | No | Sí | Cambia de forma en el teléfono | Con side="bottom" sube desde abajo, como una hoja. |
 | `sami-dropdown` | Sin demo: [su readme](../output/components/molecules/dropdowns/dropdown/readme.md) | No | Sí | Se adapta al teléfono | — |
-| `sami-empty-state` | [Alertas y avisos](../src/demo/components-alertas.html) | No | Sí | Se adapta al teléfono | — |
+| `sami-empty-state` | [Avisos y estados](../src/demo/components-alertas.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-event-card` | [Tarjetas](../src/demo/components-tarjetas.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-event-form` | [Fechas y horas](../src/demo/components-fechas.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-export-button` | [Documentos y exportación](../src/demo/components-documentos.html) | No | Sí | Se adapta al teléfono | — |
@@ -222,7 +222,7 @@ Qué pasa en el teléfono con cada uno (columna «En el teléfono»):
 | `sami-order-tracker` | [Carrito, precios y pagos](../src/demo/components-comercio.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-otp-input` | [Formularios y campos](../src/demo/components-formularios.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-page-header` | [Diseño y rejilla](../src/demo/components-diseno.html) | [Móvil e híbridas](../src/demo/components-movil.html) | Sí | Se adapta al teléfono | — |
-| `sami-page-loader` | [Alertas y avisos](../src/demo/components-alertas.html) | [App de ejemplo](../src/demo/movil.html) | Sí | Se adapta al teléfono | — |
+| `sami-page-loader` | [Avisos y estados](../src/demo/components-alertas.html) | [App de ejemplo](../src/demo/movil.html) | Sí | Se adapta al teléfono | — |
 | `sami-pager` | [Navegación](../src/demo/components-navegacion.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-pagination` | Sin demo: [su readme](../output/components/molecules/pagination/readme.md) | No | Sí | Se adapta al teléfono | — |
 | `sami-paragraph` | Sin demo: [su readme](../output/components/atoms/paragraph/readme.md) | No | Sí | Se adapta al teléfono | — |
@@ -299,7 +299,7 @@ Qué pasa en el teléfono con cada uno (columna «En el teléfono»):
 | **`sami-toolbar`** | [Móvil e híbridas](../src/demo/components-movil.html) | [Móvil e híbridas](../src/demo/components-movil.html) · [App de ejemplo](../src/demo/movil.html) | Sí | Hecho para el teléfono | — |
 | `sami-tooltip` | [Modales y capas](../src/demo/components-capas.html) | No | Sí | Se adapta al teléfono | En táctil aparece al tocar o enfocar; no guardes en la pista nada imprescindible. |
 | `sami-topbar` | [Documentación y componentes](../src/demo/components.html) | No | Sí | Cambia de forma en el teléfono | En el teléfono muestra el botón que abre el menú lateral; `mobile-only` la oculta en escritorio. |
-| `sami-tour` | [Alertas y avisos](../src/demo/components-alertas.html) | No | Sí | Se adapta al teléfono | — |
+| `sami-tour` | [Avisos y estados](../src/demo/components-alertas.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-transfer` | [Formularios y campos](../src/demo/components-formularios.html) | No | Sí | Cambia de forma en el teléfono | Con menos de 520 px de ancho las dos listas se apilan. |
 | `sami-tree` | [Listas y árboles](../src/demo/components-listas.html) | No | Sí | Se adapta al teléfono | — |
 | `sami-usage-card` | [Avatares, insignias y marca](../src/demo/components-identidad.html) | No | Sí | Se adapta al teléfono | — |
