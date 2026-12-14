@@ -1,0 +1,14 @@
+{
+  "titulo": "Antes y después con un solo gesto: el divisor del comparador de SAMI",
+  "descripcion": "¿Cómo muestras un retoque, un rediseño o dos temporadas sin obligar a nadie a cambiar de imagen? sami-compare-slider superpone dos imágenes y un divisor que se arrastra para revelar una u otra.\n\nEl divisor es un input range nativo: funciona con ratón, táctil y teclado (flechas, Inicio y Fin) y expone su valor a lectores de pantalla. Puedes fijar la posición inicial con value, elegir la proporción del marco con ratio, personalizar o esconder las etiquetas «Antes» y «Después», y escuchar samiChange para saber hasta dónde llegó el usuario.\n\nÚtil en catálogos, galerías de proyectos, comparativas de producto o cualquier página que quiera demostrar un cambio en lugar de contarlo. Pruébalo y explora sus opciones en la documentación de SAMI.",
+  "fecha": "2026-12-14",
+  "url": "https://sami.jerssonarrivasplata.com/demo/componente-compare-slider.html",
+  "temas": [
+    "SAMI",
+    "Web Components",
+    "Compare Slider",
+    "Accesibilidad",
+    "UI"
+  ],
+  "ruta": "post/2026-12-14/01"
+}
