@@ -1,0 +1,89 @@
+name: Deploy Website - Bluehost PRD
+
+# En cada pull request: compila el sitio (www) y comprueba que se generó bien, sin publicar.
+# Al fusionar en la rama principal (push): compila y publica www en Bluehost por FTPS.
+on:
+  pull_request:
+    branches:
+      - master
+      - main
+  push:
+    branches:
+      - master
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un despliegue a la vez en producción; en los PR, una ejecución nueva cancela la anterior.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'bluehost-production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-deploy:
+    name: ${{ github.event_name == 'pull_request' && 'Build website (PR)' || 'Build and deploy to Production' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # www/ está en .gitignore: se genera aquí con el target `www` de stencil.config.ts
+      - name: Build website (www)
+        env:
+          NODE_OPTIONS: --max_old_space_size=4096
+        run: npm run build
+
+      # sitemap.xml y la línea «Sitemap:» de robots.txt necesitan el dominio público.
+      # Defínelo en Settings → Secrets and variables → Actions → Variables como SITE_URL.
+      - name: Generate SEO files
+        if: ${{ vars.SITE_URL != '' }}
+        run: npm run seo -- --site "${{ vars.SITE_URL }}"
+
+      - name: Validate website
+        run: |
+          test -f ./www/index.html
+          test -f ./www/build/sami.esm.js
+          test -d ./www/demo
+          echo "Archivos en www: $(find ./www -type f | wc -l)"
+          git log -1 --oneline
+
+      - name: Deploy website to Bluehost
+        if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.BLUEHOST_FTP_SERVER }}
+          username: ${{ secrets.BLUEHOST_FTP_USERNAME }}
+          password: ${{ secrets.BLUEHOST_FTP_PASSWORD }}
+
+          protocol: ftps
+          port: 21
+          security: strict
+
+          local-dir: ./www/
+          server-dir: ./
+
+          dry-run: false
+          dangerous-clean-slate: false
+          timeout: 60000
+          log-level: verbose
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/*.pem
+            **/*.key
