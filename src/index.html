@@ -20,30 +20,33 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
 
   <!-- Buscadores y redes sociales -->
-  <link rel="canonical" href="./" />
-  <link rel="alternate" hreflang="es" href="./?lang=es" />
-  <link rel="alternate" hreflang="en" href="./?lang=en" />
-  <link rel="alternate" hreflang="pt" href="./?lang=pt" />
-  <link rel="alternate" hreflang="x-default" href="./" />
+  <!-- URLs absolutas del dominio público: Google toma de esta portada el nombre del sitio y el icono -->
+  <link rel="canonical" href="https://sami.jerssonarrivasplata.com/" />
+  <link rel="alternate" hreflang="es" href="https://sami.jerssonarrivasplata.com/?lang=es" />
+  <link rel="alternate" hreflang="en" href="https://sami.jerssonarrivasplata.com/?lang=en" />
+  <link rel="alternate" hreflang="pt" href="https://sami.jerssonarrivasplata.com/?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="https://sami.jerssonarrivasplata.com/" />
   <link rel="icon" href="favicon.ico" sizes="32x32" />
   <link rel="icon" href="demo/img/sami-mark.svg" type="image/svg+xml" />
+  <!-- Google Search prefiere un favicon de más de 48 px -->
+  <link rel="icon" href="demo/img/sami-mark-192.png" sizes="192x192" type="image/png" />
   <link rel="apple-touch-icon" href="demo/img/sami-mark-180.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SAMI Components" />
   <meta property="og:title" content="SAMI Components · Web Components accesibles en tres idiomas" />
   <meta property="og:description" content="Librería de Web Components accesible, segura y en tres idiomas para paneles, sitios, tiendas, reservas y formularios." />
-  <meta property="og:url" content="./" />
+  <meta property="og:url" content="https://sami.jerssonarrivasplata.com/" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="pt_BR" />
-  <meta property="og:image" content="demo/img/sami-og.png" />
+  <meta property="og:image" content="https://sami.jerssonarrivasplata.com/demo/img/sami-og.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="SAMI Components: Web Components accesibles, seguros y en tres idiomas" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="demo/img/sami-og.png" />
+  <meta name="twitter:image" content="https://sami.jerssonarrivasplata.com/demo/img/sami-og.png" />
   <meta name="twitter:title" content="SAMI Components · Web Components accesibles en tres idiomas" />
   <meta name="twitter:description" content="Librería de Web Components accesible, segura y en tres idiomas para paneles, sitios, tiendas, reservas y formularios." />
   <script type="application/ld+json">
@@ -52,8 +55,10 @@
       "@graph": [
         {
           "@type": "WebSite",
+          "@id": "https://sami.jerssonarrivasplata.com/#website",
           "name": "SAMI Components",
-          "url": "./",
+          "alternateName": ["SAMI", "sami.jerssonarrivasplata.com"],
+          "url": "https://sami.jerssonarrivasplata.com/",
           "inLanguage": ["es", "en", "pt"]
         },
         {
