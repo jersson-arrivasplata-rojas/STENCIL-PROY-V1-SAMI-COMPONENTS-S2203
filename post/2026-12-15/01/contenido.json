@@ -1,0 +1,15 @@
+{
+  "titulo": "Del «Importando…» al «Listo»: avisos que se actualizan solos en SAMI",
+  "descripcion": "¿Cómo avisas de que una importación está en marcha y, al terminar, cambias el mensaje sin abrir otro aviso? Con toast.loading de SAMI obtienes un aviso en curso con indicador giratorio, y con toast.update lo conviertes en «42 facturas importadas» al instante.\n\nLos avisos en curso (processing, loading) no se cierran solos hasta que los actualizas; al actualizar, la cuenta atrás se reinicia. Admiten título, descripción y una acción opcional, se pausan al pasar el puntero o enfocar, y viven en una región aria-live para que los lectores de pantalla los anuncien sin robar el foco. En HTML plano también está disponible como window.samiToast.\n\nPerfecto para importaciones, exportaciones, guardados o cualquier tarea que tarde unos segundos. Pruébalo y explora sus tonos en la documentación de SAMI.",
+  "fecha": "2026-12-15",
+  "url": "https://sami.jerssonarrivasplata.com/demo/componente-toaster.html",
+  "temas": [
+    "SAMI",
+    "Web Components",
+    "Toast",
+    "Notificaciones",
+    "Accesibilidad",
+    "UI"
+  ],
+  "ruta": "post/2026-12-15/01"
+}
