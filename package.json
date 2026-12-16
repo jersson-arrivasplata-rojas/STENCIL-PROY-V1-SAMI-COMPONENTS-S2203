@@ -66,6 +66,8 @@
     "seo": "node scripts/seo-files.js",
     "skills:build": "node scripts/sami-skills.js",
     "brand": "node scripts/brand-assets.js",
+    "post:cta": "node scripts/post-cta.js",
+    "post:portada": "node scripts/post-portada.js",
     "skills:test": "node sami-skills/evals/run.js",
     "prepublishOnly": "npm run build && npm run skills:build"
   },
