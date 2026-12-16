@@ -5,14 +5,20 @@
  *
  *   node scripts/seo-files.js --site https://sami.tu-dominio.com
  *   SITE_URL=https://sami.tu-dominio.com node scripts/seo-files.js
+ *   node scripts/seo-files.js          (usa «homepage» de package.json)
  */
 const fs = require('fs');
 const path = require('path');
 
 const argIndex = process.argv.indexOf('--site');
-const site = (argIndex > 0 ? process.argv[argIndex + 1] : process.env.SITE_URL || '').replace(/\/+$/, '');
+const site = (
+  (argIndex > 0 ? process.argv[argIndex + 1] : '') ||
+  process.env.SITE_URL ||
+  require('../package.json').homepage ||
+  ''
+).replace(/\/+$/, '');
 if (!/^https:\/\/[^\s/]+/.test(site)) {
-  console.error('Indica el dominio público con --site https://… (o SITE_URL).');
+  console.error('Indica el dominio público con --site https://…, SITE_URL o «homepage» en package.json.');
   process.exit(1);
 }
 const WWW = path.join(__dirname, '..', 'www');
