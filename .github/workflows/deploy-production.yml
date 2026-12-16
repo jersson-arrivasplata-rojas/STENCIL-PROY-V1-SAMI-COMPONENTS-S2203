@@ -48,11 +48,14 @@ jobs:
           NODE_OPTIONS: --max_old_space_size=4096
         run: npm run build
 
-      # sitemap.xml y la línea «Sitemap:» de robots.txt necesitan el dominio público.
-      # Defínelo en Settings → Secrets and variables → Actions → Variables como SITE_URL.
+      # sitemap.xml, la línea «Sitemap:» de robots.txt y las URLs absolutas (canonical,
+      # hreflang, og:*, JSON-LD) necesitan el dominio público: la variable de Actions
+      # SITE_URL si existe; si no, «homepage» de package.json. Sin este paso Google ve
+      # URLs relativas y no asocia el nombre ni el icono del sitio.
       - name: Generate SEO files
-        if: ${{ vars.SITE_URL != '' }}
-        run: npm run seo -- --site "${{ vars.SITE_URL }}"
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: npm run seo
 
       - name: Validate website
         run: |
