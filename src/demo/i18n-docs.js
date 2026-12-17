@@ -235,6 +235,7 @@ export const DOCS_DICT = [
   ["SAMI Components · Licencia MIT · Creado por","SAMI Components · MIT license · Created by","SAMI Components · Licença MIT · Criado por"],
   ["Enlaces del pie","Footer links","Links do rodapé"],
   ["Cómo aportar","How to contribute","Como contribuir"],
+  ["Condiciones del servicio","Terms of service","Termos de serviço"],
   ["Clave copiada","Key copied","Chave copiada"],
   ["Copiado: pégalo abajo","Copied: paste it below","Copiado: cole abaixo"],
   ["Copiar RUC","Copy tax ID","Copiar CNPJ"],
