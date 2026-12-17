@@ -1,0 +1,15 @@
+{
+  "titulo": "Un teclado de PIN que baraja los números tras cada dígito",
+  "descripcion": "¿Y si quien mira la pantalla, o registra dónde haces clic, no pudiera deducir tu clave? Con shuffle=\"press\", sami-pin-pad vuelve a mezclar las teclas tras cada pulsación, usando crypto.getRandomValues.\n\nLa clave se ve como puntos y nunca se escribe en un atributo ni en el DOM: se lee con getValue() o en el evento samiComplete, mientras samiInput solo informa cuántos dígitos hay. Puedes elegir entre 4 y 12 dígitos, mostrar un botón «Confirmar» con auto-submit desactivado, permitir ver u ocultar la clave con revealable y mostrar un error que borra lo escrito. También acepta el teclado físico y anuncia el progreso a lectores de pantalla.\n\nIdeal para confirmar pagos, desbloquear una tarjeta o proteger una acción sensible. Pruébalo y explora sus modos de mezcla en la documentación de SAMI.",
+  "fecha": "2026-12-17",
+  "url": "https://sami.jerssonarrivasplata.com/demo/componente-pin-pad.html",
+  "temas": [
+    "SAMI",
+    "Web Components",
+    "PIN Pad",
+    "Seguridad",
+    "Accesibilidad",
+    "UI"
+  ],
+  "ruta": "post/2026-12-17/01"
+}
