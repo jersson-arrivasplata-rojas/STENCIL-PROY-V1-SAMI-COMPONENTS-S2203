@@ -1,5 +1,20 @@
 [
   {
+    "titulo": "Un teclado de PIN que baraja los números tras cada dígito",
+    "descripcion": "¿Y si quien mira la pantalla, o registra dónde haces clic, no pudiera deducir tu clave? Con shuffle=\"press\", sami-pin-pad vuelve a mezclar las teclas tras cada pulsación, usando crypto.getRandomValues.\n\nLa clave se ve como puntos y nunca se escribe en un atributo ni en el DOM: se lee con getValue() o en el evento samiComplete, mientras samiInput solo informa cuántos dígitos hay. Puedes elegir entre 4 y 12 dígitos, mostrar un botón «Confirmar» con auto-submit desactivado, permitir ver u ocultar la clave con revealable y mostrar un error que borra lo escrito. También acepta el teclado físico y anuncia el progreso a lectores de pantalla.\n\nIdeal para confirmar pagos, desbloquear una tarjeta o proteger una acción sensible. Pruébalo y explora sus modos de mezcla en la documentación de SAMI.",
+    "fecha": "2026-12-17",
+    "url": "https://sami.jerssonarrivasplata.com/demo/componente-pin-pad.html",
+    "temas": [
+      "SAMI",
+      "Web Components",
+      "PIN Pad",
+      "Seguridad",
+      "Accesibilidad",
+      "UI"
+    ],
+    "ruta": "post/2026-12-17/01"
+  },
+  {
     "titulo": "Del «Importando…» al «Listo»: avisos que se actualizan solos en SAMI",
     "descripcion": "¿Cómo avisas de que una importación está en marcha y, al terminar, cambias el mensaje sin abrir otro aviso? Con toast.loading de SAMI obtienes un aviso en curso con indicador giratorio, y con toast.update lo conviertes en «42 facturas importadas» al instante.\n\nLos avisos en curso (processing, loading) no se cierran solos hasta que los actualizas; al actualizar, la cuenta atrás se reinicia. Admiten título, descripción y una acción opcional, se pausan al pasar el puntero o enfocar, y viven en una región aria-live para que los lectores de pantalla los anuncien sin robar el foco. En HTML plano también está disponible como window.samiToast.\n\nPerfecto para importaciones, exportaciones, guardados o cualquier tarea que tarde unos segundos. Pruébalo y explora sus tonos en la documentación de SAMI.",
     "fecha": "2026-12-15",
