@@ -1,5 +1,20 @@
 [
   {
+    "titulo": "Ofertas con fecha límite: la cuenta atrás de SAMI que avisa al llegar a cero",
+    "descripcion": "¿Cómo muestras el tiempo que queda de una oferta y reaccionas justo cuando termina? sami-countdown cuenta hacia una fecha y se actualiza cada segundo; al llegar a cero se detiene y emite samiEnd, para que cambies el mensaje o cierres la promoción sin escribir tu propio temporizador.\n\nLa fecha de destino (target) admite ISO o milisegundos. Con units eliges qué mostrar (días, horas, minutos, segundos), con size entre sm, md y lg, y con label das un nombre accesible: los lectores de pantalla leen el tiempo restante al llegar al elemento, sin anuncios cada segundo.\n\nÚtil para lanzamientos, ofertas de temporada o el regreso de un mantenimiento. Pruébalo y explora sus opciones en la documentación de SAMI.",
+    "fecha": "2026-12-18",
+    "url": "https://sami.jerssonarrivasplata.com/demo/componente-countdown.html",
+    "temas": [
+      "SAMI",
+      "Web Components",
+      "Countdown",
+      "Eventos",
+      "Accesibilidad",
+      "UI"
+    ],
+    "ruta": "post/2026-12-18/01"
+  },
+  {
     "titulo": "Del «Importando…» al «Listo»: avisos que se actualizan solos en SAMI",
     "descripcion": "¿Cómo avisas de que una importación está en marcha y, al terminar, cambias el mensaje sin abrir otro aviso? Con toast.loading de SAMI obtienes un aviso en curso con indicador giratorio, y con toast.update lo conviertes en «42 facturas importadas» al instante.\n\nLos avisos en curso (processing, loading) no se cierran solos hasta que los actualizas; al actualizar, la cuenta atrás se reinicia. Admiten título, descripción y una acción opcional, se pausan al pasar el puntero o enfocar, y viven en una región aria-live para que los lectores de pantalla los anuncien sin robar el foco. En HTML plano también está disponible como window.samiToast.\n\nPerfecto para importaciones, exportaciones, guardados o cualquier tarea que tarde unos segundos. Pruébalo y explora sus tonos en la documentación de SAMI.",
     "fecha": "2026-12-15",
