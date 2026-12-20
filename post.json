@@ -1,5 +1,20 @@
 [
   {
+    "titulo": "Un teclado de PIN que baraja los números tras cada dígito",
+    "descripcion": "¿Y si registrar dónde haces clic no bastara para deducir tu clave? Con shuffle=\"press\", sami-pin-pad vuelve a mezclar las teclas tras cada pulsación, usando crypto.getRandomValues: sin conocer la distribución, las coordenadas de los clics no revelan los dígitos (aunque no impide deducirlos mirando la pantalla).\n\nMientras está oculta, la clave se ve como puntos y no se escribe en ningún atributo ni en el DOM (si la muestras con revealable, los dígitos sí aparecen en el DOM): se lee con getValue() o en el evento samiComplete, mientras samiInput solo informa cuántos dígitos hay. Puedes elegir entre 4 y 12 dígitos, mostrar un botón «Confirmar» con auto-submit desactivado, permitir verla u ocultarla y mostrar un error que borra lo escrito. También acepta el teclado físico y anuncia el progreso a lectores de pantalla.\n\nIdeal para confirmar pagos, desbloquear una tarjeta o proteger una acción sensible. Pruébalo y explora sus modos de mezcla en la documentación de SAMI.",
+    "fecha": "2026-12-17",
+    "url": "https://sami.jerssonarrivasplata.com/demo/componente-pin-pad.html",
+    "temas": [
+      "SAMI",
+      "Web Components",
+      "PIN Pad",
+      "Seguridad",
+      "Accesibilidad",
+      "UI"
+    ],
+    "ruta": "post/2026-12-17/01"
+  },
+  {
     "titulo": "Del «Agregar» al − 1 +: el selector de cantidad de SAMI en acción",
     "descripcion": "¿Cómo dejas que alguien sume un plato al pedido sin una pantalla extra ni un formulario? sami-quantity-stepper arranca como un botón «Agregar»; al pulsarlo se transforma en − 1 +, y cuando la cantidad es 1 el − se convierte en una papelera que, al pulsarla, vuelve al botón inicial.\n\nCon collapsible (activo por defecto) controlas ese comportamiento; min, max y step fijan los límites y el paso, name da nombres accesibles como «Quitar un Lomo saltado», y hay variantes solid y outline en tamaños sm y md. Emite samiChange con la nueva cantidad, así actualizas un total al instante, y el foco sigue al control que aparece para que el teclado no se pierda.\n\nIdeal para carritos, menús de restaurante, entradas o inventarios. Pruébalo y explora sus variantes en la documentación de SAMI.",
     "fecha": "2026-12-16",
