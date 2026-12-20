@@ -2,6 +2,11 @@
 
 ## Próxima versión (sin publicar)
 
+### Portadas variadas para Instagram y Facebook
+- `npm run post:portada` (`scripts/post-portada.js`) genera `post/AAAA-MM-DD/NN/portada.jpg` (1080 × 1080) en uno de 12 formatos con el design system de SAMI (Clásico, Oscuro, Demo protagonista, Dividido, Acento, Navegador, Código + demo, Móvil, Tipográfico, Pregunta, Puntos, Chips). Cada post recibe el formato que hace más tiempo que no se usa; queda fijo en `post/portadas.json`.
+- Entradas por post: `demo.png` (el componente en acción) y, opcional, `portada.json` con las piezas de `cover.png` (gancho, acento, etiqueta y nota). Contrato completo en `post/README.md`.
+- `npm run post:cta` (`scripts/post-cta.js`) genera `cta.jpg`, el cierre del carrusel de Instagram que remite a sami.jerssonarrivasplata.com y al enlace de la biografía.
+
 ### Nuevo icono de SAMI
 - Una S de un solo trazo y un punto con su anillo sobre el bloque azul, en los colores del sistema (`--sami-accent`, `--sami-rail-accent`). Un solo icono para todo: sustituye al bloque de cuatro cuadrados en todas las páginas.
 - `npm run brand` (`scripts/brand-assets.js`) genera desde la geometría del icono todas las versiones en `src/demo/img`: el icono (`sami-mark.svg`), el símbolo solo en color, negativo y una tinta, los PNG de iPhone (180), Android/PWA (192, 512 y uno *maskable*) y la tarjeta para redes (1200 × 630), además de `src/favicon.ico` (16, 32 y 48 px).

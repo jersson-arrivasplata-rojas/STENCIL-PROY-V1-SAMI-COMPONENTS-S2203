@@ -1,0 +1,18 @@
+{
+ "post/2026-12-14/01": {
+  "formato": "clasico",
+  "hash": "b44865f652dd78cc"
+ },
+ "post/2026-12-14/02": {
+  "formato": "oscuro",
+  "hash": "87bbda53f4e2f1d8"
+ },
+ "post/2026-12-15/01": {
+  "formato": "demo",
+  "hash": "6b145d0142f7e751"
+ },
+ "post/2026-12-15/02": {
+  "formato": "dividido",
+  "hash": "2f976fe1723a22b8"
+ }
+}
