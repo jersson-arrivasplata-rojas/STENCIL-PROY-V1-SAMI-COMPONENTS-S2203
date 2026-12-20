@@ -1,20 +1,5 @@
 [
   {
-    "titulo": "Cuando bajar es mejorar: la cifra clave de SAMI que entiende el sentido",
-    "descripcion": "¿Una tasa de cancelaciones que baja debería verse en rojo? Con sami-stat no: el color del delta combina la dirección del cambio con si subir es bueno o no. Con invert, una caída de −1,8 pp en cancelaciones se muestra en verde, y una caída en conversión, en rojo.\n\nCada cifra lleva etiqueta, valor ya formateado, delta con sufijo % o pp, el periodo de comparación y una tendencia opcional con el punto actual resaltado. El delta nunca va solo por color: incluye flecha y un texto oculto para lectores de pantalla («mejor», «peor» o «sin cambios»). También tiene variantes panel y plain, un hint bajo el valor y un estado loading con esqueleto.\n\nPerfecto para paneles de ingresos, soporte, churn o tiempos de respuesta. Prueba sus propiedades en la documentación de SAMI.",
-    "fecha": "2026-12-19",
-    "url": "https://sami.jerssonarrivasplata.com/demo/componente-stat.html",
-    "temas": [
-      "SAMI",
-      "Web Components",
-      "Stat",
-      "Dashboards",
-      "Accesibilidad",
-      "UI"
-    ],
-    "ruta": "post/2026-12-19/01"
-  },
-  {
     "titulo": "Del «Importando…» al «Listo»: avisos que se actualizan solos en SAMI",
     "descripcion": "¿Cómo avisas de que una importación está en marcha y, al terminar, cambias el mensaje sin abrir otro aviso? Con toast.loading de SAMI obtienes un aviso en curso con indicador giratorio, y con toast.update lo conviertes en «42 facturas importadas» al instante.\n\nLos avisos en curso (processing, loading) no se cierran solos hasta que los actualizas; al actualizar, la cuenta atrás se reinicia. Admiten título, descripción y una acción opcional, se pausan al pasar el puntero o enfocar, y viven en una región aria-live para que los lectores de pantalla los anuncien sin robar el foco. En HTML plano también está disponible como window.samiToast.\n\nPerfecto para importaciones, exportaciones, guardados o cualquier tarea que tarde unos segundos. Pruébalo y explora sus tonos en la documentación de SAMI.",
     "fecha": "2026-12-15",
