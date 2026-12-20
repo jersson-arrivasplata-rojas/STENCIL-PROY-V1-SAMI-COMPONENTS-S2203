@@ -1,5 +1,20 @@
 [
   {
+    "titulo": "Ofertas con fecha límite: la cuenta atrás de SAMI que avisa al llegar a cero",
+    "descripcion": "¿Cómo muestras el tiempo que queda de una oferta y reaccionas justo cuando termina? sami-countdown cuenta hacia una fecha y se actualiza cada segundo; al llegar a cero se detiene y emite samiEnd, para que cambies el mensaje o cierres la promoción sin escribir tu propio temporizador.\n\nLa fecha de destino (target) admite ISO o milisegundos. Con units eliges qué mostrar (días, horas, minutos, segundos), con size entre sm, md y lg, y con label das un nombre accesible: los lectores de pantalla leen el tiempo restante al llegar al elemento, sin anuncios cada segundo.\n\nÚtil para lanzamientos, ofertas de temporada o el regreso de un mantenimiento. Pruébalo y explora sus opciones en la documentación de SAMI.",
+    "fecha": "2026-12-18",
+    "url": "https://sami.jerssonarrivasplata.com/demo/componente-countdown.html",
+    "temas": [
+      "SAMI",
+      "Web Components",
+      "Countdown",
+      "Eventos",
+      "Accesibilidad",
+      "UI"
+    ],
+    "ruta": "post/2026-12-18/01"
+  },
+  {
     "titulo": "Un teclado de PIN que baraja los números tras cada dígito",
     "descripcion": "¿Y si registrar dónde haces clic no bastara para deducir tu clave? Con shuffle=\"press\", sami-pin-pad vuelve a mezclar las teclas tras cada pulsación, usando crypto.getRandomValues: sin conocer la distribución, las coordenadas de los clics no revelan los dígitos (aunque no impide deducirlos mirando la pantalla).\n\nMientras está oculta, la clave se ve como puntos y no se escribe en ningún atributo ni en el DOM (si la muestras con revealable, los dígitos sí aparecen en el DOM): se lee con getValue() o en el evento samiComplete, mientras samiInput solo informa cuántos dígitos hay. Puedes elegir entre 4 y 12 dígitos, mostrar un botón «Confirmar» con auto-submit desactivado, permitir verla u ocultarla y mostrar un error que borra lo escrito. También acepta el teclado físico y anuncia el progreso a lectores de pantalla.\n\nIdeal para confirmar pagos, desbloquear una tarjeta o proteger una acción sensible. Pruébalo y explora sus modos de mezcla en la documentación de SAMI.",
     "fecha": "2026-12-17",
