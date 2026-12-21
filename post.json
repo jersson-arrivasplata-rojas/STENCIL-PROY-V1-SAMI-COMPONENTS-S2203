@@ -1,5 +1,20 @@
 [
   {
+    "titulo": "Formularios por pasos sin perder al usuario: el stepper de SAMI con vuelta atrás",
+    "descripcion": "¿Cómo evitas que alguien se pierda a mitad de un alta o un checkout? sami-stepper muestra el avance por pasos y deja claro cuál está hecho, cuál es el actual y cuáles faltan. Cada paso se anuncia con su estado y el actual lleva aria-current=\"step\".\n\nCon la propiedad clickable, los pasos completados permiten volver atrás con un clic y se emite el evento samiStepClick con su índice. Cada paso admite una descripción, y orientation=\"vertical\" lo convierte en una línea de seguimiento, ideal para el estado de un pedido. En pantallas estrechas, el horizontal muestra solo el paso actual.\n\nÚtil para registros, configuraciones, checkouts o seguimientos. Pruébalo en la documentación de SAMI.",
+    "fecha": "2026-12-21",
+    "url": "https://sami.jerssonarrivasplata.com/demo/componente-stepper.html",
+    "temas": [
+      "SAMI",
+      "Web Components",
+      "Stepper",
+      "Formularios",
+      "Accesibilidad",
+      "UX"
+    ],
+    "ruta": "post/2026-12-21/01"
+  },
+  {
     "titulo": "Cuando bajar es mejorar: la cifra clave de SAMI que entiende el sentido",
     "descripcion": "¿Una tasa de cancelaciones que baja debería verse en rojo? Con sami-stat no: el color del delta combina la dirección del cambio con si subir es bueno o no. Con invert, una caída de −1,8 pp en cancelaciones se muestra en verde, y una caída en conversión, en rojo.\n\nCada cifra lleva etiqueta, valor ya formateado, delta con sufijo % o pp, el periodo de comparación y una tendencia opcional con el punto actual resaltado. El delta nunca va solo por color: incluye flecha y un texto oculto para lectores de pantalla («mejor», «peor» o «sin cambios»). También tiene variantes panel y plain, un hint bajo el valor y un estado loading con esqueleto.\n\nPerfecto para paneles de ingresos, soporte, churn o tiempos de respuesta. Prueba sus propiedades en la documentación de SAMI.",
     "fecha": "2026-12-19",
