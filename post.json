@@ -1,5 +1,20 @@
 [
   {
+    "titulo": "Un adelanto, un saldo y un total que se explican solos: el desglose de precio de SAMI",
+    "descripcion": "¿Cómo le muestras a alguien de dónde sale lo que va a pagar? sami-price-breakdown lista cada línea (noches, descuentos, tarifas) y calcula el total sumando solo las que cuentan: las marcadas como info se muestran, pero no suman.\n\nLos descuentos usan importes negativos con tono verde, cada línea admite icono y una aclaración debajo, y el importe sale formateado con la moneda indicada (PEN, por ejemplo). Para pagos en dos tiempos, total, total-label, due-label y due-amount destacan el adelanto y el saldo por pagar. Con collapsible, el detalle se pliega tras un botón y el total siempre queda a la vista.\n\nIdeal para reservas, carritos, resúmenes de pago o comisiones. Pruébalo y explora sus propiedades en la documentación de SAMI.",
+    "fecha": "2026-12-22",
+    "url": "https://sami.jerssonarrivasplata.com/demo/componente-price-breakdown.html",
+    "temas": [
+      "SAMI",
+      "Web Components",
+      "Price Breakdown",
+      "Pagos",
+      "Accesibilidad",
+      "UI"
+    ],
+    "ruta": "post/2026-12-22/01"
+  },
+  {
     "titulo": "Formularios por pasos sin perder al usuario: el stepper de SAMI con vuelta atrás",
     "descripcion": "¿Cómo evitas que alguien se pierda a mitad de un alta o un checkout? sami-stepper muestra el avance por pasos y deja claro cuál está hecho, cuál es el actual y cuáles faltan. Cada paso se anuncia con su estado y el actual lleva aria-current=\"step\".\n\nCon la propiedad clickable, los pasos completados permiten volver atrás con un clic y se emite el evento samiStepClick con su índice. Cada paso admite una descripción, y orientation=\"vertical\" lo convierte en una línea de seguimiento, ideal para el estado de un pedido. En pantallas estrechas, el horizontal muestra solo el paso actual.\n\nÚtil para registros, configuraciones, checkouts o seguimientos. Pruébalo en la documentación de SAMI.",
     "fecha": "2026-12-21",
