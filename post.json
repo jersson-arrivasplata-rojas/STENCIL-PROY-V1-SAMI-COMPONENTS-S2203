@@ -15,6 +15,36 @@
     "ruta": "post/2026-12-22/02"
   },
   {
+    "titulo": "Un adelanto, un saldo y un total que se explican solos: el desglose de precio de SAMI",
+    "descripcion": "¿Cómo le muestras a alguien de dónde sale lo que va a pagar? sami-price-breakdown lista cada línea (noches, descuentos, tarifas) y calcula el total sumando solo las que cuentan: las marcadas como info se muestran, pero no suman.\n\nLos descuentos usan importes negativos con tono verde, cada línea admite icono y una aclaración debajo, y el importe sale formateado con la moneda indicada (PEN, por ejemplo). Para pagos en dos tiempos, total, total-label, due-label y due-amount destacan el adelanto y el saldo por pagar. Con collapsible, el detalle se pliega tras un botón y el total siempre queda a la vista.\n\nIdeal para reservas, carritos, resúmenes de pago o comisiones. Pruébalo y explora sus propiedades en la documentación de SAMI.",
+    "fecha": "2026-12-22",
+    "url": "https://sami.jerssonarrivasplata.com/demo/componente-price-breakdown.html",
+    "temas": [
+      "SAMI",
+      "Web Components",
+      "Price Breakdown",
+      "Pagos",
+      "Accesibilidad",
+      "UI"
+    ],
+    "ruta": "post/2026-12-22/01"
+  },
+  {
+    "titulo": "Cupones sin sorpresas: el campo de código de SAMI que comprueba, rechaza y aplica",
+    "descripcion": "¿Qué ve tu cliente cuando escribe un cupón y tarda en responder? sami-promo-code cubre todo el recorrido: el campo comprueba el código con una función validate (que puede devolver una promesa), muestra un estado de carga en el botón y, si falla, explica el motivo bajo el campo.\n\nSi el código es válido, queda aplicado con un mensaje como «−S/ 10.00 en tu pedido» y un botón para quitarlo; la página se entera mediante los eventos samiApply y samiRemove. También convierte el texto a mayúsculas, acepta un pattern para validar el formato antes de consultar al servidor y puede esconderse tras el enlace «¿Tienes un cupón?».\n\nIdeal para carritos, reservas y suscripciones. Explora sus estados y propiedades en la documentación de SAMI.",
+    "fecha": "2026-12-20",
+    "url": "https://sami.jerssonarrivasplata.com/demo/componente-promo-code.html",
+    "temas": [
+      "SAMI",
+      "Web Components",
+      "Promo Code",
+      "E-commerce",
+      "Formularios",
+      "UI"
+    ],
+    "ruta": "post/2026-12-20/01"
+  },
+  {
     "titulo": "Cuando bajar es mejorar: la cifra clave de SAMI que entiende el sentido",
     "descripcion": "¿Una tasa de cancelaciones que baja debería verse en rojo? Con sami-stat no: el color del delta combina la dirección del cambio con si subir es bueno o no. Con invert, una caída de −1,8 pp en cancelaciones se muestra en verde, y una caída en conversión, en rojo.\n\nCada cifra lleva etiqueta, valor ya formateado, delta con sufijo % o pp, el periodo de comparación y una tendencia opcional con el punto actual resaltado. El delta nunca va solo por color: incluye flecha y un texto oculto para lectores de pantalla («mejor», «peor» o «sin cambios»). También tiene variantes panel y plain, un hint bajo el valor y un estado loading con esqueleto.\n\nPerfecto para paneles de ingresos, soporte, churn o tiempos de respuesta. Prueba sus propiedades en la documentación de SAMI.",
     "fecha": "2026-12-19",
