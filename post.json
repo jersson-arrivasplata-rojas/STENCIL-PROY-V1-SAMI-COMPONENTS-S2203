@@ -15,6 +15,21 @@
     "ruta": "post/2026-12-22/01"
   },
   {
+    "titulo": "Formularios por pasos sin perder al usuario: el stepper de SAMI con vuelta atrás",
+    "descripcion": "¿Cómo evitas que alguien se pierda a mitad de un alta o un checkout? sami-stepper muestra el avance por pasos y deja claro cuál está hecho, cuál es el actual y cuáles faltan. Cada paso se anuncia con su estado y el actual lleva aria-current=\"step\".\n\nCon la propiedad clickable, los pasos completados permiten volver atrás con un clic y se emite el evento samiStepClick con su índice. Cada paso admite una descripción, y orientation=\"vertical\" lo convierte en una línea de seguimiento, ideal para el estado de un pedido. En pantallas estrechas, el horizontal muestra solo el paso actual.\n\nÚtil para registros, configuraciones, checkouts o seguimientos. Pruébalo en la documentación de SAMI.",
+    "fecha": "2026-12-21",
+    "url": "https://sami.jerssonarrivasplata.com/demo/componente-stepper.html",
+    "temas": [
+      "SAMI",
+      "Web Components",
+      "Stepper",
+      "Formularios",
+      "Accesibilidad",
+      "UX"
+    ],
+    "ruta": "post/2026-12-21/01"
+  },
+  {
     "titulo": "Cupones sin sorpresas: el campo de código de SAMI que comprueba, rechaza y aplica",
     "descripcion": "¿Qué ve tu cliente cuando escribe un cupón y tarda en responder? sami-promo-code cubre todo el recorrido: el campo comprueba el código con una función validate (que puede devolver una promesa), muestra un estado de carga en el botón y, si falla, explica el motivo bajo el campo.\n\nSi el código es válido, queda aplicado con un mensaje como «−S/ 10.00 en tu pedido» y un botón para quitarlo; la página se entera mediante los eventos samiApply y samiRemove. También convierte el texto a mayúsculas, acepta un pattern para validar el formato antes de consultar al servidor y puede esconderse tras el enlace «¿Tienes un cupón?».\n\nIdeal para carritos, reservas y suscripciones. Explora sus estados y propiedades en la documentación de SAMI.",
     "fecha": "2026-12-20",

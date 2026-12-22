@@ -1,0 +1,15 @@
+{
+  "titulo": "Formularios por pasos sin perder al usuario: el stepper de SAMI con vuelta atrás",
+  "descripcion": "¿Cómo evitas que alguien se pierda a mitad de un alta o un checkout? sami-stepper muestra el avance por pasos y deja claro cuál está hecho, cuál es el actual y cuáles faltan. Cada paso se anuncia con su estado y el actual lleva aria-current=\"step\".\n\nCon la propiedad clickable, los pasos completados permiten volver atrás con un clic y se emite el evento samiStepClick con su índice. Cada paso admite una descripción, y orientation=\"vertical\" lo convierte en una línea de seguimiento, ideal para el estado de un pedido. En pantallas estrechas, el horizontal muestra solo el paso actual.\n\nÚtil para registros, configuraciones, checkouts o seguimientos. Pruébalo en la documentación de SAMI.",
+  "fecha": "2026-12-21",
+  "url": "https://sami.jerssonarrivasplata.com/demo/componente-stepper.html",
+  "temas": [
+    "SAMI",
+    "Web Components",
+    "Stepper",
+    "Formularios",
+    "Accesibilidad",
+    "UX"
+  ],
+  "ruta": "post/2026-12-21/01"
+}
