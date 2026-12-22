@@ -1,5 +1,20 @@
 [
   {
+    "titulo": "Filtrar sin acentos: la lista de transferencia de SAMI encuentra a «José» al escribir «jose»",
+    "descripcion": "¿Cómo asignas a las personas de un equipo a un proyecto sin recorrer una lista interminable? sami-transfer muestra dos listas, «Disponibles» y «En el proyecto», con flechas para pasar elementos de una a otra. Cada lista tiene su propio filtro que ignora tildes y mayúsculas: escribes «jose» y aparece José Ríos.\n\nMarcas casillas y pulsas la flecha, o haces doble clic en un nombre para pasarlo solo. Cada lista incluye «seleccionar todo» y un contador, las opciones pueden llevar una segunda línea (como el correo) y pueden estar desactivadas. El valor es la lista de la derecha, en el orden en que se añadió, y samiChange la entrega completa cada vez que algo se mueve; con name se envía también en formularios nativos.\n\nIdeal para permisos de un rol, miembros de un equipo o columnas visibles de un informe. Prueba sus opciones en la documentación de SAMI.",
+    "fecha": "2026-12-22",
+    "url": "https://sami.jerssonarrivasplata.com/demo/componente-transfer.html",
+    "temas": [
+      "SAMI",
+      "Web Components",
+      "Transfer",
+      "Formularios",
+      "Accesibilidad",
+      "UI"
+    ],
+    "ruta": "post/2026-12-22/02"
+  },
+  {
     "titulo": "Cuando bajar es mejorar: la cifra clave de SAMI que entiende el sentido",
     "descripcion": "¿Una tasa de cancelaciones que baja debería verse en rojo? Con sami-stat no: el color del delta combina la dirección del cambio con si subir es bueno o no. Con invert, una caída de −1,8 pp en cancelaciones se muestra en verde, y una caída en conversión, en rojo.\n\nCada cifra lleva etiqueta, valor ya formateado, delta con sufijo % o pp, el periodo de comparación y una tendencia opcional con el punto actual resaltado. El delta nunca va solo por color: incluye flecha y un texto oculto para lectores de pantalla («mejor», «peor» o «sin cambios»). También tiene variantes panel y plain, un hint bajo el valor y un estado loading con esqueleto.\n\nPerfecto para paneles de ingresos, soporte, churn o tiempos de respuesta. Prueba sus propiedades en la documentación de SAMI.",
     "fecha": "2026-12-19",
