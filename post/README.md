@@ -1,7 +1,11 @@
 # Posts de SAMI para redes
 
-`post.json` (raíz del repositorio) lista los posts; cada uno vive en `post/AAAA-MM-DD/NN/`.
-El publicador (SE-SOCIAL-MEDIA-PUBLISHER) lee `post.json` y las imágenes de la rama `main`.
+Los posts y sus imágenes viven en https://media.jerssonarrivasplata.com (`sami.jerssonarrivasplata.com/posts`)
+y de ahí los lee el publicador (SE-SOCIAL-MEDIA-PUBLISHER). **No se guardan en este repositorio.**
+
+Aquí solo quedan los scripts que generan `portada.jpg` y `cta.jpg`. Trabajan con un `post.json` en la raíz
+(lista de posts con `titulo`, `descripcion`, `fecha`, `url`, `temas` y `ruta`) y una carpeta `post/AAAA-MM-DD/NN/`
+por post: créalos en una copia temporal del repositorio, sube el resultado a MEDIA y no hagas commit de ellos.
 
 | Archivo | Quién lo crea | Uso |
 |---|---|---|
